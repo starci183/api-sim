@@ -29,6 +29,10 @@ Bộ giả lập chạy trên máy mình cho SePay, Facebook/Instagram, Google, 
 | 4 | Zalo OA và tin mẫu | Chưa làm |
 | 5 | Các hãng tiếp theo, chọn sau | Chưa chọn |
 
+## Giấy phép
+
+[MIT](LICENSE).
+
 ## Lưu ý
 
 Dự án này không chính thức, không liên kết với SePay, Meta, Google, TikTok hay Zalo. Tên các hãng thuộc về chủ sở hữu của chúng. Bộ giả lập chỉ để thử nghiệm trên máy cá nhân. Nó không có ô nhập mật khẩu, mã OTP hay số thẻ, và mọi màn hình đều mang dải "Giả lập" không tắt được.

@@ -217,7 +217,7 @@ await sim.post("/_sim/sepay/transfers", { amount: 250000, content: "DH1024" })
 
 ## 7. Luật an toàn
 
-Một bản sao giống hệt trang đăng nhập Google hay Facebook đặt công khai thì dùng được làm công cụ lừa đảo, và repo sẽ bị gỡ. Các luật dưới đây là điều kiện để dự án được mở, và có test riêng.
+Một bản sao giống hệt trang đăng nhập Google hay Facebook đặt công khai thì dùng được làm công cụ lừa đảo, và repo sẽ bị gỡ. Các luật dưới đây bắt buộc với mọi thay đổi, và có test riêng.
 
 1. **Dải "Giả lập" luôn hiện** trên mọi màn hình, kể cả trang đăng nhập. Không có cấu hình nào tắt được. Tiêu đề tab cũng bắt đầu bằng "[Giả lập]".
 2. **Không có ô mật khẩu, OTP hay số thẻ** ở bất kỳ đâu. Đăng nhập là chọn một tài khoản mẫu.
@@ -461,9 +461,9 @@ Xong khi một video đi từ lúc gửi tới lúc đăng xong, có webhook, v�
 
 Chọn ở [mục 16](#16-các-hãng-có-thể-làm-tiếp) sau khi dùng thật bốn chặng đầu.
 
-### Mở mã nguồn
+### Đón người đóng góp
 
-Trước khi mở công khai: quét khoá và dữ liệu riêng trong file và toàn bộ lịch sử, thêm giấy phép, viết `README.md` song ngữ, hướng dẫn đóng góp và cách thêm một hãng mới, bật kiểm tra tự động cho mỗi thay đổi.
+Repo đã công khai với giấy phép MIT. Sau chặng 1, trước khi giới thiệu rộng: viết `README.md` song ngữ, hướng dẫn đóng góp và cách thêm một hãng mới, bật kiểm tra tự động cho mỗi thay đổi.
 
 ## 14. Kiểm thử
 
@@ -515,6 +515,11 @@ Xếp theo mức hữu ích dự kiến với cửa hàng ở Việt Nam. Chưa 
 
 ## 17. Việc cần quyết trước khi viết code
 
-1. **Giấy phép.** Đề xuất MIT, giống `remotion-plugins` và `starci-harness`.
-2. **Thời điểm mở công khai.** Đề xuất sau chặng 1, khi đã có thứ để người khác chạy thử.
-3. **Phát hành lên npm.** Đề xuất chưa làm. Tải repo về chạy là đủ cho giai đoạn đầu.
+Đã quyết ngày 28/12/2026:
+
+- **Giấy phép:** MIT, xem [LICENSE](LICENSE).
+- **Repo công khai** ngay từ giai đoạn kế hoạch.
+
+Còn lại:
+
+- **Phát hành lên npm.** Đề xuất chưa làm. Tải repo về chạy là đủ cho giai đoạn đầu.
