@@ -1,0 +1,17 @@
+version: 1
+purpose: The stream of what happens in the simulator, followed over HTTP with a real database.
+specs:
+  sim-activity.integration-spec.ts:
+    rerunWhen:
+      - The stream door, what it pushes, how it resumes or how many streams an account holds changes.
+    addWhen:
+      - The stream gets another topic or another rule of access.
+    scenarios:
+      - when: Two accounts follow and a transfer is made.
+        expect: Both get it at once, without its content.
+      - when: Somebody follows without an account, or resumes with the place of another.
+        expect: Refused without an account, and nothing of another account is replayed.
+      - when: Sixty clients of one account go away.
+        expect: The one that stays is not ended.
+      - when: A client reconnects, also after a restart of the api.
+        expect: What was missed comes once.

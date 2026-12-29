@@ -67,7 +67,7 @@ describe("META_VENDOR", () => {
         const [incoming] = sim.received
         const psid = chat("p-an")?.scopedId ?? ""
         expect(incoming?.headers["x-hub-signature-256"]).toBe(signatureOf(incoming?.rawBody ?? Buffer.alloc(0)))
-        expect(incoming?.body).toContain("\\u1ea1")
+        expect(incoming?.body).toContain("\\u01a1")
         expect([...(incoming?.rawBody ?? [])].every((byte) => byte < 128)).toBe(true)
         await expect(new Response(incoming?.body).json()).resolves.toMatchObject({
             object: "page",
