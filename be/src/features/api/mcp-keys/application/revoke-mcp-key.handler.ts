@@ -15,6 +15,6 @@ export class RevokeMcpKeyHandler extends ICQRSHandler<RevokeMcpKeyCommand, Acces
     }
 
     protected override process(command: RevokeMcpKeyCommand): Promise<AccessKeyRevoked> {
-        return this.keys.revoke(command.params.principal.id, command.params.request.id)
+        return this.keys.revoke(command.params.principal, command.params.request.id)
     }
 }

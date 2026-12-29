@@ -7,6 +7,9 @@ import { isTooMany, openedAccount, TAKEN_CODE, type AccountDoors } from "./auth.
 /** Why no account was made: the address has one, a bad password, an address not let in, bad input, too many tries or no answer. */
 export type SignUpFailure = "taken" | "password" | "notAllowed" | "invalid" | "tooMany" | "unavailable"
 
+/** A refusal of one field, which stands until that field changes. */
+export type SignUpFieldFailure = Extract<SignUpFailure, "taken" | "password">
+
 /** What the sign-up form sends; without a name the account shows its address. */
 export interface SignUpRequest {
     readonly email: string
@@ -39,12 +42,14 @@ const doorsOf = ({ email, password, name }: SignUpRequest): AccountDoors => {
     }
 }
 
-/** What the sign-up hook answers: whether a request runs, why the last one failed, the sign-up itself and `reject`. */
+/** What the sign-up hook answers: whether a request runs, why the last one failed, the sign-up itself, `reject` and `amend`. */
 export interface SignUp {
     readonly failure: SignUpFailure | undefined
     readonly pending: boolean
     readonly signUp: (request: SignUpRequest) => void
     readonly reject: () => void
+    /** Drops the refusal of a field the reader is changing: the browser sends no form while one of its fields is refused. */
+    readonly amend: (refused: SignUpFieldFailure) => void
 }
 
 /**
@@ -65,5 +70,11 @@ export const useSignUp = (): SignUp => {
             unknownEmail.current = isUnknown ? request.email : undefined
             setFailure(failed === undefined ? undefined : signUpFailureOf(failed))
         })
-    return { failure, pending, signUp, reject: (): void => setFailure("invalid") }
+    return {
+        failure,
+        pending,
+        signUp,
+        reject: () => setFailure("invalid"),
+        amend: (refused) => setFailure((current) => (current === refused ? undefined : current)),
+    }
 }

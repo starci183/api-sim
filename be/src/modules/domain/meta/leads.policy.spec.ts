@@ -1,3 +1,4 @@
+import { SEED_NAMES } from "@modules/platform/simulation"
 import { Test } from "@nestjs/testing"
 import {
     createSimulationHarness,
@@ -44,7 +45,7 @@ describe("leads", () => {
     it("fills the form from the profile and needs leads_retrieval", async () => {
         await sim.act("leads", { profileId: "p-binh" })
         expect(state().leads[0]?.fields).toEqual({
-            full_name: "Tran Van Binh",
+            full_name: SEED_NAMES["p-binh"],
             email: "binh@example.test",
             phone_number: "+84900000002",
         })

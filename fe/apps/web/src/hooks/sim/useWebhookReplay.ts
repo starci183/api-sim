@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import { usePostSimReplaySwr } from "@/hooks/swr"
-import { VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import { useSimulationWrite } from "./useSimulationWrite"
 
 /** Sending one webhook again, on whatever screen it is shown. */
@@ -17,7 +17,7 @@ export const useWebhookReplay = (reread: () => Promise<unknown>): WebhookReplay 
     const post = usePostSimReplaySwr()
     const write = useSimulationWrite()
     const replay = async (id: string, vendor: VendorId): Promise<void> => {
-        await write({ run: () => post.trigger(id), failed: t("replayFailed", { vendor: VENDOR_NAMES[vendor] }) })
+        await write({ run: () => post.trigger(id), failed: t("replayFailed", { vendor: VENDORS[vendor].name }) })
         await reread()
     }
     return { replay: (id, vendor) => void replay(id, vendor), isReplaying: post.isMutating }

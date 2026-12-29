@@ -1,5 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
+import { SEED_NAMES } from "@modules/platform/simulation"
 import { googleSignedIn } from "@tests/fixtures/builders/google.builder"
 import {
     createSimulationHarness,
@@ -47,7 +48,7 @@ describe("the accounts of a person", () => {
                 accounts: [
                     {
                         name: ACCOUNT,
-                        accountName: "Nguyen Thi An",
+                        accountName: SEED_NAMES["p-an"],
                         type: "PERSONAL",
                         verificationState: "UNVERIFIED",
                         vettedState: "NOT_VETTED",

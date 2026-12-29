@@ -3,6 +3,9 @@ import {
     ArrowsRightLeftIcon,
     BuildingStorefrontIcon,
     CheckIcon,
+    ChevronDoubleLeftIcon,
+    ChevronDoubleRightIcon,
+    ChevronDownIcon,
     ChevronRightIcon,
     ClipboardDocumentIcon,
     ClockIcon,
@@ -27,6 +30,9 @@ type IconName =
     | "switch"
     | "signOut"
     | "open"
+    | "menu"
+    | "collapse"
+    | "expand"
     | "done"
     | "copy"
     | "key"
@@ -44,6 +50,10 @@ export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
     signOut: ArrowRightStartOnRectangleIcon,
     /** The row leads somewhere. */
     open: ChevronRightIcon,
+    /** A menu drops from it. */
+    menu: ChevronDownIcon,
+    collapse: ChevronDoubleLeftIcon,
+    expand: ChevronDoubleRightIcon,
     /** The step is finished. */
     done: CheckIcon,
     copy: ClipboardDocumentIcon,

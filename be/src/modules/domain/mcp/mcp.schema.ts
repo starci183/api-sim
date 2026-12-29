@@ -12,6 +12,9 @@ import type {
     McpWebhookInput,
 } from "./mcp.contracts"
 
+/** The schema of a tool's input, every field described. */
+export type McpInputSchema<Input> = z.ZodType<Input>
+
 /** The inputs of the MCP tools. The bounds are those of the control API's own request bodies; the rules stay in the services. */
 
 const ID_MAX = 60

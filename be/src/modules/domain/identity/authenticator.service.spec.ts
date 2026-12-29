@@ -3,6 +3,7 @@ import "reflect-metadata"
 import { Test } from "@nestjs/testing"
 import { FakeClock, fakeIds, fakeTransaction, mock, mockEntityManager } from "@starci/jest-preset"
 import type { MockEntityManager } from "@starci/jest-preset"
+import { isTransactionManager } from "@starci/jest-preset/entity-manager"
 import { PassportErrorCode } from "@modules/integrations/passport"
 import type { AuthPasswords, GoogleProfile, SignInBudget } from "@modules/integrations/passport"
 import { CLOCK } from "@modules/platform/clock"
@@ -10,11 +11,13 @@ import { CORE_ENTITY_MANAGER } from "@modules/platform/database"
 import { IDS } from "@modules/platform/ids"
 import { LOGGER } from "@modules/platform/logging"
 import type { Logger } from "@modules/platform/logging"
+import { ACCOUNT_CREDENTIALS, type AccountCredentials } from "./account-credentials.port"
 import { IdentityError, IdentityErrorCode } from "./errors/identity.error"
 import { IDENTITY_AUTH_PASSWORDS, IDENTITY_SIGN_IN_BUDGET } from "./identity.decorators"
 import { IdentitySignInLogEvent } from "./identity-sign-in.log-events"
 import { accountByEmailRow, accountByIdRow } from "@tests/fixtures/builders/identity.builder"
 import { IdentityAuthenticatorService } from "./authenticator.service"
+import { IdentitySessionEntity } from "./persistence/entities"
 
 /** The statements callDbFunction sends for the account doors. */
 const USER_BY_EMAIL = 'SELECT * FROM "public"."be_auth_user_by_email"($1)'
@@ -23,6 +26,8 @@ const USER_BY_GOOGLE = 'SELECT * FROM "public"."be_auth_user_by_google"($1)'
 const CREATE_USER = 'SELECT * FROM "public"."be_auth_create_user"($1, $2, $3, $4, $5, $6)'
 const LINK_GOOGLE = 'SELECT * FROM "public"."be_auth_link_google"($1, $2, $3, $4)'
 const TOUCH_USER = 'SELECT * FROM "public"."be_auth_touch_user"($1, $2, $3, $4)'
+const SET_PASSWORD = 'SELECT * FROM "public"."be_auth_set_password"($1, $2, $3, $4)'
+const CLEAR_PROFILE = 'SELECT * FROM "public"."be_auth_clear_profile"($1, $2)'
 const USER_BY_PROVIDER = 'SELECT * FROM "public"."be_auth_user_by_provider"($1, $2)'
 const LINK_PROVIDER = 'SELECT * FROM "public"."be_auth_link_provider"($1, $2, $3, $4, $5)'
 
@@ -51,7 +56,10 @@ type Stubs = ReadonlyArray<readonly [string, unknown]>
 
 const build = async (answers: Stubs, matches = true) => {
     const entityManager: MockEntityManager =
-        answers.length === 0 ? mockEntityManager() : mockEntityManager({ query: answers })
+        answers.length === 0
+            ? mockEntityManager()
+            : mockEntityManager({ query: answers, delete: [IdentitySessionEntity, {}] })
+    const credentials = mock<AccountCredentials>()
     fakeTransaction(entityManager)
     const passwords = mock<AuthPasswords>()
     passwords.verify.mockResolvedValue(matches)
@@ -67,9 +75,17 @@ const build = async (answers: Stubs, matches = true) => {
             { provide: CLOCK, useValue: new FakeClock(AT) },
             { provide: IDS, useValue: fakeIds() },
             { provide: LOGGER, useValue: logger },
+            { provide: ACCOUNT_CREDENTIALS, useValue: credentials },
         ],
     }).compile()
-    return { subject: moduleRef.get(IdentityAuthenticatorService), entityManager, passwords, budget, logger }
+    return {
+        subject: moduleRef.get(IdentityAuthenticatorService),
+        entityManager,
+        passwords,
+        budget,
+        logger,
+        credentials,
+    }
 }
 
 const refusal = (code: string): unknown => expect.objectContaining({ code })
@@ -112,18 +128,108 @@ describe("IdentityAuthenticatorService.verifyPassword", () => {
         expect(passwords.verify).toHaveBeenCalledWith("", "")
     })
 
-    it("refuses a disabled account and an unconfirmed one after the password was right, recording no sign-in", async () => {
-        const disabled = await build([[USER_BY_EMAIL, [accountByEmailRow("disabled")]]])
-        const unconfirmed = await build([[USER_BY_EMAIL, [accountByEmailRow("unconfirmed")]]])
+    it("refuses a disabled account after the password was right, recording no sign-in", async () => {
+        const { subject, entityManager } = await build([[USER_BY_EMAIL, [accountByEmailRow("disabled")]]])
 
-        await expect(disabled.subject.verifyPassword("a@example.test", "pw")).rejects.toEqual(
+        await expect(subject.verifyPassword("a@example.test", "pw")).rejects.toEqual(
             refusal(IdentityErrorCode.AccountDisabled),
         )
-        await expect(unconfirmed.subject.verifyPassword("a@example.test", "pw")).rejects.toEqual(
-            refusal(IdentityErrorCode.EmailNotConfirmed),
-        )
-        expect(disabled.entityManager.query).not.toHaveBeenCalledWith(TOUCH_USER, expect.anything())
-        expect(unconfirmed.entityManager.query).not.toHaveBeenCalledWith(TOUCH_USER, expect.anything())
+        expect(entityManager.query).not.toHaveBeenCalledWith(TOUCH_USER, expect.anything())
+    })
+
+    it("signs in an account whose address nobody proved, and leaves it unproven", async () => {
+        const { subject, entityManager } = await build([
+            [USER_BY_EMAIL, [accountByEmailRow("unconfirmed")]],
+            [TOUCH_USER, []],
+        ])
+
+        expect(await subject.verifyPassword("a@example.test", "pw")).toEqual({
+            userId: "u-1",
+            email: "a@example.test",
+        })
+        expect(entityManager.query).toHaveBeenCalledWith(TOUCH_USER, ["u-1", NOW, false, "{}"])
+    })
+})
+
+describe("IdentityAuthenticatorService.passwordStands", () => {
+    it("answers whether the account still has a password, once the row of the account is free", async () => {
+        const stands = await build([
+            [TOUCH_USER, []],
+            [USER_BY_EMAIL, [accountByEmailRow("unconfirmed")]],
+        ])
+        const reclaimed = await build([
+            [TOUCH_USER, []],
+            [USER_BY_EMAIL, [accountByEmailRow("passwordless")]],
+        ])
+
+        expect(await stands.subject.passwordStands("u-1", "a@example.test")).toBe(true)
+        expect(await stands.subject.passwordStands("u-2", "a@example.test")).toBe(false)
+        expect(await reclaimed.subject.passwordStands("u-1", "a@example.test")).toBe(false)
+        expect(reclaimed.entityManager.query.mock.calls.map(([sql]) => sql)).toEqual([TOUCH_USER, USER_BY_EMAIL])
+    })
+})
+
+describe("IdentityAuthenticatorService (an account whose address nobody proved)", () => {
+    const reclaimed: Stubs = [
+        [USER_BY_GOOGLE, [{ be_auth_user_by_google: null }]],
+        [USER_BY_PROVIDER, [{ be_auth_user_by_provider: null }]],
+        [USER_BY_EMAIL, [accountByEmailRow("unconfirmed")]],
+        [SET_PASSWORD, []],
+        [CLEAR_PROFILE, []],
+        [LINK_GOOGLE, []],
+        [LINK_PROVIDER, []],
+        [TOUCH_USER, []],
+        [USER_BY_ID, [accountByIdRow()]],
+    ]
+
+    it.each(["google", "github"])(
+        "removes the password and the profile and ends the sessions and the other credentials before it links %s, and logs the id alone",
+        async (method) => {
+            const { subject, entityManager, credentials, logger } = await build(reclaimed)
+
+            const signedIn =
+                method === "google" ? subject.signInWithGoogle(profile()) : subject.signInWithProvider(githubProfile())
+            expect(await signedIn).toEqual({ userId: "u-1", email: "a@example.test" })
+
+            const link = method === "google" ? LINK_GOOGLE : LINK_PROVIDER
+            const linkedAt = entityManager.query.mock.calls.findIndex(([sql]) => sql === link)
+            const linkOrder = entityManager.query.mock.invocationCallOrder[linkedAt] ?? 0
+            const before = entityManager.query.mock.calls.slice(0, linkedAt)
+            expect(before).toContainEqual([SET_PASSWORD, ["u-1", null, false, NOW]])
+            expect(before).toContainEqual([CLEAR_PROFILE, ["u-1", NOW]])
+            expect(entityManager.delete).toHaveBeenCalledWith(IdentitySessionEntity, { userId: "u-1" })
+            expect(entityManager.delete.mock.invocationCallOrder[0]).toBeLessThan(linkOrder)
+            expect(credentials.endAll).toHaveBeenCalledWith(expect.anything(), "u-1", NOW)
+            expect(isTransactionManager(credentials.endAll.mock.calls[0]?.[0])).toBe(true)
+            expect(credentials.endAll.mock.invocationCallOrder[0]).toBeLessThan(linkOrder)
+            expect(logger.warn).toHaveBeenCalledWith(IdentitySignInLogEvent.AccountReclaimed, { userId: "u-1" })
+        },
+    )
+
+    it("links nothing when a credential of the account cannot be ended", async () => {
+        const { subject, entityManager, credentials } = await build(reclaimed)
+        credentials.endAll.mockRejectedValue(new Error("down"))
+
+        await expect(subject.signInWithGoogle(profile())).rejects.toThrow("down")
+
+        expect(entityManager.query).not.toHaveBeenCalledWith(LINK_GOOGLE, expect.anything())
+    })
+
+    it("leaves the password and the sessions of an account whose address was proven", async () => {
+        const { subject, entityManager, credentials } = await build([
+            [USER_BY_GOOGLE, [{ be_auth_user_by_google: null }]],
+            [USER_BY_EMAIL, [accountByEmailRow()]],
+            [LINK_GOOGLE, []],
+            [TOUCH_USER, []],
+            [USER_BY_ID, [accountByIdRow()]],
+        ])
+
+        await subject.signInWithGoogle(profile())
+
+        expect(entityManager.query).not.toHaveBeenCalledWith(SET_PASSWORD, expect.anything())
+        expect(entityManager.query).not.toHaveBeenCalledWith(CLEAR_PROFILE, expect.anything())
+        expect(entityManager.delete).not.toHaveBeenCalled()
+        expect(credentials.endAll).not.toHaveBeenCalled()
     })
 })
 

@@ -14,12 +14,10 @@ export enum IdentityErrorCode {
     TooManyAttempts = "IDENTITY_TOO_MANY_ATTEMPTS",
     /** The pair of address and password is wrong (the same answer for an unknown address). */
     PairRefused = "IDENTITY_INVALID_CREDENTIALS",
-    /** The mailbox was never confirmed. */
-    EmailNotConfirmed = "IDENTITY_EMAIL_NOT_CONFIRMED",
-    /** The new password does not fit the policy (at least 8 characters, at most 72 bytes). */
+    /** The address already has an account, so nobody can sign up with it. */
+    EmailTaken = "IDENTITY_EMAIL_TAKEN",
+    /** The password does not fit the policy (at least 8 characters, at most 72 bytes). */
     PasswordInvalid = "IDENTITY_PASSWORD_INVALID",
-    /** The confirmation or reset link is unknown, expired or already spent. */
-    ResetTokenInvalid = "IDENTITY_RESET_TOKEN_INVALID",
 }
 
 /** How each identity code travels. */
@@ -30,9 +28,8 @@ export const IDENTITY_ERROR_KINDS: Record<IdentityErrorCode, ErrorKind> = {
     [IdentityErrorCode.AccountDisabled]: "forbidden",
     [IdentityErrorCode.TooManyAttempts]: "rate-limited",
     [IdentityErrorCode.PairRefused]: "unauthenticated",
-    [IdentityErrorCode.EmailNotConfirmed]: "forbidden",
+    [IdentityErrorCode.EmailTaken]: "conflict",
     [IdentityErrorCode.PasswordInvalid]: "invalid",
-    [IdentityErrorCode.ResetTokenInvalid]: "invalid",
 }
 
 /** The one error class of the identity capability. */

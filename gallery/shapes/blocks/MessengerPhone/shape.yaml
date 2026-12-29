@@ -1,0 +1,22 @@
+schema: 2
+kind: block
+title: Điện thoại Messenger
+area: preview
+source: fe/apps/web/src/components/blocks/MessengerPhone
+at: /preview
+purpose: Nhìn là biết khách thấy gì khi nhắn với một Trang, và gõ thử được ngay.
+parts:
+  chat:
+    title: Màn chat với Trang trên điện thoại
+    actions: [Gõ và gửi]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: Đây là màn hình của Messenger, vẽ theo số đo của ảnh chụp nền tối
+shapes:
+  talking:
+    title: Đang nói chuyện
+    has: [chat]
+    loading: false
+    covers: [đang gõ thì nút thích thành nút gửi, tin cuối là của khách thì có dòng đã gửi]
+considered: []
+review: null

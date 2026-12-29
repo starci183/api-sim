@@ -83,13 +83,13 @@ Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor
 
 ### Đăng nhập và hồ sơ
 
-Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, thư xác nhận đọc ở hộp thư thử Mailpit chạy cùng trong Docker. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
+Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, đăng ký xong là vào được ngay. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
 
-Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký. Endpoint của các hãng chỉ kiểm token giả của hãng.
+Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký, kể cả lần đầu vào bằng Google hay GitHub. Endpoint của các hãng chỉ kiểm token giả của hãng.
 
 ### Docker
 
-`docker compose up` chạy `api`, `web`, Postgres, Mailpit và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
+`docker compose up` chạy `api`, `web`, Postgres và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
 
 ### Lựa chọn kỹ thuật
 
@@ -189,9 +189,9 @@ Mỗi hãng có chế độ riêng. Đặt được "chỉ lần tới" hoặc "
 
 ## 5. Màn hình
 
-**Đã có:** trang giới thiệu công khai; đăng ký, xác nhận thư, đăng nhập, quên mật khẩu; trang tổng quan, hồ sơ, nhật ký; với mỗi hãng: tab cài đặt, bảng chế độ, tốc độ gửi lại, tua đồng hồ, nhật ký.
+**Đã có:** trang giới thiệu công khai; đăng ký, đăng nhập; trang tổng quan, hồ sơ, nhật ký; trang tạo khoá cho trợ lý AI; với mỗi hãng: tab thử hành động, tab cài đặt, chế độ, tốc độ gửi lại, tua đồng hồ, những gì ứng dụng đã nhận; trang xin quyền của hãng có nút cho phép và từ chối.
 
-**Chưa làm:** cửa sổ của từng hãng (giao dịch, chat, trang, lịch, video, tin mẫu) và nút cho phép hoặc từ chối trên các trang đăng nhập của hãng. Hiện làm những việc này bằng hành động `POST /_sim/<hãng>/<tên>`. Danh sách màn hình theo từng hãng ở các mục 8 đến 12 là kế hoạch.
+**Chưa làm:** cửa sổ giống màn hình thật của từng hãng (giao dịch, chat, trang, lịch, video, tin mẫu). Hiện làm những việc này bằng form trên trang của hãng hoặc hành động `POST /_sim/<hãng>/<tên>`. Danh sách màn hình theo từng hãng ở các mục 8 đến 12 là kế hoạch.
 
 Khung dự kiến:
 
@@ -199,7 +199,7 @@ Khung chung, giống nhau ở mọi hãng:
 
 ```text
 +--------------------------------------------------------------+
-| GIẢ LẬP: không phải trang thật của hãng (dải vàng) |
+| api-sim [GIẢ LẬP: không phải trang thật của hãng] Tiệm An |
 +-----------+--------------------------------------------------+
 | SePay | |
 | Facebook | |
@@ -231,7 +231,7 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `GET /_sim/state/:vendor`                                          | Toàn bộ dữ liệu hiện có của hãng                                                   |
 | `PUT /_sim/app/:vendor`                                            | Địa chỉ webhook, khoá, tuỳ chọn                                                    |
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
-| `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng, về dữ liệu mẫu                                           |
+| `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng cùng nhật ký, về dữ liệu mẫu                              |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
 | `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang    |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |
@@ -252,9 +252,9 @@ await sim.post("/_sim/sepay/transfers", { amount: 250000, content: "DH1024" })
 
 Một bản sao giống hệt trang đăng nhập Google hay Facebook đặt công khai thì dùng được làm công cụ lừa đảo, và repo sẽ bị gỡ. Các luật dưới đây bắt buộc với mọi thay đổi, và có test riêng.
 
-1. **Dải "Giả lập" luôn hiện** trên mọi màn hình, kể cả trang đăng nhập. Không có cấu hình nào tắt được. Tiêu đề tab cũng bắt đầu bằng "[Giả lập]".
+1. **Câu "GIẢ LẬP: không phải trang thật của hãng" luôn hiện** trên mọi màn hình trừ các trang Preview (`/preview` và `/<hãng>/preview`). Không có cấu hình nào tắt được, không có nút đóng. Trong ứng dụng, câu này nằm ở thanh trên cùng, trên điện thoại là dòng ngay dưới tên trang. Ở trang giới thiệu, trang đăng nhập và các trang cấp quyền, nó là một dải ngang trên cùng. Trang Preview không có câu này: nó nằm trong thanh của api-sim, có logo và tên, và không có ô nào để nhập mật khẩu, OTP hay số thẻ. Trang Cấu hình của các hãng và các trang cấp quyền thì luôn có. Tiêu đề tab của mọi trang bắt đầu bằng "[api-sim]", của trang cấp quyền bằng "[Giả lập]".
 2. **Không có ô mật khẩu, OTP hay số thẻ trên màn hình của hãng.** Đăng nhập ở đó là chọn một hồ sơ. Ô mật khẩu chỉ có ở trang đăng nhập của chính bộ giả lập, trang này không giống hãng nào.
-3. **Logo của hãng chỉ để nhận ra hãng.** Nó đứng cạnh tên hãng, đúng hình và màu của chủ nó, không bao giờ thay cho logo của api-sim. Không chép phông chữ, ảnh hay nguyên trang của hãng. Màn cấp quyền có logo hãng thì vẫn có dải "Giả lập", dòng "Xin quyền giả lập" và không có ô nào để nhập mật khẩu, OTP hay số thẻ.
+3. **Logo của hãng chỉ để nhận ra hãng.** Nó đứng cạnh tên hãng, đúng hình và màu của chủ nó, không bao giờ thay cho logo của api-sim. Không chép phông chữ hay ảnh của hãng. Điện thoại ở các trang Preview theo đúng số đo màn hình của hãng, tự vẽ tay, nội dung là bịa; ngoài đó không trang nào chép nguyên trang của hãng. Màn cấp quyền có logo hãng thì vẫn có dải "Giả lập", dòng "Xin quyền giả lập" và không có ô nào để nhập mật khẩu, OTP hay số thẻ.
 4. **Mặc định chỉ nghe ở `127.0.0.1`**, trừ khi người vận hành bật chế độ công khai. Từ chối yêu cầu có `Host` lạ, để trang web khác không lợi dụng trình duyệt gọi vào. Cổng của một hãng nhận thêm tên miền thật của chính hãng đó, vì có ứng dụng đổi địa chỉ nhưng giữ nguyên `Host`. Mở ra mạng ngoài phải bật rõ và có cảnh báo.
 5. **API điều khiển đòi token của một tài khoản** (trừ `health`), và từ chối trình duyệt gọi từ trang khác.
 6. **Webhook không bao giờ gửi tới tên miền thật** của các hãng.
@@ -469,21 +469,21 @@ Nguồn: [webhook](https://developers.zalo.me/docs/official-account/webhook/tong
 
 ## 13. Thứ tự làm và tiêu chí xong
 
-| Chặng                        | Đã có                                                                                    | Chưa làm                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 0. Khung chung               | Cổng hãng, kho dữ liệu, nhật ký, đồng hồ, webhook và gửi lại, năm chế độ, API điều khiển | Dải và khung theo đúng mọi tiêu chí chưa được kiểm lại trên bản chạy thật |
-| 1. SePay, Facebook/Instagram | API, webhook, đăng nhập                                                                  | Cửa sổ màn hình, nút cho phép, ảnh chụp trong README, ứng dụng mẫu        |
-| 2. Google                    | API, webhook, đăng nhập                                                                  | Màn hình Calendar, Sheets, Drive                                          |
-| 3. TikTok                    | API, webhook, đăng nhập                                                                  | Màn hình                                                                  |
-| 4. Zalo                      | API, webhook, cấp quyền, tin mẫu                                                         | Màn hình; đối chiếu tài liệu ZBS mới                                      |
-| 5. Telegram                  | Bot API, `getUpdates`, webhook, nhóm có chế độ riêng tư                                  | Màn hình chat; các phương thức khác; nhiều bot                            |
-| 6. Hãng tiếp theo            |                                                                                          | Toàn bộ                                                                   |
+| Chặng                        | Đã có                                                                                    | Chưa làm                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 0. Khung chung               | Cổng hãng, kho dữ liệu, nhật ký, đồng hồ, webhook và gửi lại, năm chế độ, API điều khiển | Câu "Giả lập" và khung theo đúng mọi tiêu chí chưa được kiểm lại trên bản chạy thật |
+| 1. SePay, Facebook/Instagram | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng, ảnh chụp trong README, ứng dụng mẫu                                |
+| 2. Google                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ Calendar, Sheets, Drive                                                      |
+| 3. TikTok                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng                                                                     |
+| 4. Zalo                      | API, webhook, cấp quyền, tin mẫu, form hành động, trang xin quyền                        | Cửa sổ của hãng; đối chiếu tài liệu ZBS mới                                         |
+| 5. Telegram                  | Bot API, `getUpdates`, webhook, nhóm có chế độ riêng tư, form hành động                  | Màn hình chat; các phương thức khác; nhiều bot                                      |
+| 6. Hãng tiếp theo            |                                                                                          | Toàn bộ                                                                             |
 
 Tiêu chí của từng chặng:
 
 ### Chặng 0: khung chung
 
-Máy chủ nhiều cổng, kho dữ liệu, nhật ký, đồng hồ, gửi webhook và gửi lại, năm chế độ, API điều khiển, khung màn hình có dải "Giả lập".
+Máy chủ nhiều cổng, kho dữ liệu, nhật ký, đồng hồ, gửi webhook và gửi lại, năm chế độ, API điều khiển, khung màn hình có câu "Giả lập".
 
 Xong khi: một hãng rỗng chạy được qua toàn bộ khung, và các test an toàn ở [mục 14](#14-kiểm-thử) đều qua.
 
@@ -526,14 +526,14 @@ Repo đã công khai với giấy phép MIT. Sau chặng 1, trước khi giới 
 
 ## 14. Kiểm thử
 
-| Loại          | Kiểm tra gì                                                                                                     |
-| ------------- | --------------------------------------------------------------------------------------------------------------- |
-| Hình dạng API | Tên trường, kiểu dữ liệu và mã trạng thái đúng theo tài liệu, mỗi test ghi link nguồn                           |
-| Chữ ký        | Tính lại bằng đoạn code mẫu trong tài liệu của hãng, không dùng chung hàm ký của bộ giả lập                     |
-| Năm chế độ    | Từng hãng, từng chế độ, cả hai chiều                                                                            |
-| Gửi lại       | Đúng số lần, đúng khoảng cách, đúng điều kiện dừng, chạy bằng đồng hồ tua                                       |
-| Màn hình      | Bấm hết luồng chính ở hai kích thước                                                                            |
-| An toàn       | Dải "Giả lập" có trên mọi trang; không có ô `password`; `Host` lạ bị từ chối; webhook tới tên miền thật bị chặn |
+| Loại          | Kiểm tra gì                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Hình dạng API | Tên trường, kiểu dữ liệu và mã trạng thái đúng theo tài liệu, mỗi test ghi link nguồn                                                 |
+| Chữ ký        | Tính lại bằng đoạn code mẫu trong tài liệu của hãng, không dùng chung hàm ký của bộ giả lập                                           |
+| Năm chế độ    | Từng hãng, từng chế độ, cả hai chiều                                                                                                  |
+| Gửi lại       | Đúng số lần, đúng khoảng cách, đúng điều kiện dừng, chạy bằng đồng hồ tua                                                             |
+| Màn hình      | Bấm hết luồng chính ở hai kích thước                                                                                                  |
+| An toàn       | Câu "Giả lập" có trên mọi trang trừ các trang Preview; không có ô `password`; `Host` lạ bị từ chối; webhook tới tên miền thật bị chặn |
 
 Test chữ ký phải tự tính riêng. Nếu dùng chung hàm, hàm sai thì test vẫn qua.
 

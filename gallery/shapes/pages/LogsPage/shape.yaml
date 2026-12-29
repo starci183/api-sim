@@ -12,6 +12,7 @@ parts:
     answer: Các lời gọi gần nhất
     component: DataTable
     pick: list-table.choose.role:table
+    why: Đọc các lời gọi là lý do người dùng mở trang này
 shapes:
   ready:
     title: Trang

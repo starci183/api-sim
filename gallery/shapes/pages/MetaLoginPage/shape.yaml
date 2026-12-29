@@ -9,6 +9,7 @@ purpose: Người đang thử một app trả lời yêu cầu xin quyền của
 parts:
   card:
     title: Thẻ xin quyền
+    was: [frame]
     place: open
     component: SurfaceCard
     pick: none

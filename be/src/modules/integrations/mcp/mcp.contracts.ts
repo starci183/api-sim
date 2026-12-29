@@ -1,4 +1,4 @@
-import type { McpInputSchema } from "./mcp.schema"
+import type { AnySchema } from "@modelcontextprotocol/sdk/server/zod-compat.js"
 
 /** What a tool does to the world, as the protocol's annotations say it. */
 export interface McpToolAnnotations {
@@ -29,7 +29,7 @@ export interface McpTool {
     /** What the model reads to choose it. */
     readonly description: string
     /** The input, every field described. */
-    readonly inputSchema: McpInputSchema
+    readonly inputSchema: AnySchema
     /** What it does to the world. */
     readonly annotations: McpToolAnnotations
     /** Runs it with an input the schema accepted. */

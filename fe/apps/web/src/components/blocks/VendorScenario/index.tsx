@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useIsBenchNarrow, useIsVendorDown, useVendorControls } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
-import { VENDOR_COMPANIES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import type { SimulationMode } from "@/modules/types"
 import { VendorScenarioBase, type ScenarioNotice } from "./component"
 
@@ -22,7 +22,7 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
     const isDown = useIsVendorDown(props.vendor)
     const isNarrow = useIsBenchNarrow()
     const controls = useVendorControls(props.vendor)
-    const vendor = VENDOR_COMPANIES[props.vendor]
+    const vendor = VENDORS[props.vendor].company
     const noticeOf = (): ScenarioNotice | null => {
         if (controls.problem !== null) {
             return {

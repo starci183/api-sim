@@ -1,5 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
+import { SEED_NAMES } from "@modules/platform/simulation"
 import { googleSignedIn } from "@tests/fixtures/builders/google.builder"
 import {
     createSimulationHarness,
@@ -119,7 +120,7 @@ describe("the order of the list and its limits", () => {
         const down = await list(sim, { orderBy: "rating desc", pageSize: "2" })
 
         expect(at(up, "averageRating")).toBe(16 / 6)
-        expect(at(up, "reviews", 0, "reviewer")).toEqual({ displayName: "Pham Quoc Dung" })
+        expect(at(up, "reviews", 0, "reviewer")).toEqual({ displayName: SEED_NAMES["p-dung"] })
         expect(idsOf(up).slice(1)).toEqual([
             "sim_review_late",
             "sim_review_crack",

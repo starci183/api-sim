@@ -271,10 +271,6 @@
         ],
         "type": "object"
       },
-      "ForgotRequest": {
-        "properties": {},
-        "type": "object"
-      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -339,9 +335,13 @@
           },
           "last": {
             "type": "number"
+          },
+          "run": {
+            "type": "string"
           }
         },
         "required": [
+          "run",
           "entries",
           "last"
         ],
@@ -594,14 +594,6 @@
         ],
         "type": "object"
       },
-      "ResendRequest": {
-        "properties": {},
-        "type": "object"
-      },
-      "ResetRequest": {
-        "properties": {},
-        "type": "object"
-      },
       "RetrySpeedRequest": {
         "properties": {
           "speed": {
@@ -753,11 +745,27 @@
         "type": "object"
       },
       "SignupRequest": {
-        "properties": {},
-        "type": "object"
-      },
-      "TokenRequest": {
-        "properties": {},
+        "properties": {
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "password": {
+            "description": "At least 8 characters and at most 72 bytes",
+            "minLength": 8,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
         "type": "object"
       },
       "VendorSummaryResponse": {
@@ -1763,80 +1771,6 @@
         ]
       }
     },
-    "/auth/confirm": {
-      "post": {
-        "operationId": "auth.confirm",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TokenRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "security": [],
-        "summary": "",
-        "tags": [
-          "Auth"
-        ],
-        "x-public-reason": "auth-handshake"
-      }
-    },
-    "/auth/forgot": {
-      "post": {
-        "operationId": "auth.forgot",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ForgotRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "security": [],
-        "summary": "",
-        "tags": [
-          "Auth"
-        ],
-        "x-public-reason": "auth-handshake"
-      }
-    },
     "/auth/github": {
       "get": {
         "operationId": "auth.github",
@@ -2118,80 +2052,6 @@
         "x-public-reason": "auth-handshake"
       }
     },
-    "/auth/resend": {
-      "post": {
-        "operationId": "auth.resend",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ResendRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "security": [],
-        "summary": "",
-        "tags": [
-          "Auth"
-        ],
-        "x-public-reason": "auth-handshake"
-      }
-    },
-    "/auth/reset": {
-      "post": {
-        "operationId": "auth.reset",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ResetRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "security": [],
-        "summary": "",
-        "tags": [
-          "Auth"
-        ],
-        "x-public-reason": "auth-handshake"
-      }
-    },
     "/auth/session": {
       "get": {
         "operationId": "auth.session",
@@ -2241,8 +2101,55 @@
           "required": true
         },
         "responses": {
-          "204": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessGrantResponse"
+                }
+              }
+            },
             "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "IDENTITY_PASSWORD_INVALID or HTTP_SECURITY_REQUEST_INVALID"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "HTTP_SECURITY_ORIGIN_REJECTED or the rule of who may sign up"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "IDENTITY_EMAIL_TAKEN"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "IDENTITY_TOO_MANY_ATTEMPTS or HTTP_SECURITY_RATE_LIMITED"
           },
           "default": {
             "content": {

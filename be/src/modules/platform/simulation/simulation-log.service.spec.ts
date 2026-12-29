@@ -1,7 +1,8 @@
 import { Test } from "@nestjs/testing"
-import { FakeClock, mock } from "@starci/jest-preset"
+import { fakeIds, FakeClock, mock } from "@starci/jest-preset"
 import { logDraft, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
+import { IDS } from "@modules/platform/ids"
 import { SimulationLogService, type LogPage } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { SimulationVendor } from "./simulation.contracts"
@@ -9,7 +10,8 @@ import { VendorRegistryService } from "./vendor-registry.service"
 
 const KEY = "key_supersecret9999"
 
-const build = async (vendor: Partial<SimulationVendor> = {}) => {
+const build = async (vendor: Partial<SimulationVendor> = {}, run = "a1") => {
+    const ids = fakeIds(run)
     const store = mock<SimulationStoreService>()
     const registry = mock<VendorRegistryService>()
     store.vendor.mockReturnValue(vendorRecord({ settings: { webhookUrl: "", values: { apiKey: KEY, auth: "key" } } }))
@@ -18,6 +20,7 @@ const build = async (vendor: Partial<SimulationVendor> = {}) => {
         providers: [
             SimulationLogService,
             { provide: CLOCK, useValue: new FakeClock("2026-01-01T00:00:00.000Z") },
+            { provide: IDS, useValue: ids },
             { provide: SimulationStoreService, useValue: store },
             { provide: VendorRegistryService, useValue: registry },
         ],
@@ -88,7 +91,7 @@ describe("SimulationLog", () => {
         expect(log.read({ limit: 2 })).toMatchObject({ entries: [{ sequence: 3 }, { sequence: 4 }], last: 4 })
         expect(log.read({ after: 1, limit: 2 })).toMatchObject({ entries: [{ sequence: 2 }, { sequence: 3 }], last: 3 })
         expect(log.read({ vendor: "a", after: 1 }).entries.map((line) => line.sequence)).toEqual([3, 4])
-        expect(log.read({ kind: "webhook" })).toEqual({ entries: [], last: 4 })
+        expect(log.read({ kind: "webhook" })).toMatchObject({ entries: [], last: 4 })
     })
 
     it("keeps the last 2000 lines", async () => {
@@ -99,6 +102,43 @@ describe("SimulationLog", () => {
 
         expect(page.entries).toHaveLength(2000)
         expect(page.entries[0]?.sequence).toBe(2)
+    })
+})
+
+describe("SimulationLog.clear", () => {
+    it("drops the lines of one vendor and leaves the others, and the sequence goes on", async () => {
+        const log = await build()
+        addMixed(log)
+
+        log.clear("sample")
+        log.add(logDraft())
+
+        expect(log.read({}).entries.map((line) => [line.vendor, line.sequence])).toEqual([
+            ["other", 5],
+            ["sample", 6],
+        ])
+        expect(log.read({ after: 5 })).toMatchObject({ entries: [{ sequence: 6 }], last: 6 })
+    })
+
+    it("drops every line without a vendor", async () => {
+        const log = await build()
+        addMixed(log)
+
+        log.clear()
+
+        expect(log.read({})).toMatchObject({ entries: [], last: 5 })
+    })
+})
+
+describe("SimulationLog.read", () => {
+    it("names the run that counts the sequences, another one for each start", async () => {
+        const first = await build({}, "a1")
+        const second = await build({}, "b2")
+
+        const { run } = first.read({})
+        expect(run).not.toBe("")
+        expect(first.read({ after: 3 }).run).toBe(run)
+        expect(second.read({}).run).not.toBe(run)
     })
 })
 
@@ -147,8 +187,8 @@ describe("SimulationLog search and failures", () => {
         expect(sequencesOf(log.read({ q: "hooks", failed: true, kind: "webhook" }))).toEqual([3, 4])
         expect(sequencesOf(log.read({ q: "orders", failed: true }))).toEqual([2])
         expect(sequencesOf(log.read({ q: "pay", vendor: "other" }))).toEqual([5])
-        expect(log.read({ q: "pay", vendor: "other", failed: true })).toEqual({ entries: [], last: 5 })
-        expect(log.read({ q: "nothing" })).toEqual({ entries: [], last: 5 })
+        expect(log.read({ q: "pay", vendor: "other", failed: true })).toMatchObject({ entries: [], last: 5 })
+        expect(log.read({ q: "nothing" })).toMatchObject({ entries: [], last: 5 })
     })
 
     it("pages matches forwards and backwards without a skip or a repeat while lines arrive", async () => {
@@ -164,7 +204,7 @@ describe("SimulationLog search and failures", () => {
         addPair()
 
         expect(sequencesOf(log.read({ q: "hit", limit: 2, before: 5 }))).toEqual([1, 3])
-        expect(log.read({ q: "hit", before: 1 })).toEqual({ entries: [], last: 0 })
+        expect(log.read({ q: "hit", before: 1 })).toMatchObject({ entries: [], last: 0 })
         expect(log.read({ q: "hit", after: newest.last })).toMatchObject({ entries: [{ sequence: 9 }], last: 10 })
 
         const first = log.read({ q: "hit", after: 0, limit: 3 })

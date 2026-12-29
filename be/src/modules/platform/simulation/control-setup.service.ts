@@ -92,12 +92,13 @@ export class ControlSetupService {
         })
     }
 
-    /** Back to the sample data: one vendor, or everything and the clock. Queued work is dropped. */
+    /** Back to the sample data: one vendor, or everything and the clock. Queued work and the log of it are dropped; the line of the reset itself stays. */
     reset(vendorId?: string): Promise<Done> {
         return Promise.resolve().then((): Done => {
             this.store.reset(vendorId)
             this.clock.drop(vendorId)
             if (vendorId === undefined) this.clock.reset()
+            this.log.clear(vendorId)
             this.log.control(vendorId ?? "", "POST", "/_sim/reset", { vendor: vendorId })
             return { status: "ok" }
         })

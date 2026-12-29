@@ -100,7 +100,7 @@ describe("ControlSetupService sample data and clock", () => {
     })
 
     it("resets one vendor without the clock, or everything with it", async () => {
-        const { subject, store, clock } = await build()
+        const { subject, store, clock, log } = await build()
 
         await subject.reset("sample")
         expect(clock.reset).not.toHaveBeenCalled()
@@ -108,7 +108,18 @@ describe("ControlSetupService sample data and clock", () => {
 
         expect(store.reset.mock.calls).toEqual([["sample"], [undefined]])
         expect(clock.drop.mock.calls).toEqual([["sample"], [undefined]])
+        expect(log.clear.mock.calls).toEqual([["sample"], [undefined]])
         expect(clock.reset).toHaveBeenCalledTimes(1)
+    })
+
+    it("writes the line of the reset after it dropped the log, so that line stays", async () => {
+        const { subject, log } = await build()
+
+        await subject.reset("sample")
+
+        expect(log.control).toHaveBeenCalledWith("sample", "POST", "/_sim/reset", { vendor: "sample" })
+        const cleared = log.clear.mock.invocationCallOrder[0] ?? Infinity
+        expect(cleared).toBeLessThan(log.control.mock.invocationCallOrder[0] ?? 0)
     })
 
     it("moves or resets the clock, and refuses both or neither", async () => {

@@ -52,7 +52,7 @@ const web: typeof import("../../../fe/apps/web/src/hooks/sim/sim.shared.ts") = a
 
 const NOW = "2026-01-19T02:10:00.000Z"
 const REDIRECT = "http://app.example.test/callback"
-const PROFILES = [{ id: "p-an", name: "Nguyen Thi An", email: "an@example.test", phone: "84900000001", color: "teal" }]
+const PROFILES = [{ id: "p-an", name: "Nguyễn Thị An", email: "an@example.test", phone: "84900000001", color: "teal" }]
 const failures: Array<string> = []
 let passed = 0
 

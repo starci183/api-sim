@@ -4,16 +4,16 @@ title: Tấm Hãng trên điện thoại
 area: frame
 source: fe/apps/web/src/features/overlays/SiteVendorsDrawer
 at: /overview
-purpose: Người dùng điện thoại chọn một trong sáu hãng, và thấy hãng nào chưa điền webhook hay đang bật lỗi.
+purpose: Người dùng điện thoại chọn một hãng, và thấy hãng nào chưa điền webhook hay đang bật lỗi.
 parts:
   vendors:
-    title: Năm hãng với logo, tình trạng webhook và chế độ lỗi
+    title: Các hãng theo nhóm, có logo, tình trạng webhook và chế độ lỗi
     actions: [Mở một hãng]
     component: ListBox
     pick: "sidebar.choose.places:sidebar"
 shapes:
   vendors:
-    title: Năm hãng
+    title: Các hãng
     has: [vendors]
     widths: [390]
 considered: []

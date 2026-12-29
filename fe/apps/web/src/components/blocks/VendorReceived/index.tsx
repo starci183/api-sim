@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useIsVendorDown, useVendorReceived } from "@/hooks/sim"
 import { useSlotLabels } from "@/hooks/slot"
-import { VENDOR_COMPANIES, VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import { vendorLogHref } from "@/modules/routes"
 import { VendorReceivedBase } from "./component"
 
@@ -27,13 +27,13 @@ export const VendorReceived = (props: VendorReceivedProps): ReactElement | null 
                     title: t("title"),
                     earlier: t("earlier"),
                     unsent: t("unsent"),
-                    log: t("log", { vendor: VENDOR_NAMES[props.vendor] }),
+                    log: t("log", { vendor: VENDORS[props.vendor].name }),
                     first: t(isGoogle ? "firstWatch" : "first"),
                     firstHint: t(isGoogle ? "firstWatchHint" : "firstHint"),
                     silent: t("silent"),
                     silentHint: t("silentHint"),
                     tries: t("tries"),
-                    headers: t("headers", { vendor: VENDOR_COMPANIES[props.vendor] }),
+                    headers: t("headers", { vendor: VENDORS[props.vendor].company }),
                     body: t("bodyTitle"),
                     answer: t("answer"),
                     signed: t("signed"),

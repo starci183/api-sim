@@ -1,7 +1,7 @@
 "use client"
 
 import { useFormatter, useTranslations } from "next-intl"
-import { VENDOR_IDS, VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDOR_IDS, VENDORS, type VendorId } from "@/modules/config"
 import type { LogResult, SimulationDelivery, SimulationLogEntry } from "@/modules/types"
 
 /** The times of the log, to the second in a row and to the minute in a sentence. */
@@ -58,7 +58,7 @@ export const useLogWords = (): LogWords => {
         vendorIdOf,
         vendorNameOf: (vendor) => {
             const id = vendorIdOf(vendor)
-            if (id !== undefined) return VENDOR_NAMES[id]
+            if (id !== undefined) return VENDORS[id].name
             return vendor === "" ? t("everyVendor") : vendor
         },
         isFailure,

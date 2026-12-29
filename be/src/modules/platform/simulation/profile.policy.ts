@@ -1,3 +1,4 @@
+import { SEED_NAMES } from "./messages/people.messages"
 import { simulationInputError } from "./simulation-input.mapper"
 import type { SimulationProfile } from "./simulation.contracts"
 import type { ProfileInput } from "./simulation-runtime.contracts"
@@ -20,11 +21,11 @@ const NAME_MAX = 60
 
 /** The people every fresh simulator starts with; all invented. */
 export const SEED_PROFILES: ReadonlyArray<SimulationProfile> = [
-    { id: "p-an", name: "Nguyen Thi An", email: "an@example.test", phone: "84900000001", color: "teal" },
-    { id: "p-binh", name: "Tran Van Binh", email: "binh@example.test", phone: "84900000002", color: "blue" },
-    { id: "p-chi", name: "Le Minh Chi", email: "chi@example.test", phone: "84900000003", color: "violet" },
-    { id: "p-dung", name: "Pham Quoc Dung", email: "dung@example.test", phone: "84900000004", color: "orange" },
-    { id: "p-em", name: "Vo Hong Em", email: "em@example.test", phone: "84900000005", color: "pink" },
+    { id: "p-an", name: SEED_NAMES["p-an"], email: "an@example.test", phone: "84900000001", color: "teal" },
+    { id: "p-binh", name: SEED_NAMES["p-binh"], email: "binh@example.test", phone: "84900000002", color: "blue" },
+    { id: "p-chi", name: SEED_NAMES["p-chi"], email: "chi@example.test", phone: "84900000003", color: "violet" },
+    { id: "p-dung", name: SEED_NAMES["p-dung"], email: "dung@example.test", phone: "84900000004", color: "orange" },
+    { id: "p-em", name: SEED_NAMES["p-em"], email: "em@example.test", phone: "84900000005", color: "pink" },
 ]
 
 const nameOf = (value: string): string => {

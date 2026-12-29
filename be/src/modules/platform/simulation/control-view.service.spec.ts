@@ -32,7 +32,7 @@ const build = async () => {
     registry.get.mockReturnValue(simulationVendor({ actions: [sampleAction] }))
     store.vendor.mockReturnValue(vendorRecord({ deliveries: [storedDelivery()] }))
     origins.of.mockReturnValue("http://127.0.0.1:4911")
-    log.read.mockReturnValue({ entries: [], last: 3 })
+    log.read.mockReturnValue({ run: "run-1", entries: [], last: 3 })
     log.mask.mockImplementation((text) => text.replace("hook", "****"))
     const moduleRef = await Test.createTestingModule({
         providers: [
@@ -65,7 +65,7 @@ describe("ControlViewService", () => {
                 webhookUrl: "",
             },
         ])
-        await expect(view.lines({ after: 1 })).resolves.toEqual({ entries: [], last: 3 })
+        await expect(view.lines({ after: 1 })).resolves.toEqual({ run: "run-1", entries: [], last: 3 })
     })
 
     it("shows one vendor with its keys and without the stored bytes of a delivery", async () => {

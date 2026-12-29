@@ -1,7 +1,7 @@
 import { CheckboxGroup, Input, NumberField, RadioGroup, Select, Switch, Textarea } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { ActionValue, WorkbenchField } from "@/modules/types"
-import { PictureField, type PictureFieldWords } from "./PictureField"
+import { PictureField, type PictureFieldWords } from "@/components/branches/PictureField"
 
 /** The words of a field that no action gives. */
 export interface ActionFieldWords extends PictureFieldWords {

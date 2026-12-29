@@ -1,21 +1,48 @@
-/** The six simulated vendors: the ids the control API knows. */
-export const VENDOR_IDS = ["sepay", "meta", "google", "tiktok", "zalo", "telegram"] as const
+/** The groups the vendors stand in, in the order every list of vendors shows them. */
+export const VENDOR_GROUP_IDS = ["social", "sales"] as const
+
+/** One group of vendors: its words are `app.shell.groups.<id>`. */
+export type VendorGroupId = (typeof VENDOR_GROUP_IDS)[number]
+
+/** What the tool knows of a vendor beside its id. */
+interface VendorEntry {
+    /** The name as plain text: a name is never a translation and never a logo. */
+    readonly name: string
+    /** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */
+    readonly company: string
+    readonly group: VendorGroupId
+}
+
+/** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
+export const VENDOR_IDS = ["zalo", "meta", "telegram", "tiktok", "google", "sepay"] as const
 
 /** One simulated vendor's id. */
 export type VendorId = (typeof VENDOR_IDS)[number]
 
-/** The vendor names as plain text: a name is never a translation and never a logo. */
-export const VENDOR_NAMES: Readonly<Record<VendorId, string>> = {
-    sepay: "SePay",
-    meta: "Facebook & Instagram",
-    google: "Google",
-    tiktok: "TikTok",
-    zalo: "Zalo",
-    telegram: "Telegram",
+/** What the tool knows of each vendor: its group decides under which heading it stands in every list. */
+export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
+    zalo: { name: "Zalo", company: "Zalo", group: "social" },
+    meta: { name: "Facebook & Instagram", company: "Meta", group: "social" },
+    telegram: { name: "Telegram", company: "Telegram", group: "social" },
+    tiktok: { name: "TikTok", company: "TikTok", group: "social" },
+    google: { name: "Google", company: "Google", group: "social" },
+    sepay: { name: "SePay", company: "SePay", group: "sales" },
 }
 
-/** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */
-export const VENDOR_COMPANIES: Readonly<Record<VendorId, string>> = { ...VENDOR_NAMES, meta: "Meta" }
+/** True for the id of a vendor the simulator has. */
+export const isVendorId = (id: string): id is VendorId => Object.hasOwn(VENDORS, id)
+
+/** The vendors of one group. */
+interface VendorGroup {
+    readonly id: VendorGroupId
+    readonly vendors: ReadonlyArray<VendorId>
+}
+
+/** The vendors group by group; a group without a vendor is left out. */
+export const VENDOR_GROUPS: ReadonlyArray<VendorGroup> = VENDOR_GROUP_IDS.map((group) => ({
+    id: group,
+    vendors: VENDOR_IDS.filter((id) => VENDORS[id].group === group),
+})).filter((group) => group.vendors.length > 0)
 
 /** The domain of the public copy of the simulator: every vendor answers on its own name under it. */
 const PUBLIC_DOMAIN = "api-sim.starci.org"

@@ -1,7 +1,6 @@
-import { Badge, Cluster, Drawer, ListBox } from "@starci/grammar/common"
+import { Drawer, Section, Stack, type SectionRow } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { Icon } from "@/components/leaves/Icon"
-import { VendorLogo } from "@/components/leaves/VendorLogo"
+import { vendorLogoSources } from "@/components/leaves/VendorLogo"
 import type { VendorId } from "@/modules/config"
 
 /** One vendor of the sheet. */
@@ -15,12 +14,19 @@ interface VendorLine {
     readonly mode: string
 }
 
+/** The vendors that stand under one heading. */
+interface VendorLines {
+    readonly id: string
+    readonly label: string
+    readonly vendors: ReadonlyArray<VendorLine>
+}
+
 /** What the sheet says. */
 export interface SiteVendorsDrawerView {
     readonly isOpen: boolean
     readonly title: string
     readonly closeLabel: string
-    readonly vendors: ReadonlyArray<VendorLine>
+    readonly groups: ReadonlyArray<VendorLines>
 }
 
 /** What the sheet reports. */
@@ -34,6 +40,16 @@ export type SiteVendorsDrawerBaseProps = {
     readonly on: SiteVendorsDrawerActions
 }
 
+const rowOf = (vendor: VendorLine, onFollow: () => void): SectionRow => ({
+    id: vendor.id,
+    title: vendor.name,
+    description: vendor.webhook,
+    href: vendor.href,
+    onFollow,
+    leading: { icon: vendorLogoSources[vendor.id] },
+    ...(vendor.mode === "" ? {} : { badges: [{ label: vendor.mode, tone: "warning" }] as const }),
+})
+
 const SiteVendorsDrawerFace = ({ props, on }: SiteVendorsDrawerBaseProps): ReactElement => (
     <Drawer
         placement="bottom"
@@ -44,29 +60,21 @@ const SiteVendorsDrawerFace = ({ props, on }: SiteVendorsDrawerBaseProps): React
             if (!isOpen) on.close()
         }}
     >
-        <ListBox
-            label={props.title}
-            selectionMode="none"
-            size="sm"
-            items={props.vendors.map((vendor) => ({
-                id: vendor.id,
-                label: vendor.name,
-                href: vendor.href,
-                leading: <VendorLogo vendor={vendor.id} />,
-                description: vendor.webhook,
-                trailing: (
-                    <Cluster gap="inline">
-                        {vendor.mode === "" ? null : <Badge tone="warning">{vendor.mode}</Badge>}
-                        <Icon name="open" />
-                    </Cluster>
-                ),
-            }))}
-            onAction={on.close}
-        />
+        <Stack gap="section">
+            {props.groups.map((group) => (
+                <Section
+                    key={group.id}
+                    kind="list"
+                    sublabel={group.label}
+                    items={group.vendors.map((vendor) => rowOf(vendor, on.close))}
+                    empty={null}
+                />
+            ))}
+        </Stack>
     </Drawer>
 )
 
-/** The six vendors in a sheet from the foot of the phone: which one has no webhook yet, and which one is set to fail. */
+/** The vendors in a sheet from the foot of the phone, group by group: which one has no webhook yet, and which one is set to fail. */
 export const SiteVendorsDrawerBase = (props: SiteVendorsDrawerBaseProps): ReactElement => (
     <SiteVendorsDrawerFace {...props} />
 )

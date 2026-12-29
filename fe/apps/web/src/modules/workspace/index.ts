@@ -1,6 +1,6 @@
 import "server-only"
 import { getTranslations } from "next-intl/server"
-import { VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import { settingsTabOf, vendorTabHref } from "@/modules/routes"
 import type { VendorHeader } from "@/modules/types"
 
@@ -22,8 +22,8 @@ export const readVendorHeader = async (vendor: VendorId, searchParams: SearchPar
     const settings = settingsTabOf(vendor)
     return {
         vendor,
-        title: VENDOR_NAMES[vendor],
-        tabsLabel: t("tabs", { vendor: VENDOR_NAMES[vendor] }),
+        title: VENDORS[vendor].name,
+        tabsLabel: t("tabs", { vendor: VENDORS[vendor].name }),
         tabs: [
             { id: TRY_TAB, label: t("try"), href: vendorTabHref(vendor, TRY_TAB) },
             { id: settings, label: t("settings"), href: vendorTabHref(vendor, settings) },

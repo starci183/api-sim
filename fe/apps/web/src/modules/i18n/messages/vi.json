@@ -66,12 +66,11 @@
       "vendors": "Hãng",
       "webhookSet": "Webhook đã điền",
       "webhookMissing": "Chưa điền webhook",
-      "link": "Nối",
       "connect": "Kết nối AI",
       "docs": "Tài liệu",
       "more": "Thêm",
       "closeSheet": "Đóng",
-      "playing": "Người đang đóng vai",
+      "playing": "Đang đóng vai",
       "noPerson": "Chưa chọn người đóng vai",
       "accountMenu": "Người đóng vai và tài khoản",
       "playingFake": "Đang đóng vai (người giả)",
@@ -87,7 +86,14 @@
       "yourAccountLong": "Tài khoản của bạn (dùng để vào api-sim)",
       "signOut": "Đăng xuất",
       "needProfile": "Chọn người đóng vai trước đã, đang chuyển tới trang chọn",
-      "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập"
+      "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
+      "groups": {
+        "social": "Nhắn tin và mạng xã hội",
+        "sales": "Bán hàng và thanh toán"
+      },
+      "collapse": "Thu nhỏ menu",
+      "expand": "Mở rộng menu",
+      "sampleShop": "Tiệm Mẫu"
     },
     "code": {
       "copy": "Chép",
@@ -134,7 +140,7 @@
         "address": {
           "title": "Đổi địa chỉ gốc của hãng trong app",
           "done": "App gọi {vendor} gần nhất lúc {time}.",
-          "open": "Dùng địa chỉ trong bảng dưới đây hoặc bảng đổi tên miền."
+          "open": "Dùng địa chỉ của từng hãng trong danh sách này, hoặc bảng đổi tên miền."
         },
         "webhook": {
           "title": "Điền địa chỉ webhook",
@@ -149,21 +155,12 @@
           "action": "Mở {vendor}"
         }
       },
-      "vendorsTitle": "Sáu hãng",
+      "vendorsTitle": "Các hãng",
       "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
-      "columns": {
-        "vendor": "Hãng",
-        "address": "Địa chỉ gọi",
-        "webhook": "Webhook về app",
-        "latest": "Lần gần nhất",
-        "mode": "Chế độ",
-        "open": "Mở"
-      },
       "copyAddress": "Chép địa chỉ {vendor}",
-      "webhookMissing": "Chưa điền",
-      "webhookMissingPhone": "Chưa điền webhook",
+      "webhookMissing": "Chưa điền webhook",
       "neverSent": "Chưa gửi lần nào",
-      "sentAt": "{status} lúc {time}",
+      "sentAt": "App trả {status} lúc {time}",
       "failedAt": "lúc {time}",
       "noAnswer": {
         "status": "Lỗi",
@@ -172,8 +169,8 @@
         "connection": "Không kết nối được",
         "refused": "Không gửi"
       },
-      "retriesLeft": "Còn gửi lại {count} lần",
-      "spent": "Đã hết lượt gửi lại",
+      "retriesLeft": "còn gửi lại {count} lần",
+      "spent": "đã hết lượt gửi lại",
       "connect": {
         "label": "Kết nối AI",
         "title": "Nối AI của bạn",
@@ -182,7 +179,9 @@
       "originsTitle": "Bảng đổi tên miền",
       "domains": "{count} tên miền",
       "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
-      "empty": "Chưa có hãng nào"
+      "empty": "Chưa có hãng nào",
+      "open": "Mở",
+      "side": "Nối app và AI"
     },
     "log": {
       "title": "Nhật ký",
@@ -368,6 +367,7 @@
       "refused": "Email hoặc mật khẩu không đúng.",
       "invalid": "Hãy nhập email và mật khẩu hợp lệ.",
       "googleFailed": "Chưa đăng nhập được bằng Google. Thử lại, hoặc dùng email và mật khẩu.",
+      "googleNotListed": "Chưa đăng nhập được bằng Google. Máy chủ này chỉ nhận các email có trong danh sách. Thử lại bằng email đó, hoặc hỏi người vận hành.",
       "question": "Chưa có tài khoản?",
       "create": "Tạo tài khoản"
     },
@@ -708,7 +708,6 @@
       "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
       "errorHint": "Máy chủ giả lập không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
-      "retry": "Thử lại",
       "empty": "Chưa có gì",
       "actionsError": "Chưa đọc được các việc làm thử"
     },
@@ -773,8 +772,7 @@
           }
         },
         "read": {
-          "label": "Đã đọc tin",
-          "fields": {}
+          "label": "Đã đọc tin"
         },
         "block": {
           "label": "Chặn Trang",
@@ -810,8 +808,7 @@
           }
         },
         "comments-delete": {
-          "label": "Xoá bình luận",
-          "fields": {}
+          "label": "Xoá bình luận"
         },
         "posts": {
           "label": "Trang đăng bài",
@@ -834,24 +831,20 @@
         },
         "leads": {
           "label": "Gửi biểu mẫu",
-          "role": "Khách điền biểu mẫu",
-          "fields": {}
+          "role": "Khách điền biểu mẫu"
         },
         "sign-in": {
           "label": "Cấp quyền app",
-          "role": "Người quản lý Trang",
-          "fields": {}
+          "role": "Người quản lý Trang"
         },
         "verify": {
-          "label": "Xác minh webhook",
-          "fields": {}
+          "label": "Xác minh webhook"
         }
       },
       "google": {
         "sign-in": {
           "label": "Cấp quyền app",
-          "role": "Chủ tài khoản Google",
-          "fields": {}
+          "role": "Chủ tài khoản Google"
         },
         "events": {
           "label": "Đặt lịch hẹn",
@@ -863,8 +856,7 @@
           }
         },
         "events-delete": {
-          "label": "Huỷ lịch hẹn",
-          "fields": {}
+          "label": "Huỷ lịch hẹn"
         },
         "cells": {
           "label": "Sửa trang tính",
@@ -887,8 +879,7 @@
           }
         },
         "files-delete": {
-          "label": "Xoá tệp",
-          "fields": {}
+          "label": "Xoá tệp"
         },
         "reviews": {
           "label": "Viết đánh giá",
@@ -905,19 +896,16 @@
         },
         "reviews-delete": {
           "label": "Xoá đánh giá",
-          "role": "Khách của địa điểm",
-          "fields": {}
+          "role": "Khách của địa điểm"
         }
       },
       "tiktok": {
         "sign-in": {
           "label": "Cấp quyền app",
-          "role": "Chủ tài khoản TikTok",
-          "fields": {}
+          "role": "Chủ tài khoản TikTok"
         },
         "publish-finish": {
-          "label": "Xong bài đăng",
-          "fields": {}
+          "label": "Xong bài đăng"
         },
         "revoke": {
           "label": "Rút quyền app",
@@ -930,8 +918,7 @@
       },
       "zalo": {
         "sign-in": {
-          "label": "Cấp quyền app",
-          "fields": {}
+          "label": "Cấp quyền app"
         },
         "messages": {
           "label": "Khách nhắn tin",
@@ -967,8 +954,7 @@
           }
         },
         "template-delivered": {
-          "label": "Báo tin đã tới",
-          "fields": {}
+          "label": "Báo tin đã tới"
         }
       },
       "telegram": {
@@ -1581,6 +1567,73 @@
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
         }
+      }
+    }
+  },
+  "phones": {
+    "zalo": {
+      "back": "Quay lại",
+      "verified": "Tài khoản đã xác thực",
+      "accountKind": "Tài khoản OA",
+      "info": "Thông tin tài khoản",
+      "call": "Gọi điện",
+      "menu": "Danh mục",
+      "follow": "Quan tâm",
+      "thread": "Cuộc trò chuyện Zalo",
+      "react": "Thả tim",
+      "sticker": "Nhãn dán",
+      "placeholder": "Tin nhắn",
+      "more": "Thêm",
+      "record": "Ghi âm",
+      "picture": "Gửi ảnh",
+      "send": "Gửi"
+    },
+    "messenger": {
+      "back": "Quay lại",
+      "kind": "Trò chuyện với doanh nghiệp",
+      "privacy": "Quyền riêng tư khi chat với doanh nghiệp",
+      "unfollow": "Bỏ theo dõi",
+      "info": "Thông tin",
+      "profile": "Xem trang",
+      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
+      "thread": "Cuộc trò chuyện Messenger",
+      "add": "Thêm",
+      "camera": "Chụp ảnh",
+      "picture": "Gửi ảnh",
+      "record": "Ghi âm",
+      "placeholder": "Nhắn tin",
+      "emoji": "Biểu tượng cảm xúc",
+      "like": "Thích",
+      "send": "Gửi"
+    }
+  },
+  "preview": {
+    "title": "Preview",
+    "shop": "Tiệm Mẫu",
+    "initials": "TM",
+    "zalo": {
+      "title": "Zalo OA",
+      "welcome": {
+        "title": "Tiệm Mẫu trên Zalo",
+        "text": "Xin chào Nguyễn Thị An\nTiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể.",
+        "act": "Tôi cần tư vấn"
+      },
+      "lines": {
+        "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
+        "ask": "Áo thun còn size M không?",
+        "again": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
+        "greeting": "Dạ Tiệm Mẫu chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
+        "offer": "Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?"
+      }
+    },
+    "messenger": {
+      "title": "Messenger",
+      "category": "Cửa hàng",
+      "lines": {
+        "hello": "Shop ơi, áo thun trắng còn size M không ạ?",
+        "answer": "Dạ còn ạ.",
+        "price": "Áo giá 150.000đ, giao trong ngày.",
+        "order": "Mình lấy một chiếc"
       }
     }
   }

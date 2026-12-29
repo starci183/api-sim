@@ -88,5 +88,5 @@ The usual order is `list_vendors`, `set_webhook`, `run_action`, `read_log`.
 - Long texts in an answer (log bodies, file contents) are cut at 2000 characters and marked.
 - `read_log` answers 20 lines unless you ask for more, at most 100.
 - One request body is at most 1.5 MB.
-- At most 600 requests a minute from one address.
+- At most 600 requests a minute from one address, one call in each: an array of calls answers 400.
 - Only `POST` works; `GET` and `DELETE` answer 405. A browser page of another site is refused.

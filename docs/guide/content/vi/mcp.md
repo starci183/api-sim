@@ -88,5 +88,5 @@ Thứ tự thường dùng: `list_vendors`, `set_webhook`, `run_action`, `read_l
 - Văn bản dài trong câu trả lời (thân yêu cầu trong nhật ký, nội dung tệp) bị cắt ở 2000 ký tự và có ghi rõ.
 - `read_log` trả 20 dòng nếu không yêu cầu thêm, tối đa 100.
 - Thân một yêu cầu tối đa 1,5 MB.
-- Tối đa 600 yêu cầu mỗi phút từ một địa chỉ.
+- Tối đa 600 yêu cầu mỗi phút từ một địa chỉ, mỗi yêu cầu một lệnh gọi: gửi một mảng lệnh gọi thì nhận 400.
 - Chỉ `POST` chạy; `GET` và `DELETE` trả 405. Trang web của site khác bị từ chối.

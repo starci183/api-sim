@@ -19,29 +19,21 @@ parts:
     pick: none
     why: Ba bước chỉ còn ở lần đầu, mỗi bước một dòng có trạng thái hoặc nút
   vendors:
-    title: Sáu hãng
+    title: Các hãng, mỗi nhóm một danh sách
+    was: [connect, origins]
     actions: [Chép địa chỉ, Mở hãng]
-    component: DataTable
-    pick: list-table.choose.role:table
-  connect:
-    title: Nối AI của bạn
-    actions: [Mở Kết nối AI]
     component: Section
-    pick: none
-    why: Một dòng dẫn sang trang khác
-  origins:
-    title: Bảng đổi tên miền
-    actions: [Mở, Chép]
-    component: Accordion
-    pick: none
-    why: Dùng một lần khi nối app nên gập, hàng đóng nói có bao nhiêu tên miền
+    pick: "list-table.choose.role:list"
 shapes:
   ready:
     title: Có việc cần xem
-    has: [attention, vendors, connect, origins]
+    has: [attention, vendors]
     loading: true
   first-visit:
     title: Lần đầu
-    has: [steps, vendors, connect, origins]
-considered: []
+    has: [steps, vendors]
+considered:
+  - option: Một bảng cho mọi hãng
+    chosen: false
+    why: Các hãng chia nhóm, mà mỗi nhóm một bảng thì lặp lại hàng tên cột
 review: null

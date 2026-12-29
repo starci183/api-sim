@@ -1,4 +1,6 @@
 import { Test } from "@nestjs/testing"
+import { mock } from "@starci/jest-preset"
+import type { McpTool } from "./mcp.contracts"
 import { McpServerClient } from "./mcp-server.client"
 
 const DEFINITION = { name: "sample", version: "1.0.0", instructions: "A sample.", tools: [] }
@@ -29,6 +31,27 @@ describe("McpServerClient.serve", () => {
 
         expect(written.status).toBe(200)
         expect(written.body).toContain('"serverInfo":{"name":"sample","version":"1.0.0"}')
+    })
+
+    it("refuses an array of calls, each of which the rate limit would miss, and runs none", async () => {
+        const { client, written, response } = await build()
+        const tool = mock<McpTool>({ name: "one" })
+        const ask = (id: number) => ({
+            jsonrpc: "2.0",
+            id,
+            method: "tools/call",
+            params: { name: "one", arguments: {} },
+        })
+        const headers = { accept: "application/json, text/event-stream", "content-type": "application/json" }
+
+        await client.serve(
+            { ...DEFINITION, tools: [tool] },
+            { method: "POST", headers, body: [ask(1), ask(2)], response },
+        )
+
+        expect(written.status).toBe(400)
+        expect(written.body).toContain('"code":-32600')
+        expect(tool.run).not.toHaveBeenCalled()
     })
 
     it.each(["GET", "DELETE"])("refuses %s and says POST is allowed", async (method) => {

@@ -1,22 +1,39 @@
-import { Avatar, Button, TopBar } from "@starci/grammar/common"
+import { Avatar, Badge, Cluster, Heading, PlainPressable, Popover, Stack, Text, TopBar } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { AccountPanel, type AccountPanelWords } from "@/components/composites/AccountPanel"
+import { PersonLine } from "@/components/composites/PersonLine"
+import { ShopLine } from "@/components/composites/ShopLine"
 import { SiteBrand } from "@/components/composites/SiteBrand"
+import { Icon } from "@/components/leaves/Icon"
 import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 
 /** The words and places of the bar. */
 export interface SiteBarView {
     readonly brand: string
     readonly homeHref: string
-    readonly docs: string
-    readonly docsHref: string
-    /** The name on the picture of the person played; an empty string while nobody is signed in. */
-    readonly person: string
+    /** The words that say these are not the vendors' pages; nothing closes them. */
+    readonly warning: string
+    /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
+    readonly place: string
+    /** The name of the shop on screen. */
+    readonly shop: string
+    /** A signed-in reader has the shop and the person they play in the bar. */
+    readonly isSignedIn: boolean
+    readonly isAccountOpen: boolean
+    readonly accountMenu: string
+    readonly role: string
+    readonly name: string
+    readonly email: string
+    readonly account: AccountPanelWords
 }
 
 /** What the bar reports. */
 export interface SiteBarActions {
+    readonly setAccountOpen: (isOpen: boolean) => void
+    readonly changeLanguage: (locale: string) => void
+    readonly signOut: () => void
     /** The picture was pressed, on a phone. */
-    readonly openAccount: () => void
+    readonly openMore: () => void
 }
 
 /** Props for {@link SiteBarBase}. */
@@ -25,28 +42,83 @@ export type SiteBarBaseProps = {
     readonly on: SiteBarActions
 }
 
-const personMark = ({ props, on }: SiteBarBaseProps): ReactElement => (
-    <div className={PHONE_ONLY_CLASS_NAME}>
-        <Avatar name={props.person} tone="accent" onPress={on.openAccount} />
-    </div>
+const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
+    <Popover
+        label={props.accountMenu}
+        size="sm"
+        placement="bottom"
+        isOpen={props.isAccountOpen}
+        onOpenChange={on.setAccountOpen}
+        trigger={
+            <PlainPressable size="control">
+                <Cluster gap="inline" align="center" wrap={false}>
+                    <PersonLine name={props.name} caption={props.role} tone="accent" />
+                    <Icon name="menu" />
+                </Cluster>
+            </PlainPressable>
+        }
+    >
+        <AccountPanel
+            words={props.account}
+            person={<PersonLine name={props.name} caption={props.email} tone="accent" />}
+            onLeave={() => on.setAccountOpen(false)}
+            onLanguage={on.changeLanguage}
+            onSignOut={on.signOut}
+        />
+    </Popover>
 )
 
-const SiteBarFace = ({ props, on }: SiteBarBaseProps): ReactElement => (
+/** The bar over the side bar: the tool's name, the warning, the shop and the person. */
+const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <TopBar
         startInset="sidebar"
         brand={<SiteBrand name={props.brand} href={props.homeHref} />}
         actions={
-            <>
-                <div className={WIDE_ONLY_CLASS_NAME}>
-                    <Button variant="link" href={props.docsHref}>
-                        {props.docs}
-                    </Button>
-                </div>
-                {props.person === "" ? null : personMark({ props, on })}
-            </>
+            <Cluster gap="section" align="center" wrap={false}>
+                <Badge tone="warning">{props.warning}</Badge>
+                {props.isSignedIn ? <ShopLine name={props.shop} isPictureOnly={false} /> : null}
+                {props.isSignedIn ? personMenu({ props, on }) : null}
+            </Cluster>
         }
     />
 )
 
-/** The bar of the tool: its name, the documentation, and on a phone the person being played. */
+/** The bar of a phone: the page's name over the warning, and the two pictures. */
+const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
+    <TopBar
+        brand={
+            <Stack gap="identity" align="start">
+                {props.place === "" ? (
+                    <Text role="title.section">{props.brand}</Text>
+                ) : (
+                    <Heading level={1}>{props.place}</Heading>
+                )}
+                <Text role="caption" tone="muted">
+                    {props.warning}
+                </Text>
+            </Stack>
+        }
+        actions={
+            props.isSignedIn ? (
+                <Cluster gap="inline" align="center" wrap={false}>
+                    <ShopLine name={props.shop} isPictureOnly />
+                    <Avatar name={props.name} tone="accent" onPress={on.openMore} />
+                </Cluster>
+            ) : null
+        }
+    />
+)
+
+const SiteBarFace = (props: SiteBarBaseProps): ReactElement => (
+    <>
+        <div className={PHONE_ONLY_CLASS_NAME}>
+            <PhoneBar {...props} />
+        </div>
+        <div className={WIDE_ONLY_CLASS_NAME}>
+            <WideBar {...props} />
+        </div>
+    </>
+)
+
+/** The bar of the tool: its name, the words that say these are not the vendors' pages, the shop on screen and the person being played. */
 export const SiteBarBase = (props: SiteBarBaseProps): ReactElement => <SiteBarFace {...props} />

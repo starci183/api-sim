@@ -24,10 +24,7 @@ This inventory declares names, consumers and mounted file paths. Scaffolding gen
 | `STORAGE_BUCKET` | API storage bucket |
 | `STORAGE_ACCESS_KEY_ID` | API storage credential; reads `STORAGE_ACCESS_KEY_ID_FILE` at `/run/secrets/STORAGE_ACCESS_KEY_ID` |
 | `STORAGE_SECRET_ACCESS_KEY` | API storage credential; reads `STORAGE_SECRET_ACCESS_KEY_FILE` at `/run/secrets/STORAGE_SECRET_ACCESS_KEY` |
-| `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURITY` | API outgoing mail server and how its channel is secured (`starttls` is required to succeed, `tls` is implicit TLS) |
-| `MAIL_FROM`, `MAIL_FROM_NAME` | API sender address and name of the confirmation and reset mails |
-| `MAIL_DEFAULT_LANGUAGE`, `MAIL_CONFIRM_TTL_SECONDS`, `MAIL_RESET_TTL_SECONDS` | API mail language (`vi` or `en`) and link lifetimes; optional |
-| `MAIL_USER`, `MAIL_PASSWORD` | API mail server login; optional, the password reads `MAIL_PASSWORD_FILE` at `/run/secrets/MAIL_PASSWORD` |
+| `AUTH_SIGNUP_ALLOWED` | API: who may sign up, and so who may come in with Google or GitHub: `none` nobody, a comma-separated list only those addresses, no key anybody |
 | `SIM_LISTEN` | API: the address every vendor port binds |
 | `SIM_PUBLIC_HOST` | API and web: the host name of the screens |
 | `SIM_CONTROL_HOSTS` | API: the further host names the control API answers to |
@@ -36,9 +33,7 @@ This inventory declares names, consumers and mounted file paths. Scaffolding gen
 | `SIM_WEBHOOK_HOSTS` | API: comma list of the only hosts a webhook may go to; reads `SIM_WEBHOOK_HOSTS_FILE` at `/run/secrets/SIM_WEBHOOK_HOSTS` |
 | `SIM_DATA_DIR` | API: the folder of the simulation's state, on the volume `sim-data` |
 | `SIM_API_ORIGIN` | Web: where the server side reaches the control API |
-| `MP_UI_AUTH` | The mailbox: one line `<user>:<password>`; member `mailbox-auth`, read through `MP_UI_AUTH_FILE` at `/run/secrets/MP_UI_AUTH` |
 | `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD` | The object store and its loader: member `storage-root`, the same values as `STORAGE_ACCESS_KEY_ID` and `STORAGE_SECRET_ACCESS_KEY`; read through their `_FILE` variables |
-| `MP_MAX_MESSAGES`, `MP_SMTP_AUTH_ACCEPT_ANY`, `MP_SMTP_AUTH_ALLOW_INSECURE` | The mailbox: how many mails it keeps, and SMTP inside the stack without a login |
 | `DATABASE_URL` | `starci app db migrate` connects as the database's migrator (`core_migrator`), which runs every migration under `SET ROLE core_owner`; the superuser only bootstraps the roles and backs up, and migrate refuses it (`DB_MIGRATE_ROLE`). `starci app db dump` and `contract:emit` read it from the operator's environment |
 | `NEXT_PUBLIC_SITE_URL` | Front-end site URL |
 | `NEXT_PUBLIC_API_URL` | Front-end auth doors of the API |

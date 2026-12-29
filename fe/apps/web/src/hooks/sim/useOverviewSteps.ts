@@ -1,10 +1,13 @@
 "use client"
 
 import { useFormatter, useTranslations } from "next-intl"
-import { VENDOR_IDS, VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDOR_IDS, VENDORS, type VendorId } from "@/modules/config"
 import { APP_ROUTES, settingsTabOf, vendorTabHref } from "@/modules/routes"
 import type { OverviewStep } from "@/modules/types"
 import type { OverviewProgress } from "./useOverview"
+
+/** The vendor the steps lead to while none is in use: a bank transfer needs no permission and one webhook address. */
+const FIRST_VENDOR: VendorId = "sepay"
 
 /**
  * The three steps of connecting an app, or none once all are done. `hasMainCommand` says that another button of the
@@ -22,12 +25,12 @@ export const useOverviewSteps = (): ((
         const { latestCall, webhookVendor, isTried } = progress
         if (latestCall !== undefined && webhookVendor !== undefined && isTried) return []
         const called: VendorId | undefined = VENDOR_IDS.find((id) => id === latestCall?.vendor)
-        const vendor = called ?? VENDOR_IDS[0]
+        const vendor = called ?? FIRST_VENDOR
         const time =
             latestCall === undefined
                 ? ""
                 : format.dateTime(new Date(latestCall.at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-        const name = VENDOR_NAMES[vendor]
+        const name = VENDORS[vendor].name
         const webhookAction = {
             label: t("webhook.action"),
             href: vendorTabHref(vendor, settingsTabOf(vendor)),
@@ -46,7 +49,7 @@ export const useOverviewSteps = (): ((
                 description:
                     called === undefined
                         ? t("address.open")
-                        : t("address.done", { vendor: VENDOR_NAMES[called], time }),
+                        : t("address.done", { vendor: VENDORS[called].name, time }),
                 isDone: latestCall !== undefined,
                 action: null,
             },
@@ -57,7 +60,7 @@ export const useOverviewSteps = (): ((
                 description:
                     webhookVendor === undefined
                         ? t("webhook.open")
-                        : t("webhook.done", { vendor: VENDOR_NAMES[webhookVendor] }),
+                        : t("webhook.done", { vendor: VENDORS[webhookVendor].name }),
                 isDone: webhookVendor !== undefined,
                 action: webhookVendor === undefined ? webhookAction : null,
             },

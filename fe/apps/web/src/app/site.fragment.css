@@ -1,0 +1,125 @@
+/* What the simulated vendor phones share: the phone round an app, and the colours of their pictures. */
+/* The screen of an iPhone of 414 by 896 points: what the system draws round an app. One point is one pixel. */
+.site-ios {
+    container: site-ios / inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 414px;
+    max-width: 100%;
+    height: 896px;
+    overflow: hidden;
+    border-radius: 40px;
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "Segoe UI", sans-serif;
+    text-align: start;
+    text-rendering: geometricprecision;
+    -webkit-font-smoothing: antialiased;
+}
+
+.site-ios[data-tone="dark"] {
+    background: #000;
+    color: #fff;
+}
+
+.site-ios[data-tone="light"] {
+    background: #fff;
+    color: #111;
+}
+
+.site-ios__status {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 2px 17px 0 29px;
+    color: #fff;
+    pointer-events: none;
+}
+
+.site-ios__clock {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.95px;
+}
+
+.site-ios__signals {
+    display: block;
+    flex: none;
+    width: 71px;
+    height: 15px;
+}
+
+.site-ios__battery {
+    fill: #000;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.site-ios__home {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 148px;
+    height: 5px;
+    border-radius: 3px;
+    background: currentcolor;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.site-ios[data-tone="light"] .site-ios__home {
+    background: #000;
+}
+
+/* The round picture of an account that has none: its letters on a disc. */
+.site-face__ring {
+    fill: #fff;
+}
+
+.site-face__disc {
+    fill: #0f766e;
+}
+
+.site-face__letters {
+    fill: #fff;
+    font-size: 8.5px;
+    font-weight: 600;
+}
+
+/* The colours a glyph keeps whatever stands round it. */
+.site-ink-white {
+    color: #fff;
+}
+
+.site-ink-seal {
+    color: #f7941d;
+}
+
+.site-ink-coal {
+    color: #1a1a1a;
+}
+
+.site-ink-black {
+    color: #000;
+}
+
+.site-ink-slate {
+    color: #333335;
+}
+
+.site-ink-sun {
+    color: #fdbb5e;
+}
+
+.site-ink-dusk {
+    color: #ee7f2c;
+}
+
+.site-ink-sent {
+    color: #0068ff;
+}

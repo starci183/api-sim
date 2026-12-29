@@ -25,6 +25,7 @@ parts:
     actions: [Xem cách nối AI]
     component: Section
     pick: "list-table.choose.role:list"
+    why: Người đọc cần biết AI của mình cũng bấm được công cụ này
 shapes:
   home:
     title: Trang giới thiệu

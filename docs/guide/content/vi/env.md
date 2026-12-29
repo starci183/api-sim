@@ -18,11 +18,11 @@ Như mọi biến của API, `<TÊN>_FILE` đọc giá trị từ tệp.
 
 ## Biến khác hay gặp
 
-| Biến                  | Ý nghĩa                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `PORT`                | Cổng API: `4901`, theo `.starcistacks/application-stacks.yaml` khi chạy bằng `starci app stack up`.     |
-| `AUTH_SIGNUP_ALLOWED` | Trống: ai cũng đăng ký được. `none`: đóng. Danh sách email cách nhau bằng dấu phẩy: chỉ các địa chỉ đó. |
+| Biến                  | Ý nghĩa                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                | Cổng API: `4901`, theo `.starcistacks/application-stacks.yaml` khi chạy bằng `starci app stack up`.                                           |
+| `AUTH_SIGNUP_ALLOWED` | Trống: ai cũng đăng ký được. `none`: đóng. Danh sách email cách nhau bằng dấu phẩy: chỉ các địa chỉ đó, kể cả khi vào bằng Google hay GitHub. |
 
-Các biến còn lại (cơ sở dữ liệu, thư, kho tệp, khoá ký) ghi trong `.starcistacks/dev/app/runtime/env/KEYS.md`.
+Các biến còn lại (cơ sở dữ liệu, kho tệp, khoá ký) ghi trong `.starcistacks/dev/app/runtime/env/KEYS.md`.
 
 Độ trễ 10 giây của chế độ `slow` là cố định, không chỉnh được.

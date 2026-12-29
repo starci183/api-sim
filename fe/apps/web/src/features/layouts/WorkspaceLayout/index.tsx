@@ -10,12 +10,11 @@ import { SiteVendorsDrawer } from "@/features/overlays/SiteVendorsDrawer"
 
 type WorkspaceLayoutProps = { readonly content: ReactNode }
 
-/** The frame of the tool's pages: the strip, the bars and the sheets of the phone around the gate and the routed body. */
+/** The frame of the tool's pages: the bars and the sheets of the phone around the gate and the routed body. */
 export const WorkspaceLayout = async (props: WorkspaceLayoutProps): Promise<ReactElement> => {
     const t = await getTranslations("app.shell")
     return (
         <SiteShell
-            warning={t("warning")}
             mainLabel={t("brand")}
             navigationLabel={t("places")}
             bar={<SiteBar />}

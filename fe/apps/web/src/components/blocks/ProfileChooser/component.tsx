@@ -5,6 +5,9 @@ import {
     Cluster,
     EmptyNotice,
     Page,
+    Pane,
+    PaneGrid,
+    PaneSection,
     PinnedActionBar,
     Section,
     Stack,
@@ -92,9 +95,6 @@ export type ProfileChooserBaseProps = {
     readonly on: ProfileChooserActions
 }
 
-/** What the line under the title needs. */
-type LeadProps = ProfileChooserBaseProps & { readonly hasCreate: boolean }
-
 /** The shape of the rows while the list is read. */
 const PLACEHOLDER: ReadonlyArray<ChooserProfile> = ["1", "2", "3", "4", "5"].map((id) => ({
     id,
@@ -165,6 +165,7 @@ const People = (props: ProfileChooserBaseProps): ReactElement => (
         render={(profiles, isLoading) => (
             <Section
                 kind="list"
+                layout="settings"
                 title={props.props.words.title}
                 count={profiles.length}
                 isLoading={isLoading}
@@ -181,16 +182,11 @@ const People = (props: ProfileChooserBaseProps): ReactElement => (
     />
 )
 
-/** The line under the title with the command that makes a person beside it; on a phone the command is pinned below. */
-const Lead = ({ props, on, hasCreate }: LeadProps): ReactElement => (
-    <Cluster gap="row" justify="between" align="start" wrap={false}>
-        <Text tone="muted">{props.words.intro}</Text>
-        {hasCreate && !props.isPhone ? (
-            <Button variant="primary" onPress={on.create}>
-                {props.words.create}
-            </Button>
-        ) : null}
-    </Cluster>
+/** The command that makes a person, at the end of the page's head; on a phone it is pinned below. */
+const Create = ({ props, on }: ProfileChooserBaseProps): ReactElement => (
+    <Button variant="primary" onPress={on.create}>
+        {props.words.create}
+    </Button>
 )
 
 /** The page's command at the lower edge of a phone, as on the connect page. */
@@ -202,53 +198,83 @@ const PinnedCreate = ({ props, on }: ProfileChooserBaseProps): ReactElement => (
     </PinnedActionBar>
 )
 
+/** True once the list is read and holds nobody. */
+const isNobodyIn = (view: ProfileChooserView): boolean => "items" in view.profiles && view.profiles.items?.length === 0
+
+/** What the pane holds: what a played person does, then the people, or the way to make the first one. */
+const Body = (props: ProfileChooserBaseProps): ReactElement => (
+    <Stack gap="section">
+        <Text tone="muted">{props.props.words.intro}</Text>
+        {props.props.isChoosingFirst && !isNobodyIn(props.props) ? (
+            <Alert kind="callout" title={props.props.words.chooseFirst} />
+        ) : null}
+        {isNobodyIn(props.props) ? (
+            <EmptyNotice
+                message={props.props.words.empty}
+                actionLabel={props.props.words.create}
+                onAction={props.on.create}
+            />
+        ) : (
+            <People {...props} />
+        )}
+    </Stack>
+)
+
 /** The played people: choose who you are, and make, change or delete one. */
 export const ProfileChooserBase = (props: ProfileChooserBaseProps): ReactElement => {
     const { props: view, on } = props
-    const isNobody = "items" in view.profiles && view.profiles.items?.length === 0
+    const isNobody = isNobodyIn(view)
     const hasCreate = !isNobody && view.profiles.isError !== true
     return (
-        <Page header={{ title: view.words.pageTitle, breadcrumbs: "root" }}>
-            {/* The outer column stands on the title's start edge; the inner one keeps its full width inside it. */}
-            <Stack gap="region" measure="reading" align="start">
-                <Stack gap="section" measure="reading">
-                    <Lead {...props} hasCreate={hasCreate} />
-                    {view.isChoosingFirst && !isNobody ? <Alert kind="callout" title={view.words.chooseFirst} /> : null}
-                    {isNobody ? (
-                        <EmptyNotice message={view.words.empty} actionLabel={view.words.create} onAction={on.create} />
-                    ) : (
-                        <People {...props} />
-                    )}
-                </Stack>
-            </Stack>
-            {hasCreate && view.isPhone ? <PinnedCreate {...props} /> : null}
-            <ProfileDialog
-                form={view.form}
-                words={view.words}
-                colorOptions={view.colorOptions}
-                isPhone={view.isPhone}
-                isPending={view.isPending}
-                problem={view.problem}
-                onChange={on.change}
-                onSave={on.save}
-                onClose={on.close}
-            />
-            <AlertDialog
-                title={view.words.removeTitle}
-                description={view.words.removeDescription}
-                tone="negative"
-                confirmLabel={view.words.confirmRemove}
-                cancelLabel={view.words.cancel}
-                isOpen={view.isRemoving}
-                onOpenChange={(isOpen) => (isOpen ? undefined : on.close())}
-                onConfirm={on.remove}
-            >
-                {view.problem === "" ? null : (
-                    <Text tone="danger" live="assertive">
-                        {view.problem}
-                    </Text>
-                )}
-            </AlertDialog>
+        <Page
+            chrome="panes"
+            headerCollapse="narrow"
+            header={{
+                title: view.words.pageTitle,
+                breadcrumbs: "root",
+                ...(hasCreate ? { actions: <Create {...props} /> } : {}),
+            }}
+        >
+            <PaneGrid label={view.words.pageTitle} areas={["main"]}>
+                <Pane area="main" content="full" scroll label={view.words.pageTitle}>
+                    <PaneSection gap="section">
+                        {/* The outer column stands on the title's start edge; the inner one keeps its full width inside it. */}
+                        <Stack gap="row" measure="reading" align="start">
+                            <Stack gap="inline" measure="reading">
+                                <Body {...props} />
+                            </Stack>
+                        </Stack>
+                        {hasCreate && view.isPhone ? <PinnedCreate {...props} /> : null}
+                        <ProfileDialog
+                            form={view.form}
+                            words={view.words}
+                            colorOptions={view.colorOptions}
+                            isPhone={view.isPhone}
+                            isPending={view.isPending}
+                            problem={view.problem}
+                            onChange={on.change}
+                            onSave={on.save}
+                            onClose={on.close}
+                        />
+                        <AlertDialog
+                            title={view.words.removeTitle}
+                            description={view.words.removeDescription}
+                            tone="negative"
+                            confirmLabel={view.words.confirmRemove}
+                            cancelLabel={view.words.cancel}
+                            isOpen={view.isRemoving}
+                            onOpenChange={(isOpen) => (isOpen ? undefined : on.close())}
+                            onConfirm={on.remove}
+                        >
+                            {view.problem === "" ? null : (
+                                <Text tone="danger" live="assertive">
+                                    {view.problem}
+                                </Text>
+                            )}
+                        </AlertDialog>
+                    </PaneSection>
+                </Pane>
+            </PaneGrid>
         </Page>
     )
 }

@@ -30,7 +30,7 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
     const entry = useTranslations("app.entry")
     const session = useSession()
     const doors = useEntryDoors(props.next)
-    const { failure, pending, signUp, reject } = useSignUp()
+    const { failure, pending, signUp, reject, amend } = useSignUp()
     // A refusal of one field stands at that field; every other one stands above the form.
     const problems: Readonly<Partial<Record<SignUpFailure, EntryProblemView>>> = {
         notAllowed: { message: t("notAllowed") },
@@ -78,6 +78,8 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
                     if (email === undefined || password === undefined) reject()
                     else signUp({ email, password, name: name === "" ? undefined : name })
                 },
+                amendEmail: () => amend("taken"),
+                amendPassword: () => amend("password"),
                 retry: sendAgain,
                 startGoogle: doors.startGoogle,
             }}
