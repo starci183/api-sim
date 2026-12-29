@@ -30,9 +30,13 @@ Answers are `{"Success", "ErrorCode", "ErrorMessage", "Data"}`. Calls a token ma
 
 The body holds `success`, `app_id`, `error_code`, `error_message`, `signature`, `data_type` (1 save, 2 delete, 7 catalogue), `org_company_code`, and `data`, a JSON **string**. `signature` is the hex HMAC-SHA256 of that exact string, keyed with the ClientID. The app answers HTTP 200 `{"Success": true, "ErrorMessage": ""}`. api-sim does not send again, because MISA publishes no retry schedule.
 
+MISA sends nothing when the accountant books, refuses or deletes a voucher (its documentation has no such notice), so do not wait for one: call `get_voucher_request_status` when the app needs to know.
+
 ## Actions
 
 The **Preview** tab is the accountant's desk: the vouchers the app asked for, each with its state, and what the app sent and received. It also plays the accountant and the AMIS administrator: book, fail to book, delete a voucher, add, change and remove customers and items, book a debt, move stock, cut the connection, and make the next request fail or lose its callback. Scripts use `POST /_sim/misa/<name>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. No action sends a callback: MISA answers only the app's own calls.
+
+To fail a booking on the screen, press the origin number of the request, then **Không lập được** under **Other jobs** beside the window.
 
 ## Assumptions
 

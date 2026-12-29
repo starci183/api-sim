@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
-import type { ReactElement } from "react"
-import { MisaGlyph } from "@/components/leaves/MisaGlyph"
+import { useState, type ReactElement } from "react"
+import { MisaGlyph, type GlyphName } from "@/components/leaves/MisaGlyph"
 import type { DeskJob, DeskRow } from "@/modules/types"
 
 /** The word of an empty list. */
@@ -56,3 +56,34 @@ export const Close = (props: CloseProps): ReactElement => (
         </button>
     </Fragment>
 )
+
+/** An entry the simulator does not play: its name, what it shows, and what it says once pressed. */
+interface GreyedProps {
+    readonly name: string
+    readonly notice: string
+    readonly look: string
+    readonly glyph?: GlyphName
+    readonly text?: string
+}
+
+/** A greyed entry of the vendor's menus; pressing it says it is not simulated, leaving it takes the words away. */
+export const Greyed = (props: GreyedProps): ReactElement => {
+    const { name, notice, look, glyph, text } = props
+    const [isAsked, setIsAsked] = useState(false)
+    return (
+        <Fragment reason="external: MISA AMIS">
+            <button
+                type="button"
+                className={look}
+                data-off="true"
+                aria-label={name}
+                onClick={() => setIsAsked(true)}
+                onBlur={() => setIsAsked(false)}
+            >
+                {glyph === undefined ? null : <MisaGlyph name={glyph} />}
+                {text}
+            </button>
+            {isAsked ? <output className="misa-na">{`${name}: ${notice}`}</output> : null}
+        </Fragment>
+    )
+}

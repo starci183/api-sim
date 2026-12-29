@@ -35,6 +35,29 @@
     cursor: default;
 }
 
+/* a form or a dialog lies over the screen it was asked from, which stays in sight behind the veil */
+.misa-window.misa-window--over {
+    background: transparent;
+}
+
+/* a record that is already veiled is not darkened a second time by what is asked over it */
+.misa-window:has(.misa-veil) ~ div .misa-window--over > .misa-veil {
+    background: transparent;
+}
+
+.misa-window .misa-na {
+    position: absolute;
+    z-index: 6;
+    bottom: 16px;
+    left: 50%;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #1f2329;
+    color: #fff;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
 .misa-window .misa-icon {
     width: 18px;
     height: 18px;
@@ -68,13 +91,23 @@
     border-radius: 6px;
 }
 
+.misa-window .misa-rail button {
+    border: 0;
+    background: none;
+}
+
 .misa-window .misa-rail__item--on,
-.misa-window .misa-rail__item--add {
+.misa-window .misa-rail .misa-rail__item--add {
     background: #109864;
 }
 
 .misa-window .misa-rail .misa-rail__item[data-off="true"] {
     color: #6b7280;
+}
+
+.misa-window .misa-rail .misa-rail__item--add[data-off="true"] {
+    color: #fff;
+    opacity: 0.55;
 }
 
 .misa-window .misa-main {

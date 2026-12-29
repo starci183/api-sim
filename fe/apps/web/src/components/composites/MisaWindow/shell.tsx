@@ -2,6 +2,7 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import type { DeskSkinProps, MisaDeskState } from "@/modules/types"
 import { MisaGlyph, type GlyphName } from "@/components/leaves/MisaGlyph"
+import { Greyed } from "./pieces"
 import "./misa-window.fragment.css"
 
 const MENU: ReadonlyArray<GlyphName> = [
@@ -46,26 +47,28 @@ type MenuProps = Pick<ChromeProps, "words">
 
 const Rail = (props: MenuProps): ReactElement => {
     const { words } = props
-    const greyed = words("greyed")
-    const titleOf = (id: string): string => [words(`menu_${id}`), ...(id === "sell" ? [] : [greyed])].join(": ")
     return (
         <nav className="misa-rail">
             <span className="misa-rail__item">
                 <MisaGlyph name="waffle" />
             </span>
-            <span className="misa-rail__item misa-rail__item--add" title={titleOf("quickAdd")}>
-                <MisaGlyph name="plus" />
-            </span>
-            {MENU.map((id) => (
-                <span
-                    key={id}
-                    className={id === "sell" ? "misa-rail__item misa-rail__item--on" : "misa-rail__item"}
-                    title={titleOf(id)}
-                    data-off={id !== "sell"}
-                >
-                    <MisaGlyph name={id} />
-                </span>
-            ))}
+            {["plus" as const, ...MENU].map((id) => {
+                if (id === "sell") {
+                    return (
+                        <span
+                            key={id}
+                            className="misa-rail__item misa-rail__item--on"
+                            title={words("menu_sell")}
+                            aria-current="page"
+                        >
+                            <MisaGlyph name={id} />
+                        </span>
+                    )
+                }
+                const look = id === "plus" ? "misa-rail__item misa-rail__item--add" : "misa-rail__item"
+                const name = words(id === "plus" ? "menu_quickAdd" : `menu_${id}`)
+                return <Greyed key={id} look={look} name={name} notice={words("greyed")} glyph={id} />
+            })}
         </nav>
     )
 }
@@ -76,10 +79,13 @@ const Top = ({ words, company, openConnect }: TopProps): ReactElement => (
     <header className="misa-top">
         <b className="misa-top__company">{company}</b>
         <span className="misa-db">{words("database")}</span>
-        <span className="misa-search" title={words("greyed")}>
-            <MisaGlyph name="search" />
-            {words("search")}
-        </span>
+        <Greyed
+            look="misa-search"
+            name={words("search")}
+            notice={words("greyed")}
+            glyph="search"
+            text={words("search")}
+        />
         <span className="misa-top__button">
             <MisaGlyph name="bell" />
         </span>
@@ -102,9 +108,13 @@ const Tabs = ({ words, current, openKind }: TabsProps): ReactElement => (
     <div className="misa-tabs">
         {TABS.map(([id, kindId]) =>
             kindId === "" ? (
-                <span key={id} className="misa-tab" data-off="true" title={words("greyed")}>
-                    {words(`tab_${id}`)}
-                </span>
+                <Greyed
+                    key={id}
+                    look="misa-tab"
+                    name={words(`tab_${id}`)}
+                    notice={words("greyed")}
+                    text={words(`tab_${id}`)}
+                />
             ) : (
                 <button
                     key={id}

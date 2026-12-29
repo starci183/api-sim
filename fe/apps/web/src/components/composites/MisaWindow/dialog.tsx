@@ -16,7 +16,7 @@ export const MisaDialog = (props: MisaDialogProps): ReactElement => {
     const { ui } = books
     return (
         <Fragment reason="external: MISA AMIS">
-            <div className="misa-window">
+            <div className="misa-window misa-window--over">
                 <div className="misa-veil">
                     <dialog open className="misa-dialog">
                         <div className="misa-dialog__title">

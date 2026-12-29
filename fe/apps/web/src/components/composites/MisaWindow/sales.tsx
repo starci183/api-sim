@@ -3,6 +3,7 @@ import { useState, type ReactElement } from "react"
 import { MisaGlyph } from "@/components/leaves/MisaGlyph"
 import type { DeskSkinProps, MisaDeskState } from "@/modules/types"
 import { money, requestOf } from "./format"
+import { Greyed } from "./pieces"
 import { SalesTable } from "./sales-table"
 import { inShell } from "./shell"
 
@@ -30,9 +31,7 @@ const Title = (props: SalesProps): ReactElement => {
                     {ui("utilities")}
                     <MisaGlyph name="caret" />
                 </button>
-                <span className="misa-button misa-button--green" data-off="true" title={ui("greyed")}>
-                    {ui("add")}
-                </span>
+                <Greyed look="misa-button misa-button--green" name={ui("add")} notice={ui("greyed")} text={ui("add")} />
                 {isOpen ? (
                     <span className="misa-menu misa-menu--title">
                         <button type="button" onClick={() => on.openKind("requests")}>

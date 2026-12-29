@@ -60,7 +60,7 @@ export const MisaForm = (props: MisaFormProps): ReactElement => {
     }
     return (
         <Fragment reason="external: MISA AMIS">
-            <div className="misa-window">
+            <div className="misa-window misa-window--over">
                 <div className="misa-veil misa-veil--side">
                     <section className="misa-drawer">
                         <div className="misa-drawer__head">

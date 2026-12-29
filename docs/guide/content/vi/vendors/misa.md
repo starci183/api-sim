@@ -30,9 +30,13 @@ Câu trả lời có dạng `{"Success", "ErrorCode", "ErrorMessage", "Data"}`. 
 
 Thân gồm `success`, `app_id`, `error_code`, `error_message`, `signature`, `data_type` (1 lưu, 2 xóa, 7 danh mục), `org_company_code` và `data` là một **chuỗi** JSON. `signature` là HMAC-SHA256 dạng hex của đúng chuỗi `data`, khóa là ClientID. App trả `{"Success": true, "ErrorMessage": ""}` với HTTP 200. api-sim không gửi lại, vì MISA không công bố lịch gửi lại.
 
+Kế toán lập, báo không lập được hay xoá chứng từ thì MISA không gửi thông báo nào (tài liệu của họ không có), nên app đừng chờ mà gọi `get_voucher_request_status` khi cần biết.
+
 ## Hành động
 
 Tab **Preview** là bàn làm việc của kế toán: các chứng từ app gửi sang kèm trạng thái, và những gì app đã nhận và gửi. Ở đó bạn đóng vai kế toán và quản trị AMIS: **Lập chứng từ**, **Báo không lập được**, **Xoá chứng từ đã lập**, thêm, sửa, xóa khách và hàng, ghi công nợ, nhập xuất kho, ngắt kết nối, và chọn để đề nghị kế tiếp bị lỗi hoặc mất callback. Script dùng `POST /_sim/misa/<tên>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. Không hành động nào gửi callback: MISA chỉ gọi lại cho lệnh của chính app.
+
+Muốn báo không lập được trên màn hình: bấm số chứng từ gốc của đề nghị, rồi bấm **Không lập được** ở mục **Việc khác** bên cạnh.
 
 ## Giả định
 
