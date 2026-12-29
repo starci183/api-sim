@@ -62,6 +62,7 @@ export const useLogLines = (query: LogQuery): LogLinesRead => {
         query: asked,
         isFailedOnly: query.isFailedOnly,
         line: query.line,
+        isEveryShop: true,
     })
 
     const rowOf = ({ entry, delivery }: LoggedCall, isLast: boolean): LogRowView => ({

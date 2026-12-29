@@ -18,6 +18,8 @@ export interface SimulationLogAsk {
     readonly kind: SimulationLogKind | undefined
     readonly query: string
     readonly isFailedOnly: boolean
+    /** True for the log page, which lists the lines of every shop. */
+    readonly isEveryShop?: boolean
     /** The id of the open line, or an empty string while none is. */
     readonly line: string
 }
@@ -41,7 +43,11 @@ export interface SimulationLogRead {
 
 /** The live log, joined with the webhooks behind its lines, and their replay. */
 export const useSimulationLog = (ask: SimulationLogAsk): SimulationLogRead => {
-    const log = useGetSimLogSwr(ask.vendor, ask.kind, { query: ask.query, isFailedOnly: ask.isFailedOnly })
+    const log = useGetSimLogSwr(ask.vendor, ask.kind, {
+        query: ask.query,
+        isFailedOnly: ask.isFailedOnly,
+        isEveryShop: ask.isEveryShop === true,
+    })
     const held = log.data?.entries.find((entry) => entry.id === ask.line)
     const isOutside = ask.line !== "" && log.data !== undefined && held === undefined
     const linked = useGetSimLogLineSwr(isOutside ? ask.line : "")
