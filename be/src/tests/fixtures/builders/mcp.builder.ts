@@ -8,10 +8,11 @@ import { simulationProviders } from "./simulation-harness.builder"
 import { GOOGLE_VENDOR } from "@modules/domain/google"
 import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_VENDOR } from "@modules/domain/meta"
-import { SEPAY_VENDOR } from "@modules/domain/sepay"
+import { ScenariosModule } from "@modules/domain/scenarios"
+import { SEPAY_SCENARIOS, SEPAY_VENDOR } from "@modules/domain/sepay"
 import { TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { TIKTOK_VENDOR } from "@modules/domain/tiktok"
-import { ZALO_VENDOR } from "@modules/domain/zalo"
+import { ZALO_SCENARIOS, ZALO_VENDOR } from "@modules/domain/zalo"
 import { McpServerModule, type McpResponseSink } from "@modules/integrations/mcp"
 import { ERRORS_SERVICE, type ErrorsService } from "@modules/platform/errors"
 import { REQUEST_LOCALE, type RequestLocale } from "@modules/platform/i18n"
@@ -74,6 +75,7 @@ export const mcpProviders = (): Array<Provider> => [
     ...simulationProviders(SEPAY_VENDOR, { vendors: MCP_VENDORS }),
     ...(McpServerModule.register({}).providers ?? []),
     ...(McpModule.register({}).providers ?? []),
+    ...(ScenariosModule.register({ books: [ZALO_SCENARIOS, SEPAY_SCENARIOS] }).providers ?? []),
     { provide: ERRORS_SERVICE, useFactory: errorsOfSpecs },
     { provide: REQUEST_LOCALE, useFactory: localeOfSpecs },
 ]
