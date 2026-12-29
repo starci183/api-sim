@@ -5,6 +5,7 @@ import { PersonLine } from "@/components/composites/PersonLine"
 import { ShopLine } from "@/components/composites/ShopLine"
 import { SiteBrand } from "@/components/composites/SiteBrand"
 import { Icon } from "@/components/leaves/Icon"
+import type { personToneOf } from "@/modules/config"
 import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 
 /** The words and places of the bar. */
@@ -24,6 +25,8 @@ export interface SiteBarView {
     readonly role: string
     readonly name: string
     readonly email: string
+    /** The colours of the person's picture, theirs everywhere. */
+    readonly tone: ReturnType<typeof personToneOf>
     readonly account: AccountPanelWords
 }
 
@@ -52,7 +55,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
         trigger={
             <PlainPressable size="control">
                 <Cluster gap="inline" align="center" wrap={false}>
-                    <PersonLine name={props.name} caption={props.role} tone="accent" />
+                    <PersonLine name={props.name} caption={props.role} tone={props.tone} />
                     <Icon name="menu" />
                 </Cluster>
             </PlainPressable>
@@ -60,7 +63,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
     >
         <AccountPanel
             words={props.account}
-            person={<PersonLine name={props.name} caption={props.email} tone="accent" />}
+            person={<PersonLine name={props.name} caption={props.email} tone={props.tone} />}
             onLeave={() => on.setAccountOpen(false)}
             onLanguage={on.changeLanguage}
             onSignOut={on.signOut}
@@ -102,7 +105,7 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
             props.isSignedIn ? (
                 <Cluster gap="inline" align="center" wrap={false}>
                     <ShopLine name={props.shop} isPictureOnly />
-                    <Avatar name={props.name} tone="accent" onPress={on.openMore} />
+                    <Avatar name={props.name} tone={props.tone} onPress={on.openMore} />
                 </Cluster>
             ) : null
         }

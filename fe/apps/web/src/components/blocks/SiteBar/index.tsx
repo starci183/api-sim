@@ -5,7 +5,7 @@ import { useState, type ReactElement } from "react"
 import { useLanguage } from "@/hooks/i18n"
 import { useAccount, usePlaceName } from "@/hooks/sim"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
-import { docsHref } from "@/modules/config"
+import { docsHref, personToneOf } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
 import { SiteBarBase } from "./component"
 
@@ -31,6 +31,7 @@ export const SiteBar = (): ReactElement => {
                 role: profile === undefined ? "" : t("playing"),
                 name: profile?.name ?? t("noPerson"),
                 email: profile?.email ?? "",
+                tone: personToneOf(profile?.color),
                 account: {
                     playingLabel: t("playingFake"),
                     switchPerson: t("switchPerson"),

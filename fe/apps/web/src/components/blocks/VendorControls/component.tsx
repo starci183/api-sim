@@ -6,7 +6,6 @@ import {
     Input,
     RadioGroup,
     Stack,
-    SurfaceCard,
     Text,
     type ActOutcome,
 } from "@starci/grammar/common"
@@ -124,14 +123,12 @@ const Open = ({ props, on }: VendorControlsBaseProps): ReactElement => (
 )
 
 const VendorControlsView = ({ props, on }: VendorControlsBaseProps): ReactElement => (
-    <SurfaceCard ariaLabel={props.words.title}>
-        <Disclosure
-            title={props.words.title}
-            summary={props.words.summary}
-            headingLevel={2}
-            body={<Open props={props} on={on} />}
-        />
-    </SurfaceCard>
+    <Disclosure
+        title={props.words.title}
+        summary={props.words.summary}
+        headingLevel={2}
+        body={<Open props={props} on={on} />}
+    />
 )
 
 /** The simulated clock, the speed of the retries and the reset of one vendor's data, folded under what is set now. */
