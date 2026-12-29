@@ -335,9 +335,13 @@
           },
           "last": {
             "type": "number"
+          },
+          "run": {
+            "type": "string"
           }
         },
         "required": [
+          "run",
           "entries",
           "last"
         ],
