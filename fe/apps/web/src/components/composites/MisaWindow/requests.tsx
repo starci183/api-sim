@@ -58,7 +58,14 @@ export const Requests = (props: RequestsProps): ReactElement => {
                     apply={() => setApplied(chosen)}
                     openConnect={() => on.go("connect")}
                 />
-                <RequestTable books={books} rows={rows} newRowIds={props.props.newRowIds} press={press} view={view} />
+                <RequestTable
+                    books={books}
+                    rows={rows}
+                    newRowIds={props.props.newRowIds}
+                    press={press}
+                    view={view}
+                    open={props.on.openRow}
+                />
                 <div className="misa-foot">{ui("count", { count: rows.length })}</div>
                 <Popups
                     ui={ui}

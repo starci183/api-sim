@@ -54,7 +54,10 @@ export const MisaForm = (props: MisaFormProps): ReactElement => {
     const actionId = job?.ask?.actionId ?? form.actionId
     // the record the job was pressed on stays named by the form; its id is not for a person to type
     const fields = form.rows.flat().filter((field) => !["orgRefid", "customerId", "itemId"].includes(field.name))
-    const send = (): void => void props.on.submit()
+    // saved: the drawer closes, as MISA does; refused: it stays and says why
+    const send = async (): Promise<void> => {
+        if (await props.on.submit()) props.on.back()
+    }
     return (
         <Fragment reason="external: MISA AMIS">
             <div className="misa-window">
@@ -77,7 +80,7 @@ export const MisaForm = (props: MisaFormProps): ReactElement => {
                                 type="button"
                                 className="misa-button misa-button--green"
                                 disabled={props.props.isPending}
-                                onClick={send}
+                                onClick={() => void send()}
                             >
                                 {ui("save")}
                             </button>

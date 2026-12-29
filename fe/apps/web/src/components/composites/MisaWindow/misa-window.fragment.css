@@ -317,14 +317,6 @@
     white-space: nowrap;
 }
 
-.misa-window .misa-split {
-    display: inline-flex;
-}
-
-.misa-window .misa-split .misa-link:first-child {
-    margin-inline-end: 2px;
-}
-
 .misa-window .misa-menu {
     position: absolute;
     z-index: 4;
@@ -470,6 +462,7 @@
 
 .misa-window .misa-veil--side {
     display: flex;
+    align-items: stretch;
     justify-content: flex-end;
 }
 

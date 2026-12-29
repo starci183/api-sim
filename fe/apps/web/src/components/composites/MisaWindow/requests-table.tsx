@@ -1,6 +1,5 @@
 import { Fragment } from "@starci/grammar/common"
-import { useState, type ReactElement } from "react"
-import { MisaGlyph } from "@/components/leaves/MisaGlyph"
+import type { ReactElement } from "react"
 import type { DeskRow, MisaDeskState, MisaRequestRecord } from "@/modules/types"
 import { day, requestOf } from "./format"
 import { NoData } from "./pieces"
@@ -14,50 +13,21 @@ interface LineProps {
     readonly row: DeskRow
     readonly request: MisaRequestRecord
     readonly isNew: boolean
-    readonly isOpen: boolean
-    readonly toggle: () => void
+    readonly open: () => void
     readonly press: (jobId: string) => void
     readonly view: () => void
 }
 
-type ActionsProps = Omit<LineProps, "isNew">
+type ActionsProps = Pick<LineProps, "ui" | "request" | "press" | "view">
 
-/** The button of a row: the voucher once booked, else booking with a caret for the other jobs. */
+/** The button of a row: the voucher once booked, else booking. */
 const Actions = (props: ActionsProps): ReactElement => {
-    const { ui, row, request, isOpen, toggle, press, view } = props
-    if (request.status === BOOKED) {
-        return (
-            <button type="button" className="misa-link" onClick={view}>
-                {ui("view")}
-            </button>
-        )
-    }
+    const { ui, request, press, view } = props
+    const isBooked = request.status === BOOKED
     return (
-        <Fragment reason="external: MISA AMIS">
-            <span className="misa-split">
-                <button type="button" className="misa-link" onClick={() => press("book")}>
-                    {ui("make")}
-                </button>
-                <button
-                    type="button"
-                    className="misa-link"
-                    aria-label={row.title}
-                    aria-expanded={isOpen}
-                    onClick={toggle}
-                >
-                    <MisaGlyph name="caret" />
-                </button>
-            </span>
-            {isOpen ? (
-                <span className="misa-menu">
-                    {row.jobs.map((job) => (
-                        <button key={job.id} type="button" onClick={() => press(job.id)}>
-                            {job.label}
-                        </button>
-                    ))}
-                </span>
-            ) : null}
-        </Fragment>
+        <button type="button" className="misa-link" onClick={isBooked ? view : () => press("book")}>
+            {ui(isBooked ? "view" : "make")}
+        </button>
     )
 }
 
@@ -66,7 +36,11 @@ const Line = (props: LineProps): ReactElement => {
     return (
         <tr data-enter={props.isNew}>
             <td>{day(request.date)}</td>
-            <td>{request.orgRefNo}</td>
+            <td>
+                <button type="button" className="misa-link" onClick={props.open}>
+                    {request.orgRefNo}
+                </button>
+            </td>
             <td>{ui(`type_${request.voucherType}`)}</td>
             <td>{request.customerCode}</td>
             <td>{request.customerName}</td>
@@ -77,7 +51,7 @@ const Line = (props: LineProps): ReactElement => {
                 {row.note === "" ? null : <span className="misa-why">{row.note}</span>}
             </td>
             <td className="misa-action">
-                <Actions {...props} />
+                <Actions ui={ui} request={request} press={props.press} view={props.view} />
             </td>
         </tr>
     )
@@ -90,12 +64,12 @@ interface RequestTableProps {
     readonly newRowIds: ReadonlyArray<string>
     readonly press: (row: DeskRow, jobId: string) => void
     readonly view: (rowId: string) => void
+    readonly open: (rowId: string) => void
 }
 
 /** The table of the requests. */
 export const RequestTable = (props: RequestTableProps): ReactElement => {
     const { books, rows } = props
-    const [menu, setMenu] = useState("")
     return (
         <Fragment reason="external: MISA AMIS">
             <div className="misa-table">
@@ -118,12 +92,8 @@ export const RequestTable = (props: RequestTableProps): ReactElement => {
                                     row={row}
                                     request={request}
                                     isNew={props.newRowIds.includes(row.id)}
-                                    isOpen={menu === row.id}
-                                    toggle={() => setMenu(menu === row.id ? "" : row.id)}
-                                    press={(jobId) => {
-                                        setMenu("")
-                                        props.press(row, jobId)
-                                    }}
+                                    press={(jobId) => props.press(row, jobId)}
+                                    open={() => props.open(row.id)}
                                     view={() => props.view(row.id)}
                                 />
                             )

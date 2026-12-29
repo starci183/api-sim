@@ -49,7 +49,8 @@ const requestRow = (request: MisaRequestRecord, words: DeskWords): DeskRow => {
     const reason = { ...body, reason: words("reason") }
     const jobs = [
         runs("book", words("jobs.book"), "book", body),
-        asks("fail", words("jobs.fail"), "fail-booking", reason),
+        // MISA has no button for a booking that cannot be made: the column beside the window offers it
+        { ...asks("fail", words("jobs.fail"), "fail-booking", reason), aside: words("accountant") },
     ]
     return {
         id: request.id,
