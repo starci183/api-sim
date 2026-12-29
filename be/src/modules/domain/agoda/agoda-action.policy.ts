@@ -1,6 +1,7 @@
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
 import type { AgodaBooking, AgodaState } from "./agoda.contracts"
 import { AGODA_MESSAGES } from "./messages/agoda.messages"
+import { pushHint } from "./agoda-booking-xml.policy"
 import { bookRoom, dayAfter, nightsOf } from "./agoda-booking.policy"
 import { addMessage, conversationOf, writableUntilOf } from "./agoda-chat.policy"
 import { agodaInput, agodaRefused } from "./agoda-input.policy"
@@ -33,7 +34,7 @@ const book = (input: unknown, context: Context) => {
         throw agodaRefused("There is no such profile.")
     const booking = bookRoom(context, body)
     conversationOf(context, booking)
-    return done(booking)
+    return done(booking, pushHint(context, booking))
 }
 
 const change = (input: unknown, context: Context) => {
@@ -48,7 +49,7 @@ const change = (input: unknown, context: Context) => {
     booking.lastAction = context.now().toISOString()
     const conversation = conversationOf(context, booking)
     conversation.writableUntil = writableUntilOf(booking.departure)
-    return done(booking)
+    return done(booking, pushHint(context, booking))
 }
 
 const cancel = (input: unknown, context: Context) => {
@@ -56,7 +57,7 @@ const cancel = (input: unknown, context: Context) => {
     const booking = living(context, bookingId)
     booking.status = "CancelBooking"
     booking.lastAction = context.now().toISOString()
-    return done(booking)
+    return done(booking, pushHint(context, booking))
 }
 
 const acknowledge = (input: unknown, context: Context) => {

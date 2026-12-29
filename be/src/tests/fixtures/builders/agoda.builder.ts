@@ -1,5 +1,6 @@
 /** What the specs of the Agoda simulator share: the addresses of the sample shop, reading an answer and signing in. */
 import { isRecord } from "@modules/platform/primitives"
+import { pathOf, readXml, xmlText } from "@modules/platform/xml"
 import type { SimulationHarness } from "./simulation-harness.builder"
 
 /** The threads of the sample property. */
@@ -33,4 +34,28 @@ export const askAgodaToken = (
 export const agodaSignIn = async (sim: SimulationHarness): Promise<Record<string, string>> => {
     const answer = await askAgodaToken(sim)
     return { authorization: `Bearer ${String(memberOf(answer.json, "access_token"))}` }
+}
+
+/** Posts an XML document to the retrieval endpoint. */
+export const askAgodaXml = (
+    sim: SimulationHarness,
+    headers: Readonly<Record<string, string>>,
+    body: string,
+): ReturnType<SimulationHarness["call"]> =>
+    sim.call("POST", "/api", { headers: { ...headers, "content-type": "text/xml" }, body })
+
+/** A `GetBookingDetail` request for one booking of the sample property. */
+export const agodaDetailRequest = (bookingId: string): string =>
+    `<request type="4"><criteria><property id="5550001"><booking id="${bookingId}"/></property></criteria></request>`
+
+/** The element at the end of a chain in an XML answer, or undefined when the answer has no such element. */
+export const xmlElementOf = (answer: string, ...names: ReadonlyArray<string>): ReturnType<typeof pathOf> => {
+    const read = readXml(answer)
+    return read.ok ? pathOf(read.root, ...names) : undefined
+}
+
+/** The text of the element at the end of a chain in an XML answer, or an empty text. */
+export const xmlTextOf = (answer: string, ...names: ReadonlyArray<string>): string => {
+    const read = readXml(answer)
+    return read.ok ? xmlText(read.root, ...names) : ""
 }

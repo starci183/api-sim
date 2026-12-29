@@ -3,6 +3,7 @@ import type { AgodaState } from "./agoda.contracts"
 import { AGODA_ACTIONS } from "./agoda-action.policy"
 import { agodaExpired, agodaNotFound, agodaServerError } from "./agoda-answer.policy"
 import { AGODA_MESSAGE_ROUTES } from "./agoda-message.policy"
+import { AGODA_RETRIEVAL_ROUTE } from "./agoda-retrieval.policy"
 import { agodaDress, agodaSeed } from "./agoda-seed.policy"
 import { agodaKeep, agodaOwns } from "./agoda-shop.policy"
 import { AGODA_TOKEN_ROUTE } from "./agoda-token.policy"
@@ -23,7 +24,7 @@ export const AGODA_VENDOR: SimulationVendor<AgodaState> = {
     ],
     webhook: AGODA_WEBHOOK,
     webhookTried: agodaWebhookTried,
-    routes: [AGODA_TOKEN_ROUTE, ...AGODA_MESSAGE_ROUTES],
+    routes: [AGODA_TOKEN_ROUTE, ...AGODA_MESSAGE_ROUTES, AGODA_RETRIEVAL_ROUTE],
     actions: AGODA_ACTIONS,
     seed: agodaSeed,
     owns: agodaOwns,
