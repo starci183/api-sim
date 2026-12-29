@@ -80,6 +80,8 @@ export interface GoogleReviewActionBody {
     readonly stars: number
     /** The words; stars only when absent. */
     readonly comment?: string | undefined
+    /** True takes back the review this person has and writes another, instead of changing it. */
+    readonly isNew?: boolean | undefined
 }
 
 /** The body of `reviews`. */
@@ -92,6 +94,9 @@ export const googleReviewActionSchema: GoogleReader<GoogleReviewActionBody> = z.
         .max(TEXT_MAX)
         .optional()
         .meta({ description: "The words of the review; a review of stars only when absent." }),
+    isNew: z.boolean().optional().meta({
+        description: "True deletes the review this person has and writes a new one; without it that review changes.",
+    }),
 })
 
 /** The read body of `reviews-delete`. */

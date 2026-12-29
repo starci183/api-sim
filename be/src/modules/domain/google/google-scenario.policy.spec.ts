@@ -50,6 +50,22 @@ describe("the stories at Google", () => {
         await story.close()
     })
 
+    it.each(told)("%s: played again, there is a review the app has not answered yet", async (id, stars) => {
+        const story = await build([MANAGE])
+        const answered: Array<unknown> = []
+        const play = () =>
+            story.play(id, {}, async ({ steps }) => {
+                if (steps[1]?.stage === "running") answered.push(await readAndReply(story))
+            })
+
+        await play()
+        const run = await play()
+
+        expect(answered.filter((each) => each !== null)).toEqual([stars, stars])
+        expect(run.steps[1]).toMatchObject({ stage: "done" })
+        await story.close()
+    })
+
     it.each(told)("%s: an app that never reads is waited for, and the story goes on", async (id) => {
         const story = await build([MANAGE])
 

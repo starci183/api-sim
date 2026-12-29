@@ -83,6 +83,20 @@ describe("the review a customer leaves", () => {
         ])
     })
 
+    it("is another review when asked for a new one, with nothing of the first and no answer", async () => {
+        const subject = await build()
+        const context = contextOf()
+        const leave = actionOf(subject, "reviews")
+        const words = { locationId, profileId: "p-dung", stars: 5, comment: "Lovely" }
+
+        await leave.run(words, context)
+        const again = await leave.run({ ...words, isNew: true }, context)
+
+        expect(again.result).toMatchObject({ reviewId: "sim_b2", comment: "Lovely" })
+        expect(context.state.locations[0]?.reviews).toHaveLength(6)
+        expect(context.state.locations[0]?.reviews[5]).toMatchObject({ id: "sim_b2", reply: null })
+    })
+
     it("refuses stars outside 1 to 5 and halves, an unknown place and an unknown person", async () => {
         const subject = await build()
         const context = contextOf()
