@@ -344,6 +344,8 @@ export interface SapoWebhook {
 
 /** A permission page an app opened and nobody answered. */
 export interface SapoSignInRequest {
+    /** The client id the app asked with. */
+    readonly clientId: string
     /** When the page was opened. */
     readonly at: string
     /** The id of the page. */

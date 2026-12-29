@@ -144,6 +144,7 @@ const authorize = (request: SimulationRequest, context: SimulationContext<Harava
     context.state.signInRequests.push({
         id,
         at: context.now().toISOString(),
+        clientId: query.get("client_id") ?? "",
         redirectUri,
         state: query.get("state"),
         scopes: (query.get("scope") ?? "").split(" ").filter((scope) => scope !== ""),

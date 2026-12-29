@@ -314,6 +314,8 @@ export interface HaravanFulfillment {
 
 /** A permission page an app opened and nobody answered. */
 export interface HaravanSignInRequest {
+    /** The client id the app asked with. */
+    readonly clientId: string
     /** When the page was opened. */
     readonly at: string
     /** The id of the page. */

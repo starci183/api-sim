@@ -65,6 +65,7 @@ const authorize = (request: SimulationRequest, context: SimulationContext<SapoSt
     context.state.signInRequests.push({
         id,
         at: context.now().toISOString(),
+        clientId: query.get("client_id") ?? "",
         redirectUri,
         scopes: (query.get("scope") ?? "").split(",").filter((scope) => scope !== ""),
         store: storeAddress(context),
