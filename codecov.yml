@@ -56,6 +56,7 @@ component_management:
     - component_id: platform
       name: platform
       paths:
+        - "be/src/modules/domain/key-vendors/**"
         - "be/src/modules/platform/*/**"
         - "be/src/modules/projections/*/**"
     - component_id: tier-b
@@ -64,6 +65,7 @@ component_management:
         - "be/src/modules/domain/access-keys/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
+        - "be/src/modules/domain/key-vendors/**"
         - "be/src/modules/domain/liveness/**"
         - "be/src/modules/domain/mcp/**"
         - "be/src/modules/domain/meta/**"
