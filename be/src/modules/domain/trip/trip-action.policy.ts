@@ -1,9 +1,5 @@
-import type {
-    SimulationAction,
-    SimulationActionResult,
-    SimulationContext,
-    SimulationDeliveryId,
-} from "@modules/platform/simulation"
+import { lodgingDay, lodgingDone } from "@modules/domain/lodging"
+import type { SimulationAction, SimulationActionResult, SimulationContext } from "@modules/platform/simulation"
 import { tripAddMessage, tripChatGone, tripChatOf } from "./trip-chat.policy"
 import { tripCancelled, tripChanged, tripCreated, tripGuestMessage } from "./trip-event.policy"
 import { tripInput, tripRefused } from "./trip-input.policy"
@@ -21,13 +17,6 @@ import { TRIP_MESSAGES } from "./messages/trip.messages"
 const DAY_MS = 86_400_000
 // the simulator books two weeks ahead
 const LEAD_DAYS = 14
-
-const made = (ids: ReadonlyArray<SimulationDeliveryId>, result: unknown): SimulationActionResult => ({
-    deliveryIds: ids.filter((id): id is string => id !== null),
-    result,
-})
-
-const day = (at: number): string => new Date(at).toISOString().slice(0, 10)
 
 const known = (context: SimulationContext<TripState>, profileId: string): void => {
     if (!context.profiles.some((profile) => profile.id === profileId)) throw tripRefused("There is no such profile.")
@@ -51,8 +40,8 @@ const book = (input: unknown, context: SimulationContext<TripState>): Simulation
         tripReservationId: String(context.nextNumber("reservation", first)),
         profileId: body.profileId,
         stay: {
-            checkIn: day(arrival),
-            checkOut: day(arrival + (body.nights ?? 2) * DAY_MS),
+            checkIn: lodgingDay(arrival),
+            checkOut: lodgingDay(arrival + (body.nights ?? 2) * DAY_MS),
             rooms: body.rooms ?? 1,
             adults: body.adults ?? 2,
             roomTypeCode: body.roomTypeCode ?? "DLX",
@@ -65,7 +54,7 @@ const book = (input: unknown, context: SimulationContext<TripState>): Simulation
         createdAt: context.now().toISOString(),
     }
     context.state.bookings.push(booking)
-    return made([tripCreated(context, booking)], booking)
+    return lodgingDone([tripCreated(context, booking)], booking)
 }
 
 const change = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
@@ -76,10 +65,10 @@ const change = (input: unknown, context: SimulationContext<TripState>): Simulati
     if (hard) {
         const start = Date.parse(`${booking.stay.checkIn}T00:00:00Z`)
         const booked = Math.round((Date.parse(`${booking.stay.checkOut}T00:00:00Z`) - start) / DAY_MS)
-        booking.stay = { ...booking.stay, checkOut: day(start + (body.nights ?? booked + 1) * DAY_MS) }
+        booking.stay = { ...booking.stay, checkOut: lodgingDay(start + (body.nights ?? booked + 1) * DAY_MS) }
     }
     if (body.remark !== undefined) booking.stay = { ...booking.stay, remark: body.remark }
-    return made([tripChanged(context, booking, hard)], booking)
+    return lodgingDone([tripChanged(context, booking, hard)], booking)
 }
 
 const cancel = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
@@ -88,13 +77,13 @@ const cancel = (input: unknown, context: SimulationContext<TripState>): Simulati
     const booking = openBooking(context, body.reservationId)
     booking.status = "Cancelled"
     const terms = { penalty: body.penalty ?? 0, outsidePolicy: body.outsidePolicy === true }
-    return made([tripCancelled(context, booking, terms)], booking)
+    return lodgingDone([tripCancelled(context, booking, terms)], booking)
 }
 
 const repeat = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
     const body = tripInput(input, tripRepeatSchema, '{"reservationId": text}')
     const booking = openBooking(context, body.reservationId)
-    return made([tripCreated(context, booking)], booking)
+    return lodgingDone([tripCreated(context, booking)], booking)
 }
 
 const messages = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
@@ -105,7 +94,7 @@ const messages = (input: unknown, context: SimulationContext<TripState>): Simula
     const sample = TRIP_MESSAGES.vi["example.message"] ?? ""
     const text = body.text === undefined || body.text === "" ? sample : body.text
     const message = tripAddMessage(context, chat, { from: "Guest", type: 0, content: { text } })
-    return made([tripGuestMessage(context, chat, message)], { chatGroupId: chat.chatGroupId, message })
+    return lodgingDone([tripGuestMessage(context, chat, message)], { chatGroupId: chat.chatGroupId, message })
 }
 
 const closeChat = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
@@ -116,7 +105,7 @@ const closeChat = (input: unknown, context: SimulationContext<TripState>): Simul
     const content = { operator: "TripCustomerService", tip, content: [] }
     const message = tripAddMessage(context, chat, { from: "System", type: 1003, content })
     chat.closed = true
-    return made([tripGuestMessage(context, chat, message)], chat)
+    return lodgingDone([tripGuestMessage(context, chat, message)], chat)
 }
 
 /** What a traveller or Trip.com's service does. */

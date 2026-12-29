@@ -60,7 +60,7 @@ Tài liệu của Trip.com không nói những điểm sau, giả lập tự ch�
 
 ## Chưa có
 
-- Câu app trả lời cho một đặt phòng hiện trong webhook nhưng chưa đổi trạng thái đặt phòng; dùng `reservationInfoNotify` để đặt trạng thái và `supplierReservationId`.
+- Câu trả lời của app cho đặt, đổi, huỷ phòng được ghi vào đặt phòng (trạng thái, `supplierReservationId`, `hotelConfirmationNo`); `reservationInfoNotify` sửa lại về sau.
 - Khách gửi ảnh, luồng `OnHold` và `Commit`.
 - Đánh giá của khách: API này không có lời gọi đọc hay trả lời.
 - Không có lời gọi liệt kê đặt phòng hay tin nhắn: tài liệu không có.

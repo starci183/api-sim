@@ -19,6 +19,7 @@ import { META_ERROR_KINDS, META_MESSAGES, META_VENDOR } from "@modules/domain/me
 import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/domain/tiktok"
 import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
+import { TRAVELOKA_ERROR_KINDS, TRAVELOKA_MESSAGES, TRAVELOKA_VENDOR } from "@modules/domain/traveloka"
 import { TRIP_ERROR_KINDS, TRIP_MESSAGES, TRIP_VENDOR } from "@modules/domain/trip"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
@@ -52,6 +53,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
             TRIP_MESSAGES,
+            TRAVELOKA_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
         ],
@@ -73,6 +75,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
             TRIP_ERROR_KINDS,
+            TRAVELOKA_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
         ],
@@ -90,6 +93,15 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
     SimulationModule.register({
         isGlobal: true,
         ...options.simulation,
-        vendors: [SEPAY_VENDOR, META_VENDOR, GOOGLE_VENDOR, TIKTOK_VENDOR, ZALO_VENDOR, TELEGRAM_VENDOR, TRIP_VENDOR],
+        vendors: [
+            SEPAY_VENDOR,
+            META_VENDOR,
+            GOOGLE_VENDOR,
+            TIKTOK_VENDOR,
+            ZALO_VENDOR,
+            TELEGRAM_VENDOR,
+            TRIP_VENDOR,
+            TRAVELOKA_VENDOR,
+        ],
     }),
 ]

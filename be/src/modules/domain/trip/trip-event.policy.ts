@@ -1,10 +1,10 @@
+import { lodgingName, lodgingNights } from "@modules/domain/lodging"
 import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
 import type { TripBooking, TripChat, TripMessage, TripState } from "./trip.contracts"
 import { TRIP_MESSAGES } from "./messages/trip.messages"
 
 const LANGUAGE = "en-US"
 const TAX_PERCENT = 10
-const DAY_MS = 86_400_000
 
 /** The address of one call, absent for the one address of the app. */
 interface TripAddress {
@@ -38,15 +38,8 @@ interface TripGuest {
 /** The given and family name of a person, as Trip.com sends them: the last word of a Vietnamese name is the given one. */
 const namesOf = (context: SimulationContext<TripState>, profileId: string): TripGuest => {
     const person = context.profiles.find((profile) => profile.id === profileId)
-    const words = (person?.name ?? "").split(" ")
-    return { person, firstName: words.at(-1) ?? "", lastName: words.slice(0, -1).join(" ") }
-}
-
-/** The calendar days from check-in up to the day before check-out. */
-const nightsOf = ({ stay }: TripBooking): Array<string> => {
-    const start = Date.parse(`${stay.checkIn}T00:00:00Z`)
-    const count = Math.round((Date.parse(`${stay.checkOut}T00:00:00Z`) - start) / DAY_MS)
-    return Array.from({ length: count }, (_, index) => new Date(start + index * DAY_MS).toISOString().slice(0, 10))
+    const { given, family } = lodgingName(person?.name ?? "")
+    return { person, firstName: given, lastName: family }
 }
 
 /**
@@ -58,7 +51,7 @@ const bookingBody = (context: SimulationContext<TripState>, booking: TripBooking
     const room = context.state.rooms.find((each) => each.roomTypeCode === stay.roomTypeCode)
     const nightBefore = room?.nightBeforeTax ?? 0
     const nightAfter = Math.round((nightBefore * (100 + TAX_PERCENT)) / 100)
-    const nights = nightsOf(booking)
+    const nights = lodgingNights(stay.checkIn, stay.checkOut)
     const { person, firstName, lastName } = namesOf(context, profileId)
     return {
         languageCode: LANGUAGE,

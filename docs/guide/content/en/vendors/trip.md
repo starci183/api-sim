@@ -60,7 +60,7 @@ Trip.com documents none of these; the simulator chose:
 
 ## Missing
 
-- The app's answer to a booking is shown with the webhook but does not yet change the booking; use `reservationInfoNotify` to set the status and `supplierReservationId`.
+- The app's answer to a booking, a change or a cancel sets the status, `supplierReservationId` and `hotelConfirmationNo` of the booking; `reservationInfoNotify` sets them later.
 - Guest pictures, the `OnHold` and `Commit` flow.
 - Guest reviews: this API has no call to read or answer them.
 - No call lists bookings or messages: none is documented.
