@@ -63,6 +63,8 @@ export interface MessengerPhoneView {
     readonly isSeen: boolean
     /** The buttons the Page offers under its last message. */
     readonly replies: ReadonlyArray<PhoneReply>
+    /** Given, the talk shows its beginning, and goes back there when this changes; left out, it stays at its end. */
+    readonly topOf?: string | undefined
     /** What stands in the field, not sent yet. */
     readonly draft: string
     readonly screen: PhoneScreen
@@ -126,7 +128,12 @@ const Head = ({ props }: Shown): ReactElement => (
 )
 
 const Thread = ({ props }: Shown): ReactElement => (
-    <PhoneChatThread app="messenger" label={props.words.thread}>
+    <PhoneChatThread
+        key={props.topOf}
+        app="messenger"
+        label={props.words.thread}
+        opensAtTop={props.topOf !== undefined}
+    >
         <Head props={props} />
         <PhoneChatGroups app="messenger" talk={props} />
         {props.sent === null ? null : <div className={MESSENGER_PHONE.sent}>{props.sent}</div>}

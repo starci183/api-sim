@@ -24,7 +24,7 @@
     "@nestjs/platform-express": "11.2.7",
     "@nestjs/swagger": "11.4.8",
     "@nestjs/typeorm": "11.0.3",
-    "@starci/auth": "0.9.7",
+    "@starci/auth": "0.9.8-dev.1",
     "@starci/common": "1.0.4",
     "@starci/nest-kit": "0.2.10",
     "@starci/object-storage": "0.3.6",
