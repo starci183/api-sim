@@ -80,7 +80,8 @@ export const buildWiringProof = (): WiringProof => ({
         },
     },
     overrides: [
-        { token: dataSourceToken("core"), value: { manager: {} } },
+        // The database module reads the pool of the driver to guard it; a double without a pool is left alone.
+        { token: dataSourceToken("core"), value: { driver: {}, manager: {} } },
         { token: OBJECT_STORAGE, value: {} },
         { token: OWN_TOKEN_VERIFIER, value: () => ({ ok: false }) },
         { token: ACCESS_TOKEN_VERIFIER, value: () => ({ ok: false }) },
