@@ -20,6 +20,7 @@ import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/dom
 import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
@@ -52,6 +53,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TELEGRAM_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
+            SCENARIOS_MESSAGES,
         ],
     }),
     ErrorsModule.register({
@@ -72,6 +74,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TELEGRAM_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
+            SCENARIOS_ERROR_KINDS,
         ],
     }),
     CqrsModule.register({ isGlobal: true }),

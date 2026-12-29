@@ -6,6 +6,7 @@ const SEED: Readonly<Record<string, string>> = {
     "seed.oaDescription": "Tiệm thử nghiệm, không phải doanh nghiệp thật.",
     "seed.customerHello": "Cho mình hỏi lịch hẹn ngày mai còn chỗ không?",
     "example.message": "Shop còn hàng không?",
+    "example.sample": "Dạ còn ạ.",
     "seed.customerFile": "ghi-chu-khach.txt",
     "seed.customerFileText": "Ghi chú của khách, dữ liệu mẫu.",
     "seed.templateReminder": "Lịch hẹn khách",
