@@ -1,17 +1,15 @@
 # The art direction of every picture of the app (contexts/media/brand/base-fields.yaml): `starci app draw <shot>` joins it with shots/<shot>.yaml.
 # Change a word of basePrompt, raise its version, draw the pictures again. A value that holds a colour stands in quotes: ` #` starts a comment in YAML.
 basePrompt:
-  version: 1
-  medium: calm, flat editorial illustration with soft shading, on a plain off-white ground
-  line: thin, clean, dark-grey outlines of one even weight
-  colour: "off-white and light grey; TODO(brand) (the brand colour in words and as #RRGGBB) is the one accent, on one thing"
-  light: soft daylight from the upper left, a pale shadow under the subject and nowhere else
-  shape: simple rounded shapes, one clear silhouette that still reads at 120 px; people are flat figures with plain, faceless heads
+  version: 2
+  medium: a tabletop architect's model cut by hand from thick matte card and paper, photographed straight on in a studio, with real folds, glue tabs and cut edges
+  line: no drawn outlines; edges are the pale cut sides of the card, a millimetre or two thick, with now and then a slightly uneven cut
+  colour: "warm cream (#F4EFE6) and light card-brown (#D8C7AE) for nearly everything, soft grey (#C9CCCB) for what stands behind; deep teal (#0F766E) is the one accent, on
+    one thing only"
+  texture: fine paper grain, visible on every surface; the ground is one sheet of the same cream paper with no edge in sight
+  light: one large soft window from the upper left, short soft shadows to the lower right, no second shadow
+  shape: plain house-like blocks and flat fronts with simple gables, doors and square windows; a front is one flat sheet held up by thin raw wooden struts; the thing still reads at 120 px
   margin: 10               # percent of the shorter side kept empty on each side; `starci app draw` measures it in the picture, no prompt says it
-  # texture: paper grain, print dots, brush marks; leave it out when there is none
-  # characters:            # only when the product has its own; each is drawn only when a shot's subject names it
-  #   <name>: what it looks like, mark by mark, and what it is like
-  # references:            # approved pictures in references/, in the order they are sent
-  #   - { file: references/<name>.png, use: what to take from it, keep: strict }   # strict: copy it exactly; loose: the feeling only
-  negative: [text, letters, numbers, logo, watermark, user interface, human face, extra limbs, 3D render, clay, glossy plastic, photo texture, neon, busy background, cropped subject]
+  negative: [text, letters, numbers, logo, brand mark, watermark, sign with writing, user interface, screen, laptop, phone, person, face, robot, cloud symbol, glossy plastic, clay, glass,
+      neon, purple, gradient background, glow, lens blur over the subject, busy background, cropped subject]
 ratio: "1:1"
