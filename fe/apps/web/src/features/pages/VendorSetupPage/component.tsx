@@ -21,8 +21,8 @@ export type VendorSetupPageBaseProps = { readonly props: SetupHeader }
 
 /** The sample phone beside the settings of each; it reads the shop on screen itself. */
 const PHONES: Readonly<Record<SetupVendor, ReactElement>> = {
-    zalo: <ZaloPhone />,
-    meta: <MessengerPhone />,
+    zalo: <ZaloPhone opensAtTop />,
+    meta: <MessengerPhone opensAtTop />,
     telegram: <TelegramPhone />,
 }
 

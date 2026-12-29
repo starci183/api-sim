@@ -59,6 +59,8 @@ export interface ZaloPhoneView {
     readonly welcome?: ZaloWelcome
     /** The messages in the order they were said, those one side wrote in a row together. */
     readonly groups: ReadonlyArray<ReadonlyArray<ZaloMessage>>
+    /** Given, the talk shows its beginning, and goes back there when this changes; left out, it stays at its end. */
+    readonly topOf?: string | undefined
     /** What stands in the field, not sent yet. */
     readonly draft: string
     readonly screen: PhoneScreen
@@ -98,7 +100,14 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
     const lastAnswer = props.groups.findLast((group) => group[0]?.side === "account")?.at(-1)?.id
     const { welcome } = props
     return (
-        <div className={ZALO_PHONE.thread} role="log" aria-label={props.words.thread} tabIndex={0}>
+        <div
+            key={props.topOf}
+            className={ZALO_PHONE.thread}
+            data-opens={props.topOf === undefined ? undefined : "top"}
+            role="log"
+            aria-label={props.words.thread}
+            tabIndex={0}
+        >
             <div className={ZALO_PHONE.talk}>
                 {welcome === undefined ? null : (
                     <div className={ZALO_PHONE.welcome}>

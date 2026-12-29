@@ -49,11 +49,11 @@ export const META_COPY = {
 export const META_SEED_COPY = {
     pageName: "Tiệm Mẫu",
     pageCategory: "Cửa hàng",
-    askSize: "Shop ơi, áo thun trắng còn size M không ạ?",
+    askSize: "Shop ơi, mẫu này còn không ạ?",
     answerSize: "Dạ còn ạ, giá 150.000đ.",
     askShipping: "Cho mình hỏi phí ship.",
     askColor: "Mẫu này còn màu xanh không?",
-    newStock: "Hàng mới về: áo thun cotton, nhiều màu.",
+    newStock: "Hàng mới về, mời bạn ghé xem.",
     askPrice: "Giá bao nhiêu vậy shop?",
     praise: "Đẹp quá!",
     hours: "Cuối tuần tiệm mở cửa từ 8 giờ.",
