@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { useGetSimClockSwr, usePostSimClockSwr, usePostSimResetSwr, usePutSimRetrySpeedSwr } from "@/hooks/swr"
-import { VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import type { SimulationClockMove, SimulationRetrySpeed } from "@/modules/types"
 import { useSimulationWrite } from "./useSimulationWrite"
 import { useVendorView } from "./useVendorView"
@@ -39,7 +39,7 @@ export const useVendorTime = (vendor: VendorId): VendorTimeRead => {
     const [hours, setHours] = useState("2")
     const typed = Number(hours.trim().replace(",", "."))
     const isHoursWrong = !(typed > 0 && Number.isFinite(typed))
-    const name = VENDOR_NAMES[vendor]
+    const name = VENDORS[vendor].name
 
     const move = async (change: SimulationClockMove): Promise<void> => {
         await write({ run: () => postClock.trigger(change), failed: t("failedClock") })

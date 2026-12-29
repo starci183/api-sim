@@ -2,7 +2,7 @@ schema: 2
 kind: overlay
 title: Menu của người đang dùng
 area: frame
-source: fe/apps/web/src/components/blocks/SiteNavigation
+source: fe/apps/web/src/components/blocks/SiteBar
 at: /overview
 purpose: Người dùng đổi người đang đóng vai, đổi ngôn ngữ, hoặc đăng xuất khỏi tài khoản thật của mình.
 parts:

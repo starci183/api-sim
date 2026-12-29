@@ -4,13 +4,13 @@ title: Khung ứng dụng
 area: frame
 source: fe/apps/web/src/features/layouts/WorkspaceLayout
 at: /overview
-purpose: Khung của mọi trang trong công cụ, luôn có dải cảnh báo đây không phải trang thật của hãng.
+purpose: Khung của mọi trang trong công cụ, luôn nói đây không phải trang thật của hãng.
 parts:
   warning:
-    title: Dải cảnh báo giả lập
-    component: Alert
+    title: Câu cảnh báo giả lập, trong thanh trên
+    component: Badge
     pick: none
-    why: Không dòng nào của bảng chọn nói về câu cố định; dải này đứng trên mọi trang trừ các trang Preview, và không đóng được
+    why: Không dòng nào của bảng chọn nói về câu cố định; câu này có trên mọi trang trừ các trang Preview, và không đóng được
   bar:
     title: Thanh trên
     component: TopBar

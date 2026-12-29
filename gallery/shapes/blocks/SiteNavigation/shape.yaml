@@ -4,25 +4,33 @@ title: Thanh bên
 area: frame
 source: fe/apps/web/src/components/blocks/SiteNavigation
 at: /overview
-purpose: Người tích hợp đi giữa các nơi của công cụ trên màn hình rộng, và biết mình đang đóng vai ai.
+purpose: Người tích hợp đi giữa các nơi của công cụ trên màn hình rộng, và thu thanh lại khi cần chỗ.
 parts:
   places:
-    title: Các nơi, chia ba nhóm
-    shows: Tổng quan và Nhật ký, năm hãng với logo, Kết nối AI
-    actions: [Mở một nơi]
+    title: Tổng quan và Nhật ký, rồi các hãng theo nhóm
+    actions: [Mở một nơi, Thu nhỏ menu, Mở rộng menu]
     component: Sidebar
     pick: "sidebar.choose.places:sidebar"
-  person:
-    title: Người đang đóng vai, ở chân thanh
-    actions: [Mở menu của người đang dùng]
-    component: Popover
-    pick: "menu.choose.placement:account"
+  connect:
+    title: Kết nối AI, ở chân thanh
+    was: [person]
+    actions: [Mở Kết nối AI]
+    component: ListBox
+    pick: "sidebar.choose.places:sidebar"
 shapes:
-  playing:
-    title: Đã đăng nhập
-    has: [places, person]
-    covers: [đang đóng vai một người, chưa chọn người đóng vai]
+  open:
+    title: Mở rộng
+    was: [playing]
+    has: [places, connect]
     loading: false
     widths: [1440]
-considered: []
+  folded:
+    title: Thu nhỏ, chỉ còn biểu tượng
+    has: [places]
+    loading: false
+    widths: [1440]
+considered:
+  - option: Năm hãng trong một danh sách không chia nhóm
+    chosen: false
+    why: Số hãng còn tăng, một danh sách dài thì khó tìm
 review: null

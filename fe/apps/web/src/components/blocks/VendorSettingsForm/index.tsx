@@ -6,7 +6,7 @@ import { useWatch } from "react-hook-form"
 import { useVendorSettingsForm } from "@/hooks/rhf"
 import { useIsVendorDown, useVendorSettings, useVendorView } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
-import { VENDOR_COMPANIES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import type { SimulationSettingField } from "@/modules/types"
 import { VendorSettingsFormBase, type SettingsFormField } from "./component"
 
@@ -45,7 +45,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
         values: { ...view?.settings.values },
     })
     const typed = useWatch({ control: form.control })
-    const vendor = VENDOR_COMPANIES[props.vendor]
+    const vendor = VENDORS[props.vendor].company
     const nameOf = (path: string, fallback: string): string => {
         const key = `${props.vendor}.${path}`
         return names.has(key) ? names(key) : fallback

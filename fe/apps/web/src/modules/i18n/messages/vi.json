@@ -65,12 +65,11 @@
       "vendors": "Hãng",
       "webhookSet": "Webhook đã điền",
       "webhookMissing": "Chưa điền webhook",
-      "link": "Nối",
       "connect": "Kết nối AI",
       "docs": "Tài liệu",
       "more": "Thêm",
       "closeSheet": "Đóng",
-      "playing": "Người đang đóng vai",
+      "playing": "Đang đóng vai",
       "noPerson": "Chưa chọn người đóng vai",
       "accountMenu": "Người đóng vai và tài khoản",
       "playingFake": "Đang đóng vai (người giả)",
@@ -86,7 +85,14 @@
       "yourAccountLong": "Tài khoản của bạn (dùng để vào api-sim)",
       "signOut": "Đăng xuất",
       "needProfile": "Chọn người đóng vai trước đã, đang chuyển tới trang chọn",
-      "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập"
+      "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
+      "groups": {
+        "social": "Nhắn tin và mạng xã hội",
+        "sales": "Bán hàng và thanh toán"
+      },
+      "collapse": "Thu nhỏ menu",
+      "expand": "Mở rộng menu",
+      "sampleShop": "Tiệm Mẫu"
     },
     "code": {
       "copy": "Chép",
@@ -133,7 +139,7 @@
         "address": {
           "title": "Đổi địa chỉ gốc của hãng trong app",
           "done": "App gọi {vendor} gần nhất lúc {time}.",
-          "open": "Dùng địa chỉ trong bảng dưới đây hoặc bảng đổi tên miền."
+          "open": "Dùng địa chỉ của từng hãng trong danh sách này, hoặc bảng đổi tên miền."
         },
         "webhook": {
           "title": "Điền địa chỉ webhook",
@@ -148,21 +154,12 @@
           "action": "Mở {vendor}"
         }
       },
-      "vendorsTitle": "Năm hãng",
+      "vendorsTitle": "Các hãng",
       "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
-      "columns": {
-        "vendor": "Hãng",
-        "address": "Địa chỉ gọi",
-        "webhook": "Webhook về app",
-        "latest": "Lần gần nhất",
-        "mode": "Chế độ",
-        "open": "Mở"
-      },
       "copyAddress": "Chép địa chỉ {vendor}",
-      "webhookMissing": "Chưa điền",
-      "webhookMissingPhone": "Chưa điền webhook",
+      "webhookMissing": "Chưa điền webhook",
       "neverSent": "Chưa gửi lần nào",
-      "sentAt": "{status} lúc {time}",
+      "sentAt": "App trả {status} lúc {time}",
       "failedAt": "lúc {time}",
       "noAnswer": {
         "status": "Lỗi",
@@ -171,8 +168,8 @@
         "connection": "Không kết nối được",
         "refused": "Không gửi"
       },
-      "retriesLeft": "Còn gửi lại {count} lần",
-      "spent": "Đã hết lượt gửi lại",
+      "retriesLeft": "còn gửi lại {count} lần",
+      "spent": "đã hết lượt gửi lại",
       "connect": {
         "label": "Kết nối AI",
         "title": "Nối AI của bạn",
@@ -181,7 +178,9 @@
       "originsTitle": "Bảng đổi tên miền",
       "domains": "{count} tên miền",
       "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
-      "empty": "Chưa có hãng nào"
+      "empty": "Chưa có hãng nào",
+      "open": "Mở",
+      "side": "Nối app và AI"
     },
     "log": {
       "title": "Nhật ký",

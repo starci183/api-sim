@@ -11,5 +11,5 @@ export const overviewMetadata = async (): Promise<Metadata> =>
 /** The overview: how to connect and what each vendor does. */
 export const OverviewPage = async (): Promise<ReactElement> => {
     const t = await getTranslations("app.overview")
-    return <OverviewPageBase props={{ title: t("title") }} />
+    return <OverviewPageBase props={{ title: t("title"), side: t("side") }} />
 }

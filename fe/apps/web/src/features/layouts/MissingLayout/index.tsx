@@ -24,7 +24,6 @@ export const MissingLayout = async (props: MissingLayoutProps): Promise<ReactEle
             }
             member={
                 <SiteShell
-                    warning={t("warning")}
                     mainLabel={t("brand")}
                     navigationLabel={t("places")}
                     bar={<SiteBar />}

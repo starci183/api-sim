@@ -197,7 +197,7 @@ Khung chung, giống nhau ở mọi hãng:
 
 ```text
 +--------------------------------------------------------------+
-| GIẢ LẬP: không phải trang thật của hãng         (dải vàng)   |
+| api-sim  [GIẢ LẬP: không phải trang thật của hãng]  Tiệm An |
 +-----------+--------------------------------------------------+
 | SePay     |                                                  |
 | Facebook  |                                                  |
@@ -249,7 +249,7 @@ await sim.post("/_sim/sepay/transfers", { amount: 250000, content: "DH1024" })
 
 Một bản sao giống hệt trang đăng nhập Google hay Facebook đặt công khai thì dùng được làm công cụ lừa đảo, và repo sẽ bị gỡ. Các luật dưới đây bắt buộc với mọi thay đổi, và có test riêng.
 
-1. **Dải "Giả lập" luôn hiện** trên mọi màn hình trừ các trang Preview (`/preview` và `/<hãng>/preview`), kể cả trang đăng nhập. Không có cấu hình nào tắt được. Trang Preview không có dải này: nó nằm trong thanh của api-sim, có logo và tên, và không có ô nào để nhập mật khẩu, OTP hay số thẻ. Trang Cấu hình của các hãng và các trang cấp quyền thì luôn có dải. Tiêu đề tab của mọi trang bắt đầu bằng "[api-sim]", của trang cấp quyền bằng "[Giả lập]".
+1. **Câu "GIẢ LẬP: không phải trang thật của hãng" luôn hiện** trên mọi màn hình trừ các trang Preview (`/preview` và `/<hãng>/preview`). Không có cấu hình nào tắt được, không có nút đóng. Trong ứng dụng, câu này nằm ở thanh trên cùng, trên điện thoại là dòng ngay dưới tên trang. Ở trang giới thiệu, trang đăng nhập và các trang cấp quyền, nó là một dải ngang trên cùng. Trang Preview không có câu này: nó nằm trong thanh của api-sim, có logo và tên, và không có ô nào để nhập mật khẩu, OTP hay số thẻ. Trang Cấu hình của các hãng và các trang cấp quyền thì luôn có. Tiêu đề tab của mọi trang bắt đầu bằng "[api-sim]", của trang cấp quyền bằng "[Giả lập]".
 2. **Không có ô mật khẩu, OTP hay số thẻ trên màn hình của hãng.** Đăng nhập ở đó là chọn một hồ sơ. Ô mật khẩu chỉ có ở trang đăng nhập của chính bộ giả lập, trang này không giống hãng nào.
 3. **Logo của hãng chỉ để nhận ra hãng.** Nó đứng cạnh tên hãng, đúng hình và màu của chủ nó, không bao giờ thay cho logo của api-sim. Không chép phông chữ hay ảnh của hãng. Điện thoại ở các trang Preview theo đúng số đo màn hình của hãng, tự vẽ tay, nội dung là bịa; ngoài đó không trang nào chép nguyên trang của hãng. Màn cấp quyền có logo hãng thì vẫn có dải "Giả lập", dòng "Xin quyền giả lập" và không có ô nào để nhập mật khẩu, OTP hay số thẻ.
 4. **Mặc định chỉ nghe ở `127.0.0.1`**, trừ khi người vận hành bật chế độ công khai. Từ chối yêu cầu có `Host` lạ, để trang web khác không lợi dụng trình duyệt gọi vào. Cổng của một hãng nhận thêm tên miền thật của chính hãng đó, vì có ứng dụng đổi địa chỉ nhưng giữ nguyên `Host`. Mở ra mạng ngoài phải bật rõ và có cảnh báo.
@@ -467,7 +467,7 @@ Nguồn: [webhook](https://developers.zalo.me/docs/official-account/webhook/tong
 
 | Chặng                        | Đã có                                                                                    | Chưa làm                                                                  |
 | ---------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 0. Khung chung               | Cổng hãng, kho dữ liệu, nhật ký, đồng hồ, webhook và gửi lại, năm chế độ, API điều khiển | Dải và khung theo đúng mọi tiêu chí chưa được kiểm lại trên bản chạy thật |
+| 0. Khung chung               | Cổng hãng, kho dữ liệu, nhật ký, đồng hồ, webhook và gửi lại, năm chế độ, API điều khiển | Câu "Giả lập" và khung theo đúng mọi tiêu chí chưa được kiểm lại trên bản chạy thật |
 | 1. SePay, Facebook/Instagram | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng, ảnh chụp trong README, ứng dụng mẫu                      |
 | 2. Google                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ Calendar, Sheets, Drive                                            |
 | 3. TikTok                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng                                                           |
@@ -478,7 +478,7 @@ Tiêu chí của từng chặng:
 
 ### Chặng 0: khung chung
 
-Máy chủ nhiều cổng, kho dữ liệu, nhật ký, đồng hồ, gửi webhook và gửi lại, năm chế độ, API điều khiển, khung màn hình có dải "Giả lập".
+Máy chủ nhiều cổng, kho dữ liệu, nhật ký, đồng hồ, gửi webhook và gửi lại, năm chế độ, API điều khiển, khung màn hình có câu "Giả lập".
 
 Xong khi: một hãng rỗng chạy được qua toàn bộ khung, và các test an toàn ở [mục 14](#14-kiểm-thử) đều qua.
 
@@ -524,7 +524,7 @@ Repo đã công khai với giấy phép MIT. Sau chặng 1, trước khi giới 
 | Năm chế độ    | Từng hãng, từng chế độ, cả hai chiều                                                                            |
 | Gửi lại       | Đúng số lần, đúng khoảng cách, đúng điều kiện dừng, chạy bằng đồng hồ tua                                       |
 | Màn hình      | Bấm hết luồng chính ở hai kích thước                                                                            |
-| An toàn       | Dải "Giả lập" có trên mọi trang trừ các trang Preview; không có ô `password`; `Host` lạ bị từ chối; webhook tới tên miền thật bị chặn |
+| An toàn       | Câu "Giả lập" có trên mọi trang trừ các trang Preview; không có ô `password`; `Host` lạ bị từ chối; webhook tới tên miền thật bị chặn |
 
 Test chữ ký phải tự tính riêng. Nếu dùng chung hàm, hàm sai thì test vẫn qua.
 

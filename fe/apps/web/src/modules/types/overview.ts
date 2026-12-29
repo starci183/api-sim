@@ -1,5 +1,5 @@
 /** The id of a vendor, spelled here because the types stand below the configuration. */
-type OverviewVendorId = "sepay" | "meta" | "google" | "tiktok" | "zalo"
+type OverviewVendorId = "zalo" | "meta" | "tiktok" | "google" | "sepay"
 
 /** Send a webhook again. */
 interface ReplayCommand {
@@ -20,7 +20,7 @@ export interface OverviewAttention {
     readonly command: ReplayCommand | RestoreCommand
 }
 
-/** The newest webhook of a vendor as one cell of the table says it. */
+/** The newest webhook of a vendor as its row says it. */
 export interface OverviewLatest {
     /** The failing status or failure, drawn as a chip, or an empty string. */
     readonly failure: string
@@ -29,7 +29,7 @@ export interface OverviewLatest {
     readonly note: string
 }
 
-/** One vendor as a row of the table. */
+/** One vendor as a row of its group. */
 export interface OverviewRow {
     readonly id: OverviewVendorId
     readonly name: string

@@ -65,12 +65,11 @@
       "vendors": "Vendors",
       "webhookSet": "Webhook set",
       "webhookMissing": "No webhook yet",
-      "link": "Connect",
       "connect": "Connect AI",
       "docs": "Docs",
       "more": "More",
       "closeSheet": "Close",
-      "playing": "The person you play",
+      "playing": "You are playing",
       "noPerson": "No person chosen yet",
       "accountMenu": "Person played and account",
       "playingFake": "You are playing (made-up person)",
@@ -86,7 +85,14 @@
       "yourAccountLong": "Your account (signs in to api-sim)",
       "signOut": "Sign out",
       "needProfile": "Choose who to play first, taking you there",
-      "needSignIn": "Sign in first, going to the sign-in page"
+      "needSignIn": "Sign in first, going to the sign-in page",
+      "groups": {
+        "social": "Messaging and social",
+        "sales": "Sales and payments"
+      },
+      "collapse": "Shrink the menu",
+      "expand": "Widen the menu",
+      "sampleShop": "Tiệm Mẫu"
     },
     "code": {
       "copy": "Copy",
@@ -133,7 +139,7 @@
         "address": {
           "title": "Point your app at the simulator",
           "done": "Your app last called {vendor} at {time}.",
-          "open": "Use an address in the table below, or the domain table."
+          "open": "Use the address of each vendor in this list, or the domain table."
         },
         "webhook": {
           "title": "Enter a webhook address",
@@ -148,21 +154,12 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Five vendors",
+      "vendorsTitle": "Vendors",
       "shared": "Sample data is shared by everyone on this install.",
-      "columns": {
-        "vendor": "Vendor",
-        "address": "Address to call",
-        "webhook": "Webhook to your app",
-        "latest": "Latest try",
-        "mode": "Mode",
-        "open": "Open"
-      },
       "copyAddress": "Copy the {vendor} address",
-      "webhookMissing": "Not set",
-      "webhookMissingPhone": "No webhook set",
+      "webhookMissing": "No webhook yet",
       "neverSent": "Never sent",
-      "sentAt": "{status} at {time}",
+      "sentAt": "App answered {status} at {time}",
       "failedAt": "at {time}",
       "noAnswer": {
         "status": "Error",
@@ -171,8 +168,8 @@
         "connection": "Not reachable",
         "refused": "Not sent"
       },
-      "retriesLeft": "Retries left: {count}",
-      "spent": "No retries left",
+      "retriesLeft": "retries left: {count}",
+      "spent": "no retries left",
       "connect": {
         "label": "Connect AI",
         "title": "Connect your AI",
@@ -181,7 +178,9 @@
       "originsTitle": "Domain table",
       "domains": "Domains: {count}",
       "error": "Could not read from the api-sim server.",
-      "empty": "No vendors yet"
+      "empty": "No vendors yet",
+      "open": "Open",
+      "side": "Connect your app and your AI"
     },
     "log": {
       "title": "Log",

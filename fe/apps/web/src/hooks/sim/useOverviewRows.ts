@@ -1,7 +1,7 @@
 "use client"
 
 import { useFormatter, useTranslations } from "next-intl"
-import { VENDOR_NAMES } from "@/modules/config"
+import { VENDORS } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
 import type { OverviewLatest, OverviewRow, SimulationDelivery } from "@/modules/types"
 import { lastAttemptOf, retriesRemaining } from "@/modules/simulation"
@@ -32,10 +32,10 @@ export const useOverviewRows = (): ((vendors: ReadonlyArray<OverviewVendorRead>)
     return (vendors) =>
         vendors.map(({ id, summary, latest }) => ({
             id,
-            name: VENDOR_NAMES[id],
+            name: VENDORS[id].name,
             path: APP_ROUTES[id],
             origin: summary.origin,
-            copyLabel: t("copyAddress", { vendor: VENDOR_NAMES[id] }),
+            copyLabel: t("copyAddress", { vendor: VENDORS[id].name }),
             webhook: summary.webhookUrl,
             latest: latestOf(latest),
             mode: modes(summary.mode.mode),
