@@ -21,7 +21,7 @@
           "provider": "postgres"
         }
       ],
-      "optionalSlots": ["be.contract.openapi"]
+      "optionalSlots": ["be.contract.openapi", "be.contract.mcp-tools"]
     },
     "fe": {
       "grammar": "core",

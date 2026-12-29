@@ -1,8 +1,9 @@
-import { Module, type DynamicModule, type Type } from "@nestjs/common"
+import { Module, type DynamicModule, type Provider } from "@nestjs/common"
 import { ControlActionService } from "./control-action.service"
 import { ControlProfileService } from "./control-profile.service"
 import { ControlSetupService } from "./control-setup.service"
 import { ControlViewService } from "./control-view.service"
+import { CONTROL_ACTION, CONTROL_PROFILE, CONTROL_SETUP, CONTROL_VIEW } from "./control.decorators"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationContextsService } from "./simulation-context.service"
@@ -22,6 +23,14 @@ import { WebhookAttemptService } from "./webhook-attempt.service"
 import { WebhookProbeService } from "./webhook-probe.service"
 import { WebhookSenderService } from "./webhook-sender.service"
 
+/** The tokens the control services are injected by, each an alias of its class. */
+const CONTROL_ALIASES: Array<Provider> = [
+    { provide: CONTROL_ACTION, useExisting: ControlActionService },
+    { provide: CONTROL_PROFILE, useExisting: ControlProfileService },
+    { provide: CONTROL_SETUP, useExisting: ControlSetupService },
+    { provide: CONTROL_VIEW, useExisting: ControlViewService },
+]
+
 const PUBLIC = [
     ControlActionService,
     ControlProfileService,
@@ -34,8 +43,9 @@ const PUBLIC = [
 ]
 
 /** Every service of the engine, for a graph that is built without this module (the vendor harness of the specs). */
-export const SIMULATION_SERVICES: Array<Type<unknown>> = [
+export const SIMULATION_SERVICES: Array<Provider> = [
     ...PUBLIC,
+    ...CONTROL_ALIASES,
     RandomHexService,
     SimulationContextsService,
     SimulationLogService,
@@ -62,7 +72,15 @@ export class SimulationModule extends ConfigurableModuleClass {
             ...base,
             // The probe joins readiness, which only an app has: the vendor harness of the specs builds without it.
             providers: [...(base.providers ?? []), ...SIMULATION_SERVICES, VendorListenersProbeService],
-            exports: [...PUBLIC, SIMULATION_OPTIONS, ...(base.exports ?? [])],
+            exports: [
+                ...PUBLIC,
+                CONTROL_ACTION,
+                CONTROL_PROFILE,
+                CONTROL_SETUP,
+                CONTROL_VIEW,
+                SIMULATION_OPTIONS,
+                ...(base.exports ?? []),
+            ],
         }
     }
 }

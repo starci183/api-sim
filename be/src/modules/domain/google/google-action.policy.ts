@@ -1,4 +1,5 @@
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import { GOOGLE_MESSAGES } from "./messages/google.messages"
 import type { GoogleState } from "./google.contracts"
 import { writeCell } from "./google-a1.policy"
 import { eventResource, touchEvent } from "./google-event.policy"
@@ -120,10 +121,57 @@ const filesDelete = (input: unknown, context: SimulationContext<GoogleState>) =>
 
 /** What the person at the screen does at Google. */
 export const GOOGLE_ACTIONS: ReadonlyArray<SimulationAction<GoogleState>> = [
-    { name: "sign-in", run: signIn },
-    { name: "events", run: events },
-    { name: "events-delete", run: eventsDelete },
-    { name: "cells", run: cells },
-    { name: "files", run: files },
-    { name: "files-delete", run: filesDelete },
+    {
+        name: "sign-in",
+        summary: "A person answers the Google consent page the app opened.",
+        input: googleSignInSchema,
+        example: { requestId: "the id of a pending consent page", allow: true, profileId: "p-an" },
+        run: signIn,
+    },
+    {
+        name: "events",
+        summary: "A person adds or changes an event in a Google Calendar.",
+        input: googleEventActionSchema,
+        example: {
+            calendarId: "an@example.test",
+            summary: "Tu van khach hang",
+            start: "2026-01-20T03:00:00Z",
+            end: "2026-01-20T04:00:00Z",
+        },
+        run: events,
+    },
+    {
+        name: "events-delete",
+        summary: "A person deletes an event from a Google Calendar.",
+        input: googleEventDeleteSchema,
+        example: { calendarId: "an@example.test", eventId: "seedconsultation" },
+        run: eventsDelete,
+    },
+    {
+        name: "cells",
+        summary: "A person types into a cell of a Google Sheet.",
+        input: googleCellSchema,
+        example: {
+            spreadsheetId: "1Pbookings",
+            tab: GOOGLE_MESSAGES.vi["seed.tab"] ?? "",
+            row: 1,
+            column: 1,
+            value: "Khach moi",
+        },
+        run: cells,
+    },
+    {
+        name: "files",
+        summary: "A person adds a text file to their Drive.",
+        input: googleFileActionSchema,
+        example: { profileId: "p-an", name: "ghi-chu.txt", text: "Noi dung ghi chu" },
+        run: files,
+    },
+    {
+        name: "files-delete",
+        summary: "A person deletes a file from Drive.",
+        input: googleFileDeleteSchema,
+        example: { fileId: "1Pnote" },
+        run: filesDelete,
+    },
 ]

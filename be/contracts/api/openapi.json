@@ -24,6 +24,42 @@
         ],
         "type": "object"
       },
+      "ActionFormResponse": {
+        "properties": {
+          "example": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "input": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "method": {
+            "enum": [
+              "POST"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "vendor",
+          "method",
+          "path",
+          "input",
+          "example"
+        ],
+        "type": "object"
+      },
       "ActionRequest": {
         "description": "The input of an action: a JSON object the vendor's action checks itself.",
         "properties": {},
@@ -85,6 +121,67 @@
         },
         "type": "object"
       },
+      "CreatedMcpKeyResponse": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiresAt": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "lastUsedAt": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "revokedAt": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt",
+          "lastUsedAt",
+          "revokedAt",
+          "expiresAt",
+          "key"
+        ],
+        "type": "object"
+      },
       "DeliveryResponse": {
         "properties": {
           "attempts": {
@@ -105,6 +202,10 @@
                 "type": "null"
               }
             ]
+          },
+          "retriesLeft": {
+            "minimum": 0,
+            "type": "number"
           },
           "scheduleIsPublished": {
             "type": "boolean"
@@ -136,7 +237,8 @@
           "state",
           "attempts",
           "nextAttemptAt",
-          "scheduleIsPublished"
+          "scheduleIsPublished",
+          "retriesLeft"
         ],
         "type": "object"
       },
@@ -249,6 +351,102 @@
         "properties": {},
         "type": "object"
       },
+      "McpKeyPageResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/McpKeyResponse"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object"
+      },
+      "McpKeyResponse": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiresAt": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastUsedAt": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "revokedAt": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt",
+          "lastUsedAt",
+          "revokedAt",
+          "expiresAt"
+        ],
+        "type": "object"
+      },
+      "McpKeyRevokedResponse": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
       "ModeRequest": {
         "properties": {
           "errorKind": {
@@ -313,6 +511,19 @@
           "mode",
           "errorKind",
           "remaining"
+        ],
+        "type": "object"
+      },
+      "NewMcpKeyRequest": {
+        "properties": {
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
         ],
         "type": "object"
       },
@@ -521,6 +732,26 @@
         },
         "type": "object"
       },
+      "SignInOptionsResponse": {
+        "properties": {
+          "google": {
+            "type": "boolean"
+          },
+          "signup": {
+            "enum": [
+              "open",
+              "allowlist",
+              "closed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "google",
+          "signup"
+        ],
+        "type": "object"
+      },
       "SignupRequest": {
         "properties": {},
         "type": "object"
@@ -636,6 +867,46 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/_sim/actions": {
+      "get": {
+        "operationId": "control.listActions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ActionFormResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ListActions"
+        ]
+      }
+    },
     "/_sim/app/{vendor}": {
       "put": {
         "operationId": "control.setApp",
@@ -1752,6 +2023,40 @@
         "x-public-reason": "auth-handshake"
       }
     },
+    "/auth/options": {
+      "get": {
+        "operationId": "signInOptions.read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInOptionsResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [],
+        "summary": "",
+        "tags": [
+          "ReadSignInOptions"
+        ],
+        "x-public-reason": "catalog-read"
+      }
+    },
     "/auth/refresh": {
       "post": {
         "operationId": "auth.refresh",
@@ -1997,6 +2302,154 @@
           "Ready"
         ],
         "x-public-reason": "health"
+      }
+    },
+    "/mcp-keys": {
+      "get": {
+        "operationId": "mcpKeys.list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 40,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpKeyPageResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ListMcpKeys"
+        ]
+      },
+      "post": {
+        "operationId": "mcpKeys.create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewMcpKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedMcpKeyResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "CreateMcpKey"
+        ]
+      }
+    },
+    "/mcp-keys/{id}": {
+      "delete": {
+        "operationId": "mcpKeys.revoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpKeyRevokedResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "RevokeMcpKey"
+        ]
       }
     }
   },

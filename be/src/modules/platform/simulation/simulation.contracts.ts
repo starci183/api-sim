@@ -1,3 +1,5 @@
+import type { ActionInputSchema } from "./action-input.schema"
+
 /** The five ways a simulated vendor can behave. */
 export type SimulationMode = "normal" | "duplicate" | "slow" | "error" | "expired"
 
@@ -227,10 +229,52 @@ export interface SimulationActionResult {
 /** The outcome of an action, at once or later. */
 export type SimulationOutcome = SimulationActionResult | Promise<SimulationActionResult>
 
+/**
+ * A JSON Schema, as `z.toJSONSchema` writes it. A field whose legal values are things the vendor already has carries
+ * `x-sim-source` (on `items` for a list field): the list that offers the choices, as a dot path into `state` of
+ * `GET /_sim/state/<vendor>`, or `"profiles"` for `GET /_sim/profiles`. Lists met on the way are all walked
+ * (`posts.comments`); the value is the `id` of an element, or the element itself when the path ends in a text
+ * (`grants.profileId`).
+ */
+export type SimulationJsonSchema = Readonly<Record<string, unknown>>
+
+/** One input that the action accepts, given the data of a fresh simulator. */
+export type SimulationActionExample = Readonly<Record<string, unknown>>
+
+/** What a form needs to run one action. */
+export interface SimulationActionForm {
+    /** `<vendor>.<action>`: with a property path, a stable key to word the screen by. */
+    readonly id: string
+    /** The vendor id. */
+    readonly vendor: string
+    /** The HTTP method that runs it. */
+    readonly method: "POST"
+    /** The path of the control API that runs it. */
+    readonly path: string
+    /** The input the action takes. */
+    readonly input: SimulationJsonSchema
+    /** One example input; ids of things made at run time (a sign-in request, a publish) stand as placeholders. */
+    readonly example: SimulationActionExample
+}
+
+/** An action as the MCP server lists it: the form, and the words a model reads to choose it. */
+export interface SimulationActionDescription extends SimulationActionForm {
+    /** The action name, the `action` of `run_action`. */
+    readonly action: string
+    /** One line saying what it does. */
+    readonly summary: string
+}
+
 /** One thing the person at the screen, or a test, does at a vendor: `POST /_sim/<vendor>/<name>`. */
 export interface SimulationAction<State> {
     /** The last part of the action's control path. */
     readonly name: string
+    /** One line saying what it does. */
+    readonly summary: string
+    /** The input as a schema, every field described; the catalog publishes it as JSON Schema. */
+    readonly input: ActionInputSchema
+    /** One input the action accepts on the data of a fresh simulator. */
+    readonly example: SimulationActionExample
     /** Checks the body and throws `SimulationInputError` with a plain sentence when it is wrong. */
     run(input: unknown, context: SimulationContext<State>): SimulationOutcome
 }
@@ -302,6 +346,11 @@ export interface SimulationDelivery {
     readonly nextAttemptAt: string | null
     /** False when the retry waits are the simulator's own guess. */
     readonly scheduleIsPublished: boolean
+    /**
+     * How many retries the vendor's schedule still has beyond those already scheduled; 0 once delivered or failed. While the
+     * last retry waits it is 0 too, and `nextAttemptAt` names that try.
+     */
+    readonly retriesLeft: number
 }
 
 /** One line of the log. Secrets keep their last four characters only. */

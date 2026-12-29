@@ -1,3 +1,4 @@
+import { accessKeysEntities } from "@modules/domain/access-keys"
 import { identityEntities } from "@modules/domain/identity"
 import { httpSecurityEntities } from "@modules/platform/http-security"
 import type { EntityClass } from "./database.options"
@@ -10,4 +11,8 @@ import type { EntityClass } from "./database.options"
  */
 
 /** The entities of the `core` database (schema `public`): the app, served by api. */
-export const CORE_ENTITIES: ReadonlyArray<EntityClass> = [...httpSecurityEntities, ...identityEntities]
+export const CORE_ENTITIES: ReadonlyArray<EntityClass> = [
+    ...accessKeysEntities,
+    ...httpSecurityEntities,
+    ...identityEntities,
+]

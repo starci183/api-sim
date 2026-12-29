@@ -1,4 +1,10 @@
-import { AUTH_DOORS_SERVICE, AUTH_PASSWORDS, AUTH_SESSIONS, AUTH_SIGN_IN_BUDGET } from "@starci/auth/server"
+import {
+    AUTH_DOORS_SERVICE,
+    AUTH_PASSWORDS,
+    AUTH_SESSIONS,
+    AUTH_SIGN_IN_BUDGET,
+    type AccountDirectory,
+} from "@starci/auth/server"
 import { injector, type TypedParameterDecorator } from "@modules/platform/composition"
 import type { PassportOptions, VerifyAccessToken } from "./passport.options"
 
@@ -22,6 +28,10 @@ export const InjectPassportOptions = (): TypedParameterDecorator<PassportOptions
 /** Injects the own-token verifier. Parameter type: VerifyAccessToken. */
 export const InjectOwnTokenVerifier = (): TypedParameterDecorator<VerifyAccessToken> =>
     injector<VerifyAccessToken>(OWN_TOKEN_VERIFIER)
+
+/** Injects the account directory. Parameter type: AccountDirectory. */
+export const InjectPassportAccounts = (): TypedParameterDecorator<AccountDirectory> =>
+    injector<AccountDirectory>(PASSPORT_ACCOUNTS)
 
 /** Token of the sign-in doors. */
 export const PASSPORT_DOORS: typeof AUTH_DOORS_SERVICE = AUTH_DOORS_SERVICE

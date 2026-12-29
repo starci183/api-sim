@@ -18,8 +18,17 @@ export interface SepayTransferBody {
 
 /** The body of `POST /_sim/sepay/transfers`. */
 export const sepayTransferSchema: z.ZodType<SepayTransferBody> = z.strictObject({
-    amount: z.number().int().positive().max(AMOUNT_MAX),
-    content: z.string().max(CONTENT_MAX),
-    accountId: z.string().max(ID_MAX).optional(),
-    direction: z.enum(["in", "out"]).optional(),
+    amount: z.number().int().positive().max(AMOUNT_MAX).meta({ description: "Whole VND, above zero." }),
+    content: z
+        .string()
+        .max(CONTENT_MAX)
+        .meta({ description: "The transfer text the customer types; the payment code is searched in it." }),
+    accountId: z.string().max(ID_MAX).optional().meta({
+        description: "The receiving bank account; the first one when absent.",
+        "x-sim-source": "accounts",
+    }),
+    direction: z
+        .enum(["in", "out"])
+        .optional()
+        .meta({ description: "Money into the account or out of it.", default: "in" }),
 })

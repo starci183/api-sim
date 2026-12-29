@@ -9,6 +9,18 @@ import { isRecord } from "@modules/platform/primitives"
 import { addComment, emitComment, findComment, removeComment, type CommentPlace } from "./comments.policy"
 import { addLead } from "./leads.policy"
 import { keepPicture, newAttachment } from "./media.policy"
+import {
+    metaBlockSchema,
+    metaCommentDeleteSchema,
+    metaCommentEditSchema,
+    metaCommentSchema,
+    metaLeadSchema,
+    metaMessageSchema,
+    metaPostSchema,
+    metaReadSchema,
+    metaSignInSchema,
+    metaVerifySchema,
+} from "./meta.schema"
 import { conversationOf, emitMessage, markRead, messageId } from "./messages.policy"
 import type {
     MetaAttachment,
@@ -193,31 +205,113 @@ const signIn = (context: SimulationContext<MetaState>, input: Input): Simulation
 
 type Run = (context: SimulationContext<MetaState>, input: Input) => SimulationActionResult
 
-const action = (name: string, run: Run): SimulationAction<MetaState> => ({
+type ActionText = Pick<SimulationAction<MetaState>, "summary" | "input" | "example">
+
+const action = (name: string, text: ActionText, run: Run): SimulationAction<MetaState> => ({
     name,
+    ...text,
     run: (input, context) => run(context, inputOf(input)),
 })
 
+const PAGE_POST = "100900000000001_8549465465094605"
+const FIRST_CHAT = "t_7095136552148006"
+const FIRST_COMMENT = "8549465465094605_1"
+
 /** Everything a person at the screen does; `verify` takes no input. */
 export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
-    action("messages", customerMessage),
-    action("read", (context, input) => {
-        const conversation = conversationBy(context, input)
-        return { deliveryIds: markRead(context, conversation), result: conversation }
-    }),
-    action("block", (context, input) => {
-        const conversation = conversationBy(context, input)
-        conversation.blocked = input.blocked !== false
-        return { deliveryIds: [], result: conversation }
-    }),
-    action("comments", customerComment),
-    action("comments-edit", editComment),
-    action("comments-delete", deleteComment),
-    action("posts", pagePost),
-    action("leads", lead),
-    action("sign-in", signIn),
+    action(
+        "messages",
+        {
+            summary: "A customer sends a message to the Page or its Instagram account.",
+            input: metaMessageSchema,
+            example: { profileId: "p-an", platform: "messenger", text: "Shop con hang khong?" },
+        },
+        customerMessage,
+    ),
+    action(
+        "read",
+        {
+            summary: "A customer reads what the Page sent in a conversation.",
+            input: metaReadSchema,
+            example: { conversationId: FIRST_CHAT },
+        },
+        (context, input) => {
+            const conversation = conversationBy(context, input)
+            return { deliveryIds: markRead(context, conversation), result: conversation }
+        },
+    ),
+    action(
+        "block",
+        {
+            summary: "A customer blocks the Page, or unblocks it.",
+            input: metaBlockSchema,
+            example: { conversationId: FIRST_CHAT, blocked: true },
+        },
+        (context, input) => {
+            const conversation = conversationBy(context, input)
+            conversation.blocked = input.blocked !== false
+            return { deliveryIds: [], result: conversation }
+        },
+    ),
+    action(
+        "comments",
+        {
+            summary: "A person comments on a post of the Page.",
+            input: metaCommentSchema,
+            example: { profileId: "p-an", postId: PAGE_POST, message: "Gia bao nhieu vay shop?" },
+        },
+        customerComment,
+    ),
+    action(
+        "comments-edit",
+        {
+            summary: "The author of a comment changes its words.",
+            input: metaCommentEditSchema,
+            example: { commentId: FIRST_COMMENT, message: "Gia bao nhieu vay shop oi?" },
+        },
+        editComment,
+    ),
+    action(
+        "comments-delete",
+        {
+            summary: "The author of a comment deletes it.",
+            input: metaCommentDeleteSchema,
+            example: { commentId: FIRST_COMMENT },
+        },
+        deleteComment,
+    ),
+    action(
+        "posts",
+        {
+            summary: "The Page publishes a post outside the app.",
+            input: metaPostSchema,
+            example: { message: "Hang moi ve", platform: "messenger" },
+        },
+        pagePost,
+    ),
+    action(
+        "leads",
+        {
+            summary: "A person sends a lead form of a Page ad.",
+            input: metaLeadSchema,
+            example: { profileId: "p-an" },
+        },
+        lead,
+    ),
+    action(
+        "sign-in",
+        {
+            summary: "A person answers the Facebook Login page the app opened.",
+            input: metaSignInSchema,
+            example: { requestId: "the id of a pending sign-in page", allow: true, profileId: "p-an" },
+        },
+        signIn,
+    ),
     {
         name: "verify",
+        summary: "Meta calls the app's webhook address with the verification challenge.",
+        input: metaVerifySchema,
+        example: {},
         run: async (_input, context) => ({
             deliveryIds: [],
             result: { verified: await verifyWebhook(context) },

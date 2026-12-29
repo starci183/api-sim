@@ -7,6 +7,7 @@ import {
     type VerifyAccessToken,
 } from "@modules/integrations/passport"
 import { MailModule } from "@modules/integrations/mail"
+import { McpServerModule } from "@modules/integrations/mcp"
 import { ObjectStorageModule } from "@modules/integrations/object-storage"
 import { DataSeedModule } from "@modules/integrations/seed"
 import type { ApiOptions } from "../api.options"
@@ -17,6 +18,7 @@ export const integrationModules = (options: ApiOptions): Array<DynamicModule> =>
     ObjectStorageModule.register({ ...options.objectStorage, isGlobal: true }),
     MailModule.register({ ...options.mail, isGlobal: true }),
     DataSeedModule.register({ isGlobal: true }),
+    McpServerModule.register({ isGlobal: true }),
 ]
 
 /** The passport integration ports bound once for this app. */

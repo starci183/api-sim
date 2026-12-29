@@ -6,7 +6,7 @@ import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { spendMode, webhookEffect } from "./mode.policy"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
-import type { SimulationDelivery, SimulationDeliveryId, SimulationEvent } from "./simulation.contracts"
+import type { SimulationDeliveryId, SimulationEvent } from "./simulation.contracts"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogEvent } from "./simulation.log-events"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -67,7 +67,7 @@ export class WebhookSenderService {
     }
 
     /** Sends a delivery once more now, with the same bytes. A retry that was waiting stays unless this try succeeds. */
-    async replay(id: string): Promise<SimulationDelivery> {
+    async replay(id: string): Promise<StoredDelivery> {
         const delivery = this.registry
             .all()
             .flatMap((vendor) => this.store.vendor(vendor.id).deliveries)

@@ -66,4 +66,12 @@ const transfer = (input: unknown, context: SimulationContext<SepayState>) => {
 }
 
 /** What the person at the screen does at SePay: a customer transfers money. */
-export const SEPAY_ACTIONS: ReadonlyArray<SimulationAction<SepayState>> = [{ name: "transfers", run: transfer }]
+export const SEPAY_ACTIONS: ReadonlyArray<SimulationAction<SepayState>> = [
+    {
+        name: "transfers",
+        summary: "A customer transfers money to the shop's bank account, and SePay sends the transaction webhook.",
+        input: sepayTransferSchema,
+        example: { amount: 150_000, content: "DH1003 thanh toan" },
+        run: transfer,
+    },
+]

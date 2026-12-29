@@ -1,4 +1,6 @@
 export { AuthGuard } from "./auth.guard"
+export type { CredentialAuthenticator, CredentialMetadata, CredentialPrincipal } from "./credential.contracts"
+export { Credential, CurrentPrincipal } from "./identity.decorators"
 export { CredentialGuard } from "./credential.guard"
 export { IDENTITY_ERROR_KINDS } from "./errors/identity.error"
 export { IDENTITY_MESSAGES } from "./messages/identity.messages"
