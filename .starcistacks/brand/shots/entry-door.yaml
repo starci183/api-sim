@@ -1,9 +1,9 @@
 subject: one tall flat paper front with a deep teal door that stands ajar, held up from behind by three raw wooden struts seen through the open door and past the right edge
 story: the door was opened a second ago; warm light falls through the gap onto the paper ground
-composition: the front stands left of the middle and fills most of the height; the struts and their shadows reach to the right; the lower quarter is empty ground
+composition: the whole model is small in the frame, seen from far enough back that it takes about two thirds of the height and two thirds of the width; the front, the feet of the struts and the ends of all their soft shadows lie well inside the picture, with a wide band of the same bare cream sheet on all four sides; the lower quarter is empty ground
 camera: at door height, a slight three-quarter view from the right so that both the front and the struts behind it are seen
 setting: nothing but the cream sheet
-empty_space: the lower quarter and a calm margin on the left
+empty_space: the lower quarter and a wide calm margin on the left, the right and the top, all one unbroken sheet
 negative: [key, padlock, keyhole symbol, shield, doormat, second building, steps]
 ratio: "4:5"
 place: { key: illustrations/entry-door, at: "sign in, sign up and the email pages, the artwork of the entry frame", sizes: { "1440": 720, "390": 342 } }
