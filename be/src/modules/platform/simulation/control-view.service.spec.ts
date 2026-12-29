@@ -118,6 +118,7 @@ describe("ControlViewService", () => {
             "vendor",
             "method",
             "path",
+            "query",
             "input",
             "example",
         ])

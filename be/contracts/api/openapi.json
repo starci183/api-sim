@@ -46,6 +46,16 @@
           "path": {
             "type": "string"
           },
+          "query": {
+            "items": {
+              "enum": [
+                "shop",
+                "account"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "vendor": {
             "type": "string"
           }
@@ -55,6 +65,7 @@
           "vendor",
           "method",
           "path",
+          "query",
           "input",
           "example"
         ],

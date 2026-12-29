@@ -3,9 +3,11 @@ import type {
     McpClockInput,
     McpLogInput,
     McpModeInput,
+    McpOptionalShopInput,
     McpOptionalVendorInput,
     McpProfileInput,
     McpReplayInput,
+    McpResetInput,
     McpRetryInput,
     McpRunActionInput,
     McpVendorInput,
@@ -40,20 +42,44 @@ const actionValue = z.union([
 
 const vendor = z.string().max(ID_MAX).meta({ description: "The vendor id: sepay, meta, google, tiktok or zalo." })
 
+/** Which shop a call is about. */
+const shopChoice = z.strictObject({
+    shop: z.string().max(ID_MAX).optional().meta({
+        description: "A shop id from list_shops; the first shop when absent.",
+    }),
+    account: z.string().max(ID_MAX).optional().meta({
+        description: "At SePay, the id of one of the shop's bank accounts; the first connection when absent.",
+    }),
+})
+
 /** No input. */
 export const mcpNoInput: z.ZodType<Record<string, never>> = z.strictObject({})
 
 /** One vendor. */
-export const mcpVendorInput: z.ZodType<McpVendorInput> = z.strictObject({ vendor })
+export const mcpVendorInput: z.ZodType<McpVendorInput> = z.strictObject({ vendor, ...shopChoice.shape })
 
 /** One vendor or all. */
 export const mcpOptionalVendorInput: z.ZodType<McpOptionalVendorInput> = z.strictObject({
     vendor: z.string().max(ID_MAX).optional().meta({ description: "One vendor id; every vendor when absent." }),
 })
 
+/** One shop, or the first. */
+export const mcpOptionalShopInput: z.ZodType<McpOptionalShopInput> = z.strictObject({ shop: shopChoice.shape.shop })
+
+/** The input of `reset_data`. */
+export const mcpResetInput: z.ZodType<McpResetInput> = z.strictObject({
+    vendor: z.string().max(ID_MAX).optional().meta({
+        description: "Only this vendor: at the shop named, else at the first shop.",
+    }),
+    shop: z.string().max(ID_MAX).optional().meta({
+        description: "Only this shop, at every vendor when no vendor is named.",
+    }),
+})
+
 /** The input of `set_webhook`. */
 export const mcpWebhookInput: z.ZodType<McpWebhookInput> = z.strictObject({
     vendor,
+    ...shopChoice.shape,
     webhookUrl: z
         .string()
         .max(URL_MAX)
@@ -69,6 +95,7 @@ export const mcpWebhookInput: z.ZodType<McpWebhookInput> = z.strictObject({
 /** The input of `run_action`. */
 export const mcpRunActionInput: z.ZodType<McpRunActionInput> = z.strictObject({
     vendor,
+    ...shopChoice.shape,
     action: z.string().max(ACTION_MAX).meta({ description: "An action name from list_actions." }),
     input: z
         .record(z.string().max(ID_MAX), actionValue)
@@ -80,6 +107,7 @@ export const mcpRunActionInput: z.ZodType<McpRunActionInput> = z.strictObject({
 /** The input of `set_mode`. */
 export const mcpModeInput: z.ZodType<McpModeInput> = z.strictObject({
     vendor,
+    ...shopChoice.shape,
     mode: z
         .enum(["normal", "duplicate", "slow", "error", "expired"])
         .meta({ description: "How the vendor behaves from now on." }),
@@ -99,12 +127,14 @@ export const mcpModeInput: z.ZodType<McpModeInput> = z.strictObject({
 /** The input of `set_retry_speed`. */
 export const mcpRetryInput: z.ZodType<McpRetryInput> = z.strictObject({
     vendor,
+    ...shopChoice.shape,
     speed: z.enum(["real", "fast"]).meta({ description: "The vendor's own retry schedule, or sixty times faster." }),
 })
 
 /** The input of `read_log`. */
 export const mcpLogInput: z.ZodType<McpLogInput> = z.strictObject({
     vendor: z.string().max(ID_MAX).optional().meta({ description: "Only lines of one vendor." }),
+    shop: z.string().max(ID_MAX).optional().meta({ description: "Only lines of one shop." }),
     after: z
         .number()
         .int()
