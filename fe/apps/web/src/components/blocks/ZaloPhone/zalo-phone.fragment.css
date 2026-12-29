@@ -383,6 +383,10 @@
     text-decoration: none;
 }
 
+.zalo-phone__bubble:has(.zalo-phone__file) + .zalo-phone__stamp {
+    margin-top: 3.5px;
+}
+
 .zalo-phone__file-ground {
     fill: #3a8cf8;
 }
@@ -448,6 +452,8 @@
 
 /* A template message reaches the phone's owner by the phone number: a card of its own, headed by the picture of the account. */
 .zalo-phone__card {
+    width: 354px;
+    margin-left: -24px;
     padding: 15px;
     font-size: 13px;
     line-height: 17.5px;
@@ -458,6 +464,10 @@
 .zalo-phone__card svg {
     display: block;
     margin-bottom: 12px;
+}
+
+.zalo-phone__card + .zalo-phone__stamp {
+    margin-left: -24px;
 }
 
 /* The account asks for the person's details. Derived from the picture card: no capture of this message was found. */
@@ -563,9 +573,8 @@
 .zalo-phone__tray {
     display: flex;
     flex: none;
-    gap: 12px;
     box-sizing: border-box;
-    padding: 12px 14px 44px;
+    padding: 12px 15px 44px;
     border-top: 0.5px solid #d5dade;
     background: #fff;
 }
@@ -577,12 +586,12 @@
 
 .zalo-phone .zalo-phone__tray button {
     flex-direction: column;
-    gap: 6px;
-    min-width: 72px;
+    gap: 7px;
+    min-width: 90px;
     border-radius: 8px;
     color: #333;
-    font-size: 13px;
-    line-height: 16px;
+    font-size: 11.5px;
+    line-height: 14px;
 }
 
 .zalo-phone__map-ground {
