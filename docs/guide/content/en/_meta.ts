@@ -4,6 +4,7 @@ export default {
     connect: "Point your app at it",
     webhooks: "Webhooks",
     modes: "Modes",
+    scenarios: "Stories",
     vendors: "Vendors",
     "control-api": "Control API",
     mcp: "MCP for AI clients",

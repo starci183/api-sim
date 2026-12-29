@@ -4,6 +4,7 @@ export default {
     connect: "Trỏ ứng dụng vào giả lập",
     webhooks: "Webhook",
     modes: "Các chế độ",
+    scenarios: "Tình huống",
     vendors: "Nhà cung cấp",
     "control-api": "API điều khiển",
     mcp: "MCP cho trợ lý AI",
