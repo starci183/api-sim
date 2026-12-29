@@ -17,7 +17,7 @@ export const SignOutButton = () => {
                 label: pending ? t("working") : t("submit"),
                 pending,
             }}
-            on={{ press: signOut }}
+            on={{ press: () => signOut() }}
         />
     )
 }

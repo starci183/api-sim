@@ -1,23 +1,23 @@
-import { Button, DropdownMenu, Text, TopBar, type TopBarNavigationItem } from "@starci/grammar/common"
+import { Avatar, Button, TopBar, type AvatarProps } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { SiteBrand } from "@/components/composites/SiteBrand"
+import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 
 /** The words and places of the bar. */
 export interface SiteBarView {
     readonly brand: string
-    readonly overflow: string
-    /** The button that shows who the reader is, or asks them to choose. */
-    readonly account: string
-    readonly switchProfile: string
-    readonly signOut: string
-    readonly navigation: ReadonlyArray<TopBarNavigationItem>
-    /** A signed-in reader has the menu of their profile; anyone else sees the brand alone. */
-    readonly isSignedIn: boolean
+    readonly homeHref: string
+    readonly docs: string
+    readonly docsHref: string
+    /** The name on the picture of the person played; an empty string while nobody is signed in. */
+    readonly person: string
+    readonly tone: AvatarProps["tone"] | undefined
 }
 
 /** What the bar reports. */
 export interface SiteBarActions {
-    readonly switchProfile: () => void
-    readonly signOut: () => void
+    /** The picture was pressed, on a phone. */
+    readonly openAccount: () => void
 }
 
 /** Props for {@link SiteBarBase}. */
@@ -26,23 +26,32 @@ export type SiteBarBaseProps = {
     readonly on: SiteBarActions
 }
 
-const SiteBarView = ({ props, on }: SiteBarBaseProps): ReactElement => (
+const personMark = ({ props, on }: SiteBarBaseProps): ReactElement => (
+    <div className={PHONE_ONLY_CLASS_NAME}>
+        <Avatar
+            name={props.person}
+            {...(props.tone === undefined ? {} : { tone: props.tone })}
+            onPress={on.openAccount}
+        />
+    </div>
+)
+
+const SiteBarFace = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <TopBar
-        brand={<Text isStrong>{props.brand}</Text>}
-        fit={{ navigationItems: [...props.navigation], overflowLabel: props.overflow }}
+        startInset="sidebar"
+        brand={<SiteBrand name={props.brand} href={props.homeHref} />}
         actions={
-            props.isSignedIn ? (
-                <DropdownMenu
-                    trigger={<Button variant="border">{props.account}</Button>}
-                    entries={[
-                        { id: "switch", label: props.switchProfile, onAction: on.switchProfile },
-                        { id: "signOut", label: props.signOut, onAction: on.signOut, tone: "danger" },
-                    ]}
-                />
-            ) : undefined
+            <>
+                <div className={WIDE_ONLY_CLASS_NAME}>
+                    <Button variant="link" href={props.docsHref}>
+                        {props.docs}
+                    </Button>
+                </div>
+                {props.person === "" ? null : personMark({ props, on })}
+            </>
         }
     />
 )
 
-/** The bar of the simulator: its places, and the current profile's menu. */
-export const SiteBarBase = (props: SiteBarBaseProps): ReactElement => <SiteBarView {...props} />
+/** The bar of the tool: its name, the documentation, and on a phone the person being played. */
+export const SiteBarBase = (props: SiteBarBaseProps): ReactElement => <SiteBarFace {...props} />

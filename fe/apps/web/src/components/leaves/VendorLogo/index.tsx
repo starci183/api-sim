@@ -54,11 +54,14 @@ export const VendorLogo = (props: VendorLogoProps): ReactElement => (
     </svg>
 )
 
+/** Every icon a Grammar component draws itself stands at this size, and a logo among them does too. */
+const ICON_SIZE = 16
+
 /** The logo as the icon of a Grammar component that draws its icons itself, such as a place of the side bar. */
 export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
-    sepay: () => <VendorLogo vendor="sepay" />,
-    meta: () => <VendorLogo vendor="meta" />,
-    google: () => <VendorLogo vendor="google" />,
-    tiktok: () => <VendorLogo vendor="tiktok" />,
-    zalo: () => <VendorLogo vendor="zalo" />,
+    sepay: () => <VendorLogo vendor="sepay" size={ICON_SIZE} />,
+    meta: () => <VendorLogo vendor="meta" size={ICON_SIZE} />,
+    google: () => <VendorLogo vendor="google" size={ICON_SIZE} />,
+    tiktok: () => <VendorLogo vendor="tiktok" size={ICON_SIZE} />,
+    zalo: () => <VendorLogo vendor="zalo" size={ICON_SIZE} />,
 }

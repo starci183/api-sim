@@ -17,6 +17,7 @@ export const APP_ROUTES = {
     overview: "/overview",
     profiles: "/profiles",
     logs: "/logs",
+    connect: "/connect",
     sepay: "/sepay",
     meta: "/meta",
     google: "/google",
@@ -35,6 +36,15 @@ const VENDOR_SIGN_IN_ROUTES: Readonly<Record<string, VendorId>> = {
 /** True for the pages that send nobody to choose a profile first, besides the front door. */
 export const isOpenRoute = (pathname: string): boolean =>
     pathname === APP_ROUTES.home || pathname.startsWith("/auth/") || Object.hasOwn(VENDOR_SIGN_IN_ROUTES, pathname)
+
+/** The place of the tool a path lies in, a screen under a vendor's page too; `undefined` for a page no navigation lists. */
+export const placeOf = (pathname: string): keyof typeof APP_ROUTES | undefined => {
+    const first = `/${pathname.split("/", 2)[1] ?? ""}`
+    const isPlace = (id: string): id is keyof typeof APP_ROUTES => Object.hasOwn(APP_ROUTES, id)
+    return Object.keys(APP_ROUTES)
+        .filter(isPlace)
+        .find((id) => id !== "home" && APP_ROUTES[id] === first)
+}
 
 /** The tab of a vendor page that holds its settings form. */
 export const settingsTabOf = (vendor: VendorId): string => (vendor === "sepay" ? "webhook" : "settings")
