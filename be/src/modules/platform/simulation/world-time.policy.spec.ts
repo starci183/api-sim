@@ -62,6 +62,10 @@ describe("what a file tells of a shop", () => {
                 { on: "zalo", personId: "p-an", messages: [{ from: "shop", text: "x", picture: null, at: "-1d" }] },
             ],
             transactions: [],
+            reviews: [
+                { personId: "p-gone", name: "Gone", stars: 1, text: "", at: "-1d", reply: null },
+                { personId: null, name: "", stars: 5, text: "", at: "-1d", reply: { text: "a", at: "-1h" } },
+            ],
         }
 
         const opened = open(content, NOW, new Set(["p-an"]))
@@ -72,6 +76,9 @@ describe("what a file tells of a shop", () => {
         ])
         expect(opened.posts.map(({ picture }) => picture)).toEqual([null, "/_sim/pictures/abc"])
         expect(opened.posts[0]?.comments.map(({ personId }) => personId)).toEqual(["p-an", null])
+        expect(opened.reviews).toMatchObject([
+            { personId: null, at: "2026-01-14T03:00:00.000Z", reply: { at: "2026-01-15T02:00:00.000Z" } },
+        ])
         expect(opened.conversations.map(({ personId }) => personId)).toEqual(["p-an"])
     })
 })

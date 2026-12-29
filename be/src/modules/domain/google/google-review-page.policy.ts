@@ -1,4 +1,4 @@
-import type { GoogleLocation, GoogleReview } from "./google.contracts"
+import type { GoogleHeldLocation, GoogleReview } from "./google.contracts"
 import { jsonText } from "./google-body.policy"
 import { pageSizeOf } from "./google-business.policy"
 import { sha256Url } from "./google-secret.policy"
@@ -10,7 +10,7 @@ const REVIEW_PAGE = { usual: 50, most: 50 }
 /** One review with the location it is about. */
 export interface GooglePlacedReview {
     /** The location. */
-    readonly location: GoogleLocation
+    readonly location: GoogleHeldLocation
     /** The review. */
     readonly review: GoogleReview
 }

@@ -7,7 +7,7 @@ import type {
     SimulationVendorView,
     WorkbenchChoice,
 } from "@/modules/types"
-import { setupRowId, shownFields, type SetupWords } from "./rows"
+import { setupRowId, shownSettingFields, type SetupWords } from "./rows"
 
 /** What the open editor changes. */
 export type SetupTarget =
@@ -75,7 +75,7 @@ export const targetOfRow = (
         }
         return { target: { kind: "bank", id: account?.id ?? "" }, values }
     }
-    const field = view === undefined ? undefined : shownFields(view).find((each) => each.key === key)
+    const field = view === undefined ? undefined : shownSettingFields(view).find((each) => each.key === key)
     if (field === undefined) return null
     const value = view?.settings.values[field.key] ?? ""
     return { target: { kind: "setting", field }, values: { ...NO_SETUP_VALUES, value } }
@@ -123,7 +123,7 @@ export const titleOfTarget = (words: SetupWords, target: SetupTarget): EditorHea
     const kind = PROFILE_FIELD_KINDS[target.field]
     return {
         title: words.t(`fields.${words.vendor}.${target.field}.title`),
-        hint: words.t(`fields.${words.vendor}.${target.field}.hint`),
+        hint: words.profileHint(target.field),
         kind: kind === "switch" ? "text" : kind,
     }
 }

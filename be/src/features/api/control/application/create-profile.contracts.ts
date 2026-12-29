@@ -1,4 +1,6 @@
-import type { ProfileInput } from "@modules/platform/simulation"
+import type { ControlProfileService } from "@modules/platform/simulation"
+
+type ProfileInput = Parameters<ControlProfileService["create"]>[0]
 /** What the operation takes. */
 export interface CreateProfileRequest {
     /** The fields the caller gave for the new profile; the rest are made up. */

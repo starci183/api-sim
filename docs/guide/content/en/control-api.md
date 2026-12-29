@@ -1,6 +1,6 @@
 # Control API
 
-Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` needs `Authorization: Bearer <access token>`. Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok`, `zalo` or `telegram`.
+Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` and `GET /_sim/pictures/<id>` needs `Authorization: Bearer <access token>`. Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok`, `zalo` or `telegram`.
 
 | Method and path                     | Body or query                                        | Effect                                                                                                                                      |
 | ----------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -11,7 +11,7 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 | `PUT /_sim/app/<vendor>`            | `{"webhookUrl"?, "values"?}`                         | Change webhook address and settings. Every value is a string                                                                                |
 | `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                   | Change the [mode](./modes.md)                                                                                                               |
 | `PUT /_sim/retry-speed/<vendor>`    | `{"speed": "real" \| "fast"}`                        | Retry speed                                                                                                                                 |
-| `POST /_sim/reset`                  | `{"vendor"?}`                                        | Back to sample data, keeping settings and webhook; the vendor's log lines go. Without `vendor`, the whole log, profiles and clock reset too |
+| `POST /_sim/reset`                  | `{"vendor"?, "shop"?}`                                    | Back to the loaded world or the sample data, keeping settings, tokens and webhook; the vendor's log lines go. Without `vendor`, the whole log, profiles and clock reset too |
 | `GET /_sim/clock`                   |                                                      | `{now, offsetMs}`                                                                                                                           |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` or `{"reset": true}` | Move the clock and run what became due                                                                                                      |
 | `GET /_sim/log`                     | filters, see [Log](#log)                             | Log; secrets masked, `limit` default 100, at most 2000                                                                                      |
@@ -24,6 +24,21 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 
 The actions are listed on each vendor page.
 
+## Shops
+
+A call that is about one vendor takes `?shop=<id>`, and at SePay `&account=<bank account id>`. Without them it means the first shop. This holds for `state`, `app`, `mode`, `retry-speed` and the actions; `vendors` and `log` take `shop`. What a shop is and what the file looks like: [shops](./shops.md).
+
+| Method and path            | Body or query                                                                                   | Effect                                                                            |
+| -------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `GET /_sim/shops`          | `only`                                                                                          | The shops, the first one first; with `only` that shop alone                       |
+| `POST /_sim/shops`         | `{"name", "facebook"?, "zalo"?, "tiktok"?, "google"?, "telegram"?, "bankAccounts"?}`            | Add a shop, at most 10                                                            |
+| `PATCH /_sim/shops/<id>`   | as above, all optional                                                                          | Change only the fields given. `bankAccounts` is the whole list                    |
+| `DELETE /_sim/shops/<id>`  |                                                                                                 | Delete a shop with its data and keys (at least one must remain)                   |
+| `GET /_sim/pictures/<id>`  |                                                                                                 | The picture whose id stands in `logo` or `cover` (no token: whoever has the address may see it; the id is random)                                  |
+| `GET /_sim/world`          | `keys`                                                                                          | The present state as a [world file](./shops.md#the-world-file); `keys=true` adds keys |
+| `POST /_sim/world`         | the file; `check=true` only reads it                                                            | Replace everything by the file, or refuse it whole and list the mistakes          |
+| `POST /_sim/world/sample`  |                                                                                                 | Return to the built-in sample                                                     |
+
 ## Log
 
 `GET /_sim/log` answers `{run, entries, last}`: the lines oldest first and the sequence to send as `after` on the next read. The server keeps the last 2000 lines, in memory. `run` is a text that changes at each start of the API, when the sequences begin again from 1: once it differs from the one you have, drop your lines and read again without `after`. Every parameter is optional and they narrow together.
@@ -31,6 +46,7 @@ The actions are listed on each vendor page.
 | Parameter | Effect                                                                                                                                                   |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `vendor`  | Only lines of one vendor                                                                                                                                 |
+| `shop`    | Only lines of one shop. Each line names its shop; `""` when it belongs to none |
 | `kind`    | Only `api`, `webhook` or `control` lines                                                                                                                 |
 | `q`       | Only lines whose `target` holds this text, at most 200 characters. Case, accents and outer spaces do not count; `%`, `_` and `\` are ordinary characters |
 | `failed`  | `true`: only failed lines, meaning a named `failure`, no answer (`status` is null) or a status of 400 or more                                            |
