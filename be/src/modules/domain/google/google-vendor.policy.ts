@@ -8,8 +8,8 @@ import { GOOGLE_CHANGES_ROUTES } from "./google-changes.policy"
 import { GOOGLE_DRIVE_ROUTES } from "./google-drive.policy"
 import { GOOGLE_FREEBUSY_ROUTE } from "./google-freebusy.policy"
 import { GOOGLE_IDENTITY_ROUTES } from "./google-identity.policy"
-import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_SHEETS_ROUTES } from "./google-sheets.policy"
+import { googleKeep, googleOpening, googleOwns } from "./google-shop.policy"
 import { GOOGLE_TOKEN_ROUTES } from "./google-token.policy"
 import { GOOGLE_WEBHOOK } from "./google-webhook.policy"
 
@@ -26,7 +26,7 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
         "sheets.googleapis.com",
     ],
     settings: [
-        { key: "clientId", kind: "text", initial: { prefix: "sim_gc_", hex: 16 } },
+        { key: "clientId", kind: "text", identity: true, initial: { prefix: "sim_gc_", hex: 16 } },
         { key: "clientSecret", kind: "secret", initial: { prefix: "sim_gs_", hex: 32 } },
     ],
     webhook: GOOGLE_WEBHOOK,
@@ -41,8 +41,9 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
         ...GOOGLE_SHEETS_ROUTES,
     ],
     actions: GOOGLE_ACTIONS,
-    seed: googleSeed,
-    owns: () => true,
+    seed: googleOpening,
+    owns: googleOwns,
+    keep: googleKeep,
     serverError: googleServerError,
     expiredToken: googleUnauthorized,
     notFound: googleNotFound,
