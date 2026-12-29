@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#012f31"/>
+      <stop offset="0.55" stop-color="#0b6260"/>
+      <stop offset="1" stop-color="#2d8a7c"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e5755"/>
+      <stop offset="1" stop-color="#02393a"/>
+    </linearGradient>
+  </defs>
+  <rect width="390" height="520" fill="url(#sky)"/>
+  <circle cx="300" cy="170" r="46" fill="#f3d58c" opacity="0.55"/>
+  <g fill="#0a4a4a" opacity="0.8">
+    <path d="M0 330h34v-70h30v40h26v-22h38v60h40v-38h24v38h60v-52h28v-24h32v60h30v-36h48v114H0z"/>
+  </g>
+  <g fill="#063b3c">
+    <path d="M246 400V210l14-30v-42h4v42l14 30v190z"/>
+    <path d="M232 400V268h60v132z"/>
+    <path d="M62 400v-86h-10l26-28h-12l30-30 30 30h-12l26 28h-10v86z"/>
+    <path d="M44 400v-18h104v18z"/>
+  </g>
+  <g fill="#e0a63a" opacity="0.75">
+    <path d="M86 340h8v40h-8zM102 340h8v40h-8zM252 282h6v10h-6zM266 282h6v10h-6zM252 306h6v10h-6zM266 306h6v10h-6zM252 330h6v10h-6zM266 330h6v10h-6z"/>
+  </g>
+  <rect y="398" width="390" height="122" fill="url(#water)"/>
+  <g stroke="#e0a63a" stroke-width="2" opacity="0.28">
+    <path d="M70 420h52M84 436h30M240 418h50M252 434h26M18 462h40M180 476h64M310 458h50"/>
+  </g>
+</svg>

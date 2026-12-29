@@ -1,5 +1,4 @@
 import type { BankTheme } from "@/modules/types"
-import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of BIDV, as far as its look goes. */
 export const BIDV: BankTheme = {
@@ -8,16 +7,16 @@ export const BIDV: BankTheme = {
     logo: { file: "bidv.png", width: 200, height: 200, whole: "36 78 128 44", mark: "36 78 128 44", isFull: true },
     money: { group: ",", before: "", after: " VND" },
     words: "content",
-    isPaleTop: false,
+    isPaleTop: true,
     isHidden: false,
-    head: "greeting",
-    sections: ["balance", "grid", "recent"],
+    head: "picture",
+    sections: [],
     shortcuts: [],
-    grid: ["send", "scan", "bill", "topup", "save", "history"],
+    grid: [],
     columns: 3,
-    bar: { kind: "tabs", items: ["home", "pay", "scan", "utility", "me"] },
-    flow: PLAIN_FLOW,
-    form: ["payees", "bank", "number", "holder", "amount", "content"],
+    bar: { kind: "tabs", items: ["home", "gift", "scan", "products", "settings"] },
+    flow: { form: "picked", check: "rows", history: "account", scan: "camera" },
+    form: [],
     scanRow: [],
     hasReceivers: false,
 }
