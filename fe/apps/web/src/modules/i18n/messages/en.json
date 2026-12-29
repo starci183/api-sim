@@ -630,5 +630,145 @@
         "templates": "Templates"
       }
     }
+  },
+  "connect": {
+    "title": "Connect AI",
+    "lead": "Claude Code, Cursor or Codex tests for you: plays a paying customer, sends webhooks, reads the log.",
+    "makeKey": "Create key",
+    "shared": "The simulated data is shared: your AI also touches data others are testing.",
+    "full": "You hold {limit} keys already. Revoke one you no longer use to create another.",
+    "setupTitle": "How to connect",
+    "clients": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "codex": "Codex",
+      "other": "Other apps"
+    },
+    "hint": {
+      "claude": "Run this command in a terminal. It adds the server for all your projects.",
+      "cursor": "Add this to the file ~/.cursor/mcp.json.",
+      "codex": "Add this to the file ~/.codex/config.toml.",
+      "other": "Enter these two values in the app's MCP server settings.",
+      "replace": "Replace apisim_… with your key."
+    },
+    "setup": {
+      "tabs": "AI app",
+      "copyConfig": "Copy setup",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyError": "Could not copy",
+      "address": "Address",
+      "header": "Header Authorization",
+      "copyAddress": "Copy the address",
+      "copyHeader": "Copy the authorization header"
+    },
+    "keys": {
+      "title": "Your keys",
+      "name": "Name",
+      "created": "Created",
+      "lastUsed": "Last used",
+      "expires": "Expires",
+      "actions": "Actions",
+      "never": "Never used",
+      "noExpiry": "No expiry",
+      "revoke": "Revoke",
+      "count": "{count} of {limit}",
+      "errorTitle": "Your keys did not load",
+      "errorDescription": "Keys you created still work.",
+      "retry": "Try again"
+    },
+    "prompts": {
+      "title": "Try telling your AI",
+      "copy": "Copy the sentence",
+      "first": "Simulate a customer paying 250,000 VND with the note DH1042",
+      "second": "Make SePay send a webhook twice, once",
+      "third": "Why did the last webhook not reach my app?"
+    },
+    "tools": {
+      "title": "What your AI can do",
+      "summary": "{count} tools: act, read the log, change test settings",
+      "does": {
+        "list_vendors": "Vendors with their address, mode, retry speed and webhook address",
+        "get_vendor": "One vendor: settings and test keys, data, webhook deliveries",
+        "get_origins": "Which real host each simulator address stands in for",
+        "list_actions": "The actions, each with the JSON Schema of its input and an example",
+        "read_log": "Log lines, by vendor and since a sequence",
+        "read_clock": "The simulated time",
+        "list_profiles": "The invented people",
+        "set_webhook": "Webhook address and setting values of one vendor",
+        "run_action": "Do what a person does at a vendor",
+        "set_mode": "Duplicate, slow, error or expired token; normal to return",
+        "set_retry_speed": "Real retry schedule or a fast one",
+        "replay_webhook": "Send one delivery again",
+        "move_clock": "Move the clock forward, or back to the real time",
+        "create_profile": "Add an invented person",
+        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation"
+      }
+    },
+    "firstRun": {
+      "title": "Let your AI test api-sim for you",
+      "description": "Three steps, about a minute.",
+      "first": {
+        "label": "Create a key",
+        "description": "Name it after the machine or app that will use it."
+      },
+      "second": {
+        "label": "Paste it into your AI",
+        "description": "Copy a setup with the key filled in and paste it into Claude Code, Cursor or Codex."
+      },
+      "third": {
+        "label": "Say one sentence",
+        "description": "For example: \"Simulate a customer paying 250,000 VND with the note DH1042\"."
+      }
+    },
+    "make": {
+      "title": "Create key",
+      "label": "Key name",
+      "placeholder": "For example: Claude Code on my home machine",
+      "cancel": "Cancel",
+      "close": "Close",
+      "failed": "The key was not created. Try again."
+    },
+    "errors": {
+      "name": "Name it so you know later which AI holds this key.",
+      "nameLong": "A key name holds at most 60 characters."
+    },
+    "reveal": {
+      "title": "Copy this setup now",
+      "before": "Key “{name}” is filled in and is",
+      "once": "shown only once",
+      "after": ". Leave the page and it cannot be seen again.",
+      "copyKey": "Copy the key only",
+      "keyCopied": "Key copied",
+      "close": "Close",
+      "failed": "Could not copy. Select the text and copy it by hand."
+    },
+    "copied": {
+      "title": "Setup copied",
+      "body": "Key “{name}” is in what you just copied. Paste it and it works.",
+      "paste": {
+        "claude": "Paste it into a terminal and press Enter. Then tell your AI:",
+        "cursor": "Paste it into ~/.cursor/mcp.json and save. Then tell your AI:",
+        "codex": "Paste it into ~/.codex/config.toml and save. Then tell your AI:",
+        "other": "Enter it in the app's MCP server settings. Then tell your AI:"
+      },
+      "done": "Done",
+      "again": "Copy again"
+    },
+    "revoke": {
+      "title": "Revoke key “{name}”?",
+      "used": "{name} last used this key",
+      "unused": "This key was never used. Once revoked it cannot call api-sim. This cannot be undone.",
+      "afterUse": ". That AI can no longer call api-sim, at once. This cannot be undone.",
+      "keep": "Keep the key",
+      "confirm": "Revoke key",
+      "failed": "The key was not revoked. Try again."
+    },
+    "leave": {
+      "title": "Close without copying?",
+      "description": "The key is shown once. After closing you must revoke it and create another.",
+      "stay": "Stay",
+      "confirm": "Close"
+    }
   }
 }
