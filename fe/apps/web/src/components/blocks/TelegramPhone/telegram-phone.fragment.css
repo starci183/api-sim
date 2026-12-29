@@ -55,7 +55,7 @@
     fill: #fff;
 }
 
-/* The head floats: the talk scrolls away under it, below the island. */
+/* The head floats over the ground of the chat; the talk ends below it. */
 .telegram-phone__header {
     position: absolute;
     inset: 0 0 auto;
@@ -64,8 +64,7 @@
     grid-template-columns: 44px minmax(0, 1fr) 44px;
     gap: 8px;
     align-items: center;
-    padding: 50px 8px 14px;
-    background: linear-gradient(rgb(214 224 172 / 92%) 45%, transparent);
+    padding: 50px 8px 0;
     pointer-events: none;
 }
 
@@ -152,7 +151,7 @@
     border-radius: 50%;
 }
 
-/* The scroller is turned round, so it opens at its end and stays there when a message comes. */
+/* The scroller is turned round, so it opens at its end and stays there when a message comes. A message fades out under the head: nothing shows through the time, the back button and the name. */
 .telegram-phone__thread {
     display: flex;
     flex: 1;
@@ -161,6 +160,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
+    mask-image: linear-gradient(transparent 98px, #000 122px);
 }
 
 .telegram-phone__talk {
@@ -170,7 +170,7 @@
     gap: 8px;
     box-sizing: border-box;
     min-height: 100%;
-    padding: 108px 8px 8px;
+    padding: 122px 8px 8px;
 }
 
 .telegram-phone__talk > :first-child {
@@ -652,7 +652,7 @@
     outline: none;
 }
 
-.telegram-phone__field:focus-within {
+.telegram-phone__field:has(input:focus-visible:not([data-pressed="true"])) {
     outline: 2px solid var(--telegram-phone-accent);
 }
 
