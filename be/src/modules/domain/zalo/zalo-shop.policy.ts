@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { ZaloMessage } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { matchesSecret } from "./zalo-secret.policy"

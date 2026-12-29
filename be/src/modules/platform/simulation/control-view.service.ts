@@ -5,7 +5,7 @@ import type {
     SimulationActionForm,
     SimulationDelivery,
     SimulationVendorView,
-} from "./simulation.contracts"
+} from "./simulation-view.contracts"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogService, type LogPage, type LogQuery } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"

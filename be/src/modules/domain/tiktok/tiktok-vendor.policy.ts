@@ -1,4 +1,5 @@
-import { appCredentialSettings, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { appCredentialSettings } from "@modules/platform/simulation"
 import type { TiktokState } from "./tiktok.contracts"
 import { TIKTOK_ACTIONS } from "./tiktok-action.policy"
 import { tiktokExpired, tiktokNotFound, tiktokServerError } from "./tiktok-answer.policy"

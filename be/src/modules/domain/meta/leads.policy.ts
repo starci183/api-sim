@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { missingObject } from "./errors.policy"
 import type { GraphCall, GraphNode } from "./graph.contracts"
 import { graphTime, readEdge, readNode } from "./graph.policy"

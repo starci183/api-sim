@@ -1,4 +1,4 @@
-import { SEED_NAMES } from "@modules/platform/simulation"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 
 /** The prefix of every Google API scope. */
 const API = "https://www.googleapis.com/auth/"

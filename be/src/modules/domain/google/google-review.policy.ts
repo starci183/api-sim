@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation-vendor"
 import type { GoogleHeldLocation, GoogleLocation, GoogleReview, GoogleState } from "./google.contracts"
 import { businessAccountOf } from "./google-business.policy"
 

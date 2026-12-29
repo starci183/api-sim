@@ -3,7 +3,7 @@ import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { simulationInputError } from "./simulation-input.mapper"
 import { newProfile, withInput } from "./profile.policy"
 import { RandomHexService } from "./random-hex.service"
-import type { SimulationProfile } from "./simulation.contracts"
+import type { SimulationProfile } from "@modules/platform/simulation-vendor"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { Done, ProfileInput } from "./simulation-runtime.contracts"
 

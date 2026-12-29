@@ -25,6 +25,7 @@ import { NodeHttpListener, UndiciRawSender, HTTP_LISTENER, RAW_SENDER, type RawS
 import { IDS, SystemIds } from "@modules/platform/ids"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, SystemTimerService } from "@modules/platform/retry"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import {
     ControlActionService,
     ControlSetupService,
@@ -35,7 +36,6 @@ import {
     SimulationStoreService,
     VendorOriginsService,
     WebhookSenderService,
-    type SimulationVendor,
     type SimulationVendorView,
 } from "@modules/platform/simulation"
 import { simulationOptions } from "./simulation.builder"

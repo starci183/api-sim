@@ -1,7 +1,7 @@
 import { isEmailName, isPhone } from "./profile.policy"
 import { readShopPicture } from "./shop-picture.policy"
 import { SHOP_PLACES } from "./shop.policy"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { problem, type WorldProblem } from "./world-problem.policy"
 import { worldTime } from "./world-time.policy"
 import type { WorldFile, WorldFileComment, WorldFileShop } from "./world.contracts"

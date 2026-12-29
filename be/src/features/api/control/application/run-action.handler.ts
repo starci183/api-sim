@@ -1,11 +1,8 @@
 import { CommandHandler } from "@nestjs/cqrs"
 import { ICQRSHandler } from "@modules/platform/cqrs"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
-import {
-    type ControlActionService,
-    type SimulationActionResult,
-    InjectControlActionService,
-} from "@modules/platform/simulation"
+import type { SimulationActionResult } from "@modules/platform/simulation-vendor"
+import { type ControlActionService, InjectControlActionService } from "@modules/platform/simulation"
 import { RunActionCommand } from "./run-action.command"
 
 @CommandHandler(RunActionCommand)

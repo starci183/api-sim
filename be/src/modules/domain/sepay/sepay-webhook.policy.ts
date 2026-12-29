@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto"
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type { SimulationWebhookPolicy } from "@modules/platform/simulation-vendor"
 import type { SepayAccount, SepayTransaction } from "./sepay.contracts"
 import { vietnamTime } from "./sepay-format.policy"
 

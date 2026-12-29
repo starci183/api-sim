@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { TelegramBot } from "./telegram.contracts"
 import type { TelegramOutcome } from "./telegram-answer.policy"
 import type { TelegramParams } from "./telegram-params.policy"

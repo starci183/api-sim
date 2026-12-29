@@ -1,12 +1,6 @@
 import { phoneOf } from "./profile.policy"
-import type {
-    ShopAccount,
-    ShopAccountInput,
-    ShopBankAccount,
-    ShopBankAccountInput,
-    ShopInput,
-    SimulationShop,
-} from "./shop.contracts"
+import type { ShopAccount, ShopBankAccount, SimulationShop } from "@modules/platform/simulation-vendor"
+import type { ShopAccountInput, ShopBankAccountInput, ShopInput } from "./shop-input.contracts"
 import {
     accountsOf,
     holderOf,
