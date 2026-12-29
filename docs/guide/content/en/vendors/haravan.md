@@ -58,7 +58,7 @@ Only 200 within 5 seconds counts. Otherwise it is sent again 19 times over about
 
 ## Actions
 
-Tab **Try**, or `POST /_sim/haravan/<name>`: `web-order`, `pos-sale` (a counter sale is an order with `source_name` `pos`, possibly without a customer), `payment`, `confirm`, `ship`, `cancel`, `customer`, `product`, `sign-in`, `uninstall`.
+Tab **Try**, or `POST /_sim/haravan/<name>`: `web-order`, `pos-sale` (a counter sale is an order with `source_name` `pos`, possibly without a customer), `payment`, `confirm`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall`.
 
 ## The five modes
 

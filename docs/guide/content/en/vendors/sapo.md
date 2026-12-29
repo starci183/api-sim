@@ -52,7 +52,7 @@ Topics sent: `orders/create`, `orders/paid`, `orders/updated`, `orders/cancelled
 
 ## Actions
 
-Tab **Try**, or `POST /_sim/sapo/<name>`: `web-order`, `pos-sale`, `payment`, `ship`, `cancel`, `customer`, `product`, `sign-in`, `uninstall` (removes the OAuth app: its tokens and webhooks go; the private key keeps working).
+Tab **Try**, or `POST /_sim/sapo/<name>`: `web-order`, `pos-sale`, `payment`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall` (removes the OAuth app: its tokens and webhooks go; the private key keeps working).
 
 ## The five modes
 

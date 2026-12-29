@@ -114,6 +114,14 @@ const pay = (context: Context, order: SapoOrder): void => {
     if (order.customer) recount(context.state, order.customer.id)
 }
 
+/** The money goes back: the order is marked and a refund stands among the transactions. */
+const giveBack = (context: Context, order: SapoOrder): void => {
+    const at = instantOf(context.now())
+    Object.assign(order, { financial_status: "refunded", modified_on: at })
+    const paid = captureOf(nextId(context, "transaction"), order, at)
+    context.state.transactions.push({ ...paid, kind: "refund" })
+}
+
 const fulfil = (context: Context, order: SapoOrder): void => {
     order.fulfillment_status = "fulfilled"
     order.modified_on = instantOf(context.now())
@@ -173,6 +181,15 @@ const cancel = (input: unknown, context: Context) => {
     return { deliveryIds: cancelOrder(order, context, { reason, restock: true }), result: order }
 }
 
+const refund = (input: unknown, context: Context) => {
+    const { orderId } = inputOf(input, sapoOrderSchema, '{"orderId": number}')
+    const paid = context.state.orders.find(({ id }) => id === orderId)
+    const order = paid?.financial_status === "paid" ? paid : raise("There is no paid order with this id.")
+    giveBack(context, order)
+    const made = emitTopics(context, ["order_transactions/create"], context.state.transactions.at(-1))
+    return { deliveryIds: [...made, ...emitTopics(context, ["orders/updated"], order)], result: order }
+}
+
 const customer = (input: unknown, context: Context) => {
     const { profileId, note } = inputOf(input, sapoCustomerSchema, '{"profileId": text, "note"?: text}')
     const found = customerFor(context, profileId)
@@ -224,6 +241,7 @@ export const SAPO_ACTIONS: ReadonlyArray<SimulationAction<SapoStore>> = [
     action("payment", "The money of an order arrives.", sapoOrderSchema, anOrder, payment),
     action("ship", "Staff send the goods of an order.", sapoOrderSchema, anOrder, ship),
     action("cancel", "Staff cancel an order; the goods go back.", sapoCancelOrderSchema, anOrder, cancel),
+    action("refund", "Staff give the money of a paid order back.", sapoOrderSchema, anOrder, refund),
     action(
         "customer",
         "Staff add a customer or change their note.",

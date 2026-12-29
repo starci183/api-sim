@@ -58,7 +58,7 @@ Chỉ 200 trong 5 giây là thành công. Ngoài ra gửi lại 19 lần trong k
 
 ## Hành động
 
-Tab **Làm thử**, hoặc `POST /_sim/haravan/<tên>`: `web-order` (khách đặt trên web), `pos-sale` (thu ngân bán tại quầy, đơn `source_name` là `pos`, có thể không có khách), `payment`, `confirm`, `ship`, `cancel`, `customer`, `product`, `sign-in`, `uninstall`.
+Tab **Làm thử**, hoặc `POST /_sim/haravan/<tên>`: `web-order` (khách đặt trên web), `pos-sale` (thu ngân bán tại quầy, đơn `source_name` là `pos`, có thể không có khách), `payment`, `confirm`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall`.
 
 ## Năm chế độ
 

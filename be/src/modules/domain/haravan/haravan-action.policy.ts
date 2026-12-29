@@ -160,6 +160,19 @@ const cancel = (input: unknown, context: Context) => {
     return { deliveryIds: cancelOrder(order, context, { reason, restock: true }), result: order }
 }
 
+/** Gives the money of a paid order back, a cancelled one too. */
+const refund = (input: unknown, context: Context) => {
+    const { orderId } = inputOf(input, haravanOrderSchema, '{"orderId": number}')
+    const order = context.state.orders.find(({ id, financial_status }) => id === orderId && financial_status === "paid")
+    if (!order) throw refused("There is no paid order with this id.")
+    order.financial_status = "refunded"
+    order.updated_at = context.now().toISOString()
+    const id = nextId(context, "transaction")
+    const back = { id, order_id: order.id, gateway: order.gateway, amount: order.total_price }
+    order.transactions.push({ ...back, kind: "refund", currency: "VND", created_at: order.updated_at })
+    return { deliveryIds: emitNotices(context, ["orders/updated"], order), result: order }
+}
+
 const customer = (input: unknown, context: Context) => {
     const body = inputOf(input, haravanCustomerSchema, '{"profileId": text, "note"?: text}')
     const { customer: record, isNew } = customerFor(context, body.profileId)
@@ -243,6 +256,13 @@ export const HARAVAN_ACTIONS: ReadonlyArray<SimulationAction<HaravanStore>> = [
         input: haravanCancelOrderSchema,
         example: exampleOrder,
         run: cancel,
+    },
+    {
+        name: "refund",
+        summary: "Staff give the money of a paid order back.",
+        input: haravanOrderSchema,
+        example: exampleOrder,
+        run: refund,
     },
     {
         name: "customer",

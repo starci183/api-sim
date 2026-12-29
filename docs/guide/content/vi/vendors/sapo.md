@@ -52,7 +52,7 @@ Chủ đề giả lập gửi: `orders/create`, `orders/paid`, `orders/updated`,
 
 ## Hành động
 
-Tab **Làm thử**, hoặc `POST /_sim/sapo/<tên>`: `web-order`, `pos-sale`, `payment`, `ship`, `cancel`, `customer`, `product`, `sign-in`, `uninstall` (gỡ ứng dụng OAuth: token và webhook của nó mất; khoá ứng dụng riêng vẫn dùng được).
+Tab **Làm thử**, hoặc `POST /_sim/sapo/<tên>`: `web-order`, `pos-sale`, `payment`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall` (gỡ ứng dụng OAuth: token và webhook của nó mất; khoá ứng dụng riêng vẫn dùng được).
 
 ## Năm chế độ
 
