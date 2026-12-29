@@ -148,6 +148,10 @@
 }
 
 /* The colours a glyph keeps whatever stands round it. */
+.site-ink-blue {
+    color: #0866ff;
+}
+
 .site-ink-white {
     color: #fff;
 }
@@ -178,4 +182,8 @@
 
 .site-ink-sent {
     color: #0068ff;
+}
+
+.site-face__picture {
+    clip-path: circle(50%);
 }

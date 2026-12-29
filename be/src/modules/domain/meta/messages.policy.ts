@@ -6,8 +6,16 @@ import type { GraphCall, GraphNode, GraphParams } from "./graph.contracts"
 import { graphTime, readEdge, readNode } from "./graph.policy"
 import { scopedIdOf } from "./ids.policy"
 import { mediaUrl, newAttachment, publicFiles } from "./media.policy"
-import type { MetaAttachment, MetaConversation, MetaMessage, MetaPage, MetaPlatform, MetaState } from "./meta.contracts"
-import { objectOf, textOf } from "./request.policy"
+import type {
+    MetaAttachment,
+    MetaConversation,
+    MetaMessage,
+    MetaPage,
+    MetaPlatform,
+    MetaQuickReply,
+    MetaState,
+} from "./meta.contracts"
+import { objectOf, structured, textOf } from "./request.policy"
 import { requirePage } from "./tokens.policy"
 import { send } from "./webhook.policy"
 
@@ -17,6 +25,12 @@ const DAY = 86_400_000
 const pictureType = (url: string): string => (url.endsWith(".jpg") ? "image/jpeg" : "image/png")
 
 const REPLY_DAYS = 7
+/** How long `typing_on` lasts by itself. */
+const TYPING_MS = 20_000
+/** Meta allows thirteen quick replies and shows twenty characters of a title. */
+const QUICK_REPLIES = 13
+const TITLE_MAX = 20
+const PAYLOAD_MAX = 1000
 const ATTACHMENT_TYPES: ReadonlySet<string> = new Set(["image", "video", "audio", "file"])
 
 /** The permission of a platform's messages. */
@@ -63,6 +77,7 @@ const webhookMessage = (message: MetaMessage): object => ({
     ...(message.attachments.length === 0
         ? {}
         : { attachments: message.attachments.map(({ type, url }) => ({ type, payload: { url } })) }),
+    ...(message.quickReplyPayload === undefined ? {} : { quick_reply: { payload: message.quickReplyPayload } }),
 })
 
 /** Queues the webhook of one message: the customer's, or the echo of the Page's. */
@@ -156,7 +171,24 @@ const checkWindow = (call: GraphCall, target: Target): void => {
         throw graphError(MetaErrorCode.OutsideWindow)
 }
 
-const contentOf = (call: GraphCall): Pick<MetaMessage, "text" | "attachments"> => {
+/** The text buttons of a message; other content types of Meta are accepted and not offered. */
+const quickRepliesOf = (message: GraphParams): ReadonlyArray<MetaQuickReply> => {
+    const listed = structured(message, "quick_replies")
+    if (listed === undefined || listed === null) return []
+    if (!Array.isArray(listed) || listed.length > QUICK_REPLIES)
+        throw badParameter(`quick_replies must be a list of at most ${QUICK_REPLIES}.`)
+    return listed.flatMap((entry: unknown) => {
+        const one = objectOf({ entry }, "entry")
+        if (!one || (textOf(one, "content_type") ?? "text") !== "text") return []
+        const title = textOf(one, "title")
+        const payload = textOf(one, "payload")
+        if (!title || !payload) throw badParameter("A text quick reply needs a title and a payload.")
+        if (payload.length > PAYLOAD_MAX) throw badParameter(`A payload has at most ${PAYLOAD_MAX} characters.`)
+        return [{ title: title.slice(0, TITLE_MAX), payload }]
+    })
+}
+
+const contentOf = (call: GraphCall): Pick<MetaMessage, "text" | "attachments" | "quickReplies"> => {
     const message = objectOf(call.params, "message")
     if (!message) throw badParameter("The parameter message is required.")
     const text = textOf(message, "text")
@@ -171,7 +203,8 @@ const contentOf = (call: GraphCall): Pick<MetaMessage, "text" | "attachments"> =
     }
     if (!text && attachments.length === 0) throw badParameter("message needs text or an attachment.")
     if (text && text.length > 2000) throw badParameter("The text must be at most 2000 characters.")
-    return { text: text === "" ? null : text, attachments }
+    const quickReplies = quickRepliesOf(message)
+    return { text: text === "" ? null : text, attachments, ...(quickReplies.length === 0 ? {} : { quickReplies }) }
 }
 
 const countSend = (call: GraphCall, page: MetaPage): void => {
@@ -188,7 +221,15 @@ export const sendMessage = (call: GraphCall, page: MetaPage): object => {
     const target = targetOf(call, page, recipient)
     const { conversation } = target
     checkWindow(call, target)
-    if (textOf(call.params, "sender_action")) return { recipient_id: conversation.scopedId }
+    const action = textOf(call.params, "sender_action")
+    if (action !== null) {
+        const now = call.context.now()
+        if (action === "typing_on") conversation.typingUntil = new Date(now.getTime() + TYPING_MS).toISOString()
+        else if (action === "typing_off") conversation.typingUntil = null
+        else if (action === "mark_seen") conversation.seenByPageAt = now.toISOString()
+        else throw badParameter("sender_action is typing_on, typing_off or mark_seen.")
+        return { recipient_id: conversation.scopedId }
+    }
     const { context } = call
     const content = contentOf(call)
     countSend(call, page)
@@ -203,6 +244,8 @@ export const sendMessage = (call: GraphCall, page: MetaPage): object => {
         deliveryId: null,
     }
     conversation.messages.push(message)
+    conversation.typingUntil = null
+    conversation.seenByPageAt = message.at
     emitMessage(context, conversation, message)
     deliver(context, conversation, message)
     return { recipient_id: conversation.scopedId, message_id: message.id }
