@@ -1682,6 +1682,11 @@
       "openTraffic": "App side"
     },
     "quick": {
+      "telegram": {
+        "start": "Press Start",
+        "size": "Do you still have the T-shirt in M?",
+        "picture": "Send a picture"
+      },
       "zalo": {
         "size": "Do you still have the T-shirt in M?",
         "hours": "What time do you open?",
@@ -1689,6 +1694,22 @@
       }
     },
     "calls": {
+      "telegram": {
+        "message": "App answered the customer",
+        "photo": "App sent a picture",
+        "document": "App sent a file",
+        "action": "App is typing",
+        "answer": "App took the button press",
+        "edit": "App edited a message",
+        "delete": "App deleted a message",
+        "webhook": "App set the webhook address",
+        "unhook": "App removed the webhook address",
+        "updates": "App waited for new messages",
+        "file": "App asked where a file is",
+        "download": "App downloaded a file",
+        "view": "The preview opened a picture",
+        "other": "App called the bot's API"
+      },
       "zalo": {
         "message": "App answered the customer",
         "template": "App sent a template message",
@@ -1884,6 +1905,34 @@
     }
   },
   "phones": {
+    "telegram": {
+      "back": "Back",
+      "bot": "bot",
+      "screen": "Chat on Telegram",
+      "thread": "Telegram chat",
+      "about": "What can this bot do?",
+      "start": "Start",
+      "restart": "Restart the bot",
+      "placeholder": "Message",
+      "attach": "Send a picture",
+      "record": "Record",
+      "send": "Send",
+      "board": "Keyboard of the bot",
+      "keys": "Buttons under the message",
+      "close": "OK",
+      "photo": "Photo",
+      "file": "File",
+      "you": "You",
+      "edited": "edited",
+      "taken": "The bot has it",
+      "kept": "The bot does not see this message",
+      "doing": {
+        "typing": "typing",
+        "photo": "sending a photo",
+        "file": "sending a file",
+        "other": "preparing"
+      }
+    },
     "zalo": {
       "back": "Back",
       "verified": "Verified account",
@@ -1936,6 +1985,17 @@
     "title": "Preview",
     "shop": "Tiệm Mẫu",
     "initials": "TM",
+    "telegram": {
+      "lines": {
+        "hello": "Hello, how can {shop} help you?",
+        "ask": "Is the T-shirt left in M?",
+        "offer": "Yes, it is. One shirt is 150,000đ, and two ship for free."
+      },
+      "keys": {
+        "take": "Take one",
+        "later": "Later"
+      }
+    },
     "zalo": {
       "title": "Zalo OA",
       "lines": {

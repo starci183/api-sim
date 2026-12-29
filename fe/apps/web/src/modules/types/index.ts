@@ -92,6 +92,20 @@ export type {
 } from "./mcp"
 export type { PhoneScreen, SidedMessage } from "./phone"
 export type {
+    TelegramAttachment,
+    TelegramBoard,
+    TelegramBubbleView,
+    TelegramBubbleWords,
+    TelegramDoing,
+    TelegramKey,
+    TelegramMark,
+    TelegramNotice,
+    TelegramPicture,
+    TelegramPiece,
+    TelegramQuote,
+    TelegramTalk,
+} from "./telegram-phone"
+export type {
     SetupEditorKind,
     SetupEditorView,
     SetupEditorWords,

@@ -1682,6 +1682,11 @@
       "openTraffic": "Phía app"
     },
     "quick": {
+      "telegram": {
+        "start": "Bấm Bắt đầu",
+        "size": "Áo thun còn size M không?",
+        "picture": "Gửi một ảnh"
+      },
       "zalo": {
         "size": "Áo thun còn size M không?",
         "hours": "Tiệm mở cửa mấy giờ?",
@@ -1689,6 +1694,22 @@
       }
     },
     "calls": {
+      "telegram": {
+        "message": "App trả lời khách",
+        "photo": "App gửi ảnh",
+        "document": "App gửi tệp",
+        "action": "App đang gõ",
+        "answer": "App nhận nút bấm",
+        "edit": "App sửa tin",
+        "delete": "App xoá tin",
+        "webhook": "App đặt địa chỉ webhook",
+        "unhook": "App bỏ địa chỉ webhook",
+        "updates": "App chờ tin mới",
+        "file": "App hỏi chỗ tải tệp",
+        "download": "App tải tệp",
+        "view": "Màn preview mở ảnh",
+        "other": "App gọi API của bot"
+      },
       "zalo": {
         "message": "App trả lời khách",
         "template": "App gửi tin theo mẫu",
@@ -1884,6 +1905,34 @@
     }
   },
   "phones": {
+    "telegram": {
+      "back": "Quay lại",
+      "bot": "bot",
+      "screen": "Trò chuyện trên Telegram",
+      "thread": "Cuộc trò chuyện Telegram",
+      "about": "Bot này làm được gì?",
+      "start": "Bắt đầu",
+      "restart": "Mở lại bot",
+      "placeholder": "Tin nhắn",
+      "attach": "Gửi ảnh",
+      "record": "Ghi âm",
+      "send": "Gửi",
+      "board": "Bàn phím của bot",
+      "keys": "Nút dưới tin",
+      "close": "OK",
+      "photo": "Ảnh",
+      "file": "Tệp",
+      "you": "Bạn",
+      "edited": "đã sửa",
+      "taken": "Bot đã nhận",
+      "kept": "Bot không thấy tin này",
+      "doing": {
+        "typing": "đang gõ",
+        "photo": "đang gửi ảnh",
+        "file": "đang gửi tệp",
+        "other": "đang soạn"
+      }
+    },
     "zalo": {
       "back": "Quay lại",
       "verified": "Tài khoản đã xác thực",
@@ -1936,6 +1985,17 @@
     "title": "Preview",
     "shop": "Tiệm Mẫu",
     "initials": "TM",
+    "telegram": {
+      "lines": {
+        "hello": "Chào bạn, {shop} giúp gì được cho bạn?",
+        "ask": "Áo thun còn size M không?",
+        "offer": "Dạ còn ạ. Áo 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng."
+      },
+      "keys": {
+        "take": "Lấy một chiếc",
+        "later": "Để sau"
+      }
+    },
     "zalo": {
       "title": "Zalo OA",
       "lines": {

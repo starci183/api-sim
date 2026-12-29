@@ -8,7 +8,7 @@ import { TelegramPageBase } from "./component"
 /** The document title of this page. */
 export const telegramPageMetadata = (): Metadata => simMetadata(VENDORS.telegram.name)
 
-/** The Telegram workbench; `?tab=` opens its settings. */
+/** What Telegram is set to; the person plays on its preview. */
 export const TelegramPage = async (props: VendorPageProps): Promise<ReactElement> => (
     <TelegramPageBase props={await readVendorHeader("telegram", props.searchParams)} />
 )
