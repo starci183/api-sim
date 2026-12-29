@@ -7,6 +7,7 @@ import type {
     DeskWords,
     SimulationActionBody,
     DynamicsStateRow,
+    DynamicsStateData,
 } from "@/modules/types"
 import { dynamicsStateOf } from "@/modules/vendor-state"
 import type { BadgeTone } from "@starci/grammar/common"
@@ -183,12 +184,138 @@ const kindOf = (
     rows: newest(rows).map((each) => row(each, words)),
 })
 
+/** The words of Sales Hub's own screens, which its skin draws. */
+const APP_WORDS: ReadonlyArray<string> = [
+    "app",
+    "hub",
+    "new",
+    "rows",
+    "nothing",
+    "saved",
+    "owner",
+    "status",
+    "summary",
+    "details",
+    "related",
+    "timeline",
+    "createdOn",
+    "modifiedOn",
+    "active",
+    "process",
+    "lostStage",
+    "qualify",
+    "develop",
+    "propose",
+    "close",
+    "contacted",
+    "disqualify",
+    "closeWon",
+    "closeLost",
+    "nextStage",
+    "edit",
+    "delete",
+    "back",
+    "readOnly",
+    "won",
+    "description",
+    "outcome",
+    "canceled",
+    "outsold",
+    "lost",
+    "lead",
+    "contact",
+    "account",
+    "opportunity",
+    "one_lead",
+    "one_contact",
+    "one_account",
+    "one_opportunity",
+    "view_lead",
+    "view_contact",
+    "view_account",
+    "view_opportunity",
+    "name",
+    "topic",
+    "reason",
+    "phone",
+    "email",
+    "company",
+    "jobtitle",
+    "firstname",
+    "lastname",
+    "city",
+    "accountName",
+    "contactName",
+    "estimated",
+    "estimatedDate",
+    "actual",
+    "closedDate",
+    "website",
+    "home",
+    "activities",
+    "dashboards",
+    "competitors",
+    "quotes",
+    "orders",
+    "invoices",
+    "products",
+    "qualifyTitle",
+    "qualifyIntro",
+    "qualified",
+    "linked",
+    "finish",
+    "auto",
+    "closeTitle",
+    "closeIntro",
+    "ok",
+    "cancel",
+    "save",
+    "quick",
+    "editTitle",
+    "loading",
+    "notPlayed",
+]
+
+const appWords = (words: DeskWords): Readonly<Record<string, string>> =>
+    Object.fromEntries(APP_WORDS.map((key): readonly [string, string] => [key, words(`app.${key}`)]))
+
+/** What the screens write for one record. */
+const shownOf = (table: string, row: DynamicsStateRow, words: DeskWords): Readonly<Record<string, string>> => ({
+    createdon: words("moment", { at: new Date(row.createdon) }),
+    modifiedon: words("moment", { at: new Date(row.modifiedon) }),
+    reason: words(`app.statuses.${table}.${row.statuscode}`),
+    ...Object.fromEntries(
+        ["estimatedvalue", "actualvalue"].flatMap((column) => {
+            const value = row.columns[column]
+            return typeof value === "number" ? [[column, words("money", { value })]] : []
+        }),
+    ),
+    ...Object.fromEntries(
+        ["estimatedclosedate", "actualclosedate"].flatMap((column) => {
+            const value = row.columns[column]
+            return typeof value === "string" ? [[column, words("day", { at: new Date(value) })]] : []
+        }),
+    ),
+})
+
+const shownByRow = (tables: DynamicsStateData["tables"], words: DeskWords) =>
+    Object.fromEntries(
+        Object.entries(tables).flatMap(([table, rows]) =>
+            rows.map((row): readonly [string, Readonly<Record<string, string>>] => [
+                row.id,
+                shownOf(table, row, words),
+            ]),
+        ),
+    )
+
 /** The sales desk of Dynamics 365: leads, opportunities, contacts and companies. */
 export const readDynamicsDesk: DeskReader = (state, words): DeskData => {
     const data = dynamicsStateOf(state)
     const tables = data?.tables ?? { lead: [], contact: [], account: [], opportunity: [] }
     return {
-        state: data ? { vendor: "dynamics365", data } : null,
+        state: data
+            ? { vendor: "dynamics365", data, words: appWords(words), shown: shownByRow(data.tables, words) }
+            : null,
         title: words("title"),
         organization: data ? joined(data.organizationName, `${data.environment}.crm.dynamics.com`) : "",
         address: data ? `${data.environment}.crm.dynamics.com` : "",

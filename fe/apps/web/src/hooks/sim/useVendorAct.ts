@@ -33,6 +33,8 @@ export interface VendorActRead {
     readonly changePicture: (name: string, file: File) => void
     readonly changePerson: (profileId: string) => void
     readonly send: () => void
+    /** Sends the form and resolves whether the vendor took it; false for a form with problems too. */
+    readonly sendAndTell: () => Promise<boolean>
     readonly reload: () => void
 }
 
@@ -122,7 +124,7 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
         // a server that names no action of this vendor has nothing to fill in
         return form.actions?.length === 0 ? { isEmpty: true } : { isLoading: true }
     }
-    const send = async (open: ActionDraft): Promise<void> => {
+    const send = async (open: ActionDraft): Promise<boolean> => {
         const { action, body } = open
         const label = words.labelOf(action)
         const outcome = await write({
@@ -132,11 +134,21 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
             },
             failed: t("failed", { action: label }),
         })
-        if (outcome === undefined) return reload()
+        if (outcome === undefined) {
+            reload()
+            return false
+        }
         const toSay = outcomeOf({ vendor, actionId: action.id, body, outcome, state: view?.state, webhookUrl })
         setSaid({ actionId: action.id, outcome: toSay, webhookUrl })
         const newest = ((await refresh()) ?? view)?.deliveries.at(-1)
         setSilentAfter(vendor, outcome.deliveryIds.length > 0 ? undefined : newest?.id)
+        return true
+    }
+    const sendAndTell = async (): Promise<boolean> => {
+        if (draft === undefined) return false
+        if (draft.isAccepted) return send(draft)
+        form.showProblems()
+        return false
     }
     return {
         slot: slotOf(),
@@ -145,11 +157,8 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
         change: (name, value) => form.change(name, value === NOTHING_CHOSEN ? "" : value),
         changePicture: (name, file) => void asDataUrl(file).then((url) => form.change(name, url)),
         changePerson: form.changePerson,
-        send: () => {
-            if (draft === undefined) return
-            if (draft.isAccepted) void send(draft)
-            else form.showProblems()
-        },
+        send: () => void sendAndTell(),
+        sendAndTell,
         reload: () => {
             form.reload()
             reload()

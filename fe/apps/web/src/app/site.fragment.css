@@ -169,14 +169,21 @@
     --site-scale: min(1, var(--site-by-width), var(--site-by-height));
 }
 
-/* On a phone the window keeps a size that can be read and is scrolled sideways inside its place; the zoom shows it whole. */
+/* On a phone the window keeps a size that can be read, in the page and in the zoom alike, and is scrolled sideways. */
 @media (max-width: 47.9375rem) {
-    .site-stage[data-frame="window"][data-fit="pane"]:not([data-zoomed]) .site-stage__room {
+    .site-stage[data-frame="window"][data-zoomed] {
+        --site-phone-width: 1024px;
+        --site-phone-height: 720px;
+    }
+
+    .site-stage[data-frame="window"][data-fit="pane"] .site-stage__room,
+    .site-stage[data-frame="window"][data-zoomed] .site-stage__room {
         place-items: start;
         overflow: auto;
     }
 
-    .site-stage[data-frame="window"][data-fit="pane"]:not([data-zoomed]) .site-stage__place {
+    .site-stage[data-frame="window"][data-fit="pane"] .site-stage__place,
+    .site-stage[data-frame="window"][data-zoomed] .site-stage__place {
         --site-scale: 0.8;
     }
 }
@@ -522,6 +529,11 @@
 .site-desk-motion {
     width: 100%;
     height: 100%;
+}
+
+.site-desk-motion[data-over="true"] {
+    position: absolute;
+    inset: 0;
 }
 
 .site-desk-motion[data-motion="push"] {

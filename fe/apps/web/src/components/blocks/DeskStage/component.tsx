@@ -29,16 +29,20 @@ export type DeskStageBaseProps = { readonly props: DeskStageView; readonly on: D
 export const DeskStageBase = (props: DeskStageBaseProps): ReactElement | null => {
     const { skin, isDown, screen, view, notice, phone, moveKey } = props.props
     if (isDown || skin === undefined) return null
-    // a page of the skin stands in front of the records until a job asks for its own screen
-    const page = screen === "form" || screen === "dialog" ? undefined : skin.pages?.[view?.page ?? ""]
-    const Screen = page ?? skin.screens[screen]
+    // a form and a dialog come over the screen that was there; a page of the skin stands in front of the records
+    const isOver = screen === "form" || screen === "dialog"
+    const Screen = (isOver ? undefined : skin.pages?.[view?.page ?? ""]) ?? skin.screens[screen]
+    const Under = skin.screens[view?.row === null ? "list" : "record"]
     const app =
         view === null ? (
             <EmptyNotice message={notice} />
         ) : (
-            <DeskMotion key={moveKey} motion={moveKey === null ? undefined : skin.motion}>
-                <Screen props={view} on={props.on} />
-            </DeskMotion>
+            <>
+                {isOver ? <Under props={view} on={props.on} /> : null}
+                <DeskMotion key={moveKey} isOver={isOver} motion={moveKey === null ? undefined : skin.motion}>
+                    <Screen props={view} on={props.on} />
+                </DeskMotion>
+            </>
         )
     return skin.frame === "window" ? (
         <BrowserWindow address={view?.desk.address ?? ""}>{app}</BrowserWindow>

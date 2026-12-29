@@ -1,6 +1,7 @@
 import { Page, Pane, PaneGrid, PaneSection, Section, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { DeskStage } from "@/components/blocks/DeskStage"
+import { DeskAside } from "@/components/blocks/DeskAside"
 import { DeskPeople } from "@/components/blocks/DeskPeople"
 import { PhoneZoom } from "@/components/blocks/PhoneZoom"
 import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
@@ -101,7 +102,7 @@ const Middle = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     if (desk.skin === undefined) return <VendorDesk vendor={vendor} />
     return (
         <PhoneStage fit="pane" frame={desk.skin} {...stage}>
-            <DeskStage vendor={vendor} />
+            <DeskStage vendor={vendor} start={desk.start} />
         </PhoneStage>
     )
 }
@@ -119,6 +120,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                         <PaneSection gap="section">
                             <PreviewCast vendor={vendor} quick={quick} hasOther={desk === undefined} />
                             {jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} />}
+                            {desk?.skin === undefined ? null : <DeskAside vendor={vendor} start={desk.start} />}
                         </PaneSection>
                     </Pane>
                 )}
@@ -139,6 +141,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 </Pane>
                 <Pane area="traffic" content="full" scroll label={props.words.traffic}>
                     <PaneSection gap="section">
+                        {isWindow ? <DeskAside vendor={vendor} start={desk.start} /> : null}
                         <WebhookNotice vendor={vendor} />
                         <PreviewTraffic vendor={vendor} calls={calls} />
                         <VendorScenario vendor={vendor} isCompact />

@@ -6,6 +6,9 @@ import { KiotVietMenu } from "@/components/composites/KiotVietMenu"
 import { KiotVietOverview } from "@/components/composites/KiotVietOverview"
 import { KiotVietRecord } from "@/components/composites/KiotVietRecord"
 import { KiotVietSale } from "@/components/composites/KiotVietSale"
+import { DynamicsConfirm } from "@/components/composites/DynamicsConfirm"
+import { DynamicsPane } from "@/components/composites/DynamicsPane"
+import { DynamicsPage } from "@/components/frames/DynamicsPage"
 import type { VendorId } from "@/modules/config"
 import type { DeskSkin } from "@/modules/types"
 
@@ -23,5 +26,15 @@ export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
         pages: { overview: KiotVietOverview, menu: KiotVietMenu, sale: KiotVietSale },
         start: "overview",
         motion: "push",
+    },
+    dynamics365: {
+        frame: "window",
+        screens: {
+            list: DynamicsPage,
+            record: DynamicsPage,
+            form: DynamicsPane,
+            dialog: DynamicsConfirm,
+            empty: DynamicsPage,
+        },
     },
 }
