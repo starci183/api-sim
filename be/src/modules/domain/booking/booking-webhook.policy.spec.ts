@@ -1,5 +1,5 @@
 import { mock } from "@starci/jest-preset"
-import type { SimulationSignInput, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type { SimulationSignInput, SimulationWebhookPolicy } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
 import { BOOKING_WEBHOOK, isBookingTokenCall } from "./booking-webhook.policy"
 
@@ -30,7 +30,7 @@ describe("how Booking.com sends a notification", () => {
         expect(webhook.sign(input({ notificationAuth: "oauth" }, {})).headers).toEqual({})
         expect(webhook.sign(input(basic, tokenCall)).headers).toEqual({})
         expect([isTokenCall(tokenCall), isTokenCall({ form: "x" })]).toEqual([true, false])
-        expect(String(webhook.serialize(tokenCall))).toBe(tokenCall.form)
+        expect(String(webhook.serialize(tokenCall, 1))).toBe(tokenCall.form)
     })
 
     it("counts only 200 as taken", async () => {

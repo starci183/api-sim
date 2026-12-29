@@ -1,5 +1,6 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleLocation, GoogleState } from "./google.contracts"
+import { heldLocation } from "./google-business.policy"
 import { googleInput, googleRefused } from "./google-input.policy"
 import { leaveReview, reviewResource } from "./google-review.policy"
 import { googleReviewActionSchema, googleReviewDeleteSchema } from "./google-review.schema"
@@ -18,7 +19,9 @@ const reviews = (input: unknown, context: SimulationContext<GoogleState>) => {
     const profile = context.profiles.find((candidate) => candidate.id === profileId)
     if (!profile) throw googleRefused("There is no such profile.")
     const review = leaveReview(context, location, profile, { stars, comment: (comment ?? "").trim() })
-    return { deliveryIds: [], result: reviewResource(location, review, true) }
+    // Google names a review after the account that reads it; a location of the shop's app has the first that allowed it
+    const held = heldLocation(location, context.state.grants[0]?.profileId ?? "")
+    return { deliveryIds: [], result: reviewResource(held, review, true) }
 }
 
 const reviewsDelete = (input: unknown, context: SimulationContext<GoogleState>) => {

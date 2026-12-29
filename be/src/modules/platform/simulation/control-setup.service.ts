@@ -4,14 +4,14 @@ import { clockOwner, shopOfConnection } from "./connection.policy"
 import { NORMAL_MODE } from "./mode.policy"
 import { appChange, checkedValues } from "./setting-values.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type {
     SimulationErrorKind,
     SimulationMode,
     SimulationModeSetting,
     SimulationRetrySpeed,
-    SimulationVendor,
     SimulationVendorView,
-} from "./simulation.contracts"
+} from "./simulation-view.contracts"
 import { ControlViewService } from "./control-view.service"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -56,6 +56,7 @@ export class ControlSetupService {
         const change = appChange(input)
         const values = checkedValues(vendor.settings, change.values)
         const url = change.webhookUrl?.trim()
+        if (url && !vendor.webhook) throw simulationInputError(`${vendor.title} sends no webhooks here.`)
         if (url) {
             const allowed = await this.address.check(url)
             if (!allowed.ok) throw simulationInputError(allowed.sentence)

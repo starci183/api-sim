@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import { bookingBearer } from "./booking-auth.policy"
 import { bookingCredentials, matchesBookingSecret } from "./booking-token.policy"

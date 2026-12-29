@@ -4,6 +4,8 @@ Giả lập cổng báo số dư ngân hàng của SePay: danh sách giao dịch
 
 Địa chỉ trên máy: `http://127.0.0.1:4911`. Công khai: `https://sepay.api-sim.starci.org`.
 
+Mỗi [cửa hàng](../shops.md) thêm vào có khoá, địa chỉ webhook và dữ liệu riêng ở đây; thêm `?shop=<id>` vào các lời gọi `/_sim` bên dưới. Mỗi tài khoản ngân hàng có token, địa chỉ webhook và khoá riêng: thêm `&account=<id>`. Hai tài khoản mẫu dùng chung một bộ.
+
 ## Cài đặt
 
 Mở **SePay** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Địa chỉ nhận webhook nằm ở ô **Địa chỉ webhook**; để trống thì không gửi gì.

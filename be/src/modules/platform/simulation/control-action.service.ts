@@ -2,7 +2,8 @@ import { Injectable } from "@nestjs/common"
 import { shopOfConnection } from "./connection.policy"
 import { shownDelivery } from "./control-view.service"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
-import type { SimulationActionResult, SimulationDelivery } from "./simulation.contracts"
+import type { SimulationActionResult } from "@modules/platform/simulation-vendor"
+import type { SimulationDelivery } from "./simulation-view.contracts"
 import { SimulationContextsService } from "./simulation-context.service"
 import { SimulationLogService } from "./simulation-log.service"
 import type { ConnectionChoice, StoredDelivery } from "./simulation-runtime.contracts"
@@ -44,8 +45,8 @@ export class ControlActionService {
     /** Sends one delivery again now. */
     async replay(deliveryId: string): Promise<SimulationDelivery> {
         const delivery = await this.sender.replay(deliveryId)
-        const { retryDelaysMs } = this.registry.get(delivery.vendor).webhook
-        return shownDelivery(this.stored(delivery), retryDelaysMs, (text) => this.log.mask(text))
+        const { webhook } = this.registry.get(delivery.vendor)
+        return shownDelivery(this.stored(delivery), webhook?.retryDelaysMs ?? [], (text) => this.log.mask(text))
     }
 
     /** The delivery as it is kept now; a reset while it was sent may have dropped it. */

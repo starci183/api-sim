@@ -3,7 +3,7 @@ import { createSimulationHarness, simulationProviders } from "@tests/fixtures/bu
 import { BOOKING_VENDOR } from "./booking-vendor.policy"
 import { memberOf } from "@tests/fixtures/builders/booking.builder"
 
-import { SEED_NAMES } from "@modules/platform/simulation"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 
 const SUBJECT: unique symbol = Symbol("booking-action.policy")
 

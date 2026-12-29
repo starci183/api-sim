@@ -15,6 +15,7 @@ import type { WorldFile } from "./world.contracts"
 import { WORLD_LIMITS as MAX } from "./world-limits.policy"
 
 const AMOUNT_MAX = 1_000_000_000_000
+const STARS_MAX = 5
 const PICTURE_NAME_MAX = 60
 const FIELD_MAX = 60
 const VALUE_MAX = 2000
@@ -41,6 +42,14 @@ const profile = z.strictObject({
 })
 
 const place = z.strictObject({ ...profile.shape, handle: z.string().max(FIELD_MAX).regex(SHOP_HANDLE).optional() })
+
+const vendorPlace = z.strictObject({
+    ...profile.shape,
+    fields: z
+        .record(short, z.string().max(VALUE_MAX))
+        .refine((entries) => Object.keys(entries).length <= MAX.keys)
+        .optional(),
+})
 
 const person = z.strictObject({
     id,
@@ -74,6 +83,15 @@ const conversation = z.strictObject({
     on: z.enum(["zalo", "facebook", "instagram", "telegram"]),
     person: id,
     messages: z.array(message).min(1).max(MAX.messages),
+})
+
+const review = z.strictObject({
+    person: id.optional(),
+    name: z.string().trim().min(1).max(FIELD_MAX).optional(),
+    stars: z.number().int().min(1).max(STARS_MAX),
+    text: z.string().trim().max(MAX.reviewText).optional(),
+    at,
+    reply: z.strictObject({ text: z.string().trim().min(1).max(MAX.reviewText), at }).optional(),
 })
 
 const bankAccount = z.strictObject({
@@ -116,9 +134,14 @@ const shop = z.strictObject({
     tiktok: place.optional(),
     google: place.optional(),
     telegram: place.optional(),
+    places: z
+        .record(short, vendorPlace)
+        .refine((entries) => Object.keys(entries).length <= MAX.keys)
+        .optional(),
     bankAccounts: z.array(bankAccount).min(1).max(SHOP_BANK_ACCOUNTS_MAX).optional(),
     posts: z.array(post).max(MAX.posts).optional(),
     conversations: z.array(conversation).max(MAX.conversations).optional(),
+    reviews: z.array(review).max(MAX.reviews).optional(),
     transactions: z.array(transaction).max(MAX.transactions).optional(),
     keys: z.array(keys).max(MAX.keys).optional(),
 })

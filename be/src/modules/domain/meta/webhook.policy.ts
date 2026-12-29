@@ -1,5 +1,9 @@
 import { createHmac } from "node:crypto"
-import type { SimulationContext, SimulationDeliveryId, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type {
+    SimulationContext,
+    SimulationDeliveryId,
+    SimulationWebhookPolicy,
+} from "@modules/platform/simulation-vendor"
 import type { MetaPage, MetaState } from "./meta.contracts"
 
 const NON_ASCII = /[\u0080-\uffff]/g

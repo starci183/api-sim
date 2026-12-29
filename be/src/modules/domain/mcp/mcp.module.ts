@@ -1,4 +1,5 @@
 import { Module, type DynamicModule } from "@nestjs/common"
+import { McpShopToolsService } from "./mcp-shop-tools.service"
 import { McpToolsService } from "./mcp-tools.service"
 import { ConfigurableModuleClass, OPTIONS_TYPE } from "./mcp.module-definition"
 import { McpService } from "./mcp.service"
@@ -9,6 +10,10 @@ export class McpModule extends ConfigurableModuleClass {
     /** Registers the capability once per app. */
     static register(options: typeof OPTIONS_TYPE): DynamicModule {
         const base = super.register(options)
-        return { ...base, providers: [...(base.providers ?? []), McpToolsService, McpService], exports: [McpService] }
+        return {
+            ...base,
+            providers: [...(base.providers ?? []), McpShopToolsService, McpToolsService, McpService],
+            exports: [McpService],
+        }
     }
 }

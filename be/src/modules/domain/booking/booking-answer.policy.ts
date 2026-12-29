@@ -1,4 +1,4 @@
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import { writeXml, type XmlNode } from "@modules/platform/xml"
 
 const OK = 200

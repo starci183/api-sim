@@ -1,17 +1,17 @@
 # API điều khiển
 
-Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` cần `Authorization: Bearer <access token>`. Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok`, `zalo` hoặc `telegram`.
+Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` và `GET /_sim/pictures/<id>` cần `Authorization: Bearer <access token>`. Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok`, `zalo` hoặc `telegram`.
 
 | Phương thức và đường dẫn            | Thân hoặc tham số                                      | Tác dụng                                                                                                                |
 | ----------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | `GET /_sim/health`                  |                                                        | `{"status":"ok","version":...}` (không cần token)                                                                       |
 | `GET /_sim/origins`                 |                                                        | Bảng địa chỉ thật sang giả lập                                                                                          |
-| `GET /_sim/vendors`                 |                                                        | Các hãng: địa chỉ, chế độ, tốc độ, webhook                                                                              |
+| `GET /_sim/vendors`                 |                                                        | Các hãng: địa chỉ, chế độ, tốc độ, webhook, và hãng có những gì: `hasApi`, `hasWebhook`, `webhookBy`, `accountForm`                                                                              |
 | `GET /_sim/state/<vendor>`          |                                                        | Cài đặt (khoá hiện rõ), `fields`, dữ liệu, `deliveries`                                                                 |
 | `PUT /_sim/app/<vendor>`            | `{"webhookUrl"?, "values"?}`                           | Đổi địa chỉ webhook và cài đặt. Mọi giá trị là chuỗi                                                                    |
 | `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                     | Đổi [chế độ](./modes.md)                                                                                                |
 | `PUT /_sim/retry-speed/<vendor>`    | `{"speed": "real" \| "fast"}`                          | Tốc độ gửi lại                                                                                                          |
-| `POST /_sim/reset`                  | `{"vendor"?}`                                          | Về dữ liệu mẫu, giữ cài đặt và webhook; xoá nhật ký của hãng đó. Không có `vendor` thì xoá cả nhật ký, hồ sơ và đồng hồ |
+| `POST /_sim/reset`                  | `{"vendor"?, "shop"?}`                                        | Về tệp đã nạp hoặc dữ liệu mẫu, giữ cài đặt, token và webhook; xoá nhật ký của hãng đó. Không có `vendor` thì xoá cả nhật ký, hồ sơ và đồng hồ |
 | `GET /_sim/clock`                   |                                                        | `{now, offsetMs}`                                                                                                       |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` hoặc `{"reset": true}` | Tua đồng hồ, chạy việc đến hạn                                                                                          |
 | `GET /_sim/log`                     | bộ lọc: [Nhật ký](#nhật-ký)                            | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                                                               |
@@ -24,6 +24,21 @@ Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0
 
 Danh sách hành động nằm ở trang của từng hãng.
 
+## Cửa hàng
+
+Lời gọi về một hãng nhận thêm `?shop=<id>`, và ở SePay thêm `&account=<id tài khoản ngân hàng>`. Không ghi thì hiểu là cửa hàng đầu tiên. Áp dụng cho `state`, `app`, `mode`, `retry-speed` và các hành động; `vendors` và `log` nhận `shop`. Cửa hàng là gì và tệp dữ liệu trông thế nào: xem [cửa hàng](./shops.md).
+
+| Phương thức và đường dẫn  | Thân hoặc tham số                                                                    | Tác dụng                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `GET /_sim/shops`         | `only`                                                                               | Các cửa hàng, cửa hàng đầu tiên đứng trước; có `only` thì chỉ cửa hàng đó         |
+| `POST /_sim/shops`        | `{"name", "facebook"?, "zalo"?, "tiktok"?, "google"?, "telegram"?, "places"?, "bankAccounts"?}` | Thêm cửa hàng, tối đa 10                                                          |
+| `PATCH /_sim/shops/<id>`  | như trên, trường nào cũng không bắt buộc                                             | Chỉ đổi trường được gửi. `bankAccounts` là cả danh sách                           |
+| `DELETE /_sim/shops/<id>` |                                                                                      | Xoá cửa hàng cùng dữ liệu và khoá (phải còn ít nhất một)                          |
+| `GET /_sim/pictures/<id>` |                                                                                      | Ảnh có id nằm ở `logo` hoặc `cover` (không cần token: ai có địa chỉ đều xem được; id là ngẫu nhiên)                                               |
+| `GET /_sim/world`         | `keys`                                                                               | Dữ liệu hiện tại ra [tệp dữ liệu](./shops.md#tệp-dữ-liệu); `keys=true` thêm khoá  |
+| `POST /_sim/world`        | tệp; `check=true` thì chỉ đọc thử                                                    | Thay mọi thứ bằng tệp, hoặc từ chối cả tệp và liệt kê lỗi                         |
+| `POST /_sim/world/sample` |                                                                                      | Về dữ liệu mẫu có sẵn                                                             |
+
 ## Nhật ký
 
 `GET /_sim/log` trả `{run, entries, last}`: các dòng xếp cũ trước và số thứ tự để gửi làm `after` ở lần đọc sau. Máy chủ giữ 2000 dòng gần nhất trong bộ nhớ. `run` là một chuỗi đổi mỗi lần API khởi động, lúc số thứ tự đếm lại từ 1: khi thấy nó khác chuỗi đang có, hãy bỏ các dòng cũ và đọc lại không kèm `after`. Tham số nào cũng không bắt buộc, gửi nhiều thì lọc đồng thời.
@@ -31,6 +46,7 @@ Danh sách hành động nằm ở trang của từng hãng.
 | Tham số  | Tác dụng                                                                                                                                           |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `vendor` | Chỉ dòng của một hãng                                                                                                                              |
+| `shop`   | Chỉ dòng của một cửa hàng. Mỗi dòng ghi cửa hàng của nó; `""` nếu không thuộc cửa hàng nào. Khi đó số thứ tự chỉ đếm dòng của cửa hàng ấy: đọc theo `shop` nào thì giữ `last` riêng cho `shop` đó |
 | `kind`   | Chỉ dòng `api`, `webhook` hoặc `control`                                                                                                           |
 | `q`      | Chỉ dòng có `target` chứa đoạn chữ này, tối đa 200 ký tự. Không phân biệt hoa thường, dấu và khoảng trắng hai đầu; `%`, `_` và `\` là ký tự thường |
 | `failed` | `true`: chỉ dòng lỗi, tức là có `failure`, không có phản hồi (`status` là null) hoặc status từ 400 trở lên                                         |

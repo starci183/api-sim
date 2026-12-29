@@ -18,6 +18,7 @@ type Opening = Parameters<typeof bookingSeed>[1]
 
 const NOW = new Date("2026-01-15T03:00:00.000Z")
 const OPENING: Opening = {
+    place: mock<NonNullable<Opening["place"]>>({ name: "Garden", fields: { propertyId: "1000001" } }),
     shop: mock<Opening["shop"]>({ id: "shop-a", name: "Garden" }),
     content: "sample",
     part: "shop",
@@ -33,9 +34,10 @@ describe("the Booking.com data of a shop", () => {
         expect(state.conversations.flatMap((one) => one.messages)).toHaveLength(1)
     })
 
-    it("opens empty for a shop without sample content, under its own name", async () => {
+    it("opens empty without sample content, under the name and id of its account", async () => {
         const { bookingSeed: seed, bookingDress: dress } = await build()
         const state = seed(NOW, {
+            place: mock<NonNullable<Opening["place"]>>({ name: "Garden", fields: { propertyId: "1000001" } }),
             shop: mock<Opening["shop"]>({ id: "shop-b", name: "River" }),
             content: mock<Extract<Opening["content"], object>>(),
             part: "shop",
@@ -43,7 +45,11 @@ describe("the Booking.com data of a shop", () => {
         const first = state.propertyId
 
         expect(state.reservations).toEqual([])
-        dress(state, mock<Opening["shop"]>({ id: "shop-c", name: "Hill" }))
-        expect([state.propertyName, state.propertyId === first]).toEqual(["Hill", false])
+        dress(
+            state,
+            mock<Opening["shop"]>(),
+            mock<NonNullable<Opening["place"]>>({ name: "Hill", fields: { propertyId: "2000002" } }),
+        )
+        expect([first, state.propertyName, state.propertyId]).toEqual([1000001, "Hill", 2000002])
     })
 })

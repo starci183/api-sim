@@ -1,4 +1,4 @@
-import { SEED_NAMES } from "@modules/platform/simulation"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { googleSubject } from "./google-secret.policy"

@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import type { BookingConversation, BookingMessage, BookingReservation } from "./booking.contracts"
 import { BOOKING_MESSAGES } from "./messages/booking.messages"

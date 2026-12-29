@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 const STATUS_NAMES: Readonly<Record<number, string>> = {
     400: "INVALID_ARGUMENT",

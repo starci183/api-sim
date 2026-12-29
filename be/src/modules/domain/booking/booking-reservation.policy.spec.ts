@@ -2,7 +2,7 @@ import { Test } from "@nestjs/testing"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
 import { BOOKING_VENDOR } from "./booking-vendor.policy"
 import { asApp, propertyOf } from "@tests/fixtures/builders/booking.builder"
-import { SEED_NAMES } from "@modules/platform/simulation"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { childrenOf, pathOf, readXml, xmlText, type XmlElement } from "@modules/platform/xml"
 
 const SUBJECT: unique symbol = Symbol("booking-reservation.policy")

@@ -1,5 +1,9 @@
 import { createHmac } from "node:crypto"
-import type { SimulationContext, SimulationDeliveryId, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type {
+    SimulationContext,
+    SimulationDeliveryId,
+    SimulationWebhookPolicy,
+} from "@modules/platform/simulation-vendor"
 import type { TiktokState } from "./tiktok.contracts"
 
 const MINUTE_MS = 60_000

@@ -21,6 +21,7 @@ type Opening = Parameters<typeof bookingSeed>[1]
 const CANCELLED: BookingReservation["status"] = "cancelled"
 const NOW = new Date("2026-01-15T03:00:00.000Z")
 const OPENING: Opening = {
+    place: mock<NonNullable<Opening["place"]>>({ name: "Garden", fields: { propertyId: "1000001" } }),
     shop: mock<Opening["shop"]>({ id: "shop-a", name: "Garden" }),
     content: "sample",
     part: "shop",

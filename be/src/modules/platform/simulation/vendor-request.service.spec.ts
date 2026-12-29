@@ -1,6 +1,6 @@
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import type { InboundAnswer } from "@modules/platform/http"
-import type { SimulationRequest, SimulationResponse, SimulationVendor } from "./simulation.contracts"
+import type { SimulationRequest, SimulationResponse, SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, FakeClock, mock } from "@starci/jest-preset"

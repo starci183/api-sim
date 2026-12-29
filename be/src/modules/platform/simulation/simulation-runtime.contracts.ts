@@ -1,12 +1,16 @@
-import type { ShopContent, SimulationShop } from "./shop.contracts"
 import type {
+    ShopContent,
+    SimulationShop,
     SimulationAppSettings,
-    SimulationDelivery,
     SimulationEvent,
-    SimulationModeSetting,
     SimulationProfile,
+} from "@modules/platform/simulation-vendor"
+import type {
+    SimulationDelivery,
+    SimulationModeSetting,
     SimulationRetrySpeed,
-} from "./simulation.contracts"
+    VendorTraits,
+} from "./simulation-view.contracts"
 
 /** A delivery as the engine keeps it: what the screens see, plus the bytes and the event a later try needs. */
 export interface StoredDelivery extends Omit<SimulationDelivery, "retriesLeft" | "shop"> {
@@ -18,8 +22,8 @@ export interface StoredDelivery extends Omit<SimulationDelivery, "retriesLeft" |
     attempts: SimulationDelivery["attempts"]
     /** The simulated ISO instant of the next retry, or null. */
     nextAttemptAt: string | null
-    /** The serialised body, base64. */
-    readonly body: string
+    /** The serialised body of the next or the last try, base64; a planned retry may carry its number. */
+    body: string
     /** The event as the vendor emitted it. */
     readonly event: SimulationEvent
     /** How many retries have been scheduled. */
@@ -94,7 +98,7 @@ export interface ResetChoice {
 }
 
 /** One vendor in the list of the control API. */
-export interface VendorSummary {
+export interface VendorSummary extends VendorTraits {
     /** The vendor id. */
     readonly id: string
     /** The id of the shop this is about. */

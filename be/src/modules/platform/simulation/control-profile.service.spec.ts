@@ -4,7 +4,7 @@ import { withOneShop } from "@tests/fixtures/builders/simulation.builder"
 import { ControlProfileService } from "./control-profile.service"
 import { SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
-import type { SimulationProfile } from "./simulation.contracts"
+import type { SimulationProfile } from "@modules/platform/simulation-vendor"
 import { SimulationStoreService } from "./simulation-store.service"
 
 const build = async (count = 2) => {

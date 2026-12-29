@@ -1,8 +1,8 @@
-import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation"
+import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import type { BookingMessage, BookingReview } from "./booking.contracts"
 import { BOOKING_MESSAGES } from "./messages/booking.messages"
-import { bookingPropertyId, bookingUuid } from "./booking-id.policy"
+import { bookingUuid } from "./booking-id.policy"
 import { bookingStay, type BookingStay } from "./booking-stay.policy"
 
 type Opening = Parameters<SimulationVendor["seed"]>[1]
@@ -81,14 +81,14 @@ const guestMessage = (now: Date, propertyId: number): BookingMessage => ({
     deliveryId: null,
 })
 
-/** Shows the shop as it is now: its property id and name. */
-export const bookingDress = (state: BookingStore, { id, name }: Opening["shop"]): void => {
-    state.propertyId = bookingPropertyId(id)
-    state.propertyName = name
+/** Shows the account of the shop as it is now: its property id and the name of the property. */
+export const bookingDress = (state: BookingStore, _shop: Opening["shop"], place: Opening["place"]): void => {
+    state.propertyId = Number(place?.fields.propertyId ?? 0)
+    state.propertyName = place?.name ?? ""
 }
 
 /** The data a shop starts with: the sample, or an empty property for a shop out of a file. No app is connected. */
-export const bookingSeed = (now: Date, { shop, content }: Opening): BookingStore => {
+export const bookingSeed = (now: Date, { shop, place, content }: Opening): BookingStore => {
     const state: BookingStore = {
         propertyId: 0,
         propertyName: "",
@@ -98,7 +98,7 @@ export const bookingSeed = (now: Date, { shop, content }: Opening): BookingStore
         tokens: [],
         tokenCalls: [],
     }
-    bookingDress(state, shop)
+    bookingDress(state, shop, place)
     if (content !== "sample") return state
     for (const stay of sampleStays(now)) {
         const [reservation, conversation] = bookingStay(stay, state.propertyId)

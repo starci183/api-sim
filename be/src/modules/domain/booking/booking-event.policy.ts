@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationContext, SimulationDeliveryId, SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId, SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import { bookingJson } from "./booking-body.policy"
 import type { BookingConversation, BookingMessage } from "./booking.contracts"

@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { childOf, childrenOf, pathOf, readXml, type XmlElement } from "@modules/platform/xml"
 import type { BookingStore } from "./booking-store.contracts"
 import type { BookingQueue, BookingReservation } from "./booking.contracts"

@@ -1,4 +1,4 @@
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import type { BookingConversation, BookingMessage } from "./booking.contracts"
 import { isBookingOpen } from "./booking-window.policy"

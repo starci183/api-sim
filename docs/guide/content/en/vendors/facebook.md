@@ -4,6 +4,8 @@ Simulates the Graph API for Facebook Login, a Page, Messenger, Instagram and lea
 
 Local address: `http://127.0.0.1:4912`. Public: `https://meta.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below.
+
 ## Settings
 
 Open **Facebook & Instagram** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.

@@ -1,4 +1,4 @@
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import { mock } from "@starci/jest-preset"
 import { Test } from "@nestjs/testing"
 import { bookingPage, bookingPageStart, bookingVersion, conversationOf, lastActivity } from "./booking-message.policy"
@@ -19,6 +19,7 @@ type Opening = Parameters<typeof bookingSeed>[1]
 
 const NOW = new Date("2026-01-15T03:00:00.000Z")
 const OPENING: Opening = {
+    place: mock<NonNullable<Opening["place"]>>({ name: "Garden", fields: { propertyId: "1000001" } }),
     shop: mock<Opening["shop"]>({ id: "shop-a", name: "Garden" }),
     content: "sample",
     part: "shop",

@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationResponse, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationResponse, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { TiktokState } from "./tiktok.contracts"
 import { TIKTOK_SCOPES } from "./tiktok.templates"
 

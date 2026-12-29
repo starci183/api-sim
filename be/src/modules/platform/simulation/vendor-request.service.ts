@@ -7,9 +7,10 @@ import { shopOfConnection } from "./connection.policy"
 import { isAllowedHost, vendorHost } from "./host-guard.policy"
 import { apiEffect, spendMode, type ApiEffect } from "./mode.policy"
 import { matchRoute, type RouteMatch } from "./route-match.policy"
-import type { SimulationRequest, SimulationResponse, SimulationVendor } from "./simulation.contracts"
+import type { SimulationRequest, SimulationResponse, SimulationVendor } from "@modules/platform/simulation-vendor"
 import { PICTURE_PATH, pictureHeaders } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
+import { placeOf } from "./shop-places.policy"
 import { SimulationContextsService } from "./simulation-context.service"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogService } from "./simulation-log.service"
@@ -96,7 +97,11 @@ export class VendorRequestsService {
 
     /** The connection whose credentials the call carries; a call too broken to tell is nobody's. */
     private ownerOf(vendor: SimulationVendor, request: SimulationRequest): CallOwner {
-        const isOwner = (key: string): boolean => vendor.owns(request, this.store.vendor(vendor.id, key))
+        const isOwner = (key: string): boolean => {
+            const { state, settings } = this.store.vendor(vendor.id, key)
+            const place = placeOf(this.store.shop(shopOfConnection(key)), vendor.id)
+            return vendor.owns(request, { state, settings, place })
+        }
         try {
             return this.store.connections(vendor.id).find((key) => isOwner(key)) ?? null
         } catch (error) {

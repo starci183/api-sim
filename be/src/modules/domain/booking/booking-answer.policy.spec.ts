@@ -1,5 +1,5 @@
 import { mock } from "@starci/jest-preset"
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
 import { bookingData, bookingExpired, bookingNotFound, bookingServerError, bookingXml } from "./booking-answer.policy"
 

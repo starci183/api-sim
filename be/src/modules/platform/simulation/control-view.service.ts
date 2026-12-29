@@ -5,7 +5,7 @@ import type {
     SimulationActionForm,
     SimulationDelivery,
     SimulationVendorView,
-} from "./simulation.contracts"
+} from "./simulation-view.contracts"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogService, type LogPage, type LogQuery } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -18,6 +18,7 @@ import type {
 } from "./simulation-runtime.contracts"
 import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
+import { traitsOf } from "./vendor-traits.policy"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 /** The retries still to come: those the schedule has not scheduled yet, and the planned one while it waits. */
@@ -79,6 +80,7 @@ export class ControlViewService {
                     id: vendor.id,
                     shop: shopOfConnection(connection),
                     title: vendor.title,
+                    ...traitsOf(vendor),
                     origin: this.origins.of(vendor.id),
                     mode: record.mode,
                     retrySpeed: record.retrySpeed,
@@ -104,6 +106,7 @@ export class ControlViewService {
                 accounts: partsOf(vendor, shop).map((part) => accountOf(part)),
                 account: accountOf(partOfConnection(connection)),
                 title: vendor.title,
+                ...traitsOf(vendor),
                 origin: this.origins.of(id),
                 mode: record.mode,
                 retrySpeed: record.retrySpeed,
@@ -111,7 +114,7 @@ export class ControlViewService {
                 fields: vendor.settings,
                 state: record.state,
                 deliveries: record.deliveries.map((delivery) =>
-                    shownDelivery(delivery, vendor.webhook.retryDelaysMs, (text) => this.log.mask(text)),
+                    shownDelivery(delivery, vendor.webhook?.retryDelaysMs ?? [], (text) => this.log.mask(text)),
                 ),
             }
         })
@@ -120,11 +123,12 @@ export class ControlViewService {
     /** Every action as a screen draws its form: the catalog of `actions` without its words. */
     forms(): Promise<Array<SimulationActionForm>> {
         return this.actions().then((actions) =>
-            actions.map(({ id, vendor, method, path, input, example }) => ({
+            actions.map(({ id, vendor, method, path, query, input, example }) => ({
                 id,
                 vendor,
                 method,
                 path,
+                query,
                 input,
                 example,
             })),
@@ -141,6 +145,7 @@ export class ControlViewService {
                     vendor: vendor.id,
                     method: "POST" as const,
                     path: `/_sim/${vendor.id}/${action.name}`,
+                    query: vendor.parts ? ["shop", "account"] : ["shop"],
                     action: action.name,
                     summary: action.summary,
                     input: action.input.toJSONSchema({ io: "input" }),

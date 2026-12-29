@@ -1,4 +1,5 @@
-import { appCredentialSettings, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { appCredentialSettings } from "@modules/platform/simulation"
 import type { BookingStore } from "./booking-store.contracts"
 import { BOOKING_ACTIONS } from "./booking-action.policy"
 import { BOOKING_ACK_ROUTES } from "./booking-ack.policy"
@@ -20,6 +21,19 @@ export const BOOKING_VENDOR: SimulationVendor<BookingStore> = {
     title: "Booking.com",
     portOffset: 11,
     realHosts: ["connectivity-authentication.booking.com", "supply-xml.booking.com", "secure-supply-xml.booking.com"],
+    account: {
+        shows: ["logo"],
+        fields: [
+            {
+                key: "propertyId",
+                pattern: /^\d{5,10}$/,
+                refusal: "The property id is 5 to 10 digits.",
+                initial: "1656980",
+                initialElsewhere: { prefix: "2", digits: 6 },
+                identity: true,
+            },
+        ],
+    },
     settings: [
         ...appCredentialSettings({ key: "clientId", prefix: "sim_bk_" }, { key: "clientSecret", prefix: "sim_bks_" }),
         { key: "notificationAuth", kind: "choice", choices: ["oauth", "basic"], initial: "oauth" },

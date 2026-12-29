@@ -1,19 +1,28 @@
 import type {
-    ShopAccount,
     ShopBankAccount,
     ShopComment,
     ShopContent,
     ShopConversation,
     ShopPlace,
     ShopPost,
+    ShopProfile,
     ShopReport,
+    ShopReview,
     ShopTransaction,
     SimulationShop,
-} from "./shop.contracts"
+    SimulationProfile,
+} from "@modules/platform/simulation-vendor"
+import { plainPlace, type AccountVendor } from "./shop-places.policy"
 import { plainAccount, SHOP_PLACES } from "./shop.policy"
-import type { SimulationProfile } from "./simulation.contracts"
 import { WORLD_LIMITS } from "./world-limits.policy"
-import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileShop } from "./world.contracts"
+import type {
+    WorldFile,
+    WorldFileComment,
+    WorldFilePlace,
+    WorldFileProfile,
+    WorldFileShop,
+    WorldFileVendorPlace,
+} from "./world.contracts"
 
 /** Finds the name a picture has in the file; undefined when the file cannot hold it. */
 export type PictureName = (picture: string | null) => string | undefined
@@ -36,6 +45,8 @@ export interface WrittenWorld {
     readonly people: ReadonlyArray<SimulationProfile>
     /** The shops, the first one first. */
     readonly shops: ReadonlyArray<WrittenShop>
+    /** The vendors that declare the form of an account. */
+    readonly vendors: ReadonlyArray<AccountVendor>
     /** The pictures of the file by name, as `data:` URLs. */
     readonly pictures: Readonly<Record<string, string>>
     /** The name of each picture. */
@@ -50,23 +61,74 @@ const newest = <Item>(items: ReadonlyArray<Item>, most: number): ReadonlyArray<I
 /** What a person set, or nothing where the place shows what it would show anyway. */
 const said = <Value>(value: Value, plain: Value): Value | undefined => (value === plain ? undefined : value)
 
+const profileOf = (profile: ShopProfile, plain: ShopProfile, nameOf: PictureName): WorldFileProfile => ({
+    name: said(profile.name, plain.name),
+    kind: said(profile.kind, plain.kind),
+    description: said(profile.description, plain.description),
+    greeting: said(profile.greeting, plain.greeting),
+    phone: said(profile.phone, plain.phone),
+    address: said(profile.address, plain.address),
+    followers: said(profile.followers, plain.followers),
+    verified: said(profile.verified, plain.verified),
+    logo: nameOf(profile.logo),
+    cover: nameOf(profile.cover),
+})
+
+const isEmpty = (written: object): boolean => Object.values(written).every((value) => value === undefined)
+
 const accountOf = (shop: SimulationShop, place: ShopPlace, nameOf: PictureName): WorldFilePlace | undefined => {
-    const account: ShopAccount = shop.accounts[place]
+    const account = shop.accounts[place]
     const plain = plainAccount(shop.id, place, shop.name)
-    const written: WorldFilePlace = {
-        name: said(account.name, plain.name),
-        kind: said(account.kind, plain.kind),
-        description: said(account.description, plain.description),
-        greeting: said(account.greeting, plain.greeting),
-        phone: said(account.phone, plain.phone),
-        address: said(account.address, plain.address),
-        handle: said(account.handle, plain.handle),
-        followers: said(account.followers, plain.followers),
-        verified: said(account.verified, plain.verified),
-        logo: nameOf(account.logo),
-        cover: nameOf(account.cover),
+    const written = { ...profileOf(account, plain, nameOf), handle: said(account.handle, plain.handle) }
+    return isEmpty(written) ? undefined : written
+}
+
+/** The accounts at the vendors that declare one, as far as somebody set them up. */
+const placesOf = (
+    shop: SimulationShop,
+    vendors: ReadonlyArray<AccountVendor>,
+    nameOf: PictureName,
+): Pick<WorldFileShop, "places"> => {
+    const written = vendors.flatMap((vendor): Array<[string, WorldFileVendorPlace]> => {
+        const place = shop.places[vendor.id]
+        if (!place) return []
+        const plain = plainPlace(vendor, shop.id, shop.name)
+        const own = Object.entries(place.fields).filter(([key, value]) => value !== plain.fields[key])
+        const fields = own.length === 0 ? undefined : Object.fromEntries(own)
+        const entry = { ...profileOf(place, plain, nameOf), fields }
+        return isEmpty(entry) ? [] : [[vendor.id, entry]]
+    })
+    return written.length === 0 ? {} : { places: Object.fromEntries(written) }
+}
+
+const reviewOf = (
+    { personId, name, stars, text, at, reply }: ShopReview,
+    people: ReadonlySet<string>,
+    timeOf: (time: string) => string,
+): NonNullable<WorldFileShop["reviews"]>[number] => {
+    const isPerson = personId !== null && people.has(personId)
+    return {
+        ...(isPerson ? { person: personId } : {}),
+        ...(isPerson || name === "" ? {} : { name }),
+        stars,
+        ...(text === "" ? {} : { text: text.slice(0, WORLD_LIMITS.reviewText) }),
+        at: timeOf(at),
+        ...(reply === null ? {} : { reply: { text: reply.text, at: timeOf(reply.at) } }),
     }
-    return Object.values(written).every((value) => value === undefined) ? undefined : written
+}
+
+/** What an account held before the first transfer of the file. */
+const balanceBefore = (
+    { id, balance }: ShopBankAccount,
+    transfers: ReadonlyArray<ShopTransaction>,
+    now: number | undefined,
+): number => {
+    if (now === undefined) return balance
+    const moved = (direction: ShopTransaction["direction"]): number =>
+        transfers
+            .filter((transfer) => transfer.accountId === id && transfer.direction === direction)
+            .reduce((sum, transfer) => sum + transfer.amount, 0)
+    return Math.max(0, now - moved("in") + moved("out"))
 }
 
 const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): WorldFileShop => {
@@ -110,15 +172,6 @@ const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): World
             : []
     }
     const transactions = newest(report.transactions ?? [], WORLD_LIMITS.transactions)
-    const moved = (accountId: string, direction: ShopTransaction["direction"]): number =>
-        transactions
-            .filter((transfer) => transfer.accountId === accountId && transfer.direction === direction)
-            .reduce((sum, transfer) => sum + transfer.amount, 0)
-    /** What the account held before the first transfer of the file. */
-    const balanceOf = ({ id, balance }: ShopBankAccount): number => {
-        const now = report.balances?.[id]
-        return now === undefined ? balance : Math.max(0, now - moved(id, "in") + moved(id, "out"))
-    }
     const accounts = Object.fromEntries(
         SHOP_PLACES.flatMap((place) => {
             const written = accountOf(shop, place, nameOf)
@@ -129,16 +182,18 @@ const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): World
         id: shop.id,
         name: shop.name,
         ...accounts,
+        ...placesOf(shop, world.vendors, nameOf),
         bankAccounts: shop.bankAccounts.map((account) => ({
             id: account.id,
             bank: account.bank,
             number: account.number,
             holder: account.holder,
             connection: account.connection,
-            balance: balanceOf(account),
+            balance: balanceBefore(account, transactions, report.balances?.[account.id]),
         })),
         posts: newest(report.posts ?? [], WORLD_LIMITS.posts).map((post) => postOf(post)),
         conversations: newest(report.conversations ?? [], WORLD_LIMITS.conversations).flatMap((chat) => chatOf(chat)),
+        reviews: newest(report.reviews ?? [], WORLD_LIMITS.reviews).map((review) => reviewOf(review, people, at)),
         transactions: transactions.map((transfer) => ({
             account: transfer.accountId,
             amount: transfer.amount,
@@ -163,6 +218,7 @@ export const joinedReport = (reports: ReadonlyArray<ShopReport>): ShopReport & S
         posts: reports.flatMap((report) => report.posts ?? []).toSorted(byTime),
         conversations: reports.flatMap((report) => report.conversations ?? []),
         transactions: reports.flatMap((report) => report.transactions ?? []).toSorted(byTime),
+        reviews: reports.flatMap((report) => report.reviews ?? []).toSorted(byTime),
         balances: Object.fromEntries(reports.flatMap((report) => Object.entries(report.balances ?? {}))),
     }
 }

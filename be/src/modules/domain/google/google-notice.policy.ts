@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { GoogleChannel, GoogleState } from "./google.contracts"
 
 /** The public address of a watched resource, as the notices name it. */

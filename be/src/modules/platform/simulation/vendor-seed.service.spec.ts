@@ -3,11 +3,11 @@ import { FakeClock, mock } from "@starci/jest-preset"
 import { simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { RandomHexService } from "./random-hex.service"
-import type { SimulationOpening } from "./shop.contracts"
+import type { SimulationOpening } from "@modules/platform/simulation-vendor"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { VendorSeedService } from "./vendor-seed.service"
 
-const OPENING: SimulationOpening = { shop: SAMPLE_SHOP, part: "", content: "sample" }
+const OPENING: SimulationOpening = { shop: SAMPLE_SHOP, place: null, part: "", content: "sample" }
 
 const build = async () => {
     const hex = mock<RandomHexService>()
@@ -93,6 +93,6 @@ describe("VendorSeed", () => {
         const record = seed.fresh(simulationVendor({ keep, dress }), OPENING, old)
 
         expect(keep).toHaveBeenCalledWith({ token: "t" }, record.state)
-        expect(dress).toHaveBeenCalledWith(record.state, SAMPLE_SHOP)
+        expect(dress).toHaveBeenCalledWith(record.state, SAMPLE_SHOP, null)
     })
 })

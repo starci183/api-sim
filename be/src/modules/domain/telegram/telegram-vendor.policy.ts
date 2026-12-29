@@ -1,10 +1,10 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { TELEGRAM_ACTIONS } from "./telegram-action.policy"
 import { telegramNotFound, telegramServerError, telegramUnauthorized } from "./telegram-answer.policy"
 import { tokensIn } from "./telegram-identity.policy"
 import { TELEGRAM_ROUTES } from "./telegram-route.policy"
 import { telegramSeed } from "./telegram-seed.policy"
-import { telegramKeep, telegramOwns } from "./telegram-shop.policy"
+import { telegramKeep, telegramOwns, telegramTell } from "./telegram-shop.policy"
 import { TELEGRAM_WEBHOOK, telegramHeard } from "./telegram-webhook.policy"
 import type { TelegramStore } from "./telegram.contracts"
 import { TELEGRAM_BOT_ID, TELEGRAM_HOST } from "./telegram.templates"
@@ -33,6 +33,8 @@ export const TELEGRAM_VENDOR: SimulationVendor<TelegramStore> = {
     seed: telegramSeed,
     owns: telegramOwns,
     keep: telegramKeep,
+    tell: telegramTell,
+    chatPlaces: ["telegram"],
     serverError: telegramServerError,
     expiredToken: telegramUnauthorized,
     notFound: telegramNotFound,

@@ -4,7 +4,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import type { BookingReview } from "./booking.contracts"
 import { bookingData, bookingFailure } from "./booking-answer.policy"

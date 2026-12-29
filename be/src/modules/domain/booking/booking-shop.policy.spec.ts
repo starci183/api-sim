@@ -1,5 +1,5 @@
 import { mock } from "@starci/jest-preset"
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import { Test } from "@nestjs/testing"
 import { bookingKeep, bookingOwns } from "./booking-shop.policy"

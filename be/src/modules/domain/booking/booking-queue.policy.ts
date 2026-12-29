@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import { bookingData, bookingFailure } from "./booking-answer.policy"
 import { bookingRoute } from "./booking-auth.policy"

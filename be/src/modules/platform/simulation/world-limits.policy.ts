@@ -9,6 +9,8 @@ export const WORLD_LIMITS = {
     conversations: 200,
     messages: 200,
     transactions: 500,
+    reviews: 200,
+    reviewText: 4096,
     text: 2000,
     commentText: 1000,
     transferText: 200,

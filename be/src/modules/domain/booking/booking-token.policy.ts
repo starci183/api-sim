@@ -5,7 +5,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { readXml, writeXml, xmlText } from "@modules/platform/xml"
 import type { BookingStore } from "./booking-store.contracts"
 import { bookingJson } from "./booking-body.policy"
