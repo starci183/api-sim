@@ -12,7 +12,7 @@ import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 export interface SiteBarView {
     readonly brand: string
     readonly homeHref: string
-    /** The words that say these are not the vendors' pages; nothing closes them. */
+    /** The words that say these are not the vendors' pages; nothing closes them. An empty string on a preview. */
     readonly warning: string
     /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
     readonly place: string
@@ -78,7 +78,7 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         brand={<SiteBrand name={props.brand} href={props.homeHref} />}
         actions={
             <Cluster gap="section" align="center" wrap={false}>
-                <Badge tone="warning">{props.warning}</Badge>
+                {props.warning === "" ? null : <Badge tone="warning">{props.warning}</Badge>}
                 {props.isSignedIn ? <ShopLine name={props.shop} isPictureOnly={false} /> : null}
                 {props.isSignedIn ? personMenu({ props, on }) : null}
             </Cluster>
@@ -96,9 +96,11 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
                 ) : (
                     <Heading level={1}>{props.place}</Heading>
                 )}
-                <Text role="caption" tone="muted">
-                    {props.warning}
-                </Text>
+                {props.warning === "" ? null : (
+                    <Text role="caption" tone="muted">
+                        {props.warning}
+                    </Text>
+                )}
             </Stack>
         }
         actions={

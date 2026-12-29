@@ -6,7 +6,7 @@ import { useLanguage } from "@/hooks/i18n"
 import { useAccount, usePlaceName } from "@/hooks/sim"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { docsHref, personToneOf } from "@/modules/config"
-import { APP_ROUTES } from "@/modules/routes"
+import { APP_ROUTES, isPreviewRoute, navigation } from "@/modules/routes"
 import { SiteBarBase } from "./component"
 
 /** The bar of every page of the tool. */
@@ -17,12 +17,13 @@ export const SiteBar = (): ReactElement => {
     const { isSignedIn, email, profile, signOut } = useAccount()
     const open = useSiteSheetStore((state) => state.open)
     const [isAccountOpen, setIsAccountOpen] = useState(false)
+    const isPreview = isPreviewRoute(navigation.usePathname())
     return (
         <SiteBarBase
             props={{
                 brand: t("brand"),
                 homeHref: APP_ROUTES.overview,
-                warning: t("warning"),
+                warning: isPreview ? "" : t("warning"),
                 place: usePlaceName(),
                 shop: t("sampleShop"),
                 isSignedIn,

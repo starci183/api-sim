@@ -342,7 +342,7 @@
       "home": "Về Tổng quan"
     },
     "status": {
-      "forbidden": "Bộ giả lập từ chối yêu cầu này",
+      "forbidden": "api-sim từ chối yêu cầu này",
       "error": "Chưa gọi được API điều khiển",
       "retry": "Thử lại"
     },
@@ -705,7 +705,7 @@
       "settings": "Cấu hình",
       "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
-      "errorHint": "Máy chủ giả lập không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
+      "errorHint": "api-sim không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
       "empty": "Chưa có gì",
       "actionsError": "Chưa đọc được các việc làm thử"
     },
@@ -1302,9 +1302,9 @@
           "body": "App của bạn trả nội dung không đúng",
           "timeout": "App của bạn trả lời quá chậm",
           "connection": "Không kết nối được tới app của bạn",
-          "refused": "Máy chủ giả lập không gửi tới địa chỉ này"
+          "refused": "api-sim không gửi tới địa chỉ này"
         },
-        "next": "{vendor} gửi lại lúc {time} giờ giả lập.",
+        "next": "{vendor} gửi lại lúc {time}, giờ của api-sim.",
         "left": "Còn {count} lần theo lịch của {vendor}.",
         "leftGuess": "Còn {count} lần theo lịch api-sim tự đặt, vì {vendor} không công bố lịch.",
         "spent": "{vendor} không gửi lại nữa.",
@@ -1493,7 +1493,7 @@
       "needed": "Điền địa chỉ trước khi lưu."
     },
     "clock": {
-      "title": "Giờ giả lập và dữ liệu",
+      "title": "Giờ và dữ liệu",
       "summary": "{time}, {speed}",
       "unread": "Đang đọc giờ",
       "summaryReal": "gửi lại như thật",
@@ -1501,7 +1501,7 @@
       "speed": "Tốc độ gửi lại",
       "real": "Như thật",
       "fast": "Nhanh gấp 60",
-      "time": "Giờ giả lập {time}",
+      "time": "Giờ của api-sim: {time}",
       "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả sáu hãng.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
@@ -1516,7 +1516,7 @@
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",
       "failedReset": "Chưa xoá được dữ liệu {vendor}",
-      "failedClock": "Chưa đổi được giờ giả lập",
+      "failedClock": "Chưa đổi được giờ",
       "failedSpeed": "Chưa đổi được tốc độ gửi lại"
     },
     "settings": {
@@ -1565,6 +1565,41 @@
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
         }
       }
+    },
+    "stage": {
+      "tab": "Preview",
+      "cast": "Vào vai khách",
+      "quick": "Gửi nhanh",
+      "other": "Việc khác",
+      "otherTitle": "Việc khác ở {vendor}",
+      "openCast": "Vai và gửi nhanh",
+      "traffic": "App nhận và gửi",
+      "empty": "App chưa nhận hay gửi gì",
+      "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
+      "chosen": "Dòng đang chọn",
+      "replay": "Gửi lại",
+      "content": "Xem nội dung",
+      "close": "Đóng",
+      "failed": "Chưa làm được việc này",
+      "openTraffic": "Phía app"
+    },
+    "quick": {
+      "zalo": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Tiệm mở cửa mấy giờ?",
+        "picture": "Gửi một ảnh"
+      }
+    },
+    "calls": {
+      "zalo": {
+        "message": "App trả lời khách",
+        "template": "App gửi tin theo mẫu",
+        "upload": "App tải tệp lên",
+        "token": "App xin token",
+        "user": "App đọc hồ sơ khách",
+        "read": "App đọc dữ liệu OA",
+        "permission": "App mở trang xin quyền"
+      }
     }
   },
   "phones": {
@@ -1583,7 +1618,18 @@
       "more": "Thêm",
       "record": "Ghi âm",
       "picture": "Gửi ảnh",
-      "send": "Gửi"
+      "send": "Gửi",
+      "welcome": "{account} trên Zalo",
+      "hello": "Xin chào {person}",
+      "ask": "Tôi cần tư vấn",
+      "screen": "Trò chuyện trên Zalo",
+      "kinds": {
+        "image": "Ảnh",
+        "sticker": "Nhãn dán",
+        "file": "Tệp",
+        "location": "Vị trí",
+        "template": "Tin theo mẫu"
+      }
     },
     "messenger": {
       "back": "Quay lại",
@@ -1610,11 +1656,6 @@
     "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
-      "welcome": {
-        "title": "Tiệm Mẫu trên Zalo",
-        "text": "Xin chào Nguyễn Thị An\nTiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể.",
-        "act": "Tôi cần tư vấn"
-      },
       "lines": {
         "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
         "ask": "Áo thun còn size M không?",
@@ -1632,6 +1673,12 @@
         "price": "Áo giá 150.000đ, giao trong ngày.",
         "order": "Mình lấy một chiếc"
       }
-    }
+    },
+    "account": {
+      "name": "Tiệm Mẫu",
+      "kind": "Cửa hàng",
+      "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
+    },
+    "person": "Nguyễn Thị An"
   }
 }
