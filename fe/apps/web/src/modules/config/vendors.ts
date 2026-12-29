@@ -74,6 +74,10 @@ export const PROFILE_TONES: Readonly<Record<(typeof PROFILE_COLORS)[number], Pro
     green: { soft: "var(--color-green-100)", ink: "var(--color-green-800)", swatch: "var(--color-green-600)" },
 }
 
+/** The avatar of a played person, by the colour they were given; the same everywhere the person is shown. */
+export const personToneOf = (color: string | undefined): ProfileTone =>
+    PROFILE_TONES[PROFILE_COLORS.find((each) => each === color) ?? PROFILE_COLORS[0]]
+
 /** The fixed ending of every profile's address: it can reach nobody. */
 export const EMAIL_ENDING = "@example.test"
 

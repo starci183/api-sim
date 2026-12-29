@@ -12,10 +12,10 @@ parts:
     component: Sidebar
     pick: "sidebar.choose.places:sidebar"
   connect:
-    title: Kết nối AI, ở chân thanh
+    title: Kết nối AI, nơi cuối của thanh
     was: [person]
     actions: [Mở Kết nối AI]
-    component: ListBox
+    component: Sidebar
     pick: "sidebar.choose.places:sidebar"
 shapes:
   open:
@@ -26,7 +26,7 @@ shapes:
     widths: [1440]
   folded:
     title: Thu nhỏ, chỉ còn biểu tượng
-    has: [places]
+    has: [places, connect]
     loading: false
     widths: [1440]
 considered:

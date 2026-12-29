@@ -1,6 +1,7 @@
 "use client"
 
 import { useGetSimConsentSwr } from "@/hooks/swr"
+import { useLinkShop } from "./useLinkShop"
 import type { ConsentState, ConsentVendorId } from "@/modules/types"
 
 /** The open requests of one vendor, and how to read them again. */
@@ -18,7 +19,7 @@ const UNREAD: ConsentState = { requests: [], pages: [], account: undefined }
 
 /** The vendor's side of a permission page, polled like every vendor view. */
 export const useConsentRead = (vendor: ConsentVendorId): ConsentStateRead => {
-    const read = useGetSimConsentSwr(vendor)
+    const read = useGetSimConsentSwr(vendor, useLinkShop())
     const isFailed = read.data === undefined && read.error !== undefined
     return {
         state: read.data ?? UNREAD,

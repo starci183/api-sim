@@ -1,0 +1,59 @@
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useTranslations } from "next-intl"
+import { useMemo } from "react"
+import { useForm, type UseFormReturn } from "react-hook-form"
+import { z } from "zod"
+import { SHOP_LIMITS } from "@/modules/config"
+
+/** What a person types to change one value. */
+export interface SetupFieldValues {
+    readonly value: string
+    readonly number: string
+    readonly holder: string
+}
+
+/** The rule of one value by its field. */
+const ruleOf = (field: string, message: (key: string) => string) => {
+    const text = (max: number, min = 0) => z.string().trim().min(min, message("required")).max(max, message("long"))
+    if (field === "name") return text(SHOP_LIMITS.name, 1)
+    if (field === "kind") return text(SHOP_LIMITS.kind)
+    if (field === "description") return text(SHOP_LIMITS.description)
+    if (field === "greeting") return text(SHOP_LIMITS.greeting)
+    if (field === "address") return text(SHOP_LIMITS.address)
+    if (field === "handle") return text(SHOP_LIMITS.handle)
+    if (field === "phone")
+        return z
+            .string()
+            .refine(
+                (typed) => typed === "" || /^84\d{9}$/.test(typed.replaceAll(/[\s.+-]/g, "").replace(/^0/, "84")),
+                message("phone"),
+            )
+    if (field === "followers") {
+        return z
+            .string()
+            .refine((typed) => /^\d{1,9}$/.test(typed) && Number(typed) <= SHOP_LIMITS.followers, message("number"))
+    }
+    return z.string()
+}
+
+/** The form of the small dialog that changes one value of a tab. */
+export const useSetupFieldForm = (field: string, values: SetupFieldValues): UseFormReturn<SetupFieldValues> => {
+    const t = useTranslations("workbench.setup.errors")
+    const schema = useMemo(
+        () =>
+            z
+                .object({
+                    value: ruleOf(field, t),
+                    number: z.string(),
+                    holder: z.string().max(SHOP_LIMITS.holder, t("long")),
+                })
+                .superRefine((read, context) => {
+                    if (field !== "bank" || /^\d{6,19}$/.test(read.number)) return
+                    context.addIssue({ code: "custom", path: ["number"], message: t("account") })
+                }),
+        [field, t],
+    )
+    return useForm<SetupFieldValues>({ resolver: zodResolver(schema), values, mode: "onSubmit" })
+}

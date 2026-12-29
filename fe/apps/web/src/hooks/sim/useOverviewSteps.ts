@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import { VENDOR_IDS, VENDORS, type VendorId } from "@/modules/config"
-import { APP_ROUTES, settingsTabOf, vendorTabHref } from "@/modules/routes"
+import { settingsTabOf, vendorHref, vendorTabHref } from "@/modules/routes"
 import type { OverviewStep } from "@/modules/types"
 import type { OverviewProgress } from "./useOverview"
 
@@ -38,7 +38,7 @@ export const useOverviewSteps = (): ((
         }
         const tryAction = {
             label: t("try.action", { vendor: name }),
-            href: APP_ROUTES[vendor],
+            href: vendorHref(vendor),
             isMain: !hasMainCommand && webhookVendor !== undefined,
         }
         return [

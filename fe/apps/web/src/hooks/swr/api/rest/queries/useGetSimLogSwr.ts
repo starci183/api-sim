@@ -3,6 +3,7 @@ import useSWR, { unstable_serialize, useSWRConfig, type SWRResponse } from "swr"
 import useSWRMutation from "swr/mutation"
 import { getLog, readLogPage } from "@/modules/api"
 import { joinedPage } from "@/modules/simulation"
+import { useShopScope } from "@/hooks/zustand/shop-scope"
 import type { SimulationLogKind, SimulationLogPage, SimulationLogQuery } from "@/modules/types"
 
 /** The cache key of this read. */
@@ -15,6 +16,8 @@ const KEPT_LINES = 200
 export interface SimLogSearch {
     readonly query: string
     readonly isFailedOnly: boolean
+    /** The log page shows every shop; a part about one shop leaves this out. The one-shop mode never does. */
+    readonly isEveryShop?: boolean
 }
 
 /** The read of the log, and the way to the lines before the first one held. */
@@ -35,10 +38,12 @@ const NO_SEARCH: SimLogSearch = { query: "", isFailedOnly: false }
 
 /** What narrows every read under one key. */
 const narrowedBy = (
+    shop: string | undefined,
     vendor: string | undefined,
     kind: SimulationLogKind | undefined,
     search: SimLogSearch,
 ): SimulationLogQuery => ({
+    ...(shop === undefined ? {} : { shop }),
     ...(vendor === undefined ? {} : { vendor }),
     ...(kind === undefined ? {} : { kind }),
     ...(search.query === "" ? {} : { q: search.query }),
@@ -56,8 +61,17 @@ export const useGetSimLogSwr = (
     search: SimLogSearch = NO_SEARCH,
 ): SimLogResponse => {
     const { cache } = useSWRConfig()
-    const key = [GET_SIM_LOG_SWR_KEY, vendor ?? "all", kind ?? "all", search.query, search.isFailedOnly] as const
-    const narrowed = narrowedBy(vendor, kind, search)
+    const scope = useShopScope()
+    const shop = search.isEveryShop === true && !scope.isOnly ? undefined : scope.shop
+    const key = [
+        GET_SIM_LOG_SWR_KEY,
+        vendor ?? "all",
+        kind ?? "all",
+        search.query,
+        search.isFailedOnly,
+        shop ?? "",
+    ] as const
+    const narrowed = narrowedBy(shop, vendor, kind, search)
     const [exhausted, setExhausted] = useState("")
     // A failed read of older lines resolves to nothing: the lines held stay and the way to ask again stays with them.
     const olderRead = useSWRMutation(
@@ -71,7 +85,7 @@ export const useGetSimLogSwr = (
         const next = await getLog({ ...narrowed, after: kept.last })
         return joinedPage(kept, next, KEPT_LINES) ?? getLog(narrowed)
     }
-    const log = useSWR<SimulationLogPage, Error>(key, read, {
+    const log = useSWR<SimulationLogPage, Error>(scope.isReady ? key : null, read, {
         refreshInterval: 1000,
         dedupingInterval: 500,
         keepPreviousData: true,

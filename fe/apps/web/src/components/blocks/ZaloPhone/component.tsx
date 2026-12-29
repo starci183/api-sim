@@ -52,6 +52,9 @@ export interface ZaloPhoneView {
     readonly account: string
     /** Two letters that stand for the picture of the account. */
     readonly initials: string
+    /** The address of the account's picture, when it has one. */
+    readonly picture?: string | undefined
+    readonly isVerified: boolean
     readonly isFollowing: boolean
     readonly welcome?: ZaloWelcome
     /** The messages in the order they were said, those one side wrote in a row together. */
@@ -81,7 +84,7 @@ const Header = ({ props }: Pick<ZaloPhoneBaseProps, "props">): ReactElement => (
         <div className={ZALO_PHONE.title}>
             <div className={ZALO_PHONE.name}>
                 {props.account}
-                <PhoneGlyph name="zalo/verified" label={props.words.verified} />
+                {props.isVerified ? <PhoneGlyph name="zalo/verified" label={props.words.verified} /> : null}
             </div>
             <div className={ZALO_PHONE.kind}>{props.words.accountKind}</div>
         </div>
@@ -113,7 +116,7 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
                     <div key={group[0]?.id} className={ZALO_PHONE.group} data-side={group[0]?.side}>
                         {group[0]?.side === "account" ? (
                             <span className={ZALO_PHONE.avatar}>
-                                <PhoneFace initials={props.initials} size={24} isRinged />
+                                <PhoneFace initials={props.initials} picture={props.picture} size={24} isRinged />
                             </span>
                         ) : null}
                         {group.map((message, index) => (
