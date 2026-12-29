@@ -1,6 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankLogo } from "@/components/leaves/BankLogo"
+import { BankTabs } from "@/components/leaves/BankTabs"
 import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
 import type { BankActions, BankStep, BankView } from "@/modules/types"
 import { BANK_HEADER } from "./classNames"
@@ -8,14 +9,11 @@ import { BANK_HEADER } from "./classNames"
 /** What the head is drawn from, and the screen it stands over. */
 type BankHeaderProps = { readonly view: BankView; readonly on: BankActions; readonly step: BankStep | "loading" }
 
-/** What the logo is drawn from. */
-type BrandProps = { readonly view: BankView }
-
 /** What a part of the head is drawn from. */
 type PartProps = { readonly view: BankView; readonly on: BankActions }
 
 /** The bank's own logo where one is kept, else its name in words. */
-const Brand = (props: BrandProps): ReactElement => {
+const Brand = (props: Pick<PartProps, "view">): ReactElement => {
     const { logo, name } = props.view.theme
     return (
         <span className={BANK_HEADER.brand}>
@@ -53,7 +51,6 @@ const PICTURE_GLYPHS: Readonly<Record<PictureAct, PhoneGlyphName>> = {
 
 const CIRCLE_ACTS: ReadonlyArray<PictureAct> = ["card", "more", "settings"]
 
-/** The head of a wallet: a search for its services, the bell and the chat. */
 const Seek = (props: PartProps): ReactElement => (
     <>
         <button type="button" className={BANK_HEADER.seek} onClick={() => props.on.act("lookup")}>
@@ -72,6 +69,30 @@ const Seek = (props: PartProps): ReactElement => (
     </>
 )
 
+/** The head that switches between the person's money and a business's, with the search, the bell and the person. */
+const Switch = (props: PartProps): ReactElement => (
+    <>
+        <BankTabs
+            names={[props.view.words.personalTab, props.view.words.businessTab]}
+            at={0}
+            look="head"
+            onOther={() => props.on.act("more")}
+        />
+        <button
+            type="button"
+            className={BANK_HEADER.round}
+            aria-label={props.view.words.search}
+            onClick={() => props.on.act("lookup")}
+        >
+            <PhoneGlyph name="bank/search" />
+        </button>
+        <Bell view={props.view} on={props.on} />
+        <span className={BANK_HEADER.face} aria-hidden="true">
+            <PhoneGlyph name="bank/user" />
+        </span>
+    </>
+)
+
 /** The head of the home, the way each kind of bank has it. */
 const Home = (props: PartProps): ReactElement => {
     const { head } = props.view.theme
@@ -86,6 +107,7 @@ const Home = (props: PartProps): ReactElement => {
             </>
         )
     if (head === "search") return <Seek view={props.view} on={props.on} />
+    if (head === "switch") return <Switch view={props.view} on={props.on} />
     if (head === "profile")
         return (
             <>

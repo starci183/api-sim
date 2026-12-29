@@ -16,6 +16,9 @@ import { BankBanner } from "@/components/composites/BankBanner"
 import { BankEntrance } from "@/components/composites/BankEntrance"
 import { BankLens } from "@/components/composites/BankLens"
 import { BankSafe } from "@/components/composites/BankSafe"
+import { BankDestinations } from "@/components/composites/BankDestinations"
+import { BankFloating } from "@/components/composites/BankFloating"
+import { BankSummary } from "@/components/composites/BankSummary"
 import { BankActs } from "@/components/composites/BankActs"
 import { BankBar } from "@/components/composites/BankBar"
 import { BankCheck } from "@/components/composites/BankCheck"
@@ -68,8 +71,21 @@ const Section = ({ props, on, section }: SectionProps): ReactElement => {
 
 /* Which part draws a screen is the bank's own choice, kept in its data. */
 const CAMERAS = { frame: BankScan, camera: BankCamera, zoom: BankZoom, lens: BankLens }
-const ORDERS = { filled: BankForm, picked: BankPickForm, staged: BankStaged, banner: BankBanner }
-const CHECKS = { cards: BankCheck, rows: BankReview, parties: BankParties, sheet: BankSafe }
+const ORDERS = {
+    filled: BankForm,
+    picked: BankPickForm,
+    staged: BankStaged,
+    banner: BankBanner,
+    floating: BankFloating,
+}
+const CHECKS = { cards: BankCheck, rows: BankReview, parties: BankParties, sheet: BankSafe, summary: BankSummary }
+const RECEIVERS = {
+    filled: BankReceivers,
+    picked: BankReceivers,
+    staged: BankReceivers,
+    banner: BankEntrance,
+    floating: BankDestinations,
+}
 const HISTORIES = { account: BankLedger, tabbed: BankTabbed }
 
 const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
@@ -81,7 +97,7 @@ const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
     if (props.stage === "scan") return <Camera view={props} on={on} />
     if (props.stage === "receiver") return <BankWho view={props} on={on} />
     if (props.stage === "receivers") {
-        const Receivers = flow.form === "banner" ? BankEntrance : BankReceivers
+        const Receivers = RECEIVERS[flow.form]
         return <Receivers view={props} on={on} />
     }
     if (props.stage === "form") return <Order view={props} on={on} />

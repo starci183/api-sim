@@ -15,7 +15,7 @@ const nameOf = (item: BankBarItem, view: BankView): string => {
 
 /** The foot of the home, for a bank that has one; the floating one is icons alone. */
 export const BankBar = (props: BankBarProps): ReactElement | null => {
-    const { kind, items, hasNames, hasScanName, hasHelp } = props.view.theme.bar
+    const { kind, items, hasNames, scanName, hasHelp } = props.view.theme.bar
     if (kind === "none") return null
     return (
         <Fragment reason="external: a bank app">
@@ -37,8 +37,8 @@ export const BankBar = (props: BankBarProps): ReactElement | null => {
                         {(kind === "float" && hasNames !== true) || item === "scan" ? null : (
                             <span>{nameOf(item, props.view)}</span>
                         )}
-                        {item === "scan" && hasScanName === true ? (
-                            <small className={BANK_BAR.scanName}>{props.view.words.scanAll}</small>
+                        {item === "scan" && scanName !== undefined ? (
+                            <small className={BANK_BAR.scanName}>{props.view.words[scanName]}</small>
                         ) : null}
                     </button>
                 ))}

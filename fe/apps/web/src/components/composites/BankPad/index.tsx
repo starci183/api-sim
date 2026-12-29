@@ -21,7 +21,8 @@ const QUICK = [
  * Pressing a key keeps the field it types into.
  */
 export const BankPad = (props: BankPadProps): ReactElement => {
-    const isOwn = props.view.theme.flow.form === "staged"
+    const { form } = props.view.theme.flow
+    const isOwn = form === "staged" || form === "floating"
     return (
         <Fragment reason="external: a bank app">
             <div className={BANK_PAD.pad} onMouseDown={(event) => event.preventDefault()}>

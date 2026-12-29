@@ -126,11 +126,11 @@ export const BankHome = (props: BankHomeProps): ReactElement | null => {
             <Fragment reason="external: a bank app">
                 <div className={BANK_HOME.two}>
                     <div className={BANK_HOME.card}>
-                        <span className={BANK_HOME.muted}>{view.words.personal}</span>
+                        <span className={BANK_HOME.muted}>{view.words.mainAccount}</span>
                         <Balance view={view} on={on} />
                     </div>
-                    <button type="button" className={BANK_HOME.card} onClick={() => on.act("save")}>
-                        <span className={BANK_HOME.muted}>{view.words.savings}</span>
+                    <button type="button" className={BANK_HOME.card} onClick={() => on.act("loan")}>
+                        <span className={BANK_HOME.muted}>{view.words.loanCard}</span>
                         <b>******</b>
                     </button>
                 </div>

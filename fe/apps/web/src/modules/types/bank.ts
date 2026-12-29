@@ -47,6 +47,10 @@ export type BankAct =
     | "travel"
     | "deals"
     | "mine"
+    | "cardTopup"
+    | "bills"
+    | "globalx"
+    | "fund"
     | "savingsService"
     | "buyData"
     | "hotel"
@@ -90,15 +94,15 @@ export interface BankBarData {
     readonly hasNames?: boolean
     /** Whether a round button for help is cut into its right end. */
     readonly hasHelp?: boolean
-    /** Whether the raised button for scanning is named under itself. */
-    readonly hasScanName?: boolean
+    /** The words under the raised button for scanning, where the bank names it. */
+    readonly scanName?: "scanAll" | "scanShort"
 }
 
 /** Which shape the screens after the home take in a bank. */
 export interface BankFlow {
     /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
-    readonly form: "filled" | "picked" | "staged" | "banner"
-    readonly check: "cards" | "rows" | "parties" | "sheet"
+    readonly form: "filled" | "picked" | "staged" | "banner" | "floating"
+    readonly check: "cards" | "rows" | "parties" | "sheet" | "summary"
     readonly history: "list" | "account" | "tabbed"
     readonly scan: "frame" | "camera" | "zoom" | "lens"
 }
@@ -138,7 +142,7 @@ export interface BankTheme {
     /** Whether the balance stays hidden until the eye is pressed. */
     readonly isHidden: boolean
     /** The head of the home: the bank's name, a greeting, the person's picture and cards, or a large picture. */
-    readonly head: "brand" | "greeting" | "profile" | "picture" | "circles" | "search"
+    readonly head: "brand" | "greeting" | "profile" | "picture" | "circles" | "search" | "switch"
     readonly sections: ReadonlyArray<BankSection>
     readonly shortcuts: ReadonlyArray<BankAct>
     readonly grid: ReadonlyArray<BankAct>
@@ -288,6 +292,34 @@ export interface BankWords {
     readonly fast: string
     readonly sourceAccount: string
     readonly features: string
+    readonly recentReceivers: string
+    readonly personalTab: string
+    readonly businessTab: string
+    readonly mainAccount: string
+    readonly loanCard: string
+    readonly sendTo: string
+    readonly toCake: string
+    readonly toCakeHint: string
+    readonly toOther: string
+    readonly toOtherHint: string
+    readonly toCard: string
+    readonly toCardHint: string
+    readonly byAi: string
+    readonly byAiHint: string
+    readonly sendToNumber: string
+    readonly receivingBank: string
+    readonly numberField: string
+    readonly available: string
+    readonly noteField: string
+    readonly noteRule: string
+    readonly quickBreakfast: string
+    readonly quickLunch: string
+    readonly quickDinner: string
+    readonly quickCoffee: string
+    readonly summary: string
+    readonly receivingAccount: string
+    readonly dealType: string
+    readonly dealFast: string
     readonly searchService: string
     readonly bankSend: string
     readonly bankTitle: string

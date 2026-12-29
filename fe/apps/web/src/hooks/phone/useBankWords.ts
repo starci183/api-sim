@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { BankTheme, BankWords } from "@/modules/types"
 import { useBankAccountWords } from "./useBankAccountWords"
+import { useBankCakeWords } from "./useBankCakeWords"
 import { useBankWalletWords } from "./useBankWalletWords"
 
 /** The words of the bank's catalogue. */
@@ -61,6 +62,10 @@ const walletActWords = (t: Words) => ({
     movie: t("acts.movie"),
     travel: t("acts.travel"),
     deals: t("acts.deals"),
+    cardTopup: t("acts.cardTopup"),
+    bills: t("acts.bills"),
+    globalx: t("acts.globalx"),
+    fund: t("acts.fund"),
     mine: t("acts.mine"),
 })
 
@@ -184,6 +189,7 @@ export const useBankWords = (theme: BankTheme): BankWords => {
         sourceBalance: t("sourceBalance"),
         ...useBankAccountWords(),
         ...useBankWalletWords(),
+        ...useBankCakeWords(),
         acts: actWords(t),
     }
 }

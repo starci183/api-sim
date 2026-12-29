@@ -8,18 +8,26 @@ export const useBankTitle = (theme: BankTheme, step: BankStep): string => {
     const words = useBankWords(theme)
     const { flow } = theme
     const plain = theme.words === "message" ? words.toBank : words.transfer
-    const forms = { filled: plain, picked: words.acts.domestic, staged: words.acts.domestic, banner: words.bankTitle }
+    const domestic = { filled: words.acts.domestic, picked: words.acts.domestic, staged: words.acts.domestic }
+    const forms = {
+        filled: plain,
+        picked: words.acts.domestic,
+        staged: words.acts.domestic,
+        banner: words.bankTitle,
+        floating: words.sendToNumber,
+    }
     const checks = {
         cards: words.checkTitle,
         rows: words.acts.domestic,
         parties: words.confirmTitle,
         sheet: words.safePay,
+        summary: words.summary,
     }
     const scans = { frame: words.scan, camera: words.scan, zoom: words.scanShort, lens: words.scanTitle }
     return {
         home: theme.name,
         scan: scans[flow.scan],
-        receivers: flow.form === "banner" ? words.bankSend : words.acts.domestic,
+        receivers: { ...domestic, banner: words.bankSend, floating: words.sendTo }[flow.form],
         form: forms[flow.form],
         confirm: checks[flow.check],
         receipt: words.receipt,

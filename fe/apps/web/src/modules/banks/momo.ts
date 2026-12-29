@@ -27,7 +27,7 @@ export const MOMO: BankTheme = {
         "more",
     ],
     columns: 4,
-    bar: { kind: "tabs", items: ["home", "gift", "scan", "deals", "mine"], hasScanName: true },
+    bar: { kind: "tabs", items: ["home", "gift", "scan", "deals", "mine"], scanName: "scanAll" },
     flow: { form: "banner", check: "sheet", history: "list", scan: "lens" },
     form: [],
     scanRow: ["pick"],

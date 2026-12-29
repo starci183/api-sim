@@ -46,8 +46,8 @@
     --bank-phone-page: #f7f7f7;
     --bank-phone-main: #071a38;
     --bank-phone-button: #ff47ab;
-    --bank-phone-head: linear-gradient(120deg, #2483c3, #255ccb 55%, #b0339f);
-    --bank-phone-head-ink: #fff;
+    --bank-phone-head: linear-gradient(180deg, #7cc4f0, #c5e6fa);
+    --bank-phone-head-ink: #071a38;
     --bank-phone-radius: 999px;
     --bank-phone-accent: #ff47ab;
 }
