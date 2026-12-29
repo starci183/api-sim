@@ -18,7 +18,7 @@ Mở **Telegram** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **L�
 
 App tự đặt địa chỉ webhook và secret token bằng `setWebhook`, hai giá trị đó sẽ hiện ở đây. Bạn cũng có thể tự điền.
 
-Mỗi cửa hàng có một bot riêng, token trong đường dẫn cho biết app đang gọi bot nào. Tên và username của bot lấy theo cửa hàng; bot của cửa hàng mới chưa có cuộc trò chuyện nào.
+Mỗi cửa hàng có một bot riêng, token trong đường dẫn cho biết app đang gọi bot nào. Tên và username của bot lấy theo cửa hàng; bot của cửa hàng mới chưa có cuộc trò chuyện nào. Bot của cửa hàng nạp từ tệp có sẵn các chat riêng ghi trong tệp; tệp đó không ghi được nhóm, nút bấm và tài liệu, và `getFile` không tìm thấy ảnh cũ.
 
 ## Phương thức
 

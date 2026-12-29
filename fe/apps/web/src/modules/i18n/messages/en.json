@@ -154,7 +154,6 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Vendors",
       "shared": "Sample data is shared by everyone on this install.",
       "copyAddress": "Copy the {vendor} address",
       "webhookMissing": "No webhook yet",
@@ -728,7 +727,13 @@
         "replay_webhook": "Send one delivery again",
         "move_clock": "Move the clock forward, or back to the real time",
         "create_profile": "Add an invented person",
-        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation"
+        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation",
+        "list_shops": "The shops and what each shows at every vendor",
+        "create_shop": "Add a shop with keys and a webhook address of its own",
+        "update_shop": "Change the name, pictures or description of a shop at one vendor",
+        "delete_shop": "Delete a shop with its data and keys",
+        "load_world": "Replace all data with a file, or only check that file",
+        "load_sample_world": "Forget the loaded file and return to the built-in sample"
       }
     },
     "firstRun": {

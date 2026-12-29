@@ -40,9 +40,11 @@ const BUILT_IN_SHOP: SimulationShop = {
     bankAccounts: [{ id: "1", bank: "ACB", number: "0000111122", holder: "SAMPLE", connection: "", balance: 0 }],
 }
 
-/** What a vendor is seeded with for the built-in shop. */
-export const sampleOpening = (): Parameters<SimulationVendor["seed"]>[1] => ({
-    shop: BUILT_IN_SHOP,
+/** What a vendor is seeded with for the built-in shop, with other bank accounts if they are given. */
+export const sampleOpening = (
+    bankAccounts: SimulationShop["bankAccounts"] = BUILT_IN_SHOP.bankAccounts,
+): Parameters<SimulationVendor["seed"]>[1] => ({
+    shop: { ...BUILT_IN_SHOP, bankAccounts },
     part: "",
     content: "sample",
 })

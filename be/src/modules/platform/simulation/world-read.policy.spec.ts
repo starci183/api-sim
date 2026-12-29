@@ -17,20 +17,29 @@ const build = async () => {
     return moduleRef.get<Subject>(SUBJECT)
 }
 
+/** Ids by counting, so a spec can name them. */
+const countedIds = () => {
+    let last = 0
+    return () => {
+        last += 1
+        return `id-${last}`
+    }
+}
+
 const NOW = new Date("2026-01-15T03:00:00.000Z")
 
 describe("a world file that is read", () => {
     it("names pictures by their kept ids and gives each bank account its connection", async () => {
         const { readWorld: read } = await build()
 
-        const result = read(twoShops(), NOW, [simulationVendor()])
+        const result = read(twoShops(), NOW, [simulationVendor()], countedIds())
 
         const world = result.ok ? result.read.world : null
         const pictures = result.ok ? result.read.pictures : []
         expect(pictures).toHaveLength(2)
         const [one, two] = world?.shops ?? []
-        expect(one?.shop.accounts.google.logo).toMatch(/^[0-9a-f]{32}$/)
-        expect(one?.shop.accounts.google.logo).not.toBe(two?.shop.accounts.google.logo)
+        expect(pictures.map(({ id }) => id)).toEqual(["id-1", "id-2"])
+        expect([one, two].map((each) => each?.shop.accounts.google.logo)).toEqual(["id-1", "id-2"])
         expect(one?.shop.bankAccounts.map(({ id, connection }) => [id, connection])).toEqual([
             ["main", ""],
             ["second", "second"],
@@ -52,7 +61,7 @@ describe("a world file that is read", () => {
             { vendor: "sample", account: "0000555502", webhookUrl: "http://127.0.0.1:9/b", values: { apiKey: "two" } },
         ]
 
-        const result = read({ ...file, shops: [{ ...first, keys }] }, NOW, [vendor])
+        const result = read({ ...file, shops: [{ ...first, keys }] }, NOW, [vendor], countedIds())
 
         expect(result.ok && result.read.given).toEqual({
             sample: {
@@ -65,7 +74,12 @@ describe("a world file that is read", () => {
     it("answers every mistake instead of the first", async () => {
         const { readWorld: read } = await build()
 
-        const result = read({ ...twoShops(), people: [], shops: [{ id: "x" }] }, NOW, [simulationVendor()])
+        const result = read(
+            { ...twoShops(), people: [], shops: [{ id: "x" }] },
+            NOW,
+            [simulationVendor()],
+            countedIds(),
+        )
 
         expect(result.ok ? [] : result.problems.map(({ at }) => at)).toEqual(["people", "shops[0].name"])
     })

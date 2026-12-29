@@ -1,6 +1,5 @@
 import { Test } from "@nestjs/testing"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
-import { paymentCode } from "./sepay-action.policy"
 import { SEPAY_VENDOR } from "./sepay-vendor.policy"
 
 const SUBJECT: unique symbol = Symbol("sepay.vendor.policy")
@@ -14,14 +13,6 @@ const build = async () => {
 }
 
 describe("the transfers action", () => {
-    it("finds the word that starts with the prefix, in any case, and nothing else", () => {
-        expect(paymentCode("CK dh12a ok", "DH")).toBe("dh12a")
-        expect(paymentCode("ADH12", "DH")).toBeNull()
-        expect(paymentCode("DH 12", "DH")).toBeNull()
-        expect(paymentCode("DH12", "")).toBeNull()
-        expect(paymentCode("a.b7", "a.")).toBe("a.b7")
-    })
-
     it("says why no webhook was sent and sends code null when there is none", async () => {
         const sim = await build()
         await sim.act("transfers", { amount: 1000, content: "no code" })

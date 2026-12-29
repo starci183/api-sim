@@ -81,7 +81,14 @@ Thứ tự thường dùng: `list_vendors`, `set_webhook`, `run_action`, `read_l
 | `move_clock`      | Tua đồng hồ tới, hoặc về giờ thật                                      |
 | `list_profiles`   | Những người bịa ra                                                     |
 | `create_profile`  | Thêm một người bịa ra                                                  |
-| `reset_data`      | Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài    |
+| `list_shops`      | Các [cửa hàng](./shops.md) giả |
+| `create_shop`, `update_shop` | Thêm cửa hàng, sửa những gì nó hiện ở một hãng hoặc tài khoản ngân hàng |
+| `delete_shop`     | Xoá cửa hàng cùng khoá và dữ liệu |
+| `load_world`      | Nạp [tệp dữ liệu](./shops.md#tệp-dữ-liệu), hoặc chỉ đọc thử |
+| `load_sample_world` | Về dữ liệu mẫu có sẵn |
+| `reset_data`      | Bỏ dữ liệu của một hãng, một cửa hàng hoặc tất cả, về tệp đã nạp hoặc dữ liệu mẫu. Ảnh hưởng tới mọi người dùng chung bản cài |
+
+Công cụ nói về một hãng nhận thêm `shop`, ở SePay thêm `account`; không ghi thì hiểu là cửa hàng đầu tiên. Muốn lưu tệp dữ liệu thì dùng `GET /_sim/world`, vì câu trả lời ở đây bị cắt ngắn.
 
 ## Giới hạn
 

@@ -5,6 +5,7 @@ export default {
     webhooks: "Webhooks",
     modes: "Modes",
     vendors: "Vendors",
+    shops: "Shops",
     "control-api": "Control API",
     mcp: "MCP for AI clients",
     server: "Public server",
