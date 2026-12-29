@@ -1,5 +1,5 @@
 {
-    "areas": ["connect", "entry", "landing", "logs", "overview", "vendor"],
+    "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "profiles", "vendor"],
     "pages": {
         "landing/home": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "landing/home-google": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
@@ -8,10 +8,7 @@
         "entry/signin-google-failed": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "entry/signin-pending": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "entry/signup": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/signup-sent": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/forgot": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/reset": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/confirm-expired": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signup-taken": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "overview/home": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "overview/home-first-visit": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "overview/home-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
@@ -39,6 +36,28 @@
         "logs/list-empty": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "logs/list-no-match": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "logs/list-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "logs/list-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" }
+        "logs/list-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "frame/vendors-sheet": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "frame/more-sheet": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "frame/account-menu": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-first-visit": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/editing": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-delete": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-empty": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-pick": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-bad-request": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-sending": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-send-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/meta": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/tiktok": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/zalo": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "error/not-found": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "error/broken": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" }
     }
 }
