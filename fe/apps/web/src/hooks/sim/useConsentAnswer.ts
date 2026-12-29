@@ -4,6 +4,7 @@ import { useState } from "react"
 import { usePostSimSignInSwr } from "@/hooks/swr"
 import type { ConsentChoice, ConsentRequest, ConsentState, ConsentVendorId } from "@/modules/types"
 import { consentAnswer, isWebAddress } from "./sim.shared"
+import { useLinkShop } from "./useLinkShop"
 
 /** Sending the answer: which button is waiting, and what became of the last try. */
 export interface ConsentSending {
@@ -22,6 +23,7 @@ export const useConsentAnswer = (
     reload: () => Promise<ConsentState | undefined>,
 ): ConsentSending => {
     const post = usePostSimSignInSwr()
+    const shop = useLinkShop()
     const [sending, setSending] = useState<"allow" | "deny" | null>(null)
     const [isSendFailed, setIsSendFailed] = useState(false)
     const [answered, setAnswered] = useState<ConsentRequest | undefined>(undefined)
@@ -29,7 +31,7 @@ export const useConsentAnswer = (
         setSending(choice.allow ? "allow" : "deny")
         setAnswered(request)
         setIsSendFailed(false)
-        const address = await post.trigger({ vendor, body: consentAnswer(vendor, choice) }).then(
+        const address = await post.trigger({ vendor, body: consentAnswer(vendor, choice), shop }).then(
             (to) => to,
             () => undefined,
         )

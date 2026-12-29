@@ -7,6 +7,7 @@ import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
 import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
+import { VendorSettings } from "@/components/frames/VendorSettings"
 import type { VendorHeader } from "@/modules/types"
 
 /** Props for {@link TelegramPageBase}. */
@@ -16,7 +17,11 @@ export type TelegramPageBaseProps = { readonly props: VendorHeader }
 export const TelegramPageBase = ({ props }: TelegramPageBaseProps): ReactElement => (
     <VendorBench header={props}>
         {props.isSettings ? (
-            <VendorSettingsForm vendor="telegram" />
+            <VendorSettings
+                setup={<VendorSettingsForm vendor="telegram" />}
+                scenario={<VendorScenario vendor="telegram" />}
+                controls={<VendorControls vendor="telegram" />}
+            />
         ) : (
             <VendorWorkspace
                 // what one does, as an invented person
