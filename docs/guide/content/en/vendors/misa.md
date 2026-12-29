@@ -1,0 +1,48 @@
+# MISA AMIS Kế toán
+
+A simulation of the AMIS accounting open API (`/amiskt/v1`). Writing is a **request**: api-sim answers `Request queued` at once and calls the app back about two seconds later. No call reads booked vouchers or invoices, because MISA publishes none.
+
+Local address: `http://127.0.0.1:4921`; every path starts `/apis/amiskt/v1/`. Public: `https://misa.api-sim.starci.org`. Real host: `developer.misa.vn`.
+
+## Getting a key
+
+Here the keys are generated: open **MISA AMIS**, tab **Settings**, copy the **ClientID** and the **Access code**, and put your callback address in **Webhook address**. In real life MISA has to approve the integration before it issues a ClientID, and the customer's AMIS administrator has to turn on the API connection and take an `access_code`. Every shop has its own ClientID, access code, books and callback address.
+
+`POST /apis/amiskt/v1/token`, header `ClientID`, body `{"access_code", "org_company_code"}`. The token lasts 24 hours and has no refresh: ask again when it ends. Later calls send `ClientID` and `X-MISA-AccessToken`.
+
+## Endpoints
+
+| Path (after `/apis/amiskt/v1/`)                                        | What it does                                                               |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `POST token`                                                           | Get a token                                                                |
+| `POST get_dictionary`, `get_dictionary_delete`, `save_dictionary`      | Catalogues: read, read the removed, write                                  |
+| `POST save`, `DELETE delete`                                           | Send and delete voucher requests (at most 500 lines)                       |
+| `POST get_voucher_request_status`                                      | Status of up to 50 `org_refid`: 0 not booked, 1 booked, 2 booking, 3 failed |
+| `POST get_list_acc_obj_debt`                                           | Debts (`data_type` 0 receivable, 1 payable)                                |
+| `POST get_list_inventory_balance`, `get_list_inventory_balance_delete` | Stock                                                                      |
+| `POST get_call_back_detail_error`                                      | Undelivered callbacks                                                             |
+
+`save` checks the required fields of voucher types 20, 13, 11, 5 and 1; other types need only `voucher_type`, `org_refid` and `reftype`. A booked request can be neither changed nor deleted (`IsCreatedVoucher`).
+
+Answers are `{"Success", "ErrorCode", "ErrorMessage", "Data"}`. Calls a token may make in 60 seconds: token 10, `delete` and the removed lists 100, the rest 200; beyond that `TooManyRequests` with `RetryAt`.
+
+## Callback
+
+The body holds `success`, `app_id`, `error_code`, `error_message`, `signature`, `data_type` (1 save, 2 delete, 7 catalogue), `org_company_code`, and `data`, a JSON **string**. `signature` is the hex HMAC-SHA256 of that exact string, keyed with the ClientID. The app answers HTTP 200 `{"Success": true, "ErrorMessage": ""}`. api-sim does not send again, because MISA publishes no retry schedule.
+
+## Actions
+
+The **Try** tab plays the accountant and the AMIS administrator: book, fail to book, delete a voucher, add, change and remove customers and items, book a debt, move stock, cut the connection, and make the next request fail or lose its callback. Scripts use `POST /_sim/misa/<name>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. No action sends a callback: MISA answers only the app's own calls.
+
+## Assumptions
+
+MISA does not publish these; api-sim chose them:
+
+- HTTP 200 for business errors, 401 for token errors, 429 over the limit; a wrong `access_code` answers `InvalidParam`.
+- Processing takes about two seconds; times are Vietnam time without a zone; status 2 has an empty name.
+- Sending an `org_refid` that is not booked again overwrites it; deleting a voucher puts the status back to 0.
+- The shape of `data` for catalogue callbacks, the id field names of catalogues other than customers and items, and the answer of `get_call_back_detail_error` (it lists the callbacks lost by the switch or for want of an address, and those the app refused).
+
+## Not there
+
+`get_company_info` (its answer fields are not published), blocking a ClientID after repeated failures, field checks of purchase, warehouse and payment vouchers.
