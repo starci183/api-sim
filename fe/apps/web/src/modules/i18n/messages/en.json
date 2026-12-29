@@ -1705,12 +1705,12 @@
     },
     "quick": {
       "zalo": {
-        "size": "Do you still have the T-shirt in M?",
+        "size": "Is this one still available?",
         "hours": "What time do you open?",
         "picture": "Send a picture"
       },
       "meta": {
-        "size": "Do you still have the T-shirt in M?",
+        "size": "Is this one still available?",
         "hours": "What time do you open?"
       }
     },
@@ -2015,20 +2015,20 @@
       "title": "Zalo OA",
       "lines": {
         "received": "We have your message, one moment please.",
-        "ask": "Is the T-shirt left in M?",
+        "ask": "Hi, is this one still available?",
         "again": "We have your message, one moment please.",
-        "greeting": "Hello from {shop}. The cotton T-shirt is in stock in white, black and blue.",
-        "offer": "One shirt is 150,000đ, and two ship for free. Which colour would you like?"
+        "greeting": "Hello from {shop}. Yes, this one is in stock.",
+        "offer": "It is 150,000đ and ships today."
       }
     },
     "messenger": {
       "title": "Messenger",
       "category": "Shop",
       "lines": {
-        "hello": "Hi, is the white T-shirt left in M?",
+        "hello": "Hi, is this one still available?",
         "answer": "Yes, it is.",
         "price": "It is 150,000đ and ships today.",
-        "order": "I will take one"
+        "order": "I will order it"
       }
     },
     "account": {

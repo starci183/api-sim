@@ -122,6 +122,10 @@
     scrollbar-width: none;
 }
 
+.zalo-phone__thread[data-opens="top"] {
+    flex-direction: column;
+}
+
 .zalo-phone__talk {
     display: flex;
     flex: none;
