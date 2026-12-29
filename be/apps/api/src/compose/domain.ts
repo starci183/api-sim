@@ -1,5 +1,9 @@
-import type { DynamicModule, Type } from "@nestjs/common"
-import { AccessKeyAuthenticatorService, AccessKeysModule } from "@modules/domain/access-keys"
+import type { DynamicModule } from "@nestjs/common"
+import {
+    AccessKeyAuthenticatorService,
+    AccessKeyCredentialsService,
+    AccessKeysModule,
+} from "@modules/domain/access-keys"
 import { IdentityModule } from "@modules/domain/identity"
 import { McpModule } from "@modules/domain/mcp"
 import { LivenessModule } from "@modules/domain/liveness"
@@ -11,12 +15,13 @@ export const domainModules = (
     verifyAccessToken: VerifyAccessToken,
     signupAccess: SignupAccessOptions,
     google: boolean,
-): Array<Type<unknown> | DynamicModule> => [
+): Array<DynamicModule> => [
     AccessKeysModule.register({ isGlobal: true }),
     IdentityModule.register({
         isGlobal: true,
         verifyAccessToken,
         credentialAuthenticator: AccessKeyAuthenticatorService,
+        accountCredentials: AccessKeyCredentialsService,
     }),
     McpModule.register({ isGlobal: true }),
     LivenessModule.register({ isGlobal: true }),

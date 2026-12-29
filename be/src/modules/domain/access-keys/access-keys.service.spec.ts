@@ -1,14 +1,17 @@
 import { Test } from "@nestjs/testing"
-import { FakeClock, fakeTransaction, mockEntityManager } from "@starci/jest-preset"
+import { FakeClock, fakeTransaction, mock, mockEntityManager } from "@starci/jest-preset"
+import { isTransactionManager } from "@starci/jest-preset/entity-manager"
 import { IsNull } from "typeorm"
 import {
     accessKey,
     ACCESS_KEYS_NOW,
     KEY_ID,
     KEY_OWNER,
+    KEY_SESSION,
     KEY_STRANGER,
     keyInsertion,
 } from "@tests/fixtures/builders/access-keys.builder"
+import { IdentitySignInService } from "@modules/domain/identity"
 import { CLOCK } from "@modules/platform/clock"
 import { CORE_ENTITY_MANAGER } from "@modules/platform/database"
 import { ACCESS_KEY_PREFIX, AccessKeysService } from "./access-keys.service"
@@ -18,14 +21,16 @@ import { AccessKeyEntity } from "./persistence/entities"
 const build = async () => {
     const entityManager = mockEntityManager()
     entityManager.update.mockResolvedValue({ affected: 1, raw: [], generatedMaps: [] })
+    const signIn = mock<IdentitySignInService>()
     const moduleRef = await Test.createTestingModule({
         providers: [
             AccessKeysService,
             { provide: CORE_ENTITY_MANAGER, useValue: entityManager },
             { provide: CLOCK, useValue: new FakeClock(ACCESS_KEYS_NOW) },
+            { provide: IdentitySignInService, useValue: signIn },
         ],
     }).compile()
-    return { keys: moduleRef.get(AccessKeysService), entityManager }
+    return { keys: moduleRef.get(AccessKeysService), entityManager, signIn }
 }
 
 describe("AccessKeysService.list", () => {
@@ -62,7 +67,7 @@ describe("AccessKeysService.create", () => {
         entityManager.find.mockResolvedValue([accessKey({ slot: 1 })])
         entityManager.createQueryBuilder.mockReturnValue(query)
 
-        const made = await keys.create(KEY_OWNER, "  laptop  ")
+        const made = await keys.create(KEY_SESSION, "  laptop  ")
 
         expect(made.key.startsWith(ACCESS_KEY_PREFIX)).toBe(true)
         expect(made.name).toBe("laptop")
@@ -70,12 +75,24 @@ describe("AccessKeysService.create", () => {
         expect(insert.values).toHaveBeenCalledWith(expect.objectContaining({ userId: KEY_OWNER, slot: 2 }))
     })
 
+    it("makes no key for a session that has ended, though its access token still counts", async () => {
+        const { keys, entityManager, signIn } = await build()
+        fakeTransaction(entityManager)
+        signIn.holdSession.mockRejectedValue(new Error("ended"))
+
+        await expect(keys.create(KEY_SESSION, "laptop")).rejects.toThrow("ended")
+
+        expect(signIn.holdSession).toHaveBeenCalledWith(expect.anything(), KEY_SESSION)
+        expect(isTransactionManager(signIn.holdSession.mock.calls[0]?.[0])).toBe(true)
+        expect(entityManager.createQueryBuilder).not.toHaveBeenCalled()
+    })
+
     it("refuses an eleventh live key", async () => {
         const { keys, entityManager } = await build()
         fakeTransaction(entityManager)
         entityManager.find.mockResolvedValue(Array.from({ length: 10 }, (_, index) => accessKey({ slot: index + 1 })))
 
-        await expect(keys.create(KEY_OWNER, "one more")).rejects.toMatchObject({
+        await expect(keys.create(KEY_SESSION, "one more")).rejects.toMatchObject({
             code: AccessKeysErrorCode.LimitReached,
         })
     })
@@ -86,13 +103,13 @@ describe("AccessKeysService.create", () => {
         entityManager.find.mockResolvedValue([])
         entityManager.createQueryBuilder.mockReturnValue(keyInsertion([]).query)
 
-        await expect(keys.create(KEY_OWNER, "laptop")).rejects.toMatchObject({ code: AccessKeysErrorCode.Busy })
+        await expect(keys.create(KEY_SESSION, "laptop")).rejects.toMatchObject({ code: AccessKeysErrorCode.Busy })
     })
 
     it.each(["", "   ", "x".repeat(61)])("refuses the name %j", async (name) => {
         const { keys } = await build()
 
-        await expect(keys.create(KEY_OWNER, name)).rejects.toMatchObject({ code: AccessKeysErrorCode.NameInvalid })
+        await expect(keys.create(KEY_SESSION, name)).rejects.toMatchObject({ code: AccessKeysErrorCode.NameInvalid })
     })
 })
 

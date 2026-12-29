@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { IsNull, LessThan, LessThanOrEqual, Not, Or, type EntityManager } from "typeorm"
+import { IdentitySignInService } from "@modules/domain/identity"
 import { InjectClock, type Clock } from "@modules/platform/clock"
+import type { Principal } from "@modules/platform/cqrs"
 import { InjectEntityManagerOf, returnedRows, rowShape } from "@modules/platform/database"
 import { issueApiKey } from "@modules/integrations/passport"
 import { accessKeyView } from "./access-key.mapper"
@@ -28,11 +30,12 @@ const isId = rowShape({ id: "string" })
 const notFound = (): AccessKeysError => new AccessKeysError({ code: AccessKeysErrorCode.NotFound })
 
 @Injectable()
-/** The access keys of people: the only writer of the access_keys table. Every read and write names the owner. */
+/** The access keys of people: it makes, lists and revokes them. Every read and write names the owner. */
 export class AccessKeysService {
     constructor(
         @InjectEntityManagerOf("core") private readonly entityManager: EntityManager,
         @InjectClock() private readonly clock: Clock,
+        private readonly signIn: IdentitySignInService,
     ) {}
 
     /** The keys of one account, the newest first. */
@@ -51,14 +54,16 @@ export class AccessKeysService {
         return { items, nextCursor: rows.length > limit ? (items.at(-1)?.createdAt ?? null) : null }
     }
 
-    /** Makes a key and answers its text, which is stored nowhere. */
-    async create(userId: string, name: string): Promise<CreatedAccessKey> {
+    /** Makes a key and answers its text, which is stored nowhere. The key outlives the session it is made in, so a session that has ended makes none. */
+    async create(owner: Principal, name: string): Promise<CreatedAccessKey> {
         const trimmed = name.trim()
         if (trimmed === "" || trimmed.length > NAME_MAX)
             throw new AccessKeysError({ code: AccessKeysErrorCode.NameInvalid })
+        const userId = owner.id
         const now = this.clock.now()
         const issued = issueApiKey({ prefix: ACCESS_KEY_PREFIX })
         return await this.entityManager.transaction(async (manager) => {
+            await this.signIn.holdSession(manager, owner)
             await manager.update(AccessKeyEntity, { userId, expiresAt: LessThanOrEqual(now) }, { slot: null })
             const held = await manager.find(AccessKeyEntity, {
                 select: { id: true, slot: true },

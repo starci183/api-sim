@@ -1,0 +1,55 @@
+import type { DynamicModule } from "@nestjs/common"
+import { generateTestKeyPair } from "@starci/auth/testing"
+import type { WorldWiring } from "@starci/test-world"
+import { passportKit } from "@modules/integrations/passport"
+import { EnvSource } from "@modules/platform/config"
+import { readApiEnv } from "../../../apps/api/src/api.env"
+import type { ApiOptions } from "../../../apps/api/src/api.options"
+import { domainModules } from "../../../apps/api/src/compose/domain"
+import { integrationModules } from "../../../apps/api/src/compose/integrations"
+import { platformModules } from "../../../apps/api/src/compose/platform"
+
+/** The origin the screens would be served from. */
+const WEB_ORIGIN = "http://web.e2e.test"
+
+/** The one address that may sign up at the api of `invitedOptions`. */
+export const INVITED = "invited@e2e.test"
+
+/** The settings of one api over the services of the run; a spec that boots no app gives the place its address would have. */
+const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptions => {
+    const { url, port } = w.apps[app] ?? { url: `http://${app}.e2e.test`, port: 0 }
+    return readApiEnv(
+        new EnvSource({
+            PORT: String(port),
+            CORE_DB_URL: w.db.core?.url ?? "",
+            CORE_DB_SCHEMA: "public",
+            HTTP_SECURITY_ALLOWED_ORIGINS: WEB_ORIGIN,
+            AUTH_JWT_ISSUER: url,
+            AUTH_JWT_PRIVATE_KEY: generateTestKeyPair().privateKey,
+            AUTH_WEB_ORIGIN: WEB_ORIGIN,
+            AUTH_SIGNUP_ALLOWED: signupAllowed,
+            STORAGE_ENDPOINT: w.minio.endpoint,
+            STORAGE_REGION: "us-east-1",
+            STORAGE_BUCKET: w.minio.bucket("app"),
+            STORAGE_ACCESS_KEY_ID: w.minio.accessKey,
+            STORAGE_SECRET_ACCESS_KEY: w.minio.secretKey,
+            SIM_VENDOR_BASE_PORT: "0",
+            SIM_DATA_DIR: w.directory(`simulator-${app}`),
+        }),
+    )
+}
+
+/** The api as it runs by default: anybody may sign up. */
+export const apiOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "api", "")
+/** The api whose sign-up is kept to a list. */
+export const invitedOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "invited", INVITED)
+
+/** The platform and the capabilities as the api composes them, without its doors: what a spec of a capability resolves from. */
+export const capabilitiesOfApi = (w: WorldWiring): ReadonlyArray<DynamicModule> => {
+    const options = apiOptions(w)
+    return [
+        ...platformModules(options),
+        ...integrationModules(options),
+        ...domainModules(passportKit(options.passport).verify, options.signupAccess, false),
+    ]
+}

@@ -15,6 +15,6 @@ export class CreateMcpKeyHandler extends ICQRSHandler<CreateMcpKeyCommand, Creat
     }
 
     protected override process(command: CreateMcpKeyCommand): Promise<CreatedAccessKey> {
-        return this.keys.create(command.params.principal.id, command.params.request.name)
+        return this.keys.create(command.params.principal, command.params.request.name)
     }
 }

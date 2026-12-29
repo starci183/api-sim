@@ -9,6 +9,7 @@ import {
     PASSPORT_SESSION_STORE,
     PASSPORT_SIGN_IN_BUDGET,
 } from "@modules/integrations/passport"
+import { ACCOUNT_CREDENTIALS } from "./account-credentials.port"
 import { IdentityAccountDirectoryService } from "./account-directory.service"
 import { AuthGuard } from "./auth.guard"
 import { IdentityAuthenticatorService } from "./authenticator.service"
@@ -25,8 +26,8 @@ import {
 import { ConfigurableModuleClass, OPTIONS_TYPE } from "./identity.module-definition"
 import { IdentityRateCounterService } from "./rate-counter.service"
 import { IdentitySessionStoreService } from "./session-store.service"
-import { IdentityEmailService } from "./identity-email.service"
 import { IdentitySignInService } from "./sign-in.service"
+import { IdentitySignUpService } from "./sign-up.service"
 
 const refusingAuthenticator: Provider = {
     provide: CREDENTIAL_AUTHENTICATOR,
@@ -54,6 +55,7 @@ export class IdentityModule extends ConfigurableModuleClass {
                     useValue: options.verifyAccessToken,
                 },
                 authenticator,
+                { provide: ACCOUNT_CREDENTIALS, useClass: options.accountCredentials },
                 CredentialGuard,
                 AuthGuard,
                 IdentitySessionStoreService,
@@ -61,7 +63,7 @@ export class IdentityModule extends ConfigurableModuleClass {
                 IdentityRateCounterService,
                 IdentityAuthenticatorService,
                 IdentitySignInService,
-                IdentityEmailService,
+                IdentitySignUpService,
                 { provide: IDENTITY_AUTH_DOORS, useExisting: PASSPORT_DOORS },
                 { provide: IDENTITY_AUTH_SESSIONS, useExisting: PASSPORT_SESSIONS },
                 { provide: IDENTITY_AUTH_PASSWORDS, useExisting: PASSPORT_PASSWORDS },
@@ -77,7 +79,7 @@ export class IdentityModule extends ConfigurableModuleClass {
                 AuthGuard,
                 ACCESS_TOKEN_VERIFIER,
                 IdentitySignInService,
-                IdentityEmailService,
+                IdentitySignUpService,
                 PASSPORT_SESSION_STORE,
                 PASSPORT_ACCOUNTS,
                 PASSPORT_RATE_COUNTER,

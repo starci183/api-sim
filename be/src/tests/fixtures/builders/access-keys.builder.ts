@@ -1,6 +1,7 @@
 /** A stored access key and the insert chain of its builder, for the specs of the access keys. */
 import { builder, mock } from "@starci/jest-preset"
 import type { EntityManager, InsertQueryBuilder } from "typeorm"
+import type { Principal } from "@modules/platform/cqrs"
 
 /** One row of the access keys table, as the entity of the capability maps it. */
 export interface AccessKeyRow {
@@ -19,6 +20,12 @@ export interface AccessKeyRow {
 export const ACCESS_KEYS_NOW = "2026-01-15T03:00:00.000Z"
 /** The account that owns the sample key. */
 export const KEY_OWNER = "00000000-0000-4000-8000-000000000001"
+/** The owner, signed in. */
+export const KEY_SESSION: Principal = {
+    id: KEY_OWNER,
+    role: "authenticated",
+    sessionId: "00000000-0000-4000-8000-00000000000b",
+}
 /** Another account. */
 export const KEY_STRANGER = "00000000-0000-4000-8000-000000000002"
 /** The id of the sample key. */

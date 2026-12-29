@@ -1,5 +1,6 @@
 // Managed by @starci/hfs (slot be.identity.sign-in): starci app check compares this file with its template.
 import { Injectable } from "@nestjs/common"
+import type { EntityManager } from "typeorm"
 import {
     AuthError,
     PassportError,
@@ -12,8 +13,14 @@ import {
     type JwksDocument,
 } from "@modules/integrations/passport"
 import type { Principal } from "@modules/platform/cqrs"
+import { IdentityAuthenticatorService } from "./authenticator.service"
 import { IdentityError, IdentityErrorCode } from "./errors/identity.error"
 import { InjectAuthDoors, InjectAuthSessions } from "./identity.decorators"
+import { IdentitySessionEntity } from "./persistence/entities"
+import { IdentitySessionStoreService } from "./session-store.service"
+
+/** The session no account has: ending every session but this one ends them all. */
+const NO_SESSION = "00000000-0000-0000-0000-000000000000"
 
 /** The wire codes of the package that belong to the passport family (the token, key, Google, sign-in provider and API-key legs). */
 const PASSPORT_CODES: ReadonlyArray<PassportErrorCode> = [
@@ -39,7 +46,6 @@ const IDENTITY_CODES: ReadonlyArray<IdentityErrorCode> = [
     IdentityErrorCode.AccountDisabled,
     IdentityErrorCode.TooManyAttempts,
     IdentityErrorCode.PairRefused,
-    IdentityErrorCode.EmailNotConfirmed,
 ]
 
 /** The error of the family that owns a wire code of the package; a code neither family names reads as unauthenticated. */
@@ -56,11 +62,35 @@ export class IdentitySignInService {
     constructor(
         @InjectAuthDoors() private readonly doors: AuthDoors,
         @InjectAuthSessions() private readonly sessions: AuthSessions,
+        private readonly authenticator: IdentityAuthenticatorService,
+        private readonly store: IdentitySessionStoreService,
     ) {}
 
-    /** Email and password through the local strategy; the refresh token goes into the cookie. */
-    login(exchange: HttpExchange): Promise<AccessGrant> {
-        return this.refusing(() => this.doors.login(exchange))
+    /**
+     * Email and password through the local strategy; the refresh token goes into the cookie. A session that was being opened while the
+     * owner of the address took the account over with Google or GitHub ends at once, and the pair is refused.
+     */
+    async login(exchange: HttpExchange): Promise<AccessGrant> {
+        const grant = await this.refusing(() => this.doors.login(exchange))
+        if (await this.authenticator.passwordStands(grant.user.id, grant.user.email)) return grant
+        await this.store.closeOtherSessions(grant.user.id, NO_SESSION)
+        throw new IdentityError({ code: IdentityErrorCode.PairRefused })
+    }
+
+    /**
+     * Refuses a caller whose session has ended while its access token still counts, and holds the session until the transaction of `scoped`
+     * ends. A capability calls it before it writes something that opens the account later, as an access key does.
+     */
+    async holdSession(scoped: EntityManager, principal: Principal): Promise<void> {
+        const held =
+            principal.sessionId === undefined
+                ? null
+                : await scoped.findOne(IdentitySessionEntity, {
+                      select: { id: true },
+                      where: { id: principal.sessionId, userId: principal.id },
+                      lock: { mode: "pessimistic_read" },
+                  })
+        if (held === null) throw new IdentityError({ code: IdentityErrorCode.Unauthenticated })
     }
 
     /** Rotates the cookie token and answers a new access token. */
