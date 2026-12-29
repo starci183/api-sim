@@ -71,7 +71,9 @@ database:
   appPassword: {member: db-app, key: DB_APP_PASSWORD}
 # Images of .starcistacks/images/<name> (context the app root), built and pushed with every release: static-assets carries statics/ for the storage-init
 # job, docs serves the documentation site docs/guide.
+# An open test tool several projects use: its images are public, declared, and pulled without a login.
 images:
+  registry: {host: ghcr.io, visibility: public}
   jobs: [static-assets, docs]
 stacks:
   app: {summary: "The app, its api with the simulated vendors, web, database, object store and mailbox."}

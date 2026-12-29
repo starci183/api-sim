@@ -84,7 +84,6 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_REF" != refs/heads/dev ]] || { echo "::error::dev images build locally"; exit 1; }
           [[ "$GITHUB_EVENT_NAME" != pull_request* && "$GITHUB_REF" != refs/pull/* ]] || { echo "::error::pull requests cannot publish images"; exit 1; }
-          echo "::error::.starcistacks/application-stacks.yaml: declare images.registry private on registry.starci.org with namespace and pushSecret, without mirrors or conflicting deploy registries"; exit 1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: release tag matches package version
         if: ${{ inputs.release }}
@@ -370,7 +369,6 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_REF" != refs/heads/dev ]] || { echo "::error::dev images build locally"; exit 1; }
           [[ "$GITHUB_EVENT_NAME" != pull_request* && "$GITHUB_REF" != refs/pull/* ]] || { echo "::error::pull requests cannot publish images"; exit 1; }
-          echo "::error::.starcistacks/application-stacks.yaml: declare images.registry private on registry.starci.org with namespace and pushSecret, without mirrors or conflicting deploy registries"; exit 1
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - uses: docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1 # v3.5.0
         with:
