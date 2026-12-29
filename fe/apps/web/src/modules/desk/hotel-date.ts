@@ -16,3 +16,6 @@ export const hotelTime = (at: string): string => new Date(Date.parse(at) + ZONE_
 /** The nights between arriving and leaving. */
 export const nightsOf = (stay: Readonly<Record<"checkIn" | "checkOut", string>>): number =>
     Math.round((Date.parse(stay.checkOut) - Date.parse(stay.checkIn)) / DAY_MS)
+
+/** Today at the hotel, `YYYY-MM-DD`. */
+export const hotelToday = (): string => new Date(Date.now() + ZONE_MS).toISOString().slice(0, 10)

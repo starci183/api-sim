@@ -55,7 +55,15 @@ const APP_WORDS = [
     "history",
     "hotelLabel",
     "write",
-    "arrivals",
+    "overview",
+    "lastDays",
+    "revenue",
+    "roomNights",
+    "dailyRate",
+    "searchViews",
+    "pageViews",
+    "bookingsFigure",
+    "notPlayed",
     "back",
     "chat",
 ] as const
@@ -175,13 +183,33 @@ const TABS = [
     ["rejected", (booking: TripDeskBooking) => booking.status === "Failed"],
 ] as const
 
+/** What the confirmed bookings of the hotel add up to. */
+const figuresOf = (state: TripHotelState, words: DeskWords) => {
+    const sales = state.bookings
+        .filter((booking) => booking.status === "Reserved")
+        .map((booking) => {
+            const nights = nightsOf(booking.stay) * booking.stay.rooms
+            const room = state.rooms.find((each) => each.roomTypeCode === booking.stay.roomTypeCode)
+            return { nights, value: nights * (room?.nightBeforeTax ?? 0) }
+        })
+    const value = sales.reduce((sum, sale) => sum + sale.value, 0)
+    const roomNights = sales.reduce((sum, sale) => sum + sale.nights, 0)
+    return {
+        revenue: words("money", { value }),
+        roomNights,
+        dailyRate: words("money", { value: roomNights === 0 ? 0 : Math.round(value / roomNights) }),
+        confirmed: sales.length,
+    }
+}
+
 const viewOf = (state: TripHotelState, words: DeskWords): TripDeskData => {
     const bookings = state.bookings.map((booking) => bookingOf(booking, state, words))
     return {
         hotel: state.property.name,
         hotelId: state.property.hotelCode,
         unprocessed: bookings.filter((booking) => booking.status === "Pending" || booking.status === "OnHold").length,
-        arrivals: bookings.filter((booking) => booking.status === "Reserved").length,
+        openChats: state.chats.filter((chat) => !chat.closed).length,
+        ...figuresOf(state, words),
         bookings,
         chats: state.chats.map((chat) => chatOf(chat, words)),
         words: Object.fromEntries(APP_WORDS.map((key) => [key, words(`app.${key}`)])),

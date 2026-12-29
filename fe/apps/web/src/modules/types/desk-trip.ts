@@ -39,7 +39,12 @@ export interface TripDeskData {
     readonly hotel: string
     readonly hotelId: string
     readonly unprocessed: number
-    readonly arrivals: number
+    readonly openChats: number
+    /** The figures of the home page, from the bookings the hotel confirmed. */
+    readonly revenue: string
+    readonly roomNights: number
+    readonly dailyRate: string
+    readonly confirmed: number
     readonly bookings: ReadonlyArray<TripDeskBooking>
     readonly chats: ReadonlyArray<TripDeskChat>
     readonly words: Readonly<Record<string, string>>

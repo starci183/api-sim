@@ -37,6 +37,10 @@ export interface TravelokaDeskRoom {
 export interface TravelokaDeskData {
     readonly hotel: string
     readonly hotelId: string
+    readonly today: string
+    /** The bookings that arrive today, and those that leave today. */
+    readonly arriving: ReadonlyArray<TravelokaDeskBooking>
+    readonly leaving: ReadonlyArray<TravelokaDeskBooking>
     readonly newCount: number
     readonly canceledCount: number
     readonly bookings: ReadonlyArray<TravelokaDeskBooking>

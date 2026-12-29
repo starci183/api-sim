@@ -2247,6 +2247,21 @@
             "meta": {
                 "size": "Do you still have the T-shirt in M?",
                 "hours": "What time do you open?"
+            },
+            "trip": {
+                "book": "Guest books a room",
+                "change": "Guest changes the nights",
+                "cancel": "Guest cancels",
+                "message": "Guest asks about check-in",
+                "text": "What time can I check in?",
+                "breakfast": "Guest asks about breakfast",
+                "breakfastText": "Is breakfast included?"
+            },
+            "traveloka": {
+                "book": "Guest books a room",
+                "change": "Guest changes the nights",
+                "cancel": "Guest cancels",
+                "look": "Guest looks at a room"
             }
         },
         "calls": {
@@ -2281,6 +2296,18 @@
                 "create": "The app makes a record",
                 "update": "The app changes a record",
                 "delete": "The app deletes a record"
+            },
+            "trip": {
+                "send": "Answers the guest",
+                "group": "Opens a chat",
+                "accounts": "Binds the answering account",
+                "report": "Reports on a booking",
+                "audit": "Reports arrival"
+            },
+            "traveloka": {
+                "ping": "Tries the connection",
+                "mapping": "Asks for the rooms",
+                "push": "Pushes availability"
             }
         },
         "setup": {
@@ -2453,6 +2480,11 @@
                 "messenger": "Messenger",
                 "instagram": "Instagram",
                 "facebook": "Facebook Page"
+            },
+            "trip": {
+                "label": "Screen",
+                "hotel": "Hotel: Trip eBooking",
+                "guest": "Guest: Trip.com"
             }
         },
         "desk": {
@@ -2520,6 +2552,156 @@
                 "closed": {
                     "lead": "This lead is closed, so there is nothing left to do.",
                     "opportunity": "This opportunity is closed, so there is nothing left to do."
+                }
+            },
+            "trip": {
+                "failed": "Could not be done: {job}",
+                "nothing": "The hotel's data is not read yet",
+                "kinds": "Trip eBooking",
+                "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
+                "nights": "{nights} night(s)",
+                "money": "VND {value, number}",
+                "status": {
+                    "Pending": "Unprocessed",
+                    "OnHold": "On hold",
+                    "Reserved": "Confirmed",
+                    "Failed": "Rejected",
+                    "Cancelled": "Cancelled"
+                },
+                "app": {
+                    "home": "Home",
+                    "reservations": "Reservations",
+                    "calendar": "Calendar",
+                    "messages": "Messages",
+                    "more": "More",
+                    "bookingDate": "Booking date",
+                    "checkInDate": "Check-in date",
+                    "all": "All",
+                    "unprocessed": "Unprocessed",
+                    "confirmed": "Confirmed",
+                    "rejected": "Rejected",
+                    "noReservations": "No reservations",
+                    "checkIn": "Check-in",
+                    "checkOut": "Check-out",
+                    "bookingNo": "Booking No.",
+                    "room": "Room",
+                    "guests": "Guests",
+                    "specialRequests": "Special requests",
+                    "confirmationNo": "Confirmation number",
+                    "paymentDetail": "Payment Detail",
+                    "total": "Total",
+                    "other": "Other",
+                    "bookedOn": "Booked on",
+                    "reject": "Reject",
+                    "confirm": "Confirm",
+                    "submit": "Submit",
+                    "cancel": "Cancel",
+                    "rejectTitle": "Reject this booking?",
+                    "rejectText": "The booking goes to Rejected.",
+                    "loading": "Loading...",
+                    "noMessages": "No messages",
+                    "responseTime": "Typical response time: - | Response rate: -",
+                    "messagesPill": "Messages",
+                    "support": "Support",
+                    "closed": "Closed",
+                    "translation": "Translation on",
+                    "reservationPill": "Reservation",
+                    "history": "View history message",
+                    "hotelLabel": "Trip hotel",
+                    "write": "Write a message ...",
+                    "back": "Back",
+                    "chat": "Chat",
+                    "picture": "[Picture]",
+                    "notPlayed": "Not in this simulator yet",
+                    "overview": "Overview",
+                    "lastDays": "Last 7 Days",
+                    "revenue": "Revenue",
+                    "roomNights": "Net room nights",
+                    "dailyRate": "Average Daily Rate",
+                    "searchViews": "Search views",
+                    "pageViews": "Page views",
+                    "bookingsFigure": "Bookings"
+                },
+                "title": "Trip eBooking",
+                "date": "{day} {month}",
+                "month": {
+                    "1": "Jan",
+                    "2": "Feb",
+                    "3": "Mar",
+                    "4": "Apr",
+                    "5": "May",
+                    "6": "Jun",
+                    "7": "Jul",
+                    "8": "Aug",
+                    "9": "Sep",
+                    "10": "Oct",
+                    "11": "Nov",
+                    "12": "Dec"
+                }
+            },
+            "traveloka": {
+                "failed": "Could not be done: {job}",
+                "nothing": "The hotel's data is not read yet",
+                "kinds": "TERA",
+                "money": "VND {value, number}",
+                "app": {
+                    "insights": "Insights",
+                    "operations": "Operations",
+                    "today": "Today",
+                    "checkIn": "Check-In",
+                    "checkOut": "Check-Out",
+                    "manage": "Manage Bookings",
+                    "noCheckIn": "No check-in today",
+                    "noCheckOut": "No check-out today",
+                    "bookings": "Bookings",
+                    "noBookings": "No bookings",
+                    "bookingId": "Reservation ID",
+                    "guest": "Guest",
+                    "room": "Room",
+                    "plan": "Rate plan",
+                    "total": "Total",
+                    "request": "Special Request",
+                    "bookedOn": "Booking time",
+                    "status": "Status",
+                    "acknowledgement": "Acknowledgement",
+                    "partnerRef": "Partner reference",
+                    "note": "Your property system answers Traveloka.",
+                    "allotment": "Room Allotment",
+                    "roomType": "Room type",
+                    "dates": "Date range",
+                    "day": "Day & Date",
+                    "available": "Available",
+                    "notForSale": "Not for sale",
+                    "noCheckInShort": "No check-in",
+                    "noCheckOutShort": "No check-out",
+                    "noAllotment": "No allotment yet",
+                    "save": "Save changes",
+                    "cancelChanges": "Cancel changes",
+                    "back": "Back",
+                    "home": "Home",
+                    "rooms": "Allotment",
+                    "canceled": "Canceled",
+                    "confirmed": "Confirmed",
+                    "accepted": "Accepted",
+                    "refused": "Not accepted",
+                    "none": "No information",
+                    "notPlayed": "Not in this simulator yet"
+                },
+                "title": "TERA",
+                "date": "{day} {month}",
+                "month": {
+                    "1": "Jan",
+                    "2": "Feb",
+                    "3": "Mar",
+                    "4": "Apr",
+                    "5": "May",
+                    "6": "Jun",
+                    "7": "Jul",
+                    "8": "Aug",
+                    "9": "Sep",
+                    "10": "Oct",
+                    "11": "Nov",
+                    "12": "Dec"
                 }
             }
         }
@@ -2625,6 +2807,21 @@
             "answering": "Replying to {name}",
             "comments": "{count, plural, one {# comment} other {# comments}}",
             "screen": "Facebook Page"
+        },
+        "tripGuest": {
+            "screen": "The guest's phone",
+            "chat": "The chat with the hotel",
+            "details": "Booking details",
+            "change": "Change dates",
+            "cancel": "Cancel booking",
+            "write": "Write a message ...",
+            "send": "Send",
+            "back": "Back",
+            "empty": "No messages yet",
+            "cancelled": "Cancelled",
+            "confirmed": "Confirmed",
+            "waiting": "Waiting for the hotel",
+            "rejected": "Rejected"
         }
     },
     "preview": {

@@ -1,5 +1,5 @@
 import { travelokaStateOf } from "@/modules/vendor-state"
-import { hotelDay, nightsOf } from "./hotel-date"
+import { hotelDay, hotelToday, nightsOf } from "./hotel-date"
 import type {
     DeskData,
     DeskReader,
@@ -15,7 +15,6 @@ const NIGHTS_SHOWN = 10
 
 /** The fixed words of the app; they are Traveloka's own, so they are the same in both languages. */
 const APP_WORDS = [
-    "partner",
     "insights",
     "operations",
     "today",
@@ -114,15 +113,32 @@ const roomOf = (
     }
 }
 
-const viewOf = (state: TravelokaHotelState, words: DeskWords): TravelokaDeskData => ({
-    hotel: state.hotel.name,
-    hotelId: state.hotel.hotelCode,
-    newCount: state.bookings.filter((booking) => booking.status !== "Cancel").length,
-    canceledCount: state.bookings.filter((booking) => booking.status === "Cancel").length,
-    bookings: state.bookings.map((booking) => bookingOf(state, words, booking)),
-    rooms: state.rooms.map((room) => roomOf(room, state, words)),
-    words: Object.fromEntries(APP_WORDS.map((key) => [key, words(`app.${key}`)])),
-})
+/** The bookings that still stand and have this day as one end of the stay, as TERA writes them. */
+const standingOn = (
+    state: TravelokaHotelState,
+    words: DeskWords,
+    end: "checkIn" | "checkOut",
+    today: string,
+): ReadonlyArray<TravelokaDeskBooking> =>
+    state.bookings
+        .filter((booking) => booking.status !== "Cancel" && booking.stay[end] === today)
+        .map((booking) => bookingOf(state, words, booking))
+
+const viewOf = (state: TravelokaHotelState, words: DeskWords): TravelokaDeskData => {
+    const today = hotelToday()
+    return {
+        hotel: state.hotel.name,
+        hotelId: state.hotel.hotelCode,
+        today: hotelDay(today, words),
+        arriving: standingOn(state, words, "checkIn", today),
+        leaving: standingOn(state, words, "checkOut", today),
+        newCount: state.bookings.filter((booking) => booking.status !== "Cancel").length,
+        canceledCount: state.bookings.filter((booking) => booking.status === "Cancel").length,
+        bookings: state.bookings.map((booking) => bookingOf(state, words, booking)),
+        rooms: state.rooms.map((room) => roomOf(room, state, words)),
+        words: Object.fromEntries(APP_WORDS.map((key) => [key, words(`app.${key}`)])),
+    }
+}
 
 const rowOf = (id: string, title: string, detail: string, status: string): DeskRow => ({
     id,

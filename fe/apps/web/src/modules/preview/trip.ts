@@ -31,7 +31,7 @@ const quickOf = async (): Promise<ReadonlyArray<QuickAct>> => {
 export const readTripPreview = async (): Promise<PreviewFilling> => ({
     vendor: "trip",
     screens: null,
-    desk: { jobs: [] },
+    desk: { jobs: [], skin: "phone" },
     quick: await quickOf(),
     calls: await callsOf(),
 })
