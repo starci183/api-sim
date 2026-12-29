@@ -114,7 +114,10 @@ export const BankHome = (props: BankHomeProps): ReactElement | null => {
                     <span className={BANK_HOME.face} aria-hidden="true">
                         <PhoneGlyph name="bank/user" />
                     </span>
-                    <b>{view.person}</b>
+                    <b>
+                        {view.person}
+                        {view.theme.head === "circles" ? <small>{view.words.member}</small> : null}
+                    </b>
                 </div>
             </Fragment>
         )
@@ -139,8 +142,19 @@ export const BankHome = (props: BankHomeProps): ReactElement | null => {
             <div className={BANK_HOME.card}>
                 <span className={BANK_HOME.muted}>
                     {view.theme.id === "mbbank" ? view.words.totalBalance : view.maskedNumber}
+                    {view.theme.head === "circles" ? <PhoneGlyph name="bank/copy" /> : null}
                 </span>
                 <Balance view={view} on={on} />
+                {view.theme.head === "circles" ? (
+                    <button
+                        type="button"
+                        className={BANK_HOME.go}
+                        aria-label={view.words.history}
+                        onClick={() => on.act("history")}
+                    >
+                        <PhoneGlyph name="bank/arrow" />
+                    </button>
+                ) : null}
             </div>
         </Fragment>
     )

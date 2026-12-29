@@ -42,4 +42,10 @@ export const BANK_ACT_GLYPHS: Readonly<Record<BankActGlyphName, GlyphDrawing>> =
     "bank-act/mobile": BANK_GLYPHS["bank/topup"],
     "bank-act/products": BANK_GLYPHS["bank/grid"],
     "bank-act/settings": BANK_GLYPHS["bank/gear"],
+    "bank-act/savingsService": BANK_GLYPHS["bank/save"],
+    "bank-act/buyData": BANK_GLYPHS["bank/topup"],
+    "bank-act/hotel": BANK_GLYPHS["bank/hotel"],
+    "bank-act/lucky": BANK_GLYPHS["bank/gift"],
+    "bank-act/tuition": BANK_GLYPHS["bank/cap"],
+    "bank-act/loanProducts": BANK_GLYPHS["bank/wallet"],
 }

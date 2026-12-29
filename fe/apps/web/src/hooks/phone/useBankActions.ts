@@ -22,9 +22,10 @@ export const useBankActions = (book: SepayBook, app: BankApp): BankActions => {
     const t = useTranslations("phones.bank")
     const { theme } = app
     const open = (): void => {
-        if (theme.flow.form === "picked" && app.content === "")
+        if (theme.flow.form !== "filled" && app.content === "")
             app.writeContent(t("transferWords", { name: plainOf(book.person).toUpperCase() }))
-        app.go(theme.hasReceivers && app.step === "home" ? "receivers" : "form")
+        if (theme.hasReceivers && app.step === "home") return app.go("receivers")
+        app.go(theme.flow.form === "staged" && app.step === "receivers" ? "receiver" : "form")
     }
     return {
         back: app.back,
@@ -42,9 +43,10 @@ export const useBankActions = (book: SepayBook, app: BankApp): BankActions => {
         choose: (id) => {
             book.choose(id)
             const account = book.shop?.bankAccounts.find((each) => each.id === id)
-            if (theme.flow.form !== "picked" || account === undefined) return
+            if (theme.flow.form === "filled" || account === undefined) return
             app.writeNumber(account.number)
             app.pickBank(DIRECTORY.find((each) => bankKeyOf(each.short) === bankKeyOf(account.bank))?.code ?? "")
+            if (app.step === "receivers") app.go("form")
         },
         openSheet: app.openSheet,
         closeSheet: () => app.openSheet(undefined),

@@ -10,30 +10,52 @@ type BankPadProps = { readonly view: BankView; readonly on: BankActions }
 /** The keys, row after row; an empty one holds its place. */
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "delete"]
 
-/** The phone's own number pad under the order; pressing a key keeps the field it types into. */
-export const BankPad = (props: BankPadProps): ReactElement => (
-    <Fragment reason="external: a bank app">
-        <div className={BANK_PAD.pad} onMouseDown={(event) => event.preventDefault()}>
-            <span className={BANK_PAD.bar}>
-                <button type="button" className={BANK_PAD.done} onClick={() => props.on.showPad(false)}>
-                    {props.view.words.keyNext}
-                </button>
-            </span>
-            {KEYS.map((key) =>
-                key === "" ? (
-                    <span key="gap" />
-                ) : (
-                    <button
-                        key={key}
-                        type="button"
-                        className={BANK_PAD.key}
-                        aria-label={key === "delete" ? props.view.words.back : key}
-                        onClick={() => props.on.pressKey(key)}
-                    >
-                        {key === "delete" ? <PhoneGlyph name="bank/delete" /> : key}
+/** The quick amounts a bank that draws its own pad puts over the keys: what they say and what they type. */
+const QUICK = [
+    ["100,000", "100000"],
+    ["1,000,000", "1000000"],
+] as const
+
+/**
+ * The number pad under the order: the phone's own, or the one a bank draws itself, with quick amounts and three noughts at once.
+ * Pressing a key keeps the field it types into.
+ */
+export const BankPad = (props: BankPadProps): ReactElement => {
+    const isOwn = props.view.theme.flow.form === "staged"
+    return (
+        <Fragment reason="external: a bank app">
+            <div className={BANK_PAD.pad} onMouseDown={(event) => event.preventDefault()}>
+                <span className={BANK_PAD.bar}>
+                    <button type="button" className={BANK_PAD.done} onClick={() => props.on.showPad(false)}>
+                        {isOwn ? props.view.words.keyDone : props.view.words.keyNext}
                     </button>
-                ),
-            )}
-        </div>
-    </Fragment>
-)
+                </span>
+                {(isOwn ? QUICK : []).map(([label, typed]) => (
+                    <button
+                        key={typed}
+                        type="button"
+                        className={BANK_PAD.quick}
+                        onClick={() => props.on.writeAmount(typed)}
+                    >
+                        {label}
+                    </button>
+                ))}
+                {KEYS.map((each) => (isOwn && each === "" ? "000" : each)).map((key) =>
+                    key === "" ? (
+                        <span key="gap" />
+                    ) : (
+                        <button
+                            key={key}
+                            type="button"
+                            className={BANK_PAD.key}
+                            aria-label={key === "delete" ? props.view.words.back : key}
+                            onClick={() => props.on.pressKey(key)}
+                        >
+                            {key === "delete" ? <PhoneGlyph name="bank/delete" /> : key}
+                        </button>
+                    ),
+                )}
+            </div>
+        </Fragment>
+    )
+}

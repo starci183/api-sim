@@ -39,6 +39,12 @@ export type BankAct =
     | "mobile"
     | "products"
     | "settings"
+    | "savingsService"
+    | "buyData"
+    | "hotel"
+    | "lucky"
+    | "tuition"
+    | "loanProducts"
 
 /** One part of the home, in the order a bank stacks them. */
 export type BankSection =
@@ -81,10 +87,10 @@ export interface BankBarData {
 /** Which shape the screens after the home take in a bank. */
 export interface BankFlow {
     /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
-    readonly form: "filled" | "picked"
-    readonly check: "cards" | "rows"
-    readonly history: "list" | "account"
-    readonly scan: "frame" | "camera"
+    readonly form: "filled" | "picked" | "staged"
+    readonly check: "cards" | "rows" | "parties"
+    readonly history: "list" | "account" | "tabbed"
+    readonly scan: "frame" | "camera" | "zoom"
 }
 
 /** The kept file of a bank's logo, and the parts of it that are drawn. */
@@ -122,7 +128,7 @@ export interface BankTheme {
     /** Whether the balance stays hidden until the eye is pressed. */
     readonly isHidden: boolean
     /** The head of the home: the bank's name, a greeting, the person's picture and cards, or a large picture. */
-    readonly head: "brand" | "greeting" | "profile" | "picture"
+    readonly head: "brand" | "greeting" | "profile" | "picture" | "circles"
     readonly sections: ReadonlyArray<BankSection>
     readonly shortcuts: ReadonlyArray<BankAct>
     readonly grid: ReadonlyArray<BankAct>
@@ -164,6 +170,8 @@ export interface BankLine {
     readonly time: string
     /** The day, written out. */
     readonly date: string
+    /** What the account held after it. */
+    readonly after: string
 }
 
 /** A bank of the list a receiver's bank is picked from. */
@@ -190,7 +198,8 @@ export interface BankPayee {
 }
 
 /** Where the person stands in the bank app. */
-export type BankStep = "home" | "scan" | "receivers" | "form" | "confirm" | "receipt" | "history" | "detail"
+export type BankStep =
+    "home" | "scan" | "receivers" | "receiver" | "form" | "confirm" | "receipt" | "history" | "detail"
 
 /** The fixed words of the bank app. */
 export interface BankWords {
@@ -269,6 +278,32 @@ export interface BankWords {
     readonly fast: string
     readonly sourceAccount: string
     readonly features: string
+    readonly financeGroups: string
+    readonly member: string
+    readonly toReceiver: string
+    readonly transferInfo: string
+    readonly source: string
+    readonly napas: string
+    readonly cardNumber: string
+    readonly accountAlias: string
+    readonly suggestedBanks: string
+    readonly sameSystem: string
+    readonly fastTag: string
+    readonly confirmTitle: string
+    readonly confirmAll: string
+    readonly checkCarefully: string
+    readonly keyDone: string
+    readonly tabFunctions: string
+    readonly tabHistoryShort: string
+    readonly tabInfo: string
+    readonly recentDeals: string
+    readonly twoWeeks: string
+    readonly oneMonth: string
+    readonly custom: string
+    readonly scanShort: string
+    readonly categoryFood: string
+    readonly categoryBills: string
+    readonly categoryTravel: string
     readonly wordmark: string
     readonly rank: string
     readonly adjust: string

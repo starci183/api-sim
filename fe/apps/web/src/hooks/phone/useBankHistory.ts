@@ -20,7 +20,7 @@ export const useBankHistory = (app: BankApp, when: (at: string) => string, now: 
     const { theme } = app
     const dayOf = (at: string): string =>
         format.dateTime(new Date(at), { day: "2-digit", month: "2-digit", year: "numeric" })
-    const isLedger = theme.flow.history === "account"
+    const isLedger = theme.flow.history !== "list"
     const lineOf = (sent: BankSent): BankLine => ({
         ...sent,
         title: theme.id === "momo" ? t("sentTo", { holder: sent.holder, bank: sent.bank }) : sent.holder,
@@ -28,6 +28,10 @@ export const useBankHistory = (app: BankApp, when: (at: string) => string, now: 
         amount: isLedger ? `- ${bankMoneyOf(theme, sent.amount)}` : bankMoneyOf(theme, -sent.amount),
         time: when(sent.at),
         date: dayOf(sent.at),
+        after: bankMoneyOf(
+            theme,
+            app.opening - app.sent.slice(app.sent.indexOf(sent)).reduce((sum, each) => sum + each.amount, 0),
+        ),
     })
     // the wallet's list also says where the money it started with came from
     const opening: ReadonlyArray<BankLine> =
@@ -44,6 +48,7 @@ export const useBankHistory = (app: BankApp, when: (at: string) => string, now: 
                       amount: isLedger ? `+ ${bankMoneyOf(theme, app.opening)}` : `+${bankMoneyOf(theme, app.opening)}`,
                       time: "",
                       date: dayOf(app.sent.at(-1)?.at ?? now),
+                      after: bankMoneyOf(theme, app.opening),
                   },
               ]
             : []

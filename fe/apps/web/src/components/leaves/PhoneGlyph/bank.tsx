@@ -22,6 +22,14 @@ export type BankGlyphName =
     | "bank/delete"
     | "bank/arrow"
     | "bank/ticket"
+    | "bank/crown"
+    | "bank/hotel"
+    | "bank/cap"
+    | "bank/funnel"
+    | "bank/minus"
+    | "bank/plus"
+    | "bank/scanbox"
+    | "bank/down"
     | "bank/back"
     | "bank/send"
     | "bank/scan"
@@ -74,6 +82,14 @@ export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
     "bank/delete": lined("M9 7h16v14H9l-7-7zM13 11l6 6M19 11l-6 6"),
     "bank/arrow": lined("M5 14h17m-6-7 7 7-7 7"),
     "bank/ticket": lined("M3 8h22v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM17 8v12"),
+    "bank/crown": lined("M4 21 3 8l7 5 4-8 4 8 7-5-1 13zM5 24h18"),
+    "bank/hotel": lined("M4 24V6h13v18M17 12h7v12M8 10h2M12 10h2M8 15h2M12 15h2"),
+    "bank/cap": lined("M2 11l12-6 12 6-12 6zM7 14v6c4 3 10 3 14 0v-6"),
+    "bank/funnel": lined("M4 6h20l-8 9v8l-4-3v-5z"),
+    "bank/minus": lined("M7 14h14"),
+    "bank/plus": lined("M7 14h14M14 7v14"),
+    "bank/scanbox": lined("M5 10V5h5M18 5h5v5M23 18v5h-5M10 23H5v-5M9 14h10"),
+    "bank/down": lined("m11 8 0 0M5 11l9 8 9-8"),
     "bank/back": { width: 11, height: 18, stroke: 2, shapes: <path d="M9.5 1.5 2 9l7.5 7.5" /> },
     "bank/send": { width: 28, height: 28, stroke: 2, shapes: <path d="M5 14h17m-6-7 7 7-7 7" /> },
     "bank/scan": {

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { BankTheme, BankWords } from "@/modules/types"
+import { useBankAccountWords } from "./useBankAccountWords"
 
 /** The words of the bank's catalogue. */
 type Words = ReturnType<typeof useTranslations<"phones.bank">>
@@ -77,6 +78,12 @@ const actWords = (t: Words): BankWords["acts"] => ({
     myQr: t("acts.myQr"),
     more: t("acts.more"),
     places: t("acts.places"),
+    savingsService: t("acts.savingsService"),
+    buyData: t("acts.buyData"),
+    hotel: t("acts.hotel"),
+    lucky: t("acts.lucky"),
+    tuition: t("acts.tuition"),
+    loanProducts: t("acts.loanProducts"),
     tickets: t("acts.tickets"),
     openSave: t("acts.openSave"),
     dataTopup: t("acts.dataTopup"),
@@ -163,6 +170,7 @@ export const useBankWords = (theme: BankTheme): BankWords => {
         keyNext: t("keyNext"),
         call: t("call"),
         sourceBalance: t("sourceBalance"),
+        ...useBankAccountWords(),
         acts: actWords(t),
     }
 }

@@ -40,7 +40,7 @@ const Bell = (props: PartProps): ReactElement => (
 )
 
 /** What the round of glyphs over the picture offers. */
-type PictureAct = "lookup" | "more" | "settings"
+type PictureAct = "lookup" | "more" | "settings" | "card"
 
 const PICTURE_ACTS: ReadonlyArray<PictureAct> = ["lookup", "more", "settings"]
 
@@ -48,7 +48,10 @@ const PICTURE_GLYPHS: Readonly<Record<PictureAct, PhoneGlyphName>> = {
     lookup: "bank/search",
     more: "bank/bell",
     settings: "bank/power",
+    card: "bank/crown",
 }
+
+const CIRCLE_ACTS: ReadonlyArray<PictureAct> = ["card", "more", "settings"]
 
 /** The head of the home, the way each kind of bank has it. */
 const Home = (props: PartProps): ReactElement => {
@@ -111,7 +114,20 @@ const Home = (props: PartProps): ReactElement => {
             ) : (
                 <Brand view={props.view} />
             )}
-            {head === "picture" ? null : <Bell view={props.view} on={props.on} />}
+            {head === "circles"
+                ? CIRCLE_ACTS.map((act) => (
+                      <button
+                          key={act}
+                          type="button"
+                          className={BANK_HEADER.round}
+                          aria-label={props.view.words.acts[act]}
+                          onClick={() => props.on.act("more")}
+                      >
+                          <PhoneGlyph name={act === "settings" ? "bank/gear" : PICTURE_GLYPHS[act]} />
+                      </button>
+                  ))
+                : null}
+            {head === "picture" || head === "circles" ? null : <Bell view={props.view} on={props.on} />}
         </>
     )
 }
@@ -119,15 +135,22 @@ const Home = (props: PartProps): ReactElement => {
 /** The name on the bar of a screen under the home. */
 const titleOf = (step: BankStep, view: BankView): string => {
     const plain = view.theme.words === "message" ? view.words.toBank : view.words.transfer
-    const formTitle = view.theme.flow.form === "picked" ? view.words.acts.domestic : plain
+    const formTitle = view.theme.flow.form === "filled" ? plain : view.words.acts.domestic
+    const historyTitle = view.theme.flow.history === "list" ? view.words.history : view.words.paymentAccount
+    const checkTitles = {
+        cards: view.words.checkTitle,
+        rows: view.words.acts.domestic,
+        parties: view.words.confirmTitle,
+    }
     return {
         home: view.theme.name,
-        scan: view.words.scan,
+        scan: view.theme.flow.scan === "zoom" ? view.words.scanShort : view.words.scan,
         receivers: view.words.acts.domestic,
         form: formTitle,
-        confirm: view.theme.flow.check === "rows" ? view.words.acts.domestic : view.words.checkTitle,
+        confirm: checkTitles[view.theme.flow.check],
         receipt: view.words.receipt,
-        history: view.theme.flow.history === "account" ? view.words.paymentAccount : view.words.history,
+        history: historyTitle,
+        receiver: view.words.receiverTitle,
         detail: view.words.detailTitle,
     }[step]
 }

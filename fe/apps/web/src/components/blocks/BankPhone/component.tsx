@@ -7,6 +7,11 @@ import { BankPad } from "@/components/composites/BankPad"
 import { BankPickForm } from "@/components/composites/BankPickForm"
 import { BankReview } from "@/components/composites/BankReview"
 import { BankSheet } from "@/components/composites/BankSheet"
+import { BankParties } from "@/components/composites/BankParties"
+import { BankStaged } from "@/components/composites/BankStaged"
+import { BankTabbed } from "@/components/composites/BankTabbed"
+import { BankWho } from "@/components/composites/BankWho"
+import { BankZoom } from "@/components/composites/BankZoom"
 import { BankActs } from "@/components/composites/BankActs"
 import { BankBar } from "@/components/composites/BankBar"
 import { BankCheck } from "@/components/composites/BankCheck"
@@ -58,30 +63,29 @@ const Section = ({ props, on, section }: SectionProps): ReactElement => {
 }
 
 /* Which part draws a screen is the bank's own choice, kept in its data. */
-const Camera = ({ props, on }: BankPhoneBaseProps): ReactElement =>
-    props.theme.flow.scan === "camera" ? <BankCamera view={props} on={on} /> : <BankScan view={props} on={on} />
-
-const Order = ({ props, on }: BankPhoneBaseProps): ReactElement =>
-    props.theme.flow.form === "picked" ? <BankPickForm view={props} on={on} /> : <BankForm view={props} on={on} />
-
-const Check = ({ props, on }: BankPhoneBaseProps): ReactElement =>
-    props.theme.flow.check === "rows" ? <BankReview view={props} on={on} /> : <BankCheck view={props} on={on} />
-
-const History = ({ props, on }: BankPhoneBaseProps): ReactElement =>
-    props.theme.flow.history === "account" ? (
-        <BankLedger view={props} on={on} />
-    ) : (
-        <BankLines lines={props.history} empty={props.words.noHistory} words={props.words.simulated} />
-    )
+const CAMERAS = { frame: BankScan, camera: BankCamera, zoom: BankZoom }
+const ORDERS = { filled: BankForm, picked: BankPickForm, staged: BankStaged }
+const CHECKS = { cards: BankCheck, rows: BankReview, parties: BankParties }
+const HISTORIES = { account: BankLedger, tabbed: BankTabbed }
 
 const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
     if (props.stage === "loading") return <output className={BANK_PHONE.muted}>{props.words.loading}</output>
-    if (props.stage === "scan") return <Camera props={props} on={on} />
+    const { flow } = props.theme
+    const Camera = CAMERAS[flow.scan]
+    const Order = ORDERS[flow.form]
+    const Check = CHECKS[flow.check]
+    if (props.stage === "scan") return <Camera view={props} on={on} />
+    if (props.stage === "receiver") return <BankWho view={props} on={on} />
     if (props.stage === "receivers") return <BankReceivers view={props} on={on} />
-    if (props.stage === "form") return <Order props={props} on={on} />
-    if (props.stage === "confirm") return <Check props={props} on={on} />
+    if (props.stage === "form") return <Order view={props} on={on} />
+    if (props.stage === "confirm") return <Check view={props} on={on} />
     if (props.stage === "detail" && props.detail !== undefined) return <BankDetail view={props} line={props.detail} />
-    if (props.stage === "history") return <History props={props} on={on} />
+    if (props.stage === "history") {
+        if (flow.history === "list")
+            return <BankLines lines={props.history} empty={props.words.noHistory} words={props.words.simulated} />
+        const History = HISTORIES[flow.history]
+        return <History view={props} on={on} />
+    }
     if (props.stage === "receipt" && props.receipt !== undefined)
         return <BankDone view={props} on={on} receipt={props.receipt} />
     return (
@@ -120,7 +124,9 @@ const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
                     <BankPush view={props} receipt={props.receipt} />
                 ) : null}
                 {props.stage === "form" && props.isPadUp ? <BankPad view={props} on={on} /> : null}
-                {props.stage === "form" && props.sheet !== undefined ? <BankSheet view={props} on={on} /> : null}
+                {(props.stage === "form" || props.stage === "receiver") && props.sheet !== undefined ? (
+                    <BankSheet view={props} on={on} />
+                ) : null}
                 {props.isNoticeShown ? <BankNotice view={props} on={on} /> : null}
             </div>
         </IosPhone>
