@@ -663,7 +663,7 @@
       "fields": {
         "username": "Tên đăng nhập",
         "password": "Mật khẩu",
-        "providerId": "Provider ID",
+        "providerId": "Mã nhà cung cấp (Provider ID)",
         "appUsername": "Tên đăng nhập vào app",
         "appPassword": "Mật khẩu vào app",
         "availabilityUrl": "Địa chỉ hỏi còn phòng"
@@ -674,7 +674,7 @@
         "partnerCode": "Mã đối tác",
         "accountName": "Tên tài khoản",
         "accountPassword": "Mật khẩu tài khoản",
-        "callbackAuth": "Cách Trip.com xưng danh",
+        "callbackAuth": "Cách Trip.com xác thực với app",
         "appUsername": "Tên đăng nhập vào app",
         "appPassword": "Mật khẩu vào app",
         "bookingUrl": "Địa chỉ nhận đặt phòng",
@@ -1172,7 +1172,11 @@
           "role": "Khách trên Traveloka",
           "fields": {
             "roomTypeCode": {
-              "label": "Loại phòng"
+              "label": "Loại phòng",
+              "choices": {
+                "501": "2 giường",
+                "502": "Giường đôi"
+              }
             },
             "nights": {
               "label": "Số đêm"
@@ -1189,7 +1193,7 @@
           }
         },
         "change": {
-          "label": "Khách đổi",
+          "label": "Đổi số đêm",
           "role": "Khách trên Traveloka",
           "fields": {
             "bookingId": {
@@ -1212,7 +1216,7 @@
           }
         },
         "repeat": {
-          "label": "Gửi lại",
+          "label": "Gửi lại đơn",
           "fields": {
             "bookingId": {
               "label": "Đơn đặt phòng"
@@ -1224,7 +1228,11 @@
           "role": "Khách trên Traveloka",
           "fields": {
             "roomTypeCode": {
-              "label": "Loại phòng"
+              "label": "Loại phòng",
+              "choices": {
+                "501": "2 giường",
+                "502": "Giường đôi"
+              }
             },
             "nights": {
               "label": "Số đêm"
@@ -1247,7 +1255,11 @@
           "role": "Khách trên Trip.com",
           "fields": {
             "roomTypeCode": {
-              "label": "Loại phòng"
+              "label": "Loại phòng",
+              "choices": {
+                "DLX": "Deluxe",
+                "TWN": "2 giường đơn"
+              }
             },
             "nights": {
               "label": "Số đêm"
@@ -1264,13 +1276,13 @@
           }
         },
         "change": {
-          "label": "Khách đổi",
+          "label": "Đổi đặt phòng",
           "fields": {
             "reservationId": {
               "label": "Đơn đặt phòng"
             },
             "hard": {
-              "label": "Đổi cả giá"
+              "label": "Đổi số đêm, tính lại giá"
             },
             "nights": {
               "label": "Số đêm mới"
@@ -1290,12 +1302,12 @@
               "label": "Phí phạt (đồng)"
             },
             "outsidePolicy": {
-              "label": "Ngoài chính sách"
+              "label": "Huỷ ngoài chính sách"
             }
           }
         },
         "repeat": {
-          "label": "Gửi lại",
+          "label": "Gửi lại đơn",
           "fields": {
             "reservationId": {
               "label": "Đơn đặt phòng"
@@ -1316,7 +1328,7 @@
           }
         },
         "close-chat": {
-          "label": "Trip.com đóng cuộc trò chuyện",
+          "label": "Đóng trò chuyện",
           "fields": {
             "chatGroupId": {
               "label": "Cuộc trò chuyện"
@@ -1802,7 +1814,7 @@
           "title": "Huỷ đặt phòng"
         },
         "sendGuestInstantMessage": {
-          "title": "Khách nhắn tin"
+          "title": "Tin nhắn trong trò chuyện"
         }
       }
     },

@@ -1172,7 +1172,11 @@
           "role": "Traveller on Traveloka",
           "fields": {
             "roomTypeCode": {
-              "label": "Room"
+              "label": "Room",
+              "choices": {
+                "501": "Twin",
+                "502": "Double"
+              }
             },
             "nights": {
               "label": "Nights"
@@ -1189,7 +1193,7 @@
           }
         },
         "change": {
-          "label": "Guest changes",
+          "label": "Guest changes nights",
           "role": "Traveller on Traveloka",
           "fields": {
             "bookingId": {
@@ -1212,7 +1216,7 @@
           }
         },
         "repeat": {
-          "label": "Send again",
+          "label": "Send the booking again",
           "fields": {
             "bookingId": {
               "label": "Booking"
@@ -1224,7 +1228,11 @@
           "role": "Traveller on Traveloka",
           "fields": {
             "roomTypeCode": {
-              "label": "Room"
+              "label": "Room",
+              "choices": {
+                "501": "Twin",
+                "502": "Double"
+              }
             },
             "nights": {
               "label": "Nights"
@@ -1247,7 +1255,11 @@
           "role": "Traveller on Trip.com",
           "fields": {
             "roomTypeCode": {
-              "label": "Room"
+              "label": "Room",
+              "choices": {
+                "DLX": "Deluxe",
+                "TWN": "Twin"
+              }
             },
             "nights": {
               "label": "Nights"
@@ -1264,7 +1276,7 @@
           }
         },
         "change": {
-          "label": "Guest changes",
+          "label": "Guest changes a booking",
           "fields": {
             "reservationId": {
               "label": "Booking"
@@ -1295,7 +1307,7 @@
           }
         },
         "repeat": {
-          "label": "Send again",
+          "label": "Send the booking again",
           "fields": {
             "reservationId": {
               "label": "Booking"
@@ -1802,7 +1814,7 @@
           "title": "Booking cancelled"
         },
         "sendGuestInstantMessage": {
-          "title": "Guest message"
+          "title": "Chat message"
         }
       }
     },
