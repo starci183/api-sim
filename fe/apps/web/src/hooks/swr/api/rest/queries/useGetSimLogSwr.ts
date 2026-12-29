@@ -52,7 +52,7 @@ const narrowedBy = (
 })
 
 /**
- * The log, read every second. The first read asks for the newest {@link KEPT_LINES}; each later one only for the lines
+ * The log. The first read asks for the newest {@link KEPT_LINES}; each later one only for the lines
  * after the number the server last gave. A server that started anew counts from the beginning, so the log is read again.
  */
 export const useGetSimLogSwr = (
@@ -86,8 +86,6 @@ export const useGetSimLogSwr = (
         return joinedPage(kept, next, KEPT_LINES) ?? getLog(narrowed)
     }
     const log = useSWR<SimulationLogPage, Error>(scope.isReady ? key : null, read, {
-        refreshInterval: 1000,
-        dedupingInterval: 500,
         keepPreviousData: true,
     })
     const first = log.data?.entries[0]?.sequence

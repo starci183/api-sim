@@ -33,4 +33,5 @@ export {
     usePutSimModeSwr,
     usePutSimRetrySpeedSwr,
 } from "./api"
+export { useSubscribeSimActivitySwr } from "./api/sse"
 export { SwrSideEffects } from "./SwrSideEffects"

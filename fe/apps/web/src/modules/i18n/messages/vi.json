@@ -60,6 +60,7 @@
     "shell": {
       "brand": "api-sim",
       "warning": "GIẢ LẬP: không phải trang thật của hãng",
+      "lost": "Mất kết nối, đang nối lại",
       "places": "Các nơi của công cụ",
       "overview": "Tổng quan",
       "logs": "Nhật ký",
@@ -864,6 +865,10 @@
             "picture": {
               "label": "Ảnh của bạn",
               "hint": "Thay ảnh mẫu, tối đa 1 MB."
+            },
+            "quickReply": {
+              "label": "Nút trả lời nhanh",
+              "hint": "Dữ liệu của nút khách vừa bấm."
             }
           }
         },
@@ -922,6 +927,10 @@
             "image": {
               "label": "Kèm ảnh mẫu",
               "hint": "Bài đăng có thêm một ảnh."
+            },
+            "picture": {
+              "label": "Ảnh của bài",
+              "hint": "Thay cho ảnh mẫu, tối đa 1 MB."
             }
           }
         },
@@ -935,6 +944,10 @@
         },
         "verify": {
           "label": "Xác minh webhook"
+        },
+        "likes": {
+          "label": "Khách thích bài",
+          "role": "Khách thích một bài"
         }
       },
       "google": {
@@ -1339,7 +1352,7 @@
       }
     },
     "scenario": {
-      "label": "Tình huống",
+      "label": "Cách {vendor} trả lời",
       "previous": "Xem tình huống trước",
       "next": "Xem tình huống sau",
       "scope": "Kéo dài",
@@ -1676,10 +1689,13 @@
       "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
       "chosen": "Dòng đang chọn",
       "replay": "Gửi lại",
+      "awaiting": "Chờ app trả lời",
       "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
-      "openTraffic": "Phía app"
+      "openTraffic": "Phía app",
+      "enlarge": "Phóng to",
+      "reduce": "Thu nhỏ"
     },
     "quick": {
       "telegram": {
@@ -1691,6 +1707,10 @@
         "size": "Áo thun còn size M không?",
         "hours": "Tiệm mở cửa mấy giờ?",
         "picture": "Gửi một ảnh"
+      },
+      "meta": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Mấy giờ tiệm mở cửa?"
       }
     },
     "calls": {
@@ -1718,6 +1738,20 @@
         "user": "App đọc hồ sơ khách",
         "read": "App đọc dữ liệu OA",
         "permission": "App mở trang xin quyền"
+      },
+      "meta": {
+        "message": "App đã trả lời khách",
+        "write": "App đã gửi lệnh tới Meta",
+        "remove": "App đã xoá trên Meta",
+        "read": "App đã đọc dữ liệu"
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Màn hình của Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Trang Facebook"
       }
     },
     "setup": {
@@ -1969,7 +2003,6 @@
       "unfollow": "Bỏ theo dõi",
       "info": "Thông tin",
       "profile": "Xem trang",
-      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
       "thread": "Cuộc trò chuyện Messenger",
       "add": "Thêm",
       "camera": "Chụp ảnh",
@@ -1978,7 +2011,62 @@
       "placeholder": "Nhắn tin",
       "emoji": "Biểu tượng cảm xúc",
       "like": "Thích",
-      "send": "Gửi"
+      "send": "Gửi",
+      "typing": "Trang đang gõ",
+      "seen": "Trang đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "sentNow": "Đã gửi",
+      "screen": "Messenger"
+    },
+    "instagram": {
+      "back": "Quay lại",
+      "call": "Gọi thoại",
+      "video": "Gọi video",
+      "profile": "Xem trang cá nhân",
+      "thread": "Tin nhắn",
+      "camera": "Máy ảnh",
+      "record": "Tin nhắn thoại",
+      "picture": "Gửi ảnh",
+      "emoji": "Nhãn dán",
+      "placeholder": "Nhắn tin...",
+      "send": "Gửi",
+      "typing": "Đang gõ",
+      "seen": "Đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "facts": "{followers} người theo dõi",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Quay lại",
+      "search": "Tìm kiếm",
+      "more": "Tùy chọn khác",
+      "followers": "người theo dõi",
+      "message": "Nhắn tin",
+      "follow": "Theo dõi",
+      "tabs": "Các mục của Trang",
+      "posts": "Bài viết",
+      "about": "Giới thiệu",
+      "photos": "Ảnh",
+      "empty": "Trang chưa có bài viết nào.",
+      "like": "Thích",
+      "comment": "Bình luận",
+      "share": "Chia sẻ",
+      "photo": "Ảnh của bài viết",
+      "cover": "Ảnh bìa",
+      "sheet": "Bình luận",
+      "close": "Đóng bình luận",
+      "author": "Tác giả",
+      "reply": "Trả lời",
+      "cancel": "Huỷ",
+      "write": "Viết bình luận...",
+      "send": "Gửi bình luận",
+      "answering": "Đang trả lời {name}",
+      "comments": "{count, plural, other {# bình luận}}",
+      "screen": "Trang Facebook"
     }
   },
   "preview": {
@@ -2021,6 +2109,12 @@
       "kind": "Cửa hàng",
       "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Trang Facebook"
+    }
   }
 }

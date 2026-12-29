@@ -2,44 +2,40 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { groupsBySide, useSampleTalk } from "@/hooks/phone"
-import { MessengerPhoneBase, type MessengerMessage } from "./component"
-
-/** The lines of the sample and who says each. The words stand in the catalog under the same names. */
-const LINES = [
-    { id: "hello", side: "person" },
-    { id: "answer", side: "page" },
-    { id: "price", side: "page" },
-    { id: "order", side: "person" },
-] as const
-
-/** How many other chats wait in the sample, and how long ago its last line was sent. */
-const UNREAD = 3
-const SENT_MINUTES_AGO = 2
+import { groupsBySide, initialsOf, useMetaTalk, usePhoneDraft } from "@/hooks/phone"
+import { useVendorAccount } from "@/hooks/sim"
+import { MessengerPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** The Messenger chat with a sample Page: what a person writes is added to the talk and goes nowhere. */
-export const MessengerPhone = (): ReactElement => {
+/** Whether the chat is the one of the played person, or an invented one that reads nothing and goes nowhere. */
+type MessengerPhoneProps = { readonly isLive?: boolean }
+
+/** The Messenger chat with the shop's Page. */
+export const MessengerPhone = (props: MessengerPhoneProps): ReactElement | null => {
     const t = useTranslations("phones.messenger")
-    const sample = useTranslations("preview")
-    const talk = useSampleTalk()
+    const account = useVendorAccount("meta")
+    const talk = useMetaTalk("messenger", props.isLive === true)
+    const line = usePhoneDraft(talk.say)
+    if (talk.isDown) return null
     return (
         <MessengerPhoneBase
             props={{
-                page: sample("shop"),
-                initials: sample("initials"),
-                category: sample("messenger.category"),
-                unread: UNREAD,
-                startedAt: talk.clock("12:58"),
-                groups: groupsBySide<MessengerMessage>([
-                    ...LINES.map((line) => ({ ...line, text: sample(`messenger.lines.${line.id}`) })),
-                    ...talk.said.map((text, index) => ({ id: `mine-${index}`, side: "person" as const, text })),
-                ]),
-                sent: t("sent", { minutes: talk.said.length === 0 ? SENT_MINUTES_AGO : 0 }),
-                draft: talk.draft,
-                screen: { label: sample("messenger.title"), clock: talk.clock("13:20"), battery: BATTERY },
+                page: account.name,
+                logo: account.logo,
+                initials: initialsOf(account.name),
+                category: account.kind,
+                greeting: account.greeting,
+                isVerified: account.verified,
+                startedAt: talk.startedAt,
+                groups: groupsBySide(talk.messages),
+                sent: talk.isLastMine && !talk.isSeen ? t("sentNow") : null,
+                isSeen: talk.isSeen && talk.isLastMine,
+                isTyping: talk.isTyping,
+                replies: talk.replies,
+                draft: line.draft,
+                screen: { label: t("screen"), clock: talk.now, battery: BATTERY },
                 words: {
                     back: t("back"),
                     kind: t("kind"),
@@ -56,11 +52,18 @@ export const MessengerPhone = (): ReactElement => {
                     emoji: t("emoji"),
                     like: t("like"),
                     send: t("send"),
+                    typing: t("typing"),
+                    seen: t("seen"),
+                    photo: t("photo"),
+                    replies: t("replies"),
                 },
             }}
             on={{
-                write: talk.write,
-                submit: talk.submit,
+                write: line.write,
+                submit: line.submit,
+                tap: talk.tap,
+                sendPicture: talk.sendPicture,
+                like: talk.like,
             }}
         />
     )

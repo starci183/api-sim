@@ -2,8 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
-import { usePhoneWorld, useShops, useVendorAccount } from "@/hooks/sim"
-import { useGetSimClockSwr } from "@/hooks/swr"
+import { usePhoneWorld, useShops, useSimulatedNow, useVendorAccount } from "@/hooks/sim"
 import type { SimulationActionBody, TelegramBubbleView, TelegramQuote, TelegramTalk } from "@/modules/types"
 import {
     telegramBoardOf,
@@ -88,7 +87,7 @@ const useNotice = (
 export const useTelegramTalk = (isLive: boolean): TelegramTalk => {
     const sample = useSampleTelegramTalk()
     const world = usePhoneWorld("telegram", isLive)
-    const clock = useGetSimClockSwr(isLive).data?.now
+    const clock = useSimulatedNow(isLive)
     const shopId = useShops().shop?.id ?? ""
     const state = telegramTalkOf(world.state, world.personId)
     const { chat, presses } = state

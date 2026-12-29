@@ -19,16 +19,11 @@ parts:
     pick: "sidebar.choose.places:sidebar"
 shapes:
   open:
-    title: Mở rộng
-    was: [playing]
+    title: Thanh bên
     has: [places, connect]
     loading: false
     widths: [1440]
-  folded:
-    title: Thu nhỏ, chỉ còn biểu tượng
-    has: [places, connect]
-    loading: false
-    widths: [1440]
+    covers: [mở rộng, "thu nhỏ, chỉ còn biểu tượng"]
 considered:
   - option: Năm hãng trong một danh sách không chia nhóm
     chosen: false

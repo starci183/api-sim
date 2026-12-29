@@ -2,6 +2,7 @@ import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
 import { withOneShop, simulationOptionsBase, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationContextsService } from "./simulation-context.service"
@@ -20,6 +21,7 @@ const build = async () => {
     const webhooks = mock<VendorWebhooksService>()
     const waits = mock<VendorWaitsService>()
     const hex = mock<RandomHexService>()
+    const activity = mock<SimActivityService>()
     const origins = mock<VendorOriginsService>()
     const pictures = mock<ShopPicturesService>()
     store.vendor.mockReturnValue(record)
@@ -34,11 +36,21 @@ const build = async () => {
             { provide: VendorWebhooksService, useValue: webhooks },
             { provide: VendorWaitsService, useValue: waits },
             { provide: RandomHexService, useValue: hex },
+            { provide: SIM_ACTIVITY, useValue: activity },
             { provide: VendorOriginsService, useValue: origins },
             { provide: ShopPicturesService, useValue: pictures },
         ],
     }).compile()
-    return { contexts: moduleRef.get(SimulationContextsService), record, store, clock, webhooks, waits, pictures }
+    return {
+        contexts: moduleRef.get(SimulationContextsService),
+        record,
+        store,
+        clock,
+        webhooks,
+        waits,
+        activity,
+        pictures,
+    }
 }
 
 describe("SimulationContexts", () => {
@@ -56,6 +68,23 @@ describe("SimulationContexts", () => {
         expect(webhooks.emit).toHaveBeenCalledWith("sample", event, "tiem-mau")
     })
 
+    it("tells of a change only once the delayed work has run", async () => {
+        const { contexts, clock, activity } = await build()
+        const work = jest.fn()
+
+        contexts.of("sample").after(1000, work)
+        const before = activity.publish.mock.calls.length
+        await clock.schedule.mock.calls[0]?.[1]()
+
+        expect(before).toBe(0)
+        expect(work).toHaveBeenCalledTimes(1)
+        expect(activity.publish.mock.calls).toEqual([
+            [{ type: "state", vendor: "sample", shop: "tiem-mau", what: "later", id: null }],
+        ])
+    })
+})
+
+describe("SimulationContexts numbers, waits and time", () => {
     it("counts a sequence on from its first number", async () => {
         const { contexts } = await build()
         const context = contexts.of("sample")

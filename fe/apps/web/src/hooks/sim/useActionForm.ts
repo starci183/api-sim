@@ -26,6 +26,7 @@ import type {
 } from "@/modules/types"
 import { useCurrentProfile } from "./useCurrentProfile"
 import { useProfiles } from "./useProfiles"
+import { useSimulatedNow } from "./useSimulatedNow"
 import { useVendorView } from "./useVendorView"
 
 /** One field on screen with what it can name and why it is not accepted. */
@@ -102,6 +103,7 @@ const draftOf = (action: SimulationAction, typed: Typed, start: ActionStart): Ac
 export const useActionForm = (vendor: VendorId): ActionFormState => {
     const list = useGetSimActionsSwr()
     const clock = useGetSimClockSwr()
+    const moment = useSimulatedNow()
     const { view } = useVendorView(vendor)
     const people = useProfiles()
     const current = useCurrentProfile()
@@ -111,7 +113,7 @@ export const useActionForm = (vendor: VendorId): ActionFormState => {
     const actions = list.data?.filter((each) => each.vendor === vendor)
     const action =
         actions?.find((each) => each.id === chosenId) ?? actions?.find((each) => !isAnswer(each)) ?? actions?.[0]
-    const now = clock.data?.now ?? (clock.error === undefined ? undefined : "")
+    const now = moment ?? (clock.error === undefined ? undefined : "")
     const start: ActionStart | undefined =
         view === undefined || people.profiles === undefined || now === undefined || !current.isReady
             ? undefined

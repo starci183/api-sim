@@ -1,5 +1,9 @@
 import { Page, Pane, PaneGrid, PaneSection, Section, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { PhoneZoom } from "@/components/blocks/PhoneZoom"
+import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
+import { InstagramPhone } from "@/components/blocks/InstagramPhone"
+import { MessengerPhone } from "@/components/blocks/MessengerPhone"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
@@ -36,6 +40,9 @@ export type VendorPreviewPageBaseProps = { readonly props: VendorPreviewView }
 const PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     telegram: <TelegramPhone isLive />,
     zalo: <ZaloPhone isLive />,
+    messenger: <MessengerPhone isLive />,
+    instagram: <InstagramPhone isLive />,
+    facebook: <FacebookPagePhone isLive />,
 }
 
 /** Three columns where there is room; then the phone beside one column; then the phone alone, with two buttons that open the rest over it. */
@@ -90,7 +97,13 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                     <PaneSection grow>
                         {screens === null ? null : <Screens screens={screens} />}
                         <VendorAnswer vendor={vendor} />
-                        <PhoneStage fit="pane">{PHONES[props.screen]}</PhoneStage>
+                        <PhoneStage
+                            fit="pane"
+                            tools={<PhoneZoom vendor={vendor} />}
+                            beside={<PreviewTraffic vendor={vendor} calls={calls} />}
+                        >
+                            {PHONES[props.screen]}
+                        </PhoneStage>
                         <VendorOtherDrawer vendor={vendor} />
                     </PaneSection>
                 </Pane>

@@ -1,0 +1,1 @@
+export { useSubscribeSimActivitySwr } from "./useSubscribeSimActivitySwr"

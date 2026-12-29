@@ -18,6 +18,11 @@ parts:
     component: Form
     pick: "entry-frame.choose.role:ordinary"
     why: Cả trang chỉ có biểu mẫu này
+  window:
+    title: Cửa sổ của hãng, thanh điều khiển và nhật ký
+    was: [controls, log]
+    place: omitted
+    why: Nay là trang Preview của Zalo (VendorPreviewPage), mở từ tab đầu tiên
 shapes:
   settings:
     title: Cấu hình
