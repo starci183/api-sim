@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
     skipProxyUrlNormalize: true,
     images: { remotePatterns: staticsPatterns() },
     allowedDevOrigins: ["127.0.0.1"],
+    // The sign-in service sends a failed return from Google to an address of its own.
+    redirects: async () => [
+        { source: "/sign-in", destination: "/auth/signin", permanent: false },
+        { source: "/:locale(vi|en)/sign-in", destination: "/:locale/auth/signin", permanent: false },
+    ],
     headers: async () => [
         {
             source: "/:path*",

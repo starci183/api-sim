@@ -1,5 +1,13 @@
-import { CodeBlock, DescriptionList, Grid, Stack, SurfaceCard, Tabs, Text, type TabItem } from "@starci/grammar/common"
+import { CodeBlock, CopyField, DescriptionList, Grid, Stack, SurfaceCard, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { VendorLogo } from "@/components/leaves/VendorLogo"
+import type { VendorId } from "@/modules/config"
+
+/** One vendor to choose. */
+export interface VendorTab {
+    readonly id: VendorId
+    readonly label: string
+}
 
 /** The words of the card and what the chosen vendor shows. */
 export interface VendorSamplesView {
@@ -7,12 +15,15 @@ export interface VendorSamplesView {
     readonly tabsLabel: string
     readonly previousLabel: string
     readonly nextLabel: string
-    readonly tabs: ReadonlyArray<TabItem>
+    readonly tabs: ReadonlyArray<VendorTab>
     readonly selected: string
     readonly canTerm: string
     readonly can: string
     readonly addressTerm: string
     readonly address: string
+    readonly copyLabel: string
+    readonly copiedLabel: string
+    readonly copyErrorLabel: string
     readonly received: string
     readonly code: string
 }
@@ -31,14 +42,16 @@ export type VendorSamplesBaseProps = {
 const PANEL_ID = "vendor-sample"
 
 const VendorSamplesView = ({ props, on }: VendorSamplesBaseProps): ReactElement => (
-    <SurfaceCard ariaLabel={props.label}>
+    <SurfaceCard label={props.label}>
         <Stack gap="section">
             <Tabs
                 label={props.tabsLabel}
-                items={props.tabs}
+                items={props.tabs.map((tab) => ({ ...tab, leading: <VendorLogo vendor={tab.id} /> }))}
                 selectedKey={props.selected}
                 onSelect={on.select}
                 panelId={PANEL_ID}
+                kind="filter"
+                shape="pill"
                 labelVisibility="always"
                 scrollPreviousLabel={props.previousLabel}
                 scrollNextLabel={props.nextLabel}
@@ -48,13 +61,19 @@ const VendorSamplesView = ({ props, on }: VendorSamplesBaseProps): ReactElement 
                     kind="pair"
                     relation="equal"
                     leading={
-                        <DescriptionList
-                            layout="stacked"
-                            items={[
-                                { id: "can", term: props.canTerm, description: props.can },
-                                { id: "address", term: props.addressTerm, description: props.address },
-                            ]}
-                        />
+                        <Stack gap="section">
+                            <DescriptionList
+                                layout="stacked"
+                                items={[{ id: "can", term: props.canTerm, description: props.can }]}
+                            />
+                            <CopyField
+                                label={props.addressTerm}
+                                value={props.address}
+                                copyLabel={props.copyLabel}
+                                copiedLabel={props.copiedLabel}
+                                copyErrorLabel={props.copyErrorLabel}
+                            />
+                        </Stack>
                     }
                     trailing={
                         <Stack gap="row">

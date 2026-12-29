@@ -1,9 +1,7 @@
 /** The SWR wrappers of the control API. */
 export {
-    useDeleteMcpKeySwr,
     useDeleteSimProfileSwr,
     usePatchSimProfileSwr,
-    usePostMcpKeySwr,
     usePostSimClockSwr,
     usePostSimProfileSwr,
     usePostSimReplaySwr,
@@ -14,7 +12,7 @@ export {
     usePutSimRetrySpeedSwr,
 } from "./mutations"
 export {
-    useGetMcpKeysSwr,
+    useGetSignInOptionsSwr,
     useGetSimClockSwr,
     useGetSimConsentSwr,
     useGetSimLogLineSwr,

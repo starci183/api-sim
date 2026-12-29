@@ -18,5 +18,5 @@ export {
     readLogPage,
 } from "./sim/operations"
 export { getConsentState, postSignIn } from "./sim/consent"
-/** The access keys of the MCP door. */
-export { deleteMcpKey, getMcpKeys, postMcpKey } from "./mcp-keys/operations"
+/** The ways into the tool. */
+export { getSignInOptions } from "./auth/operations"

@@ -10,7 +10,8 @@ export interface SiteBottomBarView {
     readonly logs: string
     readonly logsHref: string
     readonly more: string
-    readonly current: "overview" | "vendors" | "logs" | "more"
+    /** The place the reader is in; an empty string on an address the tool does not have. */
+    readonly current: "overview" | "vendors" | "logs" | "more" | ""
 }
 
 /** What the bar reports. */

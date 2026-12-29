@@ -1,57 +1,85 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useRetrySession, useSession, useSignIn, type SignInFailure } from "@/hooks/auth"
+import type { ReactElement } from "react"
+import { useEntryDoors, useRetrySession, useSession, useSignIn } from "@/hooks/auth"
+import { signUpHref } from "@/modules/routes"
+import type { EntryProblemView } from "@/modules/types"
 import { SignInFormBase } from "./component"
 
-interface SignInCredentials {
-    readonly email: string
-    readonly password: string
+/** Where the reader was going, and whether Google just sent them back without a session. */
+type SignInFormProps = {
+    readonly next: string | undefined
+    readonly isGoogleFailed: boolean
 }
 
-/** The fields of the submitted form, or undefined when one is missing. */
-const credentialsOf = (input: FormData): SignInCredentials | undefined => {
-    const email = input.get("email")
-    const password = input.get("password")
-    return typeof email === "string" && typeof password === "string" ? { email, password } : undefined
+const FORM_ID = "sign-in"
+
+/** Sends the form again with what stands in its fields now. */
+const sendAgain = (): void => {
+    const form = document.getElementById(FORM_ID)
+    if (form instanceof HTMLFormElement) form.requestSubmit()
 }
 
 /**
- * The sign-in form of a signed-out reader, of one whose session nobody could be asked about (the form stays usable then, under a
- * notice with a retry) and of one whose first answer is late. The session effect moves the reader to signed in on success.
+ * The sign-in card. It stands from the first paint, before the session is known, so nothing jumps; once the reader is signed in the
+ * button keeps turning until the access gate has led them on.
  */
-export const SignInForm = () => {
-    const session = useSession()
+export const SignInForm = (props: SignInFormProps): ReactElement => {
     const t = useTranslations("app.signIn")
+    const entry = useTranslations("app.entry")
+    const session = useSession()
+    const doors = useEntryDoors(props.next)
     const { failure, pending, signIn, reject } = useSignIn()
-    const { pending: retrying, retry } = useRetrySession()
+    const { pending: isRetrying, retry } = useRetrySession()
     const isUnreachable = session.unreachable === true
-    if (session.status === "signed-in" || (session.status === "unknown" && !isUnreachable && session.isLate !== true))
-        return null
-    const failureMessages = {
-        refused: t("refused"),
-        invalid: t("invalid"),
-        unavailable: t("unavailable"),
-    } satisfies Record<SignInFailure, string>
-    const submit = (input: FormData) => {
-        const credentials = credentialsOf(input)
-        if (credentials === undefined) reject()
-        else signIn(credentials.email, credentials.password)
+    const unavailable: EntryProblemView = { message: entry("unreachable"), retryLabel: entry("retry") }
+    const problems = {
+        refused: { message: t("refused") },
+        invalid: { message: t("invalid") },
+        tooMany: { message: entry("tooMany") },
+        unavailable,
     }
+    const problem = failure === undefined ? undefined : problems[failure]
+    const isPending = pending || isRetrying || session.status === "signed-in"
     return (
         <SignInFormBase
             props={{
-                title: t("title"),
-                emailLabel: t("email"),
-                passwordLabel: t("password"),
-                submitLabel: pending ? t("working") : t("submit"),
-                pending,
-                errorMessage: failure === undefined ? undefined : failureMessages[failure],
-                ...(isUnreachable
-                    ? { unreachable: { message: t("unreachable"), retryLabel: t("retry"), pending: retrying } }
-                    : {}),
+                card: {
+                    title: t("title"),
+                    google: doors.hasGoogle
+                        ? {
+                              label: entry("google"),
+                              pendingLabel: entry("googlePending"),
+                              divider: entry("or"),
+                              isPending: doors.isLeaving,
+                          }
+                        : undefined,
+                    googleProblem: props.isGoogleFailed && problem === undefined ? t("googleFailed") : undefined,
+                    problem: problem ?? (isUnreachable ? unavailable : undefined),
+                    door: doors.canSignUp
+                        ? { question: t("question"), label: t("create"), href: signUpHref(props.next) }
+                        : undefined,
+                },
+                formId: FORM_ID,
+                emailLabel: entry("email"),
+                emailPlaceholder: entry("emailPlaceholder"),
+                passwordLabel: entry("password"),
+                revealLabel: entry("reveal"),
+                hideLabel: entry("hide"),
+                submitLabel: t("submit"),
+                isPending,
             }}
-            on={{ submit, retry }}
+            on={{
+                submit: (input) => {
+                    const email = input.get("email")
+                    const password = input.get("password")
+                    if (typeof email === "string" && typeof password === "string") signIn(email, password)
+                    else reject()
+                },
+                retry: problem === undefined ? retry : sendAgain,
+                startGoogle: doors.startGoogle,
+            }}
         />
     )
 }

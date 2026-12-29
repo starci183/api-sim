@@ -1,0 +1,70 @@
+import { Button, Form, Input } from "@starci/grammar/common"
+import type { ReactElement } from "react"
+import { EntryCard } from "@/components/frames/EntryCard"
+import type { EntryCardView } from "@/modules/types"
+
+/** The words of the sign-up form, what the server said of a field and whether a request runs. */
+export interface SignUpFormView {
+    readonly card: EntryCardView
+    readonly formId: string
+    readonly nameLabel: string
+    readonly emailLabel: string
+    readonly emailPlaceholder: string
+    readonly passwordLabel: string
+    readonly passwordHint: string
+    readonly revealLabel: string
+    readonly hideLabel: string
+    readonly submitLabel: string
+    readonly isPending: boolean
+    /** What the server said of the email just sent, or undefined. */
+    readonly emailError: string | undefined
+    /** What the server said of the password just sent, or undefined. */
+    readonly passwordError: string | undefined
+}
+
+/** What the sign-up form reports. */
+export interface SignUpFormActions {
+    readonly submit: (input: FormData) => void
+    readonly retry: () => void
+    readonly startGoogle: () => void
+}
+
+/** Props for {@link SignUpFormBase}. */
+export type SignUpFormBaseProps = {
+    readonly props: SignUpFormView
+    readonly on: SignUpFormActions
+}
+
+const SignUpFormFace = ({ props, on }: SignUpFormBaseProps): ReactElement => (
+    <EntryCard {...props.card} onGoogle={on.startGoogle} onRetry={on.retry}>
+        <Form id={props.formId} label={props.card.title} isPending={props.isPending} onSubmit={on.submit}>
+            <Input id="sign-up-name" name="name" kind="text" autoComplete="name" label={props.nameLabel} />
+            <Input
+                id="sign-up-email"
+                name="email"
+                kind="email"
+                label={props.emailLabel}
+                placeholder={props.emailPlaceholder}
+                errorMessage={props.emailError}
+                isRequired
+            />
+            <Input
+                id="sign-up-password"
+                name="password"
+                kind="newPassword"
+                label={props.passwordLabel}
+                description={props.passwordHint}
+                errorMessage={props.passwordError}
+                revealLabel={props.revealLabel}
+                hideLabel={props.hideLabel}
+                isRequired
+            />
+            <Button type="submit" variant="primary" width="fill" isPending={props.isPending}>
+                {props.submitLabel}
+            </Button>
+        </Form>
+    </EntryCard>
+)
+
+/** Draws the sign-up card without reading the session, the address or the server. */
+export const SignUpFormBase = (props: SignUpFormBaseProps): ReactElement => <SignUpFormFace {...props} />

@@ -1,30 +1,21 @@
 import type { ReactElement } from "react"
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
+import { SignInForm } from "@/components/blocks/SignInForm"
 import { simMetadata } from "@/modules/metadata"
-import { APP_ROUTES } from "@/modules/routes"
-import { AppHomePageBase } from "./component"
+import type { SearchParams } from "@/modules/workspace"
 
-/** The document title of the home page. */
+/** The document title of the sign-in page. */
 export const appHomeMetadata = async (): Promise<Metadata> => {
-    const t = await getTranslations("app.home")
+    const t = await getTranslations("app.signIn")
     return simMetadata(t("title"))
 }
 
-/** The front door (the session is client-side, drawn by the blocks the page composes). */
-export const AppHomePage = async (): Promise<ReactElement> => {
-    const t = await getTranslations("app.home")
-    return (
-        <AppHomePageBase
-            props={{
-                title: t("title"),
-                signupLabel: t("signup"),
-                signupHref: APP_ROUTES.signup,
-                resendLabel: t("resend"),
-                resendHref: APP_ROUTES.resend,
-                forgotLabel: t("forgot"),
-                forgotHref: APP_ROUTES.forgot,
-            }}
-        />
-    )
+/** The address of the page: where the reader was going, and whether signing in with Google just failed. */
+type AppHomePageProps = { readonly searchParams: SearchParams }
+
+/** The sign-in page. The session is known only in the browser, so the card itself follows it. */
+export const AppHomePage = async (props: AppHomePageProps): Promise<ReactElement> => {
+    const { next, auth } = await props.searchParams
+    return <SignInForm next={typeof next === "string" ? next : undefined} isGoogleFailed={auth === "error"} />
 }

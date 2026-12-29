@@ -1,16 +1,17 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { authClient } from "@/modules/auth"
+import { authClient, type AuthFailure } from "@/modules/auth"
+import { isTooMany } from "./auth.shared"
 
-/** Why a sign-in failed: refused credentials, rejected input or the provider unavailable. */
-export type SignInFailure = "refused" | "invalid" | "unavailable"
+/** Why a sign-in failed: refused credentials, rejected input, too many tries or no answer from the server. */
+export type SignInFailure = "refused" | "invalid" | "tooMany" | "unavailable"
 
-/** The failure kinds modules/auth answers; any other kind reads as the provider being unavailable. */
-const FAILURES: readonly SignInFailure[] = ["refused", "invalid", "unavailable"]
-
-/** The failure of a sign-in's failure kind. */
-const failureOf = (kind: string): SignInFailure => FAILURES.find((each) => each === kind) ?? "unavailable"
+/** The failure a refusal of the sign-in door stands for; an unknown one reads as no answer. */
+const signInFailureOf = (failed: AuthFailure): SignInFailure => {
+    if (isTooMany(failed)) return "tooMany"
+    return failed.kind === "refused" || failed.kind === "invalid" ? failed.kind : "unavailable"
+}
 
 /** What the sign-in hook answers: whether a request runs, why the last one failed, the sign-in itself and `reject`. */
 export interface SignIn {
@@ -31,7 +32,7 @@ export const useSignIn = (): SignIn => {
     const signIn = (email: string, password: string): void =>
         startTransition(async () => {
             const failed = await authClient.signInWithPassword(email, password)
-            setFailure(failed === undefined ? undefined : failureOf(failed.kind))
+            setFailure(failed === undefined ? undefined : signInFailureOf(failed))
         })
     return { failure, pending, signIn, reject: (): void => setFailure("invalid") }
 }

@@ -11,10 +11,6 @@ export const APP_ROUTES = {
     home: "/",
     signin: "/auth/signin",
     signup: "/auth/signup",
-    resend: "/auth/resend",
-    forgot: "/auth/forgot",
-    confirm: "/auth/confirm",
-    reset: "/auth/reset",
     overview: "/overview",
     profiles: "/profiles",
     logs: "/logs",
@@ -66,5 +62,12 @@ export const safeNextPath = (next: string | undefined): string => {
 /** The profiles page, remembering where the reader was going. */
 export const profilesHref = (next: string): string => `${APP_ROUTES.profiles}?next=${encodeURIComponent(next)}`
 
+/** An entry page, remembering where the reader was going when that is known. */
+const entryHref = (page: string, next: string | undefined): string =>
+    next === undefined ? page : `${page}?next=${encodeURIComponent(next)}`
+
 /** The sign-in page, remembering where the reader was going. */
-export const signInHref = (next: string): string => `${APP_ROUTES.signin}?next=${encodeURIComponent(next)}`
+export const signInHref = (next: string | undefined): string => entryHref(APP_ROUTES.signin, next)
+
+/** The sign-up page, remembering where the reader was going. */
+export const signUpHref = (next: string | undefined): string => entryHref(APP_ROUTES.signup, next)

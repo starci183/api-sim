@@ -15,7 +15,8 @@
         "openMenu": "Mở menu",
         "closeMenu": "Đóng menu",
         "menu": "Menu",
-        "back": "Quay lại"
+        "back": "Quay lại",
+        "signIn": "Đăng nhập"
       },
       "footer": {
         "label": "Chân trang",
@@ -37,7 +38,24 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi"
-        }
+        },
+        "copy": "Chép địa chỉ",
+        "copied": "Đã chép",
+        "copyError": "Chưa chép được. Hãy bôi đen rồi chép."
+      },
+      "assistant": {
+        "title": "Để AI bấm giúp",
+        "first": "Giả lập khách chuyển 250.000 đ, nội dung DH1042",
+        "second": "Cho SePay gửi trùng webhook một lần",
+        "third": "Vì sao webhook vừa rồi không tới app của tôi?",
+        "copy": "Chép câu",
+        "how": "Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.",
+        "address": "Địa chỉ MCP",
+        "copyAddress": "Chép địa chỉ",
+        "copied": "Đã chép",
+        "copyError": "Chưa chép được. Hãy bôi đen rồi chép.",
+        "needs": "Cần đăng nhập và tạo khoá riêng cho AI.",
+        "connect": "Xem cách nối AI"
       }
     },
     "title": "Giả lập API",
@@ -373,98 +391,59 @@
     },
     "notFound": {
       "title": "Không tìm thấy trang",
-      "description": "Địa chỉ này không có trong bộ giả lập.",
+      "message": "Địa chỉ này không có trong api-sim.",
       "home": "Về Tổng quan"
     },
     "errors": {
-      "page": {
-        "title": "Đã xảy ra lỗi",
-        "description": "Chưa hiển thị được trang này.",
-        "home": "Về Tổng quan",
-        "retry": "Thử lại"
-      },
-      "global": {
-        "title": "Đã xảy ra lỗi nghiêm trọng",
-        "description": "Thử lại hoặc quay về Tổng quan.",
-        "home": "Về Tổng quan",
-        "retry": "Thử lại"
-      }
+      "message": "Trang này gặp lỗi nên chưa hiện được.",
+      "home": "Về Tổng quan"
     },
     "status": {
       "forbidden": "Bộ giả lập từ chối yêu cầu này",
       "error": "Chưa gọi được API điều khiển",
       "retry": "Thử lại"
     },
-    "home": {
-      "title": "Đăng nhập",
-      "signup": "Tạo tài khoản",
-      "forgot": "Quên mật khẩu?",
-      "resend": "Gửi lại thư xác nhận"
-    },
-    "signIn": {
-      "title": "Tài khoản giả lập",
+    "entry": {
+      "label": "Tài khoản api-sim",
+      "footnote": "Đừng dùng mật khẩu bạn đang dùng nơi khác.",
+      "google": "Tiếp tục với Google",
+      "googlePending": "Đang chuyển sang Google",
+      "or": "hoặc",
       "email": "Email",
+      "emailPlaceholder": "ten@example.test",
       "password": "Mật khẩu",
-      "submit": "Tiếp tục",
-      "working": "Đang đăng nhập",
-      "refused": "Thông tin đăng nhập không đúng.",
-      "invalid": "Hãy nhập email và mật khẩu hợp lệ.",
-      "unavailable": "Chưa thể đăng nhập. Hãy thử lại sau.",
+      "reveal": "Hiện mật khẩu",
+      "hide": "Ẩn mật khẩu",
+      "tooMany": "Quá nhiều lần thử. Hãy thử lại sau.",
       "unreachable": "Chưa thể kết nối đến máy chủ.",
       "retry": "Thử lại"
+    },
+    "signIn": {
+      "title": "Đăng nhập",
+      "submit": "Đăng nhập",
+      "refused": "Email hoặc mật khẩu không đúng.",
+      "invalid": "Hãy nhập email và mật khẩu hợp lệ.",
+      "googleFailed": "Chưa đăng nhập được bằng Google. Thử lại, hoặc dùng email và mật khẩu.",
+      "question": "Chưa có tài khoản?",
+      "create": "Tạo tài khoản"
+    },
+    "signUp": {
+      "title": "Tạo tài khoản",
+      "name": "Họ và tên (không bắt buộc)",
+      "passwordHint": "Ít nhất 8 ký tự.",
+      "submit": "Tạo tài khoản",
+      "taken": "Email này đã có tài khoản. Hãy đăng nhập, hoặc dùng email khác.",
+      "password": "Mật khẩu cần ít nhất 8 ký tự và tối đa 72 byte.",
+      "invalid": "Hãy nhập giá trị hợp lệ ở mọi ô.",
+      "notAllowed": "Địa chỉ này chưa được phép đăng ký.",
+      "question": "Đã có tài khoản?",
+      "signIn": "Đăng nhập"
     },
     "signOut": {
       "signedIn": "Đã đăng nhập",
       "submit": "Đăng xuất",
       "working": "Đang đăng xuất",
       "failed": "Chưa đăng xuất được"
-    },
-    "emailAuth": {
-      "name": "Họ và tên (không bắt buộc)",
-      "email": "Email",
-      "password": "Mật khẩu",
-      "newPassword": "Mật khẩu mới",
-      "toSignIn": "Quay lại đăng nhập",
-      "toResend": "Gửi lại thư xác nhận",
-      "toForgot": "Yêu cầu liên kết đặt lại mới",
-      "signup": {
-        "title": "Tạo tài khoản",
-        "description": "Chọn mật khẩu ít nhất 8 ký tự. Chúng tôi gửi email một liên kết để xác nhận địa chỉ của bạn.",
-        "submit": "Tạo tài khoản",
-        "done": "Thư xác nhận đã vào hộp thư thử Mailpit trên máy này. Mở thư và bấm liên kết."
-      },
-      "resend": {
-        "title": "Xác nhận email lại",
-        "description": "Nhập địa chỉ của bạn, chúng tôi gửi liên kết xác nhận mới nếu tài khoản đang chờ xác nhận.",
-        "submit": "Gửi liên kết",
-        "done": "Nếu địa chỉ đó đang chờ xác nhận, thư mới sẽ vào hộp thư thử Mailpit trên máy này."
-      },
-      "forgot": {
-        "title": "Quên mật khẩu",
-        "description": "Nhập địa chỉ của bạn, chúng tôi gửi email một liên kết để chọn mật khẩu mới.",
-        "submit": "Gửi liên kết",
-        "done": "Nếu địa chỉ đó có tài khoản, thư đặt lại mật khẩu sẽ vào hộp thư thử Mailpit trên máy này."
-      },
-      "reset": {
-        "title": "Chọn mật khẩu mới",
-        "description": "Liên kết chỉ dùng được một lần. Mọi thiết bị sẽ bị đăng xuất khi đổi mật khẩu.",
-        "submit": "Lưu mật khẩu",
-        "done": "Mật khẩu đã được đổi. Hãy đăng nhập bằng mật khẩu mới."
-      },
-      "confirm": {
-        "title": "Xác nhận email",
-        "description": "Nhấn nút để xác nhận địa chỉ email của bạn.",
-        "submit": "Xác nhận email",
-        "done": "Email đã được xác nhận. Bạn có thể đăng nhập."
-      },
-      "errors": {
-        "invalid": "Hãy nhập giá trị hợp lệ ở mọi ô.",
-        "password": "Mật khẩu cần ít nhất 8 ký tự và tối đa 72 byte.",
-        "link": "Liên kết không hợp lệ hoặc đã hết hạn. Hãy yêu cầu liên kết mới.",
-        "tooMany": "Quá nhiều lần thử. Hãy thử lại sau.",
-        "unavailable": "Chưa thể thực hiện. Hãy thử lại sau."
-      },
-      "toMailbox": "Mở hộp thư thử Mailpit"
     },
     "toast": {
       "unauthorizedTitle": "Chưa đăng nhập",
@@ -650,146 +629,6 @@
         "chat": "Trò chuyện",
         "templates": "Mẫu tin"
       }
-    }
-  },
-  "connect": {
-    "title": "Kết nối AI",
-    "lead": "Claude Code, Cursor hay Codex thử giúp bạn: đóng vai khách chuyển khoản, gửi webhook, đọc nhật ký.",
-    "makeKey": "Tạo khoá",
-    "shared": "Dữ liệu giả lập dùng chung: AI của bạn cũng đụng vào dữ liệu người khác đang thử.",
-    "full": "Đã đủ {limit} khoá. Thu hồi một khoá không còn dùng để tạo khoá mới.",
-    "setupTitle": "Cách nối",
-    "clients": {
-      "claude": "Claude Code",
-      "cursor": "Cursor",
-      "codex": "Codex",
-      "other": "Ứng dụng khác"
-    },
-    "hint": {
-      "claude": "Chạy lệnh này trong cửa sổ lệnh. Máy chủ được thêm cho mọi dự án của bạn.",
-      "cursor": "Thêm vào tệp ~/.cursor/mcp.json.",
-      "codex": "Thêm vào tệp ~/.codex/config.toml.",
-      "other": "Điền hai giá trị này vào phần máy chủ MCP của ứng dụng.",
-      "replace": "Thay apisim_… bằng khoá của bạn."
-    },
-    "setup": {
-      "tabs": "Ứng dụng AI",
-      "copyConfig": "Chép cấu hình",
-      "copy": "Chép",
-      "copied": "Đã chép",
-      "copyError": "Chưa chép được",
-      "address": "Địa chỉ",
-      "header": "Header Authorization",
-      "copyAddress": "Chép địa chỉ",
-      "copyHeader": "Chép header authorization"
-    },
-    "keys": {
-      "title": "Khoá của bạn",
-      "name": "Tên",
-      "created": "Tạo lúc",
-      "lastUsed": "Dùng lần cuối",
-      "expires": "Hết hạn",
-      "actions": "Thao tác",
-      "never": "Chưa dùng",
-      "noExpiry": "Không hết hạn",
-      "revoke": "Thu hồi",
-      "count": "{count} trên {limit}",
-      "errorTitle": "Chưa tải được khoá của bạn",
-      "errorDescription": "Khoá đã tạo vẫn dùng được.",
-      "retry": "Thử lại"
-    },
-    "prompts": {
-      "title": "Thử nói với AI",
-      "copy": "Chép câu",
-      "first": "Giả lập khách chuyển 250.000 đ, nội dung DH1042",
-      "second": "Cho SePay gửi trùng webhook một lần",
-      "third": "Vì sao webhook vừa rồi không tới app của tôi?"
-    },
-    "tools": {
-      "title": "AI làm được những gì",
-      "summary": "{count} công cụ: đóng vai, đọc nhật ký, đổi cấu hình thử",
-      "does": {
-        "list_vendors": "Các hãng kèm địa chỉ, chế độ, tốc độ gửi lại và địa chỉ webhook",
-        "get_vendor": "Một hãng: cài đặt và khoá thử, dữ liệu, các lần gửi webhook",
-        "get_origins": "Địa chỉ giả lập nào thay cho máy chủ thật nào",
-        "list_actions": "Các hành động, mỗi cái kèm JSON Schema của đầu vào và một ví dụ",
-        "read_log": "Nhật ký, lọc theo hãng và từ một số thứ tự",
-        "read_clock": "Giờ giả lập",
-        "list_profiles": "Những người bịa ra",
-        "set_webhook": "Địa chỉ webhook và giá trị cài đặt của một hãng",
-        "run_action": "Làm việc người dùng làm ở hãng",
-        "set_mode": "Gửi trùng, chậm, lỗi hoặc hết hạn token; normal để trở lại",
-        "set_retry_speed": "Gửi lại theo lịch thật hay lịch nhanh",
-        "replay_webhook": "Gửi lại một lần gửi",
-        "move_clock": "Tua đồng hồ tới, hoặc về giờ thật",
-        "create_profile": "Thêm một người bịa ra",
-        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài"
-      }
-    },
-    "firstRun": {
-      "title": "Cho AI thử api-sim giúp bạn",
-      "description": "Ba bước, chừng một phút.",
-      "first": {
-        "label": "Tạo khoá",
-        "description": "Đặt tên theo máy hoặc ứng dụng sẽ dùng nó."
-      },
-      "second": {
-        "label": "Dán vào AI của bạn",
-        "description": "Chép một đoạn cấu hình đã điền sẵn khoá, dán vào Claude Code, Cursor hay Codex."
-      },
-      "third": {
-        "label": "Nói một câu thử",
-        "description": "Ví dụ: \"Giả lập khách chuyển 250.000 đ, nội dung DH1042\"."
-      }
-    },
-    "make": {
-      "title": "Tạo khoá",
-      "label": "Tên khoá",
-      "placeholder": "Ví dụ: Claude Code ở máy nhà",
-      "cancel": "Huỷ",
-      "close": "Đóng",
-      "failed": "Chưa tạo được khoá. Hãy thử lại."
-    },
-    "errors": {
-      "name": "Đặt tên để sau này biết khoá này của AI nào.",
-      "nameLong": "Tên khoá dài tối đa 60 ký tự."
-    },
-    "reveal": {
-      "title": "Chép cấu hình này ngay bây giờ",
-      "before": "Khoá “{name}” đã điền sẵn và",
-      "once": "chỉ hiện một lần",
-      "after": ". Rời trang là không xem lại được.",
-      "copyKey": "Chỉ chép khoá",
-      "keyCopied": "Đã chép khoá",
-      "close": "Đóng",
-      "failed": "Chưa chép được, hãy chọn đoạn này rồi chép tay."
-    },
-    "copied": {
-      "title": "Đã chép cấu hình",
-      "body": "Khoá “{name}” nằm trong đoạn bạn vừa chép. Dán xong là dùng được.",
-      "paste": {
-        "claude": "Dán vào cửa sổ lệnh, nhấn Enter. Rồi nói với AI:",
-        "cursor": "Dán vào tệp ~/.cursor/mcp.json rồi lưu. Sau đó nói với AI:",
-        "codex": "Dán vào tệp ~/.codex/config.toml rồi lưu. Sau đó nói với AI:",
-        "other": "Điền vào phần máy chủ MCP của ứng dụng. Rồi nói với AI:"
-      },
-      "done": "Xong",
-      "again": "Chép lại"
-    },
-    "revoke": {
-      "title": "Thu hồi khoá “{name}”?",
-      "used": "{name} vừa dùng khoá này",
-      "unused": "Khoá này chưa được dùng lần nào. Thu hồi rồi thì không gọi được api-sim bằng khoá này nữa. Không hoàn tác được.",
-      "afterUse": ". AI đó sẽ không gọi được api-sim nữa, ngay lập tức. Không hoàn tác được.",
-      "keep": "Giữ khoá",
-      "confirm": "Thu hồi khoá",
-      "failed": "Chưa thu hồi được. Hãy thử lại."
-    },
-    "leave": {
-      "title": "Đóng mà chưa chép?",
-      "description": "Khoá chỉ hiện một lần. Đóng rồi thì phải thu hồi và tạo khoá khác.",
-      "stay": "Ở lại",
-      "confirm": "Đóng"
     }
   }
 }

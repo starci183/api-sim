@@ -1,14 +1,14 @@
 {
     "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "profiles", "vendor"],
     "pages": {
-        "landing/home": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "landing/home-google": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/signin": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/signin-refused": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/signin-google-failed": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/signin-pending": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/signup": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "entry/signup-taken": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "landing/home": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "landing/home-google": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin-refused": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin-google-failed": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin-pending": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signup": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signup-taken": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "overview/home": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "overview/home-first-visit": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "overview/home-loading": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
@@ -57,7 +57,7 @@
         "consent/meta": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "consent/tiktok": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "consent/zalo": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "error/not-found": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
-        "error/broken": { "status": "approved", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" }
+        "error/not-found": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "error/broken": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" }
     }
 }

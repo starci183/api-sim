@@ -1,29 +1,29 @@
 import type { ReactElement } from "react"
+import { StaticsProvider } from "@starci/grammar/common"
 import { CoreGrammarRoot } from "@starci/grammar/core"
 import { ErrorNotice } from "@/components/composites/ErrorNotice"
 import { SimulationStrip } from "@/components/composites/SimulationStrip"
+import { APP_ROUTES } from "@/modules/routes"
 import { bodyClassName } from "./classNames"
 
 interface GlobalErrorWords {
-    readonly title: string
-    readonly description: string
+    readonly message: string
     readonly home: string
-    readonly retry: string
 }
 
-/** The document language, the words of the failure, its way home and its retry. */
+/** The document language, the words of the failure and where its picture is served from. */
 type GlobalErrorNoticeProps = {
     readonly lang: string
     /** The class of `<body>` that carries the brand typeface, as the root layout sets it. */
     readonly fontClass: string
-    /** The catalog's words of the failure: the title, the description, the way home and the retry. */
+    /** The catalog's words of the failure: the sentence and the way back. */
     readonly words: GlobalErrorWords
-    /** Re-render the whole app. */
-    readonly onRetry: () => void
     /** The sentence of the warning strip. */
     readonly warning: string
     /** The document title, already marked. */
     readonly documentTitle: string
+    /** The base address of the app's pictures. */
+    readonly staticsBase: string
 }
 
 /**
@@ -38,14 +38,14 @@ export const GlobalErrorNotice = (props: GlobalErrorNoticeProps): ReactElement =
         <body className={bodyClassName(props.fontClass)}>
             <CoreGrammarRoot>
                 <SimulationStrip warning={props.warning} />
-                <ErrorNotice
-                    title={props.words.title}
-                    description={props.words.description}
-                    homeLabel={props.words.home}
-                    homeHref="/"
-                    retryLabel={props.words.retry}
-                    onRetry={props.onRetry}
-                />
+                <StaticsProvider baseUrl={props.staticsBase}>
+                    <ErrorNotice
+                        message={props.words.message}
+                        homeLabel={props.words.home}
+                        homeHref={APP_ROUTES.overview}
+                        onRetry={undefined}
+                    />
+                </StaticsProvider>
             </CoreGrammarRoot>
         </body>
     </html>

@@ -1,10 +1,12 @@
 "use client"
 
 import { I18nProvider } from "@heroui/react"
+import { StaticsProvider } from "@starci/grammar/common"
 import { NextIntlClientProvider } from "next-intl"
 import type { ReactNode } from "react"
 import { AppProviders } from "@/components/providers/AppProviders"
 import { RoutedRoot } from "@/components/providers/RoutedRoot"
+import { staticsUrl } from "@/modules/config"
 
 /** What the provider stack takes from the locale layout. */
 type ProvidersProps = {
@@ -19,7 +21,9 @@ export const Providers = (props: ProvidersProps) => (
     <NextIntlClientProvider locale={props.locale} messages={props.messages} timeZone={props.timeZone}>
         <I18nProvider locale={props.locale}>
             <RoutedRoot>
-                <AppProviders>{props.children}</AppProviders>
+                <StaticsProvider baseUrl={staticsUrl()}>
+                    <AppProviders>{props.children}</AppProviders>
+                </StaticsProvider>
             </RoutedRoot>
         </I18nProvider>
     </NextIntlClientProvider>

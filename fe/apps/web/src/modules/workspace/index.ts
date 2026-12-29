@@ -22,7 +22,7 @@ export interface VendorHeader {
 }
 
 /** The address's query as Next hands it to a page. */
-type SearchParams = Promise<Record<string, string | ReadonlyArray<string> | undefined>>
+export type SearchParams = Promise<Record<string, string | ReadonlyArray<string> | undefined>>
 
 /** What a vendor page is given. */
 export interface VendorPageProps {

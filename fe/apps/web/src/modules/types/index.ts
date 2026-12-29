@@ -21,6 +21,7 @@ export type {
     SimulationProblem,
 } from "./simulation"
 export type { DataSlot, SlotLabels } from "./slot"
+export type { EntryCardView, EntryProblemView, SignInOptions } from "./entry"
 export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
 export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"
 export type {
@@ -32,23 +33,3 @@ export type {
     ConsentState,
     ConsentVendorId,
 } from "./consent"
-export type {
-    CreatedMcpKey,
-    McpCopiedView,
-    McpDialogView,
-    McpFirstRunView,
-    McpHeadView,
-    McpKey,
-    McpKeyPage,
-    McpKeyRevoked,
-    McpKeyRow,
-    McpKeysView,
-    McpKeysWords,
-    McpLeaveView,
-    McpPromptsView,
-    McpRevealWords,
-    McpRevokeView,
-    McpSetupFields,
-    McpSetupView,
-    McpToolsView,
-} from "./mcp"

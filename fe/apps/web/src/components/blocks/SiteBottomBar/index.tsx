@@ -9,11 +9,12 @@ import { SiteBottomBarBase, type SiteBottomBarView } from "./component"
 
 const VENDOR_PLACES: ReadonlySet<string> = new Set(VENDOR_IDS)
 
-/** The place of the bar a path belongs to: a vendor's page to the vendors, a page without a place of its own to the rest. */
+/** The place of the bar a path belongs to: a vendor's page to the vendors, any other page of the tool to the rest, an unknown address to none. */
 const barPlaceOf = (pathname: string): SiteBottomBarView["current"] => {
     const place = placeOf(pathname)
     if (place === "overview" || place === "logs") return place
-    return place !== undefined && VENDOR_PLACES.has(place) ? "vendors" : "more"
+    if (place === undefined) return ""
+    return VENDOR_PLACES.has(place) ? "vendors" : "more"
 }
 
 /** The bar at the foot of every page of the tool, on a phone. */

@@ -15,7 +15,8 @@
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
         "menu": "Menu",
-        "back": "Back"
+        "back": "Back",
+        "signIn": "Sign in"
       },
       "footer": {
         "label": "Footer",
@@ -37,7 +38,24 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows"
-        }
+        },
+        "copy": "Copy the address",
+        "copied": "Copied",
+        "copyError": "Could not copy. Select the text and copy it."
+      },
+      "assistant": {
+        "title": "Let an AI press the buttons",
+        "first": "Simulate a customer paying 250,000 VND with the note DH1042",
+        "second": "Make SePay send one webhook twice",
+        "third": "Why did that webhook not reach my app?",
+        "copy": "Copy the sentence",
+        "how": "Connect Claude Code, Cursor or Codex to this MCP address, then say what you want to try.",
+        "address": "MCP address",
+        "copyAddress": "Copy the address",
+        "copied": "Copied",
+        "copyError": "Could not copy. Select the text and copy it.",
+        "needs": "You need to sign in and make a key for the AI.",
+        "connect": "How to connect an AI"
       }
     },
     "title": "API simulator",
@@ -373,98 +391,59 @@
     },
     "notFound": {
       "title": "Page not found",
-      "description": "This address is not part of the simulator.",
+      "message": "This address is not in api-sim.",
       "home": "Back to Overview"
     },
     "errors": {
-      "page": {
-        "title": "Something went wrong",
-        "description": "This page could not be shown.",
-        "home": "Back to Overview",
-        "retry": "Try again"
-      },
-      "global": {
-        "title": "The application stopped",
-        "description": "Try again or go back to Overview.",
-        "home": "Back to Overview",
-        "retry": "Try again"
-      }
+      "message": "This page ran into an error and cannot be shown yet.",
+      "home": "Back to Overview"
     },
     "status": {
       "forbidden": "The simulator refused this request",
       "error": "The control API did not answer",
       "retry": "Try again"
     },
-    "home": {
-      "title": "Sign in",
-      "signup": "Create an account",
-      "forgot": "Forgot your password?",
-      "resend": "Send the confirmation again"
-    },
-    "signIn": {
-      "title": "Simulator account",
+    "entry": {
+      "label": "api-sim account",
+      "footnote": "Do not use a password you use elsewhere.",
+      "google": "Continue with Google",
+      "googlePending": "Going to Google",
+      "or": "or",
       "email": "Email",
+      "emailPlaceholder": "name@example.test",
       "password": "Password",
-      "submit": "Continue",
-      "working": "Signing in",
-      "refused": "The credentials were refused.",
-      "invalid": "Enter a valid email and password.",
-      "unavailable": "Sign-in is unavailable. Try again shortly.",
+      "reveal": "Show the password",
+      "hide": "Hide the password",
+      "tooMany": "Too many tries. Try again later.",
       "unreachable": "Could not reach the server.",
       "retry": "Try again"
+    },
+    "signIn": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "refused": "The email or the password is wrong.",
+      "invalid": "Enter a valid email and password.",
+      "googleFailed": "Could not sign you in with Google. Try again, or use your email and password.",
+      "question": "No account yet?",
+      "create": "Create an account"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "name": "Full name (optional)",
+      "passwordHint": "At least 8 characters.",
+      "submit": "Create account",
+      "taken": "This email already has an account. Sign in, or use another email.",
+      "password": "The password needs at least 8 characters and at most 72 bytes.",
+      "invalid": "Enter a valid value in every field.",
+      "notAllowed": "This address is not allowed to sign up yet.",
+      "question": "Already have an account?",
+      "signIn": "Sign in"
     },
     "signOut": {
       "signedIn": "Signed in",
       "submit": "Sign out",
       "working": "Signing out",
       "failed": "You are still signed in"
-    },
-    "emailAuth": {
-      "name": "Full name (optional)",
-      "email": "Email",
-      "password": "Password",
-      "newPassword": "New password",
-      "toSignIn": "Back to sign in",
-      "toResend": "Send the confirmation again",
-      "toForgot": "Request a new reset link",
-      "signup": {
-        "title": "Create an account",
-        "description": "Choose a password of at least 8 characters. We email a link to confirm your address.",
-        "submit": "Create account",
-        "done": "The confirmation mail is in the Mailpit test mailbox on this computer. Open it and follow the link."
-      },
-      "resend": {
-        "title": "Confirm your email again",
-        "description": "Enter your address and we email a new confirmation link if the account is waiting for one.",
-        "submit": "Send the link",
-        "done": "If that address is waiting for confirmation, a new mail goes to the Mailpit test mailbox on this computer."
-      },
-      "forgot": {
-        "title": "Forgot your password",
-        "description": "Enter your address and we email a link to choose a new password.",
-        "submit": "Send the link",
-        "done": "If that address has an account, a reset mail goes to the Mailpit test mailbox on this computer."
-      },
-      "reset": {
-        "title": "Choose a new password",
-        "description": "The link works once. Every device is signed out when the password changes.",
-        "submit": "Save password",
-        "done": "Your password is changed. Sign in with the new one."
-      },
-      "confirm": {
-        "title": "Confirm your email",
-        "description": "Press the button to confirm your email address.",
-        "submit": "Confirm email",
-        "done": "Your email is confirmed. You can sign in."
-      },
-      "errors": {
-        "invalid": "Enter a valid value in every field.",
-        "password": "The password needs at least 8 characters and at most 72 bytes.",
-        "link": "The link is invalid or has expired. Request a new one.",
-        "tooMany": "Too many attempts. Try again later.",
-        "unavailable": "This is unavailable. Try again shortly."
-      },
-      "toMailbox": "Open the Mailpit test mailbox"
     },
     "toast": {
       "unauthorizedTitle": "Not signed in",
@@ -650,146 +629,6 @@
         "chat": "Chat",
         "templates": "Templates"
       }
-    }
-  },
-  "connect": {
-    "title": "Connect AI",
-    "lead": "Claude Code, Cursor or Codex tests for you: plays a paying customer, sends webhooks, reads the log.",
-    "makeKey": "Create key",
-    "shared": "The simulated data is shared: your AI also touches data others are testing.",
-    "full": "You hold {limit} keys already. Revoke one you no longer use to create another.",
-    "setupTitle": "How to connect",
-    "clients": {
-      "claude": "Claude Code",
-      "cursor": "Cursor",
-      "codex": "Codex",
-      "other": "Other apps"
-    },
-    "hint": {
-      "claude": "Run this command in a terminal. It adds the server for all your projects.",
-      "cursor": "Add this to the file ~/.cursor/mcp.json.",
-      "codex": "Add this to the file ~/.codex/config.toml.",
-      "other": "Enter these two values in the app's MCP server settings.",
-      "replace": "Replace apisim_… with your key."
-    },
-    "setup": {
-      "tabs": "AI app",
-      "copyConfig": "Copy setup",
-      "copy": "Copy",
-      "copied": "Copied",
-      "copyError": "Could not copy",
-      "address": "Address",
-      "header": "Header Authorization",
-      "copyAddress": "Copy the address",
-      "copyHeader": "Copy the authorization header"
-    },
-    "keys": {
-      "title": "Your keys",
-      "name": "Name",
-      "created": "Created",
-      "lastUsed": "Last used",
-      "expires": "Expires",
-      "actions": "Actions",
-      "never": "Never used",
-      "noExpiry": "No expiry",
-      "revoke": "Revoke",
-      "count": "{count} of {limit}",
-      "errorTitle": "Your keys did not load",
-      "errorDescription": "Keys you created still work.",
-      "retry": "Try again"
-    },
-    "prompts": {
-      "title": "Try telling your AI",
-      "copy": "Copy the sentence",
-      "first": "Simulate a customer paying 250,000 VND with the note DH1042",
-      "second": "Make SePay send a webhook twice, once",
-      "third": "Why did the last webhook not reach my app?"
-    },
-    "tools": {
-      "title": "What your AI can do",
-      "summary": "{count} tools: act, read the log, change test settings",
-      "does": {
-        "list_vendors": "Vendors with their address, mode, retry speed and webhook address",
-        "get_vendor": "One vendor: settings and test keys, data, webhook deliveries",
-        "get_origins": "Which real host each simulator address stands in for",
-        "list_actions": "The actions, each with the JSON Schema of its input and an example",
-        "read_log": "Log lines, by vendor and since a sequence",
-        "read_clock": "The simulated time",
-        "list_profiles": "The invented people",
-        "set_webhook": "Webhook address and setting values of one vendor",
-        "run_action": "Do what a person does at a vendor",
-        "set_mode": "Duplicate, slow, error or expired token; normal to return",
-        "set_retry_speed": "Real retry schedule or a fast one",
-        "replay_webhook": "Send one delivery again",
-        "move_clock": "Move the clock forward, or back to the real time",
-        "create_profile": "Add an invented person",
-        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation"
-      }
-    },
-    "firstRun": {
-      "title": "Let your AI test api-sim for you",
-      "description": "Three steps, about a minute.",
-      "first": {
-        "label": "Create a key",
-        "description": "Name it after the machine or app that will use it."
-      },
-      "second": {
-        "label": "Paste it into your AI",
-        "description": "Copy a setup with the key filled in and paste it into Claude Code, Cursor or Codex."
-      },
-      "third": {
-        "label": "Say one sentence",
-        "description": "For example: \"Simulate a customer paying 250,000 VND with the note DH1042\"."
-      }
-    },
-    "make": {
-      "title": "Create key",
-      "label": "Key name",
-      "placeholder": "For example: Claude Code on my home machine",
-      "cancel": "Cancel",
-      "close": "Close",
-      "failed": "The key was not created. Try again."
-    },
-    "errors": {
-      "name": "Name it so you know later which AI holds this key.",
-      "nameLong": "A key name holds at most 60 characters."
-    },
-    "reveal": {
-      "title": "Copy this setup now",
-      "before": "Key “{name}” is filled in and is",
-      "once": "shown only once",
-      "after": ". Leave the page and it cannot be seen again.",
-      "copyKey": "Copy the key only",
-      "keyCopied": "Key copied",
-      "close": "Close",
-      "failed": "Could not copy. Select the text and copy it by hand."
-    },
-    "copied": {
-      "title": "Setup copied",
-      "body": "Key “{name}” is in what you just copied. Paste it and it works.",
-      "paste": {
-        "claude": "Paste it into a terminal and press Enter. Then tell your AI:",
-        "cursor": "Paste it into ~/.cursor/mcp.json and save. Then tell your AI:",
-        "codex": "Paste it into ~/.codex/config.toml and save. Then tell your AI:",
-        "other": "Enter it in the app's MCP server settings. Then tell your AI:"
-      },
-      "done": "Done",
-      "again": "Copy again"
-    },
-    "revoke": {
-      "title": "Revoke key “{name}”?",
-      "used": "{name} last used this key",
-      "unused": "This key was never used. Once revoked it cannot call api-sim. This cannot be undone.",
-      "afterUse": ". That AI can no longer call api-sim, at once. This cannot be undone.",
-      "keep": "Keep the key",
-      "confirm": "Revoke key",
-      "failed": "The key was not revoked. Try again."
-    },
-    "leave": {
-      "title": "Close without copying?",
-      "description": "The key is shown once. After closing you must revoke it and create another.",
-      "stay": "Stay",
-      "confirm": "Close"
     }
   }
 }

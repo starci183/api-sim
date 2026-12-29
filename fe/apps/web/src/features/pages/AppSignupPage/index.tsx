@@ -1,22 +1,21 @@
 import type { ReactElement } from "react"
 import type { Metadata } from "next"
-import { Page } from "@starci/grammar/common"
 import { getTranslations } from "next-intl/server"
+import { SignUpForm } from "@/components/blocks/SignUpForm"
 import { simMetadata } from "@/modules/metadata"
-import { EmailDoorForm } from "@/components/blocks/EmailDoorForm"
+import type { SearchParams } from "@/modules/workspace"
 
-/** The document title of the signup page. */
+/** The document title of the sign-up page. */
 export const appSignupMetadata = async (): Promise<Metadata> => {
-    const t = await getTranslations("app.emailAuth.signup")
+    const t = await getTranslations("app.signUp")
     return simMetadata(t("title"))
 }
 
-/** The signup door of the sign-in, drawn as one Grammar Page (R325). */
-export const AppSignupPage = async (_props: Record<string, never>): Promise<ReactElement> => {
-    const t = await getTranslations("app.emailAuth.signup")
-    return (
-        <Page header={{ title: t("title"), breadcrumbs: "root" }} measure="narrow">
-            <EmailDoorForm door="signup" />
-        </Page>
-    )
+/** The address of the page: where the reader was going. */
+type AppSignupPageProps = { readonly searchParams: SearchParams }
+
+/** The sign-up page: a new account goes straight into the tool. */
+export const AppSignupPage = async (props: AppSignupPageProps): Promise<ReactElement> => {
+    const { next } = await props.searchParams
+    return <SignUpForm next={typeof next === "string" ? next : undefined} />
 }

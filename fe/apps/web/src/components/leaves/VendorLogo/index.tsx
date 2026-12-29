@@ -47,6 +47,7 @@ export const VendorLogo = (props: VendorLogoProps): ReactElement => (
         width={props.size ?? 20}
         height={props.size ?? 20}
         fill="currentColor"
+        color="var(--foreground)"
         aria-hidden="true"
         focusable="false"
     >

@@ -12,12 +12,5 @@ export const appNotFoundMetadata = async (): Promise<Metadata> =>
 /** Shown when a route calls `notFound()`: the page-level empty state, its words in the app's locale. */
 export const AppNotFoundPage = async (): Promise<ReactElement> => {
     const t = await getTranslations("app.notFound")
-    return (
-        <NotFoundNotice
-            title={t("title")}
-            description={t("description")}
-            homeLabel={t("home")}
-            homeHref={APP_ROUTES.home}
-        />
-    )
+    return <NotFoundNotice message={t("message")} homeLabel={t("home")} homeHref={APP_ROUTES.overview} />
 }
