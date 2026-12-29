@@ -7,7 +7,7 @@ import type { RealtimeHub } from "./realtime.port"
 
 /** How many frames a topic keeps for a client that comes back. */
 const KEPT_FRAMES = 500
-/** How many streams one owner may hold open; one more ends the oldest. */
+/** How many streams one owner may hold open, over all parts of a channel; one more ends the oldest. */
 const MOST_CLIENTS = 50
 /** How long a topic nobody follows is kept, so that a lost connection resumes. */
 const KEPT_FOR_MS = 300_000
@@ -16,7 +16,7 @@ const HEARTBEAT_MS = 15_000
 /** What a client waits before its first try to come back. */
 const RETRY_MS = 1000
 
-/** A frame with its place in the order of the hub. */
+/** A frame with its place in the order of its topic. */
 interface Kept {
     readonly place: number
     readonly frame: object
@@ -24,41 +24,56 @@ interface Kept {
 
 /** A topic somebody follows, or followed a short while ago. */
 interface Followed {
-    readonly channel: string
+    /** What it was asked for as; the channel and the part decide which frames it takes. */
+    readonly topic: RealtimeTopic<object>
+    /** New for each topic that is set up, so an id of an earlier one is known to be one. */
+    readonly run: string
     readonly clients: Set<Subscriber<MessageEvent>>
     kept: ReadonlyArray<Kept>
+    /** The place of its newest frame. Each topic counts for itself: a count over all would show what it does not get. */
+    last: number
     forget: CancelTimer | null
 }
 
-const keyOf = ({ channel, owner }: RealtimeTopic<object>): string => JSON.stringify([channel, owner])
+const keyOf = ({ channel, owner, part }: RealtimeTopic<object>): string =>
+    JSON.stringify(part === undefined ? [channel, owner] : [channel, owner, part.id])
+
+/** Whose streams are counted together: a client names the part itself, so a count for each part would be no limit. */
+const holderOf = ({ channel, owner }: RealtimeTopic<object>): string => JSON.stringify([channel, owner])
+
+/** The id a client resumes after. */
+const idOf = ({ run }: Followed, place: number): string => `${run}.${place}`
+
+/** The frames after an id; all that are kept when the id is not of this topic as it stands. */
+const missedAfter = ({ run, kept }: Followed, after: string): ReadonlyArray<Kept> => {
+    const prefix = `${run}.`
+    const place = after.startsWith(prefix) ? Number(after.slice(prefix.length)) : 0
+    return Number.isNaN(place) ? kept : kept.filter((each) => each.place > place)
+}
 
 @Injectable()
 /** The hub of an app that runs as one process: the topics, the frames they keep and their clients, all in memory. */
 export class MemoryRealtimeHub implements RealtimeHub, OnModuleDestroy {
-    /** New at each start, so an id of an earlier run is known to be one. */
-    private readonly run: string
     private readonly topics = new Map<string, Followed>()
-    private last = 0
+    /** The open streams of each owner, the oldest first. */
+    private readonly held = new Map<string, Set<Subscriber<MessageEvent>>>()
     private heartbeat: CancelTimer | null = null
 
     constructor(
         @InjectTimer() private readonly timer: Timer,
-        @InjectIds() ids: Ids,
-    ) {
-        this.run = ids.next()
-    }
+        @InjectIds() private readonly ids: Ids,
+    ) {}
 
     /** Follows a topic: a heartbeat at once, then what the client missed, then each frame as it comes. */
     stream<Frame extends object>(topic: RealtimeTopic<Frame>, { after }: StreamStart = {}): Observable<MessageEvent> {
         return new Observable<MessageEvent>((client) => {
             const followed = this.follow(topic)
-            const missed = after === undefined ? [] : this.missedAfter(followed, after)
+            const missed = after === undefined ? [] : missedAfter(followed, after)
             // At once, so that a proxy passes the headers on; its id lets a client resume that never got a frame.
-            const start = missed.length > 0 && after !== undefined ? after : this.idOf(this.last)
+            const start = missed.length > 0 && after !== undefined ? after : idOf(followed, followed.last)
             client.next({ type: "heartbeat", id: start, retry: RETRY_MS, data: {} })
-            for (const { place, frame } of missed) client.next({ id: this.idOf(place), data: frame })
-            const [oldest] = followed.clients
-            if (followed.clients.size >= MOST_CLIENTS) oldest?.complete()
+            for (const { place, frame } of missed) client.next({ id: idOf(followed, place), data: frame })
+            this.hold(topic, client)
             followed.clients.add(client)
             this.heartbeat ??= this.beatLater()
             return () => {
@@ -67,14 +82,14 @@ export class MemoryRealtimeHub implements RealtimeHub, OnModuleDestroy {
         })
     }
 
-    /** Sends a frame to every topic of a channel. */
+    /** Sends a frame to every topic of a channel whose part it is. */
     publishToAll(channel: string, frame: object): void {
-        this.last += 1
-        const kept: Kept = { place: this.last, frame }
         for (const followed of this.topics.values()) {
-            if (followed.channel !== channel) continue
-            followed.kept = [...followed.kept, kept].slice(-KEPT_FRAMES)
-            for (const client of followed.clients) client.next({ id: this.idOf(kept.place), data: frame })
+            const { part } = followed.topic
+            if (followed.topic.channel !== channel || part?.takes(frame) === false) continue
+            followed.last += 1
+            followed.kept = [...followed.kept, { place: followed.last, frame }].slice(-KEPT_FRAMES)
+            for (const client of followed.clients) client.next({ id: idOf(followed, followed.last), data: frame })
         }
     }
 
@@ -83,32 +98,38 @@ export class MemoryRealtimeHub implements RealtimeHub, OnModuleDestroy {
         for (const { clients } of this.topics.values()) for (const client of clients) client.complete()
         for (const { forget } of this.topics.values()) forget?.()
         this.topics.clear()
+        this.held.clear()
         this.heartbeat?.()
         this.heartbeat = null
-    }
-
-    private idOf(place: number): string {
-        return `${this.run}.${place}`
-    }
-
-    /** The frames after an id; all that are kept when the id is of an earlier run. */
-    private missedAfter(followed: Followed, after: string): ReadonlyArray<Kept> {
-        const prefix = `${this.run}.`
-        const place = after.startsWith(prefix) ? Number(after.slice(prefix.length)) : 0
-        return Number.isNaN(place) ? followed.kept : followed.kept.filter((each) => each.place > place)
     }
 
     private follow(topic: RealtimeTopic<object>): Followed {
         const key = keyOf(topic)
         const known = this.topics.get(key)
         known?.forget?.()
-        const followed: Followed = known ?? { channel: topic.channel, clients: new Set(), kept: [], forget: null }
+        const followed: Followed = known ?? {
+            topic,
+            run: this.ids.next(),
+            clients: new Set(),
+            kept: [],
+            last: 0,
+            forget: null,
+        }
         followed.forget = null
         this.topics.set(key, followed)
         return followed
     }
 
+    private hold(topic: RealtimeTopic<object>, client: Subscriber<MessageEvent>): void {
+        const [oldest, ...others] = this.held.get(holderOf(topic)) ?? []
+        if (others.length + 1 >= MOST_CLIENTS) oldest?.complete()
+        this.held.set(holderOf(topic), (this.held.get(holderOf(topic)) ?? new Set()).add(client))
+    }
+
     private leave(topic: RealtimeTopic<object>, followed: Followed, client: Subscriber<MessageEvent>): void {
+        const held = this.held.get(holderOf(topic))
+        held?.delete(client)
+        if (held?.size === 0) this.held.delete(holderOf(topic))
         followed.clients.delete(client)
         const key = keyOf(topic)
         if (followed.clients.size > 0 || this.topics.get(key) !== followed) return
@@ -119,9 +140,13 @@ export class MemoryRealtimeHub implements RealtimeHub, OnModuleDestroy {
 
     private beatLater(): CancelTimer {
         return this.timer.schedule(() => {
-            const clients = [...this.topics.values()].flatMap((followed) => [...followed.clients])
-            for (const client of clients) client.next({ type: "heartbeat", data: {} })
-            this.heartbeat = clients.length > 0 ? this.beatLater() : null
+            const followed = [...this.topics.values()].filter(({ clients }) => clients.size > 0)
+            // With the place it stands at: an event without an id is given a number of its own by Nest, and a client that
+            // comes back with that number would be sent all that is kept.
+            for (const each of followed)
+                for (const client of each.clients)
+                    client.next({ type: "heartbeat", id: idOf(each, each.last), data: {} })
+            this.heartbeat = followed.length > 0 ? this.beatLater() : null
         }, HEARTBEAT_MS)
     }
 }

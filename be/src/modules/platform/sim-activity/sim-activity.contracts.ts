@@ -6,8 +6,6 @@ export interface CallFrame {
     readonly vendor: string
     /** The id of the shop; empty for a call whose credentials are no shop's. */
     readonly shop: string
-    /** The sequence of its line in the log. */
-    readonly sequence: number
     /** The HTTP method. */
     readonly method: string
     /** The path without its query, which may carry a key. */

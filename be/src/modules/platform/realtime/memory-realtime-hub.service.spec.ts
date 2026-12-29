@@ -5,10 +5,16 @@ import type { Subscription } from "rxjs"
 import { IDS } from "@modules/platform/ids"
 import { SystemTimerService, TIMER, type Timer } from "@modules/platform/retry"
 import { MemoryRealtimeHub } from "./memory-realtime-hub.service"
+import type { RealtimeTopic } from "./realtime.contracts"
 
-const RUN = fakeIds("a1").next()
+const made = fakeIds("a1")
+/** The runs of the first topic a spec follows, and of the second. */
+const RUN = made.next()
+const SECOND_RUN = made.next()
 const CHANNEL = "things"
-const mine = { channel: CHANNEL, owner: "u-1" }
+const mine: RealtimeTopic<object> = { channel: CHANNEL, owner: "u-1" }
+/** The part of the channel that takes the frames marked `a` alone. */
+const partA: RealtimeTopic<object> = { ...mine, part: { id: "a", takes: (frame) => "a" in frame } }
 
 const build = async () => {
     const timer = mock<Timer>()
@@ -52,7 +58,7 @@ describe("MemoryRealtimeHub", () => {
         hub.publishToAll(CHANNEL, { n: 1 })
 
         expect(one.frames()).toEqual([[`${RUN}.1`, { n: 1 }]])
-        expect(two.frames()).toEqual([[`${RUN}.1`, { n: 1 }]])
+        expect(two.frames()).toEqual([[`${SECOND_RUN}.1`, { n: 1 }]])
         expect(other.frames()).toEqual([])
     })
 
@@ -85,6 +91,51 @@ describe("MemoryRealtimeHub", () => {
             expect(follow(mine, after).frames()).toEqual([[`${RUN}.1`, { n: 1 }]])
         },
     )
+})
+
+describe("MemoryRealtimeHub for a part of a channel", () => {
+    beforeEach(() => jest.useFakeTimers())
+    afterEach(() => jest.useRealTimers())
+
+    it("gives a part of a channel its own frames, live and resumed, with no gap in the ids for the others", async () => {
+        const { hub, follow } = await build()
+        const whole = follow()
+        const part = follow(partA)
+        for (const frame of [{ a: 1 }, { b: 2 }, { b: 3 }, { a: 4 }]) hub.publishToAll(CHANNEL, frame)
+
+        const back = follow(partA, `${SECOND_RUN}.1`)
+        const fresh = follow(partA)
+
+        expect(whole.frames()).toHaveLength(4)
+        expect(part.frames()).toEqual([
+            [`${SECOND_RUN}.1`, { a: 1 }],
+            [`${SECOND_RUN}.2`, { a: 4 }],
+        ])
+        expect(back.frames()).toEqual([[`${SECOND_RUN}.2`, { a: 4 }]])
+        expect(fresh.beats().map(({ id }) => id)).toEqual([`${SECOND_RUN}.2`])
+    })
+
+    it("replays to a part its own frames alone for an id that the whole channel gave", async () => {
+        const { hub, follow } = await build()
+        follow()
+        follow(partA)
+        hub.publishToAll(CHANNEL, { a: 1 })
+        hub.publishToAll(CHANNEL, { b: 2 })
+
+        expect(follow(partA, `${RUN}.0`).frames()).toEqual([[`${SECOND_RUN}.1`, { a: 1 }]])
+    })
+
+    it("counts the streams of an owner over all parts, whatever parts a client names", async () => {
+        const { follow } = await build()
+        const oldest = follow()
+        for (let n = 2; n <= 50; n += 1) follow({ ...mine, part: { id: `part-${n}`, takes: () => true } })
+        const before = oldest.ended.mock.calls.length
+
+        follow(partA)
+
+        expect(before).toBe(0)
+        expect(oldest.ended).toHaveBeenCalledTimes(1)
+    })
 })
 
 describe("MemoryRealtimeHub over time", () => {
@@ -128,6 +179,20 @@ describe("MemoryRealtimeHub over time", () => {
         expect(beats).toBe(3)
         expect(client.beats()).toHaveLength(3)
         expect(jest.getTimerCount()).toBe(0)
+    })
+
+    it("says in each beat where the client stands, so one that breaks after it misses and repeats nothing", async () => {
+        const { hub, follow } = await build()
+        const client = follow()
+        hub.publishToAll(CHANNEL, { n: 1 })
+        await jest.advanceTimersByTimeAsync(15_000)
+        client.leave()
+        hub.publishToAll(CHANNEL, { n: 2 })
+
+        const beat = client.beats().at(-1)
+
+        expect(beat).toEqual({ type: "heartbeat", id: `${RUN}.1`, data: {} })
+        expect(follow(mine, beat?.id).frames()).toEqual([[`${RUN}.2`, { n: 2 }]])
     })
 
     it("ends the oldest of one owner's streams when a 51st opens, and counts none that was left", async () => {

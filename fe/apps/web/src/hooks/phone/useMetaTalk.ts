@@ -1,8 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { usePhoneWorld } from "@/hooks/sim"
-import { useGetSimClockSwr } from "@/hooks/swr"
+import { usePhoneWorld, useSimulatedNow } from "@/hooks/sim"
 import { metaPageIdOf, metaThreadOf } from "@/modules/vendor-state"
 import type { MetaChatApp, MetaPhoneConversation, PhoneChatMessage, PhoneReply } from "@/modules/types"
 import { useArrivals } from "./useArrivals"
@@ -89,7 +88,7 @@ const isSeenBy = (thread: MetaPhoneConversation | undefined): boolean => {
 export const useMetaTalk = (app: MetaChatApp, isLive: boolean): MetaTalk => {
     const sample = useSampleMetaTalk()
     const world = usePhoneWorld("meta", isLive)
-    const clock = useGetSimClockSwr(isLive).data?.now
+    const clock = useSimulatedNow(isLive)
     const thread = metaThreadOf(world.state, app, world.personId)
     const isNew = useArrivals(
         `${app}:${world.personId}:${metaPageIdOf(world.state)}`,

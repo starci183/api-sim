@@ -11,6 +11,8 @@ const push: z.ZodType<SimulationPush> = z.object({
 
 /** How the activity of the simulator is followed. */
 interface ActivityFollow {
+    /** Follows this shop and what concerns every shop, and learns nothing of another; all of them when absent. */
+    readonly only: string | undefined
     /** Ends the stream. */
     readonly signal: AbortSignal
     /** The stream stands, for the first time or again: what happened before may have been missed. */
@@ -21,8 +23,9 @@ interface ActivityFollow {
 }
 
 /** Follows `GET /_sim/stream`: every call, webhook, change and setting of the simulator as it happens. */
-export const streamActivity = ({ signal, onOpen, onPush, report }: ActivityFollow): void => {
-    eventStream.follow<SimulationPush>("/_sim/stream", {
+export const streamActivity = ({ only, signal, onOpen, onPush, report }: ActivityFollow): void => {
+    const door = only === undefined ? "/_sim/stream" : `/_sim/stream?only=${encodeURIComponent(only)}`
+    eventStream.follow<SimulationPush>(door, {
         signal,
         parse: (data) => push.parse(JSON.parse(data)),
         onOpen,
