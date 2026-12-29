@@ -13,7 +13,7 @@ const shownRow = (words: SetupWords, place: ShopPlaceAccount, name: ProfileField
         const id = name === "cover" ? place.cover : place.logo
         return {
             ...row,
-            value: words.noteOf(name),
+            value: words.noteOf(name) || (id === null ? words.t("empty") : ""),
             command: words.t("change"),
             picture: id === null ? "" : shopPictureUrl(id),
         }

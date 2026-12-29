@@ -1,5 +1,4 @@
 import type { ReactElement } from "react"
-import { VendorAccountCard } from "@/components/blocks/VendorAccountCard"
 import { MessengerPhone } from "@/components/blocks/MessengerPhone"
 import { VendorBench } from "@/components/blocks/VendorBench"
 import { VendorControls } from "@/components/blocks/VendorControls"
@@ -23,7 +22,7 @@ const PHONES: Readonly<Partial<Record<VendorId, ReactElement>>> = {
     meta: <MessengerPhone opensAtTop />,
 }
 
-/** What a vendor is set to; beside it its phone, or the small card of a vendor that declares an account. */
+/** What a vendor with a preview of its own is set to. */
 export const VendorSetupPageBase = ({ props }: VendorSetupPageBaseProps): ReactElement => {
     const phone = PHONES[props.vendor]
     return (
@@ -32,14 +31,8 @@ export const VendorSetupPageBase = ({ props }: VendorSetupPageBaseProps): ReactE
                 setup={<VendorSettingsForm vendor={props.vendor} />}
                 scenario={<VendorScenario vendor={props.vendor} />}
                 controls={<VendorControls vendor={props.vendor} />}
-                previewTitle={phone === undefined ? "" : props.previewTitle}
-                preview={
-                    phone === undefined ? (
-                        <VendorAccountCard vendor={props.vendor} />
-                    ) : (
-                        <PhoneStage fit="width">{phone}</PhoneStage>
-                    )
-                }
+                previewTitle={props.previewTitle}
+                preview={phone === undefined ? undefined : <PhoneStage fit="width">{phone}</PhoneStage>}
             />
         </VendorBench>
     )

@@ -103,6 +103,7 @@ export type {
     ShopBankAccountChange,
     ShopChange,
     ShopChoice,
+    AccountCardView,
     ShopMenuWords,
     ShopPlaceAccount,
     ShopPlaceChange,

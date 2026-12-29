@@ -192,3 +192,12 @@ export interface SetupEditorView {
     /** True when a picture stands now, or an account may be deleted. */
     readonly isRemovable: boolean
 }
+
+/** The small card beside the settings of a vendor that declares an account. */
+export interface AccountCardView {
+    readonly name: string
+    /** The address of the logo, or an empty string where there is none. */
+    readonly logo: string
+    readonly previewLabel: string
+    readonly previewHref: string
+}
