@@ -1,11 +1,11 @@
 import type { SimulationVendor } from "@modules/platform/simulation"
 import { TELEGRAM_MESSAGES } from "./messages/telegram.messages"
-import { newChat } from "./telegram-chat.policy"
+import { MESSAGES_KEPT, newChat } from "./telegram-chat.policy"
 import { telegramUserId } from "./telegram-identity.policy"
-import type { TelegramBot, TelegramChat, TelegramMessage, TelegramStore } from "./telegram.contracts"
+import type { TelegramBot, TelegramChat, TelegramMessage, TelegramPhoto, TelegramStore } from "./telegram.contracts"
 import { TELEGRAM_GROUP_ID } from "./telegram.templates"
 
-type OldConversation = Exclude<Parameters<SimulationVendor["seed"]>[1]["content"], "sample">["conversations"][number]
+type ShopContent = Exclude<Parameters<SimulationVendor["seed"]>[1]["content"], "sample">
 
 const HOUR_MS = 3_600_000
 const SECOND_MS = 1000
@@ -78,30 +78,40 @@ const sampleChats = (now: Date): Array<TelegramChat> => {
     ]
 }
 
-/** The private chats a loaded file tells of; the ids of their messages go on from one chat to the next. */
-const oldChats = (told: ReadonlyArray<OldConversation>): Array<TelegramChat> => {
-    let count = 0
-    return told
+/** The side of an old picture: a file of a shop does not say how large its pictures are. */
+const OLD_SIDE = 512
+
+/** An old picture, shown from its address. The bot never held the file, so `getFile` does not find it. */
+const oldPhoto = (picture: string, number: number): TelegramPhoto => ({
+    fileId: `sim_tgf_old_${number}`,
+    uniqueId: `sim_old_${number}`,
+    width: OLD_SIDE,
+    height: OLD_SIDE,
+    size: 0,
+    url: picture,
+})
+
+/** The private chats a shop already had; messages are numbered over all of them. */
+const oldChats = (conversations: ShopContent["conversations"]): Array<TelegramChat> => {
+    let number = 0
+    return conversations
         .filter(({ on }) => on === "telegram")
         .map(({ personId, messages }) =>
             newChat(
-                { id: telegramUserId(personId), type: "private", name: "", profileId: personId, memberIds: [personId] },
-                messages.map(({ from, text, picture, at }) => {
-                    count += 1
-                    const id = String(count)
-                    // the bot never got this picture, so it has no file of it
-                    const photo =
-                        picture === null
-                            ? null
-                            : {
-                                  fileId: `old-${id}`,
-                                  uniqueId: `old-${id}`,
-                                  width: 0,
-                                  height: 0,
-                                  size: 0,
-                                  url: picture,
-                              }
-                    return message(id, at, { profileId: from === "customer" ? personId : null, text, photo })
+                {
+                    id: telegramUserId(personId),
+                    type: "private",
+                    name: "",
+                    profileId: personId,
+                    memberIds: [personId],
+                },
+                messages.slice(-MESSAGES_KEPT).map(({ from, text, picture, at }) => {
+                    number += 1
+                    return message(String(number), at, {
+                        profileId: from === "customer" ? personId : null,
+                        text,
+                        photo: picture === null ? null : oldPhoto(picture, number),
+                    })
                 }),
             ),
         )
@@ -120,7 +130,7 @@ const newBot = (now: Date, chats: Array<TelegramChat>): TelegramBot => ({
     pollId: null,
 })
 
-/** The data a shop starts with: its bot, with two chats at the built-in shop and those of the loaded file at another. */
+/** The data a shop starts with: its bot, with the chats of the sample or those the shop already had. */
 export const telegramSeed: SimulationVendor<TelegramStore>["seed"] = (now, { content }) => ({
     bots: [newBot(now, content === "sample" ? sampleChats(now) : oldChats(content.conversations))],
 })

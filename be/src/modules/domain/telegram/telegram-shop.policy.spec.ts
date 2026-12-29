@@ -1,8 +1,8 @@
 import { Test } from "@nestjs/testing"
 import { ControlWorldService, SimulationStoreService } from "@modules/platform/simulation"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
-import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
 
 const SUBJECT: unique symbol = Symbol("telegram.shop.policy")
@@ -29,7 +29,7 @@ const updates = (answer: unknown) => valueAt(answer, "result")
 describe("a bot for each shop", () => {
     it("is found by its token, with a number, a name and chats of its own", async () => {
         const { sim, other, bot, second } = await build()
-        const before = valueAt(sampleBot(sim), "chats", 0, "messages", "length")
+        const before = JSON.stringify(sim.state)
 
         const names = [(await bot.call("getMe")).json, (await second.call("getMe")).json]
         const isRefused = (await second.call("sendMessage", { chat_id: sampleChatId(sim), text: "a" })).status
@@ -41,7 +41,7 @@ describe("a bot for each shop", () => {
         expect(valueAt(names[0], "result", "id")).not.toBe(valueAt(names[1], "result", "id"))
         expect(other.settings.values.botToken).toMatch(/^7\d{9}:AAsim_[0-9a-f]{29}$/)
         expect(isRefused).toBe(400)
-        expect(valueAt(sampleBot(sim), "chats", 0, "messages", "length")).toBe(before)
+        expect(JSON.stringify(sim.state)).toBe(before)
         await sim.close()
     })
 
@@ -134,42 +134,41 @@ describe("what a shop's bot leaves behind", () => {
 })
 
 describe("a shop's bot and a world file", () => {
-    it("has the chats of a loaded file, numbers new messages after them and gives all back in a download", async () => {
+    it("starts with the old chats of the file, goes on numbering after them, and tells them again", async () => {
         const { sim, world } = await build()
         const file = twoShops()
-        const messages = ["one", "two", "three", "four"].map((text, index) => ({
-            from: index % 2 === 0 ? ("customer" as const) : ("shop" as const),
-            text,
-            at: `-${9 - index}h`,
-        }))
-        const conversations = [
-            {
-                on: "telegram" as const,
-                person: "p-an",
-                messages: [...messages, { from: "customer" as const, text: "one", picture: "blue", at: "-5h" }],
-            },
+        const messages = [
+            { from: "customer" as const, text: "ALPHA question", at: "-3h" },
+            { from: "shop" as const, picture: "blue", at: "-2h" },
         ]
+        const conversations = [{ on: "telegram" as const, person: "p-an", messages }]
+
         await world.load({
             ...file,
             shops: file.shops.map((shop, index) => (index === 0 ? { ...shop, conversations } : shop)),
         })
+        const chats = structuredClone(valueAt(sampleBot(sim), "chats"))
+        const chat_id = sampleChatId(sim)
+        const sent = await telegramBot(sim).call("sendMessage", { chat_id, text: "ALPHA answer" })
+        await sim.act("messages", { profileId: "p-an", text: "", image: true })
+        const again = await world.file()
 
-        await sim.act("messages", { profileId: "p-an", text: "new" })
-        const saved = await world.file()
-
-        const chat = valueAt(sampleBot(sim), "chats", 0)
-        expect(valueAt(chat, "messages", 5)).toMatchObject({ id: "6", text: "new" })
-        expect(saved.shops.map((shop) => shop.conversations?.length)).toEqual([1, 0])
-        const told = saved.shops[0]?.conversations?.[0]?.messages ?? []
-        expect(told.map(({ from, text }) => `${from} ${text ?? ""}`)).toEqual([
-            "customer one",
-            "shop two",
-            "customer three",
-            "shop four",
-            "customer one",
-            "customer new",
-        ])
-        expect(saved.pictures?.[told[4]?.picture ?? ""]).toBe(file.pictures?.blue)
+        expect(chats).toMatchObject([{ type: "private", profileId: "p-an", messages: [{ id: "1" }, { id: "2" }] }])
+        expect(sent.json).toMatchObject({ result: { message_id: 3 } })
+        const told = valueAt(again.shops[0]?.conversations, 0)
+        expect(told).toMatchObject({
+            on: "telegram",
+            person: "p-an",
+            messages: [
+                { from: "customer", text: "ALPHA question" },
+                { from: "shop" },
+                { from: "shop", text: "ALPHA answer" },
+                { from: "customer" },
+            ],
+        })
+        const pictures = [1, 3].map((index) => again.pictures?.[String(valueAt(told, "messages", index, "picture"))])
+        expect(pictures[0]).toBe(pngUrl([20, 90, 160]))
+        expect(pictures[1]).toMatch(/^data:image\/png;base64,/)
         await sim.close()
     })
 })

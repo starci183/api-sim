@@ -24,14 +24,14 @@ export const telegramKeep: Vendor["keep"] = (old, fresh) => {
     }
 }
 
-/** The picture of a message as a file can hold it: what was sent by its bytes, one out of a file by its address. */
+/** The picture of a message as a file can hold it: one the bot has by its bytes, any other by its address. */
 const pictureOf = ({ files }: TelegramBot, { photo }: TelegramMessage): string | null => {
-    if (!photo) return null
-    const sent = files.find(({ id }) => id === photo.fileId)
-    return sent ? `data:${sent.type};base64,${sent.content}` : photo.url
+    if (photo === null) return null
+    const kept = files.find(({ id }) => id === photo.fileId)
+    return kept && kept.content !== "" ? `data:${kept.type};base64,${kept.content}` : photo.url
 }
 
-/** The private chats, for a download. A file has no form for a group, a button or a line that nobody wrote. */
+/** The private chats, for a download. A file of shops has no form for groups, buttons and documents. */
 export const telegramTell: Vendor["tell"] = ({ bots }) => ({
     conversations: bots.flatMap((bot) =>
         bot.chats.flatMap(({ profileId, messages }) =>
@@ -41,14 +41,12 @@ export const telegramTell: Vendor["tell"] = ({ bots }) => ({
                       {
                           on: "telegram" as const,
                           personId: profileId,
-                          messages: messages
-                              .filter(({ service }) => service === null)
-                              .map((message) => ({
-                                  from: message.profileId === null ? ("shop" as const) : ("customer" as const),
-                                  text: message.text === "" ? (message.document?.name ?? "") : message.text,
-                                  picture: pictureOf(bot, message),
-                                  at: message.at,
-                              })),
+                          messages: messages.map((message) => ({
+                              from: message.profileId === null ? ("shop" as const) : ("customer" as const),
+                              text: message.text === "" ? (message.document?.name ?? "") : message.text,
+                              picture: pictureOf(bot, message),
+                              at: message.at,
+                          })),
                       },
                   ],
         ),

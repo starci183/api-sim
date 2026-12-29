@@ -5,9 +5,12 @@ import type { TelegramContext } from "./telegram-method.contracts"
 import { textParam, type TelegramParams } from "./telegram-params.policy"
 import type { TelegramBot, TelegramChat, TelegramMessage } from "./telegram.contracts"
 
-const MESSAGES_KEPT = 200
-/** The sample data uses 1 to 3. */
-const SEEDED_MESSAGES = 3
+/** How many messages a chat keeps, the newest. */
+export const MESSAGES_KEPT = 200
+
+/** The highest message number the bot started with; its next message goes on from there. */
+const highestNumber = ({ chats }: TelegramBot): number =>
+    chats.flatMap(({ messages }) => messages).reduce((highest, { id }) => Math.max(highest, Number(id)), 0)
 
 /** What a new message is made of. */
 export type TelegramMessageDraft = Pick<TelegramMessage, "profileId"> &
@@ -61,10 +64,6 @@ export const openedChat = ({ state }: TelegramContext, profileId: string): Teleg
     return made
 }
 
-/** The highest number a message has: a loaded file brings more than the sample. */
-const lastNumber = ({ chats }: TelegramBot): number =>
-    chats.reduce((most, { messages }) => Math.max(most, Number(messages.at(-1)?.id ?? 0)), SEEDED_MESSAGES)
-
 /** Adds a message to a chat; what the bot said it was doing ends with its message. */
 export const addMessage = (
     context: TelegramContext,
@@ -81,7 +80,7 @@ export const addMessage = (
         service: null,
         isSeen: true,
         ...draft,
-        id: String(context.nextNumber("message", lastNumber(context.state))),
+        id: String(context.nextNumber("message", highestNumber(context.state))),
         at: context.now().toISOString(),
         editedAt: null,
     }

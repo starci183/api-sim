@@ -44,11 +44,11 @@ export interface TelegramPhoto {
     readonly fileId: string
     /** The same for the same file, and good for nothing but comparing. */
     readonly uniqueId: string
-    /** In pixels; 0 for a picture out of a world file. */
+    /** In pixels. */
     readonly width: number
-    /** In pixels; 0 for a picture out of a world file. */
+    /** In pixels. */
     readonly height: number
-    /** In bytes; 0 for a picture out of a world file. */
+    /** In bytes. */
     readonly size: number
     /** Where a screen loads it from: open, without the token. */
     readonly url: string

@@ -155,7 +155,6 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Vendors",
       "shared": "Sample data is shared by everyone on this install.",
       "copyAddress": "Copy the {vendor} address",
       "webhookMissing": "No webhook yet",
