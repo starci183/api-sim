@@ -3,19 +3,16 @@
     "landing": {
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
+      "headline": "A tool to test\nAPIs and webhooks",
       "description": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data, to test the APIs and webhooks of your app.",
       "lead": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data.",
       "open": "Open the tool",
       "readDocs": "Read the docs",
       "header": {
         "label": "Header",
-        "navigation": "Links",
         "docs": "Docs",
         "github": "GitHub",
         "openMenu": "Open menu",
-        "closeMenu": "Close menu",
-        "menu": "Menu",
-        "back": "Back",
         "signIn": "Sign in"
       },
       "footer": {
@@ -336,7 +333,8 @@
     "notFound": {
       "title": "Page not found",
       "message": "This address is not in api-sim.",
-      "home": "Back to Overview"
+      "home": "Back to Overview",
+      "landing": "Back to the home page"
     },
     "errors": {
       "message": "This page ran into an error and cannot be shown yet.",

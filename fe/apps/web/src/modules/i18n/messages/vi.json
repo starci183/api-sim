@@ -3,19 +3,16 @@
     "landing": {
       "brand": "api-sim",
       "title": "Công cụ test API và webhook",
+      "headline": "Công cụ test\nAPI và webhook",
       "description": "Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
       "lead": "Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.",
       "open": "Mở công cụ",
       "readDocs": "Đọc tài liệu",
       "header": {
         "label": "Đầu trang",
-        "navigation": "Liên kết",
         "docs": "Tài liệu",
         "github": "GitHub",
         "openMenu": "Mở menu",
-        "closeMenu": "Đóng menu",
-        "menu": "Menu",
-        "back": "Quay lại",
         "signIn": "Đăng nhập"
       },
       "footer": {
@@ -336,7 +333,8 @@
     "notFound": {
       "title": "Không tìm thấy trang",
       "message": "Địa chỉ này không có trong api-sim.",
-      "home": "Về Tổng quan"
+      "home": "Về Tổng quan",
+      "landing": "Về trang chủ"
     },
     "errors": {
       "message": "Trang này gặp lỗi nên chưa hiện được.",

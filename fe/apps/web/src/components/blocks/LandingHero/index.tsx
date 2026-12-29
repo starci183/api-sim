@@ -15,7 +15,7 @@ export const LandingHero = (): ReactElement => {
     return (
         <LandingHeroBase
             props={{
-                title: t("title"),
+                title: t("headline"),
                 lead: t("lead"),
                 openLabel: t("open"),
                 openHref: status === "signed-in" ? APP_ROUTES.overview : APP_ROUTES.signin,
