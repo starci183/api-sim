@@ -37,7 +37,7 @@
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
           "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
           "traveloka": "Đẩy tồn phòng; đặt, đổi, huỷ phòng gửi sang app",
-          "trip": "Tin nhắn của khách, đặt phòng kèm đổi và huỷ, báo cáo và nhận phòng"
+          "trip": "Tin nhắn của khách; đặt, đổi, huỷ phòng gửi sang app; báo nhận phòng"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
