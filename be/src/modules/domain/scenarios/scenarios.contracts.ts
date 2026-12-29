@@ -50,6 +50,8 @@ type DeedOf<Place extends ScenarioPlace> = {
 interface StepBase<Id extends string> {
     /** The vendor it happens at; the vendor of the story when absent. */
     readonly at?: Id
+    /** The screen it is seen on, at a vendor whose phone has several. */
+    readonly screen?: string
 }
 
 /** What a step says of the deed in it. */
@@ -240,6 +242,8 @@ export interface ScenarioStepView {
     readonly kind: "do" | "wait" | "expect"
     /** The vendor it happens at. */
     readonly vendor: string
+    /** The screen of the vendor it is seen on; null where the vendor has one, or none. */
+    readonly screen: string | null
     /** What it says; null for a pause nobody has to know of. */
     readonly title: ScenarioWords | null
 }

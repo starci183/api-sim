@@ -42,10 +42,10 @@ describe("toScenarioView", () => {
             title: words("order"),
             summary: words("asks, then pays"),
             steps: [
-                { kind: "do", vendor: "zalo", title: words("asks") },
-                { kind: "wait", vendor: "across", title: null },
-                { kind: "wait", vendor: "across", title: words("your turn") },
-                { kind: "expect", vendor: "sepay", title: words("is told") },
+                { kind: "do", vendor: "zalo", screen: null, title: words("asks") },
+                { kind: "wait", vendor: "across", screen: null, title: null },
+                { kind: "wait", vendor: "across", screen: null, title: words("your turn") },
+                { kind: "expect", vendor: "sepay", screen: null, title: words("is told") },
             ],
         })
     })

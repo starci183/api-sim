@@ -12,8 +12,9 @@ export const vendorOfStep = (scenario: Scenario, step: ScenarioStep): string => 
 
 const toStepView = (scenario: Scenario, step: ScenarioStep): ScenarioStepView => {
     const vendor = vendorOfStep(scenario, step)
-    if ("wait" in step) return { kind: "wait", vendor, title: step.title ?? null }
-    return { kind: "do" in step ? "do" : "expect", vendor, title: step.title }
+    const screen = step.screen ?? null
+    if ("wait" in step) return { kind: "wait", vendor, screen, title: step.title ?? null }
+    return { kind: "do" in step ? "do" : "expect", vendor, screen, title: step.title }
 }
 
 /** A story as a list shows it, without what its steps do. */

@@ -76,7 +76,7 @@ describe("the stories at Facebook and Instagram", () => {
 
         const run = await story.play("meta-instagram")
 
-        expect(run.steps[1]).toMatchObject({ stage: "missed", reason: "not-sent" })
+        expect(run.steps[2]).toMatchObject({ stage: "missed", reason: "not-sent" })
         await story.close()
     })
 
@@ -120,5 +120,14 @@ describe("the stories at Facebook and Instagram", () => {
             expect.arrayContaining(["app-error", "no-answer"]),
         )
         await story.close()
+    })
+
+    it("says on which screen of the phone each thing is seen", () => {
+        const [comment, instagram, complaint] = META_SCENARIOS.scenarios.map(({ steps }) =>
+            steps.flatMap(({ screen }) => screen ?? []),
+        )
+        expect(comment).toEqual(["facebook", "messenger", "messenger", "messenger"])
+        expect(new Set(instagram)).toEqual(new Set(["instagram"]))
+        expect(new Set(complaint)).toEqual(new Set(["facebook"]))
     })
 })

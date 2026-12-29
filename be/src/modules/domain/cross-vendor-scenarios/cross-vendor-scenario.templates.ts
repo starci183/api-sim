@@ -41,6 +41,7 @@ const META_TO_GOOGLE: ScenarioAcross<Place> = {
     summary: meta.summary,
     customer: "p-dung",
     steps: [
+        { wait: 1500, at: "meta" },
         { ...metaComments(meta.comments, meta.question), at: "meta" },
         { ...metaTakes(meta.learnsComment), at: "meta" },
         { ...metaReplies(meta.writes, "messenger", meta.price), at: "meta" },

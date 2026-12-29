@@ -6,6 +6,9 @@ type Moment = ScenarioMoment<MetaState>
 
 type Step = ScenarioStepAt<MetaPlace>
 
+/** Where the posts of the Page are seen, on the phone of the preview. */
+const PAGE_SCREEN = "facebook"
+
 const APP_TAKES_MS = 10_000
 const APP_WRITES_MS = 30_000
 
@@ -22,6 +25,7 @@ const commentOf = (moment: Moment): MetaComment | undefined =>
 /** The customer writes to the shop. */
 export const metaSays = (title: ScenarioWords, platform: MetaPlatform, text: string): Step => ({
     do: "messages",
+    screen: platform,
     title,
     input: ({ customer }) => ({ profileId: customer, platform, text }),
 })
@@ -29,6 +33,7 @@ export const metaSays = (title: ScenarioWords, platform: MetaPlatform, text: str
 /** The customer comments under the newest post. */
 export const metaComments = (title: ScenarioWords, message: string): Step => ({
     do: "comments",
+    screen: PAGE_SCREEN,
     title,
     input: (moment) => {
         const postId = postOf(moment)
@@ -39,6 +44,7 @@ export const metaComments = (title: ScenarioWords, message: string): Step => ({
 /** The customer changes the words of that comment. */
 export const metaEdits = (title: ScenarioWords, message: string): Step => ({
     do: "comments-edit",
+    screen: PAGE_SCREEN,
     title,
     input: (moment) => {
         const comment = commentOf(moment)
@@ -69,6 +75,7 @@ export const metaReplies = (title: ScenarioWords, platform: MetaPlatform, sample
     what: (moment) => wroteSince(moment, platform) !== null,
     heard: (moment) => wroteSince(moment, platform) ?? "",
     withinMs: APP_WRITES_MS,
+    screen: platform,
     title,
     sample: { do: "sample-answer", input: ({ customer }) => ({ profileId: customer, platform, text: sample }) },
 })
@@ -84,6 +91,7 @@ export const metaAnswersComment = (title: ScenarioWords, sample: string): Step =
             .some((one) => one.profileId === null && one.parentId === comment.id && one.at >= moment.since)
     },
     withinMs: APP_WRITES_MS,
+    screen: PAGE_SCREEN,
     title,
     sample: {
         do: "sample-answer",

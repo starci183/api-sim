@@ -5,6 +5,9 @@ import { metaAnswersComment, metaComments, metaEdits, metaReplies, metaSays, met
 
 const { takes, comment, instagram, complaint } = META_SCENARIO_WORDS
 
+// The phone turns to the screen the story begins on before anything is written there.
+const TURN = { wait: 1500 }
+
 const COMMENT: ScenarioAt<MetaPlace> = {
     id: "meta-comment",
     vendor: "meta",
@@ -12,6 +15,7 @@ const COMMENT: ScenarioAt<MetaPlace> = {
     summary: comment.summary,
     customer: "p-an",
     steps: [
+        TURN,
         metaComments(comment.comments, comment.question),
         metaTakes(comment.takes),
         metaReplies(comment.writes, "messenger", comment.private),
@@ -29,6 +33,7 @@ const INSTAGRAM: ScenarioAt<MetaPlace> = {
     summary: instagram.summary,
     customer: "p-chi",
     steps: [
+        TURN,
         metaSays(instagram.asks, "instagram", instagram.question),
         metaTakes(takes),
         metaReplies(instagram.quotes, "instagram", instagram.price),
@@ -46,6 +51,7 @@ const COMPLAINT: ScenarioAt<MetaPlace> = {
     summary: complaint.summary,
     customer: "p-dung",
     steps: [
+        TURN,
         metaComments(complaint.complains, complaint.bad),
         metaTakes(complaint.takes),
         metaAnswersComment(complaint.answers, complaint.sorry),
