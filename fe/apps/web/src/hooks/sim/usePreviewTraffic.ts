@@ -1,12 +1,22 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { mapSlot } from "@/hooks/slot"
 import type { VendorId } from "@/modules/config"
-import type { DataSlot, LogDetailView, NamedCall, SimulationLogEntry, TrafficRow } from "@/modules/types"
+import { onTheirWay } from "@/modules/simulation"
+import type {
+    DataSlot,
+    LogDetailView,
+    NamedCall,
+    SimulationDelivery,
+    SimulationLogEntry,
+    TrafficRow,
+} from "@/modules/types"
 import { useLogDetail } from "./useLogDetail"
 import { useLogWords } from "./useLogWords"
 import { useProfiles } from "./useProfiles"
+import { useSimulatedNow } from "./useSimulatedNow"
 import { useSimulationLog, type LoggedCall } from "./useSimulationLog"
 import { useVendorView } from "./useVendorView"
 import { useWebhookWords } from "./useWebhookWords"
@@ -32,18 +42,25 @@ const isTraffic = ({ entry }: LoggedCall): boolean => entry.kind !== "control"
 const callName = (entry: SimulationLogEntry, calls: ReadonlyArray<NamedCall>): string => {
     const [named] = calls
         .filter((call) => call.method === entry.method && entry.target.startsWith(call.path))
-        .toSorted((one, other) => other.path.length - one.path.length)
+        .filter((call) => call.holds === undefined || `${entry.target} ${entry.requestBody}`.includes(call.holds))
+        .toSorted(
+            (one, other) =>
+                Number(other.holds !== undefined) - Number(one.holds !== undefined) ||
+                other.path.length - one.path.length,
+        )
     return named?.label ?? `${entry.method} ${entry.target}`
 }
 
 /** The webhooks and the calls of one vendor in the order they happened, the newest first, in the reader's words. */
 export const usePreviewTraffic = (vendor: VendorId, calls: ReadonlyArray<NamedCall>): PreviewTrafficRead => {
+    const t = useTranslations("workbench")
     const [chosen, setChosen] = useState("")
     const { view } = useVendorView(vendor)
     const { profiles } = useProfiles()
     const nameOf = useWebhookWords(vendor, view?.state, profiles)
     const words = useLogWords()
     const detailOf = useLogDetail()
+    const now = useSimulatedNow() ?? ""
     const log = useSimulationLog({ vendor, kind: undefined, query: "", isFailedOnly: false, line: 0 })
 
     const titleOf = ({ entry, delivery }: LoggedCall): string =>
@@ -56,13 +73,27 @@ export const usePreviewTraffic = (vendor: VendorId, calls: ReadonlyArray<NamedCa
             time: words.times.exact(call.entry.at),
             label,
             isFailure,
+            isSending: false,
         }
     }
-    const shown = mapSlot(log.slot, (calls) => calls.filter((call) => isTraffic(call)).slice(0, SHOWN_LINES))
+    // a webhook has its line in the log only once the app has answered; until then it stands here, where that line will
+    const sendingRowOf = (delivery: SimulationDelivery): TrafficRow => ({
+        id: `sending-${delivery.id}`,
+        title: nameOf({ delivery, entry: undefined, isEarlier: false }).title,
+        time: t("stage.awaiting"),
+        label: t("received.sending"),
+        isFailure: false,
+        isSending: true,
+    })
+    const shown = mapSlot(log.slot, (logged) => logged.filter((call) => isTraffic(call)))
     const lines = "items" in shown ? shown.items : undefined
+    const entries = lines?.map(({ entry }) => entry) ?? []
+    const sending = onTheirWay(view, entries, now)
     const open = lines?.find(({ entry }) => String(entry.sequence) === chosen) ?? lines?.[0]
     return {
-        slot: mapSlot(shown, (read) => read.map((line) => rowOf(line))),
+        slot: mapSlot(shown, (read) =>
+            [...sending.map((each) => sendingRowOf(each)), ...read.map((line) => rowOf(line))].slice(0, SHOWN_LINES),
+        ),
         chosenId: open === undefined ? "" : String(open.entry.sequence),
         choose: setChosen,
         detail: open === undefined ? null : detailOf(open),

@@ -1,0 +1,617 @@
+/* Agoda's hotel app (YCS) as the simulator draws it: its own colours and sizes, only inside the phone. */
+.agoda-app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #fff;
+    color: #1d2126;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: start;
+}
+.agoda-app button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.agoda-app button:disabled {
+    cursor: default;
+}
+.agoda-app button:focus-visible {
+    outline: 2px solid #2067da;
+    outline-offset: -2px;
+}
+.agoda-app__icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+.agoda-app__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    padding: 48px 8px 0;
+    height: 100px;
+    background: #1a2854;
+    color: #fff;
+    font-size: 16px;
+}
+.agoda-app .agoda-app__bar button,
+.agoda-app .agoda-app__bar summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 44px;
+}
+.agoda-app__bar[data-kind="plain"] {
+    background: #fff;
+    color: #1d2126;
+    border-bottom: 1px solid #e5e8ee;
+}
+.agoda-app__spacer {
+    width: 40px;
+}
+.agoda-app__title {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    white-space: nowrap;
+}
+.agoda-app__title > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.agoda-app__bar[data-kind="plain"] .agoda-app__title {
+    align-items: center;
+    font-weight: 700;
+    line-height: 20px;
+}
+.agoda-app__title small {
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 400;
+}
+.agoda-app__photo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    fill: #3170e7;
+}
+.agoda-app__photo text {
+    fill: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+.agoda-app__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 24px;
+    scrollbar-width: none;
+}
+.agoda-app__navy {
+    background: #1a2854;
+    color: #fff;
+    padding: 8px 16px 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.agoda-app__tint {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #eff4fc;
+}
+.agoda-app h3 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 30px;
+}
+.agoda-app h4 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 26px;
+}
+.agoda-app__field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #c9d1dc;
+    border-radius: 8px;
+    background: #fff;
+    color: #9aa1ab;
+}
+.agoda-app .agoda-app__pill,
+.agoda-app .agoda-app__main,
+.agoda-app .agoda-app__outline,
+.agoda-app .agoda-app__pending {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+.agoda-app .agoda-app__main {
+    background: #2067da;
+    color: #fff;
+}
+.agoda-app .agoda-app__outline {
+    border: 1.5px solid #2067da;
+    color: #2067da;
+}
+.agoda-app .agoda-app__pending {
+    background: #c2600a;
+    color: #fff;
+}
+.agoda-app .agoda-app__pill {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid #e2e5ea;
+    font-weight: 400;
+}
+.agoda-app button.agoda-app__off,
+.agoda-app button.agoda-app__off:disabled,
+.agoda-app .agoda-app__off {
+    color: #9aa1ab;
+    border-color: #e2e5ea;
+    background-color: #f3f4f6;
+}
+.agoda-app .agoda-app__bar .agoda-app__off {
+    background: none;
+    color: currentcolor;
+    opacity: 0.55;
+}
+.agoda-app__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.agoda-app__hint {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 16px;
+}
+.agoda-app__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+}
+.agoda-app .agoda-app__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    outline: 1px solid #dde2e9;
+    outline-offset: -1px;
+    border-radius: 12px;
+    text-align: start;
+}
+.agoda-app__card[data-new="true"],
+.agoda-app__msg[data-new="true"] {
+    animation: agoda-app-in 0.3s ease-out;
+}
+@keyframes agoda-app-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .agoda-app [data-new="true"],
+    .agoda-app__turn:last-child {
+        animation: none;
+    }
+}
+.agoda-app__status {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2e7d32;
+}
+.agoda-app__status[data-tone="warning"] {
+    color: #9a6400;
+}
+.agoda-app__status[data-tone="danger"] {
+    color: #c0392b;
+}
+.agoda-app__name {
+    font-size: 16px;
+    font-weight: 700;
+}
+.agoda-app__grey {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 18px;
+}
+.agoda-app__empty {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    text-align: center;
+    color: #6b7280;
+}
+.agoda-app__figure {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid #eceff3;
+}
+.agoda-app__figure b {
+    display: block;
+    font-size: 22px;
+    line-height: 28px;
+}
+.agoda-app__pair {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 13px;
+}
+.agoda-app__pair span:first-child {
+    color: #6b7280;
+}
+.agoda-app__pair span:last-child {
+    text-align: end;
+    font-weight: 600;
+}
+.agoda-app__group {
+    padding: 12px 0 4px;
+    border-bottom: 1px solid #eceff3;
+    font-size: 16px;
+    font-weight: 700;
+}
+.agoda-app__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+}
+.agoda-app__actions > * {
+    flex: 1 0 auto;
+    white-space: nowrap;
+}
+.agoda-app .agoda-app__msg {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 92px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e8ee;
+    text-align: start;
+}
+.agoda-app__avatar {
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 38px;
+}
+.agoda-app__avatar .site-face__disc {
+    fill: #3170e7;
+}
+.agoda-app__dot {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #e03126;
+}
+.agoda-app__rest {
+    flex: 1;
+    min-width: 0;
+}
+.agoda-app__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+.agoda-app__line {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.agoda-app__thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 16px;
+    scrollbar-width: none;
+}
+.agoda-app__turn:last-child {
+    animation: agoda-app-in 0.3s ease-out;
+}
+.agoda-app__turns {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.agoda-app__turn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+.agoda-app__turn[data-sender="property"] {
+    align-items: flex-end;
+}
+.agoda-app__turn[data-sender="agoda"] {
+    align-items: center;
+    text-align: center;
+}
+.agoda-app__bubble {
+    max-width: 78%;
+    padding: 8px 12px;
+    border: 1px solid #e2e5ea;
+    border-radius: 12px;
+    background: #f2f4f8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.agoda-app__turn[data-sender="property"] .agoda-app__bubble {
+    border-color: #e3edff;
+    background: #e3edff;
+}
+.agoda-app__composer {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    padding: 10px 16px 28px;
+    border-top: 1px solid #e5e8ee;
+}
+.agoda-app__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    background: rgb(10 16 32 / 45%);
+}
+.agoda-app__sheet {
+    position: static;
+    margin: 0;
+    border: 0;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 16px 32px;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+}
+.agoda-app .agoda-app__menu {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #eceff3;
+    font-weight: 600;
+    text-align: start;
+}
+.agoda-app__account {
+    padding: 10px 16px;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-size: 12px;
+}
+.agoda-app__property {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+}
+.agoda-app__mark {
+    flex: none;
+    width: 48px;
+    height: 48px;
+}
+.agoda-app__mark .site-face__disc {
+    fill: #3170e7;
+}
+.agoda-app__links {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 16px 12px;
+    border-bottom: 8px solid #f3f4f6;
+}
+.agoda-app .agoda-app__link {
+    min-height: 40px;
+    border: 0;
+    background: none;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 13px;
+}
+.agoda-app__foot {
+    display: flex;
+    align-self: stretch;
+    gap: 10px;
+    padding-top: 10px;
+}
+.agoda-app__foot > .agoda-app__main {
+    flex: 1;
+}
+.agoda-app .agoda-app__chat {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid #2067da;
+    border-radius: 10px;
+    color: #2067da;
+}
+.agoda-app .agoda-app__chat:disabled {
+    opacity: 0.4;
+}
+.agoda-app__no summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    list-style: none;
+    cursor: pointer;
+}
+.agoda-app__no summary::-webkit-details-marker {
+    display: none;
+}
+.agoda-app__no summary:focus-visible {
+    outline: 2px solid #2067da;
+}
+.agoda-app .agoda-app__no > summary.agoda-app__field,
+.agoda-app .agoda-app__no > summary.agoda-app__menu {
+    justify-content: flex-start;
+}
+.agoda-app__note {
+    position: absolute;
+    right: 16px;
+    bottom: 96px;
+    left: 16px;
+    z-index: 3;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #1d2126;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: center;
+    animation: agoda-app-note 3s forwards;
+}
+@keyframes agoda-app-note {
+    0%,
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+.agoda-app__tabs {
+    display: flex;
+    flex: none;
+    justify-content: space-around;
+    padding: 6px 4px 26px;
+    border-top: 1px solid #e5e8ee;
+    background: #fff;
+}
+.agoda-app .agoda-app__tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 62px;
+    min-height: 44px;
+    color: #6b7280;
+    font-size: 11px;
+    line-height: 14px;
+}
+.agoda-app .agoda-app__tab[aria-current="page"] {
+    color: #2067da;
+}
+.agoda-app__tabs .agoda-app__off {
+    border: 0;
+    background: none;
+    opacity: 0.55;
+}
+.agoda-app__count {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background: #d3261c;
+    color: #fff;
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+}
+.agoda-app__body > .agoda-app__group {
+    padding: 16px 16px 8px;
+}
+.agoda-app__wide {
+    width: 100%;
+}
+.agoda-app__grow {
+    flex: 1;
+}
+.agoda-app .agoda-app__no > summary.agoda-app__link {
+    background: none;
+}
+.agoda-app .agoda-app__no > summary.agoda-app__menu {
+    background: none;
+}
+.agoda-app input,
+.agoda-app select {
+    margin: 0;
+    font: inherit;
+}
+.agoda-app__field input,
+.agoda-app__field select {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: #1d2126;
+}
+.agoda-app input.agoda-app__field {
+    min-width: 0;
+    color: #1d2126;
+}
+.agoda-app .agoda-app__choice {
+    background: #fff;
+    border-color: #2067da;
+    color: #2067da;
+}
+.agoda-app__card[hidden],
+.agoda-app__empty[hidden] {
+    display: none;
+}
+/* an entry low on the screen is answered under the bar, so the notice never covers what was pressed */
+.agoda-app__menu + .agoda-app__note,
+.agoda-app__sheet .agoda-app__note {
+    top: 108px;
+    bottom: auto;
+}

@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { AgodaBooking, AgodaConversation, AgodaState } from "./agoda.contracts"
 import { dayAfter } from "./agoda-booking.policy"
 import { AGODA_FIRST, writableUntilOf } from "./agoda-chat.policy"
@@ -21,6 +21,7 @@ const sampleBooking = (now: Date): AgodaBooking => {
         departure: dayAfter(arrival, 1),
         adults: 2,
         profileId: "p-an",
+        guestName: SEED_NAMES["p-an"] ?? "p-an",
         nightly: 90,
         currency: "USD",
     }
@@ -44,20 +45,26 @@ const sampleThread = (now: Date, booking: AgodaBooking): AgodaConversation => ({
     ],
 })
 
-/** Shows the shop as it is now: the name of its property. */
-export const agodaDress = (state: AgodaState, { name }: Opening["shop"]): void => {
-    state.propertyName = name
+/** Shows the property as the shop's account at Agoda has it now: name, id, photo and address. */
+export const agodaDress = (state: AgodaState, _shop: Opening["shop"], place: Opening["place"]): void => {
+    state.propertyName = place?.name ?? ""
+    state.propertyId = place?.fields.propertyId ?? ""
+    state.propertyLogo = place?.logo ?? null
+    state.propertyAddress = place?.address ?? ""
 }
 
 /** The data a shop starts with: one booking with a question of its guest in the sample, nothing from a file. */
-export const agodaSeed = (now: Date, { shop, content }: Opening): AgodaState => {
+export const agodaSeed = (now: Date, { shop, place, content }: Opening): AgodaState => {
     const bookings = content === "sample" ? [sampleBooking(now)] : []
     const state: AgodaState = {
         propertyName: "",
+        propertyId: "",
+        propertyLogo: null,
+        propertyAddress: "",
         bookings,
         conversations: bookings.map((booking) => sampleThread(now, booking)),
         tokens: [],
     }
-    agodaDress(state, shop)
+    agodaDress(state, shop, place)
     return state
 }

@@ -3,6 +3,7 @@ import { fakeIds, FakeClock, mock } from "@starci/jest-preset"
 import { logDraft, withOneShop, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { IDS } from "@modules/platform/ids"
+import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import { SimulationLogService, type LogPage } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
@@ -11,6 +12,7 @@ import { VendorRegistryService } from "./vendor-registry.service"
 const KEY = "key_supersecret9999"
 
 const build = async (vendor: Partial<SimulationVendor> = {}, run = "a1") => {
+    const activity = mock<SimActivityService>()
     const ids = fakeIds(run)
     const store = mock<SimulationStoreService>()
     withOneShop(store)
@@ -22,11 +24,12 @@ const build = async (vendor: Partial<SimulationVendor> = {}, run = "a1") => {
             SimulationLogService,
             { provide: CLOCK, useValue: new FakeClock("2026-01-01T00:00:00.000Z") },
             { provide: IDS, useValue: ids },
+            { provide: SIM_ACTIVITY, useValue: activity },
             { provide: SimulationStoreService, useValue: store },
             { provide: VendorRegistryService, useValue: registry },
         ],
     }).compile()
-    return moduleRef.get(SimulationLogService)
+    return { log: moduleRef.get(SimulationLogService), activity }
 }
 
 const sequencesOf = (page: LogPage): Array<number> => page.entries.map((line) => line.sequence)
@@ -40,9 +43,34 @@ const addMixed = (log: SimulationLogService): void => {
     log.add(logDraft({ target: "/v1/pay", vendor: "other", status: 399 }))
 }
 
+describe("SimulationLog and those who follow the simulator", () => {
+    it("tells of a call without its query, its key or its body", async () => {
+        const { log, activity } = await build()
+
+        log.add(
+            logDraft({ method: "POST", target: `/bot${KEY}/send?access_token=EAAtoken12345`, requestBody: "private" }),
+        )
+
+        expect(activity.publish.mock.calls).toEqual([
+            [
+                {
+                    type: "call",
+                    vendor: "sample",
+                    shop: "tiem-mau",
+                    sequence: 1,
+                    method: "POST",
+                    path: "/bot****9999/send",
+                    status: 200,
+                },
+            ],
+            [{ type: "state", vendor: "sample", shop: "tiem-mau", what: "call", id: null }],
+        ])
+    })
+})
+
 describe("SimulationLog", () => {
     it("masks secrets in headers, target, bodies and signed text", async () => {
-        const log = await build()
+        const { log } = await build()
 
         log.add(
             logDraft({
@@ -67,7 +95,7 @@ describe("SimulationLog", () => {
     })
 
     it("records a control change with its input masked", async () => {
-        const log = await build()
+        const { log } = await build()
 
         log.control("sample", "PUT", "/_sim/app/sample", { values: { apiKey: KEY } })
 
@@ -78,7 +106,7 @@ describe("SimulationLog", () => {
     })
 
     it("shows a binary body by its size", async () => {
-        const log = await build()
+        const { log } = await build()
 
         log.add(logDraft({ requestHeaders: { "content-type": "image/png" }, requestBody: Buffer.alloc(3) }))
 
@@ -86,7 +114,7 @@ describe("SimulationLog", () => {
     })
 
     it("answers the newest lines oldest first, or the lines after a sequence, and filters", async () => {
-        const log = await build()
+        const { log } = await build()
         for (const vendor of ["a", "b", "a", "a"]) log.add(logDraft({ vendor }))
 
         expect(log.read({ limit: 2 })).toMatchObject({ entries: [{ sequence: 3 }, { sequence: 4 }], last: 4 })
@@ -96,7 +124,7 @@ describe("SimulationLog", () => {
     })
 
     it("keeps the last 2000 lines", async () => {
-        const log = await build()
+        const { log } = await build()
         for (let index = 0; index < 2001; index += 1) log.add(logDraft())
 
         const page = log.read({ limit: 3000 })
@@ -108,7 +136,7 @@ describe("SimulationLog", () => {
 
 describe("SimulationLog.clear", () => {
     it("drops the lines of one vendor and leaves the others, and the sequence goes on", async () => {
-        const log = await build()
+        const { log } = await build()
         addMixed(log)
 
         log.clear({ vendor: "sample" })
@@ -122,7 +150,7 @@ describe("SimulationLog.clear", () => {
     })
 
     it("drops and reads the lines of one shop, and leaves those of the others", async () => {
-        const log = await build()
+        const { log } = await build()
         log.add(logDraft({ shop: "tiem-mau" }))
         log.add(logDraft({ shop: "second" }))
         log.add(logDraft({ shop: "" }))
@@ -134,7 +162,7 @@ describe("SimulationLog.clear", () => {
     })
 
     it("numbers the lines of one shop by themselves, so nothing tells of the calls of another", async () => {
-        const log = await build()
+        const { log } = await build()
         for (const shop of ["tiem-mau", "tiem-mau", "second", "", "tiem-mau"]) log.add(logDraft({ shop }))
 
         const first = log.read({ shop: "second" })
@@ -151,7 +179,7 @@ describe("SimulationLog.clear", () => {
     })
 
     it("pages the lines of one shop both ways without a gap or a repeat, also after a reset of it", async () => {
-        const log = await build()
+        const { log } = await build()
         for (const shop of ["a", "b", "a", "a", "b", "a", "a"]) log.add(logDraft({ shop }))
 
         expect(sequencesOf(log.read({ shop: "a", limit: 2 }))).toEqual([4, 5])
@@ -165,7 +193,7 @@ describe("SimulationLog.clear", () => {
     })
 
     it("drops every line without a vendor", async () => {
-        const log = await build()
+        const { log } = await build()
         addMixed(log)
 
         log.clear()
@@ -176,8 +204,8 @@ describe("SimulationLog.clear", () => {
 
 describe("SimulationLog.read", () => {
     it("names the run that counts the sequences, another one for each start", async () => {
-        const first = await build({}, "a1")
-        const second = await build({}, "b2")
+        const { log: first } = await build({}, "a1")
+        const { log: second } = await build({}, "b2")
 
         const { run } = first.read({})
         expect(run).not.toBe("")
@@ -188,7 +216,7 @@ describe("SimulationLog.read", () => {
 
 describe("SimulationLog search and failures", () => {
     it("searches the target without regard to case or accents, trimmed", async () => {
-        const log = await build()
+        const { log } = await build()
         addMixed(log)
         const barredD = String.fromCodePoint(0x110)
         log.add(logDraft({ target: `/${barredD}on-h${String.fromCodePoint(0xe0)}ng` }))
@@ -199,14 +227,14 @@ describe("SimulationLog search and failures", () => {
     })
 
     it("takes %, _ and a backslash literally", async () => {
-        const log = await build()
+        const { log } = await build()
         addMixed(log)
 
         for (const q of ["%", "_", "\\", "100%_a\\b"]) expect(sequencesOf(log.read({ q }))).toEqual([1])
     })
 
     it("searches the target only, so a secret or a body is not found", async () => {
-        const log = await build()
+        const { log } = await build()
         log.add(logDraft({ target: `/cb?access_token=${KEY}`, requestBody: "needle-in-body" }))
 
         expect(log.read({ q: KEY }).entries).toEqual([])
@@ -216,7 +244,7 @@ describe("SimulationLog search and failures", () => {
     })
 
     it("answers only the failed lines: a failure, no answer, or a status from 400", async () => {
-        const log = await build()
+        const { log } = await build()
         addMixed(log)
         log.add(logDraft({ status: 400 }))
 
@@ -225,7 +253,7 @@ describe("SimulationLog search and failures", () => {
     })
 
     it("joins the search and the failures with the vendor and the kind", async () => {
-        const log = await build()
+        const { log } = await build()
         addMixed(log)
 
         expect(sequencesOf(log.read({ q: "hooks", failed: true, kind: "webhook" }))).toEqual([3, 4])
@@ -236,7 +264,7 @@ describe("SimulationLog search and failures", () => {
     })
 
     it("pages matches forwards and backwards without a skip or a repeat while lines arrive", async () => {
-        const log = await build()
+        const { log } = await build()
         const addPair = () => {
             log.add(logDraft({ target: "/hit" }))
             log.add(logDraft({ target: "/miss" }))
@@ -261,7 +289,7 @@ describe("SimulationLog search and failures", () => {
 
 describe("SimulationLog and what a vendor adds", () => {
     it("masks what only the vendor knows for a secret, in the path, a body, a header and the note", async () => {
-        const log = await build({ secretsIn: (text) => text.match(/key-in-path-\d+/g) ?? [] })
+        const { log } = await build({ secretsIn: (text) => text.match(/key-in-path-\d+/g) ?? [] })
 
         log.add(
             logDraft({
@@ -282,7 +310,7 @@ describe("SimulationLog and what a vendor adds", () => {
     })
 
     it("has a note only on a line that was given one", async () => {
-        const log = await build()
+        const { log } = await build()
 
         log.add(logDraft())
 

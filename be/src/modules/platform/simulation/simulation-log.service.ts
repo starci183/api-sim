@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
 import { InjectIds, type Ids } from "@modules/platform/ids"
+import { InjectSimActivity, type SimActivityService } from "@modules/platform/sim-activity"
+import { lineFrames } from "./activity-frame.policy"
 import { isFailedLine, targetSearchOf } from "./log-filter.policy"
 import { findSecrets, maskHeaders, maskText } from "./masking.policy"
 import type { SimulationHeaders } from "@modules/platform/simulation-vendor"
@@ -79,11 +81,12 @@ export class SimulationLogService {
         private readonly store: SimulationStoreService,
         private readonly registry: VendorRegistryService,
         @InjectIds() ids: Ids,
+        @InjectSimActivity() private readonly activity: SimActivityService,
     ) {
         this.run = ids.next()
     }
 
-    /** Adds one line. */
+    /** Adds one line and tells those who follow the simulator. */
     add(draft: LogDraft): void {
         const requestBody = textOf(draft.requestBody, draft.requestHeaders)
         const responseBody = textOf(draft.responseBody, draft.responseHeaders)
@@ -109,6 +112,7 @@ export class SimulationLogService {
         }
         this.lines.push({ line, inShop })
         if (this.lines.length > CAPACITY) this.lines.shift()
+        for (const frame of lineFrames(line)) this.activity.publish(frame)
     }
 
     /** Adds the line of one change made through the control API or a screen; `shop` is empty for one that concerns all. */

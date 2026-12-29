@@ -51,7 +51,7 @@ const pricesOf = (booking: AgodaBooking): XmlNode => {
 export const bookingDetail = (context: SimulationContext<AgodaState>, booking: AgodaBooking): XmlNode => ({
     name: "booking",
     attributes: {
-        property_id: context.settings.values.propertyId,
+        property_id: context.state.propertyId,
         property_name: context.state.propertyName,
         ...bookingLine(booking),
         acknowledge: String(booking.acknowledge),
@@ -91,7 +91,7 @@ export const pushHint = (context: SimulationContext<AgodaState>, booking: AgodaB
         children: [
             {
                 name: "property",
-                attributes: { id: context.settings.values.propertyId },
+                attributes: { id: context.state.propertyId },
                 children: [{ name: "bookings", children: [{ name: "booking", attributes: bookingLine(booking) }] }],
             },
         ],

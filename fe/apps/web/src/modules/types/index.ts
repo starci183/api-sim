@@ -106,4 +106,41 @@ export type {
     WorldProblem,
     WorldReport,
 } from "./shop"
-export type { AgodaDeskRow } from "./agoda"
+export type {
+    MetaChatApp,
+    MetaPhoneConversation,
+    MetaPhonePost,
+    PhoneChatMessage,
+    PhoneChatTalk,
+    PhoneFaceView,
+    PhoneComment,
+    PhoneCountedPost,
+    PhonePerson,
+    PhonePost,
+    PhoneReply,
+} from "./meta-phone"
+export type { SimulationPush, SimulationPushType } from "./activity"
+export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
+export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
+export type {
+    DeskFailure,
+    DeskPlace,
+    DeskSkin,
+    DeskSkinActions,
+    DeskSkinProps,
+    DeskSkinScreen,
+    DeskSkinView,
+} from "./desk-skin"
+export type {
+    AgodaStateBooking,
+    AgodaStateData,
+    AgodaStateThread,
+    AgodaView,
+    AgodaViewBar,
+    AgodaViewBooking,
+    AgodaViewHome,
+    AgodaViewPair,
+    AgodaViewRecord,
+    AgodaViewThread,
+    AgodaViewThreadRow,
+} from "./desk-agoda"

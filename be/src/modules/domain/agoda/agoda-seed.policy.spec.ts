@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
 import { AGODA_VENDOR } from "./agoda-vendor.policy"
 
@@ -19,7 +20,7 @@ describe("the data a shop starts with at Agoda", () => {
             bookings: [{ id: "800900100", status: "ConfirmBooking", profileId: "p-an" }],
             conversations: [{ id: "700100200", unread: { property: 1, guest: 0 }, messages: [{ sender: "guest" }] }],
         })
-        expect(sim.settings.values.propertyId).toBe("5550001")
+        expect(sim.state).toMatchObject({ propertyId: "5550001", bookings: [{ guestName: SEED_NAMES["p-an"] }] })
         await sim.close()
     })
 
@@ -29,7 +30,7 @@ describe("the data a shop starts with at Agoda", () => {
         const other = await sim.openShop({ name: "Second" })
 
         expect(other.state).toMatchObject({ propertyName: "Second", bookings: [], conversations: [], tokens: [] })
-        expect(other.settings.values.propertyId).toMatch(/^1\d{6}$/)
+        expect(other.state).toHaveProperty("propertyId", expect.stringMatching(/^1\d{6}$/))
         await sim.close()
     })
 })

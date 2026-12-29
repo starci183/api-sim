@@ -1,7 +1,7 @@
 import type { VendorId } from "@/modules/config"
 
 /** The vendors that show a permission page. */
-export type ConsentVendorId = Exclude<VendorId, "sepay" | "telegram" | "agoda">
+export type ConsentVendorId = Exclude<VendorId, "sepay" | "telegram" | "agoda" | "dynamics365">
 
 /** One Page of the sample business the person may hand to the app. */
 export interface ConsentPage {

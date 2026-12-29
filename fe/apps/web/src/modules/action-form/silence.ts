@@ -44,6 +44,7 @@ const META_FIELDS: ReadonlyMap<string, string> = new Map([
     ["meta.comments-edit", "feed"],
     ["meta.comments-delete", "feed"],
     ["meta.posts", "feed"],
+    ["meta.likes", "feed"],
     ["meta.leads", "leadgen"],
 ])
 
@@ -61,7 +62,7 @@ const placeOf = ({ body, state }: SilentAction): Item | undefined => {
 /** Instagram tells an app of a new comment, and of no post, edit or removal. */
 const isUnreportedByInstagram = (action: SilentAction, place: Item | undefined): boolean =>
     (textIn(place, "platform") || action.body.platform) === "instagram" &&
-    ["meta.posts", "meta.comments-edit", "meta.comments-delete"].includes(action.actionId)
+    ["meta.posts", "meta.likes", "meta.comments-edit", "meta.comments-delete"].includes(action.actionId)
 
 const metaSilence = (action: SilentAction): Silence => {
     const place = placeOf(action)
@@ -90,6 +91,7 @@ const googleSilence = ({ actionId, body }: SilentAction): Silence => {
 
 /** Why an action that is done sent the app no webhook, read from its answer and from the vendor's own data. */
 export const silenceOf = (action: SilentAction): Silence => {
+    if (action.actionId.includes(".sample-")) return plain("sample")
     const skipped = textIn(action.outcome.result, "skipped")
     if (skipped !== "" && skipped !== "no-address") return plain(`skipped.${skipped}`)
     if (action.vendor === "google") return googleSilence(action)

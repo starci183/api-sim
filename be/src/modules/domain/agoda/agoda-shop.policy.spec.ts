@@ -17,7 +17,7 @@ describe("two shops at Agoda", () => {
         const sim = await build()
         const other = await sim.openShop({ name: "Second" })
         const [one, two] = [await agodaSignIn(sim), await agodaSignIn(other)]
-        const property = other.settings.values.propertyId ?? ""
+        const property = String(Reflect.get(Object(other.state), "propertyId"))
         await other.act("book", { profileId: "p-binh" })
 
         const own = await other.call("GET", AGODA_THREADS.replace("5550001", property), { headers: two })

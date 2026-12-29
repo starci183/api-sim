@@ -1,15 +1,23 @@
 import "server-only"
 import { getTranslations } from "next-intl/server"
-import type { NamedCall } from "@/modules/types"
+import type { PreviewFilling } from "@/modules/types"
 
-/** What the desk of Agoda calls the calls of the app; of several paths that fit, the longest names the call. */
-export const readAgodaCalls = async (): Promise<ReadonlyArray<NamedCall>> => {
-    const t = await getTranslations("workbench.calls.agoda")
-    return [
-        { method: "POST", path: "/token-based-authentication/", label: t("token") },
-        { method: "GET", path: "/api/v1/messaging/", label: t("read") },
-        { method: "POST", path: "/api/v1/messaging/", label: t("send") },
-        { method: "PUT", path: "/api/v1/messaging/", label: t("markRead") },
-        { method: "POST", path: "/api", label: t("bookings") },
-    ]
+/** What stands beside Agoda's hotel app. */
+export const readAgodaPreview = async (): Promise<PreviewFilling> => {
+    const calls = await getTranslations("workbench.calls.agoda")
+    const quick = await getTranslations("workbench.quick.agoda")
+    return {
+        vendor: "agoda",
+        screens: null,
+        // the hotel's app has no button for what a guest does: a new booking stands with the played person
+        desk: { jobs: [], skin: "phone" },
+        quick: [{ id: "book", label: quick("book"), action: "book", body: {} }],
+        calls: [
+            { method: "POST", path: "/token-based-authentication/", label: calls("token") },
+            { method: "GET", path: "/api/v1/messaging/", label: calls("read") },
+            { method: "POST", path: "/api/v1/messaging/", label: calls("send") },
+            { method: "PUT", path: "/api/v1/messaging/", label: calls("markRead") },
+            { method: "POST", path: "/api", label: calls("bookings") },
+        ],
+    }
 }

@@ -1,0 +1,368 @@
+/* A direct message chat of an Instagram account on an iPhone in the light look, on a screen of 390 by 780 points. One point is one pixel. */
+.instagram-phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #fff;
+    color: #000;
+}
+
+.instagram-phone button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.instagram-phone button:disabled {
+    cursor: default;
+}
+
+.instagram-phone button:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.instagram-phone svg {
+    display: block;
+    flex: none;
+}
+
+.instagram-phone__header {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 92px;
+    padding: 44px 12px 0 4px;
+    border-bottom: 1px solid #efefef;
+}
+
+.instagram-phone__header button {
+    width: 38px;
+    height: 44px;
+}
+
+.instagram-phone__title {
+    flex: 1;
+    min-width: 0;
+    margin-left: 6px;
+}
+
+.instagram-phone__name,
+.instagram-phone__handle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.instagram-phone__name {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.instagram-phone__handle {
+    color: #737373;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.instagram-phone__tick {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: -2px;
+    color: #0095f6;
+}
+
+.instagram-phone__thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.instagram-phone__talk {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 20px 12px 8px;
+}
+
+.instagram-phone__head {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.instagram-phone__head .instagram-phone__name {
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+    font-size: 20px;
+    line-height: 25px;
+}
+
+.instagram-phone__facts {
+    margin-top: 2px;
+    color: #737373;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.instagram-phone__greeting {
+    max-width: 300px;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.instagram-phone .instagram-phone__profile {
+    height: 32px;
+    margin-top: 14px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: #efefef;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.instagram-phone__when {
+    flex: none;
+    margin: 18px 0 14px;
+    color: #737373;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.instagram-phone__group {
+    display: flex;
+    position: relative;
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding-right: 70px;
+    padding-left: 36px;
+}
+
+.instagram-phone__group[data-side="person"] {
+    align-items: flex-end;
+    padding-right: 0;
+    padding-left: 70px;
+}
+
+.instagram-phone__group > .instagram-phone__avatar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.instagram-phone__bubble {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: #efefef;
+    font-size: 15px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.instagram-phone__group[data-side="person"] .instagram-phone__bubble {
+    background: #3797f0;
+    color: #fff;
+}
+
+.instagram-phone__picture {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 20px;
+    background: #efefef;
+    object-fit: cover;
+}
+
+.instagram-phone__seen {
+    flex: none;
+    margin-top: -8px;
+    color: #737373;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: end;
+}
+
+.instagram-phone__replies {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 6px 12px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.instagram-phone .instagram-phone__reply {
+    flex: none;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid #dbdbdb;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instagram-phone__typing {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 20px;
+    background: #efefef;
+}
+
+.instagram-phone__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #8e8e8e;
+    animation: instagram-phone-dot 1.2s ease-in-out infinite;
+}
+
+.instagram-phone__dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.instagram-phone__dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes instagram-phone-dot {
+    30% {
+        opacity: 0.35;
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instagram-phone__dot {
+        animation: none;
+    }
+}
+
+.instagram-phone form {
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    padding: 6px 12px 34px;
+}
+
+.instagram-phone__box {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 46px;
+    padding: 0 6px 0 4px;
+    border: 1px solid #dbdbdb;
+    border-radius: 23px;
+}
+
+.instagram-phone__box button {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+
+.instagram-phone__box .instagram-phone__camera {
+    border-radius: 18px;
+    background: #3797f0;
+    color: #fff;
+}
+
+.instagram-phone__box .instagram-phone__send {
+    width: auto;
+    padding: 0 10px;
+    color: #0095f6;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.instagram-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 0 0 8px;
+    border: 0;
+    background: none;
+    color: #000;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.instagram-phone input::placeholder {
+    color: #737373;
+    opacity: 1;
+}
+
+/* What arrives while the phone is on screen enters once. */
+.instagram-phone__bubble[data-enter="true"],
+.instagram-phone__picture[data-enter="true"],
+.instagram-phone__typing {
+    animation: instagram-phone-enter 200ms ease-out;
+}
+
+@keyframes instagram-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instagram-phone__bubble[data-enter="true"],
+    .instagram-phone__picture[data-enter="true"],
+    .instagram-phone__typing {
+        animation: none;
+    }
+}
+
+/* What the system draws over this white head is dark. */
+.instagram-phone ~ .site-ios__status {
+    color: #000;
+}
+
+.instagram-phone ~ .site-ios__status .site-ios__battery {
+    fill: #fff;
+}

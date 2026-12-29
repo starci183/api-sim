@@ -68,15 +68,17 @@ const acknowledge = (input: unknown, context: Context) => {
 }
 
 const messages = (input: unknown, context: Context) => {
-    const shape = '{"bookingId": text, "text": text, "sender"?: guest|agoda}'
+    const shape = '{"bookingId": text, "text": text, "sender"?: guest|agoda|property}'
     const body = agodaInput(input, agodaMessageSchema, shape)
     const conversation = conversationOf(context, known(context, body.bookingId))
     const message = addMessage(context, conversation, { sender: body.sender ?? "guest", content: body.text })
+    // what a person of the hotel writes in the app is read with the thread; no push of it is documented
+    if (message.sender === "property") return done(message)
     message.deliveryId = pushMessage(context, conversation, message)
     return done(message, message.deliveryId)
 }
 
-/** What the guest, Agoda and the person in the partner portal do. */
+/** What the guest, Agoda and a person of the hotel do. */
 export const AGODA_ACTIONS: ReadonlyArray<SimulationAction<AgodaState>> = [
     {
         name: "book",
@@ -108,7 +110,7 @@ export const AGODA_ACTIONS: ReadonlyArray<SimulationAction<AgodaState>> = [
     },
     {
         name: "messages",
-        summary: "The guest, or Agoda, writes into the thread of a booking.",
+        summary: "The guest, Agoda, or a person of the hotel writes into the thread of a booking.",
         input: agodaMessageSchema,
         example: { bookingId: "800900100", text: AGODA_MESSAGES.vi["example.message"] ?? "" },
         run: messages,

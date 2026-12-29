@@ -28,6 +28,7 @@ export const bookRoom = (context: SimulationContext<AgodaState>, draft: AgodaBoo
         departure: dayAfter(arrival, draft.nights ?? 1),
         adults: draft.adults ?? 2,
         profileId: draft.profileId,
+        guestName: context.profiles.find(({ id }) => id === draft.profileId)?.name ?? draft.profileId,
         nightly: NIGHTLY,
         currency: "USD",
     }

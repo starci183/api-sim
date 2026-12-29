@@ -16,15 +16,21 @@ export const AGODA_VENDOR: SimulationVendor<AgodaState> = {
     title: "Agoda",
     portOffset: 12,
     realHosts: ["supply.agoda.com"],
+    account: {
+        shows: ["logo", "address"],
+        fields: [
+            {
+                key: "propertyId",
+                pattern: /^\d{4,10}$/,
+                refusal: "An Agoda property id is 4 to 10 digits.",
+                initial: "5550001",
+                initialElsewhere: { prefix: "1", digits: 6 },
+                identity: true,
+            },
+        ],
+    },
     settings: [
         ...appCredentialSettings({ key: "clientId", prefix: "sim_ag_" }, { key: "clientSecret", prefix: "sim_ags_" }),
-        {
-            key: "propertyId",
-            kind: "text",
-            initial: "5550001",
-            initialElsewhere: { prefix: "1", digits: 6 },
-            identity: true,
-        },
         { key: "hookTokenUrl", kind: "text", initial: "" },
         { key: "hookClientId", kind: "text", initial: "" },
         { key: "hookClientSecret", kind: "secret", initial: "" },

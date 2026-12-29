@@ -15,13 +15,12 @@ Mở **Agoda** trên thanh bên, chọn tab **Cấu hình**, sửa giá trị r�
 | Khoá                            | Mặc định  | Ý nghĩa                                                             |
 | ------------------------------- | --------- | ------------------------------------------------------------------- |
 | `clientId`, `clientSecret`      | tự sinh   | Dùng để đổi lấy token                                               |
-| `propertyId`                    | `5550001` | Mã khách sạn trong đường dẫn và trong XML; sửa thành mã app đang lưu |
 | `webhookUrl`                    | để trống  | Nơi nhận thông báo tin nhắn                                         |
 | `hookTokenUrl`                  | để trống  | Token URL của app; bản giả lập xin token ở đây trước khi gửi tin    |
 | `hookClientId`, `hookClientSecret` | để trống | Bản giả lập gửi đến token URL của app                               |
 | `bookingHintUrl`                | để trống  | Nơi nhận XML báo đơn đặt phòng thay đổi                             |
 
-Mỗi cửa hàng có khách sạn, khoá và dữ liệu riêng.
+Mỗi cửa hàng có khách sạn, khoá và dữ liệu riêng. Tên, ảnh, địa chỉ và mã khách sạn (`propertyId`, mặc định `5550001` ở tiệm mẫu; dùng trong đường dẫn và trong XML) là tài khoản của cửa hàng tại Agoda: đặt ở tab **Cấu hình**, API cửa hàng hoặc tệp cửa hàng (`places.agoda`).
 
 ## Token
 
@@ -69,7 +68,7 @@ Trả mã 2xx và không có `<errors` là đã nhận. Không thì gửi lại 
 
 ## Hành động
 
-Mở **Agoda**, tab **Preview**. Script thì gọi `POST /_sim/agoda/<tên>`:
+Mở **Agoda**, tab **Preview**: ứng dụng dành cho khách sạn (YCS) trong điện thoại, gồm trang chủ, danh sách và chi tiết đơn đặt phòng, tin nhắn của khách. Đơn đặt phòng, đổi, huỷ và tin khách viết làm ở cột bên cạnh; xác nhận đơn (acknowledge), nhắn cho khách và lọc danh sách đơn làm ngay trong điện thoại. Phần chưa mô phỏng hiện màu xám. Màn hội thoại, chi tiết đơn và trạng thái trống được dựng theo các màn bên cạnh và bản web. Script thì gọi `POST /_sim/agoda/<tên>`:
 
 | Tên           | Body                                             | Việc xảy ra                 |
 | ------------- | ------------------------------------------------ | --------------------------- |
@@ -77,7 +76,7 @@ Mở **Agoda**, tab **Preview**. Script thì gọi `POST /_sim/agoda/<tên>`:
 | `change`      | `{"bookingId", "arrival"?, "nights"?, "adults"?}` | Khách đổi đơn               |
 | `cancel`      | `{"bookingId"}`                                  | Khách huỷ                   |
 | `acknowledge` | `{"bookingId"}`                                  | Khách sạn xác nhận đơn      |
-| `messages`    | `{"bookingId", "text", "sender"?}`               | Khách hoặc Agoda nhắn tin   |
+| `messages`    | `{"bookingId", "text", "sender"?}`               | Khách, Agoda hoặc người của khách sạn nhắn |
 
 ## Nguồn
 
@@ -87,6 +86,7 @@ Tài liệu dành cho đối tác của Agoda, đọc ngày 30/12/2026. Chưa c�
 
 Tài liệu không nói rõ các điểm sau, api-sim chọn một cách xử lý. Đừng dựa vào đó:
 
+- Tin do người của khách sạn gõ trong ứng dụng có trong hội thoại mà app của bạn đọc về. Agoda không nói tin đó có được đẩy webhook hay không; api-sim không đẩy.
 - Lời xin token theo dạng form của RFC 6749; thân lỗi của nó.
 - Token hết hạn: tin nhắn trả 401, XML trả 403. Tin nhắn và XML dùng chung một token.
 - Hình dạng thân lỗi XML và mã `9001` cho các lỗi tài liệu không đánh số; thuộc tính `status` khi lọc danh sách đơn.

@@ -31,10 +31,26 @@ describe("what a person does at Agoda", () => {
         await sim.close()
     })
 
+    it("keeps what a person of the hotel writes in the thread, and pushes nothing", async () => {
+        const sim = await build()
+
+        const written = await sim.act("messages", { bookingId: "800900100", text: "Yes", sender: "property" })
+
+        expect(written.deliveryIds).toEqual([])
+        expect(sim.state).toMatchObject({
+            conversations: [{ unread: { property: 0, guest: 1 }, messages: [{}, { sender: "property" }] }],
+        })
+        await sim.close()
+    })
+
     it.each([
         ["book", { profileId: "nobody" }, "There is no such profile."],
         ["cancel", { bookingId: "1" }, "There is no booking with this id."],
-        ["messages", { bookingId: "800900100" }, 'Send {"bookingId": text, "text": text, "sender"?: guest|agoda}.'],
+        [
+            "messages",
+            { bookingId: "800900100" },
+            'Send {"bookingId": text, "text": text, "sender"?: guest|agoda|property}.',
+        ],
     ])("refuses %s when the input is wrong", async (name, input, message) => {
         const sim = await build()
 

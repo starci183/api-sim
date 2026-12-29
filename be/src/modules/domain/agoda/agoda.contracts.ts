@@ -64,6 +64,8 @@ export interface AgodaBooking {
     adults: number
     /** The guest who booked. */
     readonly profileId: string
+    /** The name of the guest, as it stood when the booking was made. */
+    readonly guestName: string
     /** Price of one night in whole units of `currency`. */
     readonly nightly: number
     /** ISO 4217 code of the prices. */
@@ -84,6 +86,12 @@ export interface AgodaToken {
 export interface AgodaState {
     /** The name of the property in booking answers. */
     propertyName: string
+    /** The id of the property, from the shop's account at Agoda. */
+    propertyId: string
+    /** The id of the kept photo of the property, or null. */
+    propertyLogo: string | null
+    /** The street address of the property; empty for none. */
+    propertyAddress: string
     /** Bookings, newest first. */
     bookings: Array<AgodaBooking>
     /** Threads with guests. */

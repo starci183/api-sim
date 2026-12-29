@@ -1,49 +1,35 @@
 import { z } from "zod"
-
-/** The last thing said in the thread of a booking. */
-export interface AgodaStateMessage {
-    readonly sender: string
-    readonly content: string
-}
-
-/** One booking the hotel holds, as the desk shows it. */
-export interface AgodaStateBooking {
-    readonly id: string
-    readonly status: string
-    /** `YYYY-MM-DD`. */
-    readonly arrival: string
-    /** `YYYY-MM-DD`. */
-    readonly departure: string
-    readonly adults: number
-    readonly profileId: string
-    /** 1 once the hotel acknowledged it. */
-    readonly acknowledge: number
-    /** The last message of its thread, or null while there is none. */
-    readonly last: AgodaStateMessage | null
-}
-
-const MESSAGE = z.object({ sender: z.string(), content: z.string() })
+import type { AgodaStateData } from "@/modules/types"
 
 const STATE = z.object({
+    propertyName: z.string(),
+    propertyId: z.string(),
+    propertyLogo: z.string().nullable(),
+    propertyAddress: z.string(),
     bookings: z.array(
         z.object({
             id: z.string(),
+            createdAt: z.string(),
             status: z.string(),
+            acknowledge: z.number(),
             arrival: z.string(),
             departure: z.string(),
             adults: z.number(),
             profileId: z.string(),
-            acknowledge: z.number(),
+            guestName: z.string(),
+            nightly: z.number(),
+            currency: z.string(),
         }),
     ),
-    conversations: z.array(z.object({ bookingId: z.string(), messages: z.array(MESSAGE) })),
+    conversations: z.array(
+        z.object({
+            id: z.string(),
+            bookingId: z.string(),
+            unread: z.object({ property: z.number() }),
+            messages: z.array(z.object({ id: z.string(), sender: z.string(), content: z.string(), at: z.string() })),
+        }),
+    ),
 })
 
-/** The bookings in Agoda's data, in the vendor's order, newest first; undefined until the data is read. */
-export const agodaBookingsOf = (data: unknown): ReadonlyArray<AgodaStateBooking> | undefined => {
-    const read = STATE.safeParse(data).data
-    return read?.bookings.map((booking) => ({
-        ...booking,
-        last: read.conversations.find((each) => each.bookingId === booking.id)?.messages.at(-1) ?? null,
-    }))
-}
+/** The property, its bookings and their threads in Agoda's data; undefined until the data is read. */
+export const agodaStateOf = (data: unknown): AgodaStateData | undefined => STATE.safeParse(data).data

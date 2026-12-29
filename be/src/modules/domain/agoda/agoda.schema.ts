@@ -90,12 +90,12 @@ export interface AgodaMessageBody {
     /** The words. */
     readonly text: string
     /** Who writes. */
-    readonly sender?: "guest" | "agoda" | undefined
+    readonly sender?: "guest" | "agoda" | "property" | undefined
 }
 
 /** The body of `messages`. */
 export const agodaMessageSchema: AgodaReader<AgodaMessageBody> = z.strictObject({
     bookingId,
     text: z.string().min(1).max(2800).meta({ description: "The words." }),
-    sender: z.enum(["guest", "agoda"]).optional().meta({ description: "Who writes.", default: "guest" }),
+    sender: z.enum(["guest", "agoda", "property"]).optional().meta({ description: "Who writes.", default: "guest" }),
 })

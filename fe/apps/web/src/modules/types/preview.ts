@@ -17,10 +17,15 @@ export interface NamedCall {
     /** The start of the path; of several that fit, the longest names the call. */
     readonly path: string
     readonly label: string
+    /**
+     * Words the address or the body of the call holds, for calls that share a path. A call named by these wins over one named
+     * by its path alone, and of several that fit the first in the list.
+     */
+    readonly holds?: string
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId = "zalo"
+export type PreviewScreenId = VendorId | "messenger" | "instagram" | "facebook"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {
@@ -38,11 +43,22 @@ export interface PreviewScreens {
     readonly current: string
 }
 
+/** The jobs of a desk that belong to no row, as action ids without the vendor. */
+export interface PreviewDesk {
+    readonly jobs: ReadonlyArray<string>
+    /** For a vendor with a skin: the frame it draws in. The jobs of no row are then the skin's own buttons. */
+    readonly skin?: "phone" | "window"
+    /** The page of the skin this screen of the preview opens on, where the skin has several. */
+    readonly start?: string
+}
+
 /** What one screen of a preview is filled with; everything else is the same for every vendor. */
 export interface PreviewFilling {
     readonly vendor: VendorId
     /** The screens of a vendor that has several; null for one that has a single one. */
     readonly screens: PreviewScreens | null
+    /** For a vendor without a phone: the middle is its desk, and these are the jobs that belong to no row. */
+    readonly desk?: PreviewDesk
     /** What the played person sends with one press. */
     readonly quick: ReadonlyArray<QuickAct>
     /** What the calls of the app are named in the list beside the phone. */
@@ -63,6 +79,8 @@ export interface TrafficRow {
     readonly time: string
     readonly label: string
     readonly isFailure: boolean
+    /** A webhook that has left and waits for the app: it is neither a success nor a failure yet. */
+    readonly isSending?: boolean
 }
 
 /** What a vendor shows of the shop: every phone is drawn from this alone. */

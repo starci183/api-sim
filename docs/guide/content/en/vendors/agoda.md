@@ -15,13 +15,12 @@ Open **Agoda** in the side bar, choose **Settings**, change a value and save.
 | Key                                | Default   | Meaning                                                               |
 | ---------------------------------- | --------- | --------------------------------------------------------------------- |
 | `clientId`, `clientSecret`         | generated | Traded for a token                                                    |
-| `propertyId`                       | `5550001` | The hotel's id in paths and XML; put here the id your app stores      |
 | `webhookUrl`                       | empty     | Receives the message pushes                                           |
 | `hookTokenUrl`                     | empty     | Your token URL; the simulator asks a token here before a message      |
 | `hookClientId`, `hookClientSecret` | empty     | Sent to your token URL                                                |
 | `bookingHintUrl`                   | empty     | Receives the XML note that a booking changed                          |
 
-Every shop has its own hotel, keys and data.
+Every shop has its own hotel, keys and data. The hotel's name, photo, address and id (`propertyId`, `5550001` at the sample shop; used in paths and XML) are the shop's account at Agoda: set them in the **Settings** tab, the shop API or the world file (`places.agoda`).
 
 ## Token
 
@@ -69,7 +68,7 @@ A 2xx answer without `<errors` counts as received. Otherwise it is sent again 15
 
 ## Actions
 
-Open **Agoda**, tab **Preview**. A script calls `POST /_sim/agoda/<name>`:
+Open **Agoda**, tab **Preview**: the hotel app (YCS) in a phone, with its home, the reservations list and record, and guest messages. A booking, its change, its cancellation and a guest's message are made in the column beside it; acknowledging, writing to the guest and filtering the reservations are done in the phone. What is not played stands greyed. The thread, the record and the empty states are composed from the neighbouring screens and the web version. A script calls `POST /_sim/agoda/<name>`:
 
 | Name          | Body                                              | What happens                |
 | ------------- | ------------------------------------------------- | --------------------------- |
@@ -77,7 +76,7 @@ Open **Agoda**, tab **Preview**. A script calls `POST /_sim/agoda/<name>`:
 | `change`      | `{"bookingId", "arrival"?, "nights"?, "adults"?}` | The guest changes a booking |
 | `cancel`      | `{"bookingId"}`                                   | The guest cancels           |
 | `acknowledge` | `{"bookingId"}`                                   | The hotel acknowledges      |
-| `messages`    | `{"bookingId", "text", "sender"?}`                | The guest or Agoda writes   |
+| `messages`    | `{"bookingId", "text", "sender"?}`                | The guest, Agoda or a person of the hotel writes |
 
 ## Sources
 
@@ -87,6 +86,7 @@ Agoda's partner documentation, read on 30 December 2026. Nothing here was compar
 
 The documents do not settle these points and api-sim picked one way. Do not rely on them:
 
+- A message a person of the hotel writes in the app is in the thread your app reads. Agoda does not say whether it is also pushed; api-sim pushes nothing for it.
 - The token request is the RFC 6749 form; so is the shape of its errors.
 - An expired token gets 401 from messaging and 403 from XML. Both take the same token.
 - The shape of an XML error and code `9001` for refusals the documents do not number; the `status` attribute that filters a booking list.

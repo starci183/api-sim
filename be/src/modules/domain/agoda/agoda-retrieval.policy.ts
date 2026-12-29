@@ -71,7 +71,7 @@ const forbidden: SimulationResponse = { status: 403, headers: { "content-type": 
 const list = (context: SimulationContext<AgodaState>, criteria: XmlElement, recent: boolean): SimulationResponse => {
     const ids = childrenOf(criteria, "property").map((property) => property.attributes.id ?? "")
     if (ids.length === 0 || ids.length > MAX_PROPERTIES) return invalid(context, "Send one to five properties")
-    if (!ids.includes(context.settings.values.propertyId ?? "")) return forbidden
+    if (!ids.includes(context.state.propertyId)) return forbidden
     const window = windowOf(context, criteria, recent)
     if ("status" in window) return window
     const wanted = criteria.attributes.status
@@ -86,7 +86,7 @@ const list = (context: SimulationContext<AgodaState>, criteria: XmlElement, rece
             children: [
                 {
                     name: "property",
-                    attributes: { id: context.settings.values.propertyId },
+                    attributes: { id: context.state.propertyId },
                     children: [
                         {
                             name: "bookings",
@@ -106,7 +106,7 @@ const detail = (context: SimulationContext<AgodaState>, criteria: XmlElement): S
     const properties = childrenOf(criteria, "property")
     const property = properties[0]
     if (properties.length !== 1 || !property) return invalid(context, "Send one property")
-    if (property.attributes.id !== context.settings.values.propertyId) return forbidden
+    if (property.attributes.id !== context.state.propertyId) return forbidden
     const ids = childrenOf(property, "booking").map((booking) => booking.attributes.id ?? "")
     if (ids.length === 0 || ids.length > MAX_IDS) return invalid(context, "Send one to fifty booking ids")
     const found = context.state.bookings.filter((booking) => ids.includes(booking.id))

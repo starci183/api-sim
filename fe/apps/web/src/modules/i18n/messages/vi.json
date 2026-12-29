@@ -36,7 +36,8 @@
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
           "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
-          "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn"
+          "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn",
+          "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -61,6 +62,7 @@
     "shell": {
       "brand": "api-sim",
       "warning": "GIẢ LẬP: không phải trang thật của hãng",
+      "lost": "Mất kết nối, đang nối lại",
       "places": "Các nơi của công cụ",
       "overview": "Tổng quan",
       "logs": "Nhật ký",
@@ -91,7 +93,8 @@
       "groups": {
         "social": "Nhắn tin và mạng xã hội",
         "travel": "Khách sạn",
-        "sales": "Bán hàng và thanh toán"
+        "sales": "Bán hàng và thanh toán",
+        "crm": "Kế toán và CRM"
       },
       "collapse": "Thu nhỏ menu",
       "expand": "Mở rộng menu"
@@ -661,11 +664,30 @@
       "fields": {
         "clientId": "Client ID",
         "clientSecret": "Client secret",
-        "propertyId": "Property ID",
         "hookTokenUrl": "Token URL của app",
         "hookClientId": "Client ID của app",
         "hookClientSecret": "Client secret của app",
         "bookingHintUrl": "Địa chỉ nhận báo đơn đặt phòng"
+      }
+    },
+    "dynamics365": {
+      "fields": {
+        "tenantId": "Tenant ID",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "webhookAuth": "Cách gửi khoá webhook",
+        "webhookAuthName": "Tên header hoặc tham số",
+        "webhookKey": "Khoá webhook",
+        "onCreate": "Báo khi có bản ghi mới",
+        "onUpdate": "Báo khi bản ghi được sửa",
+        "onDelete": "Báo khi bản ghi bị xoá"
+      },
+      "choices": {
+        "webhookAuth": {
+          "WebhookKey": "Khoá trong địa chỉ",
+          "HttpHeader": "Header riêng",
+          "HttpQueryString": "Tham số riêng"
+        }
       }
     }
   },
@@ -720,7 +742,8 @@
       "copy": "Chép câu",
       "first": "Giả lập khách chuyển 250.000 đ, nội dung DH1042",
       "second": "Cho SePay gửi trùng webhook một lần",
-      "third": "Vì sao webhook vừa rồi không tới app của tôi?"
+      "third": "Vì sao webhook vừa rồi không tới app của tôi?",
+      "fourth": "Chạy tình huống khách mua hàng ở Zalo, rồi cho biết app của tôi trả lời thế nào"
     },
     "tools": {
       "title": "AI làm được những gì",
@@ -741,6 +764,10 @@
         "move_clock": "Tua đồng hồ tới, hoặc về giờ thật",
         "create_profile": "Thêm một người bịa ra",
         "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài",
+        "list_scenarios": "Các tình huống có sẵn ở từng hãng, kèm từng bước",
+        "play_scenario": "Chạy một tình huống, ví dụ khách hỏi size rồi đặt hàng trên Zalo",
+        "read_scenario_run": "Tình huống đang chạy tới bước nào, app có nhận và trả lời không",
+        "stop_scenario_run": "Dừng tình huống đang chạy",
         "list_shops": "Các cửa hàng và những gì mỗi cửa hàng hiện ở từng hãng",
         "create_shop": "Thêm một cửa hàng với khoá và địa chỉ webhook riêng",
         "update_shop": "Đổi tên, ảnh, mô tả của một cửa hàng ở một hãng",
@@ -883,6 +910,10 @@
             "picture": {
               "label": "Ảnh của bạn",
               "hint": "Thay ảnh mẫu, tối đa 1 MB."
+            },
+            "quickReply": {
+              "label": "Nút trả lời nhanh",
+              "hint": "Dữ liệu của nút khách vừa bấm."
             }
           }
         },
@@ -941,6 +972,10 @@
             "image": {
               "label": "Kèm ảnh mẫu",
               "hint": "Bài đăng có thêm một ảnh."
+            },
+            "picture": {
+              "label": "Ảnh của bài",
+              "hint": "Thay cho ảnh mẫu, tối đa 1 MB."
             }
           }
         },
@@ -954,6 +989,10 @@
         },
         "verify": {
           "label": "Xác minh webhook"
+        },
+        "likes": {
+          "label": "Khách thích bài",
+          "role": "Khách thích một bài"
         }
       },
       "google": {
@@ -1070,6 +1109,15 @@
         },
         "template-delivered": {
           "label": "Báo tin đã tới"
+        },
+        "sample-answer": {
+          "label": "Trả lời mẫu",
+          "role": "Máy giả lập, thay cho app",
+          "fields": {
+            "profileId": {
+              "label": "Gửi cho khách"
+            }
+          }
         }
       },
       "telegram": {
@@ -1213,8 +1261,160 @@
               "label": "Người nhắn",
               "choices": {
                 "guest": "Khách",
-                "agoda": "Agoda"
+                "agoda": "Agoda",
+                "property": "Người của khách sạn"
               }
+            }
+          }
+        }
+      },
+      "dynamics365": {
+        "web-lead": {
+          "label": "Khách điền form",
+          "role": "Khách điền form liên hệ trên web",
+          "fields": {
+            "profileId": {
+              "label": "Người điền"
+            },
+            "subject": {
+              "label": "Khách hỏi gì",
+              "hint": "Để trống thì dùng câu hỏi mẫu."
+            },
+            "company": {
+              "label": "Công ty"
+            },
+            "description": {
+              "label": "Lời nhắn"
+            }
+          }
+        },
+        "lead-status": {
+          "label": "Cập nhật khách tiềm năng",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Khách tiềm năng"
+            },
+            "status": {
+              "label": "Tình trạng",
+              "choices": {
+                "contacted": "Đã liên hệ",
+                "lost": "Mất khách",
+                "cannot-contact": "Không liên lạc được",
+                "no-longer-interested": "Không còn quan tâm",
+                "canceled": "Huỷ"
+              }
+            }
+          }
+        },
+        "qualify": {
+          "label": "Chuyển thành cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Khách tiềm năng"
+            },
+            "opportunity": {
+              "label": "Mở luôn cơ hội bán hàng"
+            }
+          }
+        },
+        "contact": {
+          "label": "Thêm người liên hệ",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "contactId": {
+              "label": "Sửa người nào",
+              "none": "Thêm người mới"
+            },
+            "firstname": {
+              "label": "Tên"
+            },
+            "lastname": {
+              "label": "Họ"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "jobtitle": {
+              "label": "Chức danh"
+            },
+            "accountId": {
+              "label": "Công ty",
+              "none": "Không chọn"
+            }
+          }
+        },
+        "account": {
+          "label": "Thêm công ty",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "accountId": {
+              "label": "Sửa công ty nào",
+              "none": "Thêm công ty mới"
+            },
+            "name": {
+              "label": "Tên công ty"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "address1_city": {
+              "label": "Thành phố"
+            }
+          }
+        },
+        "deal": {
+          "label": "Cập nhật cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội bán hàng"
+            },
+            "salesstage": {
+              "label": "Giai đoạn",
+              "hint": "Nhập số: 0 đánh giá, 1 phát triển, 2 đề xuất, 3 chốt."
+            },
+            "estimatedvalue": {
+              "label": "Giá trị dự kiến"
+            },
+            "closeprobability": {
+              "label": "Khả năng thành công (%)"
+            }
+          }
+        },
+        "close": {
+          "label": "Chốt cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội bán hàng"
+            },
+            "outcome": {
+              "label": "Kết quả",
+              "choices": {
+                "won": "Bán được",
+                "canceled": "Khách huỷ",
+                "out-sold": "Mất vào tay đối thủ"
+              }
+            },
+            "actualvalue": {
+              "label": "Giá trị thực bán"
+            }
+          }
+        },
+        "delete": {
+          "label": "Xoá người liên hệ",
+          "role": "Bạn là quản trị viên",
+          "fields": {
+            "contactId": {
+              "label": "Người liên hệ"
             }
           }
         }
@@ -1368,6 +1568,12 @@
       },
       "agoda": {
         "bookings": "Chưa có đơn đặt phòng nào."
+      },
+      "dynamics365": {
+        "tables_lead": "Chưa có khách tiềm năng nào.",
+        "tables_contact": "Chưa có người liên hệ nào.",
+        "tables_account": "Chưa có công ty nào.",
+        "tables_opportunity": "Chưa có cơ hội bán hàng nào."
       }
     },
     "problems": {
@@ -1426,11 +1632,12 @@
         },
         "zalo": {
           "follow": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
-        }
+        },
+        "sample": "Đây là câu trả lời mẫu, chỉ hiện trên màn hình. App không nhận được gì."
       }
     },
     "scenario": {
-      "label": "Tình huống",
+      "label": "Cách {vendor} trả lời",
       "previous": "Xem tình huống trước",
       "next": "Xem tình huống sau",
       "scope": "Kéo dài",
@@ -1680,6 +1887,50 @@
         "booking_hint": {
           "title": "Báo có thay đổi đơn đặt phòng"
         }
+      },
+      "dynamics365": {
+        "Create_lead": {
+          "title": "Có khách tiềm năng mới"
+        },
+        "Update_lead": {
+          "title": "Khách tiềm năng vừa được sửa"
+        },
+        "Delete_lead": {
+          "title": "Khách tiềm năng vừa bị xoá"
+        },
+        "Create_contact": {
+          "title": "Có người liên hệ mới"
+        },
+        "Update_contact": {
+          "title": "Người liên hệ vừa được sửa"
+        },
+        "Delete_contact": {
+          "title": "Người liên hệ vừa bị xoá"
+        },
+        "Create_account": {
+          "title": "Có công ty mới"
+        },
+        "Update_account": {
+          "title": "Công ty vừa được sửa"
+        },
+        "Delete_account": {
+          "title": "Công ty vừa bị xoá"
+        },
+        "Create_opportunity": {
+          "title": "Có cơ hội bán hàng mới"
+        },
+        "Update_opportunity": {
+          "title": "Cơ hội bán hàng vừa được sửa"
+        },
+        "Delete_opportunity": {
+          "title": "Cơ hội bán hàng vừa bị xoá"
+        },
+        "Win_opportunity": {
+          "title": "Chốt được cơ hội bán hàng"
+        },
+        "Lose_opportunity": {
+          "title": "Mất cơ hội bán hàng"
+        }
       }
     },
     "notice": {
@@ -1713,7 +1964,7 @@
       "restore": "Về giờ thật",
       "reset": "Xoá dữ liệu {vendor}",
       "resetTitle": "Xoá dữ liệu {vendor}?",
-      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
+      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} ở cửa hàng đang mở trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
       "cancel": "Thôi",
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",
@@ -1768,9 +2019,17 @@
         },
         "agoda": {
           "clientId": "App đổi client ID và client secret lấy token.",
-          "propertyId": "Mã khách sạn trong đường dẫn và trong XML. Đổi thành mã app của bạn đang lưu.",
           "hookTokenUrl": "Simulator xin token ở đây rồi mới gửi tin. Để trống thì gửi không kèm token.",
           "bookingHintUrl": "Nhận XML báo đơn đặt phòng thay đổi. Để trống thì app tự hỏi theo giờ."
+        },
+        "dynamics365": {
+          "onCreate": "Gửi webhook khi có bản ghi mới.",
+          "onUpdate": "Gửi webhook khi bản ghi được sửa.",
+          "onDelete": "Gửi webhook khi bản ghi bị xoá.",
+          "webhookKey": "Dataverse không ký số: khoá này được gửi nguyên văn kèm mỗi webhook.",
+          "webhookAuthName": "Chỉ dùng khi chọn gửi khoá qua header hoặc tham số.",
+          "webhookAuth": "Cách Dynamics gửi khoá để app của bạn nhận ra.",
+          "clientSecret": "App dùng để lấy token."
         }
       }
     },
@@ -1786,16 +2045,27 @@
       "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
       "chosen": "Dòng đang chọn",
       "replay": "Gửi lại",
+      "awaiting": "Chờ app trả lời",
       "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
-      "openTraffic": "Phía app"
+      "openTraffic": "Phía app",
+      "enlarge": "Phóng to",
+      "reduce": "Thu nhỏ",
+      "openDesk": "Vai và việc"
     },
     "quick": {
       "zalo": {
         "size": "Áo thun còn size M không?",
         "hours": "Tiệm mở cửa mấy giờ?",
         "picture": "Gửi một ảnh"
+      },
+      "meta": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Mấy giờ tiệm mở cửa?"
+      },
+      "agoda": {
+        "book": "Khách đặt phòng"
       }
     },
     "calls": {
@@ -1814,6 +2084,37 @@
         "send": "App trả lời khách",
         "markRead": "App đánh dấu đã đọc",
         "bookings": "App lấy đơn đặt phòng"
+      },
+      "meta": {
+        "message": "App trả lời khách",
+        "write": "App đã gửi lệnh tới Meta",
+        "remove": "App đã xoá trên Meta",
+        "read": "App đã đọc dữ liệu",
+        "typing": "App đang gõ",
+        "seen": "App đã xem",
+        "picture": "App gửi ảnh",
+        "buttons": "App gửi nút bấm",
+        "post": "App đăng bài",
+        "comment": "App trả lời bình luận",
+        "profile": "App đọc hồ sơ khách",
+        "hide": "App ẩn hoặc hiện bình luận",
+        "subscribe": "App đăng ký nhận webhook"
+      },
+      "dynamics365": {
+        "token": "App xin token",
+        "changes": "App đọc phần dữ liệu vừa đổi",
+        "read": "App đọc dữ liệu",
+        "create": "App tạo bản ghi",
+        "update": "App sửa bản ghi",
+        "delete": "App xoá bản ghi"
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Màn hình của Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Trang Facebook"
       }
     },
     "setup": {
@@ -1838,8 +2139,7 @@
             "hint": "Đầu trang OA"
           },
           "name": {
-            "title": "Tên OA",
-            "hint": ""
+            "title": "Tên OA"
           },
           "greeting": {
             "title": "Lời chào",
@@ -1850,16 +2150,13 @@
             "hint": "Tích vàng cạnh tên OA"
           },
           "kind": {
-            "title": "Ngành hàng",
-            "hint": ""
+            "title": "Ngành hàng"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "followers": {
-            "title": "Người quan tâm",
-            "hint": ""
+            "title": "Người quan tâm"
           }
         },
         "meta": {
@@ -1872,40 +2169,33 @@
             "hint": "Đầu Trang Facebook"
           },
           "name": {
-            "title": "Tên Trang",
-            "hint": ""
+            "title": "Tên Trang"
           },
           "kind": {
-            "title": "Hạng mục",
-            "hint": ""
+            "title": "Hạng mục"
           },
           "followers": {
-            "title": "Người theo dõi",
-            "hint": ""
+            "title": "Người theo dõi"
           },
           "verified": {
             "title": "Dấu đã xác minh",
             "hint": "Tích xanh cạnh tên Trang"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           },
           "greeting": {
             "title": "Lời chào",
             "hint": "Chỉ hiện ở Preview"
           },
           "handle": {
-            "title": "Tên người dùng",
-            "hint": ""
+            "title": "Tên người dùng"
           }
         },
         "tiktok": {
@@ -1914,20 +2204,16 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên",
-            "hint": ""
+            "title": "Tên"
           },
           "handle": {
-            "title": "TikTok ID",
-            "hint": ""
+            "title": "TikTok ID"
           },
           "description": {
-            "title": "Tiểu sử",
-            "hint": ""
+            "title": "Tiểu sử"
           },
           "followers": {
-            "title": "Follower",
-            "hint": ""
+            "title": "Follower"
           },
           "verified": {
             "title": "Tích xanh đã xác minh",
@@ -1936,16 +2222,13 @@
         },
         "google": {
           "name": {
-            "title": "Tên doanh nghiệp",
-            "hint": ""
+            "title": "Tên doanh nghiệp"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           }
         },
         "telegram": {
@@ -1954,12 +2237,29 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên bot",
-            "hint": ""
+            "title": "Tên bot"
           },
           "handle": {
             "title": "Tên người dùng",
             "hint": "Kết thúc bằng bot"
+          }
+        },
+        "agoda": {
+          "logo": {
+            "title": "Ảnh chỗ nghỉ",
+            "hint": "Ảnh vuông"
+          },
+          "name": {
+            "title": "Tên chỗ nghỉ",
+            "hint": "Tên khách sạn trên Agoda"
+          },
+          "address": {
+            "title": "Địa chỉ",
+            "hint": "Một dòng"
+          },
+          "propertyId": {
+            "title": "Mã chỗ nghỉ",
+            "hint": "4 đến 10 chữ số, không trùng giữa hai tiệm"
           }
         }
       },
@@ -2000,24 +2300,323 @@
       }
     },
     "desk": {
-      "agoda": {
-        "heading": "Đơn đặt phòng của khách sạn",
-        "empty": "Chưa có đơn đặt phòng",
-        "emptyHint": "Chọn việc Khách đặt phòng, đơn sẽ hiện ở đây.",
-        "title": "Đơn {number}, {guest}",
-        "detail": "Nhận phòng {arrival}, trả phòng {departure}, {adults} người lớn",
-        "said": {
-          "guest": "Khách: {text}",
-          "property": "Khách sạn: {text}",
-          "agoda": "Agoda: {text}"
+      "kinds": "Loại bản ghi",
+      "nothing": "Chưa có bản ghi nào",
+      "dynamics365": {
+        "title": "Sales Hub",
+        "failed": "Không làm được: {job}",
+        "money": "{value, number} đ",
+        "active": "Đang dùng",
+        "inactive": "Ngừng dùng",
+        "kinds": {
+          "lead": "Khách tiềm năng",
+          "opportunity": "Cơ hội",
+          "contact": "Liên hệ",
+          "account": "Công ty"
         },
-        "unacknowledged": "Khách sạn chưa xác nhận",
+        "empty": {
+          "lead": "Chưa có khách tiềm năng nào",
+          "opportunity": "Chưa có cơ hội bán hàng nào",
+          "contact": "Chưa có người liên hệ nào",
+          "account": "Chưa có công ty nào"
+        },
+        "fields": {
+          "telephone1": "Điện thoại",
+          "emailaddress1": "Email",
+          "description": "Lời nhắn",
+          "jobtitle": "Chức danh",
+          "address1_city": "Thành phố",
+          "closeprobability": "Khả năng thành công (%)",
+          "actualclosedate": "Ngày chốt"
+        },
+        "leadStatus": {
+          "1": "Mới",
+          "2": "Đã liên hệ",
+          "3": "Đã thành cơ hội",
+          "4": "Mất khách",
+          "5": "Không liên lạc được",
+          "6": "Không còn quan tâm",
+          "7": "Đã huỷ"
+        },
+        "dealStatus": {
+          "1": "Đang theo",
+          "2": "Tạm hoãn",
+          "3": "Bán được",
+          "4": "Khách huỷ",
+          "5": "Mất vào tay đối thủ"
+        },
+        "stage": {
+          "0": "Đánh giá",
+          "1": "Phát triển",
+          "2": "Đề xuất",
+          "3": "Chốt"
+        },
+        "jobs": {
+          "qualify": "Chuyển thành cơ hội",
+          "contacted": "Đã liên hệ",
+          "lost": "Mất khách",
+          "won": "Bán được",
+          "sold": "Mất khách",
+          "stage": "Sang bước {stage}",
+          "edit": "Sửa",
+          "delete": "Xoá"
+        },
+        "closed": {
+          "lead": "Khách này đã đóng nên không còn việc nào.",
+          "opportunity": "Cơ hội này đã đóng nên không còn việc nào."
+        },
+        "app": {
+          "app": "Dynamics 365",
+          "hub": "Sales Hub",
+          "new": "+ New",
+          "rows": "Rows",
+          "nothing": "We didn't find anything to show here",
+          "saved": "- Saved",
+          "owner": "Owner",
+          "status": "Status",
+          "summary": "Summary",
+          "details": "Details",
+          "related": "Related",
+          "timeline": "Timeline",
+          "createdOn": "Created On",
+          "modifiedOn": "Modified on",
+          "active": "Active",
+          "process": "Lead to Opportunity Sales Process",
+          "lostStage": "Disqualified",
+          "qualify": "Qualify",
+          "develop": "Develop",
+          "propose": "Propose",
+          "close": "Close",
+          "contacted": "Contacted",
+          "disqualify": "Disqualify",
+          "closeWon": "Close as won",
+          "closeLost": "Close as lost",
+          "nextStage": "Next Stage",
+          "edit": "Edit",
+          "delete": "Delete",
+          "back": "Back",
+          "readOnly": "Read-only This record's status",
+          "won": "Won",
+          "lost": "Lost",
+          "lead": "Leads",
+          "contact": "Contacts",
+          "account": "Accounts",
+          "opportunity": "Opportunities",
+          "one_lead": "Lead",
+          "one_contact": "Contact",
+          "one_account": "Account",
+          "one_opportunity": "Opportunity",
+          "view_lead": "My Open Leads",
+          "view_contact": "My Active Contacts",
+          "view_account": "My Active Accounts",
+          "view_opportunity": "My Open Opportunities",
+          "name": "Name",
+          "topic": "Topic",
+          "reason": "Status Reason",
+          "phone": "Business Phone",
+          "email": "Email",
+          "company": "Company Name",
+          "jobtitle": "Job Title",
+          "firstname": "First Name",
+          "lastname": "Last Name",
+          "city": "Address 1: City",
+          "accountName": "Account Name",
+          "contactName": "Contact",
+          "estimated": "Est. revenue",
+          "estimatedDate": "Est. close date",
+          "actual": "Actual revenue",
+          "closedDate": "Actual Close Date",
+          "website": "Website",
+          "home": "Home",
+          "activities": "Activities",
+          "dashboards": "Dashboards",
+          "competitors": "Competitors",
+          "quotes": "Quotes",
+          "orders": "Orders",
+          "invoices": "Invoices",
+          "products": "Products",
+          "qualifyTitle": "Qualify lead",
+          "qualifyIntro": "Create or link related records for this lead.",
+          "qualified": "Lead qualified",
+          "linked": "The following records have been linked.",
+          "finish": "Finish",
+          "auto": "will be automatically created as per org settings.",
+          "closeTitle": "Close opportunity",
+          "closeIntro": "Provide the following information about why this opportunity is being closed.",
+          "ok": "OK",
+          "cancel": "Cancel",
+          "save": "Save and Close",
+          "quick": "Quick Create",
+          "editTitle": "Edit",
+          "loading": "Loading...",
+          "notPlayed": "Chưa có trong bản mô phỏng",
+          "statuses": {
+            "lead": {
+              "1": "New",
+              "2": "Contacted",
+              "3": "Qualified",
+              "4": "Lost",
+              "5": "Cannot Contact",
+              "6": "No Longer Interested",
+              "7": "Canceled"
+            },
+            "opportunity": {
+              "1": "In Progress",
+              "2": "On Hold",
+              "3": "Won",
+              "4": "Canceled",
+              "5": "Out-Sold"
+            },
+            "contact": {
+              "1": "Active",
+              "2": "Inactive"
+            },
+            "account": {
+              "1": "Active",
+              "2": "Inactive"
+            }
+          },
+          "description": "Description",
+          "outcome": "Status Reason",
+          "won_choice": "Won",
+          "canceled": "Canceled",
+          "outsold": "Out-Sold"
+        },
+        "moment": "{at, date, short} {at, time, short}",
+        "day": "{at, date, short}"
+      },
+      "agoda": {
+        "title": "Agoda YCS",
+        "back": "Back",
+        "you": "You: {text}",
+        "agoda": "agoda: {text}",
+        "kinds": {
+          "bookings": "Reservations",
+          "messages": "Guest messages"
+        },
+        "empty": {
+          "bookings": "There are no other results that match your selected dates and filters.",
+          "messages": "No messages yet"
+        },
         "status": {
-          "booked": "Đã đặt",
-          "changed": "Đã đổi",
-          "cancelled": "Đã huỷ"
+          "confirmed": "Confirmed",
+          "amended": "Amended",
+          "cancelled": "Cancelled"
+        },
+        "jobs": {
+          "acknowledge": "Pending acknowledgment"
+        },
+        "home": {
+          "hello": "Hello, Partner",
+          "sales": "Sales",
+          "period": "So far this month",
+          "bookings": "Bookings",
+          "nights": "Room nights",
+          "rate": "Average daily rate ({currency})",
+          "revenue": "Revenue ({currency})",
+          "checkIns": "Check-ins",
+          "checkOuts": "Check-outs",
+          "cancelled": "Cancelled bookings",
+          "unread": "Unread conversations: {count}"
+        },
+        "search": {
+          "field": "Booking ID / Guest name",
+          "dates": "Check-in date",
+          "button": "Search",
+          "statuses": "All statuses",
+          "rooms": "All rooms",
+          "ratePlans": "All rate plans",
+          "channels": "All channels",
+          "payments": "All payment models"
+        },
+        "booking": {
+          "title": "Booking details",
+          "number": "ID: {number}",
+          "nights": "{count, plural, =1 {# night} other {# nights}}",
+          "adults": "{count, plural, =1 {# adult} other {# adults}}",
+          "room": "Deluxe Room",
+          "collect": "Agoda Collect",
+          "contact": "Contact guest",
+          "pending": "Pending acknowledgment",
+          "acknowledged": "Acknowledged",
+          "bookingInfo": "Booking Info",
+          "stayInfo": "Stay Info",
+          "priceInfo": "Price Info",
+          "fields": {
+            "guest": "Guest Name",
+            "from": "Stay Date From",
+            "to": "Stay Date To",
+            "bookedAt": "Booking Date and Time",
+            "nights": "Nights",
+            "adults": "Adults",
+            "rooms": "Rooms",
+            "roomType": "Room Type",
+            "total": "Total Rate",
+            "payment": "Payment Model"
+          },
+          "details": "View details"
+        },
+        "acknowledge": {
+          "title": "Acknowledgement",
+          "ask": "Please enter your acknowledgement code :",
+          "field": "please enter acknowledgement code",
+          "close": "Close",
+          "apply": "Apply"
+        },
+        "composer": {
+          "field": "Write a message to guest",
+          "send": "Send"
+        },
+        "menu": {
+          "title": "Menu",
+          "manage": "Manage your property",
+          "active": "Active",
+          "reviews": "Guest reviews",
+          "performance": "Performance",
+          "rates": "Rates and availability",
+          "property": "Property",
+          "finance": "Finance",
+          "resources": "Resources",
+          "settings": "Settings",
+          "account": "Account: {name}",
+          "view": "View on Agoda",
+          "change": "Change property"
+        },
+        "failed": "Không làm được: {job}",
+        "notHere": "Chưa có trong bản mô phỏng",
+        "month": {
+          "0": "Jan",
+          "1": "Feb",
+          "2": "Mar",
+          "3": "Apr",
+          "4": "May",
+          "5": "Jun",
+          "6": "Jul",
+          "7": "Aug",
+          "8": "Sep",
+          "9": "Oct",
+          "10": "Nov",
+          "11": "Dec"
+        },
+        "tabs": {
+          "home": "Dashboard",
+          "calendar": "Calendar",
+          "messages": "Messages",
+          "menu": "More"
+        },
+        "guest": {
+          "who": "Khách",
+          "change": "Đổi lịch, thêm 1 đêm",
+          "cancel": "Hủy đặt phòng",
+          "early": "Hỏi nhận phòng sớm",
+          "text": {
+            "early": "Mình có thể nhận phòng sớm lúc 11 giờ được không?",
+            "late": "Mình đến muộn, khoảng 1 giờ sáng được không?"
+          },
+          "late": "Báo đến muộn"
         }
-      }
+      },
+      "aside": "Việc khác"
     }
   },
   "phones": {
@@ -2057,7 +2656,6 @@
       "unfollow": "Bỏ theo dõi",
       "info": "Thông tin",
       "profile": "Xem trang",
-      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
       "thread": "Cuộc trò chuyện Messenger",
       "add": "Thêm",
       "camera": "Chụp ảnh",
@@ -2066,7 +2664,62 @@
       "placeholder": "Nhắn tin",
       "emoji": "Biểu tượng cảm xúc",
       "like": "Thích",
-      "send": "Gửi"
+      "send": "Gửi",
+      "typing": "Trang đang gõ",
+      "seen": "Trang đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "sentNow": "Đã gửi",
+      "screen": "Messenger"
+    },
+    "instagram": {
+      "back": "Quay lại",
+      "call": "Gọi thoại",
+      "video": "Gọi video",
+      "profile": "Xem trang cá nhân",
+      "thread": "Tin nhắn",
+      "camera": "Máy ảnh",
+      "record": "Tin nhắn thoại",
+      "picture": "Gửi ảnh",
+      "emoji": "Nhãn dán",
+      "placeholder": "Nhắn tin...",
+      "send": "Gửi",
+      "typing": "Đang gõ",
+      "seen": "Đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "facts": "{followers} người theo dõi",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Quay lại",
+      "search": "Tìm kiếm",
+      "more": "Tùy chọn khác",
+      "followers": "người theo dõi",
+      "message": "Nhắn tin",
+      "follow": "Theo dõi",
+      "tabs": "Các mục của Trang",
+      "posts": "Bài viết",
+      "about": "Giới thiệu",
+      "photos": "Ảnh",
+      "empty": "Trang chưa có bài viết nào.",
+      "like": "Thích",
+      "comment": "Bình luận",
+      "share": "Chia sẻ",
+      "photo": "Ảnh của bài viết",
+      "cover": "Ảnh bìa",
+      "sheet": "Bình luận",
+      "close": "Đóng bình luận",
+      "author": "Tác giả",
+      "reply": "Trả lời",
+      "cancel": "Huỷ",
+      "write": "Viết bình luận...",
+      "send": "Gửi bình luận",
+      "answering": "Đang trả lời {name}",
+      "comments": "{count, plural, other {# bình luận}}",
+      "screen": "Trang Facebook"
     }
   },
   "preview": {
@@ -2098,6 +2751,12 @@
       "kind": "Cửa hàng",
       "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Trang Facebook"
+    }
   }
 }
