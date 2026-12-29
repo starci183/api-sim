@@ -1,54 +1,77 @@
 import {
+    Accordion,
     Button,
     CodeBlock,
     DescriptionList,
-    Disclosure,
+    Heading,
+    Section,
     Stack,
     Text,
     type CodeBlockLabels,
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { LogLineView } from "@/modules/types"
+import type { LogDetailView, LogFold } from "@/modules/types"
 
-/** What one line of the log draws. */
+/** What one open line of the log draws. */
 type LogLineProps = {
-    readonly line: LogLineView
+    readonly detail: LogDetailView
+    /** Names the figures. */
+    readonly factsLabel: string
+    /** Names the group of folds. */
+    readonly foldsLabel: string
     readonly replayLabel: string
     readonly codeLabels: Partial<CodeBlockLabels>
     readonly isReplaying: boolean
-    readonly onReplay: (id: string) => void
+    /** Set where the button stands in the body; a phone keeps it at the foot of the screen instead. */
+    readonly onReplay?: (id: string) => void
 }
 
-/** One row of the log that opens to its headers, bodies, signed text and retries. */
+/** What one fold opens to. */
+const blocksOf = (fold: LogFold, codeLabels: Partial<CodeBlockLabels>): ReactElement => (
+    <Stack gap="inline">
+        {fold.blocks.map((block) => (
+            <CodeBlock
+                key={block.id}
+                title={block.title}
+                code={block.code}
+                language={block.language}
+                labels={codeLabels}
+                maxLines={20}
+            />
+        ))}
+    </Stack>
+)
+
+/** One open line of the log: the verdict first, then the button, the figures and the raw text folded. */
 export const LogLine = (props: LogLineProps): ReactElement => (
-    <Disclosure
-        title={props.line.title}
-        {...(props.line.reason === "" ? {} : { summary: <Text tone="danger">{props.line.reason}</Text> })}
-        body={
-            <Stack gap="row" align="start">
-                <DescriptionList items={[...props.line.facts]} />
-                {props.line.replayId === "" ? null : (
-                    <Button
-                        variant="border"
-                        isPending={props.isReplaying}
-                        onPress={() => props.onReplay(props.line.replayId)}
-                    >
-                        {props.replayLabel}
-                    </Button>
-                )}
-                <Stack gap="inline">
-                    {props.line.blocks.map((block) => (
-                        <CodeBlock
-                            key={block.id}
-                            title={block.title}
-                            code={block.code}
-                            language={block.language}
-                            labels={props.codeLabels}
-                            maxLines={20}
-                        />
-                    ))}
-                </Stack>
-            </Stack>
-        }
-    />
+    <Stack gap="section">
+        <Stack gap="row" align="start">
+            <Heading level={3}>{props.detail.verdict}</Heading>
+            {props.detail.tries === "" ? null : <Text tone="muted">{props.detail.tries}</Text>}
+            {props.onReplay === undefined || props.detail.replayId === "" ? null : (
+                <Button
+                    variant={props.detail.isReplayMain ? "primary" : "border"}
+                    isPending={props.isReplaying}
+                    onPress={() => props.onReplay?.(props.detail.replayId)}
+                >
+                    {props.replayLabel}
+                </Button>
+            )}
+        </Stack>
+        <Section ariaLabel={props.factsLabel}>
+            <DescriptionList items={[...props.detail.facts]} isDivided={false} />
+        </Section>
+        <Accordion
+            label={props.foldsLabel}
+            headingLevel={3}
+            allowsMultipleExpanded
+            defaultExpandedIds={[...props.detail.openFolds]}
+            items={props.detail.folds.map((fold) => ({
+                id: fold.id,
+                title: fold.title,
+                summary: fold.summary,
+                content: blocksOf(fold, props.codeLabels),
+            }))}
+        />
+    </Stack>
 )

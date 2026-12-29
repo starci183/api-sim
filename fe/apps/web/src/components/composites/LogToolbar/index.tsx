@@ -1,0 +1,76 @@
+import { Cluster, SearchField, Select, Switch, Tabs, Text } from "@starci/grammar/common"
+import type { ReactElement } from "react"
+import { vendorLogoSources } from "@/components/leaves/VendorLogo"
+import type { LogRowView } from "@/modules/types"
+
+/** One choice of a filter. */
+export interface LogFilterOption {
+    readonly id: string
+    readonly label: string
+}
+
+/** What the filters of the log draw and report. */
+type LogToolbarProps = {
+    readonly kindLabel: string
+    readonly kind: string
+    readonly kinds: ReadonlyArray<LogFilterOption>
+    readonly searchLabel: string
+    readonly clearLabel: string
+    readonly query: string
+    readonly vendorLabel: string
+    readonly vendor: string
+    readonly vendors: ReadonlyArray<LogFilterOption>
+    /** The vendor whose logo stands in the select, or nothing for all of them. */
+    readonly vendorMark: LogRowView["vendor"]
+    readonly failedLabel: string
+    readonly isFailedOnly: boolean
+    readonly isLoading: boolean
+    readonly onKind: (kind: string) => void
+    readonly onSearch: (query: string) => void
+    readonly onVendor: (vendor: string) => void
+    readonly onFailedOnly: (isFailedOnly: boolean) => void
+}
+
+/** The one row of filters above the log: kind, search, vendor and failures only. */
+export const LogToolbar = (props: LogToolbarProps): ReactElement => (
+    <Cluster gap="row" align="center" wrap>
+        <Tabs
+            kind="filter"
+            shape="pill"
+            label={props.kindLabel}
+            items={[...props.kinds]}
+            selectedKey={props.kind}
+            onSelect={props.onKind}
+        />
+        <SearchField
+            label={props.searchLabel}
+            isLabelHidden
+            placeholder={props.searchLabel}
+            value={props.query}
+            onValueChange={props.onSearch}
+            clearLabel={props.clearLabel}
+            measure="toolbar"
+            isLoading={props.isLoading}
+        />
+        <Select
+            label={props.vendorLabel}
+            isLabelHidden
+            options={[...props.vendors]}
+            value={props.vendor}
+            onValueChange={(value) => props.onVendor(value ?? "")}
+            isLoading={props.isLoading}
+            {...(props.vendorMark === undefined ? {} : { icon: vendorLogoSources[props.vendorMark] })}
+        />
+        <Cluster gap="inline" align="center">
+            <Switch
+                label={props.failedLabel}
+                isLabelHidden
+                kind="compact"
+                isSelected={props.isFailedOnly}
+                onSelectedChange={props.onFailedOnly}
+                isLoading={props.isLoading}
+            />
+            <Text as="span">{props.failedLabel}</Text>
+        </Cluster>
+    </Cluster>
+)

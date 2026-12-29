@@ -2,56 +2,60 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useVendors } from "@/hooks/sim"
-import { mapSlot, useSlotLabels } from "@/hooks/slot"
-import { VENDOR_IDS } from "@/modules/config"
+import { useIsPhone, useOverviewView } from "@/hooks/sim"
+import { useSlotLabels } from "@/hooks/slot"
 import { APP_ROUTES } from "@/modules/routes"
 import { OverviewBase } from "./component"
 
-/** The first screen: how to connect an app, and what each vendor is doing now. */
+/** The first screen: what is failing, what each vendor is doing now, and how to connect on a first visit. */
 export const Overview = (): ReactElement => {
     const t = useTranslations("app.overview")
-    const modes = useTranslations("app.modes")
     const code = useTranslations("app.code")
     const labelsOf = useSlotLabels()
-    const { slot, origins, reload } = useVendors()
+    const isPhone = useIsPhone()
+    const read = useOverviewView()
     const codeLabels = { copy: code("copy"), copied: code("copied"), copyError: code("copyError") }
-    const steps = [t("steps.address"), t("steps.webhook"), t("steps.try")]
     return (
         <OverviewBase
             props={{
                 words: {
-                    stepsTitle: t("stepsTitle"),
-                    vendorsTitle: t("vendorsTitle"),
-                    originsTitle: t("originsTitle"),
-                    originsHint: t("originsHint"),
-                    address: t("address"),
-                    ...codeLabels,
+                    attention: t("attention.title"),
+                    steps: t("steps.title"),
+                    stepDone: t("steps.done"),
+                    vendors: t("vendorsTitle"),
+                    shared: t("shared"),
+                    vendor: t("columns.vendor"),
+                    address: t("columns.address"),
+                    webhook: t("columns.webhook"),
+                    latest: t("columns.latest"),
+                    mode: t("columns.mode"),
+                    open: t("columns.open"),
+                    webhookMissing: t(isPhone ? "webhookMissingPhone" : "webhookMissing"),
+                    neverSent: t("neverSent"),
+                    copied: code("copied"),
+                    copyError: code("copyError"),
+                    connect: t("connect.label"),
+                    connectTitle: t("connect.title"),
+                    connectDescription: t("connect.description"),
+                    connectHref: APP_ROUTES.connect,
+                    origins: t("originsTitle"),
+                    originsCount: t("domains", { count: read.origins?.count ?? 0 }),
                 },
-                steps: steps.map((description, index) => ({
-                    id: String(index),
-                    term: String(index + 1),
-                    description,
-                })),
-                vendors: mapSlot(slot, (vendors) =>
-                    vendors.map((vendor) => {
-                        const id = VENDOR_IDS.find((each) => each === vendor.id)
-                        const webhook = vendor.webhookUrl === "" ? t("webhookMissing") : vendor.webhookUrl
-                        return {
-                            id: vendor.id,
-                            title: vendor.title,
-                            origin: vendor.origin,
-                            summary: `${t("mode")}: ${modes(vendor.mode.mode)} · ${t("webhook")}: ${webhook}`,
-                            href: id ? APP_ROUTES[id] : APP_ROUTES.overview,
-                            openLabel: t("open", { name: vendor.title }),
-                        }
-                    }),
-                ),
-                labels: labelsOf(t("empty")),
-                origins,
+                vendors: read.slot,
+                labels: { ...labelsOf(t("empty")), error: t("error") },
+                attention: read.attention,
+                steps: read.steps,
+                origins: read.origins?.code ?? "",
                 codeLabels,
+                isPhone,
+                isReplaying: read.isReplaying,
+                isRestoring: read.isRestoring,
             }}
-            on={{ retry: reload }}
+            on={{
+                command: (command) =>
+                    "replay" in command ? read.replay(command.replay) : read.restore(command.restore),
+                retry: read.reload,
+            }}
         />
     )
 }
