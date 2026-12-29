@@ -14,9 +14,9 @@ parts:
   header:
     title: Đầu trang
     actions: [Tài liệu, GitHub, Đăng nhập]
-    component: SiteHeader
+    component: TopBar
     pick: none
-    why: Trang đứng ngoài khung công cụ, chỉ cần tên, hai chỗ để đi và lối đăng nhập
+    why: Ba lối đều là liên kết thường; trên điện thoại hai liên kết vào menu, Đăng nhập luôn đứng ngoài
   footer:
     title: Chân trang
     component: Footer

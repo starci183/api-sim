@@ -34,7 +34,14 @@ shapes:
     title: Chờ người đọc điền
     has: [google, form, door]
     loading: false
-    covers: [Google tắt, đăng ký đóng, đang chuyển sang Google, đang đăng nhập]
+    covers:
+      [
+        chưa biết Google có bật không nên giữ sẵn chỗ của nút,
+        Google tắt,
+        đăng ký đóng,
+        đang chuyển sang Google,
+        đang đăng nhập,
+      ]
   refused:
     title: Chưa vào được
     has: [problem, google, form, door]

@@ -1,0 +1,22 @@
+schema: 2
+kind: block
+title: Địa chỉ không có
+area: errors
+source: fe/apps/web/src/components/blocks/MissingNotice
+at: /khong-co
+purpose: Người gõ sai địa chỉ biết ngay là không có trang này và có một lối về nơi mình mở được.
+parts:
+  notice:
+    title: Bức tranh, một câu và một nút
+    actions: [Về Tổng quan, Về trang chủ]
+    component: EmptyNotice
+    pick: "empty-state.choose.cause:system-page"
+    why: Người đã đăng nhập về Tổng quan, khách về trang giới thiệu vì chưa mở được Tổng quan
+shapes:
+  missing:
+    title: Không có trang này
+    has: [notice]
+    loading: false
+    covers: [chưa đăng nhập, đã đăng nhập]
+considered: []
+review: null
