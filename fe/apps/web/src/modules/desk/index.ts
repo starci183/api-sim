@@ -4,3 +4,4 @@ import { readDynamicsDesk } from "./dynamics365"
 
 /** How the records of each vendor without a phone of its own are read. A vendor with an entry here has a desk. */
 export const DESKS: Readonly<Partial<Record<VendorId, DeskReader>>> = { dynamics365: readDynamicsDesk }
+export { goToPage, openKind, openRow, screenOf, startPlace, stepBack, waitFor } from "./place"

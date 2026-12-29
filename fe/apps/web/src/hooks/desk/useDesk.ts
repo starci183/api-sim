@@ -19,11 +19,12 @@ export interface DeskRead {
     readonly newRowIds: ReadonlyArray<string>
     readonly isPending: boolean
     readonly failed: DeskFailure | null
-    readonly press: (rowId: string, job: DeskJob) => void
+    /** Runs a job; resolves false when it could not be done. */
+    readonly press: (rowId: string, job: DeskJob) => Promise<boolean>
     readonly reload: () => void
 }
 
-const EMPTY: DeskData = { title: "", organization: "", address: "", kinds: [] }
+const EMPTY: DeskData = { state: null, title: "", organization: "", address: "", kinds: [] }
 
 /** The records of one vendor at the chosen shop, and the jobs of their rows. */
 export const useDesk = (vendor: VendorId): DeskRead => {
@@ -39,15 +40,15 @@ export const useDesk = (vendor: VendorId): DeskRead => {
     const desk = DESKS[vendor]?.(read.data?.state, words) ?? EMPTY
     const ids = read.data === undefined ? undefined : desk.kinds.flatMap((kind) => kind.rows.map((row) => row.id))
     const isNew = useArrivals(vendor, ids)
-    const press = async (rowId: string, job: DeskJob): Promise<void> => {
+    const press = async (rowId: string, job: DeskJob): Promise<boolean> => {
         setFailed(null)
         if (job.ask !== null) {
             pick({ vendor, actionId: job.ask.actionId, values: job.ask.values })
             // on a phone the form is behind the side drawer; beside the desk it stands already
             if (isPhone) open("cast")
-            return
+            return true
         }
-        if (job.run === null) return
+        if (job.run === null) return false
         const { action, body } = job.run
         const outcome = await write({
             run: () => post.trigger({ path: `/_sim/${vendor}/${action}`, body }),
@@ -55,13 +56,14 @@ export const useDesk = (vendor: VendorId): DeskRead => {
         })
         if (outcome === undefined) setFailed({ rowId, label: t("failed", { job: job.label }) })
         await read.mutate()
+        return outcome !== undefined
     }
     return {
         slot: mapSlot(slotOfSwr(read), () => desk),
         newRowIds: (ids ?? []).filter((id) => isNew(id)),
         isPending: post.isMutating,
         failed,
-        press: (rowId, job) => void press(rowId, job),
+        press,
         reload: () => void read.mutate(),
     }
 }

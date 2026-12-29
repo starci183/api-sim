@@ -39,7 +39,7 @@ export const VendorDesk = (props: VendorDeskProps): ReactElement | null => {
                     setRowId(undefined)
                 },
                 openRow: setRowId,
-                press: desk.press,
+                press: (rowId, job) => void desk.press(rowId, job),
                 retry: desk.reload,
             }}
         />

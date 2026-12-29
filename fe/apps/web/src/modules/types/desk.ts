@@ -1,3 +1,4 @@
+import type { DynamicsStateData } from "./desk-dynamics365"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -51,6 +52,8 @@ export interface DeskKind {
 
 /** The desk of one vendor at one shop. */
 export interface DeskData {
+    /** The vendor's records as its own parser read them, for a skin that needs numbers and lines; null when unread. */
+    readonly state: DynamicsDeskState | null
     readonly title: string
     readonly organization: string
     /** The address of the shop at the vendor, for a skin that draws a browser. */
@@ -63,3 +66,9 @@ export type DeskWords = (key: string, values?: Readonly<Record<string, string | 
 
 /** Makes the desk of a vendor from the data the simulator holds of the shop. */
 export type DeskReader = (state: unknown, words: DeskWords) => DeskData
+
+/** The parsed records of one vendor. A vendor with a skin adds its own beside it in `DeskData.state`; a skin narrows by `vendor`. */
+export interface DynamicsDeskState {
+    readonly vendor: "dynamics365"
+    readonly data: DynamicsStateData
+}

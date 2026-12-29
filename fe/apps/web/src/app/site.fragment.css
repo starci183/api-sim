@@ -517,3 +517,35 @@
         animation: none;
     }
 }
+
+/* A screen of a vendor's skin coming in. */
+.site-desk-motion {
+    width: 100%;
+    height: 100%;
+}
+
+.site-desk-motion[data-motion="push"] {
+    animation: site-desk-push 250ms ease-out;
+}
+
+.site-desk-motion[data-motion="sheet"] {
+    animation: site-desk-sheet 250ms ease-out;
+}
+
+@keyframes site-desk-push {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes site-desk-sheet {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-desk-motion[data-motion] {
+        animation: none;
+    }
+}

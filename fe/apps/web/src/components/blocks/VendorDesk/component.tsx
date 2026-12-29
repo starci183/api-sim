@@ -35,6 +35,7 @@ export type VendorDeskBaseProps = { readonly props: VendorDeskView; readonly on:
 /** The desk drawn as bones. */
 const BONES: DeskData = {
     title: "xxxxxxxxxxxx",
+    state: null,
     organization: "xxxxxxxxxxxxxxxxxxxx",
     address: "",
     kinds: [

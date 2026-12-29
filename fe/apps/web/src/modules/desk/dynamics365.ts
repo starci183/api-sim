@@ -1,5 +1,14 @@
-import type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords, SimulationActionBody } from "@/modules/types"
-import { dynamicsStateOf, type DynamicsStateRow } from "@/modules/vendor-state"
+import type {
+    DeskData,
+    DeskJob,
+    DeskKind,
+    DeskReader,
+    DeskRow,
+    DeskWords,
+    SimulationActionBody,
+    DynamicsStateRow,
+} from "@/modules/types"
+import { dynamicsStateOf } from "@/modules/vendor-state"
 import type { BadgeTone } from "@starci/grammar/common"
 
 const LAST_STAGE = 3
@@ -179,6 +188,7 @@ export const readDynamicsDesk: DeskReader = (state, words): DeskData => {
     const data = dynamicsStateOf(state)
     const tables = data?.tables ?? { lead: [], contact: [], account: [], opportunity: [] }
     return {
+        state: data ? { vendor: "dynamics365", data } : null,
         title: words("title"),
         organization: data ? joined(data.organizationName, `${data.environment}.crm.dynamics.com`) : "",
         address: data ? `${data.environment}.crm.dynamics.com` : "",
