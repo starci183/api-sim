@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { InjectSimActivity, type SimActivityService } from "@modules/platform/sim-activity"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { clockOwner, shopOfConnection } from "./connection.policy"
@@ -22,6 +23,7 @@ export class SimulationContextsService {
         private readonly origins: VendorOriginsService,
         private readonly webhooks: VendorWebhooksService,
         private readonly waits: VendorWaitsService,
+        @InjectSimActivity() private readonly activity: SimActivityService,
     ) {
         webhooks.useContexts((vendorId, connection) => this.of(vendorId, connection))
     }
@@ -72,6 +74,13 @@ export class SimulationContextsService {
                     () => {
                         work(this.of(vendorId, connection))
                         store.touch()
+                        this.activity.publish({
+                            type: "state",
+                            vendor: vendorId,
+                            shop: shopId,
+                            what: "later",
+                            id: null,
+                        })
                     },
                     clockOwner(vendorId, connection),
                 )
