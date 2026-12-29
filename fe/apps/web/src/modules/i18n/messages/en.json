@@ -1622,7 +1622,7 @@
       "restore": "Back to real time",
       "reset": "Clear {vendor}'s data",
       "resetTitle": "Clear {vendor}'s data?",
-      "resetDescription": "{vendor}'s test data and log go back to the start, for everyone who shares this installation. This cannot be undone.",
+      "resetDescription": "{vendor}'s test data and log at the shop you are looking at go back to the start, for everyone who shares this installation. This cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",

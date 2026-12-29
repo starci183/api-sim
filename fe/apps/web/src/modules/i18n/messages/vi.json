@@ -1622,7 +1622,7 @@
       "restore": "Về giờ thật",
       "reset": "Xoá dữ liệu {vendor}",
       "resetTitle": "Xoá dữ liệu {vendor}?",
-      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
+      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} ở cửa hàng đang mở trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
       "cancel": "Thôi",
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",
