@@ -1,5 +1,5 @@
-{"data":{"settings":"d440fff94e8a9d710df3728a"},"findings":[],"hash":"ba38642cf7f3367648327f82fd7e9d3ab536eb6640aa63c5edb920a13c161f4d","path":"docs/guide/mdx-components.ts","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"d440fff94e8a9d710df3728a"},"findings":[],"hash":"fec0d5b638570c6282072311a6641cef307832cd949985f080e6387b621898da","path":"docs/guide/next.config.ts","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"7e69ca956b92280a1452e7f9"},"findings":[],"hash":"3b2cb5aae94eda4d19b1ef5a62d7990cee6628e285879ed025442d767d911959","path":"docs/guide/package.json","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"d440fff94e8a9d710df3728a"},"findings":[],"hash":"a19442d9437ff548bdcf9bcdbb2e7d7f0a220231c97a81b09aaee054c81690a6","path":"docs/guide/proxy.ts","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"7e69ca956b92280a1452e7f9"},"findings":[],"hash":"0877325946558d01d1ca5ce9d52f078fb8af750c6e70d9b96d8a7022cc2c9705","path":"docs/guide/tsconfig.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"e09c0517c53b898f4a1a03a2"},"findings":[],"hash":"ba38642cf7f3367648327f82fd7e9d3ab536eb6640aa63c5edb920a13c161f4d","path":"docs/guide/mdx-components.ts","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"e09c0517c53b898f4a1a03a2"},"findings":[],"hash":"fec0d5b638570c6282072311a6641cef307832cd949985f080e6387b621898da","path":"docs/guide/next.config.ts","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"ca4f072f4ece8b5352c0ee38"},"findings":[],"hash":"3b2cb5aae94eda4d19b1ef5a62d7990cee6628e285879ed025442d767d911959","path":"docs/guide/package.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"e09c0517c53b898f4a1a03a2"},"findings":[],"hash":"a19442d9437ff548bdcf9bcdbb2e7d7f0a220231c97a81b09aaee054c81690a6","path":"docs/guide/proxy.ts","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"ca4f072f4ece8b5352c0ee38"},"findings":[],"hash":"0877325946558d01d1ca5ce9d52f078fb8af750c6e70d9b96d8a7022cc2c9705","path":"docs/guide/tsconfig.json","step":"prettier","under":"d923457eb2da74f0"}
