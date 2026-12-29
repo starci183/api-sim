@@ -10,6 +10,8 @@ import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_VENDOR } from "@modules/domain/meta"
 import { SEPAY_VENDOR } from "@modules/domain/sepay"
 import { TELEGRAM_VENDOR } from "@modules/domain/telegram"
+import { HARAVAN_VENDOR } from "@modules/domain/haravan"
+import { SAPO_VENDOR } from "@modules/domain/sapo"
 import { TIKTOK_VENDOR } from "@modules/domain/tiktok"
 import { ZALO_VENDOR } from "@modules/domain/zalo"
 import { McpServerModule, type McpResponseSink } from "@modules/integrations/mcp"
@@ -25,6 +27,8 @@ export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
     TIKTOK_VENDOR,
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
+    HARAVAN_VENDOR,
+    SAPO_VENDOR,
 ]
 
 /** A refusal as a tool answers it. */

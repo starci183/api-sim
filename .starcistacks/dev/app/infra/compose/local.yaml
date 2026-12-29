@@ -160,6 +160,7 @@ services:
     ports:
       - "127.0.0.1:4901:4901"
       - "127.0.0.1:4911-4916:4911-4916"
+      - "127.0.0.1:4918-4919:4918-4919"
     volumes:
       - sim-data:/app/.sim
       - keys-api:/run/secrets:ro
