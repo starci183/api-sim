@@ -89,7 +89,9 @@ component_management:
         - "be/src/modules/platform/ids/**"
         - "be/src/modules/platform/logging/**"
         - "be/src/modules/platform/primitives/**"
+        - "be/src/modules/platform/realtime/**"
         - "be/src/modules/platform/retry/**"
+        - "be/src/modules/platform/sim-activity/**"
         - "be/src/modules/platform/simulation/**"
       statuses:
         - type: project
