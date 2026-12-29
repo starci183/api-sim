@@ -1724,6 +1724,7 @@
         "file": "App gửi tệp",
         "template": "App gửi tin theo mẫu",
         "upload": "App tải tệp lên",
+        "download": "App tải tệp về",
         "token": "App xin token",
         "user": "App đọc hồ sơ khách",
         "read": "App đọc dữ liệu OA",
@@ -1979,11 +1980,15 @@
       "kinds": {
         "image": "Ảnh",
         "sticker": "Nhãn dán",
-        "file": "Tệp",
-        "location": "Vị trí",
-        "template": "Tin theo mẫu"
+        "location": "Vị trí"
       },
-      "welcomeTitle": "{name} trên Zalo"
+      "welcomeTitle": "{name} trên Zalo",
+      "document": "Tài liệu",
+      "stickers": {
+        "smile": "Mặt cười",
+        "thanks": "Trái tim",
+        "ok": "Đồng ý"
+      }
     },
     "messenger": {
       "back": "Quay lại",
@@ -2098,8 +2103,8 @@
       "reference": "Mã tham chiếu",
       "balance": "Số dư sau giao dịch",
       "loading": "Đang tải",
-      "customerSide": "App ngân hàng của khách",
-      "shopSide": "SePay của cửa hàng",
+      "customerSide": "App ngân hàng",
+      "shopSide": "SePay",
       "sides": "Chọn màn"
     },
     "google": {

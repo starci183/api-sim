@@ -3,7 +3,7 @@ import type { ZaloStore, ZaloUpload } from "./zalo-store.contracts"
 import { zaloError, zaloOk } from "./zalo-answer.policy"
 import { formFile } from "./zalo-form.policy"
 import { zaloRoute } from "./zalo-route.policy"
-import { ZALO_STICKERS } from "./zalo.templates"
+import { ZALO_STICKER_SHAPES } from "./zalo.templates"
 
 const ID_HEX = 32
 const KEPT = 50
@@ -34,11 +34,11 @@ const upload = (kind: ZaloUpload["kind"]) =>
         return zaloOk(kind === "image" ? { attachment_id: kept.id } : { token: kept.id })
     })
 
-/** A plain drawing in place of a sticker. */
-const sticker = (label: string): SimulationResponse => ({
+/** The drawing of one sticker. */
+const sticker = (shapes: string): SimulationResponse => ({
     status: 200,
     headers: { "content-type": "image/svg+xml" },
-    body: `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><circle cx="60" cy="60" r="56" fill="gold"/><text x="60" y="66" text-anchor="middle" font-size="16">${label}</text></svg>`,
+    body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">${shapes}</svg>`,
 })
 
 const served: SimulationRoute<ZaloStore> = {
@@ -47,7 +47,8 @@ const served: SimulationRoute<ZaloStore> = {
     access: "open",
     handle: (request, context) => {
         const id = request.params.fileId ?? ""
-        if (ZALO_STICKERS.includes(id)) return sticker(id.replace("sticker-", ""))
+        const shapes = ZALO_STICKER_SHAPES.get(id)
+        if (shapes !== undefined) return sticker(shapes)
         const found = context.state.uploads.find((candidate) => candidate.id === id)
         if (!found) return { status: 404 }
         const headers = { "content-type": found.type, "x-content-type-options": "nosniff" }

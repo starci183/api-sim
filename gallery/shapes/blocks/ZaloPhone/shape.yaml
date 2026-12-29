@@ -8,7 +8,16 @@ purpose: Nhìn là biết khách thấy gì khi nhắn với Official Account, v
 parts:
   chat:
     title: Màn chat với OA trên điện thoại
-    actions: [Quan tâm, Bấm lời mời trong thẻ chào, Gõ và gửi]
+    actions:
+      [
+        Quan tâm,
+        Bấm lời mời trong thẻ chào,
+        Gõ và gửi,
+        Gửi ảnh,
+        Gửi nhãn dán,
+        "Gửi vị trí hay tài liệu",
+        Mở tệp app gửi,
+      ]
     component: Fragment
     pick: "fragment.choose.region:fragment"
     why: Đây là màn hình của Zalo, vẽ theo số đo của ảnh chụp; nút hãng có mà api-sim không làm thì đứng yên và báo là không dùng được
@@ -17,6 +26,15 @@ shapes:
     title: Màn chat
     has: [chat]
     loading: false
-    covers: [khách chưa quan tâm, "khách đã quan tâm, hàng Quan tâm biến mất", đang gõ thì ba nút cuối thành nút gửi]
+    covers:
+      [
+        khách chưa quan tâm,
+        "khách đã quan tâm, hàng Quan tâm biến mất",
+        đang gõ thì ba nút cuối thành nút gửi,
+        "có ảnh, nhãn dán, tệp, vị trí, tin theo mẫu",
+        đang mở khay nhãn dán,
+        đang mở khay gửi thêm,
+        tin vừa đến trượt vào một lần,
+      ]
 considered: []
 review: null

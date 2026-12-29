@@ -36,6 +36,7 @@ export const readZaloPreview = async (): Promise<PreviewFilling> => {
             { method: "POST", path: "/v4/oa/access_token", label: calls("token") },
             { method: "GET", path: "/v4/oa/permission", label: calls("permission") },
             { method: "GET", path: "/v3.0/oa/user/", label: calls("user") },
+            { method: "GET", path: "/files/", label: calls("download") },
             { method: "GET", path: "/", label: calls("read") },
         ],
     }

@@ -24,6 +24,13 @@ const NOT_FOUND = 404
 /** Whose call it is: a connection, or null when its credentials are no shop's. */
 type CallOwner = string | null
 
+/**
+ * A picture a page shows, such as a phone of a preview. Only a browser sends this header and no script can set it, so
+ * the call is not the tested app's: it gets no line of the log and spends no fault mode.
+ */
+const isShownPicture = ({ method, headers }: SimulationRequest): boolean =>
+    method === "GET" && headers["sec-fetch-dest"] === "image"
+
 const wire = (response: SimulationResponse): InboundAnswer => {
     const json = response.json === undefined ? null : Buffer.from(JSON.stringify(response.json))
     const body = json ?? Buffer.from(response.body ?? "")
@@ -72,6 +79,7 @@ export class VendorRequestsService {
         const { mode } = this.store.vendor(vendorId, connection).mode
         const response = await this.answer(vendor, call, request, connection)
         const answer = wire(response)
+        if (isShownPicture(request)) return answer
         this.log.add({
             vendor: vendorId,
             shop: owner === null ? "" : shopOfConnection(owner),
@@ -133,6 +141,7 @@ export class VendorRequestsService {
         request: SimulationRequest,
         connection: string,
     ): Promise<SimulationResponse> {
+        if (isShownPicture(request)) return await route.handle(request, this.contexts.of(vendor.id, connection))
         const record = this.store.vendor(vendor.id, connection)
         const effect: ApiEffect = apiEffect(record.mode, route.access)
         if (effect.used) record.mode = spendMode(record.mode)

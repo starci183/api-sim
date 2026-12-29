@@ -8,6 +8,8 @@ type PhoneButtonProps = {
     readonly label: string
     /** Left out for a button of the vendor's app that api-sim has nothing for: it stands there, takes no press and says it is not available. */
     readonly onPress?: () => void
+    /** Whether what it opens is open; left out for a button that opens nothing. */
+    readonly isOpen?: boolean
     /** It sends the form it stands in. */
     readonly isSubmit?: boolean
 }
@@ -18,6 +20,7 @@ export const PhoneButton = (props: PhoneButtonProps): ReactElement => (
         <button
             type={props.isSubmit === true ? "submit" : "button"}
             aria-label={props.label}
+            aria-expanded={props.isOpen}
             disabled={props.onPress === undefined && props.isSubmit !== true}
             onClick={props.onPress}
         >

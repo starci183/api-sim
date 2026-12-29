@@ -6,15 +6,23 @@ import { MessengerGlyphs, type MessengerGlyphName } from "@/components/leaves/Me
 import { MetaGlyphs, type MetaGlyphName } from "@/components/leaves/MetaGlyphs"
 import { TiktokGlyphs, type TiktokGlyphName } from "@/components/leaves/TiktokGlyphs"
 import { ZaloGlyphs, type ZaloGlyphName } from "@/components/leaves/ZaloGlyphs"
+import { ZaloTrayGlyphs, type ZaloTrayGlyphName } from "@/components/leaves/ZaloTrayGlyphs"
 import type { GlyphDrawing } from "@/modules/types"
 
 /** A glyph by the app it belongs to and what it means there. */
 export type PhoneGlyphName =
-    BankGlyphName | GoogleGlyphName | MessengerGlyphName | MetaGlyphName | TiktokGlyphName | ZaloGlyphName
+    | BankGlyphName
+    | GoogleGlyphName
+    | MessengerGlyphName
+    | MetaGlyphName
+    | TiktokGlyphName
+    | ZaloGlyphName
+    | ZaloTrayGlyphName
 
 /** The drawing of every glyph on the phones; a vendor adds its file here. */
 const PHONE_GLYPHS: Readonly<Record<PhoneGlyphName, GlyphDrawing>> = {
     ...ZaloGlyphs,
+    ...ZaloTrayGlyphs,
     ...MessengerGlyphs,
     ...MetaGlyphs,
     ...BankGlyphs,

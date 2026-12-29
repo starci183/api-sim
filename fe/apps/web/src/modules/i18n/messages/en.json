@@ -1724,6 +1724,7 @@
         "file": "App sent a file",
         "template": "App sent a template message",
         "upload": "App uploaded a file",
+        "download": "App downloaded a file",
         "token": "App asked for a token",
         "user": "App read the customer's profile",
         "read": "App read the account's data",
@@ -1979,11 +1980,15 @@
       "kinds": {
         "image": "Picture",
         "sticker": "Sticker",
-        "file": "File",
-        "location": "Location",
-        "template": "Template message"
+        "location": "Location"
       },
-      "welcomeTitle": "{name} on Zalo"
+      "welcomeTitle": "{name} on Zalo",
+      "document": "Document",
+      "stickers": {
+        "smile": "Smile",
+        "thanks": "Heart",
+        "ok": "OK"
+      }
     },
     "messenger": {
       "back": "Back",
@@ -2098,8 +2103,8 @@
       "reference": "Reference",
       "balance": "Balance after it",
       "loading": "Loading",
-      "customerSide": "The customer's bank app",
-      "shopSide": "The shop's SePay",
+      "customerSide": "Bank app",
+      "shopSide": "SePay",
       "sides": "Choose a screen"
     },
     "google": {
