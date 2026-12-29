@@ -3,6 +3,19 @@
   "api": 1,
   "checks": [
     {
+      "id": "vendor-workbench",
+      "run": "ext/rules/project/vendor-workbench.mts",
+      "why": "The web app builds the form of every vendor action from its schema and shows each webhook as it was sent; this gives the requests to the vendors' real actions and compares the bytes.",
+      "reads": [
+        "ext/rules/project/vendor-workbench.mts",
+        "fe/apps/web/src/modules/action-form",
+        "fe/apps/web/src/modules/webhook-text",
+        "fe/apps/web/src/modules/types",
+        "be/src/modules/domain",
+        "be/src/modules/platform"
+      ]
+    },
+    {
       "id": "connect-setup",
       "run": "ext/rules/project/connect-setup.mts",
       "why": "The connect AI page writes the setup text of each AI program and shows a new access key once; this checks the texts, the tool names against the contract, and that the key is let go of.",

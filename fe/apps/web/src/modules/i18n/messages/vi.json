@@ -770,5 +770,760 @@
       "stay": "Ở lại",
       "confirm": "Đóng"
     }
+  },
+  "workbench": {
+    "workspace": {
+      "tabs": "Màn của {vendor}",
+      "try": "Làm thử",
+      "settings": "Cấu hình",
+      "address": "Địa chỉ gọi",
+      "errorTitle": "Chưa đọc được dữ liệu {vendor}",
+      "errorHint": "Máy chủ giả lập không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
+      "retry": "Thử lại",
+      "empty": "Chưa có gì",
+      "actionsError": "Chưa đọc được các việc làm thử"
+    },
+    "copy": {
+      "copy": "Chép",
+      "copied": "Đã chép",
+      "error": "Chưa chép được",
+      "show": "Hiện khoá",
+      "hide": "Ẩn khoá"
+    },
+    "act": {
+      "action": "Việc",
+      "choosePerson": "Đổi",
+      "choosePersonLabel": "Đổi người đang đóng vai",
+      "failed": "Chưa làm được: {action}",
+      "pictureButton": "Chọn ảnh",
+      "pictureChosen": "Đã chọn ảnh",
+      "pictureRemove": "Bỏ ảnh",
+      "placeholder": "Chọn"
+    },
+    "actions": {
+      "sepay": {
+        "transfers": {
+          "label": "Chuyển khoản",
+          "role": "Khách chuyển tiền",
+          "fields": {
+            "amount": {
+              "label": "Số tiền (đồng)"
+            },
+            "content": {
+              "label": "Nội dung chuyển khoản",
+              "hint": "Mã bắt đầu bằng {prefix} được nhận là mã thanh toán."
+            },
+            "accountId": {
+              "label": "Tài khoản nhận"
+            },
+            "direction": {
+              "label": "Chiều tiền",
+              "choices": {
+                "in": "Tiền vào",
+                "out": "Tiền ra"
+              }
+            }
+          }
+        }
+      },
+      "meta": {
+        "messages": {
+          "label": "Khách nhắn tin",
+          "role": "Khách nhắn cho Trang",
+          "fields": {
+            "platform": {
+              "label": "Nơi nhắn"
+            },
+            "image": {
+              "label": "Gửi kèm ảnh mẫu",
+              "hint": "App nhận thêm một ảnh trong tin."
+            },
+            "picture": {
+              "label": "Ảnh của bạn",
+              "hint": "Thay ảnh mẫu, tối đa 1 MB."
+            }
+          }
+        },
+        "read": {
+          "label": "Đã đọc tin",
+          "fields": {}
+        },
+        "block": {
+          "label": "Chặn Trang",
+          "fields": {
+            "blocked": {
+              "label": "Khách làm gì",
+              "choices": {
+                "true": "Chặn",
+                "false": "Bỏ chặn"
+              }
+            }
+          }
+        },
+        "comments": {
+          "label": "Khách bình luận",
+          "role": "Khách bình luận bài của Trang",
+          "fields": {
+            "message": {
+              "label": "Bình luận"
+            },
+            "parentId": {
+              "label": "Trả lời bình luận",
+              "none": "Không, bình luận mới"
+            }
+          }
+        },
+        "comments-edit": {
+          "label": "Sửa bình luận",
+          "fields": {
+            "message": {
+              "label": "Nội dung mới"
+            }
+          }
+        },
+        "comments-delete": {
+          "label": "Xoá bình luận",
+          "fields": {}
+        },
+        "posts": {
+          "label": "Trang đăng bài",
+          "fields": {
+            "message": {
+              "label": "Nội dung bài"
+            },
+            "platform": {
+              "label": "Nơi đăng",
+              "choices": {
+                "messenger": "Facebook",
+                "instagram": "Instagram"
+              }
+            },
+            "image": {
+              "label": "Kèm ảnh mẫu",
+              "hint": "Bài đăng có thêm một ảnh."
+            }
+          }
+        },
+        "leads": {
+          "label": "Gửi biểu mẫu",
+          "role": "Khách điền biểu mẫu",
+          "fields": {}
+        },
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "role": "Người quản lý Trang",
+          "fields": {}
+        },
+        "verify": {
+          "label": "Xác minh webhook",
+          "fields": {}
+        }
+      },
+      "google": {
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "role": "Chủ tài khoản Google",
+          "fields": {}
+        },
+        "events": {
+          "label": "Đặt lịch hẹn",
+          "fields": {
+            "eventId": {
+              "label": "Lịch hẹn",
+              "none": "Tạo lịch hẹn mới"
+            }
+          }
+        },
+        "events-delete": {
+          "label": "Huỷ lịch hẹn",
+          "fields": {}
+        },
+        "cells": {
+          "label": "Sửa trang tính",
+          "fields": {
+            "value": {
+              "label": "Giá trị mới"
+            }
+          }
+        },
+        "files": {
+          "label": "Tạo tệp",
+          "role": "Chủ Drive",
+          "fields": {
+            "name": {
+              "label": "Tên tệp"
+            },
+            "text": {
+              "label": "Nội dung tệp"
+            }
+          }
+        },
+        "files-delete": {
+          "label": "Xoá tệp",
+          "fields": {}
+        }
+      },
+      "tiktok": {
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "role": "Chủ tài khoản TikTok",
+          "fields": {}
+        },
+        "publish-finish": {
+          "label": "Xong bài đăng",
+          "fields": {}
+        },
+        "revoke": {
+          "label": "Rút quyền app",
+          "fields": {
+            "profileId": {
+              "label": "Người rút quyền"
+            }
+          }
+        }
+      },
+      "zalo": {
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "fields": {}
+        },
+        "messages": {
+          "label": "Khách nhắn tin",
+          "role": "Khách nhắn cho OA Tiệm Mẫu",
+          "fields": {
+            "text_sticker": {
+              "label": "Mã nhãn dán",
+              "hint": "Để trống thì gửi nhãn dán mẫu."
+            },
+            "text_image": {
+              "label": "Lời kèm ảnh"
+            },
+            "text_file": {
+              "label": "Lời kèm tệp"
+            },
+            "picture": {
+              "label": "Ảnh của bạn",
+              "hint": "Không chọn thì gửi ảnh mẫu. Tối đa 1 MB."
+            }
+          }
+        },
+        "follow": {
+          "label": "Quan tâm OA",
+          "role": "Khách của OA Tiệm Mẫu",
+          "fields": {
+            "following": {
+              "label": "Khách làm gì",
+              "choices": {
+                "true": "Quan tâm",
+                "false": "Bỏ quan tâm"
+              }
+            }
+          }
+        },
+        "template-delivered": {
+          "label": "Báo tin đã tới",
+          "fields": {}
+        }
+      }
+    },
+    "fields": {
+      "requestId": {
+        "label": "App đang xin quyền"
+      },
+      "allow": {
+        "label": "Trả lời",
+        "choices": {
+          "true": "Đồng ý",
+          "false": "Từ chối"
+        }
+      },
+      "scopes": {
+        "label": "Quyền cấp cho app"
+      },
+      "pageIds": {
+        "label": "Trang cho app dùng"
+      },
+      "profileId": {
+        "label": "Người đóng vai"
+      },
+      "text": {
+        "label": "Nội dung"
+      },
+      "message": {
+        "label": "Nội dung"
+      },
+      "platform": {
+        "choices": {
+          "messenger": "Messenger",
+          "instagram": "Instagram"
+        }
+      },
+      "pageId": {
+        "label": "Trang"
+      },
+      "conversationId": {
+        "label": "Cuộc trò chuyện"
+      },
+      "postId": {
+        "label": "Bài đăng"
+      },
+      "commentId": {
+        "label": "Bình luận"
+      },
+      "formId": {
+        "label": "Biểu mẫu"
+      },
+      "calendarId": {
+        "label": "Lịch"
+      },
+      "eventId": {
+        "label": "Lịch hẹn"
+      },
+      "summary": {
+        "label": "Tiêu đề"
+      },
+      "start": {
+        "label": "Bắt đầu",
+        "placeholder": "30/12/2026 15:00"
+      },
+      "end": {
+        "label": "Kết thúc",
+        "placeholder": "30/12/2026 16:00"
+      },
+      "spreadsheetId": {
+        "label": "Bảng tính"
+      },
+      "tab": {
+        "label": "Trang tính"
+      },
+      "row": {
+        "label": "Hàng, đếm từ 0"
+      },
+      "column": {
+        "label": "Cột, đếm từ 0"
+      },
+      "fileId": {
+        "label": "Tệp"
+      },
+      "publishId": {
+        "label": "Bài đang chờ"
+      },
+      "failReason": {
+        "label": "Kết quả",
+        "none": "Đăng thành công"
+      },
+      "messageId": {
+        "label": "Tin theo mẫu app đã gửi"
+      },
+      "kind": {
+        "label": "Loại tin",
+        "choices": {
+          "text": "Chữ",
+          "image": "Ảnh",
+          "sticker": "Nhãn dán",
+          "file": "Tệp",
+          "location": "Vị trí"
+        }
+      }
+    },
+    "options": {
+      "openedAt": "Mở lúc {time}",
+      "mainCalendar": "{name} (lịch chính)"
+    },
+    "lacks": {
+      "sepay": {
+        "accounts": "Chưa có tài khoản ngân hàng nào."
+      },
+      "meta": {
+        "signInRequests": "App của bạn chưa mở trang đăng nhập Facebook.",
+        "conversations": "Chưa có cuộc trò chuyện nào.",
+        "posts": "Chưa có bài nào đã đăng.",
+        "posts_comments": "Chưa có bình luận nào.",
+        "leadForms": "Chưa có biểu mẫu nào.",
+        "pages": "Chưa có Trang nào."
+      },
+      "google": {
+        "signInRequests": "App của bạn chưa mở trang xin quyền của Google.",
+        "calendars": "Chưa có lịch nào.",
+        "calendars_events": "Lịch này chưa có lịch hẹn nào.",
+        "spreadsheets": "Chưa có bảng tính nào.",
+        "spreadsheets_tabs_title": "Bảng tính này chưa có trang nào.",
+        "files": "Chưa có tệp nào."
+      },
+      "tiktok": {
+        "signInRequests": "App của bạn chưa mở trang đăng nhập TikTok.",
+        "publishes": "Chưa có bài nào app đang đăng.",
+        "grants_profileId": "Chưa ai cấp quyền cho app."
+      },
+      "zalo": {
+        "signInRequests": "App của bạn chưa mở trang xin quyền của Zalo.",
+        "templateMessages": "App chưa gửi tin theo mẫu nào còn chờ báo."
+      }
+    },
+    "problems": {
+      "required": "Cần điền ô này.",
+      "nothingToChoose": "Chưa có gì để chọn.",
+      "notANumber": "Cần là số nguyên.",
+      "tooSmall": "Phải từ {minimum, number} trở lên.",
+      "tooLarge": "Phải từ {maximum, number} trở xuống.",
+      "tooLong": "Dài quá {maxLength, number} ký tự.",
+      "notATime": "Điền ngày và giờ như 30/12/2026 15:00.",
+      "endBeforeStart": "Phải sau giờ bắt đầu.",
+      "mixedTimes": "Bắt đầu và kết thúc phải cùng có giờ, hoặc cùng chỉ có ngày."
+    },
+    "outcome": {
+      "signedIn": {
+        "title": "Đã trả lời app",
+        "description": "Trình duyệt của người này giờ quay về app.",
+        "action": "Mở app của bạn"
+      },
+      "verified": {
+        "title": "App đã xác minh webhook",
+        "description": "App trả đúng chuỗi Meta gửi."
+      },
+      "notVerified": {
+        "title": "App chưa xác minh webhook",
+        "description": "App phải trả lại đúng chuỗi hub.challenge. Xem lời gọi trong nhật ký."
+      },
+      "skipped": {
+        "event-type": {
+          "title": "Đã ghi, không gửi webhook",
+          "description": "Cấu hình chỉ gửi loại giao dịch khác."
+        },
+        "no-code": {
+          "title": "Đã ghi, không gửi webhook",
+          "description": "Nội dung không có mã thanh toán, và cấu hình bỏ qua giao dịch như vậy."
+        }
+      },
+      "silent": {
+        "any": {
+          "title": "Đã xong, không có webhook",
+          "description": "Việc này không báo gì về app."
+        },
+        "meta": {
+          "any": {
+            "title": "Đã xong, không có webhook",
+            "description": "App chưa đăng ký nhận loại tin này cho Trang, hoặc Meta không báo việc này."
+          },
+          "block": {
+            "title": "Đã xong, không có webhook",
+            "description": "Meta không báo cho app khi khách chặn hay bỏ chặn Trang."
+          }
+        },
+        "google": {
+          "any": {
+            "title": "Đã đổi, không có webhook",
+            "description": "App chưa theo dõi thứ vừa đổi nên Google không báo."
+          }
+        },
+        "zalo": {
+          "follow": {
+            "title": "Không có gì đổi",
+            "description": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
+          }
+        }
+      }
+    },
+    "scenario": {
+      "label": "Tình huống",
+      "previous": "Xem tình huống trước",
+      "next": "Xem tình huống sau",
+      "scope": "Kéo dài",
+      "once": "Chỉ lần tới",
+      "keep": "Đến khi đổi lại",
+      "errorKind": "Lỗi xảy ra khi",
+      "before": "Chưa làm gì",
+      "after": "Đã làm xong",
+      "restore": "Về bình thường",
+      "modes": {
+        "duplicate": {
+          "title": "Đang gửi trùng",
+          "description": "Mỗi webhook tới app 2 lần, giống hệt nhau."
+        },
+        "slow": {
+          "title": "Đang chậm 10 giây",
+          "description": "Webhook tới app và câu trả lời cho app đều chậm 10 giây."
+        },
+        "error": {
+          "title": "Đang lỗi 500",
+          "description": "App gọi API của {vendor} sẽ nhận lỗi 500. Webhook vẫn gửi như thường."
+        },
+        "expired": {
+          "title": "Token đang hết hạn",
+          "description": "App gọi API của {vendor} sẽ bị báo token hết hạn. Webhook vẫn gửi như thường."
+        }
+      },
+      "spoiledTitle": "Đã làm hết hạn token đang dùng",
+      "spoiled": "{vendor} đã về bình thường. App của bạn có thể xin token mới.",
+      "failed": "Chưa đổi được tình huống"
+    },
+    "received": {
+      "title": "App của bạn nhận được",
+      "first": "App chưa nhận webhook nào",
+      "firstHint": "Làm một việc ở biểu mẫu, webhook sẽ hiện ở đây.",
+      "firstWatch": "App chưa theo dõi lịch nào",
+      "firstWatchHint": "Google chỉ báo sau khi app gọi events.watch hoặc changes.watch.",
+      "sending": "Đang gửi",
+      "waiting": "Đang chờ",
+      "sentAt": "{subject}, gửi {time}",
+      "times": "{count} lần gửi",
+      "duration": "{ms} ms",
+      "try": "Lần {number}, {time}",
+      "tries": "Các lần gửi",
+      "results": {
+        "status": "App trả {status}",
+        "body": "App trả lời sai",
+        "timeout": "Trả lời quá chậm",
+        "connection": "Không kết nối được",
+        "refused": "Không gửi tới được"
+      },
+      "failure": {
+        "causes": {
+          "status": "App của bạn trả {status}",
+          "body": "App của bạn trả nội dung không đúng",
+          "timeout": "App của bạn trả lời quá chậm",
+          "connection": "Không kết nối được tới app của bạn",
+          "refused": "Máy chủ giả lập không gửi tới địa chỉ này"
+        },
+        "next": "{vendor} gửi lại lúc {time} giờ giả lập.",
+        "left": "Còn {count} lần theo lịch của {vendor}.",
+        "leftGuess": "Còn {count} lần theo lịch api-sim tự đặt, vì {vendor} không công bố lịch.",
+        "spent": "{vendor} không gửi lại nữa.",
+        "resend": "Gửi lại ngay"
+      },
+      "headers": "Header {vendor} gửi",
+      "bodyTitle": "Thân",
+      "answer": "App trả về",
+      "signed": "Chuỗi đã ký, để so với app",
+      "body": {
+        "google": "Không có thân, giống Google thật. App gọi lại API để đọc thay đổi.",
+        "empty": "Webhook này không có thân.",
+        "meta": "Meta viết chữ có dấu thành mã \\u; app tính chữ ký trên đúng chuỗi này."
+      },
+      "noAnswerBody": "App trả về thân rỗng.",
+      "lost": "Header và thân của webhook này không có trong nhật ký.",
+      "earlier": "Trước đó",
+      "unsent": "Giao dịch gần đây",
+      "log": "Xem cả nhật ký {vendor}",
+      "moneyIn": "Tiền vào {amount, number} đ",
+      "moneyOut": "Tiền ra {amount, number} đ",
+      "notSent": "Không gửi",
+      "replayFailed": "{vendor} chưa gửi lại được"
+    },
+    "events": {
+      "channel": "Kênh {channel}",
+      "sepay": {
+        "transfer_in": {
+          "title": "Báo tiền vào",
+          "amount": "Báo tiền vào {amount, number} đ"
+        },
+        "transfer_out": {
+          "title": "Báo tiền ra",
+          "amount": "Báo tiền ra {amount, number} đ"
+        }
+      },
+      "meta": {
+        "messages": {
+          "title": "Khách nhắn tin",
+          "text": "Khách nhắn: {text}",
+          "from": "Tin từ {person}: {text}"
+        },
+        "message_echoes": {
+          "title": "Trang đã trả lời",
+          "text": "Trang trả lời: {text}"
+        },
+        "message_deliveries": {
+          "title": "Tin của Trang đã tới khách"
+        },
+        "message_reads": {
+          "title": "Khách đã đọc tin"
+        },
+        "feed": {
+          "title": "Trang có thay đổi"
+        },
+        "feed_comment_add": {
+          "title": "Khách bình luận",
+          "text": "Khách bình luận: {text}",
+          "from": "{person} bình luận: {text}"
+        },
+        "feed_comment_edited": {
+          "title": "Khách sửa bình luận",
+          "text": "Khách sửa bình luận: {text}"
+        },
+        "feed_comment_remove": {
+          "title": "Khách xoá bình luận"
+        },
+        "feed_status_add": {
+          "title": "Trang đăng bài",
+          "text": "Trang đăng bài: {text}"
+        },
+        "feed_photo_add": {
+          "title": "Trang đăng ảnh",
+          "text": "Trang đăng ảnh: {text}"
+        },
+        "feed_video_add": {
+          "title": "Trang đăng video",
+          "text": "Trang đăng video: {text}"
+        },
+        "comments": {
+          "title": "Khách bình luận trên Instagram",
+          "text": "Khách bình luận: {text}",
+          "from": "{person} bình luận: {text}"
+        },
+        "leadgen": {
+          "title": "Khách điền biểu mẫu",
+          "form": "Khách điền biểu mẫu {form}"
+        }
+      },
+      "google": {
+        "calendar_sync": {
+          "title": "Bắt đầu theo dõi lịch"
+        },
+        "calendar_exists": {
+          "title": "Lịch có thay đổi",
+          "owner": "Lịch của {owner} có thay đổi"
+        },
+        "changes_sync": {
+          "title": "Bắt đầu theo dõi Drive"
+        },
+        "changes_change": {
+          "title": "Drive có thay đổi"
+        }
+      },
+      "tiktok": {
+        "authorization_removed": {
+          "title": "Khách rút quyền của app"
+        },
+        "video_upload_failed": {
+          "title": "Đăng video không thành"
+        },
+        "video_publish_completed": {
+          "title": "Đã đăng xong video"
+        }
+      },
+      "zalo": {
+        "user_send_text": {
+          "title": "Khách nhắn tin",
+          "text": "Khách nhắn: {text}",
+          "from": "Tin từ {person}: {text}"
+        },
+        "user_send_image": {
+          "title": "Khách gửi ảnh"
+        },
+        "user_send_sticker": {
+          "title": "Khách gửi nhãn dán"
+        },
+        "user_send_file": {
+          "title": "Khách gửi tệp"
+        },
+        "user_send_location": {
+          "title": "Khách gửi vị trí"
+        },
+        "oa_send_text": {
+          "title": "OA đã trả lời",
+          "text": "OA trả lời: {text}"
+        },
+        "oa_send_image": {
+          "title": "OA gửi ảnh"
+        },
+        "oa_send_sticker": {
+          "title": "OA gửi nhãn dán"
+        },
+        "oa_send_file": {
+          "title": "OA gửi tệp"
+        },
+        "user_seen_message": {
+          "title": "Khách đã đọc tin"
+        },
+        "user_received_message": {
+          "title": "Tin theo mẫu đã tới máy khách"
+        },
+        "follow": {
+          "title": "Khách quan tâm OA"
+        },
+        "unfollow": {
+          "title": "Khách bỏ quan tâm OA"
+        }
+      }
+    },
+    "notice": {
+      "title": "Chưa có địa chỉ webhook",
+      "description": {
+        "sepay": "SePay chưa có nơi nào để gửi. Chuyển khoản vẫn được ghi, nhưng app không nhận gì.",
+        "other": "{vendor} chưa có nơi nào để gửi. Việc bạn làm vẫn được ghi, nhưng app không nhận gì."
+      },
+      "label": "Địa chỉ webhook",
+      "hint": "Nơi app của bạn nhận webhook.",
+      "save": "Lưu địa chỉ",
+      "needed": "Điền địa chỉ trước khi lưu."
+    },
+    "clock": {
+      "title": "Giờ giả lập và dữ liệu",
+      "summary": "{time}, {speed}",
+      "unread": "Đang đọc giờ",
+      "summaryReal": "gửi lại như thật",
+      "summaryFast": "gửi lại nhanh gấp 60",
+      "speed": "Tốc độ gửi lại",
+      "real": "Như thật",
+      "fast": "Nhanh gấp 60",
+      "time": "Giờ giả lập {time}",
+      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả năm hãng.",
+      "hour": "Tua 1 giờ",
+      "day": "Tua 24 giờ",
+      "hours": "Số giờ muốn tua",
+      "hoursError": "Điền một số lớn hơn 0.",
+      "forward": "Tua",
+      "restore": "Về giờ thật",
+      "reset": "Xoá dữ liệu {vendor}",
+      "resetTitle": "Xoá dữ liệu {vendor}?",
+      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
+      "cancel": "Thôi",
+      "confirm": "Xoá dữ liệu",
+      "done": "Đã xoá dữ liệu {vendor}",
+      "failedReset": "Chưa xoá được dữ liệu {vendor}",
+      "failedClock": "Chưa đổi được giờ giả lập",
+      "failedSpeed": "Chưa đổi được tốc độ gửi lại"
+    },
+    "settings": {
+      "webhook": "Webhook gửi về app",
+      "api": "App gọi API của {vendor}",
+      "form": "Cấu hình {vendor}",
+      "address": "Địa chỉ webhook",
+      "addressHint": "Để trống thì {vendor} không gửi gì.",
+      "addressHintGoogle": "Google gửi tới địa chỉ app đưa khi bắt đầu theo dõi, không dùng ô này.",
+      "badUrl": "Địa chỉ phải bắt đầu bằng http:// hoặc https://",
+      "save": "Lưu cấu hình",
+      "saved": "Đã lưu cấu hình {vendor}",
+      "failed": "Chưa lưu được cấu hình {vendor}",
+      "toggle": "Bật hoặc tắt.",
+      "hints": {
+        "sepay": {
+          "webhookSecret": "Dùng để tính x-sepay-signature.",
+          "webhookApiKey": "SePay gửi kèm khoá này trong header Authorization.",
+          "apiToken": "App gửi token này khi gọi địa chỉ ở đầu trang.",
+          "skipWithoutCode": "Giao dịch không có mã thì app không nhận gì.",
+          "retryOnServerError": "Khi app không trả mã 2xx."
+        },
+        "meta": {
+          "verifyToken": "Meta gửi kèm khi xác minh địa chỉ webhook.",
+          "instagramCommentId": "Tài liệu của Meta ghi cả hai tên; chọn tên app của bạn đọc.",
+          "appSecret": "App dùng để đổi mã lấy token và kiểm tra chữ ký webhook.",
+          "pageToken": "App gửi token này khi gọi thay Trang."
+        },
+        "google": {
+          "clientSecret": "App dùng để đổi mã lấy token."
+        },
+        "tiktok": {
+          "clientSecret": "App dùng để lấy token và kiểm tra chữ ký webhook.",
+          "audited": "App chưa duyệt chỉ đăng được bài riêng tư.",
+          "autoFinish": "Bài đăng tự xong sau 5 giây."
+        },
+        "zalo": {
+          "oaSecretKey": "Dùng để tính x-zevent-signature.",
+          "signaturePrefix": "Thêm mac= trước chữ ký.",
+          "appSecret": "App dùng để đổi mã lấy token."
+        }
+      }
+    }
   }
 }

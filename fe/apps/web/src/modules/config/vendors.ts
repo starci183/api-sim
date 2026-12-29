@@ -13,6 +13,9 @@ export const VENDOR_NAMES: Readonly<Record<VendorId, string>> = {
     zalo: "Zalo",
 }
 
+/** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */
+export const VENDOR_COMPANIES: Readonly<Record<VendorId, string>> = { ...VENDOR_NAMES, meta: "Meta" }
+
 /** The domain of the public copy of the simulator: every vendor answers on its own name under it. */
 const PUBLIC_DOMAIN = "api-sim.starci.org"
 

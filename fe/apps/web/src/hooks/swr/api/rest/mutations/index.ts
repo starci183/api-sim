@@ -1,5 +1,6 @@
 export { useDeleteSimProfileSwr } from "./useDeleteSimProfileSwr"
 export { usePatchSimProfileSwr } from "./usePatchSimProfileSwr"
+export { usePostSimActionSwr } from "./usePostSimActionSwr"
 export { usePostSimClockSwr } from "./usePostSimClockSwr"
 export { usePostSimProfileSwr } from "./usePostSimProfileSwr"
 export { usePostSimReplaySwr } from "./usePostSimReplaySwr"

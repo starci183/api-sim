@@ -4,6 +4,7 @@ export {
     useDeleteSimProfileSwr,
     usePatchSimProfileSwr,
     usePostMcpKeySwr,
+    usePostSimActionSwr,
     usePostSimClockSwr,
     usePostSimProfileSwr,
     usePostSimReplaySwr,
@@ -16,6 +17,7 @@ export {
 export {
     useGetMcpKeysSwr,
     useGetSignInOptionsSwr,
+    useGetSimActionsSwr,
     useGetSimClockSwr,
     useGetSimConsentSwr,
     useGetSimLogLineSwr,

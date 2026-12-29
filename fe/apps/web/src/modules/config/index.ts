@@ -4,6 +4,7 @@ export {
     PROFILE_COLORS,
     PROFILE_TONES,
     toStoredPhone,
+    VENDOR_COMPANIES,
     VENDOR_IDS,
     VENDOR_NAMES,
     vendorPublicUrl,

@@ -50,6 +50,9 @@ export const settingsTabOf = (vendor: VendorId): string => (vendor === "sepay" ?
 export const vendorTabHref = (vendor: VendorId, tab: string): string =>
     `${APP_ROUTES[vendor]}?tab=${encodeURIComponent(tab)}`
 
+/** The log narrowed to one vendor. */
+export const vendorLogHref = (vendor: VendorId): string => `${APP_ROUTES.logs}?vendor=${vendor}`
+
 /** The pages that lead into the tool: nobody is sent back to one after signing in. */
 const ENTRANCES: ReadonlySet<string> = new Set([APP_ROUTES.home, APP_ROUTES.signin, APP_ROUTES.signup])
 

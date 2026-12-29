@@ -22,8 +22,33 @@ export type {
 } from "./simulation"
 export type { DataSlot, SlotLabels } from "./slot"
 export type { EntryCardView, EntryProblemView, SignInOptions } from "./entry"
-export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
-export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"
+export type {
+    SchemaField,
+    ActionFieldKind,
+    ActionOption,
+    ActionProblem,
+    ActionValue,
+    ActionValues,
+    SimulationAction,
+    SimulationActionBody,
+    SimulationActionOutcome,
+} from "./action"
+export type {
+    ReceivedData,
+    ReceivedSlot,
+    VendorHeader,
+    WebhookFailureView,
+    WebhookResult,
+    WebhookRow,
+    WebhookTry,
+    WebhookView,
+    WorkbenchChoice,
+    WorkbenchField,
+    WorkbenchFieldLook,
+    WorkbenchForm,
+    WorkbenchOutcome,
+    WorkbenchPerson,
+} from "./workbench"
 export type {
     ConsentAccount,
     ConsentAnswer,
@@ -33,6 +58,8 @@ export type {
     ConsentState,
     ConsentVendorId,
 } from "./consent"
+export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
+export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"
 export type {
     CreatedMcpKey,
     McpCopiedView,
