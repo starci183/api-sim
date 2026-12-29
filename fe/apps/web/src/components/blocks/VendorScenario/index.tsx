@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useIsBenchNarrow, useIsVendorDown, useVendorControls } from "@/hooks/sim"
+import { useIsBenchNarrow, useIsVendorDown, useVendorControls, useVendorView } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
 import { VENDORS, type VendorId } from "@/modules/config"
 import type { SimulationMode } from "@/modules/types"
@@ -24,6 +24,7 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
     const general = useTranslations("app.toast")
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
+    const { view } = useVendorView(props.vendor)
     const isPageNarrow = useIsBenchNarrow()
     const isNarrow = props.isCompact === true || isPageNarrow
     const controls = useVendorControls(props.vendor)
@@ -45,7 +46,8 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
               }
             : null
     }
-    if (isDown) return null
+    // a vendor with no API has nothing to behave or keep time with
+    if (isDown || view?.hasApi === false) return null
     return (
         <VendorScenarioBase
             props={{

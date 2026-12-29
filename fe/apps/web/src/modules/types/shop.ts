@@ -32,11 +32,18 @@ export interface ShopBankAccount {
     readonly balance: number
 }
 
+/** A shop's account at a vendor that declares the form of one: what it shows, and what the vendor calls it by. */
+export interface ShopPlaceAccount extends ShopAccount {
+    readonly fields: Readonly<Record<string, string>>
+}
+
 /** One invented shop. `name` is what the simulator calls it; no customer sees it. */
 export interface Shop {
     readonly id: string
     readonly name: string
     readonly accounts: Readonly<Record<ShopPlace, ShopAccount>>
+    /** Its accounts at the vendors that declare the form of one, by vendor id. */
+    readonly places: Readonly<Record<string, ShopPlaceAccount>>
     readonly bankAccounts: ReadonlyArray<ShopBankAccount>
 }
 
@@ -67,6 +74,12 @@ export interface ShopBankAccountChange {
 export interface ShopChange extends Partial<Record<ShopPlace, ShopAccountChange>> {
     readonly name?: string
     readonly bankAccounts?: ReadonlyArray<ShopBankAccountChange>
+    readonly places?: Readonly<Record<string, ShopPlaceChange>>
+}
+
+/** What a change of one vendor's account gives; a left out value stays. */
+export interface ShopPlaceChange extends ShopAccountChange {
+    readonly fields?: Readonly<Record<string, string>>
 }
 
 /** One mistake of a world file. */

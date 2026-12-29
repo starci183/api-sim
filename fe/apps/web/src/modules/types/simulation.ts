@@ -110,8 +110,34 @@ export interface SimulationLogQuery {
     readonly limit?: number
 }
 
+/** One thing a vendor calls the account of a shop by. */
+export interface VendorAccountField {
+    readonly key: string
+    /** The form of a value, as the source of a regular expression. */
+    readonly pattern: string
+    /** What the server says of a value of another form, in English. */
+    readonly refusal: string
+    /** True when no two shops may hold the same value. */
+    readonly isIdentity: boolean
+}
+
+/** The account a shop has at a vendor: what it shows of the shop, and what it calls the account by. */
+export interface VendorAccountForm {
+    readonly shows: ReadonlyArray<string>
+    readonly fields: ReadonlyArray<VendorAccountField>
+}
+
+/** What a vendor has at all, so that no screen needs a list of vendor names. */
+export interface VendorTraits {
+    readonly hasApi: boolean
+    readonly hasWebhook: boolean
+    /** Where the webhooks go is said in the settings, or only by a call of the vendor's API. */
+    readonly webhookBy: "setting" | "call" | null
+    readonly accountForm: VendorAccountForm | null
+}
+
 /** One row of the vendor list. */
-export interface SimulationVendorSummary {
+export interface SimulationVendorSummary extends VendorTraits {
     readonly id: string
     readonly title: string
     readonly origin: string
@@ -121,7 +147,7 @@ export interface SimulationVendorSummary {
 }
 
 /** What a screen reads about one vendor. */
-export interface SimulationVendorView {
+export interface SimulationVendorView extends VendorTraits {
     /** The shop this is about. */
     readonly shop: string
     /** The bank account each connection of the shop is reached by; one empty entry where the vendor keeps one. */

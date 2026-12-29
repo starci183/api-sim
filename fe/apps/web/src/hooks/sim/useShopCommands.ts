@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl"
 import { useDeleteSimShopSwr, usePatchSimShopSwr, usePostSimShopSwr } from "@/hooks/swr"
 import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
 import type { ShopChange } from "@/modules/types"
+import { toProblem } from "./sim.shared"
 import { useShops } from "./useShops"
 import { useSimulationWrite } from "./useSimulationWrite"
 
@@ -11,7 +12,8 @@ import { useSimulationWrite } from "./useSimulationWrite"
 export interface ShopCommands {
     /** Makes a shop and shows it. */
     readonly create: (name: string) => Promise<boolean>
-    readonly change: (id: string, change: ShopChange) => Promise<boolean>
+    /** A refusal is also handed to `refused` in the server's words, for a form that says it at its field. */
+    readonly change: (id: string, change: ShopChange, refused?: (message: string) => void) => Promise<boolean>
     readonly remove: (id: string) => Promise<boolean>
     readonly isPending: boolean
 }
@@ -33,9 +35,13 @@ export const useShopCommands = (): ShopCommands => {
             if (made !== undefined) choose(made.id)
             return made !== undefined
         },
-        change: async (id, change) => {
+        change: async (id, change, refused) => {
             const done = await write({
-                run: () => patch.trigger({ id, change }),
+                run: () =>
+                    patch.trigger({ id, change }).catch((error: unknown) => {
+                        refused?.(toProblem(error)?.message ?? "")
+                        throw error
+                    }),
                 failed: t("changeFailed"),
                 done: t("changed"),
             })

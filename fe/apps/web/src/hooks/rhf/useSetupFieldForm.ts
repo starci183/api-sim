@@ -38,14 +38,27 @@ const ruleOf = (field: string, message: (key: string) => string) => {
     return z.string()
 }
 
+/** A form a vendor declares for one of its values. */
+export interface SetupOwnRule {
+    readonly pattern: string
+    readonly message: string
+}
+
 /** The form of the small dialog that changes one value of a tab. */
-export const useSetupFieldForm = (field: string, values: SetupFieldValues): UseFormReturn<SetupFieldValues> => {
+export const useSetupFieldForm = (
+    field: string,
+    values: SetupFieldValues,
+    own?: SetupOwnRule,
+): UseFormReturn<SetupFieldValues> => {
     const t = useTranslations("workbench.setup.errors")
     const schema = useMemo(
         () =>
             z
                 .object({
-                    value: ruleOf(field, t),
+                    value:
+                        own === undefined
+                            ? ruleOf(field, t)
+                            : z.string().trim().regex(new RegExp(own.pattern), own.message),
                     number: z.string(),
                     holder: z.string().max(SHOP_LIMITS.holder, t("long")),
                 })
@@ -53,7 +66,7 @@ export const useSetupFieldForm = (field: string, values: SetupFieldValues): UseF
                     if (field !== "bank" || /^\d{6,19}$/.test(read.number)) return
                     context.addIssue({ code: "custom", path: ["number"], message: t("account") })
                 }),
-        [field, t],
+        [field, t, own],
     )
     return useForm<SetupFieldValues>({ resolver: zodResolver(schema), values, mode: "onSubmit" })
 }
