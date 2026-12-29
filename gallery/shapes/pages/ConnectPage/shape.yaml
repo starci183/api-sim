@@ -1,0 +1,21 @@
+schema: 2
+kind: page
+title: Kết nối AI
+area: connect
+source: fe/apps/web/src/features/pages/ConnectPage
+at: /connect
+purpose: Người tích hợp nối AI của mình vào công cụ để nó bấm giúp.
+parts:
+  band:
+    title: Tên trang
+    place: frame
+    component: Page
+    pick: "page-header.choose.head:page"
+    why: Nói người đọc đang ở đâu
+shapes:
+  ready:
+    title: Trang
+    has: [band]
+    loading: false
+considered: []
+review: null
