@@ -27,10 +27,14 @@ describe("sign-up kept to a list (AUTH_SIGNUP_ALLOWED)", () => {
         expect(accounts).toEqual([])
     })
 
-    it("closes the Google door as well, since a first sign-in there makes an account too", async () => {
-        const answer = await world.apps.invited.api.get("/auth/google")
+    it("leaves the Google door to the people of the list, and says so", async () => {
+        const { api } = world.apps.invited
 
-        expect(answer.status).toBe(403)
-        expect(answer.body).toMatchObject({ code: "SIGNUP_ACCESS_CLOSED" })
+        const options = await api.get("/auth/options")
+        const door = await api.get("/auth/google")
+
+        expect(options.body).toEqual({ google: false, signup: "allowlist" })
+        // This api holds no Google client, and that is what the door says: the list does not close it.
+        expect(door.body).toMatchObject({ code: "PASSPORT_GOOGLE_UNAVAILABLE" })
     })
 })

@@ -34,6 +34,8 @@ Các địa chỉ hãng được tạo từ `SIM_VENDOR_DOMAIN=api-sim.starci.or
 5. Liệt kê các máy được nhận webhook trong `SIM_WEBHOOK_HOSTS`.
 6. Giới hạn đăng ký bằng `AUTH_SIGNUP_ALLOWED`: danh sách email cách nhau bằng dấu phẩy, hoặc `none` để đóng. Để trống là ai cũng đăng ký được.
 
+Danh sách này không chứng minh ai là ai: api-sim không gửi thư, nên ai biết một email trong danh sách mà chưa có tài khoản thì đăng ký được bằng email đó. Chủ của email lấy lại tài khoản bằng cách đăng nhập Google hoặc GitHub; hai cách này vẫn mở cho các email trong danh sách.
+
 Lưu ý: `/_sim` đòi token của một tài khoản, nên ai đăng ký được là điều khiển được giả lập.
 
 Mẫu khai báo cho Docker Swarm nằm ở `.starcistacks/prod/app/infra/swarm/stack.yaml`. Xem [biến môi trường](./env.md).

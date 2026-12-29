@@ -30,7 +30,7 @@ Then open `http://127.0.0.1:4900`. Sign up with an email and a password: the acc
 
 The control API needs an account, except `GET /_sim/health`. A test program signs in at `POST /auth/login` (header `Origin: http://localhost:4900`) and sends `Authorization: Bearer <accessToken>` with every call.
 
-`AUTH_SIGNUP_ALLOWED` says who may sign up: unset, anyone; `none`, nobody; or a comma-separated list of addresses. A restricted sign-up also turns the Google and GitHub sign-in off.
+`AUTH_SIGNUP_ALLOWED` says who may sign up: unset, anyone; `none`, nobody; or a comma-separated list of addresses. Google and GitHub sign-in follow it: with a list they let in only its addresses, with `none` they are off.
 
 A webhook to an application on your computer goes to `host.docker.internal`. The secrets are generated at the first start into Docker volumes; git holds none.
 

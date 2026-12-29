@@ -1,4 +1,5 @@
 export type { AccountCredentials } from "./account-credentials.port"
+export type { ExternalAdmission } from "./external-admission.port"
 export { AuthGuard } from "./auth.guard"
 export type { CredentialAuthenticator, CredentialMetadata, CredentialPrincipal } from "./credential.contracts"
 export { Credential, CurrentPrincipal } from "./identity.decorators"

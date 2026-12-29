@@ -8,7 +8,7 @@ Có hai cách. Cách 1 chỉ cần Docker. Cách 2 dành cho người sửa mã.
 docker compose -f .starcistacks/dev/app/infra/compose/local.yaml up --build --wait
 ```
 
-Lệnh này chạy cơ sở dữ liệu, thư, kho tệp, API và web. Khoá bí mật được sinh ở lần chạy đầu và nằm trong volume của Docker.
+Lệnh này chạy cơ sở dữ liệu, kho tệp, API và web. Khoá bí mật được sinh ở lần chạy đầu và nằm trong volume của Docker.
 
 - Dừng: thay `up --build --wait` bằng `down`.
 - Xoá cả tài khoản, dữ liệu và khoá: `down --volumes`.
@@ -23,7 +23,7 @@ npx starci app secret init --env dev/app --execute   # một lần: sinh và ni�
 npx starci app stack up --env dev/app --execute
 ```
 
-Cơ sở dữ liệu, thư và kho tệp chạy trong Docker. API và web được build rồi chạy trực tiếp trên máy; thêm `--watch` để chạy lại khi sửa mã. Các cổng giống cách 1. Khi xong, lệnh in địa chỉ; hãy mở web bằng `http://localhost:4900`.
+Cơ sở dữ liệu và kho tệp chạy trong Docker. API và web được build rồi chạy trực tiếp trên máy; thêm `--watch` để chạy lại khi sửa mã. Các cổng giống cách 1. Khi xong, lệnh in địa chỉ; hãy mở web bằng `http://localhost:4900`.
 
 - Xem kế hoạch mà không chạy gì: bỏ `--execute`.
 - Trạng thái và nhật ký: `npx starci app stack status --env dev/app`, `npx starci app stack logs --env dev/app --service api`.
@@ -59,7 +59,7 @@ Mọi lời gọi `/_sim`, trừ `/_sim/health`, cần token của một tài kh
 - Không đặt lại được mật khẩu đã mất. Khi đó, hãy đăng ký tài khoản mới bằng email khác.
 - api-sim không kiểm tra email có phải của bạn hay không. Nếu máy chủ bật đăng nhập Google và chủ thật của email đăng nhập bằng cách đó, tài khoản thuộc về họ: mật khẩu, các phiên đăng nhập và khoá truy cập tạo trước đó đều bị huỷ.
 
-Biến `AUTH_SIGNUP_ALLOWED` giới hạn ai được đăng ký: để trống là ai cũng được, `none` là đóng, còn lại là danh sách email cách nhau bằng dấu phẩy.
+Biến `AUTH_SIGNUP_ALLOWED` giới hạn ai được đăng ký: để trống là ai cũng được, `none` là đóng, còn lại là danh sách email cách nhau bằng dấu phẩy. Khi có danh sách, đăng nhập bằng Google hay GitHub chỉ nhận các email đó; khi là `none` thì hai cách này đóng.
 
 ## Chọn hồ sơ
 

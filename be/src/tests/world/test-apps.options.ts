@@ -15,6 +15,9 @@ const WEB_ORIGIN = "http://web.e2e.test"
 /** The one address that may sign up at the api of `invitedOptions`. */
 export const INVITED = "invited@e2e.test"
 
+/** The addresses that may come in where a spec resolves the capabilities without an app: enough to hold the list against both kinds of sign-in. */
+export const LISTED: ReadonlyArray<string> = ["victim@e2e.test", "half@e2e.test", "keys@e2e.test"]
+
 /** The settings of one api over the services of the run; a spec that boots no app gives the place its address would have. */
 const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptions => {
     const { url, port } = w.apps[app] ?? { url: `http://${app}.e2e.test`, port: 0 }
@@ -44,9 +47,9 @@ export const apiOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "api", ""
 /** The api whose sign-up is kept to a list. */
 export const invitedOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "invited", INVITED)
 
-/** The platform and the capabilities as the api composes them, without its doors: what a spec of a capability resolves from. */
+/** The platform and the capabilities as the api composes them, without its doors and with sign-up kept to `LISTED`: what a spec of a capability resolves from. */
 export const capabilitiesOfApi = (w: WorldWiring): ReadonlyArray<DynamicModule> => {
-    const options = apiOptions(w)
+    const options = optionsOf(w, "api", LISTED.join(","))
     return [
         ...platformModules(options),
         ...integrationModules(options),

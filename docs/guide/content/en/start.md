@@ -8,7 +8,7 @@ There are two ways. Way 1 needs only Docker. Way 2 is for people who change the 
 docker compose -f .starcistacks/dev/app/infra/compose/local.yaml up --build --wait
 ```
 
-This starts the database, mail, storage, API and web app. Secrets are generated at the first start and stay in Docker volumes.
+This starts the database, storage, API and web app. Secrets are generated at the first start and stay in Docker volumes.
 
 - Stop: use `down` in place of `up --build --wait`.
 - Also erase accounts, data and keys: `down --volumes`.
@@ -23,7 +23,7 @@ npx starci app secret init --env dev/app --execute   # once: makes and seals the
 npx starci app stack up --env dev/app --execute
 ```
 
-The database, mail and storage run in Docker. The API and web app are built and run on your machine; add `--watch` to reload on code changes. The ports are the same as in way 1. It prints the addresses when ready; open the web app as `http://localhost:4900`.
+The database and storage run in Docker. The API and web app are built and run on your machine; add `--watch` to reload on code changes. The ports are the same as in way 1. It prints the addresses when ready; open the web app as `http://localhost:4900`.
 
 - See the plan without running anything: leave out `--execute`.
 - State and logs: `npx starci app stack status --env dev/app`, `npx starci app stack logs --env dev/app --service api`.
@@ -59,7 +59,7 @@ Every `/_sim` call except `/_sim/health` needs the token of an account (see the 
 - A lost password cannot be reset. If you lose it, sign up with another email.
 - api-sim does not check that an email is yours. If the server offers Google sign-in and the real owner of the email comes in that way, the account is theirs: the password, the sessions and the access keys made before are revoked.
 
-`AUTH_SIGNUP_ALLOWED` limits who may sign up: empty means anyone, `none` closes sign-up, anything else is a comma-separated list of emails.
+`AUTH_SIGNUP_ALLOWED` limits who may sign up: empty means anyone, `none` closes sign-up, anything else is a comma-separated list of emails. With a list, Google and GitHub sign-in let in only those emails; with `none` they are off.
 
 ## Choose a profile
 

@@ -365,6 +365,7 @@
       "refused": "Email hoặc mật khẩu không đúng.",
       "invalid": "Hãy nhập email và mật khẩu hợp lệ.",
       "googleFailed": "Chưa đăng nhập được bằng Google. Thử lại, hoặc dùng email và mật khẩu.",
+      "googleNotListed": "Chưa đăng nhập được bằng Google. Máy chủ này chỉ nhận các email có trong danh sách. Thử lại bằng email đó, hoặc hỏi người vận hành.",
       "question": "Chưa có tài khoản?",
       "create": "Tạo tài khoản"
     },

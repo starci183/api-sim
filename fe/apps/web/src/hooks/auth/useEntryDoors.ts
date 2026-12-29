@@ -16,6 +16,8 @@ export interface EntryDoors {
     readonly startGoogle: () => void
     /** False only when the server said nobody can make an account. */
     readonly canSignUp: boolean
+    /** The server lets in listed addresses only, with Google too. */
+    readonly isByList: boolean
 }
 
 /** Reads which doors the server offers and leads the browser to Google, to come back to `next` when it stays on this site. */
@@ -40,5 +42,11 @@ export const useEntryDoors = (next: string | undefined): EntryDoors => {
         const returnTo = navigation.getPathname({ href: safeNextPath(next), locale })
         window.location.assign(`${apiUrl()}/auth/google?returnTo=${encodeURIComponent(returnTo)}`)
     }
-    return { google, isLeaving, startGoogle, canSignUp: options?.signup !== "closed" }
+    return {
+        google,
+        isLeaving,
+        startGoogle,
+        canSignUp: options?.signup !== "closed",
+        isByList: options?.signup === "allowlist",
+    }
 }

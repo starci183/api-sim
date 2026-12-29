@@ -11,10 +11,12 @@ import {
 } from "@modules/integrations/passport"
 import { ACCOUNT_CREDENTIALS } from "./account-credentials.port"
 import { IdentityAccountDirectoryService } from "./account-directory.service"
+import { IdentityAdmittingAuthenticatorService } from "./admitting-authenticator.service"
 import { AuthGuard } from "./auth.guard"
 import { IdentityAuthenticatorService } from "./authenticator.service"
 import { CredentialGuard } from "./credential.guard"
 import { IdentityError, IdentityErrorCode } from "./errors/identity.error"
+import { EXTERNAL_ADMISSION } from "./external-admission.port"
 import {
     ACCESS_TOKEN_VERIFIER,
     CREDENTIAL_AUTHENTICATOR,
@@ -56,12 +58,14 @@ export class IdentityModule extends ConfigurableModuleClass {
                 },
                 authenticator,
                 { provide: ACCOUNT_CREDENTIALS, useClass: options.accountCredentials },
+                { provide: EXTERNAL_ADMISSION, useClass: options.externalAdmission },
                 CredentialGuard,
                 AuthGuard,
                 IdentitySessionStoreService,
                 IdentityAccountDirectoryService,
                 IdentityRateCounterService,
                 IdentityAuthenticatorService,
+                IdentityAdmittingAuthenticatorService,
                 IdentitySignInService,
                 IdentitySignUpService,
                 { provide: IDENTITY_AUTH_DOORS, useExisting: PASSPORT_DOORS },
@@ -71,7 +75,7 @@ export class IdentityModule extends ConfigurableModuleClass {
                 { provide: PASSPORT_SESSION_STORE, useExisting: IdentitySessionStoreService },
                 { provide: PASSPORT_ACCOUNTS, useExisting: IdentityAccountDirectoryService },
                 { provide: PASSPORT_RATE_COUNTER, useExisting: IdentityRateCounterService },
-                { provide: PASSPORT_AUTHENTICATOR, useExisting: IdentityAuthenticatorService },
+                { provide: PASSPORT_AUTHENTICATOR, useExisting: IdentityAdmittingAuthenticatorService },
             ],
             exports: [
                 CredentialGuard,

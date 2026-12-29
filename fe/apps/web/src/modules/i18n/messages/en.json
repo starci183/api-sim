@@ -365,6 +365,7 @@
       "refused": "The email or the password is wrong.",
       "invalid": "Enter a valid email and password.",
       "googleFailed": "Could not sign you in with Google. Try again, or use your email and password.",
+      "googleNotListed": "Could not sign you in with Google. This server lets in only the emails on its list. Try again with one of them, or ask the operator.",
       "question": "No account yet?",
       "create": "Create an account"
     },

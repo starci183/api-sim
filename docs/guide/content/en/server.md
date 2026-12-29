@@ -34,6 +34,8 @@ The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 5. List the hosts that may receive webhooks in `SIM_WEBHOOK_HOSTS`.
 6. Limit sign-up with `AUTH_SIGNUP_ALLOWED`: a comma-separated list of emails, or `none` to close it. Empty means anyone may sign up.
 
+A list does not prove who somebody is: api-sim sends no mail, so whoever knows a listed email that has no account can sign up with it. The owner of the email takes the account back with Google or GitHub, which stay open to the listed emails.
+
 Note: `/_sim` asks for an account's token, so whoever may sign up can control the simulator.
 
 A Docker Swarm example is in `.starcistacks/prod/app/infra/swarm/stack.yaml`. See [environment keys](./env.md).

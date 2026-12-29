@@ -18,11 +18,11 @@ Like every API key, `<NAME>_FILE` reads the value from a file.
 
 ## Other keys you may meet
 
-| Key                   | Meaning                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------- |
-| `PORT`                | API port: `4901`, set from `.starcistacks/application-stacks.yaml` under `starci app stack up`. |
-| `AUTH_SIGNUP_ALLOWED` | Empty: anyone may sign up. `none`: closed. A comma-separated list of emails: only those.        |
+| Key                   | Meaning                                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                | API port: `4901`, set from `.starcistacks/application-stacks.yaml` under `starci app stack up`.                      |
+| `AUTH_SIGNUP_ALLOWED` | Empty: anyone may sign up. `none`: closed. A comma-separated list of emails: only those, also with Google or GitHub. |
 
-The other keys (database, mail, storage, signing key) are listed in `.starcistacks/dev/app/runtime/env/KEYS.md`.
+The other keys (database, storage, signing key) are listed in `.starcistacks/dev/app/runtime/env/KEYS.md`.
 
 The 10 second delay of the `slow` mode is fixed.
