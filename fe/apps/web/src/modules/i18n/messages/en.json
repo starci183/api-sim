@@ -1943,7 +1943,7 @@
         "received": "We have your message, one moment please.",
         "ask": "Is the T-shirt left in M?",
         "again": "We have your message, one moment please.",
-        "greeting": "Hello from Tiệm Mẫu. The cotton T-shirt is in stock in white, black and blue.",
+        "greeting": "Hello from {shop}. The cotton T-shirt is in stock in white, black and blue.",
         "offer": "One shirt is 150,000đ, and two ship for free. Which colour would you like?"
       }
     },

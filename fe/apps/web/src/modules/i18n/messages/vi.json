@@ -1943,7 +1943,7 @@
         "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
         "ask": "Áo thun còn size M không?",
         "again": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
-        "greeting": "Dạ Tiệm Mẫu chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
+        "greeting": "Dạ {shop} chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
         "offer": "Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?"
       }
     },
