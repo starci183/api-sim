@@ -35,7 +35,8 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
-          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
+          "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -89,7 +90,8 @@
       "needSignIn": "Sign in first, going to the sign-in page",
       "groups": {
         "social": "Messaging and social",
-        "sales": "Sales and payments"
+        "sales": "Sales and payments",
+        "crm": "Accounting and CRM"
       },
       "collapse": "Shrink the menu",
       "expand": "Widen the menu",
@@ -555,6 +557,26 @@
         "botToken": "Bot token",
         "privacyMode": "Privacy mode in groups",
         "webhookSecretToken": "Webhook secret token"
+      }
+    },
+    "dynamics365": {
+      "fields": {
+        "tenantId": "Tenant ID",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "webhookAuth": "How the webhook proves itself",
+        "webhookAuthName": "Header or parameter name",
+        "webhookKey": "Webhook key",
+        "onCreate": "Send on create",
+        "onUpdate": "Send on update",
+        "onDelete": "Send on delete"
+      },
+      "choices": {
+        "webhookAuth": {
+          "WebhookKey": "WebhookKey",
+          "HttpHeader": "HttpHeader",
+          "HttpQueryString": "HttpQueryString"
+        }
       }
     }
   },
@@ -1032,6 +1054,157 @@
             }
           }
         }
+      },
+      "dynamics365": {
+        "web-lead": {
+          "label": "Web form filled in",
+          "role": "A customer filling in a contact form",
+          "fields": {
+            "profileId": {
+              "label": "Who fills it in"
+            },
+            "subject": {
+              "label": "What they ask",
+              "hint": "Left empty, a sample sentence."
+            },
+            "company": {
+              "label": "Company"
+            },
+            "description": {
+              "label": "Message"
+            }
+          }
+        },
+        "lead-status": {
+          "label": "Update a lead",
+          "role": "The seller",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "status": {
+              "label": "Status",
+              "choices": {
+                "contacted": "Contacted",
+                "lost": "Lost",
+                "cannot-contact": "Cannot contact",
+                "no-longer-interested": "No longer interested",
+                "canceled": "Canceled"
+              }
+            }
+          }
+        },
+        "qualify": {
+          "label": "Qualify a lead",
+          "role": "The seller",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "opportunity": {
+              "label": "Also open an opportunity"
+            }
+          }
+        },
+        "contact": {
+          "label": "Contact",
+          "role": "The seller",
+          "fields": {
+            "contactId": {
+              "label": "Which contact to change",
+              "none": "A new contact"
+            },
+            "firstname": {
+              "label": "First name"
+            },
+            "lastname": {
+              "label": "Last name"
+            },
+            "emailaddress1": {
+              "label": "E-mail"
+            },
+            "telephone1": {
+              "label": "Phone"
+            },
+            "jobtitle": {
+              "label": "Job title"
+            },
+            "accountId": {
+              "label": "Company",
+              "none": "None"
+            }
+          }
+        },
+        "account": {
+          "label": "Company",
+          "role": "The seller",
+          "fields": {
+            "accountId": {
+              "label": "Which company to change",
+              "none": "A new company"
+            },
+            "name": {
+              "label": "Company name"
+            },
+            "emailaddress1": {
+              "label": "E-mail"
+            },
+            "telephone1": {
+              "label": "Phone"
+            },
+            "address1_city": {
+              "label": "City"
+            }
+          }
+        },
+        "deal": {
+          "label": "Move the stage",
+          "role": "The seller",
+          "fields": {
+            "opportunityId": {
+              "label": "Opportunity"
+            },
+            "salesstage": {
+              "label": "Stage",
+              "hint": "0 Qualify, 1 Develop, 2 Propose, 3 Close."
+            },
+            "estimatedvalue": {
+              "label": "Estimated value"
+            },
+            "closeprobability": {
+              "label": "Probability (%)"
+            }
+          }
+        },
+        "close": {
+          "label": "Close an opportunity",
+          "role": "The seller",
+          "fields": {
+            "opportunityId": {
+              "label": "Opportunity"
+            },
+            "outcome": {
+              "label": "Outcome",
+              "choices": {
+                "won": "Won",
+                "canceled": "Canceled",
+                "out-sold": "Out-sold"
+              }
+            },
+            "actualvalue": {
+              "label": "Closing value"
+            }
+          }
+        },
+        "delete": {
+          "label": "Delete a contact",
+          "role": "The administrator",
+          "fields": {
+            "contactId": {
+              "label": "Contact"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1352,12 @@
         "bots_chats": "The bot is in no group yet.",
         "bots_chats_messages": "This chat has no messages yet.",
         "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
+      },
+      "dynamics365": {
+        "tables_lead": "There is no lead left.",
+        "tables_contact": "There is no contact left.",
+        "tables_account": "There is no company left.",
+        "tables_opportunity": "There is no opportunity left."
       }
     },
     "problems": {
@@ -1478,6 +1657,50 @@
         "my_chat_member": {
           "title": "Bot added, removed or blocked"
         }
+      },
+      "dynamics365": {
+        "Create_lead": {
+          "title": "New Lead"
+        },
+        "Update_lead": {
+          "title": "Lead updated"
+        },
+        "Delete_lead": {
+          "title": "Lead deleted"
+        },
+        "Create_contact": {
+          "title": "New Contact"
+        },
+        "Update_contact": {
+          "title": "Contact updated"
+        },
+        "Delete_contact": {
+          "title": "Contact deleted"
+        },
+        "Create_account": {
+          "title": "New Company"
+        },
+        "Update_account": {
+          "title": "Company updated"
+        },
+        "Delete_account": {
+          "title": "Company deleted"
+        },
+        "Create_opportunity": {
+          "title": "New Opportunity"
+        },
+        "Update_opportunity": {
+          "title": "Opportunity updated"
+        },
+        "Delete_opportunity": {
+          "title": "Opportunity deleted"
+        },
+        "Win_opportunity": {
+          "title": "Opportunity won"
+        },
+        "Lose_opportunity": {
+          "title": "Opportunity lost"
+        }
       }
     },
     "notice": {
@@ -1563,6 +1786,11 @@
           "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
           "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
+        },
+        "dynamics365": {
+          "webhookKey": "Dataverse signs nothing: it sends this key as it is.",
+          "webhookAuthName": "Used with HttpHeader and HttpQueryString.",
+          "clientSecret": "Your app gets its token with it."
         }
       }
     }

@@ -35,7 +35,8 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
-          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
+          "dynamics365": "Lead, người liên hệ, công ty, cơ hội qua Web API; webhook khi dữ liệu đổi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -89,7 +90,8 @@
       "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
       "groups": {
         "social": "Nhắn tin và mạng xã hội",
-        "sales": "Bán hàng và thanh toán"
+        "sales": "Bán hàng và thanh toán",
+        "crm": "Kế toán và CRM"
       },
       "collapse": "Thu nhỏ menu",
       "expand": "Mở rộng menu",
@@ -555,6 +557,26 @@
         "botToken": "Token của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
+      }
+    },
+    "dynamics365": {
+      "fields": {
+        "tenantId": "Tenant ID",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "webhookAuth": "Cách chứng thực webhook",
+        "webhookAuthName": "Tên header hoặc tham số",
+        "webhookKey": "Khoá webhook",
+        "onCreate": "Gửi khi tạo mới",
+        "onUpdate": "Gửi khi sửa",
+        "onDelete": "Gửi khi xoá"
+      },
+      "choices": {
+        "webhookAuth": {
+          "WebhookKey": "WebhookKey",
+          "HttpHeader": "HttpHeader",
+          "HttpQueryString": "HttpQueryString"
+        }
       }
     }
   },
@@ -1032,6 +1054,157 @@
             }
           }
         }
+      },
+      "dynamics365": {
+        "web-lead": {
+          "label": "Khách điền form web",
+          "role": "Khách điền form liên hệ",
+          "fields": {
+            "profileId": {
+              "label": "Người điền"
+            },
+            "subject": {
+              "label": "Khách hỏi gì",
+              "hint": "Để trống thì dùng câu mẫu."
+            },
+            "company": {
+              "label": "Công ty"
+            },
+            "description": {
+              "label": "Nội dung"
+            }
+          }
+        },
+        "lead-status": {
+          "label": "Cập nhật lead",
+          "role": "Nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "status": {
+              "label": "Trạng thái",
+              "choices": {
+                "contacted": "Đã liên hệ",
+                "lost": "Mất",
+                "cannot-contact": "Không liên lạc được",
+                "no-longer-interested": "Hết quan tâm",
+                "canceled": "Đã huỷ"
+              }
+            }
+          }
+        },
+        "qualify": {
+          "label": "Duyệt lead",
+          "role": "Nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "opportunity": {
+              "label": "Tạo cả cơ hội"
+            }
+          }
+        },
+        "contact": {
+          "label": "Người liên hệ",
+          "role": "Nhân viên bán hàng",
+          "fields": {
+            "contactId": {
+              "label": "Sửa người nào",
+              "none": "Người mới"
+            },
+            "firstname": {
+              "label": "Tên"
+            },
+            "lastname": {
+              "label": "Họ"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "jobtitle": {
+              "label": "Chức danh"
+            },
+            "accountId": {
+              "label": "Công ty",
+              "none": "Không chọn"
+            }
+          }
+        },
+        "account": {
+          "label": "Công ty",
+          "role": "Nhân viên bán hàng",
+          "fields": {
+            "accountId": {
+              "label": "Sửa công ty nào",
+              "none": "Công ty mới"
+            },
+            "name": {
+              "label": "Tên công ty"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "address1_city": {
+              "label": "Thành phố"
+            }
+          }
+        },
+        "deal": {
+          "label": "Chuyển giai đoạn",
+          "role": "Nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội"
+            },
+            "salesstage": {
+              "label": "Giai đoạn",
+              "hint": "0 Đánh giá, 1 Phát triển, 2 Đề xuất, 3 Chốt."
+            },
+            "estimatedvalue": {
+              "label": "Giá trị dự kiến"
+            },
+            "closeprobability": {
+              "label": "Khả năng chốt (%)"
+            }
+          }
+        },
+        "close": {
+          "label": "Chốt cơ hội",
+          "role": "Nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội"
+            },
+            "outcome": {
+              "label": "Kết quả",
+              "choices": {
+                "won": "Thắng",
+                "canceled": "Huỷ",
+                "out-sold": "Thua đối thủ"
+              }
+            },
+            "actualvalue": {
+              "label": "Giá trị chốt"
+            }
+          }
+        },
+        "delete": {
+          "label": "Xoá người liên hệ",
+          "role": "Quản trị viên",
+          "fields": {
+            "contactId": {
+              "label": "Người liên hệ"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1352,12 @@
         "bots_chats": "Bot chưa ở nhóm nào.",
         "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
         "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
+      },
+      "dynamics365": {
+        "tables_lead": "Không còn lead nào.",
+        "tables_contact": "Không còn người liên hệ nào.",
+        "tables_account": "Không còn công ty nào.",
+        "tables_opportunity": "Không còn cơ hội nào."
       }
     },
     "problems": {
@@ -1478,6 +1657,50 @@
         "my_chat_member": {
           "title": "Bot được thêm, gỡ hoặc chặn"
         }
+      },
+      "dynamics365": {
+        "Create_lead": {
+          "title": "Lead mới"
+        },
+        "Update_lead": {
+          "title": "Lead được cập nhật"
+        },
+        "Delete_lead": {
+          "title": "Lead đã xoá"
+        },
+        "Create_contact": {
+          "title": "Người liên hệ mới"
+        },
+        "Update_contact": {
+          "title": "Người liên hệ được cập nhật"
+        },
+        "Delete_contact": {
+          "title": "Người liên hệ đã xoá"
+        },
+        "Create_account": {
+          "title": "Công ty mới"
+        },
+        "Update_account": {
+          "title": "Công ty được cập nhật"
+        },
+        "Delete_account": {
+          "title": "Công ty đã xoá"
+        },
+        "Create_opportunity": {
+          "title": "Cơ hội mới"
+        },
+        "Update_opportunity": {
+          "title": "Cơ hội được cập nhật"
+        },
+        "Delete_opportunity": {
+          "title": "Cơ hội đã xoá"
+        },
+        "Win_opportunity": {
+          "title": "Cơ hội thắng"
+        },
+        "Lose_opportunity": {
+          "title": "Cơ hội thua"
+        }
       }
     },
     "notice": {
@@ -1563,6 +1786,11 @@
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
+        },
+        "dynamics365": {
+          "webhookKey": "Dataverse không ký: nó gửi nguyên khoá này.",
+          "webhookAuthName": "Dùng với HttpHeader và HttpQueryString.",
+          "clientSecret": "App dùng để lấy token."
         }
       }
     }

@@ -21,6 +21,7 @@ export const APP_ROUTES = {
     tiktok: "/tiktok",
     zalo: "/zalo",
     telegram: "/telegram",
+    dynamics365: "/dynamics365",
 } as const
 
 /** The sign-in screens a vendor shows a person testing another app: the profile is chosen on the screen itself. */
@@ -75,3 +76,6 @@ export const signInHref = (next: string | undefined): string => entryHref(APP_RO
 
 /** The sign-up page, remembering where the reader was going. */
 export const signUpHref = (next: string | undefined): string => entryHref(APP_ROUTES.signup, next)
+
+/** Microsoft's own icon of Dynamics 365, kept unchanged in `public`. */
+export const DYNAMICS_ICON_PATH = "/vendors/dynamics365.svg"
