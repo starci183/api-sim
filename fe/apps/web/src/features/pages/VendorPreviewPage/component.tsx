@@ -1,5 +1,7 @@
 import { Page, Pane, PaneGrid, PaneSection, Section, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { DeskStage } from "@/components/blocks/DeskStage"
+import { DeskPeople } from "@/components/blocks/DeskPeople"
 import { PhoneZoom } from "@/components/blocks/PhoneZoom"
 import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
 import { InstagramPhone } from "@/components/blocks/InstagramPhone"
@@ -38,7 +40,7 @@ export interface VendorPreviewView {
 export type VendorPreviewPageBaseProps = { readonly props: VendorPreviewView }
 
 /** The phone of each screen; it reads the vendor's data itself. */
-const PHONES: Readonly<Record<Exclude<PreviewScreenId, "dynamics365">, ReactElement>> = {
+const PHONES: Readonly<Partial<Record<PreviewScreenId, ReactElement>>> = {
     zalo: <ZaloPhone isLive />,
     messenger: <MessengerPhone isLive />,
     instagram: <InstagramPhone isLive />,
@@ -50,6 +52,13 @@ const PANES = {
     areas: { base: ["openers", "main"], medium: ["main cast", "main traffic"], wide: ["cast main traffic"] },
     columns: { base: ["fill"], medium: ["fill", "list"], wide: ["list", "fill", "standard"] },
     rows: { base: ["auto", "fill"], medium: ["auto", "fill"], wide: ["fill"] },
+} as const
+
+/** A browser window needs the width: the people stand over it and the column of the person falls away. */
+const WINDOW_PANES = {
+    areas: { base: ["openers", "main"], medium: ["main traffic"], wide: ["main traffic"] },
+    columns: { base: ["fill"], medium: ["fill", "list"], wide: ["fill", "standard"] },
+    rows: { base: ["auto", "fill"], medium: ["fill"], wide: ["fill"] },
 } as const
 
 /** The name beside the logo, then the two tabs. */
@@ -75,22 +84,48 @@ const Screens = ({ screens }: ScreensProps): ReactElement => (
     </Section>
 )
 
+/** What stands in the middle: the vendor's phone, its own look of a desk, or the shared desk. */
+const Middle = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
+    const { vendor, calls, desk } = props.filling
+    const stage = { tools: <PhoneZoom vendor={vendor} />, beside: <PreviewTraffic vendor={vendor} calls={calls} /> }
+    if (desk === undefined) {
+        return (
+            <>
+                <PhoneStage fit="pane" {...stage}>
+                    {PHONES[props.screen]}
+                </PhoneStage>
+                <VendorOtherDrawer vendor={vendor} />
+            </>
+        )
+    }
+    if (desk.skin === undefined) return <VendorDesk vendor={vendor} />
+    return (
+        <PhoneStage fit="pane" frame={desk.skin} {...stage}>
+            <DeskStage vendor={vendor} />
+        </PhoneStage>
+    )
+}
+
 /** The one frame of every vendor's preview: who is played, the phone in the white pane, and what the app under test received and sent. */
 export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     const { vendor, screens, quick, calls, desk } = props.filling
+    const isWindow = desk?.skin === "window"
+    const jobs = desk === undefined || desk.skin !== undefined ? undefined : desk.jobs
     return (
         <Page chrome="panes" header={headOf(props.header)}>
-            <PaneGrid label={props.header.title} {...PANES}>
-                <Pane area="cast" content="full" scroll label={props.words.cast}>
-                    <PaneSection gap="section">
-                        <PreviewCast vendor={vendor} quick={quick} hasOther={desk === undefined} />
-                        {desk === undefined ? null : <VendorActForm vendor={vendor} only={desk.jobs} />}
-                    </PaneSection>
-                </Pane>
+            <PaneGrid label={props.header.title} {...(isWindow ? WINDOW_PANES : PANES)}>
+                {isWindow ? null : (
+                    <Pane area="cast" content="full" scroll label={props.words.cast}>
+                        <PaneSection gap="section">
+                            <PreviewCast vendor={vendor} quick={quick} hasOther={desk === undefined} />
+                            {jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} />}
+                        </PaneSection>
+                    </Pane>
+                )}
                 <Pane area="openers" content="full">
                     <PaneSection>
-                        <PreviewOpeners hasZoom={desk === undefined} />
-                        <PreviewSideDrawer side="cast" filling={props.filling} />
+                        <PreviewOpeners hasZoom={desk === undefined} hasCast={!isWindow} />
+                        {isWindow ? null : <PreviewSideDrawer side="cast" filling={props.filling} />}
                         <PreviewSideDrawer side="traffic" filling={props.filling} />
                     </PaneSection>
                 </Pane>
@@ -98,20 +133,8 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                     <PaneSection grow>
                         {screens === null ? null : <Screens screens={screens} />}
                         <VendorAnswer vendor={vendor} />
-                        {props.screen === "dynamics365" ? (
-                            <VendorDesk vendor={vendor} />
-                        ) : (
-                            <>
-                                <PhoneStage
-                                    fit="pane"
-                                    tools={<PhoneZoom vendor={vendor} />}
-                                    beside={<PreviewTraffic vendor={vendor} calls={calls} />}
-                                >
-                                    {PHONES[props.screen]}
-                                </PhoneStage>
-                                <VendorOtherDrawer vendor={vendor} />
-                            </>
-                        )}
+                        {isWindow ? <DeskPeople /> : null}
+                        <Middle props={props} />
                     </PaneSection>
                 </Pane>
                 <Pane area="traffic" content="full" scroll label={props.words.traffic}>

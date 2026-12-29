@@ -53,6 +53,8 @@ export interface DeskKind {
 export interface DeskData {
     readonly title: string
     readonly organization: string
+    /** The address of the shop at the vendor, for a skin that draws a browser. */
+    readonly address: string
     readonly kinds: ReadonlyArray<DeskKind>
 }
 

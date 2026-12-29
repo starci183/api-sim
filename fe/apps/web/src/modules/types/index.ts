@@ -121,3 +121,4 @@ export type {
 } from "./meta-phone"
 export type { SimulationPush, SimulationPushType } from "./activity"
 export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
+export type { DeskFailure, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView } from "./desk-skin"

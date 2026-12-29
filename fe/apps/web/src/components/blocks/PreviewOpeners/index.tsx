@@ -6,7 +6,7 @@ import { usePreviewPaneStore } from "@/hooks/zustand/preview-pane"
 import { PreviewOpenersBase } from "./component"
 
 /** Whether what stands in the middle is a phone, which can be opened over the whole window. */
-type PreviewOpenersProps = { readonly hasZoom?: boolean }
+type PreviewOpenersProps = { readonly hasZoom?: boolean; readonly hasCast?: boolean }
 
 /** Opens the people, or what the app received, over the phone of a preview, or the phone over the whole screen. */
 export const PreviewOpeners = (props: PreviewOpenersProps): ReactElement => {
@@ -19,6 +19,7 @@ export const PreviewOpeners = (props: PreviewOpenersProps): ReactElement => {
                 traffic: t("openTraffic"),
                 enlarge: t("enlarge"),
                 hasZoom: props.hasZoom ?? true,
+                hasCast: props.hasCast ?? true,
             }}
             on={{ openCast: () => open("cast"), openTraffic: () => open("traffic"), enlarge: () => open("zoom") }}
         />

@@ -42,7 +42,9 @@ const TrafficSide = ({ filling }: SideProps): ReactElement => (
 const CastSide = ({ filling }: SideProps): ReactElement => (
     <Stack gap="section">
         <PreviewCast vendor={filling.vendor} quick={filling.quick} hasOther={filling.desk === undefined} />
-        {filling.desk === undefined ? null : <VendorActForm vendor={filling.vendor} only={filling.desk.jobs} />}
+        {filling.desk === undefined || filling.desk.skin !== undefined ? null : (
+            <VendorActForm vendor={filling.vendor} only={filling.desk.jobs} />
+        )}
     </Stack>
 )
 

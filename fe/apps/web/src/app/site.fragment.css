@@ -147,6 +147,86 @@
     }
 }
 
+/* A browser window in the place of the phone: wider, without a case, scaled as a whole the same way. */
+.site-stage[data-frame="window"] {
+    --site-phone-width: 1024px;
+    --site-phone-height: 720px;
+    --site-phone-side: 0px;
+    --site-phone-top: 0px;
+}
+
+.site-stage[data-frame="window"] .site-stage__phone {
+    width: var(--site-phone-width);
+    height: var(--site-phone-height);
+}
+
+.site-stage[data-frame="window"][data-zoomed] {
+    --site-phone-width: 1280px;
+    --site-phone-height: 800px;
+}
+
+.site-stage[data-frame="window"][data-zoomed] .site-stage__place {
+    --site-scale: min(1, var(--site-by-width), var(--site-by-height));
+}
+
+/* On a phone the window keeps a size that can be read and is scrolled sideways inside its place; the zoom shows it whole. */
+@media (max-width: 47.9375rem) {
+    .site-stage[data-frame="window"][data-fit="pane"]:not([data-zoomed]) .site-stage__room {
+        place-items: start;
+        overflow: auto;
+    }
+
+    .site-stage[data-frame="window"][data-fit="pane"]:not([data-zoomed]) .site-stage__place {
+        --site-scale: 0.8;
+    }
+}
+
+.site-window {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #d0d0d0;
+}
+
+.site-window__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    background: #e9e9ec;
+}
+
+.site-window__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #bdbdc2;
+}
+
+.site-window__address {
+    flex: 1;
+    margin-left: 12px;
+    padding: 2px 12px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+    color: #424242;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-window__page {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
 /* The case of an iPhone: a dark metal rim with a light edge, and the keys on its sides. It stands round the screen, never on it. */
 .site-ios-body {
     position: relative;
@@ -376,6 +456,7 @@
     color: #fff;
 }
 
+/* The one line of a vendor with a desk: the colour of its head. */
 .site-desk[data-vendor="dynamics365"] .site-desk__head {
     background: #002050;
 }

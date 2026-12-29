@@ -3,13 +3,7 @@ import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { DeskFrame, DeskRowName } from "@/components/frames/DeskFrame"
 import type { VendorId } from "@/modules/config"
-import type { DataSlot, DeskData, DeskJob, DeskKind, DeskRow, SlotLabels } from "@/modules/types"
-
-/** The job that could not be done. */
-export interface DeskFailure {
-    readonly rowId: string
-    readonly label: string
-}
+import type { DataSlot, DeskData, DeskFailure, DeskJob, DeskKind, DeskRow, SlotLabels } from "@/modules/types"
 
 /** What the desk draws. */
 export interface VendorDeskView {
@@ -42,6 +36,7 @@ export type VendorDeskBaseProps = { readonly props: VendorDeskView; readonly on:
 const BONES: DeskData = {
     title: "xxxxxxxxxxxx",
     organization: "xxxxxxxxxxxxxxxxxxxx",
+    address: "",
     kinds: [
         {
             id: "one",

@@ -181,6 +181,7 @@ export const readDynamicsDesk: DeskReader = (state, words): DeskData => {
     return {
         title: words("title"),
         organization: data ? joined(data.organizationName, `${data.environment}.crm.dynamics.com`) : "",
+        address: data ? `${data.environment}.crm.dynamics.com` : "",
         kinds: [
             kindOf("lead", words, tables.lead, leadRow),
             kindOf("opportunity", words, tables.opportunity, dealRow),

@@ -25,7 +25,7 @@ export interface NamedCall {
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId = "zalo" | "messenger" | "instagram" | "facebook" | "dynamics365"
+export type PreviewScreenId = VendorId | "messenger" | "instagram" | "facebook"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {
@@ -46,6 +46,8 @@ export interface PreviewScreens {
 /** The jobs of a desk that belong to no row, as action ids without the vendor. */
 export interface PreviewDesk {
     readonly jobs: ReadonlyArray<string>
+    /** For a vendor with a skin: the frame it draws in. The jobs of no row are then the skin's own buttons. */
+    readonly skin?: "phone" | "window"
 }
 
 /** What one screen of a preview is filled with; everything else is the same for every vendor. */

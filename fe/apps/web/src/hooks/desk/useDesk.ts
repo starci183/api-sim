@@ -9,14 +9,8 @@ import { useDeskPickStore } from "@/hooks/zustand/desk-pick"
 import { usePreviewPaneStore } from "@/hooks/zustand/preview-pane"
 import type { VendorId } from "@/modules/config"
 import { DESKS } from "@/modules/desk"
-import type { DataSlot, DeskData, DeskJob, DeskWords } from "@/modules/types"
+import type { DataSlot, DeskData, DeskFailure, DeskJob, DeskWords } from "@/modules/types"
 import { useIsPhone, useSimulationWrite } from "@/hooks/sim"
-
-/** The job that could not be done, on the row it was pressed on. */
-interface FailedJob {
-    readonly rowId: string
-    readonly label: string
-}
 
 /** The desk of a vendor as a screen reads it. */
 export interface DeskRead {
@@ -24,12 +18,12 @@ export interface DeskRead {
     /** The rows that arrived while the reader was looking. */
     readonly newRowIds: ReadonlyArray<string>
     readonly isPending: boolean
-    readonly failed: FailedJob | null
+    readonly failed: DeskFailure | null
     readonly press: (rowId: string, job: DeskJob) => void
     readonly reload: () => void
 }
 
-const EMPTY: DeskData = { title: "", organization: "", kinds: [] }
+const EMPTY: DeskData = { title: "", organization: "", address: "", kinds: [] }
 
 /** The records of one vendor at the chosen shop, and the jobs of their rows. */
 export const useDesk = (vendor: VendorId): DeskRead => {
@@ -41,7 +35,7 @@ export const useDesk = (vendor: VendorId): DeskRead => {
     const write = useSimulationWrite()
     const pick = useDeskPickStore((state) => state.pick)
     const open = usePreviewPaneStore((state) => state.open)
-    const [failed, setFailed] = useState<FailedJob | null>(null)
+    const [failed, setFailed] = useState<DeskFailure | null>(null)
     const desk = DESKS[vendor]?.(read.data?.state, words) ?? EMPTY
     const ids = read.data === undefined ? undefined : desk.kinds.flatMap((kind) => kind.rows.map((row) => row.id))
     const isNew = useArrivals(vendor, ids)
