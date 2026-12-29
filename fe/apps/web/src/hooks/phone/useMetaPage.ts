@@ -2,8 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
-import { useProfiles, usePhoneWorld } from "@/hooks/sim"
-import { useGetSimClockSwr } from "@/hooks/swr"
+import { useProfiles, usePhoneWorld, useSimulatedNow } from "@/hooks/sim"
 import { metaPageIdOf, metaPostsOf } from "@/modules/vendor-state"
 import type { MetaPhonePost, PhoneComment, PhonePost } from "@/modules/types"
 import { initialsOf } from "./phone.shared"
@@ -69,7 +68,7 @@ const useSheet = () => {
 const usePosts = (isLive: boolean, pageName: string) => {
     const format = useFormatter()
     const world = usePhoneWorld("meta", isLive)
-    const clock = useGetSimClockSwr(isLive).data?.now
+    const clock = useSimulatedNow(isLive)
     const { profiles } = useProfiles()
     const all = metaPostsOf(world.state)?.filter((post) => post.platform === "messenger" && post.status === "published")
     const arrivals = useArrivals(

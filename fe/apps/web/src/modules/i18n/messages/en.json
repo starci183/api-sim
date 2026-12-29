@@ -60,6 +60,7 @@
     "shell": {
       "brand": "api-sim",
       "warning": "SIMULATION: not the vendor's real page",
+      "lost": "Connection lost, reconnecting",
       "places": "Places of the tool",
       "overview": "Overview",
       "logs": "Log",
@@ -1688,6 +1689,7 @@
       "emptyHint": "Do something on the phone and the result appears here.",
       "chosen": "The chosen line",
       "replay": "Send again",
+      "awaiting": "Waiting for your app to answer",
       "content": "See the content",
       "close": "Close",
       "failed": "This was not done",
