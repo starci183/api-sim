@@ -6,4 +6,5 @@ export default {
     zalo: "Zalo",
     telegram: "Telegram",
     trip: "Trip.com",
+    traveloka: "Traveloka",
 }
