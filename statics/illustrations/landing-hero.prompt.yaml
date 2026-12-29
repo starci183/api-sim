@@ -1,0 +1,56 @@
+basePrompt:
+  name: illustration
+  version: 2
+shot: shots/landing-hero.yaml
+references: []
+subject: a row of five flat paper shop fronts of different heights and gables on a table, seen
+  slightly from the side so the thin wooden struts that hold each one up from behind are plain to
+  see, and in front of them one small solid house with real depth and a deep teal door
+prompt: >-
+  MEDIUM: a tabletop architect's model cut by hand from thick matte card and paper, photographed
+  straight on in a studio, with real folds, glue tabs and cut edges
+
+  LINE: no drawn outlines; edges are the pale cut sides of the card, a millimetre or two thick, with
+  now and then a slightly uneven cut
+
+  COLOUR: warm cream (#F4EFE6) and light card-brown (#D8C7AE) for nearly everything, soft grey
+  (#C9CCCB) for what stands behind; deep teal (#0F766E) is the one accent, on one thing only
+
+  TEXTURE: fine paper grain, visible on every surface; the ground is one sheet of the same cream
+  paper with no edge in sight
+
+  LIGHT: one large soft window from the upper left, short soft shadows to the lower right, no second
+  shadow
+
+  SHAPE: plain house-like blocks and flat fronts with simple gables, doors and square windows; a
+  front is one flat sheet held up by thin raw wooden struts; the thing still reads at 120 px
+
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, sign with writing, user
+  interface, screen, laptop, phone, person, face, robot, cloud symbol, glossy plastic, clay, glass,
+  neon, purple, gradient background, glow, lens blur over the subject, busy background, cropped
+  subject
+
+
+  SUBJECT: a row of five flat paper shop fronts of different heights and gables on a table, seen
+  slightly from the side so the thin wooden struts that hold each one up from behind are plain to
+  see, and in front of them one small solid house with real depth and a deep teal door
+
+  STORY: somebody has just joined the five fronts to the little house; one teal cord runs from each
+  front and all five meet at the house
+
+  COMPOSITION: the five fronts in a loose row across the upper two thirds, the solid house alone in
+  the lower right third; the cords lead the eye from the fronts down to the house
+
+  CAMERA: at the height of a person leaning over the table, a three-quarter view from the left,
+  everything sharp
+
+  SETTING: the empty cream sheet, one leftover paper strut lying beside the last front
+
+  NEVER DRAW IN THIS PICTURE: plants, cars, trees, streets, awnings with stripes, more than five
+  fronts, any shape that recalls a known company's mark
+
+  RATIO: 4:3
+model: codex image_gen
+ratio: 4:3
+aiGenerated: true
+approvedBy: null

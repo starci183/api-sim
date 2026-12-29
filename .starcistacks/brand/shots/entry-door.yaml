@@ -7,3 +7,4 @@ empty_space: the lower quarter and a wide calm margin on the left, the right and
 negative: [key, padlock, keyhole symbol, shield, doormat, second building, steps]
 ratio: "4:5"
 place: { key: illustrations/entry-door, at: "sign in, sign up and the email pages, the artwork of the entry frame", sizes: { "1440": 720, "390": 342 } }
+margin: 0                # the picture brings its own empty band; the automatic margin cut into cream on cream

@@ -1,0 +1,54 @@
+basePrompt:
+  name: illustration
+  version: 2
+shot: shots/broken.yaml
+references: []
+subject: one flat paper front that has tipped back against its own wooden strut, with one deep teal
+  cord hanging loose from it, its end on the ground
+prompt: >-
+  MEDIUM: a tabletop architect's model cut by hand from thick matte card and paper, photographed
+  straight on in a studio, with real folds, glue tabs and cut edges
+
+  LINE: no drawn outlines; edges are the pale cut sides of the card, a millimetre or two thick, with
+  now and then a slightly uneven cut
+
+  COLOUR: warm cream (#F4EFE6) and light card-brown (#D8C7AE) for nearly everything, soft grey
+  (#C9CCCB) for what stands behind; deep teal (#0F766E) is the one accent, on one thing only
+
+  TEXTURE: fine paper grain, visible on every surface; the ground is one sheet of the same cream
+  paper with no edge in sight
+
+  LIGHT: one large soft window from the upper left, short soft shadows to the lower right, no second
+  shadow
+
+  SHAPE: plain house-like blocks and flat fronts with simple gables, doors and square windows; a
+  front is one flat sheet held up by thin raw wooden struts; the thing still reads at 120 px
+
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, sign with writing, user
+  interface, screen, laptop, phone, person, face, robot, cloud symbol, glossy plastic, clay, glass,
+  neon, purple, gradient background, glow, lens blur over the subject, busy background, cropped
+  subject
+
+
+  SUBJECT: one flat paper front that has tipped back against its own wooden strut, with one deep
+  teal cord hanging loose from it, its end on the ground
+
+  STORY: the strut slipped a second ago; nothing is torn, it only needs to be stood up again
+
+  COMPOSITION: this one front alone, a small still life in the middle of the picture, seen from far
+  enough back; it leans to the right, the loose cord makes one curve to the lower left, where the
+  eye ends; with a wide band of bare cream sheet on all four sides, wider than a quarter of the
+  picture, and the ends of every soft shadow well inside it
+
+  CAMERA: at table height, straight on
+
+  SETTING: the empty cream sheet
+
+  NEVER DRAW IN THIS PICTURE: second building, houses behind, row of houses, fire, smoke, sparks,
+  cracks, warning sign, cross, torn paper, tools, plug, socket
+
+  RATIO: 1:1
+model: codex image_gen
+ratio: 1:1
+aiGenerated: true
+approvedBy: null

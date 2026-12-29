@@ -1,0 +1,57 @@
+basePrompt:
+  name: illustration
+  version: 2
+shot: shots/entry-door.yaml
+references: []
+subject: one tall flat paper front with a deep teal door that stands ajar, held up from behind by
+  three raw wooden struts seen through the open door and past the right edge
+prompt: >-
+  MEDIUM: a tabletop architect's model cut by hand from thick matte card and paper, photographed
+  straight on in a studio, with real folds, glue tabs and cut edges
+
+  LINE: no drawn outlines; edges are the pale cut sides of the card, a millimetre or two thick, with
+  now and then a slightly uneven cut
+
+  COLOUR: warm cream (#F4EFE6) and light card-brown (#D8C7AE) for nearly everything, soft grey
+  (#C9CCCB) for what stands behind; deep teal (#0F766E) is the one accent, on one thing only
+
+  TEXTURE: fine paper grain, visible on every surface; the ground is one sheet of the same cream
+  paper with no edge in sight
+
+  LIGHT: one large soft window from the upper left, short soft shadows to the lower right, no second
+  shadow
+
+  SHAPE: plain house-like blocks and flat fronts with simple gables, doors and square windows; a
+  front is one flat sheet held up by thin raw wooden struts; the thing still reads at 120 px
+
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, sign with writing, user
+  interface, screen, laptop, phone, person, face, robot, cloud symbol, glossy plastic, clay, glass,
+  neon, purple, gradient background, glow, lens blur over the subject, busy background, cropped
+  subject
+
+
+  SUBJECT: one tall flat paper front with a deep teal door that stands ajar, held up from behind by
+  three raw wooden struts seen through the open door and past the right edge
+
+  STORY: the door was opened a second ago; warm light falls through the gap onto the paper ground
+
+  COMPOSITION: the whole model is small in the frame, seen from far enough back that it takes about
+  two thirds of the height and two thirds of the width; the front, the feet of the struts and the
+  ends of all their soft shadows lie well inside the picture, with a wide band of the same bare
+  cream sheet on all four sides; the lower quarter is empty ground
+
+  CAMERA: at door height, a slight three-quarter view from the right so that both the front and the
+  struts behind it are seen
+
+  SETTING: nothing but the cream sheet
+
+  EMPTY SPACE: the lower quarter and a wide calm margin on the left, the right and the top, all one
+  unbroken sheet
+
+  NEVER DRAW IN THIS PICTURE: key, padlock, keyhole symbol, shield, doormat, second building, steps
+
+  RATIO: 4:5
+model: codex image_gen
+ratio: 4:5
+aiGenerated: true
+approvedBy: null
