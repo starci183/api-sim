@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>api-sim, bản vẽ giao diện</title>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>api-sim</title>
 <style>/* generated from fe/apps/web/src/modules/brand/brand.css (sha256 9cf74b71763e11b30e75451fb744c666760d387caf0d80cc11efcebeb36f4c22): do not edit; after a brand change run `node node_modules/@starci/hfs/runtime/scripts/hfs/canvas-tokens.mjs` */
 /* The brand of api-sim (.starcistacks/brand/brand.md): one clear blue, dark enough for white words on it, and lighter on a dark ground. */
 :root,
@@ -98,7 +98,7 @@ table.t tbody tr:first-child td:first-child{border-top-left-radius:16px}table.t 
 
 :root{color-scheme:light}html,body{margin:0;background:#fff;font-family:Inter,system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}:root[data-theme="dark"]{color-scheme:light}
-</style></head><body><nav class="index"><a href="#landing-home">Trang giới thiệu</a><a href="#landing-home-google">Trang giới thiệu, Google</a><a href="#entry-signin">Đăng nhập</a><a href="#entry-signin-refused">Đăng nhập, sai thông tin</a><a href="#entry-signin-google-failed">Đăng nhập, Google không vào được</a><a href="#entry-signin-pending">Đăng nhập, đang chuyển sang Google</a><a href="#entry-signup">Tạo tài khoản</a><a href="#entry-signup-taken">Tạo tài khoản, email đã dùng</a><a href="#overview-home">Tổng quan</a><a href="#overview-home-first-visit">Tổng quan, lần đầu</a><a href="#overview-home-loading">Tổng quan, đang tải</a><a href="#overview-home-error">Tổng quan, lỗi tải</a><a href="#vendor-workbench">SePay, vừa chuyển khoản</a><a href="#vendor-workbench-zalo">Zalo, đang gửi trùng</a><a href="#vendor-workbench-meta">Facebook và Instagram, nhiều việc nhất</a><a href="#vendor-workbench-no-webhook">SePay, chưa điền địa chỉ webhook</a><a href="#vendor-workbench-failed">SePay, app trả 500</a><a href="#vendor-workbench-editing">Google, một ô sai</a><a href="#vendor-workbench-settings">SePay, tab Cấu hình</a><a href="#vendor-workbench-loading">SePay, đang tải</a><a href="#vendor-workbench-error">SePay, không đọc được</a><a href="#connect-ai">Kết nối AI, hai khoá</a><a href="#connect-ai-empty">Kết nối AI, chưa có khoá</a><a href="#connect-ai-editing">Kết nối AI, đặt tên khoá</a><a href="#connect-ai-created">Kết nối AI, khoá mới</a><a href="#connect-ai-copied">Kết nối AI, đã chép</a><a href="#connect-ai-revoke">Kết nối AI, thu hồi khoá</a><a href="#connect-ai-limit">Kết nối AI, đủ 10 khoá</a><a href="#connect-ai-loading">Kết nối AI, đang tải</a><a href="#connect-ai-error">Kết nối AI, chưa tải được khoá</a><a href="#logs-list">Nhật ký</a><a href="#logs-list-detail">Nhật ký, một dòng mở</a><a href="#logs-list-empty">Nhật ký, chưa có dòng</a><a href="#logs-list-no-match">Nhật ký, lọc không khớp</a><a href="#logs-list-loading">Nhật ký, đang tải</a><a href="#logs-list-error">Nhật ký, không tải được</a><a href="#frame-vendors-sheet">Khung, tờ chọn hãng</a><a href="#frame-more-sheet">Khung, tờ Thêm</a><a href="#frame-account-menu">Khung, menu người dùng</a><a href="#frame-rail">Khung, menu thu gọn</a><a href="#profiles-list">Người đóng vai</a><a href="#profiles-first-visit">Người đóng vai, chưa chọn ai</a><a href="#profiles-editing">Người đóng vai, đang sửa</a><a href="#profiles-delete">Người đóng vai, xác nhận xoá</a><a href="#profiles-empty">Người đóng vai, trống</a><a href="#profiles-loading">Người đóng vai, đang tải</a><a href="#profiles-error">Người đóng vai, lỗi tải</a><a href="#consent-google">Xin quyền Google</a><a href="#consent-google-pick">Xin quyền Google, chọn người</a><a href="#consent-google-bad-request">Xin quyền Google, yêu cầu sai</a><a href="#consent-google-sending">Xin quyền Google, đang gửi</a><a href="#consent-google-send-error">Xin quyền Google, gửi lỗi</a><a href="#consent-google-loading">Xin quyền Google, đang tải</a><a href="#consent-google-error">Xin quyền Google, lỗi tải</a><a href="#consent-meta">Xin quyền Facebook và Instagram</a><a href="#consent-tiktok">Xin quyền TikTok</a><a href="#consent-zalo">Xin quyền Zalo</a><a href="#error-not-found">Không tìm thấy trang</a><a href="#error-broken">Trang gặp lỗi</a><a href="#vendor-preview">Preview của một hãng, mẫu là Zalo</a><a href="#vendor-preview-zoom">Preview, phóng to điện thoại</a><a href="#vendor-preview-no-webhook">Preview, chưa điền webhook</a><a href="#vendor-preview-fault">Preview, hãng đang bị đặt lỗi</a></nav><main class="board"><style>
+</style></head><body><nav class="index"><a href="#landing-home">Trang giới thiệu</a><a href="#landing-home-google">Trang giới thiệu, Google</a><a href="#entry-signin">Đăng nhập</a><a href="#entry-signin-refused">Đăng nhập, sai thông tin</a><a href="#entry-signin-google-failed">Đăng nhập, Google không vào được</a><a href="#entry-signin-pending">Đăng nhập, đang chuyển sang Google</a><a href="#entry-signup">Tạo tài khoản</a><a href="#entry-signup-taken">Tạo tài khoản, email đã dùng</a><a href="#overview-home">Tổng quan</a><a href="#overview-home-first-visit">Tổng quan, lần đầu</a><a href="#overview-home-loading">Tổng quan, đang tải</a><a href="#overview-home-error">Tổng quan, lỗi tải</a><a href="#vendor-workbench">SePay, vừa chuyển khoản</a><a href="#vendor-workbench-zalo">Zalo, đang gửi trùng</a><a href="#vendor-workbench-meta">Facebook và Instagram, nhiều việc nhất</a><a href="#vendor-workbench-no-webhook">SePay, chưa điền địa chỉ webhook</a><a href="#vendor-workbench-failed">SePay, app trả 500</a><a href="#vendor-workbench-editing">Google, một ô sai</a><a href="#vendor-workbench-settings">SePay, tab Cấu hình</a><a href="#vendor-workbench-loading">SePay, đang tải</a><a href="#vendor-workbench-error">SePay, không đọc được</a><a href="#connect-ai">Kết nối AI, hai khoá</a><a href="#connect-ai-empty">Kết nối AI, chưa có khoá</a><a href="#connect-ai-editing">Kết nối AI, đặt tên khoá</a><a href="#connect-ai-created">Kết nối AI, khoá mới</a><a href="#connect-ai-copied">Kết nối AI, đã chép</a><a href="#connect-ai-revoke">Kết nối AI, thu hồi khoá</a><a href="#connect-ai-limit">Kết nối AI, đủ 10 khoá</a><a href="#connect-ai-loading">Kết nối AI, đang tải</a><a href="#connect-ai-error">Kết nối AI, chưa tải được khoá</a><a href="#logs-list">Nhật ký</a><a href="#logs-list-detail">Nhật ký, một dòng mở</a><a href="#logs-list-empty">Nhật ký, chưa có dòng</a><a href="#logs-list-no-match">Nhật ký, lọc không khớp</a><a href="#logs-list-loading">Nhật ký, đang tải</a><a href="#logs-list-error">Nhật ký, không tải được</a><a href="#frame-vendors-sheet">Khung, tờ chọn hãng</a><a href="#frame-more-sheet">Khung, tờ Thêm</a><a href="#frame-account-menu">Khung, menu người dùng</a><a href="#frame-rail">Khung, menu thu gọn</a><a href="#profiles-list">Người đóng vai</a><a href="#profiles-first-visit">Người đóng vai, chưa chọn ai</a><a href="#profiles-editing">Người đóng vai, đang sửa</a><a href="#profiles-delete">Người đóng vai, xác nhận xoá</a><a href="#profiles-empty">Người đóng vai, trống</a><a href="#profiles-loading">Người đóng vai, đang tải</a><a href="#profiles-error">Người đóng vai, lỗi tải</a><a href="#consent-google">Xin quyền Google</a><a href="#consent-google-pick">Xin quyền Google, chọn người</a><a href="#consent-google-bad-request">Xin quyền Google, yêu cầu sai</a><a href="#consent-google-sending">Xin quyền Google, đang gửi</a><a href="#consent-google-send-error">Xin quyền Google, gửi lỗi</a><a href="#consent-google-loading">Xin quyền Google, đang tải</a><a href="#consent-google-error">Xin quyền Google, lỗi tải</a><a href="#consent-meta">Xin quyền Facebook và Instagram</a><a href="#consent-tiktok">Xin quyền TikTok</a><a href="#consent-zalo">Xin quyền Zalo</a><a href="#error-not-found">Không tìm thấy trang</a><a href="#error-broken">Trang gặp lỗi</a><a href="#setup-zalo">Cấu hình Zalo</a><a href="#setup-zalo-phone">Cấu hình Zalo, điện thoại</a><a href="#setup-sepay">Cấu hình SePay</a><a href="#setup-edit">Cấu hình, sửa một giá trị</a><a href="#setup-shops">Khung, menu cửa hàng</a><a href="#setup-shop-remove">Khung, xoá cửa hàng</a><a href="#setup-shop-load">Khung, nạp từ file</a><a href="#setup-shop-save">Khung, tải về</a><a href="#setup-only-unknown">Khung, link sai cửa hàng</a><a href="#vendor-preview">Preview của một hãng, mẫu là Zalo</a><a href="#vendor-preview-zoom">Preview, phóng to điện thoại</a><a href="#vendor-preview-no-webhook">Preview, chưa điền webhook</a><a href="#vendor-preview-fault">Preview, hãng đang bị đặt lỗi</a><a href="#preview-messenger">Messenger, đang trò chuyện</a><a href="#preview-instagram">Instagram, tin nhắn trực tiếp</a><a href="#preview-page">Trang Facebook, khách nhìn thấy</a></nav><main class="board"><style>
 section[id^="landing-"] .wrap{width:1200px;margin:0 auto}
 section[id^="landing-"] .top{display:flex;align-items:center;gap:28px;height:72px;font-size:15px;font-weight:500}
 section[id^="landing-"] .brand{flex:1;font-weight:600;font-size:18px}
@@ -1526,6 +1526,34 @@ section[id^="error-"] .w390 .lost .btn{align-self:stretch}
 </section>
 
 <style>
+section[id^="setup-"] .bar{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:16px}
+section[id^="setup-"] .work{display:grid;grid-template-columns:1fr 360px;gap:24px;padding:0 24px 24px;align-items:start}
+section[id^="setup-"] .phone390 .work{grid-template-columns:1fr;gap:16px;padding:0}
+section[id^="setup-"] .pane{background:var(--surface,#fff);border-radius:24px;padding:24px}
+section[id^="setup-"] .phone390 .pane{border-radius:0;padding:16px}
+section[id^="setup-"] h3{margin:0 0 8px;font-size:16px}
+section[id^="setup-"] .row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid var(--line)}
+section[id^="setup-"] .row span{display:block;color:var(--muted);font-size:14px}
+section[id^="setup-"] .cmd{flex:none;padding:8px 16px;border-radius:999px;background:var(--fill);font-size:14px}
+section[id^="setup-"] .face{width:40px;height:40px;border-radius:999px;background:var(--fill);display:inline-grid;place-items:center;flex:none}
+section[id^="setup-"] .device{border-radius:32px;border:1px solid var(--line);height:520px;padding:16px;background:var(--surface,#fff)}
+section[id^="setup-"] .dlg{max-width:400px;margin:24px auto;background:var(--surface,#fff);border-radius:24px;padding:24px;display:grid;gap:16px;border:1px solid var(--line)}
+section[id^="setup-"] .note{max-width:720px;margin:16px auto;color:var(--muted);font-size:14px}
+section[id^="setup-"] .phone390 .bar{gap:8px;padding:8px 16px}
+section[id^="setup-"] .phone390 .bar b,section[id^="setup-"] .phone390 .bar .cmd{display:none}
+section[id^="setup-"] .note{background:none;border:0;box-shadow:none}
+</style>
+<section class="page" id="setup-zalo" data-pid="vendor/setup-zalo" data-title="Cấu hình Zalo"><h2>Cấu hình Zalo</h2><div class="frame" data-route="/zalo?tab=settings" style="width:1440px"><div class="bar"><span class="cmd">GIẢ LẬP: không phải trang thật của hãng</span><span class="face">C</span><b>Cà Phê Nắng</b><span class="face">NA</span></div><div class="work"><div class="pane"><h3>Trang OA</h3><div class="row"><div><b>Logo OA</b><span>Ảnh vuông</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Ảnh bìa</b><span>Đầu trang OA</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Tên OA</b><span>Cà Phê Nắng</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Lời chào</b><span>Quán mở cửa từ 7 giờ đến 22 giờ mỗi ngày.</span></div><span class="cmd">Sửa</span></div><div class="row"><div><b>Dấu đã xác minh</b><span>Tích vàng cạnh tên OA</span></div><span class="cmd">công tắc</span></div><div class="row"><div><b>Ngành hàng</b><span>Quán cà phê</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Giới thiệu</b><span>Chưa điền</span></div><span class="cmd">Sửa</span></div><div class="row"><div><b>Người quan tâm</b><span>1.280</span></div><span class="cmd">Đổi</span></div><h3>Nối với app</h3><div class="row"><div><b>Địa chỉ app gọi</b><span>http://127.0.0.1:4911</span></div><span class="cmd">Chép</span></div><div class="row"><div><b>Webhook về app</b><span>https://app.example.test/webhooks/zalo</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>App ID</b><span>1000 0000 0000 0001</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Khoá của app</b><span>Đã tạo</span></div><span class="cmd">Xem</span></div><p class="note">Tiếp theo: khối chọn chế độ lỗi và khối giờ giả lập, tốc độ gửi lại, đặt lại dữ liệu như đang có.</p></div><div><h3>Khách sẽ thấy</h3><div class="device"><b>Cà Phê Nắng</b></div></div></div></div></section>
+<section class="page" id="setup-zalo-phone" data-pid="vendor/setup-zalo-390" data-title="Cấu hình Zalo, điện thoại"><h2>Cấu hình Zalo, điện thoại</h2><div class="frame phone390" data-route="/zalo?tab=settings" style="width:390px"><div class="bar"><span class="cmd">GIẢ LẬP: không phải trang thật của hãng</span><span class="face">C</span><b>Cà Phê Nắng</b><span class="face">NA</span></div><div class="work"><div class="pane"><h3>Trang OA</h3><div class="row"><div><b>Logo OA</b><span>Ảnh vuông</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Ảnh bìa</b><span>Đầu trang OA</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Tên OA</b><span>Cà Phê Nắng</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Lời chào</b><span>Quán mở cửa từ 7 giờ đến 22 giờ mỗi ngày.</span></div><span class="cmd">Sửa</span></div><div class="row"><div><b>Dấu đã xác minh</b><span>Tích vàng cạnh tên OA</span></div><span class="cmd">công tắc</span></div><div class="row"><div><b>Ngành hàng</b><span>Quán cà phê</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Giới thiệu</b><span>Chưa điền</span></div><span class="cmd">Sửa</span></div><div class="row"><div><b>Người quan tâm</b><span>1.280</span></div><span class="cmd">Đổi</span></div><h3>Nối với app</h3><div class="row"><div><b>Địa chỉ app gọi</b><span>http://127.0.0.1:4911</span></div><span class="cmd">Chép</span></div><div class="row"><div><b>Webhook về app</b><span>https://app.example.test/webhooks/zalo</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>App ID</b><span>1000 0000 0000 0001</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>Khoá của app</b><span>Đã tạo</span></div><span class="cmd">Xem</span></div><p class="note">Tiếp theo: khối chọn chế độ lỗi và khối giờ giả lập, tốc độ gửi lại, đặt lại dữ liệu như đang có.</p></div></div></div></section>
+<section class="page" id="setup-sepay" data-pid="vendor/setup-sepay" data-title="Cấu hình SePay"><h2>Cấu hình SePay</h2><div class="frame" data-route="/sepay?tab=webhook" style="width:1440px"><div class="bar"><span class="cmd">GIẢ LẬP: không phải trang thật của hãng</span><span class="face">C</span><b>Cà Phê Nắng</b><span class="face">NA</span></div><div class="work"><div class="pane"><h3>Tài khoản ngân hàng</h3><div class="row"><div><b>Vietcombank</b><span>0000111122 · TIEM MAU</span></div><span class="cmd">Sửa</span></div><div class="row"><div><b>Thêm tài khoản</b><span>Mỗi tài khoản có khoá và webhook riêng</span></div><span class="cmd">Thêm</span></div><h3>Nối với app</h3><div class="row"><div><b>Địa chỉ app gọi</b><span>http://127.0.0.1:4913</span></div><span class="cmd">Chép</span></div><div class="row"><div><b>Webhook về app</b><span>https://app.example.test/webhooks/sepay</span></div><span class="cmd">Đổi</span></div><div class="row"><div><b>API token</b><span>Đã tạo</span></div><span class="cmd">Xem</span></div><div class="row"><div><b>Khoá ký webhook</b><span>Đã tạo</span></div><span class="cmd">Xem</span></div><p class="note">Tiếp theo: khối chọn chế độ lỗi và khối giờ giả lập, tốc độ gửi lại, đặt lại dữ liệu như đang có.</p></div></div></div></section>
+<section class="page" id="setup-edit" data-pid="vendor/setup-edit" data-title="Cấu hình, sửa một giá trị"><h2>Cấu hình, sửa một giá trị</h2><div class="frame" data-route="/zalo?tab=settings" style="width:1440px"><div class="dlg"><b>Tên OA</b><div><span>Ô nhập: Cà Phê Nắng</span></div><span class="cmd">Lưu</span></div></div></section>
+<section class="page" id="setup-shops" data-pid="frame/shop-menu" data-title="Khung, menu cửa hàng"><h2>Khung, menu cửa hàng</h2><div class="frame" data-route="/overview" style="width:1440px"><div class="dlg"><b>Các cửa hàng</b><div class="row"><div><b>Cà Phê Nắng</b><span>đang xem</span></div><span class="cmd">chọn</span></div><div class="row"><div><b>Tiệm Hoa Cúc Nhỏ</b><span></span></div><span class="cmd"></span></div><div class="row">Thêm cửa hàng</div><div class="row">Đổi tên</div><div class="row">Xoá cửa hàng</div><div class="row">Nạp từ file</div><div class="row">Tải về</div><div class="row">Chép link chỉ mở cửa hàng này</div></div></div></section>
+<section class="page" id="setup-shop-remove" data-pid="frame/shop-remove" data-title="Khung, xoá cửa hàng"><h2>Khung, xoá cửa hàng</h2><div class="frame" data-route="/overview" style="width:1440px"><div class="dlg"><b>Xoá Tiệm Hoa Cúc Nhỏ?</b><div>Khoá, webhook, tin nhắn, bài đăng và giao dịch của cửa hàng này ở mọi hãng cũng bị xoá. Không lấy lại được.</div><span class="cmd">Không xoá</span><span class="cmd">Xoá cửa hàng</span></div></div></section>
+<section class="page" id="setup-shop-load" data-pid="frame/shop-load" data-title="Khung, nạp từ file"><h2>Khung, nạp từ file</h2><div class="frame" data-route="/overview" style="width:1440px"><div class="dlg"><b>Nạp từ file</b><div>File thay toàn bộ. Kết quả kiểm tra: File có 2 chỗ sai, chưa nạp được. shops[1].name: Thiếu mục bắt buộc.</div><span class="cmd">Chọn file</span></div></div></section>
+<section class="page" id="setup-shop-save" data-pid="frame/shop-save" data-title="Khung, tải về"><h2>Khung, tải về</h2><div class="frame" data-route="/overview" style="width:1440px"><div class="dlg"><b>Tải về</b><div>Công tắc: Kèm khoá và địa chỉ webhook. File có khoá là file riêng tư.</div><span class="cmd">Tải file về</span></div></div></section>
+<section class="page" id="setup-only-unknown" data-pid="frame/shop-unknown" data-title="Khung, link sai cửa hàng"><h2>Khung, link sai cửa hàng</h2><div class="frame" data-route="/overview" style="width:1440px"><div class="dlg"><b>Không có cửa hàng này</b><div>Link này dẫn đến một cửa hàng đã bị xoá hoặc gõ sai. Nhờ người gửi link gửi lại.</div></div></div></section>
+
+<style>
  .site-stage { display: grid; place-items: center; flex: 1; min-height: 0; width: 100%; container-type: size; } .site-stage:has(> * > .site-stage__phone:empty) { display: none; } .site-stage[data-fit="width"] { width: 390px; max-width: 100%; container-type: inline-size; } .site-stage__place { --site-scale: min(1, tan(atan2(100cqw, 390px)), tan(atan2(100cqh, 780px))); width: calc(390px * var(--site-scale)); height: calc(780px * var(--site-scale)); } .site-stage[data-fit="width"] .site-stage__place { --site-scale: min(1, tan(atan2(100cqw, 390px))); } .site-stage__phone { width: 390px; height: 780px; transform: scale(var(--site-scale)); transform-origin: 0 0; } .site-stage[data-fit="pane"] .site-ios { box-shadow: 0 0 0 1px #d9dde2; } @media (max-width: 47.9375rem) { .site-stage[data-fit="pane"] { place-items: start center; overflow-y: auto; scrollbar-width: none; } .site-stage[data-fit="pane"] .site-stage__place { --site-scale: min(1, tan(atan2(100cqw, 390px))); } } .site-ios { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 40px; font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "Segoe UI", sans-serif; text-align: start; text-rendering: geometricprecision; -webkit-font-smoothing: antialiased; } .site-ios[data-tone="dark"] { background: #000; color: #fff; } .site-ios[data-tone="light"] { background: #fff; color: #111; } .site-ios__status { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; height: 48px; padding: 2px 17px 0 29px; color: #fff; pointer-events: none; } .site-ios__clock { flex: 1; font-size: 17px; font-weight: 600; line-height: 20px; letter-spacing: -0.95px; } .site-ios__signals { display: block; flex: none; width: 71px; height: 15px; } .site-ios__battery { fill: #000; font-size: 11.5px; font-weight: 700; letter-spacing: -0.3px; } .site-ios__home { position: absolute; bottom: 8px; left: 50%; width: 148px; height: 5px; border-radius: 3px; background: currentcolor; transform: translateX(-50%); pointer-events: none; } .site-ios[data-tone="light"] .site-ios__home { background: #000; } .site-face__ring { fill: #fff; } .site-face__disc { fill: #0f766e; } .site-face__letters { fill: #fff; font-size: 8.5px; font-weight: 600; } .site-ink-white { color: #fff; } .site-ink-seal { color: #f7941d; } .site-ink-coal { color: #1a1a1a; } .site-ink-black { color: #000; } .site-ink-slate { color: #333335; } .site-ink-sun { color: #fdbb5e; } .site-ink-dusk { color: #ee7f2c; } .site-ink-sent { color: #0068ff; } .zalo-phone { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; background: #e3e9f0; color: #111; } .zalo-phone button { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .zalo-phone button:disabled { cursor: default; } .zalo-phone button:focus-visible { outline: 2px solid #0068ff; outline-offset: -2px; border-radius: 8px; } .zalo-phone__header { display: flex; flex: none; align-items: flex-end; box-sizing: border-box; height: 92px; padding: 0 7px 0 7px; background: linear-gradient(90deg, #0284fe, #00abf3); color: #fff; } .zalo-phone__header button { width: 46.5px; height: 44px; } .zalo-phone__header button:focus-visible { outline-color: #fff; } .zalo-phone__header .zalo-phone__back button { width: 44px; } .zalo-phone__header svg, .zalo-phone form svg, .zalo-phone__follow svg, .zalo-phone__heart svg { display: block; flex: none; } .zalo-phone__title { flex: 1; min-width: 0; height: 44px; padding-left: 2.5px; } .zalo-phone__name { display: flex; align-items: center; gap: 4.5px; height: 26px; overflow: hidden; font-size: 18px; font-weight: 500; line-height: 26px; letter-spacing: -0.4px; white-space: nowrap; } .zalo-phone__name svg { width: 15.75px; height: 15.75px; margin-bottom: 2px; } .zalo-phone__kind { color: rgb(255 255 255 / 70%); font-size: 13px; line-height: 14px; letter-spacing: -0.44px; } .zalo-phone .zalo-phone__follow { flex: none; gap: 8px; box-sizing: border-box; width: 100%; height: 44px; border-bottom: 0.5px solid #cdd3da; background: #fff; color: #222; font-size: 15px; line-height: 20px; letter-spacing: -0.5px; } .zalo-phone__thread { display: flex; flex: 1; flex-direction: column-reverse; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } .zalo-phone__talk { display: flex; flex: none; flex-direction: column; gap: 9.5px; box-sizing: border-box; min-height: 100%; padding: 12px 12.5px 50px 13px; } .zalo-phone__talk > :first-child { margin-top: auto; } .zalo-phone__welcome { flex: none; margin-bottom: 12px; border-radius: 8px; background: #fff; color: #333; letter-spacing: -0.31px; } .zalo-phone__welcome-words { padding: 14px 10.5px 11.5px; font-size: 16px; line-height: 24.25px; white-space: pre-line; } .zalo-phone__welcome-title { margin: 0 0 9px; font-size: 18px; font-weight: 600; line-height: 24px; letter-spacing: 0; } .zalo-phone .zalo-phone__welcome-act { justify-content: space-between; width: 100%; min-height: 47px; padding: 0 17px 0 12.5px; border-top: 0.5px solid #dcdfe3; font-size: 16px; text-align: start; letter-spacing: -0.44px; } .zalo-phone__welcome-act svg { margin-bottom: 5px; } .zalo-phone__group { display: flex; flex: none; flex-direction: column; gap: 4.5px; align-items: flex-start; padding-left: 29px; position: relative; } .zalo-phone__group[data-side="person"] { align-items: flex-end; padding-left: 60px; margin: -1.5px 0 0.5px; } .zalo-phone__avatar { position: absolute; top: 0; left: -1px; } .zalo-phone__avatar svg { display: block; } .zalo-phone__bubble { position: relative; box-sizing: border-box; max-width: 310px; padding: 11px 8px 11.5px 12px; border: 0.5px solid #cfd5dc; border-radius: 9px; background: #fff; font-size: 17px; line-height: 20px; overflow-wrap: anywhere; white-space: pre-line; letter-spacing: -0.5px; } .zalo-phone__group[data-side="person"] .zalo-phone__bubble { padding: 11px 12px 11.5px 10.5px; border-color: #b7cdd9; background: #d0f0fe; } .zalo-phone__time { display: block; color: #9a9fa4; font-size: 11px; line-height: 14px; letter-spacing: 0.05px; margin: 7.5px 0 -5px; } .zalo-phone__heart { position: absolute; right: 3px; bottom: -16px; color: #4a4a4a; filter: drop-shadow(0 0.5px 1px rgb(0 0 0 / 28%)); } .zalo-phone form { display: flex; flex: none; align-items: center; box-sizing: border-box; height: 82.5px; padding: 0 0 34px 2px; border-top: 0.5px solid #d5dade; background: #fff; color: #555; } .zalo-phone form button { flex: none; width: 48px; height: 48px; } .zalo-phone form button:first-child { width: 44px; } .zalo-phone form button:last-child { width: 54px; padding-left: 4px; } .zalo-phone input { flex: 1; min-width: 0; height: 44px; padding: 0 0 0 2px; border: 0; background: none; color: #111; font: inherit; font-size: 17px; outline: none; letter-spacing: -0.35px; } .zalo-phone input::placeholder { color: #a0a5aa; opacity: 1; } @supports (anchor-scope: --zalo-phone-words) { .zalo-phone__group[data-side="account"] .zalo-phone__bubble { isolation: isolate; border-color: transparent; background: none; anchor-scope: --zalo-phone-words, --zalo-phone-time; } .zalo-phone__words { anchor-name: --zalo-phone-words; } .zalo-phone__time { width: fit-content; anchor-name: --zalo-phone-time; } .zalo-phone__group[data-side="account"] .zalo-phone__bubble::before { position: absolute; inset: -0.5px calc(min(anchor(--zalo-phone-words right), anchor(--zalo-phone-time right, 100%)) - 14px) -0.5px -0.5px; z-index: -1; border: 0.5px solid #cfd5dc; border-radius: 9px; background: #fff; content: ""; } .zalo-phone__heart { right: calc(min(anchor(--zalo-phone-words right), anchor(--zalo-phone-time right, 100%)) - 11px); } } @supports (font: -apple-system-body) { .zalo-phone, .zalo-phone * { letter-spacing: normal; } } 
 section[id^="vendor-preview"] .panes3{display:grid;grid-template-columns:264px minmax(0,1fr) 320px;gap:24px;align-items:start;flex:1}
 section[id^="vendor-preview"] .panes3.m{grid-template-columns:minmax(0,1fr) 232px;gap:16px}section[id^="vendor-preview"] .m .pane.ph{padding:12px}section[id^="vendor-preview"] .m .pane.ph{justify-items:stretch}section[id^="vendor-preview"] .m .rowx{flex-wrap:wrap}section[id^="vendor-preview"] .m .rowx .g{flex-basis:100%}
@@ -1592,4 +1620,1482 @@ Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi gi
 <div class="main pane"><div class="seg vt"><span class="on">Preview</span><span>Cấu hình</span></div><div class="two2 tb"><span class="btn">Vai và gửi nhanh</span><span class="btn">Phía app</span><span class="ib zb" aria-label="Phóng to"><svg class="ico" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></span></div><div class="full"><div class="pl" style="width:358.0px;height:716.0px"><div class="sn bare" style="transform:scale(0.9179)"><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Zalo"><div class="zalo-phone"><header class="zalo-phone__header"><span class="zalo-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 17" width="11" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.8 0.9 1.2 8.5 9.8 16.1"></path></svg></button></span><div class="zalo-phone__title"><div class="zalo-phone__name">Tiệm Mẫu<svg viewBox="0 0 17 17" width="17" height="17" fill="currentColor" stroke="none" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Tài khoản đã xác thực"><path class="site-ink-white" d="M8.5 0.3 10.9 1.6 13.7 1.5 14.9 4 17 5.9 16.4 8.6 17 11.2 14.9 13 13.7 15.5 10.9 15.4 8.5 16.7 6.1 15.4 3.3 15.5 2.1 13 0 11.2 0.6 8.6 0 5.9 2.1 4 3.3 1.5 6.1 1.6Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"></path><path class="site-ink-seal" d="M8.5 1.7 10.5 2.8 12.9 2.7 13.9 4.8 15.6 6.4 15.1 8.6 15.6 10.8 13.9 12.3 12.9 14.4 10.5 14.3 8.5 15.3 6.5 14.3 4.1 14.4 3.1 12.3 1.4 10.8 1.9 8.6 1.4 6.4 3.1 4.8 4.1 2.7 6.5 2.8Z" fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round"></path><path class="site-ink-white" d="m5.3 8.7 2.2 2.1 4.1-4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></div><div class="zalo-phone__kind">Tài khoản OA</div></div><button type="button" aria-label="Thông tin tài khoản" disabled=""><svg viewBox="0 0 21 21" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="10.5" cy="10.5" r="9.5"></circle><path d="M10.5 9.7v5.7" stroke-width="1.9"></path><circle cx="10.5" cy="6.5" r="1.4" fill="currentColor" stroke="none"></circle></svg></button><button type="button" aria-label="Gọi điện" disabled=""><svg viewBox="0 0 21 21" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5.5 1.3C6.4 1.3 6.8 1.9 7.4 3L8.7 5.3C9.2 6.2 9 7 8.3 7.6L7.4 8.3C6.9 8.7 6.9 9.1 7.2 9.7 8.2 11.4 9.7 12.9 11.3 13.9 11.9 14.2 12.3 14.2 12.7 13.7L13.4 12.8C14 12.1 14.8 11.9 15.7 12.4L18.9 14.3C19.9 14.9 20.2 15.6 19.9 16.5 19 19 16.9 20.2 14.3 19.6 7.6 17.9 3.1 13.4 1.2 7.2 0.5 4.7 2 2.1 4.3 1.5 4.7 1.4 5.1 1.3 5.5 1.3Z"></path></svg></button><button type="button" aria-label="Danh mục" disabled=""><svg viewBox="0 0 21 16" width="21" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M6.5 2h13.5M6.5 8h13.5M6.5 14h13.5"></path><g fill="currentColor" stroke="none"><circle cx="2" cy="2" r="1.6"></circle><circle cx="2" cy="8" r="1.6"></circle><circle cx="2" cy="14" r="1.6"></circle></g></svg></button></header><button type="button" class="zalo-phone__follow"><svg viewBox="0 0 19 16" width="19" height="16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><ellipse cx="7.3" cy="4.5" rx="3" ry="3.6"></ellipse><path d="M1.7 15.2c-0.7 0-1.1-0.5-0.9-1.2 0.5-2.7 3-4.5 6.5-4.5s6 1.8 6.5 4.5c0.2 0.7-0.2 1.2-0.9 1.2ZM12.5 5.9h5.6M15.3 3.1v5.6"></path></svg>Quan tâm</button><div class="zalo-phone__thread" role="log" aria-label="Cuộc trò chuyện Zalo" tabindex="0"><div class="zalo-phone__talk"><div class="zalo-phone__welcome"><div class="zalo-phone__welcome-words"><p class="zalo-phone__welcome-title">Tiệm Mẫu trên Zalo</p>Xin chào Nguyễn Thị An
 Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể.</div><button type="button" class="zalo-phone__welcome-act">Tôi cần tư vấn<svg viewBox="0 0 7 13" width="7" height="13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M0.8 0.8 6.2 6.5 0.8 12.2"></path></svg></button></div><div class="zalo-phone__group" data-side="account"><span class="zalo-phone__avatar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle class="site-face__ring" cx="12" cy="12" r="12"></circle><circle class="site-face__disc" cx="12" cy="12" r="10"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span><div class="zalo-phone__bubble"><span class="zalo-phone__words">Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.</span><span class="zalo-phone__time">12:30</span></div></div><div class="zalo-phone__group" data-side="person"><div class="zalo-phone__bubble"><span class="zalo-phone__words">Áo thun còn size M không?</span><span class="zalo-phone__time">12:42</span></div></div><div class="zalo-phone__group" data-side="account"><span class="zalo-phone__avatar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle class="site-face__ring" cx="12" cy="12" r="12"></circle><circle class="site-face__disc" cx="12" cy="12" r="10"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span><div class="zalo-phone__bubble"><span class="zalo-phone__words">Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.</span></div><div class="zalo-phone__bubble"><span class="zalo-phone__words">Dạ Tiệm Mẫu chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.</span></div><div class="zalo-phone__bubble"><span class="zalo-phone__words">Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?</span><span class="zalo-phone__time">13:13</span><button type="button" class="zalo-phone__heart" aria-label="Thả tim" disabled=""><svg viewBox="0 0 25 25" width="25" height="25" fill="currentColor" stroke="none" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle class="site-ink-white" cx="12.5" cy="12.5" r="12.5" fill="currentColor"></circle><path d="M12.5 18.7C9.1 16 6.3 13.7 6.3 10.7 6.3 8.7 7.8 7.3 9.6 7.3 10.9 7.3 12 8 12.5 9.2 13 8 14.1 7.3 15.4 7.3 17.2 7.3 18.7 8.7 18.7 10.7 18.7 13.7 15.9 16 12.5 18.7Z" fill="none" stroke="currentColor" stroke-width="1.1"></path></svg></button></div></div></div></div><form><button type="button" aria-label="Nhãn dán" disabled=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 0.9C20.6 0.9 23.1 3.4 23.1 12S20.6 23.1 12 23.1 0.9 20.6 0.9 12 3.4 0.9 12 0.9Z"></path><path d="M6.7 14.3c2.6 2.7 7.4 2.9 10.8 0.3M12.6 16.4c0.2 2.7 4.7 2.5 4.4-1.5" stroke-width="1.3"></path><g fill="currentColor" stroke="none"><ellipse cx="7.3" cy="9.2" rx="1.3" ry="1.9"></ellipse><ellipse cx="16.7" cy="9.2" rx="1.3" ry="1.9"></ellipse></g></svg></button><input aria-label="Tin nhắn" placeholder="Tin nhắn" autocomplete="off" value=""><button type="button" aria-label="Thêm" disabled=""><svg viewBox="0 0 27 8" width="27" height="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="4" cy="4" r="2.75"></circle><circle cx="13.5" cy="4" r="2.75"></circle><circle cx="23" cy="4" r="2.75"></circle></svg></button><button type="button" aria-label="Ghi âm" disabled=""><svg viewBox="0 0 15 22" width="15" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="3.4" y="0.8" width="8.2" height="14.6" rx="4.1"></rect><path d="M0.9 11.3c0 4 2.9 6.6 6.6 6.6s6.6-2.6 6.6-6.6M7.5 17.9v3.2M5.2 21.2h4.6"></path></svg></button><button type="button" aria-label="Gửi ảnh" disabled=""><svg viewBox="0 0 25 23" width="25" height="23" fill="currentColor" stroke="none" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><defs><linearGradient id="zalo-glyph-picture" x1="0" y1="0" x2="0" y2="1"><stop class="site-ink-sun" offset="0" stop-color="currentColor"></stop><stop class="site-ink-dusk" offset="1" stop-color="currentColor"></stop></linearGradient></defs><rect x="0.3" y="0.3" width="24.4" height="22.4" rx="4.5" fill="url(#zalo-glyph-picture)"></rect><circle class="site-ink-white" cx="5.3" cy="5.4" r="2.2" fill="currentColor"></circle><path class="site-ink-white" d="M4.7 20.4C3.1 20.4 2.2 19 2.2 17 2.2 14.7 3.7 13 5.5 13 7 13 7.7 13.9 9 13.9 11.1 13.9 12.3 10.5 15.7 10.5 18.2 10.5 19 12.5 20 13.6 21 14.7 22.8 15 22.8 17.3 22.8 19.2 21.7 20.4 20.1 20.4Z" fill="currentColor"></path></svg></button></form></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div></div></div></div><div class="sc2"></div><div class="sh"><div class="hh"><h2>Phía app</h2><span class="ib" aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></span></div><div class="region first"><h2>App nhận và gửi</h2><div class="card rows"><div class="rowx sel"><span class="g"><span class="t">App trả lời khách</span><br/><span class="d">13:21:40</span></span><span class="chip bad">Lỗi 500</span></div><div class="rowx"><span class="g"><span class="t">Khách nhắn: Áo thun còn size M không?</span><br/><span class="d">13:21:38</span></span><span class="chip ok">App trả 200</span></div></div></div><div class="region"><h2>Cách Zalo trả lời</h2><div class="input"><span class="g">Lỗi 500</span><svg class="ico" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></div><div class="fa"><b>Đang lỗi 500</b><span>App gọi API của Zalo sẽ nhận lỗi 500. Webhook vẫn gửi như thường.</span><span class="btn">Về bình thường</span></div></div></div><div class="bottom"><span><svg class="ico" viewBox="0 0 24 24"><path d="M3.75 12 12 3.75 20.25 12M5.5 10.5v9.75h13V10.5"></path></svg>Tổng quan</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"></path></svg>Hãng</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.01M3.75 12h.01m-.01 5.25h.01"></path></svg>Nhật ký</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"></path></svg>Thêm</span></div></div></div>
 <div class="note"><p class="intro">Năm tình huống như hiện nay, mỗi lúc một tình huống. App gọi hỏng thì dòng đó đỏ và nói vì sao.</p></div></div></section>
+
+<style>
+/* What the simulated vendor phones share: the phone round an app, and the colours of their pictures. */
+/* Where a phone stands. It is always laid out at 390 by 780 and scaled as a whole into the room there is, up to its own size. */
+.site-stage {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    container-type: size;
+}
+
+/* A phone that stands aside, since the simulator does not answer, leaves its place to the words about it. */
+.site-stage:has(> * > .site-stage__phone:empty) {
+    display: none;
+}
+
+.site-stage[data-fit="width"] {
+    width: 390px;
+    max-width: 100%;
+    container-type: inline-size;
+}
+
+/* The tangent of the angle between two lengths is their ratio as a plain number, which a scale needs. */
+.site-stage__place {
+    --site-scale: min(1, tan(atan2(100cqw, 390px)), tan(atan2(100cqh, 780px)));
+
+    width: calc(390px * var(--site-scale));
+    height: calc(780px * var(--site-scale));
+}
+
+.site-stage[data-fit="width"] .site-stage__place {
+    --site-scale: min(1, tan(atan2(100cqw, 390px)));
+}
+
+.site-stage__phone {
+    width: 390px;
+    height: 780px;
+    transform: scale(var(--site-scale));
+    transform-origin: 0 0;
+}
+
+/* On a white pane a light phone needs its edge. */
+.site-stage[data-fit="pane"] .site-ios {
+    box-shadow: 0 0 0 1px #d9dde2;
+}
+
+/* On a small screen the phone takes the width, and one scrolls to its foot. */
+@media (max-width: 47.9375rem) {
+    .site-stage[data-fit="pane"] {
+        place-items: start center;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .site-stage[data-fit="pane"] .site-stage__place {
+        --site-scale: min(1, tan(atan2(100cqw, 390px)));
+    }
+}
+
+/* What the system of an iPhone draws round an app. One point is one pixel. */
+.site-ios {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 40px;
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "Segoe UI", sans-serif;
+    text-align: start;
+    text-rendering: geometricprecision;
+    -webkit-font-smoothing: antialiased;
+}
+
+.site-ios[data-tone="dark"] {
+    background: #000;
+    color: #fff;
+}
+
+.site-ios[data-tone="light"] {
+    background: #fff;
+    color: #111;
+}
+
+.site-ios__status {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 2px 17px 0 29px;
+    color: #fff;
+    pointer-events: none;
+}
+
+.site-ios__clock {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.95px;
+}
+
+.site-ios__signals {
+    display: block;
+    flex: none;
+    width: 71px;
+    height: 15px;
+}
+
+.site-ios__battery {
+    fill: #000;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.site-ios__home {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 148px;
+    height: 5px;
+    border-radius: 3px;
+    background: currentcolor;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.site-ios[data-tone="light"] .site-ios__home {
+    background: #000;
+}
+
+/* The round picture of an account that has none: its letters on a disc. */
+.site-face__ring {
+    fill: #fff;
+}
+
+.site-face__disc {
+    fill: #0f766e;
+}
+
+.site-face__letters {
+    fill: #fff;
+    font-size: 8.5px;
+    font-weight: 600;
+}
+
+/* The colours a glyph keeps whatever stands round it. */
+.site-ink-blue {
+    color: #0866ff;
+}
+
+.site-ink-white {
+    color: #fff;
+}
+
+.site-ink-seal {
+    color: #f7941d;
+}
+
+.site-ink-coal {
+    color: #1a1a1a;
+}
+
+.site-ink-black {
+    color: #000;
+}
+
+.site-ink-slate {
+    color: #333335;
+}
+
+.site-ink-sun {
+    color: #fdbb5e;
+}
+
+.site-ink-dusk {
+    color: #ee7f2c;
+}
+
+.site-ink-sent {
+    color: #0068ff;
+}
+
+.site-face__picture {
+    clip-path: circle(50%);
+}
+
+/* A Messenger chat with a Page on an iPhone in the dark look, on a screen of 390 by 780 points; sizes measured on a capture of an iPhone. One point is one pixel. */
+.messenger-phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #000;
+    color: #e4e6eb;
+}
+
+.messenger-phone button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.messenger-phone button:disabled {
+    cursor: default;
+}
+
+.messenger-phone button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.messenger-phone svg {
+    display: block;
+    flex: none;
+}
+
+.messenger-phone__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: 97px;
+    padding: 44px 12px 0 9px;
+}
+
+.messenger-phone .messenger-phone__back {
+    gap: 0;
+    justify-content: flex-start;
+    min-width: 35px;
+    height: 44px;
+    padding: 0 0 0 1px;
+    color: #126bfd;
+}
+
+.messenger-phone__unread {
+    min-width: 23px;
+    height: 18px;
+    box-sizing: border-box;
+    padding: 0 3px;
+    border-radius: 9px;
+    background: #126bfd;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+    letter-spacing: -0.3px;
+}
+
+.messenger-phone__header > svg {
+    margin-left: 6px;
+}
+
+.messenger-phone__title {
+    min-width: 0;
+    margin-left: 10px;
+}
+
+.messenger-phone__name {
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: -0.3px;
+}
+
+.messenger-phone__kind {
+    margin-top: 2px;
+    color: #b0b3b8;
+    font-size: 13px;
+    line-height: 17px;
+    letter-spacing: 0;
+}
+
+/* The scroller is turned round, so it opens at its end and stays there when a message comes. */
+.messenger-phone__thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.messenger-phone__talk {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 12px 8px;
+}
+
+.messenger-phone__head {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.messenger-phone__head .messenger-phone__name {
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.6px;
+}
+
+.messenger-phone__category {
+    margin-top: 2px;
+    color: #b0b3b8;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.35px;
+}
+
+.messenger-phone .messenger-phone__privacy {
+    margin-top: 2px;
+    color: #5aa7ff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.21px;
+}
+
+.messenger-phone__shortcuts {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10.5px;
+}
+
+.messenger-phone .messenger-phone__shortcut {
+    flex-direction: column;
+    gap: 3.5px;
+    width: 65px;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    letter-spacing: -0.28px;
+}
+
+.messenger-phone .messenger-phone__profile {
+    height: 28px;
+    margin-top: 10.5px;
+    padding: 0 10.5px;
+    border-radius: 14px;
+    background: #1a1a1a;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.16px;
+}
+
+.messenger-phone__when {
+    flex: none;
+    margin: 14px 0 13px;
+    color: #b0b3b8;
+    font-size: 13px;
+    line-height: 17px;
+    text-align: center;
+    letter-spacing: -0.12px;
+}
+
+.messenger-phone__group {
+    display: flex;
+    position: relative;
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    padding-right: 60px;
+    padding-left: 36px;
+}
+
+.messenger-phone__group[data-side="person"] {
+    align-items: flex-end;
+    padding-right: 0;
+    padding-left: 60px;
+}
+
+.messenger-phone__group > .messenger-phone__avatar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.messenger-phone__bubble {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 10.5px 12px 7.5px;
+    border-radius: 18px;
+    background: #303030;
+    color: #fff;
+    font-size: 17px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    letter-spacing: -0.45px;
+}
+
+.messenger-phone__group[data-side="person"] .messenger-phone__bubble {
+    background: #126bfd;
+}
+
+.messenger-phone__group[data-side="person"] .messenger-phone__bubble:not(:last-of-type) {
+    border-end-end-radius: 4px;
+}
+
+.messenger-phone__group[data-side="person"] .messenger-phone__bubble ~ .messenger-phone__bubble {
+    border-start-end-radius: 4px;
+}
+
+.messenger-phone__group[data-side="page"] .messenger-phone__bubble:not(:last-of-type) {
+    border-end-start-radius: 4px;
+}
+
+.messenger-phone__group[data-side="page"] .messenger-phone__bubble ~ .messenger-phone__bubble {
+    border-start-start-radius: 4px;
+}
+
+.messenger-phone__sent {
+    flex: none;
+    margin-top: -4.5px;
+    padding-right: 12px;
+    color: #b0b3b8;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: end;
+    letter-spacing: -0.05px;
+}
+
+.messenger-phone form {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: 98px;
+    padding: 12px 5.5px 42px 4px;
+    color: #3d61ff;
+}
+
+.messenger-phone form button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+}
+
+.messenger-phone__box {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 44px;
+    margin: 0 10px 0 8px;
+    border-radius: 22px;
+    background: #333335;
+}
+
+.messenger-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 0 0 19.5px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 17px;
+    outline: none;
+    letter-spacing: -0.7px;
+}
+
+.messenger-phone input::placeholder {
+    color: #b0b3b8;
+    opacity: 1;
+}
+
+/* A bubble ends where its longest line ends: a wrapped text leaves its box as wide as it may grow, so the ground is drawn to the lines instead. */
+@supports (anchor-scope: --messenger-phone-words) {
+    .messenger-phone__group[data-side="page"] .messenger-phone__bubble {
+        position: relative;
+        isolation: isolate;
+        background: none;
+        anchor-scope: --messenger-phone-words;
+    }
+
+    .messenger-phone__words {
+        anchor-name: --messenger-phone-words;
+    }
+
+    .messenger-phone__group[data-side="page"] .messenger-phone__bubble::before {
+        position: absolute;
+        inset: 0 calc(anchor(--messenger-phone-words right) - 12px) 0 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: #303030;
+        content: "";
+    }
+}
+
+/* The spacing of the letters above fits Inter to the widths of the system font; on Apple's own devices that font stands here itself. */
+@supports (font: -apple-system-body) {
+    .messenger-phone,
+    .messenger-phone * {
+        letter-spacing: normal;
+    }
+}
+
+/* A picture sent in the chat stands without a ground. */
+.messenger-phone__picture {
+    display: block;
+    width: 236px;
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 18px;
+    background: #303030;
+    object-fit: cover;
+}
+
+/* The buttons the Page offers under its last message. */
+.messenger-phone__replies {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 4px 12px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.messenger-phone .messenger-phone__reply {
+    flex: none;
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid #3a3b3c;
+    border-radius: 17px;
+    color: #5aa7ff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+}
+
+/* The three dots of somebody writing. */
+.messenger-phone__typing {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 37px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: #303030;
+}
+
+.messenger-phone__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #8a8d91;
+    animation: messenger-phone-dot 1.2s ease-in-out infinite;
+}
+
+.messenger-phone__dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.messenger-phone__dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes messenger-phone-dot {
+    30% {
+        opacity: 0.35;
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messenger-phone__dot {
+        animation: none;
+    }
+}
+
+/* The small picture of the Page under the message it has read. */
+.messenger-phone__seen {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    margin: -5px 0 8px;
+}
+
+.messenger-phone__greeting {
+    max-width: 300px;
+    margin-top: 10px;
+    color: #e4e6eb;
+    font-size: 15px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.messenger-phone__tick {
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: -2px;
+    color: #126bfd;
+}
+
+/* What arrives while the phone is on screen enters once. */
+.messenger-phone__bubble[data-enter="true"],
+.messenger-phone__picture[data-enter="true"],
+.messenger-phone__typing {
+    animation: messenger-phone-enter 200ms ease-out;
+}
+
+@keyframes messenger-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messenger-phone__bubble[data-enter="true"],
+    .messenger-phone__picture[data-enter="true"],
+    .messenger-phone__typing {
+        animation: none;
+    }
+}
+
+/* A direct message chat of an Instagram account on an iPhone in the light look, on a screen of 390 by 780 points. One point is one pixel. */
+.instagram-phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #fff;
+    color: #000;
+}
+
+.instagram-phone button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.instagram-phone button:disabled {
+    cursor: default;
+}
+
+.instagram-phone button:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.instagram-phone svg {
+    display: block;
+    flex: none;
+}
+
+.instagram-phone__header {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 92px;
+    padding: 44px 12px 0 4px;
+    border-bottom: 1px solid #efefef;
+}
+
+.instagram-phone__header button {
+    width: 38px;
+    height: 44px;
+}
+
+.instagram-phone__title {
+    flex: 1;
+    min-width: 0;
+    margin-left: 6px;
+}
+
+.instagram-phone__name,
+.instagram-phone__handle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.instagram-phone__name {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.instagram-phone__handle {
+    color: #737373;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.instagram-phone__tick {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: -2px;
+    color: #0095f6;
+}
+
+.instagram-phone__thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.instagram-phone__talk {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 20px 12px 8px;
+}
+
+.instagram-phone__head {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.instagram-phone__head .instagram-phone__name {
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+    font-size: 20px;
+    line-height: 25px;
+}
+
+.instagram-phone__facts {
+    margin-top: 2px;
+    color: #737373;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.instagram-phone__greeting {
+    max-width: 300px;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.instagram-phone .instagram-phone__profile {
+    height: 32px;
+    margin-top: 14px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: #efefef;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.instagram-phone__when {
+    flex: none;
+    margin: 18px 0 14px;
+    color: #737373;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.instagram-phone__group {
+    display: flex;
+    position: relative;
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding-right: 70px;
+    padding-left: 36px;
+}
+
+.instagram-phone__group[data-side="person"] {
+    align-items: flex-end;
+    padding-right: 0;
+    padding-left: 70px;
+}
+
+.instagram-phone__group > .instagram-phone__avatar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.instagram-phone__bubble {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: #efefef;
+    font-size: 15px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.instagram-phone__group[data-side="person"] .instagram-phone__bubble {
+    background: #3797f0;
+    color: #fff;
+}
+
+.instagram-phone__picture {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 20px;
+    background: #efefef;
+    object-fit: cover;
+}
+
+.instagram-phone__seen {
+    flex: none;
+    margin-top: -8px;
+    color: #737373;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: end;
+}
+
+.instagram-phone__replies {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 6px 12px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.instagram-phone .instagram-phone__reply {
+    flex: none;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid #dbdbdb;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instagram-phone__typing {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 20px;
+    background: #efefef;
+}
+
+.instagram-phone__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #8e8e8e;
+    animation: instagram-phone-dot 1.2s ease-in-out infinite;
+}
+
+.instagram-phone__dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.instagram-phone__dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes instagram-phone-dot {
+    30% {
+        opacity: 0.35;
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instagram-phone__dot {
+        animation: none;
+    }
+}
+
+.instagram-phone form {
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    padding: 6px 12px 34px;
+}
+
+.instagram-phone__box {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 46px;
+    padding: 0 6px 0 4px;
+    border: 1px solid #dbdbdb;
+    border-radius: 23px;
+}
+
+.instagram-phone__box button {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+
+.instagram-phone__box .instagram-phone__camera {
+    border-radius: 18px;
+    background: #3797f0;
+    color: #fff;
+}
+
+.instagram-phone__box .instagram-phone__send {
+    width: auto;
+    padding: 0 10px;
+    color: #0095f6;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.instagram-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 0 0 8px;
+    border: 0;
+    background: none;
+    color: #000;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.instagram-phone input::placeholder {
+    color: #737373;
+    opacity: 1;
+}
+
+/* What arrives while the phone is on screen enters once. */
+.instagram-phone__bubble[data-enter="true"],
+.instagram-phone__picture[data-enter="true"],
+.instagram-phone__typing {
+    animation: instagram-phone-enter 200ms ease-out;
+}
+
+@keyframes instagram-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instagram-phone__bubble[data-enter="true"],
+    .instagram-phone__picture[data-enter="true"],
+    .instagram-phone__typing {
+        animation: none;
+    }
+}
+
+/* What the system draws over this white head is dark. */
+.instagram-phone ~ .site-ios__status {
+    color: #000;
+}
+
+.instagram-phone ~ .site-ios__status .site-ios__battery {
+    fill: #fff;
+}
+
+/* A Facebook Page as a customer sees it on an iPhone in the light look, on a screen of 390 by 780 points. One point is one pixel. */
+.facebook-phone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #fff;
+    color: #080809;
+}
+
+.facebook-phone button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.facebook-phone button:disabled {
+    cursor: default;
+}
+
+.facebook-phone button:focus-visible {
+    outline: 2px solid #0866ff;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.facebook-phone svg {
+    display: block;
+    flex: none;
+}
+
+.facebook-phone__header {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 92px;
+    padding: 44px 12px 0 4px;
+    border-bottom: 1px solid #e4e6eb;
+}
+
+.facebook-phone__header button {
+    width: 40px;
+    height: 44px;
+}
+
+.facebook-phone__heading {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.facebook-phone__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #c9ccd1;
+    scrollbar-width: none;
+}
+
+.facebook-phone__about {
+    padding-bottom: 8px;
+    background: #fff;
+}
+
+.facebook-phone__cover {
+    display: block;
+    width: 100%;
+    height: 148px;
+    background: #d9dbe0;
+    object-fit: cover;
+}
+
+.facebook-phone__face {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    box-sizing: border-box;
+    margin: -44px 0 0 12px;
+    padding: 4px;
+    border-radius: 54px;
+    background: #fff;
+}
+
+.facebook-phone__about > div {
+    padding: 0 12px;
+}
+
+.facebook-phone__name {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 29px;
+    overflow-wrap: anywhere;
+}
+
+.facebook-phone__tick {
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: -1px;
+    color: #0866ff;
+}
+
+.facebook-phone__count {
+    margin-top: 2px;
+    color: #65686c;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.facebook-phone__count strong {
+    color: #080809;
+    font-weight: 600;
+}
+
+.facebook-phone__text {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 20px;
+    white-space: pre-line;
+}
+
+.facebook-phone__acts {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.facebook-phone .facebook-phone__act {
+    flex: 1;
+    height: 36px;
+    border-radius: 8px;
+    background: #e2e5e9;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.facebook-phone .facebook-phone__act[data-kind="message"] {
+    background: #0866ff;
+    color: #fff;
+}
+
+.facebook-phone__tabs {
+    display: flex;
+    gap: 4px;
+    margin: 10px 0 0;
+    border-top: 1px solid #e4e6eb;
+}
+
+.facebook-phone__tab {
+    padding: 0 12px;
+    color: #65686c;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 44px;
+}
+
+.facebook-phone__tab[data-on="true"] {
+    color: #0866ff;
+    box-shadow: inset 0 -3px 0 #0866ff;
+}
+
+.facebook-phone__post {
+    margin-top: 8px;
+    background: #fff;
+}
+
+.facebook-phone__by {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 12px 8px;
+}
+
+.facebook-phone__who {
+    flex: 1;
+    min-width: 0;
+}
+
+.facebook-phone__author {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 19px;
+}
+
+.facebook-phone__time {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    color: #65686c;
+    font-size: 13px;
+    line-height: 17px;
+}
+
+.facebook-phone__words {
+    padding: 0 12px 10px;
+    font-size: 15px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.facebook-phone__photo {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    background: #e4e6eb;
+    object-fit: cover;
+}
+
+.facebook-phone__counts {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    color: #65686c;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.facebook-phone__liked {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.facebook-phone__bar {
+    display: flex;
+    margin: 0 12px;
+    border-top: 1px solid #e4e6eb;
+}
+
+.facebook-phone .facebook-phone__tool {
+    flex: 1;
+    height: 40px;
+    color: #65686c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.facebook-phone .facebook-phone__tool[aria-pressed="true"] {
+    color: #0866ff;
+}
+
+.facebook-phone__none {
+    margin-top: 8px;
+    padding: 40px 24px;
+    background: #fff;
+    color: #65686c;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* The comments of one post stand on a sheet over the Page. */
+.facebook-phone__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.4);
+}
+
+.facebook-phone__sheet {
+    position: absolute;
+    inset: 100px 0 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+}
+
+.facebook-phone__top {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    border-bottom: 1px solid #e4e6eb;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.facebook-phone__top button {
+    position: absolute;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    color: #65686c;
+}
+
+.facebook-phone__list {
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.facebook-phone__comment {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.facebook-phone__comment[data-depth="reply"] {
+    margin-left: 40px;
+}
+
+.facebook-phone__balloon {
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 18px;
+    background: #f0f2f5;
+    font-size: 15px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.facebook-phone__signer {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 17px;
+}
+
+.facebook-phone__badge {
+    color: #0866ff;
+    font-weight: 600;
+}
+
+.facebook-phone__meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 2px 12px 0;
+    color: #65686c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.facebook-phone__meta button {
+    font-weight: 600;
+}
+
+.facebook-phone__target {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    border-top: 1px solid #e4e6eb;
+    color: #65686c;
+    font-size: 13px;
+}
+
+.facebook-phone form {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 8px 12px 30px;
+    border-top: 1px solid #e4e6eb;
+}
+
+.facebook-phone__box {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 40px;
+    padding: 0 4px 0 14px;
+    border-radius: 20px;
+    background: #f0f2f5;
+}
+
+.facebook-phone__box button {
+    width: 34px;
+    height: 34px;
+    color: #0866ff;
+}
+
+.facebook-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    border: 0;
+    background: none;
+    color: #080809;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+/* What arrives while the phone is on screen enters once. */
+.facebook-phone__post[data-enter="true"],
+.facebook-phone__comment[data-enter="true"] {
+    animation: facebook-phone-enter 200ms ease-out;
+}
+
+@keyframes facebook-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .facebook-phone__post[data-enter="true"],
+    .facebook-phone__comment[data-enter="true"] {
+        animation: none;
+    }
+}
+
+/* What the system draws over this white head is dark. */
+.facebook-phone ~ .site-ios__status {
+    color: #000;
+}
+
+.facebook-phone ~ .site-ios__status .site-ios__battery {
+    fill: #fff;
+}
+
+section[id^="preview-"] .scr{width:390px;height:780px;border-radius:40px;background:transparent;border:0;box-shadow:none}
+section[id^="preview-"] .site-ios{font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif}
+</style>
+<section class="page" data-pid="preview/messenger" data-route="/meta" data-title="Messenger, đang trò chuyện" id="preview-messenger"><h2>Messenger, đang trò chuyện</h2><div class="pid">gallery: preview/messenger</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row"><div class="frame"><div class="lbl">Lúc mới mở: lời chào của Trang · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="dark"><div class="messenger-phone"><header class="messenger-phone__header"><button class="messenger-phone__back"><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#126bfd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><svg viewBox="0 0 24 24" width="36" height="36"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__title"><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__kind">Trò chuyện với doanh nghiệp</div></div></header><div class="messenger-phone__thread"><div class="messenger-phone__talk"><div class="messenger-phone__head"><svg viewBox="0 0 24 24" width="100" height="100"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__category">Cửa hàng quần áo</div><div class="messenger-phone__greeting">Chào bạn, Tiệm Mẫu có thể giúp gì cho bạn?</div><button class="messenger-phone__privacy">Quyền riêng tư khi chat với doanh nghiệp</button><div class="messenger-phone__shortcuts"><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(12 12)"> <path d="M4.4 0h7.2c0.9 0 1.4 0.5 1.7 1.1H2.7C3 0.5 3.5 0 4.4 0ZM2.6 2.2h10.8l0.6 1.3H2ZM3.2 4.5h9.6c2 0 3.2 1.2 3.2 3.2v5c0 2.1-1.2 3.3-3.3 3.3H3.3C1.2 16 0 14.8 0 12.7v-5c0-2 1.2-3.2 3.2-3.2Z" /> <path class="site-ink-coal" d="m5.4 7.4 5.2 5.4m0-5.4-5.2 5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /> </g></svg>Bỏ theo dõi</button><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(10 10)"> <circle cx="10" cy="10" r="10" /> <circle class="site-ink-coal" cx="10" cy="5.3" r="1.7" fill="currentColor" /> <path class="site-ink-coal" d="M10 9.6v5.2" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" /> </g></svg>Thông tin</button></div><button class="messenger-phone__profile">Xem trang</button></div><div class="messenger-phone__when">09:38</div></div></div><form><button type="button"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M11 6v10M6 11h10" stroke="#000" stroke-width="2.4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1.200 1.200 0 0 1 1.200 1.200v9A1.200 1.200 0 0 1 20 19.400H4a1.200 1.200 0 0 1-1.200-1.200v-9A1.200 1.200 0 0 1 4 8Z"/><circle cx="12" cy="13.500" r="3.400"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.500" r="1.600"/><path d="m4.500 18 5.500-5 4 3.500 2.500-2 4.500 4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button><span class="messenger-phone__box"><input placeholder="Nhắn tin" value=""><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.500-.4 1.500-1.500 0-3 3-6 6-6 1.100 0 1.500-.5 1.500-1.500a9 9 0 0 0-9-9Z"/><path d="M8.500 14.500c.8 1 1.800 1.500 3 1.500"/><circle cx="8.500" cy="10" r=".6"/><circle cx="14.500" cy="9" r=".6"/></svg></button></span><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5v10H4.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm0 0 3.6-6.4c.4-.8 1.200-1.300 2-1.100 1.200.3 1.900 1.400 1.700 2.600L14.200 9h4.300c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.800c-.3 1.100-1.300 1.800-2.4 1.800H7.500Z"/></svg></button></form></div><div class="site-ios__status" style="color:#fff"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="frame"><div class="lbl">Đang trò chuyện, có nút trả lời nhanh · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="dark"><div class="messenger-phone"><header class="messenger-phone__header"><button class="messenger-phone__back"><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#126bfd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><svg viewBox="0 0 24 24" width="36" height="36"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__title"><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__kind">Trò chuyện với doanh nghiệp</div></div></header><div class="messenger-phone__thread"><div class="messenger-phone__talk"><div class="messenger-phone__head"><svg viewBox="0 0 24 24" width="100" height="100"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__category">Cửa hàng quần áo</div><div class="messenger-phone__greeting">Chào bạn, Tiệm Mẫu có thể giúp gì cho bạn?</div><button class="messenger-phone__privacy">Quyền riêng tư khi chat với doanh nghiệp</button><div class="messenger-phone__shortcuts"><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(12 12)"> <path d="M4.4 0h7.2c0.9 0 1.4 0.5 1.7 1.1H2.7C3 0.5 3.5 0 4.4 0ZM2.6 2.2h10.8l0.6 1.3H2ZM3.2 4.5h9.6c2 0 3.2 1.2 3.2 3.2v5c0 2.1-1.2 3.3-3.3 3.3H3.3C1.2 16 0 14.8 0 12.7v-5c0-2 1.2-3.2 3.2-3.2Z" /> <path class="site-ink-coal" d="m5.4 7.4 5.2 5.4m0-5.4-5.2 5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /> </g></svg>Bỏ theo dõi</button><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(10 10)"> <circle cx="10" cy="10" r="10" /> <circle class="site-ink-coal" cx="10" cy="5.3" r="1.7" fill="currentColor" /> <path class="site-ink-coal" d="M10 9.6v5.2" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" /> </g></svg>Thông tin</button></div><button class="messenger-phone__profile">Xem trang</button></div><div class="messenger-phone__when">09:38</div><div class="messenger-phone__group" data-side="person"><div class="messenger-phone__bubble"><span class="messenger-phone__words">Áo thun còn size M không?</span></div></div><div class="messenger-phone__group" data-side="page"><span class="messenger-phone__avatar"><svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></span><div class="messenger-phone__bubble"><span class="messenger-phone__words">Dạ còn ạ.</span></div><svg class="messenger-phone__picture" viewBox="0 0 236 168" preserveAspectRatio="xMidYMid slice" style="width:236px;height:168px"><rect width="236" height="168" fill="#cfe0dc"/><circle cx="174.64" cy="47.040000000000006" r="18.48" fill="#f4d58d"/><path d="M0 131.04 75.52 67.2 129.8 110.88000000000001 169.92 84.0 236 134.4V168H0Z" fill="#7fae91"/></svg><div class="messenger-phone__bubble"><span class="messenger-phone__words">Bạn chọn màu nào ạ?</span></div></div></div></div><div class="messenger-phone__replies"><button class="messenger-phone__reply">Trắng</button><button class="messenger-phone__reply">Đen</button><button class="messenger-phone__reply">Xanh</button></div><form><button type="button"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M11 6v10M6 11h10" stroke="#000" stroke-width="2.4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1.200 1.200 0 0 1 1.200 1.200v9A1.200 1.200 0 0 1 20 19.400H4a1.200 1.200 0 0 1-1.200-1.200v-9A1.200 1.200 0 0 1 4 8Z"/><circle cx="12" cy="13.500" r="3.400"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.500" r="1.600"/><path d="m4.500 18 5.500-5 4 3.500 2.500-2 4.500 4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button><span class="messenger-phone__box"><input placeholder="Nhắn tin" value=""><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.500-.4 1.500-1.500 0-3 3-6 6-6 1.100 0 1.500-.5 1.500-1.500a9 9 0 0 0-9-9Z"/><path d="M8.500 14.500c.8 1 1.800 1.500 3 1.500"/><circle cx="8.500" cy="10" r=".6"/><circle cx="14.500" cy="9" r=".6"/></svg></button></span><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5v10H4.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm0 0 3.6-6.4c.4-.8 1.200-1.300 2-1.100 1.200.3 1.900 1.400 1.700 2.600L14.200 9h4.300c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.800c-.3 1.100-1.300 1.800-2.4 1.800H7.500Z"/></svg></button></form></div><div class="site-ios__status" style="color:#fff"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="frame"><div class="lbl">Trang đang gõ, tin đã xem · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="dark"><div class="messenger-phone"><header class="messenger-phone__header"><button class="messenger-phone__back"><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#126bfd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><svg viewBox="0 0 24 24" width="36" height="36"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__title"><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__kind">Trò chuyện với doanh nghiệp</div></div></header><div class="messenger-phone__thread"><div class="messenger-phone__talk"><div class="messenger-phone__head"><svg viewBox="0 0 24 24" width="100" height="100"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__category">Cửa hàng quần áo</div><div class="messenger-phone__greeting">Chào bạn, Tiệm Mẫu có thể giúp gì cho bạn?</div><button class="messenger-phone__privacy">Quyền riêng tư khi chat với doanh nghiệp</button><div class="messenger-phone__shortcuts"><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(12 12)"> <path d="M4.4 0h7.2c0.9 0 1.4 0.5 1.7 1.1H2.7C3 0.5 3.5 0 4.4 0ZM2.6 2.2h10.8l0.6 1.3H2ZM3.2 4.5h9.6c2 0 3.2 1.2 3.2 3.2v5c0 2.1-1.2 3.3-3.3 3.3H3.3C1.2 16 0 14.8 0 12.7v-5c0-2 1.2-3.2 3.2-3.2Z" /> <path class="site-ink-coal" d="m5.4 7.4 5.2 5.4m0-5.4-5.2 5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /> </g></svg>Bỏ theo dõi</button><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(10 10)"> <circle cx="10" cy="10" r="10" /> <circle class="site-ink-coal" cx="10" cy="5.3" r="1.7" fill="currentColor" /> <path class="site-ink-coal" d="M10 9.6v5.2" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" /> </g></svg>Thông tin</button></div><button class="messenger-phone__profile">Xem trang</button></div><div class="messenger-phone__when">09:38</div><div class="messenger-phone__group" data-side="person"><div class="messenger-phone__bubble"><span class="messenger-phone__words">Mình lấy màu trắng</span></div></div><div class="messenger-phone__group" data-side="page"><span class="messenger-phone__avatar"><svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></span><div class="messenger-phone__typing"><span class="messenger-phone__dot"></span><span class="messenger-phone__dot"></span><span class="messenger-phone__dot"></span></div></div><div class="messenger-phone__seen"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></div></div></div><form><button type="button"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M11 6v10M6 11h10" stroke="#000" stroke-width="2.4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1.200 1.200 0 0 1 1.200 1.200v9A1.200 1.200 0 0 1 20 19.400H4a1.200 1.200 0 0 1-1.200-1.200v-9A1.200 1.200 0 0 1 4 8Z"/><circle cx="12" cy="13.500" r="3.400"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.500" r="1.600"/><path d="m4.500 18 5.500-5 4 3.500 2.500-2 4.500 4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button><span class="messenger-phone__box"><input placeholder="Nhắn tin" value=""><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.500-.4 1.500-1.500 0-3 3-6 6-6 1.100 0 1.500-.5 1.500-1.500a9 9 0 0 0-9-9Z"/><path d="M8.500 14.500c.8 1 1.800 1.500 3 1.500"/><circle cx="8.500" cy="10" r=".6"/><circle cx="14.500" cy="9" r=".6"/></svg></button></span><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5v10H4.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm0 0 3.6-6.4c.4-.8 1.200-1.300 2-1.100 1.200.3 1.900 1.400 1.700 2.600L14.200 9h4.300c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.800c-.3 1.100-1.300 1.800-2.4 1.800H7.500Z"/></svg></button></form></div><div class="site-ios__status" style="color:#fff"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="frame"><div class="lbl">Đang soạn · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="dark"><div class="messenger-phone"><header class="messenger-phone__header"><button class="messenger-phone__back"><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#126bfd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><svg viewBox="0 0 24 24" width="36" height="36"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__title"><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__kind">Trò chuyện với doanh nghiệp</div></div></header><div class="messenger-phone__thread"><div class="messenger-phone__talk"><div class="messenger-phone__head"><svg viewBox="0 0 24 24" width="100" height="100"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="messenger-phone__name">Tiệm Mẫu</div><div class="messenger-phone__category">Cửa hàng quần áo</div><div class="messenger-phone__greeting">Chào bạn, Tiệm Mẫu có thể giúp gì cho bạn?</div><button class="messenger-phone__privacy">Quyền riêng tư khi chat với doanh nghiệp</button><div class="messenger-phone__shortcuts"><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(12 12)"> <path d="M4.4 0h7.2c0.9 0 1.4 0.5 1.7 1.1H2.7C3 0.5 3.5 0 4.4 0ZM2.6 2.2h10.8l0.6 1.3H2ZM3.2 4.5h9.6c2 0 3.2 1.2 3.2 3.2v5c0 2.1-1.2 3.3-3.3 3.3H3.3C1.2 16 0 14.8 0 12.7v-5c0-2 1.2-3.2 3.2-3.2Z" /> <path class="site-ink-coal" d="m5.4 7.4 5.2 5.4m0-5.4-5.2 5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /> </g></svg>Bỏ theo dõi</button><button class="messenger-phone__shortcut"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle class="site-ink-coal" cx="20" cy="20" r="20" /> <g transform="translate(10 10)"> <circle cx="10" cy="10" r="10" /> <circle class="site-ink-coal" cx="10" cy="5.3" r="1.7" fill="currentColor" /> <path class="site-ink-coal" d="M10 9.6v5.2" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" /> </g></svg>Thông tin</button></div><button class="messenger-phone__profile">Xem trang</button></div><div class="messenger-phone__when">09:38</div><div class="messenger-phone__group" data-side="page"><span class="messenger-phone__avatar"><svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></span><div class="messenger-phone__bubble"><span class="messenger-phone__words">Dạ còn ạ.</span></div></div></div></div><form><button type="button"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M11 6v10M6 11h10" stroke="#000" stroke-width="2.4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1.200 1.200 0 0 1 1.200 1.200v9A1.200 1.200 0 0 1 20 19.400H4a1.200 1.200 0 0 1-1.200-1.200v-9A1.200 1.200 0 0 1 4 8Z"/><circle cx="12" cy="13.500" r="3.400"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.500" r="1.600"/><path d="m4.500 18 5.500-5 4 3.500 2.500-2 4.500 4"/></svg></button><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button><span class="messenger-phone__box"><input placeholder="Nhắn tin" value="Cho mình hỏi"><button type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.500-.4 1.500-1.500 0-3 3-6 6-6 1.100 0 1.500-.5 1.500-1.500a9 9 0 0 0-9-9Z"/><path d="M8.500 14.500c.8 1 1.800 1.500 3 1.500"/><circle cx="8.500" cy="10" r=".6"/><circle cx="14.500" cy="9" r=".6"/></svg></button></span><button type="submit"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.300 4.200c-.5-.9.4-1.900 1.400-1.500l16 7.800c.9.5.9 1.800 0 2.200l-16 7.800c-1 .5-1.900-.6-1.400-1.500L6.500 13l7-1-7-1Z"/></svg></button></form></div><div class="site-ios__status" style="color:#fff"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="note"><p class="fm">preview/messenger</p><p class="intro"><b>Điện thoại 390 x 780</b>, khung chỉ phóng thu cả khối. Khách gõ, gửi ảnh, bấm nút trả lời nhanh; tin đi qua máy giả lập sang app. Tin app trả lời, ba chấm đang gõ, "đã xem" hiện theo trạng thái của cửa hàng. Gửi hỏng được báo <b>ngoài</b> điện thoại, không bao giờ ở trong. Không có chữ "GIẢ LẬP" trên trang Preview. Ảnh đại diện, ảnh bìa, tên, lời chào lấy từ Trang của cửa hàng.</p></div></div></section>
+<section class="page" data-pid="preview/instagram" data-route="/meta" data-title="Instagram, tin nhắn trực tiếp" id="preview-instagram"><h2>Instagram, tin nhắn trực tiếp</h2><div class="pid">gallery: preview/instagram</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row"><div class="frame"><div class="lbl">Đang trò chuyện · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="light"><div class="instagram-phone"><header class="instagram-phone__header"><button><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="instagram-phone__title"><div class="instagram-phone__name">Tiệm Mẫu</div><div class="instagram-phone__handle">tiem.mau</div></div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4.500-2 1.500a11.500 11.500 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3c0 1.100-.9 2-2 2A16.500 16.500 0 0 1 4.500 5.500c0-1.100.9-2 2-2Z"/></svg></button><button type="button" class=""><svg viewBox="0 0 26 24" width="26" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5.500" width="14.500" height="13" rx="3.500"/><path d="m17 10.500 6.500-3.500v10L17 13.500"/></svg></button></header><div class="instagram-phone__thread"><div class="instagram-phone__talk"><div class="instagram-phone__head"><svg viewBox="0 0 24 24" width="96" height="96"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="instagram-phone__name">Tiệm Mẫu</div><div class="instagram-phone__facts">tiem.mau · Instagram</div><div class="instagram-phone__facts">1,3K người theo dõi · 12 bài viết</div><button class="instagram-phone__profile">Xem trang cá nhân</button></div><div class="instagram-phone__when">09:38</div><div class="instagram-phone__group" data-side="person"><div class="instagram-phone__bubble">Áo này còn màu xanh không?</div></div><div class="instagram-phone__group" data-side="page"><span class="instagram-phone__avatar"><svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></span><div class="instagram-phone__bubble">Dạ còn ạ.</div><svg class="instagram-phone__picture" viewBox="0 0 220 180" preserveAspectRatio="xMidYMid slice" style="width:220px;height:180px"><rect width="220" height="180" fill="#cfe0dc"/><circle cx="162.8" cy="50.400000000000006" r="19.8" fill="#f4d58d"/><path d="M0 140.4 70.4 72.0 121.00000000000001 118.80000000000001 158.4 90.0 220 144.0V180H0Z" fill="#7fae91"/></svg></div></div></div><div class="instagram-phone__replies"><button class="instagram-phone__reply">Đặt hàng</button><button class="instagram-phone__reply">Hỏi giá</button></div><form><span class="instagram-phone__box"><button class="instagram-phone__camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1.200 1.200 0 0 1 1.200 1.200v9A1.200 1.200 0 0 1 20 19.400H4a1.200 1.200 0 0 1-1.200-1.200v-9A1.200 1.200 0 0 1 4 8Z"/><circle cx="12" cy="13.500" r="3.400"/></svg></button><input placeholder="Nhắn tin..." value=""><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.500" r="1.600"/><path d="m4.500 18 5.500-5 4 3.500 2.500-2 4.500 4"/></svg></button><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.500-.4 1.500-1.500 0-3 3-6 6-6 1.100 0 1.500-.5 1.500-1.500a9 9 0 0 0-9-9Z"/><path d="M8.500 14.500c.8 1 1.800 1.500 3 1.500"/><circle cx="8.500" cy="10" r=".6"/><circle cx="14.500" cy="9" r=".6"/></svg></button></span></form></div><div class="site-ios__status" style="color:#000"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="frame"><div class="lbl">Trang đang gõ, đã xem · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="light"><div class="instagram-phone"><header class="instagram-phone__header"><button><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="instagram-phone__title"><div class="instagram-phone__name">Tiệm Mẫu</div><div class="instagram-phone__handle">tiem.mau</div></div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4.500-2 1.500a11.500 11.500 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3c0 1.100-.9 2-2 2A16.500 16.500 0 0 1 4.500 5.500c0-1.100.9-2 2-2Z"/></svg></button><button type="button" class=""><svg viewBox="0 0 26 24" width="26" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5.500" width="14.500" height="13" rx="3.500"/><path d="m17 10.500 6.500-3.500v10L17 13.500"/></svg></button></header><div class="instagram-phone__thread"><div class="instagram-phone__talk"><div class="instagram-phone__head"><svg viewBox="0 0 24 24" width="96" height="96"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="instagram-phone__name">Tiệm Mẫu</div><div class="instagram-phone__facts">tiem.mau · Instagram</div><div class="instagram-phone__facts">1,3K người theo dõi · 12 bài viết</div><button class="instagram-phone__profile">Xem trang cá nhân</button></div><div class="instagram-phone__when">09:38</div><div class="instagram-phone__group" data-side="person"><div class="instagram-phone__bubble">Giao trong ngày được không?</div></div><div class="instagram-phone__group" data-side="page"><span class="instagram-phone__avatar"><svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></span><div class="instagram-phone__typing"><span class="instagram-phone__dot"></span><span class="instagram-phone__dot"></span><span class="instagram-phone__dot"></span></div></div><div class="instagram-phone__seen">Đã xem</div></div></div><form><span class="instagram-phone__box"><button class="instagram-phone__camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1.200 1.200 0 0 1 1.200 1.200v9A1.200 1.200 0 0 1 20 19.400H4a1.200 1.200 0 0 1-1.200-1.200v-9A1.200 1.200 0 0 1 4 8Z"/><circle cx="12" cy="13.500" r="3.400"/></svg></button><input placeholder="Nhắn tin..." value=""><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/></svg></button><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.500" r="1.600"/><path d="m4.500 18 5.500-5 4 3.500 2.500-2 4.500 4"/></svg></button><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.500-.4 1.500-1.500 0-3 3-6 6-6 1.100 0 1.500-.5 1.500-1.500a9 9 0 0 0-9-9Z"/><path d="M8.500 14.500c.8 1 1.800 1.500 3 1.500"/><circle cx="8.500" cy="10" r=".6"/><circle cx="14.500" cy="9" r=".6"/></svg></button></span></form></div><div class="site-ios__status" style="color:#000"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="note"><p class="fm">preview/instagram</p><p class="intro">Cùng cách làm với Messenger, giao diện Instagram nền sáng. Tên tài khoản là tên Instagram của cửa hàng. Không có ảnh chụp thật để đo: số đo là phỏng theo app.</p></div></div></section>
+<section class="page" data-pid="preview/page" data-route="/meta" data-title="Trang Facebook, khách nhìn thấy" id="preview-page"><h2>Trang Facebook, khách nhìn thấy</h2><div class="pid">gallery: preview/page</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row"><div class="frame"><div class="lbl">Trang có bài viết · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="light"><div class="facebook-phone"><header class="facebook-phone__header"><button><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#080809" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><div class="facebook-phone__heading">Tiệm Mẫu</div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></header><div class="facebook-phone__body"><div class="facebook-phone__about"><svg class="facebook-phone__cover" viewBox="0 0 390 148" preserveAspectRatio="xMidYMid slice" style="width:390px;height:148px"><rect width="390" height="148" fill="#cfe0dc"/><circle cx="288.6" cy="41.440000000000005" r="16.28" fill="#f4d58d"/><path d="M0 115.44 124.8 59.2 214.50000000000003 97.68 280.8 74.0 390 118.4V148H0Z" fill="#7fae91"/></svg><div style="padding:0"><div class="facebook-phone__face"><svg viewBox="0 0 24 24" width="100" height="100"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></div></div><div><div class="facebook-phone__name">Tiệm Mẫu<span class="facebook-phone__tick" style="display:inline-block"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="m4.900 8.100 2.100 2.100 4.100-4.300"/></svg></span></div><div class="facebook-phone__count"><strong>1,3K</strong> người theo dõi · Cửa hàng quần áo</div><div class="facebook-phone__text">Đồ mặc hằng ngày, giao trong ngày.</div><div class="facebook-phone__acts"><button class="facebook-phone__act" data-kind="message"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500c-5.400 0-9.500 4-9.500 9.200 0 2.700 1.100 5 3 6.600v3.400l3.200-1.700c1 .3 2.100.4 3.300.4 5.400 0 9.500-4 9.500-9.200S17.400 2.500 12 2.500Zm1 11.800-2.500-2.600-4.700 2.600 5.200-5.500 2.500 2.600 4.700-2.600Z"/></svg>Nhắn tin</button><button class="facebook-phone__act">Theo dõi</button></div><div class="facebook-phone__tabs"><span class="facebook-phone__tab" data-on="true">Bài viết</span><span class="facebook-phone__tab">Giới thiệu</span><span class="facebook-phone__tab">Ảnh</span></div></div></div><article class="facebook-phone__post"><div class="facebook-phone__by"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="facebook-phone__who"><div class="facebook-phone__author">Tiệm Mẫu<span class="facebook-phone__tick"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="m4.900 8.100 2.100 2.100 4.100-4.300"/></svg></span></div><div class="facebook-phone__time">2 giờ · <svg viewBox="0 0 13 13" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.500" cy="6.500" r="5.500"/><path d="M1 6.500h11M6.500 1c-3.500 3.500-3.500 7.500 0 11M6.500 1c3.500 3.500 3.500 7.500 0 11"/></svg></div></div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><div class="facebook-phone__words">Áo thun cotton mới về, đủ màu trắng, đen, xanh.</div><svg class="facebook-phone__photo" viewBox="0 0 390 240" preserveAspectRatio="xMidYMid slice" style="width:390px;height:240px"><rect width="390" height="240" fill="#cfe0dc"/><circle cx="288.6" cy="67.2" r="26.4" fill="#f4d58d"/><path d="M0 187.20000000000002 124.8 96.0 214.50000000000003 158.4 280.8 120.0 390 192.0V240H0Z" fill="#7fae91"/></svg><div class="facebook-phone__counts"><span class="facebook-phone__liked"><svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="9" fill="#0866ff"/><path fill="#fff" d="M5 8h1.600v5.200H5Zm2.400 0L9.200 4.700c.6-.6 1.500-.1 1.400.7L10.3 7.600h2.200c.8 0 1.4.7 1.2 1.500l-.8 3.200c-.1.5-.6.9-1.2.9H7.4Z"/></svg>13</span><span>2 bình luận</span></div><div class="facebook-phone__bar"><button class="facebook-phone__tool" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5v10H4.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm0 0 3.6-6.4c.4-.8 1.200-1.300 2-1.100 1.200.3 1.900 1.400 1.700 2.600L14.200 9h4.300c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.800c-.3 1.100-1.300 1.800-2.4 1.800H7.500Z"/></svg>Thích</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.800c-5 0-8.800 3.400-8.800 7.800 0 2.300 1 4.300 2.700 5.700L5 21l4.200-2.100c.9.200 1.800.4 2.800.4 5 0 8.800-3.400 8.800-7.700S17 3.800 12 3.800Z"/></svg>Bình luận</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 5.500 20.500 12l-7 6.500V15C9 15 5.800 16.500 3.500 19.500 4 14 7.500 9.500 13.500 9Z"/></svg>Chia sẻ</button></div></article><article class="facebook-phone__post"><div class="facebook-phone__by"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="facebook-phone__who"><div class="facebook-phone__author">Tiệm Mẫu<span class="facebook-phone__tick"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="m4.900 8.100 2.100 2.100 4.100-4.300"/></svg></span></div><div class="facebook-phone__time">2 giờ · <svg viewBox="0 0 13 13" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.500" cy="6.500" r="5.500"/><path d="M1 6.500h11M6.500 1c-3.500 3.500-3.500 7.500 0 11M6.500 1c3.500 3.500 3.500 7.500 0 11"/></svg></div></div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><div class="facebook-phone__words">Tiệm mở cửa từ 8 giờ đến 21 giờ.</div><div class="facebook-phone__counts"><span class="facebook-phone__liked"><svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="9" fill="#0866ff"/><path fill="#fff" d="M5 8h1.600v5.200H5Zm2.400 0L9.200 4.700c.6-.6 1.500-.1 1.400.7L10.3 7.600h2.200c.8 0 1.4.7 1.2 1.500l-.8 3.200c-.1.5-.6.9-1.2.9H7.4Z"/></svg>3</span><span>0 bình luận</span></div><div class="facebook-phone__bar"><button class="facebook-phone__tool" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5v10H4.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm0 0 3.6-6.4c.4-.8 1.200-1.300 2-1.100 1.200.3 1.900 1.400 1.700 2.600L14.200 9h4.300c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.800c-.3 1.100-1.300 1.800-2.4 1.800H7.500"/></svg>Thích</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.800c-5 0-8.800 3.400-8.800 7.800 0 2.300 1 4.300 2.700 5.700L5 21l4.200-2.100c.9.200 1.800.4 2.800.4 5 0 8.800-3.400 8.800-7.700S17 3.800 12 3.800Z"/></svg>Bình luận</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 5.500 20.500 12l-7 6.500V15C9 15 5.800 16.500 3.500 19.500 4 14 7.500 9.500 13.500 9Z"/></svg>Chia sẻ</button></div></article></div></div><div class="site-ios__status" style="color:#000"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="frame"><div class="lbl">Trang chưa có bài · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="light"><div class="facebook-phone"><header class="facebook-phone__header"><button><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#080809" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><div class="facebook-phone__heading">Tiệm Mẫu</div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></header><div class="facebook-phone__body"><div class="facebook-phone__about"><svg class="facebook-phone__cover" viewBox="0 0 390 148" preserveAspectRatio="xMidYMid slice" style="width:390px;height:148px"><rect width="390" height="148" fill="#cfe0dc"/><circle cx="288.6" cy="41.440000000000005" r="16.28" fill="#f4d58d"/><path d="M0 115.44 124.8 59.2 214.50000000000003 97.68 280.8 74.0 390 118.4V148H0Z" fill="#7fae91"/></svg><div style="padding:0"><div class="facebook-phone__face"><svg viewBox="0 0 24 24" width="100" height="100"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></div></div><div><div class="facebook-phone__name">Tiệm Mẫu<span class="facebook-phone__tick" style="display:inline-block"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="m4.900 8.100 2.100 2.100 4.100-4.300"/></svg></span></div><div class="facebook-phone__count"><strong>1,3K</strong> người theo dõi · Cửa hàng quần áo</div><div class="facebook-phone__text">Đồ mặc hằng ngày, giao trong ngày.</div><div class="facebook-phone__acts"><button class="facebook-phone__act" data-kind="message"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500c-5.400 0-9.500 4-9.500 9.200 0 2.700 1.100 5 3 6.600v3.400l3.200-1.700c1 .3 2.100.4 3.300.4 5.400 0 9.500-4 9.500-9.200S17.400 2.500 12 2.500Zm1 11.800-2.500-2.600-4.700 2.600 5.200-5.500 2.500 2.600 4.700-2.600Z"/></svg>Nhắn tin</button><button class="facebook-phone__act">Theo dõi</button></div><div class="facebook-phone__tabs"><span class="facebook-phone__tab" data-on="true">Bài viết</span><span class="facebook-phone__tab">Giới thiệu</span><span class="facebook-phone__tab">Ảnh</span></div></div></div><div class="facebook-phone__none">Trang chưa có bài viết nào.</div></div></div><div class="site-ios__status" style="color:#000"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="frame"><div class="lbl">Bình luận, Trang đã trả lời · 390 x 780</div><div class="scr"><section class="site-ios" data-tone="light"><div class="facebook-phone"><header class="facebook-phone__header"><button><svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="#080809" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 1.7 1.9 10.3 10.3 18.9"/></svg></button><div class="facebook-phone__heading">Tiệm Mẫu</div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></header><div class="facebook-phone__body"><div class="facebook-phone__about"><svg class="facebook-phone__cover" viewBox="0 0 390 148" preserveAspectRatio="xMidYMid slice" style="width:390px;height:148px"><rect width="390" height="148" fill="#cfe0dc"/><circle cx="288.6" cy="41.440000000000005" r="16.28" fill="#f4d58d"/><path d="M0 115.44 124.8 59.2 214.50000000000003 97.68 280.8 74.0 390 118.4V148H0Z" fill="#7fae91"/></svg><div style="padding:0"><div class="facebook-phone__face"><svg viewBox="0 0 24 24" width="100" height="100"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg></div></div><div><div class="facebook-phone__name">Tiệm Mẫu<span class="facebook-phone__tick" style="display:inline-block"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="m4.900 8.100 2.100 2.100 4.100-4.300"/></svg></span></div><div class="facebook-phone__count"><strong>1,3K</strong> người theo dõi · Cửa hàng quần áo</div><div class="facebook-phone__text">Đồ mặc hằng ngày, giao trong ngày.</div><div class="facebook-phone__acts"><button class="facebook-phone__act" data-kind="message"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500c-5.400 0-9.500 4-9.500 9.200 0 2.700 1.100 5 3 6.600v3.400l3.200-1.700c1 .3 2.100.4 3.300.4 5.400 0 9.500-4 9.500-9.200S17.400 2.500 12 2.500Zm1 11.800-2.500-2.600-4.700 2.600 5.200-5.500 2.500 2.600 4.700-2.600Z"/></svg>Nhắn tin</button><button class="facebook-phone__act">Theo dõi</button></div><div class="facebook-phone__tabs"><span class="facebook-phone__tab" data-on="true">Bài viết</span><span class="facebook-phone__tab">Giới thiệu</span><span class="facebook-phone__tab">Ảnh</span></div></div></div><article class="facebook-phone__post"><div class="facebook-phone__by"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="facebook-phone__who"><div class="facebook-phone__author">Tiệm Mẫu<span class="facebook-phone__tick"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="m4.900 8.100 2.100 2.100 4.100-4.300"/></svg></span></div><div class="facebook-phone__time">2 giờ · <svg viewBox="0 0 13 13" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.500" cy="6.500" r="5.500"/><path d="M1 6.500h11M6.500 1c-3.500 3.500-3.500 7.500 0 11M6.500 1c3.500 3.500 3.500 7.500 0 11"/></svg></div></div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><div class="facebook-phone__words">Áo thun cotton mới về, đủ màu trắng, đen, xanh.</div><svg class="facebook-phone__photo" viewBox="0 0 390 240" preserveAspectRatio="xMidYMid slice" style="width:390px;height:240px"><rect width="390" height="240" fill="#cfe0dc"/><circle cx="288.6" cy="67.2" r="26.4" fill="#f4d58d"/><path d="M0 187.20000000000002 124.8 96.0 214.50000000000003 158.4 280.8 120.0 390 192.0V240H0Z" fill="#7fae91"/></svg><div class="facebook-phone__counts"><span class="facebook-phone__liked"><svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="9" fill="#0866ff"/><path fill="#fff" d="M5 8h1.600v5.200H5Zm2.400 0L9.200 4.700c.6-.6 1.500-.1 1.400.7L10.3 7.600h2.200c.8 0 1.4.7 1.2 1.500l-.8 3.200c-.1.5-.6.9-1.2.9H7.4Z"/></svg>13</span><span>2 bình luận</span></div><div class="facebook-phone__bar"><button class="facebook-phone__tool" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5v10H4.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm0 0 3.6-6.4c.4-.8 1.200-1.300 2-1.100 1.200.3 1.900 1.400 1.700 2.600L14.200 9h4.300c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.800c-.3 1.100-1.300 1.800-2.4 1.800H7.500Z"/></svg>Thích</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.800c-5 0-8.800 3.400-8.800 7.800 0 2.300 1 4.300 2.700 5.700L5 21l4.200-2.100c.9.200 1.800.4 2.800.4 5 0 8.800-3.400 8.800-7.700S17 3.800 12 3.800Z"/></svg>Bình luận</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 5.500 20.500 12l-7 6.500V15C9 15 5.800 16.500 3.500 19.500 4 14 7.500 9.500 13.500 9Z"/></svg>Chia sẻ</button></div></article><article class="facebook-phone__post"><div class="facebook-phone__by"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div class="facebook-phone__who"><div class="facebook-phone__author">Tiệm Mẫu<span class="facebook-phone__tick"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="m4.900 8.100 2.100 2.100 4.100-4.300"/></svg></span></div><div class="facebook-phone__time">2 giờ · <svg viewBox="0 0 13 13" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.500" cy="6.500" r="5.500"/><path d="M1 6.500h11M6.500 1c-3.500 3.500-3.500 7.500 0 11M6.500 1c3.500 3.500 3.500 7.500 0 11"/></svg></div></div><button type="button" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><div class="facebook-phone__words">Tiệm mở cửa từ 8 giờ đến 21 giờ.</div><div class="facebook-phone__counts"><span class="facebook-phone__liked"><svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="9" fill="#0866ff"/><path fill="#fff" d="M5 8h1.600v5.200H5Zm2.400 0L9.200 4.700c.6-.6 1.500-.1 1.400.7L10.3 7.600h2.200c.8 0 1.4.7 1.2 1.500l-.8 3.200c-.1.5-.6.9-1.2.9H7.4Z"/></svg>3</span><span>0 bình luận</span></div><div class="facebook-phone__bar"><button class="facebook-phone__tool" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5v10H4.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm0 0 3.6-6.4c.4-.8 1.200-1.300 2-1.100 1.200.3 1.900 1.400 1.700 2.600L14.200 9h4.300c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.800c-.3 1.100-1.300 1.800-2.4 1.800H7.500"/></svg>Thích</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.800c-5 0-8.800 3.400-8.800 7.800 0 2.300 1 4.300 2.700 5.700L5 21l4.200-2.100c.9.200 1.800.4 2.800.4 5 0 8.800-3.400 8.800-7.700S17 3.800 12 3.800Z"/></svg>Bình luận</button><button class="facebook-phone__tool"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 5.500 20.500 12l-7 6.500V15C9 15 5.800 16.500 3.500 19.500 4 14 7.500 9.500 13.500 9Z"/></svg>Chia sẻ</button></div></article></div><div class="facebook-phone__scrim"></div><div class="facebook-phone__sheet"><div class="facebook-phone__top">Bình luận<button><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="facebook-phone__list"><div class="facebook-phone__comment" data-depth="top"><svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="12" fill="#2563eb"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">B</text></svg><div><div class="facebook-phone__balloon"><div class="facebook-phone__signer">Trần Văn Bình</div>Áo giá bao nhiêu vậy shop?</div><div class="facebook-phone__meta"><span>5 phút</span><button>Trả lời</button></div></div></div><div class="facebook-phone__comment" data-depth="reply"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="12" fill="#0f766e"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">T</text></svg><div><div class="facebook-phone__balloon"><div class="facebook-phone__signer">Tiệm Mẫu<span class="facebook-phone__badge">Tác giả</span></div>Dạ 150.000đ ạ.</div><div class="facebook-phone__meta"><span>5 phút</span><button>Trả lời</button></div></div></div><div class="facebook-phone__comment" data-depth="top"><svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="12" fill="#7c3aed"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">A</text></svg><div><div class="facebook-phone__balloon"><div class="facebook-phone__signer">Nguyễn Thị An</div>Đẹp quá, cho mình một chiếc.</div><div class="facebook-phone__meta"><span>5 phút</span><button>Trả lời</button></div></div></div></div><div class="facebook-phone__target"><span>Đang trả lời Trần Văn Bình</span><button>Huỷ</button></div><form><svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="12" fill="#7c3aed"/><text x="12" y="15" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600">A</text></svg><span class="facebook-phone__box"><input placeholder="Viết bình luận..."><button type="submit"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.300 4.200c-.5-.9.4-1.900 1.400-1.500l16 7.800c.9.5.9 1.800 0 2.200l-16 7.800c-1 .5-1.900-.6-1.400-1.500L6.500 13l7-1-7-1Z"/></svg></button></span></form></div></div><div class="site-ios__status" style="color:#000"><span class="site-ios__clock">9:41</span><svg class="site-ios__signals" viewBox="0 0 71 15"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx=".8"/><rect x="5" y="3.9" width="3" height="5.1" rx=".8"/><rect x="9.5" y="2.4" width="3" height="6.6" rx=".8"/><rect x="0.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="9.5" y="10.6" width="3" height="3.2" rx=".8"/><rect x="43.5" y="0.8" width="17" height="13.4" rx="4"/></g><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity=".3"/></svg></div><span class="site-ios__home"></span></section></div></div><div class="note"><p class="fm">preview/page</p><p class="intro">Ảnh bìa, ảnh đại diện, tên, tích xanh, người theo dõi, bài viết (app đăng qua API hoặc chủ trang đăng), lượt thích, bình luận và trả lời của Trang. Bình luận bị ẩn chỉ người viết còn thấy; bình luận bị xoá biến mất. Khách bình luận bằng người đang đóng vai.</p></div></div></section>
 </main></body></html>

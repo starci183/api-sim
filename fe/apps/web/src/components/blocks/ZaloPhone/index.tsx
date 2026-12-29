@@ -24,6 +24,7 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
         <ZaloPhoneBase
             props={{
                 account: account.name,
+                picture: account.logo ?? undefined,
                 isVerified: account.verified,
                 initials: initialsOf(account.name),
                 isFollowing: talk.isFollowing,

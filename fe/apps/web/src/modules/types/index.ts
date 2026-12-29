@@ -91,3 +91,31 @@ export type {
     McpToolsView,
 } from "./mcp"
 export type { PhoneScreen, SidedMessage } from "./phone"
+export type {
+    MetaChatApp,
+    MetaPhoneConversation,
+    MetaPhonePost,
+    PhoneChatMessage,
+    PhoneChatTalk,
+    PhoneFaceView,
+    PhoneComment,
+    PhoneCountedPost,
+    PhonePerson,
+    PhonePost,
+    PhoneReply,
+} from "./meta-phone"
+export type {
+    SetupEditorKind,
+    SetupEditorView,
+    SetupEditorWords,
+    SetupGroup,
+    SetupRow,
+    Shop,
+    ShopAccount,
+    ShopBankAccountChange,
+    ShopChange,
+    ShopChoice,
+    ShopMenuWords,
+    WorldProblem,
+    WorldReport,
+} from "./shop"
