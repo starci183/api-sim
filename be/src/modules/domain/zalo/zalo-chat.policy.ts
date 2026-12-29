@@ -34,6 +34,7 @@ export const addMessage = (
     announce: (message: ZaloMessage) => string | null,
 ): ZaloMessage => {
     const message: ZaloMessage = {
+        buttons: [],
         ...draft,
         id: context.randomHex(ID_HEX),
         at: context.now().toISOString(),
