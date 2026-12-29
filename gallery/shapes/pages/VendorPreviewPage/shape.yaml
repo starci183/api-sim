@@ -38,5 +38,14 @@ shapes:
     has: [phone, cast, traffic, stories]
     leads: phone
     loading: true
-considered: []
+  story:
+    title: Tình huống qua nhiều hãng đang chạy, điện thoại đi theo từng bước
+    has: [phone, cast, traffic, stories]
+    leads: phone
+    loading: false
+    covers: [app ngân hàng của khách, điện thoại của hãng khác, đã chạy xong]
+considered:
+  - option: Đổi cả trang sang hãng đang tới lượt
+    chosen: false
+    why: Tiêu đề, vai và danh sách nhảy theo giữa chừng, và người xem lạc khỏi trang mình mở
 review: null
