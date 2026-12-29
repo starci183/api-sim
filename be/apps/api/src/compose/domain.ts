@@ -10,6 +10,7 @@ import { LivenessModule } from "@modules/domain/liveness"
 import { ScenariosModule } from "@modules/domain/scenarios"
 import { SEPAY_SCENARIOS } from "@modules/domain/sepay"
 import { SignupAccessModule, SignupAdmissionService, type SignupAccessOptions } from "@modules/domain/signup-access"
+import { KIOTVIET_SCENARIOS } from "@modules/domain/kiotviet"
 import { ZALO_SCENARIOS } from "@modules/domain/zalo"
 import type { VerifyAccessToken } from "@modules/integrations/passport"
 
@@ -28,7 +29,7 @@ export const domainModules = (
         externalAdmission: SignupAdmissionService,
     }),
     // The demo stories: one book for each vendor.
-    ScenariosModule.register({ isGlobal: true, books: [ZALO_SCENARIOS, SEPAY_SCENARIOS] }),
+    ScenariosModule.register({ isGlobal: true, books: [ZALO_SCENARIOS, SEPAY_SCENARIOS, KIOTVIET_SCENARIOS] }),
     McpModule.register({ isGlobal: true }),
     LivenessModule.register({ isGlobal: true }),
     SignupAccessModule.register({ isGlobal: true, ...signupAccess, google }),
