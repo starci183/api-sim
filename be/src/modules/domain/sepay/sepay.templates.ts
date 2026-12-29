@@ -1,14 +1,11 @@
-import { SEPAY_MESSAGES } from "./messages/sepay.messages"
-import type { SepayAccount } from "./sepay.contracts"
+/** The shop whose ids are the fixed ones of the sample. */
+export const SEPAY_SAMPLE_SHOP = "tiem-mau"
 
-/** The name of the invented shop whose bank accounts the simulator holds. */
-export const SEPAY_SHOP: string = SEPAY_MESSAGES.vi["seed.shop"] ?? ""
+/** The virtual account number under the sample account that has one, by the key of the account. */
+export const SEPAY_SAMPLE_SUB_ACCOUNTS: Readonly<Record<string, string>> = { "2": "VQRTIEMMAU" }
 
-/** The two bank accounts of the shop; the numbers are invented. */
-export const SEPAY_SEED_ACCOUNTS: ReadonlyArray<Omit<SepayAccount, "balance">> = [
-    { id: "1", bank: "Vietcombank", accountNumber: "0000111122", holder: "TIEM MAU", subAccount: null },
-    { id: "2", bank: "MBBank", accountNumber: "0000333344", holder: "TIEM MAU", subAccount: "VQRTIEMMAU" },
-]
+/** The start of a payment code in the transfer text, until the person sets another. */
+export const SEPAY_CODE_PREFIX = "DH"
 
 /** One transfer the shop already had before the simulator started. */
 export interface SepaySeedTransfer {
@@ -27,9 +24,6 @@ export interface SepaySeedTransfer {
     /** The invented bank reference. */
     readonly reference: string
 }
-
-/** The balance of each account before its first sample transfer. */
-export const SEPAY_SEED_BALANCES: Readonly<Record<string, number>> = { "1": 5_000_000, "2": 1_200_000 }
 
 /** The sample transfers, the oldest first. */
 export const SEPAY_SEED_TRANSFERS: ReadonlyArray<SepaySeedTransfer> = [
@@ -78,8 +72,28 @@ export interface SepayBankInfo {
     readonly code: string
 }
 
-/** The banks of the sample accounts, by their short name; names and BIN numbers are public. */
+/** The banks an account can be at, by their short name; names and BIN numbers are public. */
 export const SEPAY_BANKS: Readonly<Record<string, SepayBankInfo>> = {
     Vietcombank: { fullName: "Joint Stock Commercial Bank for Foreign Trade of Vietnam", bin: "970436", code: "VCB" },
+    VietinBank: {
+        fullName: "Vietnam Joint Stock Commercial Bank for Industry and Trade",
+        bin: "970415",
+        code: "ICB",
+    },
+    BIDV: {
+        fullName: "Joint Stock Commercial Bank for Investment and Development of Vietnam",
+        bin: "970418",
+        code: "BIDV",
+    },
+    Agribank: { fullName: "Vietnam Bank for Agriculture and Rural Development", bin: "970405", code: "VBA" },
+    Techcombank: {
+        fullName: "Vietnam Technological and Commercial Joint Stock Bank",
+        bin: "970407",
+        code: "TCB",
+    },
     MBBank: { fullName: "Military Commercial Joint Stock Bank", bin: "970422", code: "MB" },
+    ACB: { fullName: "Asia Commercial Joint Stock Bank", bin: "970416", code: "ACB" },
+    VPBank: { fullName: "Vietnam Prosperity Joint Stock Commercial Bank", bin: "970432", code: "VPB" },
+    TPBank: { fullName: "Tien Phong Commercial Joint Stock Bank", bin: "970423", code: "TPB" },
+    Sacombank: { fullName: "Saigon Thuong Tin Commercial Joint Stock Bank", bin: "970403", code: "STB" },
 }

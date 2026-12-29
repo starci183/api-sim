@@ -18,7 +18,7 @@ Open **Telegram** in the menu, choose the **Settings** tab, change the values an
 
 Your app sets the webhook address and the secret token itself with `setWebhook`; both then show here. You may also type them in.
 
-Each shop has a bot of its own; the token in the path says which one is called. The bot carries the name and handle its shop has at Telegram, and a bot of a new shop starts without chats.
+Each shop has a bot of its own; the token in the path says which one is called. The bot carries the name and handle its shop has at Telegram, and a bot of a new shop starts without chats. A bot loaded from a file of shops starts with the private chats written there; groups, buttons and documents have no form in that file, and `getFile` does not find its old pictures.
 
 ## Methods
 

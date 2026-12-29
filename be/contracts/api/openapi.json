@@ -46,6 +46,16 @@
           "path": {
             "type": "string"
           },
+          "query": {
+            "items": {
+              "enum": [
+                "shop",
+                "account"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "vendor": {
             "type": "string"
           }
@@ -55,6 +65,7 @@
           "vendor",
           "method",
           "path",
+          "query",
           "input",
           "example"
         ],
@@ -1155,6 +1166,9 @@
             },
             "type": "array"
           },
+          "reviews": {
+            "type": "number"
+          },
           "shops": {
             "items": {
               "$ref": "#/components/schemas/WorldShopResponse"
@@ -1173,6 +1187,7 @@
           "people",
           "posts",
           "conversations",
+          "reviews",
           "transactions",
           "hasKeys"
         ],
@@ -1831,15 +1846,12 @@
             "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
+        "security": [],
         "summary": "",
         "tags": [
           "ReadPicture"
-        ]
+        ],
+        "x-public-reason": "public-asset"
       }
     },
     "/_sim/profiles": {

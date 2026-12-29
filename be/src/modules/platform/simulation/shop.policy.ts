@@ -96,7 +96,7 @@ const SAMPLE_ACCOUNTS: Readonly<Record<ShopPlace, Partial<ShopAccount>>> = {
         followers: 1280,
         handle: "tiemmau",
     },
-    google: { kind: SAMPLE_SHOP_COPY.kind },
+    google: { kind: SAMPLE_SHOP_COPY.kind, phone: "84900000001", address: SAMPLE_SHOP_COPY.address },
     telegram: { greeting: SAMPLE_SHOP_COPY.greeting, handle: "tiem_mau_sim_bot" },
 }
 
