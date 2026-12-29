@@ -34,6 +34,9 @@ export interface LogScreenWords {
     readonly close: string
     readonly facts: string
     readonly folds: string
+    readonly loadOlder: string
+    readonly goneTitle: string
+    readonly goneText: string
 }
 
 /** One choice of a filter. */
@@ -86,6 +89,9 @@ export const useLogCopy = (): LogCopy => {
             close: t("detail.close"),
             facts: t("detail.facts"),
             folds: t("detail.folds"),
+            loadOlder: t("loadOlder"),
+            goneTitle: t("detail.goneTitle"),
+            goneText: t("detail.goneText"),
         },
     }
 }

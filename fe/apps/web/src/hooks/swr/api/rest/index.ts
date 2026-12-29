@@ -12,6 +12,7 @@ export {
 } from "./mutations"
 export {
     useGetSimClockSwr,
+    useGetSimLogLineSwr,
     useGetSimLogSwr,
     useGetSimOriginsSwr,
     useGetSimProfilesSwr,

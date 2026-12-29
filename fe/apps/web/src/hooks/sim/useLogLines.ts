@@ -4,12 +4,12 @@ import { useTranslations } from "next-intl"
 import { mapSlot } from "@/hooks/slot"
 import type { VendorId } from "@/modules/config"
 import type { DataSlot, LogDetailView, LogRowView, SimulationLogKind } from "@/modules/types"
-import { foldForSearch } from "@/modules/simulation"
 import { useLogDetail } from "./useLogDetail"
 import { useLogWords } from "./useLogWords"
+import { useSettled } from "./useSettled"
 import { useSimulationLog, type LoggedCall } from "./useSimulationLog"
 
-/** What the reader asks the log for. The vendor and the kind narrow the read; the rest narrows the lines it gave. */
+/** What the reader asks the log for; the server narrows the lines by all of it. */
 export interface LogQuery {
     readonly vendor: VendorId | undefined
     readonly kind: SimulationLogKind | undefined
@@ -19,17 +19,23 @@ export interface LogQuery {
     readonly line: string
 }
 
-/** The lines the read gave and those that are left after the search. */
+/** The lines of the log, as rows. */
 export interface LogLinesData {
     readonly rows: ReadonlyArray<LogRowView>
-    readonly loaded: number
 }
 
 /** The lines of the log in the reader's words. */
 export interface LogLinesRead {
     readonly slot: DataSlot<LogLinesData>
-    /** The open line, or null while none is open or it is no longer kept. */
+    /** False while the lines shown are those of the question before this one. */
+    readonly isSettled: boolean
+    /** The open line, or null while none is open or it is being read. */
     readonly detail: LogDetailView | null
+    /** True where the server no longer has the line the address names. */
+    readonly isGone: boolean
+    readonly hasOlder: boolean
+    readonly isLoadingOlder: boolean
+    readonly loadOlder: () => void
     readonly reload: () => void
     readonly replay: (id: string) => void
     readonly isReplaying: boolean
@@ -44,12 +50,19 @@ const lastLinesOf = (calls: ReadonlyArray<LoggedCall>): ReadonlySet<number> => {
     return new Set(last.values())
 }
 
-/** The log as the screen reads it: each line as a row, searched and narrowed to failures, and the one that is open. */
+/** The log as the screen reads it: each line as a row, and the one that is open. */
 export const useLogLines = (query: LogQuery): LogLinesRead => {
     const t = useTranslations("app.log")
     const words = useLogWords()
     const detailOf = useLogDetail()
-    const log = useSimulationLog(query.vendor, query.kind)
+    const asked = useSettled(query.query.trim())
+    const log = useSimulationLog({
+        vendor: query.vendor,
+        kind: query.kind,
+        query: asked,
+        isFailedOnly: query.isFailedOnly,
+        line: Number.parseInt(query.line, 10) || 0,
+    })
 
     const rowOf = ({ entry, delivery }: LoggedCall, isLast: boolean): LogRowView => ({
         id: String(entry.sequence),
@@ -62,20 +75,17 @@ export const useLogLines = (query: LogQuery): LogLinesRead => {
         result: words.resultOf(entry, isLast ? delivery : undefined),
         duration: t("duration", { ms: entry.durationMs }),
     })
-    const wanted = foldForSearch(query.query.trim())
-    const isShown = ({ entry }: LoggedCall): boolean =>
-        (!query.isFailedOnly || words.isFailure(entry)) && foldForSearch(entry.target).includes(wanted)
-    const open =
-        "items" in log.slot ? log.slot.items?.find((call) => String(call.entry.sequence) === query.line) : undefined
     return {
         slot: mapSlot(log.slot, (calls) => {
             const last = lastLinesOf(calls)
-            return {
-                rows: calls.filter((call) => isShown(call)).map((call) => rowOf(call, last.has(call.entry.sequence))),
-                loaded: calls.length,
-            }
+            return { rows: calls.map((call) => rowOf(call, last.has(call.entry.sequence))) }
         }),
-        detail: open === undefined ? null : detailOf(open),
+        isSettled: log.isSettled,
+        detail: log.open === undefined ? null : detailOf(log.open),
+        isGone: log.isGone,
+        hasOlder: log.hasOlder,
+        isLoadingOlder: log.isLoadingOlder,
+        loadOlder: log.loadOlder,
         reload: log.reload,
         replay: log.replay,
         isReplaying: log.isReplaying,

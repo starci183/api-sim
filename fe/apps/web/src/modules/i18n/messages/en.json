@@ -88,21 +88,86 @@
     },
     "overview": {
       "title": "Overview",
-      "stepsTitle": "Connect your app in 3 steps",
-      "steps": {
-        "address": "In your app, point the vendor's base URL at an address below, or use the origins map.",
-        "webhook": "Open the vendor's Settings tab, fill in the webhook address and copy the test keys.",
-        "try": "Try it on the vendor screen and read each request in the Log."
+      "attention": {
+        "title": "Needs a look",
+        "webhook": "The {vendor} webhook did not arrive: {cause} at {time}{rest}",
+        "causes": {
+          "status": "your app answered {status}",
+          "body": "your app answered the wrong content",
+          "timeout": "your app answered too slowly",
+          "connection": "your app could not be reached",
+          "refused": "api-sim does not send to this address"
+        },
+        "rest": {
+          "left": ", retries left: {count}.",
+          "spent": ", no retries left.",
+          "none": "."
+        },
+        "resend": "Send webhook again",
+        "modes": {
+          "duplicate": "{vendor} is in mode {mode}, webhooks arrive twice.",
+          "slow": "{vendor} is in mode {mode}, calls to {vendor} have to wait.",
+          "error": "{vendor} is in mode {mode}, calls to {vendor} get an error.",
+          "expired": "{vendor} is in mode {mode}, tokens in use are refused."
+        },
+        "turnOffError": "Turn error mode off",
+        "turnOff": "Turn this mode off"
       },
-      "vendorsTitle": "Vendors",
-      "originsTitle": "Origins map",
-      "originsHint": "Real hosts and the local address that replaces each.",
-      "address": "Address",
-      "mode": "Mode",
-      "webhook": "Webhook",
+      "steps": {
+        "title": "Connect your app in three steps",
+        "done": "Done",
+        "address": {
+          "title": "Point your app at the simulator",
+          "done": "Your app called {vendor} at {time}.",
+          "open": "Use an address in the table below, or the domain table."
+        },
+        "webhook": {
+          "title": "Enter a webhook address",
+          "open": "So the simulated vendor knows where to send results.",
+          "done": "Set for {vendor}.",
+          "action": "Enter webhook"
+        },
+        "try": {
+          "title": "Try one action",
+          "open": "See what your app receives and answers.",
+          "done": "One action tried.",
+          "action": "Open {vendor}"
+        }
+      },
+      "vendorsTitle": "Five vendors",
+      "shared": "Sample data is shared by everyone on this install.",
+      "columns": {
+        "vendor": "Vendor",
+        "address": "Address to call",
+        "webhook": "Webhook to your app",
+        "latest": "Latest try",
+        "mode": "Mode",
+        "open": "Open"
+      },
+      "copyAddress": "Copy the {vendor} address",
       "webhookMissing": "Not set",
-      "open": "Open {name}",
-      "empty": "No vendors"
+      "webhookMissingPhone": "No webhook set",
+      "neverSent": "Never sent",
+      "sentAt": "{status} at {time}",
+      "failedAt": "at {time}",
+      "noAnswer": {
+        "status": "Error",
+        "body": "Wrong answer",
+        "timeout": "Too slow",
+        "connection": "Not reachable",
+        "refused": "Not sent"
+      },
+      "retriesLeft": "Retries left: {count}",
+      "spent": "No retries left",
+      "connect": {
+        "label": "Connect AI",
+        "title": "Connect your AI",
+        "description": "Let Claude Code, Cursor or Codex try the APIs for you."
+      },
+      "originsTitle": "Domain table",
+      "domains": "Domains: {count}",
+      "error": "Could not read from the api-sim server.",
+      "empty": "No vendors yet"
     },
     "workspace": {
       "tabs": "Vendor screens",
@@ -162,44 +227,98 @@
     },
     "log": {
       "title": "Log",
-      "empty": "Nothing yet",
+      "table": "Log lines",
+      "empty": "No lines yet",
+      "emptyHint": "When your app calls a vendor, or api-sim sends a webhook, the line shows here.",
+      "emptyAction": "Pick a vendor",
+      "errorTitle": "Could not load the log",
+      "errorHint": "api-sim did not answer.",
       "replay": "Send again now",
       "filterVendor": "Vendor",
       "filterKind": "Kind",
       "allVendors": "All vendors",
       "allKinds": "All kinds",
+      "everyVendor": "All vendors",
+      "search": "Search by target",
+      "clearSearch": "Clear search",
+      "failedOnly": "Failures only",
+      "loadOlder": "Load older lines",
+      "caption": "Lines: {count}, newest first",
+      "noMatch": "No line matches the filters.",
+      "clear": "Clear filters",
+      "columns": {
+        "time": "Time",
+        "vendor": "Vendor",
+        "kind": "Kind",
+        "action": "Call",
+        "result": "Result",
+        "duration": "Duration"
+      },
       "kinds": {
         "api": "API",
         "webhook": "Webhook",
         "control": "Control"
       },
-      "noStatus": "no status",
-      "duration": "{ms} ms",
-      "mode": "Mode",
-      "deliveryState": "Webhook",
-      "states": {
-        "waiting": "Waiting to retry",
-        "sending": "Sending",
-        "delivered": "Delivered",
-        "failed": "Failed"
+      "kindsInline": {
+        "api": "API",
+        "webhook": "webhook",
+        "control": "control"
       },
-      "tries": "Tries",
-      "nextTry": "Next try (simulated)",
-      "schedule": "Retry schedule",
-      "scheduleGuess": "The vendor publishes none; this is the simulator's own guess",
-      "failures": {
-        "status": "Your app answered an error status",
-        "body": "The answer body was not accepted",
-        "timeout": "Your app answered too late",
-        "connection": "Could not connect to your app",
-        "refused": "The simulator does not send to this address"
+      "result": {
+        "status": "App answered {status}",
+        "apiStatus": "Error {status}",
+        "body": "Wrong answer",
+        "timeout": "Too slow",
+        "connection": "Not reachable",
+        "refused": "Not sent to this address",
+        "none": "No status"
+      },
+      "next": "Retry at {time}",
+      "spent": "No retries left",
+      "duration": "{ms} ms",
+      "detail": {
+        "title": "{vendor}, {kind}",
+        "when": "{time}, {date}",
+        "goneTitle": "Line no longer kept",
+        "goneText": "The server no longer has the log line this link names.",
+        "close": "Close",
+        "facts": "Figures",
+        "folds": "What this line holds",
+        "verdict": {
+          "status": "Your app answered with error {status}.",
+          "body": "Your app answered the wrong content.",
+          "timeout": "Your app answered too slowly.",
+          "connection": "api-sim could not reach your app.",
+          "refused": "api-sim does not send to this address.",
+          "accepted": "Your app accepted the webhook.",
+          "api": "api-sim answered {status} to this call.",
+          "control": "api-sim answered {status} to this command.",
+          "next": "api-sim will retry at {time}.",
+          "spent": "No retries left.",
+          "later": "A later try arrived."
+        },
+        "tries": "Times sent: {sent}.",
+        "triesLeft": "Times sent: {sent}, left on the {vendor} schedule: {left}.",
+        "triesLeftGuess": "Times sent: {sent}, left on api-sim's own schedule: {left}.",
+        "guess": "{vendor} does not publish its retry schedule, this one is api-sim's own.",
+        "target": "Target",
+        "mode": "{vendor} mode",
+        "request": "Request",
+        "signature": "Signature",
+        "response": "Answer",
+        "signed": "Signed text kept",
+        "summary": {
+          "requestJson": "{method}, JSON body",
+          "requestText": "{method}, text body",
+          "requestEmpty": "{method}, no body"
+        }
       },
       "blocks": {
-        "requestHeaders": "Request headers",
-        "requestBody": "Request body",
+        "requestHeaders": "Sent headers",
+        "requestBody": "Sent body",
         "signedText": "Signed text",
-        "responseHeaders": "Response headers",
-        "responseBody": "Response body"
+        "responseHeaders": "Answered headers",
+        "responseBody": "Answered body"
       }
     },
     "profiles": {

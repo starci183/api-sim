@@ -5,9 +5,8 @@ import type { LogBlock, SimulationDelivery, SimulationHeaders, SimulationLogKind
 export const lastAttemptOf = (delivery: SimulationDelivery): SimulationDelivery["attempts"][number] | undefined =>
     delivery.attempts.at(-1)
 
-/** The tries still to come: the planned one and those the schedule has after it. */
-export const retriesRemaining = (delivery: SimulationDelivery): number =>
-    delivery.retriesLeft + (delivery.nextAttemptAt === null ? 0 : 1)
+/** The tries still to come, as the server counts them: the planned one and those the schedule has after it. */
+export const retriesRemaining = (delivery: SimulationDelivery): number => delivery.retriesLeft
 
 /** The webhook of one vendor whose last try is the newest. */
 export const latestDeliveryOf = (deliveries: ReadonlyArray<SimulationDelivery>): SimulationDelivery | undefined =>
@@ -62,9 +61,8 @@ export const reasonOf = (body: string): string => {
 export const signatureHeaderOf = (headers: SimulationHeaders): string =>
     Object.keys(headers).find((name) => /signature/i.test(name)) ?? ""
 
-/** A text as a search compares it: lower case, without Vietnamese accents, the barred d (U+0111) read as `d`. */
-export const foldForSearch = (text: string): string =>
-    text.toLowerCase().normalize("NFD").replaceAll(/\p{M}/gu, "").replaceAll(String.fromCodePoint(0x111), "d")
+/** The longest search the log door takes. */
+export const SEARCH_LENGTH = 200
 
 /** The kinds a log line can be of, in the order the filter offers them. */
 export const LOG_KINDS: ReadonlyArray<SimulationLogKind> = ["api", "webhook", "control"]

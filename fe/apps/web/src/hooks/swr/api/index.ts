@@ -2,6 +2,7 @@
 export {
     useDeleteSimProfileSwr,
     useGetSimClockSwr,
+    useGetSimLogLineSwr,
     useGetSimLogSwr,
     useGetSimOriginsSwr,
     useGetSimProfilesSwr,

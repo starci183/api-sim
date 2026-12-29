@@ -1,4 +1,5 @@
 export { useGetSimClockSwr } from "./useGetSimClockSwr"
+export { useGetSimLogLineSwr } from "./useGetSimLogLineSwr"
 export { useGetSimLogSwr } from "./useGetSimLogSwr"
 export { useGetSimOriginsSwr } from "./useGetSimOriginsSwr"
 export { useGetSimProfilesSwr } from "./useGetSimProfilesSwr"

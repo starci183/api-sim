@@ -21,4 +21,5 @@ export type {
     SimulationProblem,
 } from "./simulation"
 export type { DataSlot, SlotLabels } from "./slot"
-export type { LogBlock, LogFact, LogLineView } from "./log"
+export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
+export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"

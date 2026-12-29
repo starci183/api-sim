@@ -88,20 +88,85 @@
     },
     "overview": {
       "title": "Tổng quan",
-      "stepsTitle": "Nối ứng dụng trong 3 bước",
-      "steps": {
-        "address": "Trong ứng dụng của bạn, đổi địa chỉ gốc của hãng sang địa chỉ bên dưới, hoặc dùng bảng đổi tên miền.",
-        "webhook": "Mở tab Cấu hình của hãng, điền địa chỉ webhook và chép khoá thử.",
-        "try": "Bấm thử trên màn hình của hãng và xem từng yêu cầu trong Nhật ký."
+      "attention": {
+        "title": "Cần xem",
+        "webhook": "Webhook {vendor} không tới: {cause} lúc {time}{rest}",
+        "causes": {
+          "status": "app trả {status}",
+          "body": "app trả nội dung không đúng",
+          "timeout": "app trả lời quá chậm",
+          "connection": "không kết nối được tới app",
+          "refused": "api-sim không gửi tới địa chỉ này"
+        },
+        "rest": {
+          "left": ", còn gửi lại {count} lần.",
+          "spent": ", đã hết lượt gửi lại.",
+          "none": "."
+        },
+        "resend": "Gửi lại webhook",
+        "modes": {
+          "duplicate": "{vendor} đang bật chế độ {mode}, webhook sẽ tới hai lần.",
+          "slow": "{vendor} đang bật chế độ {mode}, app gọi {vendor} sẽ phải chờ.",
+          "error": "{vendor} đang bật chế độ {mode}, app gọi {vendor} sẽ nhận lỗi.",
+          "expired": "{vendor} đang bật chế độ {mode}, token đang dùng sẽ bị từ chối."
+        },
+        "turnOffError": "Tắt chế độ lỗi",
+        "turnOff": "Tắt chế độ này"
       },
-      "vendorsTitle": "Các hãng",
-      "originsTitle": "Bảng đổi tên miền",
-      "originsHint": "Tên miền thật và địa chỉ thay thế trên máy này.",
-      "address": "Địa chỉ",
-      "mode": "Chế độ",
-      "webhook": "Webhook",
+      "steps": {
+        "title": "Nối app trong ba bước",
+        "done": "Đã xong",
+        "address": {
+          "title": "Đổi địa chỉ gốc của hãng trong app",
+          "done": "App đã gọi {vendor} lúc {time}.",
+          "open": "Dùng địa chỉ trong bảng dưới đây hoặc bảng đổi tên miền."
+        },
+        "webhook": {
+          "title": "Điền địa chỉ webhook",
+          "open": "Để hãng giả lập biết gửi kết quả về đâu.",
+          "done": "Đã điền cho {vendor}.",
+          "action": "Điền webhook"
+        },
+        "try": {
+          "title": "Bấm thử một việc",
+          "open": "Xem app nhận gì và trả gì.",
+          "done": "Đã thử một việc.",
+          "action": "Mở {vendor}"
+        }
+      },
+      "vendorsTitle": "Năm hãng",
+      "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
+      "columns": {
+        "vendor": "Hãng",
+        "address": "Địa chỉ gọi",
+        "webhook": "Webhook về app",
+        "latest": "Lần gần nhất",
+        "mode": "Chế độ",
+        "open": "Mở"
+      },
+      "copyAddress": "Chép địa chỉ {vendor}",
       "webhookMissing": "Chưa điền",
-      "open": "Mở {name}",
+      "webhookMissingPhone": "Chưa điền webhook",
+      "neverSent": "Chưa gửi lần nào",
+      "sentAt": "{status} lúc {time}",
+      "failedAt": "lúc {time}",
+      "noAnswer": {
+        "status": "Lỗi",
+        "body": "Trả lời sai",
+        "timeout": "Quá chậm",
+        "connection": "Không kết nối được",
+        "refused": "Không gửi"
+      },
+      "retriesLeft": "Còn gửi lại {count} lần",
+      "spent": "Đã hết lượt gửi lại",
+      "connect": {
+        "label": "Kết nối AI",
+        "title": "Nối AI của bạn",
+        "description": "Để Claude Code, Cursor hay Codex thử API giúp bạn."
+      },
+      "originsTitle": "Bảng đổi tên miền",
+      "domains": "{count} tên miền",
+      "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
       "empty": "Chưa có hãng nào"
     },
     "workspace": {
@@ -162,37 +227,91 @@
     },
     "log": {
       "title": "Nhật ký",
+      "table": "Các dòng nhật ký",
       "empty": "Chưa có dòng nào",
+      "emptyHint": "Khi app gọi một hãng, hoặc api-sim gửi webhook, dòng sẽ hiện ở đây.",
+      "emptyAction": "Chọn một hãng",
+      "errorTitle": "Chưa tải được nhật ký",
+      "errorHint": "api-sim không trả lời.",
       "replay": "Gửi lại ngay",
       "filterVendor": "Hãng",
       "filterKind": "Loại",
       "allVendors": "Mọi hãng",
       "allKinds": "Mọi loại",
+      "everyVendor": "Mọi hãng",
+      "search": "Tìm theo đích",
+      "clearSearch": "Xoá ô tìm",
+      "failedOnly": "Chỉ lỗi",
+      "loadOlder": "Xem dòng cũ hơn",
+      "caption": "{count} dòng, mới nhất ở trên",
+      "noMatch": "Không có dòng nào khớp bộ lọc.",
+      "clear": "Xoá bộ lọc",
+      "columns": {
+        "time": "Giờ",
+        "vendor": "Hãng",
+        "kind": "Loại",
+        "action": "Việc",
+        "result": "Kết quả",
+        "duration": "Thời gian"
+      },
       "kinds": {
         "api": "API",
         "webhook": "Webhook",
         "control": "Điều khiển"
       },
-      "noStatus": "không có mã",
-      "duration": "{ms} ms",
-      "mode": "Chế độ",
-      "deliveryState": "Webhook",
-      "states": {
-        "waiting": "Đang chờ gửi lại",
-        "sending": "Đang gửi",
-        "delivered": "Đã nhận",
-        "failed": "Không gửi được"
+      "kindsInline": {
+        "api": "API",
+        "webhook": "webhook",
+        "control": "điều khiển"
       },
-      "tries": "Số lần gửi",
-      "nextTry": "Gửi lại lúc (giờ giả lập)",
-      "schedule": "Lịch gửi lại",
-      "scheduleGuess": "Hãng không công bố, đây là lịch bộ giả lập tự đặt",
-      "failures": {
-        "status": "Ứng dụng trả mã lỗi",
-        "body": "Nội dung trả lời không đúng",
-        "timeout": "Ứng dụng trả lời quá chậm",
-        "connection": "Không kết nối được tới ứng dụng",
-        "refused": "Bộ giả lập không gửi tới địa chỉ này"
+      "result": {
+        "status": "App trả {status}",
+        "apiStatus": "Lỗi {status}",
+        "body": "Nội dung trả lời sai",
+        "timeout": "Trả lời quá chậm",
+        "connection": "Không kết nối được",
+        "refused": "Không gửi tới địa chỉ này",
+        "none": "Không có mã"
+      },
+      "next": "Gửi lại lúc {time}",
+      "spent": "Đã hết lượt gửi lại",
+      "duration": "{ms} ms",
+      "detail": {
+        "title": "{vendor}, {kind}",
+        "when": "{time}, {date}",
+        "goneTitle": "Không còn dòng này",
+        "goneText": "Máy chủ không còn giữ dòng nhật ký mà đường dẫn này trỏ tới.",
+        "close": "Đóng",
+        "facts": "Số liệu",
+        "folds": "Nội dung của dòng này",
+        "verdict": {
+          "status": "App của bạn trả lỗi {status}.",
+          "body": "App của bạn trả nội dung không đúng.",
+          "timeout": "App của bạn trả lời quá chậm.",
+          "connection": "api-sim không kết nối được tới app của bạn.",
+          "refused": "api-sim không gửi tới địa chỉ này.",
+          "accepted": "App của bạn đã nhận webhook.",
+          "api": "api-sim trả {status} cho lời gọi này.",
+          "control": "api-sim trả {status} cho lệnh điều khiển này.",
+          "next": "api-sim sẽ gửi lại lúc {time}.",
+          "spent": "Đã hết lượt gửi lại.",
+          "later": "Một lần gửi sau đã tới."
+        },
+        "tries": "Đã gửi {sent} lần.",
+        "triesLeft": "Đã gửi {sent} lần, còn {left} lần theo lịch của {vendor}.",
+        "triesLeftGuess": "Đã gửi {sent} lần, còn {left} lần theo lịch api-sim tự đặt.",
+        "guess": "{vendor} không công bố lịch gửi lại, đây là lịch api-sim tự đặt.",
+        "target": "Đích",
+        "mode": "Chế độ của {vendor}",
+        "request": "Yêu cầu",
+        "signature": "Chữ ký",
+        "response": "Trả lời",
+        "signed": "Có chuỗi đã ký",
+        "summary": {
+          "requestJson": "{method}, nội dung JSON",
+          "requestText": "{method}, nội dung chữ",
+          "requestEmpty": "{method}, không có nội dung"
+        }
       },
       "blocks": {
         "requestHeaders": "Header gửi đi",

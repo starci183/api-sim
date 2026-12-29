@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation"
 import { VENDOR_IDS, type VendorId } from "@/modules/config"
 import type { SimulationLogKind } from "@/modules/types"
-import { LOG_KINDS } from "@/modules/simulation"
+import { LOG_KINDS, SEARCH_LENGTH } from "@/modules/simulation"
 
 /** What narrows the log and which line is open, as the address holds it. */
 export interface LogFilterState {
@@ -44,12 +44,12 @@ export const useLogFilters = (): LogFilters => {
     return {
         kind: LOG_KINDS.find((each) => each === params.get("kind")),
         vendor: VENDOR_IDS.find((each) => each === params.get("vendor")),
-        query: params.get("q") ?? "",
+        query: (params.get("q") ?? "").slice(0, SEARCH_LENGTH),
         isFailedOnly: params.get("failed") === "1",
         line: params.get("line") ?? "",
         setKind: (kind) => write({ kind: LOG_KINDS.find((each) => each === kind) ?? "" }),
         setVendor: (vendor) => write({ vendor: VENDOR_IDS.find((each) => each === vendor) ?? "" }),
-        setQuery: (query) => write({ q: query }),
+        setQuery: (query) => write({ q: query.slice(0, SEARCH_LENGTH) }),
         setFailedOnly: (isFailedOnly) => write({ failed: isFailedOnly ? "1" : "" }),
         openLine: (line) => write({ line }),
         clear: () => write({ kind: "", vendor: "", q: "", failed: "" }),

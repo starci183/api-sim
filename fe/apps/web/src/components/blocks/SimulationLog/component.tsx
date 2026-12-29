@@ -1,4 +1,4 @@
-import { Button, Disclosure, Drawer, EmptyNotice, Section, type CodeBlockLabels } from "@starci/grammar/common"
+import { Button, Disclosure, Drawer, EmptyNotice, Section, Text, type CodeBlockLabels } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { LogLine } from "@/components/composites/LogLine"
 import { LogTable, type LogTableWords } from "@/components/composites/LogTable"
@@ -28,6 +28,9 @@ export interface SimulationLogWords extends LogTableWords {
     readonly close: string
     readonly facts: string
     readonly folds: string
+    readonly loadOlder: string
+    readonly goneTitle: string
+    readonly goneText: string
 }
 
 /** What the filters hold. */
@@ -44,10 +47,9 @@ export interface SimulationLogFilterView {
     readonly isFiltered: boolean
 }
 
-/** The rows the table draws and how many the read gave. */
+/** The rows the table draws. */
 export interface SimulationLogRows {
     readonly rows: ReadonlyArray<LogRowView>
-    readonly loaded: number
 }
 
 /** What the log draws. */
@@ -62,6 +64,10 @@ export interface SimulationLogView {
     readonly isPhone: boolean
     /** The open line, or null while none is. */
     readonly detail: LogDetailView | null
+    /** True where the server no longer has the line the address names. */
+    readonly isGone: boolean
+    readonly hasOlder: boolean
+    readonly isLoadingOlder: boolean
     readonly detailId: string
     readonly codeLabels: Partial<CodeBlockLabels>
     readonly isReplaying: boolean
@@ -78,6 +84,7 @@ export interface SimulationLogActions {
     readonly expand: (isExpanded: boolean) => void
     readonly replay: (id: string) => void
     readonly retry: () => void
+    readonly loadOlder: () => void
 }
 
 /** How the log is drawn: `all` is the log page, `vendor` the fold under a vendor's window. */
@@ -101,7 +108,6 @@ type TableProps = LogParts & {
 
 /** The rows drawn as bones while the first read waits. */
 const PLACEHOLDER: SimulationLogRows = {
-    loaded: 0,
     rows: Array.from({ length: 8 }, (_, index) => ({
         id: `placeholder-${index}`,
         time: "00:00:00",
@@ -123,6 +129,15 @@ const Table = ({ props, on, shape, rows, isLoading }: TableProps): ReactElement 
         isPhone={props.isPhone}
         hasVendor={shape !== "vendor"}
         onOpen={on.open}
+        {...(props.hasOlder
+            ? {
+                  footer: (
+                      <Button isPending={props.isLoadingOlder} onPress={on.loadOlder}>
+                          {props.words.loadOlder}
+                      </Button>
+                  ),
+              }
+            : {})}
         empty={
             props.filters.isFiltered ? (
                 <EmptyNotice
@@ -230,17 +245,18 @@ const Detail = (input: LogParts): ReactElement => {
     const bodyButton = props.isPhone ? {} : { onReplay: on.replay }
     return (
         <Drawer
-            isOpen={detail !== null}
+            isOpen={detail !== null || props.isGone}
             onOpenChange={(isOpen) => {
                 if (!isOpen) on.open("")
             }}
-            title={detail?.title ?? ""}
+            title={props.isGone ? props.words.goneTitle : (detail?.title ?? "")}
             description={detail?.when ?? ""}
             closeLabel={props.words.close}
             placement="right"
             width="wide"
             {...(hasFootButton ? { footer: <FootButton {...input} /> } : {})}
         >
+            {props.isGone ? <Text tone="muted">{props.words.goneText}</Text> : null}
             {detail === null ? null : (
                 <LogLine
                     key={props.detailId}

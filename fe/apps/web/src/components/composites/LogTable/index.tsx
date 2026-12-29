@@ -25,6 +25,8 @@ type LogTableProps = {
     /** What a table with no row says. */
     readonly empty: ReactNode
     readonly onOpen: (id: string) => void
+    /** The way to older lines, under the rows; nothing where none is left. */
+    readonly footer?: ReactNode
 }
 
 /** The columns of the wide table. */
@@ -143,5 +145,6 @@ export const LogTable = (props: LogTableProps): ReactElement => (
         isLoading={props.isLoading}
         phone="list"
         emptyContent={props.empty}
+        {...(props.footer === undefined ? {} : { footer: props.footer })}
     />
 )

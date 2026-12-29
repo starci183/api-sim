@@ -32,7 +32,7 @@ export const SimulationLog = (props: SimulationLogProps): ReactElement => {
         !isOneVendor &&
         (filters.vendor !== undefined || filters.kind !== undefined || filters.query !== "" || filters.isFailedOnly)
     const lines = "items" in log.slot ? log.slot.items : undefined
-    const isBare = lines?.loaded === 0 && !isFiltered
+    const isBare = log.isSettled && lines?.rows.length === 0 && !isFiltered
     return (
         <SimulationLogBase
             shape={isOneVendor ? "vendor" : "all"}
@@ -54,6 +54,9 @@ export const SimulationLog = (props: SimulationLogProps): ReactElement => {
                 isExpanded: isOpen ?? isWide,
                 isPhone,
                 detail: log.detail,
+                isGone: log.isGone,
+                hasOlder: log.hasOlder,
+                isLoadingOlder: log.isLoadingOlder,
                 detailId: filters.line,
                 codeLabels: { copy: code("copy"), copied: code("copied"), copyError: code("copyError") },
                 isReplaying: log.isReplaying,
@@ -68,6 +71,7 @@ export const SimulationLog = (props: SimulationLogProps): ReactElement => {
                 expand: setIsOpen,
                 replay: log.replay,
                 retry: log.reload,
+                loadOlder: log.loadOlder,
             }}
         />
     )
