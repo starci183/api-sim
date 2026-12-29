@@ -5,11 +5,15 @@ import { InjectTimer, type CancelTimer, type Timer } from "@modules/platform/ret
 import { connectionId, partOfConnection, partsOf, shopOfConnection } from "./connection.policy"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { SEED_PROFILES } from "./profile.policy"
-import type { SimulationOpening, SimulationShop } from "./shop.contracts"
+import type {
+    SimulationOpening,
+    SimulationShop,
+    SimulationProfile,
+    SimulationVendor,
+} from "@modules/platform/simulation-vendor"
 import { SAMPLE_SHOP, SAMPLE_SHOP_ID } from "./shop.policy"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogEvent } from "./simulation.log-events"
-import type { SimulationProfile, SimulationVendor } from "./simulation.contracts"
 import type {
     ConnectionChoice,
     LoadedWorld,

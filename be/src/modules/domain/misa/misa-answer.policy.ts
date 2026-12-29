@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 // guess: MISA documents no HTTP status per error code
 const OK = 200

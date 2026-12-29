@@ -6,7 +6,7 @@ import { IDS } from "@modules/platform/ids"
 import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import { SimulationLogService, type LogPage } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 const KEY = "key_supersecret9999"

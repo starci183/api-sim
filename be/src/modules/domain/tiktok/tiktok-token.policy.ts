@@ -5,7 +5,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { TiktokGrant, TiktokState } from "./tiktok.contracts"
 import { tiktokId } from "./tiktok-account.policy"
 import { tiktokOauthRefusal } from "./tiktok-answer.policy"

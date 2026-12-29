@@ -1,8 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { partOfConnection, shopOfConnection } from "./connection.policy"
-import { SAMPLE_PICTURE } from "./picture.policy"
+import { SAMPLE_PICTURE, type ShopReport, type SimulationShop } from "@modules/platform/simulation-vendor"
 import { SEED_PROFILES } from "./profile.policy"
-import type { ShopReport, SimulationShop } from "./shop.contracts"
 import { pictureIdIn, readShopPicture, SHOP_PICTURE_ID, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
 import { SAMPLE_SHOP } from "./shop.policy"
@@ -101,7 +100,7 @@ export class ControlWorldService {
         if (!read.ok) throw simulationInputError(sentenceOf(read.problems))
         const { world, given, pictures } = read.read
         const summary = this.summary(read.read)
-        await Promise.all(pictures.map((picture) => this.pictures.keep(picture)))
+        await Promise.all(pictures.map(({ id, picture }) => this.pictures.keep(picture, id)))
         await this.replace(this.store.storedWorld(world), given, "/_sim/world", { name: world.name })
         return summary
     }
@@ -134,7 +133,7 @@ export class ControlWorldService {
 
     private read(value: unknown): WorldRead {
         const vendors = this.registry.all()
-        const read = readWorld(value, this.clock.realNow(), vendors)
+        const read = readWorld(value, this.clock.realNow(), vendors, () => this.pictures.newId())
         if (!read.ok) return read
         const problems = this.takenKeys(read.read)
         return problems.length > 0 ? { ok: false, problems } : read

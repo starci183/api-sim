@@ -1,4 +1,4 @@
-import type { SimulationResponse, SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationResponse, SimulationVendor } from "@modules/platform/simulation-vendor"
 
 /** The keys a shop holds for a vendor that publishes no API: nothing else is kept. */
 export type KeyStore = Record<string, never>

@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
-import { SEED_NAMES } from "@modules/platform/simulation"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { googleSignedIn } from "@tests/fixtures/builders/google.builder"
 import {
     createSimulationHarness,

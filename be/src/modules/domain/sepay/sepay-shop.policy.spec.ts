@@ -67,6 +67,29 @@ describe("two shops at SePay", () => {
         await sim.close()
     })
 
+    it("books a transfer on the account it names, and tells the app of the shop that owns it", async () => {
+        const { sim } = await build()
+        const other = await sim.openShop({ name: "Second", bankAccounts: [MAIN] })
+
+        await sim.act("transfers", { amount: 1000, content: "ALPHA", accountId: "0000111122" })
+        await other.act("transfers", { amount: 2000, content: "BETA", accountId: MAIN.number })
+        const wrong = [
+            () => sim.act("transfers", { amount: 3000, content: "GAMMA", accountId: MAIN.number }),
+            () => other.act("transfers", { amount: 3000, content: "GAMMA", accountId: "0000111122" }),
+        ]
+
+        const sentence: unknown = expect.stringContaining("There is no bank account")
+        for (const act of wrong) await expect(act()).rejects.toMatchObject({ params: { message: sentence } })
+        expect(sim.received.map(({ path }) => path)).toEqual(["/webhook", `/webhook/${other.shop}`])
+        expect((await bodies(sim)).map((body) => [at(body, "accountNumber"), at(body, "content")])).toEqual([
+            ["0000111122", "ALPHA"],
+            [MAIN.number, "BETA"],
+        ])
+        expect(other.state).toMatchObject({ accounts: [{ balance: 2000 }], transactions: [{ content: "BETA" }] })
+        expect(JSON.stringify(sim.state)).not.toMatch(/BETA|GAMMA/)
+        await sim.close()
+    })
+
     it("refuses a token nobody holds", async () => {
         const { sim } = await build()
         await sim.openShop({ name: "Second" })

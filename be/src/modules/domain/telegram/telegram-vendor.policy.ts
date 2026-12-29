@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { TELEGRAM_ACTIONS } from "./telegram-action.policy"
 import { telegramNotFound, telegramServerError, telegramUnauthorized } from "./telegram-answer.policy"
 import { tokensIn } from "./telegram-identity.policy"

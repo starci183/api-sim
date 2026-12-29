@@ -1,4 +1,5 @@
-import type { SimulationModeSetting, SimulationRoute } from "./simulation.contracts"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
+import type { SimulationModeSetting } from "./simulation-view.contracts"
 
 /** A vendor that behaves as itself. */
 export const NORMAL_MODE: SimulationModeSetting = { mode: "normal", errorKind: "before", remaining: null }

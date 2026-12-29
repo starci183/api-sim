@@ -10,9 +10,9 @@ import type {
     ShopReview,
     ShopTransaction,
     SimulationShop,
-} from "./shop.contracts"
+    SimulationProfile,
+} from "@modules/platform/simulation-vendor"
 import { plainAccount, SHOP_PLACES } from "./shop.policy"
-import type { SimulationProfile } from "./simulation.contracts"
 import { WORLD_LIMITS } from "./world-limits.policy"
 import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileShop } from "./world.contracts"
 

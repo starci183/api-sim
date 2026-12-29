@@ -1,4 +1,4 @@
-import type { SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { MisaStore } from "./misa.contracts"
 import { misaOk } from "./misa-answer.policy"
 import { lostCallbacks } from "./misa-callback.policy"

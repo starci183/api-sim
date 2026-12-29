@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleActor, GoogleCalendar, GoogleEvent, GoogleState } from "./google.contracts"
 import { notify } from "./google-notice.policy"
 import { shownTime } from "./google-time.policy"

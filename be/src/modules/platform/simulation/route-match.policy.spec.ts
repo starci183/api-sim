@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { matchRoute } from "./route-match.policy"
-import type { SimulationRoute } from "./simulation.contracts"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 
 const ROUTE_MATCH_POLICY: unique symbol = Symbol("simulation.route-match.policy")
 

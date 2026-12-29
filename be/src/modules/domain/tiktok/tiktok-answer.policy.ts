@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 
 const LOG_ID_LENGTH = 32
 

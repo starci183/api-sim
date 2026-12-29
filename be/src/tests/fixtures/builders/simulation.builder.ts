@@ -1,10 +1,6 @@
 import { builder, type mock } from "@starci/jest-preset"
-import type {
-    SimulationOptions,
-    SimulationVendor,
-    SimulationLogEntry,
-    SimulationStoreService,
-} from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import type { SimulationOptions, SimulationLogEntry, SimulationStoreService } from "@modules/platform/simulation"
 
 type LogDraft = Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "responseBody"> & {
     readonly requestBody: string | Buffer

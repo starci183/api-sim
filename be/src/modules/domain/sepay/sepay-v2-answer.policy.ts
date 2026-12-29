@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 const failure = (status: number, message: string, code: string): SimulationResponse => ({
     status,

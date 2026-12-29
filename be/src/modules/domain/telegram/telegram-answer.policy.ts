@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 import { TelegramError, TelegramErrorCode } from "./errors/telegram.error"
 
 /** What a method of the Bot API made. */

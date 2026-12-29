@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { MisaRequest, MisaStore } from "./misa.contracts"
 import { misaBadParam, misaError, misaOk } from "./misa-answer.policy"
 import { MISA_MESSAGES } from "./messages/misa.messages"

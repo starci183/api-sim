@@ -1,5 +1,5 @@
 import { META_COPY } from "./messages/meta.messages"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { badParameter, missingObject, graphError } from "./errors.policy"
 import { MetaErrorCode } from "./errors/meta.error"
 import type { GraphCall, GraphEdge, GraphNode } from "./graph.contracts"

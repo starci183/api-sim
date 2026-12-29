@@ -1,12 +1,11 @@
-import type { ShopContent, SimulationShop } from "./shop.contracts"
 import type {
+    ShopContent,
+    SimulationShop,
     SimulationAppSettings,
-    SimulationDelivery,
     SimulationEvent,
-    SimulationModeSetting,
     SimulationProfile,
-    SimulationRetrySpeed,
-} from "./simulation.contracts"
+} from "@modules/platform/simulation-vendor"
+import type { SimulationDelivery, SimulationModeSetting, SimulationRetrySpeed } from "./simulation-view.contracts"
 
 /** A delivery as the engine keeps it: what the screens see, plus the bytes and the event a later try needs. */
 export interface StoredDelivery extends Omit<SimulationDelivery, "retriesLeft" | "shop"> {

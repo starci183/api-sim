@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import { isRecord } from "@modules/platform/primitives"
 import type { GoogleCalendar, GoogleEvent } from "./google.contracts"
 import { listEvents } from "./google-event-list.policy"

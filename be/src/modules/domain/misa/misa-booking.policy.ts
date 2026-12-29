@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { MisaEntry, MisaRequest, MisaStore } from "./misa.contracts"
 
 /** The voucher types whose booking changes what the books say: a sale, and the two kinds of money received. */

@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { MisaStore } from "./misa.contracts"
 import { MISA_ACTIONS } from "./misa-action.policy"
 import { misaExpired, misaNotFound, misaServerError } from "./misa-answer.policy"

@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { paymentCode } from "./sepay-code.policy"
 import type { SepayAccount, SepayState, SepayTransaction } from "./sepay.contracts"
 import {

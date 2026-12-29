@@ -1,10 +1,17 @@
 import { partsOf, connectionId } from "./connection.policy"
 import { newProfile } from "./profile.policy"
-import type { ShopAccount, ShopBankAccount, ShopContent, ShopPlace, SimulationShop } from "./shop.contracts"
-import { readShopPicture, shopPictureId, type ShopPicture } from "./shop-picture.policy"
+import type {
+    ShopAccount,
+    ShopBankAccount,
+    ShopContent,
+    ShopPlace,
+    SimulationShop,
+    SimulationProfile,
+    SimulationVendor,
+} from "@modules/platform/simulation-vendor"
+import { readShopPicture, type ShopPicture } from "./shop-picture.policy"
 import { shopPhone } from "./shop-input.policy"
 import { accountsOf, holderOf, madeBankAccount, plainAccount } from "./shop.policy"
-import type { SimulationProfile, SimulationVendor } from "./simulation.contracts"
 import type { GivenConnection, GivenSettings } from "./simulation-store.service"
 import type { LoadedWorld, WorldShop } from "./simulation-runtime.contracts"
 import { fileProblems } from "./world-check.policy"
@@ -12,12 +19,20 @@ import { schemaProblems, type WorldProblem } from "./world-problem.policy"
 import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileShop } from "./world.contracts"
 import { worldFileSchema } from "./world.schema"
 
+/** A picture of a file and the id it gets. */
+export interface NamedPicture {
+    /** Its id. */
+    readonly id: string
+    /** The picture. */
+    readonly picture: ShopPicture
+}
+
 /** A file that may be put in place as it stands. */
 export interface ReadWorld {
     /** The people and shops, pictures named by their ids. */
     readonly world: LoadedWorld
     /** The pictures to keep. */
-    readonly pictures: ReadonlyArray<ShopPicture>
+    readonly pictures: ReadonlyArray<NamedPicture>
     /** The keys the file brings, by vendor and connection. */
     readonly given: GivenSettings
 }
@@ -169,7 +184,12 @@ const givenOf = (
  * Reads a world file whole, or answers every mistake of it: first those of its shape, then those of what one part says
  * of another. Nothing is kept or changed here.
  */
-export const readWorld = (value: unknown, now: Date, vendors: ReadonlyArray<SimulationVendor>): WorldRead => {
+export const readWorld = (
+    value: unknown,
+    now: Date,
+    vendors: ReadonlyArray<SimulationVendor>,
+    newPictureId: () => string,
+): WorldRead => {
     const parsed = worldFileSchema.safeParse(value)
     if (!parsed.success)
         return { ok: false, problems: parsed.error.issues.flatMap((issue) => schemaProblems(value, issue)) }
@@ -178,9 +198,9 @@ export const readWorld = (value: unknown, now: Date, vendors: ReadonlyArray<Simu
     if (problems.length > 0) return { ok: false, problems }
     const pictures = Object.entries(file.pictures ?? {}).flatMap(([name, url]) => {
         const read = readShopPicture(url)
-        return read.ok ? [{ name, picture: read.picture }] : []
+        return read.ok ? [{ name, id: newPictureId(), picture: read.picture }] : []
     })
-    const ids: PictureIds = new Map(pictures.map(({ name, picture }) => [name, shopPictureId(picture)]))
+    const ids: PictureIds = new Map(pictures.map(({ name, id }) => [name, id]))
     const names: PeopleNames = new Map(file.people.map(({ id, name }) => [id, name]))
     const shops = file.shops.map((shop) => shopOf(shop, ids, names))
     return {
@@ -191,7 +211,7 @@ export const readWorld = (value: unknown, now: Date, vendors: ReadonlyArray<Simu
                 people: file.people.map((person, index) => personOf(person, index)),
                 shops,
             },
-            pictures: pictures.map(({ picture }) => picture),
+            pictures: pictures.map(({ id, picture }) => ({ id, picture })),
             given: givenOf(file, shops, vendors),
         },
     }

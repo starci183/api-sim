@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto"
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationContext, SimulationVendor, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationVendor, SimulationWebhookPolicy } from "@modules/platform/simulation-vendor"
 import type { MisaStore } from "./misa.contracts"
 import { misaTime } from "./misa-format.policy"
 

@@ -30,6 +30,7 @@ export const admit = (
         case PublicReason.AuthHandshake:
         case PublicReason.SignedWebhook:
         case PublicReason.CatalogRead:
+        case PublicReason.PublicAsset:
             return ok(metadata.reason)
         case undefined:
         default:

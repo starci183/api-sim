@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { MisaEntry, MisaRequest, MisaStore } from "./misa.contracts"
 import { MISA_MESSAGES } from "./messages/misa.messages"
 import { addDebt, applyBooking, moveStock } from "./misa-booking.policy"

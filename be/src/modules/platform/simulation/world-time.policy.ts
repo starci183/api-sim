@@ -1,4 +1,4 @@
-import type { ShopComment, ShopContent } from "./shop.contracts"
+import type { ShopComment, ShopContent } from "@modules/platform/simulation-vendor"
 import { screenPicture } from "./shop-picture.policy"
 
 const AGO = /^-(?=\d)(?:(\d{1,4})d)?(?:(\d{1,2})h)?(?:(\d{1,2})m)?$/

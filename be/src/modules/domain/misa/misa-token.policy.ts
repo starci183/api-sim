@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { MisaStore, MisaToken } from "./misa.contracts"
 import { misaBadParam, misaError, misaExpired, misaOk } from "./misa-answer.policy"
 import { matchesSecret, misaTime } from "./misa-format.policy"

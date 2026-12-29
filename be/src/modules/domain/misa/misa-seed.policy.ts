@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { MisaEntry, MisaStore } from "./misa.contracts"
 import { MISA_MESSAGES } from "./messages/misa.messages"
 import { misaGuid } from "./misa-format.policy"
@@ -62,7 +62,7 @@ const item = (seeding: Seeding, { key, code, word }: Named, price: number): Misa
     })
 }
 
-const catalogues = (seeding: Seeding): MisaStore["others"] => {
+const catalogues = (seeding: Seeding, branchName: string): MisaStore["others"] => {
     const unit = (key: string, word: string): MisaEntry =>
         entry(seeding, key, words(word), { unit_id: seeding.id(key), unit_name: words(word) })
     return {
@@ -75,10 +75,10 @@ const catalogues = (seeding: Seeding): MisaStore["others"] => {
         ],
         "4": [unit("piece", "unitPiece"), unit("time", "unitTime")],
         "6": [
-            entry(seeding, "branch", words("branch"), {
+            entry(seeding, "branch", branchName, {
                 organization_unit_id: seeding.branchId,
                 organization_unit_code: "CN01",
-                organization_unit_name: words("branch"),
+                organization_unit_name: branchName,
             }),
         ],
     }
@@ -100,11 +100,20 @@ const held = (seeding: Seeding, key: string, quantity: number, price: number): M
     modifiedAt: seeding.at,
 })
 
-/** The books of a shop: three parties, three items, a warehouse and what is owed. No app is connected. */
-export const misaSeed = (now: Date, { shop }: Opening): MisaStore => {
+/** The books of a shop somebody made by hand: the units and its own branch, nothing of the sample. */
+const emptied = (books: MisaStore, seeding: Seeding, shopName: string): MisaStore => {
+    const { "3": _warehouses, ...others } = catalogues(seeding, shopName)
+    return { ...books, objects: [], items: [], others, debts: [], stock: [] }
+}
+
+/**
+ * The books of a shop: three parties, three items, a warehouse and what is owed; a shop made by hand starts with none of
+ * them. No app is connected.
+ */
+export const misaSeed = (now: Date, { shop, content }: Opening): MisaStore => {
     const id = (key: string): string => misaGuid(shop.id, key)
     const seeding: Seeding = { id, at: new Date(now.getTime() - DAY_MS).toISOString(), branchId: id("branch") }
-    return {
+    const books: MisaStore = {
         connected: true,
         failNext: false,
         loseNext: false,
@@ -119,7 +128,7 @@ export const misaSeed = (now: Date, { shop }: Opening): MisaStore => {
             item(seeding, { key: "second", code: "KT01", word: "goodsSecond" }, 320_000),
             item(seeding, { key: "service", code: "GQ01", word: "service" }, 30_000),
         ],
-        others: catalogues(seeding),
+        others: catalogues(seeding, words("branch")),
         deleted: [],
         requests: [],
         debts: [debt(seeding, "company", 0, 495_000), debt(seeding, "supplier", 1, 1_200_000)],
@@ -129,4 +138,5 @@ export const misaSeed = (now: Date, { shop }: Opening): MisaStore => {
         lastCallbackError: null,
         recentCalls: {},
     }
+    return content === "sample" ? books : emptied(books, seeding, shop.name)
 }

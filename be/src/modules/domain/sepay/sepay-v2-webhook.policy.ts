@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationContext, SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { SepayState } from "./sepay.contracts"
 
 /** The state with what the app said to the webhook of each transaction, by the transaction's id. */

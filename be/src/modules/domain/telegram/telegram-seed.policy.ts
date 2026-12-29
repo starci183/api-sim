@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { TELEGRAM_MESSAGES } from "./messages/telegram.messages"
 import { MESSAGES_KEPT, newChat } from "./telegram-chat.policy"
 import { telegramUserId } from "./telegram-identity.policy"

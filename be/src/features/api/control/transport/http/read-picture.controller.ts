@@ -1,17 +1,16 @@
 import { Controller, Get, Header, Param, StreamableFile } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
-import { ApiBearerAuth, ApiExcludeController } from "@nestjs/swagger"
+import { ApiDefaultResponse, ApiExtension, ApiOkResponse, ApiOperation, ApiProduces } from "@nestjs/swagger"
+import { Public, PublicReason } from "@modules/domain/identity"
 import { InjectQueryBus } from "@modules/platform/cqrs"
-import { ControlApi } from "@modules/platform/simulation"
 import { ReadPictureQuery } from "../../application/read-picture.query"
+import { ErrorResponse } from "./dto/error.response"
 
-@ApiExcludeController()
 @Controller("_sim/pictures")
-@ControlApi()
-@ApiBearerAuth()
+@ApiDefaultResponse({ type: ErrorResponse })
 /**
- * One picture of a shop, with headers that keep it a picture. It answers the bytes of a file and no JSON, which is all the OpenAPI
- * document of the REST contract describes, so the document leaves it out; the guide says what it takes and gives.
+ * One picture of a shop, with headers that keep it a picture. Anybody may read it who has its address, as at the vendors: an
+ * `<img>` and the server of an app send no token. The address holds a random id, and nothing here lists ids.
  */
 export class ReadPictureController {
     constructor(@InjectQueryBus() private readonly queryBus: QueryBus) {}
@@ -20,7 +19,12 @@ export class ReadPictureController {
     @Get(":id")
     @Header("X-Content-Type-Options", "nosniff")
     @Header("Content-Security-Policy", "default-src 'none'; sandbox")
-    @Header("Cache-Control", "private, max-age=31536000, immutable")
+    @Header("Cache-Control", "public, max-age=31536000, immutable")
+    @ApiOperation({ operationId: "control.readPicture", security: [] })
+    @ApiExtension("x-public-reason", "public-asset")
+    @Public({ reason: PublicReason.PublicAsset })
+    @ApiProduces("image/png", "image/jpeg", "image/webp")
+    @ApiOkResponse({ schema: { type: "string", format: "binary" } })
     async readPicture(@Param("id") id: string): Promise<StreamableFile> {
         const picture = await this.queryBus.execute(new ReadPictureQuery({ request: { id } }))
         return new StreamableFile(picture.bytes, { type: picture.type })

@@ -1,4 +1,4 @@
-import type { ShopChatPlace, ShopPlace, ShopPost } from "./shop.contracts"
+import type { ShopChatPlace, ShopPlace, ShopPost } from "@modules/platform/simulation-vendor"
 
 /** The pictures of a world file by the name the file gives them, each a PNG, JPEG or WebP picture as a `data:` URL. */
 export interface WorldFilePictures {

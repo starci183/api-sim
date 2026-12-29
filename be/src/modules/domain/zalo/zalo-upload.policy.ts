@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationResponse, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationResponse, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { ZaloStore, ZaloUpload } from "./zalo-store.contracts"
 import { zaloError, zaloOk } from "./zalo-answer.policy"
 import { formFile } from "./zalo-form.policy"

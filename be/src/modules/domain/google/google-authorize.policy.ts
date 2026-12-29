@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { sameSecret } from "./google-secret.policy"
 import { GOOGLE_KNOWN_SCOPES } from "./google.templates"
