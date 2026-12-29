@@ -4,10 +4,11 @@ Thao tác: GET /_sim/scenarios (danh sách), POST /_sim/scenarios/:id/runs (ch�
 Dữ liệu: 23 tình huống đang có, tên và bước lấy nguyên từ máy chủ, vi và en.
 Trạng thái của một lần chạy: đang chạy, đã chạy xong, đã dừng, dừng giữa chừng vì hãng từ chối. Của một bước: chưa tới, đang tới, xong, app chưa làm, chưa nối app. Màn vẽ: danh sách, đang chạy (thường và phóng to), chạy xong khi chưa nối app, chạy xong mà app trả lỗi, mọi tình huống, mọi tình huống lúc đang chạy. Không vẽ: đang tải và máy chủ không trả lời, dùng đúng cách của các khối bên cạnh; đã dừng, chỉ khác một câu trên đầu.
 Quyền: người đã đăng nhập. Ở /preview người chưa đăng nhập không thấy phần này.
-Grammar: Section kind="list" với IconButton Chạy ở mỗi dòng, Tabs kind="filter" shape="pill" cho tốc độ, Stepper dọc cỡ dense cho các bước, Button. Không thiếu gì.
+Grammar: Section kind="list" với IconButton Chạy ở mỗi dòng, Tabs appearance="primary" cho tốc độ, Stepper dọc cỡ dense cho các bước, Button. Không thiếu gì.
 Hành động chính: Chạy; khi đang chạy là Dừng.
 Lọc: không. Trang của một hãng chỉ có tình huống đi qua hãng đó; /preview có tất cả, chia theo hãng.
 Việc đổi: thêm danh sách tình huống. Chỗ chỉnh lỗi đã tên là Cách <hãng> trả lời. Câu trả lời do máy giả lập gửi thay app hiện trong App nhận và gửi với nhãn Trả lời mẫu.
 Người khách: mỗi tình huống có khách của nó; bấm Chạy thì điện thoại chuyển sang đúng người đó.
+Chỗ đứng: danh sách ở trên Cách <hãng> trả lời; lần đang chạy lên đầu cột, trên App nhận và gửi, để webhook tới nhiều vẫn thấy các bước.
 Phóng to: từ 1200 trở lên tình huống đứng bên trái, điện thoại ở giữa, App nhận và gửi bên phải; hẹp hơn thì tình huống đứng trên App nhận và gửi.
 Xung đột: bản vẽ 09 để tình huống trên App nhận và gửi khi phóng to; ở đây theo lời dặn sau, chia hai bên điện thoại.

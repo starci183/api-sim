@@ -45,4 +45,7 @@ considered:
   - option: Danh sách vẫn đứng dưới lần đang chạy ở trang một hãng
     chosen: false
     why: Mỗi cửa hàng chỉ chạy một tình huống một lúc, danh sách lúc đó không bấm được mà chiếm chỗ
+  - option: Lần đang chạy đứng đúng chỗ danh sách, dưới App nhận và gửi
+    chosen: false
+    why: Mỗi webhook tới lại đẩy các bước xuống khỏi màn hình, người xem mất chỗ đang theo dõi
 review: null
