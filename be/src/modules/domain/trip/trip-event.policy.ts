@@ -1,5 +1,6 @@
 import { lodgingName, lodgingNights } from "@modules/domain/lodging"
 import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
+import { tripEncrypted } from "./trip-guest.policy"
 import type { TripBooking, TripChat, TripMessage, TripState } from "./trip.contracts"
 import { TRIP_MESSAGES } from "./messages/trip.messages"
 
@@ -42,9 +43,19 @@ const namesOf = (context: SimulationContext<TripState>, profileId: string): Trip
     return { person, firstName: given, lastName: family }
 }
 
+/** The two fields Trip.com sends encrypted; one the person has no value for is left out. */
+const guestFields = (context: SimulationContext<TripState>, person: TripGuest["person"]): Record<string, string> => {
+    const userName = context.settings.values.accountName ?? ""
+    const fields = { guestPhone: person?.phone ?? "", guestEmail: person?.email ?? "" }
+    return Object.fromEntries(
+        Object.entries(fields)
+            .filter(([, value]) => value !== "")
+            .map(([name, value]) => [name, tripEncrypted(value, userName)]),
+    )
+}
+
 /**
- * The body of a booking or a change of it: the whole booking. The guest's phone and e-mail travel encrypted at Trip.com and are
- * left out here.
+ * The body of a booking or a change of it: the whole booking. The guest's phone and e-mail travel encrypted, as at Trip.com.
  */
 const bookingBody = (context: SimulationContext<TripState>, booking: TripBooking, reservationType: string): object => {
     const { stay, profileId } = booking
@@ -85,6 +96,7 @@ const bookingBody = (context: SimulationContext<TripState>, booking: TripBooking
             tripContact: "Trip.com International",
             guestContact: person?.name ?? "",
             guestName: { firstName, lastName },
+            ...guestFields(context, person),
             ...(stay.remark === "" ? {} : { remarkFromGuest: stay.remark }),
         },
         paymentInfo: { whoCollect: "Trip" },

@@ -4,6 +4,7 @@ import { tripNotFound, tripServerError, tripUnauthorized } from "./trip-answer.p
 import { tripSame } from "./trip-auth.policy"
 import { TRIP_MESSAGE_ROUTES } from "./trip-message.policy"
 import { TRIP_ORDER_ROUTES } from "./trip-order.policy"
+import { tripGuestSecrets } from "./trip-guest.policy"
 import { tripHeard } from "./trip-outcome.policy"
 import { tripDress, tripSeed, TRIP_ACCOUNT } from "./trip-seed.policy"
 import { TRIP_WEBHOOK } from "./trip-webhook.policy"
@@ -42,6 +43,7 @@ export const TRIP_VENDOR: SimulationVendor<TripState> = {
     account: TRIP_ACCOUNT,
     owns: ({ headers }, { settings }) => tripSame(headers.code ?? "", settings.values.partnerCode ?? ""),
     dress: tripDress,
+    secretsIn: tripGuestSecrets,
     webhookTried: tripHeard,
     serverError: tripServerError,
     expiredToken: tripUnauthorized,

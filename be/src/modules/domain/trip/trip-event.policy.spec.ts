@@ -5,6 +5,7 @@ import {
     simulationProviders,
     type SimulationHarness,
 } from "@tests/fixtures/builders/simulation-harness.builder"
+import { tripEncrypted } from "./trip-guest.policy"
 import { TRIP_VENDOR } from "./trip-vendor.policy"
 
 const SUBJECT: unique symbol = Symbol("trip.event.policy")
@@ -47,7 +48,12 @@ describe("a Trip.com booking message", () => {
             totalBeforeTax: 3_600_000,
             totalAfterTax: 3_960_000,
         })
-        expect(at(lastBody(sim), "contactInfo", "guestPhone")).toBeUndefined()
+        expect(at(lastBody(sim), "contactInfo", "guestPhone")).toBe(
+            tripEncrypted("84900000001", sim.settings.values.accountName ?? ""),
+        )
+        expect(at(lastBody(sim), "contactInfo", "guestEmail")).toBe(
+            tripEncrypted("an@example.test", sim.settings.values.accountName ?? ""),
+        )
         expect(sim.received.at(-1)?.headers).toMatchObject({ code: "880100" })
         await sim.close()
     })

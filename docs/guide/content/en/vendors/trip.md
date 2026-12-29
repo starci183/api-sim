@@ -34,7 +34,9 @@ A refusal is `status: "Failed"` with a `code` (`CB0001`, `CB1001`, `CB1005`, `CB
 
 ## Calls the simulator makes
 
-`bookingCreateRQ`, `bookingModifyRQ` (`SoftModify`, `HardModify`), `bookingCancelRQ`, `sendGuestInstantMessage`. The guest's phone and e-mail (`guestPhone`, `guestEmail`) are not sent: Trip.com encrypts these two fields, which is not simulated.
+`bookingCreateRQ`, `bookingModifyRQ` (`SoftModify`, `HardModify`), `bookingCancelRQ`, `sendGuestInstantMessage`. A booking carries the guest's phone and e-mail (`guestPhone`, `guestEmail`) encrypted, as Trip.com sends them. No card and no identity number is sent.
+
+To read them: take the MD5 of the API user name (**Account name** in the setup) as 32 lower-case hex characters. Those characters, as bytes, are the AES-256 key; the last 16 of them are the IV. Decode the field from base64 and decrypt it with AES-CBC and PKCS5 padding. The key comes from a user name, so this hides nothing: treat both fields as personal data. The log here masks them.
 
 HTTP 200 with a JSON `status` counts as received. The answer is shown under **Your app received**.
 
@@ -56,6 +58,7 @@ Trip.com documents none of these; the simulator chose:
 - `Authorization` is lower-case hex with no prefix.
 - How Trip.com identifies itself to the app is not described, hence `callbackAuth`. There is no signature.
 - Timeout, retry schedule (1, 5, 15 minutes) and HTTP statuses.
+- The guest's phone and e-mail are read as UTF-8 before they are encrypted.
 - A chat the hotel opened expires after 24 hours; chats may be opened until 18:00 (UTC+7) on the third day after check-out.
 
 ## Missing

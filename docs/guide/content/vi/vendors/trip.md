@@ -34,7 +34,9 @@ Lỗi trả về `status: "Failed"` kèm `code` (`CB0001`, `CB1001`, `CB1005`, `
 
 ## Giả lập gọi app
 
-`bookingCreateRQ`, `bookingModifyRQ` (`SoftModify`, `HardModify`), `bookingCancelRQ`, `sendGuestInstantMessage`. Số điện thoại và email của khách (`guestPhone`, `guestEmail`) không được gửi: Trip.com mã hoá hai trường này, giả lập chưa làm.
+`bookingCreateRQ`, `bookingModifyRQ` (`SoftModify`, `HardModify`), `bookingCancelRQ`, `sendGuestInstantMessage`. Đơn đặt phòng mang số điện thoại và email của khách (`guestPhone`, `guestEmail`) ở dạng mã hoá, đúng như Trip.com gửi. Giả lập không gửi số thẻ hay số giấy tờ tuỳ thân.
+
+Cách đọc: lấy MD5 của tên tài khoản API (**Tên tài khoản** trong phần cấu hình), viết thành 32 ký tự hex chữ thường. Dùng các ký tự đó làm khoá AES-256 (mỗi ký tự một byte), 16 ký tự cuối làm IV. Giải mã base64 rồi giải mã AES-CBC, padding PKCS5. Khoá lấy từ tên tài khoản nên cách mã hoá này không giữ kín được gì: hãy coi hai trường là dữ liệu cá nhân. Nhật ký của giả lập che cả hai.
 
 App trả lời HTTP 200 với JSON có `status` thì giả lập coi là đã nhận. Câu trả lời hiện ở **App của bạn nhận được**.
 
@@ -53,6 +55,7 @@ App trả lời HTTP 200 với JSON có `status` thì giả lập coi là đã n
 
 Tài liệu của Trip.com không nói những điểm sau, giả lập tự chọn:
 
+- Số điện thoại và email của khách được đọc theo UTF-8 trước khi mã hoá.
 - `Authorization` viết hex thường, không có tiền tố.
 - Cách Trip.com xưng danh với app không được mô tả; vì vậy có `callbackAuth`. Không có chữ ký.
 - Thời hạn chờ, lịch gửi lại (1, 5, 15 phút) và mã HTTP.
