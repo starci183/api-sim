@@ -78,7 +78,8 @@ describe("two shops at SePay", () => {
             () => other.act("transfers", { amount: 3000, content: "GAMMA", accountId: "0000111122" }),
         ]
 
-        for (const act of wrong) await expect(act()).rejects.toThrow("There is no bank account")
+        const sentence: unknown = expect.stringContaining("There is no bank account")
+        for (const act of wrong) await expect(act()).rejects.toMatchObject({ params: { message: sentence } })
         expect(sim.received.map(({ path }) => path)).toEqual(["/webhook", `/webhook/${other.shop}`])
         expect((await bodies(sim)).map((body) => [at(body, "accountNumber"), at(body, "content")])).toEqual([
             ["0000111122", "ALPHA"],
