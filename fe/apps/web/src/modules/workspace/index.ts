@@ -52,20 +52,3 @@ export const readVendorHeader = async (
         selectedTab: screens.find((id) => id === tab) ?? screens[0],
     }
 }
-
-/** What a vendor sign-in screen says. */
-export interface VendorSignInScreen {
-    readonly title: string
-    /** The `?request=` of the address in one sentence. */
-    readonly requestLine: string
-}
-
-/** Reads the head of a vendor sign-in screen from the address's query. */
-export const readVendorSignIn = async (vendor: VendorId, searchParams: SearchParams): Promise<VendorSignInScreen> => {
-    const t = await getTranslations("app.consent")
-    const { request } = await searchParams
-    return {
-        title: t(`titles.${vendor}`),
-        requestLine: typeof request === "string" && request !== "" ? t("request", { id: request }) : t("noRequest"),
-    }
-}

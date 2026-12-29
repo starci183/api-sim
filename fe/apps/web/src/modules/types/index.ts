@@ -23,3 +23,12 @@ export type {
 export type { DataSlot, SlotLabels } from "./slot"
 export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
 export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"
+export type {
+    ConsentAccount,
+    ConsentAnswer,
+    ConsentChoice,
+    ConsentPage,
+    ConsentRequest,
+    ConsentState,
+    ConsentVendorId,
+} from "./consent"

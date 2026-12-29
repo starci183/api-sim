@@ -15,3 +15,9 @@ export const simMetadata = (title: string): Metadata => ({
     robots: { index: false, follow: false },
     referrer: "no-referrer",
 })
+
+/**
+ * The metadata of a permission page: its title stands alone, and each language's title starts with the mark that says
+ * the page is simulated.
+ */
+export const consentMetadata = (title: string): Metadata => ({ ...simMetadata(title), title: { absolute: title } })

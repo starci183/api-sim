@@ -6,12 +6,14 @@ export {
     usePostSimProfileSwr,
     usePostSimReplaySwr,
     usePostSimResetSwr,
+    usePostSimSignInSwr,
     usePutSimAppSwr,
     usePutSimModeSwr,
     usePutSimRetrySpeedSwr,
 } from "./mutations"
 export {
     useGetSimClockSwr,
+    useGetSimConsentSwr,
     useGetSimLogLineSwr,
     useGetSimLogSwr,
     useGetSimOriginsSwr,

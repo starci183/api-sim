@@ -12,6 +12,8 @@ export {
     postProfile,
     postReplay,
     postReset,
+    postSignIn,
+    getConsentState,
     putApp,
     putMode,
     putRetrySpeed,

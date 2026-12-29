@@ -1,4 +1,4 @@
-import type { SimulationProblem } from "@/modules/types"
+import type { ConsentAnswer, ConsentChoice, ConsentVendorId, SimulationProblem } from "@/modules/types"
 
 /** What any thrown value says, as a code and a sentence; nothing for no failure. */
 export const toProblem = (reason: unknown): SimulationProblem | null => {
@@ -17,3 +17,22 @@ export const isAccepted = (write: Promise<unknown>): Promise<boolean> =>
         () => true,
         () => false,
     )
+
+/**
+ * The answer one vendor accepts. A refusal is the request and `allow: false` at every vendor. Zalo grants its Official
+ * Account, not a person, and takes nothing more; only Facebook takes the Pages that were ticked.
+ */
+export const consentAnswer = (vendor: ConsentVendorId, choice: ConsentChoice): ConsentAnswer => {
+    const answer = { requestId: choice.requestId, allow: choice.allow }
+    if (!choice.allow || vendor === "zalo") return answer
+    const person = { ...answer, profileId: choice.profileId, scopes: choice.scopes }
+    return vendor === "meta" ? { ...person, pageIds: choice.pageIds } : person
+}
+
+/** The name of the app that asks: the host it wants the answer on, or the whole address when it has none. */
+export const appNameOf = (redirectUri: string): string =>
+    URL.canParse(redirectUri) ? new URL(redirectUri).host || redirectUri : redirectUri
+
+/** True for an address the browser may be sent to: the back end gives only web addresses. */
+export const isWebAddress = (address: string): boolean =>
+    URL.canParse(address) && ["http:", "https:"].includes(new URL(address).protocol)

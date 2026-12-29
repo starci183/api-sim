@@ -9,6 +9,7 @@ export {
     vendorPublicUrl,
     type VendorId,
 } from "./vendors"
+export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"
 export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
 
 const read = (value: string | undefined, fallback: string): string =>

@@ -1,3 +1,4 @@
+export { useGetSimConsentSwr } from "./useGetSimConsentSwr"
 export { useGetSimClockSwr } from "./useGetSimClockSwr"
 export { useGetSimLogLineSwr } from "./useGetSimLogLineSwr"
 export { useGetSimLogSwr } from "./useGetSimLogSwr"

@@ -2,6 +2,7 @@
 export {
     useDeleteSimProfileSwr,
     useGetSimClockSwr,
+    useGetSimConsentSwr,
     useGetSimLogLineSwr,
     useGetSimLogSwr,
     useGetSimOriginsSwr,
@@ -14,6 +15,7 @@ export {
     usePostSimProfileSwr,
     usePostSimReplaySwr,
     usePostSimResetSwr,
+    usePostSimSignInSwr,
     usePutSimAppSwr,
     usePutSimModeSwr,
     usePutSimRetrySpeedSwr,

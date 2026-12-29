@@ -1,5 +1,7 @@
 /** What the screens of the simulator read and write. */
 export { useAccount } from "./useAccount"
+export { appNameOf } from "./sim.shared"
+export { useConsent, type Consent } from "./useConsent"
 export { useCurrentProfile } from "./useCurrentProfile"
 export { useIsPhone } from "./useIsPhone"
 export { useLogCopy } from "./useLogCopy"

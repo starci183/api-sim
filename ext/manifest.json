@@ -1,15 +1,27 @@
 {
-  "schema": "starci/project-ext",
-  "api": 1,
-  "checks": [
-    {
-      "id": "return-path",
-      "run": "ext/rules/project/return-path.mts",
-      "why": "After signing in, the web app goes to an address anybody can write into a link; this gives the function that decides the addresses that would lead a browser off the site.",
-      "reads": [
-        "ext/rules/project/return-path.mts",
-        "fe/apps/web/src/modules/routes"
-      ]
-    }
-  ]
+    "schema": "starci/project-ext",
+    "api": 1,
+    "checks": [
+        {
+            "id": "return-path",
+            "run": "ext/rules/project/return-path.mts",
+            "why": "After signing in, the web app goes to an address anybody can write into a link; this gives the function that decides the addresses that would lead a browser off the site.",
+            "reads": [
+                "ext/rules/project/return-path.mts",
+                "fe/apps/web/src/modules/routes"
+            ]
+        },
+        {
+            "id": "consent-answers",
+            "run": "ext/rules/project/consent-answers.mts",
+            "why": "The permission pages of the web app build the answer they send; this gives that body, for allow, deny and a partial grant at each vendor, to the vendor's real sign-in action.",
+            "reads": [
+                "ext/rules/project/consent-answers.mts",
+                "fe/apps/web/src/hooks/sim/sim.shared.ts",
+                "fe/apps/web/src/modules/types",
+                "be/src/modules/domain",
+                "be/src/modules/platform"
+            ]
+        }
+    ]
 }

@@ -9,13 +9,10 @@ import { navigation, safeNextPath } from "@/modules/routes"
 import type { SimulationProfile } from "@/modules/types"
 import { ProfileChooserBase, type ChooserProfile, type ProfileChooserWords } from "./component"
 
-/** What a caller of the chooser may ask of it. */
+/** What a caller of the page gives. */
 type ProfileChooserProps = {
-    /** A vendor's sign-in page: the choice keeps the reader on the address, and the list is gone once one is chosen. */
-    readonly isSignIn?: boolean
-    /** Where to go after choosing, outside a sign-in page. */
+    /** Where to go after choosing. */
     readonly next?: string
-    readonly isManageable?: boolean
 }
 
 const toneOf = (profile: SimulationProfile): (typeof PROFILE_TONES)[keyof typeof PROFILE_TONES] =>
@@ -23,33 +20,38 @@ const toneOf = (profile: SimulationProfile): (typeof PROFILE_TONES)[keyof typeof
 
 type ProfilesTranslator = ReturnType<typeof useTranslations<"app.profiles">>
 
-/** The chooser's words; the delete question names the profile. */
-const chooserWords = (t: ProfilesTranslator, removingName: string): ProfileChooserWords => {
-    return {
-        title: t("title"),
-        choose: t("choose"),
-        current: t("current"),
-        create: t("create"),
-        edit: t("edit"),
-        remove: t("remove"),
-        menu: t("menu"),
-        empty: t("empty"),
-        save: t("save"),
-        close: t("close"),
-        createTitle: t("createTitle"),
-        editTitle: t("editTitle"),
-        removeTitle: t("removeTitle", { name: removingName }),
-        removeDescription: t("removeDescription"),
-        cancel: t("cancel"),
-        name: t("name"),
-        email: t("email"),
-        phone: t("phone"),
-        color: t("color"),
-    }
-}
+/** The page's words; the delete question names the person. */
+const chooserWords = (t: ProfilesTranslator, removingName: string): ProfileChooserWords => ({
+    pageTitle: t("pageTitle"),
+    intro: t("intro"),
+    create: t("create"),
+    chooseFirst: t("chooseFirst"),
+    title: t("title"),
+    shared: t("shared"),
+    choose: t("choose"),
+    current: t("current"),
+    edit: t("edit"),
+    remove: t("remove"),
+    lastOne: t("lastOne"),
+    empty: t("empty"),
+    createTitle: t("createTitle"),
+    editTitle: t("editTitle"),
+    createSave: t("createSave"),
+    editSave: t("editSave"),
+    discard: t("discard"),
+    close: t("close"),
+    removeTitle: t("removeTitle", { name: removingName }),
+    removeDescription: t("removeDescription"),
+    confirmRemove: t("confirmRemove"),
+    cancel: t("cancel"),
+    name: t("name"),
+    email: t("email"),
+    phone: t("phone"),
+    color: t("color"),
+})
 
-/** The profiles of the simulator: choose who you are, or make a new one. No password is asked for. */
-export const ProfileChooser = (props: ProfileChooserProps): ReactElement | null => {
+/** The played people of the simulator. No password is asked for. */
+export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
     const t = useTranslations("app.profiles")
     const labelsOf = useSlotLabels()
     const router = navigation.useRouter()
@@ -57,7 +59,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement | null 
     const current = useCurrentProfile()
     const pick = (id: string): void => {
         current.choose(id)
-        if (!props.isSignIn) router.push(safeNextPath(props.next))
+        router.push(safeNextPath(props.next))
     }
     const editor = useProfileEditor(pick)
     const words = chooserWords(t, editor.removing?.name ?? "")
@@ -70,17 +72,16 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement | null 
             soft: toneOf(profile).soft,
             ink: toneOf(profile).ink,
             isCurrent: profile.id === current.profile?.id,
+            menuLabel: t("menu", { name: profile.name }),
         })),
     )
-    if (props.isSignIn && current.profile) return null
     return (
         <ProfileChooserBase
             props={{
                 words,
                 profiles: rows,
-                labels: labelsOf(t("empty")),
-                isManageable: props.isManageable === true,
-                isCreateFirst: current.isReady && current.profile === undefined,
+                labels: { ...labelsOf(t("empty")), error: t("failed") },
+                isChoosingFirst: current.isReady && current.profile === undefined,
                 form: editor.form,
                 colorOptions: PROFILE_COLORS.map((color) => ({
                     id: color,
@@ -89,7 +90,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement | null 
                 })),
                 isRemoving: editor.removing !== undefined,
                 isPending: editor.isPending,
-                problem: editor.problem?.message ?? "",
+                problem: editor.problem === null ? "" : t("saveFailed"),
             }}
             on={{
                 choose: pick,

@@ -17,3 +17,4 @@ export {
     putRetrySpeed,
     readLogPage,
 } from "./sim/operations"
+export { getConsentState, postSignIn } from "./sim/consent"
