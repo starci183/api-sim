@@ -14,7 +14,13 @@ const Ends = (props: BankFloatingProps): ReactElement => (
     <>
         <button type="button" className={BANK_FLOATING.bank} onClick={() => props.on.openSheet("banks")}>
             <span className={BANK_FLOATING.mark} aria-hidden="true">
-                <BankLogo logo={props.view.picked?.logo ?? null} statics={props.view.statics} part="mark" height={22} />
+                <BankLogo
+                    logo={props.view.picked?.logo ?? null}
+                    statics={props.view.statics}
+                    part="mark"
+                    height={22}
+                    isBoxed
+                />
             </span>
             <span className={BANK_FLOATING.names}>
                 <small>{props.view.words.receivingBank}</small>

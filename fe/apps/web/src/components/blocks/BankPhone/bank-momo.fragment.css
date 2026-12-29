@@ -754,3 +754,23 @@
 .bank-momo.bank-phone .bank-phone__chooser-grid {
     padding: 0 8px;
 }
+
+/* the search and the two round buttons stand on one middle line, under the status bar */
+.bank-momo.bank-phone[data-stage="home"] .bank-phone__header > * {
+    align-self: flex-end;
+    margin-block: 0;
+}
+
+.bank-momo.bank-phone[data-stage="home"] .bank-phone__header .bank-phone__round {
+    margin-bottom: 4.5px;
+}
+
+.bank-momo.bank-phone .bank-phone__chooser-grid {
+    padding: 0 4px;
+}
+
+.bank-momo.bank-phone .bank-phone__chooser-bank {
+    padding: 4px 1px;
+    font-size: 10px;
+    white-space: nowrap;
+}

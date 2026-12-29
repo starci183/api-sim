@@ -44,7 +44,7 @@ export const BankEntrance = (props: BankEntranceProps): ReactElement => {
                         className={BANK_CHOOSER.bank}
                         onClick={() => pay(bank.code)}
                     >
-                        <BankLogo logo={bank.logo} statics={props.view.statics} part="mark" height={22} />
+                        <BankLogo logo={bank.logo} statics={props.view.statics} part="mark" height={22} isBoxed />
                         {bank.short}
                     </button>
                 ))}

@@ -15,3 +15,8 @@ order form and their order, what stands under the camera, and whether a list of 
 played opens a sheet that says it is not in the simulation. The balance stays hidden until the eye is pressed where the real app hides it.
 The look of each bank is settled, and redrawn here, once it has been read from recordings of the real app. The done page and the
 balance message keep our own layout; the words that say the money is simulated stand on the check, done, history and message.
+
+Vietcombank, VietinBank, MoMo and Cake are settled: the page "preview/bank-themes" carries pictures of them as built (home, order,
+check, done, history, scan). While the pad is up the field being typed into stays in sight. A wide bank mark takes no more room in a small
+place than a square one. MoMo's check page is titled "Xác nhận thanh toán": no promise of safety stands under a vendor's name. Vietcombank's
+list of balance notices stays greyed and says it is not in the simulation.

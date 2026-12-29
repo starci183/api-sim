@@ -22,7 +22,7 @@ export const useBankTitle = (theme: BankTheme, step: BankStep): string => {
         cards: words.checkTitle,
         rows: words.acts.domestic,
         parties: words.confirmTitle,
-        sheet: words.safePay,
+        sheet: words.payCheck,
         summary: words.summary,
         listed: words.checkTitle,
         blocks: words.checkTitle,

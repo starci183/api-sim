@@ -341,7 +341,7 @@ export interface BankWords {
     readonly searchService: string
     readonly bankSend: string
     readonly bankTitle: string
-    readonly safePay: string
+    readonly payCheck: string
     readonly sendCard: string
     readonly receiverName: string
     readonly accountOrCard: string

@@ -9,7 +9,7 @@ type WalletWords = Pick<
     | "searchService"
     | "bankSend"
     | "bankTitle"
-    | "safePay"
+    | "payCheck"
     | "sendCard"
     | "receiverName"
     | "accountOrCard"
@@ -41,7 +41,7 @@ export const useBankWalletWords = (): WalletWords => {
         searchService: t("searchService"),
         bankSend: t("bankSend"),
         bankTitle: t("bankTitle"),
-        safePay: t("safePay"),
+        payCheck: t("payCheck"),
         sendCard: t("sendCard"),
         receiverName: t("receiverName"),
         accountOrCard: t("accountOrCard"),
