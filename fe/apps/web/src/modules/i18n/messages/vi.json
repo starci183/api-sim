@@ -1227,6 +1227,10 @@
           "label": "Tiền của đơn đã về",
           "role": "Nhân viên của tiệm"
         },
+        "approve": {
+          "label": "Duyệt đơn",
+          "role": "Nhân viên của tiệm"
+        },
         "ship": {
           "label": "Giao hàng",
           "role": "Nhân viên của tiệm"

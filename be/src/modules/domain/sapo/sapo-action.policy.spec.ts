@@ -45,6 +45,23 @@ describe("SAPO_ACTIONS", () => {
         expect([noOne, bad, noOrder, noVariant]).toEqual(["refused", "refused", "refused", "refused"])
     })
 
+    it("approves an order once, and refuses a cancelled one", async () => {
+        const sim = await build()
+        const approved = () =>
+            sim.act("approve", { orderId: 450_000_001 }).then(
+                (result) => JSON.stringify(result),
+                () => "refused",
+            )
+        const first = await approved()
+        const second = await approved()
+        await sim.act("cancel", { orderId: 450_000_001 })
+        const cancelled = await approved()
+        await sim.close()
+        expect(first).toContain('"confirmed":true')
+        expect(second).toContain('"deliveryIds":[]')
+        expect(cancelled).toBe("refused")
+    })
+
     it("changes a price, cancels an order and removes the app", async () => {
         const sim = await build()
         await sim.act("cancel", { orderId: 450_000_001 })

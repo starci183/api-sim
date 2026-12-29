@@ -270,7 +270,7 @@ const VENDORS = [
         list: "SAPO_ACTIONS",
         seedFile: "sapo-seed.policy.ts",
         seed: "sapoSeed",
-        count: 10,
+        count: 11,
     },
 ]
 

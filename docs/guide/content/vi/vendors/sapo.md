@@ -52,7 +52,7 @@ Chủ đề giả lập gửi: `orders/create`, `orders/paid`, `orders/updated`,
 
 ## Hành động
 
-Tab **Preview**, hoặc `POST /_sim/sapo/<tên>`: `web-order`, `pos-sale`, `payment`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall` (gỡ ứng dụng OAuth: token và webhook của nó mất; khoá ứng dụng riêng vẫn dùng được).
+Tab **Preview**, hoặc `POST /_sim/sapo/<tên>`: `web-order`, `pos-sale`, `payment`, `approve`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall` (gỡ ứng dụng OAuth: token và webhook của nó mất; khoá ứng dụng riêng vẫn dùng được).
 
 ## Năm chế độ
 
@@ -67,6 +67,7 @@ Tab **Preview**, hoặc `POST /_sim/sapo/<tên>`: `web-order`, `pos-sale`, `paym
 - Token đổi được bằng cả form lẫn JSON; tham số `signature` của OAuth bị bỏ qua và không gửi.
 - Tiệm lấy tên đang đặt trong menu cửa hàng.
 - Hoàn tiền (`refund`): đơn đã trả chuyển sang `refunded` và gửi `order_transactions/create` và `orders/updated`.
+- [assumed] Duyệt đơn (`approve`): trường `confirmed` thành `true` và app nhận đúng `orders/updated`.
 
 Chưa làm: tạo và xoá đơn, sản phẩm; hoàn tiền qua API; giao hàng qua API; nội dung, giao diện, mã giảm giá, đơn nháp; XML.
 

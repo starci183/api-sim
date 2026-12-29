@@ -52,7 +52,7 @@ Topics sent: `orders/create`, `orders/paid`, `orders/updated`, `orders/cancelled
 
 ## Actions
 
-Tab **Preview**, or `POST /_sim/sapo/<name>`: `web-order`, `pos-sale`, `payment`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall` (removes the OAuth app: its tokens and webhooks go; the private key keeps working).
+Tab **Preview**, or `POST /_sim/sapo/<name>`: `web-order`, `pos-sale`, `payment`, `approve`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall` (removes the OAuth app: its tokens and webhooks go; the private key keeps working).
 
 ## The five modes
 
@@ -67,6 +67,7 @@ Tab **Preview**, or `POST /_sim/sapo/<name>`: `web-order`, `pos-sale`, `payment`
 - The token call accepts form and JSON; the OAuth `signature` parameter is left out.
 - The shop bears the name it has in the simulator's shop menu.
 - A refund (`refund`) turns a paid order to `refunded` and sends `order_transactions/create` and `orders/updated`.
+- [assumed] Approving an order (`approve`): `confirmed` turns `true` and the app is sent exactly `orders/updated`.
 
 Missing: creating and deleting orders and products, refunds by API, fulfilments by API, content, themes, price rules, draft orders, XML.
 

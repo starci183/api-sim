@@ -167,6 +167,15 @@ const payment = (input: unknown, context: Context) => {
     return { deliveryIds: [...made, ...emitTopics(context, ["orders/paid", "orders/updated"], order)], result: order }
 }
 
+/** Staff approve an order; that the app is sent exactly `orders/updated` is an assumption. */
+const approve = (input: unknown, context: Context) => {
+    const { orderId } = inputOf(input, sapoOrderSchema, '{"orderId": number}')
+    const order = orderOfInput(context, orderId)
+    if (order.confirmed) return { deliveryIds: [], result: order }
+    Object.assign(order, { confirmed: true, modified_on: instantOf(context.now()) })
+    return { deliveryIds: emitTopics(context, ["orders/updated"], order), result: order }
+}
+
 const ship = (input: unknown, context: Context) => {
     const { orderId } = inputOf(input, sapoOrderSchema, '{"orderId": number}')
     const order = orderOfInput(context, orderId)
@@ -241,6 +250,7 @@ export const SAPO_ACTIONS: ReadonlyArray<SimulationAction<SapoStore>> = [
     action("web-order", "A customer orders on the web shop.", sapoWebOrderSchema, buyer, webOrder),
     action("pos-sale", "A cashier sells at the counter and is paid.", sapoPosSaleSchema, buyer, posSale),
     action("payment", "The money of an order arrives.", sapoOrderSchema, anOrder, payment),
+    action("approve", "Staff approve an order.", sapoOrderSchema, anOrder, approve),
     action("ship", "Staff send the goods of an order.", sapoOrderSchema, anOrder, ship),
     action("cancel", "Staff cancel an order; the goods go back.", sapoCancelOrderSchema, anOrder, cancel),
     action("refund", "Staff give the money of a paid order back.", sapoOrderSchema, aPaidOrder, refund),

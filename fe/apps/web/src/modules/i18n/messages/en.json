@@ -1227,6 +1227,10 @@
           "label": "Payment arrives",
           "role": "Staff of the shop"
         },
+        "approve": {
+          "label": "Approve the order",
+          "role": "Staff of the shop"
+        },
         "ship": {
           "label": "Send the goods",
           "role": "Staff of the shop"
