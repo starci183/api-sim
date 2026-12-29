@@ -1,4 +1,4 @@
-/* A Messenger chat with a Page on an iPhone in the dark look, measured on a screen of 414 by 896 points. One point is one pixel. */
+/* A Messenger chat with a Page on an iPhone in the dark look, on a screen of 390 by 780 points; sizes measured on a capture of an iPhone. One point is one pixel. */
 .messenger-phone {
     display: flex;
     flex-direction: column;
@@ -269,7 +269,7 @@
 
 .messenger-phone form button {
     flex: none;
-    width: 44px;
+    width: 38px;
     height: 44px;
 }
 
@@ -280,7 +280,7 @@
     box-sizing: border-box;
     min-width: 0;
     height: 44px;
-    margin: 0 10px 0 8px;
+    margin: 0 4px;
     border-radius: 22px;
     background: #333335;
 }
@@ -289,7 +289,7 @@
     flex: 1;
     min-width: 0;
     height: 44px;
-    padding: 0 0 0 19.5px;
+    padding: 0 0 0 14px;
     border: 0;
     background: none;
     color: #fff;
@@ -302,21 +302,6 @@
 .messenger-phone input::placeholder {
     color: #b0b3b8;
     opacity: 1;
-}
-
-/* A screen narrower than the measured one gives the room to the field. */
-@container (width < 400px) {
-    .messenger-phone form button {
-        width: 38px;
-    }
-
-    .messenger-phone__box {
-        margin: 0 4px;
-    }
-
-    .messenger-phone input {
-        padding-left: 14px;
-    }
 }
 
 /* A bubble ends where its longest line ends: a wrapped text leaves its box as wide as it may grow, so the ground is drawn to the lines instead. */
@@ -348,4 +333,105 @@
     .messenger-phone * {
         letter-spacing: normal;
     }
+}
+
+/* A picture sent in the chat stands without a ground. */
+.messenger-phone__picture {
+    display: block;
+    width: 236px;
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 18px;
+    background: #303030;
+    object-fit: cover;
+}
+
+/* The buttons the Page offers under its last message. */
+.messenger-phone__replies {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 4px 12px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.messenger-phone .messenger-phone__reply {
+    flex: none;
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid #3a3b3c;
+    border-radius: 17px;
+    color: #5aa7ff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+}
+
+/* The three dots of somebody writing. */
+.messenger-phone__typing {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 37px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: #303030;
+}
+
+.messenger-phone__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #8a8d91;
+    animation: messenger-phone-dot 1.2s ease-in-out infinite;
+}
+
+.messenger-phone__dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.messenger-phone__dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes messenger-phone-dot {
+    30% {
+        opacity: 0.35;
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messenger-phone__dot {
+        animation: none;
+    }
+}
+
+/* The small picture of the Page under the message it has read. */
+.messenger-phone__seen {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    margin: -5px 0 8px;
+}
+
+.messenger-phone__greeting {
+    max-width: 300px;
+    margin-top: 10px;
+    color: #e4e6eb;
+    font-size: 15px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.messenger-phone__tick {
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: -2px;
+    color: #126bfd;
 }

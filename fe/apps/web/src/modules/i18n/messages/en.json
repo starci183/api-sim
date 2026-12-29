@@ -766,6 +766,10 @@
             "picture": {
               "label": "Your own picture",
               "hint": "Used instead of the sample, 1 MB at most."
+            },
+            "quickReply": {
+              "label": "Quick reply",
+              "hint": "The payload of the button the customer tapped."
             }
           }
         },
@@ -797,6 +801,10 @@
             }
           }
         },
+        "likes": {
+          "label": "Like a post",
+          "role": "Customer liking a post"
+        },
         "comments-edit": {
           "label": "Edit a comment",
           "fields": {
@@ -824,6 +832,10 @@
             "image": {
               "label": "Add a sample picture",
               "hint": "The post carries a picture."
+            },
+            "picture": {
+              "label": "Picture of the post",
+              "hint": "Used instead of the sample, 1 MB at most."
             }
           }
         },
@@ -1592,7 +1604,6 @@
       "unfollow": "Unfollow",
       "info": "Info",
       "profile": "View profile",
-      "sent": "{minutes, plural, =0 {Sent just now} other {Sent #m ago}}",
       "thread": "Messenger chat",
       "add": "More",
       "camera": "Take a picture",
@@ -1601,7 +1612,64 @@
       "placeholder": "Message",
       "emoji": "Emoji",
       "like": "Like",
-      "send": "Send"
+      "send": "Send",
+      "typing": "The Page is typing",
+      "seen": "Seen by the Page",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "sentNow": "Sent"
+    },
+    "instagram": {
+      "back": "Back",
+      "call": "Audio call",
+      "video": "Video call",
+      "profile": "View profile",
+      "thread": "Messages",
+      "camera": "Camera",
+      "record": "Voice message",
+      "picture": "Send a picture",
+      "emoji": "Stickers",
+      "placeholder": "Message...",
+      "send": "Send",
+      "typing": "Typing",
+      "seen": "Seen",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "facts": "{followers} followers · {posts, plural, one {# post} other {# posts}}",
+      "account": "{handle} · Instagram"
+    },
+    "facebook": {
+      "back": "Back",
+      "search": "Search",
+      "more": "More options",
+      "followers": "followers",
+      "message": "Message",
+      "follow": "Follow",
+      "tabs": "Page sections",
+      "posts": "Posts",
+      "about": "About",
+      "photos": "Photos",
+      "empty": "This Page has no posts yet.",
+      "like": "Like",
+      "comment": "Comment",
+      "share": "Share",
+      "photo": "Picture of the post",
+      "cover": "Cover picture",
+      "sheet": "Comments",
+      "close": "Close comments",
+      "author": "Author",
+      "reply": "Reply",
+      "cancel": "Cancel",
+      "write": "Write a comment...",
+      "send": "Send comment",
+      "answering": "Replying to {name}",
+      "comments": "{count, plural, one {# comment} other {# comments}}"
+    },
+    "meta": {
+      "failed": "The simulator did not do it",
+      "failedTitle": "The message did not reach the app",
+      "failedDescription": "The webhook was not delivered. Check the webhook address of Meta, then send it again.",
+      "retry": "Send again"
     }
   },
   "preview": {
@@ -1632,6 +1700,13 @@
         "price": "It is 150,000đ and ships today.",
         "order": "I will take one"
       }
+    },
+    "handle": "tiem.mau",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Facebook Page"
     }
   }
 }

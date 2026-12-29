@@ -766,6 +766,10 @@
             "picture": {
               "label": "Ảnh của bạn",
               "hint": "Thay ảnh mẫu, tối đa 1 MB."
+            },
+            "quickReply": {
+              "label": "Nút trả lời nhanh",
+              "hint": "Dữ liệu của nút khách vừa bấm."
             }
           }
         },
@@ -797,6 +801,10 @@
             }
           }
         },
+        "likes": {
+          "label": "Khách thích bài",
+          "role": "Khách thích một bài"
+        },
         "comments-edit": {
           "label": "Sửa bình luận",
           "fields": {
@@ -824,6 +832,10 @@
             "image": {
               "label": "Kèm ảnh mẫu",
               "hint": "Bài đăng có thêm một ảnh."
+            },
+            "picture": {
+              "label": "Ảnh của bài",
+              "hint": "Thay cho ảnh mẫu, tối đa 1 MB."
             }
           }
         },
@@ -1592,7 +1604,6 @@
       "unfollow": "Bỏ theo dõi",
       "info": "Thông tin",
       "profile": "Xem trang",
-      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
       "thread": "Cuộc trò chuyện Messenger",
       "add": "Thêm",
       "camera": "Chụp ảnh",
@@ -1601,7 +1612,64 @@
       "placeholder": "Nhắn tin",
       "emoji": "Biểu tượng cảm xúc",
       "like": "Thích",
-      "send": "Gửi"
+      "send": "Gửi",
+      "typing": "Trang đang gõ",
+      "seen": "Trang đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "sentNow": "Đã gửi"
+    },
+    "instagram": {
+      "back": "Quay lại",
+      "call": "Gọi thoại",
+      "video": "Gọi video",
+      "profile": "Xem trang cá nhân",
+      "thread": "Tin nhắn",
+      "camera": "Máy ảnh",
+      "record": "Tin nhắn thoại",
+      "picture": "Gửi ảnh",
+      "emoji": "Nhãn dán",
+      "placeholder": "Nhắn tin...",
+      "send": "Gửi",
+      "typing": "Đang gõ",
+      "seen": "Đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "facts": "{followers} người theo dõi · {posts, plural, other {# bài viết}}",
+      "account": "{handle} · Instagram"
+    },
+    "facebook": {
+      "back": "Quay lại",
+      "search": "Tìm kiếm",
+      "more": "Tùy chọn khác",
+      "followers": "người theo dõi",
+      "message": "Nhắn tin",
+      "follow": "Theo dõi",
+      "tabs": "Các mục của Trang",
+      "posts": "Bài viết",
+      "about": "Giới thiệu",
+      "photos": "Ảnh",
+      "empty": "Trang chưa có bài viết nào.",
+      "like": "Thích",
+      "comment": "Bình luận",
+      "share": "Chia sẻ",
+      "photo": "Ảnh của bài viết",
+      "cover": "Ảnh bìa",
+      "sheet": "Bình luận",
+      "close": "Đóng bình luận",
+      "author": "Tác giả",
+      "reply": "Trả lời",
+      "cancel": "Huỷ",
+      "write": "Viết bình luận...",
+      "send": "Gửi bình luận",
+      "answering": "Đang trả lời {name}",
+      "comments": "{count, plural, other {# bình luận}}"
+    },
+    "meta": {
+      "failed": "Máy giả lập chưa làm được",
+      "failedTitle": "Tin chưa đến được app",
+      "failedDescription": "Webhook chưa giao được. Xem lại địa chỉ webhook của Meta rồi gửi lại.",
+      "retry": "Gửi lại"
     }
   },
   "preview": {
@@ -1632,6 +1700,13 @@
         "price": "Áo giá 150.000đ, giao trong ngày.",
         "order": "Mình lấy một chiếc"
       }
+    },
+    "handle": "tiem.mau",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Trang Facebook"
     }
   }
 }

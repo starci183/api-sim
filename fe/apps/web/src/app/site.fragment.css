@@ -1,13 +1,13 @@
 /* What the simulated vendor phones share: the phone round an app, and the colours of their pictures. */
-/* The screen of an iPhone of 414 by 896 points: what the system draws round an app. One point is one pixel. */
+/* The screen of an iPhone of 390 by 780 points: what the system draws round an app. One point is one pixel. */
 .site-ios {
     container: site-ios / inline-size;
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 414px;
-    max-width: 100%;
-    height: 896px;
+    flex: none;
+    width: 390px;
+    height: 780px;
     overflow: hidden;
     border-radius: 40px;
     font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "Segoe UI", sans-serif;
@@ -92,6 +92,10 @@
 }
 
 /* The colours a glyph keeps whatever stands round it. */
+.site-ink-blue {
+    color: #0866ff;
+}
+
 .site-ink-white {
     color: #fff;
 }
@@ -122,4 +126,8 @@
 
 .site-ink-sent {
     color: #0068ff;
+}
+
+.site-face__picture {
+    clip-path: circle(50%);
 }

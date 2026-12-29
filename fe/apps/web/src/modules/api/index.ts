@@ -6,6 +6,8 @@ export {
     getLog,
     getOrigins,
     getProfiles,
+    getShops,
+    getMetaPhoneView,
     getVendorView,
     getVendors,
     patchProfile,

@@ -2,44 +2,45 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { groupsBySide, useSampleTalk } from "@/hooks/phone"
-import { MessengerPhoneBase, type MessengerMessage } from "./component"
-
-/** The lines of the sample and who says each. The words stand in the catalog under the same names. */
-const LINES = [
-    { id: "hello", side: "person" },
-    { id: "answer", side: "page" },
-    { id: "price", side: "page" },
-    { id: "order", side: "person" },
-] as const
-
-/** How many other chats wait in the sample, and how long ago its last line was sent. */
-const UNREAD = 3
-const SENT_MINUTES_AGO = 2
+import { groupsBySide, useMetaChat } from "@/hooks/phone"
+import { MessengerPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** The Messenger chat with a sample Page: what a person writes is added to the talk and goes nowhere. */
-export const MessengerPhone = (): ReactElement => {
+/** The shop whose Page it is; the first shop when left out. */
+type MessengerPhoneProps = { readonly shop?: string }
+
+/** The Messenger chat with a shop's Page: what the person writes goes to the app, and its answers come back. */
+export const MessengerPhone = (props: MessengerPhoneProps): ReactElement => {
     const t = useTranslations("phones.messenger")
     const sample = useTranslations("preview")
-    const talk = useSampleTalk()
+    const meta = useTranslations("phones.meta")
+    const chat = useMetaChat("messenger", props.shop)
     return (
         <MessengerPhoneBase
             props={{
-                page: sample("shop"),
-                initials: sample("initials"),
-                category: sample("messenger.category"),
-                unread: UNREAD,
-                startedAt: talk.clock("12:58"),
-                groups: groupsBySide<MessengerMessage>([
-                    ...LINES.map((line) => ({ ...line, text: sample(`messenger.lines.${line.id}`) })),
-                    ...talk.said.map((text, index) => ({ id: `mine-${index}`, side: "person" as const, text })),
-                ]),
-                sent: t("sent", { minutes: talk.said.length === 0 ? SENT_MINUTES_AGO : 0 }),
-                draft: talk.draft,
-                screen: { label: sample("messenger.title"), clock: talk.clock("13:20"), battery: BATTERY },
+                page: chat.name,
+                logo: chat.logo,
+                initials: chat.initial,
+                category: chat.category,
+                greeting: chat.greeting,
+                isVerified: chat.isVerified,
+                startedAt: chat.startedAt,
+                groups: groupsBySide(chat.messages),
+                sent: chat.isLastMine && !chat.isSeen ? t("sentNow") : null,
+                isSeen: chat.isSeen && chat.isLastMine,
+                isTyping: chat.isTyping,
+                replies: chat.replies,
+                draft: chat.draft,
+                screen: { label: sample("messenger.title"), clock: chat.clock, battery: BATTERY },
+                note: {
+                    isShown: chat.failedDelivery !== null,
+                    title: meta("failedTitle"),
+                    description: meta("failedDescription"),
+                    retry: meta("retry"),
+                    isPending: chat.isPending,
+                },
                 words: {
                     back: t("back"),
                     kind: t("kind"),
@@ -56,11 +57,19 @@ export const MessengerPhone = (): ReactElement => {
                     emoji: t("emoji"),
                     like: t("like"),
                     send: t("send"),
+                    typing: t("typing"),
+                    seen: t("seen"),
+                    photo: t("photo"),
+                    replies: t("replies"),
                 },
             }}
             on={{
-                write: talk.write,
-                submit: talk.submit,
+                write: chat.write,
+                submit: chat.submit,
+                tap: chat.tap,
+                sendPicture: chat.sendPicture,
+                retry: () => (chat.failedDelivery === null ? undefined : chat.replay(chat.failedDelivery)),
+                like: chat.like,
             }}
         />
     )
