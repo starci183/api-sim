@@ -13,14 +13,10 @@ parts:
     pick: "fragment.choose.region:fragment"
     why: Đây là màn hình của Zalo, vẽ theo số đo của ảnh chụp; nút hãng có mà api-sim không làm thì đứng yên và báo là không dùng được
 shapes:
-  not-following:
-    title: Khách chưa quan tâm
+  chat:
+    title: Màn chat
     has: [chat]
     loading: false
-  following:
-    title: Khách đã quan tâm, hàng Quan tâm biến mất
-    has: [chat]
-    loading: false
-    covers: [đang gõ thì ba nút cuối thành nút gửi]
+    covers: [khách chưa quan tâm, "khách đã quan tâm, hàng Quan tâm biến mất", đang gõ thì ba nút cuối thành nút gửi]
 considered: []
 review: null
