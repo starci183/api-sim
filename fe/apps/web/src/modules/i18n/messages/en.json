@@ -187,62 +187,6 @@
       "error": "Could not read from the api-sim server.",
       "empty": "No vendors yet"
     },
-    "workspace": {
-      "tabs": "Vendor screens",
-      "screens": {
-        "settings": "Settings"
-      },
-      "empty": "This screen has no content yet"
-    },
-    "webhook": {
-      "title": "No webhook address yet",
-      "description": "Nothing can be sent to your app.",
-      "action": "Set the address"
-    },
-    "settings": {
-      "title": "Settings",
-      "webhookLabel": "Webhook address",
-      "webhookHint": "Where your app receives webhooks, such as http://127.0.0.1:3000/webhook",
-      "badUrl": "The address must start with http:// or https://",
-      "save": "Save",
-      "saved": "Saved",
-      "toggleHint": "On or off",
-      "show": "Show",
-      "hide": "Hide",
-      "copy": "Copy",
-      "copied": "Copied",
-      "copyError": "Could not copy",
-      "empty": "Nothing to set"
-    },
-    "controls": {
-      "title": "Controls",
-      "mode": "Mode",
-      "scope": "Applies",
-      "once": "Next time only",
-      "keep": "Until changed",
-      "errorKind": "Kind of 500",
-      "errorKinds": {
-        "before": "Nothing done",
-        "after": "Done, then fails"
-      },
-      "remaining": "{count} left",
-      "speed": "Retry speed",
-      "speedReal": "Real",
-      "speedFast": "60 times faster",
-      "time": "Simulated time: {time}",
-      "timeUnknown": "Simulated time: reading",
-      "forwardHour": "Forward 1 h",
-      "forwardDay": "Forward 24 h",
-      "customHours": "Hours to move",
-      "forward": "Move",
-      "restore": "Back to real time",
-      "reset": "Reset data",
-      "resetTitle": "Reset this vendor's data?",
-      "resetDescription": "Its test data and log go back to the start. This cannot be undone.",
-      "cancel": "Cancel",
-      "empty": "Unknown vendor",
-      "spoiled": "The tokens in use were spoiled. Your app can get new ones."
-    },
     "log": {
       "title": "Log",
       "table": "Log lines",
@@ -554,24 +498,19 @@
         "eventType": "Transactions sent",
         "codePrefix": "Payment code prefix",
         "skipWithoutCode": "Skip without a payment code",
-        "retryOnServerError": "Retry on a server error"
+        "retryOnServerError": "Retry when the app fails"
       },
       "choices": {
         "authMode": {
           "none": "None",
           "apikey": "API key",
-          "hmac": "HMAC-SHA256 signature"
+          "hmac": "HMAC-SHA256"
         },
         "eventType": {
           "all": "All",
           "in": "Money in",
           "out": "Money out"
         }
-      },
-      "screens": {
-        "transactions": "Transactions",
-        "transfer": "Transfer",
-        "webhook": "Webhook"
       }
     },
     "meta": {
@@ -587,22 +526,12 @@
           "id": "id",
           "comment_id": "comment_id"
         }
-      },
-      "screens": {
-        "messenger": "Messenger",
-        "page": "Page",
-        "instagram": "Instagram"
       }
     },
     "google": {
       "fields": {
         "clientId": "Client ID",
         "clientSecret": "Client secret"
-      },
-      "screens": {
-        "calendar": "Calendar",
-        "sheets": "Sheets",
-        "drive": "Drive"
       }
     },
     "tiktok": {
@@ -611,11 +540,6 @@
         "clientSecret": "Client secret",
         "audited": "App passed the audit",
         "autoFinish": "Finish publishing automatically"
-      },
-      "screens": {
-        "profile": "Profile",
-        "publishes": "Publishes",
-        "connected": "Connected apps"
       }
     },
     "zalo": {
@@ -624,10 +548,6 @@
         "appSecret": "App secret key",
         "oaSecretKey": "OA secret key",
         "signaturePrefix": "Signature prefix"
-      },
-      "screens": {
-        "chat": "Chat",
-        "templates": "Templates"
       }
     }
   },

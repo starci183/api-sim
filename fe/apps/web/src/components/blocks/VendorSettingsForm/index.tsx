@@ -1,73 +1,99 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useState, type ReactElement } from "react"
+import type { ReactElement } from "react"
 import { useWatch } from "react-hook-form"
 import { useVendorSettingsForm } from "@/hooks/rhf"
-import { useVendorSettings, useVendorView } from "@/hooks/sim"
+import { useIsVendorDown, useVendorSettings, useVendorView } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
-import type { VendorId } from "@/modules/config"
-import { VendorSettingsFormBase } from "./component"
+import { VENDOR_COMPANIES, type VendorId } from "@/modules/config"
+import type { SimulationSettingField } from "@/modules/types"
+import { VendorSettingsFormBase, type SettingsFormField } from "./component"
+
+/** The settings that go with the webhooks; every other one, a new one too, stands with the API's. */
+const WEBHOOK_SETTINGS: ReadonlySet<string> = new Set([
+    "authMode",
+    "webhookApiKey",
+    "webhookSecret",
+    "eventType",
+    "codePrefix",
+    "skipWithoutCode",
+    "retryOnServerError",
+    "verifyToken",
+    "instagramCommentId",
+    "oaSecretKey",
+    "signaturePrefix",
+])
+
+/** The key each way of proving a SePay webhook uses; only the chosen way's key is shown. */
+const KEY_OF_MODE: Readonly<Record<string, string>> = { webhookApiKey: "apikey", webhookSecret: "hmac" }
 
 /** The vendor whose settings are edited. */
 type VendorSettingsFormProps = { readonly vendor: VendorId }
 
 /** The settings form of one vendor, made from the fields its view declares. */
-export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement => {
-    const t = useTranslations("app.settings")
+export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement | null => {
+    const t = useTranslations("workbench.settings")
+    const copy = useTranslations("workbench.copy")
     const names = useTranslations("vendors")
     const labelsOf = useSlotLabels()
+    const isDown = useIsVendorDown(props.vendor)
     const { view, slot, reload } = useVendorView(props.vendor)
     const settings = useVendorSettings(props.vendor)
-    const [isSaved, setIsSaved] = useState(false)
     const form = useVendorSettingsForm({
         webhookUrl: view?.settings.webhookUrl ?? "",
         values: { ...view?.settings.values },
     })
     const typed = useWatch({ control: form.control })
-    const label = (path: string, fallback: string): string => (names.has(path) ? names(path) : fallback)
-    const submit = form.handleSubmit(async (values) => {
-        const done = await settings.save(values)
-        if (done) form.reset(values)
-        setIsSaved(done)
+    const vendor = VENDOR_COMPANIES[props.vendor]
+    const nameOf = (path: string, fallback: string): string => {
+        const key = `${props.vendor}.${path}`
+        return names.has(key) ? names(key) : fallback
+    }
+    const hintOf = (field: SimulationSettingField): string => {
+        const key = `hints.${props.vendor}.${field.key}`
+        if (t.has(key)) return t(key)
+        return field.kind === "toggle" ? t("toggle") : ""
+    }
+    const isShown = (field: SimulationSettingField): boolean => {
+        const mode = KEY_OF_MODE[field.key]
+        return mode === undefined || typed.values?.authMode === mode
+    }
+    const fieldOf = (field: SimulationSettingField): SettingsFormField => ({
+        key: field.key,
+        kind: field.kind,
+        label: nameOf(`fields.${field.key}`, field.key),
+        hint: hintOf(field),
+        value: typed.values?.[field.key] ?? "",
+        choices: (field.choices ?? []).map((id) => ({ id, label: nameOf(`choices.${field.key}.${id}`, id) })),
     })
-    const data = mapSlot(slot, (read) => ({
-        webhookUrl: typed.webhookUrl ?? "",
-        fields: read.fields.map((field) => ({
-            key: field.key,
-            kind: field.kind,
-            label: label(`${props.vendor}.fields.${field.key}`, field.key),
-            value: typed.values?.[field.key] ?? "",
-            choices: (field.choices ?? []).map((choice) => ({
-                id: choice,
-                label: label(`${props.vendor}.choices.${field.key}.${choice}`, choice),
-            })),
-        })),
-    }))
+    const submit = form.handleSubmit(async (values) => {
+        if (await settings.save(values)) form.reset(values)
+    })
+    if (isDown) return null
     return (
         <VendorSettingsFormBase
             props={{
                 words: {
-                    title: t("title"),
-                    webhookLabel: t("webhookLabel"),
-                    webhookHint: t("webhookHint"),
-                    webhookError: form.formState.errors.webhookUrl?.message ?? "",
+                    form: t("form", { vendor }),
+                    webhook: t("webhook"),
+                    api: t("api", { vendor }),
+                    address: t("address"),
+                    addressHint: props.vendor === "google" ? t("addressHintGoogle") : t("addressHint", { vendor }),
+                    addressError: form.formState.errors.webhookUrl?.message ?? "",
                     save: t("save"),
-                    saved: t("saved"),
-                    toggleHint: t("toggleHint"),
-                    secret: {
-                        show: t("show"),
-                        hide: t("hide"),
-                        copy: t("copy"),
-                        copied: t("copied"),
-                        copyError: t("copyError"),
-                    },
+                    secret: { show: copy("show"), hide: copy("hide"), copy: copy("copy"), copied: copy("copied") },
                 },
-                data,
-                labels: labelsOf(t("empty")),
+                data: mapSlot(slot, (read) => {
+                    const shown = read.fields.filter((field) => isShown(field))
+                    return {
+                        webhookUrl: typed.webhookUrl ?? "",
+                        webhook: shown.filter((field) => WEBHOOK_SETTINGS.has(field.key)).map((each) => fieldOf(each)),
+                        api: shown.filter((field) => !WEBHOOK_SETTINGS.has(field.key)).map((each) => fieldOf(each)),
+                    }
+                }),
+                labels: labelsOf(""),
                 isPending: settings.isPending,
-                isSaved: isSaved && !form.formState.isDirty,
-                problem: settings.problem?.message ?? "",
             }}
             on={{
                 webhook: (value) => form.setValue("webhookUrl", value, { shouldDirty: true }),

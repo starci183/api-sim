@@ -187,62 +187,6 @@
       "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
       "empty": "Chưa có hãng nào"
     },
-    "workspace": {
-      "tabs": "Màn hình của hãng",
-      "screens": {
-        "settings": "Cấu hình"
-      },
-      "empty": "Màn hình này chưa có nội dung"
-    },
-    "webhook": {
-      "title": "Chưa điền địa chỉ webhook",
-      "description": "Chưa có webhook nào được gửi về ứng dụng của bạn.",
-      "action": "Điền địa chỉ"
-    },
-    "settings": {
-      "title": "Cấu hình",
-      "webhookLabel": "Địa chỉ webhook",
-      "webhookHint": "Nơi ứng dụng của bạn nhận webhook, ví dụ http://127.0.0.1:3000/webhook",
-      "badUrl": "Địa chỉ phải bắt đầu bằng http:// hoặc https://",
-      "save": "Lưu",
-      "saved": "Đã lưu",
-      "toggleHint": "Bật hoặc tắt",
-      "show": "Hiện",
-      "hide": "Ẩn",
-      "copy": "Chép",
-      "copied": "Đã chép",
-      "copyError": "Chưa chép được",
-      "empty": "Hãng này không có ô cấu hình nào"
-    },
-    "controls": {
-      "title": "Điều khiển",
-      "mode": "Chế độ",
-      "scope": "Áp dụng",
-      "once": "Chỉ lần tới",
-      "keep": "Đến khi đổi lại",
-      "errorKind": "Kiểu lỗi 500",
-      "errorKinds": {
-        "before": "Chưa làm gì",
-        "after": "Đã làm xong rồi mới lỗi"
-      },
-      "remaining": "Còn {count} lần",
-      "speed": "Tốc độ gửi lại",
-      "speedReal": "Như thật",
-      "speedFast": "Nhanh gấp 60",
-      "time": "Giờ giả lập: {time}",
-      "timeUnknown": "Giờ giả lập: đang đọc",
-      "forwardHour": "Tua 1 giờ",
-      "forwardDay": "Tua 24 giờ",
-      "customHours": "Số giờ muốn tua",
-      "forward": "Tua",
-      "restore": "Về giờ thật",
-      "reset": "Xoá dữ liệu",
-      "resetTitle": "Xoá dữ liệu của hãng này?",
-      "resetDescription": "Dữ liệu thử và nhật ký của hãng này trở về như lúc đầu. Không hoàn tác được.",
-      "cancel": "Thôi",
-      "empty": "Chưa có hãng này",
-      "spoiled": "Đã làm hỏng các token đang dùng. Ứng dụng của bạn có thể xin token mới."
-    },
     "log": {
       "title": "Nhật ký",
       "table": "Các dòng nhật ký",
@@ -554,24 +498,19 @@
         "eventType": "Loại giao dịch gửi về",
         "codePrefix": "Tiền tố mã thanh toán",
         "skipWithoutCode": "Bỏ qua khi không có mã thanh toán",
-        "retryOnServerError": "Gửi lại khi máy chủ lỗi"
+        "retryOnServerError": "Gửi lại khi app trả lỗi"
       },
       "choices": {
         "authMode": {
           "none": "Không xác thực",
           "apikey": "API Key",
-          "hmac": "Chữ ký HMAC-SHA256"
+          "hmac": "HMAC-SHA256"
         },
         "eventType": {
           "all": "Tất cả",
           "in": "Tiền vào",
           "out": "Tiền ra"
         }
-      },
-      "screens": {
-        "transactions": "Giao dịch",
-        "transfer": "Chuyển khoản",
-        "webhook": "Webhook"
       }
     },
     "meta": {
@@ -587,47 +526,28 @@
           "id": "id",
           "comment_id": "comment_id"
         }
-      },
-      "screens": {
-        "messenger": "Messenger",
-        "page": "Trang",
-        "instagram": "Instagram"
       }
     },
     "google": {
       "fields": {
         "clientId": "Client ID",
         "clientSecret": "Client Secret"
-      },
-      "screens": {
-        "calendar": "Lịch",
-        "sheets": "Trang tính",
-        "drive": "Drive"
       }
     },
     "tiktok": {
       "fields": {
         "clientKey": "Client Key",
         "clientSecret": "Client Secret",
-        "audited": "Ứng dụng đã được duyệt",
+        "audited": "App đã được duyệt",
         "autoFinish": "Tự hoàn tất bài đăng"
-      },
-      "screens": {
-        "profile": "Hồ sơ",
-        "publishes": "Bài đăng",
-        "connected": "Ứng dụng đã kết nối"
       }
     },
     "zalo": {
       "fields": {
         "appId": "App ID",
-        "appSecret": "Secret Key của ứng dụng",
+        "appSecret": "Secret Key của app",
         "oaSecretKey": "OA Secret Key",
         "signaturePrefix": "Tiền tố chữ ký"
-      },
-      "screens": {
-        "chat": "Trò chuyện",
-        "templates": "Mẫu tin"
       }
     }
   },

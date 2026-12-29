@@ -1,35 +1,32 @@
-import { EmptyNotice, Page } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SimulationLog } from "@/components/blocks/SimulationLog"
+import { VendorActForm } from "@/components/blocks/VendorActForm"
+import { VendorBench } from "@/components/blocks/VendorBench"
 import { VendorControls } from "@/components/blocks/VendorControls"
+import { VendorReceived } from "@/components/blocks/VendorReceived"
+import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
 import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
-import type { VendorHeader } from "@/modules/workspace"
+import type { VendorHeader } from "@/modules/types"
 
 /** Props for {@link SepayPageBase}. */
 export type SepayPageBaseProps = { readonly props: VendorHeader }
 
-/** The SePay page. A window screen goes here, chosen by the tab. */
+/** The SePay page: one thing to do beside what the app received, or the settings. */
 export const SepayPageBase = ({ props }: SepayPageBaseProps): ReactElement => (
-    <Page
-        header={{
-            title: props.title,
-            breadcrumbs: "root",
-            tabs: { label: props.tabsLabel, items: [...props.tabs], selectedKey: props.selectedTab },
-        }}
-    >
-        <VendorWorkspace
-            notice={<WebhookNotice vendor="sepay" />}
-            window={
-                props.selectedTab === "webhook" ? (
-                    <VendorSettingsForm vendor="sepay" />
-                ) : (
-                    <EmptyNotice message={props.emptyScreen} />
-                )
-            }
-            controls={<VendorControls vendor="sepay" />}
-            log={<SimulationLog vendor="sepay" />}
-        />
-    </Page>
+    <VendorBench header={props}>
+        {props.isSettings ? (
+            <VendorSettingsForm vendor="sepay" />
+        ) : (
+            <VendorWorkspace
+                // what one does, as an invented person
+                act={<VendorActForm vendor="sepay" />}
+                notice={<WebhookNotice vendor="sepay" />}
+                // what it does to the app under test
+                scenario={<VendorScenario vendor="sepay" />}
+                received={<VendorReceived vendor="sepay" />}
+                controls={<VendorControls vendor="sepay" />}
+            />
+        )}
+    </VendorBench>
 )

@@ -1,0 +1,48 @@
+"use client"
+
+import { useRef } from "react"
+import { useGraphQLWithToast } from "@/modules/toast"
+import { toProblem } from "./sim.shared"
+
+/** One write: what it does, and what is said when it did or did not work. */
+export interface SimulationWrite<Answer> {
+    readonly run: () => Promise<Answer>
+    /** What did not happen. */
+    readonly failed: string
+    /** What was done; left out when the page shows it. */
+    readonly done?: string
+}
+
+/**
+ * Runs writes to the simulator one at a time and says how they ended. A second press while one is on its way does
+ * nothing: the lock is set before the page is drawn again, which a disabled button is not.
+ */
+export const useSimulationWrite = (): (<Answer>(write: SimulationWrite<Answer>) => Promise<Answer | undefined>) => {
+    const withToast = useGraphQLWithToast()
+    const isRunning = useRef(false)
+    return async <Answer>(write: SimulationWrite<Answer>): Promise<Answer | undefined> => {
+        if (isRunning.current) return undefined
+        isRunning.current = true
+        try {
+            const response = await withToast<Answer>(
+                () =>
+                    write.run().then(
+                        (data) => ({ success: true as const, data }),
+                        (error: unknown) => {
+                            const problem = toProblem(error)
+                            const code = problem?.code ?? "unknown"
+                            return { success: false as const, error: code, kind: code, message: problem?.message ?? "" }
+                        },
+                    ),
+                {
+                    showSuccessToast: write.done !== undefined,
+                    errorMessage: write.failed,
+                    ...(write.done === undefined ? {} : { successMessage: write.done }),
+                },
+            )
+            return response.success ? response.data : undefined
+        } finally {
+            isRunning.current = false
+        }
+    }
+}

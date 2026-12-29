@@ -36,3 +36,6 @@ export const appNameOf = (redirectUri: string): string =>
 /** True for an address the browser may be sent to: the back end gives only web addresses. */
 export const isWebAddress = (address: string): boolean =>
     URL.canParse(address) && ["http:", "https:"].includes(new URL(address).protocol)
+
+/** The choice that leaves an optional field of an action out. */
+export const NOTHING_CHOSEN = "none"

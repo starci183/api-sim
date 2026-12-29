@@ -14,7 +14,7 @@ export interface VendorSettingsValues {
 
 /** The settings form of one vendor. The poll that brings `values` keeps what the reader has already typed. */
 export const useVendorSettingsForm = (values: VendorSettingsValues): UseFormReturn<VendorSettingsValues> => {
-    const t = useTranslations("app.settings")
+    const t = useTranslations("workbench.settings")
     const schema = useMemo(
         () =>
             z.object({

@@ -1,22 +1,37 @@
-import { Stack } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
+import {
+    ACT_CLASS_NAME,
+    CONTROLS_CLASS_NAME,
+    LEAD_CLASS_NAME,
+    NOTICE_CLASS_NAME,
+    RECEIVED_CLASS_NAME,
+    REST_CLASS_NAME,
+    SCENARIO_CLASS_NAME,
+    WORKBENCH_CLASS_NAME,
+} from "./classNames"
 
-/** The parts of a vendor's workspace, from top to bottom. */
+/** The parts of a vendor's workbench. */
 type VendorWorkspaceProps = {
-    /** What must be said before the window. */
+    /** The thing one does as an invented person. */
+    readonly act: ReactNode
+    /** The missing webhook address, or nothing. */
     readonly notice: ReactNode
-    /** The vendor's screens, tabbed in the address. */
-    readonly window: ReactNode
+    readonly scenario: ReactNode
+    readonly received: ReactNode
     readonly controls: ReactNode
-    readonly log: ReactNode
 }
 
-/** The frame every vendor page stands in: warnings above the window, the control bar and the log under it. */
+/** The one frame of the five workbenches: two columns, or one in the order a phone reads them. */
 export const VendorWorkspace = (props: VendorWorkspaceProps): ReactElement => (
-    <Stack gap="section">
-        {props.notice}
-        {props.window}
-        {props.controls}
-        {props.log}
-    </Stack>
+    <div className={WORKBENCH_CLASS_NAME}>
+        <div className={LEAD_CLASS_NAME}>
+            <div className={ACT_CLASS_NAME}>{props.act}</div>
+            <div className={CONTROLS_CLASS_NAME}>{props.controls}</div>
+        </div>
+        <div className={REST_CLASS_NAME}>
+            <div className={SCENARIO_CLASS_NAME}>{props.scenario}</div>
+            <div className={NOTICE_CLASS_NAME}>{props.notice}</div>
+            <div className={RECEIVED_CLASS_NAME}>{props.received}</div>
+        </div>
+    </div>
 )
