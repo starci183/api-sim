@@ -1098,7 +1098,7 @@
           "fields": {
             "payload": {
               "label": "Tham số trong đường dẫn",
-              "hint": "Phần sau ?start= của đường dẫn tới bot: chữ không dấu, số, _ và -."
+              "hint": "Phần sau tham số start của đường dẫn tới bot: chữ không dấu, số, _ và -."
             }
           }
         },
