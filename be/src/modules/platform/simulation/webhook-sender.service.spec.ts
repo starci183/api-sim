@@ -15,7 +15,7 @@ import { SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
-import type { SimulationContext, SimulationWebhookOutcome } from "./simulation.contracts"
+import type { SimulationContext, SimulationWebhookOutcome } from "@modules/platform/simulation-vendor"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { WebhookAttemptService, type Tried } from "./webhook-attempt.service"
@@ -188,6 +188,34 @@ describe("WebhookSender retries", () => {
         ])
         expect(record.deliveries[0]).toMatchObject({ state: "failed", nextAttemptAt: null })
         expect(webhook.send).toHaveBeenCalledTimes(3)
+    })
+
+    it("tells the vendor the number of each planned try, and what the event was when it happened", async () => {
+        const { sender, clock, webhook, registry } = await build()
+        const bodies: Array<string> = []
+        webhook.send.mockImplementation((delivery) => {
+            bodies.push(Buffer.from(delivery.body, "base64").toString("utf8"))
+            return Promise.resolve(rejected)
+        })
+        const serialize = (payload: unknown, attempt: number) => Buffer.from(JSON.stringify({ payload, attempt }))
+        const { webhook: policy } = simulationVendor()
+        registry.get.mockReturnValue(simulationVendor({ webhook: policy && { ...policy, serialize } }))
+        const payload = { total: 1 }
+
+        sender.emit("sample", { ...event, payload })
+        await sender.settled()
+        payload.total = 2
+        await clock.schedule.mock.calls[0]?.[1]()
+
+        expect(bodies).toEqual(['{"payload":{"total":1},"attempt":1}', '{"payload":{"total":1},"attempt":2}'])
+    })
+
+    it("queues nothing for a vendor that sends no webhooks", async () => {
+        const { sender, record, registry } = await build()
+        registry.get.mockReturnValue(simulationVendor({ webhook: null }))
+
+        expect(sender.emit("sample", { ...event, url: "http://127.0.0.1:1/own" })).toBeNull()
+        expect(record.deliveries).toEqual([])
     })
 
     it("waits a sixtieth at fast speed", async () => {

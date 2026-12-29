@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import type { SimulationContext, SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRequest } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { googleSeed } from "./google-seed.policy"
 import { stopChannel, watch } from "./google-watch.policy"

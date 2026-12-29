@@ -7,6 +7,6 @@ export class LogResponse {
     @ApiProperty() readonly run!: string
     /** The lines, oldest first, secrets masked. */
     @ApiProperty({ type: "array", items: { type: "object" } }) readonly entries!: ReadonlyArray<SimulationLogEntry>
-    /** The sequence to ask after next time. */
+    /** The sequence to ask after next time, with the same `shop`. */
     @ApiProperty() readonly last!: number
 }

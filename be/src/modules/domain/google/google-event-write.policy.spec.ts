@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { googleSeed } from "./google-seed.policy"
 import { blankEvent, merged, timeFault } from "./google-event-write.policy"

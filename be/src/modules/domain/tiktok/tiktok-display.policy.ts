@@ -1,4 +1,4 @@
-import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { TiktokState, TiktokVideo } from "./tiktok.contracts"
 import { publicVideos, userView, videoView } from "./tiktok-account.policy"
 import { tiktokData, tiktokRefusal } from "./tiktok-answer.policy"

@@ -1,5 +1,4 @@
-import { noActionInput } from "./action-input.schema"
-import type { SimulationActionResult } from "./simulation.contracts"
+import { noActionInput, type SimulationActionResult } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
 import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"

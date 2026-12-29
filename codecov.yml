@@ -91,6 +91,7 @@ component_management:
         - "be/src/modules/platform/retry/**"
         - "be/src/modules/platform/sim-activity/**"
         - "be/src/modules/platform/simulation/**"
+        - "be/src/modules/platform/simulation-vendor/**"
       statuses:
         - type: project
           target: 75%

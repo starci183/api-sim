@@ -1,7 +1,7 @@
 import { isRecord } from "@modules/platform/primitives"
 import type { DeliveryFrame, DeliveryStage, SimActivityFrame, StateFrame } from "@modules/platform/sim-activity"
 import { shopOfConnection } from "./connection.policy"
-import type { SimulationLogEntry } from "./simulation.contracts"
+import type { SimulationLogEntry } from "./simulation-view.contracts"
 import type { StoredDelivery } from "./simulation-runtime.contracts"
 
 const CLOCK = "/_sim/clock"

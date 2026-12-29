@@ -4,7 +4,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { ZaloTokenPair } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloOauthError } from "./zalo-answer.policy"

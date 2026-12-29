@@ -8,7 +8,7 @@ import type {
     SimulationProbe,
     SimulationProbeQuery,
     SimulationRefusal,
-} from "./simulation.contracts"
+} from "@modules/platform/simulation-vendor"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import { WebhookAddressService } from "./webhook-address.service"
@@ -41,11 +41,17 @@ export class VendorWebhooksService {
         return this.probes.probe(vendorId, query, connection)
     }
 
+    /** Why the app may not take webhooks at this address, or null; nothing is sent or changed. */
+    async refusal(url: string): SimulationRefusal {
+        const allowed = await this.address.check(url)
+        return allowed.ok ? null : allowed.sentence
+    }
+
     /** Sets the address, empty for none, and values with it; answers why it was refused, or null. Waiting retries are dropped. */
     async point(vendorId: string, target: SimulationAppSettings, connection: string): SimulationRefusal {
         const { webhookUrl: url, values } = target
-        const allowed = url === "" ? null : await this.address.check(url)
-        if (allowed?.ok === false) return allowed.sentence
+        const refusal = url === "" ? null : await this.refusal(url)
+        if (refusal !== null) return refusal
         const record = this.store.vendor(vendorId, connection)
         record.settings = { webhookUrl: url, values: { ...record.settings.values, ...values } }
         this.dropRetries(vendorId, connection)

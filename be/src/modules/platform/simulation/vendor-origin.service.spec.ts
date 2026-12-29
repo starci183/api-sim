@@ -6,9 +6,13 @@ import { SIMULATION_OPTIONS } from "./simulation.decorators"
 import { VendorOriginsService } from "./vendor-origin.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 
-const build = async (vendorBasePort: number, overrides: Partial<SimulationOptions> = {}) => {
+const build = async (
+    vendorBasePort: number,
+    overrides: Partial<SimulationOptions> = {},
+    portOffset: number | null = 2,
+) => {
     const registry = mock<VendorRegistryService>()
-    const vendor = simulationVendor({ portOffset: 2, realHosts: ["a.example.com", "b.example.com"] })
+    const vendor = simulationVendor({ portOffset, realHosts: ["a.example.com", "b.example.com"] })
     registry.get.mockReturnValue(vendor)
     registry.all.mockReturnValue([vendor])
     const moduleRef = await Test.createTestingModule({
@@ -45,6 +49,16 @@ describe("VendorOrigins", () => {
         expect(origins.of("sample")).toBe("https://sample.sim.example.com")
         expect(origins.table()["https://a.example.com"]).toBe("https://sample.sim.example.com")
     })
+
+    it.each([{}, { vendorDomain: "sim.example.com" }])(
+        "has no address for a vendor without a port, with %j",
+        async (set) => {
+            const origins = await build(4911, set, null)
+
+            expect(origins.of("sample")).toBe("")
+            expect(origins.table()).toEqual({})
+        },
+    )
 
     it("asks for a free port with base 0 and then answers the bound one", async () => {
         const origins = await build(0)

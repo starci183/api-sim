@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { tiktokDress, tiktokId } from "./tiktok-account.policy"
 import type { TiktokState } from "./tiktok.contracts"
 import { TIKTOK_SEED_ACCOUNTS, TIKTOK_SEED_VIDEOS } from "./tiktok.templates"
