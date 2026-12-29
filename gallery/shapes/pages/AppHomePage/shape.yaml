@@ -8,10 +8,16 @@ purpose: Cửa vào công cụ; người đọc đăng nhập rồi đi tiếp t
 parts:
   sign-in:
     title: Thẻ đăng nhập
+    was: [band, doors]
     place: open
     actions: [Tiếp tục với Google, Đăng nhập, Tạo tài khoản]
     component: SurfaceCard
     pick: "card.choose.role:sign-in"
+    why: Đăng nhập là việc duy nhất của người chưa vào công cụ
+  session:
+    title: Người đang đăng nhập và nút đăng xuất
+    place: omitted
+    why: Người đã đăng nhập được đưa thẳng vào công cụ; Đăng xuất nằm ở menu của người đang dùng, chân thanh bên
 shapes:
   signed-out:
     title: Đăng nhập

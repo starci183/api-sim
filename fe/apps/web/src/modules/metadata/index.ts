@@ -1,4 +1,7 @@
+import "server-only"
 import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
+import type { ConsentVendorId } from "@/modules/types"
 
 /** The mark in front of every document title; the tool's own name, so it reads the same in every language. */
 const TITLE_MARK = "[api-sim]"
@@ -17,7 +20,11 @@ export const simMetadata = (title: string): Metadata => ({
 })
 
 /**
- * The metadata of a permission page: its title stands alone, and each language's title starts with the mark that says
+ * The metadata of one vendor's permission page: its title stands alone, and each language's title starts with the mark that says
  * the page is simulated.
  */
-export const consentMetadata = (title: string): Metadata => ({ ...simMetadata(title), title: { absolute: title } })
+export const consentMetadata = async (vendor: ConsentVendorId): Promise<Metadata> => {
+    const t = await getTranslations("app.consent")
+    const title = t(`titles.${vendor}`)
+    return { ...simMetadata(title), title: { absolute: title } }
+}

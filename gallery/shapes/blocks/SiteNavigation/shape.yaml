@@ -19,13 +19,9 @@ parts:
     pick: "menu.choose.placement:account"
 shapes:
   playing:
-    title: Đang đóng vai một người
+    title: Đã đăng nhập
     has: [places, person]
-    loading: false
-    widths: [1440]
-  no-profile:
-    title: Chưa chọn người đóng vai
-    has: [places, person]
+    covers: [đang đóng vai một người, chưa chọn người đóng vai]
     loading: false
     widths: [1440]
 considered: []

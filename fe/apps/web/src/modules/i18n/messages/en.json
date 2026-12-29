@@ -72,7 +72,6 @@
       "closeSheet": "Close",
       "playing": "The person you play",
       "noPerson": "No person chosen yet",
-      "account": "Account: {name}",
       "accountMenu": "Person played and account",
       "playingFake": "You are playing (made-up person)",
       "switchPerson": "Play someone else",
@@ -200,7 +199,7 @@
       "everyVendor": "All vendors",
       "search": "Search by target",
       "clearSearch": "Clear search",
-      "failedOnly": "Failures\u00a0only",
+      "failedOnly": "Failures only",
       "loadOlder": "Load older lines",
       "caption": "Lines: {count}, newest first",
       "noMatch": "No line matches the filters.",
@@ -382,9 +381,6 @@
       "signIn": "Sign in"
     },
     "signOut": {
-      "signedIn": "Signed in",
-      "submit": "Sign out",
-      "working": "Signing out",
       "failed": "You are still signed in"
     },
     "toast": {
@@ -697,7 +693,6 @@
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
       "errorHint": "The simulator does not answer. Check that it is running, then try again.",
-      "retry": "Try again",
       "empty": "Nothing yet",
       "actionsError": "The actions could not be read"
     },
@@ -711,11 +706,9 @@
     "act": {
       "action": "Action",
       "choosePerson": "Change",
-      "choosePersonLabel": "Change who you play",
       "failed": "Not done: {action}",
       "pictureButton": "Choose a picture",
       "pictureChosen": "A picture is chosen",
-      "pictureRemove": "Remove it",
       "placeholder": "Choose"
     },
     "actions": {
@@ -762,8 +755,7 @@
           }
         },
         "read": {
-          "label": "Read the messages",
-          "fields": {}
+          "label": "Read the messages"
         },
         "block": {
           "label": "Block the Page",
@@ -799,8 +791,7 @@
           }
         },
         "comments-delete": {
-          "label": "Delete a comment",
-          "fields": {}
+          "label": "Delete a comment"
         },
         "posts": {
           "label": "Publish a post",
@@ -823,24 +814,20 @@
         },
         "leads": {
           "label": "Fill in a lead form",
-          "role": "Customer filling in a form",
-          "fields": {}
+          "role": "Customer filling in a form"
         },
         "sign-in": {
           "label": "Grant access",
-          "role": "Manager of the Page",
-          "fields": {}
+          "role": "Manager of the Page"
         },
         "verify": {
-          "label": "Verify the webhook",
-          "fields": {}
+          "label": "Verify the webhook"
         }
       },
       "google": {
         "sign-in": {
           "label": "Grant access",
-          "role": "Owner of the Google account",
-          "fields": {}
+          "role": "Owner of the Google account"
         },
         "events": {
           "label": "Save an event",
@@ -852,8 +839,7 @@
           }
         },
         "events-delete": {
-          "label": "Cancel an event",
-          "fields": {}
+          "label": "Cancel an event"
         },
         "cells": {
           "label": "Edit a sheet",
@@ -876,19 +862,16 @@
           }
         },
         "files-delete": {
-          "label": "Delete a file",
-          "fields": {}
+          "label": "Delete a file"
         }
       },
       "tiktok": {
         "sign-in": {
           "label": "Grant access",
-          "role": "Owner of the TikTok account",
-          "fields": {}
+          "role": "Owner of the TikTok account"
         },
         "publish-finish": {
-          "label": "Finish a post",
-          "fields": {}
+          "label": "Finish a post"
         },
         "revoke": {
           "label": "Revoke access",
@@ -901,8 +884,7 @@
       },
       "zalo": {
         "sign-in": {
-          "label": "Grant access",
-          "fields": {}
+          "label": "Grant access"
         },
         "messages": {
           "label": "Send a message",
@@ -938,8 +920,7 @@
           }
         },
         "template-delivered": {
-          "label": "Report delivery",
-          "fields": {}
+          "label": "Report delivery"
         }
       }
     },

@@ -1,13 +1,34 @@
 import { Button, Heading, Page, Section, Stack, SurfaceCard, Text, type ListRowData } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { ConsentButtons } from "@/components/composites/ConsentButtons"
-import { ConsentTicks, type ConsentOption } from "@/components/composites/ConsentTicks"
-import { ConsentNotice } from "@/components/composites/ConsentNotice"
-import { ProfileDialog, type ProfileColorOption, type ProfileDialogForm } from "@/components/composites/ProfileDialog"
+import { ConsentButtons, type ConsentButtonsWords } from "@/components/composites/ConsentButtons"
+import { ConsentTicks, type ConsentOption, type ConsentTicksWords } from "@/components/composites/ConsentTicks"
+import { ConsentNotice, type ConsentNoticeWords } from "@/components/composites/ConsentNotice"
+import {
+    ProfileDialog,
+    type ProfileColorOption,
+    type ProfileDialogForm,
+    type ProfileDialogWords,
+} from "@/components/composites/ProfileDialog"
 import { SiteBrand } from "@/components/composites/SiteBrand"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import type { ConsentVendorId } from "@/modules/types"
-import type { ConsentCardWords } from "./words"
+
+/** The words of the card. */
+export interface ConsentCardWords
+    extends ProfileDialogWords, ConsentTicksWords, ConsentButtonsWords, ConsentNoticeWords {
+    readonly brand: string
+    readonly eyebrow: string
+    readonly question: string
+    readonly questionPick: string
+    readonly playing: string
+    readonly change: string
+    readonly people: string
+    readonly create: string
+    readonly accountTitle: string
+    readonly note: string
+    readonly failedTitle: string
+    readonly unusableTitle: string
+}
 
 /** The arrangements of the card: the request, the choice of a person, and nothing to answer. */
 export type ConsentCardShape = "request" | "picking" | "unusable"

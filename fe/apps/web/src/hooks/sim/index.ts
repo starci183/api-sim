@@ -2,6 +2,7 @@
 export { useAccount } from "./useAccount"
 export { appNameOf } from "./sim.shared"
 export { useConsent, type Consent } from "./useConsent"
+export { useConsentWords } from "./useConsentWords"
 export { useCurrentProfile } from "./useCurrentProfile"
 export { useIsPhone } from "./useIsPhone"
 export { useIsVendorDown } from "./useIsVendorDown"

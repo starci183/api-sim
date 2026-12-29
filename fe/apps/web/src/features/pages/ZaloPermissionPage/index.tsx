@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { getTranslations } from "next-intl/server"
 import type { ReactElement } from "react"
 import { consentMetadata } from "@/modules/metadata"
 import { ZaloPermissionPageBase } from "./component"
@@ -10,8 +9,7 @@ type ZaloPermissionPageProps = {
 }
 
 /** The document title of this page. */
-export const zaloPermissionPageMetadata = async (): Promise<Metadata> =>
-    consentMetadata((await getTranslations("app.consent.titles"))("zalo"))
+export const zaloPermissionPageMetadata = (): Promise<Metadata> => consentMetadata("zalo")
 
 /** The permission page the vendor port sends a person to. */
 export const ZaloPermissionPage = async (props: ZaloPermissionPageProps): Promise<ReactElement> => {

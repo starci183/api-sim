@@ -2,13 +2,12 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { appNameOf, useConsent, useIsPhone, useProfileEditor, type Consent } from "@/hooks/sim"
+import { appNameOf, useConsent, useConsentWords, useIsPhone, useProfileEditor, type Consent } from "@/hooks/sim"
 import { CONSENT_VENDORS, PROFILE_COLORS, PROFILE_TONES, scopeKey, scopeName } from "@/modules/config"
 import { mapSlot } from "@/hooks/slot"
 import { APP_ROUTES } from "@/modules/routes"
 import type { ConsentVendorId, SimulationProfile } from "@/modules/types"
 import { ConsentCardBase, type ConsentCardShape, type ConsentCardView, type ConsentFace } from "./component"
-import { wordsOf } from "./words"
 
 /** Which vendor's page it is, and the request the address names. */
 type ConsentCardProps = {
@@ -105,7 +104,7 @@ export const ConsentCard = (props: ConsentCardProps): ReactElement => {
     const t = useTranslations("app.consent")
     const isPhone = useIsPhone()
     const people = useTranslations("app.profiles")
-    const brand = useTranslations("app.landing")("brand")
+    const words = useConsentWords(props.vendor)
     const consent = useConsent(props.vendor, props.requestId)
     const editor = useProfileEditor(consent.person.pick)
     const { person, grants } = consent
@@ -116,7 +115,7 @@ export const ConsentCard = (props: ConsentCardProps): ReactElement => {
             shape={shapeOf(consent)}
             props={{
                 vendor: props.vendor,
-                words: wordsOf(t, people, brand, props.vendor),
+                words,
                 isLoading,
                 cause: consent.stage === "failed" ? "server" : "request",
                 ...factsOf(t, props.vendor, consent),

@@ -77,7 +77,10 @@ export const useActionWords = (
     }
     return {
         labelOf: (action) => (t.has(`actions.${action.id}.label`) ? t(`actions.${action.id}.label`) : action.id),
-        roleOf: (action) => (t.has(`actions.${action.id}.role`) ? t(`actions.${action.id}.role`) : ""),
+        roleOf: (action) => {
+            const path = `actions.${vendor}.${action.id.slice(vendor.length + 1)}.role`
+            return t.has(path) ? t(path) : ""
+        },
         fieldOf: (action, state, { codePrefix, kind }) => {
             const { field, value } = state
             const choices = field.source === PROFILES_SOURCE ? [] : choicesOf(action, state)
