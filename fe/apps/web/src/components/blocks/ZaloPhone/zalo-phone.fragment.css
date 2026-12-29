@@ -1,0 +1,288 @@
+/* The chat of a Zalo Official Account on an iPhone, measured on a screen of 414 by 896 points. One point is one pixel. */
+.zalo-phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #e3e9f0;
+    color: #111;
+}
+
+.zalo-phone button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.zalo-phone button:disabled {
+    cursor: default;
+}
+
+.zalo-phone button:focus-visible {
+    outline: 2px solid #0068ff;
+    outline-offset: -2px;
+    border-radius: 8px;
+}
+
+.zalo-phone__header {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    box-sizing: border-box;
+    height: 92px;
+    padding: 0 7px 0 7px;
+    background: linear-gradient(90deg, #0284fe, #00abf3);
+    color: #fff;
+}
+
+.zalo-phone__header button {
+    width: 46.5px;
+    height: 44px;
+}
+
+.zalo-phone__header button:focus-visible {
+    outline-color: #fff;
+}
+
+.zalo-phone__header .zalo-phone__back button {
+    width: 44px;
+}
+
+.zalo-phone__header svg,
+.zalo-phone form svg,
+.zalo-phone__follow svg,
+.zalo-phone__heart svg {
+    display: block;
+    flex: none;
+}
+
+.zalo-phone__title {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding-left: 2.5px;
+}
+
+.zalo-phone__name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 26px;
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+}
+
+.zalo-phone__kind {
+    color: rgb(255 255 255 / 70%);
+    font-size: 13px;
+    line-height: 14px;
+    letter-spacing: -0.44px;
+}
+
+.zalo-phone .zalo-phone__follow {
+    flex: none;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    border-bottom: 0.5px solid #cdd3da;
+    background: #fff;
+    color: #222;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.5px;
+}
+
+/* The scroller is turned round, so it opens at its end and stays there when a message comes. */
+.zalo-phone__thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.zalo-phone__talk {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 9.5px;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 12px 12.5px 50px 13px;
+}
+
+.zalo-phone__talk > :first-child {
+    margin-top: auto;
+}
+
+.zalo-phone__welcome {
+    flex: none;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    letter-spacing: -0.31px;
+}
+
+.zalo-phone__welcome-words {
+    padding: 14px 10.5px 11.5px;
+    font-size: 16px;
+    line-height: 24.25px;
+    white-space: pre-line;
+}
+
+.zalo-phone__welcome-title {
+    margin: 0 0 9px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0;
+}
+
+.zalo-phone .zalo-phone__welcome-act {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 47px;
+    padding: 0 17px 0 12.5px;
+    border-top: 0.5px solid #dcdfe3;
+    font-size: 16px;
+    text-align: start;
+    letter-spacing: -0.44px;
+}
+
+.zalo-phone__welcome-act svg {
+    margin-bottom: 5px;
+}
+
+.zalo-phone__group {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 4.5px;
+    align-items: flex-start;
+    padding-left: 29px;
+    position: relative;
+}
+
+.zalo-phone__group[data-side="person"] {
+    align-items: flex-end;
+    padding-left: 60px;
+    margin: -1.5px 0 0.5px;
+}
+
+.zalo-phone__avatar {
+    position: absolute;
+    top: 0;
+    left: -1px;
+}
+
+.zalo-phone__avatar svg {
+    display: block;
+}
+
+.zalo-phone__bubble {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 310px;
+    padding: 11px 8px 11.5px 12px;
+    border: 0.5px solid #cfd5dc;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 17px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    letter-spacing: -0.5px;
+}
+
+.zalo-phone__group[data-side="person"] .zalo-phone__bubble {
+    padding: 11px 12px 11.5px 10.5px;
+    border-color: #b7cdd9;
+    background: #d0f0fe;
+}
+
+.zalo-phone__time {
+    display: block;
+    color: #9a9fa4;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.05px;
+    margin: 7.5px 0 -5px;
+}
+
+.zalo-phone__heart {
+    position: absolute;
+    right: 3px;
+    bottom: -16px;
+    color: #4a4a4a;
+    filter: drop-shadow(0 0.5px 1px rgb(0 0 0 / 28%));
+}
+
+.zalo-phone form {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: 82.5px;
+    padding: 0 0 34px 2px;
+    border-top: 0.5px solid #d5dade;
+    background: #fff;
+    color: #555;
+}
+
+.zalo-phone form button {
+    flex: none;
+    width: 48px;
+    height: 48px;
+}
+
+.zalo-phone form button:first-child {
+    width: 44px;
+}
+
+.zalo-phone form button:last-child {
+    width: 54px;
+    padding-left: 4px;
+}
+
+.zalo-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 0 0 2px;
+    border: 0;
+    background: none;
+    color: #111;
+    font: inherit;
+    font-size: 17px;
+    outline: none;
+    letter-spacing: -0.35px;
+}
+
+.zalo-phone input::placeholder {
+    color: #a0a5aa;
+    opacity: 1;
+}
+
+/* The spacing of the letters above fits Inter to the widths of the system font; on Apple's own devices that font stands here itself. */
+@supports (font: -apple-system-body) {
+    .zalo-phone,
+    .zalo-phone * {
+        letter-spacing: normal;
+    }
+}

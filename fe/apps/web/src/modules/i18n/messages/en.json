@@ -199,7 +199,7 @@
       "everyVendor": "All vendors",
       "search": "Search by target",
       "clearSearch": "Clear search",
-      "failedOnly": "Failures\u00a0only",
+      "failedOnly": "Failures only",
       "loadOlder": "Load older lines",
       "caption": "Lines: {count}, newest first",
       "noMatch": "No line matches the filters.",
@@ -1431,6 +1431,73 @@
           "signaturePrefix": "Puts mac= before the signature.",
           "appSecret": "The app uses it to get a token."
         }
+      }
+    }
+  },
+  "phones": {
+    "zalo": {
+      "back": "Back",
+      "verified": "Verified account",
+      "accountKind": "Official Account",
+      "info": "Account details",
+      "call": "Call",
+      "menu": "Menu",
+      "follow": "Follow",
+      "thread": "Zalo chat",
+      "react": "React with a heart",
+      "sticker": "Stickers",
+      "placeholder": "Message",
+      "more": "More",
+      "record": "Record a voice message",
+      "picture": "Send a picture",
+      "send": "Send"
+    },
+    "messenger": {
+      "back": "Back",
+      "kind": "Business chat",
+      "privacy": "Business chats and your privacy",
+      "unfollow": "Unfollow",
+      "info": "Info",
+      "profile": "View profile",
+      "sent": "{minutes, plural, =0 {Sent just now} other {Sent #m ago}}",
+      "thread": "Messenger chat",
+      "add": "More",
+      "camera": "Take a picture",
+      "picture": "Send a picture",
+      "record": "Record a voice message",
+      "placeholder": "Message",
+      "emoji": "Emoji",
+      "like": "Like",
+      "send": "Send"
+    }
+  },
+  "preview": {
+    "title": "Simulated phones",
+    "shop": "Tiệm Mẫu",
+    "initials": "TM",
+    "zalo": {
+      "title": "Zalo OA",
+      "welcome": {
+        "title": "Tiệm Mẫu on Zalo",
+        "text": "Hello Nguyen Thi An\nThe shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can.",
+        "act": "I need some advice"
+      },
+      "lines": {
+        "received": "We have your message, one moment please.",
+        "ask": "Is the T-shirt left in M?",
+        "again": "We have your message, one moment please.",
+        "greeting": "Hello from Tiệm Mẫu. The cotton T-shirt is in stock in white, black and blue.",
+        "offer": "One shirt is 150,000đ, and two ship for free. Which colour would you like?"
+      }
+    },
+    "messenger": {
+      "title": "Messenger",
+      "category": "Shop",
+      "lines": {
+        "hello": "Hi, is the white T-shirt left in M?",
+        "answer": "Yes, it is.",
+        "price": "It is 150,000đ and ships today.",
+        "order": "I will take one"
       }
     }
   }

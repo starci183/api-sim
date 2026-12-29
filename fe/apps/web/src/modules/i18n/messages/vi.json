@@ -199,7 +199,7 @@
       "everyVendor": "Mọi hãng",
       "search": "Tìm theo đích",
       "clearSearch": "Xoá ô tìm",
-      "failedOnly": "Chỉ\u00a0lỗi",
+      "failedOnly": "Chỉ lỗi",
       "loadOlder": "Xem dòng cũ hơn",
       "caption": "{count} dòng, mới nhất ở trên",
       "noMatch": "Không có dòng nào khớp bộ lọc.",
@@ -1431,6 +1431,73 @@
           "signaturePrefix": "Thêm mac= trước chữ ký.",
           "appSecret": "App dùng để đổi mã lấy token."
         }
+      }
+    }
+  },
+  "phones": {
+    "zalo": {
+      "back": "Quay lại",
+      "verified": "Tài khoản đã xác thực",
+      "accountKind": "Tài khoản OA",
+      "info": "Thông tin tài khoản",
+      "call": "Gọi điện",
+      "menu": "Danh mục",
+      "follow": "Quan tâm",
+      "thread": "Cuộc trò chuyện Zalo",
+      "react": "Thả tim",
+      "sticker": "Nhãn dán",
+      "placeholder": "Tin nhắn",
+      "more": "Thêm",
+      "record": "Ghi âm",
+      "picture": "Gửi ảnh",
+      "send": "Gửi"
+    },
+    "messenger": {
+      "back": "Quay lại",
+      "kind": "Trò chuyện với doanh nghiệp",
+      "privacy": "Quyền riêng tư khi chat với doanh nghiệp",
+      "unfollow": "Bỏ theo dõi",
+      "info": "Thông tin",
+      "profile": "Xem trang",
+      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
+      "thread": "Cuộc trò chuyện Messenger",
+      "add": "Thêm",
+      "camera": "Chụp ảnh",
+      "picture": "Gửi ảnh",
+      "record": "Ghi âm",
+      "placeholder": "Nhắn tin",
+      "emoji": "Biểu tượng cảm xúc",
+      "like": "Thích",
+      "send": "Gửi"
+    }
+  },
+  "preview": {
+    "title": "Điện thoại giả lập",
+    "shop": "Tiệm Mẫu",
+    "initials": "TM",
+    "zalo": {
+      "title": "Zalo OA",
+      "welcome": {
+        "title": "Tiệm Mẫu trên Zalo",
+        "text": "Xin chào Nguyen Thi An\nTiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể.",
+        "act": "Tôi cần tư vấn"
+      },
+      "lines": {
+        "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
+        "ask": "Áo thun còn size M không?",
+        "again": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
+        "greeting": "Dạ Tiệm Mẫu chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
+        "offer": "Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?"
+      }
+    },
+    "messenger": {
+      "title": "Messenger",
+      "category": "Cửa hàng",
+      "lines": {
+        "hello": "Shop ơi, áo thun trắng còn size M không ạ?",
+        "answer": "Dạ còn ạ.",
+        "price": "Áo giá 150.000đ, giao trong ngày.",
+        "order": "Mình lấy một chiếc"
       }
     }
   }

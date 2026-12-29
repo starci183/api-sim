@@ -80,3 +80,4 @@ export type {
     McpSetupView,
     McpToolsView,
 } from "./mcp"
+export type { PhoneScreen, SidedMessage } from "./phone"
