@@ -114,6 +114,11 @@
 
 .instagram-phone__head .instagram-phone__name {
     max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
     margin-top: 12px;
     font-size: 20px;
     line-height: 25px;
