@@ -836,3 +836,36 @@
     width: 18px;
     height: 18px;
 }
+
+/* Sizes laid beside the recordings once more. */
+.bank-vietinbank.bank-phone .bank-phone__home .bank-phone__acts {
+    padding: 0 7px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__act {
+    min-height: 97px;
+    font-size: 14px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__act .bank-phone__tile,
+.bank-vietinbank.bank-phone .bank-phone__act .bank-phone__tile svg {
+    width: 26px;
+    height: 26px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__bar {
+    height: 80px;
+    bottom: 20px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-source {
+    min-height: 81px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__list .bank-phone__item {
+    min-height: 65px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__bar {
+    align-items: center;
+}
