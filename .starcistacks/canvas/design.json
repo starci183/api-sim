@@ -1,6 +1,9 @@
 {
-    "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "profiles", "vendor"],
+    "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "preview", "profiles", "vendor"],
     "pages": {
+        "preview/messenger": { "status": "drafted" },
+        "preview/instagram": { "status": "drafted" },
+        "preview/page": { "status": "drafted" },
         "vendor/setup-zalo": { "status": "drafted" },
         "vendor/setup-zalo-390": { "status": "drafted" },
         "vendor/setup-sepay": { "status": "drafted" },
@@ -32,6 +35,7 @@
         "vendor/workbench-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "vendor/workbench-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "vendor/preview": { "status": "drafted" },
+        "vendor/preview-zoom": { "status": "drafted" },
         "vendor/preview-no-webhook": { "status": "drafted" },
         "vendor/preview-fault": { "status": "drafted" },
         "connect/ai": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
