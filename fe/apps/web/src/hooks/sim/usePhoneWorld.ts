@@ -15,6 +15,8 @@ export interface PhoneWorld {
     /** The id and the name of the played person; empty strings until they are read. */
     readonly personId: string
     readonly person: string
+    /** Their phone number; an empty string until it is read. */
+    readonly phone: string
     /** The vendor's own data, to be read with `modules/vendor-state`. */
     readonly state: unknown
     /** The id of the shop on screen; an empty string until it is read. */
@@ -40,6 +42,7 @@ export const usePhoneWorld = (vendor: VendorId, isLive: boolean): PhoneWorld => 
         isDown: slot.isError === true,
         personId: profile?.id ?? "",
         person: profile?.name ?? "",
+        phone: profile?.phone ?? "",
         state: view?.state,
         shop: view?.shop ?? "",
         origin: view?.origin ?? "",

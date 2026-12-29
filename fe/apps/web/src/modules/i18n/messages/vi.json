@@ -93,7 +93,8 @@
         "sales": "Bán hàng và thanh toán"
       },
       "collapse": "Thu nhỏ menu",
-      "expand": "Mở rộng menu"
+      "expand": "Mở rộng menu",
+      "ownerNow": "Đang là {name}, chủ trang"
     },
     "code": {
       "copy": "Chép",
@@ -975,6 +976,28 @@
               "none": "Không, nhắn riêng cho khách"
             }
           }
+        },
+        "comments-reply": {
+          "label": "Trang trả lời bình luận",
+          "role": "Chủ Trang",
+          "fields": {
+            "message": {
+              "label": "Câu trả lời"
+            }
+          }
+        },
+        "comments-hide": {
+          "label": "Trang ẩn bình luận",
+          "role": "Chủ Trang",
+          "fields": {
+            "hidden": {
+              "label": "Trang làm gì",
+              "choices": {
+                "true": "Ẩn",
+                "false": "Bỏ ẩn"
+              }
+            }
+          }
         }
       },
       "google": {
@@ -1119,6 +1142,55 @@
           "fields": {
             "profileId": {
               "label": "Gửi cho khách"
+            }
+          }
+        },
+        "read": {
+          "label": "Khách xem tin",
+          "role": "Khách của OA Tiệm Mẫu"
+        },
+        "press": {
+          "label": "Khách bấm nút",
+          "role": "Khách của OA Tiệm Mẫu",
+          "fields": {
+            "buttonId": {
+              "label": "Nút"
+            }
+          }
+        },
+        "share-info": {
+          "label": "Khách gửi thông tin",
+          "role": "Khách của OA Tiệm Mẫu",
+          "fields": {
+            "messageId": {
+              "label": "Tin xin thông tin"
+            },
+            "name": {
+              "label": "Họ tên"
+            },
+            "phone": {
+              "label": "Số điện thoại"
+            },
+            "address": {
+              "label": "Địa chỉ"
+            },
+            "ward": {
+              "label": "Phường, xã"
+            },
+            "city": {
+              "label": "Tỉnh, thành phố"
+            },
+            "birthday": {
+              "label": "Ngày sinh",
+              "hint": "Viết như 30/10/1999. Có thể bỏ trống."
+            },
+            "gender": {
+              "label": "Giới tính",
+              "none": "Không ghi",
+              "choices": {
+                "male": "Nam",
+                "female": "Nữ"
+              }
             }
           }
         }
@@ -1324,7 +1396,8 @@
       "said": "{person}: {text}",
       "bot": "Bot",
       "picture": "Ảnh hoặc tệp",
-      "button": "{text} (tin {message})"
+      "button": "{text} (tin {message})",
+      "asked": "{title}, lúc {time}"
     },
     "lacks": {
       "sepay": {
@@ -1354,7 +1427,9 @@
       },
       "zalo": {
         "signInRequests": "App của bạn chưa mở trang xin quyền của Zalo.",
-        "templateMessages": "App chưa gửi tin theo mẫu nào còn chờ báo."
+        "templateMessages": "App chưa gửi tin theo mẫu nào còn chờ báo.",
+        "conversations_messages": "App chưa gửi người này tin xin thông tin nào, hoặc họ đã trả lời hết.",
+        "conversations_messages_buttons": "App chưa gửi người này tin có nút hỏi nào."
       },
       "telegram": {
         "bots_chats": "Bot chưa ở nhóm nào.",
@@ -1405,7 +1480,7 @@
         "meta": {
           "unsubscribed": "App chưa đăng ký nhận {field} của Trang này. App cần gọi POST /{page}/subscribed_apps với subscribed_fields={field}, rồi bạn làm lại.",
           "read": "Khách không có tin chưa đọc nào của Trang nên Meta không báo gì.",
-          "instagram": "Với Instagram, Meta chỉ báo bình luận mới; bài đăng, sửa và xoá bình luận thì không.",
+          "instagram": "Với Instagram, Meta chỉ báo bình luận mới; bài đăng, sửa, ẩn và xoá bình luận thì không.",
           "never": "Meta không báo cho app khi khách chặn hay bỏ chặn Trang."
         },
         "google": {
@@ -1417,7 +1492,8 @@
           "inbox": "Video đã vào hộp thư TikTok của người này. TikTok chỉ báo khi họ đăng: làm việc này thêm lần nữa."
         },
         "zalo": {
-          "follow": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
+          "follow": "Khách đã ở sẵn trạng thái này nên Zalo không báo.",
+          "read": "Khách không có tin mới nào của OA nên Zalo không báo."
         },
         "sample": "Đây là câu trả lời mẫu, chỉ hiện trên màn hình. App không nhận được gì."
       }
@@ -1597,6 +1673,12 @@
         "comments_page_reply": {
           "title": "Trang trả lời bình luận",
           "text": "Trang trả lời bình luận: {text}"
+        },
+        "feed_comment_hide": {
+          "title": "Trang ẩn bình luận"
+        },
+        "feed_comment_unhide": {
+          "title": "Trang bỏ ẩn bình luận"
         }
       },
       "google": {
@@ -1667,6 +1749,12 @@
         },
         "unfollow": {
           "title": "Khách bỏ quan tâm OA"
+        },
+        "oa_send_list": {
+          "title": "OA gửi thẻ"
+        },
+        "user_submit_info": {
+          "title": "Khách gửi thông tin"
         }
       },
       "telegram": {
@@ -1794,7 +1882,11 @@
       "enlarge": "Phóng to",
       "reduce": "Thu nhỏ",
       "sampleTitle": "Máy giả lập trả lời thay app",
-      "sample": "Trả lời mẫu"
+      "sample": "Trả lời mẫu",
+      "owner": "Chủ trang",
+      "seen": "Báo đã xem khi khách mở cuộc trò chuyện",
+      "seenHint": "Tắt để thử lúc khách chưa xem. Khách nhắn lại thì Zalo vẫn báo đã xem.",
+      "castAll": "Vào vai"
     },
     "quick": {
       "telegram": {
@@ -2162,6 +2254,22 @@
         "smile": "Mặt cười",
         "thanks": "Trái tim",
         "ok": "Đồng ý"
+      },
+      "place": "Vị trí của bạn",
+      "request": {
+        "share": "Chia sẻ thông tin",
+        "shared": "Đã chia sẻ thông tin",
+        "close": "Đóng",
+        "send": "Gửi cho {account}",
+        "name": "Họ tên",
+        "phone": "Số điện thoại",
+        "address": "Địa chỉ",
+        "ward": "Phường, xã",
+        "city": "Tỉnh, thành phố",
+        "birthday": "Ngày sinh, có thể bỏ trống",
+        "gender": "Giới tính, có thể bỏ trống",
+        "male": "Nam",
+        "female": "Nữ"
       }
     },
     "messenger": {
@@ -2234,7 +2342,11 @@
       "send": "Gửi bình luận",
       "answering": "Đang trả lời {name}",
       "comments": "{count, plural, other {# bình luận}}",
-      "screen": "Trang Facebook"
+      "screen": "Trang Facebook",
+      "hide": "Ẩn",
+      "unhide": "Bỏ ẩn",
+      "hidden": "Đã ẩn",
+      "hint": "Bấm Trả lời ở một bình luận để viết với tên {name}."
     },
     "bank": {
       "label": "App ngân hàng của khách",

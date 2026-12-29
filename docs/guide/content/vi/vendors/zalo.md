@@ -40,10 +40,33 @@ Mở **Zalo** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu c
 | `user_send_<kind>`      | Khách nhắn            |
 | `oa_send_<kind>`        | OA nhắn               |
 | `user_seen_message`     | Khách đọc             |
+| `user_submit_info` | Khách gửi thông tin OA xin |
 | `follow`, `unfollow`    | Theo dõi, bỏ theo dõi |
 | `user_received_message` | Tin mẫu đã đến        |
 
 Thân có `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `event_name`, `timestamp`. Tin mẫu có sẵn: `500001` (`customer_name`, `date`, `code`), `500002` (`customer_name`, `amount`); `500003` đang chờ duyệt.
+
+`user_seen_message` chỉ đi khi khách xem tin **app của bạn** đã gửi, mỗi tin một lần, kèm `message.msg_ids`. Ở tab **Preview**, tin được xem ngay khi nó hiện trên điện thoại của người đang đóng vai. Muốn thử lúc khách chưa xem, mở **Việc khác** và tắt **Báo đã xem khi khách mở cuộc trò chuyện**.
+
+## Tin có nút và tin xin thông tin
+
+`POST /v3.0/oa/message/cs` nhận thêm hai loại tin:
+
+- **Tin có nút**: `message.text` cùng `attachment.payload.buttons`, tối đa 5 nút. `oa.query.show` và `oa.query.hide` gửi `payload` về app như một tin `user_send_text` khi khách bấm; loại `hide` không hiện trong cuộc trò chuyện. `oa.open.url`, `oa.open.phone`, `oa.open.sms` mở thứ khác trên máy khách và không gửi webhook nào.
+- **Tin xin thông tin**: `template_type` là `request_user_info`, một phần tử có `title`, `subtitle`, `image_url`. Khách điền và gửi thì app nhận `user_submit_info`; sau đó `GET /v3.0/oa/user/detail` có `shared_info`.
+
+```json
+{
+  "recipient": { "user_id": "<user_id>" },
+  "message": {
+    "text": "Bạn cần tiệm giúp gì ạ?",
+    "attachment": {
+      "type": "template",
+      "payload": { "buttons": [{ "title": "Đặt lịch", "type": "oa.query.show", "payload": "Đặt lịch" }] }
+    }
+  }
+}
+```
 
 ## Hành động
 
@@ -53,6 +76,9 @@ Mở **Zalo** trên menu, tab **Làm thử**: chọn việc, điền biểu mẫ
 | ------------------ | --------------------------------- | --------------------------------------------- | -------------------------------------------------------------------- |
 | **Cấp quyền app**  | `sign-in`                         | `{"requestId", "allow"}`                      | Đồng ý cấp quyền                                                     |
 | **Khách nhắn tin** | `messages`                        | `{"profileId", "kind"?, "text"?, "picture"?}` | Khách nhắn; `kind` là `text`, `image`, `sticker`, `file`, `location` |
+| **Khách xem tin** | `read` | `{"profileId"}` | Khách xem các tin mới của OA |
+| **Khách bấm nút** | `press` | `{"profileId", "buttonId"}` | Bấm một nút `oa.query.show` hoặc `oa.query.hide` |
+| **Khách gửi thông tin** | `share-info` | `{"profileId", "messageId", "name", "phone", "address", "ward", "city", "birthday"?, "gender"?}` | Trả lời tin xin thông tin; ngày sinh viết như `30/10/1999`, giới tính là `male` hoặc `female` |
 | **Quan tâm OA**    | `follow`                          | `{"profileId", "following"?}`                 | Theo dõi hoặc bỏ                                                     |
 | **Báo tin đã tới** | `template-delivered`              | `{"messageId"}`                               | Đánh dấu tin mẫu đã đến                                              |
 
@@ -135,6 +161,7 @@ curl -X POST http://127.0.0.1:4915/v3.0/oa/message/cs -H 'access_token: <access_
 
 - Lỗi trả HTTP 200 với `error` âm, ví dụ `-220` token hết hạn, `-213` chưa theo dõi, `-230` quá 7 ngày. Các số là **suy đoán**, cũng như hạn mức tin mẫu 500 mỗi ngày.
 - Tài liệu tin mẫu mới của Zalo chưa được đối chiếu lại.
+- Tên sự kiện `oa_send_text` cho tin có nút và `oa_send_list` cho tin xin thông tin là **suy đoán**: tài liệu của Zalo không nói rõ. Mã lỗi khi nút sai hoặc quá dài cũng vậy.
 - Không huỷ đăng ký webhook khi lỗi.
 - Hạn mức tin mẫu chỉ giảm, không tự đầy lại khi sang ngày. Reset hãng để đầy lại.
 - Tải tệp lên nhận cả `text/plain`. Zalo thật có thể chỉ nhận PDF và Word, chưa đối chiếu lại.

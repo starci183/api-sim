@@ -28,22 +28,32 @@ const textIn = (item: Item, key: string): string => {
 /** Where a thing keeps its own name, in the order they are tried. */
 const NAME_KEYS: ReadonlyArray<string> = ["name", "summary", "title", "message", "text"]
 
+/** The chat these messages lie in is with the person of the form. */
+const isOwnChat = (above: Found["above"], values: ActionValues): boolean =>
+    above.conversations?.profileId === values.profileId
+
 /** Which things of a list can still be chosen, by themselves and what they lie in; a list that is not here offers all it holds. */
-const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item, above: Found["above"]) => boolean> = new Map(
-    Object.entries({
-        posts: (post: Item) => post.status === "published",
-        files: (file: Item) => file.trashed !== true,
-        "calendars.events": (event: Item) => event.status !== "cancelled",
-        publishes: (publish: Item) =>
-            ["PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD", "SEND_TO_USER_INBOX"].includes(textIn(publish, "status")),
-        templateMessages: (message: Item) => message.deliveredAt === null,
-        // the private chat of a person is what an open choice means
-        "bots.chats": (chat: Item) => chat.type === "group",
-        "bots.chats.messages": (message: Item) => message.service === null,
-        "bots.chats.messages.buttons": (button: Item, above: Found["above"]) =>
-            button.kind === "callback" && above["bots.chats"]?.botStatus === "member",
-    }),
-)
+const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item, above: Found["above"], values: ActionValues) => boolean> =
+    new Map(
+        Object.entries({
+            posts: (post: Item) => post.status === "published",
+            files: (file: Item) => file.trashed !== true,
+            "calendars.events": (event: Item) => event.status !== "cancelled",
+            publishes: (publish: Item) =>
+                ["PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD", "SEND_TO_USER_INBOX"].includes(textIn(publish, "status")),
+            templateMessages: (message: Item) => message.deliveredAt === null,
+            // a person answers only what the account sent to them, and once
+            "conversations.messages": (message: Item, above: Found["above"], values: ActionValues) =>
+                message.kind === "request" && textIn(message, "answeredAt") === "" && isOwnChat(above, values),
+            "conversations.messages.buttons": (button: Item, above: Found["above"], values: ActionValues) =>
+                textIn(button, "type").startsWith("oa.query.") && isOwnChat(above, values),
+            // the private chat of a person is what an open choice means
+            "bots.chats": (chat: Item) => chat.type === "group",
+            "bots.chats.messages": (message: Item) => message.service === null,
+            "bots.chats.messages.buttons": (button: Item, above: Found["above"]) =>
+                button.kind === "callback" && above["bots.chats"]?.botStatus === "member",
+        }),
+    )
 
 /** What a list means while nothing of it is chosen, where that is not all of it. */
 const MEANT_WHEN_OPEN: ReadonlyMap<string, (parent: Item | undefined, values: ActionValues) => boolean> = new Map([
@@ -116,7 +126,9 @@ export const optionsOf = (
     const canBeChosen = CAN_BE_CHOSEN.get(field.source)
     const options = walk(data.state, field.source)
         .filter((each) => isUnderChoice(each, field, fields, values))
-        .filter((each) => canBeChosen === undefined || (isItem(each.value) && canBeChosen(each.value, each.above)))
+        .filter(
+            (each) => canBeChosen === undefined || (isItem(each.value) && canBeChosen(each.value, each.above, values)),
+        )
         .flatMap((each) => optionOf(each.value) ?? [])
     return [...new Map(options.map((each) => [each.value, each] as const)).values()]
 }

@@ -384,6 +384,21 @@
     font-size: 13px;
 }
 
+/* A hidden comment stands for its writer and for the Page alone. */
+.facebook-phone__comment[data-hidden="true"] .facebook-phone__balloon {
+    opacity: 0.55;
+}
+
+/* What stands in the place of the field while the Page answers nobody. */
+.facebook-phone__hint {
+    flex: none;
+    padding: 12px 16px 34px;
+    border-top: 1px solid #e4e6eb;
+    color: #65686c;
+    font-size: 13px;
+    line-height: 18px;
+}
+
 .facebook-phone form {
     display: flex;
     flex: none;

@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { groupsBySide, initialsOf, usePhoneDraft, useZaloTalk, useZaloTray } from "@/hooks/phone"
+import { groupsBySide, initialsOf, usePhoneDraft, useZaloDetails, useZaloTalk, useZaloTray } from "@/hooks/phone"
 import { useVendorAccount } from "@/hooks/sim"
 import { ZaloPhoneBase } from "./component"
 
@@ -23,13 +23,15 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
     const talk = useZaloTalk(isLive)
     const line = usePhoneDraft(talk.say)
     const tray = useZaloTray(talk)
-    const { send } = talk
+    const details = useZaloDetails(talk, account.name)
+    const { send, press } = talk
     if (talk.isDown) return null
     return (
         <ZaloPhoneBase
             props={{
                 account: account.name,
-                picture: account.logo,
+                picture: account.logo ?? undefined,
+                personInitials: initialsOf(talk.person),
                 isVerified: account.verified,
                 initials: initialsOf(account.name),
                 isFollowing: talk.isFollowing,
@@ -43,11 +45,14 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
                 draft: line.draft,
                 canSendAll: send !== undefined,
                 tray: tray.tray,
+                details: details.page,
                 messageWords: {
                     react: t("react"),
                     picture: t("kinds.image"),
                     sticker: t("kinds.sticker"),
-                    place: t("kinds.location"),
+                    place: t("place"),
+                    share: t("request.share"),
+                    shared: t("request.shared"),
                 },
                 screen: { label: t("screen"), clock: talk.now, battery: BATTERY },
                 words: {
@@ -75,6 +80,11 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
                 open: tray.open,
                 pick: tray.pick,
                 sendPicture: (picture) => send?.({ kind: "image", picture }),
+                ...(press === undefined ? {} : { press }),
+                share: details.open,
+                writeDetail: details.write,
+                submitDetails: details.submit,
+                closeDetails: details.close,
             }}
         />
     )

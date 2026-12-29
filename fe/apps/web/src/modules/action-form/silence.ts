@@ -43,6 +43,8 @@ const META_FIELDS: ReadonlyMap<string, string> = new Map([
     ["meta.comments", "feed"],
     ["meta.comments-edit", "feed"],
     ["meta.comments-delete", "feed"],
+    ["meta.comments-reply", "feed"],
+    ["meta.comments-hide", "feed"],
     ["meta.posts", "feed"],
     ["meta.likes", "feed"],
     ["meta.leads", "leadgen"],
@@ -59,10 +61,12 @@ const placeOf = ({ body, state }: SilentAction): Item | undefined => {
     )
 }
 
-/** Instagram tells an app of a new comment, and of no post, edit or removal. */
+/** Instagram tells an app of a new comment, and of nothing else that happens to a post or a comment. */
 const isUnreportedByInstagram = (action: SilentAction, place: Item | undefined): boolean =>
     (textIn(place, "platform") || action.body.platform) === "instagram" &&
-    ["meta.posts", "meta.likes", "meta.comments-edit", "meta.comments-delete"].includes(action.actionId)
+    ["meta.posts", "meta.likes", "meta.comments-edit", "meta.comments-delete", "meta.comments-hide"].includes(
+        action.actionId,
+    )
 
 const metaSilence = (action: SilentAction): Silence => {
     const place = placeOf(action)
@@ -74,7 +78,7 @@ const metaSilence = (action: SilentAction): Silence => {
     const pageId = textIn(place, "pageId") || action.body.pageId
     const page = pages.find((each) => each.id === pageId) ?? pages[0]
     const subscribed = page?.subscribedFields
-    const isInstagramComment = action.actionId === "meta.comments" && textIn(place, "platform") === "instagram"
+    const isInstagramComment = named === "feed" && textIn(place, "platform") === "instagram"
     const field = isInstagramComment ? "comments" : named
     if (Array.isArray(subscribed) && !subscribed.includes(field))
         return { reason: "meta.unsubscribed", values: { page: textIn(page, "id"), field } }
@@ -98,5 +102,5 @@ export const silenceOf = (action: SilentAction): Silence => {
     if (action.vendor === "meta") return metaSilence(action)
     if (textIn(action.outcome.result, "status") === "SEND_TO_USER_INBOX") return plain("tiktok.inbox")
     if (action.webhookUrl === "") return plain("noAddress")
-    return plain(action.actionId === "zalo.follow" ? "zalo.follow" : "any")
+    return plain(["zalo.follow", "zalo.read"].includes(action.actionId) ? action.actionId : "any")
 }

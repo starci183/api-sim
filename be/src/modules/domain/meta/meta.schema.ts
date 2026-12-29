@@ -92,6 +92,18 @@ export const metaCommentEditSchema: z.ZodType = z.object({
 /** The input of `comments-delete`. */
 export const metaCommentDeleteSchema: z.ZodType = z.object({ commentId })
 
+/** The input of `comments-reply`. */
+export const metaCommentReplySchema: z.ZodType = z.object({
+    commentId,
+    message: words.meta({ description: "The words of the Page's reply." }),
+})
+
+/** The input of `comments-hide`. */
+export const metaCommentHideSchema: z.ZodType = z.object({
+    commentId,
+    hidden: z.boolean().optional().meta({ description: "True hides, false shows again.", default: true }),
+})
+
 /** The input of `posts`. */
 export const metaPostSchema: z.ZodType = z.object({
     message: words.meta({ description: "The words of the post." }),

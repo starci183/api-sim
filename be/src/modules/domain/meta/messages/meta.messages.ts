@@ -43,6 +43,7 @@ export const META_COPY = {
     exampleMessage: "Shop còn hàng không?",
     exampleComment: "Giá bao nhiêu vậy shop?",
     exampleCommentEdit: "Giá bao nhiêu vậy shop ơi?",
+    exampleReply: "Dạ bạn nhắn tin cho tiệm nhé.",
     examplePost: "Hàng mới về",
 } as const
 

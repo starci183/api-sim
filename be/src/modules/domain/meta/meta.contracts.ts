@@ -328,6 +328,22 @@ export interface MetaCommentChangeInput {
     readonly message?: string
 }
 
+/** `POST /_sim/meta/comments-reply`: the owner of the Page answers a comment by hand, not through the app. */
+export interface MetaCommentReplyInput {
+    /** Comment being answered. */
+    readonly commentId: string
+    /** Text of the reply. */
+    readonly message: string
+}
+
+/** `POST /_sim/meta/comments-hide`: the owner of the Page hides a comment of somebody else, or shows it again. */
+export interface MetaCommentHideInput {
+    /** Comment to hide or show. */
+    readonly commentId: string
+    /** False shows it again; hides when absent. */
+    readonly hidden?: boolean
+}
+
 /** `POST /_sim/meta/posts`: a post made on the Page itself, not by the app. */
 export interface MetaPostInput {
     /** Text of the post. */

@@ -40,10 +40,33 @@ Open **Zalo** in the menu, choose the **Settings** tab, change the values and pr
 | `user_send_<kind>`      | Customer writes    |
 | `oa_send_<kind>`        | OA writes          |
 | `user_seen_message`     | Customer reads     |
+| `user_submit_info` | Customer shares the details the OA asked for |
 | `follow`, `unfollow`    | Follow, unfollow   |
 | `user_received_message` | Template delivered |
 
 The body has `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `event_name`, `timestamp`. Sample templates: `500001` (`customer_name`, `date`, `code`), `500002` (`customer_name`, `amount`); `500003` is pending.
+
+`user_seen_message` goes out only when the customer looks at what **your app** sent, once per message, with `message.msg_ids`. In the **Preview** tab a message is seen as soon as it stands on the phone of the person you play. To try a customer who has not looked yet, open **Something else** and turn off **Report seen when the customer opens the chat**.
+
+## Messages with buttons, and asking for details
+
+`POST /v3.0/oa/message/cs` takes two more kinds of message:
+
+- **With buttons**: `message.text` with `attachment.payload.buttons`, five at most. `oa.query.show` and `oa.query.hide` send their `payload` to your app as a `user_send_text` when pressed; `hide` does not show it in the chat. `oa.open.url`, `oa.open.phone` and `oa.open.sms` open something on the customer's phone and send no webhook.
+- **Asking for details**: `template_type` is `request_user_info`, with one element of `title`, `subtitle` and `image_url`. When the customer fills it in, your app receives `user_submit_info`, and `GET /v3.0/oa/user/detail` then has `shared_info`.
+
+```json
+{
+  "recipient": { "user_id": "<user_id>" },
+  "message": {
+    "text": "How can we help you?",
+    "attachment": {
+      "type": "template",
+      "payload": { "buttons": [{ "title": "Book a visit", "type": "oa.query.show", "payload": "Book a visit" }] }
+    }
+  }
+}
+```
 
 ## Actions
 
@@ -53,6 +76,9 @@ Open **Zalo** in the menu, tab **Try it**: choose an action, fill in the form an
 | ------------------- | ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------- |
 | **Grant access**    | `sign-in`                       | `{"requestId", "allow"}`                      | Grant access                                                              |
 | **Send a message**  | `messages`                      | `{"profileId", "kind"?, "text"?, "picture"?}` | Customer writes; `kind` is `text`, `image`, `sticker`, `file`, `location` |
+| **Read the messages** | `read` | `{"profileId"}` | Customer looks at the new messages of the OA |
+| **Press a button** | `press` | `{"profileId", "buttonId"}` | Press an `oa.query.show` or `oa.query.hide` button |
+| **Share details** | `share-info` | `{"profileId", "messageId", "name", "phone", "address", "ward", "city", "birthday"?, "gender"?}` | Answer the message that asks for details; the birthday is written like `30/10/1999`, the gender is `male` or `female` |
 | **Follow the OA**   | `follow`                        | `{"profileId", "following"?}`                 | Follow or unfollow                                                        |
 | **Report delivery** | `template-delivered`            | `{"messageId"}`                               | Mark a template as delivered                                              |
 
@@ -135,6 +161,7 @@ curl -X POST http://127.0.0.1:4915/v3.0/oa/message/cs -H 'access_token: <access_
 
 - Errors are HTTP 200 with a negative `error`, for example `-220` expired token, `-213` not a follower, `-230` past 7 days. The numbers are **guesses**, as is the template quota of 500 a day.
 - The newer Zalo template documentation has not been checked again.
+- The event names `oa_send_text` for a message with buttons and `oa_send_list` for the one that asks for details are **guesses**: Zalo does not document them. So are the error codes for a wrong or too long button.
 - No webhook unsubscribe on failures.
 - The template quota only goes down and does not refill on the next day. Reset the vendor to refill it.
 - File upload also accepts `text/plain`. The real Zalo may accept only PDF and Word; this has not been checked again.

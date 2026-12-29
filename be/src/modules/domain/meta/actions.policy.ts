@@ -14,6 +14,8 @@ import {
     metaBlockSchema,
     metaCommentDeleteSchema,
     metaCommentEditSchema,
+    metaCommentHideSchema,
+    metaCommentReplySchema,
     metaCommentSchema,
     metaLeadSchema,
     metaLikeSchema,
@@ -196,6 +198,27 @@ const deleteComment = (context: SimulationContext<MetaState>, input: Input): Sim
     return { deliveryIds: emitComment(context, place, "remove"), result: { id: place.comment.id } }
 }
 
+/** The owner of the Page answers by hand; the app hears of it as it does of its own reply. */
+const replyAsPage = (context: SimulationContext<MetaState>, input: Input): SimulationActionResult => {
+    const { page, post, comment: parent } = commentBy(context, input)
+    const comment = addComment(context, post, {
+        parentId: parent.id,
+        profileId: null,
+        message: text(input, "message"),
+    })
+    return { deliveryIds: emitComment(context, { page, post, comment }, "add"), result: comment }
+}
+
+const hideComment = (context: SimulationContext<MetaState>, input: Input): SimulationActionResult => {
+    const place = commentBy(context, input)
+    const { comment } = place
+    if (comment.profileId === null) throw actionInput("A Page cannot hide its own comment.")
+    const hidden = input.hidden !== false
+    if (comment.hidden === hidden) return { deliveryIds: [], result: comment }
+    comment.hidden = hidden
+    return { deliveryIds: emitComment(context, place, hidden ? "hide" : "unhide"), result: comment }
+}
+
 const lead = (context: SimulationContext<MetaState>, input: Input): SimulationActionResult => {
     const id = optionalText(input, "formId")
     const form = context.state.leadForms.find((one) => id === null || one.id === id)
@@ -301,6 +324,24 @@ export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
             example: { commentId: FIRST_COMMENT },
         },
         deleteComment,
+    ),
+    action(
+        "comments-reply",
+        {
+            summary: "The owner of the Page answers a comment outside the app.",
+            input: metaCommentReplySchema,
+            example: { commentId: FIRST_COMMENT, message: META_COPY.exampleReply },
+        },
+        replyAsPage,
+    ),
+    action(
+        "comments-hide",
+        {
+            summary: "The owner of the Page hides a comment, or shows it again.",
+            input: metaCommentHideSchema,
+            example: { commentId: FIRST_COMMENT, hidden: true },
+        },
+        hideComment,
     ),
     action(
         "posts",

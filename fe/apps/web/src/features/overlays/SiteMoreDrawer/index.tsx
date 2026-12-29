@@ -14,7 +14,9 @@ export const SiteMoreDrawer = (): ReactElement => {
     const t = useTranslations("app.shell")
     const names = useTranslations("app.shell.languages")
     const language = useLanguage()
-    const { isSignedIn, email, profile, signOut } = useAccount()
+    const { isSignedIn, email, played, signOut } = useAccount()
+    const nowKey = played?.email === "" ? "ownerNow" : "personNow"
+    const now = played === undefined ? t("noPerson") : t(nowKey, { name: played.name })
     const isOpen = useSiteSheetStore((state) => state.sheet === "more")
     const close = useSiteSheetStore((state) => state.close)
     return (
@@ -27,9 +29,9 @@ export const SiteMoreDrawer = (): ReactElement => {
                 connectHref: APP_ROUTES.connect,
                 person: t("person"),
                 personHref: APP_ROUTES.profiles,
-                personNow: profile === undefined ? t("noPerson") : t("personNow", { name: profile.name }),
-                personName: profile?.name ?? t("noPerson"),
-                personTone: personToneOf(profile?.color),
+                personNow: now,
+                personName: played?.name ?? t("noPerson"),
+                personTone: played?.tone ?? personToneOf(undefined),
                 docs: t("docs"),
                 docsHref: docsHref(useLocale()),
                 languageLabel: t("language"),

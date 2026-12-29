@@ -54,7 +54,7 @@ Quyền: `pages_show_list`, `pages_messaging`, `pages_read_engagement`, `pages_r
 | `messages`, `message_echoes`          | Khách nhắn; Page nhắn                          |
 | `message_deliveries`, `message_reads` | Đã giao; đã đọc                                |
 | `feed`                                | Bài và bình luận của Page                      |
-| `comments`                            | Bình luận Instagram mới (sửa và xoá không báo) |
+| `comments`                            | Bình luận Instagram mới (sửa, ẩn và xoá không báo) |
 | `leadgen`                             | Lead mới                                       |
 
 Trước khi có webhook, ứng dụng phải đăng ký trường: `messages`, `message_echoes`, `message_deliveries`, `message_reads`, `messaging_postbacks`, `feed`, `leadgen`, `comments`. Chưa đăng ký thì **không gửi gì**. Khi đăng ký mà đã đặt webhook, giả lập gọi `GET` xác minh (`hub.mode=subscribe`, `hub.verify_token`, `hub.challenge`); ứng dụng phải trả lại `hub.challenge`. Thân: `{"object": "page"|"instagram", "entry": [...]}`.
@@ -69,6 +69,7 @@ Mở **Facebook & Instagram** trên menu, tab **Làm thử**: chọn việc, đi
 | **Đã đọc tin**, **Chặn Trang**       | `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Khách đọc; khách chặn                                              |
 | **Khách bình luận**                  | `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | Khách bình luận                                                    |
 | **Sửa bình luận**, **Xoá bình luận** | `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Sửa, xoá bình luận                                                 |
+| **Trang trả lời bình luận**, **Trang ẩn bình luận** | `comments-reply`, `comments-hide` | `{"commentId", "message"}`, `{"commentId", "hidden"?}` | Chủ Trang trả lời, ẩn hoặc bỏ ẩn; app nhận `feed` với `verb` là `add`, `hide`, `unhide` |
 | **Khách thích bài** | `likes` | `{"profileId", "postId"}` | Thích bài, hoặc bỏ thích |
 | **Trang đăng bài**                   | `posts`                            | `{"message", "platform"?, "image"?, "picture"?, "pageId"?}`                       | Đăng bài                                                           |
 | **Gửi biểu mẫu**                     | `leads`                            | `{"profileId", "formId"?}`                                            | Khách gửi lead                                                     |

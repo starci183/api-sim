@@ -149,7 +149,6 @@ export type {
     TelegramTalk,
 } from "./telegram-phone"
 export type { SimulationPush, SimulationPushType } from "./activity"
-export type { ZaloMessageKind, ZaloMessageWords, ZaloTalkMessage, ZaloTrayItem, ZaloTrayView } from "./zalo-phone"
 export type {
     DemoStory,
     StoryGroup,
@@ -162,3 +161,13 @@ export type {
     StoryStepView,
     StoryText,
 } from "./story"
+export type {
+    ZaloDetails,
+    ZaloDetailsPage,
+    ZaloMessageKind,
+    ZaloMessageWords,
+    ZaloTalkButton,
+    ZaloTalkMessage,
+    ZaloTrayItem,
+    ZaloTrayView,
+} from "./zalo-phone"

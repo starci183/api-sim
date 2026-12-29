@@ -3,6 +3,7 @@ import type { ZaloConversation } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloError, zaloOk } from "./zalo-answer.policy"
 import { parsedText } from "./zalo-body.policy"
+import { sharedInfo } from "./zalo-interactive.policy"
 import { zaloRoute } from "./zalo-route.policy"
 import { zaloUserId } from "./zalo-secret.policy"
 import { zaloUserQuerySchema } from "./zalo.schema"
@@ -49,6 +50,7 @@ const detail = (request: SimulationRequest, context: SimulationContext<ZaloStore
         display_name: profile?.name ?? "",
         user_is_follower: chat.following,
         ...(chat.lastCustomerAt === null ? {} : { user_last_interaction_date: dayOf(chat.lastCustomerAt) }),
+        shared_info: sharedInfo(chat.sharedInfo),
     })
 }
 

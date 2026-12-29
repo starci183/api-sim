@@ -38,7 +38,15 @@ export type PreviewCastBaseProps = { readonly props: PreviewCastView; readonly o
 const personItem = (person: CastPerson) => ({
     id: person.id,
     label: person.name,
-    leading: <Avatar name={person.name} tone={person.tone} isDecorative />,
+    ...(person.role === undefined ? {} : { description: person.role }),
+    leading: (
+        <Avatar
+            name={person.name}
+            {...(person.picture === undefined ? {} : { src: person.picture })}
+            tone={person.tone}
+            isDecorative
+        />
+    ),
 })
 
 const People = ({ props, on }: PreviewCastBaseProps): ReactElement => (

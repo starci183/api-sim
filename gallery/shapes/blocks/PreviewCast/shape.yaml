@@ -8,7 +8,7 @@ purpose: Đổi người đang đóng vai và gửi một câu có sẵn bằng 
 parts:
   people:
     title: Vào vai khách
-    actions: [Đóng vai một người]
+    actions: [Đóng vai một người, Đóng vai chủ Trang]
     component: ListBox
     pick: "list-table.choose.role:list"
   quick:
@@ -28,5 +28,6 @@ shapes:
     title: Vai và gửi nhanh
     has: [people, quick, other]
     loading: true
+    covers: ["ở Trang Facebook, chủ Trang đứng đầu danh sách"]
 considered: []
 review: null

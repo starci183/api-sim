@@ -52,7 +52,11 @@ export const PreviewSideDrawerBase = ({ props, on }: PreviewSideDrawerBaseProps)
         }}
     >
         {props.side === "cast" ? (
-            <PreviewCast vendor={props.filling.vendor} quick={props.filling.quick} />
+            <PreviewCast
+                vendor={props.filling.vendor}
+                quick={props.filling.quick}
+                hasOwner={props.filling.screens?.current === "facebook"}
+            />
         ) : (
             <TrafficSide filling={props.filling} />
         )}

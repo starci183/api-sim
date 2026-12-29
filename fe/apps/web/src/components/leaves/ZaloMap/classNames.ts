@@ -5,5 +5,4 @@ export const ZALO_MAP = {
     road: "zalo-phone__map-road",
     park: "zalo-phone__map-park",
     pin: "zalo-phone__map-pin",
-    eye: "zalo-phone__map-eye",
 } as const

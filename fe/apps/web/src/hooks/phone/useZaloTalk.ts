@@ -3,10 +3,12 @@
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { usePhoneWorld, useVendorAccount } from "@/hooks/sim"
-import type { SimulationActionBody, ZaloTalkMessage } from "@/modules/types"
+import type { SimulationActionBody, ZaloTalkButton, ZaloTalkMessage } from "@/modules/types"
 import { zaloChatOf } from "@/modules/vendor-state"
 import { useArrivals } from "./useArrivals"
+import { type PictureSize, usePictureSizes } from "./usePictureSizes"
 import { useSampleTalk } from "./useSampleTalk"
+import { useZaloSeen } from "./useZaloSeen"
 
 /** The stickers api-sim has; each is served at the address of the vendor. */
 const STICKERS = ["smile", "thanks", "ok"] as const
@@ -23,6 +25,8 @@ export interface ZaloTalk {
     /** The simulator does not answer: the page says so, and the phone stands aside. */
     readonly isDown: boolean
     readonly person: string
+    /** Their phone number; an empty string in the sample. */
+    readonly phone: string
     readonly isFollowing: boolean
     readonly messages: ReadonlyArray<ZaloTalkMessage>
     readonly now: string
@@ -32,10 +36,24 @@ export interface ZaloTalk {
     readonly stickers: ReadonlyArray<ZaloSticker>
     /** Sends anything but a line; undefined in the sample, whose buttons then take no press. */
     readonly send: ((body: SimulationActionBody) => void) | undefined
+    /** Presses a button that asks the account something. */
+    readonly press: ((buttonId: string) => void) | undefined
+    /** Hands over the person's details and says whether they were taken. */
+    readonly share: ((body: SimulationActionBody) => Promise<boolean>) | undefined
 }
 
 /** A message that carries words alone. */
-const PLAIN = { kind: "text", url: null, fileName: null, place: null } as const
+const PLAIN = {
+    kind: "text",
+    url: null,
+    fileName: null,
+    width: 0,
+    height: 0,
+    title: null,
+    buttons: [],
+    isAnswered: false,
+    isWide: false,
+} as const
 
 /** The lines of the sample: who says each and when. The words stand in the catalog under the same names. */
 const LINES = [
@@ -45,6 +63,24 @@ const LINES = [
     { id: "greeting", side: "account", time: "12:43" },
     { id: "offer", side: "account", time: "13:13" },
 ] as const
+
+/** What the account sends that reaches from side to side. */
+const WIDE_KINDS: ReadonlySet<string> = new Set(["image", "template", "request"])
+
+/** A picture keeps its shape: the account's fills the width, a person's stands higher than wide or wider than high. */
+const boxOf = (isAccount: boolean, { width, height }: PictureSize): PictureSize => {
+    const portrait = { width: 189, height: Math.min(375, Math.round((189 * height) / width)) }
+    if (!isAccount && height > width) return portrait
+    const wide = isAccount ? 369 : 250
+    return { width: wide, height: Math.min(460, Math.round((wide * height) / width)) }
+}
+
+const buttonOf = (button: Readonly<Record<"id" | "title" | "type" | "data", string>>): ZaloTalkButton => {
+    const { id, title, type, data } = button
+    if (type.startsWith("oa.query.")) return { id, title, kind: "ask", href: null }
+    const isLink = type === "oa.open.url" && /^https?:\/\//.test(data)
+    return isLink ? { id, title, kind: "link", href: data } : { id, title, kind: "phone", href: null }
+}
 
 /** An invented chat: what a person writes is added to it and goes nowhere. */
 const useSampleZaloTalk = (): ZaloTalk => {
@@ -57,6 +93,7 @@ const useSampleZaloTalk = (): ZaloTalk => {
     return {
         isDown: false,
         person: t("person"),
+        phone: "",
         isFollowing,
         messages: [
             ...LINES.map((line) => ({
@@ -83,6 +120,8 @@ const useSampleZaloTalk = (): ZaloTalk => {
         },
         stickers: [],
         send: undefined,
+        press: undefined,
+        share: undefined,
     }
 }
 
@@ -95,10 +134,18 @@ export const useZaloTalk = (isLive: boolean): ZaloTalk => {
         `${world.shop}:${world.personId}`,
         world.state === undefined || world.personId === "" ? undefined : chat.messages.map((message) => message.id),
     )
+    const sizeOf = usePictureSizes(
+        isLive ? chat.messages.flatMap(({ kind, url }) => (kind === "image" && url !== null ? [url] : [])) : [],
+    )
+    useZaloSeen(
+        isLive ? chat.messages.filter((message) => !message.isSeen).map((message) => message.id) : [],
+        () => void world.run("read", {}),
+    )
     if (!isLive) return sample
     return {
         isDown: world.isDown,
         person: world.person,
+        phone: world.phone,
         isFollowing: chat.isFollowing,
         messages: chat.messages.map((message) => ({
             id: message.id,
@@ -107,7 +154,11 @@ export const useZaloTalk = (isLive: boolean): ZaloTalk => {
             text: message.text,
             url: message.url,
             fileName: message.fileName,
-            place: message.location === null ? null : `${message.location.latitude}, ${message.location.longitude}`,
+            ...boxOf(message.from === "oa", sizeOf(message.url)),
+            title: message.title,
+            buttons: message.buttons.map((button) => buttonOf(button)),
+            isAnswered: message.isAnswered,
+            isWide: message.from === "oa" && WIDE_KINDS.has(message.kind),
             time: world.timeOf(message.at),
             isNew: arrivals.isNew(message.id),
         })),
@@ -120,5 +171,7 @@ export const useZaloTalk = (isLive: boolean): ZaloTalk => {
             picture: `${world.origin}/files/sticker-${name}`,
         })),
         send: (body) => void world.run("messages", body),
+        press: (buttonId) => void world.run("press", { buttonId }),
+        share: (body) => world.run("share-info", body),
     }
 }

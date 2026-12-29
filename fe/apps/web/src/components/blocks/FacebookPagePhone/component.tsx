@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { FacebookComment } from "@/components/composites/FacebookComment"
 import { PhoneButton } from "@/components/composites/PhoneButton"
 import { PhoneInput } from "@/components/composites/PhoneInput"
 import { IosPhone } from "@/components/frames/IosPhone"
@@ -7,7 +8,7 @@ import { PhoneForm } from "@/components/frames/PhoneForm"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
 import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import { PhonePicture } from "@/components/leaves/PhonePicture"
-import type { PhoneComment, PhoneCountedPost, PhonePerson, PhonePost, PhoneScreen } from "@/modules/types"
+import type { PhoneCountedPost, PhonePerson, PhonePost, PhoneScreen } from "@/modules/types"
 import { FACEBOOK_PHONE } from "./classNames"
 import "./facebook-phone.fragment.css"
 
@@ -33,6 +34,9 @@ export interface FacebookWords {
     readonly close: string
     readonly author: string
     readonly reply: string
+    readonly hide: string
+    readonly unhide: string
+    readonly hidden: string
     readonly cancel: string
     readonly write: string
     readonly send: string
@@ -58,6 +62,8 @@ export interface FacebookPageView {
     readonly isAtNewest: boolean
     /** The words over the field while a comment is being answered, or null. */
     readonly answering: string | null
+    /** What stands in the place of the field while the one who is played can only answer; null while the field stands. */
+    readonly hint: string | null
     readonly me: PhonePerson
     readonly draft: string
     readonly screen: PhoneScreen
@@ -67,9 +73,11 @@ export interface FacebookPageView {
 export interface FacebookPageActions {
     /** Goes to the Messenger chat; left out when the shell around the phone has none. */
     readonly message?: () => void
-    readonly like: (id: string) => void
+    /** Left out while the Page is played: it does not like its own posts here. */
+    readonly like?: (id: string) => void
     readonly openPost: (id: string | null) => void
     readonly answer: (id: string | null) => void
+    readonly hide: (id: string, isHidden: boolean) => void
     readonly write: (draft: string) => void
     readonly submit: () => void
 }
@@ -177,7 +185,8 @@ const Post = ({ props, on, post }: PostProps): ReactElement => (
                 type="button"
                 className={FACEBOOK_PHONE.tool}
                 aria-pressed={post.isLiked}
-                onClick={() => on.like(post.id)}
+                disabled={on.like === undefined}
+                onClick={() => on.like?.(post.id)}
             >
                 <PhoneGlyph name={post.isLiked ? "meta/thumb-on" : "meta/thumb"} />
                 {props.words.like}
@@ -194,37 +203,6 @@ const Post = ({ props, on, post }: PostProps): ReactElement => (
     </article>
 )
 
-interface CommentProps extends FacebookPagePhoneBaseProps {
-    readonly comment: PhoneComment
-}
-
-const Comment = ({ props, on, comment }: CommentProps): ReactElement => (
-    <div className={FACEBOOK_PHONE.comment} data-depth={comment.isReply ? "reply" : "top"} data-enter={comment.isNew}>
-        <PhoneFace
-            initials={comment.initial}
-            picture={comment.isPage ? props.logo : null}
-            size={comment.isReply ? 24 : 32}
-        />
-        <div>
-            <div className={FACEBOOK_PHONE.balloon}>
-                <div className={FACEBOOK_PHONE.signer}>
-                    {comment.author}
-                    {comment.isPage ? <span className={FACEBOOK_PHONE.badge}>{props.words.author}</span> : null}
-                </div>
-                {comment.text}
-            </div>
-            <div className={FACEBOOK_PHONE.meta}>
-                <span>{comment.when}</span>
-                {comment.isReply ? null : (
-                    <button type="button" onClick={() => on.answer(comment.id)}>
-                        {props.words.reply}
-                    </button>
-                )}
-            </div>
-        </div>
-    </div>
-)
-
 const Sheet = ({ props, on }: FacebookPagePhoneBaseProps): ReactElement | null =>
     props.open === null ? null : (
         <Fragment reason="external: Facebook">
@@ -237,7 +215,14 @@ const Sheet = ({ props, on }: FacebookPagePhoneBaseProps): ReactElement | null =
                 <div className={FACEBOOK_PHONE.list} data-newest={props.isAtNewest} tabIndex={0}>
                     <div>
                         {props.open.comments.map((comment) => (
-                            <Comment key={comment.id} props={props} on={on} comment={comment} />
+                            <FacebookComment
+                                key={comment.id}
+                                comment={comment}
+                                logo={props.logo}
+                                words={props.words}
+                                onAnswer={on.answer}
+                                onHide={on.hide}
+                            />
                         ))}
                     </div>
                 </div>
@@ -249,18 +234,22 @@ const Sheet = ({ props, on }: FacebookPagePhoneBaseProps): ReactElement | null =
                         </button>
                     </div>
                 )}
-                <PhoneForm onSubmit={on.submit}>
-                    <PhoneFace initials={props.me.initial} size={32} />
-                    <span className={FACEBOOK_PHONE.box}>
-                        <PhoneInput label={props.words.write} value={props.draft} onWrite={on.write} />
-                        <PhoneButton glyph="meta/send" label={props.words.send} isSubmit />
-                    </span>
-                </PhoneForm>
+                {props.hint === null ? (
+                    <PhoneForm onSubmit={on.submit}>
+                        <PhoneFace initials={props.me.initial} picture={props.me.picture} size={32} />
+                        <span className={FACEBOOK_PHONE.box}>
+                            <PhoneInput label={props.words.write} value={props.draft} onWrite={on.write} />
+                            <PhoneButton glyph="meta/send" label={props.words.send} isSubmit />
+                        </span>
+                    </PhoneForm>
+                ) : (
+                    <div className={FACEBOOK_PHONE.hint}>{props.hint}</div>
+                )}
             </div>
         </Fragment>
     )
 
-/** Draws a Facebook Page as a customer sees it, on the screen of an iPhone. */
+/** Draws a Facebook Page as a customer or its owner sees it, on the screen of an iPhone. */
 export const FacebookPagePhoneBase = (props: FacebookPagePhoneBaseProps): ReactElement => (
     <Fragment reason="external: Facebook">
         <IosPhone screen={props.props.screen} tone="light">
