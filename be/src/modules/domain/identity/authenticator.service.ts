@@ -154,10 +154,12 @@ export class IdentityAuthenticatorService implements AuthAuthenticator {
 
     /**
      * Ends everything that opened an account whose address nobody proved, for the person who just proved it: whoever signed up with the
-     * address chose the password. The password goes first, which locks the account's row until the transaction ends (`passwordStands`).
+     * address chose the password, and the name the account shows. The password goes first, which locks the account's row until the
+     * transaction ends (`passwordStands`).
      */
     private async reclaim(scoped: EntityManager, userId: string, now: Date): Promise<void> {
         await accountDoors.setPassword(scoped, userId, null, false, now)
+        await accountDoors.clearProfile(scoped, userId, now)
         await scoped.delete(IdentitySessionEntity, { userId })
         await this.credentials.endAll(scoped, userId, now)
         this.logger.warn(IdentitySignInLogEvent.AccountReclaimed, { userId })

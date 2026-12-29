@@ -27,6 +27,7 @@ const CREATE_USER = 'SELECT * FROM "public"."be_auth_create_user"($1, $2, $3, $4
 const LINK_GOOGLE = 'SELECT * FROM "public"."be_auth_link_google"($1, $2, $3, $4)'
 const TOUCH_USER = 'SELECT * FROM "public"."be_auth_touch_user"($1, $2, $3, $4)'
 const SET_PASSWORD = 'SELECT * FROM "public"."be_auth_set_password"($1, $2, $3, $4)'
+const CLEAR_PROFILE = 'SELECT * FROM "public"."be_auth_clear_profile"($1, $2)'
 const USER_BY_PROVIDER = 'SELECT * FROM "public"."be_auth_user_by_provider"($1, $2)'
 const LINK_PROVIDER = 'SELECT * FROM "public"."be_auth_link_provider"($1, $2, $3, $4, $5)'
 
@@ -174,6 +175,7 @@ describe("IdentityAuthenticatorService (an account whose address nobody proved)"
         [USER_BY_PROVIDER, [{ be_auth_user_by_provider: null }]],
         [USER_BY_EMAIL, [accountByEmailRow("unconfirmed")]],
         [SET_PASSWORD, []],
+        [CLEAR_PROFILE, []],
         [LINK_GOOGLE, []],
         [LINK_PROVIDER, []],
         [TOUCH_USER, []],
@@ -181,7 +183,7 @@ describe("IdentityAuthenticatorService (an account whose address nobody proved)"
     ]
 
     it.each(["google", "github"])(
-        "removes the password and ends the sessions and the other credentials before it links %s, and logs the id alone",
+        "removes the password and the profile and ends the sessions and the other credentials before it links %s, and logs the id alone",
         async (method) => {
             const { subject, entityManager, credentials, logger } = await build(reclaimed)
 
@@ -192,10 +194,9 @@ describe("IdentityAuthenticatorService (an account whose address nobody proved)"
             const link = method === "google" ? LINK_GOOGLE : LINK_PROVIDER
             const linkedAt = entityManager.query.mock.calls.findIndex(([sql]) => sql === link)
             const linkOrder = entityManager.query.mock.invocationCallOrder[linkedAt] ?? 0
-            expect(entityManager.query.mock.calls.slice(0, linkedAt)).toContainEqual([
-                SET_PASSWORD,
-                ["u-1", null, false, NOW],
-            ])
+            const before = entityManager.query.mock.calls.slice(0, linkedAt)
+            expect(before).toContainEqual([SET_PASSWORD, ["u-1", null, false, NOW]])
+            expect(before).toContainEqual([CLEAR_PROFILE, ["u-1", NOW]])
             expect(entityManager.delete).toHaveBeenCalledWith(IdentitySessionEntity, { userId: "u-1" })
             expect(entityManager.delete.mock.invocationCallOrder[0]).toBeLessThan(linkOrder)
             expect(credentials.endAll).toHaveBeenCalledWith(expect.anything(), "u-1", NOW)
@@ -226,6 +227,7 @@ describe("IdentityAuthenticatorService (an account whose address nobody proved)"
         await subject.signInWithGoogle(profile())
 
         expect(entityManager.query).not.toHaveBeenCalledWith(SET_PASSWORD, expect.anything())
+        expect(entityManager.query).not.toHaveBeenCalledWith(CLEAR_PROFILE, expect.anything())
         expect(entityManager.delete).not.toHaveBeenCalled()
         expect(credentials.endAll).not.toHaveBeenCalled()
     })

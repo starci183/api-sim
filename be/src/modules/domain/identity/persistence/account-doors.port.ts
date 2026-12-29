@@ -143,6 +143,10 @@ export const accountDoors = {
     ): Promise<void> {
         await callDbFunction(manager, "public.be_auth_set_password", [userId, hash, confirm, now])
     },
+    /** Empties the profile keys of an account (the door of auth-reclaim-door.sql). */
+    async clearProfile(manager: EntityManager, userId: string, now: Date): Promise<void> {
+        await callDbFunction(manager, "public.be_auth_clear_profile", [userId, now])
+    },
     /** Records a sign-in, confirms the mailbox when asked, and fills the profile keys the person has not set. */
     async touchUser(manager: EntityManager, userId: string, now: Date, confirm: boolean, meta: string): Promise<void> {
         await callDbFunction(manager, "public.be_auth_touch_user", [userId, now, confirm, meta])

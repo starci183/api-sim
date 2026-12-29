@@ -4,10 +4,12 @@ import { Test } from "@nestjs/testing"
 import { mock, mockEntityManager } from "@starci/jest-preset"
 import { AuthError, PassportError, PassportErrorCode } from "@modules/integrations/passport"
 import type { AccessGrant, AuthDoors, AuthSessions, GoogleRedirect, HttpExchange } from "@modules/integrations/passport"
+import type { VerifyAccessToken } from "@modules/integrations/passport"
 import type { Principal } from "@modules/platform/cqrs"
+import { ok } from "@modules/platform/primitives"
 import { IdentityAuthenticatorService } from "./authenticator.service"
 import { IdentityError, IdentityErrorCode } from "./errors/identity.error"
-import { IDENTITY_AUTH_DOORS, IDENTITY_AUTH_SESSIONS } from "./identity.decorators"
+import { ACCESS_TOKEN_VERIFIER, IDENTITY_AUTH_DOORS, IDENTITY_AUTH_SESSIONS } from "./identity.decorators"
 import { IdentitySessionEntity } from "./persistence/entities"
 import { IdentitySessionStoreService } from "./session-store.service"
 import { IdentitySignInService } from "./sign-in.service"
@@ -21,12 +23,17 @@ const GRANT: AccessGrant = {
 const REDIRECT: GoogleRedirect = { url: "https://app.example.test/", statusCode: 303 }
 const EXCHANGE = mock<HttpExchange>()
 
+interface TokenVerifierDouble {
+    verify: VerifyAccessToken
+}
+
 const build = async () => {
     const doors = mock<AuthDoors>()
     const sessions = mock<AuthSessions>()
     const authenticator = mock<IdentityAuthenticatorService>()
     authenticator.passwordStands.mockResolvedValue(true)
     const store = mock<IdentitySessionStoreService>()
+    const verifier = mock<TokenVerifierDouble>()
     const moduleRef = await Test.createTestingModule({
         providers: [
             IdentitySignInService,
@@ -34,9 +41,10 @@ const build = async () => {
             { provide: IDENTITY_AUTH_SESSIONS, useValue: sessions },
             { provide: IdentityAuthenticatorService, useValue: authenticator },
             { provide: IdentitySessionStoreService, useValue: store },
+            { provide: ACCESS_TOKEN_VERIFIER, useValue: verifier.verify },
         ],
     }).compile()
-    return { subject: moduleRef.get(IdentitySignInService), doors, sessions, authenticator, store }
+    return { subject: moduleRef.get(IdentitySignInService), doors, sessions, authenticator, store, verifier }
 }
 
 describe("IdentitySignInService", () => {
@@ -163,14 +171,28 @@ describe("IdentitySignInService refusals", () => {
 })
 
 describe("IdentitySignInService.login (an account taken over meanwhile)", () => {
-    it("ends the session it just opened and refuses the pair when the account has no password any more", async () => {
-        const { subject, doors, authenticator, store } = await build()
+    it("ends the session it just opened and no other, and refuses the pair when the account has no password any more", async () => {
+        const { subject, doors, authenticator, store, verifier } = await build()
         doors.login.mockResolvedValue(GRANT)
         authenticator.passwordStands.mockResolvedValue(false)
+        verifier.verify.mockResolvedValue(ok({ id: "u-1", role: "authenticated", sessionId: "s-9" }))
 
         await expect(subject.login(EXCHANGE)).rejects.toMatchObject({ code: IdentityErrorCode.PairRefused })
 
         expect(authenticator.passwordStands).toHaveBeenCalledWith("u-1", "a@example.test")
+        expect(verifier.verify).toHaveBeenCalledWith("token")
+        expect(store.closeSession).toHaveBeenCalledWith("s-9")
+        expect(store.closeOtherSessions).not.toHaveBeenCalled()
+    })
+
+    it("ends every session of the account when the grant names none", async () => {
+        const { subject, doors, authenticator, store, verifier } = await build()
+        doors.login.mockResolvedValue(GRANT)
+        authenticator.passwordStands.mockResolvedValue(false)
+        verifier.verify.mockResolvedValue(ok({ id: "u-1", role: "authenticated" }))
+
+        await expect(subject.login(EXCHANGE)).rejects.toMatchObject({ code: IdentityErrorCode.PairRefused })
+
         expect(store.closeOtherSessions).toHaveBeenCalledWith("u-1", "00000000-0000-0000-0000-000000000000")
     })
 })

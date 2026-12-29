@@ -11,11 +11,12 @@ import {
     type GoogleRedirect,
     type HttpExchange,
     type JwksDocument,
+    type VerifyAccessToken,
 } from "@modules/integrations/passport"
 import type { Principal } from "@modules/platform/cqrs"
 import { IdentityAuthenticatorService } from "./authenticator.service"
 import { IdentityError, IdentityErrorCode } from "./errors/identity.error"
-import { InjectAuthDoors, InjectAuthSessions } from "./identity.decorators"
+import { InjectAccessTokenVerifier, InjectAuthDoors, InjectAuthSessions } from "./identity.decorators"
 import { IdentitySessionEntity } from "./persistence/entities"
 import { IdentitySessionStoreService } from "./session-store.service"
 
@@ -64,17 +65,26 @@ export class IdentitySignInService {
         @InjectAuthSessions() private readonly sessions: AuthSessions,
         private readonly authenticator: IdentityAuthenticatorService,
         private readonly store: IdentitySessionStoreService,
+        @InjectAccessTokenVerifier() private readonly verifyAccessToken: VerifyAccessToken,
     ) {}
 
     /**
      * Email and password through the local strategy; the refresh token goes into the cookie. A session that was being opened while the
-     * owner of the address took the account over with Google or GitHub ends at once, and the pair is refused.
+     * owner of the address took the account over with Google or GitHub ends at once, and the pair is refused; the owner's own session stays.
      */
     async login(exchange: HttpExchange): Promise<AccessGrant> {
         const grant = await this.refusing(() => this.doors.login(exchange))
         if (await this.authenticator.passwordStands(grant.user.id, grant.user.email)) return grant
-        await this.store.closeOtherSessions(grant.user.id, NO_SESSION)
+        await this.endOpened(grant)
         throw new IdentityError({ code: IdentityErrorCode.PairRefused })
+    }
+
+    /** Ends the session a grant was given with. A grant that names none cannot be told from the others, so then every session of the account ends. */
+    private async endOpened(grant: AccessGrant): Promise<void> {
+        const opened = await this.verifyAccessToken(grant.accessToken)
+        const sessionId = opened.kind === "ok" ? opened.value.sessionId : undefined
+        if (sessionId === undefined) await this.store.closeOtherSessions(grant.user.id, NO_SESSION)
+        else await this.store.closeSession(sessionId)
     }
 
     /**
