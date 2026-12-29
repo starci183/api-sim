@@ -131,7 +131,7 @@ const viewOf = (state: TravelokaHotelState, words: DeskWords): TravelokaDeskData
     return {
         hotel: state.hotel.name,
         hotelId: state.hotel.hotelCode,
-        today: hotelDay(today, words),
+        today: `${hotelDay(today, words)} ${today.slice(0, 4)}`,
         arriving: standingOn(state, words, "checkIn", today),
         leaving: standingOn(state, words, "checkOut", today),
         counts: words("counts", {

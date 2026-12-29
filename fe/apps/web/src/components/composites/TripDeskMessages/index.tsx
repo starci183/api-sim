@@ -22,12 +22,12 @@ export const TripDeskMessages = (props: TripDeskMessagesProps): ReactElement => 
                 <HotelUnplayed icon={<HotelGlyph name="menu" />} notice={words.notPlayed ?? ""} />
             </div>
             <h2 className="trip-desk__title">
-                {words.messages}
+                {words.messageTitle}
                 <span className="trip-desk__dot" />
             </h2>
             <div className="trip-desk__strip">{words.responseTime}</div>
             <div className="trip-desk__band" />
-            <div className="trip-desk__tabs">
+            <div className="trip-desk__pills">
                 <button type="button" aria-pressed="true">
                     {words.messagesPill}
                 </button>

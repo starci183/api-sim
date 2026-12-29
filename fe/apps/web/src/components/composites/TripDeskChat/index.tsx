@@ -9,6 +9,8 @@ interface TripDeskChatProps {
     readonly data: TripDeskData
     readonly chat: Chat
     readonly back: () => void
+    /** Opens the booking the chat is about. */
+    readonly open: () => void
 }
 
 /** One chat with a guest in Trip eBooking. Nobody at the hotel writes here: the partner's app answers. */
@@ -17,25 +19,33 @@ export const TripDeskChat = (props: TripDeskChatProps): ReactElement => {
     const { words } = props.data
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk__top trip-desk__top--left">
+            <div className="trip-desk__chat-head">
                 <button type="button" aria-label={words.back} onClick={props.back}>
                     <HotelGlyph name="back" />
                 </button>
-                <span className="trip-desk__name">{chat.guest}</span>
-                <HotelUnplayed icon={<HotelGlyph name="bookings" />} notice={words.notPlayed ?? ""} />
-            </div>
-            <div className="trip-desk__section">
-                <HotelUnplayed
-                    icon={<HotelGlyph name="translate" />}
-                    label={words.translation ?? ""}
-                    notice={words.notPlayed ?? ""}
-                />
-                <HotelUnplayed label={words.history ?? ""} notice={words.notPlayed ?? ""} />
+                <div>
+                    <span className="trip-desk__name">{chat.guest}</span>
+                    <HotelUnplayed
+                        icon={<HotelGlyph name="translate" size={14} />}
+                        label={words.translation ?? ""}
+                        notice={words.notPlayed ?? ""}
+                    />
+                </div>
+                {chat.reservationId === "" ? null : (
+                    <button type="button" className="trip-desk__reservation" onClick={props.open}>
+                        {words.reservation}
+                    </button>
+                )}
             </div>
             <div className="trip-desk__scroll">
+                <div className="trip-desk__history">
+                    <HotelUnplayed label={words.history ?? ""} notice={words.notPlayed ?? ""} />
+                    <span>{chat.day}</span>
+                </div>
                 <div className="trip-desk__chat">
                     {chat.lines.map((line) => (
                         <div key={line.id} className="trip-desk__bubble" data-side={line.side}>
+                            {line.side === "guest" ? <HotelGlyph name="avatar" size={30} /> : null}
                             <span className="trip-desk__small">
                                 {line.side === "hotel" ? props.data.hotel : `${chat.guest} ${line.time}`}
                             </span>

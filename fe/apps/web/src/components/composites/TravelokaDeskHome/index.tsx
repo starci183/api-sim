@@ -73,8 +73,10 @@ export const TravelokaDeskHome = (props: TravelokaDeskHomeProps): ReactElement =
             </header>
             <div className="tera-desk__scroll">
                 <div className="tera-desk__card tera-desk__card--over">
-                    <div className="tera-desk__grey">{words.today}</div>
-                    <b>{data.today}</b>
+                    <div className="tera-desk__today">
+                        <span className="tera-desk__grey">{words.today}</span>
+                        <b>{data.today}</b>
+                    </div>
                     <div className="tera-desk__boxes">
                         {boxes.map(([page, label, count]) => (
                             <button key={page} type="button" className="tera-desk__box" onClick={() => on.go(page)}>
@@ -87,7 +89,9 @@ export const TravelokaDeskHome = (props: TravelokaDeskHomeProps): ReactElement =
                         ))}
                     </div>
                     <button type="button" className="tera-desk__counts" onClick={() => list("bookings")}>
-                        <span>{data.counts}</span>
+                        {data.counts.split(" · ").map((half) => (
+                            <span key={half}>{half}</span>
+                        ))}
                         <HotelGlyph name="next" size={16} />
                     </button>
                 </div>

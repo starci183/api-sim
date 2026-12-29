@@ -116,9 +116,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0 16px 14px;
+    margin: 0 21px 20px;
     padding: 0 12px;
-    height: 44px;
+    height: 47px;
     border: 1px solid #ddd;
     border-radius: 7px;
 }
@@ -142,9 +142,9 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin: 0 16px;
-    padding: 11px 0;
-    border-bottom: 1px solid #f0f0f0;
+    margin: 0 16px 0 34px;
+    padding: 9px 0;
+    border-bottom: 0;
 }
 
 .trip-desk__figure b {
@@ -182,7 +182,7 @@
 }
 
 .trip-desk .trip-desk__tabs button {
-    height: 40px;
+    height: 58px;
     border-bottom: 3px solid transparent;
     color: #555;
     font-size: 14px;
@@ -195,7 +195,13 @@
 }
 
 .trip-desk__tabs b {
-    color: #2346ff;
+    min-width: 16px;
+    border-radius: 8px;
+    background: #2346ff;
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
 }
 
 .trip-desk__tabs .trip-desk__icon {
@@ -203,7 +209,7 @@
 }
 
 .trip-desk__date {
-    padding: 14px 16px 2px;
+    padding: 24px 16px 12px;
     font-size: 19px;
     font-weight: 700;
 }
@@ -212,10 +218,10 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 3px;
+    gap: 9px;
     box-sizing: border-box;
     width: 100%;
-    padding: 12px 16px;
+    padding: 18px 16px 16px;
     border-bottom: 1px solid #ececec;
     text-align: left;
 }
@@ -314,7 +320,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 56px;
+    min-height: 61px;
     margin: 0 16px;
     border-bottom: 1px solid #f0f0f0;
 }
@@ -398,11 +404,12 @@
 }
 
 .trip-desk__said {
-    max-width: 260px;
+    max-width: 272px;
     padding: 12px;
     border-radius: 7px;
     background: #eaeaea;
     overflow-wrap: anywhere;
+    font-size: 14px;
 }
 
 .trip-desk__bubble[data-side="hotel"] .trip-desk__said {
@@ -422,7 +429,7 @@
     flex: none;
     align-items: center;
     gap: 10px;
-    padding: 10px 14px 34px;
+    padding: 10px 14px 48px;
     border-top: 1px solid #ececec;
 }
 
@@ -517,4 +524,149 @@
 
 .trip-desk .trip-desk__section {
     align-items: center;
+}
+
+.trip-desk .trip-desk__row:has(> svg) > svg {
+    flex: none;
+    margin-left: 0;
+}
+
+.trip-desk .trip-desk__section > .hotel-unplayed {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.trip-desk__pills {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    padding: 20px 16px 12px;
+}
+
+.trip-desk .trip-desk__pills button,
+.trip-desk .trip-desk__pills summary {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #2346ff;
+    border-radius: 16px;
+    color: #2346ff;
+    font-size: 14px;
+}
+
+.trip-desk .trip-desk__pills summary {
+    border-color: #999;
+    color: #444;
+}
+
+.trip-desk__stay > .trip-desk__days {
+    position: relative;
+}
+
+.trip-desk__days::before,
+.trip-desk__days::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    border-top: 1px solid #ccc;
+}
+
+.trip-desk__days::before {
+    right: 100%;
+}
+
+.trip-desk__days::after {
+    left: 100%;
+}
+
+.trip-desk__fact {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.trip-desk__fact span {
+    display: block;
+    color: #888;
+    font-size: 13px;
+}
+
+.trip-desk__chat-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 54px 14px 8px;
+    border-bottom: 1px solid #ececec;
+}
+
+.trip-desk__chat-head > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.trip-desk__chat-head .trip-desk__name {
+    display: block;
+}
+
+.trip-desk__chat-head summary {
+    color: #555;
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+.trip-desk .trip-desk__reservation {
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid #555;
+    border-radius: 14px;
+    font-size: 12px;
+}
+
+.trip-desk__history {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    color: #888;
+    font-size: 12px;
+}
+
+.trip-desk__history summary {
+    text-decoration: underline;
+}
+
+.trip-desk__bubble[data-side="guest"] {
+    position: relative;
+    padding-left: 40px;
+}
+
+.trip-desk__bubble[data-side="guest"] > svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #2346ff;
+}
+
+.trip-desk__composer > .hotel-unplayed:nth-child(2) {
+    flex: 1;
+}
+
+.trip-desk__composer > .hotel-unplayed:nth-child(2) summary {
+    display: flex;
+    width: 100%;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #bbb;
+    border-radius: 19px;
+}
+
+/* The store picture rules once, between the rate figures and what the site itself counts. */
+.trip-desk__figure:has(+ .trip-desk__figure > .hotel-unplayed) {
+    border-bottom: 1px solid #ececec;
+}
+
+.trip-desk__scroll:has(> .trip-desk__select) > .trip-desk__section {
+    padding: 28px 21px 10px;
 }

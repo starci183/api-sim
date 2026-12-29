@@ -17,12 +17,12 @@ interface TripDeskBookingProps {
 const otherOf = (words: TripDeskData["words"], booking: Booking): ReactElement => (
     <>
         <div className="trip-desk__section">{words.other}</div>
-        <div className="trip-desk__row">
+        <div className="trip-desk__fact">
             {words.bookedOn}
             <span>{booking.bookedOn}</span>
         </div>
         {booking.confirmationNo === "" ? null : (
-            <div className="trip-desk__row">
+            <div className="trip-desk__fact">
                 {words.confirmationNo}
                 <span>{booking.confirmationNo}</span>
             </div>
@@ -35,7 +35,7 @@ export const TripDeskBooking = (props: TripDeskBookingProps): ReactElement => {
     const { booking, row, on } = props
     const { words } = props.data
     const lines = [
-        ["guests", booking.counts],
+        ["guests", booking.stayed],
         ["bed", booking.room],
         ["note", booking.remark === "" ? words.specialRequests : booking.remark],
     ] as const

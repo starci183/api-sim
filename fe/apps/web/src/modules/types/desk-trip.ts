@@ -3,6 +3,8 @@ export interface TripBookingView {
     readonly id: string
     readonly guest: string
     readonly counts: string
+    /** Rooms and guests, as the detail writes them. */
+    readonly stayed: string
     readonly room: string
     readonly status: "Pending" | "Reserved" | "Failed" | "OnHold" | "Cancelled"
     readonly statusText: string
@@ -32,6 +34,8 @@ export interface TripChatView {
     readonly reservationId: string
     readonly preview: string
     readonly time: string
+    /** The day the chat began. */
+    readonly day: string
     readonly isClosed: boolean
     readonly lines: ReadonlyArray<TripDeskLine>
 }

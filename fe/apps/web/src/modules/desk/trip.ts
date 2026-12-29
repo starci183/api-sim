@@ -1,5 +1,5 @@
 import { tripStateOf } from "@/modules/vendor-state"
-import { hotelDay, hotelTime, nightsOf } from "./hotel-date"
+import { hotelTime, hotelWeekDay, nightsOf } from "./hotel-date"
 import type {
     DeskData,
     DeskJob,
@@ -66,6 +66,8 @@ const APP_WORDS = [
     "back",
     "chat",
     "cancelAsked",
+    "messageTitle",
+    "reservation",
 ] as const
 
 const TONES: Readonly<Record<TripBookingView["status"], BadgeTone>> = {
@@ -99,10 +101,11 @@ const bookingOf = (
         status: booking.status,
         statusText: words(isCancelAsked ? "app.cancelAsked" : `status.${booking.status}`),
         isCancelAsked,
-        checkIn: hotelDay(stay.checkIn, words),
-        checkOut: hotelDay(stay.checkOut, words),
+        stayed: words("rooms", { rooms: stay.rooms, guests: stay.adults * stay.rooms }),
+        checkIn: hotelWeekDay(stay.checkIn, words, "shortDate"),
+        checkOut: hotelWeekDay(stay.checkOut, words, "shortDate"),
         nights: words("nights", { nights }),
-        bookedOn: hotelDay(booking.createdAt, words),
+        bookedOn: hotelWeekDay(booking.createdAt, words, "longDate"),
         remark: stay.remark,
         confirmationNo: booking.hotelConfirmationNo,
         total: words("money", { value: (room?.nightBeforeTax ?? 0) * nights * stay.rooms }),
@@ -130,6 +133,7 @@ const chatOf = (chat: TripHotelState["chats"][number], words: DeskWords): TripCh
         reservationId: chat.reservationId,
         preview: lines.at(-1)?.text ?? "",
         time: lines.at(-1)?.time ?? "",
+        day: chat.messages[0] ? hotelWeekDay(chat.messages[0].at, words, "shortDate") : "",
         isClosed: chat.closed,
         lines,
     }

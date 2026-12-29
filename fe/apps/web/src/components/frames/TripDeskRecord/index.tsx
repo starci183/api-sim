@@ -9,6 +9,12 @@ import type { DeskSkinProps } from "@/modules/types"
 /** What a skin's screen is given. */
 type TripDeskRecordProps = Readonly<DeskSkinProps>
 
+/** From a chat to the booking it is about. */
+const openBooking = (props: DeskSkinProps, reservationId: string): void => {
+    props.on.openKind("all")
+    props.on.openRow(reservationId)
+}
+
 /** One booking or one chat of Trip eBooking, with the sheet or the question a job opens over it. */
 export const TripDeskRecord = (props: TripDeskRecordProps): ReactElement | null => {
     const { desk, row, job, isPending } = props.props
@@ -21,7 +27,14 @@ export const TripDeskRecord = (props: TripDeskRecordProps): ReactElement | null 
     return (
         <Fragment reason="external: Trip eBooking">
             <div className="trip-desk">
-                {chat === undefined ? null : <TripDeskChat data={data} chat={chat} back={props.on.back} />}
+                {chat === undefined ? null : (
+                    <TripDeskChat
+                        data={data}
+                        chat={chat}
+                        back={props.on.back}
+                        open={() => openBooking(props, chat.reservationId)}
+                    />
+                )}
                 {booking === undefined ? null : (
                     <TripDeskBooking data={data} booking={booking} row={row} isPending={isPending} on={props.on} />
                 )}

@@ -17,7 +17,6 @@ export const TripDeskHome = (props: TripDeskHomeProps): ReactElement => {
         [words.revenue, data.revenue],
         [words.roomNights, String(data.roomNights)],
         [words.dailyRate, data.dailyRate],
-        [words.bookingsFigure, String(data.confirmed)],
     ] as const
     return (
         <Fragment reason="external: Trip eBooking">
@@ -53,6 +52,10 @@ export const TripDeskHome = (props: TripDeskHomeProps): ReactElement => {
                         label={words.pageViews ?? ""}
                         notice={words.notPlayed ?? ""}
                     />
+                </div>
+                <div className="trip-desk__figure">
+                    <span className="trip-desk__small">{words.bookingsFigure}</span>
+                    <b>{data.confirmed}</b>
                 </div>
             </div>
         </Fragment>

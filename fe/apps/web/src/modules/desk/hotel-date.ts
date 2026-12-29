@@ -14,6 +14,17 @@ export const hotelDay = (date: string, words: DeskWords): string => {
     return words("date", { day: at.getUTCDate(), month: words(`month.${at.getUTCMonth() + 1}`) })
 }
 
+/** A day with its weekday, `Sun, Jun 23`, and with the year too where `form` says so; for an app that writes them so. */
+export const hotelWeekDay = (date: string, words: DeskWords, form: "longDate" | "shortDate"): string => {
+    const at = new Date(`${dayAtHotel(date)}T00:00:00Z`)
+    return words(form, {
+        weekday: words(`weekday.${at.getUTCDay()}`),
+        day: at.getUTCDate(),
+        month: words(`month.${at.getUTCMonth() + 1}`),
+        year: String(at.getUTCFullYear()),
+    })
+}
+
 /** The time of day at the hotel, `14:05`. */
 export const hotelTime = (at: string): string => new Date(Date.parse(at) + ZONE_MS).toISOString().slice(11, 16)
 
