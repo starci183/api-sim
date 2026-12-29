@@ -22,26 +22,25 @@ const shownRow = (words: SetupWords, place: ShopPlaceAccount, name: ProfileField
     return {
         ...row,
         value: value === "" ? words.t("empty") : value,
-        command: words.t(kind === "long" ? "edit" : "change"),
+        command: words.t("change"),
     }
 }
 
-/** What the vendor shows of the shop, then what it calls the account. A vendor with no API shows no name of its own. */
+/** What the vendor shows of the shop. A vendor with no API shows no name of its own. */
 const shownGroup = (words: SetupWords, place: ShopPlaceAccount, view: SimulationVendorView): SetupGroup => {
     const shows = view.accountForm?.shows ?? []
     const names = [...(view.hasApi ? ["name"] : []), ...shows].filter(isProfileFieldName)
-    const fields = (view.accountForm?.fields ?? []).map(({ key }) => ({
+    return { id: "shown", title: words.t("sections.shown"), rows: names.map((name) => shownRow(words, place, name)) }
+}
+
+/** The codes and keys the vendor calls the account by. */
+const fieldRows = (words: SetupWords, place: ShopPlaceAccount, view: SimulationVendorView): ReadonlyArray<SetupRow> =>
+    (view.accountForm?.fields ?? []).map(({ key }) => ({
         id: setupRowId.field(key),
         title: words.labelOf(key),
         value: (place.fields[key] ?? "") === "" ? words.t("empty") : (place.fields[key] ?? ""),
         command: words.t("change"),
     }))
-    return {
-        id: "shown",
-        title: words.t("sections.shown"),
-        rows: [...names.map((name) => shownRow(words, place, name)), ...fields],
-    }
-}
 
 /** Where the webhooks go: a setting the person changes, or what the app has registered by a call of its own. */
 const webhookRow = (words: SetupWords, view: SimulationVendorView): SetupRow => {
@@ -53,7 +52,13 @@ const webhookRow = (words: SetupWords, view: SimulationVendorView): SetupRow => 
     return { ...row, value: url === "" ? words.t("empty") : url, command: words.t("change") }
 }
 
-const connectionRows = (words: SetupWords, shop: Shop, view: SimulationVendorView): ReadonlyArray<SetupRow> => [
+const connectionRows = (
+    words: SetupWords,
+    shop: Shop,
+    place: ShopPlaceAccount,
+    view: SimulationVendorView,
+): ReadonlyArray<SetupRow> => [
+    ...fieldRows(words, place, view),
     ...accountRows(words, shop, view),
     ...(view.hasApi
         ? [{ id: setupRowId.address, title: words.t("address"), value: view.origin, command: words.t("copy") }]
@@ -70,7 +75,7 @@ export const declaredGroups = (
 ): ReadonlyArray<SetupGroup> => {
     const place = shop.places[view.id]
     if (place === undefined) return []
-    const connection = connectionRows(words, shop, view)
+    const connection = connectionRows(words, shop, place, view)
     const connect =
         connection.length === 0 ? [] : [{ id: "connect", title: words.t("sections.connect"), rows: connection }]
     return [shownGroup(words, place, view), ...connect]

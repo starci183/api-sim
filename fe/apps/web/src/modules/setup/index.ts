@@ -13,3 +13,4 @@ export {
 } from "./editor"
 export { connectionOf } from "./connection"
 export { declaredGroups } from "./account"
+export { pictureSentence } from "./refusal"

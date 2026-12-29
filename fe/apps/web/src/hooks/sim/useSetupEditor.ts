@@ -18,6 +18,7 @@ import {
     choicesOfTarget,
     isTargetRemovable,
     NO_SETUP_VALUES,
+    pictureSentence,
     profileOfRow,
     targetOfRow,
     titleOfTarget,
@@ -97,10 +98,15 @@ const saveField = async (
 type PictureTarget = Extract<SetupTarget, Record<"kind", "profile" | "shown">>
 
 /** Saves a picture, or takes it away, where the open target says it stands. */
-const savePicture = (write: SetupWrite, target: PictureTarget, picture: string | null): Promise<boolean> =>
+const savePicture = (
+    write: SetupWrite,
+    target: PictureTarget,
+    picture: string | null,
+    refused?: (message: string) => void,
+): Promise<boolean> =>
     target.kind === "profile"
-        ? write.profile(target.place, target.field, picture)
-        : write.declared({ [target.field]: picture })
+        ? write.profile(target.place, target.field, picture, refused)
+        : write.declared({ [target.field]: picture }, refused)
 
 /** Opens, checks and saves the one value a row names. */
 export const useSetupEditor = (
@@ -142,7 +148,8 @@ export const useSetupEditor = (
         if (target?.kind !== "profile" && target?.kind !== "shown") return
         const wrong = pictureFault(file)
         if (wrong !== null) return setFault(t(wrong === "type" ? "pictureType" : "pictureSize"))
-        await closeWhen(savePicture(write, target, await readAsDataUrl(file)))
+        const refuse = (message: string): void => setFault(pictureSentence(message, t))
+        await closeWhen(savePicture(write, target, await readAsDataUrl(file), refuse))
     }
     const editorOf = (held: SetupTarget): OpenEditor => ({
         ...titleOfTarget(words, held),

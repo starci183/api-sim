@@ -1870,7 +1870,6 @@
         }
       },
       "change": "Đổi",
-      "edit": "Sửa",
       "see": "Xem",
       "copy": "Chép",
       "add": "Thêm",
@@ -1903,7 +1902,9 @@
         "account": "Số tài khoản gồm 6 đến 19 chữ số.",
         "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
         "pictureSize": "Ảnh nặng quá 1 MB.",
-        "identityTaken": "Cửa hàng khác đã dùng giá trị này. Mỗi cửa hàng cần một giá trị riêng."
+        "identityTaken": "Cửa hàng khác đã dùng giá trị này. Mỗi cửa hàng cần một giá trị riêng.",
+        "pictureSmall": "Ảnh nhỏ quá: mỗi cạnh cần ít nhất 16 điểm ảnh.",
+        "pictureLarge": "Ảnh lớn quá: mỗi cạnh tối đa 4096 điểm ảnh."
       },
       "shows": {
         "name": "Tên",

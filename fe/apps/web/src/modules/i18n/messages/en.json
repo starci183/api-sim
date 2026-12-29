@@ -1870,7 +1870,6 @@
         }
       },
       "change": "Change",
-      "edit": "Edit",
       "see": "View",
       "copy": "Copy",
       "add": "Add",
@@ -1903,7 +1902,9 @@
         "account": "An account number is 6 to 19 digits.",
         "pictureType": "Only PNG, JPEG or WebP.",
         "pictureSize": "The picture is heavier than 1 MB.",
-        "identityTaken": "Another shop already has this value. Each shop needs its own."
+        "identityTaken": "Another shop already has this value. Each shop needs its own.",
+        "pictureSmall": "The picture is too small: each side needs at least 16 pixels.",
+        "pictureLarge": "The picture is too large: each side may be at most 4096 pixels."
       },
       "shows": {
         "name": "Name",
