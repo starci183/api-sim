@@ -1,0 +1,20 @@
+schema: 2
+kind: block
+title: Địa chỉ gọi của hãng
+area: vendor
+source: fe/apps/web/src/components/blocks/VendorAddress
+at: /sepay
+purpose: Người tích hợp chép địa chỉ thay cho máy chủ thật của hãng để dán vào app của mình.
+parts:
+  address:
+    title: Địa chỉ gọi
+    actions: [Chép địa chỉ]
+    component: CopyField
+    pick: "text-field.choose.role:copy"
+shapes:
+  address:
+    title: Một dòng dưới tên hãng
+    has: [address]
+    loading: true
+considered: []
+review: null
