@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation"
 import type { GoogleHeldLocation, GoogleLocation, GoogleReview } from "./google.contracts"
 import { GOOGLE_LOCATION_ID, GOOGLE_SAMPLE_SHOP } from "./google.templates"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
@@ -19,7 +19,7 @@ const SAMPLES = [
     {
         id: "sim_review_lamp",
         profileId: "p-binh",
-        name: "Tran Van Binh",
+        name: SEED_NAMES["p-binh"],
         days: 40,
         stars: 5,
         comment: "seed.reviewLamp",
@@ -40,7 +40,7 @@ const SAMPLES = [
     {
         id: "sim_review_crack",
         profileId: "p-chi",
-        name: "Le Minh Chi",
+        name: SEED_NAMES["p-chi"],
         days: 3,
         stars: 2,
         comment: "seed.reviewCrack",

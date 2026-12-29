@@ -1,6 +1,5 @@
-import { createHash } from "node:crypto"
-
-const PICTURE_ID_HEX = 32
+/** The length of a picture id. */
+export const PICTURE_ID_HEX = 32
 
 /** The mime types a kept picture can have. */
 export type ShopPictureType = "image/png" | "image/jpeg" | "image/webp"
@@ -36,10 +35,6 @@ export const SHOP_PICTURE_FAULTS: Readonly<Record<ShopPictureFault, string>> = {
     "too-small": `The picture must be at least ${SHOP_PICTURE_MIN_SIDE} pixels on each side.`,
     "too-large": `The picture must be at most ${SHOP_PICTURE_MAX_SIDE} pixels on each side.`,
 }
-
-/** The id of a picture, made from its bytes: one picture is kept once, and an id never changes what it means. */
-export const shopPictureId = (picture: ShopPicture): string =>
-    createHash("sha256").update(picture.bytes).digest("hex").slice(0, PICTURE_ID_HEX)
 
 /** The form of such an id; anything else names no file. */
 export const SHOP_PICTURE_ID: RegExp = /^[0-9a-f]{32}$/

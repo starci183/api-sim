@@ -1,6 +1,6 @@
 # Control API
 
-Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` needs `Authorization: Bearer <access token>`. Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok`, `zalo` or `telegram`.
+Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` and `GET /_sim/pictures/<id>` needs `Authorization: Bearer <access token>`. Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok`, `zalo` or `telegram`.
 
 | Method and path                     | Body or query                                        | Effect                                                                                                                                      |
 | ----------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,7 @@ A call that is about one vendor takes `?shop=<id>`, and at SePay `&account=<bank
 | `POST /_sim/shops`         | `{"name", "facebook"?, "zalo"?, "tiktok"?, "google"?, "telegram"?, "bankAccounts"?}`            | Add a shop, at most 10                                                            |
 | `PATCH /_sim/shops/<id>`   | as above, all optional                                                                          | Change only the fields given. `bankAccounts` is the whole list                    |
 | `DELETE /_sim/shops/<id>`  |                                                                                                 | Delete a shop with its data and keys (at least one must remain)                   |
-| `GET /_sim/pictures/<id>`  |                                                                                                 | The picture whose id stands in `logo` or `cover`                                  |
+| `GET /_sim/pictures/<id>`  |                                                                                                 | The picture whose id stands in `logo` or `cover` (no token: whoever has the address may see it; the id is random)                                  |
 | `GET /_sim/world`          | `keys`                                                                                          | The present state as a [world file](./shops.md#the-world-file); `keys=true` adds keys |
 | `POST /_sim/world`         | the file; `check=true` only reads it                                                            | Replace everything by the file, or refuse it whole and list the mistakes          |
 | `POST /_sim/world/sample`  |                                                                                                 | Return to the built-in sample                                                     |

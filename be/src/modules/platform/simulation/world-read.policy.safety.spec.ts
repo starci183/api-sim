@@ -190,6 +190,9 @@ describe("after a load", () => {
     })
 })
 
+/** The shops as a person sees them: a picture gets another id each time it is kept, so here it is only a picture. */
+const withoutIds = (shops: unknown): string => JSON.stringify(shops).replaceAll(/"[0-9a-f]{32}"/g, '"a picture"')
+
 describe("the download", () => {
     it("downloads a file that loads again to the same world, without a key unless it is asked", async () => {
         const { worlds, setup, shops } = await build()
@@ -208,8 +211,10 @@ describe("the download", () => {
         ])
         await worlds.sample()
         await worlds.load(structuredClone(plain))
-        await expect(shops.list()).resolves.toEqual(loaded)
-        expect((await worlds.file(false)).shops[1]?.transactions).toEqual(plain.shops[1]?.transactions)
+        const again = await worlds.file(false)
+        expect(withoutIds(await shops.list())).toBe(withoutIds(loaded))
+        expect(again.pictures).toEqual(plain.pictures)
+        expect(again.shops[1]?.transactions).toEqual(plain.shops[1]?.transactions)
     })
 
     it("brings the keys of a file with keys, but not one that two shops would share", async () => {

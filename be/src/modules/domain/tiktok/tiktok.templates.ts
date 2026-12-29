@@ -133,7 +133,7 @@ export const TIKTOK_SEED_VIDEOS: ReadonlyArray<TiktokSeedVideo> = [
     {
         id: "7000000000000001",
         profileId: "p-an",
-        title: "Mau moi ve",
+        title: seedText("seed.videoNew"),
         privacy: "PUBLIC_TO_EVERYONE",
         coverColor: "orange",
         agoMs: 259_200_000,

@@ -1,6 +1,6 @@
 # API điều khiển
 
-Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` cần `Authorization: Bearer <access token>`. Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok`, `zalo` hoặc `telegram`.
+Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` và `GET /_sim/pictures/<id>` cần `Authorization: Bearer <access token>`. Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok`, `zalo` hoặc `telegram`.
 
 | Phương thức và đường dẫn            | Thân hoặc tham số                                      | Tác dụng                                                                                                                |
 | ----------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,7 @@ Lời gọi về một hãng nhận thêm `?shop=<id>`, và ở SePay thêm `&ac
 | `POST /_sim/shops`        | `{"name", "facebook"?, "zalo"?, "tiktok"?, "google"?, "telegram"?, "bankAccounts"?}` | Thêm cửa hàng, tối đa 10                                                          |
 | `PATCH /_sim/shops/<id>`  | như trên, trường nào cũng không bắt buộc                                             | Chỉ đổi trường được gửi. `bankAccounts` là cả danh sách                           |
 | `DELETE /_sim/shops/<id>` |                                                                                      | Xoá cửa hàng cùng dữ liệu và khoá (phải còn ít nhất một)                          |
-| `GET /_sim/pictures/<id>` |                                                                                      | Ảnh có id nằm ở `logo` hoặc `cover`                                               |
+| `GET /_sim/pictures/<id>` |                                                                                      | Ảnh có id nằm ở `logo` hoặc `cover` (không cần token: ai có địa chỉ đều xem được; id là ngẫu nhiên)                                               |
 | `GET /_sim/world`         | `keys`                                                                               | Dữ liệu hiện tại ra [tệp dữ liệu](./shops.md#tệp-dữ-liệu); `keys=true` thêm khoá  |
 | `POST /_sim/world`        | tệp; `check=true` thì chỉ đọc thử                                                    | Thay mọi thứ bằng tệp, hoặc từ chối cả tệp và liệt kê lỗi                         |
 | `POST /_sim/world/sample` |                                                                                      | Về dữ liệu mẫu có sẵn                                                             |
