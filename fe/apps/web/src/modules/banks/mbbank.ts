@@ -1,4 +1,5 @@
 import type { BankTheme } from "@/modules/types"
+import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of MB Bank, as far as its look goes. */
 export const MBBANK: BankTheme = {
@@ -15,6 +16,7 @@ export const MBBANK: BankTheme = {
     grid: ["send", "scan", "topup", "explore"],
     columns: 4,
     bar: { kind: "tabs", items: ["home", "card", "pay", "gift", "more"] },
+    flow: PLAIN_FLOW,
     form: ["payees", "bank", "number", "holder", "amount", "content"],
     scanRow: [],
     hasReceivers: false,

@@ -78,7 +78,8 @@ export const BankActs = (props: BankActsProps): ReactElement => {
                 <span className={BANK_ACTS.heading}>
                     <b>{heading}</b>
                     <button type="button" onClick={() => on.act("more")}>
-                        {view.words.search}
+                        {view.theme.head === "picture" ? view.words.adjust : view.words.search}
+                        {view.theme.head === "picture" ? <PhoneGlyph name="bank/sliders" /> : null}
                     </button>
                 </span>
             )}

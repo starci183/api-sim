@@ -33,6 +33,12 @@ export type BankAct =
     | "more"
     | "places"
     | "pick"
+    | "tickets"
+    | "openSave"
+    | "dataTopup"
+    | "mobile"
+    | "products"
+    | "settings"
 
 /** One part of the home, in the order a bank stacks them. */
 export type BankSection =
@@ -53,6 +59,11 @@ export type BankFormPart =
     | "content"
     | "chips"
     | "limit"
+    | "sourceCard"
+    | "bankPick"
+    | "account"
+    | "name"
+    | "category"
 
 /** One place of the foot of a bank app; the one for scanning is the raised one. */
 export type BankBarItem = BankAct | "home" | "me"
@@ -61,6 +72,19 @@ export type BankBarItem = BankAct | "home" | "me"
 export interface BankBarData {
     readonly kind: "none" | "float" | "tabs"
     readonly items: ReadonlyArray<BankBarItem>
+    /** Whether the names stand under the icons of a floating bar. */
+    readonly hasNames?: boolean
+    /** Whether a round button for help is cut into its right end. */
+    readonly hasHelp?: boolean
+}
+
+/** Which shape the screens after the home take in a bank. */
+export interface BankFlow {
+    /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
+    readonly form: "filled" | "picked"
+    readonly check: "cards" | "rows"
+    readonly history: "list" | "account"
+    readonly scan: "frame" | "camera"
 }
 
 /** The kept file of a bank's logo, and the parts of it that are drawn. */
@@ -105,6 +129,7 @@ export interface BankTheme {
     readonly columns: 3 | 4 | 5
     readonly bar: BankBarData
     readonly form: ReadonlyArray<BankFormPart>
+    readonly flow: BankFlow
     /** What stands under the camera besides the button of the shop's code. */
     readonly scanRow: ReadonlyArray<BankAct>
     /** Whether a list of receivers stands before the order. */
@@ -137,7 +162,24 @@ export interface BankLine {
     readonly content: string
     readonly amount: string
     readonly time: string
+    /** The day, written out. */
+    readonly date: string
 }
+
+/** A bank of the list a receiver's bank is picked from. */
+export interface BankEntry {
+    readonly code: string
+    readonly short: string
+    readonly full: string
+    /** Its logo, where a file of it is kept. */
+    readonly logo: BankLogoData | null
+}
+
+/** Which sheet stands over the order. */
+export type BankSheetKind = "banks" | "contacts"
+
+/** Which transfers the history lists. */
+export type BankTab = "all" | "in" | "out"
 
 /** A bank account of the shop a transfer can go to. */
 export interface BankPayee {
@@ -148,7 +190,7 @@ export interface BankPayee {
 }
 
 /** Where the person stands in the bank app. */
-export type BankStep = "home" | "scan" | "receivers" | "form" | "confirm" | "receipt" | "history"
+export type BankStep = "home" | "scan" | "receivers" | "form" | "confirm" | "receipt" | "history" | "detail"
 
 /** The fixed words of the bank app. */
 export interface BankWords {
@@ -227,6 +269,40 @@ export interface BankWords {
     readonly fast: string
     readonly sourceAccount: string
     readonly features: string
+    readonly wordmark: string
+    readonly rank: string
+    readonly adjust: string
+    readonly copy: string
+    readonly chooseBank: string
+    readonly searchBank: string
+    readonly chooseAccount: string
+    readonly receiverAccount: string
+    readonly nickname: string
+    readonly enterAmount: string
+    readonly category: string
+    readonly categoryHint: string
+    readonly reviewInfo: string
+    readonly method: string
+    readonly methodValue: string
+    readonly fee: string
+    readonly free: string
+    readonly auth: string
+    readonly authValue: string
+    readonly paymentAccount: string
+    readonly moreSearch: string
+    readonly tabAll: string
+    readonly tabIn: string
+    readonly tabOut: string
+    readonly detailTitle: string
+    readonly dateTx: string
+    readonly paidAmount: string
+    readonly contentTx: string
+    readonly atmHelp: string
+    readonly receiveQr: string
+    readonly country: string
+    readonly keyNext: string
+    readonly call: string
+    readonly sourceBalance: string
     readonly qr: string
     readonly acts: Readonly<Record<BankAct, string>>
 }
@@ -251,6 +327,18 @@ export interface BankView {
     readonly isSaved: boolean
     /** Said over the screen when something not played was pressed. */
     readonly isNoticeShown: boolean
+    /** The banks to pick from, narrowed by what was searched. */
+    readonly directory: ReadonlyArray<BankEntry>
+    readonly picked: BankEntry | undefined
+    readonly search: string
+    /** The receiver's number as typed. */
+    readonly typed: string
+    readonly sheet: BankSheetKind | undefined
+    /** Whether the number pad is up. */
+    readonly isPadUp: boolean
+    readonly tab: BankTab
+    /** The one transfer opened from the history. */
+    readonly detail: BankLine | undefined
     /** The amount as typed, grouped the way the bank writes it. */
     readonly amount: string
     /** The amount written out as money. */
@@ -278,6 +366,16 @@ export interface BankActions {
     readonly toggleSaved: () => void
     readonly pasteContent: () => void
     readonly closeNotice: () => void
+    readonly openSheet: (sheet: BankSheetKind) => void
+    readonly closeSheet: () => void
+    readonly writeSearch: (typed: string) => void
+    readonly pickBank: (code: string) => void
+    readonly writeNumber: (typed: string) => void
+    readonly clearAmount: () => void
+    readonly showPad: (isUp: boolean) => void
+    readonly pressKey: (key: string) => void
+    readonly chooseTab: (tab: BankTab) => void
+    readonly openLine: (code: string) => void
     readonly useScanned: () => void
     readonly choose: (id: string) => void
     readonly writeAmount: (typed: string) => void

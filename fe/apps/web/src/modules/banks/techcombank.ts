@@ -1,4 +1,5 @@
 import type { BankTheme } from "@/modules/types"
+import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of Techcombank, as far as its look goes. */
 export const TECHCOMBANK: BankTheme = {
@@ -22,6 +23,7 @@ export const TECHCOMBANK: BankTheme = {
     grid: ["save", "bill", "scan", "invest", "more"],
     columns: 5,
     bar: { kind: "tabs", items: ["home", "card", "send", "gift", "lookup"] },
+    flow: PLAIN_FLOW,
     form: ["payees", "bank", "number", "holder", "amount", "content"],
     scanRow: [],
     hasReceivers: false,

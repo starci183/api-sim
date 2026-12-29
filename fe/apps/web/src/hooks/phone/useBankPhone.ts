@@ -4,9 +4,11 @@ import { useTranslations } from "next-intl"
 import { bankMoneyOf, groupedOf, spellOf } from "@/modules/banks"
 import { staticsUrl } from "@/modules/config"
 import { qrCellsOf, vietQrOf } from "@/modules/qr"
-import type { BankAct, BankActions, BankPhoneView, BankStep } from "@/modules/types"
+import type { BankActions, BankPhoneView } from "@/modules/types"
 import { SCANNED } from "./phone.shared"
+import { useBankActions } from "./useBankActions"
 import { useBankApp } from "./useBankApp"
+import { useBankDirectory } from "./useBankDirectory"
 import { useBankHistory } from "./useBankHistory"
 import { useBankWords } from "./useBankWords"
 import { useSepayBook } from "./useSepayBook"
@@ -24,17 +26,6 @@ const BATTERY = 73
 const numberOf = (personId: string): string =>
     `10${String([...personId].reduce((sum, letter) => (sum * 31 + (letter.codePointAt(0) ?? 0)) % 100_000_000, 7)).padStart(8, "0")}`
 
-/** What a thing of the app leads to; anything else is not played. */
-const LEADS: Readonly<Partial<Record<BankAct, BankStep>>> = {
-    send: "form",
-    domestic: "form",
-    sendBank: "form",
-    scan: "scan",
-    pay: "scan",
-    history: "history",
-    lookup: "history",
-}
-
 /** The customer's bank app, live: a transfer made here is one SePay sees. Nothing while the simulator does not answer. */
 export const useBankPhone = (): BankPhoneModel | undefined => {
     const t = useTranslations("phones.bank")
@@ -42,12 +33,15 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
     const app = useBankApp(book)
     const { theme } = app
     const words = useBankWords(theme)
-    const { history, receipt } = useBankHistory(app, book.when)
-    const payee = book.account
+    const { history, receipt, detail } = useBankHistory(app, book.when, book.instant())
+    const { directory, picked } = useBankDirectory(app)
+    const { payee } = app
     const own = numberOf(book.personId)
-    const open = (): void => app.go(theme.hasReceivers && app.step === "home" ? "receivers" : "form")
+    const on = useBankActions(book, app)
     if (book.isDown) return undefined
-    const cells = payee === undefined ? [] : qrCellsOf(vietQrOf({ bank: payee.bank, number: payee.number, ...SCANNED }))
+    // the camera looks at the shop's own code, whatever the order holds
+    const shown = book.account
+    const cells = shown === undefined ? [] : qrCellsOf(vietQrOf({ bank: shown.bank, number: shown.number, ...SCANNED }))
     return {
         props: {
             screen: { label: t("label"), clock: book.clock, battery: BATTERY },
@@ -62,7 +56,15 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
             isBalanceShown: app.isBalanceShown,
             ownNumber: own,
             maskedNumber: `\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 ${own.slice(-4)}`,
-            spelled: theme.id === "momo" ? spellOf(Number(app.amount), t("spell").split(",")) : "",
+            spelled: spellOf(Number(app.amount), t("spell").split(",")),
+            directory,
+            picked,
+            search: app.search,
+            typed: app.typed,
+            sheet: app.sheet,
+            isPadUp: app.isPadUp,
+            tab: app.tab,
+            detail,
             isSaved: app.isSaved,
             isNoticeShown: app.isNoticeShown,
             amount: groupedOf(app.amount, theme.money.group),
@@ -79,26 +81,6 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
             receipt,
             history,
         },
-        on: {
-            back: app.back,
-            act: (act) => {
-                const step = LEADS[act]
-                if (step === undefined) return app.showNotice(true)
-                if (step === "form") return open()
-                app.go(step)
-            },
-            openForm: open,
-            toggleSaved: app.toggleSaved,
-            pasteContent: app.pasteContent,
-            closeNotice: () => app.showNotice(false),
-            useScanned: app.scan,
-            choose: book.choose,
-            writeAmount: app.writeAmount,
-            writeContent: app.writeContent,
-            review: () => app.go("confirm"),
-            send: app.send,
-            finish: () => app.go("home"),
-            toggleBalance: app.toggleBalance,
-        },
+        on,
     }
 }

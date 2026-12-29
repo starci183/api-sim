@@ -1,5 +1,7 @@
 /** The parts of this piece of the bank app, painted by the sheet of the bank phone. */
 export const BANK_HEADER = {
+    wordmark: "bank-phone__wordmark",
+    plain: "bank-phone__plain",
     header: "bank-phone__header",
     title: "bank-phone__title",
     brand: "bank-phone__brand",

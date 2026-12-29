@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankCode } from "@/components/leaves/BankCode"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
 import type { BankAct, BankActions, BankView } from "@/modules/types"
 import { BANK_SCAN } from "./classNames"
@@ -21,14 +22,7 @@ export const BankScan = (props: BankScanProps): ReactElement => (
             <small>{props.view.words.scanHint}</small>
         </p>
         <div className={BANK_SCAN.frame}>
-            <svg
-                className={BANK_SCAN.code}
-                viewBox={`0 0 ${props.view.codeSize} ${props.view.codeSize}`}
-                aria-hidden="true"
-                focusable="false"
-            >
-                <path d={props.view.codePath} />
-            </svg>
+            <BankCode size={props.view.codeSize} path={props.view.codePath} on="frame" />
         </div>
         <p className={BANK_SCAN.nets}>{props.view.words.nets}</p>
         <p className={BANK_SCAN.nets}>
@@ -37,16 +31,6 @@ export const BankScan = (props: BankScanProps): ReactElement => (
         <button type="button" className={BANK_SCAN.main} onClick={props.on.useScanned}>
             {props.view.words.useCode}
         </button>
-        {props.view.theme.id === "vietcombank" ? (
-            <span className={BANK_SCAN.pills}>
-                <button type="button" className={BANK_SCAN.pill} onClick={() => props.on.act("gift")}>
-                    {props.view.words.acts.gift}
-                </button>
-                <button type="button" className={BANK_SCAN.pill} onClick={() => props.on.act("myQr")}>
-                    {props.view.words.myQr}
-                </button>
-            </span>
-        ) : null}
         <span className={BANK_SCAN.sides}>
             {props.view.theme.scanRow.map((act) => (
                 <button

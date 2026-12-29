@@ -1,4 +1,5 @@
 import type { BankTheme } from "@/modules/types"
+import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of ACB, as far as its look goes. */
 export const ACB: BankTheme = {
@@ -15,6 +16,7 @@ export const ACB: BankTheme = {
     grid: ["send", "lookup", "save", "loan", "card", "scan"],
     columns: 4,
     bar: { kind: "none", items: [] },
+    flow: PLAIN_FLOW,
     form: ["payees", "bank", "number", "holder", "amount", "content"],
     scanRow: [],
     hasReceivers: false,

@@ -1,4 +1,5 @@
 import type { BankTheme } from "@/modules/types"
+import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of MoMo, as far as its look goes. */
 export const MOMO: BankTheme = {
@@ -15,6 +16,7 @@ export const MOMO: BankTheme = {
     grid: ["send", "sendBank", "bill", "topup", "data", "save", "history", "more"],
     columns: 4,
     bar: { kind: "tabs", items: ["home", "gift", "scan", "history", "me"] },
+    flow: PLAIN_FLOW,
     form: ["receiverCard", "payees", "amount", "content", "limit"],
     scanRow: ["pick"],
     hasReceivers: false,

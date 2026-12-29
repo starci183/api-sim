@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236">
-<!-- api-sim's own picture for the head of the home: sky, hills and water. -->
-<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f5"/><stop offset="1" stop-color="#eef8e6"/></linearGradient></defs>
-<rect width="390" height="236" fill="url(#s)"/>
-<circle cx="236" cy="66" r="22" fill="#fff4c2"/>
-<path d="M0 170 70 104l48 46 52-62 66 74 50-40 104 58v56H0z" fill="#9cc9a0"/>
-<path d="M0 186c60-26 120-24 190-4s140 8 200-18v72H0z" fill="#4f9a6b"/>
-<path d="M0 214c80-14 150 10 230 0s120-18 160-8v30H0z" fill="#2f7d57"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 265">
+<!-- api-sim's own picture for the head of the home: a city at dusk over water. -->
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14405a"/><stop offset=".7" stop-color="#3f8c86"/><stop offset="1" stop-color="#a9d3b0"/></linearGradient></defs>
+<rect width="390" height="265" fill="url(#s)"/>
+<circle cx="228" cy="128" r="17" fill="#ffe9ad"/>
+<path fill="#1d5560" d="M0 214v-52h26v-26h22v44h20v-68h30v52h18v-30h24v60h22v-84h16v-12h6v12h14v96h24v-56h30v38h20v-74h28v62h22v-38h24v60h24v64H0z"/>
+<path fill="#0e3b42" d="M0 214v-20h40v-22h24v30h46v-40h28v26h40v-18h34v34h50v-28h30v20h52v-30h26v26h20v67H0z"/>
+<path fill="#ffdf8a" opacity=".8" d="M75 124h5v5h-5zM86 138h5v5h-5zM173 112h5v5h-5zM184 130h5v5h-5zM173 148h5v5h-5zM284 120h5v5h-5zM295 138h5v5h-5zM40 148h5v5h-5zM340 166h5v5h-5z"/>
 </svg>

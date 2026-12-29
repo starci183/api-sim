@@ -11,6 +11,7 @@ import { BIDV } from "./bidv"
 import type { BankId, BankTheme } from "@/modules/types"
 
 export { spellOf } from "./spell"
+export { bankKeyOf, DIRECTORY, logoOf, plainOf } from "./directory"
 
 /** Every bank app, the best documented first. */
 export const BANKS: ReadonlyArray<BankTheme> = [

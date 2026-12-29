@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankLogo } from "@/components/leaves/BankLogo"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
 import type { BankActions, BankSection, BankView } from "@/modules/types"
 import { BANK_HOME } from "./classNames"
@@ -26,25 +27,44 @@ const Balance = (props: MoneyProps): ReactElement => (
     </span>
 )
 
-/** The card of the account: the name in capitals, the number, the money, and the strip to the history. */
+/** The card of the account: the person, the number, the money, and the strip to the history. */
 const Account = (props: MoneyProps): ReactElement => (
     <div className={BANK_HOME.account}>
+        {props.view.theme.logo === null ? null : (
+            <span className={BANK_HOME.crest} aria-hidden="true">
+                <BankLogo logo={props.view.theme.logo} statics={props.view.statics} part="mark" height={96} />
+            </span>
+        )}
         <span className={BANK_HOME.name}>
-            <b>{props.view.person}</b>
+            <span className={BANK_HOME.face} aria-hidden="true">
+                <PhoneGlyph name="bank/user" />
+            </span>
+            <span>
+                <b>{props.view.person}</b>
+                <small>{props.view.words.rank}</small>
+            </span>
             <button type="button" className={BANK_HOME.chip} onClick={() => props.on.act("scan")}>
+                <PhoneGlyph name="bank/scan" />
                 {props.view.words.qr}
             </button>
         </span>
         <span className={BANK_HOME.number}>
-            {props.view.words.accountNumber} {props.view.ownNumber}
+            {props.view.words.accountNumber} <b>{props.view.ownNumber}</b>
+            <button type="button" aria-label={props.view.words.copy} onClick={() => props.on.act("more")}>
+                <PhoneGlyph name="bank/copy" />
+            </button>
         </span>
-        <span className={BANK_HOME.muted}>{props.view.words.balance}</span>
-        <Balance view={props.view} on={props.on} />
+        <span className={BANK_HOME.number}>
+            {props.view.words.balance}
+            <Balance view={props.view} on={props.on} />
+        </span>
         <span className={BANK_HOME.strip}>
             <button type="button" onClick={() => props.on.act("history")}>
+                <PhoneGlyph name="bank/history" />
                 {props.view.words.transferHistory}
             </button>
             <button type="button" onClick={() => props.on.act("card")}>
+                <PhoneGlyph name="bank/card" />
                 {props.view.words.accountsAndCards}
             </button>
         </span>

@@ -1,4 +1,5 @@
 import type { BankTheme } from "@/modules/types"
+import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of TPBank, as far as its look goes. */
 export const TPBANK: BankTheme = {
@@ -15,6 +16,7 @@ export const TPBANK: BankTheme = {
     grid: ["send", "bill", "topup", "save", "card", "gift", "scan", "more"],
     columns: 4,
     bar: { kind: "none", items: [] },
+    flow: PLAIN_FLOW,
     form: ["payees", "bank", "number", "holder", "amount", "content"],
     scanRow: [],
     hasReceivers: false,

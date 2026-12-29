@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankLogo } from "@/components/leaves/BankLogo"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
 import type { BankActions, BankStep, BankView } from "@/modules/types"
 import { BANK_HEADER } from "./classNames"
 
@@ -38,6 +38,17 @@ const Bell = (props: PartProps): ReactElement => (
         <PhoneGlyph name="bank/bell" />
     </button>
 )
+
+/** What the round of glyphs over the picture offers. */
+type PictureAct = "lookup" | "more" | "settings"
+
+const PICTURE_ACTS: ReadonlyArray<PictureAct> = ["lookup", "more", "settings"]
+
+const PICTURE_GLYPHS: Readonly<Record<PictureAct, PhoneGlyphName>> = {
+    lookup: "bank/search",
+    more: "bank/bell",
+    settings: "bank/power",
+}
 
 /** The head of the home, the way each kind of bank has it. */
 const Home = (props: PartProps): ReactElement => {
@@ -78,25 +89,48 @@ const Home = (props: PartProps): ReactElement => {
     return (
         <>
             {head === "picture" ? (
-                <img className={BANK_HEADER.picture} src={`${props.view.statics}/banks/vietcombank-head.svg`} alt="" />
-            ) : null}
-            <Brand view={props.view} />
-            <Bell view={props.view} on={props.on} />
+                <>
+                    <img
+                        className={BANK_HEADER.picture}
+                        src={`${props.view.statics}/banks/vietcombank-head.svg`}
+                        alt=""
+                    />
+                    <b className={BANK_HEADER.wordmark}>{props.view.words.wordmark}</b>
+                    {PICTURE_ACTS.map((act) => (
+                        <button
+                            key={act}
+                            type="button"
+                            className={BANK_HEADER.plain}
+                            aria-label={props.view.words.acts[act]}
+                            onClick={() => props.on.act("more")}
+                        >
+                            <PhoneGlyph name={PICTURE_GLYPHS[act]} />
+                        </button>
+                    ))}
+                </>
+            ) : (
+                <Brand view={props.view} />
+            )}
+            {head === "picture" ? null : <Bell view={props.view} on={props.on} />}
         </>
     )
 }
 
 /** The name on the bar of a screen under the home. */
-const titleOf = (step: BankStep, view: BankView): string =>
-    ({
+const titleOf = (step: BankStep, view: BankView): string => {
+    const plain = view.theme.words === "message" ? view.words.toBank : view.words.transfer
+    const formTitle = view.theme.flow.form === "picked" ? view.words.acts.domestic : plain
+    return {
         home: view.theme.name,
         scan: view.words.scan,
         receivers: view.words.acts.domestic,
-        form: view.theme.words === "message" ? view.words.toBank : view.words.transfer,
-        confirm: view.words.checkTitle,
+        form: formTitle,
+        confirm: view.theme.flow.check === "rows" ? view.words.acts.domestic : view.words.checkTitle,
         receipt: view.words.receipt,
-        history: view.words.history,
-    })[step]
+        history: view.theme.flow.history === "account" ? view.words.paymentAccount : view.words.history,
+        detail: view.words.detailTitle,
+    }[step]
+}
 
 /** The head of the bank app: the bank on the home, the screen's name and the way back elsewhere. */
 export const BankHeader = (props: BankHeaderProps): ReactElement => (
@@ -110,6 +144,11 @@ export const BankHeader = (props: BankHeaderProps): ReactElement => (
                         <PhoneGlyph name="bank/back" />
                     </button>
                     <h2 className={BANK_HEADER.title}>{titleOf(props.step, props.view)}</h2>
+                    {props.view.theme.head === "picture" ? (
+                        <button type="button" aria-label={props.view.words.acts.places} onClick={props.on.finish}>
+                            <PhoneGlyph name={props.step === "scan" ? "bank/flash" : "bank/home"} />
+                        </button>
+                    ) : null}
                 </>
             )}
         </header>

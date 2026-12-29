@@ -1,8 +1,9 @@
 /** The parts of this piece of the bank app, painted by the sheet of the bank phone. */
 export const BANK_HOME = {
+    crest: "bank-phone__crest",
     account: "bank-phone__account",
     name: "bank-phone__name",
-    chip: "bank-phone__chip",
+    chip: "bank-phone__qr",
     number: "bank-phone__number",
     strip: "bank-phone__strip",
     card: "bank-phone__card",

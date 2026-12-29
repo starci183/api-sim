@@ -2,15 +2,13 @@
 
 import { useState } from "react"
 import { useBankStore } from "@/hooks/zustand/bank"
-import { bankThemeOf } from "@/modules/banks"
-import type { BankSent, BankStep, BankTheme } from "@/modules/types"
+import { bankKeyOf, bankThemeOf, DIRECTORY } from "@/modules/banks"
+import type { BankPayee, BankSent, BankStep, BankTheme } from "@/modules/types"
 import { SCANNED } from "./phone.shared"
 import type { SepayBook } from "./useSepayBook"
 
+import { useBankOrder, type BankOrder } from "./useBankOrder"
 import { useBankSwitches } from "./useBankSwitches"
-
-/** The most digits of an amount typed into the bank app. */
-const AMOUNT_DIGITS = 12
 
 /** The invented money every played person starts with, in VND. */
 const OPENING_BALANCE = 500_000_000
@@ -23,17 +21,17 @@ const BACK: Readonly<Record<BankStep, BankStep>> = {
     confirm: "form",
     receipt: "home",
     history: "home",
+    detail: "history",
 }
 
 const NONE: ReadonlyArray<BankSent> = []
 
 /** The bank app: the step, what was typed, the person's bank and money. */
-export interface BankApp {
+export interface BankApp extends Omit<BankOrder, "clear"> {
     readonly theme: BankTheme
     readonly step: BankStep
-    /** The amount as typed, digits only. */
-    readonly amount: string
-    readonly content: string
+    /** The account the order pays: the chosen one, or the one the typed number and picked bank name. */
+    readonly payee: BankPayee | undefined
     readonly balance: number
     /** What every played person starts with. */
     readonly opening: number
@@ -48,8 +46,6 @@ export interface BankApp {
     readonly isSending: boolean
     readonly go: (step: BankStep) => void
     readonly back: () => void
-    readonly writeAmount: (typed: string) => void
-    readonly writeContent: (typed: string) => void
     readonly scan: () => void
     readonly send: () => void
     readonly toggleBalance: () => void
@@ -61,55 +57,71 @@ export interface BankApp {
     readonly showNotice: (isShown: boolean) => void
 }
 
+/** The shop's own code read by the camera: the amount and words it asks for, and the account it names. */
+const scanInto = (order: BankOrder, account: BankPayee | undefined): void => {
+    order.writeAmount(String(SCANNED.amount))
+    order.writeContent(SCANNED.content)
+    if (!account) return
+    order.writeNumber(account.number)
+    order.pickBank(DIRECTORY.find((each) => bankKeyOf(each.short) === bankKeyOf(account.bank))?.code ?? "")
+}
+
+/** The transfer as the bank app keeps it, with a code of its own that begins with SIM. */
+const entryOf = (to: BankPayee, asked: Pick<BankSent, "amount" | "content">, at: string): BankSent => ({
+    ...asked,
+    code: `SIM${Date.now().toString(36).toUpperCase().padStart(10, "0")}`,
+    at,
+    holder: to.holder,
+    bank: to.bank,
+    number: to.number,
+})
+
 /** What a person does in the bank app; the money goes through `book`. */
 export const useBankApp = (book: SepayBook): BankApp => {
     const [step, setStep] = useState<BankStep>("home")
-    const [amount, setAmount] = useState("")
-    const [content, setContent] = useState("")
     const [receipt, setReceipt] = useState<BankSent>()
     const [isSending, setIsSending] = useState(false)
     const switches = useBankSwitches()
+    const order = useBankOrder()
     const bank = useBankStore((state) => state.banks[book.personId])
     const sent = useBankStore((state) => state.sent[book.personId]) ?? NONE
     const spent = useBankStore((state) => state.spent[book.personId]) ?? 0
     const record = useBankStore((state) => state.record)
     const theme = bankThemeOf(bank)
     const balance = Math.max(0, OPENING_BALANCE - spent)
-    const whole = Number(amount)
+    const whole = Number(order.amount)
     const isShort = whole > balance
-    const isReady = whole > 0 && !isShort && content.trim() !== "" && book.account !== undefined
-    const send = async (): Promise<void> => {
-        const to = book.account
-        if (to === undefined) return
-        const asked = { amount: whole, content: content.trim() }
+    const short = DIRECTORY.find((each) => each.code === order.bankCode)?.short ?? ""
+    const payee =
+        theme.flow.form === "filled"
+            ? book.account
+            : book.shop?.bankAccounts.find(
+                  (each) => each.number === order.typed && bankKeyOf(each.bank) === bankKeyOf(short),
+              )
+    const isReady = whole > 0 && !isShort && order.content.trim() !== "" && payee !== undefined
+    const send = async (to: BankPayee): Promise<void> => {
+        const asked = { amount: whole, content: order.content.trim() }
         setIsSending(true)
-        const isDone = await book.transfer(asked.amount, asked.content)
+        const isDone = await book.transfer(asked.amount, asked.content, to.number)
         setIsSending(false)
         if (!isDone) return
-        const entry: BankSent = {
-            ...asked,
-            code: `SIM${Date.now().toString(36).toUpperCase().padStart(10, "0")}`,
-            at: book.instant(),
-            holder: to.holder,
-            bank: to.bank,
-            number: to.number,
-        }
+        const entry = entryOf(to, asked, book.instant())
         record(book.personId, entry)
         setReceipt(entry)
         setStep("receipt")
     }
     return {
+        ...order,
         theme,
         step,
-        amount,
-        content,
+        payee,
         balance,
         opening: OPENING_BALANCE,
         isBalanceShown: theme.isHidden === switches.isToggled,
         isSaved: switches.isSaved,
         toggleSaved: switches.toggleSaved,
         pasteContent: () => {
-            setContent(SCANNED.content)
+            order.writeContent(SCANNED.content)
             setStep("form")
         },
         isNoticeShown: switches.isNoticeShown,
@@ -120,23 +132,17 @@ export const useBankApp = (book: SepayBook): BankApp => {
         isShort,
         isSending,
         go: (next) => {
-            if (next === "home") {
-                setAmount("")
-                setContent("")
-            }
+            if (next === "home") order.clear()
             switches.showNotice(false)
             setStep(next)
         },
         back: () => setStep(BACK[step]),
-        writeAmount: (typed) => setAmount(typed.replaceAll(/\D/g, "").replace(/^0+/, "").slice(0, AMOUNT_DIGITS)),
-        writeContent: setContent,
         scan: () => {
-            setAmount(String(SCANNED.amount))
-            setContent(SCANNED.content)
+            scanInto(order, book.account)
             setStep("form")
         },
         send: () => {
-            if (isReady && !isSending) void send()
+            if (isReady && !isSending && payee) void send(payee)
         },
         toggleBalance: switches.toggleBalance,
     }

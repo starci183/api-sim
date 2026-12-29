@@ -1,5 +1,12 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankCamera } from "@/components/composites/BankCamera"
+import { BankDetail } from "@/components/composites/BankDetail"
+import { BankLedger } from "@/components/composites/BankLedger"
+import { BankPad } from "@/components/composites/BankPad"
+import { BankPickForm } from "@/components/composites/BankPickForm"
+import { BankReview } from "@/components/composites/BankReview"
+import { BankSheet } from "@/components/composites/BankSheet"
 import { BankActs } from "@/components/composites/BankActs"
 import { BankBar } from "@/components/composites/BankBar"
 import { BankCheck } from "@/components/composites/BankCheck"
@@ -16,6 +23,16 @@ import { IosPhone } from "@/components/frames/IosPhone"
 import type { BankActions, BankPhoneView, BankSection } from "@/modules/types"
 import { BANK_PHONE } from "./classNames"
 import "./bank-phone.fragment.css"
+import "./bank-vietcombank.fragment.css"
+import "./bank-vietinbank.fragment.css"
+import "./bank-momo.fragment.css"
+import "./bank-cake.fragment.css"
+import "./bank-mbbank.fragment.css"
+import "./bank-techcombank.fragment.css"
+import "./bank-tpbank.fragment.css"
+import "./bank-vpbank.fragment.css"
+import "./bank-acb.fragment.css"
+import "./bank-bidv.fragment.css"
 
 /** Props for {@link BankPhoneBase}. */
 export type BankPhoneBaseProps = { readonly props: BankPhoneView; readonly on: BankActions }
@@ -40,16 +57,33 @@ const Section = ({ props, on, section }: SectionProps): ReactElement => {
     return <BankHome view={props} on={on} section={section} />
 }
 
+/* Which part draws a screen is the bank's own choice, kept in its data. */
+const Camera = ({ props, on }: BankPhoneBaseProps): ReactElement =>
+    props.theme.flow.scan === "camera" ? <BankCamera view={props} on={on} /> : <BankScan view={props} on={on} />
+
+const Order = ({ props, on }: BankPhoneBaseProps): ReactElement =>
+    props.theme.flow.form === "picked" ? <BankPickForm view={props} on={on} /> : <BankForm view={props} on={on} />
+
+const Check = ({ props, on }: BankPhoneBaseProps): ReactElement =>
+    props.theme.flow.check === "rows" ? <BankReview view={props} on={on} /> : <BankCheck view={props} on={on} />
+
+const History = ({ props, on }: BankPhoneBaseProps): ReactElement =>
+    props.theme.flow.history === "account" ? (
+        <BankLedger view={props} on={on} />
+    ) : (
+        <BankLines lines={props.history} empty={props.words.noHistory} words={props.words.simulated} />
+    )
+
 const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
     if (props.stage === "loading") return <output className={BANK_PHONE.muted}>{props.words.loading}</output>
-    if (props.stage === "scan") return <BankScan view={props} on={on} />
+    if (props.stage === "scan") return <Camera props={props} on={on} />
     if (props.stage === "receivers") return <BankReceivers view={props} on={on} />
-    if (props.stage === "form") return <BankForm view={props} on={on} />
-    if (props.stage === "confirm") return <BankCheck view={props} on={on} />
+    if (props.stage === "form") return <Order props={props} on={on} />
+    if (props.stage === "confirm") return <Check props={props} on={on} />
+    if (props.stage === "detail" && props.detail !== undefined) return <BankDetail view={props} line={props.detail} />
+    if (props.stage === "history") return <History props={props} on={on} />
     if (props.stage === "receipt" && props.receipt !== undefined)
         return <BankDone view={props} on={on} receipt={props.receipt} />
-    if (props.stage === "history")
-        return <BankLines lines={props.history} empty={props.words.noHistory} words={props.words.simulated} />
     return (
         <div className={BANK_PHONE.home}>
             {props.theme.sections.map((section) => (
@@ -64,9 +98,19 @@ const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
         <IosPhone
             screen={props.screen}
             tone={props.stage === "scan" ? "dark" : "light"}
-            ink={props.theme.isPaleTop && props.stage !== "scan" ? "dark" : undefined}
+            ink={
+                props.theme.isPaleTop &&
+                props.stage !== "scan" &&
+                !(props.theme.head === "picture" && props.stage === "home")
+                    ? "dark"
+                    : undefined
+            }
         >
-            <div className={BANK_PHONE.root} data-bank={props.theme.id} data-stage={props.stage}>
+            <div
+                className={`${BANK_PHONE.root} bank-${props.theme.id}`}
+                data-bank={props.theme.id}
+                data-stage={props.stage}
+            >
                 <BankHeader view={props} on={on} step={props.stage} />
                 <div key={props.stage} className={BANK_PHONE.body}>
                     <Screen props={props} on={on} />
@@ -75,6 +119,8 @@ const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
                 {props.stage === "receipt" && props.receipt !== undefined ? (
                     <BankPush view={props} receipt={props.receipt} />
                 ) : null}
+                {props.stage === "form" && props.isPadUp ? <BankPad view={props} on={on} /> : null}
+                {props.stage === "form" && props.sheet !== undefined ? <BankSheet view={props} on={on} /> : null}
                 {props.isNoticeShown ? <BankNotice view={props} on={on} /> : null}
             </div>
         </IosPhone>

@@ -7,6 +7,21 @@ export type BankGlyphName =
     | "bank/grid"
     | "bank/wallet"
     | "bank/chat"
+    | "bank/power"
+    | "bank/copy"
+    | "bank/sliders"
+    | "bank/phone"
+    | "bank/book"
+    | "bank/flash"
+    | "bank/gear"
+    | "bank/pin"
+    | "bank/chevron"
+    | "bank/caret"
+    | "bank/close"
+    | "bank/info"
+    | "bank/delete"
+    | "bank/arrow"
+    | "bank/ticket"
     | "bank/back"
     | "bank/send"
     | "bank/scan"
@@ -44,6 +59,21 @@ export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
     "bank/grid": lined("M5 5h7v7H5zM16 5h7v7h-7zM5 16h7v7H5zM16 16h7v7h-7z"),
     "bank/wallet": lined("M4 8h18v4h2v11H4zM18 17h6"),
     "bank/chat": lined("M5 6h18v13H12l-5 4v-4H5z"),
+    "bank/power": lined("M9 7a9 9 0 1 0 10 0M14 3v10"),
+    "bank/copy": lined("M9 9h13v14H9zM6 19V5h13"),
+    "bank/sliders": lined("M4 9h11m6 0h3M4 19h3m6 0h11M18 6v6M10 16v6"),
+    "bank/phone": lined("M7 4h5l2 6-3 2a13 13 0 0 0 5 5l2-3 6 2v5c-9 2-19-8-17-17z"),
+    "bank/book": lined("M7 4h16v20H7zM4 9h6M4 14h6M4 19h6M15 11a2.5 2.5 0 1 0 .1 0M11.5 19c1-4 6-4 7 0"),
+    "bank/flash": lined("M16 3 6 16h7l-2 9 11-14h-7z"),
+    "bank/gear": lined("M14 10a4 4 0 1 0 .1 0M14 3v4M14 21v4M3 14h4M21 14h4M6 6l3 3M19 19l3 3M22 6l-3 3M9 19l-3 3"),
+    "bank/pin": lined("M14 25c-11-11-9-21 0-21s11 10 0 21zM14 10a3 3 0 1 0 .1 0"),
+    "bank/chevron": lined("m10 6 8 8-8 8"),
+    "bank/caret": lined("m7 11 7 7 7-7"),
+    "bank/close": lined("M7 7l14 14M21 7 7 21"),
+    "bank/info": lined("M14 3a11 11 0 1 0 .1 0M14 13v7M14 8v.5"),
+    "bank/delete": lined("M9 7h16v14H9l-7-7zM13 11l6 6M19 11l-6 6"),
+    "bank/arrow": lined("M5 14h17m-6-7 7 7-7 7"),
+    "bank/ticket": lined("M3 8h22v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM17 8v12"),
     "bank/back": { width: 11, height: 18, stroke: 2, shapes: <path d="M9.5 1.5 2 9l7.5 7.5" /> },
     "bank/send": { width: 28, height: 28, stroke: 2, shapes: <path d="M5 14h17m-6-7 7 7-7 7" /> },
     "bank/scan": {
