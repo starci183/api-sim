@@ -63,7 +63,7 @@ describe("the hotel's reports to Trip.com", () => {
         const noShow = await audit([{ ...info, auditType: "N" }])
         const tooMany = await audit(Array.from({ length: 6 }, () => info))
 
-        expect(sim.state).toMatchObject({ bookings: [{}, { status: "Reserved", supplierReservationId: "PMS-9" }] })
+        expect(sim.state).toMatchObject({ bookings: [{ status: "Reserved", supplierReservationId: "PMS-9" }, {}] })
         expect(accepted.json).toMatchObject({ bookingAuditResults: [{ auditStatus: "Success" }] })
         expect(noShow.json).toMatchObject({ bookingAuditResults: [{ auditStatus: "Failed" }] })
         expect(tooMany.json).toMatchObject({ code: "CB1008" })

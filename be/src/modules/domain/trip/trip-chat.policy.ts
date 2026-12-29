@@ -38,7 +38,7 @@ export const tripChatOf = (
         closed: false,
         messages: [],
     }
-    context.state.chats.push(made)
+    context.state.chats.unshift(made)
     return made
 }
 

@@ -94,6 +94,6 @@ export interface TravelokaState {
     readonly rooms: ReadonlyArray<TravelokaRoom>
     /** What the hotel pushed. */
     ari: Array<TravelokaAriRow>
-    /** Oldest first. */
+    /** Newest first, so that a form opens on the newest. */
     bookings: Array<TravelokaBooking>
 }

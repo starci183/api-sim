@@ -35,9 +35,9 @@ describe("the app's answer to a booking", () => {
 
         expect(sim.state).toMatchObject({
             bookings: [
-                {},
-                { status: "Reserved", supplierReservationId: "PMS-7", hotelConfirmationNo: "H-7" },
                 { status: "Failed" },
+                { status: "Reserved", supplierReservationId: "PMS-7", hotelConfirmationNo: "H-7" },
+                {},
             ],
         })
         await sim.close()
@@ -56,7 +56,7 @@ describe("the app's answer to a booking", () => {
             sender: { accountName: "frontdesk.sim", role: "HotelCustomerService" },
         })
 
-        expect(sim.state).toMatchObject({ bookings: [{ status: "Reserved" }, { status: "Pending" }] })
+        expect(sim.state).toMatchObject({ bookings: [{ status: "Pending" }, { status: "Reserved" }] })
         expect(group.json).toMatchObject({ code: "BM000021" })
         await sim.close()
     })

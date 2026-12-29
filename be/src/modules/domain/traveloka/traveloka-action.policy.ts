@@ -55,7 +55,7 @@ const book = (input: unknown, context: SimulationContext<TravelokaState>): Simul
         status: "Commit",
         createdAt: context.now().toISOString(),
     }
-    context.state.bookings.push(booking)
+    context.state.bookings.unshift(booking)
     return lodgingDone([travelokaBooked(context, booking)], booking)
 }
 

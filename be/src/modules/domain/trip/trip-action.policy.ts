@@ -53,7 +53,7 @@ const book = (input: unknown, context: SimulationContext<TripState>): Simulation
         audit: null,
         createdAt: context.now().toISOString(),
     }
-    context.state.bookings.push(booking)
+    context.state.bookings.unshift(booking)
     return lodgingDone([tripCreated(context, booking)], booking)
 }
 

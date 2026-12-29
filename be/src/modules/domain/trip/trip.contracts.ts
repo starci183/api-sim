@@ -111,8 +111,8 @@ export interface TripState {
     imAccount: TripImAccount | null
     /** The rooms sold. */
     readonly rooms: ReadonlyArray<TripRoom>
-    /** Oldest first. */
+    /** Newest first, so that a form opens on the newest. */
     bookings: Array<TripBooking>
-    /** Oldest first. */
+    /** Newest first, so that a form opens on the newest. */
     chats: Array<TripChat>
 }
