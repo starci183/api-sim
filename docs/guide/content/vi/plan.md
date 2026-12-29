@@ -1,10 +1,10 @@
 # Kế hoạch api-sim
 
-Cập nhật: 29/12/2026. Trạng thái: API, webhook, đăng nhập và API điều khiển của cả năm hãng đã có code; trang tài liệu đã viết. Màn hình bấm tay của các hãng phần lớn **chưa làm**. Quay lại [Giới thiệu](./index.md).
+Cập nhật: 30/12/2026. Trạng thái: API, webhook, đăng nhập và API điều khiển của cả sáu hãng đã có code; trang tài liệu đã viết. Màn hình bấm tay của các hãng phần lớn **chưa làm**. Quay lại [Giới thiệu](./index.md).
 
 Những chỗ ghi **Chưa làm** là kế hoạch còn lại.
 
-Trong file này, "ứng dụng" là phần mềm của bạn đang được thử, "hãng" là SePay, Meta, Google, TikTok hoặc Zalo.
+Trong file này, "ứng dụng" là phần mềm của bạn đang được thử, "hãng" là SePay, Meta, Google, TikTok, Zalo hoặc Telegram.
 
 ## Mục lục
 
@@ -32,7 +32,7 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 
 **Làm:**
 
-- API, webhook, đăng nhập OAuth và màn hình của năm hãng.
+- API, webhook, đăng nhập OAuth và màn hình của sáu hãng.
 - Tạo lại các tình huống khó gặp với hãng thật: gửi trùng, chậm, lỗi máy chủ, hết hạn token.
 - Chạy độc lập. Ứng dụng viết bằng ngôn ngữ nào cũng dùng được, vì chỉ giao tiếp qua HTTP.
 
@@ -56,6 +56,7 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 | 4913 | Google                                                             |
 | 4914 | TikTok                                                             |
 | 4915 | Zalo                                                               |
+| 4916 | Telegram                                                           |
 
 Docker Compose (`.starcistacks/dev/app/infra/compose/local.yaml`) hoặc `npx starci app stack up --env dev/app --execute` bật cả hai tiến trình. Các cổng của hãng do tiến trình back end mở.
 
@@ -116,7 +117,7 @@ Tua đồng hồ làm mốc thời gian trong chữ ký lệch với giờ của
 
 ### Chế độ công khai
 
-Đặt `SIM_VENDOR_DOMAIN` thì mỗi hãng có một tên máy riêng: `https://<hãng>.<tên miền>`, ứng dụng giữ nguyên đường dẫn. Kho mã khai báo một bản ở `api-sim.starci.org` (web), `sepay.`, `meta.`, `google.`, `tiktok.`, `zalo.api-sim.starci.org` (hãng) và `doc.api-sim.starci.org` (tài liệu). Mọi người trên một máy chủ dùng chung một bộ dữ liệu giả lập, nên không bao giờ nhập khoá thật hay dữ liệu khách hàng.
+Đặt `SIM_VENDOR_DOMAIN` thì mỗi hãng có một tên máy riêng: `https://<hãng>.<tên miền>`, ứng dụng giữ nguyên đường dẫn. Kho mã khai báo một bản ở `api-sim.starci.org` (web), `sepay.`, `meta.`, `google.`, `tiktok.`, `zalo.api-sim.starci.org` (hãng; Telegram ở `telegram.` khi bản phát hành kế tiếp khai báo) và `doc.api-sim.starci.org` (tài liệu). Mọi người trên một máy chủ dùng chung một bộ dữ liệu giả lập, nên không bao giờ nhập khoá thật hay dữ liệu khách hàng.
 
 ### Trang tài liệu
 
@@ -151,7 +152,8 @@ Tên biến là của ứng dụng, ở trên chỉ là ví dụ.
   "https://www.tiktok.com": "http://127.0.0.1:4914",
   "https://openapi.zalo.me": "http://127.0.0.1:4915",
   "https://oauth.zaloapp.com": "http://127.0.0.1:4915",
-  "https://business.openapi.zalo.me": "http://127.0.0.1:4915"
+  "https://business.openapi.zalo.me": "http://127.0.0.1:4915",
+  "https://api.telegram.org": "http://127.0.0.1:4916"
 }
 ```
 
@@ -204,6 +206,7 @@ Khung chung, giống nhau ở mọi hãng:
 | Google    |          màn hình của hãng đang chọn             |
 | TikTok    |                                                  |
 | Zalo      |                                                  |
+| Telegram  |                                                  |
 +-----------+--------------------------------------------------+
 | [Bình thường] [Trùng] [Chậm 10s] [Lỗi 500] [Hết hạn]  [Xoá]  |
 | 14:02:11  webhook  SePay -> ứng dụng   200   84 ms           |
@@ -230,7 +233,7 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
 | `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng, về dữ liệu mẫu                                           |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
-| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang                        |
+| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang    |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |
 | `POST /_sim/:vendor/:action`                                       | Việc người dùng làm ở hãng: chuyển khoản, nhắn tin, bình luận, đồng ý cấp quyền... |
 
@@ -472,7 +475,8 @@ Nguồn: [webhook](https://developers.zalo.me/docs/official-account/webhook/tong
 | 2. Google                    | API, webhook, đăng nhập                                                                  | Màn hình Calendar, Sheets, Drive                                          |
 | 3. TikTok                    | API, webhook, đăng nhập                                                                  | Màn hình                                                                  |
 | 4. Zalo                      | API, webhook, cấp quyền, tin mẫu                                                         | Màn hình; đối chiếu tài liệu ZBS mới                                      |
-| 5. Hãng tiếp theo            |                                                                                          | Toàn bộ                                                                   |
+| 5. Telegram                  | Bot API, `getUpdates`, webhook, nhóm có chế độ riêng tư                                  | Màn hình chat; các phương thức khác; nhiều bot                            |
+| 6. Hãng tiếp theo            |                                                                                          | Toàn bộ                                                                   |
 
 Tiêu chí của từng chặng:
 
@@ -507,7 +511,11 @@ Xong khi một video đi từ lúc gửi tới lúc đăng xong, có webhook, v�
 
 Đọc tài liệu ZBS Template Message trước. Xong khi chat hai chiều chạy, tin mẫu hiện đúng, và tạo lại được lỗi hai bên cùng làm mới token.
 
-### Chặng 5: hãng tiếp theo
+### Chặng 5: Telegram
+
+Xong khi một bot dùng thư viện Bot API chạy được cả hai kiểu nhận update (`getUpdates` và webhook), gửi được ảnh, nhận được nút bấm, sửa được tin, và chế độ riêng tư trong nhóm đúng như tài liệu. Chi tiết và các giả định: [trang Telegram](./vendors/telegram.md).
+
+### Chặng 6: hãng tiếp theo
 
 Chọn ở [mục 16](#16-các-hãng-có-thể-làm-tiếp) sau khi dùng thật bốn chặng đầu.
 
@@ -532,22 +540,23 @@ Test chữ ký phải tự tính riêng. Nếu dùng chung hàm, hàm sai thì t
 
 Chưa có điều nào trong kế hoạch này được thử với hãng thật. Các chỗ dưới đây tài liệu bỏ trống hoặc tự mâu thuẫn, nên bộ giả lập phải chọn một cách và ghi rõ trong code.
 
-| Hãng   | Chưa rõ                                                                  | Tạm chọn                                                  |
-| ------ | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| SePay  | Trạng thái và nội dung khi token sai                                     | 401, dạng giống các trả lời khác                          |
-| SePay  | Độ lệch thời gian cho phép của chữ ký                                    | Không quyết định thay ứng dụng; code mẫu dùng 5 phút      |
-| SePay  | OAuth 2.0 cần 200 hay 201                                                | Để sau                                                    |
-| Meta   | Mã HTTP đi kèm từng mã lỗi                                               | 400 cho lỗi token và tham số, 403 cho thiếu quyền         |
-| Meta   | Còn gửi chữ ký SHA-1 cũ hay không                                        | Không gửi                                                 |
-| Meta   | Sửa và xoá bình luận dùng `edit` hay `edited`, `remove` hay `delete`     | `edited` và `remove`                                      |
-| Meta   | Mã bình luận Instagram nằm ở `id` hay `comment_id`                       | Theo kiểu đăng nhập, chọn được                            |
-| Meta   | Các mốc gửi lại cụ thể                                                   | Tự đặt                                                    |
-| Google | Các mốc gửi lại của thông báo lịch                                       | Tự đặt                                                    |
-| TikTok | Các mốc gửi lại; thời hạn token trong ví dụ khác với phần chữ            | Tự đặt; theo phần chữ                                     |
-| TikTok | `post.publish.failed` có nhắc tới nhưng không có trong danh sách sự kiện | Chưa gửi                                                  |
-| Zalo   | Giá trị chữ ký có tiền tố `mac=` hay không                               | Có, đổi được                                              |
-| Zalo   | Mã lỗi khi hết hạn token                                                 | `-216` và `-220`, là suy đoán                             |
-| Zalo   | Tin mẫu sau khi chuyển sang ZBS                                          | Đã viết theo tài liệu cũ; **chưa** đối chiếu tài liệu mới |
+| Hãng     | Chưa rõ                                                                  | Tạm chọn                                                  |
+| -------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| SePay    | Trạng thái và nội dung khi token sai                                     | 401, dạng giống các trả lời khác                          |
+| SePay    | Độ lệch thời gian cho phép của chữ ký                                    | Không quyết định thay ứng dụng; code mẫu dùng 5 phút      |
+| SePay    | OAuth 2.0 cần 200 hay 201                                                | Để sau                                                    |
+| Meta     | Mã HTTP đi kèm từng mã lỗi                                               | 400 cho lỗi token và tham số, 403 cho thiếu quyền         |
+| Meta     | Còn gửi chữ ký SHA-1 cũ hay không                                        | Không gửi                                                 |
+| Meta     | Sửa và xoá bình luận dùng `edit` hay `edited`, `remove` hay `delete`     | `edited` và `remove`                                      |
+| Meta     | Mã bình luận Instagram nằm ở `id` hay `comment_id`                       | Theo kiểu đăng nhập, chọn được                            |
+| Meta     | Các mốc gửi lại cụ thể                                                   | Tự đặt                                                    |
+| Google   | Các mốc gửi lại của thông báo lịch                                       | Tự đặt                                                    |
+| TikTok   | Các mốc gửi lại; thời hạn token trong ví dụ khác với phần chữ            | Tự đặt; theo phần chữ                                     |
+| TikTok   | `post.publish.failed` có nhắc tới nhưng không có trong danh sách sự kiện | Chưa gửi                                                  |
+| Zalo     | Giá trị chữ ký có tiền tố `mac=` hay không                               | Có, đổi được                                              |
+| Zalo     | Mã lỗi khi hết hạn token                                                 | `-216` và `-220`, là suy đoán                             |
+| Zalo     | Tin mẫu sau khi chuyển sang ZBS                                          | Đã viết theo tài liệu cũ; **chưa** đối chiếu tài liệu mới |
+| Telegram | Hạn chờ và lịch gửi lại webhook; mã và câu của từng lỗi                  | Tự đặt, liệt kê ở [trang Telegram](./vendors/telegram.md) |
 
 Tài liệu đọc ngày 28/12/2026. Ai có tài khoản thật và thấy khác, hãy mở một issue kèm yêu cầu và trả lời đã xoá thông tin riêng.
 
@@ -559,7 +568,7 @@ Xếp theo mức hữu ích dự kiến với cửa hàng ở Việt Nam. Chưa 
 | ------- | ----------------------- | ------------------------------------------------------------- |
 | 1       | payOS, VNPay, MoMo      | Cùng luồng tiền với SePay, có trang thanh toán và báo kết quả |
 | 2       | GHN, GHTK               | Nối tiếp thanh toán: tạo đơn, đổi trạng thái giao hàng        |
-| 3       | Telegram, email         | Đơn giản, hay dùng để báo cho chủ cửa hàng                    |
+| 3       | Email                   | Đơn giản, hay dùng để báo cho chủ cửa hàng                    |
 | 4       | KiotViet, Haravan, Sapo | Nhiều dữ liệu cần dựng: hàng hoá, kho, đơn                    |
 | 5       | YouTube                 | Dùng lại được đăng nhập Google                                |
 

@@ -44,6 +44,7 @@ Tất cả nghe trên `127.0.0.1`.
 | 4913       | Google                                              |
 | 4914       | TikTok                                              |
 | 4915       | Zalo                                                |
+| 4916       | Telegram                                            |
 | 4990       | PostgreSQL                                          |
 | 4991       | Thư (SMTP)                                          |
 | 4992       | Mailpit, hộp thư thử                                |

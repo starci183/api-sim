@@ -1,10 +1,10 @@
 # api-sim plan
 
-Updated 29/12/2026. A shorter English version of the [Vietnamese plan](https://github.com/starci183/api-sim/blob/main/docs/guide/content/vi/plan.md), which is the full one. Back to the [overview](./index.md).
+Updated 30/12/2026. A shorter English version of the [Vietnamese plan](https://github.com/starci183/api-sim/blob/main/docs/guide/content/vi/plan.md), which is the full one. Back to the [overview](./index.md).
 
 ## Scope
 
-The simulator serves the APIs, webhooks, OAuth sign-in and screens of five vendors: SePay, Meta (Facebook and Instagram), Google, TikTok and Zalo. It also reproduces situations that are hard to get from a real vendor: duplicates, delays, server errors and expired tokens. An app in any language can use it, because it only speaks HTTP.
+The simulator serves the APIs, webhooks, OAuth sign-in and screens of six vendors: SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo and Telegram. It also reproduces situations that are hard to get from a real vendor: duplicates, delays, server errors and expired tokens. An app in any language can use it, because it only speaks HTTP.
 
 It does not replace a final test with the real vendor, never forwards a request to a vendor, does not simulate app review, advertising or ranking, and is not a load testing tool.
 
@@ -12,11 +12,11 @@ Nothing in this plan has been checked against a real vendor. Where vendor docume
 
 ## What exists
 
-- APIs, webhooks, retries and vendor sign-in for all five vendors.
+- APIs, webhooks and retries for all six vendors, and vendor sign-in where the vendor has one.
 - Five modes, a clock that can be moved, a log, delivery replay and reset.
 - The [control API](./control-api.md) under `/_sim`. Every call except `health` needs an account.
 - Sign-up and sign-in with email and password, with confirmation mail.
-- Real pictures (JPEG or PNG, up to 1 MB) for Meta and Zalo customer messages.
+- Real pictures (JPEG or PNG, up to 1 MB) for Meta, Zalo and Telegram customer messages.
 - A webhook allow list, and a [public mode](./server.md) with one host name per vendor.
 - Web screens: landing page, account pages, overview, profiles, log, and a settings tab per vendor.
 - This documentation site, in Vietnamese and English.
@@ -47,13 +47,14 @@ These are required for every change.
 
 ## Order of work
 
-| Stage                            | Done                                                                           | Not done                                                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| 0. Common frame                  | Vendor ports, data store, log, clock, webhooks and retries, modes, control API | Rechecking the banner and layout criteria on a live run                                                  |
-| 1. SePay, Facebook and Instagram | API, webhooks, sign-in                                                         | Windows, consent buttons, screenshots, example app                                                       |
-| 2. Google                        | API, webhooks, sign-in                                                         | Calendar, Sheets and Drive screens                                                                       |
-| 3. TikTok                        | API, webhooks, sign-in                                                         | Screens                                                                                                  |
-| 4. Zalo                          | API, webhooks, permission, template messages                                   | Screens, ZBS documents                                                                                   |
-| 5. Next vendors                  |                                                                                | Not chosen. Candidates: payOS, VNPay, MoMo, GHN, GHTK, Telegram, email, KiotViet, Haravan, Sapo, YouTube |
+| Stage                            | Done                                                                           | Not done                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| 0. Common frame                  | Vendor ports, data store, log, clock, webhooks and retries, modes, control API | Rechecking the banner and layout criteria on a live run                                        |
+| 1. SePay, Facebook and Instagram | API, webhooks, sign-in                                                         | Windows, consent buttons, screenshots, example app                                             |
+| 2. Google                        | API, webhooks, sign-in                                                         | Calendar, Sheets and Drive screens                                                             |
+| 3. TikTok                        | API, webhooks, sign-in                                                         | Screens                                                                                        |
+| 4. Zalo                          | API, webhooks, permission, template messages                                   | Screens, ZBS documents                                                                         |
+| 5. Telegram                      | Bot API, long polling, webhooks, groups with privacy mode                      | Chat screen, other methods, several bots                                                       |
+| 6. Next vendors                  |                                                                                | Not chosen. Candidates: payOS, VNPay, MoMo, GHN, GHTK, email, KiotViet, Haravan, Sapo, YouTube |
 
 Publishing to npm is not planned for now.

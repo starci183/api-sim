@@ -9,7 +9,7 @@
 
 <!-- <<< starci managed block <<< -->
 
-A local simulator of the SePay, Meta, Google, TikTok and Zalo APIs, with their webhooks and screens, to test an integration without touching the real service. All data is invented.
+A local simulator of the SePay, Meta, Google, TikTok, Zalo and Telegram APIs, with their webhooks and screens, to test an integration without touching the real service. All data is invented.
 
 ## Overview
 
@@ -25,7 +25,7 @@ Then open `http://127.0.0.1:4900`. Sign up, open the mail at `http://127.0.0.1:4
 | ---------------------------- | ------------------------------------------------------------ |
 | 4900                         | web screens                                                  |
 | 4901                         | API, and the control API under `/_sim`                       |
-| 4911 to 4915                 | the vendors: SePay, Meta, Google, TikTok, Zalo               |
+| 4911 to 4916                 | the vendors: SePay, Meta, Google, TikTok, Zalo, Telegram     |
 | 4990, 4991, 4992, 4993, 4994 | PostgreSQL, mail SMTP, mail screen, storage, storage console |
 
 The control API needs an account, except `GET /_sim/health`. A test program signs in at `POST /auth/login` (header `Origin: http://localhost:4900`) and sends `Authorization: Bearer <accessToken>` with every call.
