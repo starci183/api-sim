@@ -101,14 +101,14 @@ export interface BankBarData {
 /** Which shape the screens after the home take in a bank. */
 export interface BankFlow {
     /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
-    readonly form: "filled" | "picked" | "staged" | "banner" | "floating" | "stacked" | "sectioned"
-    readonly check: "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks"
-    readonly history: "list" | "account" | "tabbed" | "days" | "notices"
+    readonly form: "filled" | "picked" | "staged" | "banner" | "floating" | "stacked" | "sectioned" | "carded"
+    readonly check: "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks" | "framed"
+    readonly history: "list" | "account" | "tabbed" | "days" | "notices" | "statement"
     readonly scan: "frame" | "camera" | "zoom" | "lens" | "viewfinder"
     /** A home drawn as one piece, where the sections of the shared home do not make it. */
-    readonly home?: "skyline" | "tiles"
+    readonly home?: "skyline" | "tiles" | "blue"
     /** One line opened over the history, where it is not the shared page of one line. */
-    readonly detail?: "drawer" | "page"
+    readonly detail?: "drawer" | "page" | "card"
     /** The list of banks as a page of the bank's own, where it is not the shared sheet. */
     readonly banks?: "lettered"
     /** A bar of the bank's own over its screens, in place of the shared head; the receipt keeps the shared one. */

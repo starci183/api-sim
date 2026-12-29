@@ -9,7 +9,7 @@ export const useBankTitle = (theme: BankTheme, step: BankStep): string => {
     const { flow } = theme
     const plain = theme.words === "message" ? words.toBank : words.transfer
     const domestic = { filled: words.acts.domestic, picked: words.acts.domestic, staged: words.acts.domestic }
-    const own = { stacked: words.acts.domestic, sectioned: words.acts.domestic }
+    const own = { stacked: words.acts.domestic, sectioned: words.acts.domestic, carded: words.acts.domestic }
     const forms = {
         filled: plain,
         picked: words.acts.domestic,
@@ -26,6 +26,7 @@ export const useBankTitle = (theme: BankTheme, step: BankStep): string => {
         summary: words.summary,
         listed: words.checkTitle,
         blocks: words.checkTitle,
+        framed: words.checkTitle,
     }
     const scans = {
         frame: words.scan,

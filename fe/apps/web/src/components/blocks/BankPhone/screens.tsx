@@ -25,6 +25,11 @@ import { BankHome } from "@/components/composites/BankHome"
 import { BankLedger } from "@/components/composites/BankLedger"
 import { BankLens } from "@/components/composites/BankLens"
 import { BankLines } from "@/components/composites/BankLines"
+import { BankMbBook } from "@/components/composites/BankMbBook"
+import { BankMbCheck } from "@/components/composites/BankMbCheck"
+import { BankMbHome } from "@/components/composites/BankMbHome"
+import { BankMbLine } from "@/components/composites/BankMbLine"
+import { BankMbOrder } from "@/components/composites/BankMbOrder"
 import { BankParties } from "@/components/composites/BankParties"
 import { BankPickForm } from "@/components/composites/BankPickForm"
 import { BankReceivers } from "@/components/composites/BankReceivers"
@@ -73,6 +78,7 @@ const ORDERS = {
     floating: BankFloating,
     stacked: BankBidvOrder,
     sectioned: BankAcbOrder,
+    carded: BankMbOrder,
 }
 const CHECKS = {
     cards: BankCheck,
@@ -82,6 +88,7 @@ const CHECKS = {
     summary: BankSummary,
     listed: BankBidvCheck,
     blocks: BankAcbCheck,
+    framed: BankMbCheck,
 }
 const RECEIVERS = {
     filled: BankReceivers,
@@ -91,11 +98,18 @@ const RECEIVERS = {
     floating: BankDestinations,
     stacked: BankReceivers,
     sectioned: BankReceivers,
+    carded: BankReceivers,
 }
-const HISTORIES = { account: BankLedger, tabbed: BankTabbed, days: BankBidvBook, notices: BankAcbBook }
+const HISTORIES = {
+    account: BankLedger,
+    tabbed: BankTabbed,
+    days: BankBidvBook,
+    notices: BankAcbBook,
+    statement: BankMbBook,
+}
 
-const HOMES = { skyline: BankBidvHome, tiles: BankAcbHome }
-const DETAILS = { drawer: BankBidvLine, page: BankAcbLine }
+const HOMES = { skyline: BankBidvHome, tiles: BankAcbHome, blue: BankMbHome }
+const DETAILS = { drawer: BankBidvLine, page: BankAcbLine, card: BankMbLine }
 const BANK_PAGES = { lettered: BankAcbBanks }
 
 /** One transfer opened: the shared page, or the bank's own over its history. */

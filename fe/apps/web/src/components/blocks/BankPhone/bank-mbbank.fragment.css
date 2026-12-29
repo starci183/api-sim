@@ -1,1 +1,951 @@
-/* What is mbbank's own: every selector starts with .bank-mbbank.bank-phone, every animation name with bank-mbbank. */
+/* MB Bank as read from recordings; sizes are points on a screen 390 wide. */
+.bank-mbbank.bank-phone {
+    color: #16194b;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.bank-mbbank.bank-phone:not([data-stage="receipt"]) .bank-phone__body {
+    position: relative;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.bank-mbbank .own-top__title {
+    flex: 1;
+    color: #16194b;
+    font-size: 17px;
+    text-align: start;
+}
+
+/* the home */
+.bank-mbbank .mb-home {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    background: #fff;
+    scrollbar-width: none;
+}
+
+.bank-mbbank .mb-home__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    box-sizing: border-box;
+    height: 250px;
+    padding: 52px 8px 0 18px;
+    background:
+        radial-gradient(circle at 12% 66%, rgb(255 255 255 / 14%) 0 52px, transparent 53px),
+        radial-gradient(circle at 88% 20%, rgb(255 255 255 / 12%) 0 80px, transparent 81px),
+        linear-gradient(150deg, #141ed2, #274dcc 55%, #4a86e8);
+    color: #fff;
+}
+
+.bank-mbbank .mb-home__brand {
+    display: flex;
+    flex: 1 0 calc(100% - 172px);
+    align-items: center;
+    gap: 4px;
+    height: 38px;
+    font-size: 24px;
+}
+
+.bank-mbbank .mb-home__brand svg {
+    width: 24px;
+    height: 24px;
+    color: #eb2d4b;
+}
+
+.bank-mbbank .mb-home__round {
+    width: 43px;
+    height: 38px;
+    padding: 7px 10px;
+}
+
+.bank-mbbank .mb-home__round svg {
+    width: 23px;
+    height: 23px;
+}
+
+.bank-mbbank .mb-home__who {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 96px;
+    padding-top: 30px;
+}
+
+.bank-mbbank .mb-home__face {
+    box-sizing: border-box;
+    width: 50px;
+    height: 50px;
+    padding: 12px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 85%);
+    color: #274dcc;
+}
+
+.bank-mbbank .mb-home__face svg {
+    width: 26px;
+    height: 26px;
+}
+
+.bank-mbbank .mb-home__rank {
+    padding: 2px 10px;
+    border-radius: 9px;
+    background: #b98a55;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+}
+
+.bank-mbbank .mb-home__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 226px;
+    height: 100px;
+    margin: 27px 0 0 8px;
+    padding: 0 14px;
+    border-radius: 13px;
+    background: rgb(8 14 92 / 62%);
+}
+
+.bank-mbbank .mb-home__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-home__label svg {
+    width: 17px;
+    height: 17px;
+}
+
+.bank-mbbank .mb-home__total {
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgb(255 255 255 / 24%);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: start;
+}
+
+.bank-mbbank .mb-home__profit {
+    padding-top: 6px;
+    color: #ffd98a;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: start;
+}
+
+.bank-mbbank .mb-home__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: -18px;
+    padding: 18px 0 110px;
+    border-radius: 20px 20px 0 0;
+    background: #fff;
+}
+
+.bank-mbbank .mb-home__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 88px);
+    justify-content: center;
+}
+
+.bank-mbbank .mb-home__tile,
+.bank-mbbank .mb-home__circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0 3px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.bank-mbbank .mb-home__icon {
+    display: block;
+    box-sizing: border-box;
+    width: 53px;
+    height: 53px;
+    padding: 11px;
+    border: 1px solid #e6eaf7;
+    border-radius: 13px;
+    color: #141ed2;
+}
+
+.bank-mbbank .mb-home__circle .mb-home__icon {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 50%;
+    background: #eef2ff;
+}
+
+.bank-mbbank .mb-home__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.bank-mbbank .mb-home__more {
+    align-self: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    border-radius: 50%;
+    background: #eb2d4b;
+    color: #fff;
+}
+
+.bank-mbbank .mb-home__more svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-mbbank .mb-home__banner {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    align-self: center;
+    box-sizing: border-box;
+    width: 257px;
+    height: 149px;
+    margin: 0;
+    padding: 16px 11px;
+    border-radius: 13px;
+    background:
+        radial-gradient(circle at 80% 28%, rgb(255 255 255 / 30%) 0 38px, transparent 39px),
+        linear-gradient(120deg, #141ed2, #4a86e8);
+    box-shadow:
+        -275px 0 0 #cfdcfb,
+        275px 0 0 #cfdcfb;
+    color: #fff;
+    font-weight: 600;
+}
+
+.bank-mbbank .mb-home__title {
+    padding-left: 26px;
+    font-size: 14px;
+}
+
+.bank-mbbank .mb-bar {
+    position: absolute;
+    right: 17px;
+    bottom: 22px;
+    left: 17px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    height: 71px;
+    border-radius: 15px;
+    background: #141ed2;
+    color: #fff;
+}
+
+.bank-mbbank .mb-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.bank-mbbank .mb-bar__item[data-active="true"] {
+    opacity: 1;
+}
+
+.bank-mbbank .mb-bar__item[data-place="0"] {
+    grid-area: 1 / 1;
+}
+
+.bank-mbbank .mb-bar__item[data-place="1"] {
+    grid-area: 1 / 2;
+}
+
+.bank-mbbank .mb-bar__item[data-place="2"] {
+    grid-area: 1 / 4;
+}
+
+.bank-mbbank .mb-bar__item[data-place="3"] {
+    grid-area: 1 / 5;
+}
+
+.bank-mbbank .mb-bar__item svg {
+    width: 23px;
+    height: 23px;
+}
+
+.bank-mbbank .mb-bar__qr {
+    grid-area: 1 / 3;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border-radius: 13px;
+    background: #eef2ff;
+    color: #141ed2;
+}
+
+.bank-mbbank .mb-bar__qr svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* the order */
+.bank-mbbank .mb-order,
+.bank-mbbank .mb-check,
+.bank-mbbank .mb-book {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6px 24px 30px;
+    scrollbar-width: none;
+}
+
+.bank-mbbank .mb-order > *,
+.bank-mbbank .mb-check > *,
+.bank-mbbank .mb-book > * {
+    flex: none;
+}
+
+.bank-mbbank .mb-order__head {
+    font-size: 14px;
+}
+
+.bank-mbbank .mb-order__source,
+.bank-mbbank .mb-order__to,
+.bank-mbbank .mb-order__amount,
+.bank-mbbank .mb-order__words,
+.bank-mbbank .mb-check__card {
+    border-radius: 9px;
+    background: #fff;
+}
+
+.bank-mbbank .mb-order__source {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 78px;
+    padding: 0 16px;
+    text-align: start;
+}
+
+.bank-mbbank .mb-order__source > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bank-mbbank .mb-order__source b {
+    font-size: 17px;
+}
+
+.bank-mbbank .mb-order small,
+.bank-mbbank .mb-check small {
+    color: #667085;
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-order__to {
+    padding: 0 14px;
+}
+
+.bank-mbbank .mb-order__bank,
+.bank-mbbank .mb-order__number,
+.bank-mbbank .mb-order__name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    text-align: start;
+}
+
+.bank-mbbank .mb-order__number,
+.bank-mbbank .mb-order__name {
+    border-top: 1px dashed #d5d9e4;
+}
+
+.bank-mbbank .mb-order__bank > span:nth-child(2),
+.bank-mbbank .mb-order__number > label,
+.bank-mbbank .mb-order__words > label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 15px;
+}
+
+.bank-mbbank .mb-order__logo {
+    display: block;
+    box-sizing: border-box;
+    width: 37px;
+    height: 37px;
+    padding: 7px 3px;
+    overflow: hidden;
+    border: 1px solid #e4e7ee;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.bank-mbbank .mb-order__logo svg {
+    max-width: 100%;
+    height: 20px;
+}
+
+.bank-mbbank .mb-order svg {
+    width: 20px;
+    height: 20px;
+    color: #141ed2;
+}
+
+.bank-mbbank .mb-order input {
+    width: 100%;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: #16194b;
+    font: inherit;
+    font-size: 15px;
+}
+
+.bank-mbbank .mb-order__name {
+    min-height: 44px;
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.bank-mbbank .mb-order__amount {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 54px;
+    padding: 0 14px;
+    border: 2px solid transparent;
+}
+
+.bank-mbbank .mb-order__amount[data-up="true"] {
+    border-color: #16194b;
+}
+
+.bank-mbbank .mb-order__amount .own-sum {
+    flex: 1;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+}
+
+.bank-mbbank .mb-order__amount .own-sum__unit {
+    font-size: 11px;
+}
+
+.bank-mbbank .mb-order__spelled {
+    margin-top: -5px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-order__words {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 60px;
+    padding: 0 14px;
+}
+
+.bank-mbbank .mb-order__chips {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.bank-mbbank .mb-order__chips button {
+    height: 27px;
+    padding: 0 10px;
+    border: 1px solid #141ed2;
+    border-radius: 14px;
+    color: #141ed2;
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-order__foot,
+.bank-mbbank .mb-check__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.bank-mbbank .mb-order__back,
+.bank-mbbank .mb-check__back,
+.bank-mbbank .mb-order__next,
+.bank-mbbank .mb-check__confirm {
+    height: 43px;
+    border: 1px solid #141ed2;
+    border-radius: 22px;
+    font-weight: 700;
+}
+
+.bank-mbbank .mb-order__back,
+.bank-mbbank .mb-check__back {
+    width: 104px;
+    color: #141ed2;
+}
+
+.bank-mbbank .mb-order__next,
+.bank-mbbank .mb-check__confirm {
+    width: 208px;
+    background: #141ed2;
+    color: #fff;
+}
+
+.bank-mbbank .mb-order__next:disabled {
+    opacity: 0.45;
+}
+
+/* the check */
+.bank-mbbank .mb-check__card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+}
+
+.bank-mbbank .mb-check__sum {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e4e7ee;
+}
+
+.bank-mbbank .mb-check__sum .bank-phone__money,
+.bank-mbbank .mb-line__sum .bank-phone__money {
+    align-items: flex-start;
+    padding: 2px 0;
+}
+
+.bank-mbbank .mb-check__sum .bank-phone__amount,
+.bank-mbbank .mb-line__sum .bank-phone__amount {
+    color: #16194b;
+    font-size: 17px;
+    line-height: 24px;
+}
+
+.bank-mbbank .mb-check__party > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.bank-mbbank .mb-check__party > span > span:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-mbbank .mb-check__party b {
+    text-transform: uppercase;
+}
+
+.bank-mbbank .mb-check__logo {
+    display: block;
+    box-sizing: border-box;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    border: 1px solid #e4e7ee;
+    border-radius: 50%;
+    color: #141ed2;
+}
+
+.bank-mbbank .mb-check__logo svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-mbbank .mb-check__card dl {
+    border-top: 1px solid #e4e7ee;
+}
+
+.bank-mbbank .mb-check__row,
+.bank-mbbank .mb-line__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 10px;
+}
+
+.bank-mbbank .mb-check__row dt,
+.bank-mbbank .mb-line__row dt {
+    flex: none;
+    color: #667085;
+}
+
+.bank-mbbank .mb-check__row dd,
+.bank-mbbank .mb-line__row dd {
+    font-weight: 700;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.bank-mbbank .mb-check__warn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 9px;
+    background: #fff1e0;
+    color: #9a4b00;
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-check__warn svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+}
+
+/* the account page and its statement */
+.bank-mbbank .mb-book {
+    padding: 6px 16px 30px;
+}
+
+.bank-mbbank .mb-book__number,
+.bank-mbbank .mb-book__balance,
+.bank-mbbank .mb-book__nickname,
+.bank-mbbank .mb-book__main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #fff;
+    text-align: start;
+}
+
+.bank-mbbank .mb-book__number svg {
+    width: 18px;
+    height: 18px;
+    color: #141ed2;
+}
+
+.bank-mbbank .mb-book__balance > span {
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-mbbank .mb-book__balance b {
+    font-size: 22px;
+    line-height: 30px;
+}
+
+.bank-mbbank .mb-book__qr {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 50%;
+    background: #141ed2;
+    color: #fff;
+}
+
+.bank-mbbank .mb-book__qr svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-mbbank .mb-book__nickname {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.bank-mbbank .mb-book small {
+    color: #667085;
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.bank-mbbank .mb-book__main b {
+    color: #12894a;
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-book__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.bank-mbbank .mb-book__cards button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 88px;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 12px;
+    text-align: center;
+}
+
+.bank-mbbank .mb-book__cards svg {
+    width: 26px;
+    height: 26px;
+    color: #141ed2;
+}
+
+.bank-mbbank .mb-book__head {
+    font-size: 15px;
+}
+
+.bank-mbbank .mb-book__dates {
+    display: flex;
+    gap: 10px;
+}
+
+.bank-mbbank .mb-book__dates button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #fff;
+    text-align: start;
+}
+
+.bank-mbbank .mb-book__query {
+    height: 40px;
+    border-radius: 6px;
+    background: #141ed2;
+    color: #fff;
+    font-weight: 700;
+}
+
+.bank-mbbank .mb-book__mark {
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bank-mbbank .mb-book section {
+    border-radius: 9px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.bank-mbbank .mb-book__day {
+    display: block;
+    padding: 6px 14px;
+    background: #dfe6f5;
+    font-size: 14px;
+}
+
+.bank-mbbank .mb-book li + li {
+    border-top: 1px solid #e4e7ee;
+}
+
+.bank-mbbank .mb-book__line {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 2px 8px;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    text-align: start;
+}
+
+.bank-mbbank .mb-book__arrow {
+    display: block;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    padding: 3px;
+    border: 1px solid #98a2b3;
+    border-radius: 50%;
+}
+
+.bank-mbbank .mb-book__arrow svg {
+    display: block;
+    width: 10px;
+    height: 10px;
+}
+
+.bank-mbbank .mb-book__line b {
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-book__sum {
+    position: relative;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bank-mbbank .mb-book__line[data-in="true"] .mb-book__sum {
+    color: #12894a;
+}
+
+.bank-mbbank .mb-book__words {
+    grid-column: 2;
+    display: -webkit-box;
+    overflow: hidden;
+    color: #667085;
+    font-size: 12px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.bank-mbbank .mb-book__line time {
+    align-self: end;
+    color: #2563eb;
+    font-size: 12px;
+    text-align: end;
+}
+
+/* one line opened */
+.bank-mbbank .mb-line {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 6px 24px;
+    background: #eef8fc;
+}
+
+.bank-mbbank .mb-line__card {
+    padding: 14px 16px;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.bank-mbbank .mb-line__sum {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e4e7ee;
+}
+
+.bank-mbbank .mb-line__sum small {
+    color: #667085;
+}
+
+/* the sheet of banks: the logo beside the short name, the full name across under them */
+.bank-mbbank .bank-phone__item {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    align-items: center;
+    column-gap: 8px;
+    min-height: 82px;
+    padding: 8px 22px;
+    text-align: start;
+}
+
+.bank-mbbank .bank-phone__item > span:last-child {
+    display: contents;
+}
+
+.bank-mbbank .bank-phone__item b {
+    grid-column: 2;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bank-mbbank .bank-phone__item small {
+    grid-column: 1 / -1;
+    color: #667085;
+    font-size: 14px;
+}
+
+.bank-mbbank .bank-phone__item > span:first-child {
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border: 0;
+}
+
+/* the camera */
+.bank-mbbank.bank-phone[data-stage="scan"] {
+    background: #000;
+    color: #fff;
+}
+
+.bank-mbbank.bank-phone[data-stage="scan"] .own-top__title {
+    color: #fff;
+}
+
+.bank-mbbank.bank-phone[data-stage="scan"] .bank-phone__body {
+    gap: 18px;
+    padding: 4px 24px 32px;
+}
+
+.bank-mbbank .own-lens__help {
+    display: none;
+}
+
+.bank-mbbank .own-lens__frame {
+    order: -1;
+    width: 342px;
+    height: 390px;
+    border: 1.5px solid #6fb6ff;
+    border-radius: 15px;
+}
+
+.bank-mbbank .own-lens__nets {
+    justify-content: flex-start;
+    align-self: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bank-mbbank .own-lens__nets b {
+    width: 100%;
+    font-size: 13px;
+}
+
+.bank-mbbank .own-lens__net {
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #fff;
+    color: #16194b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bank-mbbank .own-lens__pick,
+.bank-mbbank .own-lens__side {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 22px;
+    background: #fff;
+    color: #16194b;
+    font-size: 12px;
+}
+
+.bank-mbbank .mb-order__amount .own-sum__input {
+    flex: 1;
+    text-align: center;
+}
