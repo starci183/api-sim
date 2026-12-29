@@ -13,6 +13,13 @@ import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 
+/** The retries still to come: those the schedule has not scheduled yet, and the planned one while it waits. */
+const retriesLeftOf = (delivery: StoredDelivery, delays: ReadonlyArray<number>): number => {
+    if (delivery.state === "delivered" || delivery.state === "failed") return 0
+    const planned = delivery.nextAttemptAt === null ? 0 : 1
+    return Math.max(0, delays.length - delivery.retries) + planned
+}
+
 /** A delivery without the bytes and the event the engine keeps for later tries; `delays` is the vendor's retry schedule. */
 export const shownDelivery = (delivery: StoredDelivery, delays: ReadonlyArray<number>): SimulationDelivery => ({
     id: delivery.id,
@@ -23,10 +30,7 @@ export const shownDelivery = (delivery: StoredDelivery, delays: ReadonlyArray<nu
     attempts: delivery.attempts,
     nextAttemptAt: delivery.nextAttemptAt,
     scheduleIsPublished: delivery.scheduleIsPublished,
-    retriesLeft:
-        delivery.state === "delivered" || delivery.state === "failed"
-            ? 0
-            : Math.max(0, delays.length - delivery.retries),
+    retriesLeft: retriesLeftOf(delivery, delays),
 })
 
 @Injectable()
