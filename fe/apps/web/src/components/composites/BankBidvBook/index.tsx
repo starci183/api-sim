@@ -1,8 +1,9 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankMoney } from "@/components/leaves/BankMoney"
+import { BankTabs } from "@/components/leaves/BankTabs"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
-import type { BankActions, BankLine, BankTab, BankView } from "@/modules/types"
+import type { BankActions, BankLine, BankView } from "@/modules/types"
 import { BIDV_BOOK } from "./classNames"
 
 /** What the history is drawn from. */
@@ -34,11 +35,6 @@ const Line = (props: LineProps): ReactElement => (
 /** BIDV's history: a tall sheet with its title, a search, three tabs, and a white card for each day. */
 export const BankBidvBook = (props: BankBidvBookProps): ReactElement => {
     const { view, on } = props
-    const tabs: ReadonlyArray<readonly [BankTab, string]> = [
-        ["all", view.words.tabAll],
-        ["in", view.words.tabIn],
-        ["out", view.words.tabOut],
-    ]
     return (
         <Fragment reason="external: a bank app">
             <div className={BIDV_BOOK.sheet}>
@@ -55,19 +51,13 @@ export const BankBidvBook = (props: BankBidvBookProps): ReactElement => {
                     <PhoneGlyph name="bank/search" />
                     {view.words.search}
                 </button>
-                <div className={BIDV_BOOK.tabs}>
-                    {tabs.map(([tab, name]) => (
-                        <button
-                            key={tab}
-                            type="button"
-                            className={BIDV_BOOK.tab}
-                            aria-pressed={tab === view.tab}
-                            onClick={() => on.chooseTab(tab)}
-                        >
-                            {name}
-                        </button>
-                    ))}
-                </div>
+                <BankTabs
+                    tabs={view.tabs}
+                    chosen={view.tab}
+                    row={BIDV_BOOK.tabs}
+                    tab={BIDV_BOOK.tab}
+                    onChoose={on.chooseTab}
+                />
                 <span className={BIDV_BOOK.mark}>{view.words.simulated}</span>
                 {view.history.length === 0 ? <span>{view.words.noHistory}</span> : null}
                 {view.days.map((day) => (

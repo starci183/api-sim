@@ -779,3 +779,7 @@
     border-radius: 999px;
     font-weight: 600;
 }
+
+.bank-bidv .bank-phone__pad-done {
+    color: #015354;
+}

@@ -1,5 +1,4 @@
 import type { BankTheme } from "@/modules/types"
-import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of ACB, as far as its look goes. */
 export const ACB: BankTheme = {
@@ -9,15 +8,15 @@ export const ACB: BankTheme = {
     money: { group: ".", before: "", after: " VND" },
     words: "content",
     isPaleTop: true,
-    isHidden: false,
+    isHidden: true,
     head: "greeting",
-    sections: ["balance", "grid", "recent"],
+    sections: [],
     shortcuts: [],
-    grid: ["send", "lookup", "save", "loan", "card", "scan"],
+    grid: [],
     columns: 4,
     bar: { kind: "none", items: [] },
-    flow: PLAIN_FLOW,
-    form: ["payees", "bank", "number", "holder", "amount", "content"],
+    flow: { form: "picked", check: "rows", history: "account", scan: "camera" },
+    form: [],
     scanRow: [],
     hasReceivers: false,
 }
