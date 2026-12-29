@@ -45,6 +45,22 @@
         "be/src/modules/domain",
         "be/src/modules/platform"
       ]
+    },
+    {
+      "id": "lost-answers",
+      "run": "ext/rules/project/lost-answers.mts",
+      "why": "An answer that is late or lost is not a refusal: this checks that sending a webhook again waits longer than each vendor does, that a sign-up tries the sign-in door before it says taken, and that the log of an API that started anew is read anew.",
+      "reads": [
+        "ext/rules/project/lost-answers.mts",
+        "fe/apps/web/next.config.ts",
+        "fe/apps/web/src/hooks/auth/auth.shared.ts",
+        "fe/apps/web/src/modules/api/rest/sim/operations.ts",
+        "fe/apps/web/src/modules/config/waits.ts",
+        "fe/apps/web/src/modules/simulation",
+        "fe/apps/web/src/modules/types",
+        "be/src/modules/domain",
+        "be/src/modules/platform"
+      ]
     }
   ]
 }

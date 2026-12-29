@@ -185,6 +185,16 @@ await test("picture: a data URL, only beside a message that has one", () => {
         picture: "data:image/png;base64,AA==",
     })
 })
+await test("picture: one over the limit is too big, not too long, and one taken back is left out", () => {
+    const action = kinds({
+        properties: { image: { type: "boolean", default: false }, picture: { type: "string", maxLength: 1_400_000 } },
+    })
+    const chosen = (length: number) => problemsOf(action, { image: "true", picture: "A".repeat(length) }, {}).picture
+    assert.equal(chosen(1_400_001), "tooBig")
+    assert.equal(chosen(1_400_000), undefined)
+    assert.equal(form.megabytesOf(1_400_000), 1)
+    assert.deepEqual(bodyOf(fieldsOf(action), { image: "true", picture: "" }), { image: true })
+})
 
 // 2. The real actions, on the data of a fresh simulator.
 interface RealAction {
