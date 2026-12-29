@@ -9,6 +9,8 @@ sides: {be: true, fe: true, packages: false}
 sources:
   - repository: api-sim
 # Gates the owner switched off; every other gate runs.
+# The owner allowed this app to land on dev before the full check.
+land: {unchecked: true}
 gates:
   sonar: {run: off, reason: "owner 2026-12-29: a test tool; lint, types, tests and coverage still judge it"}
 backing:

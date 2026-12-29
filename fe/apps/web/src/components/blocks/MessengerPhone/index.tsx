@@ -9,8 +9,11 @@ import { MessengerPhoneBase } from "./component"
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** Whether the chat is the one of the played person, or an invented one that reads nothing and goes nowhere. */
-type MessengerPhoneProps = { readonly isLive?: boolean }
+/**
+ * `isLive`: the chat of the played person, or an invented one that reads nothing and goes nowhere. `opensAtTop`: the chat
+ * shows its beginning, which is what the settings beside it change.
+ */
+type MessengerPhoneProps = { readonly isLive?: boolean; readonly opensAtTop?: boolean }
 
 /** The Messenger chat with the shop's Page. */
 export const MessengerPhone = (props: MessengerPhoneProps): ReactElement | null => {
@@ -30,6 +33,7 @@ export const MessengerPhone = (props: MessengerPhoneProps): ReactElement | null 
                 isVerified: account.verified,
                 startedAt: talk.startedAt,
                 groups: groupsBySide(talk.messages),
+                topOf: props.opensAtTop === true ? account.greeting : undefined,
                 sent: talk.isLastMine && !talk.isSeen ? t("sentNow") : null,
                 isSeen: talk.isSeen && talk.isLastMine,
                 isTyping: talk.isTyping,

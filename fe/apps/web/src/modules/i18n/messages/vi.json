@@ -2240,12 +2240,12 @@
         },
         "quick": {
             "zalo": {
-                "size": "Áo thun còn size M không?",
+                "size": "Mẫu này còn không ạ?",
                 "hours": "Tiệm mở cửa mấy giờ?",
                 "picture": "Gửi một ảnh"
             },
             "meta": {
-                "size": "Áo thun còn size M không?",
+                "size": "Mẫu này còn không ạ?",
                 "hours": "Mấy giờ tiệm mở cửa?"
             },
             "trip": {
@@ -2832,20 +2832,20 @@
             "title": "Zalo OA",
             "lines": {
                 "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
-                "ask": "Áo thun còn size M không?",
+                "ask": "Shop ơi, mẫu này còn không ạ?",
                 "again": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
-                "greeting": "Dạ {shop} chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
-                "offer": "Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?"
+                "greeting": "Dạ {shop} chào bạn. Mẫu này còn ạ.",
+                "offer": "150.000đ, giao trong ngày."
             }
         },
         "messenger": {
             "title": "Messenger",
             "category": "Cửa hàng",
             "lines": {
-                "hello": "Shop ơi, áo thun trắng còn size M không ạ?",
+                "hello": "Shop ơi, mẫu này còn không ạ?",
                 "answer": "Dạ còn ạ.",
-                "price": "Áo giá 150.000đ, giao trong ngày.",
-                "order": "Mình lấy một chiếc"
+                "price": "150.000đ, giao trong ngày.",
+                "order": "Mình đặt nhé"
             }
         },
         "account": {

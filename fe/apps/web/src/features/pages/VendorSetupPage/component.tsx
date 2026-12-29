@@ -18,8 +18,8 @@ export type VendorSetupPageBaseProps = { readonly props: SetupHeader }
 
 /** The sample phone beside the settings of each; it reads the shop on screen itself. */
 const PHONES: Readonly<Partial<Record<VendorId, ReactElement>>> = {
-    zalo: <ZaloPhone />,
-    meta: <MessengerPhone />,
+    zalo: <ZaloPhone opensAtTop />,
+    meta: <MessengerPhone opensAtTop />,
 }
 
 /** What a vendor with a preview of its own is set to. */

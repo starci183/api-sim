@@ -108,6 +108,10 @@
     scrollbar-width: none;
 }
 
+.messenger-phone__thread[data-opens="top"] {
+    flex-direction: column;
+}
+
 .messenger-phone__talk {
     display: flex;
     flex: none;
