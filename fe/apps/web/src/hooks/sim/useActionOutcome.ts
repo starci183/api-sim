@@ -1,9 +1,17 @@
 "use client"
 
 import { useTranslations } from "next-intl"
+import { silenceOf, type SilentAction } from "@/modules/action-form"
 import type { VendorId } from "@/modules/config"
-import type { SimulationActionOutcome, WorkbenchOutcome } from "@/modules/types"
+import { settingsTabOf, vendorTabHref } from "@/modules/routes"
+import type { WorkbenchOutcome } from "@/modules/types"
 import { isWebAddress } from "./sim.shared"
+
+/** An action that is done, with the vendor it was done at. */
+type DoneAction = SilentAction & { readonly vendor: VendorId }
+
+/** Why no webhook went out, where the app or its settings can end that. */
+const LACKING: ReadonlySet<string> = new Set(["noAddress", "meta.unsubscribed", "google.events", "google.drive"])
 
 const textIn = (result: unknown, key: string): string => {
     if (typeof result !== "object" || result === null) return ""
@@ -12,30 +20,36 @@ const textIn = (result: unknown, key: string): string => {
 }
 
 /** What to say of an action that is done: nothing when its webhook is on screen, else where it leads or why none was sent. */
-export const useActionOutcome = (
-    vendor: VendorId,
-): ((actionId: string, outcome: SimulationActionOutcome) => WorkbenchOutcome | null) => {
+export const useActionOutcome = (): ((done: DoneAction) => WorkbenchOutcome | null) => {
     const t = useTranslations("workbench.outcome")
-    return (actionId, outcome) => {
-        const plain = (key: string): WorkbenchOutcome => ({
-            title: t(`${key}.title`),
-            description: t(`${key}.description`),
-            href: "",
-            hrefLabel: "",
-        })
-        const address = textIn(outcome.result, "redirectTo")
+    const plain = (key: string): WorkbenchOutcome => ({
+        title: t(`${key}.title`),
+        description: t(`${key}.description`),
+        isLacking: false,
+        href: "",
+        hrefLabel: "",
+    })
+    const silent = (done: DoneAction): WorkbenchOutcome => {
+        const { reason, values } = silenceOf(done)
+        const isKnown = t.has(`silent.${reason}`)
+        const isInSettings = reason === "noAddress" || reason.startsWith("skipped.")
+        return {
+            title: t("silent.title"),
+            description: t(`silent.${isKnown ? reason : "any"}`, values),
+            isLacking: LACKING.has(reason),
+            href: isInSettings ? vendorTabHref(done.vendor, settingsTabOf(done.vendor)) : "",
+            hrefLabel: isInSettings ? t("silent.settings") : "",
+        }
+    }
+    return (done) => {
+        const { result, deliveryIds } = done.outcome
+        const address = textIn(result, "redirectTo")
         if (address !== "") {
             const isOpen = isWebAddress(address)
             return { ...plain("signedIn"), href: isOpen ? address : "", hrefLabel: isOpen ? t("signedIn.action") : "" }
         }
-        const verified = textIn(outcome.result, "verified")
+        const verified = textIn(result, "verified")
         if (verified !== "") return plain(verified === "true" ? "verified" : "notVerified")
-        if (outcome.deliveryIds.length > 0) return null
-        const skipped = textIn(outcome.result, "skipped")
-        // the state without an address is drawn on the other side, with the field that ends it
-        if (skipped === "no-address") return null
-        if (t.has(`skipped.${skipped}.title`)) return plain(`skipped.${skipped}`)
-        if (t.has(`silent.${actionId}.title`)) return plain(`silent.${actionId}`)
-        return t.has(`silent.${vendor}.any.title`) ? plain(`silent.${vendor}.any`) : plain("silent.any")
+        return deliveryIds.length > 0 ? null : silent(done)
     }
 }

@@ -1,0 +1,1 @@
+export { useVendorSilenceStore } from "./store"

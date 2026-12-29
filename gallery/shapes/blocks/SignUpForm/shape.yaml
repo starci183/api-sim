@@ -33,7 +33,14 @@ shapes:
     title: Chờ người đọc điền
     has: [google, form, door]
     loading: false
-    covers: [Google tắt, email đã có tài khoản, mật khẩu không hợp lệ, đang tạo]
+    covers:
+      [
+        chưa biết Google có bật không nên giữ sẵn chỗ của nút,
+        Google tắt,
+        email đã có tài khoản,
+        mật khẩu không hợp lệ,
+        đang tạo,
+      ]
   refused:
     title: Không được đăng ký
     has: [problem, google, form, door]

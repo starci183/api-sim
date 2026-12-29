@@ -37,8 +37,5 @@ shapes:
   empty:
     title: Chưa có dòng
     has: [empty]
-  vendor:
-    title: Một hãng
-    has: [lines, detail]
 considered: []
 review: null

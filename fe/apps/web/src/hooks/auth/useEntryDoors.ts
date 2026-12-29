@@ -5,11 +5,12 @@ import { useEffect, useState } from "react"
 import { useGetSignInOptionsSwr } from "@/hooks/swr"
 import { apiUrl } from "@/modules/config"
 import { navigation, safeNextPath } from "@/modules/routes"
+import { useSession } from "./useSession"
 
 /** The ways into the tool, as an entry page offers them. */
 export interface EntryDoors {
-    /** Google is on; false until the server says so. */
-    readonly hasGoogle: boolean
+    /** Whether the server offers Google; `off` too when it could not be asked. */
+    readonly google: "asking" | "on" | "off"
     /** The browser is leaving for Google. */
     readonly isLeaving: boolean
     readonly startGoogle: () => void
@@ -20,7 +21,11 @@ export interface EntryDoors {
 /** Reads which doors the server offers and leads the browser to Google, to come back to `next` when it stays on this site. */
 export const useEntryDoors = (next: string | undefined): EntryDoors => {
     const locale = useLocale()
-    const { data: options } = useGetSignInOptionsSwr()
+    // The reads start afresh once the session settles, so the options wait for it (a late session is not waited for) and are asked once.
+    const session = useSession()
+    const { data: options, error } = useGetSignInOptionsSwr(session.status !== "unknown" || session.isLate === true)
+    const answered = options?.google === true ? "on" : "off"
+    const google = options === undefined && error === undefined ? "asking" : answered
     const [isLeaving, setIsLeaving] = useState(false)
     // A page the browser kept while the reader was at Google comes back as it was left: the button must work again.
     useEffect(() => {
@@ -35,5 +40,5 @@ export const useEntryDoors = (next: string | undefined): EntryDoors => {
         const returnTo = navigation.getPathname({ href: safeNextPath(next), locale })
         window.location.assign(`${apiUrl()}/auth/google?returnTo=${encodeURIComponent(returnTo)}`)
     }
-    return { hasGoogle: options?.google === true, isLeaving, startGoogle, canSignUp: options?.signup !== "closed" }
+    return { google, isLeaving, startGoogle, canSignUp: options?.signup !== "closed" }
 }

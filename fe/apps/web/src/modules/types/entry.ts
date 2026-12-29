@@ -12,6 +12,8 @@ export interface EntryGoogleView {
     readonly label: string
     readonly pendingLabel: string
     readonly divider: string
+    /** The server has not said yet whether Google is on: its place is held. */
+    readonly isWaiting: boolean
     /** The browser is leaving for Google. */
     readonly isPending: boolean
 }

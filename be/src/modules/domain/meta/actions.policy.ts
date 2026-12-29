@@ -7,6 +7,7 @@ import {
 } from "@modules/platform/simulation"
 import { isRecord } from "@modules/platform/primitives"
 import { addComment, emitComment, findComment, removeComment, type CommentPlace } from "./comments.policy"
+import { META_COPY } from "./messages/meta.messages"
 import { addLead } from "./leads.policy"
 import { keepPicture, newAttachment } from "./media.policy"
 import {
@@ -224,7 +225,7 @@ export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
         {
             summary: "A customer sends a message to the Page or its Instagram account.",
             input: metaMessageSchema,
-            example: { profileId: "p-an", platform: "messenger", text: "Shop con hang khong?" },
+            example: { profileId: "p-an", platform: "messenger", text: META_COPY.exampleMessage },
         },
         customerMessage,
     ),
@@ -258,7 +259,7 @@ export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
         {
             summary: "A person comments on a post of the Page.",
             input: metaCommentSchema,
-            example: { profileId: "p-an", postId: PAGE_POST, message: "Gia bao nhieu vay shop?" },
+            example: { profileId: "p-an", postId: PAGE_POST, message: META_COPY.exampleComment },
         },
         customerComment,
     ),
@@ -267,7 +268,7 @@ export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
         {
             summary: "The author of a comment changes its words.",
             input: metaCommentEditSchema,
-            example: { commentId: FIRST_COMMENT, message: "Gia bao nhieu vay shop oi?" },
+            example: { commentId: FIRST_COMMENT, message: META_COPY.exampleCommentEdit },
         },
         editComment,
     ),
@@ -285,7 +286,7 @@ export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
         {
             summary: "The Page publishes a post outside the app.",
             input: metaPostSchema,
-            example: { message: "Hang moi ve", platform: "messenger" },
+            example: { message: META_COPY.examplePost, platform: "messenger" },
         },
         pagePost,
     ),

@@ -171,7 +171,7 @@ type OutcomeProps = { readonly outcome: WorkbenchOutcome }
 /** What came of it when there is no webhook to look at. */
 const Outcome = ({ outcome }: OutcomeProps): ReactElement => (
     <Alert
-        tone="informative"
+        tone={outcome.isLacking ? "cautionary" : "informative"}
         urgency="polite"
         title={outcome.title}
         description={outcome.description}

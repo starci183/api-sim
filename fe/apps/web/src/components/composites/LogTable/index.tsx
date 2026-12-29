@@ -20,8 +20,6 @@ type LogTableProps = {
     readonly rows: ReadonlyArray<LogRowView>
     readonly isLoading: boolean
     readonly isPhone: boolean
-    /** False where every line is one vendor's, which then has no column. */
-    readonly hasVendor: boolean
     /** What a table with no row says. */
     readonly empty: ReactNode
     readonly onOpen: (id: string) => void
@@ -30,9 +28,9 @@ type LogTableProps = {
 }
 
 /** The columns of the wide table. */
-const wideColumns = (words: LogTableWords, hasVendor: boolean): ReadonlyArray<DataTableColumn<LogRowView>> => [
-    { id: "time", label: words.time, width: 104, isRowHeader: !hasVendor },
-    ...(hasVendor ? [{ id: "vendor", label: words.vendor, width: 216, isRowHeader: true }] : []),
+const wideColumns = (words: LogTableWords): ReadonlyArray<DataTableColumn<LogRowView>> => [
+    { id: "time", label: words.time, width: 104 },
+    { id: "vendor", label: words.vendor, width: 216, isRowHeader: true },
     { id: "kind", label: words.kind, width: 112 },
     { id: "action", label: words.action, width: "fill", minWidth: 240, truncate: true },
     { id: "result", label: words.result, width: 216 },
@@ -135,7 +133,7 @@ export const LogTable = (props: LogTableProps): ReactElement => (
         columns={
             props.isPhone
                 ? [{ id: "item", label: props.words.action, isRowHeader: true, width: "fill" }]
-                : [...wideColumns(props.words, props.hasVendor)]
+                : [...wideColumns(props.words)]
         }
         rows={[...props.rows]}
         renderCell={(row, column) => cellOf(row, column)}

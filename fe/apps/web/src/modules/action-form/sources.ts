@@ -35,7 +35,7 @@ const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item) => boolean> = new Map(
         files: (file: Item) => file.trashed !== true,
         "calendars.events": (event: Item) => event.status !== "cancelled",
         publishes: (publish: Item) =>
-            publish.status === "PROCESSING_UPLOAD" || publish.status === "PROCESSING_DOWNLOAD",
+            ["PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD", "SEND_TO_USER_INBOX"].includes(textIn(publish, "status")),
         templateMessages: (message: Item) => message.deliveredAt === null,
     }),
 )

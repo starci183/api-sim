@@ -1,0 +1,21 @@
+schema: 2
+kind: block
+title: Chọn khung theo người đọc
+area: frame
+source: fe/apps/web/src/components/blocks/ReaderFrame
+at: /khong-co
+purpose: Một trang mở cho mọi người đứng trong khung công khai với khách và trong khung ứng dụng với người đã đăng nhập.
+parts:
+  frame:
+    title: Khung hợp với người đọc
+    component: WorkspaceShell
+    pick: none
+    why: Chỉ chọn một trong hai khung đã có, không vẽ gì thêm
+shapes:
+  chosen:
+    title: Một khung
+    has: [frame]
+    loading: false
+    covers: [chưa đăng nhập, đã đăng nhập, chưa biết có phiên hay không]
+considered: []
+review: null

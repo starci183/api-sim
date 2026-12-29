@@ -43,14 +43,16 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
             props={{
                 card: {
                     title: t("title"),
-                    google: doors.hasGoogle
-                        ? {
-                              label: entry("google"),
-                              pendingLabel: entry("googlePending"),
-                              divider: entry("or"),
-                              isPending: doors.isLeaving,
-                          }
-                        : undefined,
+                    google:
+                        doors.google === "off"
+                            ? undefined
+                            : {
+                                  label: entry("google"),
+                                  pendingLabel: entry("googlePending"),
+                                  divider: entry("or"),
+                                  isWaiting: doors.google === "asking",
+                                  isPending: doors.isLeaving,
+                              },
                     googleProblem: undefined,
                     problem: failure === undefined ? undefined : problems[failure],
                     door: { question: t("question"), label: t("signIn"), href: signInHref(props.next) },

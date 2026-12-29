@@ -1,4 +1,4 @@
-import { Button, Disclosure, Drawer, EmptyNotice, Section, Text, type CodeBlockLabels } from "@starci/grammar/common"
+import { Button, Drawer, EmptyNotice, Section, Text, type CodeBlockLabels } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { LogLine } from "@/components/composites/LogLine"
 import { LogTable, type LogTableWords } from "@/components/composites/LogTable"
@@ -60,7 +60,6 @@ export interface SimulationLogView {
     readonly filters: SimulationLogFilterView
     /** True while the first read of an unfiltered log waits: the filters are bones too. */
     readonly isToolbarLoading: boolean
-    readonly isExpanded: boolean
     readonly isPhone: boolean
     /** The open line, or null while none is. */
     readonly detail: LogDetailView | null
@@ -81,27 +80,19 @@ export interface SimulationLogActions {
     readonly setFailedOnly: (isFailedOnly: boolean) => void
     readonly clear: () => void
     readonly open: (id: string) => void
-    readonly expand: (isExpanded: boolean) => void
     readonly replay: (id: string) => void
     readonly retry: () => void
     readonly loadOlder: () => void
 }
 
-/** How the log is drawn: `all` is the log page, `vendor` the fold under a vendor's window. */
-export type SimulationLogShape = "all" | "vendor"
-
-/** What every part of the log is given. */
-type LogParts = {
+/** Props for {@link SimulationLogBase}. */
+export type SimulationLogBaseProps = {
     readonly props: SimulationLogView
     readonly on: SimulationLogActions
 }
 
-/** Props for {@link SimulationLogBase}. */
-export type SimulationLogBaseProps = LogParts & { readonly shape: SimulationLogShape }
-
 /** Props of the table inside the log. */
-type TableProps = LogParts & {
-    readonly shape: SimulationLogShape
+type TableProps = SimulationLogBaseProps & {
     readonly rows: ReadonlyArray<LogRowView>
     readonly isLoading: boolean
 }
@@ -121,13 +112,12 @@ const PLACEHOLDER: SimulationLogRows = {
     })),
 }
 
-const Table = ({ props, on, shape, rows, isLoading }: TableProps): ReactElement => (
+const Table = ({ props, on, rows, isLoading }: TableProps): ReactElement => (
     <LogTable
         words={props.words}
         rows={rows}
         isLoading={isLoading}
         isPhone={props.isPhone}
-        hasVendor={shape !== "vendor"}
         onOpen={on.open}
         {...(props.hasOlder
             ? {
@@ -155,7 +145,7 @@ const Table = ({ props, on, shape, rows, isLoading }: TableProps): ReactElement 
 )
 
 /** The filters of the log page, in the reader's words. */
-const Toolbar = ({ props, on }: LogParts): ReactElement => (
+const Toolbar = ({ props, on }: SimulationLogBaseProps): ReactElement => (
     <LogToolbar
         kindLabel={props.words.filterKind}
         kind={props.filters.kind}
@@ -179,7 +169,7 @@ const Toolbar = ({ props, on }: LogParts): ReactElement => (
 )
 
 /** The log page: the filters over the table. */
-const PageLog = (props: LogParts): ReactElement => (
+const PageLog = (props: SimulationLogBaseProps): ReactElement => (
     <SlotView
         slot={props.props.lines}
         placeholder={PLACEHOLDER}
@@ -198,35 +188,14 @@ const PageLog = (props: LogParts): ReactElement => (
                 filter={<Toolbar {...props} />}
                 {...(props.props.words.caption === "" ? {} : { caption: props.props.words.caption })}
             >
-                <Table {...props} shape="all" rows={lines.rows} isLoading={isLoading} />
+                <Table {...props} rows={lines.rows} isLoading={isLoading} />
             </Section>
         )}
     />
 )
 
-/** The log of one vendor, folded under its window. */
-const VendorLog = (props: LogParts): ReactElement => (
-    <Disclosure
-        title={props.props.words.title}
-        headingLevel={2}
-        isExpanded={props.props.isExpanded}
-        onExpandedChange={props.on.expand}
-        body={
-            <SlotView
-                slot={props.props.lines}
-                placeholder={PLACEHOLDER}
-                labels={props.props.labels}
-                onRetry={props.on.retry}
-                render={(lines, isLoading) => (
-                    <Table {...props} shape="vendor" rows={lines.rows} isLoading={isLoading} />
-                )}
-            />
-        }
-    />
-)
-
 /** The button that sends the open line's webhook again, at the foot of a phone's screen. */
-const FootButton = ({ props, on }: LogParts): ReactElement => (
+const FootButton = ({ props, on }: SimulationLogBaseProps): ReactElement => (
     <Button
         variant={props.detail?.isReplayMain === true ? "primary" : "border"}
         width="fill"
@@ -238,7 +207,7 @@ const FootButton = ({ props, on }: LogParts): ReactElement => (
 )
 
 /** The open line in a side sheet; on a phone it takes the screen and its button stands at the foot. */
-const Detail = (input: LogParts): ReactElement => {
+const Detail = (input: SimulationLogBaseProps): ReactElement => {
     const { props, on } = input
     const detail = props.detail
     const hasFootButton = detail !== null && props.isPhone && detail.replayId !== ""
@@ -273,19 +242,10 @@ const Detail = (input: LogParts): ReactElement => {
     )
 }
 
-const bodyOf = ({ shape, ...parts }: SimulationLogBaseProps): ReactElement => {
-    switch (shape) {
-        case "all":
-            return <PageLog {...parts} />
-        case "vendor":
-            return <VendorLog {...parts} />
-    }
-}
-
 const SimulationLogView = (props: SimulationLogBaseProps): ReactElement => (
     <>
-        {bodyOf(props)}
-        <Detail props={props.props} on={props.on} />
+        <PageLog {...props} />
+        <Detail {...props} />
     </>
 )
 

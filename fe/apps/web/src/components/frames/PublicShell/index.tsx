@@ -13,18 +13,16 @@ type PublicShellProps = {
     readonly children: ReactNode
 }
 
-/** The warning strip, always in view, over the header and the page, at least one screen tall. */
+/**
+ * The warning strip, always in view, over the header and the page, at least one screen tall. The header stands above the shell and
+ * not in its slot, which would set the opening of the page one more step lower.
+ */
 export const PublicShell = (props: PublicShellProps): ReactElement => (
     <>
         <div className={STRIP_CLASS_NAME}>
             <SimulationStrip warning={props.warning} />
         </div>
-        <WorkspaceShell
-            viewport="flow"
-            primaryLabel={props.mainLabel}
-            headerLandmark="slot"
-            header={props.header}
-            primary={props.children}
-        />
+        {props.header}
+        <WorkspaceShell viewport="flow" primaryLabel={props.mainLabel} primary={props.children} />
     </>
 )

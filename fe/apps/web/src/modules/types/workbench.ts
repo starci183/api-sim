@@ -62,6 +62,8 @@ export interface WorkbenchPerson {
 
 /** What came of an action that left no webhook to look at. */
 export interface WorkbenchOutcome {
+    /** True while the app or its settings lack something the webhook needs. */
+    readonly isLacking: boolean
     readonly title: string
     readonly description: string
     /** Where the browser of the person would go now, or an empty string. */
@@ -135,6 +137,8 @@ export interface WebhookRow {
 /** What the app under test received. */
 export interface ReceivedData {
     readonly latest: WebhookView | null
+    /** True after an action that made no webhook: none of those below answers it. */
+    readonly isSilent: boolean
     readonly earlier: ReadonlyArray<WebhookRow>
     /** Transfers that were recorded and sent nowhere. */
     readonly unsent: ReadonlyArray<WebhookRow>

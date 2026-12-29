@@ -1,8 +1,10 @@
-import { Hero, Illustration } from "@starci/grammar/common"
+import { Button, Cluster, Hero, Illustration } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { HEADLINE_CLASS_NAME, WAY_CLASS_NAME } from "./classNames"
 
 /** The words of the opening and where its two ways lead. */
 export interface LandingHeroView {
+    /** The headline; a line break in it is drawn. */
     readonly title: string
     readonly lead: string
     readonly openLabel: string
@@ -15,20 +17,34 @@ export interface LandingHeroView {
 export type LandingHeroBaseProps = { readonly props: LandingHeroView }
 
 const LandingHeroFace = ({ props }: LandingHeroBaseProps): ReactElement => (
-    <Hero
-        title={props.title}
-        description={props.lead}
-        primaryAction={{ label: props.openLabel, href: props.openHref }}
-        secondaryAction={{ label: props.docsLabel, href: props.docsHref }}
-        media={
-            <Illustration
-                staticsKey="illustrations/landing-hero.webp"
-                assetSlot="illustrations/landing-hero"
-                ratio="4:3"
-                loading="eager"
-            />
-        }
-    />
+    <div className={HEADLINE_CLASS_NAME}>
+        <Hero
+            title={props.title}
+            description={props.lead}
+            supporting={
+                <Cluster gap="row">
+                    <div className={WAY_CLASS_NAME}>
+                        <Button variant="primary" width="fill" href={props.openHref}>
+                            {props.openLabel}
+                        </Button>
+                    </div>
+                    <div className={WAY_CLASS_NAME}>
+                        <Button variant="border" width="fill" href={props.docsHref}>
+                            {props.docsLabel}
+                        </Button>
+                    </div>
+                </Cluster>
+            }
+            media={
+                <Illustration
+                    staticsKey="illustrations/landing-hero.webp"
+                    assetSlot="illustrations/landing-hero"
+                    ratio="4:3"
+                    loading="eager"
+                />
+            }
+        />
+    </div>
 )
 
 /** Draws what the tool is, the two ways in and the picture. */

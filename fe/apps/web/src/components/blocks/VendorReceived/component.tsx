@@ -12,6 +12,8 @@ export interface VendorReceivedWords extends WebhookCardWords {
     readonly log: string
     readonly first: string
     readonly firstHint: string
+    readonly silent: string
+    readonly silentHint: string
 }
 
 /** What the block draws. */
@@ -57,7 +59,7 @@ const BONE: WebhookView = {
     signedText: "",
 }
 
-const PLACEHOLDER: ReceivedData = { latest: BONE, earlier: [], unsent: [], hasNoAddress: false }
+const PLACEHOLDER: ReceivedData = { latest: BONE, isSilent: false, earlier: [], unsent: [], hasNoAddress: false }
 
 type RowsProps = {
     readonly title: string
@@ -96,9 +98,14 @@ type NewestProps = VendorReceivedBaseProps & { readonly data: ReceivedData; read
 const Newest = ({ data, isLoading, props, on }: NewestProps): ReactElement | null => {
     if (data.hasNoAddress) return null
     if (data.latest === null) {
+        const { silent, silentHint, first, firstHint } = props.words
         return (
             <Section title={props.words.title}>
-                <EmptyNotice frame="card" message={props.words.first} description={props.words.firstHint} />
+                <EmptyNotice
+                    frame="card"
+                    message={data.isSilent ? silent : first}
+                    description={data.isSilent ? silentHint : firstHint}
+                />
             </Section>
         )
     }

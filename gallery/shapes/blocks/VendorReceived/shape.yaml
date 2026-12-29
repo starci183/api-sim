@@ -66,6 +66,10 @@ shapes:
     title: Chưa có địa chỉ
     has: [unsent]
     loading: false
+  silent:
+    title: Việc vừa làm không có webhook
+    has: [nothing, earlier]
+    loading: false
   first:
     title: Chưa gửi lần nào
     has: [nothing]

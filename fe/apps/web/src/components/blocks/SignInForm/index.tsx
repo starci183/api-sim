@@ -47,14 +47,16 @@ export const SignInForm = (props: SignInFormProps): ReactElement => {
             props={{
                 card: {
                     title: t("title"),
-                    google: doors.hasGoogle
-                        ? {
-                              label: entry("google"),
-                              pendingLabel: entry("googlePending"),
-                              divider: entry("or"),
-                              isPending: doors.isLeaving,
-                          }
-                        : undefined,
+                    google:
+                        doors.google === "off"
+                            ? undefined
+                            : {
+                                  label: entry("google"),
+                                  pendingLabel: entry("googlePending"),
+                                  divider: entry("or"),
+                                  isWaiting: doors.google === "asking",
+                                  isPending: doors.isLeaving,
+                              },
                     googleProblem: props.isGoogleFailed && problem === undefined ? t("googleFailed") : undefined,
                     problem: problem ?? (isUnreachable ? unavailable : undefined),
                     door: doors.canSignUp

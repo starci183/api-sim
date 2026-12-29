@@ -27,7 +27,12 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
             return { tone: "negative", title: t("failed"), description: controls.problem.message }
         }
         return controls.isSpoiled
-            ? { tone: "informative", title: t("spoiledTitle"), description: t("spoiled", { vendor }) }
+            ? {
+                  tone: "informative",
+                  title: t("spoiledTitle"),
+                  // Meta alone keeps a ready token in its settings, and that one has no refresh
+                  description: t(props.vendor === "meta" ? "spoiledMeta" : "spoiled", { vendor }),
+              }
             : null
     }
     if (isDown) return null

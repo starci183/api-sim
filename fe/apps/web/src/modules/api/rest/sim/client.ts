@@ -1,6 +1,7 @@
 import axios from "axios"
 import type { z } from "zod"
 import { authClient } from "@/modules/auth"
+import { readerToken } from "@/modules/reader"
 
 /** A refused or unanswered call of the control API, with the server's own code and sentence. */
 export class SimulationApiError extends Error {
@@ -21,6 +22,8 @@ export interface SimulationCall<Answer> {
     readonly path: string
     readonly answer: z.ZodType<Answer>
     readonly body?: unknown
+    /** The door is open to everyone and reads no session, so none is asked for. */
+    readonly isPublic?: boolean
 }
 
 /** How long a control call may wait; the slow mode delays the vendors, never this API. */
@@ -52,7 +55,7 @@ const send = (call: SimulationCall<unknown>, token: string | undefined) =>
  * session, and the access gate then leads to the sign-in page, keeping the address to come back to.
  */
 const sendAsReader = async (call: SimulationCall<unknown>) => {
-    const token = await authClient.accessToken()
+    const token = await readerToken()
     const response = await send(call, token)
     if (response.status !== 401 || token === undefined) return response
     const renewed = await authClient.refreshAccessToken()
@@ -66,7 +69,7 @@ const sendAsReader = async (call: SimulationCall<unknown>) => {
  * 403 is a refusal: no valid session, or a `Host` the web does not know.
  */
 export const callSimulation = async <Answer>(call: SimulationCall<Answer>): Promise<Answer> => {
-    const response = await sendAsReader(call)
+    const response = await (call.isPublic === true ? send(call, undefined) : sendAsReader(call))
     if (response.status === 401 || response.status === 403) {
         const refusal = { ok: false, kind: "refused" } as const
         throw new SimulationApiError(refusal.kind, String(response.status))
