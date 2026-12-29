@@ -18,6 +18,8 @@ export interface MetaPageRead {
     readonly now: string
     /** The post whose comments are open, or null. */
     readonly open: PhonePost | null
+    /** It opened for a comment that arrived: the newest ones are what one looks at. */
+    readonly isAtNewest: boolean
     /** The comment being answered, or null. */
     readonly target: PhoneComment | null
     readonly draft: string
@@ -43,18 +45,21 @@ const threaded = (comments: Comments): Comments =>
         .flatMap((top) => [top, ...comments.filter((each) => each.parentId === top.id)])
 
 /** Which comments are open, which one is being answered and what is written under them. */
-const useSheet = () => {
-    const [openId, setOpenId] = useState<string | null>(null)
+const useSheet = (arrivedAt: string | null) => {
+    // nothing until the reader opened or closed one: until then the post a comment just arrived at is open
+    const [chosen, setChosen] = useState<string | null | undefined>(undefined)
+    const openId = chosen === undefined ? arrivedAt : chosen
     const [targetId, setTargetId] = useState<string | null>(null)
     const [draft, setDraft] = useState("")
     return {
         openId,
+        isLed: chosen === undefined,
         targetId,
         draft,
         write: setDraft,
         answer: setTargetId,
         open: (id: string | null) => {
-            setOpenId(id)
+            setChosen(id)
             setTargetId(null)
             setDraft("")
         },
@@ -76,8 +81,12 @@ const usePosts = (isLive: boolean, pageName: string) => {
         `${world.personId}:${metaPageIdOf(world.state)}`,
         all?.flatMap((post) => [post.id, ...post.comments.map((comment) => comment.id)]),
     )
-    const when = (at: string): string =>
-        clock === undefined ? "" : format.relativeTime(new Date(at), { now: new Date(clock), style: "short" })
+    const when = (at: string): string => {
+        if (clock === undefined) return ""
+        // the clock was read a moment ago: what came since is of now, not of the future
+        const now = new Date(clock)
+        return format.relativeTime(new Date(Math.min(Date.parse(at), now.getTime())), { now, style: "short" })
+    }
     const commentOf = (one: Comments[number]): PhoneComment => {
         const author =
             one.profileId === null ? pageName : (profiles?.find((each) => each.id === one.profileId)?.name ?? "")
@@ -110,8 +119,8 @@ const usePosts = (isLive: boolean, pageName: string) => {
 /** The Page of the shop as the person who plays a customer sees it, or an empty sample of it. */
 export const useMetaPage = (isLive: boolean, pageName: string): MetaPageRead => {
     const sample = useTranslations("preview")
-    const sheet = useSheet()
     const { world, posts } = usePosts(isLive, pageName)
+    const sheet = useSheet(posts?.find(({ comments }) => comments.some(({ isNew }) => isNew))?.id ?? null)
     const open = posts?.find((post) => post.id === sheet.openId) ?? null
     const target = open?.comments.find((each) => each.id === sheet.targetId) ?? null
     return {
@@ -120,6 +129,7 @@ export const useMetaPage = (isLive: boolean, pageName: string): MetaPageRead => 
         person: isLive ? world.person : sample("person"),
         now: world.now,
         open,
+        isAtNewest: sheet.isLed,
         target,
         draft: sheet.draft,
         write: sheet.write,

@@ -1,13 +1,10 @@
 import "server-only"
 import { getTranslations } from "next-intl/server"
-import { vendorPreviewHref } from "@/modules/routes"
+import { previewScreenHref } from "@/modules/routes"
 import type { MetaChatApp, PreviewFilling, PreviewScreens, QuickAct } from "@/modules/types"
 
 /** The screens of Meta and where each one stands. */
 const SCREENS = ["messenger", "instagram", "facebook"] as const
-
-const addressOf = (screen: (typeof SCREENS)[number]): string =>
-    screen === "messenger" ? vendorPreviewHref("meta") : `${vendorPreviewHref("meta")}/${screen}`
 
 /** The choice between the three screens, with the open one. */
 const screensOf = async (current: (typeof SCREENS)[number]): Promise<PreviewScreens> => {
@@ -15,7 +12,7 @@ const screensOf = async (current: (typeof SCREENS)[number]): Promise<PreviewScre
     return {
         title: t(current),
         label: t("label"),
-        items: SCREENS.map((id) => ({ id, label: t(id), href: addressOf(id) })),
+        items: SCREENS.map((id) => ({ id, label: t(id), href: previewScreenHref("meta", id) })),
         current,
     }
 }

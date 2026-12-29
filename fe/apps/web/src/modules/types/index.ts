@@ -120,3 +120,15 @@ export type {
     WorldReport,
 } from "./shop"
 export type { SimulationPush, SimulationPushType } from "./activity"
+export type {
+    DemoStory,
+    StoryGroup,
+    StoryOutcome,
+    StoryReason,
+    StoryRow,
+    StoryRun,
+    StoryRunView,
+    StorySpeed,
+    StoryStepView,
+    StoryText,
+} from "./story"

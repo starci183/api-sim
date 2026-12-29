@@ -54,6 +54,12 @@ const BONES: ReadonlyArray<TrafficRow> = ["one", "two", "three"].map((id) => ({
     isFailure: false,
 }))
 
+/** A webhook on its way, and an answer the app did not write, are neither a success nor a failure of the app. */
+const toneOf = (row: TrafficRow) => {
+    if (row.isSending === true || row.isSample === true) return "neutral"
+    return row.isFailure ? "danger" : "success"
+}
+
 type RowsProps = PreviewTrafficBaseProps & { readonly rows: ReadonlyArray<TrafficRow>; readonly isLoading: boolean }
 
 const Rows = ({ rows, isLoading, props, on }: RowsProps): ReactElement =>
@@ -70,7 +76,7 @@ const Rows = ({ rows, isLoading, props, on }: RowsProps): ReactElement =>
                 id: row.id,
                 label: row.title,
                 description: row.time,
-                trailing: <Badge tone={row.isFailure ? "danger" : "success"}>{row.label}</Badge>,
+                trailing: <Badge tone={toneOf(row)}>{row.label}</Badge>,
             }))}
             selectedIds={[props.chosenId]}
             onSelectionChange={([id]) => (id === undefined ? undefined : on.choose(id))}

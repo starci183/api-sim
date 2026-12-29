@@ -2,6 +2,8 @@
 export {
     useDeleteMcpKeySwr,
     useDeleteSimShopSwr,
+    useDeleteSimStoryRunSwr,
+    usePostSimStoryRunSwr,
     usePostSimWorldSaveSwr,
     usePatchSimShopSwr,
     usePostSimShopSwr,
@@ -31,6 +33,8 @@ export {
     useGetSimOriginsSwr,
     useGetSimProfilesSwr,
     useGetSimShopsSwr,
+    useGetSimStoriesSwr,
+    useGetSimStoryRunsSwr,
     useGetSimVendorViewSwr,
     useGetSimVendorsSwr,
     useGetSimViewsSwr,

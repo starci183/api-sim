@@ -1418,8 +1418,8 @@
     },
     "scenario": {
       "label": "Cách {vendor} trả lời",
-      "previous": "Xem tình huống trước",
-      "next": "Xem tình huống sau",
+      "previous": "Xem cách trả lời trước",
+      "next": "Xem cách trả lời sau",
       "scope": "Kéo dài",
       "once": "Chỉ lần tới",
       "keep": "Đến khi đổi lại",
@@ -1448,7 +1448,7 @@
       "spoiledTitle": "Đã làm hết hạn token đang dùng",
       "spoiled": "{vendor} đã về bình thường. App của bạn có thể xin token mới.",
       "spoiledMeta": "Facebook & Instagram đã về bình thường. App của bạn có thể xin token mới. Token Trang có sẵn trong Cấu hình chỉ dùng lại được sau khi xoá dữ liệu.",
-      "failed": "Chưa đổi được tình huống"
+      "failed": "Chưa đổi được cách hãng trả lời"
     },
     "received": {
       "title": "App của bạn nhận được",
@@ -1742,7 +1742,53 @@
         }
       }
     },
+    "stories": {
+      "title": "Tình huống",
+      "across": "Qua nhiều hãng",
+      "empty": "Chưa có tình huống nào",
+      "speed": "Tốc độ",
+      "speeds": {
+        "normal": "1x",
+        "fast": "3x"
+      },
+      "length": "{count} bước",
+      "play": "Chạy: {story}",
+      "stop": "Dừng",
+      "again": "Chạy lại",
+      "back": "Về danh sách",
+      "phone": "Xem điện thoại {vendor}",
+      "customer": "Khách: {name}",
+      "ms": "{ms} ms",
+      "seconds": "{seconds} giây",
+      "endings": {
+        "finished": "Đã chạy xong",
+        "stopped": "Đã dừng",
+        "failed": "Dừng giữa chừng, hãng không nhận bước này"
+      },
+      "notes": {
+        "unconnected": "Chưa nối app",
+        "sample": "Chưa nối app, đây là trả lời mẫu",
+        "noAnswer": "App chưa làm việc này",
+        "appError": "App trả lỗi {status}",
+        "appSilent": "App không trả lời webhook",
+        "noFailure": "App nhận ngay nên không phải gửi lại",
+        "notSent": "Cấu hình chưa bật webhook này",
+        "nothingThere": "Không có gì để làm bước này",
+        "refused": "Hãng không nhận bước này"
+      },
+      "states": {
+        "complete": "Xong",
+        "running": "Đang chạy",
+        "upcoming": "Chưa tới",
+        "error": "App chưa làm được",
+        "paused": "Chưa nối app"
+      },
+      "failed": "Chưa chạy được tình huống này",
+      "stopFailed": "Chưa dừng được tình huống"
+    },
     "stage": {
+      "sampleTitle": "Máy giả lập trả lời thay app",
+      "sample": "Trả lời mẫu",
       "tab": "Preview",
       "cast": "Vào vai khách",
       "quick": "Gửi nhanh",

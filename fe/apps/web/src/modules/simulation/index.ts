@@ -9,6 +9,8 @@ import type {
     SimulationVendorView,
 } from "@/modules/types"
 
+export { currentStep, followedSteps, screenToWatch, storiesOf, type FollowedStep } from "./story"
+
 /** The last try of a webhook, or nothing while it has none. */
 export const lastAttemptOf = (delivery: SimulationDelivery): SimulationDelivery["attempts"][number] | undefined =>
     delivery.attempts.at(-1)

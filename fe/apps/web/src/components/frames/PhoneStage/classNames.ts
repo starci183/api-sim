@@ -5,5 +5,6 @@ export const PHONE_STAGE = {
     place: "site-stage__place",
     phone: "site-stage__phone",
     tools: "site-stage__tools",
+    story: "site-stage__story",
     beside: "site-stage__beside",
 } as const

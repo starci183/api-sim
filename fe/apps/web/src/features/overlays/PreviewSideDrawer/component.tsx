@@ -1,5 +1,6 @@
 import { Drawer, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { DemoStories } from "@/components/blocks/DemoStories"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { VendorControls } from "@/components/blocks/VendorControls"
@@ -31,8 +32,10 @@ type SideProps = { readonly filling: PreviewFilling }
 
 const TrafficSide = ({ filling }: SideProps): ReactElement => (
     <Stack gap="section">
+        <DemoStories vendor={filling.vendor} part="run" />
         <WebhookNotice vendor={filling.vendor} />
         <PreviewTraffic vendor={filling.vendor} calls={filling.calls} />
+        <DemoStories vendor={filling.vendor} part="list" />
         <VendorScenario vendor={filling.vendor} isCompact />
         <VendorControls vendor={filling.vendor} />
     </Stack>

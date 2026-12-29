@@ -1418,8 +1418,8 @@
     },
     "scenario": {
       "label": "How {vendor} answers",
-      "previous": "Earlier scenarios",
-      "next": "Later scenarios",
+      "previous": "Earlier answers",
+      "next": "Later answers",
       "scope": "How long",
       "once": "Next time only",
       "keep": "Until changed",
@@ -1448,7 +1448,7 @@
       "spoiledTitle": "The tokens in use are expired",
       "spoiled": "{vendor} is back to normal. Your app can ask for a new token.",
       "spoiledMeta": "Facebook & Instagram is back to normal. Your app can ask for a new token. The ready Page token in the settings works again only after the data is reset.",
-      "failed": "The scenario was not changed"
+      "failed": "The way the vendor answers was not changed"
     },
     "received": {
       "title": "What your app received",
@@ -1742,7 +1742,53 @@
         }
       }
     },
+    "stories": {
+      "title": "Stories",
+      "across": "Across vendors",
+      "empty": "There are no stories yet",
+      "speed": "Speed",
+      "speeds": {
+        "normal": "1x",
+        "fast": "3x"
+      },
+      "length": "{count, plural, one {# step} other {# steps}}",
+      "play": "Play: {story}",
+      "stop": "Stop",
+      "again": "Play again",
+      "back": "Back to the list",
+      "phone": "See the {vendor} phone",
+      "customer": "Customer: {name}",
+      "ms": "{ms} ms",
+      "seconds": "{seconds} s",
+      "endings": {
+        "finished": "Played to the end",
+        "stopped": "Stopped",
+        "failed": "Cut short, the vendor refused this step"
+      },
+      "notes": {
+        "unconnected": "No app connected",
+        "sample": "No app connected, this is a sample answer",
+        "noAnswer": "Your app has not done this",
+        "appError": "Your app answered {status}",
+        "appSilent": "Your app did not answer the webhook",
+        "noFailure": "Your app took it at once, so nothing was sent again",
+        "notSent": "This webhook is off in the settings",
+        "nothingThere": "There is nothing to do this step with",
+        "refused": "The vendor refused this step"
+      },
+      "states": {
+        "complete": "Done",
+        "running": "Playing",
+        "upcoming": "Not yet",
+        "error": "Your app did not do it",
+        "paused": "No app connected"
+      },
+      "failed": "This story could not be played",
+      "stopFailed": "The story could not be stopped"
+    },
     "stage": {
+      "sampleTitle": "The simulator answered for your app",
+      "sample": "Sample answer",
       "tab": "Preview",
       "cast": "Play a customer",
       "quick": "Quick phrases",

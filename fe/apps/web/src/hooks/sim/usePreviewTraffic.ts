@@ -36,7 +36,11 @@ export interface PreviewTrafficRead {
 /** How many lines stand beside a phone; the log has them all. */
 const SHOWN_LINES = 5
 
-const isTraffic = ({ entry }: LoggedCall): boolean => entry.kind !== "control"
+/** An answer the simulator showed because no app is connected; it stands among the calls, marked as what it is. */
+const isSample = (entry: SimulationLogEntry): boolean =>
+    entry.kind === "control" && entry.target.includes(`/${entry.vendor}/sample-`)
+
+const isTraffic = ({ entry }: LoggedCall): boolean => entry.kind !== "control" || isSample(entry)
 
 /** The name of a call of the app, or the call itself where the vendor's preview has no name for it. */
 const callName = (entry: SimulationLogEntry, calls: ReadonlyArray<NamedCall>): string => {
@@ -58,17 +62,20 @@ export const usePreviewTraffic = (vendor: VendorId, calls: ReadonlyArray<NamedCa
     const now = useSimulatedNow() ?? ""
     const log = useSimulationLog({ vendor, kind: undefined, query: "", isFailedOnly: false, line: 0 })
 
-    const titleOf = ({ entry, delivery }: LoggedCall): string =>
-        delivery === undefined ? callName(entry, calls) : nameOf({ delivery, entry, isEarlier: false }).title
+    const titleOf = ({ entry, delivery }: LoggedCall): string => {
+        if (isSample(entry)) return t("stage.sampleTitle")
+        return delivery === undefined ? callName(entry, calls) : nameOf({ delivery, entry, isEarlier: false }).title
+    }
     const rowOf = (call: LoggedCall): TrafficRow => {
         const { isFailure, label } = words.resultOf(call.entry, call.delivery)
         return {
             id: String(call.entry.sequence),
             title: titleOf(call),
             time: words.times.exact(call.entry.at),
-            label,
+            label: isSample(call.entry) ? t("stage.sample") : label,
             isFailure,
             isSending: false,
+            isSample: isSample(call.entry),
         }
     }
     // a webhook has its line in the log only once the app has answered; until then it stands here, where that line will

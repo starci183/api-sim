@@ -65,6 +65,8 @@ export interface TrafficRow {
     readonly isFailure: boolean
     /** A webhook that has left and waits for the app: it is neither a success nor a failure yet. */
     readonly isSending?: boolean
+    /** An answer the simulator showed in the place of an app that is not connected: never the app's own. */
+    readonly isSample?: boolean
 }
 
 /** What a vendor shows of the shop: every phone is drawn from this alone. */

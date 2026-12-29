@@ -311,6 +311,16 @@
     scrollbar-width: none;
 }
 
+/* Opened by a comment that came, it is turned round like a chat: the newest stay in sight, and a few still begin at the top. */
+.facebook-phone__list[data-newest="true"] {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.facebook-phone__list[data-newest="true"] > div {
+    margin-bottom: auto;
+}
+
 .facebook-phone__comment {
     display: flex;
     gap: 8px;

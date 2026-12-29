@@ -60,6 +60,10 @@ export const hasPreview = (vendor: VendorId): boolean => WITH_PREVIEW.has(vendor
 /** The preview of one vendor: its phone, who is played and what the app received. */
 export const vendorPreviewHref = (vendor: VendorId): string => `${APP_ROUTES[vendor]}/preview`
 
+/** One screen of a preview that has several; the first one stands at the address of the preview itself. */
+export const previewScreenHref = (vendor: VendorId, screen: string): string =>
+    screen === "messenger" ? vendorPreviewHref(vendor) : `${vendorPreviewHref(vendor)}/${screen}`
+
 /** Where a vendor opens. */
 export const vendorHref = (vendor: VendorId): string =>
     hasPreview(vendor) ? vendorPreviewHref(vendor) : APP_ROUTES[vendor]
