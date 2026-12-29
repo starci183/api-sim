@@ -48,6 +48,8 @@ export interface PreviewDesk {
     readonly jobs: ReadonlyArray<string>
     /** For a vendor with a skin: the frame it draws in. The jobs of no row are then the skin's own buttons. */
     readonly skin?: "phone" | "window"
+    /** The page of the skin this screen of the preview opens on, where the skin has several. */
+    readonly start?: string
 }
 
 /** What one screen of a preview is filled with; everything else is the same for every vendor. */

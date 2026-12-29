@@ -1,0 +1,14 @@
+import { create, type StoreApi, type UseBoundStore } from "zustand"
+import type { DeskPlace } from "@/modules/types"
+
+interface DeskPlaceState {
+    /** Where the reader stands, by vendor and starting page. */
+    readonly places: Readonly<Record<string, DeskPlace>>
+    readonly keep: (key: string, place: DeskPlace) => void
+}
+
+/** The frame, its zoom and the column beside it show one place of a desk. */
+export const useDeskPlaceStore: UseBoundStore<StoreApi<DeskPlaceState>> = create<DeskPlaceState>()((set) => ({
+    places: {},
+    keep: (key, place) => set((was) => ({ places: { ...was.places, [key]: place } })),
+}))
