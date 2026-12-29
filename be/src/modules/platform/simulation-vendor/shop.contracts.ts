@@ -126,6 +126,30 @@ export interface ShopTransaction {
     readonly at: string
 }
 
+/** What the shop answered to a review. */
+export interface ShopReviewReply {
+    /** The words. */
+    readonly text: string
+    /** The simulated ISO instant. */
+    readonly at: string
+}
+
+/** One old review of the shop. */
+export interface ShopReview {
+    /** The id of the person who left it, or null for a customer nobody can play. */
+    readonly personId: string | null
+    /** The name shown with it; empty for a customer who hides it. */
+    readonly name: string
+    /** 1 to 5. */
+    readonly stars: number
+    /** The words; empty for stars only. */
+    readonly text: string
+    /** The simulated ISO instant. */
+    readonly at: string
+    /** The answer of the shop, or null. */
+    readonly reply: ShopReviewReply | null
+}
+
 /** What happened at a shop before the simulator opened it; every list is oldest first. */
 export interface ShopContent {
     /** The posts. */
@@ -134,6 +158,8 @@ export interface ShopContent {
     readonly conversations: ReadonlyArray<ShopConversation>
     /** The transfers. */
     readonly transactions: ReadonlyArray<ShopTransaction>
+    /** The reviews, at most one of each person; absent when the file tells of none. */
+    readonly reviews?: ReadonlyArray<ShopReview>
 }
 
 /** What a vendor tells of a shop for a download; a list it does not hold is absent. */
@@ -150,50 +176,4 @@ export interface SimulationOpening {
     readonly part: string
     /** The built-in sample data, or what a loaded file tells of the shop. */
     readonly content: ShopContent | "sample"
-}
-
-/** What a caller gives of the profile at one place; a missing field stays as it is. */
-export interface ShopAccountInput {
-    /** The shown name. */
-    readonly name?: string
-    /** A picture as a `data:` URL; null takes it away. */
-    readonly logo?: string | null
-    /** A picture as a `data:` URL; null takes it away. */
-    readonly cover?: string | null
-    /** The kind of business. */
-    readonly kind?: string
-    /** One or two sentences. */
-    readonly description?: string
-    /** What a customer reads first. */
-    readonly greeting?: string
-    /** A Vietnamese number, or empty. */
-    readonly phone?: string
-    /** The street address. */
-    readonly address?: string
-    /** How many people follow it. */
-    readonly followers?: number
-    /** The mark of a verified account. */
-    readonly verified?: boolean
-    /** The name in links there. */
-    readonly handle?: string
-}
-
-/** What a caller gives of a bank account. */
-export interface ShopBankAccountInput {
-    /** The key of an account the shop has; absent for a new one. */
-    readonly id?: string
-    /** The short name of the bank. */
-    readonly bank: string
-    /** 6 to 19 digits. */
-    readonly number: string
-    /** The shop's name in capitals without accents when absent. */
-    readonly holder?: string
-}
-
-/** What a caller gives of a shop; a missing field stays as it is. */
-export interface ShopInput extends Partial<Record<ShopPlace, ShopAccountInput>> {
-    /** What the simulator calls it; a new shop starts with it as its name at every place. */
-    readonly name?: string
-    /** The whole list; absent keeps it. */
-    readonly bankAccounts?: ReadonlyArray<ShopBankAccountInput>
 }

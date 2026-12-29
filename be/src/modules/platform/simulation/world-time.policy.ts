@@ -1,4 +1,4 @@
-import type { ShopComment, ShopContent } from "./shop.contracts"
+import type { ShopComment, ShopContent } from "@modules/platform/simulation-vendor"
 import { screenPicture } from "./shop-picture.policy"
 
 const AGO = /^-(?=\d)(?:(\d{1,4})d)?(?:(\d{1,2})h)?(?:(\d{1,2})m)?$/
@@ -60,6 +60,10 @@ export const contentAt = (content: ShopContent, now: Date, people: ReadonlySet<s
                 })),
             })),
         transactions: dated(content.transactions, now),
+        reviews: dated(
+            (content.reviews ?? []).filter((review) => isKnown(review.personId)),
+            now,
+        ).map((review) => ({ ...review, reply: dated(review.reply === null ? [] : [review.reply], now)[0] ?? null })),
     }
 }
 

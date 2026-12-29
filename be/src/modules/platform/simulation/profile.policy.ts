@@ -1,6 +1,5 @@
-import { SEED_NAMES } from "./messages/people.messages"
+import { SEED_NAMES, type SimulationProfile } from "@modules/platform/simulation-vendor"
 import { simulationInputError } from "./simulation-input.mapper"
-import type { SimulationProfile } from "./simulation.contracts"
 import type { ProfileInput } from "./simulation-runtime.contracts"
 
 /** The colours of an avatar. */

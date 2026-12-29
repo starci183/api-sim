@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { GoogleLocation, GoogleState } from "./google.contracts"
 import { googleOk } from "./google-answer.policy"
 import {
@@ -68,13 +68,18 @@ const locationResource = (location: GoogleLocation): Record<string, unknown> => 
     name: `locations/${location.id}`,
     title: location.title,
     languageCode: "vi",
-    phoneNumbers: { primaryPhone: location.phone },
-    storefrontAddress: {
-        regionCode: "VN",
-        languageCode: "vi",
-        administrativeArea: location.city,
-        addressLines: [location.street],
-    },
+    // as in every Google answer, what is empty is left out
+    ...(location.phone === "" ? {} : { phoneNumbers: { primaryPhone: location.phone } }),
+    ...(location.street === "" && location.city === ""
+        ? {}
+        : {
+              storefrontAddress: {
+                  regionCode: "VN",
+                  languageCode: "vi",
+                  ...(location.city === "" ? {} : { administrativeArea: location.city }),
+                  ...(location.street === "" ? {} : { addressLines: [location.street] }),
+              },
+          }),
 })
 
 /** The paths a mask names, or null when it is missing or starts at a field a location does not have. */

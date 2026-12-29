@@ -1,5 +1,5 @@
 /** What the person at the screen does in the store: the cashier sells, the staff looks after customers and goods. */
-import type { SimulationAction, SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { KiotVietCustomer, KiotVietStore } from "./kiotviet.contracts"
 import { addCustomer, changeCustomer, removeCustomer } from "./kiotviet-customer-book.policy"
 import { productEvent, sent, stockEvent } from "./kiotviet-event.policy"

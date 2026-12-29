@@ -2,7 +2,8 @@ import { Injectable } from "@nestjs/common"
 import { clockOwner, shopOfConnection } from "./connection.policy"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
-import type { ShopInput, SimulationShop } from "./shop.contracts"
+import type { SimulationShop } from "@modules/platform/simulation-vendor"
+import type { ShopInput } from "./shop-input.contracts"
 import { inputPictures, newShop, withShopInput, type KeptPictures } from "./shop-input.policy"
 import { readShopPicture, SHOP_PICTURE_FAULTS, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
@@ -80,7 +81,7 @@ export class ControlShopService {
     async picture(id: string): Promise<ShopPicture> {
         const found = await this.pictures.find(id)
         if (found) return found
-        throw new SimulationError({ code: SimulationErrorCode.NotFound, params: { message: `No picture "${id}".` } })
+        throw new SimulationError({ code: SimulationErrorCode.NotFound, params: { message: "No such picture." } })
     }
 
     /** Removes the pictures nothing names any more. */

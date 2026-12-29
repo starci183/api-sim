@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { GOOGLE_ACTIONS } from "./google-action.policy"
 import { googleNotFound, googleServerError, googleStatus, googleUnauthorized } from "./google-answer.policy"
@@ -9,10 +9,10 @@ import { GOOGLE_CHANGES_ROUTES } from "./google-changes.policy"
 import { GOOGLE_DRIVE_ROUTES } from "./google-drive.policy"
 import { GOOGLE_FREEBUSY_ROUTE } from "./google-freebusy.policy"
 import { GOOGLE_IDENTITY_ROUTES } from "./google-identity.policy"
-import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_LOCATION_ROUTES } from "./google-location.policy"
 import { GOOGLE_REVIEW_ROUTES } from "./google-review-route.policy"
 import { GOOGLE_SHEETS_ROUTES } from "./google-sheets.policy"
+import { googleDress, googleKeep, googleOpening, googleOwns, googleTell } from "./google-shop.policy"
 import { GOOGLE_TOKEN_ROUTES } from "./google-token.policy"
 import { GOOGLE_WEBHOOK } from "./google-webhook.policy"
 import { GOOGLE_BUSINESS_HOSTS } from "./google.templates"
@@ -31,7 +31,7 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
         ...Object.values(GOOGLE_BUSINESS_HOSTS),
     ],
     settings: [
-        { key: "clientId", kind: "text", initial: { prefix: "sim_gc_", hex: 16 } },
+        { key: "clientId", kind: "text", identity: true, initial: { prefix: "sim_gc_", hex: 16 } },
         { key: "clientSecret", kind: "secret", initial: { prefix: "sim_gs_", hex: 32 } },
     ],
     webhook: GOOGLE_WEBHOOK,
@@ -48,8 +48,11 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
         ...GOOGLE_REVIEW_ROUTES,
     ],
     actions: GOOGLE_ACTIONS,
-    seed: googleSeed,
-    owns: () => true,
+    seed: googleOpening,
+    owns: googleOwns,
+    keep: googleKeep,
+    dress: googleDress,
+    tell: googleTell,
     serverError: ({ path }) => (isBusinessPath(path) ? googleStatus(500, "Internal error") : googleServerError()),
     expiredToken: ({ path }) => (isBusinessPath(path) ? businessUnauthorized() : googleUnauthorized()),
     notFound: googleNotFound,

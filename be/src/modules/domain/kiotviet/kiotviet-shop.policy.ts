@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { KiotVietStore } from "./kiotviet.contracts"
 import { bearerOf, matchesSecret } from "./kiotviet-secret.policy"
 

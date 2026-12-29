@@ -1,4 +1,4 @@
-import type { SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type { SimulationWebhookPolicy } from "@modules/platform/simulation-vendor"
 
 const SECOND_MS = 1000
 // guess: Google says it retries with exponential backoff and publishes no steps

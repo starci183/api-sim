@@ -80,7 +80,7 @@ Dự án theo cấu trúc app StarCi: back end ở `be/`, màn hình ở `fe/`, 
 
 Máy chung (cổng hãng, nhật ký, đồng hồ, chế độ, gửi webhook, kho dữ liệu) nằm ở `be/src/modules/platform/simulation/`. Mỗi hãng nằm trong một thư mục con của `be/src/modules/domain/`. API điều khiển nằm ở `be/src/features/api/control/`. Trang web nằm ở `fe/apps/web/src/features/pages/`, các khối giao diện ở `fe/apps/web/src/components/blocks/`.
 
-Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor` trong `be/src/modules/platform/simulation/simulation.contracts.ts`: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các lệnh điều khiển. Phần `simulation` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `domain`.
+Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor` trong `be/src/modules/platform/simulation-vendor/simulation.contracts.ts`: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các lệnh điều khiển. Phần `simulation` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `domain`.
 
 ### Đăng nhập và hồ sơ
 
@@ -232,7 +232,8 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `GET /_sim/state/:vendor`                                          | Toàn bộ dữ liệu hiện có của hãng                                                   |
 | `PUT /_sim/app/:vendor`                                            | Địa chỉ webhook, khoá, tuỳ chọn                                                    |
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
-| `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng cùng nhật ký, về dữ liệu mẫu                              |
+| `/_sim/shops`, `/_sim/world`                                       | [Cửa hàng](./shops.md): tối đa 10, khoá và dữ liệu riêng ở mỗi hãng; nạp, lưu tệp  |
+| `POST /_sim/reset`                                                 | Xoá tất cả, một hãng hoặc một cửa hàng, về tệp đã nạp hoặc dữ liệu mẫu             |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
 | `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang    |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |

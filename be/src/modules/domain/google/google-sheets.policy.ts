@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { GoogleFile, GoogleSpreadsheet, GoogleState } from "./google.contracts"
 import { rangeOf, rangeText, valuesOf, writeCell, type GoogleRange } from "./google-a1.policy"
 import { googleError, googleOk } from "./google-answer.policy"

@@ -219,8 +219,8 @@ export interface GoogleReview {
 export interface GoogleLocation {
     /** Digits only; the API names it `locations/<id>`. */
     readonly id: string
-    /** The profile whose Business Profile account holds it. */
-    readonly profileId: string
+    /** The profile whose Business Profile account holds it; null when everybody who signs in at the shop's app does. */
+    readonly profileId: string | null
     /** The name of the business. */
     readonly title: string
     /** Its phone number, `+84` first. */
@@ -231,6 +231,12 @@ export interface GoogleLocation {
     readonly city: string
     /** At most one review of each profile, in the order they were first left. */
     reviews: Array<GoogleReview>
+}
+
+/** A location as the account that asks for it holds it. */
+export interface GoogleHeldLocation extends GoogleLocation {
+    /** The profile whose account it is named after. */
+    readonly profileId: string
 }
 
 /** The calls one Business Profile API with a published quota answered in the running minute. */

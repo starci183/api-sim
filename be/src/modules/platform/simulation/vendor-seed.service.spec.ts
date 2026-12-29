@@ -3,7 +3,7 @@ import { FakeClock, mock } from "@starci/jest-preset"
 import { simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { RandomHexService } from "./random-hex.service"
-import type { SimulationOpening } from "./shop.contracts"
+import type { SimulationOpening } from "@modules/platform/simulation-vendor"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { VendorSeedService } from "./vendor-seed.service"
 

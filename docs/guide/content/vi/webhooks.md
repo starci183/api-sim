@@ -12,6 +12,8 @@ curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/app/sep
   -d '{"webhookUrl":"http://127.0.0.1:3000/webhooks/sepay"}'
 ```
 
+Khi có nhiều [cửa hàng](./shops.md), mỗi cửa hàng có địa chỉ riêng: thêm `?shop=<id>`, ở SePay thêm `&account=<id tài khoản ngân hàng>`.
+
 Gửi chuỗi rỗng để xoá. Không có địa chỉ thì không có lần gửi nào.
 
 Nếu bạn chạy api-sim bằng Docker (cách 1), `127.0.0.1` là chính container. Hãy dùng `http://host.docker.internal:3000/...`.

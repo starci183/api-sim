@@ -5,7 +5,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { TiktokGrant, TiktokState } from "./tiktok.contracts"
 import { tiktokId } from "./tiktok-account.policy"
 import { tiktokOauthRefusal } from "./tiktok-answer.policy"
@@ -60,7 +60,7 @@ const issue = (
         json: {
             ...instanceToPlain(new TiktokTokenAnswer(next)),
             expires_in: ACCESS_SECONDS,
-            open_id: tiktokId("open", next.profileId),
+            open_id: tiktokId("open", next.profileId, context.shop.id),
             // the lifetime left, since the refresh token keeps its first end
             refresh_expires_in: Math.round((Date.parse(next.refreshExpiresAt) - now) / 1000),
             scope: next.scopes.join(","),

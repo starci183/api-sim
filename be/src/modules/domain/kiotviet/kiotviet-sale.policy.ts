@@ -1,5 +1,5 @@
 /** Selling and ordering: the invoice, the order, the stock and the webhooks they cause, for the API and the screen. */
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type {
     KiotVietInvoice,
     KiotVietLine,

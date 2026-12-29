@@ -155,7 +155,6 @@
           "action": "Mở {vendor}"
         }
       },
-      "vendorsTitle": "Các hãng",
       "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
       "copyAddress": "Chép địa chỉ {vendor}",
       "webhookMissing": "Chưa điền webhook",
@@ -752,7 +751,13 @@
         "replay_webhook": "Gửi lại một lần gửi",
         "move_clock": "Tua đồng hồ tới, hoặc về giờ thật",
         "create_profile": "Thêm một người bịa ra",
-        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài"
+        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài",
+        "list_shops": "Các cửa hàng và những gì mỗi cửa hàng hiện ở từng hãng",
+        "create_shop": "Thêm một cửa hàng với khoá và địa chỉ webhook riêng",
+        "update_shop": "Đổi tên, ảnh, mô tả của một cửa hàng ở một hãng",
+        "delete_shop": "Xoá một cửa hàng cùng dữ liệu và khoá của nó",
+        "load_world": "Thay toàn bộ dữ liệu bằng một tệp, hoặc chỉ kiểm tra tệp đó",
+        "load_sample_world": "Bỏ tệp đã nạp, về dữ liệu mẫu có sẵn"
       }
     },
     "firstRun": {
@@ -1122,7 +1127,7 @@
           "fields": {
             "payload": {
               "label": "Tham số trong đường dẫn",
-              "hint": "Phần sau ?start= của đường dẫn tới bot: chữ không dấu, số, _ và -."
+              "hint": "Phần nằm sau start= trong đường dẫn tới bot: chữ không dấu, số, _ và -."
             }
           }
         },

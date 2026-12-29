@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common"
-import type { McpTool, McpToolAnnotations } from "@modules/integrations/mcp"
+import type { McpTool } from "@modules/integrations/mcp"
 import { InjectScenariosService, type ScenariosService } from "@modules/domain/scenarios"
 import { InjectErrorsService, type ErrorsService } from "@modules/platform/errors"
 import { InjectRequestLocale, type RequestLocale } from "@modules/platform/i18n"
@@ -14,40 +14,38 @@ import {
     type ControlViewService,
     type SimulationVendorView,
 } from "@modules/platform/simulation"
+import { toolHints } from "./mcp-hints.policy"
 import { mcpResultText } from "./mcp-result.mapper"
+import { McpShopToolsService } from "./mcp-shop-tools.service"
+import type { McpShopChoice, McpToolOf } from "./mcp.contracts"
 import {
     mcpClockInput,
     mcpLogInput,
     mcpModeInput,
     mcpNoInput,
+    mcpOptionalShopInput,
     mcpOptionalVendorInput,
     mcpPlayInput,
     mcpProfileInput,
     mcpReplayInput,
+    mcpResetInput,
     mcpRetryInput,
     mcpRunActionInput,
     mcpRunInput,
     mcpScenariosInput,
     mcpVendorInput,
     mcpWebhookInput,
-    type McpInputSchema,
 } from "./mcp.schema"
 
 const LOG_DEFAULT = 20
 
-type Run<Input> = (input: Input) => Promise<unknown>
-
-/** What a tool does: reads only, changes, or throws data away; and whether it may reach the app's own server. */
-const annotations = (kind: "read" | "set" | "act" | "destroy", openWorld = false): McpToolAnnotations => ({
-    readOnlyHint: kind === "read",
-    destructiveHint: kind === "destroy",
-    idempotentHint: kind !== "act",
-    openWorldHint: openWorld,
-})
+/** Which connection a call names. */
+const connectionOf = ({ shop, account }: McpShopChoice): McpShopChoice => ({ shop, account })
 
 /** The settings a change leaves, short enough to read back; the vendor's data is what get_vendor answers. */
 const changed = (view: SimulationVendorView) => ({
     id: view.id,
+    shop: view.shop,
     settings: view.settings,
     mode: view.mode,
     retrySpeed: view.retrySpeed,
@@ -62,25 +60,19 @@ export class McpToolsService {
         @InjectControlActionService() private readonly actions: ControlActionService,
         @InjectControlProfileService() private readonly profiles: ControlProfileService,
         @InjectScenariosService() private readonly scenarios: ScenariosService,
+        private readonly shops: McpShopToolsService,
         @InjectErrorsService() private readonly errors: ErrorsService,
         @InjectRequestLocale() private readonly requestLocale: RequestLocale,
     ) {}
 
     /** Every tool, answering a refusal in the words of `language`. */
     tools(language: string | undefined): ReadonlyArray<McpTool> {
-        const tool = <Input>(
-            name: string,
-            title: string,
-            description: string,
-            inputSchema: McpInputSchema<Input>,
-            hints: McpToolAnnotations,
-            run: Run<Input>,
-        ): McpTool => ({
+        const tool: McpToolOf = (name, title, description, inputSchema, annotations, run) => ({
             name,
             title,
             description,
             inputSchema,
-            annotations: hints,
+            annotations,
             run: async (input) => {
                 try {
                     return { text: mcpResultText(await run(inputSchema.parse(input))), isError: false }
@@ -89,7 +81,13 @@ export class McpToolsService {
                 }
             },
         })
-        return [...this.readTools(tool), ...this.settingTools(tool), ...this.actTools(tool), ...this.storyTools(tool)]
+        return [
+            ...this.readTools(tool),
+            ...this.settingTools(tool),
+            ...this.actTools(tool),
+            ...this.shops.tools(tool),
+            ...this.storyTools(tool),
+        ]
     }
 
     private refusal(error: unknown, language: string | undefined): string {
@@ -98,30 +96,30 @@ export class McpToolsService {
         return mcpResultText({ code, message: this.errors.text(code, params, locale) })
     }
 
-    private readTools(tool: ToolOf): Array<McpTool> {
+    private readTools(tool: McpToolOf): Array<McpTool> {
         return [
             tool(
                 "list_vendors",
                 "List vendors",
-                "The simulated vendors: id, address of its API, mode, retry speed and webhook address. Start here.",
-                mcpNoInput,
-                annotations("read"),
-                () => this.view.vendors(),
+                "The simulated vendors: id, address of its API, mode, retry speed and webhook address, as one shop is connected there. Start here.",
+                mcpOptionalShopInput,
+                toolHints("read"),
+                ({ shop }) => this.view.vendors(shop),
             ),
             tool(
                 "get_vendor",
                 "Read one vendor",
                 "Everything about one vendor: settings and test keys, the setting fields, its invented data and its webhook deliveries. Long texts are cut.",
                 mcpVendorInput,
-                annotations("read"),
-                ({ vendor }) => this.view.vendor(vendor),
+                toolHints("read"),
+                ({ vendor, ...choice }) => this.view.vendor(vendor, connectionOf(choice)),
             ),
             tool(
                 "get_origins",
                 "List addresses",
                 "Which real vendor host each local address of the simulator stands in for.",
                 mcpNoInput,
-                annotations("read"),
+                toolHints("read"),
                 () => this.view.originTable(),
             ),
             tool(
@@ -129,7 +127,7 @@ export class McpToolsService {
                 "List actions",
                 "The actions run_action takes: for each vendor, a summary, the JSON Schema of its input and one example input. Read it before run_action.",
                 mcpOptionalVendorInput,
-                annotations("read"),
+                toolHints("read"),
                 ({ vendor }) => this.view.actions(vendor),
             ),
             tool(
@@ -137,10 +135,11 @@ export class McpToolsService {
                 "Read the log",
                 "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on.",
                 mcpLogInput,
-                annotations("read"),
-                ({ vendor, after, q, failed, limit }) =>
+                toolHints("read"),
+                ({ vendor, shop, after, q, failed, limit }) =>
                     this.view.lines({
                         ...(vendor === undefined ? {} : { vendor }),
+                        ...(shop === undefined ? {} : { shop }),
                         ...(after === undefined ? {} : { after }),
                         ...(q === undefined ? {} : { q }),
                         ...(failed === undefined ? {} : { failed }),
@@ -152,7 +151,7 @@ export class McpToolsService {
                 "Read the clock",
                 "The simulated time and how far it stands from the real time.",
                 mcpNoInput,
-                annotations("read"),
+                toolHints("read"),
                 () => this.setup.time(),
             ),
             tool(
@@ -160,26 +159,30 @@ export class McpToolsService {
                 "List profiles",
                 "The invented people who act as customers and sign in at the vendors.",
                 mcpNoInput,
-                annotations("read"),
+                toolHints("read"),
                 () => this.profiles.list(),
             ),
         ]
     }
 
-    private settingTools(tool: ToolOf): Array<McpTool> {
+    private settingTools(tool: McpToolOf): Array<McpTool> {
         return [
             tool(
                 "set_webhook",
                 "Set the webhook",
                 "Sets where one vendor sends its webhooks, and its setting values such as test keys. A refused address changes nothing.",
                 mcpWebhookInput,
-                annotations("set"),
-                async ({ vendor, webhookUrl, values }) =>
+                toolHints("set"),
+                async ({ vendor, webhookUrl, values, ...choice }) =>
                     changed(
-                        await this.setup.app(vendor, {
-                            ...(webhookUrl === undefined ? {} : { webhookUrl }),
-                            ...(values === undefined ? {} : { values }),
-                        }),
+                        await this.setup.app(
+                            vendor,
+                            {
+                                ...(webhookUrl === undefined ? {} : { webhookUrl }),
+                                ...(values === undefined ? {} : { values }),
+                            },
+                            connectionOf(choice),
+                        ),
                     ),
             ),
             tool(
@@ -187,22 +190,27 @@ export class McpToolsService {
                 "Run an action",
                 "Does what a person does at a vendor, such as a customer transferring money or writing a message; the vendor then sends its webhooks. Answers the ids of the deliveries and what was made.",
                 mcpRunActionInput,
-                annotations("act", true),
-                ({ vendor, action, input }) => this.actions.run(vendor, action, input ?? {}),
+                toolHints("act", true),
+                ({ vendor, action, input, ...choice }) =>
+                    this.actions.run(vendor, action, input ?? {}, connectionOf(choice)),
             ),
             tool(
                 "set_mode",
                 "Set the mode",
                 "Makes one vendor duplicate webhooks, answer slowly or with errors, or expire its tokens; `normal` returns it.",
                 mcpModeInput,
-                annotations("set"),
-                async ({ vendor, mode, times, errorKind }) =>
+                toolHints("set"),
+                async ({ vendor, mode, times, errorKind, ...choice }) =>
                     changed(
-                        await this.setup.mode(vendor, {
-                            mode,
-                            ...(times === undefined ? {} : { times }),
-                            ...(errorKind === undefined ? {} : { errorKind }),
-                        }),
+                        await this.setup.mode(
+                            vendor,
+                            {
+                                mode,
+                                ...(times === undefined ? {} : { times }),
+                                ...(errorKind === undefined ? {} : { errorKind }),
+                            },
+                            connectionOf(choice),
+                        ),
                     ),
             ),
             tool(
@@ -210,20 +218,21 @@ export class McpToolsService {
                 "Set the retry speed",
                 "How fast failed webhooks of one vendor are sent again.",
                 mcpRetryInput,
-                annotations("set"),
-                async ({ vendor, speed }) => changed(await this.setup.retrySpeed(vendor, speed)),
+                toolHints("set"),
+                async ({ vendor, speed, ...choice }) =>
+                    changed(await this.setup.retrySpeed(vendor, speed, connectionOf(choice))),
             ),
         ]
     }
 
-    private actTools(tool: ToolOf): Array<McpTool> {
+    private actTools(tool: McpToolOf): Array<McpTool> {
         return [
             tool(
                 "replay_webhook",
                 "Replay a webhook",
                 "Sends one delivery again now.",
                 mcpReplayInput,
-                annotations("act", true),
+                toolHints("act", true),
                 ({ deliveryId }) => this.actions.replay(deliveryId),
             ),
             tool(
@@ -231,7 +240,7 @@ export class McpToolsService {
                 "Move the clock",
                 "Moves the simulated clock forward, running the retries that become due, or returns to the real time.",
                 mcpClockInput,
-                annotations("act", true),
+                toolHints("act", true),
                 ({ forwardMs, reset }) =>
                     this.setup.move({
                         ...(forwardMs === undefined ? {} : { forwardMs }),
@@ -243,7 +252,7 @@ export class McpToolsService {
                 "Add a profile",
                 "Adds an invented person. Never give a real name, address or number.",
                 mcpProfileInput,
-                annotations("act"),
+                toolHints("act"),
                 ({ name, email, phone, color }) =>
                     this.profiles.create({
                         name,
@@ -255,22 +264,26 @@ export class McpToolsService {
             tool(
                 "reset_data",
                 "Reset the data",
-                "Throws away the data of one vendor, or of every vendor with the profiles and the clock, back to the samples. It is shared by everybody on this installation; ask before you call it.",
-                mcpOptionalVendorInput,
-                annotations("destroy"),
-                ({ vendor }) => this.setup.reset(vendor === undefined ? {} : { vendor }),
+                "Throws away the data of one vendor, of one shop, or of everything with the profiles and the clock, back to the loaded world or the samples; keys stay. It is shared by everybody on this installation; ask before you call it.",
+                mcpResetInput,
+                toolHints("destroy"),
+                ({ vendor, shop }) =>
+                    this.setup.reset({
+                        ...(vendor === undefined ? {} : { vendor }),
+                        ...(shop === undefined ? {} : { shop }),
+                    }),
             ),
         ]
     }
 
-    private storyTools(tool: ToolOf): Array<McpTool> {
+    private storyTools(tool: McpToolOf): Array<McpTool> {
         return [
             tool(
                 "list_scenarios",
                 "List demo stories",
                 "Ready-made stories of what happens at a vendor, such as a customer who asks and orders on Zalo or pays too little at SePay, with their steps.",
                 mcpScenariosInput,
-                annotations("read"),
+                toolHints("read"),
                 ({ vendor }) => this.scenarios.list(vendor),
             ),
             tool(
@@ -278,7 +291,7 @@ export class McpToolsService {
                 "Play a demo story",
                 "Plays a story step by step through the same actions a person has, so the app gets true webhooks, and answers the run at once. One story plays at a shop at a time.",
                 mcpPlayInput,
-                annotations("act", true),
+                toolHints("act", true),
                 (input) => this.scenarios.start(input),
             ),
             tool(
@@ -286,7 +299,7 @@ export class McpToolsService {
                 "Read a story's run",
                 "How far a run is, and of each step whether it happened, whether the app answered in time and how long it took. Steps stand in the order of list_scenarios.",
                 mcpRunInput,
-                annotations("read"),
+                toolHints("read"),
                 ({ run }) => this.scenarios.run(run),
             ),
             tool(
@@ -294,18 +307,9 @@ export class McpToolsService {
                 "Stop a story's run",
                 "Ends a run where it is. What it did at the vendor stays.",
                 mcpRunInput,
-                annotations("set"),
+                toolHints("set"),
                 ({ run }) => this.scenarios.stop(run),
             ),
         ]
     }
 }
-
-type ToolOf = <Input>(
-    name: string,
-    title: string,
-    description: string,
-    inputSchema: McpInputSchema<Input>,
-    hints: McpToolAnnotations,
-    run: Run<Input>,
-) => McpTool

@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { ZaloConversation, ZaloMessage } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloUserId } from "./zalo-secret.policy"

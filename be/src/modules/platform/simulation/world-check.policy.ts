@@ -1,7 +1,7 @@
 import { isEmailName, isPhone } from "./profile.policy"
 import { readShopPicture } from "./shop-picture.policy"
 import { SHOP_PLACES } from "./shop.policy"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { problem, type WorldProblem } from "./world-problem.policy"
 import { worldTime } from "./world-time.policy"
 import type { WorldFile, WorldFileComment, WorldFileShop } from "./world.contracts"
@@ -120,6 +120,26 @@ const chatProblems = (at: string, shop: WorldFileShop, known: Known): Problems =
     ]
 }
 
+const reviewProblems = (at: string, shop: WorldFileShop, known: Known): Problems => {
+    const reviews = (shop.reviews ?? []).map((review, index) => ({ ...review, path: `${at}.reviews[${index}]` }))
+    return [
+        ...doubles(
+            reviews.flatMap(({ person, path }) =>
+                person === undefined ? [] : [{ at: `${path}.person`, value: person }],
+            ),
+        ),
+        ...reviews.flatMap(({ path, person, name, at: time, reply }) => [
+            ...(person === undefined ? [] : personProblem(`${path}.person`, person, known)),
+            // a person has their own name already
+            ...(person === undefined || name === undefined
+                ? []
+                : [problem(`${path}.name`, "unknown", { name: "name" })]),
+            ...timeProblem(`${path}.at`, time, known.now),
+            ...(reply === undefined ? [] : timeProblem(`${path}.reply.at`, reply.at, known.now)),
+        ]),
+    ]
+}
+
 const bankProblems = (at: string, shop: WorldFileShop): Problems =>
     doubles(
         (shop.bankAccounts ?? []).map((account, index) => ({
@@ -220,6 +240,7 @@ export const fileProblems = (file: WorldFile, now: Date, vendors: ReadonlyArray<
                 ...bankProblems(at, shop),
                 ...postProblems(at, shop, known),
                 ...chatProblems(at, shop, known),
+                ...reviewProblems(at, shop, known),
                 ...transferProblems(at, shop, now),
                 ...keyProblems(at, shop, vendors),
             ]

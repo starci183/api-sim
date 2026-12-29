@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import { ZALO_MESSAGES } from "./messages/zalo.messages"
 import { addMessage } from "./zalo-chat.policy"
 import { knownChat } from "./zalo-customer.policy"

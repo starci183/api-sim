@@ -1,5 +1,5 @@
 /** The writes of the customer list, shared by the API and the screen; each sends its webhook. */
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { KiotVietCustomer, KiotVietCustomerFields, KiotVietStore } from "./kiotviet.contracts"
 import { customerEvent, customerGoneEvent } from "./kiotviet-event.policy"
 

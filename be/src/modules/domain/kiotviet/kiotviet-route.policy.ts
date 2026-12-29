@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { KiotVietStore } from "./kiotviet.contracts"
 import { kiotvietError, kiotvietLimited, kiotvietUnauthorized } from "./kiotviet-answer.policy"
 import { bearerOf, matchesSecret } from "./kiotviet-secret.policy"

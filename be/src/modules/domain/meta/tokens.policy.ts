@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto"
 import { META_COPY } from "./messages/meta.messages"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { badParameter, graphError } from "./errors.policy"
 import { MetaErrorCode } from "./errors/meta.error"
 import type { GraphCall, GraphParams } from "./graph.contracts"

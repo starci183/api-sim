@@ -4,12 +4,12 @@ import { HttpError, HttpErrorCode, InjectRawSender, type RawSender } from "@modu
 import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { shopOfConnection } from "./connection.policy"
 import type {
-    SimulationAttempt,
     SimulationFailure,
     SimulationHeaders,
     SimulationReceipt,
     SimulationVerdict,
-} from "./simulation.contracts"
+} from "@modules/platform/simulation-vendor"
+import type { SimulationAttempt } from "./simulation-view.contracts"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationLogEvent } from "./simulation.log-events"
 import { SimulationStoreService } from "./simulation-store.service"

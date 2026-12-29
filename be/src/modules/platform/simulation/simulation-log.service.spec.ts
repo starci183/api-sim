@@ -5,7 +5,7 @@ import { CLOCK } from "@modules/platform/clock"
 import { IDS } from "@modules/platform/ids"
 import { SimulationLogService, type LogPage } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 const KEY = "key_supersecret9999"

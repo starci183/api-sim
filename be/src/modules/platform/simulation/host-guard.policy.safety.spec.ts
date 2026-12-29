@@ -1,4 +1,4 @@
-import { noActionInput } from "./action-input.schema"
+import { noActionInput } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
 import { simulationVendor } from "@tests/fixtures/builders/simulation.builder"

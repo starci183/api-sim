@@ -1,6 +1,10 @@
 /** How KiotViet signs, sends and judges its webhooks. */
 import { createHmac } from "node:crypto"
-import type { SimulationSignInput, SimulationSignature, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type {
+    SimulationSignInput,
+    SimulationSignature,
+    SimulationWebhookPolicy,
+} from "@modules/platform/simulation-vendor"
 import { isRecord } from "@modules/platform/primitives"
 
 const TIMEOUT_MS = 5000

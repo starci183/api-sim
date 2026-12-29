@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 import { MetaError, MetaErrorCode } from "./errors/meta.error"
 
 /** How one refusal looks on the wire. */

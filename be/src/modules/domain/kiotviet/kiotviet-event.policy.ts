@@ -1,5 +1,5 @@
 /** The webhooks: one body per type, keys in PascalCase, sent to the address the app registered for that type. */
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type {
     KiotVietCustomer,
     KiotVietInvoice,

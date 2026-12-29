@@ -1,4 +1,4 @@
-import { SEED_NAMES } from "@modules/platform/simulation"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 
 /** The prefix of every Google API scope. */
 const API = "https://www.googleapis.com/auth/"
@@ -82,6 +82,12 @@ export const GOOGLE_BUSINESS_HOSTS = {
     locations: "mybusinessbusinessinformation.googleapis.com",
     reviews: "mybusiness.googleapis.com",
 } as const
+
+/** The id of the built-in shop. */
+export const GOOGLE_SAMPLE_SHOP = "tiem-mau"
+
+/** The location of the built-in shop. */
+export const GOOGLE_LOCATION_ID = "10000000000000000001"
 
 /** The time zone of every sample calendar. */
 export const GOOGLE_TIME_ZONE = "Asia/Ho_Chi_Minh"

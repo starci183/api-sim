@@ -1,4 +1,5 @@
-import { appCredentialSettings, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { appCredentialSettings } from "@modules/platform/simulation"
 import type { KiotVietStore } from "./kiotviet.contracts"
 import { KIOTVIET_ACTIONS } from "./kiotviet-action.policy"
 import { kiotvietNotFound, kiotvietServerError, kiotvietUnauthorized } from "./kiotviet-answer.policy"

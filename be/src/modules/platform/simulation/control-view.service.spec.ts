@@ -1,4 +1,4 @@
-import { noActionInput } from "./action-input.schema"
+import { noActionInput } from "@modules/platform/simulation-vendor"
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
@@ -120,6 +120,7 @@ describe("ControlViewService", () => {
             "vendor",
             "method",
             "path",
+            "query",
             "input",
             "example",
         ])

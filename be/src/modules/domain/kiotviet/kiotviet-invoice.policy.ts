@@ -4,7 +4,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { KiotVietInvoice, KiotVietStore } from "./kiotviet.contracts"
 import { kiotvietError, kiotvietMissing, kiotvietOk } from "./kiotviet-answer.policy"
 import { invoiceEvent } from "./kiotviet-event.policy"

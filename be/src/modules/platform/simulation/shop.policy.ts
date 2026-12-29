@@ -1,7 +1,7 @@
 import { numberFrom } from "@modules/platform/primitives"
 import { SAMPLE_SHOP_COPY } from "./messages/shop.messages"
 import { SEED_PROFILES } from "./profile.policy"
-import type { ShopAccount, ShopBankAccount, ShopPlace, SimulationShop } from "./shop.contracts"
+import type { ShopAccount, ShopBankAccount, ShopPlace, SimulationShop } from "@modules/platform/simulation-vendor"
 
 /** The places a shop has a profile at. */
 export const SHOP_PLACES: ReadonlyArray<ShopPlace> = ["facebook", "zalo", "tiktok", "google", "telegram"]
@@ -96,7 +96,7 @@ const SAMPLE_ACCOUNTS: Readonly<Record<ShopPlace, Partial<ShopAccount>>> = {
         followers: 1280,
         handle: "tiemmau",
     },
-    google: { kind: SAMPLE_SHOP_COPY.kind },
+    google: { kind: SAMPLE_SHOP_COPY.kind, phone: "84900000001", address: SAMPLE_SHOP_COPY.address },
     telegram: { greeting: SAMPLE_SHOP_COPY.greeting, handle: "tiem_mau_sim_bot" },
 }
 

@@ -6,6 +6,7 @@ const SEED: Readonly<Record<string, string>> = {
     "seed.videoDraft": "Bản nháp chỉ mình xem",
     "seed.videoPacking": "Gói hàng cuối tuần",
     "seed.videoCamera": "Thử máy ảnh mới",
+    "seed.videoNew": "Mẫu mới về",
 }
 
 /** Display text of the TikTok codes: each error carries its own plain sentence in `message`. */

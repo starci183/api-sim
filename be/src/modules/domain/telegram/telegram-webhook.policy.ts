@@ -5,7 +5,7 @@ import type {
     SimulationSignature,
     SimulationVendor,
     SimulationWebhookPolicy,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { botContext, parcelOf } from "./telegram-bot.policy"
 import type { TelegramContext } from "./telegram-method.contracts"
 import { runMethod } from "./telegram-method.policy"

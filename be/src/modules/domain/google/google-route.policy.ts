@@ -4,7 +4,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { GoogleState, GoogleToken } from "./google.contracts"
 import { googleForbidden, googleUnauthorized } from "./google-answer.policy"
 import { sameSecret } from "./google-secret.policy"

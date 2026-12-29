@@ -1,4 +1,4 @@
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import { KiotvietError, KiotvietErrorCode } from "./errors/kiotviet.error"
 import { kiotvietError, kiotvietMissing } from "./kiotviet-answer.policy"
 import type { KiotVietReader } from "./kiotviet.schema"

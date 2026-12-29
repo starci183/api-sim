@@ -8,7 +8,7 @@ import type {
     SimulationProbe,
     SimulationProbeQuery,
     SimulationRefusal,
-} from "./simulation.contracts"
+} from "@modules/platform/simulation-vendor"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import { WebhookAddressService } from "./webhook-address.service"

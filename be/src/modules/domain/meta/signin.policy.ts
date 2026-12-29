@@ -1,5 +1,5 @@
 import { actionInput } from "./errors.policy"
-import type { SimulationContext, SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import type { MetaState, MetaSignInRequest } from "./meta.contracts"
 import { ALL_SCOPES, codeExpiry } from "./tokens.policy"
 

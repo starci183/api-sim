@@ -1,6 +1,6 @@
 /** The invented store a connection starts with. */
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { KiotVietProduct, KiotVietStore } from "./kiotviet.contracts"
 import { kiotvietWords as words } from "./kiotviet-words.policy"
 

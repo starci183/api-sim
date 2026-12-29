@@ -37,6 +37,7 @@ describe("admit", () => {
         expect(subject({ reason: PublicReason.SignedWebhook }, principal)).toSucceedWith(PublicReason.SignedWebhook)
         expect(subject({ reason: PublicReason.AuthHandshake }, undefined)).toSucceedWith(PublicReason.AuthHandshake)
         expect(subject({ reason: PublicReason.CatalogRead }, undefined)).toSucceedWith(PublicReason.CatalogRead)
+        expect(subject({ reason: PublicReason.PublicAsset }, undefined)).toSucceedWith(PublicReason.PublicAsset)
     })
 
     it("does not trust a reason outside the closed vocabulary", () => {

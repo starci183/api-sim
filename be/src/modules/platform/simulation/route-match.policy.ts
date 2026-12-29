@@ -1,4 +1,4 @@
-import type { SimulationRoute } from "./simulation.contracts"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 
 const PARAM = /^:([A-Za-z_]\w*)(:.*)?$/
 

@@ -1,7 +1,13 @@
 /** The TikTok account of one profile. */
 export interface TiktokAccount {
-    /** Simulator profile that holds the account. */
+    /** Simulator profile that holds the account; `shopProfileId` of the state for the shop's own. */
     readonly profileId: string
+    /** The name on the account when it is the shop's; null for a person, who goes by the profile's name. */
+    readonly name: string | null
+    /** The id of the shop's logo; null when there is none, and for a person. */
+    readonly avatar: string | null
+    /** Whether TikTok marks the account as verified. */
+    readonly verified: boolean
     /** The person's id for this app, as the API answers it. */
     readonly openId: string
     /** The person's id across the apps of one developer. */
@@ -137,8 +143,10 @@ export interface TiktokGrant {
 
 /** Everything the TikTok simulator holds. The newest video and publish stand first. */
 export interface TiktokState {
+    /** Who the shop's own account belongs to: a person at the built-in shop, the shop itself at any other. */
+    shopProfileId: string
     /** TikTok accounts of the simulator profiles. */
-    readonly accounts: Array<TiktokAccount>
+    accounts: Array<TiktokAccount>
     /** Videos on those accounts. */
     readonly videos: Array<TiktokVideo>
     /** Publishes apps started. */

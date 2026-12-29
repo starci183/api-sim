@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 import { kiotvietWords } from "./kiotviet-words.policy"
 
 const OK = 200

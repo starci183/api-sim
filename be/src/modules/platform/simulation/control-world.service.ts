@@ -1,8 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { partOfConnection, shopOfConnection } from "./connection.policy"
-import { SAMPLE_PICTURE } from "./picture.policy"
+import { SAMPLE_PICTURE, type ShopReport, type SimulationShop } from "@modules/platform/simulation-vendor"
 import { SEED_PROFILES } from "./profile.policy"
-import type { ShopReport, SimulationShop } from "./shop.contracts"
 import { pictureIdIn, readShopPicture, SHOP_PICTURE_ID, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
 import { SAMPLE_SHOP } from "./shop.policy"
@@ -47,6 +46,8 @@ export interface WorldCheck {
     readonly posts: number
     /** How many conversations, over all shops. */
     readonly conversations: number
+    /** How many reviews, over all shops. */
+    readonly reviews: number
     /** How many transfers, over all shops. */
     readonly transactions: number
     /** Whether it brings keys along. */
@@ -61,6 +62,7 @@ const refused = (problems: ReadonlyArray<WorldProblem>): WorldCheck => ({
     people: 0,
     posts: 0,
     conversations: 0,
+    reviews: 0,
     transactions: 0,
     hasKeys: false,
 })
@@ -98,7 +100,7 @@ export class ControlWorldService {
         if (!read.ok) throw simulationInputError(sentenceOf(read.problems))
         const { world, given, pictures } = read.read
         const summary = this.summary(read.read)
-        await Promise.all(pictures.map((picture) => this.pictures.keep(picture)))
+        await Promise.all(pictures.map(({ id, picture }) => this.pictures.keep(picture, id)))
         await this.replace(this.store.storedWorld(world), given, "/_sim/world", { name: world.name })
         return summary
     }
@@ -131,7 +133,7 @@ export class ControlWorldService {
 
     private read(value: unknown): WorldRead {
         const vendors = this.registry.all()
-        const read = readWorld(value, this.clock.realNow(), vendors)
+        const read = readWorld(value, this.clock.realNow(), vendors, () => this.pictures.newId())
         if (!read.ok) return read
         const problems = this.takenKeys(read.read)
         return problems.length > 0 ? { ok: false, problems } : read
@@ -171,8 +173,8 @@ export class ControlWorldService {
 
     private summary({ world, given }: ReadWorld): WorldCheck {
         const known = new Set(this.store.shops().map(({ id }) => id))
-        const count = (list: "posts" | "conversations" | "transactions"): number =>
-            world.shops.reduce((sum, { content }) => sum + content[list].length, 0)
+        const count = (list: "posts" | "conversations" | "reviews" | "transactions"): number =>
+            world.shops.reduce((sum, { content }) => sum + (content[list] ?? []).length, 0)
         return {
             ok: true,
             problems: [],
@@ -181,6 +183,7 @@ export class ControlWorldService {
             people: world.people.length,
             posts: count("posts"),
             conversations: count("conversations"),
+            reviews: count("reviews"),
             transactions: count("transactions"),
             hasKeys: Object.values(given).some((connections) => Object.keys(connections).length > 0),
         }
