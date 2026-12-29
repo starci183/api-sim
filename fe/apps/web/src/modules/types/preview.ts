@@ -20,7 +20,7 @@ export interface NamedCall {
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId = "zalo"
+export type PreviewScreenId = "zalo" | "sepay" | "sepay-shop" | "google"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {
