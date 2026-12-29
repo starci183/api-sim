@@ -8,7 +8,7 @@ import { SepayPageBase } from "./component"
 /** The document title of this page. */
 export const sepayPageMetadata = (): Metadata => simMetadata(VENDORS.sepay.name)
 
-/** The SePay workbench; `?tab=` opens its settings. */
+/** What SePay is set to; the person plays on its preview. */
 export const SepayPage = async (props: VendorPageProps): Promise<ReactElement> => (
     <SepayPageBase props={await readVendorHeader("sepay", props.searchParams)} />
 )

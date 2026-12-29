@@ -1,32 +1,14 @@
 import type { ReactElement } from "react"
-import { VendorActForm } from "@/components/blocks/VendorActForm"
 import { VendorBench } from "@/components/blocks/VendorBench"
-import { VendorControls } from "@/components/blocks/VendorControls"
-import { VendorReceived } from "@/components/blocks/VendorReceived"
-import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
-import { WebhookNotice } from "@/components/blocks/WebhookNotice"
-import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
 import type { VendorHeader } from "@/modules/types"
 
 /** Props for {@link SepayPageBase}. */
 export type SepayPageBaseProps = { readonly props: VendorHeader }
 
-/** The SePay page: one thing to do beside what the app received, or the settings. */
+/** The settings of SePay; its preview is a page of its own. */
 export const SepayPageBase = ({ props }: SepayPageBaseProps): ReactElement => (
     <VendorBench header={props}>
-        {props.isSettings ? (
-            <VendorSettingsForm vendor="sepay" />
-        ) : (
-            <VendorWorkspace
-                // what one does, as an invented person
-                act={<VendorActForm vendor="sepay" />}
-                notice={<WebhookNotice vendor="sepay" />}
-                // what it does to the app under test
-                scenario={<VendorScenario vendor="sepay" />}
-                received={<VendorReceived vendor="sepay" />}
-                controls={<VendorControls vendor="sepay" />}
-            />
-        )}
+        <VendorSettingsForm vendor="sepay" />
     </VendorBench>
 )
