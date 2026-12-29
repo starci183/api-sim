@@ -1541,12 +1541,27 @@
           "text": "Customer commented: {text}",
           "from": "{person} commented: {text}"
         },
+        "feed_comment_add_page": {
+          "title": "The Page commented",
+          "text": "The Page commented: {text}"
+        },
+        "feed_comment_add_page_reply": {
+          "title": "The Page replied to a comment",
+          "text": "The Page replied to a comment: {text}"
+        },
         "feed_comment_edited": {
           "title": "Comment edited",
           "text": "Comment edited: {text}"
         },
+        "feed_comment_edited_page": {
+          "title": "The Page edited its comment",
+          "text": "The Page edited its comment: {text}"
+        },
         "feed_comment_remove": {
-          "title": "Comment deleted"
+          "title": "Customer's comment deleted"
+        },
+        "feed_comment_remove_page": {
+          "title": "The Page's comment deleted"
         },
         "feed_status_add": {
           "title": "The Page posted",
@@ -1561,9 +1576,17 @@
           "text": "The Page posted a video: {text}"
         },
         "comments": {
-          "title": "Instagram comment",
+          "title": "New Instagram comment",
           "text": "Customer commented: {text}",
           "from": "{person} commented: {text}"
+        },
+        "comments_page": {
+          "title": "The Page commented",
+          "text": "The Page commented: {text}"
+        },
+        "comments_page_reply": {
+          "title": "The Page replied to a comment",
+          "text": "The Page replied to a comment: {text}"
         },
         "leadgen": {
           "title": "Lead form filled in",
@@ -1645,6 +1668,9 @@
           "title": "Customer message",
           "text": "Customer wrote: {text}",
           "from": "From {person}: {text}"
+        },
+        "message_joined": {
+          "title": "Bot added to a group"
         },
         "callback_query": {
           "title": "Button pressed",

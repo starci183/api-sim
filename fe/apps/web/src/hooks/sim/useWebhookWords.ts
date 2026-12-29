@@ -69,6 +69,17 @@ const namesOf = (
     }
 }
 
+/** The names a webhook may have its words under, the closest first: who wrote it is read from it, never from its type. */
+const keysOf = (type: string, facts: WebhookFacts): ReadonlyArray<string> => {
+    const event = [type, facts.change].filter((each) => each !== "").join("_")
+    return [
+        ...(facts.isByPage && facts.isReply ? [`${event}_page_reply`] : []),
+        ...(facts.isByPage ? [`${event}_page`] : []),
+        event,
+        type,
+    ]
+}
+
 /** What the webhooks of one vendor are called. A type without words is called by its type. */
 export const useWebhookWords = (
     vendor: VendorId,
@@ -78,7 +89,7 @@ export const useWebhookWords = (
     const t = useTranslations("workbench.events")
     const titleOf = (type: string, facts: WebhookFacts, isEarlier: boolean): string => {
         const names = namesOf(facts, state, profiles)
-        const keys = [`${type}_${facts.change}`, type].map((each) => `${vendor}.${each.replaceAll(".", "_")}`)
+        const keys = keysOf(type, facts).map((each) => `${vendor}.${each.replaceAll(".", "_")}`)
         const known = keys.find((each) => t.has(`${each}.title`))
         if (known === undefined) return type
         const values = {

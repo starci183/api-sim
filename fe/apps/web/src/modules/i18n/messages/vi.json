@@ -1541,12 +1541,27 @@
           "text": "Khách bình luận: {text}",
           "from": "{person} bình luận: {text}"
         },
+        "feed_comment_add_page": {
+          "title": "Trang bình luận",
+          "text": "Trang bình luận: {text}"
+        },
+        "feed_comment_add_page_reply": {
+          "title": "Trang trả lời bình luận",
+          "text": "Trang trả lời bình luận: {text}"
+        },
         "feed_comment_edited": {
           "title": "Khách sửa bình luận",
           "text": "Khách sửa bình luận: {text}"
         },
+        "feed_comment_edited_page": {
+          "title": "Trang sửa bình luận",
+          "text": "Trang sửa bình luận: {text}"
+        },
         "feed_comment_remove": {
-          "title": "Khách xoá bình luận"
+          "title": "Bình luận của khách đã bị xoá"
+        },
+        "feed_comment_remove_page": {
+          "title": "Bình luận của Trang đã bị xoá"
         },
         "feed_status_add": {
           "title": "Trang đăng bài",
@@ -1561,9 +1576,17 @@
           "text": "Trang đăng video: {text}"
         },
         "comments": {
-          "title": "Khách bình luận trên Instagram",
+          "title": "Bình luận mới trên Instagram",
           "text": "Khách bình luận: {text}",
           "from": "{person} bình luận: {text}"
+        },
+        "comments_page": {
+          "title": "Trang bình luận",
+          "text": "Trang bình luận: {text}"
+        },
+        "comments_page_reply": {
+          "title": "Trang trả lời bình luận",
+          "text": "Trang trả lời bình luận: {text}"
         },
         "leadgen": {
           "title": "Khách điền biểu mẫu",
@@ -1645,6 +1668,9 @@
           "title": "Khách nhắn tin",
           "text": "Khách nhắn: {text}",
           "from": "Tin từ {person}: {text}"
+        },
+        "message_joined": {
+          "title": "Bot được thêm vào nhóm"
         },
         "callback_query": {
           "title": "Khách bấm nút",

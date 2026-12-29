@@ -16,8 +16,12 @@ export interface WebhookFacts {
     readonly calendarId: string
     /** The channel the app opened. */
     readonly channel: string
-    /** What a change of a Page is about and what happened to it, as `comment_add`. */
+    /** What a change of a Page is about and what happened to it, as `comment_add`; `joined` when a bot enters a group. */
     readonly change: string
+    /** True when the Page or its Instagram account wrote it: the author is the very one the webhook is about. */
+    readonly isByPage: boolean
+    /** True for a comment that answers another one. */
+    readonly isReply: boolean
 }
 
 const at = (value: unknown, path: ReadonlyArray<string | number>): unknown =>
@@ -48,9 +52,19 @@ const calendarOf = (address: string): string => {
     return decodeURIComponent(id)
 }
 
+const changeOf = (read: unknown): string => {
+    if (at(read, ["message", "new_chat_members", 0, "is_bot"]) === true) return "joined"
+    return [at(read, [...CHANGE, "item"]), at(read, [...CHANGE, "verb"])]
+        .map((each) => text(each))
+        .filter((each) => each !== "")
+        .join("_")
+}
+
 /** The facts of one webhook of any of the vendors. */
 export const factsOf = (body: string, headers: SimulationHeaders): WebhookFacts => {
     const read = parsed(body)
+    const authorId = text(at(read, [...CHANGE, "from", "id"]))
+    const parentId = text(at(read, [...CHANGE, "parent_id"]))
     return {
         text: first(read, [
             ["content"],
@@ -78,9 +92,9 @@ export const factsOf = (body: string, headers: SimulationHeaders): WebhookFacts 
         formId: first(read, [[...CHANGE, "form_id"]]),
         calendarId: calendarOf(headers["x-goog-resource-uri"] ?? ""),
         channel: headers["x-goog-channel-id"] ?? "",
-        change: [at(read, [...CHANGE, "item"]), at(read, [...CHANGE, "verb"])]
-            .map((each) => text(each))
-            .filter((each) => each !== "")
-            .join("_"),
+        change: changeOf(read),
+        isByPage: authorId !== "" && authorId === text(at(read, ["entry", 0, "id"])),
+        // a comment on the post itself names the post as its parent, and at Instagram names none
+        isReply: parentId !== "" && parentId !== text(at(read, [...CHANGE, "post_id"])),
     }
 }
