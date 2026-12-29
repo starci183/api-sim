@@ -6,7 +6,7 @@ Biến `SIM_*` điều khiển phần giả lập. Trang này không ghi giá tr
 | ---------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SIM_LISTEN`           | `127.0.0.1`             | Địa chỉ API và các cổng hãng lắng nghe. Khác `127.0.0.1` thì máy khác vào được, giả lập ghi cảnh báo.                                           |
 | `SIM_PUBLIC_HOST`      | `127.0.0.1`             | Tên máy dùng trong địa chỉ giả lập và được chấp nhận ở header `Host`. Web cũng đọc biến này.                                                    |
-| `SIM_VENDOR_BASE_PORT` | `4911`                  | Cổng của SePay; Meta, Google, TikTok, Zalo, Telegram ở năm cổng kế. `0` là chọn cổng trống.                                                     |
+| `SIM_VENDOR_BASE_PORT` | `4911`                  | Cổng của SePay; Meta, Google, TikTok, Zalo, Telegram ở năm cổng kế, Haravan và Sapo ở cổng thứ bảy và thứ tám sau nó. `0` là chọn cổng trống.                                                     |
 | `SIM_VENDOR_DOMAIN`    | không đặt               | Tên miền trần (ví dụ `example.com`). Hãng ở `https://<hãng>.<tên miền>`; webhook chỉ đến máy được liệt kê. Giá trị sai thì API không khởi động. |
 | `SIM_CONTROL_HOSTS`    | trống                   | Tên máy khác được gọi API điều khiển, cách nhau bằng dấu phẩy.                                                                                  |
 | `SIM_UI_ORIGIN`        | `http://127.0.0.1:4900` | Địa chỉ web. Trang đăng nhập của hãng chuyển đến đây; trình duyệt từ địa chỉ này được gọi API điều khiển.                                       |

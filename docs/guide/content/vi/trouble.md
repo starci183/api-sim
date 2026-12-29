@@ -18,7 +18,7 @@ Lỗi của API điều khiển có dạng `{"code": ..., "kind": ..., "message"
 | `The webhook address must start with http:// or https:// and carry no user name.`        | Sai dạng địa chỉ                              | Sửa địa chỉ                                                 |
 | `There is no setting "key".`                                                             | Tên cài đặt sai                               | Xem `fields` ở `GET /_sim/state/<hãng>`                     |
 | `No action "x" at "sepay".`                                                              | Tên hành động sai                             | Xem trang của hãng                                          |
-| `No vendor "x".`                                                                         | Id hãng sai                                   | `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`     |
+| `No vendor "x".`                                                                         | Id hãng sai                                   | `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `haravan`, `sapo`     |
 | `At least one profile must remain.`                                                      | Xoá hồ sơ cuối                                | Tạo hồ sơ khác trước                                        |
 
 ## Không khởi động được

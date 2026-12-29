@@ -50,6 +50,10 @@ The answer is an object: the keys are real addresses, the values are simulator a
 | `https://oauth.zaloapp.com`                            | `http://127.0.0.1:4915` | `https://zalo.api-sim.starci.org`     |
 | `https://business.openapi.zalo.me`                     | `http://127.0.0.1:4915` | `https://zalo.api-sim.starci.org`     |
 | `https://api.telegram.org`                             | `http://127.0.0.1:4916` | `https://telegram.api-sim.starci.org` |
+| `https://apis.haravan.com` | `http://127.0.0.1:4918` | `https://haravan.api-sim.starci.org` |
+| `https://accounts.haravan.com` | `http://127.0.0.1:4918` | `https://haravan.api-sim.starci.org` |
+| `https://webhook.haravan.com` | `http://127.0.0.1:4918` | `https://haravan.api-sim.starci.org` |
+| `https://<store>.mysapo.net` | `http://127.0.0.1:4919/<shop id>` | `https://sapo.api-sim.starci.org/<shop id>` |
 
 The last column is the [public server](./server.md).
 

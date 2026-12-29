@@ -45,6 +45,8 @@ Tất cả nghe trên `127.0.0.1`.
 | 4914       | TikTok                                              |
 | 4915       | Zalo                                                |
 | 4916       | Telegram                                            |
+| 4918 | Haravan |
+| 4919 | Sapo |
 | 4990       | PostgreSQL                                          |
 | 4993, 4994 | Kho tệp và bảng điều khiển của kho tệp              |
 
