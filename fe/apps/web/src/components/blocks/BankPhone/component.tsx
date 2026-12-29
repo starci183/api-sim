@@ -25,14 +25,7 @@ const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
     if (props.stage === "receipt" && props.receipt !== undefined)
         return <BankDone view={props} on={on} receipt={props.receipt} />
     if (props.stage === "history")
-        return (
-            <BankLines
-                title={props.words.history}
-                lines={props.history}
-                empty={props.words.noHistory}
-                words={props.words.simulated}
-            />
-        )
+        return <BankLines lines={props.history} empty={props.words.noHistory} words={props.words.simulated} />
     return (
         <>
             <BankHome view={props} on={on} />

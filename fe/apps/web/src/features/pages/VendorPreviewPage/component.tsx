@@ -85,7 +85,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 <Pane area="cast" content="full" scroll label={props.words.cast}>
                     <PaneSection gap="section">
                         {screens === null ? null : <Screens screens={screens} />}
-                        <PreviewCast vendor={vendor} quick={quick} />
+                        <PreviewCast vendor={vendor} quick={quick} isPersonless={props.filling.isPersonless === true} />
                     </PaneSection>
                 </Pane>
                 <Pane area="openers" content="full">

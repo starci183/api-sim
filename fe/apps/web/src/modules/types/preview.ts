@@ -44,6 +44,8 @@ export interface PreviewFilling {
     readonly vendor: VendorId
     /** The screens of a vendor that has several; null for one that has a single one. */
     readonly screens: PreviewScreens | null
+    /** Set where playing somebody changes nothing on the screen, so no person is offered. */
+    readonly isPersonless?: boolean
     /** What the played person sends with one press. */
     readonly quick: ReadonlyArray<QuickAct>
     /** What the calls of the app are named in the list beside the phone. */

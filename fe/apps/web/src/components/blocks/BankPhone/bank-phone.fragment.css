@@ -117,10 +117,7 @@
     color: #fff;
 }
 
-.bank-phone p,
-.bank-phone ul,
-.bank-phone dl,
-.bank-phone dd {
+.bank-phone :where(p, ul, dl, dd) {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -335,7 +332,7 @@
     border-radius: 50%;
 }
 
-.bank-phone .bank-phone__banner {
+.bank-phone__banner {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -653,4 +650,13 @@
         opacity: 0;
         transform: translateY(-20px);
     }
+}
+
+/* The camera's frame stands in the middle of the screen and the button that goes on at its foot. */
+.bank-phone[data-stage="scan"] .bank-phone__frame {
+    margin-top: auto;
+}
+
+.bank-phone:is([data-stage="scan"], [data-stage="confirm"], [data-stage="receipt"]) .bank-phone__main {
+    margin-top: auto;
 }

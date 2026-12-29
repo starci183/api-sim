@@ -7,7 +7,8 @@ import { BANK_LINES } from "./classNames"
 
 /** The head of the list, its lines, what stands when there is none, and the words that say the money is not real. */
 type BankLinesProps = {
-    readonly title: string
+    /** The head over the list; left out where the bar of the screen names it already. */
+    readonly title?: string
     readonly lines: ReadonlyArray<BankLine>
     readonly empty: string
     readonly words: string
@@ -26,7 +27,7 @@ export const BankLines = (props: BankLinesProps): ReactElement => {
     return (
         <Fragment reason="external: a bank app">
             <section className={BANK_LINES.card}>
-                <b>{props.title}</b>
+                {props.title === undefined ? null : <b>{props.title}</b>}
                 <span className={BANK_LINES.line}>{props.words}</span>
                 {props.lines.length === 0 ? <span className={BANK_LINES.muted}>{props.empty}</span> : null}
                 {props.lines.length === 0 ? null : (

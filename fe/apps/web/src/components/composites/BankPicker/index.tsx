@@ -30,16 +30,16 @@ export const BankPicker = (props: BankPickerProps): ReactElement => (
                         aria-pressed={bank.id === props.view.chosen}
                         onClick={() => props.on.choose(bank.id)}
                     >
-                        <span className={BANK_PICKER.logo}>
-                            {bank.logo === null ? null : (
+                        {bank.logo === null ? null : (
+                            <span className={BANK_PICKER.logo}>
                                 <BankLogo
                                     logo={bank.logo}
                                     statics={props.view.statics}
                                     part="mark"
                                     height={bank.id === "bidv" || bank.id === "acb" ? 14 : 28}
                                 />
-                            )}
-                        </span>
+                            </span>
+                        )}
                         {bank.name}
                     </button>
                 ))}
