@@ -1,0 +1,26 @@
+schema: 2
+kind: layout
+title: Khung trang công khai
+area: landing
+source: fe/apps/web/src/features/layouts/PublicLayout
+at: /
+purpose: Khung của trang ai cũng xem được, chỉ có tên, hai chỗ để đi và lời nhắc đây không phải trang của hãng.
+parts:
+  header:
+    title: Đầu trang
+    actions: [Tài liệu, GitHub]
+    component: SiteHeader
+    pick: none
+    why: Trang đứng ngoài khung công cụ, chỉ cần tên và hai chỗ để đi
+  footer:
+    title: Chân trang
+    component: Footer
+    pick: none
+    why: Người đọc phải biết đây không phải trang của hãng
+shapes:
+  framed:
+    title: Trang công khai
+    has: [header, footer]
+    loading: false
+considered: []
+review: null

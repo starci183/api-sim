@@ -1,0 +1,29 @@
+schema: 2
+kind: page
+title: Trang giới thiệu
+area: landing
+source: fe/apps/web/src/features/pages/LandingPage
+at: /
+purpose: Người lạ hiểu đây là công cụ test API và webhook, xem mỗi hãng gửi gì, rồi vào dùng hoặc đọc tài liệu.
+parts:
+  opening:
+    title: Lời mở
+    place: open
+    actions: [Mở công cụ, Đọc tài liệu]
+    component: Hero
+    pick: none
+    why: Nói thẳng đây là công cụ gì, Mở công cụ là nút chính duy nhất
+  samples:
+    title: Năm hãng
+    place: open
+    component: Tabs
+    pick: "tabs.choose.role:panels"
+    why: Năm khung ngang hàng của cùng một thứ, người đọc chỉ cần hãng của mình
+shapes:
+  home:
+    title: Trang giới thiệu
+    has: [opening, samples]
+    leads: opening
+    loading: false
+considered: []
+review: null
