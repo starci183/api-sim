@@ -33,10 +33,11 @@ export const PhoneChatGroups = (props: PhoneChatGroupsProps): ReactElement => {
                                     height={PICTURE[props.app].height}
                                     label={props.talk.words.photo}
                                     shape={props.app}
+                                    isNew={message.isNew}
                                 />
                             )}
                             {message.text === null ? null : (
-                                <div className={classes.bubble}>
+                                <div className={classes.bubble} data-enter={message.isNew}>
                                     <span className={classes.words}>{message.text}</span>
                                 </div>
                             )}

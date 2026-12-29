@@ -1,11 +1,10 @@
-import { Fragment, Stack } from "@starci/grammar/common"
+import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneChatName } from "@/components/composites/PhoneChatName"
 import { PhoneChatReplies } from "@/components/composites/PhoneChatReplies"
 import { PhoneChatGroups } from "@/components/composites/PhoneChatGroups"
 import { PhoneChatTyping } from "@/components/composites/PhoneChatTyping"
 import { PhoneChatThread } from "@/components/frames/PhoneChatThread"
-import { PhoneDeliveryNote } from "@/components/composites/PhoneDeliveryNote"
 import { PhoneButton } from "@/components/composites/PhoneButton"
 import { PhoneFileButton } from "@/components/composites/PhoneFileButton"
 import { PhoneForm } from "@/components/frames/PhoneForm"
@@ -13,7 +12,7 @@ import { PhoneInput } from "@/components/composites/PhoneInput"
 import { IosPhone } from "@/components/frames/IosPhone"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
-import type { PhoneChatMessage, PhoneDeliveryNoteView, PhoneReply, PhoneScreen } from "@/modules/types"
+import type { PhoneChatMessage, PhoneReply, PhoneScreen } from "@/modules/types"
 import { MESSENGER_PHONE } from "./classNames"
 import "./messenger-phone.fragment.css"
 
@@ -67,7 +66,6 @@ export interface MessengerPhoneView {
     /** What stands in the field, not sent yet. */
     readonly draft: string
     readonly screen: PhoneScreen
-    readonly note: PhoneDeliveryNoteView
 }
 
 /** What the chat reports. */
@@ -76,7 +74,6 @@ export interface MessengerPhoneActions {
     readonly submit: () => void
     readonly tap: (title: string, payload: string) => void
     readonly sendPicture: (picture: string) => void
-    readonly retry: () => void
     readonly like: () => void
 }
 
@@ -165,6 +162,7 @@ const Composer = ({ props, on }: MessengerPhoneBaseProps): ReactElement => {
     )
 }
 
+/** Draws the chat as the person who writes sees it, on the screen of an iPhone. */
 const MessengerPhoneFace = ({ props, on }: MessengerPhoneBaseProps): ReactElement => (
     <Fragment reason="external: Messenger">
         <IosPhone screen={props.screen} tone="dark">
@@ -178,10 +176,5 @@ const MessengerPhoneFace = ({ props, on }: MessengerPhoneBaseProps): ReactElemen
     </Fragment>
 )
 
-/** Draws a Messenger chat with a Page as the person who writes to it sees it, and what did not arrive under the phone. */
-export const MessengerPhoneBase = (props: MessengerPhoneBaseProps): ReactElement => (
-    <Stack gap="row">
-        <MessengerPhoneFace {...props} />
-        <PhoneDeliveryNote note={props.props.note} onRetry={props.on.retry} />
-    </Stack>
-)
+/** A Messenger chat with a Page, on the screen of an iPhone. */
+export const MessengerPhoneBase = (props: MessengerPhoneBaseProps): ReactElement => <MessengerPhoneFace {...props} />

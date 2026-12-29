@@ -43,7 +43,7 @@ const Signals = (props: SignalsProps): ReactElement => (
     </svg>
 )
 
-/** The screen of an iPhone of 390 by 780 points round the app it is given; always that size, and whoever places it scales it as a whole. */
+/** The screen of an iPhone round the app it is given, as large as the stage it stands on. */
 export const IosPhone = (props: IosPhoneProps): ReactElement => (
     <Fragment reason="external: iPhone">
         <section className={IOS_PHONE.root} data-tone={props.tone} aria-label={props.screen.label}>

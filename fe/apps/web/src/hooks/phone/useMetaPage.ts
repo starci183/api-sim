@@ -2,24 +2,20 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import { useState } from "react"
-import type { MetaPhoneComment, MetaPhonePost, PhoneComment, PhonePerson, PhonePost } from "@/modules/types"
-import { firstLetter, shopPictureSrc } from "./phone.shared"
-import { useMetaPhone } from "./useMetaPhone"
+import { useProfiles, usePhoneWorld } from "@/hooks/sim"
+import { useGetSimClockSwr } from "@/hooks/swr"
+import { metaPostsOf } from "@/modules/vendor-state"
+import type { MetaPhonePost, PhoneComment, PhonePost } from "@/modules/types"
+import { initialsOf } from "./phone.shared"
+import { useArrivals } from "./useArrivals"
 
-/** The Page of one shop and what the person does on it. */
+/** The posts of a Page and what the played person does on them. */
 export interface MetaPageRead {
-    readonly name: string
-    readonly logo: string | null
-    readonly cover: string | null
-    readonly initial: string
-    readonly category: string
-    readonly description: string
-    readonly followers: number
-    readonly isVerified: boolean
-    readonly clock: string
-    /** Nothing until the state of the shop is read. */
+    readonly isDown: boolean
+    /** Nothing until the data is read; a sample has none. */
     readonly posts: ReadonlyArray<PhonePost> | undefined
-    readonly me: PhonePerson
+    readonly person: string
+    readonly now: string
     /** The post whose comments are open, or null. */
     readonly open: PhonePost | null
     /** The comment being answered, or null. */
@@ -32,14 +28,16 @@ export interface MetaPageRead {
     readonly like: (id: string) => void
 }
 
-/** The Page shows published posts, the newest first; a hidden comment and its answers only to the one who wrote it. */
-const visible = (comments: ReadonlyArray<MetaPhoneComment>, me: string): ReadonlyArray<MetaPhoneComment> => {
-    const hidden = new Set(comments.filter((each) => each.hidden && each.profileId !== me).map((each) => each.id))
+type Comments = MetaPhonePost["comments"]
+
+/** A hidden comment and its answers stand only for the one who wrote it. */
+const visible = (comments: Comments, personId: string): Comments => {
+    const hidden = new Set(comments.filter((each) => each.hidden && each.profileId !== personId).map((each) => each.id))
     return comments.filter((each) => !hidden.has(each.id) && !hidden.has(each.parentId ?? ""))
 }
 
 /** A comment's answers stand under it, in the order they were written. */
-const threaded = (comments: ReadonlyArray<MetaPhoneComment>): ReadonlyArray<MetaPhoneComment> =>
+const threaded = (comments: Comments): Comments =>
     comments
         .filter((each) => each.parentId === null)
         .flatMap((top) => [top, ...comments.filter((each) => each.parentId === top.id)])
@@ -67,76 +65,73 @@ const useSheet = () => {
     }
 }
 
-/** The Page of a shop as the person who plays a customer sees it. */
-export const useMetaPage = (shopId?: string): MetaPageRead => {
-    const sample = useTranslations("preview")
+/** The published posts of the Page as the played person sees them; `pageName` signs what the Page wrote. */
+const usePosts = (isLive: boolean, pageName: string) => {
     const format = useFormatter()
-    const phone = useMetaPhone(shopId)
-    const sheet = useSheet()
-    const page = phone.shop?.accounts.facebook
-    const name = page?.name ?? sample("shop")
-    const profileId = phone.profile?.id
-    const now = phone.now === undefined ? undefined : new Date(phone.now)
+    const world = usePhoneWorld("meta", isLive)
+    const clock = useGetSimClockSwr(isLive).data?.now
+    const { profiles } = useProfiles()
+    const all = metaPostsOf(world.state)?.filter((post) => post.platform === "messenger" && post.status === "published")
+    const isNew = useArrivals(
+        world.personId,
+        all?.flatMap((post) => [post.id, ...post.comments.map((comment) => comment.id)]),
+    )
     const when = (at: string): string =>
-        now === undefined ? "" : format.relativeTime(new Date(at), { now, style: "short" })
-    const comment = (one: MetaPhoneComment): PhoneComment => {
+        clock === undefined ? "" : format.relativeTime(new Date(at), { now: new Date(clock), style: "short" })
+    const commentOf = (one: Comments[number]): PhoneComment => {
         const author =
-            one.profileId === null ? name : (phone.profiles?.find((each) => each.id === one.profileId)?.name ?? "")
+            one.profileId === null ? pageName : (profiles?.find((each) => each.id === one.profileId)?.name ?? "")
         return {
             id: one.id,
             author,
-            initial: firstLetter(author),
+            initial: initialsOf(author),
             isPage: one.profileId === null,
             isReply: one.parentId !== null,
             text: one.message,
             when: when(one.at),
+            isNew: isNew(one.id),
         }
     }
-    const shown = (post: MetaPhonePost): PhonePost => ({
-        id: post.id,
-        text: post.message,
-        picture: post.attachments.find((each) => each.type === "image")?.url ?? null,
-        when: when(post.at),
-        likes: post.likes,
-        isLiked: profileId !== undefined && post.likedBy?.includes(profileId) === true,
-        comments: threaded(visible(post.comments, profileId ?? "")).map((each) => comment(each)),
-    })
-    const posts = phone.isLive
-        ? phone.state?.posts
-              .filter((post) => post.platform === "messenger" && post.status === "published")
-              .toSorted((left, right) => Date.parse(right.at) - Date.parse(left.at))
-              .map((post) => shown(post))
-        : []
+    const posts = all
+        ?.toSorted((left, right) => Date.parse(right.at) - Date.parse(left.at))
+        .map((post): PhonePost => ({
+            id: post.id,
+            text: post.message,
+            picture: post.attachments.find((each) => each.type === "image")?.url ?? null,
+            when: when(post.at),
+            likes: post.likes,
+            isLiked: post.likedBy?.includes(world.personId) === true,
+            isNew: isNew(post.id),
+            comments: threaded(visible(post.comments, world.personId)).map((each) => commentOf(each)),
+        }))
+    return { world, posts: isLive ? posts : [] }
+}
+
+/** The Page of the shop as the person who plays a customer sees it, or an empty sample of it. */
+export const useMetaPage = (isLive: boolean, pageName: string): MetaPageRead => {
+    const sample = useTranslations("preview")
+    const sheet = useSheet()
+    const { world, posts } = usePosts(isLive, pageName)
     const open = posts?.find((post) => post.id === sheet.openId) ?? null
     const target = open?.comments.find((each) => each.id === sheet.targetId) ?? null
-    const me = phone.profile?.name ?? ""
     return {
-        name,
-        logo: shopPictureSrc(page?.logo ?? null),
-        cover: shopPictureSrc(page?.cover ?? null),
-        initial: page === undefined ? sample("initials") : firstLetter(name),
-        category: page?.kind ?? sample("messenger.category"),
-        description: page?.description ?? "",
-        followers: page?.followers ?? 0,
-        isVerified: page?.verified ?? false,
-        clock: now === undefined ? "" : format.dateTime(now, { hour: "2-digit", minute: "2-digit" }),
+        isDown: isLive && world.isDown,
         posts,
-        me: { name: me, initial: firstLetter(me) },
+        person: isLive ? world.person : sample("person"),
+        now: world.now,
         open,
         target,
         draft: sheet.draft,
         write: sheet.write,
         submit: () => {
             const message = sheet.draft.trim()
-            if (message === "" || open === null || profileId === undefined) return
+            if (message === "" || open === null) return
             const parent = target === null ? {} : { parentId: target.id }
-            void phone.act("comments", { postId: open.id, profileId, message, ...parent })
+            void world.run("comments", { postId: open.id, message, ...parent })
             sheet.sent()
         },
         openPost: sheet.open,
         answer: sheet.answer,
-        like: (id) => {
-            if (profileId !== undefined) void phone.act("likes", { postId: id, profileId })
-        },
+        like: (id) => void world.run("likes", { postId: id }),
     }
 }

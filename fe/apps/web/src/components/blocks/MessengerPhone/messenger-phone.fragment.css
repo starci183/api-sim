@@ -435,3 +435,25 @@
     vertical-align: -2px;
     color: #126bfd;
 }
+
+/* What arrives while the phone is on screen enters once. */
+.messenger-phone__bubble[data-enter="true"],
+.messenger-phone__picture[data-enter="true"],
+.messenger-phone__typing {
+    animation: messenger-phone-enter 200ms ease-out;
+}
+
+@keyframes messenger-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messenger-phone__bubble[data-enter="true"],
+    .messenger-phone__picture[data-enter="true"],
+    .messenger-phone__typing {
+        animation: none;
+    }
+}

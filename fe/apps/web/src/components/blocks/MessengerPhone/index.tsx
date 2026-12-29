@@ -2,45 +2,40 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { groupsBySide, useMetaChat } from "@/hooks/phone"
+import { groupsBySide, initialsOf, useMetaTalk, usePhoneDraft } from "@/hooks/phone"
+import { useVendorAccount } from "@/hooks/sim"
 import { MessengerPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** The shop whose Page it is; the first shop when left out. */
-type MessengerPhoneProps = { readonly shop?: string }
+/** Whether the chat is the one of the played person, or an invented one that reads nothing and goes nowhere. */
+type MessengerPhoneProps = { readonly isLive?: boolean }
 
-/** The Messenger chat with a shop's Page: what the person writes goes to the app, and its answers come back. */
-export const MessengerPhone = (props: MessengerPhoneProps): ReactElement => {
+/** The Messenger chat with the shop's Page. */
+export const MessengerPhone = (props: MessengerPhoneProps): ReactElement | null => {
     const t = useTranslations("phones.messenger")
-    const sample = useTranslations("preview")
-    const meta = useTranslations("phones.meta")
-    const chat = useMetaChat("messenger", props.shop)
+    const account = useVendorAccount("meta")
+    const talk = useMetaTalk("messenger", props.isLive === true)
+    const line = usePhoneDraft(talk.say)
+    if (talk.isDown) return null
     return (
         <MessengerPhoneBase
             props={{
-                page: chat.name,
-                logo: chat.logo,
-                initials: chat.initial,
-                category: chat.category,
-                greeting: chat.greeting,
-                isVerified: chat.isVerified,
-                startedAt: chat.startedAt,
-                groups: groupsBySide(chat.messages),
-                sent: chat.isLastMine && !chat.isSeen ? t("sentNow") : null,
-                isSeen: chat.isSeen && chat.isLastMine,
-                isTyping: chat.isTyping,
-                replies: chat.replies,
-                draft: chat.draft,
-                screen: { label: sample("messenger.title"), clock: chat.clock, battery: BATTERY },
-                note: {
-                    isShown: chat.failedDelivery !== null,
-                    title: meta("failedTitle"),
-                    description: meta("failedDescription"),
-                    retry: meta("retry"),
-                    isPending: chat.isPending,
-                },
+                page: account.name,
+                logo: account.logo,
+                initials: initialsOf(account.name),
+                category: account.kind,
+                greeting: account.greeting,
+                isVerified: account.verified,
+                startedAt: talk.startedAt,
+                groups: groupsBySide(talk.messages),
+                sent: talk.isLastMine && !talk.isSeen ? t("sentNow") : null,
+                isSeen: talk.isSeen && talk.isLastMine,
+                isTyping: talk.isTyping,
+                replies: talk.replies,
+                draft: line.draft,
+                screen: { label: t("screen"), clock: talk.now, battery: BATTERY },
                 words: {
                     back: t("back"),
                     kind: t("kind"),
@@ -64,12 +59,11 @@ export const MessengerPhone = (props: MessengerPhoneProps): ReactElement => {
                 },
             }}
             on={{
-                write: chat.write,
-                submit: chat.submit,
-                tap: chat.tap,
-                sendPicture: chat.sendPicture,
-                retry: () => (chat.failedDelivery === null ? undefined : chat.replay(chat.failedDelivery)),
-                like: chat.like,
+                write: line.write,
+                submit: line.submit,
+                tap: talk.tap,
+                sendPicture: talk.sendPicture,
+                like: talk.like,
             }}
         />
     )

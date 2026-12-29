@@ -342,7 +342,7 @@
       "home": "Back to Overview"
     },
     "status": {
-      "forbidden": "The simulator refused this request",
+      "forbidden": "api-sim refused this request",
       "error": "The control API did not answer",
       "retry": "Try again"
     },
@@ -705,7 +705,7 @@
       "settings": "Settings",
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
-      "errorHint": "The simulator does not answer. Check that it is running, then try again.",
+      "errorHint": "api-sim does not answer. Check that it is running, then try again.",
       "empty": "Nothing yet",
       "actionsError": "The actions could not be read"
     },
@@ -801,10 +801,6 @@
             }
           }
         },
-        "likes": {
-          "label": "Like a post",
-          "role": "Customer liking a post"
-        },
         "comments-edit": {
           "label": "Edit a comment",
           "fields": {
@@ -849,6 +845,10 @@
         },
         "verify": {
           "label": "Verify the webhook"
+        },
+        "likes": {
+          "label": "Like a post",
+          "role": "Customer liking a post"
         }
       },
       "google": {
@@ -1314,9 +1314,9 @@
           "body": "Your app's answer is not what the vendor expects",
           "timeout": "Your app answered too slowly",
           "connection": "Your app could not be reached",
-          "refused": "The simulator does not send to this address"
+          "refused": "api-sim does not send to this address"
         },
-        "next": "{vendor} sends it again at {time}, simulated time.",
+        "next": "{vendor} sends it again at {time}, api-sim's time.",
         "left": "{count} more by {vendor}'s schedule.",
         "leftGuess": "{count} more by api-sim's own schedule, since {vendor} publishes none.",
         "spent": "{vendor} will not send it again.",
@@ -1505,7 +1505,7 @@
       "needed": "Write the address before saving."
     },
     "clock": {
-      "title": "Simulated time and data",
+      "title": "Time and data",
       "summary": "{time}, {speed}",
       "unread": "Reading the time",
       "summaryReal": "retries at real speed",
@@ -1513,7 +1513,7 @@
       "speed": "Retry speed",
       "real": "As real",
       "fast": "60 times faster",
-      "time": "Simulated time {time}",
+      "time": "The time in api-sim: {time}",
       "timeHint": "Moving the time sends the retries that come due. All six vendors share this clock.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
@@ -1528,7 +1528,7 @@
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",
       "failedReset": "{vendor}'s data was not cleared",
-      "failedClock": "The simulated time was not changed",
+      "failedClock": "The time was not changed",
       "failedSpeed": "The retry speed was not changed"
     },
     "settings": {
@@ -1577,6 +1577,59 @@
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
         }
       }
+    },
+    "stage": {
+      "tab": "Preview",
+      "cast": "Play a customer",
+      "quick": "Quick phrases",
+      "other": "Something else",
+      "otherTitle": "Something else at {vendor}",
+      "openCast": "People and phrases",
+      "traffic": "What your app got and sent",
+      "empty": "Your app has received and sent nothing yet",
+      "emptyHint": "Do something on the phone and the result appears here.",
+      "chosen": "The chosen line",
+      "replay": "Send again",
+      "content": "See the content",
+      "close": "Close",
+      "failed": "This was not done",
+      "openTraffic": "App side"
+    },
+    "quick": {
+      "zalo": {
+        "size": "Do you still have the T-shirt in M?",
+        "hours": "What time do you open?",
+        "picture": "Send a picture"
+      },
+      "meta": {
+        "size": "Do you still have the T-shirt in M?",
+        "hours": "What time do you open?"
+      }
+    },
+    "calls": {
+      "zalo": {
+        "message": "App answered the customer",
+        "template": "App sent a template message",
+        "upload": "App uploaded a file",
+        "token": "App asked for a token",
+        "user": "App read the customer's profile",
+        "read": "App read the account's data",
+        "permission": "App opened the permission page"
+      },
+      "meta": {
+        "message": "App answered the customer",
+        "write": "App wrote to Meta",
+        "remove": "App removed something at Meta",
+        "read": "App read data"
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Screens of Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Facebook Page"
+      }
     }
   },
   "phones": {
@@ -1595,7 +1648,18 @@
       "more": "More",
       "record": "Record a voice message",
       "picture": "Send a picture",
-      "send": "Send"
+      "send": "Send",
+      "welcome": "{account} on Zalo",
+      "hello": "Hello {person}",
+      "ask": "I need some advice",
+      "screen": "Chat on Zalo",
+      "kinds": {
+        "image": "Picture",
+        "sticker": "Sticker",
+        "file": "File",
+        "location": "Location",
+        "template": "Template message"
+      }
     },
     "messenger": {
       "back": "Back",
@@ -1617,7 +1681,8 @@
       "seen": "Seen by the Page",
       "photo": "Picture",
       "replies": "Suggested replies",
-      "sentNow": "Sent"
+      "sentNow": "Sent",
+      "screen": "Messenger"
     },
     "instagram": {
       "back": "Back",
@@ -1635,8 +1700,10 @@
       "seen": "Seen",
       "photo": "Picture",
       "replies": "Suggested replies",
-      "facts": "{followers} followers · {posts, plural, one {# post} other {# posts}}",
-      "account": "{handle} · Instagram"
+      "facts": "{followers} followers",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
     },
     "facebook": {
       "back": "Back",
@@ -1663,13 +1730,8 @@
       "write": "Write a comment...",
       "send": "Send comment",
       "answering": "Replying to {name}",
-      "comments": "{count, plural, one {# comment} other {# comments}}"
-    },
-    "meta": {
-      "failed": "The simulator did not do it",
-      "failedTitle": "The message did not reach the app",
-      "failedDescription": "The webhook was not delivered. Check the webhook address of Meta, then send it again.",
-      "retry": "Send again"
+      "comments": "{count, plural, one {# comment} other {# comments}}",
+      "screen": "Facebook Page"
     }
   },
   "preview": {
@@ -1678,11 +1740,6 @@
     "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
-      "welcome": {
-        "title": "Tiệm Mẫu on Zalo",
-        "text": "Hello Nguyễn Thị An\nThe shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can.",
-        "act": "I need some advice"
-      },
       "lines": {
         "received": "We have your message, one moment please.",
         "ask": "Is the T-shirt left in M?",
@@ -1701,7 +1758,12 @@
         "order": "I will take one"
       }
     },
-    "handle": "tiem.mau",
+    "account": {
+      "name": "Tiệm Mẫu",
+      "kind": "Shop",
+      "greeting": "The shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can."
+    },
+    "person": "Nguyễn Thị An",
     "instagram": {
       "title": "Instagram"
     },

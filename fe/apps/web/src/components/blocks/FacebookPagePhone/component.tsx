@@ -145,7 +145,7 @@ interface PostProps extends FacebookPagePhoneBaseProps {
 }
 
 const Post = ({ props, on, post }: PostProps): ReactElement => (
-    <article className={FACEBOOK_PHONE.post}>
+    <article className={FACEBOOK_PHONE.post} data-enter={post.isNew}>
         <div className={FACEBOOK_PHONE.by}>
             <PhoneFace initials={props.initials} picture={props.logo} size={40} />
             <div className={FACEBOOK_PHONE.who}>
@@ -197,7 +197,7 @@ interface CommentProps extends FacebookPagePhoneBaseProps {
 }
 
 const Comment = ({ props, on, comment }: CommentProps): ReactElement => (
-    <div className={FACEBOOK_PHONE.comment} data-depth={comment.isReply ? "reply" : "top"}>
+    <div className={FACEBOOK_PHONE.comment} data-depth={comment.isReply ? "reply" : "top"} data-enter={comment.isNew}>
         <PhoneFace
             initials={comment.initial}
             picture={comment.isPage ? props.logo : null}

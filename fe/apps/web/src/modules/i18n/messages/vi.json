@@ -342,7 +342,7 @@
       "home": "Về Tổng quan"
     },
     "status": {
-      "forbidden": "Bộ giả lập từ chối yêu cầu này",
+      "forbidden": "api-sim từ chối yêu cầu này",
       "error": "Chưa gọi được API điều khiển",
       "retry": "Thử lại"
     },
@@ -705,7 +705,7 @@
       "settings": "Cấu hình",
       "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
-      "errorHint": "Máy chủ giả lập không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
+      "errorHint": "api-sim không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
       "empty": "Chưa có gì",
       "actionsError": "Chưa đọc được các việc làm thử"
     },
@@ -801,10 +801,6 @@
             }
           }
         },
-        "likes": {
-          "label": "Khách thích bài",
-          "role": "Khách thích một bài"
-        },
         "comments-edit": {
           "label": "Sửa bình luận",
           "fields": {
@@ -849,6 +845,10 @@
         },
         "verify": {
           "label": "Xác minh webhook"
+        },
+        "likes": {
+          "label": "Khách thích bài",
+          "role": "Khách thích một bài"
         }
       },
       "google": {
@@ -1314,9 +1314,9 @@
           "body": "App của bạn trả nội dung không đúng",
           "timeout": "App của bạn trả lời quá chậm",
           "connection": "Không kết nối được tới app của bạn",
-          "refused": "Máy chủ giả lập không gửi tới địa chỉ này"
+          "refused": "api-sim không gửi tới địa chỉ này"
         },
-        "next": "{vendor} gửi lại lúc {time} giờ giả lập.",
+        "next": "{vendor} gửi lại lúc {time}, giờ của api-sim.",
         "left": "Còn {count} lần theo lịch của {vendor}.",
         "leftGuess": "Còn {count} lần theo lịch api-sim tự đặt, vì {vendor} không công bố lịch.",
         "spent": "{vendor} không gửi lại nữa.",
@@ -1505,7 +1505,7 @@
       "needed": "Điền địa chỉ trước khi lưu."
     },
     "clock": {
-      "title": "Giờ giả lập và dữ liệu",
+      "title": "Giờ và dữ liệu",
       "summary": "{time}, {speed}",
       "unread": "Đang đọc giờ",
       "summaryReal": "gửi lại như thật",
@@ -1513,7 +1513,7 @@
       "speed": "Tốc độ gửi lại",
       "real": "Như thật",
       "fast": "Nhanh gấp 60",
-      "time": "Giờ giả lập {time}",
+      "time": "Giờ của api-sim: {time}",
       "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả sáu hãng.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
@@ -1528,7 +1528,7 @@
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",
       "failedReset": "Chưa xoá được dữ liệu {vendor}",
-      "failedClock": "Chưa đổi được giờ giả lập",
+      "failedClock": "Chưa đổi được giờ",
       "failedSpeed": "Chưa đổi được tốc độ gửi lại"
     },
     "settings": {
@@ -1577,6 +1577,59 @@
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
         }
       }
+    },
+    "stage": {
+      "tab": "Preview",
+      "cast": "Vào vai khách",
+      "quick": "Gửi nhanh",
+      "other": "Việc khác",
+      "otherTitle": "Việc khác ở {vendor}",
+      "openCast": "Vai và gửi nhanh",
+      "traffic": "App nhận và gửi",
+      "empty": "App chưa nhận hay gửi gì",
+      "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
+      "chosen": "Dòng đang chọn",
+      "replay": "Gửi lại",
+      "content": "Xem nội dung",
+      "close": "Đóng",
+      "failed": "Chưa làm được việc này",
+      "openTraffic": "Phía app"
+    },
+    "quick": {
+      "zalo": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Tiệm mở cửa mấy giờ?",
+        "picture": "Gửi một ảnh"
+      },
+      "meta": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Mấy giờ tiệm mở cửa?"
+      }
+    },
+    "calls": {
+      "zalo": {
+        "message": "App trả lời khách",
+        "template": "App gửi tin theo mẫu",
+        "upload": "App tải tệp lên",
+        "token": "App xin token",
+        "user": "App đọc hồ sơ khách",
+        "read": "App đọc dữ liệu OA",
+        "permission": "App mở trang xin quyền"
+      },
+      "meta": {
+        "message": "App đã trả lời khách",
+        "write": "App đã gửi lệnh tới Meta",
+        "remove": "App đã xoá trên Meta",
+        "read": "App đã đọc dữ liệu"
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Màn hình của Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Trang Facebook"
+      }
     }
   },
   "phones": {
@@ -1595,7 +1648,18 @@
       "more": "Thêm",
       "record": "Ghi âm",
       "picture": "Gửi ảnh",
-      "send": "Gửi"
+      "send": "Gửi",
+      "welcome": "{account} trên Zalo",
+      "hello": "Xin chào {person}",
+      "ask": "Tôi cần tư vấn",
+      "screen": "Trò chuyện trên Zalo",
+      "kinds": {
+        "image": "Ảnh",
+        "sticker": "Nhãn dán",
+        "file": "Tệp",
+        "location": "Vị trí",
+        "template": "Tin theo mẫu"
+      }
     },
     "messenger": {
       "back": "Quay lại",
@@ -1617,7 +1681,8 @@
       "seen": "Trang đã xem",
       "photo": "Ảnh",
       "replies": "Câu trả lời gợi ý",
-      "sentNow": "Đã gửi"
+      "sentNow": "Đã gửi",
+      "screen": "Messenger"
     },
     "instagram": {
       "back": "Quay lại",
@@ -1635,8 +1700,10 @@
       "seen": "Đã xem",
       "photo": "Ảnh",
       "replies": "Câu trả lời gợi ý",
-      "facts": "{followers} người theo dõi · {posts, plural, other {# bài viết}}",
-      "account": "{handle} · Instagram"
+      "facts": "{followers} người theo dõi",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
     },
     "facebook": {
       "back": "Quay lại",
@@ -1663,13 +1730,8 @@
       "write": "Viết bình luận...",
       "send": "Gửi bình luận",
       "answering": "Đang trả lời {name}",
-      "comments": "{count, plural, other {# bình luận}}"
-    },
-    "meta": {
-      "failed": "Máy giả lập chưa làm được",
-      "failedTitle": "Tin chưa đến được app",
-      "failedDescription": "Webhook chưa giao được. Xem lại địa chỉ webhook của Meta rồi gửi lại.",
-      "retry": "Gửi lại"
+      "comments": "{count, plural, other {# bình luận}}",
+      "screen": "Trang Facebook"
     }
   },
   "preview": {
@@ -1678,11 +1740,6 @@
     "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
-      "welcome": {
-        "title": "Tiệm Mẫu trên Zalo",
-        "text": "Xin chào Nguyễn Thị An\nTiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể.",
-        "act": "Tôi cần tư vấn"
-      },
       "lines": {
         "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
         "ask": "Áo thun còn size M không?",
@@ -1701,7 +1758,12 @@
         "order": "Mình lấy một chiếc"
       }
     },
-    "handle": "tiem.mau",
+    "account": {
+      "name": "Tiệm Mẫu",
+      "kind": "Cửa hàng",
+      "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
+    },
+    "person": "Nguyễn Thị An",
     "instagram": {
       "title": "Instagram"
     },

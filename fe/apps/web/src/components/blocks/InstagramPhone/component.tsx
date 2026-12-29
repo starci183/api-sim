@@ -1,11 +1,10 @@
-import { Fragment, Stack } from "@starci/grammar/common"
+import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneChatName } from "@/components/composites/PhoneChatName"
 import { PhoneChatReplies } from "@/components/composites/PhoneChatReplies"
 import { PhoneChatGroups } from "@/components/composites/PhoneChatGroups"
 import { PhoneChatTyping } from "@/components/composites/PhoneChatTyping"
 import { PhoneChatThread } from "@/components/frames/PhoneChatThread"
-import { PhoneDeliveryNote } from "@/components/composites/PhoneDeliveryNote"
 import { PhoneButton } from "@/components/composites/PhoneButton"
 import { PhoneFileButton } from "@/components/composites/PhoneFileButton"
 import { PhoneInput } from "@/components/composites/PhoneInput"
@@ -13,7 +12,7 @@ import { IosPhone } from "@/components/frames/IosPhone"
 import { PhoneForm } from "@/components/frames/PhoneForm"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
-import type { PhoneChatMessage, PhoneDeliveryNoteView, PhoneReply, PhoneScreen } from "@/modules/types"
+import type { PhoneChatMessage, PhoneReply, PhoneScreen } from "@/modules/types"
 import { INSTAGRAM_PHONE } from "./classNames"
 import "./instagram-phone.fragment.css"
 
@@ -56,7 +55,6 @@ export interface InstagramPhoneView {
     readonly replies: ReadonlyArray<PhoneReply>
     readonly draft: string
     readonly screen: PhoneScreen
-    readonly note: PhoneDeliveryNoteView
 }
 
 /** What the chat reports. */
@@ -65,7 +63,6 @@ export interface InstagramPhoneActions {
     readonly submit: () => void
     readonly tap: (title: string, payload: string) => void
     readonly sendPicture: (picture: string) => void
-    readonly retry: () => void
 }
 
 /** Props for {@link InstagramPhoneBase}. */
@@ -138,7 +135,8 @@ const Composer = ({ props, on }: InstagramPhoneBaseProps): ReactElement => (
     </PhoneForm>
 )
 
-const InstagramPhoneFace = (props: InstagramPhoneBaseProps): ReactElement => (
+/** Draws the chat as the person who writes sees it, on the screen of an iPhone. */
+export const InstagramPhoneBase = (props: InstagramPhoneBaseProps): ReactElement => (
     <Fragment reason="external: Instagram">
         <IosPhone screen={props.props.screen} tone="light">
             <div className={INSTAGRAM_PHONE.root}>
@@ -154,12 +152,4 @@ const InstagramPhoneFace = (props: InstagramPhoneBaseProps): ReactElement => (
             </div>
         </IosPhone>
     </Fragment>
-)
-
-/** Draws an Instagram direct message chat as the person who writes sees it, and what did not arrive under the phone. */
-export const InstagramPhoneBase = (props: InstagramPhoneBaseProps): ReactElement => (
-    <Stack gap="row">
-        <InstagramPhoneFace {...props} />
-        <PhoneDeliveryNote note={props.props.note} onRetry={props.on.retry} />
-    </Stack>
 )

@@ -1,4 +1,4 @@
-import { EmptyNotice, Link, Section, Stack, SurfaceCard } from "@starci/grammar/common"
+import { EmptyNotice, Link, Section, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { RESULT_TONES, WebhookCard, type WebhookCardWords } from "@/components/composites/WebhookCard"
@@ -70,26 +70,20 @@ type RowsProps = {
     readonly door: ReactElement
 }
 
-/** A short list of webhooks, or of transfers no webhook was made of, with the way to all of them at its foot. */
+/** A short list of webhooks, or of transfers no webhook was made of, with the way to all of them beside its name. */
 const Rows = (props: RowsProps): ReactElement => (
-    <SurfaceCard label={props.title}>
-        <Stack gap="section">
-            <Section
-                kind="list"
-                ariaLabel={props.title}
-                empty={null}
-                items={props.rows.map((row) => ({
-                    id: row.id,
-                    title: row.title,
-                    description: row.caption,
-                    badges: [
-                        { label: row.label, tone: props.isUnsent ? "warning" : RESULT_TONES[row.result] },
-                    ] as const,
-                }))}
-            />
-            {props.door}
-        </Stack>
-    </SurfaceCard>
+    <Section
+        kind="list"
+        title={props.title}
+        action={props.door}
+        empty={null}
+        items={props.rows.map((row) => ({
+            id: row.id,
+            title: row.title,
+            description: row.caption,
+            badges: [{ label: row.label, tone: props.isUnsent ? "warning" : RESULT_TONES[row.result] }] as const,
+        }))}
+    />
 )
 
 type NewestProps = VendorReceivedBaseProps & { readonly data: ReceivedData; readonly isLoading: boolean }
@@ -102,7 +96,6 @@ const Newest = ({ data, isLoading, props, on }: NewestProps): ReactElement | nul
         return (
             <Section title={props.words.title}>
                 <EmptyNotice
-                    frame="card"
                     message={data.isSilent ? silent : first}
                     description={data.isSilent ? silentHint : firstHint}
                 />

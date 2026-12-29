@@ -1,5 +1,3 @@
-import type { SimulationDelivery } from "./simulation"
-
 /** The two chat apps of Meta. */
 export type MetaChatApp = "messenger" | "instagram"
 
@@ -22,7 +20,6 @@ export interface MetaPhoneMessage {
     readonly text: string | null
     readonly attachments: ReadonlyArray<MetaPhoneAttachment>
     readonly at: string
-    readonly deliveryId: string | null
     readonly quickReplies?: ReadonlyArray<PhoneReply> | undefined
 }
 
@@ -59,18 +56,6 @@ export interface MetaPhonePost {
     readonly comments: ReadonlyArray<MetaPhoneComment>
 }
 
-/** What the phones read of the state of Meta at one shop. */
-export interface MetaPhoneState {
-    readonly conversations: ReadonlyArray<MetaPhoneConversation>
-    readonly posts: ReadonlyArray<MetaPhonePost>
-}
-
-/** The state of Meta at one shop and its webhooks. */
-export interface MetaPhoneView {
-    readonly state: MetaPhoneState | undefined
-    readonly deliveries: ReadonlyArray<SimulationDelivery>
-}
-
 /** One message as a phone draws it. */
 export interface PhoneChatMessage {
     readonly id: string
@@ -78,6 +63,8 @@ export interface PhoneChatMessage {
     readonly text: string | null
     /** The address of its picture, or null. */
     readonly picture: string | null
+    /** It arrived while the phone was on screen: it enters once. */
+    readonly isNew: boolean
 }
 
 /** What the runs of messages of a chat are drawn from. */
@@ -112,6 +99,7 @@ export interface PhoneComment {
     readonly isReply: boolean
     readonly text: string
     readonly when: string
+    readonly isNew: boolean
 }
 
 /** One post as the Page shows it. */
@@ -122,6 +110,7 @@ export interface PhonePost {
     readonly when: string
     readonly likes: number
     readonly isLiked: boolean
+    readonly isNew: boolean
     readonly comments: ReadonlyArray<PhoneComment>
 }
 
@@ -135,13 +124,4 @@ export interface PhoneCountedPost extends PhonePost {
 export interface PhonePerson {
     readonly initial: string
     readonly name: string
-}
-
-/** The note under a phone when a message did not reach the app. */
-export interface PhoneDeliveryNoteView {
-    readonly isShown: boolean
-    readonly title: string
-    readonly description: string
-    readonly retry: string
-    readonly isPending: boolean
 }

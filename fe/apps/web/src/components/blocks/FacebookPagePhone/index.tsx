@@ -2,32 +2,34 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useMetaPage } from "@/hooks/phone"
+import { initialsOf, useMetaPage } from "@/hooks/phone"
+import { useVendorAccount } from "@/hooks/sim"
 import { FacebookPagePhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** The shop whose Page it is, the first shop when left out; and what the message button does. */
-type FacebookPagePhoneProps = { readonly shop?: string; readonly onMessage?: () => void }
+/** Whether the Page is the played person's live one, and what the message button does. */
+type FacebookPagePhoneProps = { readonly isLive?: boolean; readonly onMessage?: () => void }
 
-/** The Page of a shop: what the app published and what the owner posted, with likes and comments as the played person. */
-export const FacebookPagePhone = (props: FacebookPagePhoneProps): ReactElement => {
+/** The Page of the shop: what the app published and what the owner posted, with likes and comments as the played person. */
+export const FacebookPagePhone = (props: FacebookPagePhoneProps): ReactElement | null => {
     const t = useTranslations("phones.facebook")
-    const sample = useTranslations("preview")
     const format = useFormatter()
-    const page = useMetaPage(props.shop)
+    const account = useVendorAccount("meta")
+    const page = useMetaPage(props.isLive === true, account.name)
+    if (page.isDown) return null
     return (
         <FacebookPagePhoneBase
             props={{
-                name: page.name,
-                logo: page.logo,
-                cover: page.cover,
-                initials: page.initial,
-                category: page.category,
-                description: page.description,
-                followers: format.number(page.followers, { notation: "compact" }),
-                isVerified: page.isVerified,
+                name: account.name,
+                logo: account.logo,
+                cover: account.cover,
+                initials: initialsOf(account.name),
+                category: account.kind,
+                description: account.description,
+                followers: format.number(account.followers, { notation: "compact" }),
+                isVerified: account.verified,
                 posts: page.posts?.map((post) => ({
                     ...post,
                     liked: post.likes === 0 ? "" : format.number(post.likes, { notation: "compact" }),
@@ -35,9 +37,9 @@ export const FacebookPagePhone = (props: FacebookPagePhoneProps): ReactElement =
                 })),
                 open: page.open,
                 answering: page.target === null ? null : t("answering", { name: page.target.author }),
-                me: page.me,
+                me: { name: page.person, initial: initialsOf(page.person) },
                 draft: page.draft,
-                screen: { label: sample("page.title"), clock: page.clock, battery: BATTERY },
+                screen: { label: t("screen"), clock: page.now, battery: BATTERY },
                 words: {
                     back: t("back"),
                     search: t("search"),

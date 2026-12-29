@@ -9,6 +9,7 @@ type PhonePictureProps = {
     readonly height: number
     readonly label: string
     readonly shape: PhonePictureShape
+    readonly isNew?: boolean
 }
 
 /** A picture inside a vendor's app, cut to fill its box. */
@@ -16,6 +17,7 @@ export const PhonePicture = (props: PhonePictureProps): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
         <svg
             className={PHONE_PICTURE[props.shape]}
+            data-enter={props.isNew}
             viewBox={`0 0 ${props.width} ${props.height}`}
             width={props.width}
             height={props.height}

@@ -330,3 +330,25 @@
     color: #737373;
     opacity: 1;
 }
+
+/* What arrives while the phone is on screen enters once. */
+.instagram-phone__bubble[data-enter="true"],
+.instagram-phone__picture[data-enter="true"],
+.instagram-phone__typing {
+    animation: instagram-phone-enter 200ms ease-out;
+}
+
+@keyframes instagram-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instagram-phone__bubble[data-enter="true"],
+    .instagram-phone__picture[data-enter="true"],
+    .instagram-phone__typing {
+        animation: none;
+    }
+}

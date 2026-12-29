@@ -58,6 +58,16 @@ export type {
     ConsentState,
     ConsentVendorId,
 } from "./consent"
+export type {
+    CastPerson,
+    NamedCall,
+    PreviewFilling,
+    PreviewScreenId,
+    PreviewScreens,
+    QuickAct,
+    TrafficRow,
+    VendorAccount,
+} from "./preview"
 export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
 export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"
 export type {
@@ -81,20 +91,15 @@ export type {
     McpToolsView,
 } from "./mcp"
 export type { PhoneScreen, SidedMessage } from "./phone"
-export type { SimulationShop } from "./shops"
 export type {
     MetaChatApp,
-    MetaPhoneComment,
     MetaPhoneConversation,
     MetaPhonePost,
-    MetaPhoneState,
-    MetaPhoneView,
     PhoneChatMessage,
     PhoneChatTalk,
     PhoneFaceView,
     PhoneComment,
     PhoneCountedPost,
-    PhoneDeliveryNoteView,
     PhonePerson,
     PhonePost,
     PhoneReply,

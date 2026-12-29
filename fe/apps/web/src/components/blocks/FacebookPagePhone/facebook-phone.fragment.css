@@ -412,3 +412,23 @@
     font-size: 15px;
     outline: none;
 }
+
+/* What arrives while the phone is on screen enters once. */
+.facebook-phone__post[data-enter="true"],
+.facebook-phone__comment[data-enter="true"] {
+    animation: facebook-phone-enter 200ms ease-out;
+}
+
+@keyframes facebook-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .facebook-phone__post[data-enter="true"],
+    .facebook-phone__comment[data-enter="true"] {
+        animation: none;
+    }
+}

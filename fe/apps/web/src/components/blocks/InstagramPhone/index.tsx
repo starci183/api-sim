@@ -2,50 +2,43 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { groupsBySide, useMetaChat } from "@/hooks/phone"
+import { groupsBySide, initialsOf, useMetaTalk, usePhoneDraft } from "@/hooks/phone"
+import { useVendorAccount } from "@/hooks/sim"
 import { InstagramPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** The shop whose account it is; the first shop when left out. */
-type InstagramPhoneProps = { readonly shop?: string }
+/** Whether the chat is the one of the played person, or an invented one that reads nothing and goes nowhere. */
+type InstagramPhoneProps = { readonly isLive?: boolean }
 
-/** The direct messages with a shop's Instagram account: what the person writes goes to the app, and its answers come back. */
-export const InstagramPhone = (props: InstagramPhoneProps): ReactElement => {
+/** The direct messages with the shop's Instagram account. */
+export const InstagramPhone = (props: InstagramPhoneProps): ReactElement | null => {
     const t = useTranslations("phones.instagram")
-    const sample = useTranslations("preview")
-    const meta = useTranslations("phones.meta")
     const format = useFormatter()
-    const chat = useMetaChat("instagram", props.shop)
+    const account = useVendorAccount("meta")
+    const talk = useMetaTalk("instagram", props.isLive === true)
+    const line = usePhoneDraft(talk.say)
+    const handle = account.handle === "" ? t("sampleHandle") : account.handle
+    if (talk.isDown) return null
     return (
         <InstagramPhoneBase
             props={{
-                name: chat.name,
-                handle: chat.handle,
-                account: t("account", { handle: chat.handle }),
-                facts: t("facts", {
-                    followers: format.number(chat.followers, { notation: "compact" }),
-                    posts: chat.posts,
-                }),
-                logo: chat.logo,
-                initials: chat.initial,
-                isVerified: chat.isVerified,
-                greeting: chat.greeting,
-                startedAt: chat.startedAt,
-                groups: groupsBySide(chat.messages),
-                isSeen: chat.isSeen && chat.isLastMine,
-                isTyping: chat.isTyping,
-                replies: chat.replies,
-                draft: chat.draft,
-                screen: { label: sample("instagram.title"), clock: chat.clock, battery: BATTERY },
-                note: {
-                    isShown: chat.failedDelivery !== null,
-                    title: meta("failedTitle"),
-                    description: meta("failedDescription"),
-                    retry: meta("retry"),
-                    isPending: chat.isPending,
-                },
+                name: account.name,
+                handle,
+                account: t("account", { handle }),
+                facts: t("facts", { followers: format.number(account.followers, { notation: "compact" }) }),
+                logo: account.logo,
+                initials: initialsOf(account.name),
+                isVerified: account.verified,
+                greeting: account.greeting,
+                startedAt: talk.startedAt,
+                groups: groupsBySide(talk.messages),
+                isSeen: talk.isSeen && talk.isLastMine,
+                isTyping: talk.isTyping,
+                replies: talk.replies,
+                draft: line.draft,
+                screen: { label: t("screen"), clock: talk.now, battery: BATTERY },
                 words: {
                     back: t("back"),
                     call: t("call"),
@@ -64,13 +57,7 @@ export const InstagramPhone = (props: InstagramPhoneProps): ReactElement => {
                     replies: t("replies"),
                 },
             }}
-            on={{
-                write: chat.write,
-                submit: chat.submit,
-                tap: chat.tap,
-                sendPicture: chat.sendPicture,
-                retry: () => (chat.failedDelivery === null ? undefined : chat.replay(chat.failedDelivery)),
-            }}
+            on={{ write: line.write, submit: line.submit, tap: talk.tap, sendPicture: talk.sendPicture }}
         />
     )
 }

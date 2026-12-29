@@ -26,14 +26,6 @@ export const getVendors = (): Promise<ReadonlyArray<SimulationVendorSummary>> =>
 export const getVendorView = (vendor: string): Promise<SimulationVendorView> =>
     callSimulation({ method: "GET", path: `/state/${encodeURIComponent(vendor)}`, answer: vendorView })
 
-/** `GET /_sim/state/:vendor?shop=`: one vendor as one shop is connected there. */
-export const getShopVendorView = (vendor: string, shop: string): Promise<SimulationVendorView> =>
-    callSimulation({
-        method: "GET",
-        path: `/state/${encodeURIComponent(vendor)}?shop=${encodeURIComponent(shop)}`,
-        answer: vendorView,
-    })
-
 /** `GET /_sim/origins`: the real hosts and the address that replaces each. */
 export const getOrigins = (): Promise<Readonly<Record<string, string>>> =>
     callSimulation({ method: "GET", path: "/origins", answer: z.record(z.string(), z.string()) })
