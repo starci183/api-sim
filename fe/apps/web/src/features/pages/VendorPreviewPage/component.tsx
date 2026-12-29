@@ -3,6 +3,9 @@ import type { ReactElement } from "react"
 import { BankPhone } from "@/components/blocks/BankPhone"
 import { GooglePlacePhone } from "@/components/blocks/GooglePlacePhone"
 import { PhoneZoom } from "@/components/blocks/PhoneZoom"
+import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
+import { InstagramPhone } from "@/components/blocks/InstagramPhone"
+import { MessengerPhone } from "@/components/blocks/MessengerPhone"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
@@ -43,6 +46,9 @@ const PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     "sepay-shop": <SepayListPhone />,
     google: <GooglePlacePhone />,
     tiktok: <TikTokPhone />,
+    messenger: <MessengerPhone isLive />,
+    instagram: <InstagramPhone isLive />,
+    facebook: <FacebookPagePhone isLive />,
 }
 
 /** Three columns where there is room; then the phone beside one column; then the phone alone, with two buttons that open the rest over it. */

@@ -59,7 +59,6 @@ export interface SepayListView {
 export interface SepayListActions {
     readonly open: (id: number) => void
     readonly close: () => void
-    readonly settle: (id: number) => void
 }
 
 /** Props for {@link SepayListPhoneBase}. */
@@ -81,11 +80,7 @@ const List = ({ props, on }: SepayListPhoneBaseProps): ReactElement => (
         ) : (
             <ul className={SEPAY_LIST.list}>
                 {props.rows.map((row) => (
-                    <li
-                        key={row.id}
-                        className={row.isNew ? SEPAY_LIST.arrived : undefined}
-                        onAnimationEnd={() => on.settle(row.id)}
-                    >
+                    <li key={row.id} data-enter={row.isNew}>
                         <button type="button" className={SEPAY_LIST.row} onClick={() => on.open(row.id)}>
                             <span className={SEPAY_LIST.line}>
                                 <PhoneFace initials={row.initials} size={22} />

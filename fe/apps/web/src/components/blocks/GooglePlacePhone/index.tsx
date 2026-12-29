@@ -1,9 +1,9 @@
 "use client"
 
-import { useFormatter, useNow, useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useArrivals, useGooglePlace } from "@/hooks/phone"
-import { useShops, useVendorAccount } from "@/hooks/sim"
+import { useShops, useSimulatedNow, useVendorAccount } from "@/hooks/sim"
 import { staticsUrl } from "@/modules/config"
 import { GooglePlacePhoneBase, type PlaceWords } from "./component"
 
@@ -14,7 +14,6 @@ const BATTERY = 73
 const wordsOf = (t: ReturnType<typeof useTranslations<"phones.google">>): PlaceWords => ({
     back: t("back"),
     reviews: t("reviews"),
-    rate: t("rate"),
     write: t("write"),
     owner: t("owner"),
     edit: t("edit"),
@@ -35,18 +34,18 @@ const BUILT_IN_SHOP = "tiem-mau"
 export const GooglePlacePhone = (): ReactElement | null => {
     const t = useTranslations("phones.google")
     const format = useFormatter()
-    const now = useNow({ updateInterval: 30_000 })
+    const now = useSimulatedNow() ?? ""
     const place = useGooglePlace()
     const account = useVendorAccount("google")
     const { shop } = useShops()
-    const arrivals = useArrivals(
+    const isNew = useArrivals(
         shop?.id ?? "",
         place.reviews?.map((each) => each.id),
     )
     const reviews = place.reviews ?? []
     const mean = reviews.reduce((sum, each) => sum + each.stars, 0) / Math.max(1, reviews.length)
     const ago = (at: string): string =>
-        format.relativeTime(new Date(at), new Date(Math.max(now.getTime(), Date.parse(at))))
+        format.relativeTime(new Date(at), new Date(Math.max(Date.parse(now) || 0, Date.parse(at))))
     const meanText = format.number(mean, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
     const starsLabel = (count: string): string => t("stars", { count })
     if (place.isDown) return null
@@ -75,7 +74,7 @@ export const GooglePlacePhone = (): ReactElement | null => {
                     const left = ago(review.updated)
                     return {
                         id: review.id,
-                        isNew: arrivals.isNew(review.id),
+                        isNew: isNew(review.id),
                         name,
                         initial: name.slice(0, 1).toUpperCase(),
                         stars: review.stars,
@@ -102,7 +101,6 @@ export const GooglePlacePhone = (): ReactElement | null => {
                 back: place.back,
                 publish: place.publish,
                 remove: place.remove,
-                settle: arrivals.settle,
             }}
         />
     )

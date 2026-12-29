@@ -316,6 +316,10 @@
 }
 
 /* The colours a glyph keeps whatever stands round it. */
+.site-ink-blue {
+    color: #0866ff;
+}
+
 .site-ink-white {
     color: #fff;
 }
@@ -354,4 +358,8 @@
 }
 .site-ios[data-ink="dark"] .site-ios__battery {
     fill: #fff;
+}
+
+.site-face__picture {
+    clip-path: circle(50%);
 }

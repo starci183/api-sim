@@ -52,7 +52,12 @@
     color: #fff;
     background: #fe2c55;
     font-weight: 600;
-    opacity: 0.5;
+    cursor: pointer;
+}
+
+.tiktok-phone__follow[aria-pressed="true"] {
+    color: #161823;
+    background: #efeff0;
 }
 
 .tiktok-phone__name {
@@ -203,7 +208,7 @@
 
 /* What comes while the screen is open moves in once. */
 @media (prefers-reduced-motion: no-preference) {
-    .tiktok-phone__arrived {
+    .tiktok-phone [data-enter="true"] {
         animation: tiktok-phone-enter 200ms ease-out;
     }
 }

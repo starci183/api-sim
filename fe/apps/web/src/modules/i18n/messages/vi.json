@@ -92,7 +92,8 @@
         "sales": "Bán hàng và thanh toán"
       },
       "collapse": "Thu nhỏ menu",
-      "expand": "Mở rộng menu"
+      "expand": "Mở rộng menu",
+      "lost": "Mất kết nối, đang nối lại"
     },
     "code": {
       "copy": "Chép",
@@ -864,6 +865,10 @@
             "picture": {
               "label": "Ảnh của bạn",
               "hint": "Thay ảnh mẫu, tối đa 1 MB."
+            },
+            "quickReply": {
+              "label": "Nút trả lời nhanh",
+              "hint": "Dữ liệu của nút khách vừa bấm."
             }
           }
         },
@@ -922,6 +927,10 @@
             "image": {
               "label": "Kèm ảnh mẫu",
               "hint": "Bài đăng có thêm một ảnh."
+            },
+            "picture": {
+              "label": "Ảnh của bài",
+              "hint": "Thay cho ảnh mẫu, tối đa 1 MB."
             }
           }
         },
@@ -935,6 +944,10 @@
         },
         "verify": {
           "label": "Xác minh webhook"
+        },
+        "likes": {
+          "label": "Khách thích bài",
+          "role": "Khách thích một bài"
         }
       },
       "google": {
@@ -1681,7 +1694,8 @@
       "failed": "Chưa làm được việc này",
       "openTraffic": "Phía app",
       "enlarge": "Phóng to",
-      "reduce": "Thu nhỏ"
+      "reduce": "Thu nhỏ",
+      "awaiting": "Chờ app trả lời"
     },
     "quick": {
       "zalo": {
@@ -1694,6 +1708,10 @@
         "plain": "Chuyển 50.000đ không mã đơn",
         "orderContent": "DH1003 thanh toán",
         "plainContent": "Chuyển tiền"
+      },
+      "meta": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Mấy giờ tiệm mở cửa?"
       }
     },
     "calls": {
@@ -1715,7 +1733,10 @@
         "reply": "App trả lời đánh giá",
         "unreply": "App gỡ câu trả lời",
         "reviews": "App đọc đánh giá",
-        "read": "App đọc dữ liệu Google"
+        "read": "App đọc dữ liệu Google",
+        "consent": "App xin chủ quán cho phép",
+        "token": "App lấy khoá truy cập",
+        "revoke": "App trả lại quyền truy cập"
       },
       "tiktok": {
         "publish": "App đăng video",
@@ -1723,6 +1744,12 @@
         "user": "App đọc hồ sơ",
         "token": "App xin token",
         "read": "App đọc dữ liệu TikTok"
+      },
+      "meta": {
+        "message": "App đã trả lời khách",
+        "write": "App đã gửi lệnh tới Meta",
+        "remove": "App đã xoá trên Meta",
+        "read": "App đã đọc dữ liệu"
       }
     },
     "setup": {
@@ -1907,6 +1934,14 @@
         "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
         "pictureSize": "Ảnh nặng quá 1 MB."
       }
+    },
+    "screens": {
+      "meta": {
+        "label": "Màn hình của Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Trang Facebook"
+      }
     }
   },
   "phones": {
@@ -1946,7 +1981,6 @@
       "unfollow": "Bỏ theo dõi",
       "info": "Thông tin",
       "profile": "Xem trang",
-      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
       "thread": "Cuộc trò chuyện Messenger",
       "add": "Thêm",
       "camera": "Chụp ảnh",
@@ -1955,7 +1989,13 @@
       "placeholder": "Nhắn tin",
       "emoji": "Biểu tượng cảm xúc",
       "like": "Thích",
-      "send": "Gửi"
+      "send": "Gửi",
+      "typing": "Trang đang gõ",
+      "seen": "Trang đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "sentNow": "Đã gửi",
+      "screen": "Messenger"
     },
     "bank": {
       "label": "App ngân hàng của khách",
@@ -2006,7 +2046,6 @@
       "label": "Địa điểm trên app bản đồ",
       "back": "Quay lại",
       "reviews": "Bài đánh giá",
-      "rate": "Xếp hạng và đánh giá",
       "write": "Viết bài đánh giá",
       "owner": "Phản hồi từ chủ sở hữu",
       "edit": "Sửa",
@@ -2034,7 +2073,57 @@
       "empty": "Chưa có video công khai nào",
       "watch": "Xem video {title}",
       "back": "Quay lại",
-      "next": "Video tiếp theo"
+      "next": "Video tiếp theo",
+      "followed": "Đang follow"
+    },
+    "instagram": {
+      "back": "Quay lại",
+      "call": "Gọi thoại",
+      "video": "Gọi video",
+      "profile": "Xem trang cá nhân",
+      "thread": "Tin nhắn",
+      "camera": "Máy ảnh",
+      "record": "Tin nhắn thoại",
+      "picture": "Gửi ảnh",
+      "emoji": "Nhãn dán",
+      "placeholder": "Nhắn tin...",
+      "send": "Gửi",
+      "typing": "Đang gõ",
+      "seen": "Đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "facts": "{followers} người theo dõi",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Quay lại",
+      "search": "Tìm kiếm",
+      "more": "Tùy chọn khác",
+      "followers": "người theo dõi",
+      "message": "Nhắn tin",
+      "follow": "Theo dõi",
+      "tabs": "Các mục của Trang",
+      "posts": "Bài viết",
+      "about": "Giới thiệu",
+      "photos": "Ảnh",
+      "empty": "Trang chưa có bài viết nào.",
+      "like": "Thích",
+      "comment": "Bình luận",
+      "share": "Chia sẻ",
+      "photo": "Ảnh của bài viết",
+      "cover": "Ảnh bìa",
+      "sheet": "Bình luận",
+      "close": "Đóng bình luận",
+      "author": "Tác giả",
+      "reply": "Trả lời",
+      "cancel": "Huỷ",
+      "write": "Viết bình luận...",
+      "send": "Gửi bình luận",
+      "answering": "Đang trả lời {name}",
+      "comments": "{count, plural, other {# bình luận}}",
+      "screen": "Trang Facebook"
     }
   },
   "preview": {
@@ -2066,6 +2155,12 @@
       "kind": "Cửa hàng",
       "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Trang Facebook"
+    }
   }
 }

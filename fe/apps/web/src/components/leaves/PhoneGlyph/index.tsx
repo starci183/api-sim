@@ -5,14 +5,17 @@ import { GOOGLE_GLYPHS, type GoogleGlyphName } from "./google"
 import type { GlyphDrawing } from "./drawing"
 import { TIKTOK_GLYPHS, type TiktokGlyphName } from "./tiktok"
 import { MESSENGER_GLYPHS, type MessengerGlyphName } from "./messenger"
+import { META_GLYPHS, type MetaGlyphName } from "./meta"
 import { ZALO_GLYPHS, type ZaloGlyphName } from "./zalo"
 
 /** A glyph by the app it belongs to and what it means there. */
-export type PhoneGlyphName = MessengerGlyphName | ZaloGlyphName | BankGlyphName | GoogleGlyphName | TiktokGlyphName
+export type PhoneGlyphName =
+    MessengerGlyphName | MetaGlyphName | ZaloGlyphName | BankGlyphName | GoogleGlyphName | TiktokGlyphName
 
 const DRAWINGS: Readonly<Record<PhoneGlyphName, GlyphDrawing>> = {
     ...ZALO_GLYPHS,
     ...MESSENGER_GLYPHS,
+    ...META_GLYPHS,
     ...BANK_GLYPHS,
     ...GOOGLE_GLYPHS,
     ...TIKTOK_GLYPHS,

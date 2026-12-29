@@ -1,10 +1,10 @@
 "use client"
 
-import { useGetSimClockSwr } from "@/hooks/swr"
 import type { VendorId } from "@/modules/config"
 import type { SimulationActionBody } from "@/modules/types"
 import { useCurrentProfile } from "./useCurrentProfile"
 import { useLogWords } from "./useLogWords"
+import { useSimulatedNow } from "./useSimulatedNow"
 import { useVendorDeed } from "./useVendorDeed"
 import { useVendorView } from "./useVendorView"
 
@@ -31,7 +31,7 @@ export const usePhoneWorld = (vendor: VendorId, isLive: boolean): PhoneWorld => 
     const { profile } = useCurrentProfile()
     const { view, slot } = useVendorView(vendor, isLive)
     const { run } = useVendorDeed(vendor, isLive)
-    const now = useGetSimClockSwr(isLive).data?.now
+    const now = useSimulatedNow(isLive)
     return {
         isDown: slot.isError === true,
         personId: profile?.id ?? "",

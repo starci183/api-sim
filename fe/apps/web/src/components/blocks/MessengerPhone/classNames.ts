@@ -22,4 +22,12 @@ export const MESSENGER_PHONE = {
     bubble: "messenger-phone__bubble",
     sent: "messenger-phone__sent",
     box: "messenger-phone__box",
+    replies: "messenger-phone__replies",
+    reply: "messenger-phone__reply",
+    typing: "messenger-phone__typing",
+    dot: "messenger-phone__dot",
+    seen: "messenger-phone__seen",
+    greeting: "messenger-phone__greeting",
+    tick: "messenger-phone__tick",
+    picture: "messenger-phone__picture",
 } as const

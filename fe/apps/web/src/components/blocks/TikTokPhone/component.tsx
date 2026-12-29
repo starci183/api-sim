@@ -42,6 +42,7 @@ export interface TiktokFilm {
 export interface TiktokWords {
     readonly loading: string
     readonly follow: string
+    readonly followed: string
     readonly empty: string
     readonly back: string
     readonly next: string
@@ -56,6 +57,8 @@ export interface TiktokPhoneView {
     readonly isLoading: boolean
     readonly name: string
     readonly initials: string
+    readonly logo: string | null
+    readonly isFollowed: boolean
     readonly handle: string
     readonly bio: string
     readonly counts: ReadonlyArray<TiktokCount>
@@ -69,7 +72,7 @@ export interface TiktokPhoneActions {
     readonly watch: (videoId: string) => void
     readonly next: () => void
     readonly close: () => void
-    readonly settle: (videoId: string) => void
+    readonly follow: () => void
 }
 
 /** Props for {@link TikTokPhoneBase}. */
@@ -78,7 +81,7 @@ export type TikTokPhoneBaseProps = { readonly props: TiktokPhoneView; readonly o
 const Profile = ({ props, on }: TikTokPhoneBaseProps): ReactElement => (
     <>
         <span className={TIKTOK_PHONE.face}>
-            <PhoneFace initials={props.initials} size={96} />
+            <PhoneFace initials={props.initials} size={96} picture={props.logo} />
         </span>
         <p className={TIKTOK_PHONE.handle}>{props.handle}</p>
         <ul className={TIKTOK_PHONE.counts}>
@@ -89,20 +92,16 @@ const Profile = ({ props, on }: TikTokPhoneBaseProps): ReactElement => (
                 </li>
             ))}
         </ul>
-        {/* the simulator has no following to do, so the button only stands there */}
-        <button type="button" className={TIKTOK_PHONE.follow} disabled>
-            {props.words.follow}
+        {/* the vendor has no call that follows, so the press stays on this screen */}
+        <button type="button" className={TIKTOK_PHONE.follow} aria-pressed={props.isFollowed} onClick={on.follow}>
+            {props.isFollowed ? props.words.followed : props.words.follow}
         </button>
         <p className={TIKTOK_PHONE.name}>{props.name}</p>
         <p className={TIKTOK_PHONE.bio}>{props.bio}</p>
         {props.cells.length === 0 ? <p className={TIKTOK_PHONE.none}>{props.words.empty}</p> : null}
         <ul className={TIKTOK_PHONE.grid}>
             {props.cells.map((cell) => (
-                <li
-                    key={cell.id}
-                    className={cell.isNew ? TIKTOK_PHONE.arrived : undefined}
-                    onAnimationEnd={() => on.settle(cell.id)}
-                >
+                <li key={cell.id} data-enter={cell.isNew}>
                     <button
                         type="button"
                         className={TIKTOK_PHONE.cell}

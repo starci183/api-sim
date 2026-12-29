@@ -368,6 +368,18 @@
     },
     "preview/bank-picker": {
       "status": "drafted"
+    },
+    "preview/messenger": {
+      "status": "drafted"
+    },
+    "preview/instagram": {
+      "status": "drafted"
+    },
+    "preview/page": {
+      "status": "drafted"
+    },
+    "frame/connection-lost": {
+      "status": "drafted"
     }
   }
 }

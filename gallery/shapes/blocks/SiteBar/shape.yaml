@@ -16,6 +16,11 @@ parts:
     component: Badge
     pick: none
     why: Câu cố định của mọi trang, không đóng được; ở điện thoại là dòng nhỏ dưới tên trang
+  lost:
+    title: Câu mất kết nối, chỉ hiện khi luồng thay đổi bị đứt
+    component: Badge
+    pick: none
+    why: Trang tự nối lại nên không có nút; ở điện thoại nó đứng chỗ câu GIẢ LẬP cho tới khi nối lại được
   shop:
     title: Cửa hàng đang xem
     component: Avatar
@@ -46,6 +51,10 @@ shapes:
     has: [page-name, warning, shop, person]
     loading: false
     widths: [390]
+  lost:
+    title: Mất kết nối
+    has: [brand, lost, warning, shop, person]
+    loading: false
 considered:
   - option: Mọi nơi của công cụ nằm trên thanh trên
     chosen: false

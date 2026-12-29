@@ -19,12 +19,17 @@ export interface TiktokShop {
     /** Goes on to the next video, and round to the first. */
     readonly next: () => void
     readonly close: () => void
+    /** Whether the played person pressed "follow" on this screen. */
+    readonly isFollowed: boolean
+    readonly follow: () => void
 }
 
 /** Reads TikTok for the shop on screen. */
 export const useTiktokShop = (): TiktokShop => {
     const world = usePhoneWorld("tiktok", true)
     const [openId, setOpenId] = useState("")
+    const [followers, setFollowers] = useState<ReadonlyArray<string>>([])
+    const isFollowed = followers.includes(world.personId)
     const shop = tiktokShopOf(world.state)
     const videos = shop?.videos
     const at = videos?.findIndex((each) => each.id === openId) ?? -1
@@ -39,5 +44,8 @@ export const useTiktokShop = (): TiktokShop => {
         watch: setOpenId,
         next: () => setOpenId(videos?.[(at + 1) % videos.length]?.id ?? ""),
         close: () => setOpenId(""),
+        isFollowed,
+        follow: () =>
+            setFollowers(isFollowed ? followers.filter((id) => id !== world.personId) : [...followers, world.personId]),
     }
 }

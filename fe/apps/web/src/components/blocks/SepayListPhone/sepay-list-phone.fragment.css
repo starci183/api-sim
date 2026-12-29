@@ -152,7 +152,7 @@
 
 /* What comes while the screen is open moves in once. */
 @media (prefers-reduced-motion: no-preference) {
-    .sepay-list-phone__arrived {
+    .sepay-list-phone [data-enter="true"] {
         animation: sepay-list-phone-enter 200ms ease-out;
     }
 }

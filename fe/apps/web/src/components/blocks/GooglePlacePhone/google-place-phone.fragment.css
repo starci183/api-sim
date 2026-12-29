@@ -231,7 +231,7 @@
 
 /* What comes while the screen is open moves in once. */
 @media (prefers-reduced-motion: no-preference) {
-    .google-place-phone__arrived {
+    .google-place-phone [data-enter="true"] {
         animation: google-place-phone-enter 200ms ease-out;
     }
 }

@@ -20,6 +20,5 @@ export const GOOGLE_PLACE = {
     acts: "google-place-phone__acts",
     header: "google-place-phone__header",
     field: "google-place-phone__field",
-    arrived: "google-place-phone__arrived",
     logo: "google-place-phone__logo",
 } as const
