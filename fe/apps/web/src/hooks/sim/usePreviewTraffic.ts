@@ -32,7 +32,12 @@ const isTraffic = ({ entry }: LoggedCall): boolean => entry.kind !== "control"
 const callName = (entry: SimulationLogEntry, calls: ReadonlyArray<NamedCall>): string => {
     const [named] = calls
         .filter((call) => call.method === entry.method && entry.target.startsWith(call.path))
-        .toSorted((one, other) => other.path.length - one.path.length)
+        .filter((call) => call.holds === undefined || `${entry.target} ${entry.requestBody}`.includes(call.holds))
+        .toSorted(
+            (one, other) =>
+                Number(other.holds !== undefined) - Number(one.holds !== undefined) ||
+                other.path.length - one.path.length,
+        )
     return named?.label ?? `${entry.method} ${entry.target}`
 }
 
