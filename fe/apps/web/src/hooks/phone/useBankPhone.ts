@@ -1,7 +1,7 @@
 "use client"
 
-import { useTranslations } from "next-intl"
-import { bankMoneyOf, groupedOf, spellOf } from "@/modules/banks"
+import { useFormatter, useTranslations } from "next-intl"
+import { bankMoneyOf, daysOf, groupedOf, spellOf } from "@/modules/banks"
 import { staticsUrl } from "@/modules/config"
 import { qrCellsOf, vietQrOf } from "@/modules/qr"
 import type { BankActions, BankPhoneView } from "@/modules/types"
@@ -29,6 +29,7 @@ const numberOf = (personId: string): string =>
 /** The customer's bank app, live: a transfer made here is one SePay sees. Nothing while the simulator does not answer. */
 export const useBankPhone = (): BankPhoneModel | undefined => {
     const t = useTranslations("phones.bank")
+    const format = useFormatter()
     const book = useSepayBook()
     const app = useBankApp(book)
     const { theme } = app
@@ -80,6 +81,16 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
             isPending: app.isSending,
             receipt,
             history,
+            days: daysOf(history),
+            today: format.dateTime(new Date(book.instant()), {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hourCycle: "h23",
+            }),
         },
         on,
     }

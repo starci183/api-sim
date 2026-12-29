@@ -37,12 +37,36 @@ export type BankGlyphName =
     | "bank/search"
     | "bank/home"
     | "bank/user"
+    | "bank/joined"
+    | "bank/qr"
+    | "bank/image"
+    | "bank/dot"
+    | "bank/rocket"
+    | "bank/warning"
+    | "bank/menu"
+    | "bank/bot"
+    | "bank/star"
+    | "bank/incoming"
+    | "bank/outgoing"
 
 /** A glyph of the bank app drawn by one line on a square of 28 points. */
 const lined = (path: string): GlyphDrawing => ({ width: 28, height: 28, stroke: 2, shapes: <path d={path} /> })
 
 /** The glyphs of the bank app and of the SePay list. */
 export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
+    "bank/joined": lined("m8 9 6 6 6-6M8 16l6 6 6-6"),
+    "bank/qr": lined("M4 4h7v7H4zM17 4h7v7h-7zM4 17h7v7H4zM17 17h3v3h-3zM24 17v7h-4"),
+    "bank/image": lined("M4 6h20v16H4zM9 10a2 2 0 1 0 .1 0M4 20l7-6 5 5 3-3 5 5"),
+    "bank/dot": lined("M14 8a6 6 0 1 0 .1 0"),
+    "bank/rocket": lined(
+        "M17 4c4 0 7 0 7 0s0 3 0 7c0 5-6 9-9 11l-9-9c2-3 6-9 11-9zM17 11a1.5 1.5 0 1 0 .1 0M7 18l-3 6 6-3",
+    ),
+    "bank/warning": lined("M14 4 26 24H2zM14 11v7M14 21v.5"),
+    "bank/menu": lined("M5 8h18M5 14h18M5 20h18"),
+    "bank/bot": lined("M6 10h16v12H6zM14 5v5M10 15v2M18 15v2M3 14v5M25 14v5"),
+    "bank/star": lined("m14 3 3.3 7.3 7.9.8-5.9 5.3 1.7 7.8-7-4-7 4 1.7-7.8-5.9-5.3 7.9-.8z"),
+    "bank/incoming": lined("M20 8 8 20M8 10v10h10"),
+    "bank/outgoing": lined("M8 20 20 8M10 8h10v10"),
     "bank/bill": lined("M7 3h14v22l-3.5-2-3.5 2-3.5-2-3.5 2zM11 10h6M11 15h6"),
     "bank/topup": lined("M8 3h12v22H8zM12 21h4"),
     "bank/save": lined("M5 13a9 7 0 1 0 18 0 9 7 0 1 0-18 0M10 19v5M18 19v5"),

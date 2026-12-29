@@ -2153,7 +2153,53 @@
         "tpbank": "Ngân hàng TMCP Tiên Phong",
         "vpbank": "Ngân hàng TMCP Việt Nam Thịnh Vượng"
       },
-      "transferWords": "{name} chuyen tien"
+      "transferWords": "{name} chuyen tien",
+      "own": {
+        "bidv": {
+          "words": {
+            "title_scan": "Quét mã QR",
+            "title_form": "Thông tin chuyển tiền",
+            "title_confirm": "Xác nhận giao dịch",
+            "greeting": "Chào buổi sáng!",
+            "method": "Hình thức chuyển tiền",
+            "methodValue": "Chuyển nhanh 24/7",
+            "fee": "Phí giao dịch",
+            "reviewInfo": "Vui lòng kiểm tra thông tin trước khi xác nhận giao dịch",
+            "reference": "Mã giao dịch",
+            "tabAll": "Tất cả",
+            "cardService": "Dịch vụ thẻ",
+            "sourceShort": "TK nguồn:",
+            "balanceShort": "Số dư:",
+            "bankHint": "Ngân hàng thụ hưởng",
+            "numberHint": "Số tài khoản thụ hưởng",
+            "amountName": "Số tiền chuyển (VND)",
+            "categoryName": "Danh mục chi tiêu",
+            "category_food": "Nhà hàng quán ăn",
+            "category_snack": "Tiêu vặt",
+            "category_clothes": "Quần áo và phụ kiện",
+            "category_other": "Khác",
+            "payeeAccount": "Tài khoản thụ hưởng",
+            "payeeName": "Tên người thụ hưởng",
+            "payeeBank": "Ngân hàng thụ hưởng",
+            "debit": "Số tiền trích nợ",
+            "bookTitle": "Toàn bộ GD tại BIDV",
+            "filter": "Bộ lọc",
+            "txCode": "Mã GD",
+            "txSum": "Số tiền giao dịch",
+            "report": "Báo nợ báo có",
+            "scanHelp": "Quét mã QR để thực hiện thanh toán, rút tiền mặt, chuyển tiền song phương, hoặc napas247",
+            "scanPick": "Chọn từ ảnh",
+            "scanMine": "Tạo QR nhận tiền"
+          },
+          "acts": {
+            "gift": "Đổi quà",
+            "scan": "Quét QR",
+            "places": "Trang chủ",
+            "products": "Sản phẩm",
+            "settings": "Cài đặt"
+          }
+        }
+      }
     },
     "sepay": {
       "label": "SePay của cửa hàng",

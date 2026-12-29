@@ -103,8 +103,8 @@
 }
 
 .bank-phone[data-bank="bidv"] {
-    --bank-phone-page: #f4f9f7;
-    --bank-phone-main: #014b4b;
+    --bank-phone-page: #eef5f3;
+    --bank-phone-main: #015354;
     --bank-phone-button: #015354;
     --bank-phone-head: linear-gradient(160deg, #014b4b, #095a59);
     --bank-phone-head-ink: #fff;

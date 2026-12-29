@@ -2153,7 +2153,53 @@
         "tpbank": "Ngân hàng TMCP Tiên Phong",
         "vpbank": "Ngân hàng TMCP Việt Nam Thịnh Vượng"
       },
-      "transferWords": "{name} chuyen tien"
+      "transferWords": "{name} chuyen tien",
+      "own": {
+        "bidv": {
+          "words": {
+            "title_scan": "Scan QR",
+            "title_form": "Transfer details",
+            "title_confirm": "Confirm the transaction",
+            "greeting": "Good morning!",
+            "method": "Transfer type",
+            "methodValue": "Instant 24/7",
+            "fee": "Fee",
+            "reviewInfo": "Please check the details before you confirm",
+            "reference": "Transaction code",
+            "tabAll": "All",
+            "cardService": "Card services",
+            "sourceShort": "From:",
+            "balanceShort": "Balance:",
+            "bankHint": "Receiving bank",
+            "numberHint": "Receiving account number",
+            "amountName": "Amount (VND)",
+            "categoryName": "Spending category",
+            "category_food": "Dining",
+            "category_snack": "Small spending",
+            "category_clothes": "Clothes and accessories",
+            "category_other": "Other",
+            "payeeAccount": "Receiving account",
+            "payeeName": "Recipient name",
+            "payeeBank": "Receiving bank",
+            "debit": "Amount debited",
+            "bookTitle": "All BIDV transactions",
+            "filter": "Filter",
+            "txCode": "Ref",
+            "txSum": "Amount",
+            "report": "Debit and credit notice",
+            "scanHelp": "Scan a QR code to pay, withdraw cash, transfer between accounts or by napas247",
+            "scanPick": "Choose a picture",
+            "scanMine": "Make a receiving QR"
+          },
+          "acts": {
+            "gift": "Rewards",
+            "scan": "Scan QR",
+            "places": "Home",
+            "products": "Products",
+            "settings": "Settings"
+          }
+        }
+      }
     },
     "sepay": {
       "label": "The shop's SePay",

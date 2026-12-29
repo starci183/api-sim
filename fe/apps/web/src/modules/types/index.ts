@@ -62,6 +62,7 @@ export type {
     BankId,
     BankAct,
     BankBarItem,
+    BankDay,
     BankEntry,
     BankFlow,
     BankPayee,

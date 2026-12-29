@@ -21,8 +21,20 @@ export const useBankHistory = (app: BankApp, when: (at: string) => string, now: 
     const dayOf = (at: string): string =>
         format.dateTime(new Date(at), { day: "2-digit", month: "2-digit", year: "numeric" })
     const isLedger = theme.flow.history === "account"
+    const clockOf = (at: string): string =>
+        format.dateTime(new Date(at), { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    // what was left once a transfer had gone: the money at the start, less it and every one before it
+    const afterOf = (sent: BankSent): string => {
+        const since = app.sent.slice(app.sent.findIndex((each) => each.code === sent.code))
+        return bankMoneyOf(
+            theme,
+            since.reduce((left, each) => left - each.amount, app.opening),
+        )
+    }
     const lineOf = (sent: BankSent): BankLine => ({
         ...sent,
+        clock: clockOf(sent.at),
+        after: afterOf(sent),
         title: theme.id === "momo" ? t("sentTo", { holder: sent.holder, bank: sent.bank }) : sent.holder,
         isIn: false,
         amount: isLedger ? `- ${bankMoneyOf(theme, sent.amount)}` : bankMoneyOf(theme, -sent.amount),
@@ -43,6 +55,8 @@ export const useBankHistory = (app: BankApp, when: (at: string) => string, now: 
                       content: t("opening"),
                       amount: isLedger ? `+ ${bankMoneyOf(theme, app.opening)}` : `+${bankMoneyOf(theme, app.opening)}`,
                       time: "",
+                      clock: "",
+                      after: bankMoneyOf(theme, app.opening),
                       date: dayOf(app.sent.at(-1)?.at ?? now),
                   },
               ]

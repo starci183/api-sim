@@ -164,6 +164,16 @@ export interface BankLine {
     readonly time: string
     /** The day, written out. */
     readonly date: string
+    /** The time of day with its seconds. */
+    readonly clock: string
+    /** The money left after this line, written as the bank writes it; empty where the list does not keep it. */
+    readonly after: string
+}
+
+/** The transfers of one day. */
+export interface BankDay {
+    readonly date: string
+    readonly lines: ReadonlyArray<BankLine>
 }
 
 /** A bank of the list a receiver's bank is picked from. */
@@ -305,6 +315,8 @@ export interface BankWords {
     readonly sourceBalance: string
     readonly qr: string
     readonly acts: Readonly<Record<BankAct, string>>
+    /** The words only one bank writes, by name; empty for a bank that has none. */
+    readonly own: Readonly<Record<string, string>>
 }
 
 /** What the bank app shows. */
@@ -355,6 +367,10 @@ export interface BankView {
     readonly receipt: BankLine | undefined
     /** The newest first. */
     readonly history: ReadonlyArray<BankLine>
+    /** The history, under the day each line was made. */
+    readonly days: ReadonlyArray<BankDay>
+    /** Today, day and time with seconds, by the time of api-sim. */
+    readonly today: string
 }
 
 /** What the bank app reports. */
