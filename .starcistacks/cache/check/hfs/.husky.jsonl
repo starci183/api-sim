@@ -1,2 +1,2 @@
-{"data":{},"findings":[],"hash":"69dfef9b8c7fbe18f60df857661e98faeb9e0af4ffa6ef56e4c67bc371bc1f71","path":".husky/pre-commit","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"22e898f76f028ccb59ee9099c8b5ab35b07475acea3875d02db0f6b5f789d60e","path":".husky/pre-push","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"f94b57e31d2c09ae1a3a8cf5dba217d3f380134d2897080b0fef369987d2500d","path":".husky/pre-commit","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"3be13f147096e73f44dc7bc8b1f7f040f41bd5bf564b114eaee6df699f680c1d","path":".husky/pre-push","step":"file-rules","under":"268530574616a3da"}
