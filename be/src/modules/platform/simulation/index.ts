@@ -17,6 +17,7 @@ export { SIMULATION_MESSAGES } from "./messages/simulation.messages"
 export { ControlApi } from "./control-api.decorators"
 export { ControlOriginGuard } from "./control-origin.guard"
 export { parseSimulationConfig } from "./simulation.config"
+export { queryFlagOf } from "./log-filter.policy"
 export type {
     SimulationMode,
     SimulationErrorKind,
