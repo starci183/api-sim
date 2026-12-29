@@ -37,7 +37,10 @@ export const SimulationLog = (props: SimulationLogProps): ReactElement => {
         <SimulationLogBase
             shape={isOneVendor ? "vendor" : "all"}
             props={{
-                words: { ...copy.words, caption: lines === undefined ? "" : copy.captionOf(lines.rows.length) },
+                words: {
+                    ...copy.words,
+                    caption: lines === undefined || lines.rows.length === 0 ? "" : copy.captionOf(lines.rows.length),
+                },
                 lines: isBare && !isOneVendor ? { isEmpty: true } : log.slot,
                 labels: { ...labelsOf(copy.words.emptyTitle), error: copy.errorTitle },
                 filters: {

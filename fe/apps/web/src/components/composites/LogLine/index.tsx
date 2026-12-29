@@ -37,6 +37,7 @@ const blocksOf = (fold: LogFold, codeLabels: Partial<CodeBlockLabels>): ReactEle
                 language={block.language}
                 labels={codeLabels}
                 maxLines={20}
+                lineNumbers={false}
             />
         ))}
     </Stack>
@@ -46,7 +47,9 @@ const blocksOf = (fold: LogFold, codeLabels: Partial<CodeBlockLabels>): ReactEle
 export const LogLine = (props: LogLineProps): ReactElement => (
     <Stack gap="section">
         <Stack gap="row" align="start">
-            <Heading level={3}>{props.detail.verdict}</Heading>
+            <Heading level={2} scale="title">
+                {props.detail.verdict}
+            </Heading>
             {props.detail.tries === "" ? null : <Text tone="muted">{props.detail.tries}</Text>}
             {props.onReplay === undefined || props.detail.replayId === "" ? null : (
                 <Button

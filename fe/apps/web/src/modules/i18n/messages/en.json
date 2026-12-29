@@ -203,7 +203,7 @@
       "everyVendor": "All vendors",
       "search": "Search by target",
       "clearSearch": "Clear search",
-      "failedOnly": "Failures only",
+      "failedOnly": "Failures\u00a0only",
       "loadOlder": "Load older lines",
       "caption": "Lines: {count}, newest first",
       "noMatch": "No line matches the filters.",

@@ -1,4 +1,4 @@
-import { Cluster, SearchField, Select, Switch, Tabs, Text } from "@starci/grammar/common"
+import { Cluster, Grid, SearchField, Select, Switch, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
 import type { LogRowView } from "@/modules/types"
@@ -53,7 +53,6 @@ export const LogToolbar = (props: LogToolbarProps): ReactElement => {
             <Switch
                 label={props.failedLabel}
                 isLabelHidden
-                kind="compact"
                 isSelected={props.isFailedOnly}
                 onSelectedChange={props.onFailedOnly}
                 isLoading={props.isLoading}
@@ -78,14 +77,14 @@ export const LogToolbar = (props: LogToolbarProps): ReactElement => {
                 value={props.query}
                 onValueChange={props.onSearch}
                 clearLabel={props.clearLabel}
-                measure="toolbar"
                 isLoading={props.isLoading}
             />
             {props.isPhone ? (
-                <Cluster gap="row" align="center" justify="between" wrap={false}>
+                // Two equal columns: the filter row sizes a wrapper to its content, and a switch measures too short there.
+                <Grid kind="cards" size="tile" columns={2} gap="inline" align="start">
                     {select}
                     {failed}
-                </Cluster>
+                </Grid>
             ) : (
                 <>
                     {select}

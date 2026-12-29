@@ -58,14 +58,12 @@ const resultCell = (row: LogRowView): ReactElement =>
 
 /** The call on one line, cut where the room ends; the open line shows it whole. */
 const actionCell = (row: LogRowView): ReactElement => (
-    <Cluster gap="inline" wrap={false}>
+    <Text as="span" mono overflow="truncate">
         <Text as="span" mono isStrong>
             {row.method}
-        </Text>
-        <Text as="span" mono overflow="truncate">
-            {row.target}
-        </Text>
-    </Cluster>
+        </Text>{" "}
+        {row.target}
+    </Text>
 )
 
 /**

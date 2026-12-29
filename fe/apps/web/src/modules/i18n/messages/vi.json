@@ -203,7 +203,7 @@
       "everyVendor": "Mọi hãng",
       "search": "Tìm theo đích",
       "clearSearch": "Xoá ô tìm",
-      "failedOnly": "Chỉ lỗi",
+      "failedOnly": "Chỉ\u00a0lỗi",
       "loadOlder": "Xem dòng cũ hơn",
       "caption": "{count} dòng, mới nhất ở trên",
       "noMatch": "Không có dòng nào khớp bộ lọc.",
