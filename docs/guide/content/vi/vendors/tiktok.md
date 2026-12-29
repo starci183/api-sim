@@ -6,16 +6,18 @@ Giả lập Login Kit, Display API và Content Posting API của TikTok. Tài kh
 
 ## Cài đặt
 
-| Khoá           | Mặc định | Ý nghĩa                                  |
-| -------------- | -------- | ---------------------------------------- |
-| `clientKey`    | sinh sẵn | Id ứng dụng (`sim_ck_...`)               |
-| `clientSecret` | sinh sẵn | Bí mật, cũng ký webhook (`sim_cs_...`)   |
-| `audited`      | `false`  | Chưa duyệt thì chỉ đăng được `SELF_ONLY` |
-| `autoFinish`   | `true`   | Bài đăng tự xong sau 5 giây              |
+Mở **TikTok** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Địa chỉ nhận webhook nằm ở ô **Địa chỉ webhook**; để trống thì không gửi gì.
+
+| Khoá           | Trên màn hình            | Mặc định | Ý nghĩa                                  |
+| -------------- | ------------------------ | -------- | ---------------------------------------- |
+| `clientKey`    | **Client Key**           | sinh sẵn | Id ứng dụng (`sim_ck_...`)               |
+| `clientSecret` | **Client Secret**        | sinh sẵn | Bí mật, cũng ký webhook (`sim_cs_...`)   |
+| `audited`      | **App đã được duyệt**    | `false`  | Chưa duyệt thì chỉ đăng được `SELF_ONLY` |
+| `autoFinish`   | **Tự hoàn tất bài đăng** | `true`   | Bài đăng tự xong sau 5 giây              |
 
 ## Đăng nhập và cấp quyền
 
-`GET /v2/auth/authorize/` (`client_key`, `redirect_uri`, `scope` cách nhau bằng dấu phẩy, `response_type=code`, `state`, PKCE `S256` với challenge là SHA-256 dạng hex) chuyển đến `<web>/tiktok/authorize?request=<id>`. Đồng ý bằng hành động `sign-in`. `POST /v2/oauth/token/` trả `access_token` (2 giờ) và `refresh_token` (180 ngày); làm mới thì cặp cũ hết hiệu lực. `POST /v2/oauth/revoke/` thu hồi.
+`GET /v2/auth/authorize/` (`client_key`, `redirect_uri`, `scope` cách nhau bằng dấu phẩy, `response_type=code`, `state`, PKCE `S256` với challenge là SHA-256 dạng hex) chuyển đến `<web>/tiktok/authorize?request=<id>`. Trên trang đó, chọn người đóng vai và quyền, rồi bấm **Cho phép** hoặc **Từ chối** (cần đã đăng nhập api-sim); script thì dùng hành động `sign-in`. `POST /v2/oauth/token/` trả `access_token` (2 giờ) và `refresh_token` (180 ngày); làm mới thì cặp cũ hết hiệu lực. `POST /v2/oauth/revoke/` thu hồi.
 
 Scope: `user.info.basic`, `user.info.profile`, `user.info.stats`, `video.list`, `video.publish`, `video.upload`.
 
@@ -43,13 +45,13 @@ Thân: `{"client_key", "event", "create_time", "user_openid", "content"}`; `cont
 
 ## Hành động
 
-Ở thời điểm viết, màn hình của hãng này chỉ có tab cài đặt. Làm các hành động dưới đây bằng API.
+Mở **TikTok** trên menu, tab **Làm thử**: chọn việc, điền biểu mẫu rồi bấm nút mang tên việc đó. Việc nào do một người làm thì tên người đang đóng vai hiện ở trên biểu mẫu, bấm **Đổi** để đổi người. Bên phải là **App của bạn nhận được** ([cách đọc](../index.md#trên-web)). Script thì dùng API:
 
-| Hành động `POST /_sim/tiktok/<tên>` | Thân                                              | Việc làm                               |
-| ----------------------------------- | ------------------------------------------------- | -------------------------------------- |
-| `sign-in`                           | `{"requestId", "allow", "profileId"?, "scopes"?}` | Đồng ý đăng nhập                       |
-| `publish-finish`                    | `{"publishId", "failReason"?}`                    | Kết thúc bài đăng, thành công hoặc lỗi |
-| `revoke`                            | `{"profileId"}`                                   | Người dùng thu quyền                   |
+| Nút trên màn hình | Hành động `POST /_sim/tiktok/<tên>` | Thân                                              | Việc làm                               |
+| ----------------- | ----------------------------------- | ------------------------------------------------- | -------------------------------------- |
+| **Cấp quyền app** | `sign-in`                           | `{"requestId", "allow", "profileId"?, "scopes"?}` | Đồng ý đăng nhập                       |
+| **Xong bài đăng** | `publish-finish`                    | `{"publishId", "failReason"?}`                    | Kết thúc bài đăng, thành công hoặc lỗi |
+| **Rút quyền app** | `revoke`                            | `{"profileId"}`                                   | Người dùng thu quyền                   |
 
 ## Ví dụ từ token đến webhook
 

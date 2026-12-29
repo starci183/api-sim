@@ -1,6 +1,6 @@
 # Các chế độ
 
-Mỗi hãng có một chế độ riêng, để bạn thử lúc hãng lỗi hoặc chậm.
+Mỗi hãng có một chế độ riêng, để bạn thử lúc hãng lỗi hoặc chậm. Trên web, chọn ở tab **Làm thử** của hãng: **Bình thường**, **Gửi trùng**, **Chậm 10 giây**, **Lỗi 500**, **Hết hạn token**. Chọn **Kéo dài** là **Chỉ lần tới** hoặc **Đến khi đổi lại**; **Về bình thường** để tắt.
 
 | Chế độ      | Với lời gọi API của ứng dụng             | Với webhook                          |
 | ----------- | ---------------------------------------- | ------------------------------------ |

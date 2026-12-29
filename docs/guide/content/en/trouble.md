@@ -26,6 +26,8 @@ A busy port or a missing tool: run `npx starci app stack doctor --env dev/app` (
 
 ## No webhook arrives
 
+In the web app, repeat the action on the **Try it** tab: **Done, and no webhook was sent** appears under the button with the reason. Or check in turn:
+
 1. Is the address set? Without it `deliveryIds` is `[]`.
 2. Meta: did your app call `POST /{page}/subscribed_apps`? With no subscribed field nothing is sent.
 3. SePay: `eventType` or `skipWithoutCode` may skip the transaction; see `skipped` in the data.

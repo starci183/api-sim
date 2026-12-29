@@ -51,7 +51,7 @@ The last column is the [public server](./server.md).
 
 ## Keys and tokens
 
-Never use real keys. Each vendor has its own test keys. Read them on the settings screen, or:
+Never use real keys. Each vendor has its own test keys. Read them on the **Settings** tab of the vendor's page, or:
 
 ```sh
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/state/sepay

@@ -51,7 +51,7 @@ Cột cuối là địa chỉ của [máy chủ công khai](./server.md).
 
 ## Khoá và token
 
-Đừng dùng khoá thật. Mỗi hãng có khoá thử riêng. Đọc chúng từ màn hình cài đặt, hoặc:
+Đừng dùng khoá thật. Mỗi hãng có khoá thử riêng. Đọc chúng ở tab **Cấu hình** trên trang của hãng, hoặc:
 
 ```sh
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/state/sepay

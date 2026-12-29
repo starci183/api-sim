@@ -26,6 +26,8 @@ Cổng bận hoặc thiếu công cụ: chạy `npx starci app stack doctor --en
 
 ## Không thấy webhook
 
+Trên web, làm lại việc đó ở tab **Làm thử**: dưới nút hiện **Đã xong, không có webhook nào được gửi** kèm lý do. Hoặc kiểm tra lần lượt:
+
 1. Địa chỉ đã đặt chưa? Không có địa chỉ thì `deliveryIds` là `[]`.
 2. Meta: ứng dụng đã gọi `POST /{page}/subscribed_apps` chưa? Chưa đăng ký trường thì không gửi gì.
 3. SePay: `eventType` hoặc `skipWithoutCode` có thể bỏ qua giao dịch; xem `skipped` trong dữ liệu.

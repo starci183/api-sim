@@ -6,16 +6,18 @@ Local address: `http://127.0.0.1:4915`. Public: `https://zalo.api-sim.starci.org
 
 ## Settings
 
-| Key               | Default   | Meaning                                        |
-| ----------------- | --------- | ---------------------------------------------- |
-| `appId`           | generated | App id (`sim_za_...`)                          |
-| `appSecret`       | generated | Sent in the `secret_key` header (`sim_zs_...`) |
-| `oaSecretKey`     | generated | Signs webhooks (`sim_zk_...`)                  |
-| `signaturePrefix` | `true`    | Put `mac=` before the signature                |
+Open **Zalo** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.
+
+| Key               | On screen            | Default   | Meaning                                        |
+| ----------------- | -------------------- | --------- | ---------------------------------------------- |
+| `appId`           | **App ID**           | generated | App id (`sim_za_...`)                          |
+| `appSecret`       | **App secret key**   | generated | Sent in the `secret_key` header (`sim_zs_...`) |
+| `oaSecretKey`     | **OA secret key**    | generated | Signs webhooks (`sim_zk_...`)                  |
+| `signaturePrefix` | **Signature prefix** | `true`    | Put `mac=` before the signature                |
 
 ## Sign-in and consent
 
-`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) redirects to `<web>/zalo/permission?request=<id>`. Consent with the `sign-in` action; the redirect back carries `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) trades a code or `refresh_token` for an `access_token` (`expires_in` `90000`). Each `refresh_token` works once and lives 3 months. API calls send the token in the `access_token` header.
+`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) redirects to `<web>/zalo/permission?request=<id>`. On that page press **Allow** or **Deny** (you must be signed in to api-sim); scripts use the `sign-in` action. The redirect back carries `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) trades a code or `refresh_token` for an `access_token` (`expires_in` `90000`). Each `refresh_token` works once and lives 3 months. API calls send the token in the `access_token` header.
 
 ## Endpoints
 
@@ -43,18 +45,18 @@ The body has `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `even
 
 ## Actions
 
-At the time of writing this vendor's screen only has the settings tab. Run the actions below through the API.
+Open **Zalo** in the menu, tab **Try it**: choose an action, fill in the form and press the button that carries its name. Where a person does the action, the one you play is shown above the form; press **Change** to play someone else. At the right is **What your app received** ([how to read it](../index.md#in-the-web-app)). Scripts use the API:
 
-| Action `POST /_sim/zalo/<name>` | Body                                          | What it does                                                              |
-| ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------- |
-| `sign-in`                       | `{"requestId", "allow"}`                      | Grant access                                                              |
-| `messages`                      | `{"profileId", "kind"?, "text"?, "picture"?}` | Customer writes; `kind` is `text`, `image`, `sticker`, `file`, `location` |
-| `follow`                        | `{"profileId", "following"?}`                 | Follow or unfollow                                                        |
-| `template-delivered`            | `{"messageId"}`                               | Mark a template as delivered                                              |
+| Button on screen    | Action `POST /_sim/zalo/<name>` | Body                                          | What it does                                                              |
+| ------------------- | ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------- |
+| **Grant access**    | `sign-in`                       | `{"requestId", "allow"}`                      | Grant access                                                              |
+| **Send a message**  | `messages`                      | `{"profileId", "kind"?, "text"?, "picture"?}` | Customer writes; `kind` is `text`, `image`, `sticker`, `file`, `location` |
+| **Follow the OA**   | `follow`                        | `{"profileId", "following"?}`                 | Follow or unfollow                                                        |
+| **Report delivery** | `template-delivered`            | `{"messageId"}`                               | Mark a template as delivered                                              |
 
 ## Send a real picture
 
-A customer can send your own picture: the field `picture` is a data URL of a JPEG or PNG of at most 1 MB. Set `kind: image` with it. Without `picture` a sample picture is used.
+A customer can send your own picture: the field `picture` is a data URL of a JPEG or PNG of at most 1 MB. Set `kind: image` with it. Without `picture` a sample picture is used. On screen: choose **Send a message**, set **Kind** to **Picture**, then **Choose a picture** under **Your own picture**.
 
 ```sh
 (printf '{"profileId":"p-an","kind":"image","picture":"data:image/jpeg;base64,'; base64 < photo.jpg | tr -d '\n'; printf '"}') \
