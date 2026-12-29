@@ -1,0 +1,21 @@
+/** The parts of the video app, painted by `tiktok-phone.fragment.css`. */
+export const TIKTOK_PHONE = {
+    root: "tiktok-phone",
+    face: "tiktok-phone__face",
+    handle: "tiktok-phone__handle",
+    counts: "tiktok-phone__counts",
+    count: "tiktok-phone__count",
+    follow: "tiktok-phone__follow",
+    name: "tiktok-phone__name",
+    bio: "tiktok-phone__bio",
+    grid: "tiktok-phone__grid",
+    cell: "tiktok-phone__cell",
+    arrived: "tiktok-phone__arrived",
+    none: "tiktok-phone__none",
+    film: "tiktok-phone__film",
+    top: "tiktok-phone__top",
+    play: "tiktok-phone__play",
+    side: "tiktok-phone__side",
+    stat: "tiktok-phone__stat",
+    caption: "tiktok-phone__caption",
+} as const
