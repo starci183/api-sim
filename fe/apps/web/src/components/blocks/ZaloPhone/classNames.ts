@@ -15,6 +15,7 @@ export const ZALO_PHONE = {
     welcomeAct: "zalo-phone__welcome-act",
     group: "zalo-phone__group",
     avatar: "zalo-phone__avatar",
+    words: "zalo-phone__words",
     bubble: "zalo-phone__bubble",
     time: "zalo-phone__time",
     heart: "zalo-phone__heart",

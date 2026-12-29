@@ -18,6 +18,7 @@ export const MESSENGER_PHONE = {
     profile: "messenger-phone__profile",
     when: "messenger-phone__when",
     group: "messenger-phone__group",
+    words: "messenger-phone__words",
     bubble: "messenger-phone__bubble",
     sent: "messenger-phone__sent",
     box: "messenger-phone__box",

@@ -118,7 +118,7 @@ const Thread = ({ props }: Pick<MessengerPhoneBaseProps, "props">): ReactElement
                     ) : null}
                     {group.map((message) => (
                         <div key={message.id} className={MESSENGER_PHONE.bubble}>
-                            {message.text}
+                            <span className={MESSENGER_PHONE.words}>{message.text}</span>
                         </div>
                     ))}
                 </div>

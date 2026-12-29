@@ -118,7 +118,7 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
                         ) : null}
                         {group.map((message, index) => (
                             <div key={message.id} className={ZALO_PHONE.bubble}>
-                                {message.text}
+                                <span className={ZALO_PHONE.words}>{message.text}</span>
                                 {index === group.length - 1 ? (
                                     <span className={ZALO_PHONE.time}>{message.time}</span>
                                 ) : null}

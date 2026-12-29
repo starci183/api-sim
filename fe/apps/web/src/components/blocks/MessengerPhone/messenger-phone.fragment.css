@@ -319,6 +319,29 @@
     }
 }
 
+/* A bubble ends where its longest line ends: a wrapped text leaves its box as wide as it may grow, so the ground is drawn to the lines instead. */
+@supports (anchor-scope: --messenger-phone-words) {
+    .messenger-phone__group[data-side="page"] .messenger-phone__bubble {
+        position: relative;
+        isolation: isolate;
+        background: none;
+        anchor-scope: --messenger-phone-words;
+    }
+
+    .messenger-phone__words {
+        anchor-name: --messenger-phone-words;
+    }
+
+    .messenger-phone__group[data-side="page"] .messenger-phone__bubble::before {
+        position: absolute;
+        inset: 0 calc(anchor(--messenger-phone-words right) - 12px) 0 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: #303030;
+        content: "";
+    }
+}
+
 /* The spacing of the letters above fits Inter to the widths of the system font; on Apple's own devices that font stands here itself. */
 @supports (font: -apple-system-body) {
     .messenger-phone,
