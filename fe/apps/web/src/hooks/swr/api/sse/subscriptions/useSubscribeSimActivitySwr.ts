@@ -1,3 +1,4 @@
+import { useDeferredValue } from "react"
 import { useSWRConfig } from "swr"
 import useSWRSubscription, { type SWRSubscriptionResponse } from "swr/subscription"
 import { useLiveLinkStore } from "@/hooks/zustand/live-link"
@@ -111,7 +112,10 @@ const readInTurn = (
  */
 export const useSubscribeSimActivitySwr = (isNeeded: boolean): SWRSubscriptionResponse<null, Error> => {
     const { mutate } = useSWRConfig()
-    return useSWRSubscription<null, Error, string | null>(isNeeded ? SUBSCRIBE_SIM_ACTIVITY_SWR_KEY : null, () => {
+    // Not in the first render of a new cache: under the strict mode of React the effect of this hook runs again before the
+    // cache around it is set up again, and swr/subscription then finds none.
+    const isFollowing = useDeferredValue(isNeeded, false)
+    return useSWRSubscription<null, Error, string | null>(isFollowing ? SUBSCRIBE_SIM_ACTIVITY_SWR_KEY : null, () => {
         const link = useLiveLinkStore.getState()
         const onPush = readInTurn((pushes) => mutate((key) => isStale(key, pushes)))
         let following: AbortController | undefined
