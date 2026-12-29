@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { FakeClock, mock } from "@starci/jest-preset"
-import { simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import { withOneShop, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { HttpError, HttpErrorCode, RAW_SENDER, type RawSender } from "@modules/platform/http"
 import { LOGGER, type Logger } from "@modules/platform/logging"
@@ -15,6 +15,7 @@ const build = async (webhookUrl = "http://127.0.0.1:3000/hook?a=1") => {
     const address = mock<WebhookAddressService>()
     const registry = mock<VendorRegistryService>()
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const log = mock<SimulationLogService>()
     address.check.mockResolvedValue({ ok: true, address: "127.0.0.1" })
     registry.get.mockReturnValue(simulationVendor())

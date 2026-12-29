@@ -33,6 +33,7 @@ export const ZALO_VENDOR: SimulationVendor<ZaloStore> = {
     ],
     actions: ZALO_ACTIONS,
     seed: zaloSeed,
+    owns: () => true,
     serverError: zaloServerError,
     expiredToken: zaloExpired,
     notFound: zaloNotFound,

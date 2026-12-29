@@ -23,6 +23,7 @@ export class RunActionHandler extends ICQRSHandler<RunActionCommand, SimulationA
             command.params.request.vendor,
             command.params.request.action,
             command.params.request.input,
+            command.params.request.choice,
         )
     }
 }

@@ -1,0 +1,184 @@
+import { partsOf, connectionId } from "./connection.policy"
+import { newProfile } from "./profile.policy"
+import type { ShopAccount, ShopBankAccount, ShopContent, ShopPlace, SimulationShop } from "./shop.contracts"
+import { readShopPicture, shopPictureId, type ShopPicture } from "./shop-picture.policy"
+import { shopPhone } from "./shop-input.policy"
+import { accountsOf, holderOf, madeBankAccount, plainAccount } from "./shop.policy"
+import type { SimulationProfile, SimulationVendor } from "./simulation.contracts"
+import type { GivenConnection, GivenSettings } from "./simulation-store.service"
+import type { LoadedWorld, WorldShop } from "./simulation-runtime.contracts"
+import { fileProblems } from "./world-check.policy"
+import { schemaProblems, type WorldProblem } from "./world-problem.policy"
+import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileShop } from "./world.contracts"
+import { worldFileSchema } from "./world.schema"
+
+/** A file that may be put in place as it stands. */
+export interface ReadWorld {
+    /** The people and shops, pictures named by their ids. */
+    readonly world: LoadedWorld
+    /** The pictures to keep. */
+    readonly pictures: ReadonlyArray<ShopPicture>
+    /** The keys the file brings, by vendor and connection. */
+    readonly given: GivenSettings
+}
+
+/** The world of a file, or every mistake it has. */
+export type WorldRead =
+    | { readonly ok: true; readonly read: ReadWorld }
+    | { readonly ok: false; readonly problems: ReadonlyArray<WorldProblem> }
+
+/** The ids of the pictures of a file by the names it gives them. */
+type PictureIds = ReadonlyMap<string, string>
+
+const personOf = (person: WorldFile["people"][number], index: number): SimulationProfile =>
+    newProfile(person.id, index + 1, {
+        name: person.name,
+        ...(person.email === undefined ? {} : { email: person.email }),
+        ...(person.phone === undefined ? {} : { phone: person.phone }),
+        ...(person.color === undefined ? {} : { color: person.color }),
+    })
+
+/** What a place shows: its own word, else the shop's common one, else nothing. */
+const accountAt = (shop: WorldFileShop, place: ShopPlace, ids: PictureIds): ShopAccount => {
+    const own: WorldFilePlace = shop[place] ?? {}
+    const plain = plainAccount(shop.id, place, shop.name)
+    const logo = own.logo ?? shop.logo
+    const cover = own.cover ?? shop.cover
+    return {
+        name: own.name ?? shop.name,
+        logo: logo === undefined ? null : (ids.get(logo) ?? null),
+        cover: cover === undefined ? null : (ids.get(cover) ?? null),
+        kind: own.kind ?? shop.kind ?? plain.kind,
+        description: own.description ?? shop.description ?? plain.description,
+        greeting: own.greeting ?? shop.greeting ?? plain.greeting,
+        phone: shopPhone(own.phone ?? shop.phone ?? plain.phone),
+        address: own.address ?? shop.address ?? plain.address,
+        followers: own.followers ?? shop.followers ?? plain.followers,
+        verified: own.verified ?? shop.verified ?? plain.verified,
+        handle: own.handle ?? plain.handle,
+    }
+}
+
+const bankAccountsOf = (shop: WorldFileShop): Array<ShopBankAccount> =>
+    shop.bankAccounts?.map((account, index) => ({
+        id: account.id ?? account.number,
+        bank: account.bank,
+        number: account.number,
+        holder: holderOf(account.holder ?? shop.name),
+        connection: account.connection ?? (index === 0 ? "" : (account.id ?? account.number)),
+        balance: account.balance ?? 0,
+    })) ?? [madeBankAccount(shop.id, shop.name)]
+
+const commentOf = ({
+    from,
+    text,
+    at,
+    replies = [],
+}: WorldFileComment): ShopContent["posts"][number]["comments"][number] => ({
+    personId: from === "shop" ? null : from,
+    text,
+    at,
+    replies: replies.map((reply) => commentOf(reply)),
+})
+
+const contentOf = (file: WorldFileShop, accounts: ReadonlyArray<ShopBankAccount>, ids: PictureIds): ShopContent => {
+    const pictureOf = (name: string | undefined): string | null => (name === undefined ? null : (ids.get(name) ?? null))
+    const accountOf = (named: string | undefined): string =>
+        (accounts.find((account) => account.id === named || account.number === named) ?? accounts[0])?.id ?? ""
+    return {
+        posts: (file.posts ?? []).map((post) => ({
+            on: post.on,
+            text: post.text,
+            picture: pictureOf(post.picture),
+            likes: post.likes ?? 0,
+            at: post.at,
+            comments: (post.comments ?? []).map((comment) => commentOf(comment)),
+        })),
+        conversations: (file.conversations ?? []).map((conversation) => ({
+            on: conversation.on,
+            personId: conversation.person,
+            messages: conversation.messages.map((message) => ({
+                from: message.from,
+                text: message.text ?? "",
+                picture: pictureOf(message.picture),
+                at: message.at,
+            })),
+        })),
+        transactions: (file.transactions ?? []).map((transfer) => ({
+            accountId: accountOf(transfer.account),
+            amount: transfer.amount,
+            direction: transfer.direction ?? "in",
+            content: transfer.content,
+            at: transfer.at,
+        })),
+    }
+}
+
+const shopOf = (file: WorldFileShop, ids: PictureIds): WorldShop => {
+    const bankAccounts = bankAccountsOf(file)
+    const accounts = accountsOf((place) => accountAt(file, place, ids))
+    return {
+        shop: { id: file.id, name: file.name, accounts, bankAccounts },
+        content: contentOf(file, bankAccounts, ids),
+    }
+}
+
+/** The connection a row of keys is about. */
+const connectionOf = (vendor: SimulationVendor, shop: SimulationShop, account: string | undefined): string => {
+    const wanted = shop.bankAccounts.find((each) => each.id === account || each.number === account)?.connection
+    const parts = partsOf(vendor, shop)
+    return connectionId(shop.id, parts.find((part) => part === wanted) ?? parts[0] ?? "")
+}
+
+const givenOf = (
+    file: WorldFile,
+    shops: ReadonlyArray<WorldShop>,
+    vendors: ReadonlyArray<SimulationVendor>,
+): GivenSettings =>
+    Object.fromEntries(
+        vendors.map((vendor) => {
+            const rows = file.shops.flatMap((shop, index) =>
+                (shop.keys ?? [])
+                    .filter((row) => row.vendor === vendor.id)
+                    .flatMap((row): Array<readonly [string, GivenConnection]> => {
+                        const stored = shops[index]?.shop
+                        if (!stored) return []
+                        const { webhookUrl, values = {} } = row
+                        const said = { values, ...(webhookUrl === undefined ? {} : { webhookUrl }) }
+                        return [[connectionOf(vendor, stored, row.account), said]]
+                    }),
+            )
+            return [vendor.id, Object.fromEntries(rows)]
+        }),
+    )
+
+/**
+ * Reads a world file whole, or answers every mistake of it: first those of its shape, then those of what one part says
+ * of another. Nothing is kept or changed here.
+ */
+export const readWorld = (value: unknown, now: Date, vendors: ReadonlyArray<SimulationVendor>): WorldRead => {
+    const parsed = worldFileSchema.safeParse(value)
+    if (!parsed.success)
+        return { ok: false, problems: parsed.error.issues.flatMap((issue) => schemaProblems(value, issue)) }
+    const file = parsed.data
+    const problems = fileProblems(file, now, vendors)
+    if (problems.length > 0) return { ok: false, problems }
+    const pictures = Object.entries(file.pictures ?? {}).flatMap(([name, url]) => {
+        const read = readShopPicture(url)
+        return read.ok ? [{ name, picture: read.picture }] : []
+    })
+    const ids: PictureIds = new Map(pictures.map(({ name, picture }) => [name, shopPictureId(picture)]))
+    const shops = file.shops.map((shop) => shopOf(shop, ids))
+    return {
+        ok: true,
+        read: {
+            world: {
+                name: file.name ?? "",
+                people: file.people.map((person, index) => personOf(person, index)),
+                shops,
+            },
+            pictures: pictures.map(({ picture }) => picture),
+            given: givenOf(file, shops, vendors),
+        },
+    }
+}

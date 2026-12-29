@@ -3,10 +3,13 @@ import { InjectClock, type Clock } from "@modules/platform/clock"
 import type { InboundAnswer, InboundCall } from "@modules/platform/http"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { InjectTimer, type Timer } from "@modules/platform/retry"
+import { shopOfConnection } from "./connection.policy"
 import { isAllowedHost, vendorHost } from "./host-guard.policy"
 import { apiEffect, spendMode, type ApiEffect } from "./mode.policy"
 import { matchRoute, type RouteMatch } from "./route-match.policy"
 import type { SimulationRequest, SimulationResponse, SimulationVendor } from "./simulation.contracts"
+import { PICTURE_PATH, pictureHeaders } from "./shop-picture.policy"
+import { ShopPicturesService } from "./shop-picture.service"
 import { SimulationContextsService } from "./simulation-context.service"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogService } from "./simulation-log.service"
@@ -16,6 +19,10 @@ import type { SimulationOptions } from "./simulation.options"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 const FORBIDDEN = 403
+const NOT_FOUND = 404
+
+/** Whose call it is: a connection, or null when its credentials are no shop's. */
+type CallOwner = string | null
 
 const wire = (response: SimulationResponse): InboundAnswer => {
     const json = response.json === undefined ? null : Buffer.from(JSON.stringify(response.json))
@@ -27,8 +34,20 @@ const wire = (response: SimulationResponse): InboundAnswer => {
     }
 }
 
+const requestOf = (call: InboundCall): SimulationRequest => {
+    const queryAt = call.target.indexOf("?")
+    return {
+        method: call.method,
+        path: queryAt < 0 ? call.target : call.target.slice(0, queryAt),
+        params: {},
+        query: new URLSearchParams(queryAt < 0 ? "" : call.target.slice(queryAt + 1)),
+        headers: call.headers,
+        rawBody: call.rawBody,
+    }
+}
+
 @Injectable()
-/** One call to a vendor port: the Host guard, the route, the mode, the vendor's handler and the log line. */
+/** One call to a vendor port: the Host guard, whose credentials it carries, the route, the mode, the vendor's handler and the log line. */
 export class VendorRequestsService {
     constructor(
         @InjectSimulationOptions() private readonly options: SimulationOptions,
@@ -39,16 +58,22 @@ export class VendorRequestsService {
         private readonly store: SimulationStoreService,
         private readonly contexts: SimulationContextsService,
         private readonly log: SimulationLogService,
+        private readonly pictures: ShopPicturesService,
     ) {}
 
     /** Answers one call to the port of a vendor. */
     async handle(vendorId: string, call: InboundCall): Promise<InboundAnswer> {
         const started = this.clock.now()
         const vendor = this.registry.get(vendorId)
-        const { mode } = this.store.vendor(vendorId).mode
-        const answer = wire(await this.answer(vendor, call))
+        const request = requestOf(call)
+        const owner = this.ownerOf(vendor, request)
+        // A call nobody's credentials fit is refused by the first shop's handlers, in the vendor's own words.
+        const connection = owner ?? this.store.connection(vendorId)
+        const { mode } = this.store.vendor(vendorId, connection).mode
+        const answer = wire(await this.answer(vendor, call, request, connection))
         this.log.add({
             vendor: vendorId,
+            shop: owner === null ? "" : shopOfConnection(owner),
             kind: "api",
             method: call.method,
             target: call.target,
@@ -67,26 +92,33 @@ export class VendorRequestsService {
         return answer
     }
 
-    private async answer(vendor: SimulationVendor, call: InboundCall): Promise<SimulationResponse> {
+    /** The connection whose credentials the call carries; a call too broken to tell is nobody's. */
+    private ownerOf(vendor: SimulationVendor, request: SimulationRequest): CallOwner {
+        const isOwner = (key: string): boolean => vendor.owns(request, this.store.vendor(vendor.id, key))
+        try {
+            return this.store.connections(vendor.id).find((key) => isOwner(key)) ?? null
+        } catch (error) {
+            this.logger.error(SimulationLogEvent.HandlerFailed, error, { vendor: vendor.id, method: request.method })
+            return null
+        }
+    }
+
+    private async answer(
+        vendor: SimulationVendor,
+        call: InboundCall,
+        request: SimulationRequest,
+        connection: string,
+    ): Promise<SimulationResponse> {
         const { publicHost, vendorDomain } = this.options
         const name = vendorHost(vendor.id, vendorDomain)
         const others = name === null ? vendor.realHosts : [...vendor.realHosts, name]
         if (!isAllowedHost({ header: call.headers.host, publicHost, others }))
             return { status: FORBIDDEN, headers: { "content-type": "text/plain" }, body: "Forbidden: unknown Host" }
-        const queryAt = call.target.indexOf("?")
-        const path = queryAt < 0 ? call.target : call.target.slice(0, queryAt)
-        const request: SimulationRequest = {
-            method: call.method,
-            path,
-            params: {},
-            query: new URLSearchParams(queryAt < 0 ? "" : call.target.slice(queryAt + 1)),
-            headers: call.headers,
-            rawBody: call.rawBody,
-        }
         try {
-            const found = matchRoute(vendor.routes, call.method, path)
+            if (request.method === "GET" && request.path.startsWith(PICTURE_PATH)) return await this.picture(request)
+            const found = matchRoute(vendor.routes, call.method, request.path)
             if (!found) return vendor.notFound(request)
-            return await this.behave(vendor, found, { ...request, params: found.params })
+            return await this.behave(vendor, found, { ...request, params: found.params }, connection)
         } catch (error) {
             this.logger.error(SimulationLogEvent.HandlerFailed, error, { vendor: vendor.id, method: call.method })
             return vendor.serverError(request)
@@ -97,15 +129,21 @@ export class VendorRequestsService {
         vendor: SimulationVendor,
         { route }: RouteMatch<unknown>,
         request: SimulationRequest,
+        connection: string,
     ): Promise<SimulationResponse> {
-        const record = this.store.vendor(vendor.id)
+        const record = this.store.vendor(vendor.id, connection)
         const effect: ApiEffect = apiEffect(record.mode, route.access)
         if (effect.used) record.mode = spendMode(record.mode)
         if (effect.delayed) await this.pause(this.options.slowDelayMs)
         if (effect.failBefore) return vendor.serverError(request)
         if (effect.expired) return vendor.expiredToken(request)
-        const response = await route.handle(request, this.contexts.of(vendor.id))
+        const response = await route.handle(request, this.contexts.of(vendor.id, connection))
         return effect.failAfter ? vendor.serverError(request) : response
+    }
+
+    private async picture(request: SimulationRequest): Promise<SimulationResponse> {
+        const found = await this.pictures.find(request.path.slice(PICTURE_PATH.length))
+        return found ? { status: 200, headers: pictureHeaders(found), body: found.bytes } : { status: NOT_FOUND }
     }
 
     private pause(delayMs: number): Promise<void> {

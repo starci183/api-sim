@@ -15,6 +15,8 @@ export class ModeSettingResponse {
 export class VendorSummaryResponse {
     /** The id. */
     @ApiProperty() readonly id!: string
+    /** The shop this is about. */
+    @ApiProperty() readonly shop!: string
     /** The name shown. */
     @ApiProperty() readonly title!: string
     /** Its own port. */

@@ -34,15 +34,26 @@ const nameOf = (value: string): string => {
     return name
 }
 
+const localPartOf = (value: string): string => value.trim().toLowerCase().split("@")[0] ?? ""
+
+/** True for a text the email of a person can be made from. */
+export const isEmailName = (value: string): boolean => LOCAL_PART.test(localPartOf(value))
+
 /** Only the part before `@` is kept: every address is at `example.test`. */
 const emailOf = (value: string): string => {
-    const local = value.trim().toLowerCase().split("@")[0] ?? ""
+    const local = localPartOf(value)
     if (!LOCAL_PART.test(local)) throw simulationInputError("The email name may hold letters, digits and . _ + - only.")
     return `${local}@example.test`
 }
 
-const phoneOf = (value: string): string => {
-    const digits = value.replaceAll(/[\s.+()-]/g, "").replace(/^0/, "84")
+const digitsOf = (value: string): string => value.replaceAll(/[\s.+()-]/g, "").replace(/^0/, "84")
+
+/** True for a Vietnamese number in any of the ways people write it. */
+export const isPhone = (value: string): boolean => PHONE.test(digitsOf(value))
+
+/** The digits of a Vietnamese number, `84` first; another number is refused. */
+export const phoneOf = (value: string): string => {
+    const digits = digitsOf(value)
     if (!PHONE.test(digits))
         throw simulationInputError("The phone number must be a Vietnamese number such as 84900000001.")
     return digits

@@ -1,7 +1,7 @@
 import { SimulationErrorCode } from "./errors/simulation.error"
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import { simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import { withOneShop, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { ControlSetupService } from "./control-setup.service"
 import { ControlViewService } from "./control-view.service"
 import { SimulatedClockService } from "./simulated-clock.service"
@@ -16,6 +16,7 @@ const build = async (expireTokens = () => true) => {
     const record = vendorRecord()
     const registry = mock<VendorRegistryService>()
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const clock = mock<SimulatedClockService>()
     const address = mock<WebhookAddressService>()
     const log = mock<SimulationLogService>()
@@ -35,7 +36,7 @@ const build = async (expireTokens = () => true) => {
             { provide: SimulationLogService, useValue: log },
         ],
     }).compile()
-    return { subject: moduleRef.get(ControlSetupService), record, store, clock, address, log }
+    return { subject: moduleRef.get(ControlSetupService), record, registry, store, clock, address, log }
 }
 
 describe("ControlSetupService", () => {
@@ -58,6 +59,21 @@ describe("ControlSetupService", () => {
             subject.app("sample", { webhookUrl: "http://10.0.0.1/", values: { auth: "none" } }),
         ).rejects.toMatchObject({ ...invalid, params: { message: "Refused." } })
         expect(record.settings.values.auth).toBe("key")
+    })
+
+    it("refuses a key another shop has, and changes nothing", async () => {
+        const { subject, store, registry, record } = await build()
+        const other = vendorRecord({ settings: { webhookUrl: "", values: { apiKey: "taken" } } })
+        registry.get.mockReturnValue(
+            simulationVendor({ settings: [{ key: "apiKey", kind: "secret", initial: "", identity: true }] }),
+        )
+        store.connections.mockReturnValue(["tiem-mau", "second"])
+        store.vendor.mockImplementation((_vendor, connection) => (connection === "second" ? other : record))
+
+        await expect(subject.app("sample", { values: { apiKey: "taken" } })).rejects.toMatchObject(invalid)
+
+        expect(record.settings.values.apiKey).toBe("key_example")
+        await expect(subject.app("sample", { values: { apiKey: "free" } })).resolves.not.toThrow()
     })
 
     it("counts the uses of a mode and keeps expired without a refresh", async () => {
@@ -102,22 +118,23 @@ describe("ControlSetupService sample data and clock", () => {
     it("resets one vendor without the clock, or everything with it", async () => {
         const { subject, store, clock, log } = await build()
 
-        await subject.reset("sample")
+        await subject.reset({ vendor: "sample" })
         expect(clock.reset).not.toHaveBeenCalled()
         await subject.reset()
 
-        expect(store.reset.mock.calls).toEqual([["sample"], [undefined]])
-        expect(clock.drop.mock.calls).toEqual([["sample"], [undefined]])
-        expect(log.clear.mock.calls).toEqual([["sample"], [undefined]])
+        const one = { vendor: "sample", shop: "tiem-mau" }
+        expect(store.reset.mock.calls).toEqual([[one], [{}]])
+        expect(clock.drop.mock.calls).toEqual([["sample/tiem-mau"], []])
+        expect(log.clear.mock.calls).toEqual([[one], [{}]])
         expect(clock.reset).toHaveBeenCalledTimes(1)
     })
 
     it("writes the line of the reset after it dropped the log, so that line stays", async () => {
         const { subject, log } = await build()
 
-        await subject.reset("sample")
+        await subject.reset({ vendor: "sample" })
 
-        expect(log.control).toHaveBeenCalledWith("sample", "POST", "/_sim/reset", { vendor: "sample" })
+        expect(log.control).toHaveBeenCalledWith("sample", "POST", "/_sim/reset", { vendor: "sample" }, "tiem-mau")
         const cleared = log.clear.mock.invocationCallOrder[0] ?? Infinity
         expect(cleared).toBeLessThan(log.control.mock.invocationCallOrder[0] ?? 0)
     })

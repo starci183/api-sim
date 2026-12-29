@@ -19,6 +19,6 @@ export class ReadVendorHandler extends ICQRSHandler<ReadVendorQuery, SimulationV
     }
 
     protected override process(query: ReadVendorQuery): Promise<SimulationVendorView> {
-        return this.view.vendor(query.params.request.vendor)
+        return this.view.vendor(query.params.request.vendor, query.params.request.choice)
     }
 }

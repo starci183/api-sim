@@ -1,7 +1,7 @@
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
-import { simulationOptionsBase, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import { withOneShop, simulationOptionsBase, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationContextsService } from "./simulation-context.service"
@@ -14,6 +14,7 @@ import { WebhookSenderService } from "./webhook-sender.service"
 const build = async () => {
     const record = vendorRecord()
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const clock = mock<SimulatedClockService>()
     const sender = mock<WebhookSenderService>()
     const hex = mock<RandomHexService>()
@@ -48,7 +49,7 @@ describe("SimulationContexts", () => {
         expect(context.screenUrl("/x/consent?request=1")).toBe("http://127.0.0.1:4900/x/consent?request=1")
         expect(context.origin).toBe("http://127.0.0.1:4911")
         expect(context.emit(event)).toBe("dlv_1")
-        expect(sender.emit).toHaveBeenCalledWith("sample", event)
+        expect(sender.emit).toHaveBeenCalledWith("sample", event, "tiem-mau")
     })
 
     it("counts a sequence on from its first number", async () => {
@@ -65,7 +66,7 @@ describe("SimulationContexts", () => {
         contexts.of("sample").after(500, work)
         await clock.schedule.mock.calls[0]?.[1]()
 
-        expect(clock.schedule).toHaveBeenCalledWith(500, expect.any(Function), "sample")
+        expect(clock.schedule).toHaveBeenCalledWith(500, expect.any(Function), "sample/tiem-mau")
         expect(work).toHaveBeenCalledWith(expect.objectContaining({ origin: "http://127.0.0.1:4911" }))
         expect(store.touch).toHaveBeenCalled()
     })

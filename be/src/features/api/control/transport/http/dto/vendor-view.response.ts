@@ -7,6 +7,12 @@ import { ModeSettingResponse } from "./vendor-summary.response"
 export class VendorViewResponse {
     /** The id. */
     @ApiProperty() readonly id!: string
+    /** The shop this is about. */
+    @ApiProperty() readonly shop!: string
+    /** The bank account each connection of the shop is reached by; one empty entry where the vendor keeps one. */
+    @ApiProperty({ type: [String] }) readonly accounts!: ReadonlyArray<string>
+    /** The one of them this is about. */
+    @ApiProperty() readonly account!: string
     /** The name shown. */
     @ApiProperty() readonly title!: string
     /** Its own port. */

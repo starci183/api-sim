@@ -16,7 +16,7 @@ export class ListVendorsHandler extends ICQRSHandler<ListVendorsQuery, Array<Ven
         super(logger)
     }
 
-    protected override process(): Promise<Array<VendorSummary>> {
-        return this.view.vendors()
+    protected override process(query: ListVendorsQuery): Promise<Array<VendorSummary>> {
+        return this.view.vendors(query.params.request.shop)
     }
 }

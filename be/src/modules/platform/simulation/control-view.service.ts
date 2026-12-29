@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { partOfConnection, partsOf, shopOfConnection } from "./connection.policy"
 import type {
     SimulationActionDescription,
     SimulationActionForm,
@@ -8,7 +9,13 @@ import type {
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogService, type LogPage, type LogQuery } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
-import type { OriginTable, SimulationHealth, StoredDelivery, VendorSummary } from "./simulation-runtime.contracts"
+import type {
+    ConnectionChoice,
+    OriginTable,
+    SimulationHealth,
+    StoredDelivery,
+    VendorSummary,
+} from "./simulation-runtime.contracts"
 import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
 import { VendorRegistryService } from "./vendor-registry.service"
@@ -24,6 +31,7 @@ const retriesLeftOf = (delivery: StoredDelivery, delays: ReadonlyArray<number>):
 export const shownDelivery = (delivery: StoredDelivery, delays: ReadonlyArray<number>): SimulationDelivery => ({
     id: delivery.id,
     vendor: delivery.vendor,
+    shop: shopOfConnection(delivery.connection),
     type: delivery.type,
     url: delivery.url,
     state: delivery.state,
@@ -54,13 +62,15 @@ export class ControlViewService {
         return Promise.resolve(this.origins.table())
     }
 
-    /** Every vendor in short. */
-    vendors(): Promise<Array<VendorSummary>> {
-        return Promise.resolve(
+    /** Every vendor in short, as one shop is connected there; the first shop when none is named. */
+    vendors(shop?: string): Promise<Array<VendorSummary>> {
+        return Promise.resolve().then(() =>
             this.registry.all().map((vendor) => {
-                const record = this.store.vendor(vendor.id)
+                const connection = this.store.connection(vendor.id, { shop })
+                const record = this.store.vendor(vendor.id, connection)
                 return {
                     id: vendor.id,
+                    shop: shopOfConnection(connection),
                     title: vendor.title,
                     origin: this.origins.of(vendor.id),
                     mode: record.mode,
@@ -71,13 +81,21 @@ export class ControlViewService {
         )
     }
 
-    /** Everything about one vendor; secret settings are in clear, the screen hides them until asked. */
-    vendor(id: string): Promise<SimulationVendorView> {
+    /** Everything about one connection of a vendor; secret settings are in clear, the screen hides them until asked. */
+    vendor(id: string, choice: ConnectionChoice = {}): Promise<SimulationVendorView> {
         return Promise.resolve().then(() => {
             const vendor = this.registry.get(id)
-            const record = this.store.vendor(id)
+            const connection = this.store.connection(id, choice)
+            const record = this.store.vendor(id, connection)
+            const shop = this.store.shop(shopOfConnection(connection))
+            // A part is named by the bank account that leads to it, which is what a caller sends.
+            const accountOf = (part: string): string =>
+                vendor.parts ? (shop.bankAccounts.find((account) => account.connection === part)?.id ?? "") : ""
             return {
                 id: vendor.id,
+                shop: shop.id,
+                accounts: partsOf(vendor, shop).map((part) => accountOf(part)),
+                account: accountOf(partOfConnection(connection)),
                 title: vendor.title,
                 origin: this.origins.of(id),
                 mode: record.mode,

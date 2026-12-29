@@ -12,7 +12,7 @@ import { DoneResponse } from "./dto/done.response"
 @ApiDefaultResponse({ type: ErrorResponse })
 @ControlApi()
 @ApiBearerAuth()
-/** Returns one vendor, or everything, to the sample data. */
+/** Returns one vendor, one shop, or everything to the loaded world or the sample data. */
 export class ResetDataController {
     constructor(@InjectCommandBus() private readonly commandBus: CommandBus) {}
 
@@ -22,6 +22,6 @@ export class ResetDataController {
     @ApiOperation({ operationId: "control.resetData" })
     @ApiOkResponse({ type: DoneResponse })
     resetData(@Body() body: ControlResetRequest): Promise<Done> {
-        return this.commandBus.execute(new ResetDataCommand({ request: { vendor: body.vendor } }))
+        return this.commandBus.execute(new ResetDataCommand({ request: { vendor: body.vendor, shop: body.shop } }))
     }
 }

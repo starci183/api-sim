@@ -7,6 +7,8 @@ export class DeliveryResponse {
     @ApiProperty() readonly id!: string
     /** The vendor. */
     @ApiProperty() readonly vendor!: string
+    /** The shop it is about. */
+    @ApiProperty() readonly shop!: string
     /** The event name. */
     @ApiProperty() readonly type!: string
     /** Where it goes. */

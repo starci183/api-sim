@@ -3,6 +3,7 @@ import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { eachInOrder } from "@modules/platform/primitives"
 import { InjectTimer, type Timer } from "@modules/platform/retry"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
+import { clockOwner } from "./connection.policy"
 import { spendMode, webhookEffect } from "./mode.policy"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
@@ -36,15 +37,20 @@ export class WebhookSenderService {
         private readonly attempt: WebhookAttemptService,
     ) {}
 
-    /** Serialises the event once and sends it on its way; null when there is no address. */
-    emit(vendorId: string, event: SimulationEvent): SimulationDeliveryId {
+    /** Serialises the event once and sends it to the app of that connection, the first shop's when none is named; null when there is no address. */
+    emit(
+        vendorId: string,
+        event: SimulationEvent,
+        connection: string = this.store.connection(vendorId),
+    ): SimulationDeliveryId {
         const { webhook } = this.registry.get(vendorId)
-        const record = this.store.vendor(vendorId)
+        const record = this.store.vendor(vendorId, connection)
         const url = event.url ?? record.settings.webhookUrl
         if (!url) return null
         const delivery: StoredDelivery = {
             id: `dlv_${this.hex.of(16)}`,
             vendor: vendorId,
+            connection,
             type: event.type,
             url,
             state: "sending",
@@ -70,7 +76,9 @@ export class WebhookSenderService {
     async replay(id: string): Promise<StoredDelivery> {
         const delivery = this.registry
             .all()
-            .flatMap((vendor) => this.store.vendor(vendor.id).deliveries)
+            .flatMap((vendor) =>
+                this.store.connections(vendor.id).flatMap((key) => this.store.vendor(vendor.id, key).deliveries),
+            )
             .find((candidate) => candidate.id === id)
         if (!delivery)
             throw new SimulationError({
@@ -116,6 +124,8 @@ export class WebhookSenderService {
 
     /** Sends the copies of one try and decides what comes next; one accepted copy is enough. */
     private async dispatch(delivery: StoredDelivery, copies: number): Promise<void> {
+        // The shop may be gone by now, and with it the keys that sign.
+        if (!this.store.has(delivery.vendor, delivery.connection)) return
         delivery.state = "sending"
         delivery.nextAttemptAt = null
         let last = await this.once(delivery)
@@ -131,7 +141,8 @@ export class WebhookSenderService {
     }
 
     private retryLater(delivery: StoredDelivery): void {
-        const record = this.store.vendor(delivery.vendor)
+        if (!this.store.has(delivery.vendor, delivery.connection)) return
+        const record = this.store.vendor(delivery.vendor, delivery.connection)
         const delay = this.registry.get(delivery.vendor).webhook.retryDelaysMs[delivery.retries]
         if (delay === undefined || !record.deliveries.includes(delivery)) {
             this.finish(delivery, "failed")
@@ -147,7 +158,7 @@ export class WebhookSenderService {
                 this.retries.delete(delivery.id)
                 await this.dispatch(delivery, 1)
             },
-            delivery.vendor,
+            clockOwner(delivery.vendor, delivery.connection),
         )
         this.retries.set(delivery.id, retry)
     }

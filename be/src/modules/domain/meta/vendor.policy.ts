@@ -134,6 +134,7 @@ export const META_VENDOR: SimulationVendor<MetaState> = {
     routes: ROUTES,
     actions: META_ACTIONS,
     seed: metaSeed,
+    owns: () => true,
     serverError: graphServerError,
     expiredToken: () => graphErrorResponse(graphError(MetaErrorCode.TokenExpired), "simulated190"),
     notFound: (request) => graphErrorResponse(missingObject(request.path), "simulated404"),

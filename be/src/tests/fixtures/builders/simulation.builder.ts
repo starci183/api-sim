@@ -1,4 +1,4 @@
-import { builder } from "@starci/jest-preset"
+import { builder, type mock } from "@starci/jest-preset"
 import type {
     SimulationOptions,
     SimulationVendor,
@@ -14,6 +14,31 @@ type LogDraft = Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "re
 type StoredDelivery = ReturnType<SimulationStoreService["vendor"]>["deliveries"][number]
 
 type VendorRecord = ReturnType<SimulationStoreService["vendor"]>
+
+type SimulationShop = ReturnType<SimulationStoreService["shop"]>
+
+type ShopAccount = SimulationShop["accounts"]["zalo"]
+
+const account: ShopAccount = {
+    name: "Sample shop",
+    logo: null,
+    cover: null,
+    kind: "",
+    description: "",
+    greeting: "",
+    phone: "",
+    address: "",
+    followers: 0,
+    verified: false,
+    handle: "",
+}
+
+const BUILT_IN_SHOP: SimulationShop = {
+    id: "tiem-mau",
+    name: "Sample shop",
+    accounts: { facebook: account, zalo: account, tiktok: account, google: account, telegram: account },
+    bankAccounts: [{ id: "1", bank: "ACB", number: "0000111122", holder: "SAMPLE", connection: "", balance: 0 }],
+}
 
 /** A kit builder of `T`. */
 type Build<T> = (overrides?: Partial<T>) => T
@@ -47,6 +72,7 @@ export const simulationVendor: Build<SimulationVendor> = builder<SimulationVendo
     routes: [],
     actions: [],
     seed: (now) => ({ seededAt: now.toISOString(), items: [] }),
+    owns: () => true,
     serverError: () => ({ status: 500, json: { error: "server" } }),
     expiredToken: () => ({ status: 401, json: { error: "expired" } }),
     notFound: () => ({ status: 404, json: { error: "unknown" } }),
@@ -81,10 +107,20 @@ export const vendorRecord = (overrides: Partial<VendorRecord> = {}): VendorRecor
     ...overrides,
 })
 
+/** Makes a mocked store hold the built-in shop alone, which has one connection at every vendor. */
+export const withOneShop = (store: ReturnType<typeof mock<SimulationStoreService>>): void => {
+    store.shops.mockReturnValue([BUILT_IN_SHOP])
+    store.shop.mockReturnValue(BUILT_IN_SHOP)
+    store.connection.mockReturnValue(BUILT_IN_SHOP.id)
+    store.connections.mockReturnValue([BUILT_IN_SHOP.id])
+    store.has.mockReturnValue(true)
+}
+
 /** A delivery that was not tried yet. */
 export const storedDelivery = (overrides: Partial<StoredDelivery> = {}): StoredDelivery => ({
     id: "dlv_1",
     vendor: "sample",
+    connection: "tiem-mau",
     type: "thing.made",
     url: "http://127.0.0.1:3000/hook",
     state: "sending",
@@ -100,6 +136,7 @@ export const storedDelivery = (overrides: Partial<StoredDelivery> = {}): StoredD
 /** A log line before masking. */
 export const logDraft: Build<LogDraft> = builder<LogDraft>({
     vendor: "sample",
+    shop: "tiem-mau",
     kind: "api",
     method: "GET",
     target: "/",

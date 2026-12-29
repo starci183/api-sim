@@ -1,35 +1,51 @@
 import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
+import { numberFrom } from "@modules/platform/primitives"
 import { NORMAL_MODE } from "./mode.policy"
 import { RandomHexService } from "./random-hex.service"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationOpening } from "./shop.contracts"
+import { SAMPLE_SHOP_ID } from "./shop.policy"
+import type { SimulationSettingField, SimulationVendor } from "./simulation.contracts"
 import type { VendorRecord } from "./simulation-runtime.contracts"
 
+const RANDOM_HEX = 32
+
 @Injectable()
-/** The record a vendor starts from: its sample data, its first settings and the normal mode. */
+/** The record a connection starts from: the data of its shop, its first settings and the normal mode. */
 export class VendorSeedService {
     constructor(
         @InjectClock() private readonly clock: Clock,
         private readonly hex: RandomHexService,
     ) {}
 
-    /** A fresh record; settings of `kept` survive, and a field it does not have yet gets its first value. */
-    fresh(vendor: SimulationVendor, kept?: VendorRecord["settings"]): VendorRecord {
-        const values: Record<string, string> = {}
-        for (const field of vendor.settings) {
-            const initial =
-                typeof field.initial === "string"
-                    ? field.initial
-                    : `${field.initial.prefix}${this.hex.of(field.initial.hex)}`
-            values[field.key] = kept?.values[field.key] ?? initial
-        }
+    /**
+     * A fresh record. Of `kept`, the record before it, the settings survive and the tokens given to the app, so an app
+     * that is connected stays connected; a field it does not have yet gets its first value.
+     */
+    fresh(vendor: SimulationVendor, opening: SimulationOpening, kept?: VendorRecord): VendorRecord {
+        const values = Object.fromEntries(
+            vendor.settings.map((field) => [
+                field.key,
+                kept?.settings.values[field.key] ?? this.first(field, opening.shop.id),
+            ]),
+        )
+        const state = vendor.seed(this.clock.now(), opening)
+        vendor.dress?.(state, opening.shop)
+        if (kept) vendor.keep?.(kept.state, state)
         return {
-            state: vendor.seed(this.clock.now()),
-            settings: { webhookUrl: kept?.webhookUrl ?? "", values },
+            state,
+            settings: { webhookUrl: kept?.settings.webhookUrl ?? "", values },
             mode: NORMAL_MODE,
             retrySpeed: "real",
             sequences: {},
             deliveries: [],
         }
+    }
+
+    private first(field: SimulationSettingField, shopId: string): string {
+        const { initial, initialElsewhere } = field
+        if (shopId !== SAMPLE_SHOP_ID && initialElsewhere)
+            return `${initialElsewhere.prefix}${numberFrom(initialElsewhere.digits, this.hex.of(RANDOM_HEX))}`
+        return typeof initial === "string" ? initial : `${initial.prefix}${this.hex.of(initial.hex)}`
     }
 }

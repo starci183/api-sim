@@ -42,6 +42,7 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
     ],
     actions: GOOGLE_ACTIONS,
     seed: googleSeed,
+    owns: () => true,
     serverError: googleServerError,
     expiredToken: googleUnauthorized,
     notFound: googleNotFound,

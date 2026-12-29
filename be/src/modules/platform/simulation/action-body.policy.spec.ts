@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import { ACTION_BODY_LIMIT_BYTES, isActionRequest } from "./action-body.policy"
+import { ACTION_BODY_LIMIT_BYTES, isActionRequest, isShopRequest, SHOP_BODY_LIMIT_BYTES } from "./action-body.policy"
 import { PICTURE_MAX_URL_LENGTH } from "./picture.policy"
 
 const SUBJECT: unique symbol = Symbol("simulation.action-body.policy")
@@ -7,12 +7,13 @@ const SUBJECT: unique symbol = Symbol("simulation.action-body.policy")
 /** The function under test. */
 interface Subject {
     readonly isActionRequest: typeof isActionRequest
+    readonly isShopRequest: typeof isShopRequest
 }
 
 /** The policy, resolved through a testing module. */
 const build = async () => {
     const moduleRef = await Test.createTestingModule({
-        providers: [{ provide: SUBJECT, useValue: { isActionRequest } }],
+        providers: [{ provide: SUBJECT, useValue: { isActionRequest, isShopRequest } }],
     }).compile()
     return moduleRef.get<Subject>(SUBJECT)
 }
@@ -53,5 +54,22 @@ describe("the action door", () => {
 
     it("has room for a data URL of a one megabyte picture", () => {
         expect(ACTION_BODY_LIMIT_BYTES).toBeGreaterThan(PICTURE_MAX_URL_LENGTH)
+    })
+})
+
+describe("the doors that carry pictures", () => {
+    it("are a new shop, a changed one and a world, and nothing else", async () => {
+        const subject = await build()
+        const asked = (method: string, url: string): boolean => subject.isShopRequest(method, url)
+
+        expect(asked("POST", "/_sim/shops")).toBe(true)
+        expect(asked("PATCH", "/_sim/shops/tiem-mau/")).toBe(true)
+        expect(asked("POST", "/_sim/world?check=true")).toBe(true)
+        expect(asked("GET", "/_sim/world")).toBe(false)
+        expect(asked("PATCH", "/_sim/shops")).toBe(false)
+        expect(asked("PATCH", "/_sim/profiles/p-an")).toBe(false)
+        expect(asked("POST", "/_sim/world/sample")).toBe(false)
+        expect(asked("POST", "/auth/world")).toBe(false)
+        expect(SHOP_BODY_LIMIT_BYTES).toBe(8_388_608)
     })
 })

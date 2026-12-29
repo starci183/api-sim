@@ -19,6 +19,10 @@ export class SetModeHandler extends ICQRSHandler<SetModeCommand, SimulationVendo
     }
 
     protected override process(command: SetModeCommand): Promise<SimulationVendorView> {
-        return this.setup.mode(command.params.request.vendor, command.params.request.change)
+        return this.setup.mode(
+            command.params.request.vendor,
+            command.params.request.change,
+            command.params.request.choice,
+        )
     }
 }

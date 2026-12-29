@@ -1,9 +1,10 @@
-import { Controller, Get } from "@nestjs/common"
+import { Controller, Get, Query } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectQueryBus } from "@modules/platform/cqrs"
 import { ControlApi, type ControlViewService } from "@modules/platform/simulation"
 import { ListVendorsQuery } from "../../application/list-vendors.query"
+import { ShopChoiceRequest } from "./dto/shop-choice.request"
 import { ErrorResponse } from "./dto/error.response"
 import { VendorSummaryResponse } from "./dto/vendor-summary.response"
 
@@ -21,7 +22,7 @@ export class ListVendorsController {
     @Get("vendors")
     @ApiOperation({ operationId: "control.listVendors" })
     @ApiOkResponse({ type: [VendorSummaryResponse] })
-    listVendors(): Promise<Array<VendorSummary>> {
-        return this.queryBus.execute(new ListVendorsQuery({ request: {} }))
+    listVendors(@Query() query: ShopChoiceRequest): Promise<Array<VendorSummary>> {
+        return this.queryBus.execute(new ListVendorsQuery({ request: { shop: query.shop } }))
     }
 }

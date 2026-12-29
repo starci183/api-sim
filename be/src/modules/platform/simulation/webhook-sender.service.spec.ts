@@ -1,7 +1,12 @@
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
-import { simulationOptionsBase, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import {
+    withOneShop,
+    simulationOptionsBase,
+    simulationVendor,
+    vendorRecord,
+} from "@tests/fixtures/builders/simulation.builder"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, type Timer } from "@modules/platform/retry"
 import { SimulationErrorCode } from "./errors/simulation.error"
@@ -24,6 +29,7 @@ const rejected: Tried = {
 const build = async () => {
     const record = vendorRecord({ settings: { webhookUrl: HOOK, values: {} } })
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const registry = mock<VendorRegistryService>()
     const clock = mock<SimulatedClockService>()
     const hex = mock<RandomHexService>()
@@ -120,8 +126,8 @@ describe("WebhookSender retries", () => {
         await clock.schedule.mock.calls[1]?.[1]()
 
         expect(clock.schedule.mock.calls.map(([delay, , owner]) => [delay, owner])).toEqual([
-            [60_000, "sample"],
-            [120_000, "sample"],
+            [60_000, "sample/tiem-mau"],
+            [120_000, "sample/tiem-mau"],
         ])
         expect(record.deliveries[0]).toMatchObject({ state: "failed", nextAttemptAt: null })
         expect(webhook.send).toHaveBeenCalledTimes(3)

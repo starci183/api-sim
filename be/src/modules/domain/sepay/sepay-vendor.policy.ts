@@ -26,6 +26,7 @@ export const SEPAY_VENDOR: SimulationVendor<SepayState> = {
     routes: SEPAY_ROUTES,
     actions: SEPAY_ACTIONS,
     seed: sepaySeed,
+    owns: () => true,
     serverError: sepayServerError,
     expiredToken: sepayUnauthorized,
     notFound: sepayNotFound,
