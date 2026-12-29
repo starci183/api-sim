@@ -1752,8 +1752,7 @@
             "hint": "Đầu trang OA"
           },
           "name": {
-            "title": "Tên OA",
-            "hint": ""
+            "title": "Tên OA"
           },
           "greeting": {
             "title": "Lời chào",
@@ -1764,16 +1763,13 @@
             "hint": "Tích vàng cạnh tên OA"
           },
           "kind": {
-            "title": "Ngành hàng",
-            "hint": ""
+            "title": "Ngành hàng"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "followers": {
-            "title": "Người quan tâm",
-            "hint": ""
+            "title": "Người quan tâm"
           }
         },
         "meta": {
@@ -1786,40 +1782,33 @@
             "hint": "Đầu Trang Facebook"
           },
           "name": {
-            "title": "Tên Trang",
-            "hint": ""
+            "title": "Tên Trang"
           },
           "kind": {
-            "title": "Hạng mục",
-            "hint": ""
+            "title": "Hạng mục"
           },
           "followers": {
-            "title": "Người theo dõi",
-            "hint": ""
+            "title": "Người theo dõi"
           },
           "verified": {
             "title": "Dấu đã xác minh",
             "hint": "Tích xanh cạnh tên Trang"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           },
           "greeting": {
             "title": "Lời chào",
             "hint": "Chỉ hiện ở Preview"
           },
           "handle": {
-            "title": "Tên người dùng",
-            "hint": ""
+            "title": "Tên người dùng"
           }
         },
         "tiktok": {
@@ -1828,20 +1817,16 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên",
-            "hint": ""
+            "title": "Tên"
           },
           "handle": {
-            "title": "TikTok ID",
-            "hint": ""
+            "title": "TikTok ID"
           },
           "description": {
-            "title": "Tiểu sử",
-            "hint": ""
+            "title": "Tiểu sử"
           },
           "followers": {
-            "title": "Follower",
-            "hint": ""
+            "title": "Follower"
           },
           "verified": {
             "title": "Tích xanh đã xác minh",
@@ -1850,16 +1835,13 @@
         },
         "google": {
           "name": {
-            "title": "Tên doanh nghiệp",
-            "hint": ""
+            "title": "Tên doanh nghiệp"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           }
         },
         "telegram": {
@@ -1868,8 +1850,7 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên bot",
-            "hint": ""
+            "title": "Tên bot"
           },
           "handle": {
             "title": "Tên người dùng",
