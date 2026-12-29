@@ -123,7 +123,7 @@ export const titleOfTarget = (words: SetupWords, target: SetupTarget): EditorHea
     const kind = PROFILE_FIELD_KINDS[target.field]
     return {
         title: words.t(`fields.${words.vendor}.${target.field}.title`),
-        hint: words.t(`fields.${words.vendor}.${target.field}.hint`),
+        hint: words.profileHint(target.field),
         kind: kind === "switch" ? "text" : kind,
     }
 }

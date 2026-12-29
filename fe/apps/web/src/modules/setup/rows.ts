@@ -41,6 +41,8 @@ export const shownFields = (view: SimulationVendorView): ReadonlyArray<Simulatio
 export interface SetupWords {
     readonly vendor: VendorId
     readonly t: (key: string, values?: Readonly<Record<string, string>>) => string
+    /** The sentence under a profile field, empty where there is nothing to say. */
+    readonly profileHint: (field: ProfileFieldName) => string
     readonly followers: (count: number) => string
     readonly nameOf: (key: string) => string
     readonly hintOf: (field: SimulationSettingField) => string
@@ -49,7 +51,7 @@ export interface SetupWords {
 
 const profileValue = (words: SetupWords, account: ShopAccount, field: ProfileFieldName): string => {
     const kind = PROFILE_FIELD_KINDS[field]
-    if (kind === "picture" || kind === "switch") return words.t(`fields.${words.vendor}.${field}.hint`)
+    if (kind === "picture" || kind === "switch") return words.profileHint(field)
     if (field === "followers") return words.followers(account.followers)
     const value = String(account[field])
     return value === "" ? words.t("empty") : value
