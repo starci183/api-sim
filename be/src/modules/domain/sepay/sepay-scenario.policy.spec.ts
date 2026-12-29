@@ -119,3 +119,32 @@ describe("the stories at SePay that turn on what the app does", () => {
         await story.close()
     })
 })
+
+describe("the story of a notice the app missed", () => {
+    it("is done when the app reads the transfer from API v2", async () => {
+        const story = await build()
+        story.breakApp()
+        const pending: Array<Promise<unknown>> = []
+
+        const run = await story.play("sepay-reread", {}, ({ steps }) => {
+            const sepay = story.at("sepay")
+            if (pending.length > 0 || steps[4]?.stage !== "running" || !sepay) return
+            const token = sepay.settings.values.apiToken ?? ""
+            pending.push(sepay.call("GET", "/v2/transactions", { headers: { authorization: `Bearer ${token}` } }))
+        })
+        await Promise.all(pending)
+
+        expect(run.steps.map(({ stage }) => stage)).toEqual(["done", "done", "done", "done", "done"])
+        await story.close()
+    })
+
+    it("says that nobody read when the app does not", async () => {
+        const story = await build()
+        story.breakApp()
+
+        const run = await story.play("sepay-reread")
+
+        expect(run.steps.map(({ stage }) => stage)).toEqual(["done", "done", "done", "done", "missed"])
+        await story.close()
+    })
+})

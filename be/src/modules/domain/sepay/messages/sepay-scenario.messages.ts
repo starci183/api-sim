@@ -35,6 +35,15 @@ export const SEPAY_SCENARIO_WORDS = {
         },
         pays: { vi: "Khách chuyển 350.000đ, quên mã đơn", en: "The customer transfers 350,000 VND without the code" },
     },
+    reread: {
+        title: { vi: "App lỡ báo, đọc lại bằng API v2", en: "The app missed the notice and reads it from API v2" },
+        summary: {
+            vi: "Tiền vào lúc app đang lỗi. App chạy lại rồi gọi danh sách giao dịch của API v2, ở đó giao dịch ghi webhook chưa thành công.",
+            en: "The money comes in while the app is failing. Back again, the app reads the transaction list of API v2, where the transfer says its webhook did not succeed.",
+        },
+        pays: { vi: "Khách chuyển 350.000đ, ghi DH1046", en: "The customer transfers 350,000 VND for DH1046" },
+        reads: { vi: "App đọc lại giao dịch qua API v2", en: "The app reads the transfer from API v2" },
+    },
     resent: {
         title: { vi: "App lỗi, SePay gửi lại", en: "The app fails and SePay sends again" },
         summary: {
