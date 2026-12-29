@@ -29,6 +29,8 @@ import { VendorOriginsService } from "./vendor-origin.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { VendorRequestsService } from "./vendor-request.service"
 import { VendorSeedService } from "./vendor-seed.service"
+import { VendorWaitsService } from "./vendor-wait.service"
+import { VendorWebhooksService } from "./vendor-webhook.service"
 import { WebhookAddressService } from "./webhook-address.service"
 import { WebhookAttemptService } from "./webhook-attempt.service"
 import { WebhookProbeService } from "./webhook-probe.service"
@@ -71,6 +73,8 @@ export const SIMULATION_SERVICES: Array<Provider> = [
     VendorRegistryService,
     VendorRequestsService,
     VendorSeedService,
+    VendorWaitsService,
+    VendorWebhooksService,
     WebhookAddressService,
     WebhookAttemptService,
     WebhookProbeService,

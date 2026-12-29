@@ -97,7 +97,7 @@ const SAMPLE_ACCOUNTS: Readonly<Record<ShopPlace, Partial<ShopAccount>>> = {
         handle: "tiemmau",
     },
     google: { kind: SAMPLE_SHOP_COPY.kind },
-    telegram: { greeting: SAMPLE_SHOP_COPY.greeting },
+    telegram: { greeting: SAMPLE_SHOP_COPY.greeting, handle: "tiem_mau_sim_bot" },
 }
 
 /** The built-in shop. Its two bank accounts share one connection, as they always did. */

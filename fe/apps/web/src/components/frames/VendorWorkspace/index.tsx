@@ -21,7 +21,7 @@ type VendorWorkspaceProps = {
     readonly controls: ReactNode
 }
 
-/** The one frame of the five workbenches: two columns, or one in the order a phone reads them. */
+/** The one frame of the six workbenches: two columns, or one in the order a phone reads them. */
 export const VendorWorkspace = (props: VendorWorkspaceProps): ReactElement => (
     <div className={WORKBENCH_CLASS_NAME}>
         <div className={LEAD_CLASS_NAME}>

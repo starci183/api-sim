@@ -30,6 +30,12 @@ export const useActionChoices = (profiles: ReadonlyArray<SimulationProfile> | un
             const platform = option.item.platform === "instagram" ? "Instagram" : "Messenger"
             return `${personOf(option.profileId) || option.name}, ${platform}`
         }
+        if (source === "bots.chats.messages") {
+            const says = option.name === option.value ? t("options.picture") : option.name
+            return t("options.said", { person: personOf(option.profileId) || t("options.bot"), text: says })
+        }
+        if (source === "bots.chats.messages.buttons")
+            return t("options.button", { text: option.name, message: option.value.split(".", 1)[0] ?? "" })
         return option.name
     }
     return (action, { field, options }) => {

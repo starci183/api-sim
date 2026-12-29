@@ -13,6 +13,16 @@ const KEPT = 50
 export const mediaUrl = (context: SimulationContext<MetaState>, name: string): string =>
     `${context.origin}/_media/${name}.png`
 
+/** The files as an app may fetch them: a picture out of a loaded file stands at the vendor port like every other. */
+export const publicFiles = (
+    context: SimulationContext<MetaState>,
+    attachments: ReadonlyArray<MetaAttachment>,
+): Array<MetaAttachment> =>
+    attachments.map(({ type, url }) => ({
+        type,
+        url: url.startsWith("/") ? context.pictureUrl(url.slice(url.lastIndexOf("/") + 1)) : url,
+    }))
+
 /** A new invented file of a kind. */
 export const newAttachment = (context: SimulationContext<MetaState>, type: MetaAttachment["type"]): MetaAttachment => ({
     type,

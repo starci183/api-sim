@@ -55,6 +55,8 @@ export const factsOf = (body: string, headers: SimulationHeaders): WebhookFacts 
         text: first(read, [
             ["content"],
             ["message", "text"],
+            ["message", "caption"],
+            ["callback_query", "data"],
             [...MESSAGE, "message", "text"],
             [...CHANGE, "message"],
             [...CHANGE, "text"],
@@ -69,6 +71,9 @@ export const factsOf = (body: string, headers: SimulationHeaders): WebhookFacts 
         personName: first(read, [
             [...CHANGE, "from", "name"],
             [...CHANGE, "from", "username"],
+            ["message", "from", "first_name"],
+            ["callback_query", "from", "first_name"],
+            ["my_chat_member", "from", "first_name"],
         ]),
         formId: first(read, [[...CHANGE, "form_id"]]),
         calendarId: calendarOf(headers["x-goog-resource-uri"] ?? ""),

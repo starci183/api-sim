@@ -7,7 +7,7 @@ import { clockOwner } from "./connection.policy"
 import { spendMode, webhookEffect } from "./mode.policy"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
-import type { SimulationDeliveryId, SimulationEvent } from "./simulation.contracts"
+import type { SimulationContext, SimulationDeliveryId, SimulationEvent } from "./simulation.contracts"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogEvent } from "./simulation.log-events"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -19,12 +19,16 @@ import { WebhookAttemptService, type Tried } from "./webhook-attempt.service"
 const KEPT_DELIVERIES = 200
 const FAST = 60
 
+/** Makes the context a vendor hears of a try with. */
+export type ContextOf = (vendorId: string, connection: string) => SimulationContext<unknown>
+
 @Injectable()
 /** Queues webhooks, sends them, retries on the simulated clock and sends one again when asked. */
 export class WebhookSenderService {
     /** Delivery id to the id of its waiting retry on the simulated clock. */
     private readonly retries = new Map<string, number>()
     private readonly inFlight = new Set<Promise<void>>()
+    private contextOf: ContextOf | null = null
 
     constructor(
         @InjectSimulationOptions() private readonly options: SimulationOptions,
@@ -88,8 +92,21 @@ export class WebhookSenderService {
         const tried = await this.once(delivery)
         if (tried.verdict.ok) this.finish(delivery, "delivered")
         else if (!this.retries.has(id)) this.finish(delivery, "failed")
+        await this.tell(delivery, [tried])
         this.store.touch()
         return delivery
+    }
+
+    /** Takes the maker of contexts, which itself needs this sender and so cannot be injected here. */
+    useContexts(contextOf: ContextOf): void {
+        this.contextOf = contextOf
+    }
+
+    /** Gives up every retry of one connection that waits; a try that is on its way ends as it does. */
+    dropRetries(vendorId: string, connection: string): void {
+        for (const delivery of this.store.vendor(vendorId, connection).deliveries)
+            if (delivery.state === "waiting") this.finish(delivery, "failed")
+        this.store.touch()
     }
 
     /** Answers once no webhook is being sent. */
@@ -128,16 +145,32 @@ export class WebhookSenderService {
         if (!this.store.has(delivery.vendor, delivery.connection)) return
         delivery.state = "sending"
         delivery.nextAttemptAt = null
-        let last = await this.once(delivery)
-        let accepted = last.verdict.ok
-        await eachInOrder(Array.from({ length: copies - 1 }), async () => {
-            last = await this.once(delivery)
-            accepted ||= last.verdict.ok
+        const tries: Array<Tried> = []
+        await eachInOrder(Array.from({ length: copies }), async () => {
+            tries.push(await this.once(delivery))
         })
-        if (accepted) this.finish(delivery, "delivered")
-        else if (!last.verdict.ok && last.verdict.retry) this.retryLater(delivery)
+        const last = tries.at(-1)?.verdict
+        if (tries.some(({ verdict }) => verdict.ok)) this.finish(delivery, "delivered")
+        else if (last?.ok === false && last.retry) this.retryLater(delivery)
         else this.finish(delivery, "failed")
+        await this.tell(delivery, tries)
         this.store.touch()
+    }
+
+    /** Tells the vendor what came of each try, when it asks to know. */
+    private async tell(delivery: StoredDelivery, tries: ReadonlyArray<Tried>): Promise<void> {
+        const { connection } = delivery
+        const vendor = this.registry.get(delivery.vendor)
+        const { contextOf } = this
+        // The shop may have been deleted while the app was answering.
+        if (!vendor.webhookTried || contextOf === null || !this.store.has(vendor.id, connection)) return
+        const isLast = delivery.state !== "waiting"
+        await eachInOrder(tries, async ({ verdict, receipt }) => {
+            await vendor.webhookTried?.(
+                { event: delivery.event, verdict, receipt, isLast },
+                contextOf(vendor.id, connection),
+            )
+        })
     }
 
     private retryLater(delivery: StoredDelivery): void {
