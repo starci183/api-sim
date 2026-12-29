@@ -4,6 +4,8 @@ Simulates TikTok Login Kit, Display API and Content Posting API. Sample accounts
 
 Local address: `http://127.0.0.1:4914`. Public: `https://tiktok.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below. Sign in there as the shop with `"profileId": "shop:<id>"`.
+
 ## Settings
 
 Open **TikTok** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.

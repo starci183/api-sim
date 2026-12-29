@@ -46,6 +46,16 @@
           "path": {
             "type": "string"
           },
+          "query": {
+            "items": {
+              "enum": [
+                "shop",
+                "account"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "vendor": {
             "type": "string"
           }
@@ -55,6 +65,7 @@
           "vendor",
           "method",
           "path",
+          "query",
           "input",
           "example"
         ],
@@ -1155,6 +1166,9 @@
             },
             "type": "array"
           },
+          "reviews": {
+            "type": "number"
+          },
           "shops": {
             "items": {
               "$ref": "#/components/schemas/WorldShopResponse"
@@ -1173,6 +1187,7 @@
           "people",
           "posts",
           "conversations",
+          "reviews",
           "transactions",
           "hasKeys"
         ],
@@ -1780,65 +1795,6 @@
         "summary": "",
         "tags": [
           "ListOrigins"
-        ]
-      }
-    },
-    "/_sim/pictures/{id}": {
-      "get": {
-        "operationId": "control.readPicture",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "image/jpeg": {
-                "schema": {
-                  "format": "binary",
-                  "type": "string"
-                }
-              },
-              "image/png": {
-                "schema": {
-                  "format": "binary",
-                  "type": "string"
-                }
-              },
-              "image/webp": {
-                "schema": {
-                  "format": "binary",
-                  "type": "string"
-                }
-              }
-            },
-            "description": ""
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "",
-        "tags": [
-          "ReadPicture"
         ]
       }
     },

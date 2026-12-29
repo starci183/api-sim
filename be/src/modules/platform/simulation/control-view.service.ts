@@ -120,11 +120,12 @@ export class ControlViewService {
     /** Every action as a screen draws its form: the catalog of `actions` without its words. */
     forms(): Promise<Array<SimulationActionForm>> {
         return this.actions().then((actions) =>
-            actions.map(({ id, vendor, method, path, input, example }) => ({
+            actions.map(({ id, vendor, method, path, query, input, example }) => ({
                 id,
                 vendor,
                 method,
                 path,
+                query,
                 input,
                 example,
             })),
@@ -141,6 +142,7 @@ export class ControlViewService {
                     vendor: vendor.id,
                     method: "POST" as const,
                     path: `/_sim/${vendor.id}/${action.name}`,
+                    query: vendor.parts ? ["shop", "account"] : ["shop"],
                     action: action.name,
                     summary: action.summary,
                     input: action.input.toJSONSchema({ io: "input" }),

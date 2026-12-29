@@ -23,7 +23,6 @@ const lastTransferAt = ({ state }: SepayReadSource, accountId: string): string |
 export const sepayV2Account = (
     source: SepayReadSource,
     account: SepayAccount,
-    label: string,
     query: URLSearchParams,
 ): Readonly<Record<string, unknown>> => {
     const bank = SEPAY_BANKS[account.bank]
@@ -34,7 +33,7 @@ export const sepayV2Account = (
         account_number: account.accountNumber,
         accumulated: account.balance,
         last_transaction: last === null ? "" : sepayV2Time(last, query),
-        label,
+        label: account.label,
         // guess: the simulator's accounts are personal accounts connected by API, without official virtual accounts
         account_type: "personal",
         active: 1,

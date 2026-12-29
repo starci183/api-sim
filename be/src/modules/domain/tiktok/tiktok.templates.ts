@@ -76,7 +76,9 @@ export const TIKTOK_FAIL_REASONS: ReadonlyArray<string> = [
 ]
 
 /** The sample accounts; their profile ids are the first people of every fresh simulator. */
-export const TIKTOK_SEED_ACCOUNTS: ReadonlyArray<Omit<TiktokAccount, "openId" | "unionId">> = [
+export const TIKTOK_SEED_ACCOUNTS: ReadonlyArray<
+    Omit<TiktokAccount, "openId" | "unionId" | "name" | "avatar" | "verified">
+> = [
     { profileId: "p-an", username: "tiemmau", bio: seedText("seed.bio"), followers: 1280, following: 36 },
     { profileId: "p-binh", username: "binh.example", bio: "", followers: 42, following: 120 },
 ]

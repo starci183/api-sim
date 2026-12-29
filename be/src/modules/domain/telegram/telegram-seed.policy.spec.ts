@@ -39,6 +39,20 @@ describe("the Telegram sample data", () => {
         ])
     })
 
+    it("takes only the conversations a shop had at Telegram", async () => {
+        const subject = await build()
+        const messages = [{ from: "customer" as const, text: "a", picture: null, at: "2026-01-14T03:00:00.000Z" }]
+        const conversations = [
+            { on: "zalo" as const, personId: "p-binh", messages },
+            { on: "telegram" as const, personId: "p-an", messages },
+        ]
+        const content = { posts: [], conversations, transactions: [] }
+
+        const { bots } = subject.telegramSeed(NOW, { ...sampleOpening(), content })
+
+        expect(bots[0]?.chats.map(({ profileId, messages: said }) => [profileId, said.length])).toEqual([["p-an", 1]])
+    })
+
     it("numbers updates from the time, so a running bot never confirmed a higher one", async () => {
         const subject = await build()
 

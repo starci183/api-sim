@@ -81,6 +81,19 @@ const commentOf = ({
     replies: replies.map((reply) => commentOf(reply)),
 })
 
+/** The names of the people of a file by their ids. */
+type PeopleNames = ReadonlyMap<string, string>
+
+const reviewsOf = (file: WorldFileShop, names: PeopleNames): NonNullable<ShopContent["reviews"]> =>
+    (file.reviews ?? []).map(({ person, name, stars, text, at, reply }) => ({
+        personId: person ?? null,
+        name: (person === undefined ? name : names.get(person)) ?? "",
+        stars,
+        text: text ?? "",
+        at,
+        reply: reply ?? null,
+    }))
+
 const contentOf = (file: WorldFileShop, accounts: ReadonlyArray<ShopBankAccount>, ids: PictureIds): ShopContent => {
     const pictureOf = (name: string | undefined): string | null => (name === undefined ? null : (ids.get(name) ?? null))
     const accountOf = (named: string | undefined): string =>
@@ -114,12 +127,12 @@ const contentOf = (file: WorldFileShop, accounts: ReadonlyArray<ShopBankAccount>
     }
 }
 
-const shopOf = (file: WorldFileShop, ids: PictureIds): WorldShop => {
+const shopOf = (file: WorldFileShop, ids: PictureIds, names: PeopleNames): WorldShop => {
     const bankAccounts = bankAccountsOf(file)
     const accounts = accountsOf((place) => accountAt(file, place, ids))
     return {
         shop: { id: file.id, name: file.name, accounts, bankAccounts },
-        content: contentOf(file, bankAccounts, ids),
+        content: { ...contentOf(file, bankAccounts, ids), reviews: reviewsOf(file, names) },
     }
 }
 
@@ -168,7 +181,8 @@ export const readWorld = (value: unknown, now: Date, vendors: ReadonlyArray<Simu
         return read.ok ? [{ name, picture: read.picture }] : []
     })
     const ids: PictureIds = new Map(pictures.map(({ name, picture }) => [name, shopPictureId(picture)]))
-    const shops = file.shops.map((shop) => shopOf(shop, ids))
+    const names: PeopleNames = new Map(file.people.map(({ id, name }) => [id, name]))
+    const shops = file.shops.map((shop) => shopOf(shop, ids, names))
     return {
         ok: true,
         read: {

@@ -84,18 +84,18 @@ export const SEPAY_V2_ROUTES: ReadonlyArray<SimulationRoute<SepayState>> = [
         const found = state.transactions.find((each) => sepayV2Id("transaction", source.shopId, each.id) === params.id)
         return found ? sepayV2Data(sepayV2Transaction(source, found, query)) : sepayV2NotFound()
     }),
-    get("/v2/bank-accounts", ({ query }, { shop }, source) => {
+    get("/v2/bank-accounts", ({ query }, _context, source) => {
         const fault = accountFault(query)
         if (fault !== "") return sepayV2Invalid(fault)
         const { rows, meta } = sepayV2Paged(sepayV2Accounts(source, query), query)
         return sepayV2Data(
-            rows.map((row) => sepayV2Account(source, row, shop.name, query)),
+            rows.map((row) => sepayV2Account(source, row, query)),
             meta,
         )
     }),
-    get("/v2/bank-accounts/:id", ({ params, query }, { state, shop }, source) => {
+    get("/v2/bank-accounts/:id", ({ params, query }, { state }, source) => {
         const found = state.accounts.find((each) => sepayV2Id("account", source.shopId, each.id) === params.id)
-        return found ? sepayV2Data(sepayV2Account(source, found, shop.name, query)) : sepayV2NotFound()
+        return found ? sepayV2Data(sepayV2Account(source, found, query)) : sepayV2NotFound()
     }),
     get("/v2/*path", () => sepayV2NotFound()),
 ]

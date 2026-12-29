@@ -1,6 +1,13 @@
 import { Test } from "@nestjs/testing"
+import { sampleOpening } from "@tests/fixtures/builders/simulation.builder"
 import { sepaySeed } from "./sepay-seed.policy"
 import { sepayV2Transaction, sepayV2Transactions, transactionFault } from "./sepay-v2-transaction.policy"
+
+/** The two accounts of the built-in shop, before their sample transfers. */
+const ACCOUNTS: Parameters<typeof sampleOpening>[0] = [
+    { id: "1", bank: "Vietcombank", number: "0000111122", holder: "TIEM MAU", connection: "", balance: 5_000_000 },
+    { id: "2", bank: "MBBank", number: "0000333344", holder: "TIEM MAU", connection: "", balance: 1_200_000 },
+]
 
 const SUBJECT: unique symbol = Symbol("sepay.v2.transaction.policy")
 
@@ -22,7 +29,7 @@ const build = async () => {
 const NOW = new Date("2026-01-15T03:00:00.000Z")
 const NONE = new URLSearchParams()
 const source = (hasWebhook: boolean) => ({
-    state: sepaySeed(NOW),
+    state: sepaySeed(NOW, sampleOpening(ACCOUNTS)),
     shopId: "tiem-mau",
     hasWebhook,
 })
