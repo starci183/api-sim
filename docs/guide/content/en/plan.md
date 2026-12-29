@@ -36,9 +36,9 @@ Nothing in this plan has been checked against a real vendor. Where vendor docume
 
 These are required for every change.
 
-1. A "simulation" banner shows on every screen and cannot be turned off.
+1. A "simulation" banner shows on every screen except the preview pages (`/preview` and `/<vendor>/preview`), and no setting turns it off. A preview page has no banner; it stands inside the api-sim bar, with the logo and the name, and has no field for a password, a one-time code or a card. The setup pages of the vendors and the permission pages always have the banner.
 2. No password, OTP or card field on a vendor screen. Signing in there means choosing a profile. A password field exists only on the simulator's own account pages.
-3. A vendor's logo only tells which vendor is meant. It stands beside the vendor's name, in its owner's shape and colours, and never in place of the api-sim logo. Fonts, pictures and whole pages of a vendor are not copied. A permission screen with a vendor logo still carries the simulation banner and the line "Simulated permission request", and has no field for a password, OTP or card.
+3. A vendor's logo only tells which vendor is meant. It stands beside the vendor's name, in its owner's shape and colours, and never in place of the api-sim logo. Fonts and pictures of a vendor are not copied. The phones of the preview pages follow the measures of the vendor's own screen, drawn by hand with invented content; no other page copies a vendor's page. A permission screen with a vendor logo still carries the simulation banner and the line "Simulated permission request", and has no field for a password, OTP or card.
 4. It listens on `127.0.0.1` only, unless the operator turns on public mode. Unknown `Host` headers are refused.
 5. The control API needs an account token and refuses browser calls from other sites.
 6. Webhooks are never sent to a vendor's real domain.

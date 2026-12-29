@@ -18,7 +18,7 @@ export const MissingLayout = async (props: MissingLayoutProps): Promise<ReactEle
     return (
         <ReaderFrame
             guest={
-                <BareShell warning={t("warning")} mainLabel={t("brand")} header={<PublicHeader />}>
+                <BareShell warning={t("warning")} mainLabel={t("brand")} header={<PublicHeader isWide={false} />}>
                     {props.content}
                 </BareShell>
             }

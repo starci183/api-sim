@@ -1,6 +1,6 @@
 schema: 2
 kind: page
-title: Điện thoại giả lập
+title: Preview
 area: preview
 source: fe/apps/web/src/features/pages/PreviewPage
 at: /preview
