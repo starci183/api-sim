@@ -13,6 +13,8 @@ Một bản chạy công khai cho nhóm phát triển dùng chung. Bản này ch
 | TikTok        | `https://tiktok.api-sim.starci.org`   |
 | Zalo          | `https://zalo.api-sim.starci.org`     |
 | Telegram      | `https://telegram.api-sim.starci.org` |
+| Traveloka | `https://traveloka.api-sim.starci.org` |
+| Trip.com | `https://trip.api-sim.starci.org` |
 
 Các địa chỉ hãng được tạo từ `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 

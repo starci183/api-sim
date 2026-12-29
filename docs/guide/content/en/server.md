@@ -13,6 +13,8 @@ A public installation the development team shares. It runs on Docker Swarm and i
 | TikTok             | `https://tiktok.api-sim.starci.org`   |
 | Zalo               | `https://zalo.api-sim.starci.org`     |
 | Telegram           | `https://telegram.api-sim.starci.org` |
+| Traveloka | `https://traveloka.api-sim.starci.org` |
+| Trip.com | `https://trip.api-sim.starci.org` |
 
 The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 

@@ -8,6 +8,8 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    traveloka: "Traveloka",
+    trip: "Trip.com",
 }
 
 /**
@@ -68,5 +70,23 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '    "from": { "id": 2410…, "is_bot": false },',
         '    "text": "Xin chao"',
         "  } }",
+    ],
+    traveloka: [
+        "content-type: application/xml",
+        '<OTA_HotelResNotifRQ EchoToken="t-9a…">',
+        "  <HotelReservations>",
+        '    <HotelReservation ResStatus="Commit">',
+        '      <HotelReservationID ResID_Value="99000…"/>',
+        "  </HotelReservations>",
+        "</OTA_HotelResNotifRQ>",
+    ],
+    trip: [
+        "code: 8801…",
+        "{",
+        '  "tripReservationId": "88000…",',
+        '  "reservationType": "Booking",',
+        '  "hotelCode": "SIM-H1",',
+        '  "numberOfUnits": 1',
+        "}",
     ],
 }

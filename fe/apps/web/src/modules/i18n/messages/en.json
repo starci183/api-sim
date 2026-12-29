@@ -35,7 +35,9 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
-          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
+          "traveloka": "Availability pushes; bookings, changes and cancels sent to the app",
+          "trip": "Guest chat, bookings with changes and cancels, hotel reports and check-ins"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -89,7 +91,8 @@
       "needSignIn": "Sign in first, going to the sign-in page",
       "groups": {
         "social": "Messaging and social",
-        "sales": "Sales and payments"
+        "sales": "Sales and payments",
+        "travel": "Hotels"
       },
       "collapse": "Shrink the menu",
       "expand": "Widen the menu",
@@ -555,6 +558,37 @@
         "botToken": "Bot token",
         "privacyMode": "Privacy mode in groups",
         "webhookSecretToken": "Webhook secret token"
+      }
+    },
+    "traveloka": {
+      "fields": {
+        "username": "User name",
+        "password": "Password",
+        "providerId": "Provider ID",
+        "appUsername": "User name for your app",
+        "appPassword": "Password for your app",
+        "availabilityUrl": "Availability check address"
+      }
+    },
+    "trip": {
+      "fields": {
+        "partnerCode": "Partner code",
+        "accountName": "Account name",
+        "accountPassword": "Account password",
+        "callbackAuth": "How Trip.com proves itself",
+        "appUsername": "User name for your app",
+        "appPassword": "Password for your app",
+        "bookingUrl": "Booking address",
+        "modifyUrl": "Change address",
+        "cancelUrl": "Cancel address",
+        "messageUrl": "Guest message address"
+      },
+      "choices": {
+        "callbackAuth": {
+          "code": "Code header",
+          "basic": "Basic",
+          "none": "Nothing"
+        }
       }
     }
   },
@@ -1032,6 +1066,164 @@
             }
           }
         }
+      },
+      "traveloka": {
+        "book": {
+          "label": "Guest books",
+          "role": "Traveller on Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Room"
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "rooms": {
+              "label": "Rooms"
+            },
+            "adults": {
+              "label": "Adults per room"
+            },
+            "request": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "change": {
+          "label": "Guest changes",
+          "role": "Traveller on Traveloka",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            },
+            "nights": {
+              "label": "New number of nights"
+            },
+            "request": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Send again",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "check-availability": {
+          "label": "Guest looks for a room",
+          "role": "Traveller on Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Room"
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "rooms": {
+              "label": "Rooms"
+            },
+            "adults": {
+              "label": "Adults per room"
+            },
+            "request": {
+              "label": "Request to the hotel"
+            }
+          }
+        }
+      },
+      "trip": {
+        "book": {
+          "label": "Guest books",
+          "role": "Traveller on Trip.com",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Room"
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "rooms": {
+              "label": "Rooms"
+            },
+            "adults": {
+              "label": "Adults per room"
+            },
+            "remark": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "change": {
+          "label": "Guest changes",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            },
+            "hard": {
+              "label": "Change the price too"
+            },
+            "nights": {
+              "label": "New number of nights"
+            },
+            "remark": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            },
+            "penalty": {
+              "label": "Penalty (VND)"
+            },
+            "outsidePolicy": {
+              "label": "Outside the policy"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Send again",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "messages": {
+          "label": "Guest writes",
+          "role": "Guest writing to the hotel",
+          "fields": {
+            "text": {
+              "label": "Message"
+            },
+            "reservationId": {
+              "label": "About the booking",
+              "none": "No booking"
+            }
+          }
+        },
+        "close-chat": {
+          "label": "Trip.com closes a chat",
+          "fields": {
+            "chatGroupId": {
+              "label": "Chat"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1371,13 @@
         "bots_chats": "The bot is in no group yet.",
         "bots_chats_messages": "This chat has no messages yet.",
         "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
+      },
+      "traveloka": {
+        "bookings": "There is no booking yet."
+      },
+      "trip": {
+        "bookings_tripReservationId": "There is no booking yet.",
+        "chats_chatGroupId": "There is no chat yet."
       }
     },
     "problems": {
@@ -1478,6 +1677,34 @@
         "my_chat_member": {
           "title": "Bot added, removed or blocked"
         }
+      },
+      "traveloka": {
+        "Commit": {
+          "title": "New booking"
+        },
+        "Modify": {
+          "title": "Booking changed"
+        },
+        "Cancel": {
+          "title": "Booking cancelled"
+        },
+        "AvailabilityCheck": {
+          "title": "Availability check"
+        }
+      },
+      "trip": {
+        "bookingCreateRQ": {
+          "title": "New booking"
+        },
+        "bookingModifyRQ": {
+          "title": "Booking changed"
+        },
+        "bookingCancelRQ": {
+          "title": "Booking cancelled"
+        },
+        "sendGuestInstantMessage": {
+          "title": "Guest message"
+        }
       }
     },
     "notice": {
@@ -1563,6 +1790,21 @@
           "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
           "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
+        },
+        "traveloka": {
+          "username": "Your app sends it with the password as Basic.",
+          "providerId": "It stands in the path of every call.",
+          "appUsername": "Left empty, Traveloka sends no Basic header.",
+          "availabilityUrl": "Left empty, the webhook address is used."
+        },
+        "trip": {
+          "partnerCode": "Your app sends it in the code header.",
+          "accountPassword": "With the account name it makes the Authorization of your app.",
+          "callbackAuth": "What Trip.com sends your app with each call.",
+          "bookingUrl": "Left empty, the webhook address is used.",
+          "modifyUrl": "Left empty, the webhook address is used.",
+          "cancelUrl": "Left empty, the webhook address is used.",
+          "messageUrl": "Left empty, the webhook address is used."
         }
       }
     }

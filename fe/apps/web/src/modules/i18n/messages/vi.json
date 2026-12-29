@@ -35,7 +35,9 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
-          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
+          "traveloka": "Đẩy tồn phòng; đặt, đổi, huỷ phòng gửi sang app",
+          "trip": "Tin nhắn của khách, đặt phòng kèm đổi và huỷ, báo cáo và nhận phòng"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -89,7 +91,8 @@
       "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
       "groups": {
         "social": "Nhắn tin và mạng xã hội",
-        "sales": "Bán hàng và thanh toán"
+        "sales": "Bán hàng và thanh toán",
+        "travel": "Khách sạn"
       },
       "collapse": "Thu nhỏ menu",
       "expand": "Mở rộng menu",
@@ -555,6 +558,37 @@
         "botToken": "Token của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
+      }
+    },
+    "traveloka": {
+      "fields": {
+        "username": "Tên đăng nhập",
+        "password": "Mật khẩu",
+        "providerId": "Provider ID",
+        "appUsername": "Tên đăng nhập vào app",
+        "appPassword": "Mật khẩu vào app",
+        "availabilityUrl": "Địa chỉ hỏi còn phòng"
+      }
+    },
+    "trip": {
+      "fields": {
+        "partnerCode": "Mã đối tác",
+        "accountName": "Tên tài khoản",
+        "accountPassword": "Mật khẩu tài khoản",
+        "callbackAuth": "Cách Trip.com xưng danh",
+        "appUsername": "Tên đăng nhập vào app",
+        "appPassword": "Mật khẩu vào app",
+        "bookingUrl": "Địa chỉ nhận đặt phòng",
+        "modifyUrl": "Địa chỉ nhận đổi phòng",
+        "cancelUrl": "Địa chỉ nhận huỷ phòng",
+        "messageUrl": "Địa chỉ nhận tin nhắn"
+      },
+      "choices": {
+        "callbackAuth": {
+          "code": "Header code",
+          "basic": "Basic",
+          "none": "Không gửi"
+        }
       }
     }
   },
@@ -1032,6 +1066,164 @@
             }
           }
         }
+      },
+      "traveloka": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách trên Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Loại phòng"
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "rooms": {
+              "label": "Số phòng"
+            },
+            "adults": {
+              "label": "Người lớn mỗi phòng"
+            },
+            "request": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "change": {
+          "label": "Khách đổi",
+          "role": "Khách trên Traveloka",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            },
+            "request": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Gửi lại",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "check-availability": {
+          "label": "Khách xem phòng",
+          "role": "Khách trên Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Loại phòng"
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "rooms": {
+              "label": "Số phòng"
+            },
+            "adults": {
+              "label": "Người lớn mỗi phòng"
+            },
+            "request": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        }
+      },
+      "trip": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách trên Trip.com",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Loại phòng"
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "rooms": {
+              "label": "Số phòng"
+            },
+            "adults": {
+              "label": "Người lớn mỗi phòng"
+            },
+            "remark": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "change": {
+          "label": "Khách đổi",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "hard": {
+              "label": "Đổi cả giá"
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            },
+            "remark": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "penalty": {
+              "label": "Phí phạt (đồng)"
+            },
+            "outsidePolicy": {
+              "label": "Ngoài chính sách"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Gửi lại",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "messages": {
+          "label": "Khách nhắn tin",
+          "role": "Khách nhắn cho khách sạn",
+          "fields": {
+            "text": {
+              "label": "Nội dung"
+            },
+            "reservationId": {
+              "label": "Về đơn đặt phòng",
+              "none": "Không gắn đơn"
+            }
+          }
+        },
+        "close-chat": {
+          "label": "Trip.com đóng cuộc trò chuyện",
+          "fields": {
+            "chatGroupId": {
+              "label": "Cuộc trò chuyện"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1371,13 @@
         "bots_chats": "Bot chưa ở nhóm nào.",
         "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
         "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
+      },
+      "traveloka": {
+        "bookings": "Chưa có đơn đặt phòng nào."
+      },
+      "trip": {
+        "bookings_tripReservationId": "Chưa có đơn đặt phòng nào.",
+        "chats_chatGroupId": "Chưa có cuộc trò chuyện nào."
       }
     },
     "problems": {
@@ -1478,6 +1677,34 @@
         "my_chat_member": {
           "title": "Bot được thêm, gỡ hoặc chặn"
         }
+      },
+      "traveloka": {
+        "Commit": {
+          "title": "Đặt phòng mới"
+        },
+        "Modify": {
+          "title": "Đổi đặt phòng"
+        },
+        "Cancel": {
+          "title": "Huỷ đặt phòng"
+        },
+        "AvailabilityCheck": {
+          "title": "Hỏi còn phòng"
+        }
+      },
+      "trip": {
+        "bookingCreateRQ": {
+          "title": "Đặt phòng mới"
+        },
+        "bookingModifyRQ": {
+          "title": "Đổi đặt phòng"
+        },
+        "bookingCancelRQ": {
+          "title": "Huỷ đặt phòng"
+        },
+        "sendGuestInstantMessage": {
+          "title": "Khách nhắn tin"
+        }
       }
     },
     "notice": {
@@ -1563,6 +1790,21 @@
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
+        },
+        "traveloka": {
+          "username": "App gửi cùng mật khẩu theo Basic.",
+          "providerId": "Đứng trong đường dẫn của mọi lời gọi.",
+          "appUsername": "Để trống thì Traveloka không gửi header Basic.",
+          "availabilityUrl": "Để trống thì dùng địa chỉ webhook."
+        },
+        "trip": {
+          "partnerCode": "App gửi trong header code.",
+          "accountPassword": "Cùng tên tài khoản làm ra Authorization của app.",
+          "callbackAuth": "Thứ Trip.com gửi kèm mỗi lời gọi sang app.",
+          "bookingUrl": "Để trống thì dùng địa chỉ webhook.",
+          "modifyUrl": "Để trống thì dùng địa chỉ webhook.",
+          "cancelUrl": "Để trống thì dùng địa chỉ webhook.",
+          "messageUrl": "Để trống thì dùng địa chỉ webhook."
         }
       }
     }

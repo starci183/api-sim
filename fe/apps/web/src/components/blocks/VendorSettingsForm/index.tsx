@@ -24,6 +24,14 @@ const WEBHOOK_SETTINGS: ReadonlySet<string> = new Set([
     "oaSecretKey",
     "signaturePrefix",
     "webhookSecretToken",
+    "callbackAuth",
+    "appUsername",
+    "appPassword",
+    "bookingUrl",
+    "modifyUrl",
+    "cancelUrl",
+    "messageUrl",
+    "availabilityUrl",
 ])
 
 /** The key each way of proving a SePay webhook uses; only the chosen way's key is shown. */
