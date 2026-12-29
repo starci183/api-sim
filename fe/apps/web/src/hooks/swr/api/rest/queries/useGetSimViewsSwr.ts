@@ -17,6 +17,5 @@ export const useGetSimViewsSwr = (
             const read = await Promise.allSettled(vendors.map((vendor) => getVendorView(vendor, { shop })))
             return read.flatMap((each) => (each.status === "fulfilled" ? [each.value] : []))
         },
-        { refreshInterval: 1000 },
     )
 }

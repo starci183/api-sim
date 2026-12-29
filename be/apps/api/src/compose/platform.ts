@@ -12,7 +12,9 @@ import { I18nModule } from "@modules/platform/i18n"
 import { IdsModule } from "@modules/platform/ids"
 import { HTTP_ERROR_KINDS, HTTP_MESSAGES, HttpModule } from "@modules/platform/http"
 import { LoggingModule } from "@modules/platform/logging"
+import { RealtimeModule } from "@modules/platform/realtime"
 import { RetryModule } from "@modules/platform/retry"
+import { SimActivityModule } from "@modules/platform/sim-activity"
 import { SIMULATION_ERROR_KINDS, SIMULATION_MESSAGES, SimulationModule } from "@modules/platform/simulation"
 import { SEPAY_ERROR_KINDS, SEPAY_MESSAGES, SEPAY_VENDOR } from "@modules/domain/sepay"
 import { META_ERROR_KINDS, META_MESSAGES, META_VENDOR } from "@modules/domain/meta"
@@ -89,6 +91,8 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
         isGlobal: true,
         connections: [{ ...options.database, entities: CORE_ENTITIES }],
     }),
+    RealtimeModule.register({ isGlobal: true }),
+    SimActivityModule.register({ isGlobal: true }),
     // Every vendor of the simulator, in the order of its port; each brings its kinds and messages above.
     SimulationModule.register({
         isGlobal: true,

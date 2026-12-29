@@ -43,16 +43,26 @@ const Signals = (props: SignalsProps): ReactElement => (
     </svg>
 )
 
-/** The screen of an iPhone round the app it is given, as large as the stage it stands on. */
+/** The keys on the edges of the case, from the top. */
+const KEYS = ["action", "louder", "quieter", "side"] as const
+
+/** The case of an iPhone and what its system draws, round the app it is given. The screen is as large as the stage says. */
 export const IosPhone = (props: IosPhoneProps): ReactElement => (
     <Fragment reason="external: iPhone">
-        <section className={IOS_PHONE.root} data-tone={props.tone} aria-label={props.screen.label}>
-            {props.children}
-            <div className={IOS_PHONE.status} aria-hidden="true">
-                <span className={IOS_PHONE.clock}>{props.screen.clock}</span>
-                <Signals battery={props.screen.battery} />
-            </div>
-            <span className={IOS_PHONE.home} aria-hidden="true" />
-        </section>
+        <div className={IOS_PHONE.body}>
+            {KEYS.map((key) => (
+                <span key={key} className={IOS_PHONE.key} data-key={key} aria-hidden="true" />
+            ))}
+            <span className={IOS_PHONE.rim} aria-hidden="true" />
+            <section className={IOS_PHONE.root} data-tone={props.tone} aria-label={props.screen.label}>
+                {props.children}
+                <div className={IOS_PHONE.status} aria-hidden="true">
+                    <span className={IOS_PHONE.clock}>{props.screen.clock}</span>
+                    <Signals battery={props.screen.battery} />
+                </div>
+                <span className={IOS_PHONE.island} aria-hidden="true" />
+                <span className={IOS_PHONE.home} aria-hidden="true" />
+            </section>
+        </div>
     </Fragment>
 )
