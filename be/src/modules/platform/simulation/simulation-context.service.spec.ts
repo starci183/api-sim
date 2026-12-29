@@ -1,7 +1,7 @@
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
-import { simulationOptionsBase, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import { withOneShop, simulationOptionsBase, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationContextsService } from "./simulation-context.service"
@@ -14,6 +14,7 @@ import { VendorWebhooksService } from "./vendor-webhook.service"
 const build = async () => {
     const record = vendorRecord()
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const clock = mock<SimulatedClockService>()
     const webhooks = mock<VendorWebhooksService>()
     const waits = mock<VendorWaitsService>()
@@ -49,7 +50,7 @@ describe("SimulationContexts", () => {
         expect(context.screenUrl("/x/consent?request=1")).toBe("http://127.0.0.1:4900/x/consent?request=1")
         expect(context.origin).toBe("http://127.0.0.1:4911")
         expect(context.emit(event)).toBe("dlv_1")
-        expect(webhooks.emit).toHaveBeenCalledWith("sample", event)
+        expect(webhooks.emit).toHaveBeenCalledWith("sample", event, "tiem-mau")
     })
 
     it("counts a sequence on from its first number", async () => {
@@ -66,14 +67,14 @@ describe("SimulationContexts", () => {
         contexts.of("sample").after(500, work)
         await clock.schedule.mock.calls[0]?.[1]()
 
-        expect(clock.schedule).toHaveBeenCalledWith(500, expect.any(Function), "sample")
+        expect(clock.schedule).toHaveBeenCalledWith(500, expect.any(Function), "sample/tiem-mau")
         expect(work).toHaveBeenCalledWith(expect.objectContaining({ origin: "http://127.0.0.1:4911" }))
         expect(store.touch).toHaveBeenCalled()
     })
 
-    it("points the webhooks, gives retries up and keeps a line, all for this vendor", async () => {
+    it("points the webhooks, gives retries up and keeps a line, all for this connection", async () => {
         const { contexts, webhooks, waits } = await build()
-        const context = contexts.of("sample")
+        const context = contexts.of("sample", "second:part")
         const target = { webhookUrl: "http://127.0.0.1:3000/h", values: { key: "v" } }
         const line = { target: "/x", requestBody: "", response: { status: 200 } }
         webhooks.point.mockResolvedValue("no")
@@ -83,10 +84,10 @@ describe("SimulationContexts", () => {
         context.recordCall(line)
         context.wake()
 
-        expect(webhooks.point).toHaveBeenCalledWith("sample", target)
-        expect(webhooks.dropRetries).toHaveBeenCalledWith("sample")
-        expect(webhooks.recordCall).toHaveBeenCalledWith("sample", line)
-        expect(waits.wake).toHaveBeenCalledWith("sample")
+        expect(webhooks.point).toHaveBeenCalledWith("sample", target, "second:part")
+        expect(webhooks.dropRetries).toHaveBeenCalledWith("sample", "second:part")
+        expect(webhooks.recordCall).toHaveBeenCalledWith("sample", line, "second:part")
+        expect(waits.wake).toHaveBeenCalledWith("sample/second:part")
     })
 
     it.each([
@@ -103,12 +104,12 @@ describe("SimulationContexts", () => {
         const seen = await contexts.of("sample").waitFor(30, (context, over) => [context.state, over])
 
         expect(seen).toEqual([{ items: ["new"] }, isOver])
-        expect(waits.wait).toHaveBeenCalledWith("sample", 30)
+        expect(waits.wait).toHaveBeenCalledWith("sample/tiem-mau", 30)
     })
 
     it("hands the sender its own maker of contexts", async () => {
         const { webhooks, record } = await build()
 
-        expect(webhooks.useContexts.mock.calls[0]?.[0]("sample").state).toBe(record.state)
+        expect(webhooks.useContexts.mock.calls[0]?.[0]("sample", "tiem-mau").state).toBe(record.state)
     })
 })

@@ -15,13 +15,13 @@ export class VendorWaitsService implements OnModuleDestroy {
 
     constructor(@InjectTimer() private readonly timer: Timer) {}
 
-    /** True once `wake` was called for this vendor, false when the time was up or the app stops. */
-    wait(vendorId: string, timeoutMs: number): Promise<boolean> {
+    /** True once `wake` was called for this owner, a connection of a vendor, false when the time was up or the app stops. */
+    wait(owner: string, timeoutMs: number): Promise<boolean> {
         if (this.isClosed) return Promise.resolve(false)
         return new Promise((resolve) => {
             const cancel = this.timer.schedule(() => entry.end(false), timeoutMs)
             const entry: Waiting = {
-                owner: vendorId,
+                owner,
                 end: (isWoken) => {
                     cancel()
                     this.waiting.delete(entry)
@@ -32,9 +32,9 @@ export class VendorWaitsService implements OnModuleDestroy {
         })
     }
 
-    /** Lets every waiting call of one vendor go on. */
-    wake(vendorId: string): void {
-        for (const entry of this.waiting) if (entry.owner === vendorId) entry.end(true)
+    /** Lets every waiting call of one owner go on. */
+    wake(owner: string): void {
+        for (const entry of this.waiting) if (entry.owner === owner) entry.end(true)
     }
 
     /** Ends every wait, so no open call holds the shutdown up. */

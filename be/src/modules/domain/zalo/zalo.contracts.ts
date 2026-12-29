@@ -21,7 +21,7 @@ export interface ZaloMessage {
     readonly kind: ZaloMessageKind
     /** Words of the message; null when the kind has none. */
     readonly text: string | null
-    /** A picture, sticker or file served by the vendor port. */
+    /** A picture, sticker or file served by the vendor port, or by the control API for one out of a loaded file. */
     readonly url: string | null
     /** Name of an attached file; null for other kinds. */
     readonly fileName: string | null
@@ -150,11 +150,11 @@ export interface ZaloTokenPair {
 /** Everything the Zalo simulator holds. The newest template message stands first. */
 export interface ZaloState {
     /** The shop's Official Account. */
-    readonly account: ZaloOfficialAccount
+    account: ZaloOfficialAccount
     /** Chats with customers. */
     readonly conversations: Array<ZaloConversation>
     /** Templates a send can name. */
-    readonly templates: Array<ZaloTemplate>
+    templates: ReadonlyArray<ZaloTemplate>
     /** Template messages sent, newest first. */
     readonly templateMessages: Array<ZaloTemplateMessage>
     /** Template messages left today. */

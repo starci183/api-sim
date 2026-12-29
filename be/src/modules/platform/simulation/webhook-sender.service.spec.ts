@@ -2,6 +2,7 @@ import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
 import {
+    withOneShop,
     simulationOptionsBase,
     simulationVendor,
     storedDelivery,
@@ -35,6 +36,7 @@ const rejected: Tried = {
 const build = async () => {
     const record = vendorRecord({ settings: { webhookUrl: HOOK, values: {} } })
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const registry = mock<VendorRegistryService>()
     const clock = mock<SimulatedClockService>()
     const hex = mock<RandomHexService>()
@@ -67,7 +69,7 @@ const build = async () => {
             { provide: WebhookAttemptService, useValue: webhook },
         ],
     }).compile()
-    return { sender: moduleRef.get(WebhookSenderService), record, clock, webhook, timer, registry }
+    return { store, sender: moduleRef.get(WebhookSenderService), record, clock, webhook, timer, registry }
 }
 
 const event = { type: "thing.made", payload: { id: 1 } }
@@ -131,8 +133,8 @@ describe("WebhookSender retries", () => {
         await clock.schedule.mock.calls[1]?.[1]()
 
         expect(clock.schedule.mock.calls.map(([delay, , owner]) => [delay, owner])).toEqual([
-            [60_000, "sample"],
-            [120_000, "sample"],
+            [60_000, "sample/tiem-mau"],
+            [120_000, "sample/tiem-mau"],
         ])
         expect(record.deliveries[0]).toMatchObject({ state: "failed", nextAttemptAt: null })
         expect(webhook.send).toHaveBeenCalledTimes(3)
@@ -205,6 +207,19 @@ describe("WebhookSender and a vendor that hears of its tries", () => {
 
         expect(heard).toHaveLength(3)
     })
+
+    it("tells nothing once the shop is deleted while the app answers", async () => {
+        const { sender, heard, webhook, store } = await listening()
+        webhook.send.mockImplementationOnce(() => {
+            store.has.mockReturnValue(false)
+            return Promise.resolve(rejected)
+        })
+
+        sender.emit("sample", event)
+        await sender.settled()
+
+        expect(heard).toEqual([])
+    })
 })
 
 describe("WebhookSender.dropRetries", () => {
@@ -215,7 +230,7 @@ describe("WebhookSender.dropRetries", () => {
         await sender.settled()
         record.deliveries = [...record.deliveries, storedDelivery({ id: "dlv_2", state: "sending" })]
 
-        sender.dropRetries("sample")
+        sender.dropRetries("sample", "tiem-mau")
 
         expect(record.deliveries.map(({ state, nextAttemptAt }) => [state, nextAttemptAt])).toEqual([
             ["failed", null],

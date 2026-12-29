@@ -27,23 +27,21 @@ describe("what the bot is told of", () => {
     it("is everything in a private chat and nothing where the bot is not", async () => {
         const subject = await build()
         const context = telegramContext()
-        const { settings } = context
         const { chat } = sampleChats(context)
         const words = { text: "a", entities: [], replyToId: null }
 
-        expect(subject.isSeenByBot(chat, words, settings)).toBe(true)
-        expect(subject.isSeenByBot({ ...chat, botStatus: "left" }, words, settings)).toBe(false)
+        expect(subject.isSeenByBot(chat, words, context)).toBe(true)
+        expect(subject.isSeenByBot({ ...chat, botStatus: "left" }, words, context)).toBe(false)
     })
 
     it("is a command with its name in any case, and a general one only after the bot wrote", async () => {
         const subject = await build()
         const context = telegramContext()
-        const { settings } = context
         const { chat, group } = sampleChats(context)
 
-        expect(subject.isSeenByBot(group, command("/a@Sample_Bot"), settings)).toBe(true)
-        expect(subject.isSeenByBot(group, command("/a@other_bot"), settings)).toBe(false)
-        expect(subject.isSeenByBot(group, command("/a"), settings)).toBe(false)
-        expect(subject.isSeenByBot({ ...group, messages: chat.messages }, command("/a"), settings)).toBe(true)
+        expect(subject.isSeenByBot(group, command("/a@Sample_Bot"), context)).toBe(true)
+        expect(subject.isSeenByBot(group, command("/a@other_bot"), context)).toBe(false)
+        expect(subject.isSeenByBot(group, command("/a"), context)).toBe(false)
+        expect(subject.isSeenByBot({ ...group, messages: chat.messages }, command("/a"), context)).toBe(true)
     })
 })

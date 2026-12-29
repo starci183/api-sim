@@ -10,15 +10,15 @@ App đang gọi `https://api.telegram.org/bot<token>/<phương thức>` thì đ�
 
 Mở **Telegram** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**.
 
-| Khoá                 | Trên màn hình                  | Mặc định           | Ý nghĩa                                                                                   |
-| -------------------- | ------------------------------ | ------------------ | ----------------------------------------------------------------------------------------- |
-| `botToken`           | **Token của bot**              | sinh sẵn           | `7000000001:AAsim_...`, đúng dạng mà các thư viện bot kiểm                                |
-| `botName`            | **Tên bot**                    | Tiệm Mẫu           | `first_name` của bot                                                                      |
-| `botUsername`        | **Username của bot**           | `tiem_mau_sim_bot` | Không có `@`; lệnh và lời nhắc tên trong nhóm dùng tên này                                |
-| `privacyMode`        | **Chế độ riêng tư trong nhóm** | `true`             | Trong nhóm, bot chỉ thấy những gì tài liệu liệt kê ([bên dưới](#nhóm-và-chế-độ-riêng-tư)) |
-| `webhookSecretToken` | **Secret token của webhook**   | trống              | Gửi ở header `X-Telegram-Bot-Api-Secret-Token`                                            |
+| Khoá                 | Trên màn hình                  | Mặc định | Ý nghĩa                                                                                   |
+| -------------------- | ------------------------------ | -------- | ----------------------------------------------------------------------------------------- |
+| `botToken`           | **Token của bot**              | sinh sẵn | `7000000001:AAsim_...`, đúng dạng mà các thư viện bot kiểm                                |
+| `privacyMode`        | **Chế độ riêng tư trong nhóm** | `true`   | Trong nhóm, bot chỉ thấy những gì tài liệu liệt kê ([bên dưới](#nhóm-và-chế-độ-riêng-tư)) |
+| `webhookSecretToken` | **Secret token của webhook**   | trống    | Gửi ở header `X-Telegram-Bot-Api-Secret-Token`                                            |
 
 App tự đặt địa chỉ webhook và secret token bằng `setWebhook`, hai giá trị đó sẽ hiện ở đây. Bạn cũng có thể tự điền.
+
+Mỗi cửa hàng có một bot riêng, token trong đường dẫn cho biết app đang gọi bot nào. Tên và username của bot lấy theo cửa hàng; bot của cửa hàng mới chưa có cuộc trò chuyện nào.
 
 ## Phương thức
 
@@ -130,4 +130,4 @@ Tài liệu không nói, nên api-sim chọn một cách. Đừng viết app d�
 - Ảnh hoặc tệp gửi bằng địa chỉ không được tải về, api-sim đặt một mẫu vào chỗ đó.
 - Ảnh chỉ nhận PNG hoặc JPEG và chỉ có một cỡ.
 - Các lựa chọn về thông báo, chặn chuyển tiếp và xem trước đường dẫn được nhận nhưng không đổi gì.
-- Chỉ có một bot; chưa có kênh, siêu nhóm, chủ đề, chế độ inline, thanh toán và việc khách tự sửa tin.
+- Mỗi cửa hàng chỉ có một bot; chưa có kênh, siêu nhóm, chủ đề, chế độ inline, thanh toán và việc khách tự sửa tin.

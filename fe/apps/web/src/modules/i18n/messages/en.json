@@ -553,8 +553,6 @@
     "telegram": {
       "fields": {
         "botToken": "Bot token",
-        "botName": "Bot name",
-        "botUsername": "Bot username",
         "privacyMode": "Privacy mode in groups",
         "webhookSecretToken": "Webhook secret token"
       }
@@ -1563,7 +1561,6 @@
         },
         "telegram": {
           "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
-          "botUsername": "Without the @ in front.",
           "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
         }

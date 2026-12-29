@@ -10,15 +10,15 @@ Your app calls `http://127.0.0.1:4916/bot<token>/<method>` where it called `http
 
 Open **Telegram** in the menu, choose the **Settings** tab, change the values and press **Save settings**.
 
-| Key                  | On screen                  | Default            | Meaning                                                                                  |
-| -------------------- | -------------------------- | ------------------ | ---------------------------------------------------------------------------------------- |
-| `botToken`           | **Bot token**              | generated          | `7000000001:AAsim_...`, in the shape bot libraries check                                 |
-| `botName`            | **Bot name**               | Tiệm Mẫu           | `first_name` of the bot                                                                  |
-| `botUsername`        | **Bot username**           | `tiem_mau_sim_bot` | Without the `@`; commands and mentions in a group use it                                 |
-| `privacyMode`        | **Privacy mode in groups** | `true`             | In a group the bot sees only what the documentation lists ([below](#groups-and-privacy)) |
-| `webhookSecretToken` | **Webhook secret token**   | empty              | Sent as `X-Telegram-Bot-Api-Secret-Token`                                                |
+| Key                  | On screen                  | Default   | Meaning                                                                                  |
+| -------------------- | -------------------------- | --------- | ---------------------------------------------------------------------------------------- |
+| `botToken`           | **Bot token**              | generated | `7000000001:AAsim_...`, in the shape bot libraries check                                 |
+| `privacyMode`        | **Privacy mode in groups** | `true`    | In a group the bot sees only what the documentation lists ([below](#groups-and-privacy)) |
+| `webhookSecretToken` | **Webhook secret token**   | empty     | Sent as `X-Telegram-Bot-Api-Secret-Token`                                                |
 
 Your app sets the webhook address and the secret token itself with `setWebhook`; both then show here. You may also type them in.
+
+Each shop has a bot of its own; the token in the path says which one is called. The bot carries the name and handle its shop has at Telegram, and a bot of a new shop starts without chats.
 
 ## Methods
 
@@ -130,4 +130,4 @@ The documentation is silent here, and api-sim picks one behaviour. Do not build 
 - A picture or document sent by address is not downloaded: a sample stands in its place.
 - Pictures are PNG or JPEG and come in one size.
 - The options for notifications, protected content and link previews are accepted and change nothing.
-- One bot only, no channels, supergroups, topics, inline mode, payments or edits by a person.
+- One bot for each shop, no channels, supergroups, topics, inline mode, payments or edits by a person.

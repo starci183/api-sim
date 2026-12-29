@@ -1,5 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
+import { withOneShop } from "@tests/fixtures/builders/simulation.builder"
 import { ControlProfileService } from "./control-profile.service"
 import { SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
@@ -15,6 +16,7 @@ const build = async (count = 2) => {
         color: "teal",
     }))
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const hex = mock<RandomHexService>()
     store.profiles.mockReturnValue(profiles)
     hex.of.mockReturnValue("abc")

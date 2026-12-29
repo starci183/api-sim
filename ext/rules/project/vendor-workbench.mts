@@ -258,16 +258,20 @@ const VENDORS = [
     },
 ]
 
+const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.policy.ts")
+/** What the built-in shop starts with. */
+const OPENING = { shop: SAMPLE_SHOP, part: "", content: "sample" }
+
 const emitted = new Set<string>()
 const contextOf = (state: unknown, vendor: string) => {
     const numbers = new Map<string, number>()
     let sent = 0
     return {
+        connection: SAMPLE_SHOP.id,
+        shop: SAMPLE_SHOP,
+        pictureUrl: (id: string) => `http://127.0.0.1:4999/_pictures/${id}`,
         state,
-        settings: {
-            webhookUrl: "http://app.example.test/webhook",
-            values: { botUsername: "sample_bot", privacyMode: "true" },
-        },
+        settings: { webhookUrl: "http://app.example.test/webhook", values: { privacyMode: "true" } },
         profiles: PROFILES,
         origin: "http://127.0.0.1:4999",
         now: () => new Date(NOW),
@@ -305,7 +309,7 @@ for (const vendor of VENDORS) {
                 input: JSON.parse(JSON.stringify(action.input.toJSONSchema({ io: "input" }))),
                 example: action.example,
             },
-            seed: () => seed(new Date(NOW)),
+            seed: () => seed(new Date(NOW), OPENING),
         })
 }
 

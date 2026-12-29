@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { fakeIds, FakeClock, mock } from "@starci/jest-preset"
-import { logDraft, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import { logDraft, withOneShop, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { IDS } from "@modules/platform/ids"
 import { SimulationLogService, type LogPage } from "./simulation-log.service"
@@ -13,6 +13,7 @@ const KEY = "key_supersecret9999"
 const build = async (vendor: Partial<SimulationVendor> = {}, run = "a1") => {
     const ids = fakeIds(run)
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const registry = mock<VendorRegistryService>()
     store.vendor.mockReturnValue(vendorRecord({ settings: { webhookUrl: "", values: { apiKey: KEY, auth: "key" } } }))
     registry.all.mockReturnValue([simulationVendor(vendor)])
@@ -110,7 +111,7 @@ describe("SimulationLog.clear", () => {
         const log = await build()
         addMixed(log)
 
-        log.clear("sample")
+        log.clear({ vendor: "sample" })
         log.add(logDraft())
 
         expect(log.read({}).entries.map((line) => [line.vendor, line.sequence])).toEqual([
@@ -118,6 +119,18 @@ describe("SimulationLog.clear", () => {
             ["sample", 6],
         ])
         expect(log.read({ after: 5 })).toMatchObject({ entries: [{ sequence: 6 }], last: 6 })
+    })
+
+    it("drops and reads the lines of one shop, and leaves those of the others", async () => {
+        const log = await build()
+        log.add(logDraft({ shop: "tiem-mau" }))
+        log.add(logDraft({ shop: "second" }))
+        log.add(logDraft({ shop: "" }))
+
+        expect(log.read({ shop: "second" }).entries.map((line) => line.sequence)).toEqual([2])
+        log.clear({ shop: "second" })
+
+        expect(log.read({}).entries.map((line) => line.shop)).toEqual(["tiem-mau", ""])
     })
 
     it("drops every line without a vendor", async () => {

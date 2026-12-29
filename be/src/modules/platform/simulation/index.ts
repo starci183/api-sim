@@ -1,7 +1,9 @@
 export { ControlActionService } from "./control-action.service"
 export { ControlProfileService } from "./control-profile.service"
 export { ControlSetupService } from "./control-setup.service"
+export { ControlShopService } from "./control-shop.service"
 export { ControlViewService } from "./control-view.service"
+export { ControlWorldService } from "./control-world.service"
 export { appCredentialSettings } from "./app-credentials.policy"
 export { actionBodyParser } from "./action-body.adapter"
 export { SIMULATION_ERROR_KINDS } from "./errors/simulation.error"
@@ -9,7 +11,9 @@ export {
     InjectControlActionService,
     InjectControlProfileService,
     InjectControlSetupService,
+    InjectControlShopService,
     InjectControlViewService,
+    InjectControlWorldService,
 } from "./control.decorators"
 export { SIMULATION_OPTIONS } from "./simulation.decorators"
 export { SIMULATION_SERVICES } from "./simulation.module"
@@ -27,7 +31,6 @@ export type {
     SimulationSignInput,
     SimulationSignature,
     SimulationWebhookPolicy,
-    SimulationWebhookOutcome,
     SimulationProfile,
     SimulationContext,
     SimulationRoute,

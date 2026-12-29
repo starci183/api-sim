@@ -1,0 +1,72 @@
+import { Test } from "@nestjs/testing"
+import { simulationVendor } from "@tests/fixtures/builders/simulation.builder"
+import { twoShops } from "@tests/fixtures/builders/world.builder"
+import { readWorld } from "./world-read.policy"
+
+const SUBJECT: unique symbol = Symbol("simulation.world-read.policy")
+
+/** What is under test. */
+interface Subject {
+    readonly readWorld: typeof readWorld
+}
+
+const build = async () => {
+    const moduleRef = await Test.createTestingModule({
+        providers: [{ provide: SUBJECT, useValue: { readWorld } }],
+    }).compile()
+    return moduleRef.get<Subject>(SUBJECT)
+}
+
+const NOW = new Date("2026-01-15T03:00:00.000Z")
+
+describe("a world file that is read", () => {
+    it("names pictures by their kept ids and gives each bank account its connection", async () => {
+        const { readWorld: read } = await build()
+
+        const result = read(twoShops(), NOW, [simulationVendor()])
+
+        const world = result.ok ? result.read.world : null
+        const pictures = result.ok ? result.read.pictures : []
+        expect(pictures).toHaveLength(2)
+        const [one, two] = world?.shops ?? []
+        expect(one?.shop.accounts.google.logo).toMatch(/^[0-9a-f]{32}$/)
+        expect(one?.shop.accounts.google.logo).not.toBe(two?.shop.accounts.google.logo)
+        expect(one?.shop.bankAccounts.map(({ id, connection }) => [id, connection])).toEqual([
+            ["main", ""],
+            ["second", "second"],
+        ])
+        expect(two?.content.transactions).toEqual([
+            { accountId: "main", amount: 30_000, direction: "in", content: "BETA order 1", at: "-3h" },
+        ])
+    })
+
+    it("gives the keys of a bank account to the connection that account leads to", async () => {
+        const { readWorld: read } = await build()
+        const vendor = simulationVendor({
+            parts: (shop) => [...new Set(shop.bankAccounts.map(({ connection }) => connection))],
+        })
+        const file = twoShops()
+        const [first] = file.shops
+        const keys = [
+            { vendor: "sample", values: { apiKey: "one" } },
+            { vendor: "sample", account: "0000555502", webhookUrl: "http://127.0.0.1:9/b", values: { apiKey: "two" } },
+        ]
+
+        const result = read({ ...file, shops: [{ ...first, keys }] }, NOW, [vendor])
+
+        expect(result.ok && result.read.given).toEqual({
+            sample: {
+                "tiem-mau": { values: { apiKey: "one" } },
+                "tiem-mau:second": { webhookUrl: "http://127.0.0.1:9/b", values: { apiKey: "two" } },
+            },
+        })
+    })
+
+    it("answers every mistake instead of the first", async () => {
+        const { readWorld: read } = await build()
+
+        const result = read({ ...twoShops(), people: [], shops: [{ id: "x" }] }, NOW, [simulationVendor()])
+
+        expect(result.ok ? [] : result.problems.map(({ at }) => at)).toEqual(["people", "shops[0].name"])
+    })
+})

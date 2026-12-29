@@ -71,7 +71,7 @@ export const writeMessage = (context: TelegramContext, body: TelegramMessageBody
     if (replyToId !== null && !chat.messages.some(({ id }) => id === replyToId))
         throw telegramInvalid("The message to answer is not in this chat.")
     const photo = pictureOf(context, body)
-    const isSeen = isSeenByBot(chat, { text, entities, replyToId }, context.settings)
+    const isSeen = isSeenByBot(chat, { text, entities, replyToId }, context)
     const message = addMessage(context, chat, { profileId: body.profileId, text, entities, photo, replyToId, isSeen })
     settleInput(chat, text)
     const done = { chatId: chat.id, messageId: message.id, callbackId: null }

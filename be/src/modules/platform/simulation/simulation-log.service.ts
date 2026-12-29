@@ -4,6 +4,7 @@ import { InjectIds, type Ids } from "@modules/platform/ids"
 import { isFailedLine, targetSearchOf } from "./log-filter.policy"
 import { findSecrets, maskHeaders, maskText } from "./masking.policy"
 import type { SimulationHeaders, SimulationLogEntry } from "./simulation.contracts"
+import type { ResetChoice } from "./simulation-runtime.contracts"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 
@@ -25,6 +26,8 @@ export interface LogDraft extends Omit<SimulationLogEntry, "sequence" | "at" | "
 export interface LogQuery {
     /** Only lines of this vendor. */
     readonly vendor?: string
+    /** Only lines of this shop. */
+    readonly shop?: string
     /** Only lines of this kind. */
     readonly kind?: SimulationLogEntry["kind"]
     /** Only lines after this sequence, oldest first; without it the newest lines. */
@@ -96,10 +99,11 @@ export class SimulationLogService {
         if (this.lines.length > CAPACITY) this.lines.shift()
     }
 
-    /** Adds the line of one change made through the control API or a screen. */
-    control(vendor: string, method: string, target: string, input: unknown): void {
+    /** Adds the line of one change made through the control API or a screen; `shop` is empty for one that concerns all. */
+    control(vendor: string, method: string, target: string, input: unknown, shop = ""): void {
         this.add({
             vendor,
+            shop,
             kind: "control",
             method,
             target,
@@ -116,9 +120,11 @@ export class SimulationLogService {
         })
     }
 
-    /** Drops the lines of one vendor, or every line. The sequence goes on, so a reader's `after` still holds. */
-    clear(vendorId?: string): void {
-        this.lines = vendorId === undefined ? [] : this.lines.filter((line) => line.vendor !== vendorId)
+    /** Drops the lines of one vendor, of one shop, of both together, or every line. The sequence goes on, so a reader's `after` still holds. */
+    clear({ vendor, shop }: ResetChoice = {}): void {
+        this.lines = this.lines.filter(
+            (line) => (vendor !== undefined && line.vendor !== vendor) || (shop !== undefined && line.shop !== shop),
+        )
     }
 
     /** A text with every known secret masked, for what is shown outside the log. */
@@ -133,6 +139,7 @@ export class SimulationLogService {
         const matching = this.lines.filter(
             (line) =>
                 (query.vendor === undefined || line.vendor === query.vendor) &&
+                (query.shop === undefined || line.shop === query.shop) &&
                 (query.kind === undefined || line.kind === query.kind) &&
                 (query.failed !== true || isFailedLine(line)) &&
                 line.sequence > (query.after ?? 0) &&
@@ -145,7 +152,7 @@ export class SimulationLogService {
         return { run: this.run, entries, last: cut ? (entries.at(-1)?.sequence ?? end) : end }
     }
 
-    /** The secrets of the settings of every vendor, those of this exchange, and those seen before. */
+    /** The secrets of the settings of every shop at every vendor, those of this exchange, and those seen before. */
     private secretsOf(headers: ReadonlyArray<SimulationHeaders>, texts: ReadonlyArray<string>): Array<string> {
         const vendors = this.registry.all()
         const everything = [...texts, ...headers.flatMap((list) => Object.values(list))]
@@ -153,8 +160,11 @@ export class SimulationLogService {
         for (const secret of [...findSecrets(headers, texts), ...unnamed]) this.seen.add(secret)
         for (const old of [...this.seen].slice(0, Math.max(0, this.seen.size - REMEMBERED))) this.seen.delete(old)
         const configured = vendors.flatMap((vendor) => {
-            const { values } = this.store.vendor(vendor.id).settings
-            return vendor.settings.filter((field) => field.kind === "secret").map((field) => values[field.key] ?? "")
+            const secrets = vendor.settings.filter((field) => field.kind === "secret")
+            return this.store.connections(vendor.id).flatMap((key) => {
+                const { values } = this.store.vendor(vendor.id, key).settings
+                return secrets.map((field) => values[field.key] ?? "")
+            })
         })
         return [...this.seen, ...configured]
     }

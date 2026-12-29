@@ -16,8 +16,8 @@ export interface TelegramParcel {
 export type TelegramBotFound = TelegramBot | undefined
 
 /**
- * The context of one bot: its own chats, updates and files as `state`. The settings are those of the vendor, which has one
- * bot; a second bot gets its own token, name and webhook address here.
+ * The context of one bot: its own chats, updates and files as `state`. Its token, name and webhook address are those
+ * of the shop, which has one bot.
  */
 export const botContext = (context: SimulationContext<TelegramStore>, bot: TelegramBot): TelegramContext => {
     const { after: _after, ...shared } = context
@@ -44,7 +44,7 @@ export const botContext = (context: SimulationContext<TelegramStore>, bot: Teleg
 export const botOfToken = (context: SimulationContext<TelegramStore>, token: string): TelegramBotFound =>
     context.state.bots.find((bot) => matchesToken(token, botContext(context, bot).settings.values.botToken ?? ""))
 
-/** The bot an action of a person is about: the first, since the sample has one. */
+/** The bot an action of a person is about: the one of the shop. */
 export const actingBot = (context: SimulationContext<TelegramStore>): TelegramBotFound => context.state.bots[0]
 
 /** The event data of a webhook, read back. */

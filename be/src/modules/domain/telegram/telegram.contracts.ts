@@ -252,7 +252,7 @@ export interface TelegramWebhookState {
     lastError: TelegramWebhookFailure | null
 }
 
-/** One bot with everything that is its own. Its token, name and webhook address are app settings. */
+/** One bot with everything that is its own. Its token and webhook address are app settings, its name is the shop's at Telegram. */
 export interface TelegramBot {
     /** Tells the bots of the simulator apart, whatever their tokens are. */
     readonly id: string
@@ -276,6 +276,6 @@ export interface TelegramBot {
 
 /** Everything the Telegram simulator keeps. */
 export interface TelegramStore {
-    /** The bots; the token in the path of a call says which one is meant. */
+    /** The bots of one shop, which has one; the token in the path of a call says which one is meant. */
     readonly bots: ReadonlyArray<TelegramBot>
 }

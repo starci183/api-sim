@@ -25,8 +25,8 @@ export const googleToken: Build<GoogleToken> = builder<GoogleToken>({
 /** Google with An already signed in: `Bearer ya29.an` carries these scopes, for a day of the harness clock. */
 export const googleSignedIn = (scopes: ReadonlyArray<string>): typeof GOOGLE_VENDOR => ({
     ...GOOGLE_VENDOR,
-    seed: (now) => {
-        const state = GOOGLE_VENDOR.seed(now)
+    seed: (now, opening) => {
+        const state = GOOGLE_VENDOR.seed(now, opening)
         state.grants.push(googleGrant({ scopes: [...scopes] }))
         state.tokens.push(googleToken({ expiresAt: "2026-01-16T03:00:00.000Z" }))
         return state

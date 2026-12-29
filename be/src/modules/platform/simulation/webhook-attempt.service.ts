@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
 import { HttpError, HttpErrorCode, InjectRawSender, type RawSender } from "@modules/platform/http"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
+import { shopOfConnection } from "./connection.policy"
 import type {
     SimulationAttempt,
     SimulationFailure,
@@ -65,17 +66,19 @@ export class WebhookAttemptService {
             responseHeaders: {},
             responseBody: "",
         }
+        const { mode } = this.store.vendor(delivery.vendor, delivery.connection).mode
         const { verdict, sent } = await this.exchange(delivery, started, exchange)
         const failure = verdict.ok ? null : verdict.failure
         const durationMs = this.clock.now().getTime() - started.getTime()
         this.log.add({
             vendor: delivery.vendor,
+            shop: shopOfConnection(delivery.connection),
             kind: "webhook",
             method: "POST",
             target: delivery.url,
             status: sent.status,
             durationMs,
-            mode: this.store.vendor(delivery.vendor).mode.mode,
+            mode,
             requestHeaders: sent.headers,
             requestBody: Buffer.from(delivery.body, "base64"),
             responseHeaders: sent.responseHeaders,
@@ -108,7 +111,7 @@ export class WebhookAttemptService {
         let sent = empty
         try {
             const body = Buffer.from(delivery.body, "base64")
-            const { settings } = this.store.vendor(delivery.vendor)
+            const { settings } = this.store.vendor(delivery.vendor, delivery.connection)
             const signature = webhook.sign({
                 body,
                 settings,

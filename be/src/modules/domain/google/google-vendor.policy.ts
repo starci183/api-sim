@@ -49,6 +49,7 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
     ],
     actions: GOOGLE_ACTIONS,
     seed: googleSeed,
+    owns: () => true,
     serverError: ({ path }) => (isBusinessPath(path) ? googleStatus(500, "Internal error") : googleServerError()),
     expiredToken: ({ path }) => (isBusinessPath(path) ? businessUnauthorized() : googleUnauthorized()),
     notFound: googleNotFound,

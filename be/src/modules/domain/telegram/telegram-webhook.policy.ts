@@ -3,7 +3,7 @@ import type {
     SimulationResponse,
     SimulationSignInput,
     SimulationSignature,
-    SimulationWebhookOutcome,
+    SimulationVendor,
     SimulationWebhookPolicy,
 } from "@modules/platform/simulation"
 import { botContext, parcelOf } from "./telegram-bot.policy"
@@ -12,6 +12,9 @@ import { runMethod } from "./telegram-method.policy"
 import { paramsOfText, textParam } from "./telegram-params.policy"
 import { settleUpdate } from "./telegram-update.policy"
 import type { TelegramStore } from "./telegram.contracts"
+
+/** What came of one try, as the simulator tells the vendor. */
+type Outcome = Parameters<Required<SimulationVendor<TelegramStore>>["webhookTried"]>[0]
 
 const SECOND_MS = 1000
 /** Telegram does not say how long it waits. */
@@ -40,7 +43,7 @@ export const TELEGRAM_WEBHOOK: SimulationWebhookPolicy = {
 }
 
 /** What `getWebhookInfo` says about a try that failed. */
-const failureWords = ({ verdict, receipt }: SimulationWebhookOutcome): string => {
+const failureWords = ({ verdict, receipt }: Outcome): string => {
     if (receipt !== null) return `The webhook answered ${receipt.status}`
     return !verdict.ok && verdict.failure === "timeout"
         ? "The webhook did not answer in time"
@@ -62,10 +65,7 @@ const answeredCall = async (context: TelegramContext, body: string): Promise<voi
 }
 
 /** What Telegram does after each try: forget the update that arrived, keep the reason of one that did not. */
-export const telegramHeard = async (
-    outcome: SimulationWebhookOutcome,
-    context: SimulationContext<TelegramStore>,
-): Promise<void> => {
+export const telegramHeard = async (outcome: Outcome, context: SimulationContext<TelegramStore>): Promise<void> => {
     const { botId, update } = parcelOf(outcome.event.payload)
     const bot = context.state.bots.find(({ id }) => id === botId)
     if (!bot) return

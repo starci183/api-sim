@@ -1,3 +1,6 @@
+/** The shop whose ids are the fixed ones of the sample. */
+export const ZALO_SAMPLE_SHOP = "tiem-mau"
+
 /** The sample Official Account id. */
 export const ZALO_OA_ID = "4000000000000000001"
 

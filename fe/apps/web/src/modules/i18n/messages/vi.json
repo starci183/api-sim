@@ -553,8 +553,6 @@
     "telegram": {
       "fields": {
         "botToken": "Token của bot",
-        "botName": "Tên bot",
-        "botUsername": "Username của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
       }
@@ -1563,7 +1561,6 @@
         },
         "telegram": {
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
-          "botUsername": "Không có @ ở đầu.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
         }

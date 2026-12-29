@@ -1,12 +1,13 @@
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
-import { builder, mock } from "@starci/jest-preset"
+import { builder, FakeClock, mock } from "@starci/jest-preset"
 import {
     simulationOptionsBase,
     simulationVendor,
     storedDelivery,
     vendorRecord,
 } from "@tests/fixtures/builders/simulation.builder"
+import { CLOCK } from "@modules/platform/clock"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, type Timer } from "@modules/platform/retry"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
@@ -26,11 +27,14 @@ const build = async (read: StateRead, dataDir: string | null = "/data") => {
     file.read.mockReturnValue(read)
     registry.all.mockReturnValue([vendor])
     registry.get.mockReturnValue(vendor)
-    seed.fresh.mockImplementation((_vendor, kept) => vendorRecord({ settings: kept ?? vendorRecord().settings }))
+    seed.fresh.mockImplementation((_vendor, _opening, kept) =>
+        vendorRecord({ settings: kept?.settings ?? vendorRecord().settings }),
+    )
     const moduleRef = await Test.createTestingModule({
         providers: [
             SimulationStoreService,
             { provide: SIMULATION_OPTIONS, useValue: builder<SimulationOptions>(simulationOptionsBase)({ dataDir }) },
+            { provide: CLOCK, useValue: new FakeClock("2026-01-15T03:00:00.000Z") },
             { provide: TIMER, useValue: timer },
             { provide: LOGGER, useValue: logger },
             { provide: StateFile, useValue: file },
@@ -38,7 +42,7 @@ const build = async (read: StateRead, dataDir: string | null = "/data") => {
             { provide: VendorSeedService, useValue: seed },
         ],
     }).compile()
-    return { store: moduleRef.get(SimulationStoreService), timer, logger, file }
+    return { store: moduleRef.get(SimulationStoreService), timer, logger, file, seed }
 }
 
 describe("SimulationStore", () => {
@@ -69,6 +73,16 @@ describe("SimulationStore", () => {
         expect(store.vendor("sample").deliveries[0]).toMatchObject({ state: "failed", nextAttemptAt: null })
     })
 
+    it("gives a saved record the parts of the data an older release did not have", async () => {
+        const record = vendorRecord()
+        const value = { version: 1, profiles: [{ id: "p" }], vendors: { sample: record } }
+
+        const { store, seed } = await build({ kind: "read", value })
+
+        const opening = { shop: store.shop(), part: "", content: "sample" }
+        expect(seed.complete.mock.calls).toEqual([[expect.anything(), opening, store.vendor("sample")]])
+    })
+
     it("saves once after a pause, and at once on shutdown", async () => {
         const { store, timer, file } = await build({ kind: "missing" })
 
@@ -76,7 +90,7 @@ describe("SimulationStore", () => {
         await store.onApplicationShutdown()
 
         expect(timer.schedule).toHaveBeenCalledTimes(1)
-        expect(file.write).toHaveBeenCalledWith("/data", expect.stringContaining('"version":1'))
+        expect(file.write).toHaveBeenCalledWith("/data", expect.stringContaining('"version":2'))
     })
 
     it("logs a write that fails instead of throwing", async () => {

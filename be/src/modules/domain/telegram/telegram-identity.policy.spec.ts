@@ -43,13 +43,14 @@ describe("who is who", () => {
 
     it("gives each person one number, apart from the bot's", async () => {
         const subject = await build()
-        const { settings, profiles } = telegramContext()
+        const context = telegramContext()
+        const { profiles, shop } = context
         const ids = profiles.map(({ id }) => subject.telegramUserId(id))
 
-        expect(new Set([...ids, String(subject.botUser(settings).id)]).size).toBe(4)
+        expect(new Set([...ids, String(subject.botUser(context).id)]).size).toBe(4)
         expect(ids.every((id) => Number(id) < 2 ** 31)).toBe(true)
         expect(subject.personUser("p-an", profiles)).toMatchObject({ is_bot: false, username: "an_sim" })
         expect(subject.personUser("p-gone", profiles).first_name).toBe("Deleted")
-        expect(subject.botUser({ webhookUrl: "", values: {} }).id).toBe(7_000_000_001)
+        expect(subject.botUser({ shop, settings: { webhookUrl: "", values: {} } }).id).toBe(7_000_000_001)
     })
 })

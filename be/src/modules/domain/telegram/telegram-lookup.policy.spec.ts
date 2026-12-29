@@ -28,10 +28,10 @@ describe("what the bot asks", () => {
             result: { id: 7_000_000_001, is_bot: true, can_read_all_group_messages: false },
         })
 
-        await sim.configure({ privacyMode: "false", botName: "Tiem Thu", botUsername: "tiem_thu_bot" })
+        await sim.configure({ privacyMode: "false" })
 
         expect((await bot.call("getMe")).json).toMatchObject({
-            result: { first_name: "Tiem Thu", username: "tiem_thu_bot", can_read_all_group_messages: true },
+            result: { username: "tiem_mau_sim_bot", can_read_all_group_messages: true },
         })
         await sim.close()
     })

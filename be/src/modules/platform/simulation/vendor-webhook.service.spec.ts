@@ -8,6 +8,7 @@ import { WebhookAddressService } from "./webhook-address.service"
 import { WebhookProbeService } from "./webhook-probe.service"
 import { WebhookSenderService } from "./webhook-sender.service"
 
+const SHOP = "tiem-mau"
 const HOOK = "http://127.0.0.1:3000/hook"
 
 const build = async () => {
@@ -38,17 +39,19 @@ describe("VendorWebhooksService", () => {
     it("sets the address with its values and gives the old retries up", async () => {
         const { subject, record, sender } = await build()
 
-        await expect(subject.point("sample", { webhookUrl: HOOK, values: { key: "new" } })).resolves.toBeNull()
+        await expect(subject.point("sample", { webhookUrl: HOOK, values: { key: "new" } }, SHOP)).resolves.toBeNull()
 
         expect(record.settings).toEqual({ webhookUrl: HOOK, values: { key: "new", name: "n" } })
-        expect(sender.dropRetries).toHaveBeenCalledWith("sample")
+        expect(sender.dropRetries).toHaveBeenCalledWith("sample", SHOP)
     })
 
     it("says why an address is refused and changes nothing", async () => {
         const { subject, record, address, sender } = await build()
         address.check.mockResolvedValue({ ok: false, unresolvable: false, sentence: "Not there." })
 
-        await expect(subject.point("sample", { webhookUrl: HOOK, values: { key: "new" } })).resolves.toBe("Not there.")
+        await expect(subject.point("sample", { webhookUrl: HOOK, values: { key: "new" } }, SHOP)).resolves.toBe(
+            "Not there.",
+        )
 
         expect(record.settings).toEqual({ webhookUrl: "http://127.0.0.1:1/old", values: { key: "k", name: "n" } })
         expect(sender.dropRetries).not.toHaveBeenCalled()
@@ -57,7 +60,7 @@ describe("VendorWebhooksService", () => {
     it("clears the address without asking the guard", async () => {
         const { subject, record, address } = await build()
 
-        await expect(subject.point("sample", { webhookUrl: "", values: {} })).resolves.toBeNull()
+        await expect(subject.point("sample", { webhookUrl: "", values: {} }, SHOP)).resolves.toBeNull()
 
         expect(record.settings.webhookUrl).toBe("")
         expect(address.check).not.toHaveBeenCalled()
@@ -66,21 +69,20 @@ describe("VendorWebhooksService", () => {
     it("sends and probes through the services that do", async () => {
         const { subject } = await build()
 
-        expect(subject.emit("sample", { type: "x", payload: 1 })).toBe("dlv_1")
-        await expect(subject.probe("sample", { q: "1" })).resolves.toEqual({ status: 200, body: "yes" })
+        expect(subject.emit("sample", { type: "x", payload: 1 }, SHOP)).toBe("dlv_1")
+        await expect(subject.probe("sample", { q: "1" }, SHOP)).resolves.toEqual({ status: 200, body: "yes" })
     })
 
     it("keeps the line of a call made inside a webhook answer", async () => {
         const { subject, log } = await build()
 
-        subject.recordCall("sample", {
-            target: "/say",
-            requestBody: '{"a":1}',
-            response: { status: 400, json: { ok: false }, note: "From an answer." },
-        })
+        const response = { status: 400, json: { ok: false }, note: "From an answer." }
+
+        subject.recordCall("sample", { target: "/say", requestBody: '{"a":1}', response }, "second:part")
 
         expect(log.add).toHaveBeenCalledWith(
             expect.objectContaining({
+                shop: "second",
                 kind: "api",
                 target: "/say",
                 status: 400,

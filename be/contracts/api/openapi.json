@@ -114,6 +114,10 @@
       },
       "ControlResetRequest": {
         "properties": {
+          "shop": {
+            "maxLength": 60,
+            "type": "string"
+          },
           "vendor": {
             "maxLength": 60,
             "type": "string"
@@ -210,6 +214,9 @@
           "scheduleIsPublished": {
             "type": "boolean"
           },
+          "shop": {
+            "type": "string"
+          },
           "state": {
             "enum": [
               "waiting",
@@ -232,6 +239,7 @@
         "required": [
           "id",
           "vendor",
+          "shop",
           "type",
           "url",
           "state",
@@ -724,6 +732,250 @@
         },
         "type": "object"
       },
+      "ShopAccountRequest": {
+        "properties": {
+          "address": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "cover": {
+            "maxLength": 1400000,
+            "nullable": true,
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "followers": {
+            "maximum": 100000000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "greeting": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "handle": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "kind": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "logo": {
+            "maxLength": 1400000,
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "ShopAccountResponse": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "cover": {
+            "nullable": true,
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "followers": {
+            "type": "number"
+          },
+          "greeting": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "logo": {
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "logo",
+          "cover",
+          "kind",
+          "description",
+          "greeting",
+          "phone",
+          "address",
+          "followers",
+          "verified",
+          "handle"
+        ],
+        "type": "object"
+      },
+      "ShopAccountsResponse": {
+        "properties": {
+          "facebook": {
+            "$ref": "#/components/schemas/ShopAccountResponse"
+          },
+          "google": {
+            "$ref": "#/components/schemas/ShopAccountResponse"
+          },
+          "telegram": {
+            "$ref": "#/components/schemas/ShopAccountResponse"
+          },
+          "tiktok": {
+            "$ref": "#/components/schemas/ShopAccountResponse"
+          },
+          "zalo": {
+            "$ref": "#/components/schemas/ShopAccountResponse"
+          }
+        },
+        "required": [
+          "facebook",
+          "zalo",
+          "tiktok",
+          "google",
+          "telegram"
+        ],
+        "type": "object"
+      },
+      "ShopBankAccountRequest": {
+        "properties": {
+          "bank": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "holder": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "number": {
+            "maxLength": 400,
+            "type": "string"
+          }
+        },
+        "required": [
+          "bank",
+          "number"
+        ],
+        "type": "object"
+      },
+      "ShopBankAccountResponse": {
+        "properties": {
+          "balance": {
+            "type": "number"
+          },
+          "bank": {
+            "type": "string"
+          },
+          "connection": {
+            "type": "string"
+          },
+          "holder": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "bank",
+          "number",
+          "holder",
+          "connection",
+          "balance"
+        ],
+        "type": "object"
+      },
+      "ShopRequest": {
+        "properties": {
+          "bankAccounts": {
+            "items": {
+              "$ref": "#/components/schemas/ShopBankAccountRequest"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
+          "facebook": {
+            "$ref": "#/components/schemas/ShopAccountRequest"
+          },
+          "google": {
+            "$ref": "#/components/schemas/ShopAccountRequest"
+          },
+          "name": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "telegram": {
+            "$ref": "#/components/schemas/ShopAccountRequest"
+          },
+          "tiktok": {
+            "$ref": "#/components/schemas/ShopAccountRequest"
+          },
+          "zalo": {
+            "$ref": "#/components/schemas/ShopAccountRequest"
+          }
+        },
+        "type": "object"
+      },
+      "ShopResponse": {
+        "properties": {
+          "accounts": {
+            "$ref": "#/components/schemas/ShopAccountsResponse"
+          },
+          "bankAccounts": {
+            "items": {
+              "$ref": "#/components/schemas/ShopBankAccountResponse"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "accounts",
+          "bankAccounts"
+        ],
+        "type": "object"
+      },
       "SignInOptionsResponse": {
         "properties": {
           "google": {
@@ -786,6 +1038,9 @@
             ],
             "type": "string"
           },
+          "shop": {
+            "type": "string"
+          },
           "title": {
             "type": "string"
           },
@@ -795,6 +1050,7 @@
         },
         "required": [
           "id",
+          "shop",
           "title",
           "origin",
           "mode",
@@ -805,6 +1061,15 @@
       },
       "VendorViewResponse": {
         "properties": {
+          "account": {
+            "type": "string"
+          },
+          "accounts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "deliveries": {
             "items": {
               "$ref": "#/components/schemas/DeliveryResponse"
@@ -837,6 +1102,9 @@
             "additionalProperties": true,
             "type": "object"
           },
+          "shop": {
+            "type": "string"
+          },
           "state": {
             "additionalProperties": true,
             "type": "object"
@@ -847,6 +1115,9 @@
         },
         "required": [
           "id",
+          "shop",
+          "accounts",
+          "account",
           "title",
           "origin",
           "mode",
@@ -855,6 +1126,140 @@
           "fields",
           "state",
           "deliveries"
+        ],
+        "type": "object"
+      },
+      "WorldCheckResponse": {
+        "properties": {
+          "conversations": {
+            "type": "number"
+          },
+          "hasKeys": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "people": {
+            "type": "number"
+          },
+          "posts": {
+            "type": "number"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/WorldProblemResponse"
+            },
+            "type": "array"
+          },
+          "shops": {
+            "items": {
+              "$ref": "#/components/schemas/WorldShopResponse"
+            },
+            "type": "array"
+          },
+          "transactions": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "ok",
+          "problems",
+          "name",
+          "shops",
+          "people",
+          "posts",
+          "conversations",
+          "transactions",
+          "hasKeys"
+        ],
+        "type": "object"
+      },
+      "WorldFileResponse": {
+        "properties": {
+          "apiSimWorld": {
+            "enum": [
+              1
+            ],
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "people": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "pictures": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "shops": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "apiSimWorld",
+          "people",
+          "shops"
+        ],
+        "type": "object"
+      },
+      "WorldProblemResponse": {
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "at",
+          "code",
+          "message",
+          "values"
+        ],
+        "type": "object"
+      },
+      "WorldRequest": {
+        "description": "A world file: `apiSimWorld` 1, `people`, `pictures` and `shops`. The guide has its form; the service names every mistake of it.",
+        "properties": {},
+        "type": "object"
+      },
+      "WorldShopResponse": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "isKnown": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "isKnown"
         ],
         "type": "object"
       }
@@ -924,6 +1329,24 @@
             "name": "vendor",
             "required": true,
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
               "type": "string"
             }
           }
@@ -1148,6 +1571,15 @@
           },
           {
             "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "kind",
             "required": false,
             "schema": {
@@ -1251,6 +1683,24 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1330,6 +1780,65 @@
         "summary": "",
         "tags": [
           "ListOrigins"
+        ]
+      }
+    },
+    "/_sim/pictures/{id}": {
+      "get": {
+        "operationId": "control.readPicture",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ReadPicture"
         ]
       }
     },
@@ -1576,6 +2085,24 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1621,6 +2148,201 @@
         ]
       }
     },
+    "/_sim/shops": {
+      "get": {
+        "operationId": "control.listShops",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "only",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ShopResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ListShops"
+        ]
+      },
+      "post": {
+        "operationId": "control.createShop",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "CreateShop"
+        ]
+      }
+    },
+    "/_sim/shops/{id}": {
+      "delete": {
+        "operationId": "control.deleteShop",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoneResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "DeleteShop"
+        ]
+      },
+      "patch": {
+        "operationId": "control.updateShop",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "UpdateShop"
+        ]
+      }
+    },
     "/_sim/state/{vendor}": {
       "get": {
         "operationId": "control.readVendor",
@@ -1630,6 +2352,24 @@
             "name": "vendor",
             "required": true,
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
               "type": "string"
             }
           }
@@ -1670,7 +2410,17 @@
     "/_sim/vendors": {
       "get": {
         "operationId": "control.listVendors",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -1707,6 +2457,143 @@
         ]
       }
     },
+    "/_sim/world": {
+      "get": {
+        "operationId": "control.readWorld",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "keys",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldFileResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ReadWorld"
+        ]
+      },
+      "post": {
+        "operationId": "control.loadWorld",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "check",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldCheckResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "LoadWorld"
+        ]
+      }
+    },
+    "/_sim/world/sample": {
+      "post": {
+        "operationId": "control.restoreSample",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoneResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "RestoreSample"
+        ]
+      }
+    },
     "/_sim/{vendor}/{action}": {
       "post": {
         "operationId": "control.runAction",
@@ -1724,6 +2611,24 @@
             "name": "action",
             "required": true,
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
               "type": "string"
             }
           }

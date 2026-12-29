@@ -1,6 +1,6 @@
 import { badRequest, type TelegramResult } from "./telegram-answer.policy"
 import { chatBody, chatParam } from "./telegram-chat.policy"
-import { botUser, personUser, telegramUserId, type TelegramUser } from "./telegram-identity.policy"
+import { botUser, personUser, telegramUserId, type TelegramOwner, type TelegramUser } from "./telegram-identity.policy"
 import type { TelegramContext, TelegramMethodTable } from "./telegram-method.contracts"
 import { textParam, type TelegramParams } from "./telegram-params.policy"
 import type { TelegramChat, TelegramFile } from "./telegram.contracts"
@@ -18,20 +18,17 @@ export interface TelegramMemberBody {
 }
 
 /** The bot in a chat with one status. */
-export const botMember = (
-    { settings }: Pick<TelegramContext, "settings">,
-    status: TelegramChat["botStatus"],
-): TelegramMemberBody => ({
-    user: botUser(settings),
+export const botMember = (owner: TelegramOwner, status: TelegramChat["botStatus"]): TelegramMemberBody => ({
+    user: botUser(owner),
     status,
     ...(status === "kicked" ? { until_date: 0 } : {}),
 })
 
-const getMe = (_params: TelegramParams, { settings }: TelegramContext): TelegramResult => ({
+const getMe = (_params: TelegramParams, context: TelegramContext): TelegramResult => ({
     result: {
-        ...botUser(settings),
+        ...botUser(context),
         can_join_groups: true,
-        can_read_all_group_messages: settings.values.privacyMode !== "true",
+        can_read_all_group_messages: context.settings.values.privacyMode !== "true",
         supports_inline_queries: false,
         can_connect_to_business: false,
         has_main_web_app: false,
@@ -65,7 +62,7 @@ const getChat = (params: TelegramParams, context: TelegramContext): TelegramResu
 const getChatMember = (params: TelegramParams, context: TelegramContext): TelegramResult => {
     const chat = chatParam(params, context)
     const id = textParam(params, "user_id").trim()
-    if (id === String(botUser(context.settings).id)) return { result: botMember(context, chat.botStatus) }
+    if (id === String(botUser(context).id)) return { result: botMember(context, chat.botStatus) }
     const person = context.profiles.find((profile) => telegramUserId(profile.id) === id)
     if (!person) throw badRequest("user not found")
     const user = personUser(person.id, context.profiles)

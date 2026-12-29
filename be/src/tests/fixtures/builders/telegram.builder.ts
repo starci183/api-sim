@@ -1,5 +1,6 @@
 import { TELEGRAM_VENDOR, type TelegramContext } from "@modules/domain/telegram"
 import { isRecord } from "@modules/platform/primitives"
+import { sampleOpening } from "./simulation.builder"
 import type { HarnessAnswer, SimulationHarness } from "./simulation-harness.builder"
 
 /** The sample group of the Telegram simulator. */
@@ -73,13 +74,18 @@ export const sampleChats = ({ state }: TelegramContext): SampleChats => ({
 
 /** What the methods of a bot work with, over the sample data and without an engine; a webhook is set when `webhookUrl` is. */
 export const telegramContext = (overrides: Partial<TelegramContext> = {}): TelegramContext => {
-    const state = firstOf(TELEGRAM_VENDOR.seed(new Date(NOW)).bots)
+    const opening = sampleOpening()
+    const state = firstOf(TELEGRAM_VENDOR.seed(new Date(NOW), opening).bots)
     const numbers = new Map<string, number>()
+    const { shop } = opening
+    const telegram = { ...shop.accounts.telegram, name: "Sample", handle: "sample_bot" }
     return {
+        connection: shop.id,
+        shop: { ...shop, accounts: { ...shop.accounts, telegram } },
         state,
         settings: {
             webhookUrl: "",
-            values: { botToken: tokenOf("short"), botName: "Sample", botUsername: "sample_bot", privacyMode: "true" },
+            values: { botToken: tokenOf("short"), privacyMode: "true" },
         },
         profiles: PEOPLE,
         now: () => new Date(NOW),
@@ -99,6 +105,7 @@ export const telegramContext = (overrides: Partial<TelegramContext> = {}): Teleg
         probe: () => Promise.resolve(null),
         screenUrl: (path) => `http://127.0.0.1:4900${path}`,
         origin: "http://127.0.0.1:4916",
+        pictureUrl: (id) => `http://127.0.0.1:4916/_pictures/${id}`,
         ...overrides,
     }
 }

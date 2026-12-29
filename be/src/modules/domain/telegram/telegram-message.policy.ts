@@ -97,7 +97,7 @@ const serviceOf = (message: TelegramMessage, bot: TelegramUser): Partial<Telegra
 
 /** A message as the Bot API writes it, without what it answers. */
 const bareMessage = (context: TelegramContext, chat: TelegramChat, message: TelegramMessage): TelegramMessageBody => {
-    const bot = botUser(context.settings)
+    const bot = botUser(context)
     return {
         message_id: Number(message.id),
         from: message.profileId === null ? bot : personUser(message.profileId, context.profiles),
