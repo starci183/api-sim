@@ -1,12 +1,13 @@
-import { ZaloPage } from "@/features/pages/ZaloPage"
+import type { Metadata } from "next"
+import { setupMetadata, VendorSetupPage } from "@/features/pages/VendorSetupPage"
 
 /** The document title of this page. */
-export { zaloPageMetadata as generateMetadata } from "@/features/pages/ZaloPage"
+export const generateMetadata = (): Metadata => setupMetadata("zalo")
 
 /** What the address carries. */
 type PageProps = { readonly searchParams: Promise<Record<string, string | ReadonlyArray<string> | undefined>> }
 
 /** The route's page slot. */
-const Page = (props: PageProps) => <ZaloPage searchParams={props.searchParams} />
+const Page = (props: PageProps) => <VendorSetupPage vendor="zalo" searchParams={props.searchParams} />
 
 export default Page

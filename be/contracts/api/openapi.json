@@ -46,6 +46,16 @@
           "path": {
             "type": "string"
           },
+          "query": {
+            "items": {
+              "enum": [
+                "shop",
+                "account"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "vendor": {
             "type": "string"
           }
@@ -55,6 +65,7 @@
           "vendor",
           "method",
           "path",
+          "query",
           "input",
           "example"
         ],
@@ -1355,6 +1366,9 @@
             },
             "type": "array"
           },
+          "reviews": {
+            "type": "number"
+          },
           "shops": {
             "items": {
               "$ref": "#/components/schemas/WorldShopResponse"
@@ -1373,6 +1387,7 @@
           "people",
           "posts",
           "conversations",
+          "reviews",
           "transactions",
           "hasKeys"
         ],
@@ -2031,15 +2046,12 @@
             "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
+        "security": [],
         "summary": "",
         "tags": [
           "ReadPicture"
-        ]
+        ],
+        "x-public-reason": "public-asset"
       }
     },
     "/_sim/profiles": {
@@ -2850,6 +2862,42 @@
         "summary": "",
         "tags": [
           "ReadVendor"
+        ]
+      }
+    },
+    "/_sim/stream": {
+      "get": {
+        "operationId": "control.stream",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "last-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Frames that say what changed; the reads hold what it is."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "SimActivity"
         ]
       }
     },

@@ -12,14 +12,17 @@ parts:
     actions: [Gõ và gửi]
     component: Pane
     pick: none
+    why: Là việc chính của trang nên đứng giữa, trong khối trắng; phóng ra cả cửa sổ được
   cast:
     title: Vai và gửi nhanh
     place: open
+    why: Đổi vai và gửi thử lặp lại nhiều lần nên đứng ngay cạnh điện thoại
     component: ListBox
     pick: "list-table.choose.role:list"
   traffic:
     title: App nhận và gửi
     place: open
+    why: Kết quả của việc vừa làm phải thấy cùng lúc với điện thoại
     component: ListBox
     pick: "list-table.choose.role:list"
 shapes:

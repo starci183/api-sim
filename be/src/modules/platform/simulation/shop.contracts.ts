@@ -126,6 +126,30 @@ export interface ShopTransaction {
     readonly at: string
 }
 
+/** What the shop answered to a review. */
+export interface ShopReviewReply {
+    /** The words. */
+    readonly text: string
+    /** The simulated ISO instant. */
+    readonly at: string
+}
+
+/** One old review of the shop. */
+export interface ShopReview {
+    /** The id of the person who left it, or null for a customer nobody can play. */
+    readonly personId: string | null
+    /** The name shown with it; empty for a customer who hides it. */
+    readonly name: string
+    /** 1 to 5. */
+    readonly stars: number
+    /** The words; empty for stars only. */
+    readonly text: string
+    /** The simulated ISO instant. */
+    readonly at: string
+    /** The answer of the shop, or null. */
+    readonly reply: ShopReviewReply | null
+}
+
 /** What happened at a shop before the simulator opened it; every list is oldest first. */
 export interface ShopContent {
     /** The posts. */
@@ -134,6 +158,8 @@ export interface ShopContent {
     readonly conversations: ReadonlyArray<ShopConversation>
     /** The transfers. */
     readonly transactions: ReadonlyArray<ShopTransaction>
+    /** The reviews, at most one of each person; absent when the file tells of none. */
+    readonly reviews?: ReadonlyArray<ShopReview>
 }
 
 /** What a vendor tells of a shop for a download; a list it does not hold is absent. */

@@ -1,7 +1,7 @@
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
 import { TiktokError, TiktokErrorCode } from "./errors/tiktok.error"
 import type { TiktokState } from "./tiktok.contracts"
-import { accountOf } from "./tiktok-account.policy"
+import { openAccountOf } from "./tiktok-account.policy"
 import { completePublish, failPublish, isOpen } from "./tiktok-finish.policy"
 import { tiktokEvent } from "./tiktok-webhook.policy"
 import { tiktokFinishSchema, tiktokRevokeSchema, tiktokSignInSchema, type TiktokReader } from "./tiktok.schema"
@@ -29,17 +29,17 @@ const signIn = (input: unknown, context: SimulationContext<TiktokState>) => {
     if (!pending) throw refused("This sign-in page is no longer open.")
     const target = new URL(pending.redirectUri)
     if (allow) {
-        const profile = context.profiles.find((candidate) => candidate.id === profileId)
-        if (!profile) throw refused("Choose a profile.")
+        const people = [context.state.shopProfileId, ...context.profiles.map(({ id }) => id)]
+        if (profileId === undefined || !people.includes(profileId)) throw refused("Choose a profile.")
         const granted = scopes ?? pending.scopes
         if (granted.length === 0 || !granted.every((scope) => pending.scopes.includes(scope)))
             throw refused("Allow at least one of the scopes the app asked for, and no other.")
-        accountOf(context, profile)
+        openAccountOf(context, profileId)
         const code = context.randomHex(CODE_HEX)
         context.state.codes.push({
             code,
             redirectUri: pending.redirectUri,
-            profileId: profile.id,
+            profileId,
             scopes: granted,
             codeChallenge: pending.codeChallenge,
             expiresAt: new Date(context.now().getTime() + CODE_LIFETIME_MS).toISOString(),

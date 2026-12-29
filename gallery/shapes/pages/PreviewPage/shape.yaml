@@ -12,12 +12,14 @@ parts:
     actions: [Gõ và gửi thử]
     component: Section
     pick: none
+    why: Điện thoại của hãng dưới tên hãng, mở sẵn vì cả trang chỉ để nhìn chúng cạnh nhau
   messenger:
     title: Messenger
     place: open
     actions: [Gõ và gửi thử]
     component: Section
     pick: none
+    why: Điện thoại của hãng dưới tên hãng, mở sẵn vì cả trang chỉ để nhìn chúng cạnh nhau
 shapes:
   phones:
     title: Các điện thoại

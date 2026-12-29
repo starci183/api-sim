@@ -20,10 +20,10 @@ shapes:
   cast:
     title: Vai và gửi nhanh
     has: [cast]
-    widths: [960, 390]
+    widths: [390]
   traffic:
     title: Phía app
     has: [traffic]
-    widths: [960, 390]
+    widths: [390]
 considered: []
 review: null

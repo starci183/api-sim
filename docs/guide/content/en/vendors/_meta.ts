@@ -7,4 +7,5 @@ export default {
     telegram: "Telegram",
     trip: "Trip.com",
     traveloka: "Traveloka",
+    dynamics365: "Dynamics 365",
 }

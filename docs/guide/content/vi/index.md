@@ -54,5 +54,5 @@ Traveloka, Trip.com và logo của họ thuộc về chủ của chúng: logo l�
 1. [Chạy trên máy](./start.md)
 2. [Trỏ ứng dụng vào giả lập](./connect.md)
 3. [Webhook](./webhooks.md) và [các chế độ](./modes.md)
-4. Trang của hãng: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md)
+4. Trang của hãng: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Dynamics 365](./vendors/dynamics365.md)
 5. [Kế hoạch](./plan.md)

@@ -1,6 +1,7 @@
 import { Test } from "@nestjs/testing"
-import { SimulationStoreService } from "@modules/platform/simulation"
+import { ControlWorldService, SimulationStoreService } from "@modules/platform/simulation"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
 
@@ -19,6 +20,7 @@ const build = async () => {
         bot: telegramBot(sim),
         second: telegramBot(other),
         store: moduleRef.get(SimulationStoreService),
+        world: moduleRef.get(ControlWorldService),
     }
 }
 
@@ -27,7 +29,7 @@ const updates = (answer: unknown) => valueAt(answer, "result")
 describe("a bot for each shop", () => {
     it("is found by its token, with a number, a name and chats of its own", async () => {
         const { sim, other, bot, second } = await build()
-        const before = valueAt(sampleBot(sim), "chats", 0, "messages", "length")
+        const before = JSON.stringify(sim.state)
 
         const names = [(await bot.call("getMe")).json, (await second.call("getMe")).json]
         const isRefused = (await second.call("sendMessage", { chat_id: sampleChatId(sim), text: "a" })).status
@@ -39,7 +41,7 @@ describe("a bot for each shop", () => {
         expect(valueAt(names[0], "result", "id")).not.toBe(valueAt(names[1], "result", "id"))
         expect(other.settings.values.botToken).toMatch(/^7\d{9}:AAsim_[0-9a-f]{29}$/)
         expect(isRefused).toBe(400)
-        expect(valueAt(sampleBot(sim), "chats", 0, "messages", "length")).toBe(before)
+        expect(JSON.stringify(sim.state)).toBe(before)
         await sim.close()
     })
 
@@ -127,6 +129,46 @@ describe("what a shop's bot leaves behind", () => {
         expect((await bot.call("getWebhookInfo")).json).toMatchObject({
             result: { url: sim.webhookUrl, allowed_updates: ["callback_query"], max_connections: 7 },
         })
+        await sim.close()
+    })
+})
+
+describe("a shop's bot and a world file", () => {
+    it("starts with the old chats of the file, goes on numbering after them, and tells them again", async () => {
+        const { sim, world } = await build()
+        const file = twoShops()
+        const messages = [
+            { from: "customer" as const, text: "ALPHA question", at: "-3h" },
+            { from: "shop" as const, picture: "blue", at: "-2h" },
+        ]
+        const conversations = [{ on: "telegram" as const, person: "p-an", messages }]
+
+        await world.load({
+            ...file,
+            shops: file.shops.map((shop, index) => (index === 0 ? { ...shop, conversations } : shop)),
+        })
+        const chats = structuredClone(valueAt(sampleBot(sim), "chats"))
+        const chat_id = sampleChatId(sim)
+        const sent = await telegramBot(sim).call("sendMessage", { chat_id, text: "ALPHA answer" })
+        await sim.act("messages", { profileId: "p-an", text: "", image: true })
+        const again = await world.file()
+
+        expect(chats).toMatchObject([{ type: "private", profileId: "p-an", messages: [{ id: "1" }, { id: "2" }] }])
+        expect(sent.json).toMatchObject({ result: { message_id: 3 } })
+        const told = valueAt(again.shops[0]?.conversations, 0)
+        expect(told).toMatchObject({
+            on: "telegram",
+            person: "p-an",
+            messages: [
+                { from: "customer", text: "ALPHA question" },
+                { from: "shop" },
+                { from: "shop", text: "ALPHA answer" },
+                { from: "customer" },
+            ],
+        })
+        const pictures = [1, 3].map((index) => again.pictures?.[String(valueAt(told, "messages", index, "picture"))])
+        expect(pictures[0]).toBe(pngUrl([20, 90, 160]))
+        expect(pictures[1]).toMatch(/^data:image\/png;base64,/)
         await sim.close()
     })
 })

@@ -7,6 +7,7 @@ import type {
     ShopPlace,
     ShopPost,
     ShopReport,
+    ShopReview,
     ShopTransaction,
     SimulationShop,
 } from "./shop.contracts"
@@ -69,6 +70,36 @@ const accountOf = (shop: SimulationShop, place: ShopPlace, nameOf: PictureName):
     return Object.values(written).every((value) => value === undefined) ? undefined : written
 }
 
+const reviewOf = (
+    { personId, name, stars, text, at, reply }: ShopReview,
+    people: ReadonlySet<string>,
+    timeOf: (time: string) => string,
+): NonNullable<WorldFileShop["reviews"]>[number] => {
+    const isPerson = personId !== null && people.has(personId)
+    return {
+        ...(isPerson ? { person: personId } : {}),
+        ...(isPerson || name === "" ? {} : { name }),
+        stars,
+        ...(text === "" ? {} : { text: text.slice(0, WORLD_LIMITS.reviewText) }),
+        at: timeOf(at),
+        ...(reply === null ? {} : { reply: { text: reply.text, at: timeOf(reply.at) } }),
+    }
+}
+
+/** What an account held before the first transfer of the file. */
+const balanceBefore = (
+    { id, balance }: ShopBankAccount,
+    transfers: ReadonlyArray<ShopTransaction>,
+    now: number | undefined,
+): number => {
+    if (now === undefined) return balance
+    const moved = (direction: ShopTransaction["direction"]): number =>
+        transfers
+            .filter((transfer) => transfer.accountId === id && transfer.direction === direction)
+            .reduce((sum, transfer) => sum + transfer.amount, 0)
+    return Math.max(0, now - moved("in") + moved("out"))
+}
+
 const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): WorldFileShop => {
     const { nameOf } = world
     const people = new Set(world.people.map(({ id }) => id))
@@ -110,15 +141,6 @@ const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): World
             : []
     }
     const transactions = newest(report.transactions ?? [], WORLD_LIMITS.transactions)
-    const moved = (accountId: string, direction: ShopTransaction["direction"]): number =>
-        transactions
-            .filter((transfer) => transfer.accountId === accountId && transfer.direction === direction)
-            .reduce((sum, transfer) => sum + transfer.amount, 0)
-    /** What the account held before the first transfer of the file. */
-    const balanceOf = ({ id, balance }: ShopBankAccount): number => {
-        const now = report.balances?.[id]
-        return now === undefined ? balance : Math.max(0, now - moved(id, "in") + moved(id, "out"))
-    }
     const accounts = Object.fromEntries(
         SHOP_PLACES.flatMap((place) => {
             const written = accountOf(shop, place, nameOf)
@@ -135,10 +157,11 @@ const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): World
             number: account.number,
             holder: account.holder,
             connection: account.connection,
-            balance: balanceOf(account),
+            balance: balanceBefore(account, transactions, report.balances?.[account.id]),
         })),
         posts: newest(report.posts ?? [], WORLD_LIMITS.posts).map((post) => postOf(post)),
         conversations: newest(report.conversations ?? [], WORLD_LIMITS.conversations).flatMap((chat) => chatOf(chat)),
+        reviews: newest(report.reviews ?? [], WORLD_LIMITS.reviews).map((review) => reviewOf(review, people, at)),
         transactions: transactions.map((transfer) => ({
             account: transfer.accountId,
             amount: transfer.amount,
@@ -163,6 +186,7 @@ export const joinedReport = (reports: ReadonlyArray<ShopReport>): ShopReport & S
         posts: reports.flatMap((report) => report.posts ?? []).toSorted(byTime),
         conversations: reports.flatMap((report) => report.conversations ?? []),
         transactions: reports.flatMap((report) => report.transactions ?? []).toSorted(byTime),
+        reviews: reports.flatMap((report) => report.reviews ?? []).toSorted(byTime),
         balances: Object.fromEntries(reports.flatMap((report) => Object.entries(report.balances ?? {}))),
     }
 }

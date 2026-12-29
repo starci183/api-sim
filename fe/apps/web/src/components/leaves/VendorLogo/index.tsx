@@ -10,6 +10,7 @@ import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
 import { TRAVELOKA_MARK } from "./traveloka"
 import { TRIP_MARK } from "./trip"
+import { DYNAMICS_ICON_PATH } from "@/modules/routes"
 
 /** One logo as plain data. */
 interface SepayLogo {
@@ -87,6 +88,9 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
     traveloka: { viewBox: "0 0 24 24", mark: <image href={TRAVELOKA_MARK} width="24" height="24" /> },
     trip: { viewBox: "0 0 24 24", mark: <image href={TRIP_MARK} width="24" height="24" /> },
+    // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
+    // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
+    dynamics365: { viewBox: "0 0 96 96", mark: <image href={DYNAMICS_ICON_PATH} width="96" height="96" /> },
 }
 
 /**
@@ -122,4 +126,5 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     traveloka: (icon) => <VendorLogo vendor="traveloka" size={ICON_SIZE} icon={icon} />,
     trip: (icon) => <VendorLogo vendor="trip" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
+    dynamics365: (icon) => <VendorLogo vendor="dynamics365" size={ICON_SIZE} icon={icon} />,
 }

@@ -38,14 +38,17 @@ const sameText = (given: string, expected: string): boolean => {
     return one.length === two.length && timingSafeEqual(one, two)
 }
 
+/** Whether the call carries this API token; an empty one never matches. */
+export const carriesToken = (request: SimulationRequest, token: string): boolean =>
+    token !== "" && sameText(request.headers.authorization ?? "", `Bearer ${token}`)
+
 const get = (pattern: string, read: Read): SimulationRoute<SepayState> => ({
     method: "GET",
     pattern,
     access: "token",
     handle: (request, context) => {
         if (overLimit(context)) return sepayTooManyRequests()
-        const token = context.settings.values.apiToken ?? ""
-        if (!token || !sameText(request.headers.authorization ?? "", `Bearer ${token}`)) return sepayUnauthorized()
+        if (!carriesToken(request, context.settings.values.apiToken ?? "")) return sepayUnauthorized()
         return read(request, context)
     },
 })

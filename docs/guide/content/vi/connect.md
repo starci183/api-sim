@@ -53,6 +53,8 @@ Kết quả là một object: khoá là địa chỉ thật, giá trị là đ�
 | `https://receive-vendor-hotel.ctrip.com` | `http://127.0.0.1:4924` | `https://trip.api-sim.starci.org` |
 | `https://gateway.fat.ctripqa.com` | `http://127.0.0.1:4924` | `https://trip.api-sim.starci.org` |
 | `https://api.telegram.org`                             | `http://127.0.0.1:4916` | `https://telegram.api-sim.starci.org` |
+| `https://login.microsoftonline.com`                    | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
+| `https://<org>.crm.dynamics.com`                       | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
 
 Cột cuối là địa chỉ của [máy chủ công khai](./server.md).
 

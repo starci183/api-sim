@@ -76,12 +76,23 @@ The usual order is `list_vendors`, `set_webhook`, `run_action`, `read_log`.
 | `set_mode`        | Duplicate, slow, error or expired token; `normal` to return                  |
 | `set_retry_speed` | Real retry schedule or a fast one                                           |
 | `read_log`        | Log lines, by vendor, since a sequence, by text in the target (`q`) or only failures (`failed`)                                   |
+| `list_scenarios` | The demo stories of each vendor, with their steps |
+| `play_scenario` | Play a story, such as a customer who asks and orders on Zalo |
+| `read_scenario_run` | How far a story is, and whether the app took and answered each event |
+| `stop_scenario_run` | Stop a story that is playing |
 | `replay_webhook`  | Send one delivery again                                                     |
 | `read_clock`      | The simulated time                                                          |
 | `move_clock`      | Move the clock forward, or back to the real time                            |
 | `list_profiles`   | The invented people                                                         |
 | `create_profile`  | Add an invented person                                                      |
-| `reset_data`      | Throw data away and go back to the samples. It affects everybody who shares the installation |
+| `list_shops`      | The invented [shops](./shops.md)                                            |
+| `create_shop`, `update_shop` | Add a shop, change what it shows at a vendor or its bank accounts |
+| `delete_shop`     | Delete a shop with its keys and data                                        |
+| `load_world`      | Load a [world file](./shops.md#the-world-file), or only check it            |
+| `load_sample_world` | Return to the built-in sample                                             |
+| `reset_data`      | Throw data away and go back to the loaded world or the samples, for one vendor, one shop or everything. It affects everybody who shares the installation |
+
+A tool that is about a vendor takes `shop`, and at SePay `account`; without them it means the first shop. Saving a world file is done with `GET /_sim/world`, since answers here are cut.
 
 ## Limits
 

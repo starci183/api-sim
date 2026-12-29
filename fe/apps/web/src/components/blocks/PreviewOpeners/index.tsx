@@ -5,14 +5,23 @@ import type { ReactElement } from "react"
 import { usePreviewPaneStore } from "@/hooks/zustand/preview-pane"
 import { PreviewOpenersBase } from "./component"
 
-/** Opens the people, or what the app received, over the phone of a preview. */
-export const PreviewOpeners = (): ReactElement => {
+/** Whether what stands in the middle is a phone, which can be opened over the whole window. */
+type PreviewOpenersProps = { readonly hasZoom?: boolean; readonly hasCast?: boolean }
+
+/** Opens the people, or what the app received, over the phone of a preview, or the phone over the whole screen. */
+export const PreviewOpeners = (props: PreviewOpenersProps): ReactElement => {
     const t = useTranslations("workbench.stage")
     const open = usePreviewPaneStore((state) => state.open)
     return (
         <PreviewOpenersBase
-            props={{ cast: t("openCast"), traffic: t("openTraffic") }}
-            on={{ openCast: () => open("cast"), openTraffic: () => open("traffic") }}
+            props={{
+                cast: t(props.hasZoom === false ? "openDesk" : "openCast"),
+                traffic: t("openTraffic"),
+                enlarge: t("enlarge"),
+                hasZoom: props.hasZoom ?? true,
+                hasCast: props.hasCast ?? true,
+            }}
+            on={{ openCast: () => open("cast"), openTraffic: () => open("traffic"), enlarge: () => open("zoom") }}
         />
     )
 }

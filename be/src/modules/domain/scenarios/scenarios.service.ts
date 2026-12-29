@@ -4,10 +4,10 @@ import { isDomainError } from "@modules/platform/errors"
 import { InjectIds, type Ids } from "@modules/platform/ids"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { eachInOrder } from "@modules/platform/primitives"
+import { InjectSimActivity, type SimActivityFrame, type SimActivityService } from "@modules/platform/sim-activity"
 import type { SimulationStoreService } from "@modules/platform/simulation"
 import { ScenariosError, ScenariosErrorCode } from "./errors/scenarios.error"
 import { InjectScenarioBooks, InjectSimulationData } from "./scenario-books.decorators"
-import { InjectScenarioNews, type ScenarioNews, type ScenarioNewsStep } from "./scenario-news.port"
 import { RUNNING_STEP, WAITING_STEP } from "./scenario-outcome.policy"
 import { ScenarioPlayerService } from "./scenario-player.service"
 import { toRunView, toScenarioView } from "./scenario-view.mapper"
@@ -24,6 +24,13 @@ import type {
 } from "./scenarios.contracts"
 import { ScenariosLogEvent } from "./scenarios.log-events"
 
+/** Tells the frame of a story among those of the stream. */
+interface ScenarioTold {
+    readonly type: "scenario"
+}
+
+type ScenarioFrame = Extract<SimActivityFrame, ScenarioTold>
+
 const KEPT_RUNS = 50
 
 const notFound = (id: string): ScenariosError =>
@@ -39,7 +46,7 @@ export class ScenariosService implements OnModuleDestroy {
         @InjectScenarioBooks() private readonly books: ReadonlyArray<ScenarioBook>,
         private readonly player: ScenarioPlayerService,
         @InjectSimulationData() private readonly data: SimulationStoreService,
-        @InjectScenarioNews() private readonly news: ScenarioNews,
+        @InjectSimActivity() private readonly activity: SimActivityService,
         @InjectIds() private readonly ids: Ids,
         @InjectClock() private readonly clock: Clock,
         @InjectLogger() private readonly logger: Logger,
@@ -74,6 +81,9 @@ export class ScenariosService implements OnModuleDestroy {
                 since: now.toISOString(),
                 deedAt: now.getTime(),
                 deliveryIds: [],
+                heard: "",
+                connected: new Set(),
+                unheard: false,
             }
             this.runs = [run, ...this.runs].slice(0, KEPT_RUNS)
             void this.perform(run, scenario)
@@ -128,7 +138,7 @@ export class ScenariosService implements OnModuleDestroy {
 
     private async perform(run: KeptRun, scenario: Scenario): Promise<void> {
         try {
-            await this.player.under(scenario, run.shop, () =>
+            await this.player.under(scenario, run, () =>
                 eachInOrder([...scenario.steps.entries()], ([index, step]) => this.play(run, scenario, step, index)),
             )
             this.end(run, "finished")
@@ -166,9 +176,9 @@ export class ScenariosService implements OnModuleDestroy {
         this.tell(run, null)
     }
 
-    private tell(run: KeptRun, step: ScenarioNewsStep | null): void {
+    private tell(run: KeptRun, step: ScenarioFrame["step"]): void {
         const vendor = run.vendor === "across" ? "" : run.vendor
         const { id, scenario, shop, stage } = run
-        this.news.publish({ type: "scenario", run: id, scenario, vendor, shop, stage, step })
+        this.activity.publish({ type: "scenario", run: id, scenario, vendor, shop, stage, step })
     }
 }

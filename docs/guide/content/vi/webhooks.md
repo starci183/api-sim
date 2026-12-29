@@ -12,6 +12,8 @@ curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/app/sep
   -d '{"webhookUrl":"http://127.0.0.1:3000/webhooks/sepay"}'
 ```
 
+Khi có nhiều [cửa hàng](./shops.md), mỗi cửa hàng có địa chỉ riêng: thêm `?shop=<id>`, ở SePay thêm `&account=<id tài khoản ngân hàng>`.
+
 Gửi chuỗi rỗng để xoá. Không có địa chỉ thì không có lần gửi nào.
 
 Nếu bạn chạy api-sim bằng Docker (cách 1), `127.0.0.1` là chính container. Hãy dùng `http://host.docker.internal:3000/...`.
@@ -41,6 +43,7 @@ Chữ ký tính trên **đúng các byte** của thân request. Hãy kiểm tra 
 | Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`  | Không phải chữ ký: là giá trị app đưa ở `secret_token` khi gọi `setWebhook`. Để trống thì không có header. |
 | Traveloka | `authorization: Basic ...` nếu có đặt | Xem [Traveloka](./vendors/traveloka.md). Thân không được ký. |
 | Trip.com | `code: <partnerCode>`, `Basic` hoặc không gửi | Xem [Trip.com](./vendors/trip.md). Thân không được ký. |
+| Dynamics 365 | header hoặc tham số bạn đặt (`webhookAuth`) | Không phải chữ ký: Dataverse không ký, chỉ gửi khoá hoặc header đã đăng ký |
 | Google   | Không ký                                                 | Không có thân. Nhận biết bằng `x-goog-channel-token`.                                                      |
 
 SePay `authMode=none` không gửi header xác thực nào. Zalo đặt `signaturePrefix=false` thì bỏ phần `mac=`.
@@ -70,6 +73,7 @@ const ok = request.headers["x-hub-signature-256"] === `sha256=${mac}`
 | Telegram | Mã 2xx                                    | 60 giây    | 10s, 30s, 1 phút, 2 phút, 5 phút, 10 phút, 30 phút, 1h |
 | Traveloka | 200 kèm XML `Success` hoặc `Errors` | 10 giây | 1, 5 phút (suy đoán) |
 | Trip.com | 200 kèm JSON có `status` | 10 giây | 1, 5, 15 phút (suy đoán) |
+| Dynamics 365 | Mã 2xx | 60 giây | một lần, sau 60s, chỉ khi 502, 503 hoặc 504 |
 
 Ghi chú:
 

@@ -1,8 +1,10 @@
 import { CommandHandler } from "@nestjs/cqrs"
 import { ICQRSHandler } from "@modules/platform/cqrs"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
-import { type ControlSetupService, type ClockView, InjectControlSetupService } from "@modules/platform/simulation"
+import { type ControlSetupService, InjectControlSetupService } from "@modules/platform/simulation"
 import { MoveClockCommand } from "./move-clock.command"
+
+type ClockView = Awaited<ReturnType<ControlSetupService["move"]>>
 
 @CommandHandler(MoveClockCommand)
 /** Moves the simulated clock. */
