@@ -21,11 +21,11 @@ const PATHS = {
     sell: "M5 8h14l-1 13H6zM9 10V6a3 3 0 0 1 6 0v4",
     invoice: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
     stock: "M3 10l9-6 9 6v10H3zM8 20v-7h8v7",
-    tools: "M14 6a4 4 0 0 0 5 5l-8 8a2.5 2.5 0 0 1-4-4z",
+    tools: "M14.5 3.5a5 5 0 0 0-4.8 6.8L3.5 16.5a2.1 2.1 0 0 0 3 3l6.2-6.2a5 5 0 0 0 6.8-4.8l-3 3-4-1-1-4z",
     assets: "M5 21V4h10v17M15 9h4v12M3 21h18M8 8h3M8 12h3",
-    payroll: "M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 20a6 6 0 0 1 12 0M20 11h-5",
-    tax: "M6 18 18 6M7 6h.01M17 18h.01",
-    costing: "M4 4h8l8 8-8 8-8-8zM8 8h.01",
+    payroll: "M4 7h15v13H4zM4 7l11-4v4M19 11h-5v5h5",
+    tax: "M6 18 18 6M7.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM16.5 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+    costing: "M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01",
 } as const
 
 /** The name of one drawing. */

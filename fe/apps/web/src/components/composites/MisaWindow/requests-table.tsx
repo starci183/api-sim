@@ -33,7 +33,12 @@ const Actions = (props: ActionsProps): ReactElement => {
     const { ui, request, press, view } = props
     const isBooked = request.status === BOOKED
     return (
-        <button type="button" className="misa-link" onClick={isBooked ? view : () => press("book")}>
+        <button
+            type="button"
+            className="misa-link"
+            data-done={isBooked}
+            onClick={isBooked ? view : () => press("book")}
+        >
             {ui(isBooked ? "view" : "make")}
         </button>
     )

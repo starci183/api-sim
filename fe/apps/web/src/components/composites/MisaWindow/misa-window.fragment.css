@@ -761,7 +761,6 @@
 
     .misa-window .misa-top__button.misa-narrow .misa-icon {
         stroke-width: 3;
-        stroke-linecap: round;
     }
 
     .misa-window .misa-x,
@@ -1055,6 +1054,22 @@
 
     .misa-window .misa-bottom .misa-grow {
         display: none;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="job"] > [data-done="true"] {
+        border-color: #c6cad1;
+        background: #fff;
+        color: #1f2329;
+    }
+
+    .misa-window .misa-switch {
+        min-height: 40px;
+    }
+
+    .misa-window .misa-switch input {
+        flex: none;
+        width: 20px;
+        height: 20px;
     }
 
     .misa-window .misa-bottom .misa-button,
