@@ -69,7 +69,7 @@ Trả mã 2xx và không có `<errors` là đã nhận. Không thì gửi lại 
 
 ## Hành động
 
-Mở **Agoda**, tab **Làm thử**. Script thì gọi `POST /_sim/agoda/<tên>`:
+Mở **Agoda**, tab **Preview**. Script thì gọi `POST /_sim/agoda/<tên>`:
 
 | Tên           | Body                                             | Việc xảy ra                 |
 | ------------- | ------------------------------------------------ | --------------------------- |

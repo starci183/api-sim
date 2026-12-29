@@ -69,7 +69,7 @@ A 2xx answer without `<errors` counts as received. Otherwise it is sent again 15
 
 ## Actions
 
-Open **Agoda**, tab **Try it**. A script calls `POST /_sim/agoda/<name>`:
+Open **Agoda**, tab **Preview**. A script calls `POST /_sim/agoda/<name>`:
 
 | Name          | Body                                              | What happens                |
 | ------------- | ------------------------------------------------- | --------------------------- |
