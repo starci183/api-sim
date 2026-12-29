@@ -182,17 +182,8 @@ const close = (input: unknown, context: Context) => {
 }
 
 const remove = (input: unknown, context: Context) => {
-    const body = inputOf(input, dynamicsDeleteSchema, '{"leadId"?: text, "contactId"?: text, ...}')
-    const wanted: Array<[DynamicsTable, string | undefined]> = [
-        ["lead", body.leadId],
-        ["contact", body.contactId],
-        ["account", body.accountId],
-        ["opportunity", body.opportunityId],
-    ]
-    const [only, ...more] = wanted.filter((entry): entry is [DynamicsTable, string] => entry[1] !== undefined)
-    if (!only || more.length > 0) throw refused("Name exactly one record.")
-    const [table, id] = only
-    return answered(deleteRow(context, table, find(context, table, id), sellerOf(context)))
+    const { contactId } = inputOf(input, dynamicsDeleteSchema, '{"contactId": text}')
+    return answered(deleteRow(context, "contact", find(context, "contact", contactId), sellerOf(context)))
 }
 
 /** What the people of the company do in Dynamics. */
@@ -248,7 +239,7 @@ export const DYNAMICS_ACTIONS: ReadonlyArray<SimulationAction<DynamicsState>> = 
     },
     {
         name: "delete",
-        summary: "An administrator deletes a record.",
+        summary: "An administrator deletes a contact.",
         input: dynamicsDeleteSchema,
         example: { contactId: "the id of a contact" },
         run: remove,

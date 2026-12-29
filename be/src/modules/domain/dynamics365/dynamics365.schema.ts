@@ -169,22 +169,11 @@ export const dynamicsCloseSchema: DynamicsReader<DynamicsCloseBody> = z.strictOb
 
 /** The read body of `delete`. */
 export interface DynamicsDeleteBody {
-    /** The lead. */
-    readonly leadId?: string | undefined
     /** The contact. */
-    readonly contactId?: string | undefined
-    /** The account. */
-    readonly accountId?: string | undefined
-    /** The opportunity. */
-    readonly opportunityId?: string | undefined
+    readonly contactId: string
 }
 
-/** The body of `delete`. */
+/** The input of `delete`. */
 export const dynamicsDeleteSchema: DynamicsReader<DynamicsDeleteBody> = z.strictObject({
-    leadId: id.optional().meta({ description: "A lead to delete.", "x-sim-source": "tables.lead" }),
-    contactId: id.optional().meta({ description: "A contact to delete.", "x-sim-source": "tables.contact" }),
-    accountId: id.optional().meta({ description: "An account to delete.", "x-sim-source": "tables.account" }),
-    opportunityId: id
-        .optional()
-        .meta({ description: "An opportunity to delete.", "x-sim-source": "tables.opportunity" }),
+    contactId: id.meta({ description: "The contact to delete.", "x-sim-source": "tables.contact" }),
 })
