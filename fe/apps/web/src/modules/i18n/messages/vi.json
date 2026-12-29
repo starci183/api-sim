@@ -630,5 +630,145 @@
         "templates": "Mẫu tin"
       }
     }
+  },
+  "connect": {
+    "title": "Kết nối AI",
+    "lead": "Claude Code, Cursor hay Codex thử giúp bạn: đóng vai khách chuyển khoản, gửi webhook, đọc nhật ký.",
+    "makeKey": "Tạo khoá",
+    "shared": "Dữ liệu giả lập dùng chung: AI của bạn cũng đụng vào dữ liệu người khác đang thử.",
+    "full": "Đã đủ {limit} khoá. Thu hồi một khoá không còn dùng để tạo khoá mới.",
+    "setupTitle": "Cách nối",
+    "clients": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "codex": "Codex",
+      "other": "Ứng dụng khác"
+    },
+    "hint": {
+      "claude": "Chạy lệnh này trong cửa sổ lệnh. Máy chủ được thêm cho mọi dự án của bạn.",
+      "cursor": "Thêm vào tệp ~/.cursor/mcp.json.",
+      "codex": "Thêm vào tệp ~/.codex/config.toml.",
+      "other": "Điền hai giá trị này vào phần máy chủ MCP của ứng dụng.",
+      "replace": "Thay apisim_… bằng khoá của bạn."
+    },
+    "setup": {
+      "tabs": "Ứng dụng AI",
+      "copyConfig": "Chép cấu hình",
+      "copy": "Chép",
+      "copied": "Đã chép",
+      "copyError": "Chưa chép được",
+      "address": "Địa chỉ",
+      "header": "Header Authorization",
+      "copyAddress": "Chép địa chỉ",
+      "copyHeader": "Chép header authorization"
+    },
+    "keys": {
+      "title": "Khoá của bạn",
+      "name": "Tên",
+      "created": "Tạo lúc",
+      "lastUsed": "Dùng lần cuối",
+      "expires": "Hết hạn",
+      "actions": "Thao tác",
+      "never": "Chưa dùng",
+      "noExpiry": "Không hết hạn",
+      "revoke": "Thu hồi",
+      "count": "{count} trên {limit}",
+      "errorTitle": "Chưa tải được khoá của bạn",
+      "errorDescription": "Khoá đã tạo vẫn dùng được.",
+      "retry": "Thử lại"
+    },
+    "prompts": {
+      "title": "Thử nói với AI",
+      "copy": "Chép câu",
+      "first": "Giả lập khách chuyển 250.000 đ, nội dung DH1042",
+      "second": "Cho SePay gửi trùng webhook một lần",
+      "third": "Vì sao webhook vừa rồi không tới app của tôi?"
+    },
+    "tools": {
+      "title": "AI làm được những gì",
+      "summary": "{count} công cụ: đóng vai, đọc nhật ký, đổi cấu hình thử",
+      "does": {
+        "list_vendors": "Các hãng kèm địa chỉ, chế độ, tốc độ gửi lại và địa chỉ webhook",
+        "get_vendor": "Một hãng: cài đặt và khoá thử, dữ liệu, các lần gửi webhook",
+        "get_origins": "Địa chỉ giả lập nào thay cho máy chủ thật nào",
+        "list_actions": "Các hành động, mỗi cái kèm JSON Schema của đầu vào và một ví dụ",
+        "read_log": "Nhật ký, lọc theo hãng và từ một số thứ tự",
+        "read_clock": "Giờ giả lập",
+        "list_profiles": "Những người bịa ra",
+        "set_webhook": "Địa chỉ webhook và giá trị cài đặt của một hãng",
+        "run_action": "Làm việc người dùng làm ở hãng",
+        "set_mode": "Gửi trùng, chậm, lỗi hoặc hết hạn token; normal để trở lại",
+        "set_retry_speed": "Gửi lại theo lịch thật hay lịch nhanh",
+        "replay_webhook": "Gửi lại một lần gửi",
+        "move_clock": "Tua đồng hồ tới, hoặc về giờ thật",
+        "create_profile": "Thêm một người bịa ra",
+        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài"
+      }
+    },
+    "firstRun": {
+      "title": "Cho AI thử api-sim giúp bạn",
+      "description": "Ba bước, chừng một phút.",
+      "first": {
+        "label": "Tạo khoá",
+        "description": "Đặt tên theo máy hoặc ứng dụng sẽ dùng nó."
+      },
+      "second": {
+        "label": "Dán vào AI của bạn",
+        "description": "Chép một đoạn cấu hình đã điền sẵn khoá, dán vào Claude Code, Cursor hay Codex."
+      },
+      "third": {
+        "label": "Nói một câu thử",
+        "description": "Ví dụ: \"Giả lập khách chuyển 250.000 đ, nội dung DH1042\"."
+      }
+    },
+    "make": {
+      "title": "Tạo khoá",
+      "label": "Tên khoá",
+      "placeholder": "Ví dụ: Claude Code ở máy nhà",
+      "cancel": "Huỷ",
+      "close": "Đóng",
+      "failed": "Chưa tạo được khoá. Hãy thử lại."
+    },
+    "errors": {
+      "name": "Đặt tên để sau này biết khoá này của AI nào.",
+      "nameLong": "Tên khoá dài tối đa 60 ký tự."
+    },
+    "reveal": {
+      "title": "Chép cấu hình này ngay bây giờ",
+      "before": "Khoá “{name}” đã điền sẵn và",
+      "once": "chỉ hiện một lần",
+      "after": ". Rời trang là không xem lại được.",
+      "copyKey": "Chỉ chép khoá",
+      "keyCopied": "Đã chép khoá",
+      "close": "Đóng",
+      "failed": "Chưa chép được, hãy chọn đoạn này rồi chép tay."
+    },
+    "copied": {
+      "title": "Đã chép cấu hình",
+      "body": "Khoá “{name}” nằm trong đoạn bạn vừa chép. Dán xong là dùng được.",
+      "paste": {
+        "claude": "Dán vào cửa sổ lệnh, nhấn Enter. Rồi nói với AI:",
+        "cursor": "Dán vào tệp ~/.cursor/mcp.json rồi lưu. Sau đó nói với AI:",
+        "codex": "Dán vào tệp ~/.codex/config.toml rồi lưu. Sau đó nói với AI:",
+        "other": "Điền vào phần máy chủ MCP của ứng dụng. Rồi nói với AI:"
+      },
+      "done": "Xong",
+      "again": "Chép lại"
+    },
+    "revoke": {
+      "title": "Thu hồi khoá “{name}”?",
+      "used": "{name} vừa dùng khoá này",
+      "unused": "Khoá này chưa được dùng lần nào. Thu hồi rồi thì không gọi được api-sim bằng khoá này nữa. Không hoàn tác được.",
+      "afterUse": ". AI đó sẽ không gọi được api-sim nữa, ngay lập tức. Không hoàn tác được.",
+      "keep": "Giữ khoá",
+      "confirm": "Thu hồi khoá",
+      "failed": "Chưa thu hồi được. Hãy thử lại."
+    },
+    "leave": {
+      "title": "Đóng mà chưa chép?",
+      "description": "Khoá chỉ hiện một lần. Đóng rồi thì phải thu hồi và tạo khoá khác.",
+      "stay": "Ở lại",
+      "confirm": "Đóng"
+    }
   }
 }
