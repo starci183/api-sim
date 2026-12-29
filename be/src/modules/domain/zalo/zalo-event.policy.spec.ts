@@ -108,7 +108,7 @@ describe("the event of a message", () => {
 })
 
 describe("the other events", () => {
-    it("lists the messages the customer has read", async () => {
+    it("lists the messages the customer has seen, sent by the account", async () => {
         const sim = await build()
         Object.assign(Object(at(sim.state, "conversations", 0, "messages", 0)), { from: "oa" })
 
@@ -116,9 +116,8 @@ describe("the other events", () => {
 
         await expect(bodyOf(sim, 0)).resolves.toEqual({
             ...envelope(sim, "user_seen_message"),
-            user_id_by_app: zaloUserId("app", "p-an", "tiem-mau"),
-            sender: CUSTOMER,
-            recipient: ACCOUNT,
+            sender: ACCOUNT,
+            recipient: CUSTOMER,
             message: { msg_ids: ["seed-hello"] },
         })
         await sim.close()

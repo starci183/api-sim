@@ -17,6 +17,8 @@ parts:
         Gửi nhãn dán,
         "Gửi vị trí hay tài liệu",
         Mở tệp app gửi,
+        Bấm nút dưới tin của OA,
+        Điền và gửi thông tin OA xin,
       ]
     component: Fragment
     pick: "fragment.choose.region:fragment"
@@ -34,6 +36,8 @@ shapes:
         "có ảnh, nhãn dán, tệp, vị trí, tin theo mẫu",
         đang mở khay nhãn dán,
         đang mở khay gửi thêm,
+        "tin có nút, nút gọi điện đứng yên",
+        "tin xin thông tin: chưa gửi, đang điền, đã gửi",
         tin vừa đến trượt vào một lần,
       ]
 considered: []

@@ -948,6 +948,28 @@
         "likes": {
           "label": "Like a post",
           "role": "Customer liking a post"
+        },
+        "comments-reply": {
+          "label": "Reply as the Page",
+          "role": "Owner of the Page",
+          "fields": {
+            "message": {
+              "label": "Reply"
+            }
+          }
+        },
+        "comments-hide": {
+          "label": "Hide a comment",
+          "role": "Owner of the Page",
+          "fields": {
+            "hidden": {
+              "label": "What the Page does",
+              "choices": {
+                "true": "Hide",
+                "false": "Show again"
+              }
+            }
+          }
         }
       },
       "google": {
@@ -1064,6 +1086,55 @@
         },
         "template-delivered": {
           "label": "Report delivery"
+        },
+        "read": {
+          "label": "Read the messages",
+          "role": "Customer of the Tiệm Mẫu OA"
+        },
+        "press": {
+          "label": "Press a button",
+          "role": "Customer of the Tiệm Mẫu OA",
+          "fields": {
+            "buttonId": {
+              "label": "Button"
+            }
+          }
+        },
+        "share-info": {
+          "label": "Share details",
+          "role": "Customer of the Tiệm Mẫu OA",
+          "fields": {
+            "messageId": {
+              "label": "The message that asks"
+            },
+            "name": {
+              "label": "Full name"
+            },
+            "phone": {
+              "label": "Phone number"
+            },
+            "address": {
+              "label": "Address"
+            },
+            "ward": {
+              "label": "Ward or commune"
+            },
+            "city": {
+              "label": "Province or city"
+            },
+            "birthday": {
+              "label": "Birthday",
+              "hint": "Written like 30/10/1999. It may stay empty."
+            },
+            "gender": {
+              "label": "Gender",
+              "none": "Not given",
+              "choices": {
+                "male": "Male",
+                "female": "Female"
+              }
+            }
+          }
         }
       },
       "telegram": {
@@ -1254,7 +1325,8 @@
       "said": "{person}: {text}",
       "bot": "Bot",
       "picture": "Picture or file",
-      "button": "{text} (message {message})"
+      "button": "{text} (message {message})",
+      "asked": "{title}, at {time}"
     },
     "lacks": {
       "sepay": {
@@ -1284,7 +1356,9 @@
       },
       "zalo": {
         "signInRequests": "Your app has not opened the Zalo permission page yet.",
-        "templateMessages": "No template message of the app is waiting for a report."
+        "templateMessages": "No template message of the app is waiting for a report.",
+        "conversations_messages": "The app has not asked this person for their details, or they have answered.",
+        "conversations_messages_buttons": "The app has not sent this person a message with a question button."
       },
       "telegram": {
         "bots_chats": "The bot is in no group yet.",
@@ -1335,7 +1409,7 @@
         "meta": {
           "unsubscribed": "The app has not subscribed this Page to {field}. The app needs to call POST /{page}/subscribed_apps with subscribed_fields={field}, then do this again.",
           "read": "The customer has no unread message from the Page, so Meta sends nothing.",
-          "instagram": "For Instagram, Meta reports new comments only, not posts, edits or removals.",
+          "instagram": "For Instagram, Meta reports new comments only, not posts, edits, hiding or removals.",
           "never": "Meta does not tell the app when a customer blocks or unblocks the Page."
         },
         "google": {
@@ -1347,7 +1421,8 @@
           "inbox": "The video is in this person's TikTok inbox. TikTok reports it when they post it: do this once more."
         },
         "zalo": {
-          "follow": "The customer was already in this state, so Zalo sends nothing."
+          "follow": "The customer was already in this state, so Zalo sends nothing.",
+          "read": "The customer has no new message from the OA, so Zalo sends nothing."
         }
       }
     },
@@ -1503,6 +1578,16 @@
         "leadgen": {
           "title": "Lead form filled in",
           "form": "Lead form filled in: {form}"
+        },
+        "feed_comment_add_own": {
+          "title": "The Page replied",
+          "text": "The Page replied: {text}"
+        },
+        "feed_comment_hide": {
+          "title": "The Page hid a comment"
+        },
+        "feed_comment_unhide": {
+          "title": "The Page showed a comment again"
         }
       },
       "google": {
@@ -1573,6 +1658,12 @@
         },
         "unfollow": {
           "title": "Customer unfollowed the OA"
+        },
+        "oa_send_list": {
+          "title": "The OA sent a card"
+        },
+        "user_submit_info": {
+          "title": "Customer shared their details"
         }
       },
       "telegram": {
@@ -1695,16 +1786,20 @@
       "failed": "This was not done",
       "openTraffic": "App side",
       "enlarge": "Enlarge",
-      "reduce": "Reduce"
+      "reduce": "Reduce",
+      "owner": "Page owner",
+      "seen": "Report seen when the customer opens the chat",
+      "seenHint": "Turn it off to try a customer who has not looked yet. A reply still reports seen.",
+      "castAll": "Play as"
     },
     "quick": {
       "zalo": {
-        "size": "Do you still have the T-shirt in M?",
+        "size": "Is this one still available?",
         "hours": "What time do you open?",
         "picture": "Send a picture"
       },
       "meta": {
-        "size": "Do you still have the T-shirt in M?",
+        "size": "Is this one still available?",
         "hours": "What time do you open?"
       },
       "sepay": {
@@ -1987,6 +2082,22 @@
         "smile": "Smile",
         "thanks": "Heart",
         "ok": "OK"
+      },
+      "place": "Your location",
+      "request": {
+        "share": "Share details",
+        "shared": "Details shared",
+        "close": "Close",
+        "send": "Send to {account}",
+        "name": "Full name",
+        "phone": "Phone number",
+        "address": "Address",
+        "ward": "Ward or commune",
+        "city": "Province or city",
+        "birthday": "Birthday, optional",
+        "gender": "Gender, optional",
+        "male": "Male",
+        "female": "Female"
       }
     },
     "messenger": {
@@ -2059,7 +2170,11 @@
       "send": "Send comment",
       "answering": "Replying to {name}",
       "comments": "{count, plural, one {# comment} other {# comments}}",
-      "screen": "Facebook Page"
+      "screen": "Facebook Page",
+      "hide": "Hide",
+      "unhide": "Show again",
+      "hidden": "Hidden",
+      "hint": "Press Reply on a comment to write as {name}."
     },
     "bank": {
       "label": "The customer's bank app",
@@ -2150,19 +2265,19 @@
       "title": "Zalo OA",
       "lines": {
         "received": "We have your message, one moment please.",
-        "ask": "Is the T-shirt left in M?",
+        "ask": "Hi, is this one still available?",
         "again": "We have your message, one moment please.",
-        "greeting": "Hello from {shop}. The cotton T-shirt is in stock in white, black and blue.",
-        "offer": "One shirt is 150,000đ, and two ship for free. Which colour would you like?"
+        "greeting": "Hello from {shop}. Yes, this one is in stock.",
+        "offer": "It is 150,000đ and ships today."
       }
     },
     "messenger": {
       "title": "Messenger",
       "lines": {
-        "hello": "Hi, is the white T-shirt left in M?",
+        "hello": "Hi, is this one still available?",
         "answer": "Yes, it is.",
         "price": "It is 150,000đ and ships today.",
-        "order": "I will take one"
+        "order": "I will order it"
       }
     },
     "account": {

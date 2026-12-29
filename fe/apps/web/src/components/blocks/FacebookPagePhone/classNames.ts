@@ -31,11 +31,7 @@ export const FACEBOOK_PHONE = {
     sheet: "facebook-phone__sheet",
     top: "facebook-phone__top",
     list: "facebook-phone__list",
-    comment: "facebook-phone__comment",
-    balloon: "facebook-phone__balloon",
-    signer: "facebook-phone__signer",
-    badge: "facebook-phone__badge",
-    meta: "facebook-phone__meta",
+    hint: "facebook-phone__hint",
     target: "facebook-phone__target",
     box: "facebook-phone__box",
 } as const

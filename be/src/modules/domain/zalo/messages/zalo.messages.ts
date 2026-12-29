@@ -6,6 +6,10 @@ const SEED: Readonly<Record<string, string>> = {
     "seed.oaDescription": "Tiệm thử nghiệm, không phải doanh nghiệp thật.",
     "seed.customerHello": "Cho mình hỏi lịch hẹn ngày mai còn chỗ không?",
     "example.message": "Shop còn hàng không?",
+    "example.name": "Nguyễn Thị An",
+    "example.address": "12 Đường Số 3",
+    "example.ward": "Phường Tân Thuận",
+    "example.city": "Thành phố Hồ Chí Minh",
     "seed.customerFile": "ghi-chu-khach.txt",
     "seed.customerFileText": "Ghi chú của khách, dữ liệu mẫu.",
     "seed.templateReminder": "Lịch hẹn khách",
@@ -21,3 +25,6 @@ export const ZALO_MESSAGES: MessageBundle = {
     vi: { "errors.ZALO_INPUT_INVALID": "{{message}}", ...SEED },
     en: { "errors.ZALO_INPUT_INVALID": "{{message}}", ...SEED },
 }
+
+/** The genders as Zalo writes them on the wire, whatever the language. */
+export const ZALO_GENDERS = { male: "Nam", female: "Nữ" } as const

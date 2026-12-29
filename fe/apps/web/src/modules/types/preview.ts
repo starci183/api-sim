@@ -59,6 +59,10 @@ export interface PreviewFilling {
 export interface CastPerson {
     readonly id: string
     readonly name: string
+    /** Who they are, where they are no customer. */
+    readonly role?: string
+    /** The address of their picture; without one letters stand for it. */
+    readonly picture?: string
     readonly tone: WorkbenchTone
 }
 

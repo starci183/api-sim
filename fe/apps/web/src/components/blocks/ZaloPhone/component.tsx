@@ -4,12 +4,21 @@ import { PhoneButton } from "@/components/composites/PhoneButton"
 import { PhoneFileButton } from "@/components/composites/PhoneFileButton"
 import { PhoneForm } from "@/components/frames/PhoneForm"
 import { PhoneInput } from "@/components/composites/PhoneInput"
+import { ZaloCard } from "@/components/composites/ZaloCard"
+import { ZaloDetailsForm } from "@/components/composites/ZaloDetailsForm"
 import { ZaloMessage } from "@/components/composites/ZaloMessage"
 import { ZaloTray } from "@/components/composites/ZaloTray"
 import { IosPhone } from "@/components/frames/IosPhone"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
 import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
-import type { PhoneScreen, ZaloMessageWords, ZaloTalkMessage, ZaloTrayView } from "@/modules/types"
+import type {
+    PhoneScreen,
+    ZaloDetails,
+    ZaloDetailsPage,
+    ZaloMessageWords,
+    ZaloTalkMessage,
+    ZaloTrayView,
+} from "@/modules/types"
 import { ZALO_PHONE } from "./classNames"
 import "./zalo-phone.fragment.css"
 
@@ -47,6 +56,8 @@ export interface ZaloPhoneView {
     readonly initials: string
     /** The address of the account's picture, when it has one. */
     readonly picture?: string | undefined
+    /** Two letters that stand for the person. */
+    readonly personInitials: string
     readonly isVerified: boolean
     readonly isFollowing: boolean
     readonly welcome?: ZaloWelcome
@@ -56,6 +67,8 @@ export interface ZaloPhoneView {
     readonly canSendAll: boolean
     /** What stands open under the field; null while nothing does. */
     readonly tray: ZaloTrayView | null
+    /** Stands over the chat; null while it is closed. */
+    readonly details: ZaloDetailsPage | null
     /** What stands in the field, not sent yet. */
     readonly draft: string
     readonly screen: PhoneScreen
@@ -72,6 +85,13 @@ export interface ZaloPhoneActions {
     readonly open: (kind: ZaloTrayView["kind"]) => void
     readonly pick: (id: string) => void
     readonly sendPicture: (picture: string) => void
+    /** Presses a button under a message; left out in the sample. */
+    readonly press?: (buttonId: string) => void
+    /** Opens the page of the details for the card that asks for them. */
+    readonly share: (messageId: string) => void
+    readonly writeDetail: (name: keyof ZaloDetails, value: string) => void
+    readonly submitDetails: () => void
+    readonly closeDetails: () => void
 }
 
 /** Props for {@link ZaloPhoneBase}. */
@@ -95,6 +115,9 @@ const Header = ({ props }: Pick<ZaloPhoneBaseProps, "props">): ReactElement => (
     </header>
 )
 
+/** What the account sends as a card of its own. */
+const CARDS: ReadonlySet<ZaloTalkMessage["kind"]> = new Set(["template", "request"])
+
 const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
     const lastAnswer = props.groups.findLast((group) => group[0]?.side === "account")?.at(-1)?.id
     const { welcome } = props
@@ -115,21 +138,33 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
                 )}
                 {props.groups.map((group) => (
                     <div key={group[0]?.id} className={ZALO_PHONE.group} data-side={group[0]?.side}>
-                        {group[0]?.side === "account" ? (
+                        {group[0]?.side === "account" && !group[0].isWide ? (
                             <span className={ZALO_PHONE.avatar}>
                                 <PhoneFace initials={props.initials} picture={props.picture} size={24} isRinged />
                             </span>
                         ) : null}
-                        {group.map((message, index) => (
-                            <ZaloMessage
-                                key={message.id}
-                                message={message}
-                                account={props.account}
-                                words={props.messageWords}
-                                isLast={index === group.length - 1}
-                                hasHeart={message.id === lastAnswer}
-                            />
-                        ))}
+                        {group.map((message, index) =>
+                            CARDS.has(message.kind) ? (
+                                <ZaloCard
+                                    key={message.id}
+                                    message={message}
+                                    words={props.messageWords}
+                                    initials={props.initials}
+                                    picture={props.picture}
+                                    onShare={on.share}
+                                />
+                            ) : (
+                                <ZaloMessage
+                                    key={message.id}
+                                    message={message}
+                                    words={props.messageWords}
+                                    personInitials={props.personInitials}
+                                    isLast={index === group.length - 1}
+                                    hasHeart={message.id === lastAnswer}
+                                    onPress={on.press}
+                                />
+                            ),
+                        )}
                     </div>
                 ))}
             </div>
@@ -173,6 +208,12 @@ const ZaloPhoneFace = ({ props, on }: ZaloPhoneBaseProps): ReactElement => (
                 <Thread props={props} on={on} />
                 <Composer props={props} on={on} />
                 {props.tray === null ? null : <ZaloTray tray={props.tray} onPick={on.pick} />}
+                {props.details === null ? null : (
+                    <ZaloDetailsForm
+                        props={props.details}
+                        on={{ close: on.closeDetails, write: on.writeDetail, submit: on.submitDetails }}
+                    />
+                )}
             </div>
         </IosPhone>
     </Fragment>

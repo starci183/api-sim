@@ -78,7 +78,12 @@ export const useWebhookWords = (
     const t = useTranslations("workbench.events")
     const titleOf = (type: string, facts: WebhookFacts, isEarlier: boolean): string => {
         const names = namesOf(facts, state, profiles)
-        const keys = [`${type}_${facts.change}`, type].map((each) => `${vendor}.${each.replaceAll(".", "_")}`)
+        // what the Page itself wrote is no comment of a customer
+        const isOwn = facts.personId !== "" && listIn(state, "pages").some((each) => each.get("id") === facts.personId)
+        const change = `${type}_${facts.change}`
+        const keys = [...(isOwn ? [`${change}_own`] : []), change, type].map(
+            (each) => `${vendor}.${each.replaceAll(".", "_")}`,
+        )
         const known = keys.find((each) => t.has(`${each}.title`))
         if (known === undefined) return type
         const values = {

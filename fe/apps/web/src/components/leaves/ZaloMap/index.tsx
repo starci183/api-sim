@@ -2,16 +2,15 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ZALO_MAP } from "./classNames"
 
-/** The picture over a sent place: some streets and a pin, the same for every place. It is no map of anywhere. */
+/** The picture over a sent place: some streets and the foot of a pin, the same for every place. It is no map of anywhere. */
 export const ZaloMap = (): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
-        <svg viewBox="0 0 250 104" width="250" height="104" aria-hidden="true" focusable="false">
-            <rect className={ZALO_MAP.ground} width="250" height="104" />
-            <path className={ZALO_MAP.street} d="M0 30h250M0 78h250M58 0v104M186 0v104" />
-            <path className={ZALO_MAP.road} d="M0 100L250 8" />
-            <rect className={ZALO_MAP.park} x="72" y="42" width="34" height="22" rx="3" />
-            <path className={ZALO_MAP.pin} d="M125 74c-14-15-19-22-19-31a19 19 0 0 1 38 0c0 9-5 16-19 31z" />
-            <circle className={ZALO_MAP.eye} cx="125" cy="43" r="7" />
+        <svg viewBox="0 0 246 137" width="246" height="137" aria-hidden="true" focusable="false">
+            <rect className={ZALO_MAP.ground} width="246" height="137" />
+            <path className={ZALO_MAP.street} d="M0 34h246M0 100h246M54 0v137M190 0v137" />
+            <path className={ZALO_MAP.road} d="M0 131L246 12" />
+            <rect className={ZALO_MAP.park} x="66" y="46" width="24" height="42" rx="3" />
+            <path className={ZALO_MAP.pin} d="M123 78l-7-16h14z" />
         </svg>
     </Fragment>
 )

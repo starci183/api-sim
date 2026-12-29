@@ -222,7 +222,7 @@ const VENDORS = [
         list: "META_ACTIONS",
         seedFile: "seed.policy.ts",
         seed: "metaSeed",
-        count: 11,
+        count: 13,
     },
     {
         id: "google",
@@ -246,7 +246,7 @@ const VENDORS = [
         list: "ZALO_ACTIONS",
         seedFile: "zalo-seed.policy.ts",
         seed: "zaloSeed",
-        count: 4,
+        count: 7,
     },
     {
         id: "telegram",
@@ -369,6 +369,8 @@ const NEEDS_THE_APP = new Set([
     "tiktok.revoke",
     "zalo.sign-in",
     "zalo.template-delivered",
+    "zalo.press",
+    "zalo.share-info",
 ])
 
 /** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it. */
@@ -584,6 +586,26 @@ await test("zalo.template-delivered: a message that already arrived is not offer
     assert.deepEqual(fill("zalo.template-delivered", state).body, { messageId: "t-2" })
 })
 
+await test("zalo.press and zalo.share-info: a person is offered only what the account sent to them and can still answer", async () => {
+    const button = (id: string, type: string) => ({ id, title: id, type, data: "gia", note: null })
+    const message = (id: string, kind: string, more: object) => ({ id, from: "oa", kind, text: id, at: NOW, ...more })
+    const chat = (profileId: string, messages: ReadonlyArray<object>) => ({ profileId, following: true, messages })
+    const conversations = [
+        chat("p-binh", [
+            message("m-0", "text", { buttons: [button("m-0.0", "oa.query.show")] }),
+            message("m-1", "request", { answeredAt: null }),
+        ]),
+        chat("p-an", [
+            message("m-2", "text", { buttons: [button("m-2.0", "oa.open.url"), button("m-2.1", "oa.query.hide")] }),
+            message("m-3", "request", { answeredAt: NOW }),
+            message("m-4", "request", { answeredAt: null }),
+        ]),
+    ]
+    const state = { ...seedOf("zalo.press"), conversations }
+    assert.equal(fill("zalo.press", state).body.buttonId, "m-2.1")
+    assert.equal(fill("zalo.share-info", state).values.messageId, "m-4")
+})
+
 await test("telegram.messages: a group or the private chat of the person, whose messages alone can be answered", async () => {
     const id = "telegram.messages"
     const entry = real.get(id)
@@ -657,6 +679,8 @@ for (const [id, field] of [
     ["meta.comments", "feed"],
     ["meta.comments-edit", "feed"],
     ["meta.comments-delete", "feed"],
+    ["meta.comments-reply", "feed"],
+    ["meta.comments-hide", "feed"],
     ["meta.posts", "feed"],
     ["meta.leads", "leadgen"],
 ] as const) {
@@ -687,6 +711,9 @@ await test("tiktok.publish-finish: a video that lands in the inbox is posted by 
 await test("zalo.follow: a customer already in that state changed nothing", async () => {
     const said = await silence("zalo.follow", () => ({}), { following: "true" })
     assert.equal(said.reason, "zalo.follow")
+})
+await test("zalo.read: a chat without a new message says so", async () => {
+    assert.equal((await silence("zalo.read", () => ({ conversations: [] }))).reason, "zalo.read")
 })
 await test("telegram: what the bot is not told says why", async () => {
     const inGroup = { chatId: fill("telegram.membership", seedOf("telegram.membership")).values.groupId ?? "" }

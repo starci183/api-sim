@@ -97,6 +97,11 @@ export interface PhoneComment {
     /** The Page wrote it. */
     readonly isPage: boolean
     readonly isReply: boolean
+    /** The Page hid it, and the reader is told so. */
+    readonly isHidden: boolean
+    /** What the one who is played can do with it. */
+    readonly canAnswer: boolean
+    readonly canHide: boolean
     readonly text: string
     readonly when: string
     readonly isNew: boolean
@@ -124,4 +129,6 @@ export interface PhoneCountedPost extends PhonePost {
 export interface PhonePerson {
     readonly initial: string
     readonly name: string
+    /** The address of their picture; left out while letters stand for it. */
+    readonly picture?: string | null
 }

@@ -85,7 +85,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 <Pane area="cast" content="full">
                     <PaneSection gap="section" scroll={{ label: props.words.cast }}>
                         {screens === null ? null : <Screens screens={screens} />}
-                        <PreviewCast vendor={vendor} quick={quick} />
+                        <PreviewCast vendor={vendor} quick={quick} hasOwner={screens?.current === "facebook"} />
                     </PaneSection>
                 </Pane>
                 <Pane area="openers" content="full">

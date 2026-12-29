@@ -11,9 +11,19 @@ parts:
     actions: [Chọn việc, Gửi]
     component: Form
     pick: "entry-frame.choose.role:ordinary"
+  seen:
+    title: Báo đã xem
+    actions: [Bật hoặc tắt]
+    component: Switch
+    pick: none
+    why: Một lựa chọn bật tắt, có tác dụng ngay và trình duyệt nhớ
 shapes:
   act:
     title: Một việc
     has: [act]
+    covers: [hãng khác Zalo]
+  zalo:
+    title: Zalo
+    has: [act, seen]
 considered: []
 review: null

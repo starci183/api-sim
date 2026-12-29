@@ -52,7 +52,7 @@ Permissions: `pages_show_list`, `pages_messaging`, `pages_read_engagement`, `pag
 | `messages`, `message_echoes`          | Customer writes; Page writes                                 |
 | `message_deliveries`, `message_reads` | Delivered; read                                              |
 | `feed`                                | Page posts and comments                                      |
-| `comments`                            | New Instagram comments (edits and removals are not reported) |
+| `comments`                            | New Instagram comments (edits, hiding and removals are not reported) |
 | `leadgen`                             | New lead                                                     |
 
 Before any webhook, your app must subscribe fields: `messages`, `message_echoes`, `message_deliveries`, `message_reads`, `messaging_postbacks`, `feed`, `leadgen`, `comments`. With none subscribed **nothing is sent**. When subscribing with a webhook set, the simulator makes the `GET` verification (`hub.mode=subscribe`, `hub.verify_token`, `hub.challenge`); answer with `hub.challenge`. Body: `{"object": "page"|"instagram", "entry": [...]}`.
@@ -67,6 +67,7 @@ Open **Facebook & Instagram** in the menu, tab **Try it**: choose an action, fil
 | **Read the messages**, **Block the Page** | `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Customer reads; customer blocks                                     |
 | **Comment**                               | `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | A customer comments                                                 |
 | **Edit a comment**, **Delete a comment**  | `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Edit or delete a comment                                            |
+| **Reply as the Page**, **Hide a comment** | `comments-reply`, `comments-hide` | `{"commentId", "message"}`, `{"commentId", "hidden"?}` | The owner of the Page replies, hides or shows again; your app receives `feed` with `verb` `add`, `hide` or `unhide` |
 | **Like a post** | `likes` | `{"profileId", "postId"}` | Like a post, or take the like back |
 | **Publish a post**                        | `posts`                            | `{"message", "platform"?, "image"?, "picture"?, "pageId"?}`                       | Publish a post                                                      |
 | **Fill in a lead form**                   | `leads`                            | `{"profileId", "formId"?}`                                            | A customer submits a lead                                           |

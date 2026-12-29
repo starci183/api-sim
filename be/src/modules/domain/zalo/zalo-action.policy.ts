@@ -4,15 +4,22 @@ import type { ZaloStore } from "./zalo-store.contracts"
 import { ZALO_MESSAGES } from "./messages/zalo.messages"
 import { addMessage, conversationOf } from "./zalo-chat.policy"
 import { customerDraft } from "./zalo-customer.policy"
-import { deliveredEvent, followEvent, messageEvent, seenEvent } from "./zalo-event.policy"
+import { press, read, readAll, sent, shareInfo } from "./zalo-answering.policy"
+import { deliveredEvent, followEvent, messageEvent } from "./zalo-event.policy"
 import { zaloInput, zaloRefused } from "./zalo-input.policy"
-import { zaloDeliveredSchema, zaloFollowSchema, zaloMessageSchema, zaloSignInSchema } from "./zalo.schema"
+import {
+    zaloDeliveredSchema,
+    zaloFollowSchema,
+    zaloMessageSchema,
+    zaloPressSchema,
+    zaloReadSchema,
+    zaloShareInfoSchema,
+    zaloSignInSchema,
+} from "./zalo.schema"
 
 // the documented life of a code
 const CODE_LIFETIME_MS = 10 * 60 * 1000
 const CODE_HEX = 48
-
-const sent = (ids: ReadonlyArray<string | null>): Array<string> => ids.filter((id): id is string => id !== null)
 
 const signIn = (input: unknown, context: SimulationContext<ZaloStore>) => {
     const { requestId, allow } = zaloInput(input, zaloSignInSchema, '{"requestId": text, "allow": true or false}')
@@ -36,18 +43,6 @@ const signIn = (input: unknown, context: SimulationContext<ZaloStore>) => {
 const knownChat = (context: SimulationContext<ZaloStore>, profileId: string): ZaloConversation => {
     if (!context.profiles.some((profile) => profile.id === profileId)) throw zaloRefused("There is no such profile.")
     return conversationOf(context, profileId)
-}
-
-/** Marks what the account wrote as read; the customer reads it on writing back. */
-const readAll = (context: SimulationContext<ZaloStore>, chat: ZaloConversation): string | null => {
-    const unseen = chat.messages.filter((message) => message.from === "oa" && message.seenAt === null)
-    if (unseen.length === 0) return null
-    for (const message of unseen) message.seenAt = context.now().toISOString()
-    return seenEvent(
-        context,
-        chat,
-        unseen.map((message) => message.id),
-    )
 }
 
 const messages = (input: unknown, context: SimulationContext<ZaloStore>) => {
@@ -97,6 +92,35 @@ export const ZALO_ACTIONS: ReadonlyArray<SimulationAction<ZaloStore>> = [
         input: zaloMessageSchema,
         example: { profileId: "p-an", kind: "text", text: ZALO_MESSAGES.vi["example.message"] ?? "" },
         run: messages,
+    },
+    {
+        name: "read",
+        summary: "A customer sees what the official account sent, without writing back.",
+        input: zaloReadSchema,
+        example: { profileId: "p-an" },
+        run: read,
+    },
+    {
+        name: "press",
+        summary: "A customer presses a button of a message, which sends its data to the app.",
+        input: zaloPressSchema,
+        example: { profileId: "p-an", buttonId: "the id of a button under a message the app sent" },
+        run: press,
+    },
+    {
+        name: "share-info",
+        summary: "A customer fills in the card that asks for their information.",
+        input: zaloShareInfoSchema,
+        example: {
+            profileId: "p-an",
+            messageId: "the id of a card the app sent",
+            name: ZALO_MESSAGES.vi["example.name"] ?? "",
+            phone: "84900000001",
+            address: ZALO_MESSAGES.vi["example.address"] ?? "",
+            ward: ZALO_MESSAGES.vi["example.ward"] ?? "",
+            city: ZALO_MESSAGES.vi["example.city"] ?? "",
+        },
+        run: shareInfo,
     },
     {
         name: "follow",

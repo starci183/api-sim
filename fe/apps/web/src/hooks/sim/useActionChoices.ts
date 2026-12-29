@@ -34,6 +34,9 @@ export const useActionChoices = (profiles: ReadonlyArray<SimulationProfile> | un
             const says = option.name === option.value ? t("options.picture") : option.name
             return t("options.said", { person: personOf(option.profileId) || t("options.bot"), text: says })
         }
+        // a card that asks for the customer's details is known by its own title, and by when it came
+        if (source === "conversations.messages")
+            return t("options.asked", { title: option.name, time: timeOf(option.at) })
         if (source === "bots.chats.messages.buttons")
             return t("options.button", { text: option.name, message: option.value.split(".", 1)[0] ?? "" })
         return option.name

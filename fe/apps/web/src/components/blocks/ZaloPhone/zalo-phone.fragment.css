@@ -297,36 +297,98 @@
     border-radius: 0;
 }
 
-/* The time under a message that has no ground of its own. */
+/* The time and the state under a message that has no ground of its own: a small pill. */
 .zalo-phone__stamp {
-    color: #6c7681;
-    font-size: 11px;
+    box-sizing: border-box;
+    height: 14px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background: #b5babf;
+    color: #fff;
+    font-size: 10.5px;
     line-height: 14px;
     letter-spacing: 0.05px;
 }
 
+/* A picture, a card and a request of the account reach from side to side; no round picture stands beside them. */
+.zalo-phone__wide {
+    box-sizing: border-box;
+    width: calc(100% + 33px);
+    margin-left: -31px;
+    overflow: hidden;
+    border: 0.5px solid #cfd5dc;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.zalo-phone__wide .zalo-phone__picture {
+    border-radius: 0;
+}
+
+/* The time of such a card stands under its own edge. */
+.zalo-phone__wide + .zalo-phone__stamp {
+    margin-left: -31px;
+}
+
+.zalo-phone__wide-words {
+    padding: 10px;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: -0.35px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+/* The buttons under a text are bars of their own, as wide as the bubble. */
+.zalo-phone__asked {
+    display: grid;
+    gap: 4px;
+    width: fit-content;
+    min-width: 190px;
+    max-width: 310px;
+}
+
+.zalo-phone__asked .zalo-phone__bubble {
+    margin-bottom: 5px;
+}
+
+.zalo-phone .zalo-phone__bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #c1c7ce;
+    color: #fff;
+    font-size: 11.5px;
+    line-height: 14px;
+    letter-spacing: 0.1px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* A file: its mark, its name and what kind it is, on the ground of its side. */
 .zalo-phone__file {
     display: flex;
-    gap: 10px;
+    gap: 14px;
     align-items: center;
-    min-width: 200px;
-    border-radius: 8px;
+    box-sizing: border-box;
+    width: 259px;
+    padding: 4px 8px 3.5px 6px;
     color: inherit;
     text-decoration: none;
 }
 
-.zalo-phone__file:focus-visible {
-    outline: 2px solid #0068ff;
-    outline-offset: 2px;
-}
-
-.zalo-phone__file svg {
-    display: block;
-    flex: none;
-}
-
 .zalo-phone__file-ground {
-    fill: #0068ff;
+    fill: #3a8cf8;
+}
+
+.zalo-phone__file-fold {
+    fill: #a8cdfd;
 }
 
 .zalo-phone__file-letters {
@@ -338,59 +400,163 @@
 
 .zalo-phone__file-name {
     min-width: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: -0.2px;
     overflow-wrap: anywhere;
 }
 
+.zalo-phone__muted {
+    color: #727270;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+    letter-spacing: 0;
+}
+
+/* A place: a drawn map, the round picture of who sent it on it, and one line in the colour of the bubble. */
 .zalo-phone__place {
+    position: relative;
     box-sizing: border-box;
-    width: 250px;
+    width: 246px;
     overflow: hidden;
-    border: 0.5px solid #cfd5dc;
+    border: 0.5px solid #b7cdd9;
     border-radius: 9px;
-    background: #fff;
+    background: #d0f0fe;
 }
 
 .zalo-phone__place svg {
     display: block;
 }
 
+.zalo-phone__place-face {
+    position: absolute;
+    top: 15px;
+    left: 99px;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+}
+
 .zalo-phone__place-words {
-    padding: 9px 12px 10px;
-    font-size: 16px;
-    line-height: 20px;
-    letter-spacing: -0.4px;
-}
-
-.zalo-phone__muted {
-    color: #7b838b;
-    font-size: 13px;
-    line-height: 18px;
-    letter-spacing: 0;
-}
-
-/* A template message reaches the phone's owner by the phone number: a card of its own, headed by the account. */
-.zalo-phone__card {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 310px;
-    border-radius: 9px;
-    background: #fff;
-}
-
-.zalo-phone__card-head {
-    padding: 10px 12px 9px;
-    border-bottom: 0.5px solid #dcdfe3;
+    padding: 12px;
     font-size: 15px;
-    font-weight: 500;
-    line-height: 20px;
+    font-weight: 600;
+    line-height: 19px;
     letter-spacing: -0.3px;
 }
 
-.zalo-phone__card-words {
-    padding: 10px 12px 11px;
+/* A template message reaches the phone's owner by the phone number: a card of its own, headed by the picture of the account. */
+.zalo-phone__card {
+    padding: 15px;
+    font-size: 13px;
+    line-height: 17.5px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.zalo-phone__card svg {
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* The account asks for the person's details. Derived from the picture card: no capture of this message was found. */
+.zalo-phone__request {
+    display: grid;
+    gap: 4px;
+    padding: 12px 15px 15px;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.3px;
+    overflow-wrap: anywhere;
+}
+
+.zalo-phone__request-title {
     font-size: 16px;
-    line-height: 23px;
-    letter-spacing: -0.35px;
+    font-weight: 600;
+}
+
+.zalo-phone .zalo-phone__act {
+    width: 100%;
+    min-height: 36.5px;
+    margin-top: 10px;
+    border-radius: 6px;
+    background: #0d68fa;
+    color: #fff;
+    font-size: 15px;
+}
+
+.zalo-phone .zalo-phone__act:disabled {
+    background: #e3e9f0;
+    color: #5d6670;
+}
+
+/* The page the details are written on, over the chat. */
+.zalo-phone__details {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.zalo-phone .zalo-phone__details form {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 12px;
+    height: auto;
+    min-height: 0;
+    padding: 14px 16px 44px;
+    border: 0;
+    overflow-y: auto;
+    color: #333;
+}
+
+.zalo-phone__field {
+    display: grid;
+    gap: 5px;
+    font-size: 13px;
+    line-height: 16px;
+}
+
+.zalo-phone .zalo-phone__field input,
+.zalo-phone .zalo-phone__field select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #c9d0d8;
+    border-radius: 8px;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-size: 15px;
+}
+
+.zalo-phone .zalo-phone__field input:focus-visible,
+.zalo-phone .zalo-phone__field select:focus-visible {
+    outline: 2px solid #0068ff;
+    outline-offset: -1px;
+}
+
+.zalo-phone__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.zalo-phone .zalo-phone__details form button {
+    width: 100%;
+    height: 40px;
+    margin-top: 4px;
+    padding: 0;
+}
+
+.zalo-phone__file:focus-visible,
+.zalo-phone__bar:focus-visible {
+    outline: 2px solid #0068ff;
+    outline-offset: 2px;
 }
 
 /* What the dots and the sticker button open stands under the field, where the keyboard would. */
@@ -438,10 +604,6 @@
 }
 
 .zalo-phone__map-pin {
-    fill: #e5372c;
-}
-
-.zalo-phone__map-eye {
     fill: #fff;
 }
 
@@ -490,6 +652,12 @@
         border-radius: 9px;
         background: #fff;
         content: "";
+    }
+
+    /* the bars under a text are as wide as its bubble, and a file has no lines to end at: there the ground keeps its box */
+    .zalo-phone__group[data-side="account"] .zalo-phone__asked .zalo-phone__bubble::before,
+    .zalo-phone__group[data-side="account"] .zalo-phone__bubble:has(.zalo-phone__file)::before {
+        inset: -0.5px;
     }
 
     .zalo-phone__heart {

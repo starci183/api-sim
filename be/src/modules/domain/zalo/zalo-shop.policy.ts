@@ -31,16 +31,18 @@ const pictureOf = (state: ZaloStore, { kind, url }: ZaloMessage): string | null 
     return upload ? `data:${upload.type};base64,${upload.content}` : url
 }
 
-/** The conversations, for a download. What a file has no form for (a place on the map, a sticker) is left out. */
+/** The conversations, for a download. What a file has no form for (a place on the map, a sticker, a button) is left out. */
 export const zaloTell: Vendor["tell"] = (state) => ({
     conversations: state.conversations.map((chat) => ({
         on: "zalo",
         personId: chat.profileId,
-        messages: chat.messages.map((message) => ({
-            from: message.from === "customer" ? "customer" : "shop",
-            text: message.text ?? message.fileName ?? "",
-            picture: pictureOf(state, message),
-            at: message.at,
-        })),
+        messages: chat.messages
+            .filter((message) => message.hidden !== true)
+            .map((message) => ({
+                from: message.from === "customer" ? "customer" : "shop",
+                text: message.text ?? message.fileName ?? "",
+                picture: pictureOf(state, message),
+                at: message.at,
+            })),
     })),
 })
