@@ -38,6 +38,23 @@ url = "https://api.api-sim.starci.org/mcp"
 bearer_token_env_var = "APISIM_KEY"
 ```
 
+## Cursor
+
+In `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` (one project):
+
+```json
+{
+  "mcpServers": {
+    "api-sim": {
+      "url": "https://api.api-sim.starci.org/mcp",
+      "headers": { "Authorization": "Bearer ${env:APISIM_KEY}" }
+    }
+  }
+}
+```
+
+Cursor puts the value of the environment variable where `${env:APISIM_KEY}` stands.
+
 ## Other clients
 
 A client that connects to a remote MCP server over streamable HTTP and lets you set a header needs only:

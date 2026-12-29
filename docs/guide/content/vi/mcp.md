@@ -38,6 +38,23 @@ url = "https://api.api-sim.starci.org/mcp"
 bearer_token_env_var = "APISIM_KEY"
 ```
 
+## Cursor
+
+Trong `~/.cursor/mcp.json` (mọi dự án) hoặc `.cursor/mcp.json` (một dự án):
+
+```json
+{
+  "mcpServers": {
+    "api-sim": {
+      "url": "https://api.api-sim.starci.org/mcp",
+      "headers": { "Authorization": "Bearer ${env:APISIM_KEY}" }
+    }
+  }
+}
+```
+
+Cursor thay `${env:APISIM_KEY}` bằng giá trị của biến môi trường.
+
 ## Trợ lý khác
 
 Trợ lý nào kết nối được máy chủ MCP từ xa qua streamable HTTP và cho đặt header thì chỉ cần:
