@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "Công cụ test API và webhook",
       "headline": "Công cụ test\nAPI và webhook",
-      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
-      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu.",
+      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và KiotViet bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
+      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và KiotViet bằng dữ liệu mẫu.",
       "open": "Mở công cụ",
       "readDocs": "Đọc tài liệu",
       "header": {
@@ -21,7 +21,7 @@
         "license": "Giấy phép MIT"
       },
       "samples": {
-        "label": "Sáu hãng",
+        "label": "Bảy hãng",
         "tabs": "Chọn hãng",
         "previous": "Hãng trước",
         "next": "Hãng sau",
@@ -35,7 +35,8 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
-          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
+          "kiotviet": "Hàng, khách, hoá đơn và đơn đặt của cửa hàng; webhook khi có thay đổi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -181,7 +182,8 @@
       "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
       "empty": "Chưa có hãng nào",
       "open": "Mở",
-      "side": "Nối app và AI"
+      "side": "Nối app và AI",
+      "webhookRegistered": "App tự đăng ký"
     },
     "log": {
       "title": "Nhật ký",
@@ -555,6 +557,28 @@
         "botToken": "Token của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
+      }
+    },
+    "kiotviet": {
+      "fields": {
+        "retailer": "Tên gian hàng (Retailer)",
+        "clientId": "Client ID",
+        "clientSecret": "Mã bảo mật (Client Secret)",
+        "apiOn": "Cho phép gọi API",
+        "allowOrders": "Cho phép đặt hàng",
+        "signatureKey": "Khoá ký",
+        "signatureEncoding": "Cách viết chữ ký",
+        "signaturePrefix": "Tiền tố sha256="
+      },
+      "choices": {
+        "signatureKey": {
+          "decoded": "Giải mã Base64",
+          "text": "Dùng nguyên chuỗi"
+        },
+        "signatureEncoding": {
+          "hex": "Hex",
+          "base64": "Base64"
+        }
       }
     }
   },
@@ -1032,6 +1056,148 @@
             }
           }
         }
+      },
+      "kiotviet": {
+        "sell": {
+          "label": "Bán hàng",
+          "role": "Thu ngân của Tiệm Mẫu",
+          "fields": {
+            "branchId": {
+              "label": "Chi nhánh"
+            },
+            "productId": {
+              "label": "Hàng"
+            },
+            "quantity": {
+              "label": "Số lượng"
+            },
+            "customerId": {
+              "label": "Khách",
+              "none": "Khách lẻ"
+            },
+            "method": {
+              "label": "Cách trả",
+              "choices": {
+                "Cash": "Tiền mặt",
+                "Card": "Thẻ",
+                "Transfer": "Chuyển khoản"
+              }
+            }
+          }
+        },
+        "cancel-invoice": {
+          "label": "Huỷ hoá đơn",
+          "role": "Thu ngân của Tiệm Mẫu",
+          "fields": {
+            "invoiceId": {
+              "label": "Hoá đơn"
+            }
+          }
+        },
+        "take-order": {
+          "label": "Nhận đơn đặt",
+          "role": "Nhân viên cửa hàng",
+          "fields": {
+            "branchId": {
+              "label": "Chi nhánh"
+            },
+            "productId": {
+              "label": "Hàng"
+            },
+            "quantity": {
+              "label": "Số lượng"
+            },
+            "customerId": {
+              "label": "Khách",
+              "none": "Khách lẻ"
+            }
+          }
+        },
+        "complete-order": {
+          "label": "Giao đơn",
+          "role": "Nhân viên cửa hàng",
+          "fields": {
+            "orderId": {
+              "label": "Đơn đặt"
+            }
+          }
+        },
+        "add-customer": {
+          "label": "Thêm khách",
+          "role": "Nhân viên cửa hàng",
+          "fields": {
+            "name": {
+              "label": "Tên khách"
+            },
+            "contactNumber": {
+              "label": "Số điện thoại"
+            },
+            "address": {
+              "label": "Địa chỉ"
+            },
+            "comments": {
+              "label": "Ghi chú"
+            }
+          }
+        },
+        "edit-customer": {
+          "label": "Sửa khách",
+          "role": "Nhân viên cửa hàng",
+          "fields": {
+            "customerId": {
+              "label": "Khách"
+            },
+            "name": {
+              "label": "Tên mới"
+            },
+            "contactNumber": {
+              "label": "Số điện thoại"
+            },
+            "address": {
+              "label": "Địa chỉ"
+            },
+            "comments": {
+              "label": "Ghi chú"
+            }
+          }
+        },
+        "delete-customer": {
+          "label": "Xoá khách",
+          "role": "Nhân viên cửa hàng",
+          "fields": {
+            "customerId": {
+              "label": "Khách"
+            }
+          }
+        },
+        "change-price": {
+          "label": "Đổi giá",
+          "role": "Nhân viên cửa hàng",
+          "fields": {
+            "productId": {
+              "label": "Hàng"
+            },
+            "basePrice": {
+              "label": "Giá mới",
+              "hint": "Đồng Việt Nam."
+            }
+          }
+        },
+        "receive-stock": {
+          "label": "Nhập hàng",
+          "role": "Nhân viên cửa hàng",
+          "fields": {
+            "branchId": {
+              "label": "Chi nhánh"
+            },
+            "productId": {
+              "label": "Hàng"
+            },
+            "quantity": {
+              "label": "Số lượng"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1345,13 @@
         "bots_chats": "Bot chưa ở nhóm nào.",
         "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
         "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
+      },
+      "kiotviet": {
+        "branches": "Chưa có chi nhánh nào.",
+        "products": "Chưa có hàng nào.",
+        "customers": "Chưa có khách nào.",
+        "invoices": "Không còn hoá đơn nào để huỷ.",
+        "orders": "Không có đơn đặt nào đang mở."
       }
     },
     "problems": {
@@ -1237,6 +1410,9 @@
         },
         "zalo": {
           "follow": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
+        },
+        "kiotviet": {
+          "unregistered": "App chưa đăng ký webhook cho loại sự kiện này, hoặc đăng ký đã ngừng. App gọi POST /webhooks rồi làm lại."
         }
       }
     },
@@ -1327,7 +1503,9 @@
       "moneyIn": "Tiền vào {amount, number} đ",
       "moneyOut": "Tiền ra {amount, number} đ",
       "notSent": "Không gửi",
-      "replayFailed": "{vendor} chưa gửi lại được"
+      "replayFailed": "{vendor} chưa gửi lại được",
+      "firstRegister": "App chưa nhận webhook nào",
+      "firstRegisterHint": "KiotViet chỉ gửi sau khi app đăng ký bằng POST /webhooks."
     },
     "events": {
       "channel": "Kênh {channel}",
@@ -1478,6 +1656,26 @@
         "my_chat_member": {
           "title": "Bot được thêm, gỡ hoặc chặn"
         }
+      },
+      "kiotviet": {
+        "invoice_update": {
+          "title": "Hoá đơn đổi"
+        },
+        "order_update": {
+          "title": "Đơn đặt đổi"
+        },
+        "customer_update": {
+          "title": "Khách đổi"
+        },
+        "customer_delete": {
+          "title": "Khách bị xoá"
+        },
+        "product_update": {
+          "title": "Hàng đổi"
+        },
+        "stock_update": {
+          "title": "Tồn kho đổi"
+        }
       }
     },
     "notice": {
@@ -1563,8 +1761,23 @@
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
+        },
+        "kiotviet": {
+          "retailer": "App gửi trong header Retailer.",
+          "clientSecret": "App dùng để lấy token.",
+          "apiOn": "Tắt thì mọi lời gọi nhận 401.",
+          "allowOrders": "Tắt thì các lời gọi đơn đặt bị từ chối.",
+          "signatureKey": "KiotViet không ghi cách dùng Secret; chọn cách app của bạn kiểm.",
+          "signatureEncoding": "KiotViet không ghi cách viết chữ ký."
         }
       }
+    },
+    "hooks": {
+      "title": "Webhook app đã đăng ký",
+      "none": "App chưa đăng ký webhook nào",
+      "noneHint": "App đăng ký bằng POST /webhooks, mỗi loại sự kiện một địa chỉ.",
+      "active": "Đang gửi",
+      "stopped": "Đã ngừng"
     }
   },
   "phones": {

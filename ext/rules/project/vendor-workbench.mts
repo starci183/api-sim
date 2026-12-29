@@ -1,5 +1,5 @@
 // The form of a vendor action is made from its JSON Schema in fe/apps/web/src/modules/action-form. This runs that module
-// for every kind of field, then for every action of the six vendors on the data of a fresh simulator, and hands each
+// for every kind of field, then for every action of the seven vendors on the data of a fresh simulator, and hands each
 // request to the schema and to the action of the back end itself. It also lays out webhook bodies (modules/webhook-text).
 import assert from "node:assert/strict"
 import { existsSync, readFileSync, statSync } from "node:fs"
@@ -255,6 +255,14 @@ const VENDORS = [
         seedFile: "telegram-seed.policy.ts",
         seed: "telegramSeed",
         count: 5,
+    },
+    {
+        id: "kiotviet",
+        actions: "kiotviet-action.policy.ts",
+        list: "KIOTVIET_ACTIONS",
+        seedFile: "kiotviet-seed.policy.ts",
+        seed: "kiotvietSeed",
+        count: 9,
     },
 ]
 
@@ -766,7 +774,7 @@ await test("words: both languages have the same ones, none empty", () => {
         for (const each of pathsIn(words)) assert.notEqual(wordAt(words, each.split(".")), "", each)
 })
 for (const [language, words] of languages) {
-    await test(`words ${language}: every action, field and fixed choice of the six vendors`, () => {
+    await test(`words ${language}: every action, field and fixed choice of the seven vendors`, () => {
         const missing = [...real].flatMap(([id, { form: action }]) => {
             const [vendor = "", name = ""] = id.split(".")
             const own = ["actions", vendor, name]

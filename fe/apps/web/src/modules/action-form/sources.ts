@@ -37,6 +37,9 @@ const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item, above: Found["above"]) => 
         publishes: (publish: Item) =>
             ["PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD", "SEND_TO_USER_INBOX"].includes(textIn(publish, "status")),
         templateMessages: (message: Item) => message.deliveredAt === null,
+        // KiotViet: a cancelled invoice stays cancelled, and only a draft or a travelling order can be completed
+        invoices: (invoice: Item) => invoice.status !== 2,
+        orders: (order: Item) => order.status === 1 || order.status === 2,
         // the private chat of a person is what an open choice means
         "bots.chats": (chat: Item) => chat.type === "group",
         "bots.chats.messages": (message: Item) => message.service === null,

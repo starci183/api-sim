@@ -18,7 +18,12 @@ export const VendorReceived = (props: VendorReceivedProps): ReactElement | null 
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
     const received = useVendorReceived(props.vendor)
-    const isGoogle = props.vendor === "google"
+    // Google and KiotViet are told where to send by a call, so their first notice says which one
+    const firstKeyOf: Partial<Record<VendorId, "firstWatch" | "firstRegister">> = {
+        google: "firstWatch",
+        kiotviet: "firstRegister",
+    }
+    const first = firstKeyOf[props.vendor] ?? "first"
     if (isDown) return null
     return (
         <VendorReceivedBase
@@ -28,8 +33,8 @@ export const VendorReceived = (props: VendorReceivedProps): ReactElement | null 
                     earlier: t("earlier"),
                     unsent: t("unsent"),
                     log: t("log", { vendor: VENDORS[props.vendor].name }),
-                    first: t(isGoogle ? "firstWatch" : "first"),
-                    firstHint: t(isGoogle ? "firstWatchHint" : "firstHint"),
+                    first: t(first),
+                    firstHint: t(`${first}Hint`),
                     silent: t("silent"),
                     silentHint: t("silentHint"),
                     tries: t("tries"),

@@ -36,7 +36,7 @@ export const useOverviewRows = (): ((vendors: ReadonlyArray<OverviewVendorRead>)
             path: APP_ROUTES[id],
             origin: summary.origin,
             copyLabel: t("copyAddress", { vendor: VENDORS[id].name }),
-            webhook: summary.webhookUrl,
+            webhook: id === "kiotviet" ? t("webhookRegistered") : summary.webhookUrl,
             latest: latestOf(latest),
             mode: modes(summary.mode.mode),
             isFaulty: summary.mode.mode !== "normal",

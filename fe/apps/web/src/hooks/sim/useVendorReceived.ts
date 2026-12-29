@@ -21,8 +21,8 @@ export interface VendorReceivedRead {
 /** How many webhooks stand under the newest one; the log has them all. */
 const EARLIER_ROWS = 5
 
-/** True for a vendor that sends to the address of its settings; Google sends where the app asked it to. */
-const sendsToSettings = (vendor: VendorId): boolean => vendor !== "google"
+/** True when a vendor sends to the one address of its settings: Google and KiotViet are told theirs by call. */
+const sendsToSettings = (vendor: VendorId): boolean => vendor !== "google" && vendor !== "kiotviet"
 
 /** The webhooks of one vendor as they were sent, with what the app answered, and sending the newest again. */
 export const useVendorReceived = (vendor: VendorId): VendorReceivedRead => {

@@ -24,7 +24,12 @@ const WEBHOOK_SETTINGS: ReadonlySet<string> = new Set([
     "oaSecretKey",
     "signaturePrefix",
     "webhookSecretToken",
+    "signatureKey",
+    "signatureEncoding",
 ])
+
+/** The vendors whose webhook addresses are registered by call: their settings have no address field. */
+const REGISTERS_BY_CALL: ReadonlySet<VendorId> = new Set(["kiotviet"])
 
 /** The key each way of proving a SePay webhook uses; only the chosen way's key is shown. */
 const KEY_OF_MODE: Readonly<Record<string, string>> = { webhookApiKey: "apikey", webhookSecret: "hmac" }
@@ -92,7 +97,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
                 data: mapSlot(slot, (read) => {
                     const shown = read.fields.filter((field) => isShown(field))
                     return {
-                        webhookUrl: typed.webhookUrl ?? "",
+                        webhookUrl: REGISTERS_BY_CALL.has(props.vendor) ? null : (typed.webhookUrl ?? ""),
                         webhook: shown.filter((field) => WEBHOOK_SETTINGS.has(field.key)).map((each) => fieldOf(each)),
                         api: shown.filter((field) => !WEBHOOK_SETTINGS.has(field.key)).map((each) => fieldOf(each)),
                     }

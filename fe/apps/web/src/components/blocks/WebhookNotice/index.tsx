@@ -31,7 +31,7 @@ export const WebhookNotice = (props: WebhookNoticeProps): ReactElement => {
         <WebhookNoticeBase
             props={{
                 // Google sends to the address the app gives when it starts watching
-                isShown: props.vendor !== "google" && view?.settings.webhookUrl === "",
+                isShown: props.vendor !== "google" && props.vendor !== "kiotviet" && view?.settings.webhookUrl === "",
                 region: isPhone ? "" : received("title"),
                 title: t("title"),
                 description: t.has(`description.${props.vendor}`)

@@ -93,6 +93,8 @@ export const silenceOf = (action: SilentAction): Silence => {
     const skipped = textIn(action.outcome.result, "skipped")
     if (skipped !== "" && skipped !== "no-address") return plain(`skipped.${skipped}`)
     if (action.vendor === "google") return googleSilence(action)
+    // KiotViet sends only to the addresses the app registered, one for each kind of event
+    if (action.vendor === "kiotviet") return plain("kiotviet.unregistered")
     if (action.vendor === "meta") return metaSilence(action)
     if (textIn(action.outcome.result, "status") === "SEND_TO_USER_INBOX") return plain("tiktok.inbox")
     if (action.webhookUrl === "") return plain("noAddress")

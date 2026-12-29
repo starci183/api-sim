@@ -22,7 +22,8 @@ export const SiteVendorsDrawer = (): ReactElement => {
             id,
             name: VENDORS[id].name,
             href: APP_ROUTES[id],
-            webhook: state === undefined ? "" : webhook,
+            // KiotViet has no address in its settings: the app registers them
+            webhook: state === undefined || id === "kiotviet" ? "" : webhook,
             mode: state === undefined || state.mode.mode === "normal" ? "" : modes(state.mode.mode),
         }
     }

@@ -1,5 +1,6 @@
 /** The shared types of the web app. */
 export type {
+    RegisteredHook,
     SimulationMode,
     SimulationErrorKind,
     SimulationRetrySpeed,

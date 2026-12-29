@@ -8,6 +8,7 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    kiotviet: "KiotViet",
 }
 
 /**
@@ -68,5 +69,15 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '    "from": { "id": 2410…, "is_bot": false },',
         '    "text": "Xin chao"',
         "  } }",
+    ],
+    kiotviet: [
+        "x-hub-signature: sha256=8b21e4…",
+        "{",
+        '  "Id": "6f1c…",',
+        '  "Attempt": 1,',
+        '  "Notifications": [{',
+        '    "Action": "invoice.update.700123",',
+        '    "Data": [{ "Code": "HD000011" }]',
+        "  }] }",
     ],
 }

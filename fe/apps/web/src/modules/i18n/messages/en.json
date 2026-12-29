@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
       "headline": "A tool to test\nAPIs and webhooks",
-      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data, to test the APIs and webhooks of your app.",
-      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data.",
+      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and KiotViet with sample data, to test the APIs and webhooks of your app.",
+      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and KiotViet with sample data.",
       "open": "Open the tool",
       "readDocs": "Read the docs",
       "header": {
@@ -21,7 +21,7 @@
         "license": "MIT license"
       },
       "samples": {
-        "label": "Six vendors",
+        "label": "Seven vendors",
         "tabs": "Choose a vendor",
         "previous": "Previous vendors",
         "next": "Next vendors",
@@ -35,7 +35,8 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
-          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
+          "kiotviet": "Products, customers, invoices and orders of a store; webhooks on every change"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -181,7 +182,8 @@
       "error": "Could not read from the api-sim server.",
       "empty": "No vendors yet",
       "open": "Open",
-      "side": "Connect your app and your AI"
+      "side": "Connect your app and your AI",
+      "webhookRegistered": "Registered by the app"
     },
     "log": {
       "title": "Log",
@@ -555,6 +557,28 @@
         "botToken": "Bot token",
         "privacyMode": "Privacy mode in groups",
         "webhookSecretToken": "Webhook secret token"
+      }
+    },
+    "kiotviet": {
+      "fields": {
+        "retailer": "Store name (Retailer)",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "apiOn": "Allow API calls",
+        "allowOrders": "Allow orders",
+        "signatureKey": "Signing key",
+        "signatureEncoding": "Signature encoding",
+        "signaturePrefix": "sha256= prefix"
+      },
+      "choices": {
+        "signatureKey": {
+          "decoded": "Base64 decoded",
+          "text": "Text as sent"
+        },
+        "signatureEncoding": {
+          "hex": "Hex",
+          "base64": "Base64"
+        }
       }
     }
   },
@@ -1032,6 +1056,148 @@
             }
           }
         }
+      },
+      "kiotviet": {
+        "sell": {
+          "label": "Sell",
+          "role": "Cashier of Tiệm Mẫu",
+          "fields": {
+            "branchId": {
+              "label": "Branch"
+            },
+            "productId": {
+              "label": "Product"
+            },
+            "quantity": {
+              "label": "Quantity"
+            },
+            "customerId": {
+              "label": "Customer",
+              "none": "Walk-in customer"
+            },
+            "method": {
+              "label": "Paid by",
+              "choices": {
+                "Cash": "Cash",
+                "Card": "Card",
+                "Transfer": "Transfer"
+              }
+            }
+          }
+        },
+        "cancel-invoice": {
+          "label": "Cancel invoice",
+          "role": "Cashier of Tiệm Mẫu",
+          "fields": {
+            "invoiceId": {
+              "label": "Invoice"
+            }
+          }
+        },
+        "take-order": {
+          "label": "Take an order",
+          "role": "Staff of the store",
+          "fields": {
+            "branchId": {
+              "label": "Branch"
+            },
+            "productId": {
+              "label": "Product"
+            },
+            "quantity": {
+              "label": "Quantity"
+            },
+            "customerId": {
+              "label": "Customer",
+              "none": "Walk-in customer"
+            }
+          }
+        },
+        "complete-order": {
+          "label": "Hand over",
+          "role": "Staff of the store",
+          "fields": {
+            "orderId": {
+              "label": "Order"
+            }
+          }
+        },
+        "add-customer": {
+          "label": "Add customer",
+          "role": "Staff of the store",
+          "fields": {
+            "name": {
+              "label": "Name"
+            },
+            "contactNumber": {
+              "label": "Phone number"
+            },
+            "address": {
+              "label": "Address"
+            },
+            "comments": {
+              "label": "Note"
+            }
+          }
+        },
+        "edit-customer": {
+          "label": "Edit customer",
+          "role": "Staff of the store",
+          "fields": {
+            "customerId": {
+              "label": "Customer"
+            },
+            "name": {
+              "label": "New name"
+            },
+            "contactNumber": {
+              "label": "Phone number"
+            },
+            "address": {
+              "label": "Address"
+            },
+            "comments": {
+              "label": "Note"
+            }
+          }
+        },
+        "delete-customer": {
+          "label": "Delete customer",
+          "role": "Staff of the store",
+          "fields": {
+            "customerId": {
+              "label": "Customer"
+            }
+          }
+        },
+        "change-price": {
+          "label": "Change price",
+          "role": "Staff of the store",
+          "fields": {
+            "productId": {
+              "label": "Product"
+            },
+            "basePrice": {
+              "label": "New price",
+              "hint": "In VND."
+            }
+          }
+        },
+        "receive-stock": {
+          "label": "Receive goods",
+          "role": "Staff of the store",
+          "fields": {
+            "branchId": {
+              "label": "Branch"
+            },
+            "productId": {
+              "label": "Product"
+            },
+            "quantity": {
+              "label": "Quantity"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1345,13 @@
         "bots_chats": "The bot is in no group yet.",
         "bots_chats_messages": "This chat has no messages yet.",
         "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
+      },
+      "kiotviet": {
+        "branches": "There is no branch yet.",
+        "products": "There is no product yet.",
+        "customers": "There is no customer yet.",
+        "invoices": "There is no invoice to cancel.",
+        "orders": "There is no open order."
       }
     },
     "problems": {
@@ -1237,6 +1410,9 @@
         },
         "zalo": {
           "follow": "The customer was already in this state, so Zalo sends nothing."
+        },
+        "kiotviet": {
+          "unregistered": "The app has not registered a webhook for this kind of event, or the registration has stopped. The app calls POST /webhooks, then do this again."
         }
       }
     },
@@ -1327,7 +1503,9 @@
       "moneyIn": "Money in {amount, number} đ",
       "moneyOut": "Money out {amount, number} đ",
       "notSent": "Not sent",
-      "replayFailed": "{vendor} did not send it again"
+      "replayFailed": "{vendor} did not send it again",
+      "firstRegister": "The app has received no webhook yet",
+      "firstRegisterHint": "KiotViet sends only after the app registers with POST /webhooks."
     },
     "events": {
       "channel": "Channel {channel}",
@@ -1478,6 +1656,26 @@
         "my_chat_member": {
           "title": "Bot added, removed or blocked"
         }
+      },
+      "kiotviet": {
+        "invoice_update": {
+          "title": "Invoice changed"
+        },
+        "order_update": {
+          "title": "Order changed"
+        },
+        "customer_update": {
+          "title": "Customer changed"
+        },
+        "customer_delete": {
+          "title": "Customer deleted"
+        },
+        "product_update": {
+          "title": "Product changed"
+        },
+        "stock_update": {
+          "title": "Stock changed"
+        }
       }
     },
     "notice": {
@@ -1563,8 +1761,23 @@
           "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
           "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
+        },
+        "kiotviet": {
+          "retailer": "The app sends it in the Retailer header.",
+          "clientSecret": "The app gets its token with it.",
+          "apiOn": "When off, every call gets 401.",
+          "allowOrders": "When off, the order calls are refused.",
+          "signatureKey": "KiotViet does not document how the Secret is used; choose what your app checks.",
+          "signatureEncoding": "KiotViet does not document the encoding."
         }
       }
+    },
+    "hooks": {
+      "title": "Webhooks the app registered",
+      "none": "The app has registered no webhook",
+      "noneHint": "The app registers with POST /webhooks, one address for each kind of event.",
+      "active": "Sending",
+      "stopped": "Stopped"
     }
   },
   "phones": {

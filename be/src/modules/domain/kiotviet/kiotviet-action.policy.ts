@@ -88,7 +88,7 @@ const sale = (input: unknown, context: Context) => {
 }
 
 const order = (input: unknown, context: Context) => {
-    if (context.settings.values.allowOrders !== "true") throw kiotvietRefused(kiotvietWords("message.ordersOff"))
+    if (context.settings.values.allowOrders === "false") throw kiotvietRefused(kiotvietWords("message.ordersOff"))
     const shape = '{"branchId": number, "productId": number, "quantity": number, "customerId"?: number}'
     const body = kiotvietInput(input, takeOrderSchema, shape)
     return written(takeOrder(context, draftOf(context, body)))

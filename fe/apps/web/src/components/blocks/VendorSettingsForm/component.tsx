@@ -29,7 +29,8 @@ export interface VendorSettingsWords {
 
 /** What the form holds once the vendor's view is read. */
 export interface SettingsFormData {
-    readonly webhookUrl: string
+    /** Null when the vendor has no address field: the app registers its addresses by call. */
+    readonly webhookUrl: string | null
     /** What goes with the webhooks the vendor sends. */
     readonly webhook: ReadonlyArray<SettingsFormField>
     /** What the app under test calls the vendor with. */
@@ -97,25 +98,32 @@ const Fields = ({ fields, props, on, isLoading }: FieldsProps): ReactElement => 
     </Stack>
 )
 
+type AddressProps = VendorSettingsFormBaseProps & { readonly url: string; readonly isLoading: boolean }
+
+/** Where the webhooks of a vendor with one address go. */
+const Address = ({ url, isLoading, props, on }: AddressProps): ReactElement => (
+    <Input
+        id="webhook-url"
+        name="webhookUrl"
+        label={props.words.address}
+        description={props.words.addressHint}
+        autoComplete="off"
+        value={url}
+        onValueChange={on.webhook}
+        isLoading={isLoading}
+        {...(props.words.addressError === "" ? {} : { errorMessage: props.words.addressError, isInvalid: true })}
+    />
+)
+
 type FilledProps = VendorSettingsFormBaseProps & { readonly data: SettingsFormData; readonly isLoading: boolean }
 
 const Filled = ({ data, isLoading, props, on }: FilledProps): ReactElement => (
     <Form label={props.words.form} onSubmit={on.submit} validationBehavior="aria" isLoading={isLoading}>
         <SurfaceCard label={props.words.webhook}>
             <Stack gap="row">
-                <Input
-                    id="webhook-url"
-                    name="webhookUrl"
-                    label={props.words.address}
-                    description={props.words.addressHint}
-                    autoComplete="off"
-                    value={data.webhookUrl}
-                    onValueChange={on.webhook}
-                    isLoading={isLoading}
-                    {...(props.words.addressError === ""
-                        ? {}
-                        : { errorMessage: props.words.addressError, isInvalid: true })}
-                />
+                {data.webhookUrl === null ? null : (
+                    <Address url={data.webhookUrl} isLoading={isLoading} props={props} on={on} />
+                )}
                 <Fields fields={data.webhook} props={props} on={on} isLoading={isLoading} />
             </Stack>
         </SurfaceCard>

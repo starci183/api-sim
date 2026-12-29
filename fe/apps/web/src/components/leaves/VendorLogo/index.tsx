@@ -8,6 +8,7 @@ import {
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
+import kiotvietIcon from "./kiotviet.png"
 
 /** One logo as plain data. */
 interface SepayLogo {
@@ -83,6 +84,9 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    // KiotViet's own square mark, copied unchanged from the company's CDN
+    // (cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2022/11/favicon-128.png); it belongs to its owner.
+    kiotviet: { viewBox: "0 0 128 128", mark: <image href={kiotvietIcon.src} width="128" height="128" /> },
 }
 
 /**
@@ -115,5 +119,6 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
+    kiotviet: (icon) => <VendorLogo vendor="kiotviet" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
 }

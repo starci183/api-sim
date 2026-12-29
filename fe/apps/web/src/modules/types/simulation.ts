@@ -105,6 +105,15 @@ export interface SimulationLogQuery {
     readonly limit?: number
 }
 
+/** One webhook address an app registered by call. */
+export interface RegisteredHook {
+    readonly id: string
+    readonly type: string
+    readonly url: string
+    /** False once the vendor stopped sending to it. */
+    readonly isActive: boolean
+}
+
 /** One row of the vendor list. */
 export interface SimulationVendorSummary {
     readonly id: string
