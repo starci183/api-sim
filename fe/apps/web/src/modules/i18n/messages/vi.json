@@ -2722,7 +2722,6 @@
                     "translation": "Translation on",
                     "reservationPill": "Reservation",
                     "history": "View history message",
-                    "hotelLabel": "Trip hotel",
                     "write": "Write a message ...",
                     "back": "Back",
                     "chat": "Chat",
@@ -2735,7 +2734,8 @@
                     "dailyRate": "Average Daily Rate",
                     "searchViews": "Search views",
                     "pageViews": "Page views",
-                    "bookingsFigure": "Bookings"
+                    "bookingsFigure": "Bookings",
+                    "cancelAsked": "Cancellation requested"
                 },
                 "title": "Trip eBooking",
                 "date": "{day} {month}",
