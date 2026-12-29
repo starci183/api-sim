@@ -154,7 +154,6 @@
           "action": "Mở {vendor}"
         }
       },
-      "vendorsTitle": "Các hãng",
       "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
       "copyAddress": "Chép địa chỉ {vendor}",
       "webhookMissing": "Chưa điền webhook",
@@ -1340,7 +1339,7 @@
       }
     },
     "scenario": {
-      "label": "Tình huống",
+      "label": "Cách {vendor} trả lời",
       "previous": "Xem tình huống trước",
       "next": "Xem tình huống sau",
       "scope": "Kéo dài",
@@ -1680,7 +1679,9 @@
       "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
-      "openTraffic": "Phía app"
+      "openTraffic": "Phía app",
+      "enlarge": "Phóng to",
+      "reduce": "Thu nhỏ"
     },
     "quick": {
       "zalo": {

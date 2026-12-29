@@ -154,7 +154,6 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Vendors",
       "shared": "Sample data is shared by everyone on this install.",
       "copyAddress": "Copy the {vendor} address",
       "webhookMissing": "No webhook yet",
@@ -1340,7 +1339,7 @@
       }
     },
     "scenario": {
-      "label": "Scenario",
+      "label": "How {vendor} answers",
       "previous": "Earlier scenarios",
       "next": "Later scenarios",
       "scope": "How long",
@@ -1680,7 +1679,9 @@
       "content": "See the content",
       "close": "Close",
       "failed": "This was not done",
-      "openTraffic": "App side"
+      "openTraffic": "App side",
+      "enlarge": "Enlarge",
+      "reduce": "Reduce"
     },
     "quick": {
       "zalo": {

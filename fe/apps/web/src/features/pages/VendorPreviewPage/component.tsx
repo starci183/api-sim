@@ -1,7 +1,8 @@
-import { Page, Pane, PaneGrid, PaneSection, Section, Tabs, Text } from "@starci/grammar/common"
+import { Page, Pane, PaneGrid, PaneTabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankPhone } from "@/components/blocks/BankPhone"
 import { GooglePlacePhone } from "@/components/blocks/GooglePlacePhone"
+import { PhoneZoom } from "@/components/blocks/PhoneZoom"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
@@ -64,14 +65,9 @@ const headOf = (header: VendorHeader) => ({
 
 type ScreensProps = { readonly screens: PreviewScreens }
 
-/** The choice of a screen, for a vendor that has several. */
+/** The choice of a screen, for a vendor that has several. It stands beside the phone and never takes its height. */
 const Screens = ({ screens }: ScreensProps): ReactElement => (
-    <Section
-        title={screens.title}
-        filter={<Tabs kind="filter" label={screens.label} items={screens.items} selectedKey={screens.current} />}
-    >
-        {null}
-    </Section>
+    <Tabs kind="filter" label={screens.label} items={screens.items} selectedKey={screens.current} />
 )
 
 /** The one frame of every vendor's preview: who is played, the phone in the white pane, and what the app under test received and sent. */
@@ -82,21 +78,28 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
             <PaneGrid label={props.header.title} {...PANES}>
                 <Pane area="cast" content="full" scroll label={props.words.cast}>
                     <PaneSection gap="section">
+                        {screens === null ? null : <Screens screens={screens} />}
                         <PreviewCast vendor={vendor} quick={quick} />
                     </PaneSection>
                 </Pane>
                 <Pane area="openers" content="full">
                     <PaneSection>
+                        {screens === null ? null : <Screens screens={screens} />}
                         <PreviewOpeners />
                         <PreviewSideDrawer side="cast" filling={props.filling} />
                         <PreviewSideDrawer side="traffic" filling={props.filling} />
                     </PaneSection>
                 </Pane>
-                <Pane area="main" content="full" label={props.header.title}>
+                <Pane area="main" content="full" label={screens?.title ?? props.header.title}>
                     <PaneSection grow>
-                        {screens === null ? null : <Screens screens={screens} />}
                         <VendorAnswer vendor={vendor} />
-                        <PhoneStage fit="pane">{PHONES[props.screen]}</PhoneStage>
+                        <PhoneStage
+                            fit="pane"
+                            tools={<PhoneZoom vendor={vendor} />}
+                            beside={<PreviewTraffic vendor={vendor} calls={calls} />}
+                        >
+                            {PHONES[props.screen]}
+                        </PhoneStage>
                         <VendorOtherDrawer vendor={vendor} />
                     </PaneSection>
                 </Pane>
