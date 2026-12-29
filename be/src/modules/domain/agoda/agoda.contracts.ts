@@ -82,8 +82,6 @@ export interface AgodaToken {
 
 /** Everything the Agoda simulator holds for one shop. */
 export interface AgodaState {
-    /** `property_id` of the shop's one property. */
-    propertyId: string
     /** The name of the property in booking answers. */
     propertyName: string
     /** Bookings, newest first. */

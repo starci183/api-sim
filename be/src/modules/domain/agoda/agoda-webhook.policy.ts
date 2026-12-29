@@ -93,7 +93,7 @@ const messagePayload = (
         attachment_ids: message.attachmentIds,
         sender: { participant_type: message.sender },
         conversation: {
-            property_id: context.state.propertyId,
+            property_id: context.settings.values.propertyId,
             conversation_id: conversation.id,
             conversation_reference: conversation.bookingId,
             conversation_type: "reservation",

@@ -1,4 +1,3 @@
-import { numberFrom } from "@modules/platform/primitives"
 import type { SimulationVendor } from "@modules/platform/simulation"
 import type { AgodaBooking, AgodaConversation, AgodaState } from "./agoda.contracts"
 import { dayAfter } from "./agoda-booking.policy"
@@ -8,12 +7,6 @@ import { AGODA_MESSAGES } from "./messages/agoda.messages"
 type Opening = Parameters<SimulationVendor["seed"]>[1]
 
 const HOUR_MS = 3_600_000
-/** The shop the simulator is built with, whose property id is fixed. */
-const SAMPLE_SHOP = "tiem-mau"
-const SAMPLE_PROPERTY = "5550001"
-/** A property id may not start with a zero, so the digits of another shop follow this one. */
-const PROPERTY_HEAD = "1"
-const PROPERTY_DIGITS = 6
 
 const sampleBooking = (now: Date): AgodaBooking => {
     const at = new Date(now.getTime() - 2 * HOUR_MS).toISOString()
@@ -51,10 +44,8 @@ const sampleThread = (now: Date, booking: AgodaBooking): AgodaConversation => ({
     ],
 })
 
-/** Shows the shop as it is now: the name of its property and the id it is reached with. */
-export const agodaDress = (state: AgodaState, { id, name }: Opening["shop"]): void => {
-    const made = `${PROPERTY_HEAD}${numberFrom(PROPERTY_DIGITS, "agoda-property", id)}`
-    state.propertyId = id === SAMPLE_SHOP ? SAMPLE_PROPERTY : made
+/** Shows the shop as it is now: the name of its property. */
+export const agodaDress = (state: AgodaState, { name }: Opening["shop"]): void => {
     state.propertyName = name
 }
 
@@ -62,7 +53,6 @@ export const agodaDress = (state: AgodaState, { id, name }: Opening["shop"]): vo
 export const agodaSeed = (now: Date, { shop, content }: Opening): AgodaState => {
     const bookings = content === "sample" ? [sampleBooking(now)] : []
     const state: AgodaState = {
-        propertyId: "",
         propertyName: "",
         bookings,
         conversations: bookings.map((booking) => sampleThread(now, booking)),

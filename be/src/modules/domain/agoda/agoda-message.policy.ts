@@ -39,7 +39,7 @@ const guard = (
     const unknown = [...request.query.keys()].find((name) => !query.includes(name))
     if (unknown !== undefined)
         return agodaRefusal(ruid, 400, "INVALID_REQUEST", `Unknown parameter ${unknown}`, unknown)
-    if (property !== context.state.propertyId)
+    if (property !== context.settings.values.propertyId)
         return agodaRefusal(ruid, 403, "PROPERTY_ACCESS_DENIED", "No access to this property")
     return null
 }
