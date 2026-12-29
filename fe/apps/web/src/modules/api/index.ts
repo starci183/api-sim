@@ -7,6 +7,7 @@ export {
     getOrigins,
     getProfiles,
     getVendorView,
+    getShops,
     getVendors,
     patchProfile,
     postAction,

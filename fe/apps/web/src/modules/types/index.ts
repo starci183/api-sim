@@ -90,4 +90,5 @@ export type {
     McpSetupView,
     McpToolsView,
 } from "./mcp"
+export type { Shop, ShopBankAccount } from "./shop"
 export type { PhoneScreen, SidedMessage } from "./phone"

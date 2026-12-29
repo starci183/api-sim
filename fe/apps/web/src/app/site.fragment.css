@@ -179,3 +179,11 @@
 .site-ink-sent {
     color: #0068ff;
 }
+
+/* An app that is light at its top takes a dark status bar. */
+.site-ios[data-ink="dark"] .site-ios__status {
+    color: #111;
+}
+.site-ios[data-ink="dark"] .site-ios__battery {
+    fill: #fff;
+}

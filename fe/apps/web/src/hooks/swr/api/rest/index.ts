@@ -27,4 +27,5 @@ export {
     useGetSimVendorViewSwr,
     useGetSimVendorsSwr,
     useGetSimViewsSwr,
+    useGetSimShopsSwr,
 } from "./queries"

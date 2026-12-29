@@ -1,8 +1,11 @@
 import { Page, Pane, PaneGrid, PaneSection, Section, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankPhone } from "@/components/blocks/BankPhone"
+import { GooglePlacePhone } from "@/components/blocks/GooglePlacePhone"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
+import { SepayListPhone } from "@/components/blocks/SepayListPhone"
 import { VendorAnswer } from "@/components/blocks/VendorAnswer"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
@@ -34,6 +37,9 @@ export type VendorPreviewPageBaseProps = { readonly props: VendorPreviewView }
 /** The phone of each screen; it reads the vendor's data itself. */
 const PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     zalo: <ZaloPhone isLive />,
+    sepay: <BankPhone />,
+    "sepay-shop": <SepayListPhone />,
+    google: <GooglePlacePhone />,
 }
 
 /** Three columns where there is room; then the phone beside one column; then the phone alone, with two buttons that open the rest over it. */

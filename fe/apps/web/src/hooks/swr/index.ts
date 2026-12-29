@@ -13,6 +13,7 @@ export {
     useGetSimProfilesSwr,
     useGetSimVendorViewSwr,
     useGetSimVendorsSwr,
+    useGetSimShopsSwr,
     useGetSimViewsSwr,
     usePatchSimProfileSwr,
     usePostMcpKeySwr,

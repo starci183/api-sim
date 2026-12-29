@@ -1,13 +1,20 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BANK_GLYPHS, type BankGlyphName } from "./bank"
+import { GOOGLE_GLYPHS, type GoogleGlyphName } from "./google"
 import type { GlyphDrawing } from "./drawing"
 import { MESSENGER_GLYPHS, type MessengerGlyphName } from "./messenger"
 import { ZALO_GLYPHS, type ZaloGlyphName } from "./zalo"
 
 /** A glyph by the app it belongs to and what it means there. */
-export type PhoneGlyphName = MessengerGlyphName | ZaloGlyphName
+export type PhoneGlyphName = MessengerGlyphName | ZaloGlyphName | BankGlyphName | GoogleGlyphName
 
-const DRAWINGS: Readonly<Record<PhoneGlyphName, GlyphDrawing>> = { ...ZALO_GLYPHS, ...MESSENGER_GLYPHS }
+const DRAWINGS: Readonly<Record<PhoneGlyphName, GlyphDrawing>> = {
+    ...ZALO_GLYPHS,
+    ...MESSENGER_GLYPHS,
+    ...BANK_GLYPHS,
+    ...GOOGLE_GLYPHS,
+}
 
 /** Which glyph of which vendor's app, and the words that say it when nothing beside it does. */
 type PhoneGlyphProps = { readonly name: PhoneGlyphName; readonly label?: string }

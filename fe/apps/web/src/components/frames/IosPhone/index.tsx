@@ -8,6 +8,8 @@ interface IosPhoneProps {
     readonly screen: PhoneScreen
     /** The ground under the app: it decides the colour of the home bar. */
     readonly tone: "light" | "dark"
+    /** The colour of the status bar: white unless the app under it is light at its top. */
+    readonly ink?: "dark"
     readonly children: ReactNode
 }
 
@@ -46,7 +48,7 @@ const Signals = (props: SignalsProps): ReactElement => (
 /** The screen of an iPhone round the app it is given, as large as the stage it stands on. */
 export const IosPhone = (props: IosPhoneProps): ReactElement => (
     <Fragment reason="external: iPhone">
-        <section className={IOS_PHONE.root} data-tone={props.tone} aria-label={props.screen.label}>
+        <section className={IOS_PHONE.root} data-tone={props.tone} data-ink={props.ink} aria-label={props.screen.label}>
             {props.children}
             <div className={IOS_PHONE.status} aria-hidden="true">
                 <span className={IOS_PHONE.clock}>{props.screen.clock}</span>
