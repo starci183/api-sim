@@ -55,6 +55,8 @@ export interface SimulationDelivery {
     readonly attempts: ReadonlyArray<SimulationAttempt>
     readonly nextAttemptAt: string | null
     readonly scheduleIsPublished: boolean
+    /** The retries the vendor's schedule still has beyond the one already planned; 0 once delivered or failed. */
+    readonly retriesLeft: number
 }
 
 /** What a line of the log records. */
