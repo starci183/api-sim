@@ -1,5 +1,5 @@
 import { useDeferredValue } from "react"
-import { useSWRConfig } from "swr"
+import { unstable_serialize, useSWRConfig, type Arguments } from "swr"
 import useSWRSubscription, { type SWRSubscriptionResponse } from "swr/subscription"
 import { useLiveLinkStore } from "@/hooks/zustand/live-link"
 import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
@@ -73,41 +73,56 @@ const partsOf = (key: unknown): ReadonlyArray<string> => (Array.isArray(key) ? k
 const isSame = (part: string | undefined, named: string): boolean =>
     named === "" || part === undefined || part === "" || part === "all" || part.split(",").includes(named)
 
-/** True for a read that one of the pushes has made old. */
-const isStale = (key: unknown, pushes: ReadonlyArray<SimulationPush>): boolean => {
+/** True for a read that the push has made old. */
+const isStale = (key: Arguments, push: SimulationPush): boolean => {
     const parts = partsOf(key)
     const [name = ""] = parts
     const place = PLACES[name]
-    return pushes.some(
-        (push) =>
-            STALE_READS[push.type].has(name) &&
-            (place?.vendor === undefined || isSame(parts[place.vendor], push.vendor)) &&
-            (place === undefined || isSame(parts[place.shop], push.shop)),
+    return (
+        STALE_READS[push.type].has(name) &&
+        (place?.vendor === undefined || isSame(parts[place.vendor], push.vendor)) &&
+        (place === undefined || isSame(parts[place.shop], push.shop))
     )
 }
 
+/** Reads a key again and answers once it has been read by a call that left after this one was asked for. */
+type ReadAgain = (key: Arguments) => Promise<unknown>
+
 /**
- * Reads what a push made old at once, and what came in while that read was on its way together after it: one deed at a
- * vendor makes four or five pushes, and a read that is asked for anew loses the answer it was waiting for.
+ * Gives each key a turn of its own: one read under way and one waiting, which stands for all that changed meanwhile. So a
+ * slow read holds back only itself. The waiting one does not overtake, for a read that is asked for anew loses the
+ * answer it was waiting for, and changes that come faster than the server answers would leave the screen standing still.
  */
-const readInTurn = (
-    read: (pushes: ReadonlyArray<SimulationPush>) => Promise<unknown>,
-): ((push: SimulationPush) => void) => {
-    let pushes: ReadonlyArray<SimulationPush> = []
-    let isReading = false
-    const pass = async (): Promise<void> => {
-        isReading = pushes.length > 0
-        if (!isReading) return
-        const reading = read(pushes)
-        pushes = []
-        await Promise.allSettled([reading])
-        await pass()
-    }
-    return (push) => {
-        pushes = [...pushes, push]
-        if (!isReading) void pass()
+const readInTurn = (read: ReadAgain): ReadAgain => {
+    const underWay = new Map<string, Promise<unknown>>()
+    const waiting = new Map<string, Promise<unknown>>()
+    return (key) => {
+        const id = unstable_serialize(key)
+        const start = async (): Promise<void> => {
+            waiting.delete(id)
+            const reading = Promise.allSettled([read(key)])
+            underWay.set(id, reading)
+            await reading
+            underWay.delete(id)
+        }
+        // Asked first: between the end of one read and the start of the next, only the waiting one is known.
+        const asked = waiting.get(id)
+        if (asked !== undefined) return asked
+        const before = underWay.get(id)
+        if (before === undefined) return start()
+        const next = before.then(start)
+        waiting.set(id, next)
+        return next
     }
 }
+
+/** A filter for `mutate`, the one way to see the keys of the cache: it notes those that are meant and has none read. */
+const noteKeys =
+    (keys: Array<Arguments>, isMeant: (key: Arguments) => boolean) =>
+    (key?: Arguments): boolean => {
+        if (isMeant(key)) keys.push(key)
+        return false
+    }
 
 /**
  * The one subscription of the app: every read of the simulator is read again when a push says it is old, and all of
@@ -125,7 +140,7 @@ export const useSubscribeSimActivitySwr = (isNeeded: boolean): SWRSubscriptionRe
     const key = isFollowing && isScopeKnown ? ([SUBSCRIBE_SIM_ACTIVITY_SWR_KEY, only ?? ""] as const) : null
     return useSWRSubscription<null, Error, typeof key>(key, () => {
         const link = useLiveLinkStore.getState()
-        const onPush = readInTurn((pushes) => mutate((key) => isStale(key, pushes)))
+        const readAgain = readInTurn((key) => mutate(key))
         let following: AbortController | undefined
         const leave = (): void => {
             if (following === undefined) return
@@ -141,9 +156,15 @@ export const useSubscribeSimActivitySwr = (isNeeded: boolean): SWRSubscriptionRe
                 signal: following.signal,
                 onOpen: () => {
                     const opening = link.open()
-                    void mutate((key) => ALL_READS.has(partsOf(key)[0] ?? "")).finally(() => link.catchUp(opening))
+                    const keys: Array<Arguments> = []
+                    void mutate(noteKeys(keys, (key) => ALL_READS.has(partsOf(key)[0] ?? "")))
+                    void Promise.all(keys.map((key) => readAgain(key))).finally(() => link.catchUp(opening))
                 },
-                onPush,
+                onPush: (push) => {
+                    const keys: Array<Arguments> = []
+                    void mutate(noteKeys(keys, (key) => isStale(key, push)))
+                    for (const key of keys) void readAgain(key)
+                },
                 report: link.lose,
             })
         }
