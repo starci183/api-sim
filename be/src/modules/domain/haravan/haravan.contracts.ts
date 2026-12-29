@@ -1,3 +1,11 @@
+/** The shop a permission is given for. */
+export interface HaravanAccount {
+    /** Its number. */
+    readonly id: string
+    /** Its name. */
+    readonly name: string
+}
+
 /** Who a shop sells to, as `customers.json` shows them. Field names are Haravan's. */
 export interface HaravanCustomer {
     /** The number of the customer. */
@@ -306,6 +314,8 @@ export interface HaravanFulfillment {
 
 /** A permission page an app opened and nobody answered. */
 export interface HaravanSignInRequest {
+    /** When the page was opened. */
+    readonly at: string
     /** The id of the page. */
     readonly id: string
     /** Where the answer goes. */
@@ -362,6 +372,8 @@ export interface HaravanStore {
     bucket: HaravanBucket
     /** Pages waiting for an answer. */
     signInRequests: Array<HaravanSignInRequest>
+    /** The shop the permission page names. */
+    account: HaravanAccount
     /** Codes not traded yet. */
     codes: Array<HaravanCode>
     /** Tokens of connected apps. */

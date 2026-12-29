@@ -6,6 +6,7 @@ const QUANTITY_MAX = 100
 const PRICE_MAX = 1_000_000_000
 
 const id = z.string().max(ID_MAX)
+const SCOPE_MAX = 20
 const recordId = z.coerce.number().int().positive()
 
 /** A schema that reads a `T`. */
@@ -149,12 +150,19 @@ export interface HaravanSignInBody {
     readonly requestId: string
     /** Allow or refuse. */
     readonly allow: boolean
+    /** The scopes the person leaves ticked; all that were asked when absent. */
+    readonly scopes?: Array<string> | undefined
 }
 
 /** The body of `sign-in`. */
 export const haravanSignInSchema: HaravanReader<HaravanSignInBody> = z.strictObject({
     requestId: id.meta({ description: "The permission page the app opened.", "x-sim-source": "signInRequests" }),
     allow: z.boolean().meta({ description: "True allows the app, false refuses it." }),
+    scopes: z
+        .array(id.meta({ "x-sim-source": "signInRequests.scopes" }))
+        .max(SCOPE_MAX)
+        .optional()
+        .meta({ description: "The scopes left ticked; all that were asked when absent." }),
 })
 
 /** The body of an action that takes nothing. */

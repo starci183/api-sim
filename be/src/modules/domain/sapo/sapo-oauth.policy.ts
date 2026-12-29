@@ -64,6 +64,7 @@ const authorize = (request: SimulationRequest, context: SimulationContext<SapoSt
     const id = context.randomHex(SIGN_IN_HEX)
     context.state.signInRequests.push({
         id,
+        at: context.now().toISOString(),
         redirectUri,
         scopes: (query.get("scope") ?? "").split(",").filter((scope) => scope !== ""),
         store: storeAddress(context),
@@ -102,13 +103,15 @@ export const answerSignIn = (
     context: SimulationContext<SapoStore>,
     requestId: string,
     allow: boolean,
+    ticked?: ReadonlyArray<string>,
 ): string | null => {
     const { signInRequests } = context.state
     const pending = signInRequests.find(({ id }) => id === requestId)
     if (!pending) return null
     context.state.signInRequests = signInRequests.filter(({ id }) => id !== requestId)
     const target = new URL(pending.redirectUri)
-    const answered = allow ? allowed(context, pending) : { error: "access_denied" }
+    const scopes = pending.scopes.filter((scope) => ticked?.includes(scope) ?? true)
+    const answered = allow ? allowed(context, { ...pending, scopes }) : { error: "access_denied" }
     for (const [name, value] of Object.entries(answered)) target.searchParams.set(name, value)
     return target.toString()
 }

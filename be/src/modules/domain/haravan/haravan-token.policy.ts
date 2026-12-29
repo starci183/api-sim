@@ -143,6 +143,7 @@ const authorize = (request: SimulationRequest, context: SimulationContext<Harava
     const id = context.randomHex(SIGN_IN_HEX)
     context.state.signInRequests.push({
         id,
+        at: context.now().toISOString(),
         redirectUri,
         state: query.get("state"),
         scopes: (query.get("scope") ?? "").split(" ").filter((scope) => scope !== ""),
@@ -151,11 +152,16 @@ const authorize = (request: SimulationRequest, context: SimulationContext<Harava
     return { status: 302, headers: { location: context.screenUrl(`/haravan/permission?request=${id}`) } }
 }
 
+/** The scopes asked for that the person left ticked. */
+const kept = (asked: ReadonlyArray<string>, ticked: ReadonlyArray<string> | undefined): ReadonlyArray<string> =>
+    ticked === undefined ? asked : asked.filter((scope) => ticked.includes(scope))
+
 /** Takes the answer of the person at the permission page and gives where the browser goes next. */
 export const answerSignIn = (
     context: SimulationContext<HaravanStore>,
     requestId: string,
     allow: boolean,
+    ticked?: ReadonlyArray<string>,
 ): string | null => {
     const pending = context.state.signInRequests.find((candidate) => candidate.id === requestId)
     if (!pending) return null
@@ -164,7 +170,12 @@ export const answerSignIn = (
     if (allow) {
         const code = context.randomHex(TOKEN_HEX)
         const expiresAt = new Date(context.now().getTime() + CODE_LIFETIME_MS).toISOString()
-        context.state.codes.push({ code, redirectUri: pending.redirectUri, scopes: pending.scopes, expiresAt })
+        context.state.codes.push({
+            code,
+            redirectUri: pending.redirectUri,
+            scopes: kept(pending.scopes, ticked),
+            expiresAt,
+        })
         target.searchParams.set("code", code)
     } else target.searchParams.set("error", "access_denied")
     if (pending.state !== null) target.searchParams.set("state", pending.state)

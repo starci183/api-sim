@@ -53,8 +53,7 @@ const sample = (state: SapoStore, shopId: string, now: Date): void => {
 
 /** Shows the shop as it is now. A shop has no profile of its own for Sapo, so it bears the simulator's name of it. */
 export const sapoDress = (state: SapoStore, { id, name }: Opening["shop"]): void => {
-    state.name = name
-    state.alias = id
+    Object.assign(state, { name, alias: id, account: { id: String(state.storeId), name } })
 }
 
 /** The data a shop starts with: its products, and at the sample shop customers and orders. No app is connected. */
@@ -64,6 +63,7 @@ export const sapoSeed = (now: Date, { shop, content }: Opening): SapoStore => {
         name: "",
         alias: "",
         signInRequests: [],
+        account: { id: "", name: "" },
         codes: [],
         grants: [],
         webhooks: [],

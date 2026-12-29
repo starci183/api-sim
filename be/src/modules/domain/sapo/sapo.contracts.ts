@@ -1,3 +1,11 @@
+/** The shop a permission is given for. */
+export interface SapoAccount {
+    /** Its number. */
+    readonly id: string
+    /** Its name. */
+    readonly name: string
+}
+
 /** Who a shop sells to, as `customers.json` shows them. Field names are Sapo's. */
 export interface SapoCustomer {
     /** The number of the customer. */
@@ -336,6 +344,8 @@ export interface SapoWebhook {
 
 /** A permission page an app opened and nobody answered. */
 export interface SapoSignInRequest {
+    /** When the page was opened. */
+    readonly at: string
     /** The id of the page. */
     readonly id: string
     /** Where the answer goes. */
@@ -374,6 +384,8 @@ export interface SapoStore {
     alias: string
     /** Pages waiting for an answer. */
     signInRequests: Array<SapoSignInRequest>
+    /** The shop the permission page names. */
+    account: SapoAccount
     /** Codes not traded yet. */
     codes: Array<SapoCode>
     /** Tokens of connected apps. */

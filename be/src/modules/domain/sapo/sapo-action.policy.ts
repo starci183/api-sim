@@ -191,8 +191,9 @@ const product = (input: unknown, context: Context) => {
 }
 
 const signIn = (input: unknown, context: Context) => {
-    const { requestId, allow } = inputOf(input, sapoSignInSchema, '{"requestId": text, "allow": true or false}')
-    const redirectTo = answerSignIn(context, requestId, allow) ?? raise("This permission page is no longer open.")
+    const { requestId, allow, scopes } = inputOf(input, sapoSignInSchema, '{"requestId": text, "allow": true or false}')
+    const redirectTo =
+        answerSignIn(context, requestId, allow, scopes) ?? raise("This permission page is no longer open.")
     return { deliveryIds: [], result: { redirectTo } }
 }
 

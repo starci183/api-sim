@@ -178,8 +178,12 @@ const product = (input: unknown, context: Context) => {
 }
 
 const signIn = (input: unknown, context: Context) => {
-    const { requestId, allow } = inputOf(input, haravanSignInSchema, '{"requestId": text, "allow": true or false}')
-    const redirectTo = answerSignIn(context, requestId, allow)
+    const { requestId, allow, scopes } = inputOf(
+        input,
+        haravanSignInSchema,
+        '{"requestId": text, "allow": true or false}',
+    )
+    const redirectTo = answerSignIn(context, requestId, allow, scopes)
     if (redirectTo === null) throw refused("This permission page is no longer open.")
     return { deliveryIds: [], result: { redirectTo } }
 }

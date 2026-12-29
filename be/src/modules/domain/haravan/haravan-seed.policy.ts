@@ -69,6 +69,7 @@ const sample = (state: HaravanStore, shopId: string, now: Date): void => {
 /** Shows the shop as it is now. A shop has no profile of its own for Haravan, so it bears the simulator's name of it. */
 export const haravanDress = (state: HaravanStore, { id, name }: Opening["shop"]): void => {
     state.name = name
+    state.account = { id: String(state.orgId), name }
     state.domain = `${id}.example.test`
 }
 
@@ -81,6 +82,7 @@ export const haravanSeed = (now: Date, { shop, content }: Opening): HaravanStore
         domain: "",
         bucket: { level: 0, at: now.getTime() },
         signInRequests: [],
+        account: { id: "", name: "" },
         codes: [],
         grants: [],
         subscription: null,
