@@ -1,6 +1,9 @@
 {
-    "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "profiles", "vendor"],
+    "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "preview", "profiles", "vendor"],
     "pages": {
+        "preview/messenger": { "status": "drafted" },
+        "preview/instagram": { "status": "drafted" },
+        "preview/page": { "status": "drafted" },
         "vendor/setup-zalo": { "status": "drafted" },
         "vendor/setup-zalo-390": { "status": "drafted" },
         "vendor/setup-sepay": { "status": "drafted" },

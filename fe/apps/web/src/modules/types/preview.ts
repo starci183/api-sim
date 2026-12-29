@@ -17,10 +17,15 @@ export interface NamedCall {
     /** The start of the path; of several that fit, the longest names the call. */
     readonly path: string
     readonly label: string
+    /**
+     * Words the address or the body of the call holds, for calls that share a path. A call named by these wins over one named
+     * by its path alone, and of several that fit the first in the list.
+     */
+    readonly holds?: string
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId = "zalo"
+export type PreviewScreenId = "zalo" | "messenger" | "instagram" | "facebook"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {

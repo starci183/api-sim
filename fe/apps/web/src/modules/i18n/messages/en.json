@@ -887,6 +887,10 @@
             "picture": {
               "label": "Your own picture",
               "hint": "Used instead of the sample, 1 MB at most."
+            },
+            "quickReply": {
+              "label": "Quick reply",
+              "hint": "The payload of the button the customer tapped."
             }
           }
         },
@@ -945,6 +949,10 @@
             "image": {
               "label": "Add a sample picture",
               "hint": "The post carries a picture."
+            },
+            "picture": {
+              "label": "Picture of the post",
+              "hint": "Used instead of the sample, 1 MB at most."
             }
           }
         },
@@ -958,6 +966,10 @@
         },
         "verify": {
           "label": "Verify the webhook"
+        },
+        "likes": {
+          "label": "Like a post",
+          "role": "Customer liking a post"
         }
       },
       "google": {
@@ -1919,6 +1931,10 @@
         "size": "Do you still have the T-shirt in M?",
         "hours": "What time do you open?",
         "picture": "Send a picture"
+      },
+      "meta": {
+        "size": "Do you still have the T-shirt in M?",
+        "hours": "What time do you open?"
       }
     },
     "calls": {
@@ -1930,6 +1946,29 @@
         "user": "App read the customer's profile",
         "read": "App read the account's data",
         "permission": "App opened the permission page"
+      },
+      "meta": {
+        "message": "App answered the customer",
+        "write": "App wrote to Meta",
+        "remove": "App removed something at Meta",
+        "read": "App read data",
+        "typing": "App is typing",
+        "seen": "App has seen it",
+        "picture": "App sent a picture",
+        "buttons": "App sent buttons",
+        "post": "App published a post",
+        "comment": "App replied to a comment",
+        "profile": "App read a customer's profile",
+        "hide": "App hid or showed a comment",
+        "subscribe": "App subscribed to webhooks"
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Screens of Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Facebook Page"
       }
     },
     "setup": {
@@ -2153,7 +2192,6 @@
       "unfollow": "Unfollow",
       "info": "Info",
       "profile": "View profile",
-      "sent": "{minutes, plural, =0 {Sent just now} other {Sent #m ago}}",
       "thread": "Messenger chat",
       "add": "More",
       "camera": "Take a picture",
@@ -2162,7 +2200,62 @@
       "placeholder": "Message",
       "emoji": "Emoji",
       "like": "Like",
-      "send": "Send"
+      "send": "Send",
+      "typing": "The Page is typing",
+      "seen": "Seen by the Page",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "sentNow": "Sent",
+      "screen": "Messenger"
+    },
+    "instagram": {
+      "back": "Back",
+      "call": "Audio call",
+      "video": "Video call",
+      "profile": "View profile",
+      "thread": "Messages",
+      "camera": "Camera",
+      "record": "Voice message",
+      "picture": "Send a picture",
+      "emoji": "Stickers",
+      "placeholder": "Message...",
+      "send": "Send",
+      "typing": "Typing",
+      "seen": "Seen",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "facts": "{followers} followers",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Back",
+      "search": "Search",
+      "more": "More options",
+      "followers": "followers",
+      "message": "Message",
+      "follow": "Follow",
+      "tabs": "Page sections",
+      "posts": "Posts",
+      "about": "About",
+      "photos": "Photos",
+      "empty": "This Page has no posts yet.",
+      "like": "Like",
+      "comment": "Comment",
+      "share": "Share",
+      "photo": "Picture of the post",
+      "cover": "Cover picture",
+      "sheet": "Comments",
+      "close": "Close comments",
+      "author": "Author",
+      "reply": "Reply",
+      "cancel": "Cancel",
+      "write": "Write a comment...",
+      "send": "Send comment",
+      "answering": "Replying to {name}",
+      "comments": "{count, plural, one {# comment} other {# comments}}",
+      "screen": "Facebook Page"
     }
   },
   "preview": {
@@ -2194,6 +2287,12 @@
       "kind": "Shop",
       "greeting": "The shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Facebook Page"
+    }
   }
 }
