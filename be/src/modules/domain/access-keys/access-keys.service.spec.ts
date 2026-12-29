@@ -1,15 +1,15 @@
 import { Test } from "@nestjs/testing"
 import { FakeClock, fakeTransaction, mock, mockEntityManager } from "@starci/jest-preset"
 import { isTransactionManager } from "@starci/jest-preset/entity-manager"
-import { IsNull } from "typeorm"
+import { IsNull, LessThan, Not } from "typeorm"
 import {
     accessKey,
     ACCESS_KEYS_NOW,
     KEY_ID,
     KEY_OWNER,
     KEY_SESSION,
-    KEY_STRANGER,
     keyInsertion,
+    STRANGER_SESSION,
 } from "@tests/fixtures/builders/access-keys.builder"
 import { IdentitySignInService } from "@modules/domain/identity"
 import { CLOCK } from "@modules/platform/clock"
@@ -20,6 +20,7 @@ import { AccessKeyEntity } from "./persistence/entities"
 
 const build = async () => {
     const entityManager = mockEntityManager()
+    fakeTransaction(entityManager)
     entityManager.update.mockResolvedValue({ affected: 1, raw: [], generatedMaps: [] })
     const signIn = mock<IdentitySignInService>()
     const moduleRef = await Test.createTestingModule({
@@ -38,11 +39,11 @@ describe("AccessKeysService.list", () => {
         const { keys, entityManager } = await build()
         entityManager.find.mockResolvedValue([accessKey()])
 
-        const page = await keys.list(KEY_STRANGER, {})
+        const page = await keys.list(STRANGER_SESSION, {})
 
         expect(entityManager.find).toHaveBeenCalledWith(
             AccessKeyEntity,
-            expect.objectContaining({ where: { userId: KEY_STRANGER } }),
+            expect.objectContaining({ where: { userId: STRANGER_SESSION.id } }),
         )
         expect(JSON.stringify(page)).not.toContain("a".repeat(64))
         expect(page.nextCursor).toBeNull()
@@ -52,17 +53,26 @@ describe("AccessKeysService.list", () => {
         const { keys, entityManager } = await build()
         entityManager.find.mockResolvedValue([accessKey(), accessKey({ id: "other" })])
 
-        const page = await keys.list(KEY_OWNER, { limit: 1 })
+        const page = await keys.list(KEY_SESSION, { limit: 1 })
 
         expect(page.items).toHaveLength(1)
         expect(page.nextCursor).toBe(ACCESS_KEYS_NOW)
+    })
+
+    it("reads no key for a session that has ended, though its access token still counts", async () => {
+        const { keys, entityManager, signIn } = await build()
+        signIn.holdSession.mockRejectedValue(new Error("ended"))
+
+        await expect(keys.list(KEY_SESSION, {})).rejects.toThrow("ended")
+
+        expect(signIn.holdSession).toHaveBeenCalledWith(expect.anything(), KEY_SESSION)
+        expect(entityManager.find).not.toHaveBeenCalled()
     })
 })
 
 describe("AccessKeysService.create", () => {
     it("answers the key once and stores only its hash, in a free place", async () => {
         const { keys, entityManager } = await build()
-        fakeTransaction(entityManager)
         const { query, insert } = keyInsertion([{ id: KEY_ID }])
         entityManager.find.mockResolvedValue([accessKey({ slot: 1 })])
         entityManager.createQueryBuilder.mockReturnValue(query)
@@ -77,7 +87,6 @@ describe("AccessKeysService.create", () => {
 
     it("makes no key for a session that has ended, though its access token still counts", async () => {
         const { keys, entityManager, signIn } = await build()
-        fakeTransaction(entityManager)
         signIn.holdSession.mockRejectedValue(new Error("ended"))
 
         await expect(keys.create(KEY_SESSION, "laptop")).rejects.toThrow("ended")
@@ -89,7 +98,6 @@ describe("AccessKeysService.create", () => {
 
     it("refuses an eleventh live key", async () => {
         const { keys, entityManager } = await build()
-        fakeTransaction(entityManager)
         entityManager.find.mockResolvedValue(Array.from({ length: 10 }, (_, index) => accessKey({ slot: index + 1 })))
 
         await expect(keys.create(KEY_SESSION, "one more")).rejects.toMatchObject({
@@ -99,7 +107,6 @@ describe("AccessKeysService.create", () => {
 
     it("refuses a place taken by a call made at the same time", async () => {
         const { keys, entityManager } = await build()
-        fakeTransaction(entityManager)
         entityManager.find.mockResolvedValue([])
         entityManager.createQueryBuilder.mockReturnValue(keyInsertion([]).query)
 
@@ -116,9 +123,9 @@ describe("AccessKeysService.create", () => {
 describe("AccessKeysService.revoke", () => {
     it("revokes a key of the caller and frees its place", async () => {
         const { keys, entityManager } = await build()
-        entityManager.update.mockResolvedValue({ affected: 1, raw: [], generatedMaps: [] })
+        entityManager.find.mockResolvedValue([])
 
-        await expect(keys.revoke(KEY_OWNER, KEY_ID)).resolves.toEqual({ status: "ok" })
+        await expect(keys.revoke(KEY_SESSION, KEY_ID)).resolves.toEqual({ status: "ok" })
         expect(entityManager.update).toHaveBeenCalledWith(
             AccessKeyEntity,
             { id: KEY_ID, userId: KEY_OWNER, revokedAt: IsNull() },
@@ -126,15 +133,60 @@ describe("AccessKeysService.revoke", () => {
         )
     })
 
+    it("drops the revoked keys older than the newest 20 of the caller, in the transaction of the revoke", async () => {
+        const { keys, entityManager } = await build()
+        const oldest = new Date("2026-01-02T00:00:00.000Z")
+        const kept = Array.from({ length: 20 }, () => accessKey({ revokedAt: new Date(ACCESS_KEYS_NOW) }))
+        entityManager.delete.mockResolvedValue({ affected: 1, raw: [] })
+        entityManager.find.mockResolvedValue([...kept.slice(1), accessKey({ revokedAt: oldest })])
+
+        await keys.revoke(KEY_SESSION, KEY_ID)
+
+        expect(entityManager.find).toHaveBeenCalledWith(
+            AccessKeyEntity,
+            expect.objectContaining({
+                where: { userId: KEY_OWNER, revokedAt: Not(IsNull()) },
+                order: { revokedAt: "DESC" },
+                take: 20,
+            }),
+        )
+        expect(entityManager.delete).toHaveBeenCalledWith(AccessKeyEntity, {
+            userId: KEY_OWNER,
+            revokedAt: LessThan(oldest),
+        })
+        expect(entityManager.transaction).toHaveBeenCalledTimes(1)
+    })
+
+    it("drops nothing while the caller has fewer revoked keys", async () => {
+        const { keys, entityManager } = await build()
+        entityManager.find.mockResolvedValue([accessKey({ revokedAt: new Date(ACCESS_KEYS_NOW) })])
+
+        await keys.revoke(KEY_SESSION, KEY_ID)
+
+        expect(entityManager.delete).not.toHaveBeenCalled()
+    })
+
+    it("revokes no key for a session that has ended, though its access token still counts", async () => {
+        const { keys, entityManager, signIn } = await build()
+        signIn.holdSession.mockRejectedValue(new Error("ended"))
+
+        await expect(keys.revoke(KEY_SESSION, KEY_ID)).rejects.toThrow("ended")
+
+        expect(signIn.holdSession).toHaveBeenCalledWith(expect.anything(), KEY_SESSION)
+        expect(entityManager.update).not.toHaveBeenCalled()
+    })
+
     it("does not find another person's key", async () => {
         const { keys, entityManager } = await build()
         entityManager.update.mockResolvedValue({ affected: 0, raw: [], generatedMaps: [] })
         entityManager.findOne.mockResolvedValue(null)
 
-        await expect(keys.revoke(KEY_STRANGER, KEY_ID)).rejects.toMatchObject({ code: AccessKeysErrorCode.NotFound })
+        await expect(keys.revoke(STRANGER_SESSION, KEY_ID)).rejects.toMatchObject({
+            code: AccessKeysErrorCode.NotFound,
+        })
         expect(entityManager.findOne).toHaveBeenCalledWith(
             AccessKeyEntity,
-            expect.objectContaining({ where: { id: KEY_ID, userId: KEY_STRANGER } }),
+            expect.objectContaining({ where: { id: KEY_ID, userId: STRANGER_SESSION.id } }),
         )
     })
 
@@ -143,8 +195,8 @@ describe("AccessKeysService.revoke", () => {
         entityManager.update.mockResolvedValue({ affected: 0, raw: [], generatedMaps: [] })
         entityManager.findOne.mockResolvedValue(accessKey({ revokedAt: new Date(ACCESS_KEYS_NOW) }))
 
-        await expect(keys.revoke(KEY_OWNER, KEY_ID)).resolves.toEqual({ status: "ok" })
-        await expect(keys.revoke(KEY_OWNER, "nope")).rejects.toMatchObject({ code: AccessKeysErrorCode.NotFound })
+        await expect(keys.revoke(KEY_SESSION, KEY_ID)).resolves.toEqual({ status: "ok" })
+        await expect(keys.revoke(KEY_SESSION, "nope")).rejects.toMatchObject({ code: AccessKeysErrorCode.NotFound })
     })
 })
 

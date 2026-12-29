@@ -26,8 +26,12 @@ export const KEY_SESSION: Principal = {
     role: "authenticated",
     sessionId: "00000000-0000-4000-8000-00000000000b",
 }
-/** Another account. */
-export const KEY_STRANGER = "00000000-0000-4000-8000-000000000002"
+/** Another account, signed in. */
+export const STRANGER_SESSION: Principal = {
+    id: "00000000-0000-4000-8000-000000000002",
+    role: "authenticated",
+    sessionId: "00000000-0000-4000-8000-00000000000c",
+}
 /** The id of the sample key. */
 export const KEY_ID = "00000000-0000-4000-8000-00000000000a"
 

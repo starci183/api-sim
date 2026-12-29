@@ -21,6 +21,8 @@ export const ACCESS_KEY_PREFIX = "apisim_"
 const NAME_MAX = 60
 const LIVE_MAX = 10
 const PAGE_MAX = 100
+/** How many revoked keys of a person stay to be read; the older ones are dropped. */
+const REVOKED_KEPT = 20
 /** A use is written at most this often, so a busy client does not write on every call. */
 const USE_PRECISION_MS = 60_000
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -38,17 +40,20 @@ export class AccessKeysService {
         private readonly signIn: IdentitySignInService,
     ) {}
 
-    /** The keys of one account, the newest first. */
-    async list(userId: string, query: AccessKeyPageQuery): Promise<AccessKeyPage> {
+    /** The keys of the caller, the newest first. A session that has ended reads none, though its access token still counts. */
+    async list(owner: Principal, query: AccessKeyPageQuery): Promise<AccessKeyPage> {
         const limit = Math.min(Math.max(query.limit ?? PAGE_MAX, 1), PAGE_MAX)
         const before = query.cursor === undefined ? undefined : new Date(query.cursor)
-        const rows = await this.entityManager.find(AccessKeyEntity, {
-            where: {
-                userId,
-                ...(before === undefined || Number.isNaN(before.getTime()) ? {} : { createdAt: LessThan(before) }),
-            },
-            order: { createdAt: "DESC" },
-            take: limit + 1,
+        const rows = await this.entityManager.transaction(async (manager) => {
+            await this.signIn.holdSession(manager, owner)
+            return await manager.find(AccessKeyEntity, {
+                where: {
+                    userId: owner.id,
+                    ...(before === undefined || Number.isNaN(before.getTime()) ? {} : { createdAt: LessThan(before) }),
+                },
+                order: { createdAt: "DESC" },
+                take: limit + 1,
+            })
         })
         const items = rows.slice(0, limit).map((row) => accessKeyView(row))
         return { items, nextCursor: rows.length > limit ? (items.at(-1)?.createdAt ?? null) : null }
@@ -97,18 +102,38 @@ export class AccessKeysService {
         })
     }
 
-    /** Revokes a key of the account; a key already revoked stays so, and another person's key is not found. */
-    async revoke(userId: string, id: string): Promise<AccessKeyRevoked> {
+    /**
+     * Revokes a key of the caller; a key already revoked stays so, and another person's key is not found. A session that has ended revokes
+     * none. Of the revoked keys the newest 20 stay.
+     */
+    async revoke(owner: Principal, id: string): Promise<AccessKeyRevoked> {
         if (!UUID.test(id)) throw notFound()
-        const revoked = await this.entityManager.update(
-            AccessKeyEntity,
-            { id, userId, revokedAt: IsNull() },
-            { revokedAt: this.clock.now(), slot: null },
-        )
-        if ((revoked.affected ?? 0) > 0) return { status: "ok" }
-        const own = await this.entityManager.findOne(AccessKeyEntity, { select: { id: true }, where: { id, userId } })
-        if (own === null) throw notFound()
-        return { status: "ok" }
+        const userId = owner.id
+        return await this.entityManager.transaction(async (manager): Promise<AccessKeyRevoked> => {
+            await this.signIn.holdSession(manager, owner)
+            const revoked = await manager.update(
+                AccessKeyEntity,
+                { id, userId, revokedAt: IsNull() },
+                { revokedAt: this.clock.now(), slot: null },
+            )
+            if ((revoked.affected ?? 0) > 0) await this.dropOldRevoked(manager, userId)
+            else {
+                const own = await manager.findOne(AccessKeyEntity, { select: { id: true }, where: { id, userId } })
+                if (own === null) throw notFound()
+            }
+            return { status: "ok" }
+        })
+    }
+
+    private async dropOldRevoked(manager: EntityManager, userId: string): Promise<void> {
+        const kept = await manager.find(AccessKeyEntity, {
+            select: { id: true, revokedAt: true },
+            where: { userId, revokedAt: Not(IsNull()) },
+            order: { revokedAt: "DESC" },
+            take: REVOKED_KEPT,
+        })
+        const oldest = kept.length < REVOKED_KEPT ? undefined : kept.at(-1)?.revokedAt
+        if (oldest) await manager.delete(AccessKeyEntity, { userId, revokedAt: LessThan(oldest) })
     }
 
     /** The stored record of a key id, for the verifier; null when there is none. */
