@@ -1,4 +1,4 @@
-import { Fragment } from "@starci/grammar/common"
+import { Fragment, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneButton } from "@/components/composites/PhoneButton"
 import { PhoneForm } from "@/components/frames/PhoneForm"
@@ -48,10 +48,15 @@ export interface ZaloWords {
 
 /** What the chat shows. */
 export interface ZaloPhoneView {
+    /** The heading over the phone, when it stands beside settings. */
+    readonly heading?: string | undefined
     readonly words: ZaloWords
     readonly account: string
     /** Two letters that stand for the picture of the account. */
     readonly initials: string
+    /** The address of the account's picture, when it has one. */
+    readonly picture?: string | undefined
+    readonly isVerified: boolean
     readonly isFollowing: boolean
     readonly welcome?: ZaloWelcome
     /** The messages in the order they were said, those one side wrote in a row together. */
@@ -81,7 +86,7 @@ const Header = ({ props }: Pick<ZaloPhoneBaseProps, "props">): ReactElement => (
         <div className={ZALO_PHONE.title}>
             <div className={ZALO_PHONE.name}>
                 {props.account}
-                <PhoneGlyph name="zalo/verified" label={props.words.verified} />
+                {props.isVerified ? <PhoneGlyph name="zalo/verified" label={props.words.verified} /> : null}
             </div>
             <div className={ZALO_PHONE.kind}>{props.words.accountKind}</div>
         </div>
@@ -113,7 +118,7 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
                     <div key={group[0]?.id} className={ZALO_PHONE.group} data-side={group[0]?.side}>
                         {group[0]?.side === "account" ? (
                             <span className={ZALO_PHONE.avatar}>
-                                <PhoneFace initials={props.initials} size={24} isRinged />
+                                <PhoneFace initials={props.initials} picture={props.picture} size={24} isRinged />
                             </span>
                         ) : null}
                         {group.map((message, index) => (
@@ -179,4 +184,12 @@ const ZaloPhoneFace = ({ props, on }: ZaloPhoneBaseProps): ReactElement => (
 )
 
 /** Draws the chat with a Zalo Official Account as the person who writes to it sees it, on the screen of an iPhone. */
-export const ZaloPhoneBase = (props: ZaloPhoneBaseProps): ReactElement => <ZaloPhoneFace {...props} />
+export const ZaloPhoneBase = (props: ZaloPhoneBaseProps): ReactElement => {
+    if (props.props.heading === undefined) return <ZaloPhoneFace {...props} />
+    return (
+        <Stack gap="row">
+            <Text role="title.section">{props.props.heading}</Text>
+            <ZaloPhoneFace {...props} />
+        </Stack>
+    )
+}
