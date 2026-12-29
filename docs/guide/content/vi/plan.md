@@ -82,7 +82,7 @@ Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor
 
 ### Đăng nhập và hồ sơ
 
-Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, đăng ký xong là vào được ngay, không có thư xác nhận. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
+Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, đăng ký xong là vào được ngay. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
 
 Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký. Endpoint của các hãng chỉ kiểm token giả của hãng.
 

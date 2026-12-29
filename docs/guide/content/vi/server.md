@@ -19,7 +19,7 @@ Các địa chỉ hãng được tạo từ `SIM_VENDOR_DOMAIN=api-sim.starci.or
 
 - **Mọi người trên máy chủ đó dùng chung một bộ dữ liệu giả lập.** Người khác có thể thấy dữ liệu bạn tạo, đổi chế độ hoặc reset.
 - **Không bao giờ nhập khoá thật hay dữ liệu khách hàng.**
-- Tài khoản mới dùng được ngay sau khi đăng ký, không có thư xác nhận.
+- Tài khoản mới dùng được ngay sau khi đăng ký.
 - Script đăng nhập tại `https://api.api-sim.starci.org/auth/login` với `Origin: https://api-sim.starci.org`, rồi gọi `https://api-sim.starci.org/_sim/...` kèm token ([cách làm](./control-api.md#đăng-nhập-từ-script)).
 - Chỉ có `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký. Người vận hành đặt giá trị này.
 - Endpoint của các hãng chỉ kiểm token giả của hãng, không cần tài khoản api-sim.

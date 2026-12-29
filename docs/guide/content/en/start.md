@@ -53,10 +53,10 @@ Every `/_sim` call except `/_sim/health` needs the token of an account (see the 
 
 1. Open <http://localhost:4900>, press the button that opens the tool to reach sign-in, then choose sign up.
 2. Enter an email and a password (at least 8 characters). This account belongs to api-sim only, so use a password you use nowhere else.
-3. Submit the form. The account works at once and you are signed in; there is no confirmation mail. The screens are in Vietnamese; English is under `/en`.
+3. Submit the form. The account works at once and you are signed in. The screens are in Vietnamese; English is under `/en`.
 
 - An email has one account. Signing up with it again is refused.
-- There is no forgotten password screen. If you lose the password, sign up with another email.
+- A lost password cannot be reset. If you lose it, sign up with another email.
 - api-sim does not check that an email is yours. If the server offers Google sign-in and the real owner of the email comes in that way, the account is theirs: the password, the sessions and the access keys made before are revoked.
 
 `AUTH_SIGNUP_ALLOWED` limits who may sign up: empty means anyone, `none` closes sign-up, anything else is a comma-separated list of emails.

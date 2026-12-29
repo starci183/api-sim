@@ -53,10 +53,10 @@ Mọi lời gọi `/_sim`, trừ `/_sim/health`, cần token của một tài kh
 
 1. Mở <http://localhost:4900>, bấm nút mở công cụ để tới trang đăng nhập, rồi chọn đăng ký.
 2. Nhập email và mật khẩu (ít nhất 8 ký tự). Đây là tài khoản của riêng api-sim, hãy đặt mật khẩu không dùng ở nơi khác.
-3. Gửi form. Tài khoản dùng được ngay và bạn đã đăng nhập, không có thư xác nhận nào.
+3. Gửi form. Tài khoản dùng được ngay và bạn đã đăng nhập.
 
 - Mỗi email chỉ có một tài khoản. Đăng ký lại bằng email đó sẽ bị từ chối.
-- Không có chức năng quên mật khẩu. Mất mật khẩu thì đăng ký tài khoản mới bằng email khác.
+- Không đặt lại được mật khẩu đã mất. Khi đó, hãy đăng ký tài khoản mới bằng email khác.
 - api-sim không kiểm tra email có phải của bạn hay không. Nếu máy chủ bật đăng nhập Google và chủ thật của email đăng nhập bằng cách đó, tài khoản thuộc về họ: mật khẩu, các phiên đăng nhập và khoá truy cập tạo trước đó đều bị huỷ.
 
 Biến `AUTH_SIGNUP_ALLOWED` giới hạn ai được đăng ký: để trống là ai cũng được, `none` là đóng, còn lại là danh sách email cách nhau bằng dấu phẩy.

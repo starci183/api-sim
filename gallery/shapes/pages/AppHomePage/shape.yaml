@@ -20,9 +20,8 @@ shapes:
     loading: false
 considered:
   - {
-      option: Quên mật khẩu và gửi lại thư xác nhận,
+      option: Trang đặt lại mật khẩu,
       chosen: false,
-      why: Công cụ không gửi thư nào,
-      nên không có gì để gửi lại,
+      why: "Công cụ không gửi thư nào, nên không có cách đặt lại mật khẩu đã mất",
     }
 review: null

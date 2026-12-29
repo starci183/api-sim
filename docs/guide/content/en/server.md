@@ -19,7 +19,7 @@ The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 
 - **Everybody on that server shares one set of simulation data.** Others can see what you create, switch modes or reset it.
 - **Never enter a real key or customer data.**
-- A new account works right after sign-up; there is no confirmation mail.
+- A new account works right after sign-up.
 - A script signs in at `https://api.api-sim.starci.org/auth/login` with `Origin: https://api-sim.starci.org`, then calls `https://api-sim.starci.org/_sim/...` with the token ([how](./control-api.md#sign-in-from-a-script)).
 - Only `AUTH_SIGNUP_ALLOWED` decides who may sign up. The operator sets it.
 - Vendor endpoints only check the vendor's simulated token; they need no api-sim account.
