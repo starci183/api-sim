@@ -1,6 +1,6 @@
 import type { SepayAccount, SepayState, SepayTransaction } from "./sepay.contracts"
 import { apiAmount, vietnamTime } from "./sepay-format.policy"
-import { SEPAY_ACCOUNT_CREATED_AT, SEPAY_BANKS, SEPAY_SHOP } from "./sepay.templates"
+import { SEPAY_ACCOUNT_CREATED_AT, SEPAY_BANKS } from "./sepay.templates"
 
 const TRANSACTION_LIMIT = 5000
 const ACCOUNT_LIMIT = 100
@@ -108,7 +108,7 @@ export const accountRow = (state: SepayState, account: SepayAccount): object => 
         account_number: account.accountNumber,
         accumulated: apiAmount(account.balance),
         last_transaction: lastTransferAt(state, account.id),
-        label: SEPAY_SHOP,
+        label: account.label,
         active: "1",
         created_at: SEPAY_ACCOUNT_CREATED_AT,
         bank_short_name: account.bank,

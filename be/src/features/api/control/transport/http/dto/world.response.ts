@@ -38,6 +38,8 @@ export class WorldCheckResponse {
     @ApiProperty() readonly posts!: number
     /** How many conversations. */
     @ApiProperty() readonly conversations!: number
+    /** How many reviews. */
+    @ApiProperty() readonly reviews!: number
     /** How many transfers. */
     @ApiProperty() readonly transactions!: number
     /** Whether it brings keys along. */

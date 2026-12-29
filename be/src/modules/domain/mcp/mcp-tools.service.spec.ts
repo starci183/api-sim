@@ -14,6 +14,7 @@ import {
 } from "@modules/platform/simulation"
 import { SCENARIOS, type ScenarioRunView, type ScenariosService } from "@modules/domain/scenarios"
 import { MCP_TEXT_MAX } from "./mcp-result.mapper"
+import { McpShopToolsService } from "./mcp-shop-tools.service"
 import { McpToolsService } from "./mcp-tools.service"
 
 /** A run that has just begun. */
@@ -35,6 +36,8 @@ const build = async () => {
     const actions = mock<ControlActionService>()
     const profiles = mock<ControlProfileService>()
     const scenarios = mock<ScenariosService>()
+    const shops = mock<McpShopToolsService>()
+    shops.tools.mockReturnValue([])
     const errors = mock<ErrorsService>()
     errors.describe.mockReturnValue({ code: "ERRORS_INTERNAL", kind: "internal", status: 500, params: {} })
     errors.text.mockReturnValue("Something went wrong.")
@@ -48,13 +51,14 @@ const build = async () => {
             { provide: CONTROL_ACTION, useValue: actions },
             { provide: CONTROL_PROFILE, useValue: profiles },
             { provide: SCENARIOS, useValue: scenarios },
+            { provide: McpShopToolsService, useValue: shops },
             { provide: ERRORS_SERVICE, useValue: errors },
             { provide: REQUEST_LOCALE, useValue: locale },
         ],
     }).compile()
     const tools = moduleRef.get(McpToolsService).tools("en")
     const run = (name: string, input: unknown) => tools.find((one) => one.name === name)?.run(input)
-    return { tools, run, view, setup, scenarios }
+    return { tools, run, view, setup, scenarios, actions }
 }
 
 describe("McpToolsService.tools", () => {
@@ -103,6 +107,27 @@ describe("McpToolsService.tools", () => {
         await run("read_log", { q: "orders", failed: true })
 
         expect(view.lines).toHaveBeenCalledWith({ q: "orders", failed: true, limit: 20 })
+    })
+
+    it("runs an action at the shop it names, and at the first shop when it names none", async () => {
+        const { run, actions } = await build()
+        actions.run.mockResolvedValue({ deliveryIds: [], result: null })
+
+        await run("run_action", { vendor: "sepay", action: "transfers", shop: "second", account: "0000777701" })
+        await run("run_action", { vendor: "sepay", action: "transfers" })
+
+        expect(actions.run.mock.calls.map(([, , , choice]) => choice)).toEqual([
+            { shop: "second", account: "0000777701" },
+            { shop: undefined, account: undefined },
+        ])
+    })
+
+    it("resets one shop when it is named", async () => {
+        const { run, setup } = await build()
+
+        await run("reset_data", { shop: "second" })
+
+        expect(setup.reset).toHaveBeenCalledWith({ shop: "second" })
     })
 
     it("says nothing internal of an unexpected failure", async () => {

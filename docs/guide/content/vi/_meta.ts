@@ -5,6 +5,7 @@ export default {
     webhooks: "Webhook",
     modes: "Các chế độ",
     vendors: "Nhà cung cấp",
+    shops: "Cửa hàng",
     "control-api": "API điều khiển",
     mcp: "MCP cho trợ lý AI",
     server: "Máy chủ công khai",

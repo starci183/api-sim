@@ -4,6 +4,8 @@ Giả lập đăng nhập OAuth/OpenID, Calendar, Drive, Sheets và đánh giá 
 
 Địa chỉ trên máy: `http://127.0.0.1:4913`. Công khai: `https://google.api-sim.starci.org`.
 
+Mỗi [cửa hàng](../shops.md) thêm vào có khoá, địa chỉ webhook và dữ liệu riêng ở đây, nên những gì ứng dụng ghi vào lịch hay Drive của một người thì chỉ ứng dụng của cửa hàng đó thấy; thêm `?shop=<id>` vào các lời gọi `/_sim` bên dưới.
+
 ## Cài đặt
 
 Mở **Google** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Ô **Địa chỉ webhook** không dùng cho Google: thông báo đi đến địa chỉ app đưa khi tạo kênh watch.
@@ -44,7 +46,7 @@ Mở **Google** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu
 Google chia các lời gọi này ra ba tên miền, ở đây đều về cùng một địa chỉ giả lập: `mybusinessaccountmanagement.googleapis.com` (tài khoản), `mybusinessbusinessinformation.googleapis.com` (địa điểm) và `mybusiness.googleapis.com` (đánh giá, bản 4.9). Xin scope `https://www.googleapis.com/auth/business.manage` ngay trong lần đăng nhập với Calendar, Drive và Sheets. Scope cũ `plus.business.manage` chỉ mở các lời gọi về đánh giá.
 
 1. `GET /v1/accounts` trả `accounts[].name` dạng `accounts/{a}`. Mỗi người có đúng một tài khoản cá nhân.
-2. `GET /v1/accounts/{a}/locations?readMask=name,title` trả `locations[].name` dạng `locations/{l}`, không kèm tài khoản. Địa điểm mẫu thuộc `an@example.test`; hồ sơ khác nhận `{}`.
+2. `GET /v1/accounts/{a}/locations?readMask=name,title` trả `locations[].name` dạng `locations/{l}`, không kèm tài khoản. Địa điểm mẫu thuộc `an@example.test`; hồ sơ khác nhận `{}`. Địa điểm của mỗi [cửa hàng](../shops.md) khác thuộc về người đăng nhập vào ứng dụng của cửa hàng đó. Tên, số điện thoại và địa chỉ lấy theo những gì cửa hàng hiện ở `google`.
 3. `GET /v4/accounts/{a}/locations/{l}/reviews?pageSize=50&orderBy=updateTime desc` trả `reviews`, `averageRating`, `totalReviewCount`, và `nextPageToken` khi còn trang sau. Hai cách xếp còn lại là `rating` và `rating desc`.
 4. `PUT /v4/accounts/{a}/locations/{l}/reviews/{reviewId}/reply` với `{"comment"}` ghi câu trả lời; gọi lần nữa thì thay câu cũ. Tối đa 4096 **byte** UTF-8, tức khoảng 1400 đến 4000 chữ cái tiếng Việt; dài hơn thì nhận 400, còn đánh giá đã bị khách xoá thì nhận 404.
 

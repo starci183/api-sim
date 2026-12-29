@@ -83,6 +83,12 @@ export const GOOGLE_BUSINESS_HOSTS = {
     reviews: "mybusiness.googleapis.com",
 } as const
 
+/** The id of the built-in shop. */
+export const GOOGLE_SAMPLE_SHOP = "tiem-mau"
+
+/** The location of the built-in shop. */
+export const GOOGLE_LOCATION_ID = "10000000000000000001"
+
 /** The time zone of every sample calendar. */
 export const GOOGLE_TIME_ZONE = "Asia/Ho_Chi_Minh"
 

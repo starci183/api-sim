@@ -53,7 +53,7 @@ export interface ZaloPhoneView {
     /** Two letters that stand for the picture of the account. */
     readonly initials: string
     /** The address of the account's picture, when it has one. */
-    readonly picture?: string | undefined
+    readonly picture?: string | null
     readonly isVerified: boolean
     readonly isFollowing: boolean
     readonly welcome?: ZaloWelcome
@@ -116,7 +116,12 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
                     <div key={group[0]?.id} className={ZALO_PHONE.group} data-side={group[0]?.side}>
                         {group[0]?.side === "account" ? (
                             <span className={ZALO_PHONE.avatar}>
-                                <PhoneFace initials={props.initials} picture={props.picture} size={24} isRinged />
+                                <PhoneFace
+                                    initials={props.initials}
+                                    picture={props.picture ?? null}
+                                    size={24}
+                                    isRinged
+                                />
                             </span>
                         ) : null}
                         {group.map((message, index) => (

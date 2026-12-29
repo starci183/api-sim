@@ -92,19 +92,6 @@ export type {
 } from "./mcp"
 export type { PhoneScreen, SidedMessage } from "./phone"
 export type {
-    MetaChatApp,
-    MetaPhoneConversation,
-    MetaPhonePost,
-    PhoneChatMessage,
-    PhoneChatTalk,
-    PhoneFaceView,
-    PhoneComment,
-    PhoneCountedPost,
-    PhonePerson,
-    PhonePost,
-    PhoneReply,
-} from "./meta-phone"
-export type {
     SetupEditorKind,
     SetupEditorView,
     SetupEditorWords,
@@ -119,5 +106,18 @@ export type {
     WorldProblem,
     WorldReport,
 } from "./shop"
+export type {
+    MetaChatApp,
+    MetaPhoneConversation,
+    MetaPhonePost,
+    PhoneChatMessage,
+    PhoneChatTalk,
+    PhoneFaceView,
+    PhoneComment,
+    PhoneCountedPost,
+    PhonePerson,
+    PhonePost,
+    PhoneReply,
+} from "./meta-phone"
 export type { SimulationPush, SimulationPushType } from "./activity"
 export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"

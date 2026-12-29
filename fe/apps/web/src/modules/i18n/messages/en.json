@@ -750,7 +750,13 @@
         "replay_webhook": "Send one delivery again",
         "move_clock": "Move the clock forward, or back to the real time",
         "create_profile": "Add an invented person",
-        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation"
+        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation",
+        "list_shops": "The shops and what each shows at every vendor",
+        "create_shop": "Add a shop with keys and a webhook address of its own",
+        "update_shop": "Change the name, pictures or description of a shop at one vendor",
+        "delete_shop": "Delete a shop with its data and keys",
+        "load_world": "Replace all data with a file, or only check that file",
+        "load_sample_world": "Forget the loaded file and return to the built-in sample"
       }
     },
     "firstRun": {
@@ -1845,7 +1851,7 @@
       "restore": "Back to real time",
       "reset": "Clear {vendor}'s data",
       "resetTitle": "Clear {vendor}'s data?",
-      "resetDescription": "{vendor}'s test data and log go back to the start, for everyone who shares this installation. This cannot be undone.",
+      "resetDescription": "{vendor}'s test data and log at the shop you are looking at go back to the start, for everyone who shares this installation. This cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",
@@ -2005,8 +2011,7 @@
             "hint": "Top of the OA page"
           },
           "name": {
-            "title": "OA name",
-            "hint": ""
+            "title": "OA name"
           },
           "greeting": {
             "title": "Greeting",
@@ -2017,16 +2022,13 @@
             "hint": "Yellow tick beside the OA name"
           },
           "kind": {
-            "title": "Industry",
-            "hint": ""
+            "title": "Industry"
           },
           "description": {
-            "title": "About",
-            "hint": ""
+            "title": "About"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           }
         },
         "meta": {
@@ -2039,40 +2041,33 @@
             "hint": "Top of the Facebook Page"
           },
           "name": {
-            "title": "Page name",
-            "hint": ""
+            "title": "Page name"
           },
           "kind": {
-            "title": "Category",
-            "hint": ""
+            "title": "Category"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           },
           "verified": {
             "title": "Verified mark",
             "hint": "Blue tick beside the Page name"
           },
           "description": {
-            "title": "About",
-            "hint": ""
+            "title": "About"
           },
           "phone": {
-            "title": "Phone number",
-            "hint": ""
+            "title": "Phone number"
           },
           "address": {
-            "title": "Address",
-            "hint": ""
+            "title": "Address"
           },
           "greeting": {
             "title": "Greeting",
             "hint": "Shown in previews only"
           },
           "handle": {
-            "title": "Username",
-            "hint": ""
+            "title": "Username"
           }
         },
         "tiktok": {
@@ -2081,20 +2076,16 @@
             "hint": "Square picture"
           },
           "name": {
-            "title": "Name",
-            "hint": ""
+            "title": "Name"
           },
           "handle": {
-            "title": "TikTok ID",
-            "hint": ""
+            "title": "TikTok ID"
           },
           "description": {
-            "title": "Bio",
-            "hint": ""
+            "title": "Bio"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           },
           "verified": {
             "title": "Verified badge",
@@ -2103,16 +2094,13 @@
         },
         "google": {
           "name": {
-            "title": "Business name",
-            "hint": ""
+            "title": "Business name"
           },
           "phone": {
-            "title": "Phone number",
-            "hint": ""
+            "title": "Phone number"
           },
           "address": {
-            "title": "Address",
-            "hint": ""
+            "title": "Address"
           }
         },
         "telegram": {
@@ -2121,8 +2109,7 @@
             "hint": "Square picture"
           },
           "name": {
-            "title": "Bot name",
-            "hint": ""
+            "title": "Bot name"
           },
           "handle": {
             "title": "Username",
