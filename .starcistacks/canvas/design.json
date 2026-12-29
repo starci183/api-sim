@@ -1,6 +1,15 @@
 {
     "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "profiles", "vendor"],
     "pages": {
+        "preview/agoda-home": { "status": "drafted" },
+        "preview/agoda-bookings": { "status": "drafted" },
+        "preview/agoda-bookings-empty": { "status": "drafted" },
+        "preview/agoda-booking": { "status": "drafted" },
+        "preview/agoda-acknowledge": { "status": "drafted" },
+        "preview/agoda-messages": { "status": "drafted" },
+        "preview/agoda-messages-empty": { "status": "drafted" },
+        "preview/agoda-thread": { "status": "drafted" },
+        "preview/agoda-menu": { "status": "drafted" },
         "vendor/setup-zalo": { "status": "drafted" },
         "vendor/setup-zalo-390": { "status": "drafted" },
         "vendor/setup-sepay": { "status": "drafted" },
