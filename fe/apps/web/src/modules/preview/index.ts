@@ -1,5 +1,5 @@
 import "server-only"
-import type { PreviewFilling, PreviewScreenId } from "@/modules/types"
+import type { PreviewFilling, PreviewScreenId, VendorCalls } from "@/modules/types"
 import { readTelegramPreview } from "./telegram"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readSepayPreview, readSepayShopPreview } from "./sepay"
@@ -21,3 +21,13 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
 
 /** What one screen of a preview is filled with, in the reader's language. */
 export const readPreview = (screen: PreviewScreenId): Promise<PreviewFilling> => FILLINGS[screen]()
+
+/** What the calls of the app are named at every vendor, for a story that reaches several. */
+export const readVendorCalls = async (): Promise<VendorCalls> => ({
+    zalo: (await readPreview("zalo")).calls,
+    meta: (await readPreview("messenger")).calls,
+    telegram: (await readPreview("telegram")).calls,
+    sepay: (await readPreview("sepay")).calls,
+    google: (await readPreview("google")).calls,
+    tiktok: (await readPreview("tiktok")).calls,
+})

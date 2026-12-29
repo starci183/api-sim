@@ -27,8 +27,8 @@ export const DemoStories = (props: DemoStoriesProps): ReactElement | null => {
     const title = t("title")
     // the button pressed goes away with the list: the reader goes on at the run, and back at the list
     useFocusHome(stories.run === null ? "" : stories.run.title, title)
-    // one of the parts turns the page: the run at the side is there on every vendor page
-    useFollowStoryEffect(props.part === "run" ? stories.place : null)
+    // one of the parts turns the page: the run at the side is there on every vendor page. The enlarged phone changes in place
+    useFollowStoryEffect(props.part === "run" && pane !== "zoom" ? stories.place : null)
     // on a phone the list stands over the chat, where the story is about to appear
     const uncover = (): void => {
         if (pane === "traffic") close()

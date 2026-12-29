@@ -28,7 +28,7 @@ export const useWebhookViews = (
     const format = useFormatter()
     const people = useProfiles()
     const { times } = useLogWords()
-    const nameOf = useWebhookWords(vendor, state, people.profiles)
+    const nameOf = useWebhookWords(() => state, people.profiles)
     const tries = useWebhookTries(vendor)
     const lines = new Map(
         entries?.flatMap((entry) => (entry.deliveryId === null ? [] : [[entry.deliveryId, entry] as const])),

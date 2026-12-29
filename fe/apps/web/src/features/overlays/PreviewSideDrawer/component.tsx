@@ -6,12 +6,14 @@ import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
-import type { PreviewFilling } from "@/modules/types"
+import type { PreviewFilling, VendorCalls } from "@/modules/types"
 
 /** One of the two parts beside the phone, where it has no room there. */
 export interface PreviewSideDrawerView {
     readonly side: "cast" | "traffic"
     readonly filling: PreviewFilling
+    /** What the calls of the app are named, at every vendor a story may reach. */
+    readonly calls: VendorCalls
     readonly isOpen: boolean
     readonly title: string
     readonly closeLabel: string
@@ -28,13 +30,13 @@ export type PreviewSideDrawerBaseProps = {
     readonly on: PreviewSideDrawerActions
 }
 
-type SideProps = { readonly filling: PreviewFilling }
+type SideProps = { readonly filling: PreviewFilling; readonly calls: VendorCalls }
 
-const TrafficSide = ({ filling }: SideProps): ReactElement => (
+const TrafficSide = ({ filling, calls }: SideProps): ReactElement => (
     <Stack gap="section">
         <DemoStories vendor={filling.vendor} part="run" />
         <WebhookNotice vendor={filling.vendor} />
-        <PreviewTraffic vendor={filling.vendor} calls={filling.calls} />
+        <PreviewTraffic vendor={filling.vendor} calls={calls} />
         <DemoStories vendor={filling.vendor} part="list" />
         <VendorScenario vendor={filling.vendor} isCompact />
         <VendorControls vendor={filling.vendor} />
@@ -54,7 +56,7 @@ export const PreviewSideDrawerBase = ({ props, on }: PreviewSideDrawerBaseProps)
         {props.side === "cast" ? (
             <PreviewCast vendor={props.filling.vendor} quick={props.filling.quick} />
         ) : (
-            <TrafficSide filling={props.filling} />
+            <TrafficSide filling={props.filling} calls={props.calls} />
         )}
     </Drawer>
 )

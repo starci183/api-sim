@@ -170,7 +170,6 @@ const Run = ({ run, props, on }: RunProps): ReactElement => (
                         <Button onPress={on.back}>{props.words.back}</Button>
                     </>
                 )}
-                {run.phone === null ? null : <Button href={run.phone.href}>{run.phone.label}</Button>}
             </Cluster>
         </Stack>
     </SurfaceCard>
@@ -198,12 +197,7 @@ export const DemoStoriesBase = (props: DemoStoriesBaseProps): ReactElement | nul
     if (run === null && !isListed) return null
     return (
         <Stack gap="region">
-            {run === null || !isEvery ? null : (
-                <Grid kind="sections">
-                    <Run run={run} {...props} />
-                </Grid>
-            )}
-            {run === null || isEvery ? null : <Run run={run} {...props} />}
+            {run === null ? null : <Run run={run} {...props} />}
             {isListed ? (
                 <SlotView
                     slot={groups}

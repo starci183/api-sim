@@ -11,6 +11,7 @@ import {
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
+import { VendorLogo } from "@/components/leaves/VendorLogo"
 import type { DataSlot, LogDetailView, SlotLabels, TrafficRow } from "@/modules/types"
 
 /** The words around the lines. */
@@ -70,6 +71,7 @@ const Rows = ({ rows, isLoading, props, on }: RowsProps): ReactElement =>
         <ListBox
             label={props.words.title}
             inset="panel"
+            size="sm"
             selectionMode="single"
             selectionIndicator="none"
             isLoading={isLoading}
@@ -77,6 +79,7 @@ const Rows = ({ rows, isLoading, props, on }: RowsProps): ReactElement =>
                 id: row.id,
                 label: row.title,
                 description: row.time,
+                ...(row.vendor === undefined ? {} : { leading: <VendorLogo vendor={row.vendor} /> }),
                 trailing: <Badge tone={toneOf(row)}>{row.label}</Badge>,
             }))}
             selectedIds={[props.chosenId]}

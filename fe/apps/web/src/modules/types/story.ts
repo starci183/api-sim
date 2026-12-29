@@ -1,4 +1,5 @@
 import type { VendorId } from "@/modules/config"
+import type { PreviewScreenId } from "./preview"
 
 /** A text the server holds in the two languages of the screens. */
 export interface StoryText {
@@ -34,6 +35,14 @@ export type StoryStage = "waiting" | "running" | "done" | "missed" | "unconnecte
 /** What stands behind a step that was missed, or that the simulator showed a sample of. */
 export type StoryReason = "no-answer" | "app-error" | "no-failure" | "not-sent" | "nothing-there" | "refused" | "sample"
 
+/** A transfer the customer of a story makes. */
+export interface StoryPayment {
+    /** Whole dong. */
+    readonly amount: number
+    /** The text of the transfer. */
+    readonly content: string
+}
+
 /** What came of one step. */
 export interface StoryOutcome {
     readonly stage: StoryStage
@@ -41,6 +50,8 @@ export interface StoryOutcome {
     /** The status the app answered a webhook with; null when there is none to tell. */
     readonly status: number | null
     readonly reason: StoryReason | null
+    /** The transfer the step is, told some seconds before it is made; null at any other step. */
+    readonly payment: StoryPayment | null
 }
 
 /** How fast the pauses pass. */
@@ -53,6 +64,7 @@ export interface StoryRun {
     readonly shop: string
     /** The person who plays the customer. */
     readonly profile: string
+    readonly speed: StorySpeed
     readonly stage: "playing" | "finished" | "stopped" | "failed"
     /** One for each step of the story, in its order. */
     readonly steps: ReadonlyArray<StoryOutcome>
@@ -87,10 +99,22 @@ export interface StoryStepView {
     readonly took: string
 }
 
-/** The way to a phone a story moves. */
-interface StoryPhone {
-    readonly label: string
-    readonly href: string
+/** Where a story happens now: a vendor, and the phone that shows it. */
+export interface StoryScene {
+    readonly vendor: VendorId
+    readonly screen: PreviewScreenId
+    /** The vendor has several screens and the story names this one. */
+    readonly isNamed: boolean
+}
+
+/** The last transfer of a run that has begun. */
+export interface StoryTransfer extends StoryPayment {
+    /** One for each transfer of each run. */
+    readonly id: string
+    /** The customer still writes it in the app of their bank. */
+    readonly isWriting: boolean
+    /** It went through. */
+    readonly isDone: boolean
 }
 
 /** One playing of a story as it stands on the screen. */
@@ -103,8 +127,4 @@ export interface StoryRunView {
     readonly steps: ReadonlyArray<StoryStepView>
     /** The step that is being played, or the last one. */
     readonly currentId: string
-    /** The screen to look at now, at the vendor of the page; an empty string where the story shows nothing there. */
-    readonly screen: string
-    /** Null where the phone stands beside it, or where no vendor of the story has one. */
-    readonly phone: StoryPhone | null
 }
