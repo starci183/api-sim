@@ -487,3 +487,25 @@
     right: 0;
     transform: none;
 }
+
+.trip-desk__tab .hotel-unplayed summary {
+    flex-direction: column;
+    gap: 2px;
+}
+
+.trip-desk__bar div.trip-desk__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.trip-desk__segment .hotel-unplayed {
+    flex: 1;
+}
+
+.trip-desk__segment .hotel-unplayed summary {
+    justify-content: center;
+    width: 100%;
+    padding: 5px 0;
+}

@@ -2250,8 +2250,6 @@
             },
             "trip": {
                 "book": "Khách đặt phòng",
-                "change": "Khách đổi số đêm",
-                "cancel": "Khách huỷ phòng",
                 "message": "Khách nhắn giờ nhận phòng",
                 "text": "Mấy giờ mình nhận phòng được ạ?",
                 "breakfast": "Khách hỏi bữa sáng",
@@ -2259,8 +2257,6 @@
             },
             "traveloka": {
                 "book": "Khách đặt phòng",
-                "change": "Khách đổi số đêm",
-                "cancel": "Khách huỷ phòng",
                 "look": "Khách xem phòng"
             }
         },
@@ -2756,6 +2752,11 @@
                     "10": "Oct",
                     "11": "Nov",
                     "12": "Dec"
+                },
+                "aside": "Khách trên Trip.com",
+                "jobs": {
+                    "change": "Khách đổi số đêm",
+                    "cancel": "Khách huỷ phòng"
                 }
             },
             "traveloka": {
@@ -2821,6 +2822,13 @@
                     "10": "Oct",
                     "11": "Nov",
                     "12": "Dec"
+                },
+                "reference": "ID {id}",
+                "counts": "New Booking {fresh} · Canceled {canceled}",
+                "aside": "Khách trên Traveloka",
+                "jobs": {
+                    "change": "Khách đổi số đêm",
+                    "cancel": "Khách huỷ phòng"
                 }
             },
             "aside": "Việc khác"

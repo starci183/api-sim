@@ -2250,8 +2250,6 @@
             },
             "trip": {
                 "book": "Guest books a room",
-                "change": "Guest changes the nights",
-                "cancel": "Guest cancels",
                 "message": "Guest asks about check-in",
                 "text": "What time can I check in?",
                 "breakfast": "Guest asks about breakfast",
@@ -2259,8 +2257,6 @@
             },
             "traveloka": {
                 "book": "Guest books a room",
-                "change": "Guest changes the nights",
-                "cancel": "Guest cancels",
                 "look": "Guest looks at a room"
             }
         },
@@ -2756,6 +2752,11 @@
                     "10": "Oct",
                     "11": "Nov",
                     "12": "Dec"
+                },
+                "aside": "The guest, on Trip.com",
+                "jobs": {
+                    "change": "Guest changes the nights",
+                    "cancel": "Guest cancels"
                 }
             },
             "traveloka": {
@@ -2821,6 +2822,13 @@
                     "10": "Oct",
                     "11": "Nov",
                     "12": "Dec"
+                },
+                "reference": "ID {id}",
+                "counts": "New Booking {fresh} · Canceled {canceled}",
+                "aside": "The guest, on Traveloka",
+                "jobs": {
+                    "change": "Guest changes the nights",
+                    "cancel": "Guest cancels"
                 }
             },
             "aside": "Other actions"

@@ -122,8 +122,8 @@ export type {
 export type { SimulationPush, SimulationPushType } from "./activity"
 export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
 export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
-export type { TravelokaDeskBooking, TravelokaDeskData, TravelokaDeskRoom, TravelokaHotelState } from "./desk-traveloka"
-export type { TripDeskBooking, TripDeskChat, TripDeskData, TripHotelState } from "./desk-trip"
+export type { TravelokaBookingView, TravelokaDeskData, TravelokaDeskRoom, TravelokaHotelState } from "./desk-traveloka"
+export type { TripBookingView, TripChatView, TripDeskData, TripHotelState } from "./desk-trip"
 export type {
     DeskFailure,
     DeskPlace,
