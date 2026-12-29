@@ -66,7 +66,7 @@ Set **Webhook address**. The body is a `RemoteExecutionContext` as JSON (attribu
 | `contact`, `account`                   | `{"contactId"?, ...}`, `{"accountId"?, ...}`                         | Create or Update             |
 | `deal`                                 | `{"opportunityId", "salesstage"?, "estimatedvalue"?, ...}`           | Update opportunity           |
 | `close`                                | `{"opportunityId", "outcome", "actualvalue"?}`                       | Update, and Win or Lose      |
-| `delete`                               | one of `{"leadId" \| "contactId" \| "accountId" \| "opportunityId"}` | Delete                       |
+| `delete`                               | `{"contactId"}` | Delete                       |
 
 ## Assumptions
 

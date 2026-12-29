@@ -66,7 +66,7 @@ Gọi kèm `Prefer: odata.track-changes`; trang cuối có `@odata.deltaLink`. G
 | `contact`, `account`                     | `{"contactId"?, ...}`, `{"accountId"?, ...}`                            | Create hoặc Update               |
 | `deal`                                   | `{"opportunityId", "salesstage"?, "estimatedvalue"?, ...}`              | Update opportunity               |
 | `close`                                  | `{"opportunityId", "outcome", "actualvalue"?}`                          | Update, kèm Win hoặc Lose        |
-| `delete`                                 | một trong `{"leadId" \| "contactId" \| "accountId" \| "opportunityId"}` | Delete                           |
+| `delete`                                 | `{"contactId"}` | Delete                           |
 
 ## Phần giả định
 
