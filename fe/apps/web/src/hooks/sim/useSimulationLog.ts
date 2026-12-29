@@ -18,8 +18,10 @@ export interface SimulationLogAsk {
     readonly kind: SimulationLogKind | undefined
     readonly query: string
     readonly isFailedOnly: boolean
-    /** The sequence number of the open line, or 0 while none is. */
-    readonly line: number
+    /** True for the log page, which lists the lines of every shop. */
+    readonly isEveryShop?: boolean
+    /** The id of the open line, or an empty string while none is. */
+    readonly line: string
 }
 
 /** The log of one vendor or of all of them, newest first. */
@@ -41,10 +43,14 @@ export interface SimulationLogRead {
 
 /** The live log, joined with the webhooks behind its lines, and their replay. */
 export const useSimulationLog = (ask: SimulationLogAsk): SimulationLogRead => {
-    const log = useGetSimLogSwr(ask.vendor, ask.kind, { query: ask.query, isFailedOnly: ask.isFailedOnly })
-    const held = log.data?.entries.find((entry) => entry.sequence === ask.line)
-    const isOutside = ask.line !== 0 && log.data !== undefined && held === undefined
-    const linked = useGetSimLogLineSwr(isOutside ? ask.line : 0)
+    const log = useGetSimLogSwr(ask.vendor, ask.kind, {
+        query: ask.query,
+        isFailedOnly: ask.isFailedOnly,
+        isEveryShop: ask.isEveryShop === true,
+    })
+    const held = log.data?.entries.find((entry) => entry.id === ask.line)
+    const isOutside = ask.line !== "" && log.data !== undefined && held === undefined
+    const linked = useGetSimLogLineSwr(isOutside ? ask.line : "")
     const views = useGetSimViewsSwr(ask.vendor === undefined || isOutside ? VENDOR_IDS : [ask.vendor])
     const { replay, isReplaying } = useWebhookReplay(() => Promise.all([log.mutate(), views.mutate()]))
     const deliveries = new Map(views.data?.flatMap((view) => view.deliveries.map((each) => [each.id, each] as const)))

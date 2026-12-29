@@ -1995,7 +1995,9 @@
         "place": "Business profile",
         "bank": "Bank accounts",
         "app": "Connect to the app",
-        "bot": "Bot"
+        "bot": "Bot",
+        "shown": "Display details",
+        "connect": "Connection"
       },
       "fields": {
         "zalo": {
@@ -2147,8 +2149,24 @@
         "number": "Enter a whole number up to 100,000,000.",
         "account": "An account number is 6 to 19 digits.",
         "pictureType": "Only PNG, JPEG or WebP.",
-        "pictureSize": "The picture is heavier than 1 MB."
-      }
+        "pictureSize": "The picture is heavier than 1 MB.",
+        "identityTaken": "Another shop already has this value. Each shop needs its own."
+      },
+      "shows": {
+        "name": "Name",
+        "logo": "Logo",
+        "cover": "Cover picture",
+        "kind": "Kind of business",
+        "description": "Description",
+        "greeting": "Greeting",
+        "phone": "Phone number",
+        "address": "Address",
+        "followers": "Followers",
+        "verified": "Verified"
+      },
+      "webhookByCall": "The app registers it with an API call. Registered now: {url}",
+      "webhookByCallNone": "The app registers it with an API call. No address is registered yet.",
+      "seeInPreview": "View in Preview"
     },
     "stories": {
       "title": "Stories",

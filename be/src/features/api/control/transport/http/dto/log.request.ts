@@ -10,6 +10,9 @@ const SEARCH_MAX = 200
 
 /** Which lines of the log. */
 export class LogRequest {
+    /** One line, by its `id`; with `shop`, only when the line is that shop's. */
+    @ApiPropertyOptional({ maxLength: ID_MAX }) @IsOptional() @IsString() @MaxLength(ID_MAX) readonly id?: string
+
     /** One vendor. */
     @ApiPropertyOptional({ maxLength: ID_MAX }) @IsOptional() @IsString() @MaxLength(ID_MAX) readonly vendor?: string
 

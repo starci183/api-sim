@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl"
 import { SETUP_SECTIONS, type VendorId } from "@/modules/config"
 import type { SetupGroup, Shop, SimulationVendorView } from "@/modules/types"
-import { appGroup, bankGroup, profileGroups, type SetupWords } from "@/modules/setup"
+import { appGroup, bankGroup, declaredGroups, profileGroups, type SetupWords } from "@/modules/setup"
 
 /** The groups of a tab, and the words the editor of one of them needs. */
 export interface SetupRowsRead {
@@ -33,6 +33,20 @@ export const useSetupRows = (
             return t.has(key) ? t(key) : ""
         },
         followers: (count) => format.number(count),
+        labelOf: (name) => {
+            const own = `fields.${vendor}.${name}.title`
+            if (t.has(own)) return t(own)
+            const common = `shows.${name}`
+            return t.has(common) ? t(common) : nameIn(`fields.${name}`, name)
+        },
+        noteOf: (name) => {
+            const key = `fields.${vendor}.${name}.hint`
+            return t.has(key) ? t(key) : ""
+        },
+        refusalOf: (field) => {
+            const key = `fields.${vendor}.${field.key}.refusal`
+            return t.has(key) ? t(key) : field.refusal
+        },
         nameOf: (key) => nameIn(`fields.${key}`, key),
         hintOf: (field) => {
             const key = `hints.${vendor}.${field.key}`
@@ -43,6 +57,7 @@ export const useSetupRows = (
             (field.choices ?? []).map((id) => ({ id, label: nameIn(`choices.${field.key}.${id}`, id) })),
     }
     if (shop === undefined || view === undefined) return { groups: [], words }
+    if (view.accountForm !== null) return { groups: declaredGroups(words, shop, view), words }
     const banks = vendor === "sepay" ? [bankGroup(words, shop)] : []
     const groups = [...profileGroups(words, SETUP_SECTIONS[vendor], shop), ...banks, appGroup(words, shop, view)]
     return { groups, words }

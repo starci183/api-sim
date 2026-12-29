@@ -25,6 +25,7 @@ const build = async (): Promise<Subject> => {
 }
 
 const lineOf = builder<SimulationLogEntry>({
+    id: "line-7",
     sequence: 7,
     at: "2026-01-01T00:00:00.000Z",
     vendor: "sample",

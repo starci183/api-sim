@@ -1,0 +1,77 @@
+import { PROFILE_FIELD_KINDS, shopPictureUrl, type ProfileFieldName } from "@/modules/config"
+import type { SetupGroup, SetupRow, Shop, ShopPlaceAccount, SimulationVendorView } from "@/modules/types"
+import { accountRows, settingRow, setupRowId, shownSettingFields, type SetupWords } from "./rows"
+
+/** True for a name the web can show and change as part of a shop's profile. */
+export const isProfileFieldName = (name: string): name is ProfileFieldName => Object.hasOwn(PROFILE_FIELD_KINDS, name)
+
+const shownRow = (words: SetupWords, place: ShopPlaceAccount, name: ProfileFieldName): SetupRow => {
+    const kind = PROFILE_FIELD_KINDS[name]
+    const row = { id: setupRowId.shown(name), title: words.labelOf(name) }
+    if (kind === "switch") return { ...row, value: words.noteOf(name), isOn: place.verified }
+    if (kind === "picture") {
+        const id = name === "cover" ? place.cover : place.logo
+        return {
+            ...row,
+            value: words.noteOf(name),
+            command: words.t("change"),
+            picture: id === null ? "" : shopPictureUrl(id),
+        }
+    }
+    const value = name === "followers" ? words.followers(place.followers) : String(place[name])
+    return {
+        ...row,
+        value: value === "" ? words.t("empty") : value,
+        command: words.t(kind === "long" ? "edit" : "change"),
+    }
+}
+
+/** What the vendor shows of the shop, then what it calls the account. A vendor with no API shows no name of its own. */
+const shownGroup = (words: SetupWords, place: ShopPlaceAccount, view: SimulationVendorView): SetupGroup => {
+    const shows = view.accountForm?.shows ?? []
+    const names = [...(view.hasApi ? ["name"] : []), ...shows].filter(isProfileFieldName)
+    const fields = (view.accountForm?.fields ?? []).map(({ key }) => ({
+        id: setupRowId.field(key),
+        title: words.labelOf(key),
+        value: (place.fields[key] ?? "") === "" ? words.t("empty") : (place.fields[key] ?? ""),
+        command: words.t("change"),
+    }))
+    return {
+        id: "shown",
+        title: words.t("sections.shown"),
+        rows: [...names.map((name) => shownRow(words, place, name)), ...fields],
+    }
+}
+
+/** Where the webhooks go: a setting the person changes, or what the app has registered by a call of its own. */
+const webhookRow = (words: SetupWords, view: SimulationVendorView): SetupRow => {
+    const url = view.settings.webhookUrl
+    const row = { id: setupRowId.webhook, title: words.t("webhook") }
+    if (view.webhookBy === "call") {
+        return { ...row, value: url === "" ? words.t("webhookByCallNone") : words.t("webhookByCall", { url }) }
+    }
+    return { ...row, value: url === "" ? words.t("empty") : url, command: words.t("change") }
+}
+
+const connectionRows = (words: SetupWords, shop: Shop, view: SimulationVendorView): ReadonlyArray<SetupRow> => [
+    ...accountRows(words, shop, view),
+    ...(view.hasApi
+        ? [{ id: setupRowId.address, title: words.t("address"), value: view.origin, command: words.t("copy") }]
+        : []),
+    ...(view.hasWebhook ? [webhookRow(words, view)] : []),
+    ...shownSettingFields(view).map((field) => settingRow(words, field, view.settings.values[field.key] ?? "")),
+]
+
+/** The tab of a vendor that declares the form of an account: drawn from that form alone. */
+export const declaredGroups = (
+    words: SetupWords,
+    shop: Shop,
+    view: SimulationVendorView,
+): ReadonlyArray<SetupGroup> => {
+    const place = shop.places[view.id]
+    if (place === undefined) return []
+    const connection = connectionRows(words, shop, view)
+    const connect =
+        connection.length === 0 ? [] : [{ id: "connect", title: words.t("sections.connect"), rows: connection }]
+    return [shownGroup(words, place, view), ...connect]
+}

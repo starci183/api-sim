@@ -5,8 +5,10 @@ import type {
     ShopBankAccountChange,
     SimulationSettingField,
     SimulationVendorView,
+    VendorAccountField,
     WorkbenchChoice,
 } from "@/modules/types"
+import { isProfileFieldName } from "./account"
 import { setupRowId, shownSettingFields, type SetupWords } from "./rows"
 
 /** What the open editor changes. */
@@ -14,6 +16,10 @@ export type SetupTarget =
     | { readonly kind: "profile"; readonly place: ShopPlace; readonly field: ProfileFieldName }
     | { readonly kind: "setting"; readonly field: SimulationSettingField }
     | { readonly kind: "webhook" }
+    /** A part of the profile of the account the vendor declares. */
+    | { readonly kind: "shown"; readonly field: ProfileFieldName }
+    /** What the vendor calls that account by. */
+    | { readonly kind: "field"; readonly field: VendorAccountField }
     | { readonly kind: "bank"; readonly id: string }
 
 /** What a person has typed. */
@@ -28,8 +34,6 @@ export const NO_SETUP_VALUES: SetupValues = { value: "", number: "", holder: "" 
 
 const PLACES: ReadonlyArray<ShopPlace> = ["facebook", "zalo", "tiktok", "google", "telegram"]
 
-const isProfileField = (name: string): name is ProfileFieldName => Object.hasOwn(PROFILE_FIELD_KINDS, name)
-
 /** The place and field a profile row names. */
 export interface ProfileRow {
     readonly place: ShopPlace
@@ -40,13 +44,31 @@ export interface ProfileRow {
 export const profileOfRow = (id: string): ProfileRow | null => {
     const [kind, first = "", second = ""] = id.split(":")
     const place = PLACES.find((each) => each === first)
-    return kind === "profile" && place !== undefined && isProfileField(second) ? { place, field: second } : null
+    return kind === "profile" && place !== undefined && isProfileFieldName(second) ? { place, field: second } : null
 }
 
 /** What a row's command edits, and what stands there now. */
 export interface OpenedRow {
     readonly target: SetupTarget
     readonly values: SetupValues
+}
+
+/** What a row of a declared account edits, or nothing for another row. */
+const declaredTargetOfRow = (
+    id: string,
+    shop: Shop | undefined,
+    view: SimulationVendorView | undefined,
+): OpenedRow | null => {
+    const [kind, name = ""] = id.split(":")
+    const place = view === undefined ? undefined : shop?.places[view.id]
+    if (place === undefined) return null
+    if (kind === "shown" && isProfileFieldName(name)) {
+        const value = PROFILE_FIELD_KINDS[name] === "picture" ? "" : String(place[name])
+        return { target: { kind: "shown", field: name }, values: { ...NO_SETUP_VALUES, value } }
+    }
+    const field = view?.accountForm?.fields.find((each) => kind === "field" && each.key === name)
+    if (field === undefined) return null
+    return { target: { kind: "field", field }, values: { ...NO_SETUP_VALUES, value: place.fields[name] ?? "" } }
 }
 
 /** What a row's command edits, with what stands there now. */
@@ -58,6 +80,8 @@ export const targetOfRow = (
     if (id === setupRowId.webhook) {
         return { target: { kind: "webhook" }, values: { ...NO_SETUP_VALUES, value: view?.settings.webhookUrl ?? "" } }
     }
+    const declared = declaredTargetOfRow(id, shop, view)
+    if (declared !== null) return declared
     const profile = profileOfRow(id)
     if (profile !== null) {
         const account = shop?.accounts[profile.place]
@@ -115,6 +139,18 @@ export const titleOfTarget = (words: SetupWords, target: SetupTarget): EditorHea
     if (target.kind === "bank") {
         return { title: words.t(target.id === "" ? "addAccount" : "editAccount"), hint: "", kind: "bank" }
     }
+    if (target.kind === "field") {
+        const { key } = target.field
+        return { title: words.labelOf(key), hint: words.noteOf(key), kind: "text" }
+    }
+    if (target.kind === "shown") {
+        const kind = PROFILE_FIELD_KINDS[target.field]
+        return {
+            title: words.labelOf(target.field),
+            hint: words.noteOf(target.field),
+            kind: kind === "switch" ? "text" : kind,
+        }
+    }
     if (target.kind === "setting") {
         const { field } = target
         const kind = field.kind === "secret" || field.kind === "choice" ? field.kind : "text"
@@ -134,11 +170,17 @@ export const choicesOfTarget = (words: SetupWords, target: SetupTarget): Readonl
     return target.kind === "setting" ? words.choicesOf(target.field) : []
 }
 
+/** The picture the open target holds now: null for none, undefined where the target is no picture. */
+const pictureOfTarget = (shop: Shop, target: SetupTarget, vendor: string): string | null | undefined => {
+    if (target.kind !== "profile" && target.kind !== "shown") return undefined
+    if (PROFILE_FIELD_KINDS[target.field] !== "picture") return undefined
+    const account = target.kind === "profile" ? shop.accounts[target.place] : shop.places[vendor]
+    return target.field === "cover" ? account?.cover : account?.logo
+}
+
 /** True when the editor may take something away: a picture that stands, or one of several bank accounts. */
-export const isTargetRemovable = (shop: Shop | undefined, target: SetupTarget): boolean => {
+export const isTargetRemovable = (shop: Shop | undefined, target: SetupTarget, vendor: string): boolean => {
     if (shop === undefined) return false
     if (target.kind === "bank") return target.id !== "" && shop.bankAccounts.length > 1
-    if (target.kind !== "profile" || PROFILE_FIELD_KINDS[target.field] !== "picture") return false
-    const account = shop.accounts[target.place]
-    return (target.field === "cover" ? account.cover : account.logo) !== null
+    return typeof pictureOfTarget(shop, target, vendor) === "string"
 }

@@ -10,6 +10,7 @@ export type {
     SimulationLogEntry,
     SimulationLogPage,
     SimulationLogQuery,
+    VendorAccountField,
     SimulationVendorSummary,
     SimulationVendorView,
     SimulationAppChange,
@@ -118,6 +119,8 @@ export type {
     ShopChange,
     ShopChoice,
     ShopMenuWords,
+    ShopPlaceAccount,
+    ShopPlaceChange,
     WorldProblem,
     WorldReport,
 } from "./shop"

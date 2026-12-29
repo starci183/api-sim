@@ -15,6 +15,9 @@ const account = z.object({
     handle: z.string(),
 })
 
+// a declared account keeps no link name, which the older places do
+const placeAccount = account.extend({ handle: z.string().default(""), fields: z.record(z.string(), z.string()) })
+
 const bankAccount = z.object({
     id: z.string(),
     bank: z.string(),
@@ -29,6 +32,7 @@ export const shop: z.ZodType<Shop> = z.object({
     id: z.string(),
     name: z.string(),
     accounts: z.object({ facebook: account, zalo: account, tiktok: account, google: account, telegram: account }),
+    places: z.record(z.string(), placeAccount),
     bankAccounts: z.array(bankAccount),
 })
 
