@@ -119,3 +119,4 @@ export type {
     WorldProblem,
     WorldReport,
 } from "./shop"
+export type { SimulationPush, SimulationPushType } from "./activity"

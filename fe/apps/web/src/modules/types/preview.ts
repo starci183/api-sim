@@ -63,6 +63,8 @@ export interface TrafficRow {
     readonly time: string
     readonly label: string
     readonly isFailure: boolean
+    /** A webhook that has left and waits for the app: it is neither a success nor a failure yet. */
+    readonly isSending?: boolean
 }
 
 /** What a vendor shows of the shop: every phone is drawn from this alone. */

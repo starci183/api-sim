@@ -60,6 +60,7 @@
     "shell": {
       "brand": "api-sim",
       "warning": "GIẢ LẬP: không phải trang thật của hãng",
+      "lost": "Mất kết nối, đang nối lại",
       "places": "Các nơi của công cụ",
       "overview": "Tổng quan",
       "logs": "Nhật ký",
@@ -1688,6 +1689,7 @@
       "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
       "chosen": "Dòng đang chọn",
       "replay": "Gửi lại",
+      "awaiting": "Chờ app trả lời",
       "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
