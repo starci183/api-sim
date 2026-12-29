@@ -17,16 +17,15 @@ Toàn bộ dữ liệu là bịa ra và dùng chung cho mọi người trên cù
 
 Từ script thì dùng `GET /mcp-keys`, `POST /mcp-keys` với `{"name": "..."}` và `DELETE /mcp-keys/<id>`, kèm [access token](./control-api.md#đăng-nhập-từ-script).
 
-Đừng đưa khoá vào kho mã. Các ví dụ dưới đây đọc khoá từ biến môi trường `APISIM_KEY` (tên gì cũng được).
+Đừng đưa khoá vào kho mã. Ví dụ Codex và Cursor dưới đây đọc khoá từ biến môi trường `APISIM_KEY` (tên gì cũng được).
 
 ## Claude Code
 
 ```sh
-claude mcp add --transport http api-sim https://api.api-sim.starci.org/mcp \
-  --header "Authorization: Bearer $APISIM_KEY"
+claude mcp add --scope user --transport http api-sim https://api.api-sim.starci.org/mcp --header "Authorization: Bearer apisim_…"
 ```
 
-Shell điền giá trị khoá vào lệnh, và Claude Code lưu khoá trong cấu hình của nó.
+Thay `apisim_…` bằng khoá của bạn. Lệnh viết trên một dòng nên chạy được trong PowerShell, cmd, bash và zsh. `--scope user` thêm máy chủ cho mọi dự án của bạn. Claude Code lưu khoá trong cấu hình của nó.
 
 ## Codex
 

@@ -20,3 +20,4 @@ export {
     readLogPage,
 } from "./rest"
 export type { GraphQLResponse } from "./graphql"
+export { deleteMcpKey, getMcpKeys, postMcpKey } from "./rest"

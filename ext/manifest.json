@@ -1,27 +1,37 @@
 {
-    "schema": "starci/project-ext",
-    "api": 1,
-    "checks": [
-        {
-            "id": "return-path",
-            "run": "ext/rules/project/return-path.mts",
-            "why": "After signing in, the web app goes to an address anybody can write into a link; this gives the function that decides the addresses that would lead a browser off the site.",
-            "reads": [
-                "ext/rules/project/return-path.mts",
-                "fe/apps/web/src/modules/routes"
-            ]
-        },
-        {
-            "id": "consent-answers",
-            "run": "ext/rules/project/consent-answers.mts",
-            "why": "The permission pages of the web app build the answer they send; this gives that body, for allow, deny and a partial grant at each vendor, to the vendor's real sign-in action.",
-            "reads": [
-                "ext/rules/project/consent-answers.mts",
-                "fe/apps/web/src/hooks/sim/sim.shared.ts",
-                "fe/apps/web/src/modules/types",
-                "be/src/modules/domain",
-                "be/src/modules/platform"
-            ]
-        }
-    ]
+  "schema": "starci/project-ext",
+  "api": 1,
+  "checks": [
+    {
+      "id": "connect-setup",
+      "run": "ext/rules/project/connect-setup.mts",
+      "why": "The connect AI page writes the setup text of each AI program and shows a new access key once; this checks the texts, the tool names against the contract, and that the key is let go of.",
+      "reads": [
+        "ext/rules/project/connect-setup.mts",
+        "fe/apps/web/src/hooks/mcp",
+        "fe/apps/web/src/hooks/reuseables",
+        "fe/apps/web/src/hooks/swr/api/rest/mutations",
+        "fe/apps/web/src/modules/config",
+        "be/contracts/api"
+      ]
+    },
+    {
+      "id": "return-path",
+      "run": "ext/rules/project/return-path.mts",
+      "why": "After signing in, the web app goes to an address anybody can write into a link; this gives the function that decides the addresses that would lead a browser off the site.",
+      "reads": ["ext/rules/project/return-path.mts", "fe/apps/web/src/modules/routes"]
+    },
+    {
+      "id": "consent-answers",
+      "run": "ext/rules/project/consent-answers.mts",
+      "why": "The permission pages of the web app build the answer they send; this gives that body, for allow, deny and a partial grant at each vendor, to the vendor's real sign-in action.",
+      "reads": [
+        "ext/rules/project/consent-answers.mts",
+        "fe/apps/web/src/hooks/sim/sim.shared.ts",
+        "fe/apps/web/src/modules/types",
+        "be/src/modules/domain",
+        "be/src/modules/platform"
+      ]
+    }
+  ]
 }

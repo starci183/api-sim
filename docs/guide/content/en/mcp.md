@@ -17,16 +17,15 @@ Sign in to the web app, open **Connect AI** in the menu (`/connect`), type a nam
 
 From a script, the same is `GET /mcp-keys`, `POST /mcp-keys` with `{"name": "..."}` and `DELETE /mcp-keys/<id>`, with your [access token](./control-api.md#sign-in-from-a-script).
 
-Keep the key out of your repository. The examples below read it from an environment variable named `APISIM_KEY` (any name works).
+Keep the key out of your repository. The Codex and Cursor examples below read it from an environment variable named `APISIM_KEY` (any name works).
 
 ## Claude Code
 
 ```sh
-claude mcp add --transport http api-sim https://api.api-sim.starci.org/mcp \
-  --header "Authorization: Bearer $APISIM_KEY"
+claude mcp add --scope user --transport http api-sim https://api.api-sim.starci.org/mcp --header "Authorization: Bearer apisim_…"
 ```
 
-Your shell puts the value of the key into the command, and Claude Code saves it in its own settings.
+Replace `apisim_…` with your key. The command is one line, so it runs in PowerShell, cmd, bash and zsh. `--scope user` adds the server for all your projects. Claude Code saves the key in its own settings.
 
 ## Codex
 

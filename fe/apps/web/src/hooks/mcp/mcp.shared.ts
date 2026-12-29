@@ -12,12 +12,9 @@ export const KEY_PLACEHOLDER = "apisim_…"
 /** The value of the `Authorization` header of a key. */
 export const authorizationOf = (key: string): string => `Bearer ${key}`
 
+/** One line with double quotes, which PowerShell, cmd, bash and zsh all take; `--scope user` is every project. */
 const claude = (url: string, key: string): string =>
-    [
-        `claude mcp add --transport http ${MCP_SERVER_NAME} \\`,
-        `  ${url} \\`,
-        `  --header "Authorization: ${authorizationOf(key)}"`,
-    ].join("\n")
+    `claude mcp add --scope user --transport http ${MCP_SERVER_NAME} ${url} --header "Authorization: ${authorizationOf(key)}"`
 
 const cursor = (url: string, key: string): string =>
     [

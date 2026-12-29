@@ -1,6 +1,8 @@
 /** The SWR wrappers of the control API. */
 export {
+    useDeleteMcpKeySwr,
     useDeleteSimProfileSwr,
+    useGetMcpKeysSwr,
     useGetSimClockSwr,
     useGetSimConsentSwr,
     useGetSimLogLineSwr,
@@ -11,6 +13,7 @@ export {
     useGetSimVendorsSwr,
     useGetSimViewsSwr,
     usePatchSimProfileSwr,
+    usePostMcpKeySwr,
     usePostSimClockSwr,
     usePostSimProfileSwr,
     usePostSimReplaySwr,
