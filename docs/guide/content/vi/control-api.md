@@ -14,7 +14,7 @@ Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0
 | `POST /_sim/reset`                  | `{"vendor"?}`                                          | Về dữ liệu mẫu, giữ cài đặt và webhook. Không có `vendor` thì reset cả hồ sơ và đồng hồ |
 | `GET /_sim/clock`                   |                                                        | `{now, offsetMs}`                                                                       |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` hoặc `{"reset": true}` | Tua đồng hồ, chạy việc đến hạn                                                          |
-| `GET /_sim/log`                     | `?vendor&kind=api\|webhook\|control&after&limit`       | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                               |
+| `GET /_sim/log`                     | bộ lọc: [Nhật ký](#nhật-ký)                            | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                               |
 | `POST /_sim/deliveries/<id>/replay` |                                                        | Gửi lại một lần gửi                                                                     |
 | `GET /_sim/profiles`                |                                                        | Danh sách hồ sơ                                                                         |
 | `POST /_sim/profiles`               | `{"name", "email"?, "phone"?, "color"?}`               | Tạo hồ sơ                                                                               |
@@ -23,6 +23,26 @@ Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0
 | `POST /_sim/<vendor>/<action>`      | theo hành động                                         | Làm việc người dùng làm ở hãng; trả `{deliveryIds, result}`                             |
 
 Danh sách hành động nằm ở trang của từng hãng.
+
+## Nhật ký
+
+`GET /_sim/log` trả `{entries, last}`: các dòng xếp cũ trước và số thứ tự để gửi làm `after` ở lần đọc sau. Máy chủ giữ 2000 dòng gần nhất trong bộ nhớ. Tham số nào cũng không bắt buộc, gửi nhiều thì lọc đồng thời.
+
+| Tham số  | Tác dụng                                                                                                                                           |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vendor` | Chỉ dòng của một hãng                                                                                                                              |
+| `kind`   | Chỉ dòng `api`, `webhook` hoặc `control`                                                                                                           |
+| `q`      | Chỉ dòng có `target` chứa đoạn chữ này, tối đa 200 ký tự. Không phân biệt hoa thường, dấu và khoảng trắng hai đầu; `%`, `_` và `\` là ký tự thường |
+| `failed` | `true`: chỉ dòng lỗi, tức là có `failure`, không có phản hồi (`status` là null) hoặc status từ 400 trở lên                                         |
+| `after`  | Chỉ các dòng sau số thứ tự này, cũ trước                                                                                                           |
+| `before` | Chỉ các dòng trước số thứ tự này                                                                                                                   |
+| `limit`  | Tối đa bấy nhiêu dòng, mặc định 100                                                                                                                |
+
+Không gửi `after` thì nhận các dòng khớp mới nhất. Muốn đọc dòng cũ hơn, gửi `before` bằng số thứ tự của dòng đầu tiên đang có, đến khi `entries` rỗng. Muốn đọc dòng mới hơn, gửi `after` bằng `last`. Dòng mới luôn có số thứ tự lớn hơn nên cả hai cách đều không sót và không lặp. Chỉ tìm trong `target`, không tìm trong header hay nội dung.
+
+```sh
+curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/log?q=transfers&failed=true&limit=50"
+```
 
 ## Đăng nhập từ script
 

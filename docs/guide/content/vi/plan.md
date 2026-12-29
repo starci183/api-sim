@@ -230,7 +230,7 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
 | `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng, về dữ liệu mẫu                                           |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
-| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng và loại, `after` để chỉ lấy dòng mới                        |
+| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang                        |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |
 | `POST /_sim/:vendor/:action`                                       | Việc người dùng làm ở hãng: chuyển khoản, nhắn tin, bình luận, đồng ý cấp quyền... |
 

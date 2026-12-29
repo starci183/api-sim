@@ -59,7 +59,7 @@ The usual order is `list_vendors`, `set_webhook`, `run_action`, `read_log`.
 | `run_action`      | Do what a person does at a vendor                                           |
 | `set_mode`        | Duplicate, slow, error or expired token; `normal` to return                  |
 | `set_retry_speed` | Real retry schedule or a fast one                                           |
-| `read_log`        | Log lines, by vendor and since a sequence                                   |
+| `read_log`        | Log lines, by vendor, since a sequence, by text in the target (`q`) or only failures (`failed`)                                   |
 | `replay_webhook`  | Send one delivery again                                                     |
 | `read_clock`      | The simulated time                                                          |
 | `move_clock`      | Move the clock forward, or back to the real time                            |
