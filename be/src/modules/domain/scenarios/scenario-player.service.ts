@@ -32,6 +32,8 @@ import type {
 const HAND_MS = 1200
 /** How often the data is looked at while the app is waited for. */
 const LOOK_MS = 100
+/** How long an answer is still waited for when the app did not take the message it would answer. */
+const UNHEARD_MS = 3000
 
 /** Tells a step that waits for a call of the app. */
 interface ExpectsCall {
@@ -66,7 +68,7 @@ export class ScenarioPlayerService {
         const vendor = vendorOfStep(scenario, step)
         if ("wait" in step) {
             // A pause with words asks the viewer to do something, who is not three times as fast.
-            const delayMs = step.title === undefined ? step.wait / run.speed : step.wait
+            const delayMs = step.title === undefined ? Math.round(step.wait / run.speed) : step.wait
             await this.pause(run, delayMs)
             return doneStep(delayMs)
         }
@@ -75,7 +77,10 @@ export class ScenarioPlayerService {
     }
 
     /** Does `work` under the settings the story needs at a vendor, and puts back those of before. */
-    async under(scenario: Scenario, shop: string, work: () => Promise<void>): Promise<void> {
+    async under(scenario: Scenario, run: KeptRun, work: () => Promise<void>): Promise<void> {
+        // An answer is told from what stood there before by simulated time.
+        run.since = (await this.setup.time()).now
+        const { shop } = run
         const { conditions } = scenario
         if (!conditions) {
             await work()
@@ -109,12 +114,16 @@ export class ScenarioPlayerService {
     }
 
     private moment(run: KeptRun, vendor: string): ScenarioMoment<unknown> {
-        return { customer: run.profile, since: run.since, state: this.record(vendor, run.shop).state }
+        return { customer: run.profile, since: run.since, heard: run.heard, state: this.record(vendor, run.shop).state }
     }
 
-    private isConnected(vendor: string, { state, settings }: VendorRecord): boolean {
+    /** Whether an app is there; once it was seen in a run it stays so. */
+    private isConnected(run: KeptRun, vendor: string): boolean {
+        const { state, settings } = this.record(vendor, run.shop)
         const book = this.books.find((candidate) => candidate.vendor === vendor)
-        return book?.isConnected?.({ state, webhookUrl: settings.webhookUrl }) ?? settings.webhookUrl !== ""
+        if (book?.isConnected?.({ state, webhookUrl: settings.webhookUrl }) ?? settings.webhookUrl !== "")
+            run.connected.add(vendor)
+        return run.connected.has(vendor)
     }
 
     private async deed(run: KeptRun, vendor: string, deed: ScenarioDeed): Promise<ScenarioOutcome> {
@@ -124,13 +133,14 @@ export class ScenarioPlayerService {
     }
 
     private async act(run: KeptRun, vendor: string, deed: ScenarioDeed): Promise<ScenarioOutcome> {
+        this.isConnected(run, vendor)
         const input = deed.input(this.moment(run, vendor))
         if (input === null) return missedStep("nothing-there")
         const { now } = await this.setup.time()
         const startedAt = this.clock.now().getTime()
         try {
             const { deliveryIds } = await this.actions.run(vendor, deed.do, input, { shop: run.shop })
-            Object.assign(run, { since: now, deedAt: startedAt, deliveryIds })
+            Object.assign(run, { since: now, deedAt: startedAt, deliveryIds, unheard: false })
             return doneStep(this.clock.now().getTime() - startedAt)
         } catch (error) {
             // A refusal is what a person at the screen would read too; the run ends on it.
@@ -140,19 +150,43 @@ export class ScenarioPlayerService {
     }
 
     private async call(run: KeptRun, vendor: string, step: CallStep): Promise<ScenarioOutcome> {
-        if (!this.isConnected(vendor, this.record(vendor, run.shop))) {
+        if (!this.isConnected(run, vendor)) {
             if (step.sample === undefined) return unconnectedStep()
             const shown = await this.deed(run, vendor, step.sample)
+            this.hear(run, vendor, step)
             return shown.stage === "done" ? unconnectedStep("sample") : unconnectedStep()
         }
-        return this.watched(run, step.withinMs, () =>
-            step.what(this.moment(run, vendor)) ? doneStep(this.clock.now().getTime() - run.deedAt) : null,
+        const withinMs = run.unheard ? Math.min(step.withinMs, UNHEARD_MS) : step.withinMs
+        const outcome = await this.watched(run, withinMs, () =>
+            step.what(this.moment(run, vendor)) ? this.happened(run) : null,
         )
+        this.hear(run, vendor, step)
+        return outcome
     }
 
-    private delivery(run: KeptRun, vendor: string, step: DeliveryStep): Promise<ScenarioOutcome> {
+    private happened(run: KeptRun): ScenarioOutcome {
+        return doneStep(this.clock.now().getTime() - run.deedAt)
+    }
+
+    private hear(run: KeptRun, vendor: string, step: CallStep): void {
+        const words = step.heard?.(this.moment(run, vendor)) ?? ""
+        if (words !== "") run.heard = words
+    }
+
+    private async delivery(run: KeptRun, vendor: string, step: DeliveryStep): Promise<ScenarioOutcome> {
+        const outcome = await this.fared(run, vendor, step)
+        run.unheard = step.what === "answered" && outcome.stage === "missed"
+        return outcome
+    }
+
+    private fared(run: KeptRun, vendor: string, step: DeliveryStep): Promise<ScenarioOutcome> {
         const { settings } = this.record(vendor, run.shop)
-        if (run.deliveryIds.length === 0 && settings.webhookUrl === "") return Promise.resolve(unconnectedStep())
+        if (run.deliveryIds.length === 0 && settings.webhookUrl === "") {
+            if (step.taken === undefined || !this.isConnected(run, vendor)) return Promise.resolve(unconnectedStep())
+            return this.watched(run, step.withinMs, () =>
+                step.taken?.(this.moment(run, vendor)) ? this.happened(run) : null,
+            )
+        }
         return this.watched(run, step.withinMs, () => {
             const { deliveries } = this.record(vendor, run.shop)
             return deliveryJudgement(

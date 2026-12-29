@@ -45,7 +45,7 @@ const actionValue = z.union([
 const vendor = z
     .string()
     .max(ID_MAX)
-    .meta({ description: "The vendor id: sepay, meta, google, tiktok, zalo or telegram." })
+    .meta({ description: "The vendor id: sepay, meta, google, tiktok, zalo, telegram or dynamics365." })
 
 /** An id that may be left out. */
 const optionalId: z.ZodType<string | undefined> = z.string().max(ID_MAX).optional()

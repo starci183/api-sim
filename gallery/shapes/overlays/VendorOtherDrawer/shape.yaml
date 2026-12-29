@@ -15,6 +15,5 @@ shapes:
   act:
     title: Một việc
     has: [act]
-    widths: [1440, 390]
 considered: []
 review: null

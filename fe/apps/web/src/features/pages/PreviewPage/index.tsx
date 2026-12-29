@@ -2,6 +2,8 @@ import { Cluster, Page, Section } from "@starci/grammar/common"
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import type { ReactElement } from "react"
+import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
+import { InstagramPhone } from "@/components/blocks/InstagramPhone"
 import { MessengerPhone } from "@/components/blocks/MessengerPhone"
 import { ZaloPhone } from "@/components/blocks/ZaloPhone"
 import { PhoneStage } from "@/components/frames/PhoneStage"
@@ -24,6 +26,16 @@ export const PreviewPage = async (): Promise<ReactElement> => {
                 <Section title={t("messenger.title")}>
                     <PhoneStage fit="width">
                         <MessengerPhone />
+                    </PhoneStage>
+                </Section>
+                <Section title={t("instagram.title")}>
+                    <PhoneStage fit="width">
+                        <InstagramPhone />
+                    </PhoneStage>
+                </Section>
+                <Section title={t("page.title")}>
+                    <PhoneStage fit="width">
+                        <FacebookPagePhone />
                     </PhoneStage>
                 </Section>
             </Cluster>

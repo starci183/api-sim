@@ -2,6 +2,7 @@ import { Drawer, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
+import { VendorActForm } from "@/components/blocks/VendorActForm"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
@@ -38,6 +39,15 @@ const TrafficSide = ({ filling }: SideProps): ReactElement => (
     </Stack>
 )
 
+const CastSide = ({ filling }: SideProps): ReactElement => (
+    <Stack gap="section">
+        <PreviewCast vendor={filling.vendor} quick={filling.quick} hasOther={filling.desk === undefined} />
+        {filling.desk === undefined || filling.desk.skin !== undefined ? null : (
+            <VendorActForm vendor={filling.vendor} only={filling.desk.jobs} />
+        )}
+    </Stack>
+)
+
 /** The people and their phrases, or what the app received and sent, over the phone. */
 export const PreviewSideDrawerBase = ({ props, on }: PreviewSideDrawerBaseProps): ReactElement => (
     <Drawer
@@ -48,10 +58,6 @@ export const PreviewSideDrawerBase = ({ props, on }: PreviewSideDrawerBaseProps)
             if (!isOpen) on.close()
         }}
     >
-        {props.side === "cast" ? (
-            <PreviewCast vendor={props.filling.vendor} quick={props.filling.quick} />
-        ) : (
-            <TrafficSide filling={props.filling} />
-        )}
+        {props.side === "cast" ? <CastSide filling={props.filling} /> : <TrafficSide filling={props.filling} />}
     </Drawer>
 )

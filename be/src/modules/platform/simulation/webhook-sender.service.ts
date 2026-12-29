@@ -2,6 +2,8 @@ import { Injectable } from "@nestjs/common"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { eachInOrder } from "@modules/platform/primitives"
 import { InjectTimer, type Timer } from "@modules/platform/retry"
+import { InjectSimActivity, type SimActivityService } from "@modules/platform/sim-activity"
+import { deliveryFrame, sendingFrame } from "./activity-frame.policy"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { clockOwner } from "./connection.policy"
 import { spendMode, webhookEffect } from "./mode.policy"
@@ -39,6 +41,7 @@ export class WebhookSenderService {
         private readonly clock: SimulatedClockService,
         private readonly hex: RandomHexService,
         private readonly attempt: WebhookAttemptService,
+        @InjectSimActivity() private readonly activity: SimActivityService,
     ) {}
 
     /** Serialises the event once and sends it to the app of that connection, the first shop's when none is named; null when there is no address, or no webhook at that vendor. */
@@ -96,6 +99,7 @@ export class WebhookSenderService {
         else if (!this.retries.has(id)) this.finish(delivery, "failed")
         await this.tell(delivery, [tried])
         this.store.touch()
+        this.activity.publish(deliveryFrame(delivery))
         return delivery
     }
 
@@ -107,7 +111,10 @@ export class WebhookSenderService {
     /** Gives up every retry of one connection that waits; a try that is on its way ends as it does. */
     dropRetries(vendorId: string, connection: string): void {
         for (const delivery of this.store.vendor(vendorId, connection).deliveries)
-            if (delivery.state === "waiting") this.finish(delivery, "failed")
+            if (delivery.state === "waiting") {
+                this.finish(delivery, "failed")
+                this.activity.publish(deliveryFrame(delivery))
+            }
         this.store.touch()
     }
 
@@ -136,6 +143,8 @@ export class WebhookSenderService {
     }
 
     private async once(delivery: StoredDelivery): Promise<Tried> {
+        // Before the request leaves, so an app that takes its time is seen being waited for.
+        this.activity.publish(sendingFrame(delivery))
         const tried = await this.attempt.send(delivery)
         delivery.attempts = [...delivery.attempts, tried.attempt]
         return tried
@@ -157,6 +166,7 @@ export class WebhookSenderService {
         else this.finish(delivery, "failed")
         await this.tell(delivery, tries)
         this.store.touch()
+        this.activity.publish(deliveryFrame(delivery))
     }
 
     /** Tells the vendor what came of each try, when it asks to know. */

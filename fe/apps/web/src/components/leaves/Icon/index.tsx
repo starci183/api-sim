@@ -1,5 +1,7 @@
 import {
     ArrowRightStartOnRectangleIcon,
+    ArrowsPointingInIcon,
+    ArrowsPointingOutIcon,
     ArrowsRightLeftIcon,
     BuildingStorefrontIcon,
     CheckIcon,
@@ -37,6 +39,8 @@ type IconName =
     | "copy"
     | "key"
     | "later"
+    | "enlarge"
+    | "reduce"
 
 /** The glyph of each meaning, for a Grammar component that draws the icon itself. */
 export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
@@ -61,6 +65,9 @@ export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
     key: KeyIcon,
     /** It goes on after the person has left. */
     later: ClockIcon,
+    /** It opens over the whole window, and goes back. */
+    enlarge: ArrowsPointingOutIcon,
+    reduce: ArrowsPointingInIcon,
 }
 
 /** Which glyph is drawn. */
