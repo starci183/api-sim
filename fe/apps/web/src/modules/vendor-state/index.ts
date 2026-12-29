@@ -2,3 +2,4 @@
 export { zaloChatOf, type ZaloStateMessage } from "./zalo"
 export { dynamicsStateOf } from "./dynamics365"
 export { metaPageIdOf, metaPostsOf, metaThreadOf } from "./meta"
+export { kiotvietStoreOf } from "./kiotviet"

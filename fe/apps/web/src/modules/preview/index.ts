@@ -2,6 +2,7 @@ import "server-only"
 import { notFound } from "next/navigation"
 import type { PreviewFilling, PreviewScreenId } from "@/modules/types"
 import { readDynamicsPreview } from "./dynamics365"
+import { readKiotVietPreview } from "./kiotviet"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readZaloPreview } from "./zalo"
 
@@ -12,9 +13,8 @@ const FILLINGS: Readonly<Partial<Record<PreviewScreenId, () => Promise<PreviewFi
     instagram: readInstagramPreview,
     facebook: readFacebookPreview,
     dynamics365: readDynamicsPreview,
+    kiotviet: readKiotVietPreview,
 }
-
-export { readKiotVietCalls } from "./kiotviet"
 
 /** What one screen of a preview is filled with, in the reader's language. */
 export const readPreview = async (screen: PreviewScreenId): Promise<PreviewFilling> => {

@@ -1,13 +1,15 @@
+import { Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { MessengerPhone } from "@/components/blocks/MessengerPhone"
 import { VendorBench } from "@/components/blocks/VendorBench"
 import { VendorControls } from "@/components/blocks/VendorControls"
+import { VendorHooks } from "@/components/blocks/VendorHooks"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
 import { ZaloPhone } from "@/components/blocks/ZaloPhone"
 import { PhoneStage } from "@/components/frames/PhoneStage"
 import { VendorSettings } from "@/components/frames/VendorSettings"
-import type { VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import type { VendorHeader } from "@/modules/types"
 
 /** The head of the page, of one of those vendors. */
@@ -26,7 +28,13 @@ const PHONES: Readonly<Partial<Record<VendorId, ReactElement>>> = {
 export const VendorSetupPageBase = ({ props }: VendorSetupPageBaseProps): ReactElement => (
     <VendorBench header={props}>
         <VendorSettings
-            setup={<VendorSettingsForm vendor={props.vendor} />}
+            setup={
+                <Stack gap="section">
+                    <VendorSettingsForm vendor={props.vendor} />
+                    {/* the addresses the app registered by call */}
+                    {VENDORS[props.vendor].registersWebhooksByCall ? <VendorHooks vendor={props.vendor} /> : null}
+                </Stack>
+            }
             scenario={<VendorScenario vendor={props.vendor} />}
             controls={<VendorControls vendor={props.vendor} />}
             previewTitle={props.previewTitle}

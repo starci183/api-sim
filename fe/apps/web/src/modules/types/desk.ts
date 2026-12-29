@@ -1,4 +1,5 @@
 import type { DynamicsStateData } from "./desk-dynamics365"
+import type { KiotVietStateData, KiotVietWords } from "./desk-kiotviet"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -53,7 +54,7 @@ export interface DeskKind {
 /** The desk of one vendor at one shop. */
 export interface DeskData {
     /** The vendor's records as its own parser read them, for a skin that needs numbers and lines; null when unread. */
-    readonly state: DynamicsDeskState | null
+    readonly state: DynamicsDeskState | KiotVietDeskState | null
     readonly title: string
     readonly organization: string
     /** The address of the shop at the vendor, for a skin that draws a browser. */
@@ -71,4 +72,11 @@ export type DeskReader = (state: unknown, words: DeskWords) => DeskData
 export interface DynamicsDeskState {
     readonly vendor: "dynamics365"
     readonly data: DynamicsStateData
+}
+
+/** The parsed store of KiotViet, with the words of the vendor's own app. */
+export interface KiotVietDeskState {
+    readonly vendor: "kiotviet"
+    readonly data: KiotVietStateData
+    readonly words: KiotVietWords
 }

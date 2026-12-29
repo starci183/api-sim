@@ -1,0 +1,20 @@
+/** The parts of a screen of the KiotViet app, painted by `kiotviet-app.fragment.css`. */
+export const KV = {
+    chips: "kiotviet-app__chips",
+    chip: "kiotviet-app__chip",
+    body: "kiotviet-app__body",
+    row: "kiotviet-app__row",
+    rowMain: "kiotviet-app__row-main",
+    name: "kiotviet-app__name",
+    meta: "kiotviet-app__meta",
+    rowSide: "kiotviet-app__row-side",
+    fab: "kiotviet-app__fab",
+    caption: "kiotviet-app__caption",
+    tag: "kiotviet-app__tag",
+    app: "kiotviet-app",
+    head: "kiotviet-app__head",
+    headTitle: "kiotviet-app__head-title",
+    thumb: "kiotviet-app__thumb",
+    lineMain: "kiotviet-app__line-main",
+    spacer: "kiotviet-app__spacer",
+} as const
