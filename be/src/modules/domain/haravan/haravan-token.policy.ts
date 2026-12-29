@@ -5,7 +5,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { HaravanGrant, HaravanStore } from "./haravan.contracts"
 import { haravanUnauthorized } from "./haravan-answer.policy"
 import { bearerOf, matchesSecret } from "./haravan-secret.policy"

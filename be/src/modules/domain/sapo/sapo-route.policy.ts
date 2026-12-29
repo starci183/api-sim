@@ -4,7 +4,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { SapoStore } from "./sapo.contracts"
 import { sapoError, sapoNotFound, sapoUnauthorized } from "./sapo-answer.policy"
 import { accessTokenOf, basicOf, matchesSecret } from "./sapo-secret.policy"

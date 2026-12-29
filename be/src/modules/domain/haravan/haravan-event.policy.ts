@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { HaravanStore } from "./haravan.contracts"
 
 /** What a notice carries for the engine: the bytes of its body and whose secret signs them. */

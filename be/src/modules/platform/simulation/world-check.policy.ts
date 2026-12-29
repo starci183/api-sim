@@ -1,7 +1,8 @@
 import { isEmailName, isPhone } from "./profile.policy"
 import { readShopPicture } from "./shop-picture.policy"
+import { accountVendors, firstFieldValue, isFieldValue, unshownFields, type AccountVendor } from "./shop-places.policy"
 import { SHOP_PLACES } from "./shop.policy"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { problem, type WorldProblem } from "./world-problem.policy"
 import { worldTime } from "./world-time.policy"
 import type { WorldFile, WorldFileComment, WorldFileShop } from "./world.contracts"
@@ -67,11 +68,44 @@ const profileProblems = (at: string, shop: WorldFileShop, known: Known): Problem
     [
         { path: at, own: shop },
         ...SHOP_PLACES.map((place) => ({ path: `${at}.${place}`, own: shop[place] ?? {} })),
+        ...Object.entries(shop.places ?? {}).map(([id, own]) => ({ path: `${at}.places.${id}`, own })),
     ].flatMap(({ path, own }) => [
         ...pictureProblem(`${path}.logo`, own.logo, known),
         ...pictureProblem(`${path}.cover`, own.cover, known),
         ...phoneProblem(`${path}.phone`, own.phone),
     ])
+
+const placeProblems = (at: string, shop: WorldFileShop, vendors: ReadonlyArray<AccountVendor>): Problems =>
+    Object.entries(shop.places ?? {}).flatMap(([id, own]): Problems => {
+        const path = `${at}.places.${id}`
+        const vendor = vendors.find((each) => each.id === id)
+        if (!vendor) return [problem(path, "place", { value: id })]
+        return [
+            ...unshownFields(vendor.form, own).map((name) => problem(`${path}.${name}`, "unknown", { name })),
+            ...Object.entries(own.fields ?? {}).flatMap(([key, value]): Problems => {
+                const field = vendor.form.fields.find((each) => each.key === key)
+                if (!field) return [problem(`${path}.fields.${key}`, "unknown", { name: key })]
+                if (isFieldValue(field, value)) return []
+                const wrong = problem(`${path}.fields.${key}`, "form")
+                return [{ ...wrong, message: `${wrong.message} ${field.refusal}`, values: { rule: field.refusal } }]
+            }),
+        ]
+    })
+
+/** What a vendor knows a shop by, written in the file or made from the shop's id; the same at two shops would mix them. */
+const sharedPlaces = (file: WorldFile, vendors: ReadonlyArray<AccountVendor>): Problems =>
+    vendors.flatMap(({ id, form }) =>
+        form.fields
+            .filter(({ identity }) => identity === true)
+            .flatMap((field) =>
+                doubles(
+                    file.shops.map((shop, index) => ({
+                        at: `shops[${index}].places.${id}.fields.${field.key}`,
+                        value: shop.places?.[id]?.fields?.[field.key] ?? firstFieldValue(id, field, shop.id),
+                    })),
+                ),
+            ),
+    )
 
 const commentProblems = (at: string, comment: WorldFileComment, known: Known): Problems => [
     ...(comment.from === "shop" ? [] : personProblem(`${at}.from`, comment.from, known)),
@@ -183,6 +217,9 @@ const keyProblems = (at: string, shop: WorldFileShop, vendors: ReadonlyArray<Sim
             row.account === undefined ||
             (shop.bankAccounts ?? []).some(({ id, number }) => [id, number].includes(row.account))
         return [
+            ...(row.webhookUrl && !vendor.webhook
+                ? [problem(`${path}.webhookUrl`, "unknown", { name: "webhookUrl" })]
+                : []),
             ...(isAccount ? [] : [problem(`${path}.account`, "no-account", { value: row.account ?? "" })]),
             ...Object.entries(row.values ?? {}).flatMap(([name, value]) => {
                 const field = vendor.settings.find(({ key }) => key === name)
@@ -222,6 +259,7 @@ export const fileProblems = (file: WorldFile, now: Date, vendors: ReadonlyArray<
         chats: new Set(vendors.flatMap((vendor) => vendor.chatPlaces ?? [])),
         posts: new Set(vendors.flatMap((vendor) => vendor.postPlaces ?? [])),
     }
+    const forms = accountVendors(vendors)
     const numbers = file.shops.flatMap((shop, index) =>
         (shop.bankAccounts ?? []).map(({ number }, order) => ({
             at: `shops[${index}].bankAccounts[${order}].number`,
@@ -237,6 +275,7 @@ export const fileProblems = (file: WorldFile, now: Date, vendors: ReadonlyArray<
             const at = `shops[${index}]`
             return [
                 ...profileProblems(at, shop, known),
+                ...placeProblems(at, shop, forms),
                 ...bankProblems(at, shop),
                 ...postProblems(at, shop, known),
                 ...chatProblems(at, shop, known),
@@ -245,6 +284,7 @@ export const fileProblems = (file: WorldFile, now: Date, vendors: ReadonlyArray<
                 ...keyProblems(at, shop, vendors),
             ]
         }),
+        ...sharedPlaces(file, forms),
         ...sharedKeys(file, vendors),
     ]
 }

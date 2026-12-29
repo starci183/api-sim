@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { SepayState } from "./sepay.contracts"
 import { SEPAY_ACTIONS } from "./sepay-action.policy"
 import { sepayNotFound, sepayServerError, sepayUnauthorized } from "./sepay-answer.policy"

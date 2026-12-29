@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { HaravanOrder, HaravanStore } from "./haravan.contracts"
 import { haravanError, haravanNotFound, haravanUnprocessable } from "./haravan-answer.policy"
 import { haravanBody } from "./haravan-body.policy"

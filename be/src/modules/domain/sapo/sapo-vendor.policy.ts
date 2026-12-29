@@ -1,5 +1,7 @@
-import { appCredentialSettings, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { appCredentialSettings } from "@modules/platform/simulation"
 import type { SapoStore } from "./sapo.contracts"
+import { SAPO_ACCOUNT } from "./sapo.templates"
 import { SAPO_ACTIONS } from "./sapo-action.policy"
 import { sapoNotFound, sapoServerError, sapoUnauthorized } from "./sapo-answer.policy"
 import { SAPO_CUSTOMER_ROUTES } from "./sapo-customer.policy"
@@ -26,6 +28,7 @@ export const SAPO_VENDOR: SimulationVendor<SapoStore> = {
         { key: "signWebhooks", kind: "toggle", initial: "false" },
     ],
     webhook: SAPO_WEBHOOK,
+    account: SAPO_ACCOUNT,
     routes: [
         ...SAPO_OAUTH_ROUTES,
         ...SAPO_STORE_ROUTES,

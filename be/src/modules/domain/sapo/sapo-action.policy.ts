@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { SapoCustomer, SapoOrder, SapoProduct, SapoStore, SapoVariant } from "./sapo.contracts"
 import { SapoError, SapoErrorCode } from "./errors/sapo.error"
 import {

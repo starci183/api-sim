@@ -1,5 +1,5 @@
 import { isWithin } from "@modules/platform/primitives"
-import type { SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { HaravanCustomer, HaravanStore } from "./haravan.contracts"
 import { haravanNotFound } from "./haravan-answer.policy"
 import { listed, matching, pageOf, picked } from "./haravan-list.policy"

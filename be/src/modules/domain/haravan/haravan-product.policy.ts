@@ -1,5 +1,5 @@
 import { commaList } from "@modules/platform/primitives"
-import type { SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { HaravanProduct, HaravanStore } from "./haravan.contracts"
 import { haravanNotFound } from "./haravan-answer.policy"
 import { inRange } from "./haravan-list.policy"

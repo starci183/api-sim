@@ -21,6 +21,8 @@ const read = (sim: SimulationHarness, token: string) =>
 
 const shopName = (json: unknown): unknown => (isRecord(json) && isRecord(json.shop) ? json.shop.name : null)
 
+const shopDomain = (json: unknown): unknown => (isRecord(json) && isRecord(json.shop) ? json.shop.domain : null)
+
 describe("two shops at Haravan", () => {
     it("answers each token with its own shop, its own data and its own address", async () => {
         const sim = await build()
@@ -33,6 +35,10 @@ describe("two shops at Haravan", () => {
         await other.act("web-order", { profileId: "p-an" })
         await sim.close()
         expect([shopName(mine.json), shopName(theirs.json)]).toEqual([expect.stringMatching(/\S/), "Second shop"])
+        expect([shopDomain(mine.json), shopDomain(theirs.json)]).toEqual([
+            "tiem-mau.myharavan.com",
+            `${other.shop}.myharavan.com`,
+        ])
         expect(orders.json).toEqual({ orders: [] })
         expect(sim.received.every(({ path }) => path === `/webhook/${other.shop}`)).toBe(true)
     })

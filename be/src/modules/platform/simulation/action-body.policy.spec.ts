@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { ACTION_BODY_LIMIT_BYTES, isActionRequest, isShopRequest, SHOP_BODY_LIMIT_BYTES } from "./action-body.policy"
-import { PICTURE_MAX_URL_LENGTH } from "./picture.policy"
+import { PICTURE_MAX_URL_LENGTH } from "@modules/platform/simulation-vendor"
 
 const SUBJECT: unique symbol = Symbol("simulation.action-body.policy")
 

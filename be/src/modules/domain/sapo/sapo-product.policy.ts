@@ -1,4 +1,4 @@
-import type { SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { SapoProduct, SapoStore } from "./sapo.contracts"
 import { sapoNotFound } from "./sapo-answer.policy"
 import { inRange } from "./sapo-list.policy"

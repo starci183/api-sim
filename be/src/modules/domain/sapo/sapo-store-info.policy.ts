@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { SapoStore } from "./sapo.contracts"
 import { sapoRoute } from "./sapo-route.policy"
 
@@ -21,12 +21,12 @@ export interface SapoStoreView {
 }
 
 /** `store.json`: the shop as its admin knows it. */
-export const storeOf = ({ state, origin }: SimulationContext<SapoStore>): SapoStoreView => ({
+export const storeOf = ({ state }: SimulationContext<SapoStore>): SapoStoreView => ({
     id: state.storeId,
     name: state.name,
-    domain: `${new URL(origin).host}/${state.alias}`,
+    domain: state.domain,
     email: `${state.alias}@example.test`,
-    phone: "0900000000",
+    phone: state.phone,
     currency: "VND",
     country_code: "VN",
 })

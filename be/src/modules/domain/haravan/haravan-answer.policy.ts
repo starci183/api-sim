@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 /** A refusal in Haravan's shape, `{"errors":{"base":[…]}}`. */
 export const haravanError = (status: number, message: string): SimulationResponse => ({

@@ -58,6 +58,8 @@ export interface SapoStateProduct {
 /** The store of one shop. */
 export interface SapoStateData {
     readonly name: string
+    readonly logo: string | null
+    readonly domain: string
     readonly customers: ReadonlyArray<SapoStateCustomer>
     readonly products: ReadonlyArray<SapoStateProduct>
     readonly orders: ReadonlyArray<SapoStateOrder>

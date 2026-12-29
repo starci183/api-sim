@@ -1,5 +1,5 @@
-import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation"
-import { numberFrom } from "@modules/platform/primitives"
+import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation-vendor"
+import { numberFrom, shownShopOf } from "@modules/platform/primitives"
 import type { SapoCustomer, SapoProduct, SapoStore } from "./sapo.contracts"
 import { instantOf } from "./sapo-format.policy"
 import { captureOf, customerOf, namesOf, offsetOf, orderOf, productsOf, recount } from "./sapo-record.policy"
@@ -51,17 +51,24 @@ const sample = (state: SapoStore, shopId: string, now: Date): void => {
     recount(state, second.id)
 }
 
-/** Shows the shop as it is now. A shop has no profile of its own for Sapo, so it bears the simulator's name of it. */
-export const sapoDress = (state: SapoStore, { id, name }: Opening["shop"]): void => {
-    Object.assign(state, { name, alias: id, account: { id: String(state.storeId), name } })
+/** Shows the shop as its account says it is now; its id stays the path of its call address. */
+export const sapoDress = (state: SapoStore, shop: Opening["shop"], place: Opening["place"]): void => {
+    const shown = shownShopOf(shop.name, place)
+    Object.assign(state, shown, {
+        alias: shop.id,
+        account: { id: String(state.storeId), name: shown.name },
+    })
 }
 
 /** The data a shop starts with: its products, and at the sample shop customers and orders. No app is connected. */
-export const sapoSeed = (now: Date, { shop, content }: Opening): SapoStore => {
+export const sapoSeed = (now: Date, { shop, content, place }: Opening): SapoStore => {
     const state: SapoStore = {
         storeId: shop.id === SAPO_SAMPLE_SHOP ? SAPO_STORE_ID : Number(numberFrom(STORE_DIGITS, "sapo-store", shop.id)),
         name: "",
+        logo: null,
+        phone: "",
         alias: "",
+        domain: "",
         signInRequests: [],
         account: { id: "", name: "" },
         codes: [],
@@ -73,6 +80,6 @@ export const sapoSeed = (now: Date, { shop, content }: Opening): SapoStore => {
         transactions: [],
     }
     if (content === "sample") sample(state, shop.id, now)
-    sapoDress(state, shop)
+    sapoDress(state, shop, place)
     return state
 }

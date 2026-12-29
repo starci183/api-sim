@@ -22,6 +22,8 @@ const basic = (sim: SimulationHarness) => ({
 
 const storeName = (json: unknown): unknown => (isRecord(json) && isRecord(json.store) ? json.store.name : null)
 
+const storeDomain = (json: unknown): unknown => (isRecord(json) && isRecord(json.store) ? json.store.domain : null)
+
 describe("two shops at Sapo", () => {
     it("answers each key with its own shop, and only below its own address", async () => {
         const sim = await build()
@@ -35,6 +37,10 @@ describe("two shops at Sapo", () => {
             expect.stringMatching(/\S/),
             "Second shop",
             404,
+        ])
+        expect([storeDomain(mine.json), storeDomain(theirs.json)]).toEqual([
+            "tiem-mau.mysapo.net",
+            `${other.shop}.mysapo.net`,
         ])
         expect(orders.json).toEqual({ orders: [] })
     })

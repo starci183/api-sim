@@ -1,3 +1,4 @@
+import type { SimulationAccountForm } from "@modules/platform/simulation-vendor"
 /** The shop the simulator starts with; its numbers are fixed, those of another shop are made from its id. */
 export const SAPO_SAMPLE_SHOP = "tiem-mau"
 
@@ -80,3 +81,20 @@ export const SAPO_TOPICS: ReadonlyArray<string> = [
     "app/uninstalled",
     "customer_groups/delete",
 ]
+
+const SAPO_DOMAIN = "mysapo.net"
+
+/** What Sapo shows of a shop, and the address it calls the shop by. */
+export const SAPO_ACCOUNT: SimulationAccountForm = {
+    shows: ["logo", "phone"],
+    fields: [
+        {
+            key: "shopDomain",
+            pattern: /^[a-z0-9][a-z0-9-]{0,58}\.mysapo\.net$/,
+            refusal: "A shop domain looks like ten-shop.mysapo.net.",
+            initial: `tiem-mau.${SAPO_DOMAIN}`,
+            initialElsewhere: (shopId) => `${shopId}.${SAPO_DOMAIN}`,
+            identity: true,
+        },
+    ],
+}

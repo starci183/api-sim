@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common"
 import { partOfConnection, shopOfConnection } from "./connection.policy"
-import { SAMPLE_PICTURE } from "./picture.policy"
+import { SAMPLE_PICTURE, type ShopReport, type SimulationShop } from "@modules/platform/simulation-vendor"
 import { SEED_PROFILES } from "./profile.policy"
-import type { ShopReport, SimulationShop } from "./shop.contracts"
 import { pictureIdIn, readShopPicture, SHOP_PICTURE_ID, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
+import { accountVendors } from "./shop-places.policy"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationLogService } from "./simulation-log.service"
@@ -126,6 +126,7 @@ export class ControlWorldService {
             name: this.store.world()?.name ?? "",
             people: this.store.profiles(),
             shops,
+            vendors: accountVendors(this.registry.all()),
             pictures: Object.fromEntries([...urls].map(([picture, url]) => [names.get(picture) ?? "", url])),
             nameOf,
             now: this.clock.realNow(),
@@ -213,7 +214,7 @@ export class ControlWorldService {
                     return {
                         vendor: vendor.id,
                         ...(vendor.parts && account ? { account: account.id } : {}),
-                        webhookUrl,
+                        ...(vendor.webhook ? { webhookUrl } : {}),
                         values: { ...values },
                     }
                 }),
@@ -223,7 +224,10 @@ export class ControlWorldService {
     /** Every picture the shops show or tell of, as a `data:` URL; one the file cannot hold is the sample picture. */
     private async urlsOf(shops: ReadonlyArray<WrittenShop>): Promise<ReadonlyMap<string, string>> {
         const shown = shops.flatMap(({ shop, report }) => [
-            ...Object.values(shop.accounts).flatMap(({ logo, cover }) => [logo, cover]),
+            ...[...Object.values(shop.accounts), ...Object.values(shop.places)].flatMap(({ logo, cover }) => [
+                logo,
+                cover,
+            ]),
             ...(report.posts ?? []).map(({ picture }) => picture),
             ...(report.conversations ?? []).flatMap(({ messages }) => messages.map(({ picture }) => picture)),
         ])

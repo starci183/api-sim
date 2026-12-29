@@ -8,6 +8,8 @@ Local address: `http://127.0.0.1:4919`. Public: `https://sapo.api-sim.starci.org
 
 At Sapo every store has a host of its own. Here the base address of a shop is **Sapo's address plus the shop's id**, such as `http://127.0.0.1:4919/tiem-mau`. An app keeps it in place of `https://<store>.mysapo.net` and calls `/admin/...` as usual. `/admin/...` without the id works too, since the key of a call already says which shop it is. A path naming one shop with the key of another is refused.
 
+Each shop has an account of its own here: name, logo, phone and the domain `<shop id>.mysapo.net`. The domain tells shops apart, and no two share one. The call that reads the shop answers these values; the domain is not the address to call.
+
 ## Setup
 
 | Key            | Meaning                                                 |

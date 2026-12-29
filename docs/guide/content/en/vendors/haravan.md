@@ -20,6 +20,8 @@ Open **Haravan** in the menu, tab **Settings**. The webhook address is the field
 
 Each shop has its own token, keys, webhook and data. The token of a call says which shop it is.
 
+Each shop has an account of its own here: name, logo, phone and the domain `<shop id>.myharavan.com`. The domain tells shops apart, and no two share one. The call that reads the shop answers these values; the domain is not the address to call.
+
 ## Sign-in and permission
 
 **Private token:** use `accessToken` as it is.

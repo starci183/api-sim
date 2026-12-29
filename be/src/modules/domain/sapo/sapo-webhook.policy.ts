@@ -1,5 +1,9 @@
 import { createHmac } from "node:crypto"
-import type { SimulationSignInput, SimulationSignature, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type {
+    SimulationSignInput,
+    SimulationSignature,
+    SimulationWebhookPolicy,
+} from "@modules/platform/simulation-vendor"
 import { isRecord } from "@modules/platform/primitives"
 
 const TIMEOUT_MS = 5000
@@ -22,6 +26,7 @@ const sign = ({ body, settings, event }: SimulationSignInput): SimulationSignatu
 
 /** How the simulator sends Sapo's webhooks; retries are not documented, so none is made. */
 export const SAPO_WEBHOOK: SimulationWebhookPolicy = {
+    setBy: "call",
     timeoutMs: TIMEOUT_MS,
     retryDelaysMs: [],
     scheduleIsPublished: false,

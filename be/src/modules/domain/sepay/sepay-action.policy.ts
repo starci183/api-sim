@@ -1,4 +1,4 @@
-import { type SimulationAction, type SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import { SepayError, SepayErrorCode } from "./errors/sepay.error"
 import type { SepaySkip, SepayState, SepayTransaction } from "./sepay.contracts"
 import { paymentCode } from "./sepay-code.policy"

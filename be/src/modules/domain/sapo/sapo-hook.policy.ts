@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { SapoStore, SapoWebhook } from "./sapo.contracts"
 import { sapoError, sapoInvalid, sapoNotFound } from "./sapo-answer.policy"
 import { sapoBody } from "./sapo-body.policy"
@@ -43,11 +43,11 @@ const bodyOf = (request: SimulationRequest): SapoWebhookFields | null =>
 
 const unreadable = (): SimulationResponse => sapoError(BAD_REQUEST, "The body is not the JSON this call takes")
 
-const create = (
+const create = async (
     request: SimulationRequest,
     context: SimulationContext<SapoStore>,
     { owner }: SapoCaller,
-): SimulationResponse => {
+): Promise<SimulationResponse> => {
     const body = bodyOf(request)
     if (!body) return unreadable()
     const { topic, address } = body
@@ -55,6 +55,8 @@ const create = (
     if (!address) return sapoInvalid("address", "can't be blank")
     const refusal = refusalOf(body)
     if (refusal) return refusal
+    const barred = await context.checkWebhookUrl(address)
+    if (barred) return sapoInvalid("address", barred)
     if (context.state.webhooks.length >= HOOKS_MAX) return sapoInvalid("base", "Too many webhooks in the simulator")
     const at = instantOf(context.now())
     const webhook: SapoWebhook = {
@@ -73,13 +75,18 @@ const create = (
 const hookAt = (state: SapoStore, text: string | undefined): SapoWebhook | null =>
     state.webhooks.find((candidate) => candidate.id === idIn(text)) ?? null
 
-const update = (request: SimulationRequest, context: SimulationContext<SapoStore>): SimulationResponse => {
+const update = async (
+    request: SimulationRequest,
+    context: SimulationContext<SapoStore>,
+): Promise<SimulationResponse> => {
     const webhook = hookAt(context.state, request.params.id)
     if (!webhook) return sapoNotFound()
     const body = bodyOf(request)
     if (!body) return unreadable()
     const refusal = refusalOf(body)
     if (refusal) return refusal
+    const barred = body.address === undefined ? null : await context.checkWebhookUrl(body.address)
+    if (barred) return sapoInvalid("address", barred)
     webhook.topic = body.topic ?? webhook.topic
     webhook.address = body.address ?? webhook.address
     webhook.modified_on = instantOf(context.now())

@@ -5,7 +5,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { isRecord, readJson } from "@modules/platform/primitives"
 import type { SapoSignInRequest, SapoStore } from "./sapo.contracts"
 import { sapoError, sapoNotFound } from "./sapo-answer.policy"

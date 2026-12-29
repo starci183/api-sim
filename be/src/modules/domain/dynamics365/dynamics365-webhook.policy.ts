@@ -1,4 +1,8 @@
-import type { SimulationSignature, SimulationSignInput, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type {
+    SimulationSignature,
+    SimulationSignInput,
+    SimulationWebhookPolicy,
+} from "@modules/platform/simulation-vendor"
 
 const TIMEOUT_MS = 60_000
 // the wait before the one retry is not documented

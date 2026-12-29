@@ -51,7 +51,7 @@ export const readHaravanDesk: DeskReader = (state, words): DeskData => {
             say: (...[key, values]: Parameters<DeskWords>) => words(`app.${key}`, values),
         },
         organization: data.name,
-        address: "tiem-mau.myharavan.com/admin",
+        address: `${data.domain}/admin`,
         shop: shopOf(data),
     }
     return commerceDesk(desk ?? null, RULES, words)

@@ -8,6 +8,8 @@ Giả lập admin API của một cửa hàng Sapo (ngoài đời là `https://<
 
 Ngoài đời mỗi cửa hàng có tên miền riêng. Ở đây mỗi cửa hàng có địa chỉ gốc là **địa chỉ của Sapo cộng mã cửa hàng**, ví dụ `http://127.0.0.1:4919/tiem-mau`. Ứng dụng lưu địa chỉ này thay cho `https://<cửa hàng>.mysapo.net` rồi gọi `/admin/...` như thường. Gọi thẳng `/admin/...` không có mã cũng được, khoá trong lời gọi đã cho biết cửa hàng. Đường dẫn có mã của cửa hàng này mà dùng khoá của cửa hàng khác thì bị từ chối.
 
+Mỗi cửa hàng có tài khoản riêng ở đây: tên, logo, số điện thoại và tên miền `<mã cửa hàng>.mysapo.net`. Tên miền là cái phân biệt cửa hàng, hai cửa hàng không trùng nhau. Lời gọi đọc cửa hàng trả đúng những giá trị này; đó không phải địa chỉ để gọi.
+
 ## Cài đặt
 
 | Khoá           | Ý nghĩa                                                     |

@@ -2368,6 +2368,18 @@
             "title": "Tên người dùng",
             "hint": "Kết thúc bằng bot"
           }
+        },
+        "haravan": {
+          "shopDomain": {
+            "title": "Tên miền cửa hàng",
+            "hint": "Địa chỉ Haravan gọi cửa hàng này. Hai cửa hàng không trùng nhau."
+          }
+        },
+        "sapo": {
+          "shopDomain": {
+            "title": "Tên miền cửa hàng",
+            "hint": "Địa chỉ Sapo gọi cửa hàng này. Hai cửa hàng không trùng nhau."
+          }
         }
       },
       "change": "Đổi",

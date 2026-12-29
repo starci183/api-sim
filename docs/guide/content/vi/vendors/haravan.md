@@ -20,6 +20,8 @@ Mở **Haravan** trên menu, chọn tab **Cấu hình**. Địa chỉ nhận web
 
 Mỗi cửa hàng có token, khoá, webhook và dữ liệu riêng. Token trong lời gọi quyết định đó là cửa hàng nào.
 
+Mỗi cửa hàng có tài khoản riêng ở đây: tên, logo, số điện thoại và tên miền `<mã cửa hàng>.myharavan.com`. Tên miền là cái phân biệt cửa hàng, hai cửa hàng không trùng nhau. Lời gọi đọc cửa hàng trả đúng những giá trị này; đó không phải địa chỉ để gọi.
+
 ## Đăng nhập và cấp quyền
 
 **Token riêng:** dùng ngay `accessToken` ở trên.

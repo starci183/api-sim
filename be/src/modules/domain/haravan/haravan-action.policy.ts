@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { HaravanCustomer, HaravanOrder, HaravanStore, HaravanVariant, HaravanProduct } from "./haravan.contracts"
 import { HaravanError, HaravanErrorCode } from "./errors/haravan.error"
 import { HARAVAN_IDS } from "./haravan.templates"

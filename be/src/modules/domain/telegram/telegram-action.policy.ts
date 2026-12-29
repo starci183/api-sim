@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { SimulationAction, SimulationActionResult } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationActionResult } from "@modules/platform/simulation-vendor"
 import { TELEGRAM_MESSAGES } from "./messages/telegram.messages"
 import { actingBot, botContext } from "./telegram-bot.policy"
 import { openedChat, privateChat } from "./telegram-chat.policy"

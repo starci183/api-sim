@@ -1,4 +1,5 @@
 import {
+    haravanLogo,
     haravanMoney,
     haravanSay,
     HaravanBadge,
@@ -41,7 +42,7 @@ type HaravanRecordProps = DeskSkinProps
 export const HaravanRecord = (props: HaravanRecordProps): ReactElement => {
     const t = haravanSay(props.props.desk)
     const { row } = props.props
-    if (row === null) return <HaravanScreen say={t} shop="" current="" onOpen={props.on.openKind} body={null} />
+    if (row === null) return <HaravanScreen say={t} shop="" logo="" current="" onOpen={props.on.openKind} body={null} />
     const state = props.props.desk.state?.vendor === "haravan" ? props.props.desk.state.data : null
     const order =
         props.props.kind.id === "orders" ? state?.orders.find((each) => String(each.id) === row.id) : undefined
@@ -49,6 +50,7 @@ export const HaravanRecord = (props: HaravanRecordProps): ReactElement => {
         <HaravanScreen
             say={t}
             shop={props.props.desk.organization}
+            logo={haravanLogo(props.props.desk)}
             current={props.props.kind.id}
             onOpen={props.on.openKind}
             body={

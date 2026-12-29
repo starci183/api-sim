@@ -1,5 +1,5 @@
-import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation"
-import { numberFrom } from "@modules/platform/primitives"
+import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation-vendor"
+import { numberFrom, shownShopOf } from "@modules/platform/primitives"
 import type { HaravanStore } from "./haravan.contracts"
 import { HARAVAN_IDS, HARAVAN_ORG_ID, HARAVAN_SAMPLE_SHOP } from "./haravan.templates"
 import { customerOf, offsetOf, orderOf, productsOf, recount } from "./haravan-record.policy"
@@ -66,19 +66,22 @@ const sample = (state: HaravanStore, shopId: string, now: Date): void => {
     recount(state, second.id)
 }
 
-/** Shows the shop as it is now. A shop has no profile of its own for Haravan, so it bears the simulator's name of it. */
-export const haravanDress = (state: HaravanStore, { id, name }: Opening["shop"]): void => {
-    state.name = name
-    state.account = { id: String(state.orgId), name }
-    state.domain = `${id}.example.test`
+/** Shows the shop as its account says it is now. */
+export const haravanDress = (state: HaravanStore, shop: Opening["shop"], place: Opening["place"]): void => {
+    const shown = shownShopOf(shop.name, place)
+    Object.assign(state, shown, {
+        account: { id: String(state.orgId), name: shown.name },
+    })
 }
 
 /** The data a shop starts with: its products, and at the sample shop customers and orders. No app is connected. */
-export const haravanSeed = (now: Date, { shop, content }: Opening): HaravanStore => {
+export const haravanSeed = (now: Date, { shop, content, place }: Opening): HaravanStore => {
     const state: HaravanStore = {
         orgId:
             shop.id === HARAVAN_SAMPLE_SHOP ? HARAVAN_ORG_ID : Number(numberFrom(ORG_DIGITS, "haravan-org", shop.id)),
         name: "",
+        logo: null,
+        phone: "",
         domain: "",
         bucket: { level: 0, at: now.getTime() },
         signInRequests: [],
@@ -91,6 +94,6 @@ export const haravanSeed = (now: Date, { shop, content }: Opening): HaravanStore
         orders: [],
     }
     if (content === "sample") sample(state, shop.id, now)
-    haravanDress(state, shop)
+    haravanDress(state, shop, place)
     return state
 }

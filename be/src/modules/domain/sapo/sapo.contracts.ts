@@ -378,6 +378,12 @@ export interface SapoGrant {
 
 /** The data of one shop at Sapo. */
 export interface SapoStore {
+    /** The shop\'s domain at Sapo, as the account says it. */
+    domain: string
+    /** The id of the shop\'s logo at this vendor, or null. */
+    logo: string | null
+    /** The phone the account shows; empty for none. */
+    phone: string
     /** The number of the shop. */
     storeId: number
     /** Its name. */

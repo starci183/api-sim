@@ -1,3 +1,4 @@
+import { shopPictureUrl } from "@/modules/config"
 import type { DeskData, DeskWords } from "@/modules/types"
 
 /** The words of Sapo's app as the reader made them; empty before the records stand. */
@@ -12,3 +13,7 @@ const sapoDigits = (value: string | number): string => {
 
 /** A sum as the app writes it. */
 export const sapoMoney = (say: DeskWords, value: string | number): string => say("money", { sum: sapoDigits(value) })
+
+/** Where the shop's logo at Sapo is served; empty when the account has none. */
+export const sapoLogo = (desk: DeskData): string =>
+    desk.state?.vendor === "sapo" && desk.state.data.logo !== null ? shopPictureUrl(desk.state.data.logo) : ""

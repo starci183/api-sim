@@ -1,5 +1,7 @@
-import { appCredentialSettings, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { appCredentialSettings } from "@modules/platform/simulation"
 import type { HaravanStore } from "./haravan.contracts"
+import { HARAVAN_ACCOUNT } from "./haravan.templates"
 import { HARAVAN_ACTIONS } from "./haravan-action.policy"
 import { haravanNotFound, haravanServerError, haravanUnauthorized } from "./haravan-answer.policy"
 import { HARAVAN_CUSTOMER_ROUTES } from "./haravan-customer.policy"
@@ -25,6 +27,7 @@ export const HARAVAN_VENDOR: SimulationVendor<HaravanStore> = {
         { key: "verifyToken", kind: "text", initial: { prefix: "sim_hrt_", hex: 16 } },
     ],
     webhook: HARAVAN_WEBHOOK,
+    account: HARAVAN_ACCOUNT,
     routes: [
         ...HARAVAN_ACCOUNT_ROUTES,
         HARAVAN_SHOP_ROUTE,

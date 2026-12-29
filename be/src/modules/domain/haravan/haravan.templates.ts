@@ -1,3 +1,4 @@
+import type { SimulationAccountForm } from "@modules/platform/simulation-vendor"
 /** The shop the simulator starts with; its numbers are fixed, those of another shop are made from its id. */
 export const HARAVAN_SAMPLE_SHOP = "tiem-mau"
 
@@ -49,3 +50,20 @@ export const HARAVAN_PRODUCTS: ReadonlyArray<HaravanProductTemplate> = [
 
 /** What sending an order of the web shop costs. */
 export const HARAVAN_SHIPPING_FEE = 20_000
+
+const HARAVAN_DOMAIN = "myharavan.com"
+
+/** What Haravan shows of a shop, and the address it calls the shop by. */
+export const HARAVAN_ACCOUNT: SimulationAccountForm = {
+    shows: ["logo", "phone"],
+    fields: [
+        {
+            key: "shopDomain",
+            pattern: /^[a-z0-9][a-z0-9-]{0,58}\.myharavan\.com$/,
+            refusal: "A shop domain looks like ten-shop.myharavan.com.",
+            initial: `tiem-mau.${HARAVAN_DOMAIN}`,
+            initialElsewhere: (shopId) => `${shopId}.${HARAVAN_DOMAIN}`,
+            identity: true,
+        },
+    ],
+}

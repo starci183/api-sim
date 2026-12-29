@@ -50,6 +50,8 @@ const PRODUCT = z.object({
 
 const STATE = z.object({
     name: z.string(),
+    logo: z.string().nullable(),
+    domain: z.string(),
     customers: z.array(CUSTOMER),
     products: z.array(PRODUCT),
     orders: z.array(ORDER),

@@ -64,4 +64,4 @@ export const SapoBadge = (props: SapoBadgeProps): ReactElement => (
 export { SapoTabs } from "./tabs"
 
 export { SAPO_UI }
-export { sapoSay, sapoMoney } from "./words"
+export { sapoSay, sapoMoney, sapoLogo } from "./words"

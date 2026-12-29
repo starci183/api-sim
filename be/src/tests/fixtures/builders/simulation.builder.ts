@@ -1,10 +1,6 @@
 import { builder, type mock } from "@starci/jest-preset"
-import type {
-    SimulationOptions,
-    SimulationVendor,
-    SimulationLogEntry,
-    SimulationStoreService,
-} from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import type { SimulationOptions, SimulationLogEntry, SimulationStoreService } from "@modules/platform/simulation"
 
 type LogDraft = Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "responseBody"> & {
     readonly requestBody: string | Buffer
@@ -37,6 +33,7 @@ const BUILT_IN_SHOP: SimulationShop = {
     id: "tiem-mau",
     name: "Sample shop",
     accounts: { facebook: account, zalo: account, tiktok: account, google: account, telegram: account },
+    places: {},
     bankAccounts: [{ id: "1", bank: "ACB", number: "0000111122", holder: "SAMPLE", connection: "", balance: 0 }],
 }
 
@@ -45,6 +42,7 @@ export const sampleOpening = (
     bankAccounts: SimulationShop["bankAccounts"] = BUILT_IN_SHOP.bankAccounts,
 ): Parameters<SimulationVendor["seed"]>[1] => ({
     shop: { ...BUILT_IN_SHOP, bankAccounts },
+    place: null,
     part: "",
     content: "sample",
 })
@@ -87,6 +85,29 @@ export const simulationVendor: Build<SimulationVendor> = builder<SimulationVendo
     notFound: () => ({ status: 404, json: { error: "unknown" } }),
     expireTokens: () => true,
 })
+
+/** The account a shop has at a vendor that knows it by a property id and by a code made from the shop's id. */
+export const SAMPLE_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
+    shows: ["logo", "address"],
+    fields: [
+        {
+            key: "propertyId",
+            pattern: /^\d{6}$/,
+            refusal: "The property id must have 6 digits.",
+            initial: "100001",
+            initialElsewhere: { prefix: "2", digits: 5 },
+            identity: true,
+        },
+        {
+            key: "code",
+            pattern: /^[a-z0-9-]{1,40}$/,
+            refusal: "The code must have small letters, digits or dashes.",
+            initial: "sample-code",
+            initialElsewhere: (shopId) => `code-${shopId}`,
+        },
+    ],
+    sample: { address: "1 Sample Street" },
+}
 
 /** Options of an engine that keeps nothing on disk and takes free ports. */
 export const simulationOptionsBase: SimulationOptions = {

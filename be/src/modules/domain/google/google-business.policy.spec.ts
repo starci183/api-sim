@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import type { SimulationContext, SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRequest } from "@modules/platform/simulation-vendor"
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import type { GoogleState } from "./google.contracts"
 import { googleOk } from "./google-answer.policy"

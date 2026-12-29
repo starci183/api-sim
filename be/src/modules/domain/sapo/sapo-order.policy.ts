@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { SapoOrder, SapoStore } from "./sapo.contracts"
 import { sapoError, sapoInvalid, sapoNotFound } from "./sapo-answer.policy"
 import { sapoBody } from "./sapo-body.policy"

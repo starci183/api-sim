@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import type { GoogleChannel, GoogleState } from "./google.contracts"
 import { googleEmpty, googleError, googleNotFound, googleOk } from "./google-answer.policy"
 import { jsonBody } from "./google-body.policy"

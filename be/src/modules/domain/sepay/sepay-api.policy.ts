@@ -4,7 +4,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { SepayState } from "./sepay.contracts"
 import { sepayData, sepayNotFound, sepayTooManyRequests, sepayUnauthorized } from "./sepay-answer.policy"
 import {

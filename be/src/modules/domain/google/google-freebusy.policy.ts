@@ -1,4 +1,4 @@
-import type { SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { GoogleCalendar, GoogleState } from "./google.contracts"
 import { calendarOf } from "./google-account.policy"
 import { googleError, googleOk } from "./google-answer.policy"

@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 /** A refusal of a credential, a path or a scope; the real body is not documented, this shape is a guess. */
 export const sapoError = (status: number, message: string): SimulationResponse => ({

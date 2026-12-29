@@ -142,7 +142,7 @@ export const mcpRetryInput: z.ZodType<McpRetryInput> = z.strictObject({
 /** The input of `read_log`. */
 export const mcpLogInput: z.ZodType<McpLogInput> = z.strictObject({
     vendor: z.string().max(ID_MAX).optional().meta({ description: "Only lines of one vendor." }),
-    shop: z.string().max(ID_MAX).optional().meta({ description: "Only lines of one shop." }),
+    shop: z.string().max(ID_MAX).optional().meta({ description: "Only lines of one shop, numbered by themselves." }),
     after: z
         .number()
         .int()

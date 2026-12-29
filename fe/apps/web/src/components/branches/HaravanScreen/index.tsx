@@ -9,7 +9,7 @@ import {
     TruckIcon,
     UserIcon,
 } from "@heroicons/react/24/outline"
-import { Fragment } from "@starci/grammar/common"
+import { Avatar, Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement, type ReactNode } from "react"
 import type { DeskWords } from "@/modules/types"
 import { HARAVAN_UI } from "./classNames"
@@ -32,6 +32,8 @@ const LIVE: ReadonlySet<string> = new Set(["orders", "products", "customers"])
 interface HaravanScreenProps {
     readonly say: DeskWords
     readonly shop: string
+    /** Where the shop's logo is served; empty for none. */
+    readonly logo: string
     readonly current: string
     readonly onOpen: (kindId: string) => void
     readonly body: ReactNode
@@ -48,6 +50,7 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
                 <header className={HARAVAN_UI.top}>
                     <span className={HARAVAN_UI.word}>{t("brand")}</span>
                     <span className={HARAVAN_UI.grow} />
+                    {props.logo === "" ? null : <Avatar name={props.shop} isDecorative src={props.logo} />}
                     <span>{props.shop}</span>
                 </header>
                 <div className={HARAVAN_UI.body}>
@@ -109,4 +112,4 @@ export const HaravanBadge = (props: HaravanBadgeProps): ReactElement => (
 )
 
 export { HARAVAN_UI }
-export { haravanSay, haravanMoney } from "./words"
+export { haravanSay, haravanMoney, haravanLogo } from "./words"

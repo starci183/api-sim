@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { SapoStore } from "./sapo.contracts"
 import { tokenFormOf } from "./sapo-oauth.policy"
 import { storeInPath } from "./sapo-path.policy"

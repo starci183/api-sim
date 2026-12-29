@@ -5,7 +5,7 @@ import type {
     SimulationResponse,
     SimulationRoute,
     SimulationVendor,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { HaravanStore } from "./haravan.contracts"
 import { haravanUnprocessable } from "./haravan-answer.policy"
 import { HARAVAN_TOPICS } from "./haravan-event.policy"

@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { HaravanStore } from "./haravan.contracts"
 import { haravanRoute } from "./haravan-route.policy"
 
@@ -26,7 +26,7 @@ export const shopOf = ({ state, shop }: SimulationContext<HaravanStore>): Harava
     name: state.name,
     domain: state.domain,
     email: `${shop.id}@example.test`,
-    phone: "0900000000",
+    phone: state.phone,
     currency: "VND",
     country_code: "VN",
 })

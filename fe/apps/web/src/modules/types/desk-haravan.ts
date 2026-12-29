@@ -58,6 +58,8 @@ export interface HaravanStateProduct {
 /** The store of one shop. */
 export interface HaravanStateData {
     readonly name: string
+    readonly logo: string | null
+    readonly domain: string
     readonly customers: ReadonlyArray<HaravanStateCustomer>
     readonly products: ReadonlyArray<HaravanStateProduct>
     readonly orders: ReadonlyArray<HaravanStateOrder>

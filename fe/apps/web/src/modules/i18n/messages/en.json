@@ -2368,6 +2368,18 @@
             "title": "Username",
             "hint": "Ends in bot"
           }
+        },
+        "haravan": {
+          "shopDomain": {
+            "title": "Shop domain",
+            "hint": "The address Haravan calls this shop by. No two shops share one."
+          }
+        },
+        "sapo": {
+          "shopDomain": {
+            "title": "Shop domain",
+            "hint": "The address Sapo calls this shop by. No two shops share one."
+          }
         }
       },
       "change": "Change",

@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { HaravanStore } from "./haravan.contracts"
 import { bearerOf, matchesSecret } from "./haravan-secret.policy"
 

@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto"
-import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { googleSubject } from "./google-secret.policy"
 

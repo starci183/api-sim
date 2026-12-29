@@ -364,6 +364,10 @@ export interface HaravanBucket {
 
 /** The data of one shop at Haravan. */
 export interface HaravanStore {
+    /** The id of the shop\'s logo at this vendor, or null. */
+    logo: string | null
+    /** The phone the account shows; empty for none. */
+    phone: string
     /** The number of the shop, `org_id` in notices. */
     orgId: number
     /** The name of the shop. */

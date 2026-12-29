@@ -1,6 +1,6 @@
 import { Command } from "@nestjs/cqrs"
 import type { PublicExecuteParams } from "@modules/platform/cqrs"
-import type { SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationProfile } from "@modules/platform/simulation-vendor"
 import type { CreateProfileRequest } from "./create-profile.contracts"
 
 /** Adds a profile. */

@@ -1,4 +1,4 @@
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import { isRecord } from "@modules/platform/primitives"
 import { badParameter } from "./errors.policy"
 import type { GraphParams } from "./graph.contracts"

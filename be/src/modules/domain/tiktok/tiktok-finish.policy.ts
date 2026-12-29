@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { TiktokPublish, TiktokState } from "./tiktok.contracts"
 import { tiktokEvent } from "./tiktok-webhook.policy"
 

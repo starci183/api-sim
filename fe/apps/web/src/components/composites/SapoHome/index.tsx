@@ -1,5 +1,13 @@
-import { sapoMoney, sapoSay, SapoButton, SapoScreen, SAPO_UI, SapoTabs } from "@/components/branches/SapoScreen"
-import { Fragment } from "@starci/grammar/common"
+import {
+    sapoMoney,
+    sapoSay,
+    SapoButton,
+    SapoScreen,
+    SAPO_UI,
+    SapoTabs,
+    sapoLogo,
+} from "@/components/branches/SapoScreen"
+import { Avatar, Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { sapoDay, type SapoDay as Day } from "./day"
 import type { DeskSkinProps, DeskWords } from "@/modules/types"
@@ -67,6 +75,13 @@ export const SapoHome = (props: SapoHomeProps): ReactElement => {
         <Fragment reason="external: the simulated vendor's app">
             <SapoScreen
                 title={props.props.desk.organization}
+                left={
+                    <Avatar
+                        name={props.props.desk.organization}
+                        isDecorative
+                        {...(sapoLogo(props.props.desk) === "" ? {} : { src: sapoLogo(props.props.desk) })}
+                    />
+                }
                 foot={
                     <SapoTabs
                         say={t}

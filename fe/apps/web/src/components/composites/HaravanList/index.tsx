@@ -1,4 +1,11 @@
-import { haravanSay, HaravanBadge, HaravanButton, HaravanScreen, HARAVAN_UI } from "@/components/branches/HaravanScreen"
+import {
+    haravanSay,
+    HaravanBadge,
+    HaravanButton,
+    HaravanScreen,
+    HARAVAN_UI,
+    haravanLogo,
+} from "@/components/branches/HaravanScreen"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"
@@ -70,6 +77,7 @@ export const HaravanList = (props: HaravanListProps): ReactElement => {
         <HaravanScreen
             say={t}
             shop={props.props.desk.organization}
+            logo={haravanLogo(props.props.desk)}
             current={kind.id}
             onOpen={props.on.openKind}
             body={

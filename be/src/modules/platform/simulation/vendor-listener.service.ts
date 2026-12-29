@@ -3,6 +3,7 @@ import { InjectHttpListener, type HttpListener, type ListeningServer } from "@mo
 import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { eachInOrder } from "@modules/platform/primitives"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogEvent } from "./simulation.log-events"
 import type { SimulationOptions } from "./simulation.options"
@@ -14,7 +15,7 @@ const MAX_BODY_BYTES = 25 * 1024 * 1024
 const LOOPBACK = "127.0.0.1"
 
 @Injectable()
-/** One listener for each vendor, from boot until shutdown. */
+/** One listener for each vendor whose API is simulated, from boot until shutdown. */
 export class VendorListenersService implements OnApplicationBootstrap, OnModuleDestroy {
     private readonly servers: Array<ListeningServer> = []
 
@@ -36,7 +37,11 @@ export class VendorListenersService implements OnApplicationBootstrap, OnModuleD
                 warning:
                     "WARNING: SIM_LISTEN is not 127.0.0.1; other machines can reach the simulator and its test keys.",
             })
-        await eachInOrder(this.registry.all(), (vendor) => this.open(vendor.id))
+        await eachInOrder(this.listening(), (vendor) => this.open(vendor.id))
+    }
+
+    private listening(): Array<SimulationVendor> {
+        return this.registry.all().filter((vendor) => vendor.portOffset !== null)
     }
 
     private async open(vendorId: string): Promise<void> {
@@ -55,7 +60,7 @@ export class VendorListenersService implements OnApplicationBootstrap, OnModuleD
     assertListening(deadline: AbortSignal): Promise<void> {
         const listening =
             !deadline.aborted &&
-            this.servers.length === this.registry.all().length &&
+            this.servers.length === this.listening().length &&
             this.servers.every((server) => server.isListening())
         if (listening) return Promise.resolve()
         return Promise.reject(

@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { DynamicsState } from "./dynamics365.contracts"
 import { DYNAMICS_ACTIONS } from "./dynamics365-action.policy"
 import { dynamicsNotFound, dynamicsServerError, dynamicsUnauthorized } from "./dynamics365-answer.policy"

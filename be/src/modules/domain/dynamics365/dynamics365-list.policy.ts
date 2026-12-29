@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import type { DynamicsRow, DynamicsState, DynamicsValue } from "./dynamics365.contracts"
 import { badRequest, DYNAMICS_CODE, ODATA_HEADERS, refusal } from "./dynamics365-answer.policy"
 import { comparable, filterOf, orderOf, type DynamicsPredicate } from "./dynamics365-filter.policy"

@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { DynamicsRow, DynamicsState, DynamicsTable, DynamicsValue } from "./dynamics365.contracts"
 import { DYNAMICS365_MESSAGES } from "./messages/dynamics365.messages"
 import { titleOf } from "./dynamics365-value.policy"

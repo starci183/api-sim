@@ -4,12 +4,12 @@ import { HttpError, HttpErrorCode, InjectRawSender, type RawSender } from "@modu
 import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { shopOfConnection } from "./connection.policy"
 import type {
-    SimulationAttempt,
     SimulationFailure,
     SimulationHeaders,
     SimulationReceipt,
     SimulationVerdict,
-} from "./simulation.contracts"
+} from "@modules/platform/simulation-vendor"
+import type { SimulationAttempt } from "./simulation-view.contracts"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationLogEvent } from "./simulation.log-events"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -101,6 +101,11 @@ export class WebhookAttemptService {
 
     private async exchange(delivery: StoredDelivery, started: Date, empty: Exchange): Promise<Judged> {
         const { webhook } = this.registry.get(delivery.vendor)
+        if (!webhook)
+            return {
+                verdict: failed("refused", false),
+                sent: { ...empty, responseBody: "This vendor sends no webhooks." },
+            }
         const allowed = await this.address.check(delivery.url)
         if (!allowed.ok) {
             const verdict = allowed.unresolvable
