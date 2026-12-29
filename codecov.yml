@@ -43,6 +43,7 @@ component_management:
         - "be/src/modules/domain/liveness/**"
         - "be/src/modules/domain/mcp/**"
         - "be/src/modules/domain/meta/**"
+        - "be/src/modules/domain/misa/**"
         - "be/src/modules/domain/sepay/**"
         - "be/src/modules/domain/signup-access/**"
         - "be/src/modules/domain/telegram/**"
@@ -55,7 +56,6 @@ component_management:
     - component_id: platform
       name: platform
       paths:
-        - "be/src/modules/domain/misa/**"
         - "be/src/modules/platform/*/**"
         - "be/src/modules/projections/*/**"
     - component_id: tier-b

@@ -8,6 +8,7 @@ import { simulationProviders } from "./simulation-harness.builder"
 import { GOOGLE_VENDOR } from "@modules/domain/google"
 import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_VENDOR } from "@modules/domain/meta"
+import { MISA_VENDOR } from "@modules/domain/misa"
 import { SEPAY_VENDOR } from "@modules/domain/sepay"
 import { TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { TIKTOK_VENDOR } from "@modules/domain/tiktok"
@@ -25,6 +26,7 @@ export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
     TIKTOK_VENDOR,
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
+    MISA_VENDOR,
 ]
 
 /** A refusal as a tool answers it. */

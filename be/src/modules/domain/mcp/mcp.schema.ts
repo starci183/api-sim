@@ -41,7 +41,7 @@ const actionValue = z.union([
 const vendor = z
     .string()
     .max(ID_MAX)
-    .meta({ description: "The vendor id: sepay, meta, google, tiktok, zalo or telegram." })
+    .meta({ description: "The vendor id: sepay, meta, google, tiktok, zalo, telegram or misa." })
 
 /** No input. */
 export const mcpNoInput: z.ZodType<Record<string, never>> = z.strictObject({})

@@ -22,6 +22,7 @@ import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modul
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
+import { MISA_ERROR_KINDS, MISA_MESSAGES, MISA_VENDOR } from "@modules/domain/misa"
 import type { ApiOptions } from "../api.options"
 
 /**
@@ -50,6 +51,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             GOOGLE_MESSAGES,
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
+            MISA_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
         ],
@@ -70,6 +72,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             GOOGLE_ERROR_KINDS,
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
+            MISA_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
         ],
@@ -87,6 +90,14 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
     SimulationModule.register({
         isGlobal: true,
         ...options.simulation,
-        vendors: [SEPAY_VENDOR, META_VENDOR, GOOGLE_VENDOR, TIKTOK_VENDOR, ZALO_VENDOR, TELEGRAM_VENDOR],
+        vendors: [
+            SEPAY_VENDOR,
+            META_VENDOR,
+            GOOGLE_VENDOR,
+            TIKTOK_VENDOR,
+            ZALO_VENDOR,
+            TELEGRAM_VENDOR,
+            MISA_VENDOR,
+        ],
     }),
 ]
