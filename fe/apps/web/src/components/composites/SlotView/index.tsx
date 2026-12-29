@@ -1,4 +1,4 @@
-import { EmptyNotice, type IconSource } from "@starci/grammar/common"
+import { SurfaceCard, EmptyNotice, type IconSource } from "@starci/grammar/common"
 import { createElement, Fragment, type ReactElement, type ReactNode } from "react"
 import type { DataSlot, SlotLabels } from "@/modules/types"
 
@@ -72,18 +72,17 @@ export const SlotView = <T,>(props: SlotViewProps<T>): ReactElement => {
     if (slot.isLoading === true) return createElement(Fragment, null, props.render(props.placeholder, true))
     if (slot.isForbidden === true) return <EmptyNotice message={labels.forbidden} />
     if (slot.isError === true) {
-        return (
+        const notice = (
             <EmptyNotice
                 isError
                 {...failurePlace(props.failedPage)}
-                {...(props.failedCard === undefined
-                    ? {}
-                    : { frame: "card", description: props.failedCard.description })}
+                {...(props.failedCard === undefined ? {} : { description: props.failedCard.description })}
                 message={labels.error}
                 actionLabel={labels.retry}
                 {...(props.onRetry === undefined ? {} : { onAction: props.onRetry })}
             />
         )
+        return props.failedCard === undefined ? notice : <SurfaceCard ariaLabel={labels.error}>{notice}</SurfaceCard>
     }
     if (slot.isEmpty === true || isEmptyList(slot.items)) return emptyNotice(labels.empty, props.emptyPage)
     return createElement(Fragment, null, props.render(slot.items, false))
