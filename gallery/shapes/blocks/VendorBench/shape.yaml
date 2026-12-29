@@ -1,0 +1,28 @@
+schema: 2
+kind: block
+title: Trang của một hãng
+area: vendor
+source: fe/apps/web/src/components/blocks/VendorBench
+at: /sepay
+purpose: Người tích hợp biết đang ở hãng nào, chép địa chỉ để dán vào app của mình rồi chọn Làm thử hay Cấu hình.
+parts:
+  name:
+    title: Tên hãng và logo
+    component: Page
+    pick: "page-header.choose.head:page"
+  address:
+    title: Địa chỉ gọi
+    actions: [Chép địa chỉ]
+    component: CopyField
+    pick: "text-field.choose.role:copy"
+  tabs:
+    title: Làm thử và Cấu hình
+    component: Page
+    pick: "tabs.choose.role:panels"
+shapes:
+  page:
+    title: Đọc được
+    has: [name, address, tabs]
+    loading: true
+considered: []
+review: null

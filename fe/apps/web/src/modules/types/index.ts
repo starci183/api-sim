@@ -33,23 +33,3 @@ export type {
     ConsentState,
     ConsentVendorId,
 } from "./consent"
-export type {
-    CreatedMcpKey,
-    McpCopiedView,
-    McpDialogView,
-    McpFirstRunView,
-    McpHeadView,
-    McpKey,
-    McpKeyPage,
-    McpKeyRevoked,
-    McpKeyRow,
-    McpKeysView,
-    McpKeysWords,
-    McpLeaveView,
-    McpPromptsView,
-    McpRevealWords,
-    McpRevokeView,
-    McpSetupFields,
-    McpSetupView,
-    McpToolsView,
-} from "./mcp"

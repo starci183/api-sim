@@ -11,7 +11,6 @@ export {
 } from "./vendors"
 export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"
 export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
-export { MCP_KEY_LIMIT, MCP_KEY_NAME_MAX, MCP_SERVER_NAME, MCP_TOOL_NAMES } from "./mcp"
 
 const read = (value: string | undefined, fallback: string): string =>
     value === undefined || value === "" ? fallback : value
@@ -21,9 +20,6 @@ export const siteUrl = (): string => read(process.env.NEXT_PUBLIC_SITE_URL, "htt
 
 /** The public origin of the API whose auth doors modules/auth calls; the browser holds no credential of its own. */
 export const apiUrl = (): string => read(process.env.NEXT_PUBLIC_API_URL, "http://127.0.0.1:4901")
-
-/** The address of the MCP door an AI program calls with its access key. */
-export const mcpUrl = (): string => `${apiUrl()}/mcp`
 
 /** The public origin of the documentation site. */
 const docsUrl = (): string => read(process.env.NEXT_PUBLIC_DOCS_URL, "https://doc.api-sim.starci.org")

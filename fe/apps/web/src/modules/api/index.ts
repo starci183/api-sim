@@ -21,4 +21,3 @@ export {
 } from "./rest"
 export type { GraphQLResponse } from "./graphql"
 export { getSignInOptions } from "./rest"
-export { deleteMcpKey, getMcpKeys, postMcpKey } from "./rest"
