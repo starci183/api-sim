@@ -820,7 +820,7 @@
   "workbench": {
     "workspace": {
       "tabs": "Screens of {vendor}",
-      "try": "Try it",
+      "try": "Preview",
       "settings": "Settings",
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
@@ -1901,6 +1901,16 @@
         "user": "App read the customer's profile",
         "read": "App read the account's data",
         "permission": "App opened the permission page"
+      },
+      "misa": {
+        "token": "The app took an access token",
+        "voucher": "The app asked for a voucher",
+        "remove": "The app withdrew a request",
+        "status": "The app asked about a voucher",
+        "catalogue": "The app read a catalogue",
+        "saveCatalogue": "The app wrote a catalogue",
+        "debt": "The app read debts",
+        "stock": "The app read stock"
       }
     },
     "setup": {
@@ -2084,6 +2094,29 @@
         "account": "An account number is 6 to 19 digits.",
         "pictureType": "Only PNG, JPEG or WebP.",
         "pictureSize": "The picture is heavier than 1 MB."
+      }
+    },
+    "desk": {
+      "misa": {
+        "heading": "Vouchers from the app",
+        "empty": "No vouchers yet",
+        "emptyHint": "What the app sends stands here until the accountant books it.",
+        "title": "{type} {number}",
+        "detail": "{amount}, sent {time}",
+        "number": "Number in the books: {number}",
+        "types": {
+          "1": "Bank receipt",
+          "5": "Cash receipt",
+          "11": "Sales invoice",
+          "13": "Sales voucher",
+          "20": "Sales order",
+          "other": "Voucher"
+        },
+        "status": {
+          "booked": "Booked",
+          "failed": "Failed",
+          "open": "Not booked"
+        }
       }
     }
   },

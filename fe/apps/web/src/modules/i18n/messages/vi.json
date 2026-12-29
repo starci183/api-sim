@@ -820,7 +820,7 @@
   "workbench": {
     "workspace": {
       "tabs": "Màn của {vendor}",
-      "try": "Làm thử",
+      "try": "Preview",
       "settings": "Cấu hình",
       "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
@@ -1901,6 +1901,16 @@
         "user": "App đọc hồ sơ khách",
         "read": "App đọc dữ liệu OA",
         "permission": "App mở trang xin quyền"
+      },
+      "misa": {
+        "token": "App lấy mã truy cập",
+        "voucher": "App gửi đề nghị lập chứng từ",
+        "remove": "App rút đề nghị",
+        "status": "App hỏi trạng thái chứng từ",
+        "catalogue": "App đọc danh mục",
+        "saveCatalogue": "App ghi danh mục",
+        "debt": "App đọc công nợ",
+        "stock": "App đọc tồn kho"
       }
     },
     "setup": {
@@ -2084,6 +2094,29 @@
         "account": "Số tài khoản gồm 6 đến 19 chữ số.",
         "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
         "pictureSize": "Ảnh nặng quá 1 MB."
+      }
+    },
+    "desk": {
+      "misa": {
+        "heading": "Chứng từ app gửi",
+        "empty": "Chưa có chứng từ nào",
+        "emptyHint": "Chứng từ app gửi sang sẽ hiện ở đây, chờ kế toán ghi sổ.",
+        "title": "{type} {number}",
+        "detail": "{amount}, gửi lúc {time}",
+        "number": "Số chứng từ trên sổ: {number}",
+        "types": {
+          "1": "Thu tiền gửi",
+          "5": "Phiếu thu",
+          "11": "Hoá đơn bán hàng",
+          "13": "Chứng từ bán hàng",
+          "20": "Đơn đặt hàng",
+          "other": "Chứng từ"
+        },
+        "status": {
+          "booked": "Đã lập",
+          "failed": "Không thành công",
+          "open": "Chưa lập"
+        }
       }
     }
   },
