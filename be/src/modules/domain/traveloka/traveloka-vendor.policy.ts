@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { TRAVELOKA_ACTIONS } from "./traveloka-action.policy"
 import { travelokaNotFound, travelokaServerError, travelokaUnauthorized } from "./traveloka-answer.policy"
 import { TRAVELOKA_ARI_ROUTES } from "./traveloka-ari.policy"

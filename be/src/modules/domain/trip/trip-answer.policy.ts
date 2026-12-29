@@ -1,4 +1,4 @@
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 
 // guess: HTTP statuses are not documented; a refusal is told in the body
 const OK = 200

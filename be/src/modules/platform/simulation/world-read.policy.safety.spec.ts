@@ -8,8 +8,7 @@ import { ControlSetupService } from "./control-setup.service"
 import { ControlShopService } from "./control-shop.service"
 import { ControlViewService } from "./control-view.service"
 import { ControlWorldService } from "./control-world.service"
-import type { ShopContent } from "./shop.contracts"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { ShopContent, SimulationVendor } from "@modules/platform/simulation-vendor"
 
 /** World files on a running engine: put in place whole or not at all, and never a word of one shop at another. */
 

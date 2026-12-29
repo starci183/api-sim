@@ -1,5 +1,5 @@
 import { lodgingDay, lodgingDone, lodgingNights } from "@modules/domain/lodging"
-import type { SimulationAction, SimulationActionResult, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationActionResult, SimulationContext } from "@modules/platform/simulation-vendor"
 import { travelokaBooked, travelokaCancelled, travelokaLooked, travelokaModified } from "./traveloka-event.policy"
 import { travelokaInput, travelokaRefused } from "./traveloka-input.policy"
 import { travelokaSoldOut } from "./traveloka-stock.policy"

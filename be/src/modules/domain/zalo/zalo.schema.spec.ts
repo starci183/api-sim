@@ -1,4 +1,4 @@
-import { PICTURE_MAX_URL_LENGTH } from "@modules/platform/simulation"
+import { PICTURE_MAX_URL_LENGTH } from "@modules/platform/simulation-vendor"
 import {
     zaloDeliveredSchema,
     zaloFollowSchema,

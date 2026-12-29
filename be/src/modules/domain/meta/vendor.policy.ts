@@ -5,7 +5,7 @@ import type {
     SimulationResponse,
     SimulationRoute,
     SimulationVendor,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { isDomainError } from "@modules/platform/errors"
 import { META_ACTIONS } from "./actions.policy"
 import { batchOperations, runBatch, type BatchAnswer } from "./batch.policy"

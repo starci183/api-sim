@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
 import type { GoogleState } from "./google.contracts"
 import { writeCell } from "./google-a1.policy"

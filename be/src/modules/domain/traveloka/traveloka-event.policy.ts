@@ -1,6 +1,6 @@
 import type { XmlNode } from "@modules/platform/xml"
 import { lodgingName, lodgingNights } from "@modules/domain/lodging"
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import { leaf, node, otaDocument } from "./traveloka-node.policy"
 import type { TravelokaBooking, TravelokaState, TravelokaStay } from "./traveloka.contracts"
 

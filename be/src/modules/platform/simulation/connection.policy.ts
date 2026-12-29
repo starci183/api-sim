@@ -1,5 +1,4 @@
-import type { SimulationShop } from "./shop.contracts"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationShop, SimulationVendor } from "@modules/platform/simulation-vendor"
 
 const MARK = ":"
 

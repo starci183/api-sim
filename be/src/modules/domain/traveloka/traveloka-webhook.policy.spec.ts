@@ -28,7 +28,7 @@ describe("the Traveloka calls to the app", () => {
             authorization: `Basic ${Buffer.from("app:word").toString("base64")}`,
         })
         expect(subject.sign(inputOf("")).headers).toEqual({})
-        expect(subject.serialize("<a/>").toString("utf8")).toBe("<a/>")
+        expect(subject.serialize("<a/>", 1).toString("utf8")).toBe("<a/>")
     })
 
     it("take an answer with Success or Errors and send the rest again", async () => {

@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { TripBooking, TripState } from "./trip.contracts"
 
 type Heard = NonNullable<SimulationVendor<TripState>["webhookTried"]>

@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { TripChat, TripMessage, TripState } from "./trip.contracts"
 
 const HOUR_MS = 3_600_000

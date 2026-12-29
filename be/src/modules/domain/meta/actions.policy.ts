@@ -4,7 +4,7 @@ import {
     type SimulationAction,
     type SimulationActionResult,
     type SimulationContext,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { isRecord } from "@modules/platform/primitives"
 import { addComment, emitComment, findComment, removeComment, type CommentPlace } from "./comments.policy"
 import { META_COPY } from "./messages/meta.messages"

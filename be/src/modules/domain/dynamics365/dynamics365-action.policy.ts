@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { DynamicsRow, DynamicsState, DynamicsTable, DynamicsValue } from "./dynamics365.contracts"
 import { Dynamics365Error, Dynamics365ErrorCode } from "./errors/dynamics365.error"
 import { DYNAMICS365_MESSAGES } from "./messages/dynamics365.messages"

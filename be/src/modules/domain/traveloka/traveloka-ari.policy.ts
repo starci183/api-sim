@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { childOf, childrenOf, pathOf, readXml, xmlText, type XmlElement, type XmlNode } from "@modules/platform/xml"
 import {
     travelokaNotFound,

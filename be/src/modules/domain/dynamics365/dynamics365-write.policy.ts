@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type {
     DynamicsReference,
     DynamicsRow,

@@ -1,5 +1,5 @@
 import { lodgingName, lodgingNights } from "@modules/domain/lodging"
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { TripBooking, TripChat, TripMessage, TripState } from "./trip.contracts"
 import { TRIP_MESSAGES } from "./messages/trip.messages"
 

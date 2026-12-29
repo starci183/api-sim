@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 import { Dynamics365Error, Dynamics365ErrorCode } from "./errors/dynamics365.error"
 
 /** The header every answer of the Web API carries. */

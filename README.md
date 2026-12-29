@@ -42,7 +42,7 @@ NestJS, Next.js, PostgreSQL and S3-compatible storage, run with Docker.
 
 ## Repository layout
 
-- `be/`: the NestJS API: sign-in, the control API, the simulation engine (`modules/platform/simulation`) and one domain module per vendor.
+- `be/`: the NestJS API: sign-in, the control API, what a vendor declares (`modules/platform/simulation-vendor`), the engine that runs it (`modules/platform/simulation`) and one domain module per vendor.
 - `fe/`: the Next.js web app.
 - `db/`: forward-only SQL migrations.
 - `.starcistacks/`: environment declarations and the compose files.

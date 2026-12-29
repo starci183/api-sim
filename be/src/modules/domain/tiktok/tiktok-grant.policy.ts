@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { TiktokGrant, TiktokState } from "./tiktok.contracts"
 import { tiktokRefusal, tiktokTokenInvalid } from "./tiktok-answer.policy"
 import { sameSecret } from "./tiktok-secret.policy"

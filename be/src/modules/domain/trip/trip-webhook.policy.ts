@@ -1,5 +1,9 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationSignInput, SimulationSignature, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type {
+    SimulationSignInput,
+    SimulationSignature,
+    SimulationWebhookPolicy,
+} from "@modules/platform/simulation-vendor"
 import { tripAuthorization } from "./trip-auth.policy"
 
 const SECOND_MS = 1000

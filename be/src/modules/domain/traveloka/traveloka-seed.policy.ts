@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { TravelokaState } from "./traveloka.contracts"
 import { TRAVELOKA_MESSAGES } from "./messages/traveloka.messages"
 

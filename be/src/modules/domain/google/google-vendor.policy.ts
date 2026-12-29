@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { GOOGLE_ACTIONS } from "./google-action.policy"
 import { googleNotFound, googleServerError, googleStatus, googleUnauthorized } from "./google-answer.policy"

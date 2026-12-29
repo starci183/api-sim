@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { TRIP_ACTIONS } from "./trip-action.policy"
 import { tripNotFound, tripServerError, tripUnauthorized } from "./trip-answer.policy"
 import { tripSame } from "./trip-auth.policy"

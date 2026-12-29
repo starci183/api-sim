@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { SimulationError } from "./errors/simulation.error"
-import type { ShopInput } from "./shop.contracts"
+import type { ShopInput } from "./shop-input.contracts"
 import { inputPictures, newShop, withShopInput } from "./shop-input.policy"
 
 const SUBJECT: unique symbol = Symbol("simulation.shop-input.policy")

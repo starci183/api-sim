@@ -1,4 +1,4 @@
-import { SEED_NAMES } from "@modules/platform/simulation"
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
 import {
     createSimulationHarness,

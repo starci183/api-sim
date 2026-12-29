@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { matchesToken } from "./telegram-identity.policy"
 import type { TelegramBot, TelegramMessage, TelegramStore } from "./telegram.contracts"
 

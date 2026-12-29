@@ -1,4 +1,4 @@
-import type { SimulationActionResult, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationActionResult, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 
 /** A schema as far as an action needs it. */
 export interface LodgingReader<T> {

@@ -13,6 +13,7 @@ const ID_MAX = 60
 const TEXT_MAX = 400
 const PICTURE_MAX = 1_400_000
 const FOLLOWERS_MAX = 100_000_000
+const ENTRIES_MAX = 40
 const ACCOUNTS_MAX = 5
 
 const words = z.string().max(TEXT_MAX).exactOptional()
@@ -33,6 +34,15 @@ const place = z.strictObject({
     }),
     verified: z.boolean().exactOptional().meta({ description: "The vendor's mark of a verified account." }),
     handle: words.meta({ description: "The name in links, where the vendor has one." }),
+})
+
+const vendorAccount = z.strictObject({
+    ...place.omit({ handle: true }).shape,
+    fields: z
+        .record(z.string().max(ID_MAX), z.string().max(TEXT_MAX))
+        .refine((entries) => Object.keys(entries).length <= ENTRIES_MAX)
+        .exactOptional()
+        .meta({ description: "What the vendor calls the account, by the keys of accountForm.fields." }),
 })
 
 const bankAccount: z.ZodType<BankAccountInput> = z.strictObject({
@@ -56,6 +66,14 @@ const profile = z.strictObject({
     telegram: place
         .exactOptional()
         .meta({ description: "What it shows at Telegram; fields left out stay as they are." }),
+    places: z
+        .record(z.string().max(ID_MAX), vendorAccount)
+        .refine((entries) => Object.keys(entries).length <= ENTRIES_MAX)
+        .exactOptional()
+        .meta({
+            description:
+                "What it has at the other vendors, by vendor id; list_vendors says in accountForm which vendors take one and which fields.",
+        }),
     bankAccounts: z.array(bankAccount).max(ACCOUNTS_MAX).exactOptional().meta({
         description:
             "The whole list of bank accounts at SePay, 1 to 5; an account left out is removed with its transfers.",

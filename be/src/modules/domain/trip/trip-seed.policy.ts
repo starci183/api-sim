@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { TripState } from "./trip.contracts"
 import { TRIP_MESSAGES } from "./messages/trip.messages"
 

@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { childOf, pathOf, readXml } from "@modules/platform/xml"
 import type { TravelokaState } from "./traveloka.contracts"
 

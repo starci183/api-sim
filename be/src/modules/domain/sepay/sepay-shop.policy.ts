@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { carriesToken } from "./sepay-api.policy"
 import type { SepayState } from "./sepay.contracts"
 

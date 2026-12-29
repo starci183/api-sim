@@ -1,5 +1,5 @@
 import { lodgingDay, lodgingDone } from "@modules/domain/lodging"
-import type { SimulationAction, SimulationActionResult, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationActionResult, SimulationContext } from "@modules/platform/simulation-vendor"
 import { tripAddMessage, tripChatGone, tripChatOf } from "./trip-chat.policy"
 import { tripCancelled, tripChanged, tripCreated, tripGuestMessage } from "./trip-event.policy"
 import { tripInput, tripRefused } from "./trip-input.policy"

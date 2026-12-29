@@ -1,4 +1,4 @@
-import type { SimulationSettingField } from "./simulation.contracts"
+import type { SimulationSettingField } from "@modules/platform/simulation-vendor"
 
 /** One half of a vendor's app credential pair: the setting that holds it and how its generated test value starts. */
 export interface AppCredentialName {

@@ -1,11 +1,8 @@
 import { CommandHandler } from "@nestjs/cqrs"
 import { ICQRSHandler } from "@modules/platform/cqrs"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
-import {
-    type ControlProfileService,
-    type SimulationProfile,
-    InjectControlProfileService,
-} from "@modules/platform/simulation"
+import type { SimulationProfile } from "@modules/platform/simulation-vendor"
+import { type ControlProfileService, InjectControlProfileService } from "@modules/platform/simulation"
 import { CreateProfileCommand } from "./create-profile.command"
 
 @CommandHandler(CreateProfileCommand)

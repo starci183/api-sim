@@ -1,4 +1,4 @@
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import { tripError } from "./trip-answer.policy"
 import type { TripReader } from "./trip.schema"
 

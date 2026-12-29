@@ -33,7 +33,8 @@ import { CLOCK } from "@modules/platform/clock"
 import { RAW_SENDER, type RawSender } from "@modules/platform/http"
 import { eachInOrder, isRecord } from "@modules/platform/primitives"
 import { TIMER, type CancelTimer, type Timer } from "@modules/platform/retry"
-import { ControlSetupService, WebhookSenderService, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { ControlSetupService, WebhookSenderService } from "@modules/platform/simulation"
 
 type RawRequest = Parameters<RawSender["send"]>[0]
 

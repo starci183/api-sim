@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { badParameter, graphError } from "./errors.policy"
 import { MetaErrorCode } from "./errors/meta.error"
 import type { GraphCall, GraphNode } from "./graph.contracts"

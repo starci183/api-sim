@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { DynamicsState } from "./dynamics365.contracts"
 import { bearerOf, clientOf, sameSecret } from "./dynamics365-token.policy"
 

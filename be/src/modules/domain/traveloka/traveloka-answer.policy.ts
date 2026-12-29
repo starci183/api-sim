@@ -1,4 +1,4 @@
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import { readXml, type XmlNode } from "@modules/platform/xml"
 import { leaf, node, otaDocument } from "./traveloka-node.policy"
 

@@ -42,6 +42,8 @@ Lệnh điều khiển không ghi `shop` thì hiểu là cửa hàng đầu tiê
 
 Các nơi gồm `facebook` (kèm Instagram), `zalo`, `tiktok`, `google`, `telegram`; mỗi nơi nhận `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified` và `handle`. API của hãng chỉ trả những trường mà API thật có.
 
+Hãng được thêm về sau giữ tài khoản của cửa hàng trong `places.<mã hãng>`: tên, những gì hãng đó cho khách thấy, và trong `fields` là cách hãng gọi tài khoản, như mã khách sạn hay tên miền của cửa hàng. `accountForm` trong `GET /_sim/vendors` cho biết mỗi hãng có những mục nào; hãng không có thì là `null`. Giá trị ban đầu được tạo từ `id` của cửa hàng, đặt lại dữ liệu vẫn giữ những gì bạn đã sửa, và tệp dữ liệu cũng có `places` như vậy trong từng cửa hàng.
+
 Ảnh là một `data:` URL của tệp PNG, JPEG hoặc WebP: tối đa 1 MB, mỗi cạnh từ 16 đến 4096 điểm ảnh. api-sim xem nội dung tệp chứ không xem tên. SVG và địa chỉ ảnh trên mạng bị từ chối.
 
 ## Tệp dữ liệu

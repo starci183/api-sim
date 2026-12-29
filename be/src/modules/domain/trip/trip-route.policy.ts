@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { tripUnauthorized } from "./trip-answer.policy"
 import { tripAuthorization, tripSame } from "./trip-auth.policy"
 import type { TripState } from "./trip.contracts"

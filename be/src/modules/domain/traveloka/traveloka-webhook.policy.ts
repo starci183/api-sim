@@ -1,4 +1,8 @@
-import type { SimulationSignInput, SimulationSignature, SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type {
+    SimulationSignInput,
+    SimulationSignature,
+    SimulationWebhookPolicy,
+} from "@modules/platform/simulation-vendor"
 import { childOf, readXml } from "@modules/platform/xml"
 import { basicHeader } from "./traveloka-auth.policy"
 

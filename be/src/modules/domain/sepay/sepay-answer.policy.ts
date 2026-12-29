@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 /** A successful answer of the user API with its data fields. */
 export const sepayData = (data: object): SimulationResponse => ({
