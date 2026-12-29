@@ -464,6 +464,7 @@
         "driveMetadataRead": "See information about your files",
         "sheets": "See, edit, create and delete your spreadsheets",
         "sheetsRead": "See your spreadsheets",
+        "business": "See, edit and delete your Google business listings, and answer reviews",
         "pagesList": "See the list of Pages you manage",
         "pagesMessaging": "Read and answer the Page's messages",
         "pagesEngagement": "See the Page's content and reactions",
@@ -877,6 +878,24 @@
         "files-delete": {
           "label": "Delete a file",
           "fields": {}
+        },
+        "reviews": {
+          "label": "Leave a review",
+          "role": "Customer of the location",
+          "fields": {
+            "stars": {
+              "label": "Stars, 1 to 5"
+            },
+            "comment": {
+              "label": "Words of the review",
+              "hint": "Leave it empty for stars only. If this person has a review already, this one replaces it."
+            }
+          }
+        },
+        "reviews-delete": {
+          "label": "Delete a review",
+          "role": "Customer of the location",
+          "fields": {}
         }
       },
       "tiktok": {
@@ -1018,6 +1037,9 @@
       "column": {
         "label": "Column, from 0"
       },
+      "locationId": {
+        "label": "Location"
+      },
       "fileId": {
         "label": "File"
       },
@@ -1064,7 +1086,8 @@
         "calendars_events": "This calendar has no event yet.",
         "spreadsheets": "There is no spreadsheet yet.",
         "spreadsheets_tabs_title": "This spreadsheet has no sheet yet.",
-        "files": "There is no file yet."
+        "files": "There is no file yet.",
+        "locations": "There is no location yet."
       },
       "tiktok": {
         "signInRequests": "Your app has not opened the TikTok sign-in page yet.",
@@ -1119,7 +1142,8 @@
         },
         "google": {
           "events": "The app does not watch this calendar, or its watch has ended. The app needs to call POST /calendar/v3/calendars/{calendar}/events/watch, then do this again.",
-          "drive": "The app does not watch this person's Drive, or its watch has ended. The app needs to call POST /drive/v3/changes/watch with that person's token, then do this again."
+          "drive": "The app does not watch this person's Drive, or its watch has ended. The app needs to call POST /drive/v3/changes/watch with that person's token, then do this again.",
+          "reviews": "Google does not tell the app here. The app sees the change the next time it reads the list of reviews."
         },
         "tiktok": {
           "inbox": "The video is in this person's TikTok inbox. TikTok reports it when they post it: do this once more."

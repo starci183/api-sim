@@ -464,6 +464,7 @@
         "driveMetadataRead": "Xem thông tin của tệp",
         "sheets": "Xem, sửa, tạo và xoá bảng tính của bạn",
         "sheetsRead": "Xem bảng tính của bạn",
+        "business": "Xem, sửa và xoá Trang doanh nghiệp của bạn trên Google, kể cả trả lời đánh giá",
         "pagesList": "Xem danh sách Trang bạn quản lý",
         "pagesMessaging": "Đọc và trả lời tin nhắn của Trang",
         "pagesEngagement": "Xem nội dung và tương tác trên Trang",
@@ -877,6 +878,24 @@
         "files-delete": {
           "label": "Xoá tệp",
           "fields": {}
+        },
+        "reviews": {
+          "label": "Viết đánh giá",
+          "role": "Khách của địa điểm",
+          "fields": {
+            "stars": {
+              "label": "Số sao, từ 1 đến 5"
+            },
+            "comment": {
+              "label": "Lời đánh giá",
+              "hint": "Để trống nếu khách chỉ chấm sao. Người này đã đánh giá rồi thì lần này thay lần trước."
+            }
+          }
+        },
+        "reviews-delete": {
+          "label": "Xoá đánh giá",
+          "role": "Khách của địa điểm",
+          "fields": {}
         }
       },
       "tiktok": {
@@ -1018,6 +1037,9 @@
       "column": {
         "label": "Cột, đếm từ 0"
       },
+      "locationId": {
+        "label": "Địa điểm"
+      },
       "fileId": {
         "label": "Tệp"
       },
@@ -1064,7 +1086,8 @@
         "calendars_events": "Lịch này chưa có lịch hẹn nào.",
         "spreadsheets": "Chưa có bảng tính nào.",
         "spreadsheets_tabs_title": "Bảng tính này chưa có trang nào.",
-        "files": "Chưa có tệp nào."
+        "files": "Chưa có tệp nào.",
+        "locations": "Chưa có địa điểm nào."
       },
       "tiktok": {
         "signInRequests": "App của bạn chưa mở trang đăng nhập TikTok.",
@@ -1119,7 +1142,8 @@
         },
         "google": {
           "events": "App chưa theo dõi lịch này, hoặc hạn theo dõi đã hết. App cần gọi POST /calendar/v3/calendars/{calendar}/events/watch, rồi bạn làm lại.",
-          "drive": "App chưa theo dõi Drive của người này, hoặc hạn theo dõi đã hết. App cần gọi POST /drive/v3/changes/watch bằng token của người đó, rồi bạn làm lại."
+          "drive": "App chưa theo dõi Drive của người này, hoặc hạn theo dõi đã hết. App cần gọi POST /drive/v3/changes/watch bằng token của người đó, rồi bạn làm lại.",
+          "reviews": "Google không báo về app ở đây. App thấy thay đổi ở lần đọc danh sách đánh giá kế tiếp."
         },
         "tiktok": {
           "inbox": "Video đã vào hộp thư TikTok của người này. TikTok chỉ báo khi họ đăng: làm việc này thêm lần nữa."
