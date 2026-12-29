@@ -4,8 +4,9 @@ import { VendorBench } from "@/components/blocks/VendorBench"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorReceived } from "@/components/blocks/VendorReceived"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
-import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
+import { VendorSetup } from "@/components/blocks/VendorSetup"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
+import { VendorSettings } from "@/components/frames/VendorSettings"
 import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
 import type { VendorHeader } from "@/modules/types"
 
@@ -16,7 +17,11 @@ export type SepayPageBaseProps = { readonly props: VendorHeader }
 export const SepayPageBase = ({ props }: SepayPageBaseProps): ReactElement => (
     <VendorBench header={props}>
         {props.isSettings ? (
-            <VendorSettingsForm vendor="sepay" />
+            <VendorSettings
+                setup={<VendorSetup vendor="sepay" />}
+                scenario={<VendorScenario vendor="sepay" />}
+                controls={<VendorControls vendor="sepay" />}
+            />
         ) : (
             <VendorWorkspace
                 // what one does, as an invented person
