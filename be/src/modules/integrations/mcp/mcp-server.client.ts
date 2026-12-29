@@ -12,8 +12,10 @@ interface McpReply {
     readonly body: string
 }
 
+const BAD_REQUEST = 400
 const METHOD_NOT_ALLOWED = 405
 const JSON_RPC_REFUSED = -32_000
+const JSON_RPC_INVALID = -32_600
 
 const serverOf = (definition: McpServerDefinition): McpServer => {
     const server = new McpServer(
@@ -38,14 +40,13 @@ const serverOf = (definition: McpServerDefinition): McpServer => {
     return server
 }
 
-const methodRefused = (): McpReply => ({
-    status: METHOD_NOT_ALLOWED,
-    headers: { allow: MCP_TRANSPORT.method, "content-type": "application/json" },
-    body: JSON.stringify({
-        jsonrpc: "2.0",
-        error: { code: JSON_RPC_REFUSED, message: "Method not allowed." },
-        id: null,
-    }),
+const refusal = (status: number, code: number, message: string): McpReply => ({
+    status,
+    headers: {
+        "content-type": "application/json",
+        ...(status === METHOD_NOT_ALLOWED && { allow: MCP_TRANSPORT.method }),
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", error: { code, message }, id: null }),
 })
 
 const answerOf = async (definition: McpServerDefinition, call: McpCall): Promise<McpReply> => {
@@ -71,12 +72,20 @@ const answerOf = async (definition: McpServerDefinition, call: McpCall): Promise
     }
 }
 
+const replyTo = async (definition: McpServerDefinition, call: McpCall): Promise<McpReply> => {
+    if (call.method !== MCP_TRANSPORT.method)
+        return refusal(METHOD_NOT_ALLOWED, JSON_RPC_REFUSED, "Method not allowed.")
+    // The rate limit counts requests, and the SDK runs up to 100 calls of one array.
+    if (Array.isArray(call.body)) return refusal(BAD_REQUEST, JSON_RPC_INVALID, "Send one call in each request.")
+    return await answerOf(definition, call)
+}
+
 @Injectable()
 /** The one owner of the MCP SDK: answers one request with a server and a transport of its own, so nothing is kept between calls. */
 export class McpServerClient {
-    /** Writes the answer of a request over streamable HTTP with a JSON body; any method but POST is refused with 405. */
+    /** Writes the answer of a request over streamable HTTP with a JSON body; any method but POST is refused with 405, an array of calls with 400. */
     async serve(definition: McpServerDefinition, call: McpCall): Promise<void> {
-        const answer = call.method === MCP_TRANSPORT.method ? await answerOf(definition, call) : methodRefused()
+        const answer = await replyTo(definition, call)
         call.response.status(answer.status)
         for (const [name, value] of Object.entries(answer.headers)) call.response.setHeader(name, value)
         call.response.send(answer.body)
