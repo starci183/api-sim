@@ -730,7 +730,8 @@
       "copy": "Copy the sentence",
       "first": "Simulate a customer paying 250,000 VND with the note DH1042",
       "second": "Make SePay send one webhook twice",
-      "third": "Why did the last webhook not reach my app?"
+      "third": "Why did the last webhook not reach my app?",
+      "fourth": "Play the story of a customer who orders on Zalo, then tell me how my app answered"
     },
     "tools": {
       "title": "What your AI can do",
@@ -751,6 +752,10 @@
         "move_clock": "Move the clock forward, or back to the real time",
         "create_profile": "Add an invented person",
         "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation",
+        "list_scenarios": "The demo stories of each vendor, with their steps",
+        "play_scenario": "Play a story, such as a customer who asks and orders on Zalo",
+        "read_scenario_run": "How far a story is, and whether the app took and answered each event",
+        "stop_scenario_run": "Stop a story that is playing",
         "list_shops": "The shops and what each shows at every vendor",
         "create_shop": "Add a shop with keys and a webhook address of its own",
         "update_shop": "Change the name, pictures or description of a shop at one vendor",
@@ -1092,6 +1097,15 @@
         },
         "template-delivered": {
           "label": "Report delivery"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            }
+          }
         }
       },
       "telegram": {
@@ -1533,7 +1547,8 @@
         },
         "zalo": {
           "follow": "The customer was already in this state, so Zalo sends nothing."
-        }
+        },
+        "sample": "This is a sample answer, on the screen only. The app hears nothing."
       }
     },
     "scenario": {

@@ -1,7 +1,6 @@
 import { Module, type DynamicModule } from "@nestjs/common"
 import { SCENARIO_BOOKS } from "./scenario-books.decorators"
 import { ScenarioPlayerService } from "./scenario-player.service"
-import { SCENARIO_NEWS, SILENT_SCENARIO_NEWS } from "./scenario-news.port"
 import { SCENARIOS } from "./scenarios.decorators"
 import { ConfigurableModuleClass, OPTIONS_TYPE } from "./scenarios.module-definition"
 import { ScenariosService } from "./scenarios.service"
@@ -17,7 +16,6 @@ export class ScenariosModule extends ConfigurableModuleClass {
             providers: [
                 ...(base.providers ?? []),
                 { provide: SCENARIO_BOOKS, useValue: options.books },
-                { provide: SCENARIO_NEWS, useValue: SILENT_SCENARIO_NEWS },
                 ScenarioPlayerService,
                 ScenariosService,
                 { provide: SCENARIOS, useExisting: ScenariosService },

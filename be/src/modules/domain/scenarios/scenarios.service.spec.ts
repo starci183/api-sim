@@ -4,9 +4,9 @@ import { withOneShop } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { IDS } from "@modules/platform/ids"
 import { LOGGER, type Logger } from "@modules/platform/logging"
+import { SIM_ACTIVITY, type SimActivityFrame, type SimActivityService } from "@modules/platform/sim-activity"
 import { SimulationStoreService, type SimulationProfile } from "@modules/platform/simulation"
 import { SCENARIO_BOOKS } from "./scenario-books.decorators"
-import { SCENARIO_NEWS, type ScenarioNews, type ScenarioNewsItem } from "./scenario-news.port"
 import { doneStep, missedStep } from "./scenario-outcome.policy"
 import { ScenarioPlayerService } from "./scenario-player.service"
 import type { Scenario, ScenarioOutcome } from "./scenarios.contracts"
@@ -34,10 +34,10 @@ const build = async () => {
     const data = mock<SimulationStoreService>()
     withOneShop(data)
     data.profiles.mockReturnValue([person("p-an"), person("p-binh")])
-    const told: Array<ScenarioNewsItem> = []
-    const news = mock<ScenarioNews>()
-    news.publish.mockImplementation((item) => {
-        told.push(item)
+    const told: Array<SimActivityFrame> = []
+    const activity = mock<SimActivityService>()
+    activity.publish.mockImplementation((frame) => {
+        told.push(frame)
     })
     const books = [
         { vendor: "sample", scenarios: [story("sample-x", "sample")] },
@@ -49,7 +49,7 @@ const build = async () => {
             { provide: SCENARIO_BOOKS, useValue: books },
             { provide: ScenarioPlayerService, useValue: player },
             { provide: SimulationStoreService, useValue: data },
-            { provide: SCENARIO_NEWS, useValue: news },
+            { provide: SIM_ACTIVITY, useValue: activity },
             { provide: IDS, useValue: fakeIds() },
             { provide: CLOCK, useValue: new FakeClock(NOW) },
             { provide: LOGGER, useValue: mock<Logger>() },
@@ -98,14 +98,20 @@ describe("ScenariosService.start", () => {
 
         expect(begun).toMatchObject({ shop: "tiem-mau", profile: "p-binh", speed: 1, stage: "playing", startedAt: NOW })
         expect([over.stage, ...over.steps.map(({ stage }) => stage)]).toEqual(["finished", "done", "done", "done"])
-        expect(told.map(({ stage, step }) => [stage, step?.index, step?.stage])).toEqual([
-            ["playing", 0, "running"],
-            ["playing", 0, "done"],
-            ["playing", 1, "running"],
-            ["playing", 1, "done"],
-            ["playing", 2, "running"],
-            ["playing", 2, "done"],
-            ["finished", undefined, undefined],
+        const run = { type: "scenario", run: begun.id, scenario: "sample-x", vendor: "sample", shop: "tiem-mau" }
+        const step = (index: number, stage: string, durationMs: number | null) => ({
+            ...run,
+            stage: "playing",
+            step: { index, stage, durationMs },
+        })
+        expect(told).toEqual([
+            step(0, "running", null),
+            step(0, "done", 5),
+            step(1, "running", null),
+            step(1, "done", 5),
+            step(2, "running", null),
+            step(2, "done", 5),
+            { ...run, stage: "finished", step: null },
         ])
     })
 
@@ -172,9 +178,9 @@ describe("ScenariosService.stop", () => {
             stage: "stopped",
             steps: [{ stage: "waiting" }, { stage: "waiting" }, { stage: "waiting" }],
         })
-        expect(told.map(({ stage, vendor, step }) => [stage, vendor, step?.stage])).toEqual([
-            ["playing", "", "running"],
-            ["stopped", "", undefined],
+        expect(told).toMatchObject([
+            { stage: "playing", vendor: "", step: { index: 0, stage: "running" } },
+            { stage: "stopped", vendor: "", step: null },
         ])
         await expect(scenarios.stop("none")).rejects.toMatchObject({ code: "SCENARIOS_NOT_FOUND" })
     })
