@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { usePhoneWorld } from "@/hooks/sim"
+import { usePhoneWorld, useVendorAccount } from "@/hooks/sim"
 import { zaloChatOf, type ZaloStateMessage } from "@/modules/vendor-state"
 import { useSampleTalk } from "./useSampleTalk"
 
@@ -41,13 +41,19 @@ const useSampleZaloTalk = (): ZaloTalk => {
     const t = useTranslations("preview")
     const [isFollowing, setIsFollowing] = useState(false)
     const talk = useSampleTalk()
+    // the greeting names the shop the phone is headed by
+    const shop = useVendorAccount("zalo").name
     const now = talk.clock("13:20")
     return {
         isDown: false,
         person: t("person"),
         isFollowing,
         messages: [
-            ...LINES.map((line) => ({ ...line, text: t(`zalo.lines.${line.id}`), time: talk.clock(line.time) })),
+            ...LINES.map((line) => ({
+                ...line,
+                text: t(`zalo.lines.${line.id}`, { shop }),
+                time: talk.clock(line.time),
+            })),
             ...talk.said.map((text, index) => ({ id: `mine-${index}`, side: "person" as const, text, time: now })),
         ],
         now,

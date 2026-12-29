@@ -6,7 +6,7 @@ import { PHONE_FACE } from "./classNames"
 type PhoneFaceProps = {
     readonly initials: string
     readonly size: number
-    readonly picture?: string | null
+    readonly picture?: string | null | undefined
     readonly isRinged?: boolean
 }
 

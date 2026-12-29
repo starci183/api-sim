@@ -104,3 +104,18 @@ export type {
     PhonePost,
     PhoneReply,
 } from "./meta-phone"
+export type {
+    SetupEditorKind,
+    SetupEditorView,
+    SetupEditorWords,
+    SetupGroup,
+    SetupRow,
+    Shop,
+    ShopAccount,
+    ShopBankAccountChange,
+    ShopChange,
+    ShopChoice,
+    ShopMenuWords,
+    WorldProblem,
+    WorldReport,
+} from "./shop"

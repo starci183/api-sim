@@ -1,6 +1,13 @@
 /** The transport of the web app: the simulator's control API, on this origin. */
 export {
     deleteProfile,
+    deleteShop,
+    getShops,
+    getWorld,
+    patchShop,
+    postShop,
+    postWorld,
+    postWorldCheck,
     getActions,
     getClock,
     getLog,
