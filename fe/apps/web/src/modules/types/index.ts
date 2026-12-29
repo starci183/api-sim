@@ -59,6 +59,20 @@ export type {
     ConsentVendorId,
 } from "./consent"
 export type {
+    BankId,
+    BankAct,
+    BankLogoData,
+    BankTheme,
+    BankSent,
+    BankLine,
+    BankStep,
+    BankWords,
+    BankView,
+    BankActions,
+    BankPhoneView,
+    BankChoice,
+} from "./bank"
+export type {
     CastPerson,
     NamedCall,
     PreviewFilling,
