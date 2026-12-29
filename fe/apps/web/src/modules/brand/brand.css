@@ -1,15 +1,15 @@
-/* The brand of api-sim (.starcistacks/brand/brand.md): one deep teal, dark enough for white words on it, and lighter on a dark ground. */
+/* The brand of api-sim (.starcistacks/brand/brand.md): one clear blue, dark enough for white words on it, and lighter on a dark ground. */
 :root,
 .light {
-    --accent: #0f766e;
+    --accent: #2563eb;
     --accent-foreground: #ffffff;
-    --info-soft: #ccf3ef;
-    --info-soft-foreground: #0b5c54;
+    --info-soft: #dbe6fe;
+    --info-soft-foreground: #1e40af;
 }
 
 .dark {
-    --accent: #2dd4bf;
-    --accent-foreground: #042f2e;
-    --info-soft: #0d3b37;
-    --info-soft-foreground: #7fe0d4;
+    --accent: #7da6fa;
+    --accent-foreground: #0b1b3f;
+    --info-soft: #172c5c;
+    --info-soft-foreground: #b3cbfc;
 }

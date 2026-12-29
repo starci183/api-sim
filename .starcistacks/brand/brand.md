@@ -7,7 +7,10 @@ Name a colour by its token, never by a value.
 
 - Product name: api-sim, always in lower case with the hyphen, also at the start of a sentence.
 - Spoken as: "api-sim" in both languages; what it is in one line: "công cụ test API và webhook" / "a tool to test APIs and webhooks".
-- The five vendors are named in plain text. Their logos, typefaces and colours are never drawn as if they were ours or theirs.
+- The five vendors are named in plain text with their own logo beside the name, on every screen, the permission screens too (the owner, 2026-12-29). A logo keeps its owner's shape and
+  colours and is never redrawn, never put into an illustration and never stands where the api-sim logo stands. Their typefaces and page designs are not copied.
+- The logo: a solid cube, and behind it the open frame of the same cube: the real thing and its stand-in. `logo.svg` from 20 px up, `logo-small.svg` below; before the name, never without it
+  except as the browser icon.
 
 ## Brand colour tokens
 
@@ -15,9 +18,9 @@ The tokens are the app's own, in its theme file `fe/apps/web/src/modules/brand/b
 
 | role | token | use |
 |---|---|---|
-| brand | `--accent`, `--accent-foreground` | the one brand colour, a deep teal: the primary action, the selected place, the accent of an illustration |
+| brand | `--accent`, `--accent-foreground` | the one brand colour, a clear blue: the primary action, the selected place, the accent of an illustration |
 | brand, soft | `--info-soft`, `--info-soft-foreground` | the soft tint and its foreground, for a surface held by the brand |
-| neutral | `--surface`, `--surface-secondary`, `--border`, `--muted` | the greys of the Grammar; an illustration adds warm cream and light card-brown to them |
+| neutral | `--surface`, `--surface-secondary`, `--border`, `--muted` | the greys of the Grammar; an illustration adds the light tints of the brand blue to them |
 
 The owner decides them; a ruling that changes one is written here, in this file, and nowhere else.
 

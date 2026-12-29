@@ -1,10 +1,6 @@
-subject: >-
-  a row of five flat paper shop fronts of different heights and gables on a table, seen slightly from the side so the thin wooden struts that hold each one up from behind are plain to see,
-  and in front of them one small solid house with real depth and a deep teal door
-story: somebody has just joined the five fronts to the little house; one teal cord runs from each front and all five meet at the house
-composition: the five fronts in a loose row across the upper two thirds, the solid house alone in the lower right third; the cords lead the eye from the fronts down to the house
-camera: at the height of a person leaning over the table, a three-quarter view from the left, everything sharp
-setting: the empty cream sheet, one leftover paper strut lying beside the last front
-negative: [plants, cars, trees, streets, awnings with stripes, more than five fronts, any shape that recalls a known company's mark]
+subject: five equal white cubes in one straight, evenly spaced row at the back, each with one round hole in its front face, and in front of them one larger blue cube joined by a thick blue cable to the hole of the middle one
+story: the cable was plugged into one of the five a second ago; the other four wait for their turn
+composition: the row of five across the upper half, the blue cube alone in the lower half a little left of the middle, one small light blue cube beside it; the cable makes one easy curve between them; the group takes about three quarters of the width, with a wide band of the same bare light ground on all four sides, and the ends of every soft shadow well inside it
+negative: [more than five white cubes, a second cable, plug pins, electric socket]
 ratio: "4:3"
 place: { key: illustrations/landing-hero, at: the hero of the landing page, sizes: { "1440": 640, "390": 342 } }

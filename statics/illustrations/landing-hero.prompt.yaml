@@ -1,53 +1,51 @@
 basePrompt:
   name: illustration
-  version: 2
+  version: 3
 shot: shots/landing-hero.yaml
-references: []
-subject: a row of five flat paper shop fronts of different heights and gables on a table, seen
-  slightly from the side so the thin wooden struts that hold each one up from behind are plain to
-  see, and in front of them one small solid house with real depth and a deep teal door
+references:
+  - file: references/blocks.webp
+    sha256: 4f6e37d911d19ff7ed9de0327599245f2d5ba411b1b3b7e57be7d10c43157715
+subject: five equal white cubes in one straight, evenly spaced row at the back, each with one round
+  hole in its front face, and in front of them one larger blue cube joined by a thick blue cable to
+  the hole of the middle one
 prompt: >-
-  MEDIUM: a tabletop architect's model cut by hand from thick matte card and paper, photographed
-  straight on in a studio, with real folds, glue tabs and cut edges
+  MEDIUM: a clean 3D render of very few simple solid blocks, isometric, seen from above at about
+  thirty degrees
 
-  LINE: no drawn outlines; edges are the pale cut sides of the card, a millimetre or two thick, with
-  now and then a slightly uneven cut
+  LINE: no drawn outlines; an edge is the softly rounded turn between two faces
 
-  COLOUR: warm cream (#F4EFE6) and light card-brown (#D8C7AE) for nearly everything, soft grey
-  (#C9CCCB) for what stands behind; deep teal (#0F766E) is the one accent, on one thing only
+  COLOUR: clear blue (#2563EB) is the one strong colour, on one or two things only; its light tints
+  (#93B4F8, #DBE6FE) on small things; white and pale cool grey for all the rest; the ground is one
+  very light cool grey (#F3F5F9)
 
-  TEXTURE: fine paper grain, visible on every surface; the ground is one sheet of the same cream
-  paper with no edge in sight
+  TEXTURE: smooth satin matte faces with no grain, no scratches and no reflection; the ground is one
+  seamless plane with no edge in sight
 
-  LIGHT: one large soft window from the upper left, short soft shadows to the lower right, no second
-  shadow
+  LIGHT: one soft light from the upper left, short soft shadows to the lower right, no second shadow
 
-  SHAPE: plain house-like blocks and flat fronts with simple gables, doors and square windows; a
-  front is one flat sheet held up by thin raw wooden struts; the thing still reads at 120 px
+  SHAPE: thick cubes with rounded edges, round pegs and round holes, one thick round cable, and open
+  frames made of the thick edges of a cube; the thing still reads at 120 px
 
+  REFERENCES:
+    image 1 (strict): the blocks, their edges, the blue, the light and the ground
   NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, sign with writing, user
-  interface, screen, laptop, phone, person, face, robot, cloud symbol, glossy plastic, clay, glass,
-  neon, purple, gradient background, glow, lens blur over the subject, busy background, cropped
-  subject
+  interface, screen, laptop, phone, person, face, robot, cloud symbol, house, building, wood, paper,
+  glass, neon, purple, green, orange, gradient background, glow, lens blur over the subject, busy
+  background, cropped subject
 
 
-  SUBJECT: a row of five flat paper shop fronts of different heights and gables on a table, seen
-  slightly from the side so the thin wooden struts that hold each one up from behind are plain to
-  see, and in front of them one small solid house with real depth and a deep teal door
+  SUBJECT: five equal white cubes in one straight, evenly spaced row at the back, each with one
+  round hole in its front face, and in front of them one larger blue cube joined by a thick blue
+  cable to the hole of the middle one
 
-  STORY: somebody has just joined the five fronts to the little house; one teal cord runs from each
-  front and all five meet at the house
+  STORY: the cable was plugged into one of the five a second ago; the other four wait for their turn
 
-  COMPOSITION: the five fronts in a loose row across the upper two thirds, the solid house alone in
-  the lower right third; the cords lead the eye from the fronts down to the house
+  COMPOSITION: the row of five across the upper half, the blue cube alone in the lower half a little
+  left of the middle, one small light blue cube beside it; the cable makes one easy curve between
+  them; the group takes about three quarters of the width, with a wide band of the same bare light
+  ground on all four sides, and the ends of every soft shadow well inside it
 
-  CAMERA: at the height of a person leaning over the table, a three-quarter view from the left,
-  everything sharp
-
-  SETTING: the empty cream sheet, one leftover paper strut lying beside the last front
-
-  NEVER DRAW IN THIS PICTURE: plants, cars, trees, streets, awnings with stripes, more than five
-  fronts, any shape that recalls a known company's mark
+  NEVER DRAW IN THIS PICTURE: more than five white cubes, a second cable, plug pins, electric socket
 
   RATIO: 4:3
 model: codex image_gen

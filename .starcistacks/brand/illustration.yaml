@@ -1,15 +1,16 @@
 # The art direction of every picture of the app (contexts/media/brand/base-fields.yaml): `starci app draw <shot>` joins it with shots/<shot>.yaml.
 # Change a word of basePrompt, raise its version, draw the pictures again. A value that holds a colour stands in quotes: ` #` starts a comment in YAML.
 basePrompt:
-  version: 2
-  medium: a tabletop architect's model cut by hand from thick matte card and paper, photographed straight on in a studio, with real folds, glue tabs and cut edges
-  line: no drawn outlines; edges are the pale cut sides of the card, a millimetre or two thick, with now and then a slightly uneven cut
-  colour: "warm cream (#F4EFE6) and light card-brown (#D8C7AE) for nearly everything, soft grey (#C9CCCB) for what stands behind; deep teal (#0F766E) is the one accent, on
-    one thing only"
-  texture: fine paper grain, visible on every surface; the ground is one sheet of the same cream paper with no edge in sight
-  light: one large soft window from the upper left, short soft shadows to the lower right, no second shadow
-  shape: plain house-like blocks and flat fronts with simple gables, doors and square windows; a front is one flat sheet held up by thin raw wooden struts; the thing still reads at 120 px
-  margin: 10               # percent of the shorter side kept empty on each side; `starci app draw` measures it in the picture, no prompt says it
-  negative: [text, letters, numbers, logo, brand mark, watermark, sign with writing, user interface, screen, laptop, phone, person, face, robot, cloud symbol, glossy plastic, clay, glass,
-      neon, purple, gradient background, glow, lens blur over the subject, busy background, cropped subject]
+  version: 3
+  medium: a clean 3D render of very few simple solid blocks, isometric, seen from above at about thirty degrees
+  line: no drawn outlines; an edge is the softly rounded turn between two faces
+  colour: "clear blue (#2563EB) is the one strong colour, on one or two things only; its light tints (#93B4F8, #DBE6FE) on small things; white and pale cool grey for all the rest; the
+    ground is one very light cool grey (#F3F5F9)"
+  texture: smooth satin matte faces with no grain, no scratches and no reflection; the ground is one seamless plane with no edge in sight
+  light: one soft light from the upper left, short soft shadows to the lower right, no second shadow
+  shape: thick cubes with rounded edges, round pegs and round holes, one thick round cable, and open frames made of the thick edges of a cube; the thing still reads at 120 px
+  margin: 0                # the shots ask for their own empty band; a margin cut afterwards would show on so light a ground
+  references: [{ file: references/blocks.webp, use: "the blocks, their edges, the blue, the light and the ground", keep: strict }]
+  negative: [text, letters, numbers, logo, brand mark, watermark, sign with writing, user interface, screen, laptop, phone, person, face, robot, cloud symbol, house, building, wood, paper,
+      glass, neon, purple, green, orange, gradient background, glow, lens blur over the subject, busy background, cropped subject]
 ratio: "1:1"

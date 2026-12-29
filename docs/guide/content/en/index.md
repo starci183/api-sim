@@ -22,7 +22,7 @@ api-sim simulates the APIs, webhooks and screens of five vendors: SePay, Meta (F
 
 Every name, phone number, email (`@example.test`), account number and transaction is invented. Never enter a real key or customer data here.
 
-SePay, Meta, Google, TikTok and Zalo are names of their owners. This project is unofficial: api-sim uses none of their logos and is not affiliated with them.
+SePay, Meta, Google, TikTok and Zalo are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
 
 ## Licence
 
