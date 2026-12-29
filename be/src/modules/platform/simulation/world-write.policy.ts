@@ -1,20 +1,28 @@
 import type {
-    ShopAccount,
     ShopBankAccount,
     ShopComment,
     ShopContent,
     ShopConversation,
     ShopPlace,
     ShopPost,
+    ShopProfile,
     ShopReport,
     ShopReview,
     ShopTransaction,
     SimulationShop,
     SimulationProfile,
 } from "@modules/platform/simulation-vendor"
+import { plainPlace, type AccountVendor } from "./shop-places.policy"
 import { plainAccount, SHOP_PLACES } from "./shop.policy"
 import { WORLD_LIMITS } from "./world-limits.policy"
-import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileShop } from "./world.contracts"
+import type {
+    WorldFile,
+    WorldFileComment,
+    WorldFilePlace,
+    WorldFileProfile,
+    WorldFileShop,
+    WorldFileVendorPlace,
+} from "./world.contracts"
 
 /** Finds the name a picture has in the file; undefined when the file cannot hold it. */
 export type PictureName = (picture: string | null) => string | undefined
@@ -37,6 +45,8 @@ export interface WrittenWorld {
     readonly people: ReadonlyArray<SimulationProfile>
     /** The shops, the first one first. */
     readonly shops: ReadonlyArray<WrittenShop>
+    /** The vendors that declare the form of an account. */
+    readonly vendors: ReadonlyArray<AccountVendor>
     /** The pictures of the file by name, as `data:` URLs. */
     readonly pictures: Readonly<Record<string, string>>
     /** The name of each picture. */
@@ -51,23 +61,44 @@ const newest = <Item>(items: ReadonlyArray<Item>, most: number): ReadonlyArray<I
 /** What a person set, or nothing where the place shows what it would show anyway. */
 const said = <Value>(value: Value, plain: Value): Value | undefined => (value === plain ? undefined : value)
 
+const profileOf = (profile: ShopProfile, plain: ShopProfile, nameOf: PictureName): WorldFileProfile => ({
+    name: said(profile.name, plain.name),
+    kind: said(profile.kind, plain.kind),
+    description: said(profile.description, plain.description),
+    greeting: said(profile.greeting, plain.greeting),
+    phone: said(profile.phone, plain.phone),
+    address: said(profile.address, plain.address),
+    followers: said(profile.followers, plain.followers),
+    verified: said(profile.verified, plain.verified),
+    logo: nameOf(profile.logo),
+    cover: nameOf(profile.cover),
+})
+
+const isEmpty = (written: object): boolean => Object.values(written).every((value) => value === undefined)
+
 const accountOf = (shop: SimulationShop, place: ShopPlace, nameOf: PictureName): WorldFilePlace | undefined => {
-    const account: ShopAccount = shop.accounts[place]
+    const account = shop.accounts[place]
     const plain = plainAccount(shop.id, place, shop.name)
-    const written: WorldFilePlace = {
-        name: said(account.name, plain.name),
-        kind: said(account.kind, plain.kind),
-        description: said(account.description, plain.description),
-        greeting: said(account.greeting, plain.greeting),
-        phone: said(account.phone, plain.phone),
-        address: said(account.address, plain.address),
-        handle: said(account.handle, plain.handle),
-        followers: said(account.followers, plain.followers),
-        verified: said(account.verified, plain.verified),
-        logo: nameOf(account.logo),
-        cover: nameOf(account.cover),
-    }
-    return Object.values(written).every((value) => value === undefined) ? undefined : written
+    const written = { ...profileOf(account, plain, nameOf), handle: said(account.handle, plain.handle) }
+    return isEmpty(written) ? undefined : written
+}
+
+/** The accounts at the vendors that declare one, as far as somebody set them up. */
+const placesOf = (
+    shop: SimulationShop,
+    vendors: ReadonlyArray<AccountVendor>,
+    nameOf: PictureName,
+): Pick<WorldFileShop, "places"> => {
+    const written = vendors.flatMap((vendor): Array<[string, WorldFileVendorPlace]> => {
+        const place = shop.places[vendor.id]
+        if (!place) return []
+        const plain = plainPlace(vendor, shop.id, shop.name)
+        const own = Object.entries(place.fields).filter(([key, value]) => value !== plain.fields[key])
+        const fields = own.length === 0 ? undefined : Object.fromEntries(own)
+        const entry = { ...profileOf(place, plain, nameOf), fields }
+        return isEmpty(entry) ? [] : [[vendor.id, entry]]
+    })
+    return written.length === 0 ? {} : { places: Object.fromEntries(written) }
 }
 
 const reviewOf = (
@@ -151,6 +182,7 @@ const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): World
         id: shop.id,
         name: shop.name,
         ...accounts,
+        ...placesOf(shop, world.vendors, nameOf),
         bankAccounts: shop.bankAccounts.map((account) => ({
             id: account.id,
             bank: account.bank,

@@ -56,6 +56,7 @@ export class ControlSetupService {
         const change = appChange(input)
         const values = checkedValues(vendor.settings, change.values)
         const url = change.webhookUrl?.trim()
+        if (url && !vendor.webhook) throw simulationInputError(`${vendor.title} sends no webhooks here.`)
         if (url) {
             const allowed = await this.address.check(url)
             if (!allowed.ok) throw simulationInputError(allowed.sentence)

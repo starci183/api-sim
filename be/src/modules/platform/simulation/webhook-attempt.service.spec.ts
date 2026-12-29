@@ -74,14 +74,15 @@ describe("WebhookAttempt", () => {
     it("tells the signer which try it is: a retry counts, a second copy does not", async () => {
         const seen: Array<number> = []
         const vendor = simulationVendor()
+        const { webhook } = vendor
         const { subject, registry } = await build()
         registry.get.mockReturnValue({
             ...vendor,
-            webhook: {
-                ...vendor.webhook,
+            webhook: webhook && {
+                ...webhook,
                 sign: (input) => {
                     seen.push(input.attempt)
-                    return vendor.webhook.sign(input)
+                    return webhook.sign(input)
                 },
             },
         })

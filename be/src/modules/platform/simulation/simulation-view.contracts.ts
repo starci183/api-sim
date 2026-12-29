@@ -1,4 +1,5 @@
 import type {
+    SimulationAccountShown,
     SimulationActionExample,
     SimulationAppSettings,
     SimulationFailure,
@@ -135,8 +136,40 @@ export interface SimulationLogEntry {
     readonly note?: string
 }
 
+/** One thing a vendor calls the account of a shop by, for a form. */
+export interface VendorAccountFieldView {
+    /** The key of the value under `fields`. */
+    readonly key: string
+    /** The form of a value as the source of a regular expression over its whole length. */
+    readonly pattern: string
+    /** What to say of a value of another form, in English. */
+    readonly refusal: string
+    /** True when no two shops may hold the same value. */
+    readonly isIdentity: boolean
+}
+
+/** The account a shop has at a vendor, for a form; the values stand in the shop under `places.<vendor id>`. */
+export interface VendorAccountFormView {
+    /** What the vendor shows of a shop besides its name. */
+    readonly shows: ReadonlyArray<SimulationAccountShown>
+    /** What it calls the account. */
+    readonly fields: ReadonlyArray<VendorAccountFieldView>
+}
+
+/** What a vendor has at all, so that no screen needs a list of vendor names. */
+export interface VendorTraits {
+    /** False for a vendor whose API is not simulated: it has no port, and no call or webhook of it is in the log. */
+    readonly hasApi: boolean
+    /** False for a vendor that sends no webhooks: no address can be set. */
+    readonly hasWebhook: boolean
+    /** How the app says where the webhooks go: in the settings, or only by a call of the vendor's API; null without webhooks. */
+    readonly webhookBy: "setting" | "call" | null
+    /** The account a shop has here; null for a vendor that declares none. */
+    readonly accountForm: VendorAccountFormView | null
+}
+
 /** What a screen reads about one vendor. */
-export interface SimulationVendorView {
+export interface SimulationVendorView extends VendorTraits {
     /** The vendor id. */
     readonly id: string
     /** The id of the shop this is about. */

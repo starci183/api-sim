@@ -12,8 +12,8 @@ export class VendorRegistryService {
     constructor(@InjectSimulationOptions() options: SimulationOptions) {
         this.vendors = options.vendors
         const ids = new Set(this.vendors.map((vendor) => vendor.id))
-        const ports = new Set(this.vendors.map((vendor) => vendor.portOffset))
-        if (ids.size !== this.vendors.length || ports.size !== this.vendors.length)
+        const offsets = this.vendors.flatMap(({ portOffset }) => (portOffset === null ? [] : [portOffset]))
+        if (ids.size !== this.vendors.length || new Set(offsets).size !== offsets.length)
             throw new SimulationError({
                 code: SimulationErrorCode.VendorClash,
                 params: { message: "Two vendors share an id or a port offset." },

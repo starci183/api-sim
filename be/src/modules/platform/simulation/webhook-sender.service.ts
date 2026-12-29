@@ -41,7 +41,7 @@ export class WebhookSenderService {
         private readonly attempt: WebhookAttemptService,
     ) {}
 
-    /** Serialises the event once and sends it to the app of that connection, the first shop's when none is named; null when there is no address. */
+    /** Serialises the event once and sends it to the app of that connection, the first shop's when none is named; null when there is no address, or no webhook at that vendor. */
     emit(
         vendorId: string,
         event: SimulationEvent,
@@ -50,7 +50,9 @@ export class WebhookSenderService {
         const { webhook } = this.registry.get(vendorId)
         const record = this.store.vendor(vendorId, connection)
         const url = event.url ?? record.settings.webhookUrl
-        if (!url) return null
+        if (!url || !webhook) return null
+        // What the vendor made the event from goes on changing; a retry must still tell what happened.
+        const kept = structuredClone(event)
         const delivery: StoredDelivery = {
             id: `dlv_${this.hex.of(16)}`,
             vendor: vendorId,
@@ -61,8 +63,8 @@ export class WebhookSenderService {
             attempts: [],
             nextAttemptAt: null,
             scheduleIsPublished: webhook.scheduleIsPublished,
-            body: webhook.serialize(event.payload).toString("base64"),
-            event,
+            body: webhook.serialize(kept.payload, 1).toString("base64"),
+            event: kept,
             retries: 0,
         }
         record.deliveries = [...record.deliveries, delivery].slice(-KEPT_DELIVERIES)
@@ -176,13 +178,15 @@ export class WebhookSenderService {
     private retryLater(delivery: StoredDelivery): void {
         if (!this.store.has(delivery.vendor, delivery.connection)) return
         const record = this.store.vendor(delivery.vendor, delivery.connection)
-        const delay = this.registry.get(delivery.vendor).webhook.retryDelaysMs[delivery.retries]
-        if (delay === undefined || !record.deliveries.includes(delivery)) {
+        const { webhook } = this.registry.get(delivery.vendor)
+        const delay = webhook?.retryDelaysMs[delivery.retries]
+        if (!webhook || delay === undefined || !record.deliveries.includes(delivery)) {
             this.finish(delivery, "failed")
             return
         }
         const wait = record.retrySpeed === "fast" ? Math.round(delay / FAST) : delay
         delivery.retries += 1
+        delivery.body = webhook.serialize(delivery.event.payload, delivery.retries + 1).toString("base64")
         delivery.state = "waiting"
         delivery.nextAttemptAt = new Date(this.clock.now().getTime() + wait).toISOString()
         const retry = this.clock.schedule(

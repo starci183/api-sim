@@ -27,6 +27,15 @@ describe("VendorRegistry", () => {
         expect(() => registry.get("none")).toThrow(SimulationErrorCode.NotFound)
     })
 
+    it("takes any number of vendors without a port", async () => {
+        const registry = await build([
+            simulationVendor({ portOffset: null }),
+            simulationVendor({ id: "other", portOffset: null }),
+        ])
+
+        expect(registry.all()).toHaveLength(2)
+    })
+
     it("stops the boot when two vendors share a port", async () => {
         await expect(build([simulationVendor(), simulationVendor({ id: "other" })])).rejects.toMatchObject({
             code: SimulationErrorCode.VendorClash,

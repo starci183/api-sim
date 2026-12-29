@@ -47,6 +47,22 @@ export interface ShopAccount extends ShopProfile {
     readonly handle: string
 }
 
+/** What a vendor calls the account of a shop, by the key the vendor gives it: a property id, a shop domain, a company code. */
+export interface ShopVendorFields {
+    readonly [key: string]: string
+}
+
+/** The shop as one vendor holds it, set up there by itself. */
+export interface ShopVendorAccount extends ShopProfile {
+    /** What that vendor calls the account. */
+    readonly fields: ShopVendorFields
+}
+
+/** The accounts of a shop by the id of the vendor. */
+export interface ShopVendorAccounts {
+    readonly [vendor: string]: ShopVendorAccount
+}
+
 /** One invented shop: what each place shows of it, and where it is paid. No place takes a value from another. */
 export interface SimulationShop {
     /** Its key, which the vendors' ids are made from. */
@@ -55,6 +71,8 @@ export interface SimulationShop {
     readonly name: string
     /** The profile at each place. */
     readonly accounts: Readonly<Record<ShopPlace, ShopAccount>>
+    /** Its account at every vendor that declares the form of one. */
+    readonly places: ShopVendorAccounts
     /** Where it is paid, at least one. */
     readonly bankAccounts: ReadonlyArray<ShopBankAccount>
 }
@@ -172,6 +190,8 @@ export interface ShopReport extends Partial<ShopContent> {
 export interface SimulationOpening {
     /** The shop the connection belongs to. */
     readonly shop: SimulationShop
+    /** The account of the shop at this vendor; null where the vendor declares no form of one. */
+    readonly place: ShopVendorAccount | null
     /** Which part of the shop it is: a bank account's connection, else empty. */
     readonly part: string
     /** The built-in sample data, or what a loaded file tells of the shop. */

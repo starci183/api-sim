@@ -32,7 +32,7 @@ const build = async (listen: string) => {
             { provide: VendorRequestsService, useValue: mock<VendorRequestsService>() },
         ],
     }).compile()
-    return { subject: moduleRef.get(VendorListenersService), listener, logger, server, origins }
+    return { subject: moduleRef.get(VendorListenersService), listener, logger, server, origins, registry }
 }
 
 const open = new AbortController().signal
@@ -59,6 +59,16 @@ describe("VendorListeners", () => {
             "platform.simulation.listen.open_to_the_network",
             expect.objectContaining({ listen: "0.0.0.0" }),
         )
+    })
+
+    it("opens nothing for a vendor without a port, and is ready without it", async () => {
+        const { subject, listener, registry } = await build("127.0.0.1")
+        registry.all.mockReturnValue([simulationVendor(), simulationVendor({ id: "keys-only", portOffset: null })])
+
+        await subject.onApplicationBootstrap()
+
+        expect(listener.listen).toHaveBeenCalledTimes(1)
+        await expect(subject.assertListening(open)).resolves.toBeUndefined()
     })
 
     it("is ready only while every port listens, and closes them", async () => {

@@ -1001,6 +1001,96 @@
                         },
                         "additionalProperties": false
                     },
+                    "places": {
+                        "description": "What it has at the other vendors, by vendor id; list_vendors says in accountForm which vendors take one and which fields.",
+                        "type": "object",
+                        "propertyNames": {
+                            "type": "string",
+                            "maxLength": 60
+                        },
+                        "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "description": "The name customers see there, 1 to 60 characters.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "logo": {
+                                    "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "cover": {
+                                    "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "kind": {
+                                    "description": "The kind of business.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "description": {
+                                    "description": "One or two sentences.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "greeting": {
+                                    "description": "What a customer reads on opening the chat.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "phone": {
+                                    "description": "An invented Vietnamese number.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "address": {
+                                    "description": "An invented street address.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "followers": {
+                                    "description": "How many people follow it.",
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000000
+                                },
+                                "verified": {
+                                    "description": "The vendor's mark of a verified account.",
+                                    "type": "boolean"
+                                },
+                                "fields": {
+                                    "description": "What the vendor calls the account, by the keys of accountForm.fields.",
+                                    "type": "object",
+                                    "propertyNames": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "additionalProperties": {
+                                        "type": "string",
+                                        "maxLength": 400
+                                    }
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
                     "bankAccounts": {
                         "description": "The whole list of bank accounts at SePay, 1 to 5; an account left out is removed with its transfers.",
                         "maxItems": 5,
@@ -1449,6 +1539,96 @@
                             }
                         },
                         "additionalProperties": false
+                    },
+                    "places": {
+                        "description": "What it has at the other vendors, by vendor id; list_vendors says in accountForm which vendors take one and which fields.",
+                        "type": "object",
+                        "propertyNames": {
+                            "type": "string",
+                            "maxLength": 60
+                        },
+                        "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "description": "The name customers see there, 1 to 60 characters.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "logo": {
+                                    "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "cover": {
+                                    "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "kind": {
+                                    "description": "The kind of business.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "description": {
+                                    "description": "One or two sentences.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "greeting": {
+                                    "description": "What a customer reads on opening the chat.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "phone": {
+                                    "description": "An invented Vietnamese number.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "address": {
+                                    "description": "An invented street address.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "followers": {
+                                    "description": "How many people follow it.",
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000000
+                                },
+                                "verified": {
+                                    "description": "The vendor's mark of a verified account.",
+                                    "type": "boolean"
+                                },
+                                "fields": {
+                                    "description": "What the vendor calls the account, by the keys of accountForm.fields.",
+                                    "type": "object",
+                                    "propertyNames": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "additionalProperties": {
+                                        "type": "string",
+                                        "maxLength": 400
+                                    }
+                                }
+                            },
+                            "additionalProperties": false
+                        }
                     },
                     "bankAccounts": {
                         "description": "The whole list of bank accounts at SePay, 1 to 5; an account left out is removed with its transfers.",
