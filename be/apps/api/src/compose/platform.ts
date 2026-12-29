@@ -22,6 +22,7 @@ import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/dom
 import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { DYNAMICS365_ERROR_KINDS, DYNAMICS365_MESSAGES, DYNAMICS365_VENDOR } from "@modules/domain/dynamics365"
 import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
@@ -56,6 +57,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
             MISA_MESSAGES,
+            DYNAMICS365_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
             SCENARIOS_MESSAGES,
@@ -78,6 +80,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
             MISA_ERROR_KINDS,
+            DYNAMICS365_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
             SCENARIOS_ERROR_KINDS,
@@ -108,6 +111,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             MISA_VENDOR,
             EZCLOUD_VENDOR,
             IPOS_VENDOR,
+            DYNAMICS365_VENDOR,
         ],
     }),
 ]

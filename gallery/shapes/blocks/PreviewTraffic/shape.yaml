@@ -16,6 +16,7 @@ parts:
     actions: [Gửi lại, Xem nội dung]
     component: DescriptionList
     pick: none
+    why: Vài số liệu của đúng một dòng, đọc cạnh danh sách chứ không mở trang khác
 shapes:
   lines:
     title: Có lần nhận hoặc gửi

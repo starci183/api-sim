@@ -38,6 +38,7 @@ component_management:
       name: api
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/dynamics365/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/key-vendors/**"
@@ -64,6 +65,7 @@ component_management:
       name: tier-b
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/dynamics365/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/key-vendors/**"

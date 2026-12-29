@@ -9,4 +9,5 @@ export default {
     misa: "MISA AMIS",
     ezcloud: "ezCloud",
     ipos: "iPOS.vn",
+    dynamics365: "Dynamics 365",
 }

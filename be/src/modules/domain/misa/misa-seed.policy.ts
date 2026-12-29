@@ -114,6 +114,7 @@ export const misaSeed = (now: Date, { shop, content }: Opening): MisaStore => {
     const id = (key: string): string => misaGuid(shop.id, key)
     const seeding: Seeding = { id, at: new Date(now.getTime() - DAY_MS).toISOString(), branchId: id("branch") }
     const books: MisaStore = {
+        companyName: shop.name,
         connected: true,
         failNext: false,
         loseNext: false,

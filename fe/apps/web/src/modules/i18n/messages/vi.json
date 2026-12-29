@@ -35,7 +35,8 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
-          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
+          "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -91,10 +92,12 @@
         "social": "Nhắn tin và mạng xã hội",
         "sales": "Bán hàng và thanh toán",
         "hotel": "Khách sạn",
-        "accounting": "Kế toán và CRM"
+        "accounting": "Kế toán và CRM",
+        "crm": "Kế toán và CRM"
       },
       "collapse": "Thu nhỏ menu",
-      "expand": "Mở rộng menu"
+      "expand": "Mở rộng menu",
+      "lost": "Mất kết nối, đang nối lại"
     },
     "code": {
       "copy": "Chép",
@@ -674,6 +677,26 @@
         "apiKeyId": "API Key ID",
         "apiKeySecret": "API Key Secret"
       }
+    },
+    "dynamics365": {
+      "fields": {
+        "tenantId": "Tenant ID",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "webhookAuth": "Cách gửi khoá webhook",
+        "webhookAuthName": "Tên header hoặc tham số",
+        "webhookKey": "Khoá webhook",
+        "onCreate": "Báo khi có bản ghi mới",
+        "onUpdate": "Báo khi bản ghi được sửa",
+        "onDelete": "Báo khi bản ghi bị xoá"
+      },
+      "choices": {
+        "webhookAuth": {
+          "WebhookKey": "Khoá trong địa chỉ",
+          "HttpHeader": "Header riêng",
+          "HttpQueryString": "Tham số riêng"
+        }
+      }
     }
   },
   "connect": {
@@ -727,7 +750,8 @@
       "copy": "Chép câu",
       "first": "Giả lập khách chuyển 250.000 đ, nội dung DH1042",
       "second": "Cho SePay gửi trùng webhook một lần",
-      "third": "Vì sao webhook vừa rồi không tới app của tôi?"
+      "third": "Vì sao webhook vừa rồi không tới app của tôi?",
+      "fourth": "Chạy tình huống khách mua hàng ở Zalo, rồi cho biết app của tôi trả lời thế nào"
     },
     "tools": {
       "title": "AI làm được những gì",
@@ -753,7 +777,11 @@
         "update_shop": "Đổi tên, ảnh, mô tả của một cửa hàng ở một hãng",
         "delete_shop": "Xoá một cửa hàng cùng dữ liệu và khoá của nó",
         "load_world": "Thay toàn bộ dữ liệu bằng một tệp, hoặc chỉ kiểm tra tệp đó",
-        "load_sample_world": "Bỏ tệp đã nạp, về dữ liệu mẫu có sẵn"
+        "load_sample_world": "Bỏ tệp đã nạp, về dữ liệu mẫu có sẵn",
+        "list_scenarios": "Các tình huống có sẵn ở từng hãng, kèm từng bước",
+        "play_scenario": "Chạy một tình huống, ví dụ khách hỏi size rồi đặt hàng trên Zalo",
+        "read_scenario_run": "Tình huống đang chạy tới bước nào, app có nhận và trả lời không",
+        "stop_scenario_run": "Dừng tình huống đang chạy"
       }
     },
     "firstRun": {
@@ -890,6 +918,10 @@
             "picture": {
               "label": "Ảnh của bạn",
               "hint": "Thay ảnh mẫu, tối đa 1 MB."
+            },
+            "quickReply": {
+              "label": "Nút trả lời nhanh",
+              "hint": "Dữ liệu của nút khách vừa bấm."
             }
           }
         },
@@ -948,6 +980,10 @@
             "image": {
               "label": "Kèm ảnh mẫu",
               "hint": "Bài đăng có thêm một ảnh."
+            },
+            "picture": {
+              "label": "Ảnh của bài",
+              "hint": "Thay cho ảnh mẫu, tối đa 1 MB."
             }
           }
         },
@@ -961,6 +997,10 @@
         },
         "verify": {
           "label": "Xác minh webhook"
+        },
+        "likes": {
+          "label": "Khách thích bài",
+          "role": "Khách thích một bài"
         }
       },
       "google": {
@@ -1077,6 +1117,15 @@
         },
         "template-delivered": {
           "label": "Báo tin đã tới"
+        },
+        "sample-answer": {
+          "label": "Trả lời mẫu",
+          "role": "Máy giả lập, thay cho app",
+          "fields": {
+            "profileId": {
+              "label": "Gửi cho khách"
+            }
+          }
         }
       },
       "telegram": {
@@ -1318,6 +1367,157 @@
             }
           }
         }
+      },
+      "dynamics365": {
+        "web-lead": {
+          "label": "Khách điền form",
+          "role": "Khách điền form liên hệ trên web",
+          "fields": {
+            "profileId": {
+              "label": "Người điền"
+            },
+            "subject": {
+              "label": "Khách hỏi gì",
+              "hint": "Để trống thì dùng câu hỏi mẫu."
+            },
+            "company": {
+              "label": "Công ty"
+            },
+            "description": {
+              "label": "Lời nhắn"
+            }
+          }
+        },
+        "lead-status": {
+          "label": "Cập nhật khách tiềm năng",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Khách tiềm năng"
+            },
+            "status": {
+              "label": "Tình trạng",
+              "choices": {
+                "contacted": "Đã liên hệ",
+                "lost": "Mất khách",
+                "cannot-contact": "Không liên lạc được",
+                "no-longer-interested": "Không còn quan tâm",
+                "canceled": "Huỷ"
+              }
+            }
+          }
+        },
+        "qualify": {
+          "label": "Chuyển thành cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Khách tiềm năng"
+            },
+            "opportunity": {
+              "label": "Mở luôn cơ hội bán hàng"
+            }
+          }
+        },
+        "contact": {
+          "label": "Thêm người liên hệ",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "contactId": {
+              "label": "Sửa người nào",
+              "none": "Thêm người mới"
+            },
+            "firstname": {
+              "label": "Tên"
+            },
+            "lastname": {
+              "label": "Họ"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "jobtitle": {
+              "label": "Chức danh"
+            },
+            "accountId": {
+              "label": "Công ty",
+              "none": "Không chọn"
+            }
+          }
+        },
+        "account": {
+          "label": "Thêm công ty",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "accountId": {
+              "label": "Sửa công ty nào",
+              "none": "Thêm công ty mới"
+            },
+            "name": {
+              "label": "Tên công ty"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "address1_city": {
+              "label": "Thành phố"
+            }
+          }
+        },
+        "deal": {
+          "label": "Cập nhật cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội bán hàng"
+            },
+            "salesstage": {
+              "label": "Giai đoạn",
+              "hint": "Nhập số: 0 đánh giá, 1 phát triển, 2 đề xuất, 3 chốt."
+            },
+            "estimatedvalue": {
+              "label": "Giá trị dự kiến"
+            },
+            "closeprobability": {
+              "label": "Khả năng thành công (%)"
+            }
+          }
+        },
+        "close": {
+          "label": "Chốt cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội bán hàng"
+            },
+            "outcome": {
+              "label": "Kết quả",
+              "choices": {
+                "won": "Bán được",
+                "canceled": "Khách huỷ",
+                "out-sold": "Mất vào tay đối thủ"
+              }
+            },
+            "actualvalue": {
+              "label": "Giá trị thực bán"
+            }
+          }
+        },
+        "delete": {
+          "label": "Xoá người liên hệ",
+          "role": "Bạn là quản trị viên",
+          "fields": {
+            "contactId": {
+              "label": "Người liên hệ"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1470,6 +1670,12 @@
         "requests": "App chưa gửi đề nghị chứng từ nào.",
         "objects": "Sổ chưa có khách hàng nào.",
         "items": "Sổ chưa có hàng hoá nào."
+      },
+      "dynamics365": {
+        "tables_lead": "Chưa có khách tiềm năng nào.",
+        "tables_contact": "Chưa có người liên hệ nào.",
+        "tables_account": "Chưa có công ty nào.",
+        "tables_opportunity": "Chưa có cơ hội bán hàng nào."
       }
     },
     "problems": {
@@ -1528,11 +1734,12 @@
         },
         "zalo": {
           "follow": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
-        }
+        },
+        "sample": "Đây là câu trả lời mẫu, chỉ hiện trên màn hình. App không nhận được gì."
       }
     },
     "scenario": {
-      "label": "Tình huống",
+      "label": "Cách {vendor} trả lời",
       "previous": "Xem tình huống trước",
       "next": "Xem tình huống sau",
       "scope": "Kéo dài",
@@ -1780,6 +1987,50 @@
         "callback_7": {
           "title": "Kết quả ghi danh mục"
         }
+      },
+      "dynamics365": {
+        "Create_lead": {
+          "title": "Có khách tiềm năng mới"
+        },
+        "Update_lead": {
+          "title": "Khách tiềm năng vừa được sửa"
+        },
+        "Delete_lead": {
+          "title": "Khách tiềm năng vừa bị xoá"
+        },
+        "Create_contact": {
+          "title": "Có người liên hệ mới"
+        },
+        "Update_contact": {
+          "title": "Người liên hệ vừa được sửa"
+        },
+        "Delete_contact": {
+          "title": "Người liên hệ vừa bị xoá"
+        },
+        "Create_account": {
+          "title": "Có công ty mới"
+        },
+        "Update_account": {
+          "title": "Công ty vừa được sửa"
+        },
+        "Delete_account": {
+          "title": "Công ty vừa bị xoá"
+        },
+        "Create_opportunity": {
+          "title": "Có cơ hội bán hàng mới"
+        },
+        "Update_opportunity": {
+          "title": "Cơ hội bán hàng vừa được sửa"
+        },
+        "Delete_opportunity": {
+          "title": "Cơ hội bán hàng vừa bị xoá"
+        },
+        "Win_opportunity": {
+          "title": "Chốt được cơ hội bán hàng"
+        },
+        "Lose_opportunity": {
+          "title": "Mất cơ hội bán hàng"
+        }
       }
     },
     "notice": {
@@ -1813,7 +2064,7 @@
       "restore": "Về giờ thật",
       "reset": "Xoá dữ liệu {vendor}",
       "resetTitle": "Xoá dữ liệu {vendor}?",
-      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
+      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} ở cửa hàng đang mở trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
       "cancel": "Thôi",
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",
@@ -1869,6 +2120,15 @@
         "misa": {
           "clientId": "App gửi mã này trong header clientid.",
           "accessCode": "App đổi mã này lấy access token."
+        },
+        "dynamics365": {
+          "onCreate": "Gửi webhook khi có bản ghi mới.",
+          "onUpdate": "Gửi webhook khi bản ghi được sửa.",
+          "onDelete": "Gửi webhook khi bản ghi bị xoá.",
+          "webhookKey": "Dataverse không ký số: khoá này được gửi nguyên văn kèm mỗi webhook.",
+          "webhookAuthName": "Chỉ dùng khi chọn gửi khoá qua header hoặc tham số.",
+          "webhookAuth": "Cách Dynamics gửi khoá để app của bạn nhận ra.",
+          "clientSecret": "App dùng để lấy token."
         }
       },
       "keys": "Cấu hình"
@@ -1888,13 +2148,21 @@
       "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
-      "openTraffic": "Phía app"
+      "openTraffic": "Phía app",
+      "awaiting": "Chờ app trả lời",
+      "enlarge": "Phóng to",
+      "reduce": "Thu nhỏ",
+      "openDesk": "Vai và việc"
     },
     "quick": {
       "zalo": {
         "size": "Áo thun còn size M không?",
         "hours": "Tiệm mở cửa mấy giờ?",
         "picture": "Gửi một ảnh"
+      },
+      "meta": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Mấy giờ tiệm mở cửa?"
       }
     },
     "calls": {
@@ -1916,6 +2184,29 @@
         "saveCatalogue": "App ghi danh mục",
         "debt": "App đọc công nợ",
         "stock": "App đọc tồn kho"
+      },
+      "meta": {
+        "message": "App trả lời khách",
+        "write": "App đã gửi lệnh tới Meta",
+        "remove": "App đã xoá trên Meta",
+        "read": "App đã đọc dữ liệu",
+        "typing": "App đang gõ",
+        "seen": "App đã xem",
+        "picture": "App gửi ảnh",
+        "buttons": "App gửi nút bấm",
+        "post": "App đăng bài",
+        "comment": "App trả lời bình luận",
+        "profile": "App đọc hồ sơ khách",
+        "hide": "App ẩn hoặc hiện bình luận",
+        "subscribe": "App đăng ký nhận webhook"
+      },
+      "dynamics365": {
+        "token": "App xin token",
+        "changes": "App đọc phần dữ liệu vừa đổi",
+        "read": "App đọc dữ liệu",
+        "create": "App tạo bản ghi",
+        "update": "App sửa bản ghi",
+        "delete": "App xoá bản ghi"
       }
     },
     "setup": {
@@ -1940,8 +2231,7 @@
             "hint": "Đầu trang OA"
           },
           "name": {
-            "title": "Tên OA",
-            "hint": ""
+            "title": "Tên OA"
           },
           "greeting": {
             "title": "Lời chào",
@@ -1952,16 +2242,13 @@
             "hint": "Tích vàng cạnh tên OA"
           },
           "kind": {
-            "title": "Ngành hàng",
-            "hint": ""
+            "title": "Ngành hàng"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "followers": {
-            "title": "Người quan tâm",
-            "hint": ""
+            "title": "Người quan tâm"
           }
         },
         "meta": {
@@ -1974,40 +2261,33 @@
             "hint": "Đầu Trang Facebook"
           },
           "name": {
-            "title": "Tên Trang",
-            "hint": ""
+            "title": "Tên Trang"
           },
           "kind": {
-            "title": "Hạng mục",
-            "hint": ""
+            "title": "Hạng mục"
           },
           "followers": {
-            "title": "Người theo dõi",
-            "hint": ""
+            "title": "Người theo dõi"
           },
           "verified": {
             "title": "Dấu đã xác minh",
             "hint": "Tích xanh cạnh tên Trang"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           },
           "greeting": {
             "title": "Lời chào",
             "hint": "Chỉ hiện ở Preview"
           },
           "handle": {
-            "title": "Tên người dùng",
-            "hint": ""
+            "title": "Tên người dùng"
           }
         },
         "tiktok": {
@@ -2016,20 +2296,16 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên",
-            "hint": ""
+            "title": "Tên"
           },
           "handle": {
-            "title": "TikTok ID",
-            "hint": ""
+            "title": "TikTok ID"
           },
           "description": {
-            "title": "Tiểu sử",
-            "hint": ""
+            "title": "Tiểu sử"
           },
           "followers": {
-            "title": "Follower",
-            "hint": ""
+            "title": "Follower"
           },
           "verified": {
             "title": "Tích xanh đã xác minh",
@@ -2038,16 +2314,13 @@
         },
         "google": {
           "name": {
-            "title": "Tên doanh nghiệp",
-            "hint": ""
+            "title": "Tên doanh nghiệp"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           }
         },
         "telegram": {
@@ -2056,8 +2329,7 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên bot",
-            "hint": ""
+            "title": "Tên bot"
           },
           "handle": {
             "title": "Tên người dùng",
@@ -2103,25 +2375,219 @@
     },
     "desk": {
       "misa": {
-        "heading": "Chứng từ app gửi",
-        "empty": "Chưa có chứng từ nào",
-        "emptyHint": "Chứng từ app gửi sang sẽ hiện ở đây, chờ kế toán ghi sổ.",
-        "title": "{type} {number}",
-        "detail": "{amount}, gửi lúc {time}",
-        "number": "Số chứng từ trên sổ: {number}",
-        "types": {
-          "1": "Thu tiền gửi",
-          "5": "Phiếu thu",
-          "11": "Hoá đơn bán hàng",
-          "13": "Chứng từ bán hàng",
-          "20": "Đơn đặt hàng",
-          "other": "Chứng từ"
+        "title": "MISA AMIS Kế toán",
+        "address": "ketoan.example.test",
+        "reason": "Thiếu tài khoản hạch toán",
+        "failed": "Không thực hiện được: {job}",
+        "kinds": {
+          "requests": "Đề nghị",
+          "vouchers": "Chứng từ",
+          "customers": "Khách hàng",
+          "items": "Hàng hóa"
         },
-        "status": {
+        "jobs": {
+          "book": "Lập CT kế toán",
+          "fail": "Không lập được",
+          "delete": "Xóa",
+          "edit": "Sửa"
+        },
+        "statuses": {
+          "waiting": "Chưa lập",
           "booked": "Đã lập",
-          "failed": "Không thành công",
-          "open": "Chưa lập"
+          "booking": "Đang lập",
+          "failed": "Không thành công"
+        },
+        "ui": {
+          "empty": "Không có dữ liệu",
+          "greyed": "Chưa có trong bản mô phỏng",
+          "search": "Tìm kiếm thông minh",
+          "database": "KETOAN_2026",
+          "user": "KT",
+          "menu_quickAdd": "Thêm nhanh",
+          "menu_ava": "AVA Kế toán",
+          "menu_overview": "Tổng quan",
+          "menu_cash": "Tiền mặt",
+          "menu_bank": "Tiền gửi",
+          "menu_buy": "Mua hàng",
+          "menu_sell": "Bán hàng",
+          "menu_invoice": "Quản lý hóa đơn",
+          "menu_stock": "Kho",
+          "menu_tools": "Công cụ dụng cụ",
+          "menu_assets": "Tài sản cố định",
+          "menu_payroll": "Tiền lương",
+          "menu_tax": "Thuế",
+          "menu_costing": "Giá thành",
+          "menu_connect": "Kết nối ứng dụng",
+          "tab_process": "Quy trình",
+          "tab_quote": "Báo giá",
+          "tab_order": "Đơn đặt hàng",
+          "tab_contract": "Hợp đồng bán",
+          "tab_vouchers": "Bán hàng",
+          "tab_debt": "Thu nợ",
+          "tab_customers": "Khách hàng",
+          "tab_items": "Hàng hóa, dịch vụ",
+          "tab_report": "Báo cáo",
+          "sales": "Giao dịch bán hàng",
+          "utilities": "Tiện ích",
+          "fromRequests": "Sinh chứng từ từ đề nghị lập CT kế toán",
+          "guide": "Hướng dẫn",
+          "add": "Thêm",
+          "yearRevenue": "Doanh thu trong năm",
+          "totalDue": "Tổng nợ phải thu",
+          "all": "Tất cả",
+          "thisYear": "Đầu năm tới hiện tại",
+          "requests": "Đề nghị lập chứng từ kế toán",
+          "app": "App của bạn",
+          "type": "Loại chứng từ",
+          "state": "TT lập CT",
+          "fetch": "Lấy dữ liệu",
+          "connectData": "Thiết lập dữ liệu kết nối",
+          "batch": "Thực hiện hàng loạt",
+          "c_date": "NGÀY",
+          "c_origin": "SỐ CT GỐC",
+          "c_type": "LOẠI CHỨNG TỪ",
+          "c_code": "MÃ KH",
+          "c_customer": "TÊN KHÁCH HÀNG",
+          "c_tax": "MÃ SỐ THUẾ",
+          "c_currency": "LOẠI TIỀN",
+          "c_state": "TT LẬP CT",
+          "c_action": "CHỨC NĂNG",
+          "c_posted": "NGÀY HẠCH TOÁN",
+          "c_number": "SỐ CHỨNG TỪ",
+          "c_total": "TỔNG TIỀN",
+          "c_itemCode": "MÃ HÀNG",
+          "c_itemName": "TÊN HÀNG",
+          "c_unit": "ĐVT",
+          "c_quantity": "SỐ LƯỢNG",
+          "c_price": "ĐƠN GIÁ",
+          "c_name": "TÊN",
+          "c_phone": "ĐIỆN THOẠI",
+          "c_ref": "MÃ",
+          "make": "Lập CT kế toán",
+          "view": "Xem",
+          "delete": "Xóa",
+          "count": "Tổng số: {count} bản ghi",
+          "type_13": "Phiếu bán hàng",
+          "type_20": "Đơn đặt hàng",
+          "type_11": "Hóa đơn",
+          "type_5": "Phiếu thu",
+          "type_1": "Thu ngân hàng",
+          "bookingTitle": "Đang thực hiện lập chứng từ kế toán",
+          "bookingText": "Hệ thống đang tự động lập chứng từ kế toán. Bạn sẽ nhận được thông báo ngay sau khi hoàn thành.",
+          "close": "Đóng",
+          "notices": "Thông báo",
+          "noticeText": "Đã hoàn thành quá trình lập chứng từ kế toán từ dữ liệu kết nối phần mềm App của bạn.",
+          "voucher": "Chứng từ bán hàng {number}",
+          "saleKind": "1. Bán hàng hóa trong nước",
+          "f_customerCode": "Mã khách hàng",
+          "f_customer": "Tên khách hàng",
+          "f_tax": "Mã số thuế",
+          "f_address": "Địa chỉ",
+          "f_memo": "Diễn giải",
+          "f_posted": "Ngày hạch toán",
+          "f_date": "Ngày chứng từ",
+          "f_number": "Số chứng từ",
+          "noInvoice": "Chưa lập hóa đơn",
+          "payable": "Tổng tiền thanh toán",
+          "goods": "Hàng tiền",
+          "goodsSum": "Tiền hàng",
+          "vat": "Thuế GTGT",
+          "deleteTitle": "Xóa chứng từ",
+          "deleteText": "Bạn có chắc chắn muốn xóa {name} không?",
+          "cancel": "Hủy",
+          "save": "Cất",
+          "customerForm": "Thông tin khách hàng",
+          "itemForm": "Thông tin vật tư, hàng hóa, dịch vụ",
+          "reasonForm": "Lý do không lập được",
+          "edit": "Sửa",
+          "connect": "Kết nối",
+          "apiList": "API Kết nối",
+          "apiCard": "Cho phép phần mềm khác đẩy dữ liệu lên AMIS Kế toán qua API.",
+          "configured": "Đã cấu hình",
+          "allow": "Cho phép đẩy dữ liệu từ phần mềm khác qua kết nối API lên AMIS Kế toán",
+          "code": "Mã kết nối của công ty",
+          "linked": "ỨNG DỤNG ĐANG KẾT NỐI ({count})",
+          "unlinked": "Chưa có ứng dụng nào kết nối qua API với AMIS Kế toán",
+          "connected": "Đang kết nối",
+          "state_waiting": "Chưa lập",
+          "state_booked": "Đã lập",
+          "state_failed": "Không thành công",
+          "openApi": "Open API"
         }
+      },
+      "kinds": "Loại bản ghi",
+      "nothing": "Chưa có bản ghi nào",
+      "dynamics365": {
+        "title": "Sales Hub",
+        "failed": "Không làm được: {job}",
+        "money": "{value, number} đ",
+        "active": "Đang dùng",
+        "inactive": "Ngừng dùng",
+        "kinds": {
+          "lead": "Khách tiềm năng",
+          "opportunity": "Cơ hội",
+          "contact": "Liên hệ",
+          "account": "Công ty"
+        },
+        "empty": {
+          "lead": "Chưa có khách tiềm năng nào",
+          "opportunity": "Chưa có cơ hội bán hàng nào",
+          "contact": "Chưa có người liên hệ nào",
+          "account": "Chưa có công ty nào"
+        },
+        "fields": {
+          "telephone1": "Điện thoại",
+          "emailaddress1": "Email",
+          "description": "Lời nhắn",
+          "jobtitle": "Chức danh",
+          "address1_city": "Thành phố",
+          "closeprobability": "Khả năng thành công (%)",
+          "actualclosedate": "Ngày chốt"
+        },
+        "leadStatus": {
+          "1": "Mới",
+          "2": "Đã liên hệ",
+          "3": "Đã thành cơ hội",
+          "4": "Mất khách",
+          "5": "Không liên lạc được",
+          "6": "Không còn quan tâm",
+          "7": "Đã huỷ"
+        },
+        "dealStatus": {
+          "1": "Đang theo",
+          "2": "Tạm hoãn",
+          "3": "Bán được",
+          "4": "Khách huỷ",
+          "5": "Mất vào tay đối thủ"
+        },
+        "stage": {
+          "0": "Đánh giá",
+          "1": "Phát triển",
+          "2": "Đề xuất",
+          "3": "Chốt"
+        },
+        "jobs": {
+          "qualify": "Chuyển thành cơ hội",
+          "contacted": "Đã liên hệ",
+          "lost": "Mất khách",
+          "won": "Bán được",
+          "sold": "Mất khách",
+          "stage": "Sang bước {stage}",
+          "edit": "Sửa",
+          "delete": "Xoá"
+        },
+        "closed": {
+          "lead": "Khách này đã đóng nên không còn việc nào.",
+          "opportunity": "Cơ hội này đã đóng nên không còn việc nào."
+        }
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Màn hình của Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Trang Facebook"
       }
     }
   },
@@ -2162,7 +2628,6 @@
       "unfollow": "Bỏ theo dõi",
       "info": "Thông tin",
       "profile": "Xem trang",
-      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
       "thread": "Cuộc trò chuyện Messenger",
       "add": "Thêm",
       "camera": "Chụp ảnh",
@@ -2171,7 +2636,62 @@
       "placeholder": "Nhắn tin",
       "emoji": "Biểu tượng cảm xúc",
       "like": "Thích",
-      "send": "Gửi"
+      "send": "Gửi",
+      "typing": "Trang đang gõ",
+      "seen": "Trang đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "sentNow": "Đã gửi",
+      "screen": "Messenger"
+    },
+    "instagram": {
+      "back": "Quay lại",
+      "call": "Gọi thoại",
+      "video": "Gọi video",
+      "profile": "Xem trang cá nhân",
+      "thread": "Tin nhắn",
+      "camera": "Máy ảnh",
+      "record": "Tin nhắn thoại",
+      "picture": "Gửi ảnh",
+      "emoji": "Nhãn dán",
+      "placeholder": "Nhắn tin...",
+      "send": "Gửi",
+      "typing": "Đang gõ",
+      "seen": "Đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "facts": "{followers} người theo dõi",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Quay lại",
+      "search": "Tìm kiếm",
+      "more": "Tùy chọn khác",
+      "followers": "người theo dõi",
+      "message": "Nhắn tin",
+      "follow": "Theo dõi",
+      "tabs": "Các mục của Trang",
+      "posts": "Bài viết",
+      "about": "Giới thiệu",
+      "photos": "Ảnh",
+      "empty": "Trang chưa có bài viết nào.",
+      "like": "Thích",
+      "comment": "Bình luận",
+      "share": "Chia sẻ",
+      "photo": "Ảnh của bài viết",
+      "cover": "Ảnh bìa",
+      "sheet": "Bình luận",
+      "close": "Đóng bình luận",
+      "author": "Tác giả",
+      "reply": "Trả lời",
+      "cancel": "Huỷ",
+      "write": "Viết bình luận...",
+      "send": "Gửi bình luận",
+      "answering": "Đang trả lời {name}",
+      "comments": "{count, plural, other {# bình luận}}",
+      "screen": "Trang Facebook"
     }
   },
   "preview": {
@@ -2203,6 +2723,12 @@
       "kind": "Cửa hàng",
       "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Trang Facebook"
+    }
   }
 }

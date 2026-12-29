@@ -1,9 +1,9 @@
 import type { EnvSource } from "@modules/platform/config"
 import type { PassportOptions } from "./passport.options"
+import { defaultRefreshCookieName } from "./refresh-cookie.policy"
 
 const ACCESS_TTL_SECONDS = 900
 const REFRESH_TTL_SECONDS = 2_592_000
-const REFRESH_COOKIE_NAME = "refresh_token"
 const BCRYPT_COST = 10
 const LOGIN_ATTEMPTS = 10
 const SIGNUP_ATTEMPTS = 5
@@ -39,7 +39,7 @@ export const parsePassportConfig = (env: EnvSource): PassportOptions => ({
     returnOrigin: new URL(env.url("AUTH_WEB_ORIGIN")).origin,
     google: readGoogle(env),
     cookie: {
-        name: env.optionalCookieName("AUTH_COOKIE_NAME") ?? REFRESH_COOKIE_NAME,
+        name: env.optionalCookieName("AUTH_COOKIE_NAME") ?? defaultRefreshCookieName(env.url("AUTH_WEB_ORIGIN")),
         domain: env.optionalDomain("AUTH_COOKIE_DOMAIN"),
     },
     budget: {

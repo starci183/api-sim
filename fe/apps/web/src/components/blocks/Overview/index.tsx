@@ -30,6 +30,7 @@ export const Overview = (): ReactElement => {
                         sales: groups("sales"),
                         hotel: groups("hotel"),
                         accounting: groups("accounting"),
+                        crm: groups("crm"),
                     },
                     open: t("open"),
                     webhookMissing: t("webhookMissing"),

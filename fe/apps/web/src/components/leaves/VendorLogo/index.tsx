@@ -17,6 +17,7 @@ import ezcloudMark from "./marks/ezcloud.jpg"
 import iposMark from "./marks/ipos.png"
 // https://amis.misa.vn/wp-content/uploads/2020/12/favicon.ico
 import misaMark from "./marks/misa-amis.png"
+import { DYNAMICS_ICON_PATH } from "@/modules/routes"
 
 /** One logo as plain data. */
 interface SepayLogo {
@@ -95,6 +96,9 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     misa: { viewBox: GRAMMAR_GRID, mark: <image href={misaMark.src} width="16" height="16" /> },
     ezcloud: { viewBox: GRAMMAR_GRID, mark: <image href={ezcloudMark.src} width="16" height="16" /> },
     ipos: { viewBox: GRAMMAR_GRID, mark: <image href={iposMark.src} width="16" height="16" /> },
+    // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
+    // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
+    dynamics365: { viewBox: "0 0 96 96", mark: <image href={DYNAMICS_ICON_PATH} width="96" height="96" /> },
 }
 
 /**
@@ -131,4 +135,5 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     misa: (icon) => <VendorLogo vendor="misa" size={ICON_SIZE} icon={icon} />,
     ezcloud: (icon) => <VendorLogo vendor="ezcloud" size={ICON_SIZE} icon={icon} />,
     ipos: (icon) => <VendorLogo vendor="ipos" size={ICON_SIZE} icon={icon} />,
+    dynamics365: (icon) => <VendorLogo vendor="dynamics365" size={ICON_SIZE} icon={icon} />,
 }

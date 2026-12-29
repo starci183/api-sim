@@ -8,6 +8,7 @@ export const SAMPLE_TAB_NAMES: Readonly<Partial<Record<VendorId, string>>> = {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    dynamics365: "Dynamics 365",
 }
 
 /**
@@ -68,5 +69,14 @@ export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<st
         '    "from": { "id": 2410…, "is_bot": false },',
         '    "text": "Xin chao"',
         "  } }",
+    ],
+    dynamics365: [
+        "x-ms-dynamics-request-name: Create",
+        "x-webhook-key: sim_dk_…",
+        "{",
+        '  "MessageName": "Create",',
+        '  "PrimaryEntityName": "lead",',
+        '  "PrimaryEntityId": "7f1e…"',
+        "}",
     ],
 }

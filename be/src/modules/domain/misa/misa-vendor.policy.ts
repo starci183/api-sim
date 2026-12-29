@@ -25,6 +25,9 @@ export const MISA_VENDOR: SimulationVendor<MisaStore> = {
     routes: [MISA_TOKEN_ROUTE, ...MISA_CATALOGUE_ROUTES, ...MISA_VOUCHER_ROUTES, ...MISA_REPORT_ROUTES],
     actions: MISA_ACTIONS,
     seed: misaSeed,
+    dress: (state, shop) => {
+        state.companyName = shop.name
+    },
     // every call names its app in `ClientID`, the token call too
     owns: ({ headers }, { settings }) => matchesSecret(headers.clientid ?? "", settings.values.clientId ?? ""),
     // a reset or a load leaves the app's tokens living

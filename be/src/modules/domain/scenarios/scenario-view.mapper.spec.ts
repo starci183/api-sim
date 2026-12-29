@@ -69,6 +69,9 @@ describe("toRunView", () => {
             since: "2026-01-15T03:00:00.000Z",
             deedAt: 0,
             deliveryIds: ["dlv_1"],
+            heard: "",
+            connected: new Set(),
+            unheard: false,
         }
 
         const view = mapper.toRunView(run)

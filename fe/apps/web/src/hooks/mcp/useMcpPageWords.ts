@@ -5,7 +5,7 @@ import { MCP_KEY_LIMIT, MCP_TOOL_NAMES } from "@/modules/config"
 import type { McpFirstRunView, McpHeadView, McpPromptsView, McpToolsView } from "@/modules/types"
 
 /** The sample sentences; the first is also the one offered after a copy. */
-const PROMPTS = ["first", "second", "third"] as const
+const PROMPTS = ["first", "second", "third", "fourth"] as const
 
 /** The steps of the first run. */
 const STEPS = ["first", "second", "third"] as const

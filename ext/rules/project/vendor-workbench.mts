@@ -1,5 +1,5 @@
 // The form of a vendor action is made from its JSON Schema in fe/apps/web/src/modules/action-form. This runs that module
-// for every kind of field, then for every action of the six vendors on the data of a fresh simulator, and hands each
+// for every kind of field, then for every action of the seven vendors on the data of a fresh simulator, and hands each
 // request to the schema and to the action of the back end itself. It also lays out webhook bodies (modules/webhook-text).
 import assert from "node:assert/strict"
 import { existsSync, readFileSync, statSync } from "node:fs"
@@ -222,7 +222,7 @@ const VENDORS = [
         list: "META_ACTIONS",
         seedFile: "seed.policy.ts",
         seed: "metaSeed",
-        count: 10,
+        count: 11,
     },
     {
         id: "google",
@@ -246,7 +246,7 @@ const VENDORS = [
         list: "ZALO_ACTIONS",
         seedFile: "zalo-seed.policy.ts",
         seed: "zaloSeed",
-        count: 4,
+        count: 5,
     },
     {
         id: "telegram",
@@ -264,6 +264,14 @@ const VENDORS = [
         seed: "misaSeed",
         count: 13,
     },
+    {
+        id: "dynamics365",
+        actions: "dynamics365-action.policy.ts",
+        list: "DYNAMICS_ACTIONS",
+        seedFile: "dynamics365-seed.policy.ts",
+        seed: "dynamicsSeed",
+        count: 8,
+    },
 ]
 
 const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.policy.ts")
@@ -271,7 +279,7 @@ const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.poli
 const OPENING = { shop: SAMPLE_SHOP, part: "", content: "sample" }
 
 const emitted = new Set<string>()
-const contextOf = (state: unknown, vendor: string) => {
+const contextOf = (state: unknown, vendor: string, webhookUrl = "http://app.example.test/webhook") => {
     const numbers = new Map<string, number>()
     let sent = 0
     return {
@@ -279,7 +287,7 @@ const contextOf = (state: unknown, vendor: string) => {
         shop: SAMPLE_SHOP,
         pictureUrl: (id: string) => `http://127.0.0.1:4999/_pictures/${id}`,
         state,
-        settings: { webhookUrl: "http://app.example.test/webhook", values: { privacyMode: "true" } },
+        settings: { webhookUrl, values: { privacyMode: "true" } },
         profiles: PROFILES,
         origin: "http://127.0.0.1:4999",
         now: () => new Date(NOW),
@@ -342,7 +350,9 @@ const accept = async (id: string, state: Record<string, unknown>, changes: Value
     assert.deepEqual(filled.problems, {}, `${id} opens with a problem`)
     const read = entry.action.input.safeParse(filled.body)
     assert.ok("success" in read && read.success === true, `${id} refuses ${JSON.stringify(filled.body)}`)
-    const outcome = await entry.action.run(filled.body, contextOf(state, entry.form.vendor))
+    // a sample stands in for an app, so it is taken only while there is none
+    const address = entry.action.name.startsWith("sample-") ? "" : undefined
+    const outcome = await entry.action.run(filled.body, contextOf(state, entry.form.vendor, address))
     return { ...filled, outcome }
 }
 
@@ -698,6 +708,15 @@ await test("tiktok.publish-finish: a video that lands in the inbox is posted by 
 await test("zalo.follow: a customer already in that state changed nothing", async () => {
     const said = await silence("zalo.follow", () => ({}), { following: "true" })
     assert.equal(said.reason, "zalo.follow")
+})
+await test("a sample answer is said to be one, whatever the address is", () => {
+    for (const webhookUrl of ["", "http://app.example.test/webhook"]) {
+        const outcome = { deliveryIds: [], result: {} }
+        const done = { vendor: "zalo", actionId: "zalo.sample-answer", body: {}, state: {}, webhookUrl, outcome }
+        const { reason } = form.silenceOf(done)
+        assert.equal(reason, "sample")
+        for (const language of ["vi", "en"]) assert.ok(silentWords(language, reason), reason)
+    }
 })
 await test("telegram: what the bot is not told says why", async () => {
     const inGroup = { chatId: fill("telegram.membership", seedOf("telegram.membership")).values.groupId ?? "" }

@@ -52,6 +52,8 @@ The answer is an object: the keys are real addresses, the values are simulator a
 | `https://api.telegram.org`                             | `http://127.0.0.1:4916` | `https://telegram.api-sim.starci.org` |
 | `https://userapi.sepay.vn/v2`                          | `http://127.0.0.1:4911` | `https://sepay.api-sim.starci.org`    |
 | `https://developer.misa.vn`                            | `http://127.0.0.1:4921` | `https://misa.api-sim.starci.org`     |
+| `https://login.microsoftonline.com`                    | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
+| `https://<org>.crm.dynamics.com`                       | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
 
 The last column is the [public server](./server.md).
 

@@ -39,6 +39,9 @@ const running = (overrides: Partial<KeptRun> = {}): KeptRun => ({
     since: NOW,
     deedAt: new Date(NOW).getTime(),
     deliveryIds: [],
+    heard: "",
+    connected: new Set(),
+    unheard: false,
     ...overrides,
 })
 
@@ -134,6 +137,55 @@ describe("ScenarioPlayerService.step, what the app is expected to do", () => {
             null,
         ])
     })
+})
+
+describe("ScenarioPlayerService.step, what it remembers of the app in a run", () => {
+    it("does not wait long for the answer to a message the app did not take, until the next deed", async () => {
+        const { player, record, clock } = await build()
+        const failed = { number: 1, at: NOW, status: 500, durationMs: 9, failure: "status", responseBody: "" } as const
+        record.deliveries = [storedDelivery({ id: "dlv_1", state: "failed", attempts: [failed] })]
+        const run = running({ deliveryIds: ["dlv_1"] })
+        const call: ScenarioStep = { expect: "call", what: () => false, withinMs: 30_000, title: WORDS }
+
+        await player.step(run, STORY, { expect: "delivery", what: "answered", withinMs: 1000, title: WORDS })
+        await player.step(run, STORY, call)
+        const afterRefusal = elapsed(clock)
+        await player.step(run, STORY, SAYS)
+        const answer = await player.step(run, STORY, call)
+
+        expect(afterRefusal).toBe(3000)
+        expect([answer.reason, elapsed(clock)]).toEqual(["no-answer", 3000 + 1200 + 30_000])
+    })
+
+    it("keeps what the app wrote for a later step, and goes on without when it wrote nothing", async () => {
+        const { player } = await build()
+        const run = running()
+        const call = { expect: "call", what: () => true, withinMs: 1000, title: WORDS } as const
+
+        await player.step(run, STORY, { ...call, heard: () => "DH2077" })
+        await player.step(run, STORY, { ...call, heard: () => "" })
+        const input = jest.fn(() => null)
+        await player.step(run, STORY, { do: "messages", title: WORDS, input })
+
+        expect(input).toHaveBeenCalledWith(expect.objectContaining({ heard: "DH2077" }))
+    })
+
+    it("ticks an app without a webhook address that fetches what happened, also between two of its polls", async () => {
+        let polls = true
+        const { player, record } = await build({ isConnected: () => polls })
+        record.settings = { webhookUrl: "", values: {} }
+        const run = running()
+        const step = { expect: "delivery", what: "answered", withinMs: 1000, title: WORDS } as const
+        await player.step(run, STORY, SAYS)
+        run.deliveryIds = []
+        polls = false
+
+        const fetched = await player.step(run, STORY, { ...step, taken: () => true })
+        const left = await player.step(run, STORY, { ...step, taken: () => false })
+        const none = await player.step(running(), STORY, { ...step, taken: () => true })
+
+        expect([fetched.stage, left.reason, none.stage]).toEqual(["done", "no-answer", "unconnected"])
+    })
 
     it("asks the book whether an app is there, where a webhook address does not tell", async () => {
         const { player, record } = await build({ isConnected: () => true })
@@ -169,6 +221,16 @@ describe("ScenarioPlayerService.step, what the app is expected to do", () => {
 })
 
 describe("ScenarioPlayerService.under", () => {
+    it("begins at the simulated time, by which the vendors stamp what is written", async () => {
+        const { player, setup } = await build()
+        setup.time.mockResolvedValue({ now: "2027-03-01T00:00:00.000Z", offsetMs: 0 })
+        const run = running()
+
+        await player.under(STORY, run, () => Promise.resolve())
+
+        expect(run.since).toBe("2027-03-01T00:00:00.000Z")
+    })
+
     it("plays under the settings of the story and puts back those of before, even when it breaks", async () => {
         const { player, setup, record } = await build()
         setup.app.mockImplementation((_vendor, input) => {
@@ -183,7 +245,7 @@ describe("ScenarioPlayerService.under", () => {
         const during: Array<string | undefined> = []
         const story: Scenario = { ...STORY, conditions: { retrySpeed: "fast", values: { retry: "true" } } }
 
-        const played = player.under(story, "tiem-mau", () => {
+        const played = player.under(story, running(), () => {
             during.push(record.retrySpeed, record.settings.values.retry)
             return Promise.reject(new ScenariosError({ code: ScenariosErrorCode.Busy }))
         })

@@ -16,6 +16,8 @@ export interface SiteBarView {
     readonly homeHref: string
     /** The words that say these are not the vendors' pages; nothing closes them. An empty string on a preview. */
     readonly warning: string
+    /** The words that say changes do not come in for now; an empty string while they do. */
+    readonly lost: string
     /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
     readonly place: string
     /** The shop on screen; absent until the list is read. */
@@ -114,6 +116,7 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         brand={<SiteBrand name={props.brand} href={props.homeHref} />}
         actions={
             <Cluster gap="section" align="center" wrap={false}>
+                {props.lost === "" ? null : <Badge tone="danger">{props.lost}</Badge>}
                 {props.warning === "" ? null : <Badge tone="warning">{props.warning}</Badge>}
                 {props.isSignedIn ? shopOf({ props, on }, false) : null}
                 {props.isSignedIn ? personMenu({ props, on }) : null}
@@ -121,6 +124,9 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         }
     />
 )
+
+/** The one line under the page's name on a phone: a broken connection is said first. */
+const bannerOf = ({ lost, warning }: SiteBarView): string => (lost === "" ? warning : lost)
 
 /** The bar of a phone: the page's name over the warning, and the two pictures. */
 const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
@@ -132,9 +138,9 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
                 ) : (
                     <Heading level={1}>{props.place}</Heading>
                 )}
-                {props.warning === "" ? null : (
-                    <Text role="caption" tone="muted">
-                        {props.warning}
+                {bannerOf(props) === "" ? null : (
+                    <Text role="caption" tone={props.lost === "" ? "muted" : "danger"}>
+                        {bannerOf(props)}
                     </Text>
                 )}
             </Stack>

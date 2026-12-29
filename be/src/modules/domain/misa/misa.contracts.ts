@@ -111,6 +111,8 @@ export interface MisaCallback {
 
 /** Everything the MISA AMIS simulator holds of one shop. */
 export interface MisaStore {
+    /** The name of the company the books belong to: the shop's. */
+    companyName: string
     /** False once the administrator cut the connection in AMIS. */
     connected: boolean
     /** The next processing of a request fails. */

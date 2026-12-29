@@ -1,12 +1,13 @@
-import { MisaPage } from "@/features/pages/MisaPage"
+import type { Metadata } from "next"
+import { setupMetadata, VendorSetupPage } from "@/features/pages/VendorSetupPage"
 
 /** The document title of this page. */
-export { misaPageMetadata as generateMetadata } from "@/features/pages/MisaPage"
+export const generateMetadata = (): Metadata => setupMetadata("misa")
 
 /** What the address carries. */
 type PageProps = { readonly searchParams: Promise<Record<string, string | ReadonlyArray<string> | undefined>> }
 
 /** The route's page slot. */
-const Page = (props: PageProps) => <MisaPage searchParams={props.searchParams} />
+const Page = (props: PageProps) => <VendorSetupPage vendor="misa" searchParams={props.searchParams} />
 
 export default Page
