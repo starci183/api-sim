@@ -4,4 +4,9 @@ export const BANK_SCAN = {
     code: "bank-phone__code",
     nets: "bank-phone__nets",
     main: "bank-phone__main",
+    help: "bank-phone__help",
+    pills: "bank-phone__pills",
+    pill: "bank-phone__pill",
+    sides: "bank-phone__sides",
+    side: "bank-phone__side",
 } as const

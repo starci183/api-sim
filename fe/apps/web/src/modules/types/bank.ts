@@ -4,8 +4,64 @@ import type { PhoneScreen } from "./phone"
 export type BankId =
     "vietcombank" | "vietinbank" | "momo" | "cake" | "mbbank" | "techcombank" | "tpbank" | "vpbank" | "acb" | "bidv"
 
-/** Something the home of a bank app offers; only sending, scanning and the history do anything here. */
-export type BankAct = "send" | "scan" | "history" | "bill" | "topup" | "save" | "card" | "gift"
+/** Something a bank app offers; sending, scanning and the history are what the simulator plays. */
+export type BankAct =
+    | "send"
+    | "domestic"
+    | "sendBank"
+    | "scan"
+    | "history"
+    | "lookup"
+    | "bill"
+    | "power"
+    | "water"
+    | "topup"
+    | "data"
+    | "save"
+    | "loan"
+    | "card"
+    | "gift"
+    | "invest"
+    | "advance"
+    | "cash"
+    | "receive"
+    | "pay"
+    | "utility"
+    | "finance"
+    | "explore"
+    | "myQr"
+    | "more"
+    | "places"
+    | "pick"
+
+/** One part of the home, in the order a bank stacks them. */
+export type BankSection =
+    "person" | "account" | "balance" | "pots" | "wallets" | "shortcuts" | "pills" | "search" | "grid" | "recent"
+
+/** One part of the order, in the order a bank asks for them. */
+export type BankFormPart =
+    | "source"
+    | "receiverTitle"
+    | "payees"
+    | "receiverCard"
+    | "bank"
+    | "number"
+    | "holder"
+    | "save"
+    | "dealTitle"
+    | "amount"
+    | "content"
+    | "chips"
+    | "limit"
+
+/** One place of the foot of a bank app; the one for scanning is the raised one. */
+export type BankBarItem = BankAct | "home" | "me"
+
+/** The foot of the home: a full bar, a floating pill, or none. */
+export interface BankBarData {
+    readonly kind: "none" | "float" | "tabs"
+    readonly items: ReadonlyArray<BankBarItem>
+}
 
 /** The kept file of a bank's logo, and the parts of it that are drawn. */
 export interface BankLogoData {
@@ -28,23 +84,31 @@ export interface BankMoneyForm {
     readonly after: string
 }
 
-/** What differs between one bank app and another; the colours are in `bank-phone.fragment.css`. */
+/** What differs between one bank app and another; the colours and shapes are in `bank-phone.fragment.css`. */
 export interface BankTheme {
     readonly id: BankId
     readonly name: string
     /** Null where no file of the logo is kept: the name stands in words. */
     readonly logo: BankLogoData | null
-    /** How money is written: what parts the thousands, and what stands before and after. */
     readonly money: BankMoneyForm
     /** Which word the app has for the transfer text. */
     readonly words: "content" | "message"
-    /** How its home greets: an account card, a hidden balance, a wallet, or accounts on a sheet. */
     /** Whether the head is pale, so the status bar over it takes dark ink. */
     readonly isPaleTop: boolean
-    readonly home: "account" | "balance" | "wallet" | "sheet"
-    /** What stands at the foot of its home. */
-    readonly bar: "none" | "float" | "tabs"
-    readonly acts: ReadonlyArray<BankAct>
+    /** Whether the balance stays hidden until the eye is pressed. */
+    readonly isHidden: boolean
+    /** The head of the home: the bank's name, a greeting, the person's picture and cards, or a large picture. */
+    readonly head: "brand" | "greeting" | "profile" | "picture"
+    readonly sections: ReadonlyArray<BankSection>
+    readonly shortcuts: ReadonlyArray<BankAct>
+    readonly grid: ReadonlyArray<BankAct>
+    readonly columns: 3 | 4 | 5
+    readonly bar: BankBarData
+    readonly form: ReadonlyArray<BankFormPart>
+    /** What stands under the camera besides the button of the shop's code. */
+    readonly scanRow: ReadonlyArray<BankAct>
+    /** Whether a list of receivers stands before the order. */
+    readonly hasReceivers: boolean
 }
 
 /** One transfer a played person made from the bank app, kept in this browser. */
@@ -63,6 +127,10 @@ export interface BankSent {
 /** One transfer, written out. */
 export interface BankLine {
     readonly code: string
+    /** What the list calls it. */
+    readonly title: string
+    /** Money that came in, not money sent. */
+    readonly isIn: boolean
     readonly holder: string
     readonly bank: string
     readonly number: string
@@ -80,24 +148,35 @@ export interface BankPayee {
 }
 
 /** Where the person stands in the bank app. */
-export type BankStep = "home" | "scan" | "form" | "confirm" | "receipt" | "history"
+export type BankStep = "home" | "scan" | "receivers" | "form" | "confirm" | "receipt" | "history"
 
 /** The fixed words of the bank app. */
 export interface BankWords {
     readonly back: string
     readonly loading: string
     readonly hello: string
+    readonly greeting: string
     readonly account: string
     readonly balance: string
+    readonly totalBalance: string
     readonly showBalance: string
     readonly recent: string
     readonly banner: string
     readonly transfer: string
     readonly scan: string
     readonly scanHint: string
+    readonly scanBanner: string
+    readonly scanName: string
     readonly useCode: string
     readonly toBank: string
     readonly receiver: string
+    readonly receiverTitle: string
+    readonly newReceiver: string
+    readonly paste: string
+    readonly contacts: string
+    readonly recentTab: string
+    readonly ownTab: string
+    readonly search: string
     readonly number: string
     readonly holder: string
     readonly amount: string
@@ -116,12 +195,39 @@ export interface BankWords {
     readonly noHistory: string
     readonly change: string
     readonly now: string
-    /** The words that say the money is not real. */
     readonly simulated: string
-    readonly homeTab: string
-    readonly qrCode: string
     readonly nets: string
-    readonly more: string
+    readonly notPlayed: string
+    readonly close: string
+    readonly save: string
+    readonly saveReceiver: string
+    readonly dealTitle: string
+    readonly limit: string
+    readonly templates: string
+    readonly pasteWords: string
+    readonly pickImage: string
+    readonly accountNumber: string
+    readonly accountsAndCards: string
+    readonly transferHistory: string
+    readonly favourites: string
+    readonly findAccounts: string
+    readonly allServices: string
+    readonly personalFinance: string
+    readonly myQr: string
+    readonly findFriend: string
+    readonly financeCentre: string
+    readonly wallet: string
+    readonly pouch: string
+    readonly payLater: string
+    readonly rewards: string
+    readonly cards: string
+    readonly openCard: string
+    readonly savings: string
+    readonly personal: string
+    readonly fast: string
+    readonly sourceAccount: string
+    readonly features: string
+    readonly qr: string
     readonly acts: Readonly<Record<BankAct, string>>
 }
 
@@ -137,6 +243,14 @@ export interface BankView {
     readonly payee: BankPayee | undefined
     readonly balance: string
     readonly isBalanceShown: boolean
+    /** The played person's own account, in full and with its head hidden. */
+    readonly ownNumber: string
+    readonly maskedNumber: string
+    /** The typed amount in words, where the bank writes them. */
+    readonly spelled: string
+    readonly isSaved: boolean
+    /** Said over the screen when something not played was pressed. */
+    readonly isNoticeShown: boolean
     /** The amount as typed, grouped the way the bank writes it. */
     readonly amount: string
     /** The amount written out as money. */
@@ -158,9 +272,12 @@ export interface BankView {
 /** What the bank app reports. */
 export interface BankActions {
     readonly back: () => void
+    /** Does what a tile of the app says, or says it is not played. */
+    readonly act: (act: BankAct) => void
     readonly openForm: () => void
-    readonly openScan: () => void
-    readonly openHistory: () => void
+    readonly toggleSaved: () => void
+    readonly pasteContent: () => void
+    readonly closeNotice: () => void
     readonly useScanned: () => void
     readonly choose: (id: string) => void
     readonly writeAmount: (typed: string) => void

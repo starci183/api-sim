@@ -11,6 +11,9 @@ type BankHeaderProps = { readonly view: BankView; readonly on: BankActions; read
 /** What the logo is drawn from. */
 type BrandProps = { readonly view: BankView }
 
+/** What a part of the head is drawn from. */
+type PartProps = { readonly view: BankView; readonly on: BankActions }
+
 /** The bank's own logo where one is kept, else its name in words. */
 const Brand = (props: BrandProps): ReactElement => {
     const { logo, name } = props.view.theme
@@ -24,11 +27,71 @@ const Brand = (props: BrandProps): ReactElement => {
     )
 }
 
+/** The round buttons at the right of the head. */
+const Bell = (props: PartProps): ReactElement => (
+    <button
+        type="button"
+        className={BANK_HEADER.round}
+        aria-label={props.view.words.change}
+        onClick={() => props.on.act("more")}
+    >
+        <PhoneGlyph name="bank/bell" />
+    </button>
+)
+
+/** The head of the home, the way each kind of bank has it. */
+const Home = (props: PartProps): ReactElement => {
+    const { head } = props.view.theme
+    if (head === "greeting")
+        return (
+            <>
+                <span className={BANK_HEADER.hello}>
+                    <small>{props.view.words.greeting}</small>
+                    <b>{props.view.person}</b>
+                </span>
+                <Bell view={props.view} on={props.on} />
+            </>
+        )
+    if (head === "profile")
+        return (
+            <>
+                <span className={BANK_HEADER.face} aria-hidden="true">
+                    <PhoneGlyph name="bank/user" />
+                </span>
+                <Brand view={props.view} />
+                <Bell view={props.view} on={props.on} />
+                <span className={BANK_HEADER.cards}>
+                    {[props.view.words.cards, props.view.words.savings].map((name) => (
+                        <button
+                            key={name}
+                            type="button"
+                            className={BANK_HEADER.offer}
+                            onClick={() => props.on.act("card")}
+                        >
+                            <b>{name}</b>
+                            <small>{props.view.words.openCard}</small>
+                        </button>
+                    ))}
+                </span>
+            </>
+        )
+    return (
+        <>
+            {head === "picture" ? (
+                <img className={BANK_HEADER.picture} src={`${props.view.statics}/banks/vietcombank-head.svg`} alt="" />
+            ) : null}
+            <Brand view={props.view} />
+            <Bell view={props.view} on={props.on} />
+        </>
+    )
+}
+
 /** The name on the bar of a screen under the home. */
 const titleOf = (step: BankStep, view: BankView): string =>
     ({
         home: view.theme.name,
         scan: view.words.scan,
+        receivers: view.words.acts.domestic,
         form: view.theme.words === "message" ? view.words.toBank : view.words.transfer,
         confirm: view.words.checkTitle,
         receipt: view.words.receipt,
@@ -40,22 +103,7 @@ export const BankHeader = (props: BankHeaderProps): ReactElement => (
     <Fragment reason="external: a bank app">
         <header className={BANK_HEADER.header}>
             {props.step === "home" || props.step === "loading" ? (
-                <>
-                    {props.view.theme.home === "sheet" ? (
-                        <span className={BANK_HEADER.face} aria-hidden="true">
-                            <PhoneGlyph name="bank/user" />
-                        </span>
-                    ) : null}
-                    {props.view.theme.home === "wallet" ? (
-                        <span className={BANK_HEADER.search} aria-hidden="true">
-                            <PhoneGlyph name="bank/search" />
-                        </span>
-                    ) : null}
-                    <Brand view={props.view} />
-                    <span aria-hidden="true">
-                        <PhoneGlyph name="bank/bell" />
-                    </span>
-                </>
+                <Home view={props.view} on={props.on} />
             ) : (
                 <>
                     <button type="button" aria-label={props.view.words.back} onClick={props.on.back}>

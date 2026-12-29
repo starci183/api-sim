@@ -2,6 +2,11 @@ import type { GlyphDrawing } from "./drawing"
 
 /** The names of the glyphs below. */
 export type BankGlyphName =
+    | "bank/bank"
+    | "bank/chart"
+    | "bank/grid"
+    | "bank/wallet"
+    | "bank/chat"
     | "bank/back"
     | "bank/send"
     | "bank/scan"
@@ -34,6 +39,11 @@ export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
     "bank/search": lined("M12 5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15M18 18l5 5"),
     "bank/home": lined("M4 13 14 5l10 8v11H4z"),
     "bank/user": lined("M14 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10M5 24c1-7 17-7 18 0"),
+    "bank/bank": lined("M4 11 14 5l10 6zM7 12v9M12 12v9M16 12v9M21 12v9M4 23h20"),
+    "bank/chart": lined("M5 23V14M11 23V9M17 23v-6M23 23V5"),
+    "bank/grid": lined("M5 5h7v7H5zM16 5h7v7h-7zM5 16h7v7H5zM16 16h7v7h-7z"),
+    "bank/wallet": lined("M4 8h18v4h2v11H4zM18 17h6"),
+    "bank/chat": lined("M5 6h18v13H12l-5 4v-4H5z"),
     "bank/back": { width: 11, height: 18, stroke: 2, shapes: <path d="M9.5 1.5 2 9l7.5 7.5" /> },
     "bank/send": { width: 28, height: 28, stroke: 2, shapes: <path d="M5 14h17m-6-7 7 7-7 7" /> },
     "bank/scan": {

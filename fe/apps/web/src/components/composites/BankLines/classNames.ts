@@ -6,4 +6,5 @@ export const BANK_LINES = {
     row: "bank-phone__row",
     line: "bank-phone__line",
     banner: "bank-phone__banner",
+    opens: "bank-phone__opens",
 } as const

@@ -61,6 +61,9 @@ export type {
 export type {
     BankId,
     BankAct,
+    BankBarItem,
+    BankFormPart,
+    BankSection,
     BankLogoData,
     BankTheme,
     BankSent,

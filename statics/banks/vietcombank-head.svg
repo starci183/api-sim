@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236">
+<!-- api-sim's own picture for the head of the home: sky, hills and water. -->
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f5"/><stop offset="1" stop-color="#eef8e6"/></linearGradient></defs>
+<rect width="390" height="236" fill="url(#s)"/>
+<circle cx="236" cy="66" r="22" fill="#fff4c2"/>
+<path d="M0 170 70 104l48 46 52-62 66 74 50-40 104 58v56H0z" fill="#9cc9a0"/>
+<path d="M0 186c60-26 120-24 190-4s140 8 200-18v72H0z" fill="#4f9a6b"/>
+<path d="M0 214c80-14 150 10 230 0s120-18 160-8v30H0z" fill="#2f7d57"/>
+</svg>

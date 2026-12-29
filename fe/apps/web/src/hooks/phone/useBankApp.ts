@@ -7,6 +7,8 @@ import type { BankSent, BankStep, BankTheme } from "@/modules/types"
 import { SCANNED } from "./phone.shared"
 import type { SepayBook } from "./useSepayBook"
 
+import { useBankSwitches } from "./useBankSwitches"
+
 /** The most digits of an amount typed into the bank app. */
 const AMOUNT_DIGITS = 12
 
@@ -16,6 +18,7 @@ const OPENING_BALANCE = 500_000_000
 const BACK: Readonly<Record<BankStep, BankStep>> = {
     home: "home",
     scan: "home",
+    receivers: "home",
     form: "home",
     confirm: "form",
     receipt: "home",
@@ -32,6 +35,8 @@ export interface BankApp {
     readonly amount: string
     readonly content: string
     readonly balance: number
+    /** What every played person starts with. */
+    readonly opening: number
     readonly isBalanceShown: boolean
     /** The transfer that was just made. */
     readonly receipt: BankSent | undefined
@@ -48,6 +53,12 @@ export interface BankApp {
     readonly scan: () => void
     readonly send: () => void
     readonly toggleBalance: () => void
+    readonly isSaved: boolean
+    readonly toggleSaved: () => void
+    /** Fills in the words of the sample order. */
+    readonly pasteContent: () => void
+    readonly isNoticeShown: boolean
+    readonly showNotice: (isShown: boolean) => void
 }
 
 /** What a person does in the bank app; the money goes through `book`. */
@@ -57,11 +68,12 @@ export const useBankApp = (book: SepayBook): BankApp => {
     const [content, setContent] = useState("")
     const [receipt, setReceipt] = useState<BankSent>()
     const [isSending, setIsSending] = useState(false)
-    const [isBalanceShown, setIsBalanceShown] = useState(true)
+    const switches = useBankSwitches()
     const bank = useBankStore((state) => state.banks[book.personId])
     const sent = useBankStore((state) => state.sent[book.personId]) ?? NONE
     const spent = useBankStore((state) => state.spent[book.personId]) ?? 0
     const record = useBankStore((state) => state.record)
+    const theme = bankThemeOf(bank)
     const balance = Math.max(0, OPENING_BALANCE - spent)
     const whole = Number(amount)
     const isShort = whole > balance
@@ -87,12 +99,21 @@ export const useBankApp = (book: SepayBook): BankApp => {
         setStep("receipt")
     }
     return {
-        theme: bankThemeOf(bank),
+        theme,
         step,
         amount,
         content,
         balance,
-        isBalanceShown,
+        opening: OPENING_BALANCE,
+        isBalanceShown: theme.isHidden === switches.isToggled,
+        isSaved: switches.isSaved,
+        toggleSaved: switches.toggleSaved,
+        pasteContent: () => {
+            setContent(SCANNED.content)
+            setStep("form")
+        },
+        isNoticeShown: switches.isNoticeShown,
+        showNotice: switches.showNotice,
         receipt,
         sent,
         isReady,
@@ -103,6 +124,7 @@ export const useBankApp = (book: SepayBook): BankApp => {
                 setAmount("")
                 setContent("")
             }
+            switches.showNotice(false)
             setStep(next)
         },
         back: () => setStep(BACK[step]),
@@ -116,6 +138,6 @@ export const useBankApp = (book: SepayBook): BankApp => {
         send: () => {
             if (isReady && !isSending) void send()
         },
-        toggleBalance: () => setIsBalanceShown((shown) => !shown),
+        toggleBalance: switches.toggleBalance,
     }
 }

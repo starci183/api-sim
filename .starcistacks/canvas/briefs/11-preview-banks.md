@@ -6,3 +6,12 @@ Giới hạn: không có đăng nhập, mật khẩu, PIN, OTP, thẻ. "Tiền m
 Trang xong chỉ ghi tên ngân hàng bằng chữ. Logo ở trang chính và ô chọn lấy từ tệp của chính ngân hàng (MBBank chưa có tệp nên để chữ). Mã QR ở màn quét là VietQR thật của tài khoản cửa hàng; số dư người chuyển giảm sau mỗi lần chuyển; trang chính chưa có giao dịch thì có tấm chữ của api-sim; tiêu đề trang xong là "Biên lai api-sim" ở mọi ngân hàng.
 Phông: bản vẽ dùng phông có sẵn trên máy, chưa nạp phông của ngân hàng.
 Bên nhận vẫn là SePay: tiền vào tài khoản của cửa hàng, webhook, danh sách của cửa hàng. Ngân hàng của khách không thêm trường nào vào webhook.
+
+## Parts and order, bank by bank
+
+One base draws all ten. What a bank has is data: its head (name, greeting, the person with offer cards, or a large picture of our own),
+the parts of its home and their order, the columns of its grid, its foot (full bar, floating pill of three, or none), the parts of its
+order form and their order, what stands under the camera, and whether a list of receivers comes first. A thing that is drawn but not
+played opens a sheet that says it is not in the simulation. The balance stays hidden until the eye is pressed where the real app hides it.
+The look of each bank is settled, and redrawn here, once it has been read from recordings of the real app. The done page and the
+balance message keep our own layout; the words that say the money is simulated stand on the check, done, history and message.

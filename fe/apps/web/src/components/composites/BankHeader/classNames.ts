@@ -4,5 +4,9 @@ export const BANK_HEADER = {
     title: "bank-phone__title",
     brand: "bank-phone__brand",
     face: "bank-phone__face",
-    search: "bank-phone__search",
+    round: "bank-phone__round",
+    hello: "bank-phone__hello",
+    cards: "bank-phone__cards",
+    picture: "bank-phone__picture",
+    offer: "bank-phone__offer",
 } as const

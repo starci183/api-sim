@@ -1,6 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BANK_GLYPHS, type BankGlyphName } from "./bank"
+import { BANK_ACT_GLYPHS, type BankActGlyphName } from "./bank-acts"
 import { GOOGLE_GLYPHS, type GoogleGlyphName } from "./google"
 import type { GlyphDrawing } from "./drawing"
 import { TIKTOK_GLYPHS, type TiktokGlyphName } from "./tiktok"
@@ -10,13 +11,20 @@ import { ZALO_GLYPHS, type ZaloGlyphName } from "./zalo"
 
 /** A glyph by the app it belongs to and what it means there. */
 export type PhoneGlyphName =
-    MessengerGlyphName | MetaGlyphName | ZaloGlyphName | BankGlyphName | GoogleGlyphName | TiktokGlyphName
+    | MessengerGlyphName
+    | MetaGlyphName
+    | ZaloGlyphName
+    | BankGlyphName
+    | BankActGlyphName
+    | GoogleGlyphName
+    | TiktokGlyphName
 
 const DRAWINGS: Readonly<Record<PhoneGlyphName, GlyphDrawing>> = {
     ...ZALO_GLYPHS,
     ...MESSENGER_GLYPHS,
     ...META_GLYPHS,
     ...BANK_GLYPHS,
+    ...BANK_ACT_GLYPHS,
     ...GOOGLE_GLYPHS,
     ...TIKTOK_GLYPHS,
 }
