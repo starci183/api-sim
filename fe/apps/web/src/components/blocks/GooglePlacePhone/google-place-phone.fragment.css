@@ -47,11 +47,24 @@
 }
 
 .google-place-phone__cover {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
     height: 150px;
-    background: #dbe4ee;
+    color: #8ba3c7;
+    background: linear-gradient(160deg, #eef3fb, #dbe4f3);
+}
+
+.google-place-phone__cover svg {
+    width: 48px;
+    height: 48px;
 }
 
 .google-place-phone__cover img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -218,7 +231,7 @@
 
 /* What comes while the screen is open moves in once. */
 @media (prefers-reduced-motion: no-preference) {
-    .google-place-phone__arrived {
+    .google-place-phone [data-enter="true"] {
         animation: google-place-phone-enter 200ms ease-out;
     }
 }

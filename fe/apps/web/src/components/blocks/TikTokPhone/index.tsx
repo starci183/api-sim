@@ -4,10 +4,14 @@ import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { initialsOf, useArrivals, useTiktokShop } from "@/hooks/phone"
 import { useShops, useVendorAccount } from "@/hooks/sim"
+import { staticsUrl } from "@/modules/config"
 import { TikTokPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
+
+/** The still of a video, by the colour its data names for the cover. */
+const stillOf = (color: string): string => `${staticsUrl()}/preview/video-${color}.webp`
 
 /** The shop's page on the video app, live: a video the app under test posts moves in here. */
 export const TikTokPhone = (): ReactElement | null => {
@@ -16,7 +20,7 @@ export const TikTokPhone = (): ReactElement | null => {
     const shop = useTiktokShop()
     const account = useVendorAccount("tiktok")
     const shops = useShops()
-    const arrivals = useArrivals(
+    const { isNew } = useArrivals(
         shops.shop?.id ?? "",
         shop.videos?.map((each) => each.id),
     )
@@ -32,17 +36,20 @@ export const TikTokPhone = (): ReactElement | null => {
                 isLoading: !shop.isRead,
                 name: account.name,
                 initials: initialsOf(account.name),
+                logo: account.logo,
+                isFollowed: shop.isFollowed,
                 handle: `@${account.handle === "" ? shop.username : account.handle}`,
-                bio: account.description === "" ? shop.bio : account.description,
+                bio: account.description,
                 counts: [
                     { label: t("following"), value: format.number(shop.following) },
-                    { label: t("followers"), value: format.number(account.followers) },
+                    { label: t("followers"), value: format.number(account.followers + (shop.isFollowed ? 1 : 0)) },
                     { label: t("likes"), value: format.number(liked) },
                 ],
                 cells: videos.map((video) => ({
                     id: video.id,
-                    isNew: arrivals.isNew(video.id),
+                    isNew: isNew(video.id),
                     color: video.coverColor,
+                    still: stillOf(video.coverColor),
                     views: viewsOf(video.views),
                     label: t("watch", { title: video.title }),
                 })),
@@ -51,6 +58,7 @@ export const TikTokPhone = (): ReactElement | null => {
                         ? undefined
                         : {
                               color: film.coverColor,
+                              still: stillOf(film.coverColor),
                               title: film.title,
                               views: viewsOf(film.views),
                               likes: format.number(film.likes),
@@ -60,6 +68,7 @@ export const TikTokPhone = (): ReactElement | null => {
                 words: {
                     loading: t("loading"),
                     follow: t("follow"),
+                    followed: t("followed"),
                     empty: t("empty"),
                     back: t("back"),
                     next: t("next"),
@@ -68,7 +77,7 @@ export const TikTokPhone = (): ReactElement | null => {
                     shares: t("shares"),
                 },
             }}
-            on={{ watch: shop.watch, next: shop.next, close: shop.close, settle: arrivals.settle }}
+            on={{ watch: shop.watch, next: shop.next, close: shop.close, follow: shop.follow }}
         />
     )
 }

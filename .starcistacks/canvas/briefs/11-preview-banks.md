@@ -1,0 +1,8 @@
+# SePay, app ngân hàng của khách: một nền, mỗi ngân hàng một bộ màu  (gallery: preview/bank-*, route /sepay)
+Mục tiêu: khách được đóng vai chuyển tiền bằng chính kiểu app ngân hàng họ dùng. Chọn ở "Khách dùng ngân hàng nào", nhớ theo từng người.
+Bước: trang chính, quét mã (hoặc lấy mã QR của cửa hàng), điền lệnh, "Tiếp tục", kiểm tra, "Xác nhận", xong, lịch sử; thêm tin báo biến động số dư.
+Trang kiểm tra không ngân hàng nào công bố: vẽ theo nền chung và là phần đoán. Quét mã (VietinBank, Cake), xong, lịch sử, tin báo cũng phần lớn là đoán.
+Giới hạn: không có đăng nhập, mật khẩu, PIN, OTP, thẻ. "Tiền mô phỏng, api-sim" nằm trong màn, là hoạ tiết chữ nhạt nghiêng đan sau và qua các chữ số, thêm một dòng thẳng ngay dưới số tiền (lịch sử: hoạ tiết phủ danh sách, một dòng ở đầu); không cài đặt nào bỏ được. Biên lai là bố cục riêng của api-sim; mã giao dịch bắt đầu bằng SIM.
+Trang xong chỉ ghi tên ngân hàng bằng chữ. Logo ở trang chính và ô chọn lấy từ tệp của chính ngân hàng (MBBank chưa có tệp nên để chữ). Mã QR ở màn quét là VietQR thật của tài khoản cửa hàng; số dư người chuyển giảm sau mỗi lần chuyển; trang chính chưa có giao dịch thì có tấm chữ của api-sim; tiêu đề trang xong là "Biên lai api-sim" ở mọi ngân hàng.
+Phông: bản vẽ dùng phông có sẵn trên máy, chưa nạp phông của ngân hàng.
+Bên nhận vẫn là SePay: tiền vào tài khoản của cửa hàng, webhook, danh sách của cửa hàng. Ngân hàng của khách không thêm trường nào vào webhook.

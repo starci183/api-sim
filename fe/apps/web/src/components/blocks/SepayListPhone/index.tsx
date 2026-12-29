@@ -13,7 +13,7 @@ export const SepayListPhone = (): ReactElement | null => {
     const t = useTranslations("phones.sepay")
     const book = useSepayBook()
     const [openId, setOpenId] = useState<number>()
-    const arrivals = useArrivals(
+    const { isNew } = useArrivals(
         `${book.shop?.id ?? ""}/${book.account?.id ?? ""}`,
         book.transfers?.map((each) => String(each.id)),
     )
@@ -25,7 +25,7 @@ export const SepayListPhone = (): ReactElement | null => {
         const account = book.shop?.bankAccounts.find((bank) => bank.number === book.numberOf(each.accountId))
         return {
             id: each.id,
-            isNew: arrivals.isNew(String(each.id)),
+            isNew: isNew(String(each.id)),
             account: [account?.bank, book.numberOf(each.accountId), account?.holder].filter(Boolean).join(" · "),
             initials: (account?.holder ?? "")
                 .split(" ")
@@ -68,7 +68,7 @@ export const SepayListPhone = (): ReactElement | null => {
                     loading: t("loading"),
                 },
             }}
-            on={{ open: setOpenId, close: () => setOpenId(undefined), settle: (id) => arrivals.settle(String(id)) }}
+            on={{ open: setOpenId, close: () => setOpenId(undefined) }}
         />
     )
 }

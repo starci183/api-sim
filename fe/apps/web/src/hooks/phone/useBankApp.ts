@@ -1,18 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import type { SepayStateTransfer } from "@/modules/vendor-state"
+import { useBankStore } from "@/hooks/zustand/bank"
+import { bankThemeOf } from "@/modules/banks"
+import type { BankSent, BankStep, BankTheme } from "@/modules/types"
+import { SCANNED } from "./phone.shared"
 import type { SepayBook } from "./useSepayBook"
 
 /** The most digits of an amount typed into the bank app. */
 const AMOUNT_DIGITS = 12
 
-/** What the sample scan asks for, in VND, and its transfer text. */
-const SCANNED_AMOUNT = 150_000
-const SCANNED_CONTENT = "DH1003"
-
-/** Where the person stands in the bank app. */
-export type BankStep = "home" | "scan" | "form" | "confirm" | "receipt"
+/** The invented money every played person starts with, in VND. */
+const OPENING_BALANCE = 500_000_000
 
 const BACK: Readonly<Record<BankStep, BankStep>> = {
     home: "home",
@@ -20,23 +19,27 @@ const BACK: Readonly<Record<BankStep, BankStep>> = {
     form: "home",
     confirm: "form",
     receipt: "home",
+    history: "home",
 }
 
-/** What was sent, and the newest transfer that stood before it. */
-interface Sent {
-    readonly amount: number
-    readonly content: string
-    readonly after: number
-}
+const NONE: ReadonlyArray<BankSent> = []
 
-/** The bank app: the step, what was typed, and the receipt. */
+/** The bank app: the step, what was typed, the person's bank and money. */
 export interface BankApp {
+    readonly theme: BankTheme
     readonly step: BankStep
+    /** The amount as typed, digits only. */
     readonly amount: string
     readonly content: string
-    /** The transfer that was just made, once SePay shows it. */
-    readonly receipt: SepayStateTransfer | undefined
+    readonly balance: number
+    readonly isBalanceShown: boolean
+    /** The transfer that was just made. */
+    readonly receipt: BankSent | undefined
+    /** The newest first. */
+    readonly sent: ReadonlyArray<BankSent>
     readonly isReady: boolean
+    /** The amount is more than the person has. */
+    readonly isShort: boolean
     readonly isSending: boolean
     readonly go: (step: BankStep) => void
     readonly back: () => void
@@ -44,6 +47,7 @@ export interface BankApp {
     readonly writeContent: (typed: string) => void
     readonly scan: () => void
     readonly send: () => void
+    readonly toggleBalance: () => void
 }
 
 /** What a person does in the bank app; the money goes through `book`. */
@@ -51,36 +55,48 @@ export const useBankApp = (book: SepayBook): BankApp => {
     const [step, setStep] = useState<BankStep>("home")
     const [amount, setAmount] = useState("")
     const [content, setContent] = useState("")
-    const [sent, setSent] = useState<Sent>()
+    const [receipt, setReceipt] = useState<BankSent>()
     const [isSending, setIsSending] = useState(false)
+    const [isBalanceShown, setIsBalanceShown] = useState(true)
+    const bank = useBankStore((state) => state.banks[book.personId])
+    const sent = useBankStore((state) => state.sent[book.personId]) ?? NONE
+    const spent = useBankStore((state) => state.spent[book.personId]) ?? 0
+    const record = useBankStore((state) => state.record)
+    const balance = Math.max(0, OPENING_BALANCE - spent)
     const whole = Number(amount)
-    const isReady = whole > 0 && content.trim() !== "" && book.account !== undefined
-    const receipt = book.transfers?.find(
-        (each) =>
-            sent !== undefined &&
-            each.id > sent.after &&
-            each.amountIn === sent.amount &&
-            each.content === sent.content,
-    )
+    const isShort = whole > balance
+    const isReady = whole > 0 && !isShort && content.trim() !== "" && book.account !== undefined
     const send = async (): Promise<void> => {
-        const asked = {
-            amount: whole,
-            content: content.trim(),
-            after: Math.max(0, ...(book.transfers ?? []).map((each) => each.id)),
-        }
+        const to = book.account
+        if (to === undefined) return
+        const asked = { amount: whole, content: content.trim() }
         setIsSending(true)
         const isDone = await book.transfer(asked.amount, asked.content)
         setIsSending(false)
         if (!isDone) return
-        setSent(asked)
+        const entry: BankSent = {
+            ...asked,
+            code: `SIM${Date.now().toString(36).toUpperCase().padStart(10, "0")}`,
+            at: book.instant(),
+            holder: to.holder,
+            bank: to.bank,
+            number: to.number,
+        }
+        record(book.personId, entry)
+        setReceipt(entry)
         setStep("receipt")
     }
     return {
+        theme: bankThemeOf(bank),
         step,
         amount,
         content,
+        balance,
+        isBalanceShown,
         receipt,
+        sent,
         isReady,
+        isShort,
         isSending,
         go: (next) => {
             if (next === "home") {
@@ -93,12 +109,13 @@ export const useBankApp = (book: SepayBook): BankApp => {
         writeAmount: (typed) => setAmount(typed.replaceAll(/\D/g, "").replace(/^0+/, "").slice(0, AMOUNT_DIGITS)),
         writeContent: setContent,
         scan: () => {
-            setAmount(String(SCANNED_AMOUNT))
-            setContent(SCANNED_CONTENT)
+            setAmount(String(SCANNED.amount))
+            setContent(SCANNED.content)
             setStep("form")
         },
         send: () => {
             if (isReady && !isSending) void send()
         },
+        toggleBalance: () => setIsBalanceShown((shown) => !shown),
     }
 }

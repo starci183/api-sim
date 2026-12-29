@@ -1,6 +1,7 @@
 import { Avatar, Button, Cluster, ListBox, Section, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { CastPerson, QuickAct } from "@/modules/types"
+import { BankPicker } from "@/components/composites/BankPicker"
+import type { BankChoice, BankId, CastPerson, QuickAct } from "@/modules/types"
 
 /** The names of the two lists, and of the way to everything else. */
 export interface PreviewCastWords {
@@ -18,6 +19,8 @@ export interface PreviewCastView {
     readonly quick: ReadonlyArray<QuickAct>
     /** One thing is on its way: the next press waits for it. */
     readonly isPending: boolean
+    /** The bank the played person pays with, where the vendor asks for one. */
+    readonly choice: BankChoice | undefined
 }
 
 /** What it reports. */
@@ -25,6 +28,7 @@ export interface PreviewCastActions {
     readonly play: (id: string) => void
     readonly send: (act: QuickAct) => void
     readonly openOther: () => void
+    readonly chooseBank: (id: BankId) => void
 }
 
 /** Props for {@link PreviewCastBase}. */
@@ -68,6 +72,9 @@ const Quick = ({ props, on }: PreviewCastBaseProps): ReactElement => (
 export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => (
     <Stack gap="section" align="stretch">
         <People {...props} />
+        {props.props.choice === undefined ? null : (
+            <BankPicker view={props.props.choice} on={{ choose: props.on.chooseBank }} />
+        )}
         {props.props.quick.length === 0 ? null : <Quick {...props} />}
         <Cluster gap="inline">
             <Button onPress={props.on.openOther}>{props.props.words.other}</Button>

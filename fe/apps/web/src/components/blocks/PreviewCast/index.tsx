@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
+import { useBankChoice } from "@/hooks/phone"
 import { useCurrentProfile, useProfiles, useVendorDeed } from "@/hooks/sim"
 import { usePreviewPaneStore } from "@/hooks/zustand/preview-pane"
 import { personToneOf, type VendorId } from "@/modules/config"
@@ -18,6 +19,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
     const { profile, choose } = useCurrentProfile()
     const { run, isPending } = useVendorDeed(props.vendor)
     const { open, close } = usePreviewPaneStore()
+    const bank = useBankChoice(props.vendor)
     return (
         <PreviewCastBase
             props={{
@@ -31,6 +33,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
                 isLoading: profiles === undefined,
                 quick: props.quick,
                 isPending,
+                choice: bank?.view,
             }}
             on={{
                 play: choose,
@@ -40,6 +43,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
                     void run(action, body)
                 },
                 openOther: () => open("other"),
+                chooseBank: (id) => bank?.choose(id),
             }}
         />
     )

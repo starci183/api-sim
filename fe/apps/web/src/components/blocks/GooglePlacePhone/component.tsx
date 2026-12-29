@@ -31,7 +31,6 @@ export interface PlaceRow {
 export interface PlaceWords {
     readonly back: string
     readonly reviews: string
-    readonly rate: string
     readonly write: string
     readonly owner: string
     readonly edit: string
@@ -79,7 +78,6 @@ export interface GooglePlaceActions {
     readonly back: () => void
     readonly publish: () => void
     readonly remove: () => void
-    readonly settle: (id: string) => void
 }
 
 /** Props for {@link GooglePlacePhoneBase}. */
@@ -120,10 +118,7 @@ const Picker = ({ props, on }: GooglePlacePhoneBaseProps): ReactElement => (
 type ReviewProps = GooglePlacePhoneBaseProps & { readonly row: PlaceRow }
 
 const Review = ({ props, on, row }: ReviewProps): ReactElement => (
-    <li
-        className={row.isNew ? `${GOOGLE_PLACE.review} ${GOOGLE_PLACE.arrived}` : GOOGLE_PLACE.review}
-        onAnimationEnd={() => on.settle(row.id)}
-    >
+    <li className={GOOGLE_PLACE.review} data-enter={row.isNew}>
         <div className={GOOGLE_PLACE.who}>
             <PhoneFace initials={row.initial} size={32} />
             <strong>{row.name}</strong>
@@ -154,7 +149,9 @@ const Review = ({ props, on, row }: ReviewProps): ReactElement => (
 
 const Place = ({ props, on }: GooglePlacePhoneBaseProps): ReactElement => (
     <div className={GOOGLE_PLACE.body}>
-        <div className={GOOGLE_PLACE.cover}>{props.cover === null ? null : <img src={props.cover} alt="" />}</div>
+        <div className={GOOGLE_PLACE.cover}>
+            {props.cover === null ? <PhoneGlyph name="google/store" /> : <img src={props.cover} alt="" />}
+        </div>
         <div className={GOOGLE_PLACE.part}>
             {props.logo === null ? null : <img className={GOOGLE_PLACE.logo} src={props.logo} alt="" />}
             <h2 className={GOOGLE_PLACE.name}>{props.name}</h2>
@@ -174,7 +171,6 @@ const Place = ({ props, on }: GooglePlacePhoneBaseProps): ReactElement => (
             <h3 className={GOOGLE_PLACE.heading}>{props.words.reviews}</h3>
             {props.hasMine ? null : (
                 <>
-                    <span>{props.words.rate}</span>
                     <Picker props={props} on={on} />
                     <button
                         type="button"

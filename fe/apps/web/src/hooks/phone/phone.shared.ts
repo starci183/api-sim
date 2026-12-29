@@ -18,3 +18,6 @@ export const initialsOf = (name: string): string => {
         .join("")
         .toUpperCase()
 }
+
+/** What the shop's code asks for, in VND, and its transfer text. */
+export const SCANNED = { amount: 150_000, content: "DH1003" } as const

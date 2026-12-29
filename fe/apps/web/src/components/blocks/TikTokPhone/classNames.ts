@@ -10,7 +10,6 @@ export const TIKTOK_PHONE = {
     bio: "tiktok-phone__bio",
     grid: "tiktok-phone__grid",
     cell: "tiktok-phone__cell",
-    arrived: "tiktok-phone__arrived",
     none: "tiktok-phone__none",
     film: "tiktok-phone__film",
     top: "tiktok-phone__top",

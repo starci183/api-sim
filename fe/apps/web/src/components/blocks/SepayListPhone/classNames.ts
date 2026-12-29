@@ -10,7 +10,6 @@ export const SEPAY_LIST = {
     count: "sepay-list-phone__count",
     list: "sepay-list-phone__list",
     row: "sepay-list-phone__row",
-    arrived: "sepay-list-phone__arrived",
     line: "sepay-list-phone__line",
     cut: "sepay-list-phone__cut",
     detail: "sepay-list-phone__detail",

@@ -8,6 +8,9 @@ const CALLS = {
         ["PUT", "/v4/accounts/", "google.reply"],
         ["DELETE", "/v4/accounts/", "google.unreply"],
         ["GET", "/v4/accounts/", "google.reviews"],
+        ["GET", "/o/oauth2/", "google.consent"],
+        ["POST", "/token", "google.token"],
+        ["POST", "/revoke", "google.revoke"],
         ["GET", "/", "google.read"],
     ],
     tiktok: [

@@ -1,39 +1,135 @@
-/* An invented bank app on an iPhone of 390 by 780 points: no real bank's colours, mark or layout. */
+/* The customer's bank apps on an iPhone of 390 by 780 points: one base, and the colours and shapes of each bank below. */
 .bank-phone {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
     height: 100%;
     min-height: 0;
-    background: #f2f4f7;
-    color: #101828;
-    font-size: 15px;
+    background: var(--bank-phone-page);
+    color: #1c2430;
+    font-size: 14px;
     line-height: 20px;
 }
 
-.bank-phone__header {
-    display: flex;
-    flex: none;
-    align-items: flex-end;
-    gap: 4px;
-    box-sizing: border-box;
-    height: 100px;
-    padding: 0 8px 8px;
-    background: #243447;
+.bank-phone[data-bank="vietcombank"] {
+    --bank-phone-page: #f2f5f7;
+    --bank-phone-main: #074c31;
+    --bank-phone-button: linear-gradient(90deg, #71a926, #0a6b44);
+    --bank-phone-head: linear-gradient(160deg, #e3f2d8, #e4f1f8);
+    --bank-phone-head-ink: #074c31;
+    --bank-phone-radius: 8px;
+    --bank-phone-accent: #86ba4e;
+}
+
+.bank-phone[data-bank="vietinbank"] {
+    --bank-phone-page: #f7fafc;
+    --bank-phone-main: #005993;
+    --bank-phone-button: linear-gradient(90deg, #015c99, #017ace);
+    --bank-phone-head: linear-gradient(180deg, #eff9ff, #f7fafc);
+    --bank-phone-head-ink: #061328;
+    --bank-phone-radius: 999px;
+    --bank-phone-accent: #d71249;
+}
+
+.bank-phone[data-bank="momo"] {
+    --bank-phone-page: #f2f2f6;
+    --bank-phone-main: #a50064;
+    --bank-phone-button: #eb2f96;
+    --bank-phone-head: linear-gradient(180deg, #fdcade, #f2f2f6);
+    --bank-phone-head-ink: #303233;
+    --bank-phone-radius: 8px;
+    --bank-phone-accent: #eb2f96;
+}
+
+.bank-phone[data-bank="cake"] {
+    --bank-phone-page: #f7f7f7;
+    --bank-phone-main: #071a38;
+    --bank-phone-button: #ff47ab;
+    --bank-phone-head: linear-gradient(120deg, #2483c3, #255ccb 55%, #b0339f);
+    --bank-phone-head-ink: #fff;
+    --bank-phone-radius: 999px;
+    --bank-phone-accent: #ff47ab;
+}
+
+.bank-phone[data-bank="mbbank"] {
+    --bank-phone-page: #eef8fc;
+    --bank-phone-main: #141ed2;
+    --bank-phone-button: #141ed2;
+    --bank-phone-head: #274dcc;
+    --bank-phone-head-ink: #fff;
+    --bank-phone-radius: 8px;
+    --bank-phone-accent: #eb2d4b;
+}
+
+.bank-phone[data-bank="techcombank"] {
+    --bank-phone-page: #fff;
+    --bank-phone-main: #1a1a1a;
+    --bank-phone-button: #111;
+    --bank-phone-head: linear-gradient(160deg, #ec6c49, #d54b3b);
+    --bank-phone-head-ink: #fff;
+    --bank-phone-radius: 999px;
+    --bank-phone-accent: #ed1c24;
+}
+
+.bank-phone[data-bank="tpbank"] {
+    --bank-phone-page: #f6f4f9;
+    --bank-phone-main: #63259c;
+    --bank-phone-button: #63259c;
+    --bank-phone-head: #8342bf;
+    --bank-phone-head-ink: #fff;
+    --bank-phone-radius: 999px;
+    --bank-phone-accent: #f58220;
+}
+
+.bank-phone[data-bank="vpbank"] {
+    --bank-phone-page: #f5f8f6;
+    --bank-phone-main: #007a39;
+    --bank-phone-button: #00ae4e;
+    --bank-phone-head: linear-gradient(160deg, #06592f, #01b64f);
+    --bank-phone-head-ink: #fff;
+    --bank-phone-radius: 8px;
+    --bank-phone-accent: #de1313;
+}
+
+.bank-phone[data-bank="acb"] {
+    --bank-phone-page: #f6f7fb;
+    --bank-phone-main: #0038a9;
+    --bank-phone-button: #0070ff;
+    --bank-phone-head: #f6f7fb;
+    --bank-phone-head-ink: #10182b;
+    --bank-phone-radius: 10px;
+    --bank-phone-accent: #0070ff;
+}
+
+.bank-phone[data-bank="bidv"] {
+    --bank-phone-page: #f4f9f7;
+    --bank-phone-main: #014b4b;
+    --bank-phone-button: #015354;
+    --bank-phone-head: linear-gradient(160deg, #014b4b, #095a59);
+    --bank-phone-head-ink: #fff;
+    --bank-phone-radius: 999px;
+    --bank-phone-accent: #e0a63a;
+}
+
+.bank-phone[data-stage="scan"] {
+    background: #1b1e22;
     color: #fff;
 }
 
-.bank-phone__title {
+.bank-phone p,
+.bank-phone ul,
+.bank-phone dl,
+.bank-phone dd {
     margin: 0;
-    padding: 0 8px;
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 44px;
+    padding: 0;
+    list-style: none;
 }
 
 .bank-phone button {
     border: 0;
     margin: 0;
+    padding: 0;
     background: none;
     color: inherit;
     font: inherit;
@@ -47,20 +143,89 @@
 
 .bank-phone button:focus-visible,
 .bank-phone input:focus-visible {
-    outline: 2px solid #0f766e;
+    outline: 2px solid var(--bank-phone-main);
     outline-offset: 2px;
 }
 
-.bank-phone__header button {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    outline-color: #fff;
+.bank-phone__header {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 104px;
+    padding: 0 16px 10px;
+    background: var(--bank-phone-head);
+    color: var(--bank-phone-head-ink);
 }
 
-.bank-phone__header svg {
+.bank-phone[data-stage="scan"] .bank-phone__header {
+    justify-content: flex-start;
+    background: none;
+    color: #fff;
+}
+
+.bank-phone__header button {
+    width: 40px;
+    height: 44px;
+    margin-left: -8px;
+}
+
+.bank-phone__header button svg {
     display: block;
     margin: 0 auto;
+}
+
+.bank-phone__title {
+    flex: 1;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 44px;
+}
+
+.bank-phone:is(
+        [data-bank="vietinbank"],
+        [data-bank="cake"],
+        [data-bank="mbbank"],
+        [data-bank="tpbank"],
+        [data-bank="acb"]
+    )
+    .bank-phone__title {
+    padding-right: 40px;
+    text-align: center;
+}
+
+.bank-phone__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--bank-phone-main);
+    font-size: 17px;
+}
+
+.bank-phone__face,
+.bank-phone__search {
+    display: block;
+    box-sizing: border-box;
+    padding: 6px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--bank-phone-main);
+}
+
+.bank-phone__header > span[aria-hidden]:last-child {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
 }
 
 .bank-phone__body {
@@ -70,25 +235,17 @@
     gap: 12px;
     min-height: 0;
     overflow-y: auto;
-    padding: 16px 16px 40px;
+    padding: 12px 16px 40px;
     scrollbar-width: none;
 }
 
-.bank-phone__card {
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    gap: 8px;
-    padding: 16px;
-    border-radius: 12px;
-    background: #fff;
+.bank-phone:is([data-bank="cake"], [data-bank="vpbank"]) .bank-phone__body {
+    border-radius: 24px 24px 0 0;
+    background: var(--bank-phone-page);
 }
 
-.bank-phone__card dl {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 8px 0 0;
+.bank-phone__body > * {
+    flex: none;
 }
 
 .bank-phone__muted {
@@ -96,94 +253,334 @@
     font-size: 13px;
 }
 
-.bank-phone__acts {
+.bank-phone__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bank-phone__account {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--bank-phone-button);
+    color: #fff;
+}
+
+.bank-phone__account .bank-phone__muted {
+    color: #fff;
+}
+
+.bank-phone__two {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 12px;
+}
+
+.bank-phone__balance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 17px;
+}
+
+.bank-phone__eye {
     display: grid;
     flex: none;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+}
+
+.bank-phone__acts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 8px;
+}
+
+.bank-phone__acts[data-count="6"],
+.bank-phone__acts[data-count="5"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .bank-phone .bank-phone__act {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 88px;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.bank-phone__tile {
+    display: block;
+    box-sizing: border-box;
+    padding: 8px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
-    background: #fff;
-    font-weight: 500;
+    background: color-mix(in srgb, var(--bank-phone-accent) 14%, #fff);
+    color: var(--bank-phone-main);
 }
 
-.bank-phone__act svg {
-    color: #0f766e;
+.bank-phone:is([data-bank="vietinbank"], [data-bank="techcombank"], [data-bank="mbbank"]) .bank-phone__tile {
+    border-radius: 50%;
 }
 
-.bank-phone .bank-phone__payee {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 52px;
-    padding: 4px 8px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    text-align: start;
-}
-
-.bank-phone .bank-phone__payee[aria-pressed="true"] {
-    border-color: #0f766e;
-    background: #f0fdfa;
-}
-
-.bank-phone__who {
+.bank-phone .bank-phone__banner {
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-height: 220px;
+    padding: 24px 20px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 82% 22%, rgb(255 255 255 / 28%) 0 56px, transparent 57px),
+        radial-gradient(circle at 64% 40%, rgb(255 255 255 / 16%) 0 34px, transparent 35px), var(--bank-phone-button);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.bank-phone__bar {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding: 8px 4px 22px;
+    background: #fff;
+    color: #6b7280;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+.bank-phone__bar[data-kind="float"] {
+    align-items: center;
+    margin: 0 24px 26px;
+    padding: 8px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgb(0 30 60 / 14%);
+}
+
+.bank-phone .bank-phone__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 68px;
+}
+
+.bank-phone__item[data-active="true"] {
+    color: var(--bank-phone-main);
+}
+
+.bank-phone .bank-phone__middle {
+    display: block;
+    box-sizing: border-box;
+    padding: 12px;
+    width: 52px;
+    height: 52px;
+    margin-top: -22px;
+    border-radius: 50%;
+    background: var(--bank-phone-button);
+    color: #fff;
+}
+
+.bank-phone:is([data-bank="cake"], [data-bank="vpbank"]) .bank-phone__middle {
+    border-radius: 14px;
+}
+
+/* An amount, the line under it, and the pale slanted words woven across both: no cut-out of the number is without them. */
+.bank-phone__money {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    overflow: hidden;
+    padding: 6px 0;
+}
+
+.bank-phone__amount {
+    color: #101828;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 40px;
+}
+
+.bank-phone__line {
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bank-phone__note {
+    color: #667085;
+    font-size: 13px;
+}
+
+.bank-phone__pattern {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: rgb(180 35 24 / 24%);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-18deg);
+}
+
+.bank-phone__pattern > span:nth-child(even) {
+    transform: translateX(48px);
+}
+
+.bank-phone__rows {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.bank-phone__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 68px;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.bank-phone__row > svg {
+    flex: none;
+    color: var(--bank-phone-main);
+}
+
+.bank-phone__row > span {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     min-width: 0;
-    font-weight: 500;
     overflow-wrap: anywhere;
 }
 
-.bank-phone__who small {
+.bank-phone__row small {
     color: #667085;
-    font-size: 13px;
-    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.bank-phone__row em {
+    font-style: normal;
+    font-weight: 700;
+}
+
+.bank-phone__frame {
+    align-self: center;
+    margin-top: 16px;
+    padding: 8px;
+    border: 3px solid var(--bank-phone-accent);
+    border-radius: 24px;
+}
+
+.bank-phone__code {
+    display: block;
+    box-sizing: border-box;
+    width: 220px;
+    height: 220px;
+    padding: 12px;
+    background: #fff;
+    fill: #101828;
+    shape-rendering: crispedges;
+}
+
+.bank-phone__nets {
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.85;
 }
 
 .bank-phone__field {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
+    padding: 8px 14px;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    background: #fff;
     color: #667085;
     font-size: 13px;
 }
 
+.bank-phone__field[data-locked="true"] {
+    background: #f1f3f2;
+}
+
+.bank-phone__field b {
+    color: #101828;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.bank-phone__field > span {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
 .bank-phone__field input {
-    box-sizing: border-box;
     width: 100%;
-    height: 48px;
-    padding: 0 12px;
-    border: 1px solid #d0d5dd;
-    border-radius: 10px;
+    min-width: 0;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: #101828;
     font: inherit;
     font-size: 16px;
 }
 
-.bank-phone .bank-phone__main {
-    flex: none;
-    height: 48px;
+.bank-phone__field > span input {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.bank-phone .bank-phone__payee {
+    padding: 8px 14px;
+    border: 1px solid #e4e7ec;
     border-radius: 12px;
-    background: #0f766e;
-    color: #fff;
-    font-size: 16px;
+    background: #fff;
+    text-align: start;
+}
+
+.bank-phone .bank-phone__payee[aria-pressed="true"] {
+    border-color: var(--bank-phone-main);
+    color: var(--bank-phone-main);
     font-weight: 600;
 }
 
-.bank-phone__amount {
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 36px;
-    text-align: center;
+.bank-phone .bank-phone__main {
+    flex: none;
+    height: 48px;
+    border-radius: var(--bank-phone-radius);
+    background: var(--bank-phone-button);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .bank-phone__pair {
@@ -198,23 +595,62 @@
 }
 
 .bank-phone__pair dd {
-    margin: 0;
     text-align: end;
     overflow-wrap: anywhere;
 }
 
 .bank-phone__done {
-    align-self: center;
-    color: #0f766e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
 }
 
-.bank-phone__code {
-    align-self: center;
-    width: 220px;
-    height: 220px;
-    fill: #101828;
+.bank-phone__done svg {
+    color: #12894a;
 }
 
-.bank-phone__card > strong {
-    align-self: center;
+.bank-phone__push {
+    position: absolute;
+    top: 52px;
+    right: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgb(0 20 40 / 28%);
+    opacity: 0;
+    pointer-events: none;
+    animation: bank-phone-push 5s ease-out;
+}
+
+.bank-phone__push > span:first-child {
+    display: flex;
+    justify-content: space-between;
+}
+
+.bank-phone__push .bank-phone__amount {
+    font-size: 22px;
+    line-height: 28px;
+}
+
+@keyframes bank-phone-push {
+    0% {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    8%,
+    88% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
 }

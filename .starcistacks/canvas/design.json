@@ -14,6 +14,8 @@
         "preview/messenger": { "status": "drafted" },
         "preview/instagram": { "status": "drafted" },
         "preview/page": { "status": "drafted" },
+        "preview/bank-themes": { "status": "drafted" },
+        "preview/bank-picker": { "status": "drafted" },
         "landing/home": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "landing/home-google": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "entry/signin": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
