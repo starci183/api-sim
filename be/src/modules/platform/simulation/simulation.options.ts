@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 
 /** Everything the engine is told at boot. */
 export interface SimulationOptions {

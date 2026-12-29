@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import { TiktokError, TiktokErrorCode } from "./errors/tiktok.error"
 import type { TiktokState } from "./tiktok.contracts"
 import { openAccountOf } from "./tiktok-account.policy"

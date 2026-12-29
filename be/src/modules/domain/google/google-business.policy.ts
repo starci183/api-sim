@@ -3,7 +3,7 @@ import type {
     SimulationProfile,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { GoogleHeldLocation, GoogleLocation, GoogleState } from "./google.contracts"
 import { googleStatus } from "./google-answer.policy"
 import { bearerOf, callerOf, type GoogleCaller, type GoogleWork } from "./google-route.policy"

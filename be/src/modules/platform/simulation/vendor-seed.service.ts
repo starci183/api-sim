@@ -3,9 +3,13 @@ import { InjectClock, type Clock } from "@modules/platform/clock"
 import { isRecord, numberFrom } from "@modules/platform/primitives"
 import { NORMAL_MODE } from "./mode.policy"
 import { RandomHexService } from "./random-hex.service"
-import type { SimulationOpening } from "./shop.contracts"
+import type {
+    SimulationOpening,
+    SimulationRandomValue,
+    SimulationSettingField,
+    SimulationVendor,
+} from "@modules/platform/simulation-vendor"
 import { SAMPLE_SHOP_ID } from "./shop.policy"
-import type { SimulationRandomValue, SimulationSettingField, SimulationVendor } from "./simulation.contracts"
 import type { VendorRecord } from "./simulation-runtime.contracts"
 
 const RANDOM_HEX = 32

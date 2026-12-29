@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { GoogleLocation, GoogleState } from "./google.contracts"
 import { googleOk } from "./google-answer.policy"
 import {

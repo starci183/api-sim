@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { bearerOf } from "./google-route.policy"
 import { sameSecret } from "./google-secret.policy"
 import { googleShopLocation } from "./google-review-seed.policy"

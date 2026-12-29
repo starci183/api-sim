@@ -1,4 +1,4 @@
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import type { ZaloReader } from "./zalo.schema"
 
 /** A text read as JSON: the value, or what stopped the read. */

@@ -6,7 +6,7 @@ import { IDS } from "@modules/platform/ids"
 import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import { SimulationLogService, type LogPage } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 const KEY = "key_supersecret9999"
@@ -57,7 +57,6 @@ describe("SimulationLog and those who follow the simulator", () => {
                     type: "call",
                     vendor: "sample",
                     shop: "tiem-mau",
-                    sequence: 1,
                     method: "POST",
                     path: "/bot****9999/send",
                     status: 200,

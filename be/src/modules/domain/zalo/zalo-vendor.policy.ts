@@ -1,4 +1,5 @@
-import { appCredentialSettings, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { appCredentialSettings } from "@modules/platform/simulation"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { ZALO_ACTIONS } from "./zalo-action.policy"
 import { zaloExpired, zaloNotFound, zaloServerError } from "./zalo-answer.policy"

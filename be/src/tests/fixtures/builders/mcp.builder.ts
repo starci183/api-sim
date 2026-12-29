@@ -15,7 +15,7 @@ import { ZALO_VENDOR } from "@modules/domain/zalo"
 import { McpServerModule, type McpResponseSink } from "@modules/integrations/mcp"
 import { ERRORS_SERVICE, type ErrorsService } from "@modules/platform/errors"
 import { REQUEST_LOCALE, type RequestLocale } from "@modules/platform/i18n"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 
 /** Every vendor of the app. */
 export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [

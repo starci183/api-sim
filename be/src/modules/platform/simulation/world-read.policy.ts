@@ -1,10 +1,17 @@
 import { partsOf, connectionId } from "./connection.policy"
 import { newProfile } from "./profile.policy"
-import type { ShopAccount, ShopBankAccount, ShopContent, ShopPlace, SimulationShop } from "./shop.contracts"
+import type {
+    ShopAccount,
+    ShopBankAccount,
+    ShopContent,
+    ShopPlace,
+    SimulationShop,
+    SimulationProfile,
+    SimulationVendor,
+} from "@modules/platform/simulation-vendor"
 import { readShopPicture, type ShopPicture } from "./shop-picture.policy"
 import { shopPhone } from "./shop-input.policy"
 import { accountsOf, holderOf, madeBankAccount, plainAccount } from "./shop.policy"
-import type { SimulationProfile, SimulationVendor } from "./simulation.contracts"
 import type { GivenConnection, GivenSettings } from "./simulation-store.service"
 import type { LoadedWorld, WorldShop } from "./simulation-runtime.contracts"
 import { fileProblems } from "./world-check.policy"

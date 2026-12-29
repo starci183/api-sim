@@ -1,6 +1,6 @@
 import { Command } from "@nestjs/cqrs"
 import type { PublicExecuteParams } from "@modules/platform/cqrs"
-import type { SimulationActionResult } from "@modules/platform/simulation"
+import type { SimulationActionResult } from "@modules/platform/simulation-vendor"
 import type { RunActionRequest } from "./run-action.contracts"
 
 /** Runs an action of a vendor. */

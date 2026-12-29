@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { RandomHexService } from "./random-hex.service"
 import { checkedShopPicture, PICTURE_ID_HEX, SHOP_PICTURE_ID, type ShopPicture } from "./shop-picture.policy"
-import { ShopPictureFiles, type PictureBytes } from "./shop-picture.adapter"
+import type { PictureBytes } from "@modules/platform/simulation-vendor"
+import { ShopPictureFiles } from "./shop-picture.adapter"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import type { SimulationOptions } from "./simulation.options"
 

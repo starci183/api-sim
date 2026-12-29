@@ -1,4 +1,4 @@
-import type { SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { googleError, googleOk } from "./google-answer.policy"
 import { fileResource, reaches } from "./google-file.policy"

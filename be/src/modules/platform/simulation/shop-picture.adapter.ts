@@ -2,11 +2,9 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promise
 import { join } from "node:path"
 import { Injectable } from "@nestjs/common"
 import { isRecord } from "@modules/platform/primitives"
+import type { PictureBytes } from "@modules/platform/simulation-vendor"
 
 const FOLDER = "pictures"
-
-/** The bytes of a kept picture, or null when there is no such file. */
-export type PictureBytes = Buffer | null
 
 const isMissing = (error: unknown): boolean => isRecord(error) && (error.code === "ENOENT" || error.code === "ENOTDIR")
 

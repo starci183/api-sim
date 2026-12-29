@@ -79,7 +79,7 @@ Dự án theo cấu trúc app StarCi: back end ở `be/`, màn hình ở `fe/`, 
 
 Máy chung (cổng hãng, nhật ký, đồng hồ, chế độ, gửi webhook, kho dữ liệu) nằm ở `be/src/modules/platform/simulation/`. Mỗi hãng nằm trong một thư mục con của `be/src/modules/domain/`. API điều khiển nằm ở `be/src/features/api/control/`. Trang web nằm ở `fe/apps/web/src/features/pages/`, các khối giao diện ở `fe/apps/web/src/components/blocks/`.
 
-Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor` trong `be/src/modules/platform/simulation/simulation.contracts.ts`: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các lệnh điều khiển. Phần `simulation` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `domain`.
+Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor` trong `be/src/modules/platform/simulation-vendor/simulation.contracts.ts`: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các lệnh điều khiển. Phần `simulation` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `domain`.
 
 ### Đăng nhập và hồ sơ
 

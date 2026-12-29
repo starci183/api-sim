@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { InjectSimulationOptions } from "./simulation.decorators"
-import type { SimulationVendor } from "./simulation.contracts"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { SimulationOptions } from "./simulation.options"
 
 @Injectable()

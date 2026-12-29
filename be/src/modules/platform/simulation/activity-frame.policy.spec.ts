@@ -2,7 +2,7 @@ import { Test } from "@nestjs/testing"
 import { builder } from "@starci/jest-preset"
 import { storedDelivery } from "@tests/fixtures/builders/simulation.builder"
 import { actionFrame, deliveryFrame, lineFrames, sendingFrame } from "./activity-frame.policy"
-import type { SimulationLogEntry } from "./simulation.contracts"
+import type { SimulationLogEntry } from "./simulation-view.contracts"
 
 const ACTIVITY_FRAME_POLICY: unique symbol = Symbol("simulation.activity-frame.policy")
 

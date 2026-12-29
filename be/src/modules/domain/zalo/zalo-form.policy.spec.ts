@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import { formFile } from "./zalo-form.policy"
 
 const SUBJECT: unique symbol = Symbol("zalo.form.policy")

@@ -1,5 +1,5 @@
 import { posix } from "node:path"
-import { SAMPLE_PICTURE } from "@modules/platform/simulation"
+import { SAMPLE_PICTURE } from "@modules/platform/simulation-vendor"
 import { TELEGRAM_MESSAGES } from "./messages/telegram.messages"
 import { badRequest } from "./telegram-answer.policy"
 import { imageOf } from "./telegram-image.policy"

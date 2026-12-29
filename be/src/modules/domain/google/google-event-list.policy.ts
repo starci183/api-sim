@@ -1,4 +1,4 @@
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import type { GoogleCalendar, GoogleEvent } from "./google.contracts"
 import { googleError, googleOk } from "./google-answer.policy"
 import { eventResource } from "./google-event.policy"

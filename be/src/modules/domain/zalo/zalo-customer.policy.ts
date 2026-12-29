@@ -1,4 +1,4 @@
-import { readPicture, SAMPLE_PICTURE, type SimulationContext } from "@modules/platform/simulation"
+import { readPicture, SAMPLE_PICTURE, type SimulationContext } from "@modules/platform/simulation-vendor"
 import type { ZaloStore } from "./zalo-store.contracts"
 import type { ZaloDraft } from "./zalo-chat.policy"
 import { zaloRefused } from "./zalo-input.policy"

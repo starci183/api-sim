@@ -1,4 +1,4 @@
-import type { SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationProfile } from "@modules/platform/simulation-vendor"
 import { badRequest, refusal } from "./telegram-answer.policy"
 import { personUser, telegramUserId } from "./telegram-identity.policy"
 import type { TelegramContext } from "./telegram-method.contracts"

@@ -3,7 +3,7 @@ import { InjectSimActivity, type SimActivityService } from "@modules/platform/si
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { clockOwner, shopOfConnection } from "./connection.policy"
-import type { SimulationContext } from "./simulation.contracts"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { pictureUrl } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"

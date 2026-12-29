@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { batchOperations } from "./batch.policy"
 import type { MetaMessage, MetaPost, MetaState, MetaToken } from "./meta.contracts"
 import { paramsOf, presentedToken, segmentsOf, textOf } from "./request.policy"
