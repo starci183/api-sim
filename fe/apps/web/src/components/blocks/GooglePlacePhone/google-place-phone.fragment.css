@@ -47,7 +47,9 @@
 }
 
 .google-place-phone__cover {
+    position: relative;
     flex: none;
+    overflow: hidden;
     display: grid;
     place-items: center;
     height: 150px;
@@ -61,6 +63,8 @@
 }
 
 .google-place-phone__cover img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;

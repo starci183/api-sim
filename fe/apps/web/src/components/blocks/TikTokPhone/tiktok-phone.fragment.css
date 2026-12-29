@@ -104,7 +104,7 @@
 
 /* Only as dark as the white words on it need. */
 .tiktok-phone__film > img {
-    filter: brightness(0.72);
+    filter: brightness(0.84);
 }
 
 .tiktok-phone__cell::after {
@@ -121,6 +121,10 @@
 
 .tiktok-phone__film > :not(img) {
     text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+}
+
+.tiktok-phone__film svg {
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 50%));
 }
 
 /* The colours the data names, under a still that has not come yet. */
