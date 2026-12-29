@@ -706,9 +706,11 @@
     "act": {
       "action": "Action",
       "choosePerson": "Change",
+      "choosePersonLabel": "Change who you play",
       "failed": "Not done: {action}",
       "pictureButton": "Choose a picture",
       "pictureChosen": "A picture is chosen",
+      "pictureRemove": "Remove it",
       "placeholder": "Choose"
     },
     "actions": {

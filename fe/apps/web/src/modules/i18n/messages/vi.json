@@ -706,9 +706,11 @@
     "act": {
       "action": "Việc",
       "choosePerson": "Đổi",
+      "choosePersonLabel": "Đổi người đang đóng vai",
       "failed": "Chưa làm được: {action}",
       "pictureButton": "Chọn ảnh",
       "pictureChosen": "Đã chọn ảnh",
+      "pictureRemove": "Bỏ ảnh",
       "placeholder": "Chọn"
     },
     "actions": {
