@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -49,6 +50,8 @@ const renew = (sim: SimulationHarness, old: unknown) => {
     const form = new URLSearchParams(`grant_type=refresh_token&refresh_token=${String(old)}`)
     return token(sim, Object.fromEntries(form))
 }
+
+afterEach(stopSimulations)
 
 describe("the Zalo token exchange", () => {
     it("trades a code once for a pair good for 25 hours and three months", async () => {

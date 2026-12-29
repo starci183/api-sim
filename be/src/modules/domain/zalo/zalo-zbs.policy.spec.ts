@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -40,6 +41,8 @@ const signedIn = (sim: SimulationHarness) => {
 
 const get = (sim: SimulationHarness, path: string, query: Record<string, string> = {}) =>
     sim.call("GET", path, { headers: signedIn(sim), query })
+
+afterEach(stopSimulations)
 
 describe("the status of a template message", () => {
     it("says sent until the phone has it, then delivered with the time", async () => {

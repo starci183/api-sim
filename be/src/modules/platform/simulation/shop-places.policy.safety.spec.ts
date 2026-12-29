@@ -1,7 +1,11 @@
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { SAMPLE_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { ControlSetupService } from "./control-setup.service"
@@ -64,6 +68,8 @@ const build = async () => {
         worlds: moduleRef.get(ControlWorldService),
     }
 }
+
+afterEach(stopSimulations)
 
 describe("a vendor that keeps an account of each shop", () => {
     it("answers a call as the shop the call names, and one that names none as nobody's", async () => {

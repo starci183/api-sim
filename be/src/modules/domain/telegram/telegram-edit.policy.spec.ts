@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import {
     sampleBot,
     sampleChatId,
@@ -22,6 +26,8 @@ const build = async () => {
 }
 
 const messageAt = (state: unknown, place: number): unknown => valueAt(state, "chats", 0, "messages", place)
+
+afterEach(stopSimulations)
 
 describe("changing what was sent", () => {
     it("edits the text, and without a keyboard the buttons go away", async () => {

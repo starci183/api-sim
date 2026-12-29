@@ -3,6 +3,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { SEPAY_VENDOR } from "./sepay-vendor.policy"
 
@@ -18,6 +19,8 @@ const build = async () => {
     }).compile()
     return createSimulationHarness(moduleRef, moduleRef.get<typeof SEPAY_VENDOR>(SUBJECT))
 }
+
+afterEach(stopSimulations)
 
 describe("the SePay user API", () => {
     it("answers 401 to a wrong or missing token", async () => {

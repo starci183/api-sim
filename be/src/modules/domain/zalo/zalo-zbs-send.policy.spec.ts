@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -52,6 +53,8 @@ const errorsOf = async (sim: SimulationHarness, changes: ReadonlyArray<object>) 
     for (const change of changes) errors.push(at((await template(sim, change)).json, "error"))
     return errors
 }
+
+afterEach(stopSimulations)
 
 describe("a template message to a phone", () => {
     it("fills the body, keeps the message and takes one from the quota", async () => {

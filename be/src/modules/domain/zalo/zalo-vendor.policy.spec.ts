@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -114,6 +115,8 @@ const upload = (sim: SimulationHarness, auth: Record<string, string>, kind: stri
             "",
         ].join("\r\n"),
     })
+
+afterEach(stopSimulations)
 
 describe("Zalo as an app uses it", () => {
     it("connects with PKCE, answers a customer, and receives webhooks it can verify", async () => {

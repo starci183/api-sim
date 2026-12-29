@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -54,6 +55,8 @@ const upload = (sim: SimulationHarness, kind: "image" | "file", type: string, te
     })
 
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+afterEach(stopSimulations)
 
 describe("the Zalo uploads", () => {
     it("answers an attachment id for a picture and a token for a file", async () => {

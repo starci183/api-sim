@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { META_SEED_COPY } from "./messages/meta.messages"
 import { isRecord } from "@modules/platform/primitives"
@@ -28,14 +29,14 @@ const assertState: (value: unknown) => asserts value is MetaState = (value) => {
     expect(isState(value)).toBe(true)
 }
 
+afterEach(stopSimulations)
+
 describe("META_VENDOR", () => {
     let sim: SimulationHarness
 
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)
@@ -112,8 +113,6 @@ describe("META_VENDOR in the modes and refusals", () => {
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)
@@ -181,8 +180,6 @@ describe("META_VENDOR, tokens and webhooks", () => {
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)

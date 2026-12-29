@@ -6,6 +6,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { businessAccountOf } from "./google-business.policy"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
@@ -37,6 +38,8 @@ const addLocations = (sim: SimulationHarness) => {
     const first: unknown = locations[0]
     if (isRecord(first)) locations.push({ ...first, id: "2", title: "Two" }, { ...first, id: "3", title: "Three" })
 }
+
+afterEach(stopSimulations)
 
 describe("the accounts of a person", () => {
     it("is the one personal account, by its name", async () => {

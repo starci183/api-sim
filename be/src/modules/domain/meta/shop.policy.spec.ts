@@ -6,6 +6,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { META_VENDOR } from "./vendor.policy"
@@ -66,6 +67,8 @@ const codeOf = async (sim: SimulationHarness): Promise<string> => {
     const { result } = await sim.act("sign-in", { requestId, allow: true, profileId: "p-an" })
     return new URL(text(result, "redirectTo")).searchParams.get("code") ?? ""
 }
+
+afterEach(stopSimulations)
 
 describe("two shops at Meta", () => {
     it("answers each token with its own Page, whichever calls first", async () => {

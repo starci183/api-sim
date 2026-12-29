@@ -1,7 +1,11 @@
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_SHEETS_ROUTES } from "./google-sheets.policy"
 import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -37,6 +41,8 @@ const TAB = GOOGLE_MESSAGES.vi["seed.tab"] ?? ""
 
 /** The path of the values of a range of the sample tab. */
 const values = (cells: string) => `${BASE}/values/${encodeURIComponent(`'${TAB}'!${cells}`)}`
+
+afterEach(stopSimulations)
 
 describe("the Sheets API", () => {
     it("describes the spreadsheet and its tabs", async () => {

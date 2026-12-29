@@ -1,6 +1,10 @@
 import { Test } from "@nestjs/testing"
 import { ControlWorldService, SimulationStoreService } from "@modules/platform/simulation"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
@@ -25,6 +29,8 @@ const build = async () => {
 }
 
 const updates = (answer: unknown) => valueAt(answer, "result")
+
+afterEach(stopSimulations)
 
 describe("a bot for each shop", () => {
     it("is found by its token, with a number, a name and chats of its own", async () => {

@@ -3,6 +3,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { isRecord } from "@modules/platform/primitives"
 import { META_SEED_COPY } from "./messages/meta.messages"
@@ -27,14 +28,14 @@ const start = async (): Promise<SimulationHarness> => {
     return createSimulationHarness(moduleRef, moduleRef.get<typeof META_VENDOR>(SUBJECT))
 }
 
+afterEach(stopSimulations)
+
 describe("sign-in and tokens", () => {
     let sim: SimulationHarness
 
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const app = () => ({
         client_id: sim.settings.values.appId ?? "",
         client_secret: sim.settings.values.appSecret ?? "",
@@ -102,8 +103,6 @@ describe("refused sign-ins", () => {
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const app = () => ({
         client_id: sim.settings.values.appId ?? "",
         client_secret: sim.settings.values.appSecret ?? "",

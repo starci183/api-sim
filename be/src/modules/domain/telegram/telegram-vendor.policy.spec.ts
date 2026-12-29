@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
 
@@ -24,6 +28,8 @@ const multipart = (fields: Readonly<Record<string, string>>, file: Buffer) => {
         '--edge\r\nContent-Disposition: form-data; name="pic"; filename="a.png"\r\nContent-Type: image/png\r\n\r\n'
     return Buffer.concat([Buffer.from(parts.join("") + head), file, Buffer.from("\r\n--edge--\r\n")])
 }
+
+afterEach(stopSimulations)
 
 describe("the Telegram vendor", () => {
     it("takes a method by GET and POST, in any case, from the query, a form, JSON and multipart", async () => {
