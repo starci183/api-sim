@@ -5,6 +5,7 @@ import { useState } from "react"
 import { useGetSimClockSwr, usePostSimClockSwr, usePostSimResetSwr, usePutSimRetrySpeedSwr } from "@/hooks/swr"
 import { VENDORS, type VendorId } from "@/modules/config"
 import type { SimulationClockMove, SimulationRetrySpeed } from "@/modules/types"
+import { useSimulatedNow } from "./useSimulatedNow"
 import { useSimulationWrite } from "./useSimulationWrite"
 import { useVendorView } from "./useVendorView"
 
@@ -32,6 +33,7 @@ export const useVendorTime = (vendor: VendorId): VendorTimeRead => {
     const t = useTranslations("workbench.clock")
     const { view, reload } = useVendorView(vendor)
     const clock = useGetSimClockSwr()
+    const now = useSimulatedNow()
     const postClock = usePostSimClockSwr()
     const putSpeed = usePutSimRetrySpeedSwr()
     const postReset = usePostSimResetSwr()
@@ -52,7 +54,7 @@ export const useVendorTime = (vendor: VendorId): VendorTimeRead => {
         reload()
     }
     return {
-        now: clock.data?.now,
+        now,
         speed: view?.retrySpeed ?? "real",
         setSpeed: (speed) => void changeSpeed(speed),
         hours,

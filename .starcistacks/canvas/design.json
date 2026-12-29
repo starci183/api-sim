@@ -5,6 +5,7 @@
         "vendor/setup-zalo-390": { "status": "drafted" },
         "vendor/setup-sepay": { "status": "drafted" },
         "vendor/setup-edit": { "status": "drafted" },
+        "frame/connection-lost": { "status": "drafted" },
         "frame/shop-menu": { "status": "drafted" },
         "frame/shop-remove": { "status": "drafted" },
         "frame/shop-load": { "status": "drafted" },

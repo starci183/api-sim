@@ -42,14 +42,16 @@
     flex: none;
     align-items: center;
     box-sizing: border-box;
-    height: 92px;
-    padding: 39px 12px 0 9px;
+    height: 97px;
+    padding: 44px 12px 0 9px;
 }
 
 .messenger-phone .messenger-phone__back {
     gap: 0;
+    justify-content: flex-start;
     min-width: 35px;
     height: 44px;
+    padding: 0 0 0 1px;
     color: #126bfd;
 }
 
@@ -125,6 +127,11 @@
 
 .messenger-phone__head .messenger-phone__name {
     max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
     margin-top: 12px;
     font-size: 24px;
     font-weight: 700;

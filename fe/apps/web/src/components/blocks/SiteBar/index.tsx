@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useState, type ReactElement } from "react"
 import { useLanguage } from "@/hooks/i18n"
 import { useAccount, usePlaceName, useShopSwitch } from "@/hooks/sim"
+import { useLiveLinkStore } from "@/hooks/zustand/live-link"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { docsHref, personToneOf } from "@/modules/config"
 import { APP_ROUTES, isPreviewRoute, navigation } from "@/modules/routes"
@@ -19,6 +20,7 @@ export const SiteBar = (): ReactElement => {
     const [isAccountOpen, setIsAccountOpen] = useState(false)
     const shops = useShopSwitch()
     const [shopBar, setShopBar] = useState<ShopBar>("wide")
+    const isLost = useLiveLinkStore((link) => link.isLost)
     const isPreview = isPreviewRoute(navigation.usePathname())
     return (
         <SiteBarBase
@@ -26,6 +28,7 @@ export const SiteBar = (): ReactElement => {
                 brand: t("brand"),
                 homeHref: APP_ROUTES.overview,
                 warning: isPreview ? "" : t("warning"),
+                lost: isLost ? t("lost") : "",
                 place: usePlaceName(),
                 shop: shops.current,
                 shops: shops.shops,

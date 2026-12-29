@@ -119,3 +119,4 @@ export type {
     PhonePost,
     PhoneReply,
 } from "./meta-phone"
+export type { SimulationPush, SimulationPushType } from "./activity"

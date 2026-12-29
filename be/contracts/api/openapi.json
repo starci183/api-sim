@@ -2419,6 +2419,42 @@
         ]
       }
     },
+    "/_sim/stream": {
+      "get": {
+        "operationId": "control.stream",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "last-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Frames that say what changed; the reads hold what it is."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "SimActivity"
+        ]
+      }
+    },
     "/_sim/vendors": {
       "get": {
         "operationId": "control.listVendors",

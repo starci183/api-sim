@@ -4,6 +4,7 @@ import type { MetaChatApp, MetaPhoneConversation, MetaPhonePost } from "@/module
 const attachment = z.object({ type: z.string(), url: z.string() })
 
 const STATE = z.object({
+    pages: z.array(z.object({ id: z.string() })),
     conversations: z.array(
         z.object({
             id: z.string(),
@@ -46,6 +47,9 @@ const STATE = z.object({
         }),
     ),
 })
+
+/** The Page the state is of, which is another for each shop. */
+export const metaPageIdOf = (data: unknown): string | undefined => STATE.safeParse(data).data?.pages[0]?.id
 
 /** The thread of one person in one chat app; nothing while they never wrote or the data is not read. */
 export const metaThreadOf = (data: unknown, app: MetaChatApp, personId: string): MetaPhoneConversation | undefined =>
