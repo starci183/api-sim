@@ -1,5 +1,5 @@
 // The form of a vendor action is made from its JSON Schema in fe/apps/web/src/modules/action-form. This runs that module
-// for every kind of field, then for every action of the five vendors on the data of a fresh simulator, and hands each
+// for every kind of field, then for every action of the six vendors on the data of a fresh simulator, and hands each
 // request to the schema and to the action of the back end itself. It also lays out webhook bodies (modules/webhook-text).
 import assert from "node:assert/strict"
 import { existsSync, readFileSync, statSync } from "node:fs"
@@ -248,6 +248,14 @@ const VENDORS = [
         seed: "zaloSeed",
         count: 4,
     },
+    {
+        id: "telegram",
+        actions: "telegram-action.policy.ts",
+        list: "TELEGRAM_ACTIONS",
+        seedFile: "telegram-seed.policy.ts",
+        seed: "telegramSeed",
+        count: 5,
+    },
 ]
 
 const emitted = new Set<string>()
@@ -256,7 +264,10 @@ const contextOf = (state: unknown, vendor: string) => {
     let sent = 0
     return {
         state,
-        settings: { webhookUrl: "http://app.example.test/webhook", values: {} },
+        settings: {
+            webhookUrl: "http://app.example.test/webhook",
+            values: { botUsername: "sample_bot", privacyMode: "true" },
+        },
         profiles: PROFILES,
         origin: "http://127.0.0.1:4999",
         now: () => new Date(NOW),
@@ -274,6 +285,7 @@ const contextOf = (state: unknown, vendor: string) => {
         probe: async () => null,
         screenUrl: (screen: string) => `http://127.0.0.1:4900${screen}`,
         after: () => undefined,
+        wake: () => undefined,
     }
 }
 
@@ -566,6 +578,41 @@ await test("zalo.template-delivered: a message that already arrived is not offer
     assert.deepEqual(fill("zalo.template-delivered", state).body, { messageId: "t-2" })
 })
 
+await test("telegram.messages: a group or the private chat of the person, whose messages alone can be answered", async () => {
+    const id = "telegram.messages"
+    const entry = real.get(id)
+    assert.ok(entry)
+    const state = seedOf(id)
+    const fields = fieldsOf(entry.form)
+    const offered = (name: string, values: Values) => {
+        const field = fields.find((each) => each.name === name)
+        assert.ok(field)
+        return optionsOf(field, fields, values, startOn(state)).map((each) => each.value)
+    }
+    const [group = ""] = offered("chatId", {})
+    assert.deepEqual([offered("chatId", {}).length, group.startsWith("-")], [1, true])
+    const own = offered("replyToId", { profileId: "p-an", chatId: "" })
+    const inGroup = offered("replyToId", { profileId: "p-an", chatId: group })
+    assert.ok(own.length > 0 && inGroup.length > 0 && !own.some((each) => inGroup.includes(each)))
+    assert.deepEqual(offered("replyToId", { profileId: "p-chi", chatId: "" }), [])
+    await accept(id, state, { replyToId: own[0] ?? "" })
+    await accept(id, seedOf(id), { chatId: group, replyToId: inGroup[0] ?? "" })
+    await accept(id, seedOf(id), { text: "", image: "true" })
+    assert.deepEqual(fill(id, state, { text: "" }).problems, { text: "required" })
+})
+await test("telegram.press: only the buttons that tell the bot something are offered", () => {
+    const button = (id: string, kind: string) => ({ id, text: id, kind, value: "v" })
+    const chat = (id: string, botStatus: string, buttons: ReadonlyArray<object>) => ({
+        id,
+        botStatus,
+        messages: [{ id: "1", buttons }],
+    })
+    const chats = [
+        chat("1", "kicked", [button("1.0.0", "callback")]),
+        chat("2", "member", [button("2.0.0", "url"), button("2.0.1", "callback")]),
+    ]
+    assert.deepEqual(fill("telegram.press", { bots: [{ id: "bot-1", chats }] }).body.buttonId, "2.0.1")
+})
 // Why an action made no webhook, asked of the vendors' real actions: each reason has its words in both languages.
 /** Sends one form and names the reason, with what the reader is told to call. */
 const silence = async (id: string, change: (state: Record<string, unknown>) => object, changes: Values = {}) => {
@@ -635,6 +682,17 @@ await test("zalo.follow: a customer already in that state changed nothing", asyn
     const said = await silence("zalo.follow", () => ({}), { following: "true" })
     assert.equal(said.reason, "zalo.follow")
 })
+await test("telegram: what the bot is not told says why", async () => {
+    const inGroup = { chatId: fill("telegram.membership", seedOf("telegram.membership")).values.groupId ?? "" }
+    assert.equal((await silence("telegram.messages", () => ({}), inGroup)).reason, "skipped.privacy")
+    assert.equal((await silence("telegram.membership", () => ({}))).reason, "skipped.unchanged")
+    for (const skipped of ["queued", "absent", "filtered"]) {
+        const outcome = { deliveryIds: [], result: { skipped } }
+        const done = { vendor: "telegram", actionId: "telegram.messages", body: {}, state: {}, webhookUrl: "" }
+        const { reason } = form.silenceOf({ ...done, outcome })
+        for (const language of ["vi", "en"]) assert.ok(silentWords(language, reason), reason)
+    }
+})
 await test("an empty address is the reason at each vendor that sends to the settings, and SePay's own reasons stay", () => {
     const done = { body: {}, state: {}, webhookUrl: "" }
     for (const actionId of ["sepay.transfers", "meta.messages", "tiktok.revoke", "zalo.messages"]) {
@@ -667,6 +725,9 @@ await test("body: what is not JSON, cut short or empty comes back as it is", () 
     for (const body of ["", "OK", '{"a": 1, "b', "<p>x</p>", '"one"']) assert.equal(laidOutBody(body), body)
 })
 await test("facts: read from what was sent, empty when it does not say", () => {
+    const pressed = factsOf('{"callback_query":{"from":{"first_name":"An"},"data":"menu"}}', {})
+    const pictured = factsOf('{"message":{"from":{"first_name":"An"},"caption":"Ao nay"}}', {})
+    assert.deepEqual([pressed.personName, pressed.text, pictured.text], ["An", "menu", "Ao nay"])
     const transfer = factsOf('{"transferAmount":250000,"content":"DH1042"}', {})
     assert.deepEqual([transfer.amount, transfer.text, transfer.personId], ["250000", "DH1042", ""])
     const comment =
@@ -699,7 +760,7 @@ await test("words: both languages have the same ones, none empty", () => {
         for (const each of pathsIn(words)) assert.notEqual(wordAt(words, each.split(".")), "", each)
 })
 for (const [language, words] of languages) {
-    await test(`words ${language}: every action, field and fixed choice of the five vendors`, () => {
+    await test(`words ${language}: every action, field and fixed choice of the six vendors`, () => {
         const missing = [...real].flatMap(([id, { form: action }]) => {
             const [vendor = "", name = ""] = id.split(".")
             const own = ["actions", vendor, name]

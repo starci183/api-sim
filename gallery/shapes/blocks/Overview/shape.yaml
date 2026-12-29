@@ -19,7 +19,7 @@ parts:
     pick: none
     why: Ba bước chỉ còn ở lần đầu, mỗi bước một dòng có trạng thái hoặc nút
   vendors:
-    title: Năm hãng
+    title: Sáu hãng
     actions: [Chép địa chỉ, Mở hãng]
     component: DataTable
     pick: list-table.choose.role:table

@@ -1,5 +1,5 @@
 /** The id of a vendor, spelled here because the types stand below the configuration. */
-type OverviewVendorId = "sepay" | "meta" | "google" | "tiktok" | "zalo"
+type OverviewVendorId = "sepay" | "meta" | "google" | "tiktok" | "zalo" | "telegram"
 
 /** Send a webhook again. */
 interface ReplayCommand {

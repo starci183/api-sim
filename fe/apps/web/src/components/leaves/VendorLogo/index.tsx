@@ -1,4 +1,11 @@
-import { BrandMark, CHANNEL_LOGOS, facebookLogo, tiktokLogo, type IconSource } from "@starci/grammar/common"
+import {
+    BrandMark,
+    CHANNEL_LOGOS,
+    facebookLogo,
+    telegramLogo,
+    tiktokLogo,
+    type IconSource,
+} from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
 import { SEPAY_LOGO } from "./sepay"
@@ -34,6 +41,7 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
             </>
         ),
     },
+    telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
 }
 
 /**
@@ -65,4 +73,5 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     google: () => <VendorLogo vendor="google" size={ICON_SIZE} />,
     tiktok: () => <VendorLogo vendor="tiktok" size={ICON_SIZE} />,
     zalo: () => <VendorLogo vendor="zalo" size={ICON_SIZE} />,
+    telegram: () => <VendorLogo vendor="telegram" size={ICON_SIZE} />,
 }

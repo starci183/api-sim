@@ -8,7 +8,7 @@ purpose: Người tích hợp đi giữa các nơi của công cụ trên màn h
 parts:
   places:
     title: Các nơi, chia ba nhóm
-    shows: Tổng quan và Nhật ký, năm hãng với logo, Kết nối AI
+    shows: Tổng quan và Nhật ký, sáu hãng với logo, Kết nối AI
     actions: [Mở một nơi]
     component: Sidebar
     pick: "sidebar.choose.places:sidebar"

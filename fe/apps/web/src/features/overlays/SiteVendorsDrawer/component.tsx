@@ -66,7 +66,7 @@ const SiteVendorsDrawerFace = ({ props, on }: SiteVendorsDrawerBaseProps): React
     </Drawer>
 )
 
-/** The five vendors in a sheet from the foot of the phone: which one has no webhook yet, and which one is set to fail. */
+/** The six vendors in a sheet from the foot of the phone: which one has no webhook yet, and which one is set to fail. */
 export const SiteVendorsDrawerBase = (props: SiteVendorsDrawerBaseProps): ReactElement => (
     <SiteVendorsDrawerFace {...props} />
 )

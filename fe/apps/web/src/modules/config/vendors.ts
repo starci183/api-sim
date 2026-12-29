@@ -1,5 +1,5 @@
-/** The five simulated vendors: the ids the control API knows. */
-export const VENDOR_IDS = ["sepay", "meta", "google", "tiktok", "zalo"] as const
+/** The six simulated vendors: the ids the control API knows. */
+export const VENDOR_IDS = ["sepay", "meta", "google", "tiktok", "zalo", "telegram"] as const
 
 /** One simulated vendor's id. */
 export type VendorId = (typeof VENDOR_IDS)[number]
@@ -11,6 +11,7 @@ export const VENDOR_NAMES: Readonly<Record<VendorId, string>> = {
     google: "Google",
     tiktok: "TikTok",
     zalo: "Zalo",
+    telegram: "Telegram",
 }
 
 /** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */

@@ -4,7 +4,7 @@ title: Tấm Hãng trên điện thoại
 area: frame
 source: fe/apps/web/src/features/overlays/SiteVendorsDrawer
 at: /overview
-purpose: Người dùng điện thoại chọn một trong năm hãng, và thấy hãng nào chưa điền webhook hay đang bật lỗi.
+purpose: Người dùng điện thoại chọn một trong sáu hãng, và thấy hãng nào chưa điền webhook hay đang bật lỗi.
 parts:
   vendors:
     title: Năm hãng với logo, tình trạng webhook và chế độ lỗi

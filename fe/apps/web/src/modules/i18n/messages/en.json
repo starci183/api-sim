@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
       "headline": "A tool to test\nAPIs and webhooks",
-      "description": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data, to test the APIs and webhooks of your app.",
-      "lead": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data.",
+      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data, to test the APIs and webhooks of your app.",
+      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data.",
       "open": "Open the tool",
       "readDocs": "Read the docs",
       "header": {
@@ -21,7 +21,7 @@
         "license": "MIT license"
       },
       "samples": {
-        "label": "Five vendors",
+        "label": "Six vendors",
         "tabs": "Choose a vendor",
         "previous": "Previous vendors",
         "next": "Next vendors",
@@ -34,7 +34,8 @@
           "meta": "Sign-in, messages, comments, posts, lead forms; notices of new messages, comments and leads",
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
-          "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows"
+          "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -148,7 +149,7 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Five vendors",
+      "vendorsTitle": "Six vendors",
       "shared": "Sample data is shared by everyone on this install.",
       "columns": {
         "vendor": "Vendor",
@@ -199,7 +200,7 @@
       "everyVendor": "All vendors",
       "search": "Search by target",
       "clearSearch": "Clear search",
-      "failedOnly": "Failures\u00a0only",
+      "failedOnly": "Failures only",
       "loadOlder": "Load older lines",
       "caption": "Lines: {count}, newest first",
       "noMatch": "No line matches the filters.",
@@ -269,7 +270,8 @@
           "requestJson": "{method}, JSON body",
           "requestText": "{method}, text body",
           "requestEmpty": "{method}, no body"
-        }
+        },
+        "note": "Note from api-sim"
       },
       "blocks": {
         "requestHeaders": "Sent headers",
@@ -545,6 +547,15 @@
         "appSecret": "App secret key",
         "oaSecretKey": "OA secret key",
         "signaturePrefix": "Signature prefix"
+      }
+    },
+    "telegram": {
+      "fields": {
+        "botToken": "Bot token",
+        "botName": "Bot name",
+        "botUsername": "Bot username",
+        "privacyMode": "Privacy mode in groups",
+        "webhookSecretToken": "Webhook secret token"
       }
     }
   },
@@ -940,6 +951,84 @@
           "label": "Report delivery",
           "fields": {}
         }
+      },
+      "telegram": {
+        "messages": {
+          "label": "Send a message",
+          "role": "Customer writing to the bot",
+          "fields": {
+            "chatId": {
+              "label": "Where",
+              "none": "Private chat with the bot"
+            },
+            "replyToId": {
+              "label": "Reply to",
+              "none": "None, a new message"
+            },
+            "text_image": {
+              "label": "Text with the picture"
+            },
+            "image": {
+              "label": "Send a picture",
+              "hint": "The bot gets a picture instead of a text."
+            },
+            "picture": {
+              "label": "Your own picture",
+              "hint": "The sample is sent when none is chosen. 1 MB at most."
+            }
+          }
+        },
+        "press": {
+          "label": "Press a button",
+          "role": "Customer pressing a button of the bot",
+          "fields": {
+            "buttonId": {
+              "label": "Button"
+            },
+            "profileId": {
+              "label": "Who presses"
+            }
+          }
+        },
+        "start": {
+          "label": "Start the bot",
+          "role": "Customer opening the bot",
+          "fields": {
+            "payload": {
+              "label": "Parameter of the link",
+              "hint": "What follows ?start= in the link to the bot: letters, digits, _ and -."
+            }
+          }
+        },
+        "membership": {
+          "label": "Add or remove",
+          "role": "Member of the group",
+          "fields": {
+            "groupId": {
+              "label": "Group"
+            },
+            "isMember": {
+              "label": "What to do",
+              "choices": {
+                "true": "Add the bot",
+                "false": "Remove the bot"
+              }
+            }
+          }
+        },
+        "block": {
+          "label": "Block the bot",
+          "role": "Customer who opened the bot",
+          "fields": {
+            "isBlocked": {
+              "label": "What the customer does",
+              "choices": {
+                "true": "Block",
+                "false": "Unblock"
+              }
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1044,7 +1133,11 @@
     },
     "options": {
       "openedAt": "Opened at {time}",
-      "mainCalendar": "{name} (main calendar)"
+      "mainCalendar": "{name} (main calendar)",
+      "said": "{person}: {text}",
+      "bot": "Bot",
+      "picture": "Picture or file",
+      "button": "{text} (message {message})"
     },
     "lacks": {
       "sepay": {
@@ -1074,6 +1167,11 @@
       "zalo": {
         "signInRequests": "Your app has not opened the Zalo permission page yet.",
         "templateMessages": "No template message of the app is waiting for a report."
+      },
+      "telegram": {
+        "bots_chats": "The bot is in no group yet.",
+        "bots_chats_messages": "This chat has no messages yet.",
+        "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
       }
     },
     "problems": {
@@ -1109,7 +1207,12 @@
         "any": "This tells the app nothing.",
         "skipped": {
           "event-type": "The settings send the other kind of transfer only. Change \"Transactions sent\" in the settings, then do this again.",
-          "no-code": "The note has no payment code. Add one, or turn off \"Skip without a payment code\" in the settings."
+          "no-code": "The note has no payment code. Add one, or turn off \"Skip without a payment code\" in the settings.",
+          "queued": "The bot has no webhook. The update waits for the app to call getUpdates.",
+          "privacy": "Privacy mode is on, so in a group the bot sees only commands, mentions of it and replies to it. Mention the bot, or turn the mode off in the settings.",
+          "absent": "The bot is no longer in this chat, so it hears nothing.",
+          "filtered": "The app did not ask for this kind of update. Add it to allowed_updates in setWebhook or getUpdates.",
+          "unchanged": "The bot was already in this state, so Telegram sends nothing."
         },
         "meta": {
           "unsubscribed": "The app has not subscribed this Page to {field}. The app needs to call POST /{page}/subscribed_apps with subscribed_fields={field}, then do this again.",
@@ -1352,13 +1455,29 @@
         "unfollow": {
           "title": "Customer unfollowed the OA"
         }
+      },
+      "telegram": {
+        "message": {
+          "title": "Customer message",
+          "text": "Customer wrote: {text}",
+          "from": "From {person}: {text}"
+        },
+        "callback_query": {
+          "title": "Button pressed",
+          "text": "Button pressed: {text}",
+          "from": "{person} pressed: {text}"
+        },
+        "my_chat_member": {
+          "title": "Bot added, removed or blocked"
+        }
       }
     },
     "notice": {
       "title": "No webhook address yet",
       "description": {
         "sepay": "SePay has nowhere to send. Transfers are still recorded, but the app receives nothing.",
-        "other": "{vendor} has nowhere to send. What you do is still recorded, but the app receives nothing."
+        "other": "{vendor} has nowhere to send. What you do is still recorded, but the app receives nothing.",
+        "telegram": "The app sets the address with setWebhook, or you fill it in here. Without an address the app gets updates with getUpdates."
       },
       "label": "Webhook address",
       "hint": "Where your app receives webhooks.",
@@ -1375,7 +1494,7 @@
       "real": "As real",
       "fast": "60 times faster",
       "time": "Simulated time {time}",
-      "timeHint": "Moving the time sends the retries that come due. All five vendors share this clock.",
+      "timeHint": "Moving the time sends the retries that come due. All six vendors share this clock.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
       "hours": "Hours ahead",
@@ -1399,6 +1518,7 @@
       "address": "Webhook address",
       "addressHint": "Left empty, {vendor} sends nothing.",
       "addressHintGoogle": "Google sends to the address the app gives when it starts watching, not to this one.",
+      "addressHintTelegram": "The app sets this address with setWebhook. Leave it empty and the app gets updates with getUpdates.",
       "badUrl": "The address must start with http:// or https://",
       "save": "Save settings",
       "saved": "{vendor}'s settings are saved",
@@ -1430,6 +1550,12 @@
           "oaSecretKey": "Used to make x-zevent-signature.",
           "signaturePrefix": "Puts mac= before the signature.",
           "appSecret": "The app uses it to get a token."
+        },
+        "telegram": {
+          "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
+          "botUsername": "Without the @ in front.",
+          "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
+          "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
         }
       }
     }

@@ -86,8 +86,10 @@ type RestProps = {
     readonly codeLabels: Partial<CodeBlockLabels>
 }
 
-/** The five rows drawn as bones while the first read waits. */
-const PLACEHOLDER: ReadonlyArray<OverviewRow> = (["sepay", "meta", "google", "tiktok", "zalo"] as const).map((id) => ({
+/** The six rows drawn as bones while the first read waits. */
+const PLACEHOLDER: ReadonlyArray<OverviewRow> = (
+    ["sepay", "meta", "google", "tiktok", "zalo", "telegram"] as const
+).map((id) => ({
     id,
     name: id,
     path: "",
@@ -161,7 +163,7 @@ const Steps = (props: StepsProps): ReactElement | null => {
     )
 }
 
-/** The five vendors under their title, after the one line that says their data is shared. */
+/** The six vendors under their title, after the one line that says their data is shared. */
 const Vendors = (props: VendorsProps): ReactElement => (
     <Section title={props.words.vendors}>
         <Stack gap="inline">
@@ -249,5 +251,5 @@ const OverviewView = (props: OverviewBaseProps): ReactElement => (
     />
 )
 
-/** What needs a look, the five vendors, the door to an AI and the table that redirects the real hosts. */
+/** What needs a look, the six vendors, the door to an AI and the table that redirects the real hosts. */
 export const OverviewBase = (props: OverviewBaseProps): ReactElement => <OverviewView {...props} />
