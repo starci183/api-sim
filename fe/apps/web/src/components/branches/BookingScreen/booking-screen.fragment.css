@@ -1,0 +1,475 @@
+/* The look of Booking.com's hotel app and guest side: the company's navy and blue, on the screen of an iPhone (390 by 780). */
+.booking-screen {
+    --booking-screen-navy: #003580;
+    --booking-screen-blue: #0071c2;
+    --booking-screen-red: #c00;
+    --booking-screen-grey: #f2f2f2;
+    --booking-screen-line: #e6e6e6;
+    --booking-screen-text: #262626;
+    --booking-screen-muted: #6b6b6b;
+    --booking-screen-green: #008009;
+    --booking-screen-gold: #a86b00;
+
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--booking-screen-grey);
+    color: var(--booking-screen-text);
+    font-size: 15px;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.booking-screen button,
+.booking-screen summary {
+    cursor: pointer;
+    font: inherit;
+}
+
+.booking-screen__nav {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 50px 12px 10px;
+    background: var(--booking-screen-navy);
+    color: #fff;
+}
+
+.booking-screen__nav button,
+.booking-screen__nav summary {
+    border: 0;
+    background: none;
+    color: #fff;
+}
+
+.booking-screen__side {
+    min-width: 56px;
+}
+
+.booking-screen__title {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+}
+
+.booking-screen__title small {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.booking-screen__top-tabs {
+    display: flex;
+    background: var(--booking-screen-navy);
+    color: #fff;
+}
+
+.booking-screen__top-tabs > * {
+    flex: 1;
+}
+
+.booking-screen__top-tab {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: inherit;
+    text-align: center;
+}
+
+.booking-screen__top-tab[aria-current="page"] {
+    border-bottom-color: #fff;
+    font-weight: 700;
+}
+
+.booking-screen__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.booking-screen__foot {
+    display: flex;
+    padding: 6px 0 26px;
+    border-top: 1px solid var(--booking-screen-line);
+    background: #fff;
+}
+
+.booking-screen__foot > * {
+    flex: 1;
+}
+
+.booking-screen__foot-item {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--booking-screen-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.booking-screen__foot-item[aria-current="page"] {
+    color: var(--booking-screen-blue);
+    font-weight: 700;
+}
+
+.booking-screen__off summary {
+    list-style: none;
+    opacity: 0.45;
+}
+
+.booking-screen__off summary::-webkit-details-marker {
+    display: none;
+}
+
+.booking-screen__notice {
+    position: absolute;
+    right: 24px;
+    bottom: 110px;
+    left: 24px;
+    z-index: 2;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--booking-screen-text);
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    animation: booking-screen-notice 2.5s forwards;
+}
+
+@keyframes booking-screen-notice {
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.booking-screen__chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px;
+    scrollbar-width: none;
+}
+
+.booking-screen__chip {
+    display: block;
+    flex: none;
+    padding: 6px 12px;
+    border: 1px solid #c9c9c9;
+    border-radius: 16px;
+    background: #fff;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.booking-screen__chip input {
+    position: absolute;
+    opacity: 0;
+}
+
+.booking-screen__chip:has(input:checked) {
+    border-color: var(--booking-screen-blue);
+    color: var(--booking-screen-blue);
+    font-weight: 700;
+}
+
+/* With no chip chosen everything stands; with some, only theirs. */
+.booking-screen__scroll:has(.booking-screen__chip input:checked) > div[data-chip] {
+    display: none;
+}
+
+.booking-screen .booking-screen__scroll:has([data-filter="bookings"]:checked) > div[data-chip="bookings"],
+.booking-screen .booking-screen__scroll:has([data-filter="cancellations"]:checked) > div[data-chip="cancellations"],
+.booking-screen .booking-screen__scroll:has([data-filter="modifications"]:checked) > div[data-chip="modifications"],
+.booking-screen .booking-screen__scroll:has([data-filter="reviews"]:checked) > div[data-chip="reviews"] {
+    display: block;
+}
+
+.booking-screen__scroll:has([data-filter="unanswered"]:checked) > [data-answered="true"] {
+    display: none;
+}
+
+.booking-screen__day {
+    padding: 8px 14px 4px;
+    color: var(--booking-screen-muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.booking-screen__card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: calc(100% - 24px);
+    margin: 0 12px 8px;
+    padding: 12px;
+    border: 1px solid var(--booking-screen-line);
+    border-radius: 4px;
+    background: #fff;
+    color: inherit;
+    text-align: left;
+}
+
+.booking-screen__card-head {
+    color: var(--booking-screen-green);
+    font-weight: 700;
+}
+
+.booking-screen__card-head[data-chip="cancellations"],
+.booking-screen__card-head[data-status="cancelled"] {
+    color: var(--booking-screen-red);
+}
+
+.booking-screen__card-head[data-chip="modifications"],
+.booking-screen__card-head[data-chip="reviews"],
+.booking-screen__card-head[data-status="modified"] {
+    color: var(--booking-screen-gold);
+}
+
+.booking-screen__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.booking-screen__muted {
+    color: var(--booking-screen-muted);
+    font-size: 14px;
+}
+
+.booking-screen__muted[data-tone="danger"] {
+    color: var(--booking-screen-red);
+}
+
+.booking-screen__total {
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.booking-screen__section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 14px;
+    background: #fff;
+}
+
+.booking-screen__heading {
+    font-size: 16px;
+}
+
+.booking-screen__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-bottom: 1px solid var(--booking-screen-line);
+    background: #fff;
+    color: inherit;
+    text-align: left;
+}
+
+.booking-screen__row[data-enter="true"],
+.booking-screen__bubble[data-enter="true"] {
+    animation: booking-screen-enter 0.3s ease-out;
+}
+
+@keyframes booking-screen-enter {
+    from {
+        transform: translateX(24px);
+        opacity: 0;
+    }
+}
+
+.booking-screen__grow {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.booking-screen__grow > * {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.booking-screen__counts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-bottom: 8px;
+    background: var(--booking-screen-line);
+}
+
+.booking-screen__count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 4px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.booking-screen__count b {
+    font-size: 22px;
+}
+
+.booking-screen__button {
+    padding: 11px 14px;
+    border: 1px solid var(--booking-screen-blue);
+    border-radius: 4px;
+    background: var(--booking-screen-blue);
+    color: #fff;
+    font-weight: 700;
+}
+
+.booking-screen__button[data-look="danger"] {
+    border-color: var(--booking-screen-red);
+    background: var(--booking-screen-red);
+}
+
+.booking-screen__button[data-look="line"] {
+    background: #fff;
+    color: var(--booking-screen-blue);
+}
+
+.booking-screen__score {
+    flex: none;
+    min-width: 40px;
+    padding: 9px 8px;
+    border-radius: 4px 4px 4px 0;
+    background: var(--booking-screen-navy);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+}
+
+.booking-screen__empty {
+    padding: 64px 24px;
+    color: var(--booking-screen-muted);
+    text-align: center;
+}
+
+.booking-screen__toggle {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--booking-screen-line);
+    background: #fff;
+    font-size: 14px;
+}
+
+.booking-screen__bubbles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 14px;
+    list-style: none;
+}
+
+.booking-screen__bubble {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    max-width: 78%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--booking-screen-line);
+}
+
+.booking-screen__bubble[data-mine="true"] {
+    align-self: flex-end;
+    border: 1px solid #383838;
+    background: #383838;
+    color: #fff;
+}
+
+.booking-screen__bubble small {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.booking-screen__composer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px 30px;
+    border-top: 1px solid var(--booking-screen-line);
+    background: #fff;
+}
+
+.booking-screen__composer > :last-child:not(button) {
+    flex: 1;
+}
+
+.booking-screen__input {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.booking-screen__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.booking-screen__error {
+    color: var(--booking-screen-red);
+    font-size: 14px;
+}
+
+.booking-screen__over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    background: rgb(0 0 0 / 45%);
+}
+
+.booking-screen__sheet {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 20px 16px 34px;
+    border: 0;
+    border-radius: 12px 12px 0 0;
+    background: #fff;
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .booking-screen__row[data-enter="true"],
+    .booking-screen__bubble[data-enter="true"] {
+        animation: none;
+    }
+}

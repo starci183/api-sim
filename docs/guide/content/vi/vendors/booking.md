@@ -64,9 +64,13 @@ Câu trả lời là `{"jwt","ruid"}`; gửi `application/xml` cũng được. T
 
 Với `oauth`, bản giả lập gửi `grant_type=client_credentials` cùng hai giá trị thông báo đến token URL của bạn, lấy `access_token` trong câu trả lời rồi gửi thông báo kèm Bearer đó. Chỉ mã 200 mới tính là đã nhận.
 
+## Preview
+
+Mở **Booking.com**, tab **Preview**: app khách sạn trong khung điện thoại, và phía **Khách** ở nút chuyển. Cột bên có nút đặt phòng; đổi số đêm, huỷ, viết đánh giá và duyệt câu trả lời nằm ở mục **Việc khác** của đơn hay đánh giá đang mở. Trả lời khách và trả lời đánh giá là việc của ứng dụng bạn đang thử, qua lời gọi. Mục bị làm mờ là mục chưa có trong bản mô phỏng.
+
 ## Hành động
 
-Mở **Booking.com**, tab **Làm thử**. Script thì gọi `POST /_sim/booking/<tên>`:
+Script gọi `POST /_sim/booking/<tên>`:
 
 | Tên             | Body                                                                | Việc xảy ra                           |
 | --------------- | ------------------------------------------------------------------- | ------------------------------------- |
@@ -94,9 +98,11 @@ Tài liệu không nói hoặc tự mâu thuẫn ở các điểm sau, api-sim c
 - Lịch gửi lại thông báo (sau 1, 5 và 30 phút) và thời gian chờ 10 giây.
 - Token không được ký thật, không có danh sách khoá để kiểm.
 - Email của khách kết thúc bằng `guest.example.test`.
+- Trên Preview, giá tính bằng VND; ô "Stay-overs" luôn là 0; hai ô "Check-ins" và "Check-outs" đếm mọi đơn chưa huỷ, không theo ngày.
+- Form đổi số đêm và viết đánh giá là form của api-sim đặt trong khung app, không phải màn hình của Booking.com.
 
 ## Còn thiếu
 
 Namespace XML: câu trả lời do api-sim tự tạo không có namespace; câu trả lời cho xác nhận đã nhận lặp lại đúng namespace ứng dụng đã gửi.
 
-Tìm tin nhắn, gắn nhãn và tệp đính kèm, tổng hợp đơn đặt phòng, chữ ký của thông báo (dự kiến từ 2027), thông báo thanh toán, dữ liệu thẻ, phòng, giá, lịch trống, nội dung và khuyến mãi. Không có màn hình nào bắt chước Booking.com.
+Tìm tin nhắn, gắn nhãn và tệp đính kèm, tổng hợp đơn đặt phòng, chữ ký của thông báo (dự kiến từ 2027), thông báo thanh toán, dữ liệu thẻ, phòng, giá, lịch trống, nội dung và khuyến mãi.

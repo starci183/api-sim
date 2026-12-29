@@ -20,7 +20,7 @@ const NEW_ACTIONS: Readonly<Record<string, string>> = {
 /** Sales Hub: the grid of a table, or one record with the list beside it. */
 export const DynamicsPage = (props: DynamicsPageProps): ReactElement | null => {
     const { desk, kind, row, newRowIds } = props.props
-    if (desk.state === null) return null
+    if (desk.state?.vendor !== "dynamics365") return null
     const { data, words, shown } = desk.state
     const table = kind.id
     const records = data.tables[table] ?? []

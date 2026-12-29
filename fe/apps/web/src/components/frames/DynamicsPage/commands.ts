@@ -14,7 +14,7 @@ export const commandsOf = (
     rowId: string,
     jobs: ReadonlyArray<DeskJob>,
 ): ReadonlyArray<DynamicsCommand> => {
-    const words = props.props.desk.state?.words ?? {}
+    const words = props.props.desk.state?.vendor === "dynamics365" ? props.props.desk.state.words : {}
     const press = (job: DeskJob) => () => props.on.press(rowId, job)
     const close = (outcome: string) => () => props.on.ask("dynamics365.close", { opportunityId: rowId, outcome })
     const makers: Readonly<Record<string, (job: DeskJob) => DynamicsCommand>> = {

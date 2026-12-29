@@ -1,12 +1,13 @@
-import { BookingPage } from "@/features/pages/BookingPage"
+import type { Metadata } from "next"
+import { setupMetadata, VendorSetupPage } from "@/features/pages/VendorSetupPage"
 
 /** The document title of this page. */
-export { bookingPageMetadata as generateMetadata } from "@/features/pages/BookingPage"
+export const generateMetadata = (): Metadata => setupMetadata("booking")
 
 /** What the address carries. */
 type PageProps = { readonly searchParams: Promise<Record<string, string | ReadonlyArray<string> | undefined>> }
 
 /** The route's page slot. */
-const Page = (props: PageProps) => <BookingPage searchParams={props.searchParams} />
+const Page = (props: PageProps) => <VendorSetupPage vendor="booking" searchParams={props.searchParams} />
 
 export default Page

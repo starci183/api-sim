@@ -64,9 +64,13 @@ A reservation stays in its queue until it is acknowledged. After 30 minutes with
 
 With `oauth`, the simulator posts `grant_type=client_credentials` with the two notification values to your token URL, takes `access_token` from the answer and sends the notification with it as a Bearer. Only 200 counts as taken.
 
+## Preview
+
+Open **Booking.com**, tab **Preview**: the hotel app in a phone, and the **Guest** side on the switch. The side column books a room; changing the nights, cancelling, reviewing and approving a reply stand under **Other jobs** for the open booking or review. Answering a guest or a review is the work of the app you are testing, through its calls. A greyed entry is not in the simulation.
+
 ## Actions
 
-Open **Booking.com**, tab **Try it**. Scripts use `POST /_sim/booking/<name>`:
+Scripts use `POST /_sim/booking/<name>`:
 
 | Name            | Body                                                        | What it does                          |
 | --------------- | ----------------------------------------------------------- | ------------------------------------- |
@@ -94,6 +98,8 @@ The documentation is silent or disagrees with itself here, and api-sim picks one
 - The retries of a notification (after 1, 5 and 30 minutes) and its time limit of 10 seconds.
 - The token is not really signed, and there is no key list for it.
 - A guest's e-mail address ends in `guest.example.test`.
+- On Preview prices are in VND; "Stay-overs" is always 0; "Check-ins" and "Check-outs" count every booking that is not cancelled, whatever its day.
+- The forms for changing the nights and for reviewing are api-sim\'s own inside the frame of the app, not screens of Booking.com.
 
 ## Missing
 
