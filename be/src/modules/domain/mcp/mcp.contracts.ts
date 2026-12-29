@@ -59,6 +59,10 @@ export interface McpLogInput {
     readonly vendor?: string | undefined
     /** Only lines after this sequence. */
     readonly after?: number | undefined
+    /** Only lines whose target holds these words. */
+    readonly q?: string | undefined
+    /** True for only the failed lines. */
+    readonly failed?: boolean | undefined
     /** At most this many. */
     readonly limit?: number | undefined
 }

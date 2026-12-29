@@ -132,10 +132,12 @@ export class McpToolsService {
                 "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on.",
                 mcpLogInput,
                 annotations("read"),
-                ({ vendor, after, limit }) =>
+                ({ vendor, after, q, failed, limit }) =>
                     this.view.lines({
                         ...(vendor === undefined ? {} : { vendor }),
                         ...(after === undefined ? {} : { after }),
+                        ...(q === undefined ? {} : { q }),
+                        ...(failed === undefined ? {} : { failed }),
                         limit: limit ?? LOG_DEFAULT,
                     }),
             ),

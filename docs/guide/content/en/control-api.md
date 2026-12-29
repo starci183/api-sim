@@ -14,7 +14,7 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 | `POST /_sim/reset`                  | `{"vendor"?}`                                        | Back to sample data, keeping settings and webhook. Without `vendor`, profiles and clock reset too |
 | `GET /_sim/clock`                   |                                                      | `{now, offsetMs}`                                                                                 |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` or `{"reset": true}` | Move the clock and run what became due                                                            |
-| `GET /_sim/log`                     | `?vendor&kind=api\|webhook\|control&after&limit`     | Log; secrets masked, `limit` default 100, at most 2000                                            |
+| `GET /_sim/log`                     | filters, see [Log](#log)                             | Log; secrets masked, `limit` default 100, at most 2000                                            |
 | `POST /_sim/deliveries/<id>/replay` |                                                      | Send one delivery again                                                                           |
 | `GET /_sim/profiles`                |                                                      | List profiles                                                                                     |
 | `POST /_sim/profiles`               | `{"name", "email"?, "phone"?, "color"?}`             | Create a profile                                                                                  |
@@ -23,6 +23,26 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 | `POST /_sim/<vendor>/<action>`      | per action                                           | Do what a person does at the vendor; answers `{deliveryIds, result}`                              |
 
 The actions are listed on each vendor page.
+
+## Log
+
+`GET /_sim/log` answers `{entries, last}`: the lines oldest first and the sequence to send as `after` on the next read. The server keeps the last 2000 lines, in memory. Every parameter is optional and they narrow together.
+
+| Parameter | Effect                                                                                                                                                   |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vendor`  | Only lines of one vendor                                                                                                                                 |
+| `kind`    | Only `api`, `webhook` or `control` lines                                                                                                                 |
+| `q`       | Only lines whose `target` holds this text, at most 200 characters. Case, accents and outer spaces do not count; `%`, `_` and `\` are ordinary characters |
+| `failed`  | `true`: only failed lines, meaning a named `failure`, no answer (`status` is null) or a status of 400 or more                                            |
+| `after`   | Only lines after this sequence, oldest first                                                                                                             |
+| `before`  | Only lines before this sequence                                                                                                                          |
+| `limit`   | At most this many, 100 when absent                                                                                                                       |
+
+Without `after` you get the newest matching lines. To read older ones, send `before` with the sequence of the first line you have, until `entries` is empty. To read newer ones, send `after` with `last`. New lines get higher sequences, so neither way skips or repeats a line. Only the target is searched, never headers or bodies.
+
+```sh
+curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/log?q=transfers&failed=true&limit=50"
+```
 
 ## Sign in from a script
 

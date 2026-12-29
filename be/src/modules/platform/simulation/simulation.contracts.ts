@@ -347,8 +347,8 @@ export interface SimulationDelivery {
     /** False when the retry waits are the simulator's own guess. */
     readonly scheduleIsPublished: boolean
     /**
-     * How many retries the vendor's schedule still has beyond those already scheduled; 0 once delivered or failed. While the
-     * last retry waits it is 0 too, and `nextAttemptAt` names that try.
+     * The retries still to come, the planned one (`nextAttemptAt`) included; 0 once delivered or failed. A retry leaves
+     * the number when it begins, so it never rises between two reads unless the delivery is sent again by hand.
      */
     readonly retriesLeft: number
 }

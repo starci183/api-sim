@@ -78,6 +78,15 @@ describe("McpToolsService.tools", () => {
         expect(view.lines).toHaveBeenCalledWith({ limit: 20 })
     })
 
+    it("passes the search and the failures of read_log on", async () => {
+        const { run, view } = await build()
+        view.lines.mockResolvedValue({ entries: [], last: 0 })
+
+        await run("read_log", { q: "orders", failed: true })
+
+        expect(view.lines).toHaveBeenCalledWith({ q: "orders", failed: true, limit: 20 })
+    })
+
     it("says nothing internal of an unexpected failure", async () => {
         const { run, setup } = await build()
         setup.time.mockRejectedValue(new Error("secret path /var/data"))

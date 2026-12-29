@@ -76,7 +76,7 @@ Thứ tự thường dùng: `list_vendors`, `set_webhook`, `run_action`, `read_l
 | `run_action`      | Làm việc người dùng làm ở hãng                                         |
 | `set_mode`        | Gửi trùng, chậm, lỗi hoặc hết hạn token; `normal` để trở lại           |
 | `set_retry_speed` | Gửi lại theo lịch thật hay lịch nhanh                                  |
-| `read_log`        | Nhật ký, lọc theo hãng và từ một số thứ tự                             |
+| `read_log`        | Nhật ký, lọc theo hãng, từ một số thứ tự, theo chữ trong đích (`q`) hoặc chỉ dòng lỗi (`failed`)                             |
 | `replay_webhook`  | Gửi lại một lần gửi                                                    |
 | `read_clock`      | Giờ giả lập                                                            |
 | `move_clock`      | Tua đồng hồ tới, hoặc về giờ thật                                      |

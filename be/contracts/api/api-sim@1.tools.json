@@ -119,6 +119,15 @@
                         "minimum": 0,
                         "maximum": 9007199254740991
                     },
+                    "q": {
+                        "description": "Only lines whose target holds these words, taken literally; case and accents ignored.",
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "failed": {
+                        "description": "True for only failed lines: a named failure, no answer, or a status of 400 or more.",
+                        "type": "boolean"
+                    },
                     "limit": {
                         "description": "At most this many lines.",
                         "default": 20,
