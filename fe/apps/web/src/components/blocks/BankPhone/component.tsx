@@ -1,11 +1,5 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BankBidvBook } from "@/components/composites/BankBidvBook"
-import { BankBidvCheck } from "@/components/composites/BankBidvCheck"
-import { BankBidvHome } from "@/components/composites/BankBidvHome"
-import { BankBidvLine } from "@/components/composites/BankBidvLine"
-import { BankBidvOrder } from "@/components/composites/BankBidvOrder"
-import { BankLens } from "@/components/composites/BankLens"
 import { BankTopBar } from "@/components/composites/BankTopBar"
 import { BankCamera } from "@/components/composites/BankCamera"
 import { BankDetail } from "@/components/composites/BankDetail"
@@ -27,8 +21,9 @@ import { BankPush } from "@/components/composites/BankPush"
 import { BankReceivers } from "@/components/composites/BankReceivers"
 import { BankScan } from "@/components/composites/BankScan"
 import { IosPhone } from "@/components/frames/IosPhone"
-import type { BankActions, BankId, BankLine, BankPhoneView, BankSection, BankStep } from "@/modules/types"
+import type { BankActions, BankPhoneView, BankSection } from "@/modules/types"
 import { BANK_PHONE } from "./classNames"
+import { OWN, Own } from "./own"
 import "./bank-phone.fragment.css"
 import "./bank-own.fragment.css"
 import "./bank-vietcombank.fragment.css"
@@ -65,49 +60,6 @@ const Section = ({ props, on, section }: SectionProps): ReactElement => {
     return <BankHome view={props} on={on} section={section} />
 }
 
-/** One line opened, and what it is drawn from. */
-type OwnLineProps = BankPhoneBaseProps & { readonly line: BankLine }
-
-/** Which bank draws its own screens. */
-type OwnProps = BankPhoneBaseProps & { readonly own: OwnBank }
-
-/** The screens of a bank drawn by composites of its own, where the shared ones do not have its shapes. */
-type OwnBank = {
-    readonly Home: (props: BankPhoneBaseProps) => ReactElement
-    readonly Order: (props: BankPhoneBaseProps) => ReactElement
-    readonly Check: (props: BankPhoneBaseProps) => ReactElement
-    readonly History: (props: BankPhoneBaseProps) => ReactElement
-    readonly Line: (props: OwnLineProps) => ReactElement
-}
-
-const OWN: Readonly<Partial<Record<BankId, OwnBank>>> = {
-    bidv: {
-        Home: ({ props, on }) => <BankBidvHome view={props} on={on} />,
-        Order: ({ props, on }) => <BankBidvOrder view={props} on={on} />,
-        Check: ({ props, on }) => <BankBidvCheck view={props} on={on} />,
-        History: ({ props, on }) => <BankBidvBook view={props} on={on} />,
-        Line: ({ props, on, line }) => <BankBidvLine view={props} on={on} line={line} />,
-    },
-}
-
-/** A screen of a bank that draws its own. */
-const Own = ({ props, on, own }: OwnProps): ReactElement => {
-    const stage: BankStep | "loading" = props.stage
-    if (stage === "scan") return <BankLens view={props} on={on} />
-    if (stage === "receivers") return <BankReceivers view={props} on={on} />
-    if (stage === "form") return <own.Order props={props} on={on} />
-    if (stage === "confirm") return <own.Check props={props} on={on} />
-    if (stage === "history") return <own.History props={props} on={on} />
-    if (stage === "detail" && props.detail !== undefined)
-        return (
-            <>
-                <own.History props={props} on={on} />
-                <own.Line props={props} on={on} line={props.detail} />
-            </>
-        )
-    return <own.Home props={props} on={on} />
-}
-
 /* Which part draws a screen is the bank's own choice, kept in its data. */
 const Camera = ({ props, on }: BankPhoneBaseProps): ReactElement =>
     props.theme.flow.scan === "camera" ? <BankCamera view={props} on={on} /> : <BankScan view={props} on={on} />
@@ -128,7 +80,7 @@ const History = ({ props, on }: BankPhoneBaseProps): ReactElement =>
 const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
     if (props.stage === "loading") return <output className={BANK_PHONE.muted}>{props.words.loading}</output>
     const own = OWN[props.theme.id]
-    if (own !== undefined && props.stage !== "receipt") return <Own props={props} on={on} own={own} />
+    if (own !== undefined && props.stage !== "receipt") return <Own view={props} on={on} own={own} />
     if (props.stage === "scan") return <Camera props={props} on={on} />
     if (props.stage === "receivers") return <BankReceivers view={props} on={on} />
     if (props.stage === "form") return <Order props={props} on={on} />
@@ -146,6 +98,16 @@ const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
     )
 }
 
+/* The list of banks is a bank's own page where it has one; every other sheet is the shared one. */
+const Sheet = ({ props, on }: BankPhoneBaseProps): ReactElement => {
+    const own = OWN[props.theme.id]
+    return props.sheet === "banks" && own?.Banks !== undefined ? (
+        <own.Banks view={props} on={on} />
+    ) : (
+        <BankSheet view={props} on={on} />
+    )
+}
+
 const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
     <Fragment reason="external: a bank app">
         <IosPhone
@@ -154,7 +116,7 @@ const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
             ink={
                 props.theme.isPaleTop &&
                 props.stage !== "scan" &&
-                !(OWN[props.theme.id] !== undefined && props.stage === "receipt") &&
+                !(OWN[props.theme.id]?.isDarkHead === true && props.stage === "receipt") &&
                 !(props.theme.head === "picture" && props.stage === "home")
                     ? "dark"
                     : undefined
@@ -178,7 +140,7 @@ const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
                     <BankPush view={props} receipt={props.receipt} />
                 ) : null}
                 {props.stage === "form" && props.isPadUp ? <BankPad view={props} on={on} /> : null}
-                {props.stage === "form" && props.sheet !== undefined ? <BankSheet view={props} on={on} /> : null}
+                {props.stage === "form" && props.sheet !== undefined ? <Sheet props={props} on={on} /> : null}
                 {props.isNoticeShown ? <BankNotice view={props} on={on} /> : null}
             </div>
         </IosPhone>

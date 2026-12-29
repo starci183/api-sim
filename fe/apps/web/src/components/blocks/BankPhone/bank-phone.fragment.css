@@ -95,10 +95,10 @@
 .bank-phone[data-bank="acb"] {
     --bank-phone-page: #f6f7fb;
     --bank-phone-main: #0038a9;
-    --bank-phone-button: #0070ff;
+    --bank-phone-button: #0038a9;
     --bank-phone-head: #f6f7fb;
     --bank-phone-head-ink: #10182b;
-    --bank-phone-radius: 10px;
+    --bank-phone-radius: 999px;
     --bank-phone-accent: #0070ff;
 }
 

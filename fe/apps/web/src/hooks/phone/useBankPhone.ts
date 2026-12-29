@@ -82,6 +82,11 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
             receipt,
             history,
             days: daysOf(history),
+            tabs: [
+                ["all", words.tabAll],
+                ["in", words.tabIn],
+                ["out", words.tabOut],
+            ],
             today: format.dateTime(new Date(book.instant()), {
                 day: "2-digit",
                 month: "2-digit",

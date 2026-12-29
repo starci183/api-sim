@@ -367,6 +367,8 @@ export interface BankView {
     readonly receipt: BankLine | undefined
     /** The newest first. */
     readonly history: ReadonlyArray<BankLine>
+    /** The tabs of a history that splits money in and out, with their names. */
+    readonly tabs: ReadonlyArray<readonly [BankTab, string]>
     /** The history, under the day each line was made. */
     readonly days: ReadonlyArray<BankDay>
     /** Today, day and time with seconds, by the time of api-sim. */
