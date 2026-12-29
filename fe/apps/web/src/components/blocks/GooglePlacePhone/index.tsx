@@ -4,6 +4,7 @@ import { useFormatter, useNow, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useArrivals, useGooglePlace } from "@/hooks/phone"
 import { useShops, useVendorAccount } from "@/hooks/sim"
+import { staticsUrl } from "@/modules/config"
 import { GooglePlacePhoneBase, type PlaceWords } from "./component"
 
 /** How full the battery of the phone is, in percent. */
@@ -26,6 +27,9 @@ const wordsOf = (t: ReturnType<typeof useTranslations<"phones.google">>): PlaceW
     loading: t("loading"),
     starOptions: [1, 2, 3, 4, 5].map((count) => t("stars", { count: String(count) })),
 })
+
+/** The shop the simulator comes with: it shows a drawn cover until one is chosen for it. */
+const BUILT_IN_SHOP = "tiem-mau"
 
 /** The shop's place on the map app, live: a review written here is one the app under test reads. */
 export const GooglePlacePhone = (): ReactElement | null => {
@@ -61,7 +65,7 @@ export const GooglePlacePhone = (): ReactElement | null => {
                 phone: account.phone,
                 description: account.description,
                 logo: account.logo,
-                cover: account.cover,
+                cover: account.cover ?? (shop?.id === BUILT_IN_SHOP ? `${staticsUrl()}/preview/shop-cover.webp` : null),
                 mean: reviews.length === 0 ? "" : meanText,
                 meanStars: Math.round(mean),
                 meanLabel: starsLabel(meanText),

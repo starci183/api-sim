@@ -47,8 +47,16 @@
 }
 
 .google-place-phone__cover {
+    display: grid;
+    place-items: center;
     height: 150px;
-    background: #dbe4ee;
+    color: #8ba3c7;
+    background: linear-gradient(160deg, #eef3fb, #dbe4f3);
+}
+
+.google-place-phone__cover svg {
+    width: 48px;
+    height: 48px;
 }
 
 .google-place-phone__cover img {

@@ -81,6 +81,8 @@
 
 .tiktok-phone__cell {
     display: flex;
+    position: relative;
+    overflow: hidden;
     align-items: flex-end;
     width: 100%;
     height: 172px;
@@ -90,7 +92,22 @@
     cursor: pointer;
 }
 
-/* The covers the videos of the data name by colour. */
+/* The still under the numbers, darkened so that white words stay readable on it. */
+.tiktok-phone__cell img,
+.tiktok-phone__film > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.62);
+}
+
+.tiktok-phone__cell span {
+    position: relative;
+}
+
+/* The colours the data names, under a still that has not come yet. */
 .tiktok-phone [data-cover] {
     background: #3a3b45;
 }

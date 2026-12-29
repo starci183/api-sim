@@ -4,10 +4,14 @@ import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { initialsOf, useArrivals, useTiktokShop } from "@/hooks/phone"
 import { useShops, useVendorAccount } from "@/hooks/sim"
+import { staticsUrl } from "@/modules/config"
 import { TikTokPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
+
+/** The still of a video, by the colour its data names for the cover. */
+const stillOf = (color: string): string => `${staticsUrl()}/preview/video-${color}.webp`
 
 /** The shop's page on the video app, live: a video the app under test posts moves in here. */
 export const TikTokPhone = (): ReactElement | null => {
@@ -43,6 +47,7 @@ export const TikTokPhone = (): ReactElement | null => {
                     id: video.id,
                     isNew: arrivals.isNew(video.id),
                     color: video.coverColor,
+                    still: stillOf(video.coverColor),
                     views: viewsOf(video.views),
                     label: t("watch", { title: video.title }),
                 })),
@@ -51,6 +56,7 @@ export const TikTokPhone = (): ReactElement | null => {
                         ? undefined
                         : {
                               color: film.coverColor,
+                              still: stillOf(film.coverColor),
                               title: film.title,
                               views: viewsOf(film.views),
                               likes: format.number(film.likes),

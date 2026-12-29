@@ -154,7 +154,9 @@ const Review = ({ props, on, row }: ReviewProps): ReactElement => (
 
 const Place = ({ props, on }: GooglePlacePhoneBaseProps): ReactElement => (
     <div className={GOOGLE_PLACE.body}>
-        <div className={GOOGLE_PLACE.cover}>{props.cover === null ? null : <img src={props.cover} alt="" />}</div>
+        <div className={GOOGLE_PLACE.cover}>
+            {props.cover === null ? <PhoneGlyph name="google/store" /> : <img src={props.cover} alt="" />}
+        </div>
         <div className={GOOGLE_PLACE.part}>
             {props.logo === null ? null : <img className={GOOGLE_PLACE.logo} src={props.logo} alt="" />}
             <h2 className={GOOGLE_PLACE.name}>{props.name}</h2>

@@ -20,6 +20,8 @@ export interface TiktokCell {
     /** It was posted while the screen was open, so it moves in once. */
     readonly isNew: boolean
     readonly color: string
+    /** The still of its cover. */
+    readonly still: string
     readonly views: string
     /** What the button that opens it is called. */
     readonly label: string
@@ -28,6 +30,7 @@ export interface TiktokCell {
 /** The video that is being watched. */
 export interface TiktokFilm {
     readonly color: string
+    readonly still: string
     readonly title: string
     readonly views: string
     readonly likes: string
@@ -107,7 +110,8 @@ const Profile = ({ props, on }: TikTokPhoneBaseProps): ReactElement => (
                         aria-label={cell.label}
                         onClick={() => on.watch(cell.id)}
                     >
-                        {cell.views}
+                        <img src={cell.still} alt="" />
+                        <span>{cell.views}</span>
                     </button>
                 </li>
             ))}
@@ -120,6 +124,7 @@ type FilmProps = TikTokPhoneBaseProps & { readonly film: TiktokFilm }
 
 const Film = ({ props, on, film }: FilmProps): ReactElement => (
     <div className={TIKTOK_PHONE.film} data-cover={film.color}>
+        <img src={film.still} alt="" />
         <div className={TIKTOK_PHONE.top}>
             <PhoneButton glyph="tiktok/back" label={props.words.back} onPress={on.close} />
         </div>
