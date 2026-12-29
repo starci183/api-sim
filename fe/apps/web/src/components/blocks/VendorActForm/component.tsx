@@ -8,7 +8,7 @@ import {
     RadioGroup,
     Select,
     Stack,
-    SurfaceCard,
+    Section,
     VisuallyHidden,
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
@@ -213,7 +213,7 @@ const Filled = ({ form, props, on, isLoading }: FilledProps): ReactElement => {
 }
 
 const VendorActFormView = ({ props, on }: VendorActFormBaseProps): ReactElement => (
-    <SurfaceCard ariaLabel={props.words.action}>
+    <Section ariaLabel={props.words.action}>
         <SlotView
             slot={props.form}
             placeholder={PLACEHOLDER}
@@ -221,7 +221,7 @@ const VendorActFormView = ({ props, on }: VendorActFormBaseProps): ReactElement 
             onRetry={on.retry}
             render={(form, isLoading) => <Filled form={form} isLoading={isLoading} props={props} on={on} />}
         />
-    </SurfaceCard>
+    </Section>
 )
 
 /** One thing an invented person does at the vendor: which, who, its fields and the button that carries its name. */

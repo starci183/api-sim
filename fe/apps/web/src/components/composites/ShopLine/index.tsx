@@ -1,6 +1,5 @@
 import { Avatar, Cluster, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { PROFILE_TONES } from "@/modules/config"
 
 /** The shop on screen. */
 type ShopLineProps = {
@@ -9,8 +8,8 @@ type ShopLineProps = {
     readonly isPictureOnly: boolean
 }
 
-/** The colours of a shop without a picture, which no played person has at the head of the page. */
-const SHOP_TONE = PROFILE_TONES.teal
+/** The colours of a shop without a picture, ink on ground reversed, which no played person can have. */
+const SHOP_TONE = { soft: "var(--foreground)", ink: "var(--background)" } as const
 
 /** The shop every vendor shows, by its picture and its name. */
 export const ShopLine = (props: ShopLineProps): ReactElement =>

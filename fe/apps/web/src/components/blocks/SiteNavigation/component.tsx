@@ -1,6 +1,6 @@
-import { ListBox, Sidebar, type SidebarGroup } from "@starci/grammar/common"
+import { Sidebar, type SidebarGroup } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { Icon, ICON_SOURCES } from "@/components/leaves/Icon"
+import { ICON_SOURCES } from "@/components/leaves/Icon"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
 import type { VendorId } from "@/modules/config"
 
@@ -62,35 +62,12 @@ const groupsOf = ({ props }: SiteNavigationPlaces): ReadonlyArray<SidebarGroup> 
         label: group.label,
         items: group.vendors.map((vendor) => ({ ...vendor, source: vendorLogoSources[vendor.id] })),
     })),
-    // a folded bar draws no foot, so the door to an AI ends its icons instead
-    ...(props.isFolded
-        ? [
-              {
-                  id: "end",
-                  placement: "end" as const,
-                  items: [
-                      { id: "connect", label: props.connect, href: props.connectHref, source: ICON_SOURCES.assistant },
-                  ],
-              },
-          ]
-        : []),
+    {
+        id: "end",
+        placement: "end",
+        items: [{ id: "connect", label: props.connect, href: props.connectHref, source: ICON_SOURCES.assistant }],
+    },
 ]
-
-/** The door to an AI at the foot, outside the list, so that it stays in view while the vendors scroll. */
-const ConnectDoor = ({ props }: SiteNavigationPlaces): ReactElement => (
-    <ListBox
-        label={props.connect}
-        selectionMode="none"
-        items={[
-            {
-                id: "connect",
-                label: props.connect,
-                href: props.connectHref,
-                labelLeading: <Icon name="assistant" />,
-            },
-        ]}
-    />
-)
 
 const SiteNavigationFace = ({ props, on }: SiteNavigationBaseProps): ReactElement => (
     <Sidebar
@@ -102,7 +79,6 @@ const SiteNavigationFace = ({ props, on }: SiteNavigationBaseProps): ReactElemen
         expandLabel={props.unfold}
         toggleSource={props.isFolded ? ICON_SOURCES.expand : ICON_SOURCES.collapse}
         onCollapsedChange={on.setFolded}
-        footer={<ConnectDoor props={props} />}
     />
 )
 
