@@ -759,6 +759,11 @@
         display: grid;
     }
 
+    .misa-window .misa-top__button.misa-narrow .misa-icon {
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+
     .misa-window .misa-x,
     .misa-window .misa-top__button {
         width: 40px;
@@ -1052,6 +1057,10 @@
     .misa-window .misa-drawer__foot .misa-button {
         flex: 1;
         justify-content: center;
+    }
+
+    .misa-window .misa-dialog {
+        width: calc(100% - 32px);
     }
 
     .misa-window .misa-drawer {
