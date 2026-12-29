@@ -25,7 +25,8 @@ export interface SiteBarView {
     readonly shopWords: ShopMenuWords
     /** True when this tab shows one shop only: its name stands alone, with no menu. */
     readonly isOnlyShop: boolean
-    readonly isShopMenuOpen: boolean
+    /** The bar whose shop menu is open: both bars are in the page and one is hidden, so each opens its own. */
+    readonly shopMenuIn: ShopBar | null
     /** A signed-in reader has the shop and the person they play in the bar. */
     readonly isSignedIn: boolean
     readonly isAccountOpen: boolean
@@ -41,7 +42,7 @@ export interface SiteBarView {
 /** What the bar reports. */
 export interface SiteBarActions {
     readonly setAccountOpen: (isOpen: boolean) => void
-    readonly setShopMenuOpen: (isOpen: boolean) => void
+    readonly setShopMenuIn: (bar: ShopBar | null) => void
     readonly chooseShop: (id: string) => void
     readonly shopCommand: (id: string) => void
     readonly changeLanguage: (locale: string) => void
@@ -49,6 +50,9 @@ export interface SiteBarActions {
     /** The picture was pressed, on a phone. */
     readonly openMore: () => void
 }
+
+/** The two bars of the page: the wide one over the side bar, the narrow one of a phone. */
+export type ShopBar = "wide" | "narrow"
 
 /** Props for {@link SiteBarBase}. */
 export type SiteBarBaseProps = {
@@ -85,6 +89,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
 /** The shop on screen: its name alone in the one-shop mode, else the switch. */
 const shopOf = ({ props, on }: SiteBarBaseProps, isPictureOnly: boolean): ReactElement | null => {
     if (props.shop === undefined) return null
+    const bar: ShopBar = isPictureOnly ? "narrow" : "wide"
     const line = <ShopLine name={props.shop.name} picture={props.shop.picture} isPictureOnly={isPictureOnly} />
     if (props.isOnlyShop) return line
     return (
@@ -94,8 +99,8 @@ const shopOf = ({ props, on }: SiteBarBaseProps, isPictureOnly: boolean): ReactE
             current={props.shop}
             line={line}
             isPictureOnly={isPictureOnly}
-            isOpen={props.isShopMenuOpen}
-            onOpen={on.setShopMenuOpen}
+            isOpen={props.shopMenuIn === bar}
+            onOpen={(isOpen) => on.setShopMenuIn(isOpen ? bar : null)}
             onChoose={on.chooseShop}
             onCommand={on.shopCommand}
         />

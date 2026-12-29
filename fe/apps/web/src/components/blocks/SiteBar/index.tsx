@@ -7,7 +7,7 @@ import { useAccount, usePlaceName, useShopSwitch } from "@/hooks/sim"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { docsHref, personToneOf } from "@/modules/config"
 import { APP_ROUTES, isPreviewRoute, navigation } from "@/modules/routes"
-import { SiteBarBase } from "./component"
+import { SiteBarBase, type ShopBar } from "./component"
 
 /** The bar of every page of the tool. */
 export const SiteBar = (): ReactElement => {
@@ -18,6 +18,7 @@ export const SiteBar = (): ReactElement => {
     const open = useSiteSheetStore((state) => state.open)
     const [isAccountOpen, setIsAccountOpen] = useState(false)
     const shops = useShopSwitch()
+    const [shopBar, setShopBar] = useState<ShopBar>("wide")
     const isPreview = isPreviewRoute(navigation.usePathname())
     return (
         <SiteBarBase
@@ -30,7 +31,7 @@ export const SiteBar = (): ReactElement => {
                 shops: shops.shops,
                 shopWords: shops.words,
                 isOnlyShop: shops.isOnly,
-                isShopMenuOpen: shops.isOpen,
+                shopMenuIn: shops.isOpen ? shopBar : null,
                 isSignedIn,
                 isAccountOpen,
                 accountMenu: t("accountMenu"),
@@ -57,7 +58,10 @@ export const SiteBar = (): ReactElement => {
             }}
             on={{
                 setAccountOpen: setIsAccountOpen,
-                setShopMenuOpen: shops.open,
+                setShopMenuIn: (bar) => {
+                    setShopBar(bar ?? shopBar)
+                    shops.open(bar !== null)
+                },
                 chooseShop: shops.choose,
                 shopCommand: shops.command,
                 changeLanguage: language.change,

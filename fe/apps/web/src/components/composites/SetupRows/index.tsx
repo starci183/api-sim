@@ -38,7 +38,7 @@ const controlOf = (row: SetupRow, props: SetupRowsProps): ReactElement | null =>
     if (row.picture === undefined) return null
     return (
         <Cluster gap="inline" align="center" wrap={false}>
-            <Avatar name={row.title} isDecorative {...(row.picture === "" ? {} : { src: row.picture })} />
+            {row.picture === "" ? null : <Avatar name={row.title} isDecorative src={row.picture} />}
             <Button onPress={() => props.onPress(row.id)}>{row.command ?? ""}</Button>
         </Cluster>
     )
