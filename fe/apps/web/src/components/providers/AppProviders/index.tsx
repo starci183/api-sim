@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl"
 import { ThemeProvider } from "next-themes"
 import type { ReactNode } from "react"
 import { SWRConfig, useSWRConfig } from "swr"
-import { useViewerId } from "@/hooks/auth"
-import { useAuthSessionEffect } from "@/hooks/effects"
+import { useSession, useViewerId } from "@/hooks/auth"
+import { useAuthSessionEffect, useShopScopeEffect } from "@/hooks/effects"
 import { SwrSideEffects } from "@/hooks/swr"
 import { viewerCache } from "@/modules/viewer-cache"
 import { ReduxProvider } from "@/redux"
@@ -32,6 +32,12 @@ const AuthSessionEffect = (): null => {
     return null
 }
 
+/** Keeps which shop this tab looks at. Renders nothing. */
+const ShopScopeEffect = (): null => {
+    useShopScopeEffect(useSession().status === "signed-in")
+    return null
+}
+
 /** Points the writes of viewerCache at the SWR cache around it. Renders nothing. */
 const ViewerCacheBinding = (): null => {
     viewerCache.bind(useSWRConfig().mutate)
@@ -46,6 +52,7 @@ const renderViewerScope = (viewerId: ViewerId, children: ReactNode): ReactNode =
     <SWRConfig key={viewerCacheKey(viewerId)} value={viewerSwrConfig(SWR_DEFAULTS)}>
         <ViewerCacheBinding />
         <SwrSideEffects />
+        <ShopScopeEffect />
         {children}
     </SWRConfig>
 )
