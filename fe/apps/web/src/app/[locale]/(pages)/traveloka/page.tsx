@@ -1,12 +1,13 @@
-import { TravelokaPage } from "@/features/pages/TravelokaPage"
+import type { Metadata } from "next"
+import { setupMetadata, VendorSetupPage } from "@/features/pages/VendorSetupPage"
 
 /** The document title of this page. */
-export { travelokaPageMetadata as generateMetadata } from "@/features/pages/TravelokaPage"
+export const generateMetadata = (): Metadata => setupMetadata("traveloka")
 
 /** What the address carries. */
 type PageProps = { readonly searchParams: Promise<Record<string, string | ReadonlyArray<string> | undefined>> }
 
 /** The route's page slot. */
-const Page = (props: PageProps) => <TravelokaPage searchParams={props.searchParams} />
+const Page = (props: PageProps) => <VendorSetupPage vendor="traveloka" searchParams={props.searchParams} />
 
 export default Page

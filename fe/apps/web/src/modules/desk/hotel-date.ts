@@ -1,0 +1,18 @@
+import type { DeskWords } from "@/modules/types"
+
+const DAY_MS = 86_400_000
+/** The hotels of the simulator stand in Vietnam. */
+const ZONE_MS = 7 * 3_600_000
+
+/** A night of a stay as a hotel app writes it, `25 Jun`; the month is the app's own word. */
+export const hotelDay = (date: string, words: DeskWords): string => {
+    const at = new Date(`${date.slice(0, 10)}T00:00:00Z`)
+    return words("date", { day: at.getUTCDate(), month: words(`month.${at.getUTCMonth() + 1}`) })
+}
+
+/** The time of day at the hotel, `14:05`. */
+export const hotelTime = (at: string): string => new Date(Date.parse(at) + ZONE_MS).toISOString().slice(11, 16)
+
+/** The nights between arriving and leaving. */
+export const nightsOf = (stay: Readonly<Record<"checkIn" | "checkOut", string>>): number =>
+    Math.round((Date.parse(stay.checkOut) - Date.parse(stay.checkIn)) / DAY_MS)

@@ -1,0 +1,216 @@
+import { tripStateOf } from "@/modules/vendor-state"
+import { hotelDay, hotelTime, nightsOf } from "./hotel-date"
+import type {
+    DeskData,
+    DeskJob,
+    DeskReader,
+    DeskRow,
+    DeskWords,
+    TripDeskBooking,
+    TripDeskChat,
+    TripDeskData,
+    TripHotelState,
+} from "@/modules/types"
+import type { BadgeTone } from "@starci/grammar/common"
+
+/** The fixed words of the app; they are Trip.com's own, so they are the same in both languages. */
+const APP_WORDS = [
+    "home",
+    "reservations",
+    "calendar",
+    "messages",
+    "more",
+    "bookingDate",
+    "checkInDate",
+    "all",
+    "unprocessed",
+    "confirmed",
+    "rejected",
+    "noReservations",
+    "checkIn",
+    "checkOut",
+    "bookingNo",
+    "room",
+    "guests",
+    "specialRequests",
+    "confirmationNo",
+    "paymentDetail",
+    "total",
+    "other",
+    "bookedOn",
+    "reject",
+    "confirm",
+    "submit",
+    "cancel",
+    "rejectTitle",
+    "rejectText",
+    "loading",
+    "noMessages",
+    "responseTime",
+    "messagesPill",
+    "support",
+    "closed",
+    "translation",
+    "reservationPill",
+    "history",
+    "hotelLabel",
+    "write",
+    "arrivals",
+    "back",
+    "chat",
+] as const
+
+const TONES: Readonly<Record<TripDeskBooking["status"], BadgeTone>> = {
+    Pending: "warning",
+    OnHold: "warning",
+    Reserved: "success",
+    Failed: "danger",
+    Cancelled: "muted",
+}
+
+/** The guest as eBooking writes a name: the family name, a stroke, the rest, in capitals. */
+const guestName = (name: string): string => {
+    const [family, ...rest] = name.trim().split(" ")
+    return rest.length === 0 ? name.toLocaleUpperCase("vi") : `${family}/${rest.join(" ")}`.toLocaleUpperCase("vi")
+}
+
+const bookingOf = (
+    booking: TripHotelState["bookings"][number],
+    state: TripHotelState,
+    words: DeskWords,
+): TripDeskBooking => {
+    const { stay } = booking
+    const nights = nightsOf(stay)
+    const room = state.rooms.find((each) => each.roomTypeCode === stay.roomTypeCode)
+    return {
+        id: booking.tripReservationId,
+        guest: guestName(booking.guestName),
+        counts: words("counts", { nights, guests: stay.adults * stay.rooms, rooms: stay.rooms }),
+        room: room?.name ?? stay.roomTypeCode,
+        status: booking.status,
+        statusText: words(`status.${booking.status}`),
+        checkIn: hotelDay(stay.checkIn, words),
+        checkOut: hotelDay(stay.checkOut, words),
+        nights: words("nights", { nights }),
+        bookedOn: hotelDay(booking.createdAt, words),
+        remark: stay.remark,
+        confirmationNo: booking.hotelConfirmationNo,
+        total: words("money", { value: (room?.nightBeforeTax ?? 0) * nights * stay.rooms }),
+    }
+}
+
+/** What one message says: its words, else the kind of thing it carries. */
+const lineText = (content: Readonly<Record<string, unknown>>, words: DeskWords): string => {
+    const said = [content.text, content.title, content.tip].find((each) => typeof each === "string" && each !== "")
+    return typeof said === "string" ? said : words("app.picture")
+}
+
+const SIDES = { Guest: "guest", System: "system", HotelCustomerService: "hotel" } as const
+
+const chatOf = (chat: TripHotelState["chats"][number], words: DeskWords): TripDeskChat => {
+    const lines = chat.messages.map((message) => ({
+        id: message.id,
+        side: SIDES[message.from],
+        text: lineText(message.content, words),
+        time: hotelTime(message.at),
+    })) satisfies TripDeskChat["lines"]
+    return {
+        id: chat.chatGroupId,
+        guest: guestName(chat.guestName),
+        reservationId: chat.reservationId,
+        preview: lines.at(-1)?.text ?? "",
+        time: lines.at(-1)?.time ?? "",
+        isClosed: chat.closed,
+        lines,
+    }
+}
+
+const jobsOf = (booking: TripDeskBooking, words: DeskWords): ReadonlyArray<DeskJob> => {
+    if (booking.status !== "Pending" && booking.status !== "OnHold") return []
+    return [
+        {
+            id: "reject",
+            label: words("app.reject"),
+            isDanger: true,
+            run: { action: "reject", body: { reservationId: booking.id } },
+            ask: null,
+        },
+        {
+            id: "confirm",
+            label: words("app.confirm"),
+            isDanger: false,
+            run: null,
+            ask: { actionId: "trip.confirm", values: { reservationId: booking.id, confirmationNo: "" } },
+        },
+    ]
+}
+
+const bookingRow = (booking: TripDeskBooking, words: DeskWords): DeskRow => ({
+    id: booking.id,
+    title: booking.guest,
+    detail: booking.counts,
+    status: booking.statusText,
+    tone: TONES[booking.status],
+    facts: [],
+    jobs: jobsOf(booking, words),
+    note: "",
+})
+
+const chatRow = (chat: TripDeskChat, words: DeskWords): DeskRow => ({
+    id: chat.id,
+    title: chat.guest,
+    detail: chat.preview,
+    status: chat.isClosed ? words("app.closed") : "",
+    tone: "muted",
+    facts: [],
+    jobs: [],
+    note: "",
+})
+
+/** The tabs of the reservations and which bookings stand on each. */
+const TABS = [
+    ["all", () => true],
+    ["pending", (booking: TripDeskBooking) => booking.status === "Pending" || booking.status === "OnHold"],
+    ["confirmed", (booking: TripDeskBooking) => booking.status === "Reserved"],
+    ["rejected", (booking: TripDeskBooking) => booking.status === "Failed"],
+] as const
+
+const viewOf = (state: TripHotelState, words: DeskWords): TripDeskData => {
+    const bookings = state.bookings.map((booking) => bookingOf(booking, state, words))
+    return {
+        hotel: state.property.name,
+        hotelId: state.property.hotelCode,
+        unprocessed: bookings.filter((booking) => booking.status === "Pending" || booking.status === "OnHold").length,
+        arrivals: bookings.filter((booking) => booking.status === "Reserved").length,
+        bookings,
+        chats: state.chats.map((chat) => chatOf(chat, words)),
+        words: Object.fromEntries(APP_WORDS.map((key) => [key, words(`app.${key}`)])),
+    }
+}
+
+/** The hotel's desk at Trip.com: its reservations by tab, and its chats. */
+export const readTripDesk: DeskReader = (state, words): DeskData => {
+    const read = tripStateOf(state)
+    const data = read ? viewOf(read, words) : null
+    const bookings = data?.bookings ?? []
+    return {
+        state: data ? { vendor: "trip", data } : null,
+        title: words("title"),
+        organization: data?.hotel ?? "",
+        address: "",
+        kinds: [
+            ...TABS.map(([id, holds]) => ({
+                id,
+                label: words(`app.${id === "pending" ? "unprocessed" : id}`),
+                empty: words("app.noReservations"),
+                rows: bookings.filter((booking) => holds(booking)).map((booking) => bookingRow(booking, words)),
+            })),
+            {
+                id: "messages",
+                label: words("app.messages"),
+                empty: words("app.noMessages"),
+                rows: (data?.chats ?? []).map((chat) => chatRow(chat, words)),
+            },
+        ],
+    }
+}
