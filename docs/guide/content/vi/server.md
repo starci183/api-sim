@@ -13,7 +13,6 @@ Một bản chạy công khai cho nhóm phát triển dùng chung. Bản này ch
 | TikTok        | `https://tiktok.api-sim.starci.org`   |
 | Zalo          | `https://zalo.api-sim.starci.org`     |
 | Telegram      | `https://telegram.api-sim.starci.org` |
-| Agoda         | `https://agoda.api-sim.starci.org`    |
 
 Các địa chỉ hãng được tạo từ `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 
@@ -30,8 +29,8 @@ Các địa chỉ hãng được tạo từ `SIM_VENDOR_DOMAIN=api-sim.starci.or
 ## Tự dựng trên tên miền của bạn
 
 1. Đặt `SIM_VENDOR_DOMAIN=<tên-miền>`. Mỗi hãng sẽ ở `https://<hãng>.<tên-miền>`.
-2. Trỏ DNS của `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `agoda` và của web về máy chủ.
-3. Đặt trước các cổng 4911 đến 4916 và 4923 một proxy lo HTTPS, giữ nguyên header `Host`.
+2. Trỏ DNS của `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram` và của web về máy chủ.
+3. Đặt trước các cổng 4911 đến 4916 một proxy lo HTTPS, giữ nguyên header `Host`.
 4. Đặt `SIM_PUBLIC_HOST` là tên máy của web, `SIM_UI_ORIGIN` là địa chỉ web và `SIM_LISTEN=0.0.0.0` khi chạy trong container.
 5. Liệt kê các máy được nhận webhook trong `SIM_WEBHOOK_HOSTS`.
 6. Giới hạn đăng ký bằng `AUTH_SIGNUP_ALLOWED`: danh sách email cách nhau bằng dấu phẩy, hoặc `none` để đóng. Để trống là ai cũng đăng ký được.
