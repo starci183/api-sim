@@ -69,11 +69,14 @@ const walk = (state: unknown, source: string): ReadonlyArray<Found> => {
     )
 }
 
+/** The id of a thing: a text, or the number a vendor counts its records with. */
+const idOf = (item: Item): string => (typeof item.id === "number" ? String(item.id) : textIn(item, "id"))
+
 /** A thing with an id, or a plain text such as a scope or the title of a tab. */
 const optionOf = (value: unknown): ActionOption | undefined => {
     if (typeof value === "string") return { value, name: value, profileId: "", at: "", item: {} }
-    if (!isItem(value) || textIn(value, "id") === "") return undefined
-    const id = textIn(value, "id")
+    if (!isItem(value) || idOf(value) === "") return undefined
+    const id = idOf(value)
     const account = [textIn(value, "bank"), textIn(value, "accountNumber")].filter((each) => each !== "").join(" ")
     const name = NAME_KEYS.map((key) => textIn(value, key)).find((each) => each !== "")
     return {

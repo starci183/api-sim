@@ -1,5 +1,5 @@
 // The form of a vendor action is made from its JSON Schema in fe/apps/web/src/modules/action-form. This runs that module
-// for every kind of field, then for every action of the six vendors on the data of a fresh simulator, and hands each
+// for every kind of field, then for every action of every vendor on the data of a fresh simulator, and hands each
 // request to the schema and to the action of the back end itself. It also lays out webhook bodies (modules/webhook-text).
 import assert from "node:assert/strict"
 import { existsSync, readFileSync, statSync } from "node:fs"
@@ -256,6 +256,22 @@ const VENDORS = [
         seed: "telegramSeed",
         count: 5,
     },
+    {
+        id: "haravan",
+        actions: "haravan-action.policy.ts",
+        list: "HARAVAN_ACTIONS",
+        seedFile: "haravan-seed.policy.ts",
+        seed: "haravanSeed",
+        count: 10,
+    },
+    {
+        id: "sapo",
+        actions: "sapo-action.policy.ts",
+        list: "SAPO_ACTIONS",
+        seedFile: "sapo-seed.policy.ts",
+        seed: "sapoSeed",
+        count: 9,
+    },
 ]
 
 const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.policy.ts")
@@ -364,6 +380,8 @@ const EMPTY_LISTS = { signInRequests: [], publishes: [], grants: [], templateMes
 const NEEDS_THE_APP = new Set([
     "meta.sign-in",
     "google.sign-in",
+    "haravan.sign-in",
+    "sapo.sign-in",
     "tiktok.sign-in",
     "tiktok.publish-finish",
     "tiktok.revoke",
@@ -766,7 +784,7 @@ await test("words: both languages have the same ones, none empty", () => {
         for (const each of pathsIn(words)) assert.notEqual(wordAt(words, each.split(".")), "", each)
 })
 for (const [language, words] of languages) {
-    await test(`words ${language}: every action, field and fixed choice of the six vendors`, () => {
+    await test(`words ${language}: every action, field and fixed choice of every vendor`, () => {
         const missing = [...real].flatMap(([id, { form: action }]) => {
             const [vendor = "", name = ""] = id.split(".")
             const own = ["actions", vendor, name]

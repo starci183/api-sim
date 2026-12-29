@@ -30,6 +30,42 @@ const SEPAY_LOGO: SepayLogo = {
     ].join(""),
 }
 
+/** Haravan's own favicon, byte for byte (docs.haravan.com/img/favicon-haravan.png); the mark belongs to Haravan. */
+const HARAVAN_ICON = [
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAACIlBMVEUAAAAAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oA",
+    "V5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oA",
+    "V5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oA",
+    "V5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oA",
+    "V5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oA",
+    "V5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oA",
+    "V5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oA",
+    "V5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5oAV5qqFC7nAAAAtXRSTlMA",
+    "AA1JVyYDbnlhijwtXQgRKUsSAQQZZDBBWS4WfGiCm7TJ477YddrdwPPpngIKD37v3rtgkanSuqRq9eCsCQv9/JXn1bLE+/7Mscvt",
+    "o+tzraA68lP2n/e8PSCPsMZwNFBP03YaXM0+ccK1OTsU+CT56FSm+s8bbeVjIh9CiYMFljYq8bkomDfkIXp76la34hcdjoHU5q/O",
+    "3EwYZuwyd3SnRgYOL3+uUWfR7oe2B1rWv43FyIuoLisVNQAAAgtJREFUOMtjYKAvYGRiZmFlZMQtz8bOwcnFjVsFIw8vHyM/iwAu",
+    "FYxsgkKMwiKiYuISklLoahgZ+aRZuWVk5eQVFJWUVbbKoZvCyKiqpq6huRUMtNS3ajMy6uhK6zEiKdDfamC4FQ6MjE1MNVQ4kMxh",
+    "NN6KDMzMQaSFMCPUdVKCvJZWyAqsbUCksi1UgZ2RvYOj09atzi6ubu4enl7uW7197Ldu9fVjg5ngv3VrgMrWrX6MgUH2LIzBbltD",
+    "QsMcwiMioa5kZIzaujU6ZuvWWMY4p6B4xgS3rfY+iUnJKalpMAXpW7dmZIIUMGVl54AU5HLk8VjkF0RAfcFY6LDVuQikAMxLKC6R",
+    "LC2ztldOSoD4kxFo9dZyeXegAukK2UrGCJmq6nAHpZpaJXmogjoppa1B9blABQ1B9sGMdY31TWH+fs1BPi1gBYyMVZElW4tbDYAK",
+    "2tqLOkQ7rd09uuq7S3r4oAaIcDP1Av3ZB1TQnzVB1szdeuKkyVPkkmEBzcgfLCy/devUadNnMM6c5WXfrd2pPNtnjg48HhiT5wqX",
+    "TY+ZF1gpJZNo7z2/K1orc8FCpOhmXGSaIN1RtdjYVGvrFIslS5Wal9mhJAdGxuVOisorVrqHpdavWj196Qw7jNSyZm2v2rr1ARu0",
+    "N27a3LYGS5JkZGRK0Hecv2WVoLQw9gQLTJKllTP58GSJAQUAWVKslwdmGm4AAAAASUVORK5CYII=",
+].join("")
+
+/** The bag of Sapo's logo, its path unchanged (sapo.vn, Sapo-logo.svg); the mark belongs to Sapo. */
+const SAPO_MARK = [
+    "M35,21.4V8.2c0-3.6-2.9-6.5-6.5-6.5L8.8,4.9c-3.6,0-6.5,2.9-6.5,6.5v19.8c0,3.6,2.9,6.5,6.5,6.5h19.8 c3",
+    ".6,0,6.5-2.9,6.5-6.5v-7.7c0-0.3,0-0.7,0-1C35,22.1,35,21.8,35,21.4z M27.4,33.4c-2.3,1.6-5.1,2.4-8.3,2",
+    ".4c-4.7,0-9-1.7-12.9-5 l4.2-4.3c2.6,2.8,5.6,4.2,9,4.2c1.3,0,2.5-0.3,3.6-0.8c1.4-0.7,2.1-1.6,2.1-2.8c",
+    "0-1.7-1.3-2.8-3.8-3.3l-3.5-0.7 c-3.1-0.6-5.4-1.3-6.9-2.3c-2.3-1.4-3.4-3.4-3.4-5.9c0-2.9,1.2-5.3,3.6-",
+    "7c2.1-1.6,4.7-2.4,7.7-2.4c3.9,0,7.7,1.3,11.4,4l-3.5,4.3 c-2.5-2.1-5.1-3.2-7.7-3.2c-1.3,0-2.4,0.3-3.4",
+    ",0.8c-1.2,0.7-1.9,1.6-1.9,2.8c0,1.5,1.3,2.6,3.8,3l6.2,1.2c5.1,0.9,7.6,3.5,7.6,7.6 C31.2,29.2,29.9,31",
+    ".7,27.4,33.4z",
+].join("")
+
+/** The green of that bag as published, six hex digits. */
+const SAPO_HEX = "0FD186"
+
 /** Whose logo, and how large: 20 beside a name, 16 inside a line of text. */
 type VendorLogoProps = {
     readonly vendor: VendorId
@@ -83,6 +119,11 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    haravan: {
+        viewBox: "0 0 32 32",
+        mark: <image href={`data:image/png;base64,${HARAVAN_ICON}`} width="32" height="32" />,
+    },
+    sapo: { viewBox: "2.3 1.6 32.7 36.2", mark: <path d={SAPO_MARK} fill={`#${SAPO_HEX}`} /> },
 }
 
 /**
@@ -113,6 +154,8 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     zalo: (icon) => <VendorLogo vendor="zalo" size={ICON_SIZE} icon={icon} />,
     meta: (icon) => <VendorLogo vendor="meta" size={ICON_SIZE} icon={icon} />,
     telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
+    haravan: (icon) => <VendorLogo vendor="haravan" size={ICON_SIZE} icon={icon} />,
+    sapo: (icon) => <VendorLogo vendor="sapo" size={ICON_SIZE} icon={icon} />,
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,

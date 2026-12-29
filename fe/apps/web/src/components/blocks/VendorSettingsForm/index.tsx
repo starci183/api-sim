@@ -24,6 +24,7 @@ const WEBHOOK_SETTINGS: ReadonlySet<string> = new Set([
     "oaSecretKey",
     "signaturePrefix",
     "webhookSecretToken",
+    "signWebhooks",
 ])
 
 /** The key each way of proving a SePay webhook uses; only the chosen way's key is shown. */
@@ -58,6 +59,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
     }
     const addressHintOf = (id: VendorId, company: string): string => {
         if (id === "google") return t("addressHintGoogle")
+        if (id === "sapo") return t("addressHintSapo")
         return id === "telegram" ? t("addressHintTelegram") : t("addressHint", { vendor: company })
     }
     const isShown = (field: SimulationSettingField): boolean => {

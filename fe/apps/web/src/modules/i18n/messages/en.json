@@ -35,7 +35,9 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
-          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
+          "haravan": "Orders, customers, products; HMAC signed webhooks when an order changes",
+          "sapo": "Orders, customers, products; webhooks made by calls"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -403,7 +405,9 @@
         "google": "[Simulated] Google permission",
         "meta": "[Simulated] Facebook and Instagram permission",
         "tiktok": "[Simulated] TikTok permission",
-        "zalo": "[Simulated] Zalo permission"
+        "zalo": "[Simulated] Zalo permission",
+        "haravan": "[Simulated] Haravan permission",
+        "sapo": "[Simulated] Sapo permission"
       },
       "eyebrow": "Simulated permission · {vendor}",
       "question": "Let the app use this made-up account?",
@@ -438,7 +442,9 @@
         "google": "Error 400",
         "meta": "Sign-in refused",
         "tiktok": "Authorization refused",
-        "zalo": "Invalid app_id or redirect_uri"
+        "zalo": "Invalid app_id or redirect_uri",
+        "haravan": "Unknown client_id",
+        "sapo": "Unknown client_id"
       },
       "retry": "Try again",
       "unusableTitle": "This permission request cannot be used",
@@ -484,8 +490,19 @@
         "userStats": "See your follower and like counts",
         "videoList": "See your list of videos",
         "videoPublish": "Post videos to your profile",
-        "videoUpload": "Upload videos to your drafts"
-      }
+        "videoUpload": "Upload videos to your drafts",
+        "ordersRead": "Read orders",
+        "ordersWrite": "Change orders",
+        "customersRead": "Read customers",
+        "customersWrite": "Add and change customers",
+        "productsRead": "Read products",
+        "webhooksManage": "Subscribe to notices",
+        "offlineAccess": "Keep working while you are away",
+        "grantService": "Run in the background for long"
+      },
+      "questionShop": "Let the app use this simulated shop?",
+      "shopTitle": "Shop granted",
+      "shopId": "Shop id {id}"
     }
   },
   "vendors": {
@@ -555,6 +572,24 @@
         "botToken": "Bot token",
         "privacyMode": "Privacy mode in groups",
         "webhookSecretToken": "Webhook secret token"
+      }
+    },
+    "haravan": {
+      "fields": {
+        "accessToken": "Private token",
+        "webhookSecret": "Webhook signing key",
+        "appId": "App ID",
+        "appSecret": "App secret",
+        "verifyToken": "Subscription verify token"
+      }
+    },
+    "sapo": {
+      "fields": {
+        "apiKey": "API key",
+        "apiSecret": "API secret",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "signWebhooks": "Sign webhooks as assumed"
       }
     }
   },
@@ -1032,6 +1067,86 @@
             }
           }
         }
+      },
+      "haravan": {
+        "web-order": {
+          "label": "Customer orders on the web",
+          "role": "Customer of the shop"
+        },
+        "pos-sale": {
+          "label": "Sell at the counter",
+          "role": "Cashier of the shop"
+        },
+        "payment": {
+          "label": "Payment arrives",
+          "role": "Staff of the shop"
+        },
+        "confirm": {
+          "label": "Confirm the order",
+          "role": "Staff of the shop"
+        },
+        "ship": {
+          "label": "Send the goods",
+          "role": "Staff of the shop"
+        },
+        "cancel": {
+          "label": "Cancel the order",
+          "role": "Staff of the shop"
+        },
+        "customer": {
+          "label": "Add or change a customer",
+          "role": "Staff of the shop"
+        },
+        "product": {
+          "label": "Change a price",
+          "role": "Staff of the shop"
+        },
+        "sign-in": {
+          "label": "Grant access",
+          "role": "Owner of the shop"
+        },
+        "uninstall": {
+          "label": "Remove the app",
+          "role": "Owner of the shop"
+        }
+      },
+      "sapo": {
+        "web-order": {
+          "label": "Customer orders on the web",
+          "role": "Customer of the shop"
+        },
+        "pos-sale": {
+          "label": "Sell at the counter",
+          "role": "Cashier of the shop"
+        },
+        "payment": {
+          "label": "Payment arrives",
+          "role": "Staff of the shop"
+        },
+        "ship": {
+          "label": "Send the goods",
+          "role": "Staff of the shop"
+        },
+        "cancel": {
+          "label": "Cancel the order",
+          "role": "Staff of the shop"
+        },
+        "customer": {
+          "label": "Add or change a customer",
+          "role": "Staff of the shop"
+        },
+        "product": {
+          "label": "Change a price",
+          "role": "Staff of the shop"
+        },
+        "sign-in": {
+          "label": "Grant access",
+          "role": "Owner of the shop"
+        },
+        "uninstall": {
+          "label": "Remove the app",
+          "role": "Owner of the shop"
+        }
       }
     },
     "fields": {
@@ -1135,6 +1250,32 @@
           "file": "File",
           "location": "Location"
         }
+      },
+      "orderId": {
+        "label": "Order"
+      },
+      "variantId": {
+        "label": "Variant",
+        "none": "The first variant"
+      },
+      "quantity": {
+        "label": "Quantity"
+      },
+      "price": {
+        "label": "New price (VND)"
+      },
+      "note": {
+        "label": "Note"
+      },
+      "reason": {
+        "label": "Reason",
+        "choices": {
+          "customer": "The customer",
+          "inventory": "Out of stock",
+          "fraud": "Fraud",
+          "declined": "Payment declined",
+          "other": "Other"
+        }
       }
     },
     "options": {
@@ -1179,6 +1320,16 @@
         "bots_chats": "The bot is in no group yet.",
         "bots_chats_messages": "This chat has no messages yet.",
         "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
+      },
+      "haravan": {
+        "orders": "The shop has no order yet.",
+        "products_variants": "The shop has no variant yet.",
+        "signInRequests": "Your app has not opened the Haravan permission page yet."
+      },
+      "sapo": {
+        "orders": "The shop has no order yet.",
+        "products_variants": "The shop has no variant yet.",
+        "signInRequests": "Your app has not opened the Sapo permission page yet."
       }
     },
     "problems": {
@@ -1478,6 +1629,67 @@
         "my_chat_member": {
           "title": "Bot added, removed or blocked"
         }
+      },
+      "haravan": {
+        "customers/create": {
+          "title": "New customer"
+        },
+        "customers/update": {
+          "title": "Customer changed"
+        },
+        "orders/create": {
+          "title": "New order"
+        },
+        "orders/paid": {
+          "title": "Order paid"
+        },
+        "orders/updated": {
+          "title": "Order changed"
+        },
+        "orders/fulfilled": {
+          "title": "Order sent"
+        },
+        "orders/cancelled": {
+          "title": "Order cancelled"
+        },
+        "products/update": {
+          "title": "Product changed"
+        },
+        "app/uninstalled": {
+          "title": "App removed"
+        }
+      },
+      "sapo": {
+        "customers/create": {
+          "title": "New customer"
+        },
+        "customers/update": {
+          "title": "Customer changed"
+        },
+        "orders/create": {
+          "title": "New order"
+        },
+        "orders/paid": {
+          "title": "Order paid"
+        },
+        "orders/updated": {
+          "title": "Order changed"
+        },
+        "orders/fulfilled": {
+          "title": "Order sent"
+        },
+        "orders/cancelled": {
+          "title": "Order cancelled"
+        },
+        "products/update": {
+          "title": "Product changed"
+        },
+        "app/uninstalled": {
+          "title": "App removed"
+        },
+        "order_transactions/create": {
+          "title": "Payment recorded"
+        }
       }
     },
     "notice": {
@@ -1563,8 +1775,19 @@
           "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
           "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
+        },
+        "haravan": {
+          "accessToken": "The app sends this token in the Authorization header.",
+          "webhookSecret": "Signs webhooks while no app has subscribed.",
+          "appSecret": "Trades the code for a token; signs webhooks once the app subscribed."
+        },
+        "sapo": {
+          "apiKey": "Call the API with HTTP Basic and the API secret.",
+          "clientSecret": "Signs the hmac of the OAuth redirect.",
+          "signWebhooks": "Sapo publishes no webhook signature, so it is off."
         }
-      }
+      },
+      "addressHintSapo": "Sapo does not use this: the app makes its webhooks with POST /admin/webhooks.json."
     }
   },
   "phones": {

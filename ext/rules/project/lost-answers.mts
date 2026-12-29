@@ -75,6 +75,8 @@ const test = async (name: string, run: () => unknown): Promise<void> => {
 // 1. Sending again waits for the app under test, as long as the vendor does.
 const POLICIES = [
     "google/google-webhook.policy.ts",
+    "sapo/sapo-webhook.policy.ts",
+    "haravan/haravan-webhook.policy.ts",
     "meta/webhook.policy.ts",
     "sepay/sepay-webhook.policy.ts",
     "telegram/telegram-webhook.policy.ts",

@@ -8,6 +8,8 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    haravan: "Haravan",
+    sapo: "Sapo",
 }
 
 /**
@@ -68,5 +70,23 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '    "from": { "id": 2410…, "is_bot": false },',
         '    "text": "Xin chao"',
         "  } }",
+    ],
+    haravan: [
+        "x-haravan-hmacsha256: q3Fh…",
+        "{",
+        '  "id": 1900000101,',
+        '  "order_number": 100101,',
+        '  "financial_status": "pending",',
+        '  "total_price": 320000',
+        "}",
+    ],
+    sapo: [
+        "content-type: application/json",
+        "{",
+        '  "id": 450000101,',
+        '  "order_number": 1103,',
+        '  "financial_status": "pending",',
+        '  "total_price": "320000.00"',
+        "}",
     ],
 }

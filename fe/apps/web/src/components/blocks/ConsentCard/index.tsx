@@ -63,7 +63,7 @@ const factsOf = (
                 : {
                       id: account.id,
                       name: account.name,
-                      detail: t("accountId", { id: account.id }),
+                      detail: t(vendor === "zalo" ? "accountId" : "shopId", { id: account.id }),
                       soft: PROFILE_TONES.blue.soft,
                       ink: PROFILE_TONES.blue.ink,
                   },

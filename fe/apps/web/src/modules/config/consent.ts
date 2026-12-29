@@ -8,8 +8,10 @@ interface ConsentVendor {
     readonly checked: ReadonlyArray<string>
 }
 
-/** The four vendors that show a permission page. */
-export const CONSENT_VENDORS: Readonly<Record<"google" | "meta" | "tiktok" | "zalo", ConsentVendor>> = {
+/** The vendors that show a permission page. */
+export const CONSENT_VENDORS: Readonly<
+    Record<"google" | "meta" | "tiktok" | "zalo" | "haravan" | "sapo", ConsentVendor>
+> = {
     google: {
         clientParameter: "client_id",
         authorizePath: "/o/oauth2/v2/auth",
@@ -29,6 +31,16 @@ export const CONSENT_VENDORS: Readonly<Record<"google" | "meta" | "tiktok" | "za
         clientParameter: "app_id",
         authorizePath: "/v4/oa/permission",
         checked: ["app_id", "redirect_uri"],
+    },
+    haravan: {
+        clientParameter: "client_id",
+        authorizePath: "/connect/authorize",
+        checked: ["client_id", "redirect_uri", "response_type", "scope"],
+    },
+    sapo: {
+        clientParameter: "client_id",
+        authorizePath: "/admin/oauth/authorize",
+        checked: ["client_id", "redirect_uri"],
     },
 }
 
@@ -57,6 +69,18 @@ export const scopeName = (scope: string): string => scope.replace(GOOGLE_SCOPE_H
 /** The key of the sentence that says what one scope lets the app do; a scope outside this table has none. */
 const SCOPE_KEYS: Readonly<Record<string, string>> = {
     openid: "openid",
+    "com.read_orders": "ordersRead",
+    "com.write_orders": "ordersWrite",
+    "com.read_customers": "customersRead",
+    "com.read_products": "productsRead",
+    read_orders: "ordersRead",
+    write_orders: "ordersWrite",
+    read_customers: "customersRead",
+    write_customers: "customersWrite",
+    read_products: "productsRead",
+    wh_api: "webhooksManage",
+    offline_access: "offlineAccess",
+    grant_service: "grantService",
     email: "email",
     profile: "profile",
     "auth/userinfo.email": "email",

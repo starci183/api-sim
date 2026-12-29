@@ -35,7 +35,9 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
-          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
+          "haravan": "Đơn hàng, khách, sản phẩm; webhook ký HMAC khi đơn thay đổi",
+          "sapo": "Đơn hàng, khách, sản phẩm; webhook tạo bằng lời gọi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -403,7 +405,9 @@
         "google": "[Giả lập] Xin quyền Google",
         "meta": "[Giả lập] Xin quyền Facebook và Instagram",
         "tiktok": "[Giả lập] Xin quyền TikTok",
-        "zalo": "[Giả lập] Xin quyền Zalo"
+        "zalo": "[Giả lập] Xin quyền Zalo",
+        "haravan": "[Giả lập] Xin quyền Haravan",
+        "sapo": "[Giả lập] Xin quyền Sapo"
       },
       "eyebrow": "Xin quyền giả lập · {vendor}",
       "question": "Cho app dùng tài khoản giả này?",
@@ -438,7 +442,9 @@
         "google": "Error 400",
         "meta": "Sign-in refused",
         "tiktok": "Authorization refused",
-        "zalo": "Invalid app_id or redirect_uri"
+        "zalo": "Invalid app_id or redirect_uri",
+        "haravan": "Unknown client_id",
+        "sapo": "Unknown client_id"
       },
       "retry": "Thử lại",
       "unusableTitle": "Yêu cầu xin quyền này không dùng được",
@@ -484,8 +490,19 @@
         "userStats": "Xem số người theo dõi và lượt thích của bạn",
         "videoList": "Xem danh sách video của bạn",
         "videoPublish": "Đăng video lên hồ sơ của bạn",
-        "videoUpload": "Tải video lên bản nháp của bạn"
-      }
+        "videoUpload": "Tải video lên bản nháp của bạn",
+        "ordersRead": "Xem đơn hàng",
+        "ordersWrite": "Sửa đơn hàng",
+        "customersRead": "Xem khách hàng",
+        "customersWrite": "Thêm và sửa khách hàng",
+        "productsRead": "Xem sản phẩm",
+        "webhooksManage": "Đăng ký nhận thông báo",
+        "offlineAccess": "Dùng tiếp khi bạn không mở app",
+        "grantService": "Chạy nền lâu dài"
+      },
+      "questionShop": "Cho app dùng tiệm giả này?",
+      "shopTitle": "Tiệm được cấp",
+      "shopId": "Mã tiệm {id}"
     }
   },
   "vendors": {
@@ -555,6 +572,24 @@
         "botToken": "Token của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
+      }
+    },
+    "haravan": {
+      "fields": {
+        "accessToken": "Token riêng của cửa hàng",
+        "webhookSecret": "Khoá ký webhook",
+        "appId": "App ID",
+        "appSecret": "Secret của ứng dụng",
+        "verifyToken": "Token xác minh đăng ký"
+      }
+    },
+    "sapo": {
+      "fields": {
+        "apiKey": "API key",
+        "apiSecret": "API secret",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "signWebhooks": "Ký webhook theo giả định"
       }
     }
   },
@@ -1032,6 +1067,86 @@
             }
           }
         }
+      },
+      "haravan": {
+        "web-order": {
+          "label": "Khách đặt trên web",
+          "role": "Khách của tiệm"
+        },
+        "pos-sale": {
+          "label": "Bán tại quầy",
+          "role": "Thu ngân của tiệm"
+        },
+        "payment": {
+          "label": "Tiền của đơn đã về",
+          "role": "Nhân viên của tiệm"
+        },
+        "confirm": {
+          "label": "Xác nhận đơn",
+          "role": "Nhân viên của tiệm"
+        },
+        "ship": {
+          "label": "Giao hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "cancel": {
+          "label": "Hủy đơn",
+          "role": "Nhân viên của tiệm"
+        },
+        "customer": {
+          "label": "Thêm hoặc sửa khách",
+          "role": "Nhân viên của tiệm"
+        },
+        "product": {
+          "label": "Đổi giá mẫu hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "role": "Chủ tiệm"
+        },
+        "uninstall": {
+          "label": "Gỡ ứng dụng",
+          "role": "Chủ tiệm"
+        }
+      },
+      "sapo": {
+        "web-order": {
+          "label": "Khách đặt trên web",
+          "role": "Khách của tiệm"
+        },
+        "pos-sale": {
+          "label": "Bán tại quầy",
+          "role": "Thu ngân của tiệm"
+        },
+        "payment": {
+          "label": "Tiền của đơn đã về",
+          "role": "Nhân viên của tiệm"
+        },
+        "ship": {
+          "label": "Giao hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "cancel": {
+          "label": "Hủy đơn",
+          "role": "Nhân viên của tiệm"
+        },
+        "customer": {
+          "label": "Thêm hoặc sửa khách",
+          "role": "Nhân viên của tiệm"
+        },
+        "product": {
+          "label": "Đổi giá mẫu hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "role": "Chủ tiệm"
+        },
+        "uninstall": {
+          "label": "Gỡ ứng dụng",
+          "role": "Chủ tiệm"
+        }
       }
     },
     "fields": {
@@ -1135,6 +1250,32 @@
           "file": "Tệp",
           "location": "Vị trí"
         }
+      },
+      "orderId": {
+        "label": "Đơn hàng"
+      },
+      "variantId": {
+        "label": "Mẫu hàng",
+        "none": "Mẫu đầu tiên"
+      },
+      "quantity": {
+        "label": "Số lượng"
+      },
+      "price": {
+        "label": "Giá mới (đ)"
+      },
+      "note": {
+        "label": "Ghi chú"
+      },
+      "reason": {
+        "label": "Lý do",
+        "choices": {
+          "customer": "Khách đổi ý",
+          "inventory": "Hết hàng",
+          "fraud": "Đơn gian lận",
+          "declined": "Thanh toán bị từ chối",
+          "other": "Khác"
+        }
       }
     },
     "options": {
@@ -1179,6 +1320,16 @@
         "bots_chats": "Bot chưa ở nhóm nào.",
         "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
         "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
+      },
+      "haravan": {
+        "orders": "Tiệm chưa có đơn hàng nào.",
+        "products_variants": "Tiệm chưa có mẫu hàng nào.",
+        "signInRequests": "App của bạn chưa mở trang xin quyền của Haravan."
+      },
+      "sapo": {
+        "orders": "Tiệm chưa có đơn hàng nào.",
+        "products_variants": "Tiệm chưa có mẫu hàng nào.",
+        "signInRequests": "App của bạn chưa mở trang xin quyền của Sapo."
       }
     },
     "problems": {
@@ -1478,6 +1629,67 @@
         "my_chat_member": {
           "title": "Bot được thêm, gỡ hoặc chặn"
         }
+      },
+      "haravan": {
+        "customers/create": {
+          "title": "Có khách mới"
+        },
+        "customers/update": {
+          "title": "Khách được sửa"
+        },
+        "orders/create": {
+          "title": "Có đơn mới"
+        },
+        "orders/paid": {
+          "title": "Đơn đã thu tiền"
+        },
+        "orders/updated": {
+          "title": "Đơn được sửa"
+        },
+        "orders/fulfilled": {
+          "title": "Đơn đã giao"
+        },
+        "orders/cancelled": {
+          "title": "Đơn đã hủy"
+        },
+        "products/update": {
+          "title": "Sản phẩm được sửa"
+        },
+        "app/uninstalled": {
+          "title": "Ứng dụng bị gỡ"
+        }
+      },
+      "sapo": {
+        "customers/create": {
+          "title": "Có khách mới"
+        },
+        "customers/update": {
+          "title": "Khách được sửa"
+        },
+        "orders/create": {
+          "title": "Có đơn mới"
+        },
+        "orders/paid": {
+          "title": "Đơn đã thu tiền"
+        },
+        "orders/updated": {
+          "title": "Đơn được sửa"
+        },
+        "orders/fulfilled": {
+          "title": "Đơn đã giao"
+        },
+        "orders/cancelled": {
+          "title": "Đơn đã hủy"
+        },
+        "products/update": {
+          "title": "Sản phẩm được sửa"
+        },
+        "app/uninstalled": {
+          "title": "Ứng dụng bị gỡ"
+        },
+        "order_transactions/create": {
+          "title": "Có giao dịch thu tiền"
+        }
       }
     },
     "notice": {
@@ -1563,8 +1775,19 @@
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
+        },
+        "haravan": {
+          "accessToken": "App gửi token này trong header Authorization.",
+          "webhookSecret": "Ký webhook khi app chưa đăng ký.",
+          "appSecret": "Đổi mã lấy token; ký webhook sau khi app đăng ký."
+        },
+        "sapo": {
+          "apiKey": "Gọi API bằng HTTP Basic cùng API secret.",
+          "clientSecret": "Ký hmac của đường quay về OAuth.",
+          "signWebhooks": "Sapo không công bố chữ ký webhook, nên mặc định tắt."
         }
-      }
+      },
+      "addressHintSapo": "Sapo không dùng ô này: app tự tạo webhook bằng lời gọi POST /admin/webhooks.json."
     }
   },
   "phones": {

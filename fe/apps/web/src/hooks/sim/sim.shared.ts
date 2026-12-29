@@ -25,6 +25,8 @@ export const isAccepted = (write: Promise<unknown>): Promise<boolean> =>
 export const consentAnswer = (vendor: ConsentVendorId, choice: ConsentChoice): ConsentAnswer => {
     const answer = { requestId: choice.requestId, allow: choice.allow }
     if (!choice.allow || vendor === "zalo") return answer
+    // Haravan and Sapo grant their shop, not a person
+    if (vendor === "haravan" || vendor === "sapo") return { ...answer, scopes: choice.scopes }
     const person = { ...answer, profileId: choice.profileId, scopes: choice.scopes }
     return vendor === "meta" ? { ...person, pageIds: choice.pageIds } : person
 }
