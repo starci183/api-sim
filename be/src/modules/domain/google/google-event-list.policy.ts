@@ -31,6 +31,8 @@ const inWindow = (calendar: GoogleCalendar, query: URLSearchParams): Selection =
     if (from === null || to === null) return googleError(400, "badRequest", "Bad Request")
     if (to <= from) return googleError(400, "timeRangeEmpty", "The specified time range is empty.")
     const order = query.get("orderBy")
+    if (order !== null && order !== "startTime" && order !== "updated")
+        return googleError(400, "invalid", "Invalid Value")
     if (order === "startTime" && query.get("singleEvents") !== "true")
         return googleError(400, "badRequest", "The requested ordering is not available for the particular query.")
     const text = (query.get("q") ?? "").toLowerCase()

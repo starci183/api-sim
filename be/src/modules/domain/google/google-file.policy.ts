@@ -1,7 +1,7 @@
 import type { SimulationContext } from "@modules/platform/simulation"
 import type { GoogleActor, GoogleFile, GoogleState } from "./google.contracts"
 import { notify } from "./google-notice.policy"
-import { GOOGLE_ALL_FILE_SCOPES, GOOGLE_FILE_SCOPE, GOOGLE_SHEET_TYPE } from "./google.templates"
+import { GOOGLE_FILE_SCOPE, GOOGLE_SHEET_TYPE } from "./google.templates"
 
 const ID_HEX = 30
 // the state keeps no creator, so the opaque id carries it: `drive.file` reaches only these
@@ -31,10 +31,16 @@ export interface GoogleAdded {
     readonly deliveryIds: Array<string>
 }
 
-/** Whether these scopes reach this file. */
-export const reaches = (scopes: ReadonlyArray<string>, file: Pick<GoogleFile, "id">): boolean =>
-    scopes.some((scope) => GOOGLE_ALL_FILE_SCOPES.includes(scope)) ||
-    (scopes.includes(GOOGLE_FILE_SCOPE) && file.id.startsWith(APP_PREFIX))
+/**
+ * Whether a call reaches this file. Only a scope the call itself accepts counts: a `spreadsheets` scope opens no Drive
+ * file, and a read scope beside `drive.file` lets nobody write the files the app did not make.
+ */
+export const reaches = (
+    scopes: ReadonlyArray<string>,
+    accepted: ReadonlyArray<string>,
+    file: Pick<GoogleFile, "id">,
+): boolean =>
+    scopes.some((scope) => accepted.includes(scope) && (scope !== GOOGLE_FILE_SCOPE || file.id.startsWith(APP_PREFIX)))
 
 /** Records a change of a file and tells the watchers of the person's changes. */
 export const recordChange = (
@@ -84,13 +90,27 @@ export const addFile = (
     return { file, deliveryIds: recordChange(context, file) }
 }
 
-/** Removes a file for good, with its cells. */
+/** The file and, below a folder, everything its owner has in it, the deepest first; a loop of folders ends. */
+const treeOf = (files: ReadonlyArray<GoogleFile>, top: GoogleFile): ReadonlyArray<GoogleFile> => {
+    const found = [top]
+    for (const folder of found)
+        found.push(
+            ...files.filter(
+                (file) => file.parentId === folder.id && file.profileId === top.profileId && !found.includes(file),
+            ),
+        )
+    return found.toReversed()
+}
+
+/** Removes a file for good, with its cells; a folder takes what lies in it, and each file is a change of its own. */
 export const removeFile = (context: SimulationContext<GoogleState>, file: GoogleFile): Array<string> => {
     const { state } = context
-    state.files.splice(state.files.indexOf(file), 1)
-    const sheet = state.spreadsheets.findIndex((candidate) => candidate.id === file.id)
-    if (sheet >= 0) state.spreadsheets.splice(sheet, 1)
-    return recordChange(context, file, true)
+    return treeOf(state.files, file).flatMap((gone) => {
+        state.files.splice(state.files.indexOf(gone), 1)
+        const sheet = state.spreadsheets.findIndex((candidate) => candidate.id === gone.id)
+        if (sheet >= 0) state.spreadsheets.splice(sheet, 1)
+        return recordChange(context, gone, true)
+    })
 }
 
 /** A file as the Drive API shows it; `size` counts the bytes of a binary file. */

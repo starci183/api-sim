@@ -34,7 +34,7 @@ const on = (
         const id = request.params.spreadsheetId
         const file = context.state.files.find((candidate) => candidate.id === id)
         const sheet = context.state.spreadsheets.find((candidate) => candidate.id === id)
-        if (!file || !sheet || file.profileId !== caller.profile.id || !reaches(caller.scopes, file))
+        if (!file || !sheet || file.profileId !== caller.profile.id || !reaches(caller.scopes, scopes, file))
             return googleError(404, "notFound", "Requested entity was not found.")
         return work(request, { context, file, sheet })
     })

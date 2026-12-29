@@ -63,19 +63,9 @@ export const GOOGLE_SCOPES: GoogleScopeSet = {
 /** The scope that reaches only the files the app itself made. */
 export const GOOGLE_FILE_SCOPE: string = `${API}drive.file`
 
-/** The scopes of Drive that reach every file of the person. */
-export const GOOGLE_ALL_FILE_SCOPES: ReadonlyArray<string> = scopes(
-    "drive",
-    "drive.readonly",
-    "drive.metadata",
-    "drive.metadata.readonly",
-    "spreadsheets",
-    "spreadsheets.readonly",
-)
-
 /** Every scope the simulator knows. */
 export const GOOGLE_KNOWN_SCOPES: ReadonlyArray<string> = [
-    ...new Set([...Object.values<Allowed>({ ...GOOGLE_SCOPES }).flat(), ...GOOGLE_ALL_FILE_SCOPES]),
+    ...new Set(Object.values<Allowed>({ ...GOOGLE_SCOPES }).flat()),
 ]
 
 /** The time zone of every sample calendar. */

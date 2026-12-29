@@ -91,3 +91,7 @@ curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/google
 - Thời hạn mã, token đồng bộ, lịch gửi lại và cách xử lý múi giờ là **suy đoán**.
 - Không giả lập tải lên nối tiếp (resumable). Bảng tính chỉ export dạng chữ.
 - Truy vấn `q` của Drive không hỗ trợ `or`, `not` và ngoặc. Có `fields` thì mọi trường đều được trả.
+- Vùng ghi ngược (`B2:A1`) đọc ra rỗng; tài liệu không nói Google xử lý thế nào.
+- `drive.file` chỉ chạm được tệp do ứng dụng tạo: không có hộp chọn tệp, nên người dùng không trao thêm tệp hay thư mục khác được.
+- Bỏ thư mục vào thùng rác không kéo theo nội dung bên trong (xoá hẳn thì có xoá).
+- Câu trả lời cho kênh watch đã hết hạn ngay khi tạo, và cho `channels/stop` sai thân, là **suy đoán**.

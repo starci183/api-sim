@@ -1,3 +1,4 @@
+import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
@@ -12,15 +13,8 @@ const SUBJECT: unique symbol = Symbol("google.drive.policy")
 /** The routes of this file, on the simulation harness, over a state the spec holds. */
 const build = async (...scopes: ReadonlyArray<string>) => {
     const state = googleSeed(new Date("2026-01-15T03:00:00.000Z"))
-    state.grants.push({
-        id: "grant-1",
-        clientId: "app-1",
-        profileId: "p-an",
-        scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`),
-        renewalToken: null,
-        revoked: false,
-    })
-    state.tokens.push({ token: "ya29.an", grantId: "grant-1", expiresAt: "2026-01-15T04:00:00.000Z", valid: true })
+    state.grants.push(googleGrant({ scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`) }))
+    state.tokens.push(googleToken())
     const vendor = { ...GOOGLE_VENDOR, routes: GOOGLE_DRIVE_ROUTES, seed: () => state }
     const moduleRef = await Test.createTestingModule({
         providers: [{ provide: SUBJECT, useFactory: () => vendor }, ...simulationProviders(vendor)],
@@ -259,6 +253,55 @@ describe("the Drive changes of a file", () => {
 
         expect([removed.status, gone.status]).toEqual([204, 404])
         expect(state.changes).toMatchObject([{ fileId: "1Pnote", removed: true }])
+        await sim.close()
+    })
+})
+
+describe("the Drive scopes", () => {
+    it("gives spreadsheets beside drive.file no file the app did not make", async () => {
+        const { sim } = await build("drive.file", "spreadsheets")
+
+        const list = await sim.call("GET", FILES, { headers: AUTH })
+        const read = await sim.call("GET", `${FILES}/1Pbookings`, { headers: AUTH })
+        const removed = await sim.call("DELETE", `${FILES}/1Pnote`, { headers: AUTH })
+
+        expect(list.json).toMatchObject({ files: [] })
+        expect([read.status, removed.status]).toEqual([404, 404])
+        await sim.close()
+    })
+
+    it("lets drive.readonly beside drive.file read a file but neither change it nor fill its folder", async () => {
+        const { sim, state } = await build("drive.readonly", "drive.file")
+
+        const read = await sim.call("GET", `${FILES}/1Pnote`, { headers: AUTH })
+        const renamed = await sim.call("PATCH", `${FILES}/1Pnote`, { headers: AUTH, json: { name: "x" } })
+        const inside = await sim.call("POST", FILES, { headers: AUTH, json: { parents: ["1Pfolder"] } })
+
+        expect([read.status, renamed.status, inside.status]).toEqual([200, 404, 404])
+        expect(state.files).toHaveLength(3)
+        await sim.close()
+    })
+
+    it("keeps the bytes from a metadata scope that stands beside drive.file", async () => {
+        const { sim } = await build("drive.metadata", "drive.file")
+
+        const bytes = await sim.call("GET", `${FILES}/1Pnote`, { headers: AUTH, query: { alt: "media" } })
+
+        expect([bytes.status, at(bytes.json, "error", "errors", 0, "reason")]).toEqual([
+            403,
+            "insufficientFilePermissions",
+        ])
+        await sim.close()
+    })
+
+    it("deletes a folder with what lies in it", async () => {
+        const { sim, state } = await build("drive")
+
+        const removed = await sim.call("DELETE", `${FILES}/1Pfolder`, { headers: AUTH })
+
+        expect(removed.status).toBe(204)
+        expect([state.files, state.spreadsheets]).toEqual([[], []])
+        expect(state.changes.map((change) => change.removed)).toEqual([true, true, true])
         await sim.close()
     })
 })

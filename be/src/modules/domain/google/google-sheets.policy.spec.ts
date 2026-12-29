@@ -1,3 +1,4 @@
+import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
@@ -11,15 +12,8 @@ const SUBJECT: unique symbol = Symbol("google.sheets.policy")
 /** The routes of this file, on the simulation harness, over a state the spec holds. */
 const build = async (...scopes: ReadonlyArray<string>) => {
     const state = googleSeed(new Date("2026-01-15T03:00:00.000Z"))
-    state.grants.push({
-        id: "grant-1",
-        clientId: "app-1",
-        profileId: "p-an",
-        scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`),
-        renewalToken: null,
-        revoked: false,
-    })
-    state.tokens.push({ token: "ya29.an", grantId: "grant-1", expiresAt: "2026-01-15T04:00:00.000Z", valid: true })
+    state.grants.push(googleGrant({ scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`) }))
+    state.tokens.push(googleToken())
     const vendor = { ...GOOGLE_VENDOR, routes: GOOGLE_SHEETS_ROUTES, seed: () => state }
     const moduleRef = await Test.createTestingModule({
         providers: [{ provide: SUBJECT, useFactory: () => vendor }, ...simulationProviders(vendor)],
@@ -168,5 +162,18 @@ describe("the Sheets writes", () => {
         expect(state.changes).toEqual([])
         await sim.close()
         await reader.sim.close()
+    })
+})
+
+describe("the Sheets scopes", () => {
+    it("does not let spreadsheets.readonly beside drive.file write a sheet the app did not make", async () => {
+        const { sim, state } = await build("spreadsheets.readonly", "drive.file")
+
+        const read = await sim.call("GET", values("A1"), { headers: AUTH })
+        const written = await sim.call("PUT", values("A1"), { headers: AUTH, query: RAW, json: { values: [["x"]] } })
+
+        expect([read.status, written.status]).toEqual([200, 404])
+        expect(state.changes).toEqual([])
+        await sim.close()
     })
 })

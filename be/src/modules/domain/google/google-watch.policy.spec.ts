@@ -76,6 +76,17 @@ describe("the watch channels", () => {
         expect(end("far", { expiration: now + 30 * DAY })).toMatchObject({ expiration: String(now + 7 * DAY) })
     })
 
+    it("refuses a channel that would be over at once", async () => {
+        const subject = await build()
+        const context = contextOf()
+        const over = [{ params: { ttl: "0" } }, { expiration: Date.parse(NOW) }, { expiration: "1" }]
+
+        const answers = over.map((extra) => subject.watch(bodyOf({ id: "c", ...extra }), context, "changes:p-an"))
+
+        expect(answers.map((answer) => answer.status)).toEqual([400, 400, 400])
+        expect([context.state.channels, context.emit.mock.calls]).toEqual([[], []])
+    })
+
     it("refuses a bad body and a channel id still open, but frees an expired one", async () => {
         const subject = await build()
         const context = contextOf()
@@ -112,7 +123,7 @@ describe("stopping a channel", () => {
         )
         const stopped = subject.stopChannel(rawOf({ id: "c", resourceId }), context)
 
-        expect(wrong.map((answer) => answer.status)).toEqual([404, 404, 404, 404])
+        expect(wrong.map((answer) => answer.status)).toEqual([404, 404, 400, 400])
         expect(stopped).toEqual({ status: 204 })
         expect(context.state.channels).toEqual([])
     })

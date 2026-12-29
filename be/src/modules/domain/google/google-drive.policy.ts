@@ -20,8 +20,13 @@ const PAGE_MAX = 1000
 const QUOTA_BYTES = 16_106_127_360
 const FILE = "/drive/v3/files/:fileId"
 
-const visible = (context: SimulationContext<GoogleState>, caller: GoogleCaller): Array<GoogleFile> =>
-    context.state.files.filter((file) => file.profileId === caller.profile.id && reaches(caller.scopes, file))
+/** The caller's files that a call accepting these scopes reaches. */
+const visible = (
+    context: SimulationContext<GoogleState>,
+    caller: GoogleCaller,
+    accepted: ReadonlyArray<string>,
+): Array<GoogleFile> =>
+    context.state.files.filter((file) => file.profileId === caller.profile.id && reaches(caller.scopes, accepted, file))
 
 /** The work of a call on one file the caller reaches. */
 type FileWork = (
@@ -38,7 +43,7 @@ const on = (
     work: FileWork,
 ): SimulationRoute<GoogleState> =>
     googleRoute(method, pattern, scopes, (request, context, caller) => {
-        const file = visible(context, caller).find((candidate) => candidate.id === request.params.fileId)
+        const file = visible(context, caller, scopes).find((candidate) => candidate.id === request.params.fileId)
         return file
             ? work(request, context, file, caller)
             : googleError(404, "notFound", `File not found: ${request.params.fileId ?? ""}.`)
@@ -79,7 +84,7 @@ const list = (request: SimulationRequest, context: SimulationContext<GoogleState
     if (!Number.isInteger(size) || size < 1 || !Number.isInteger(offset) || offset < 0)
         return googleError(400, "invalid", "Invalid Value")
     const found = ordered(
-        visible(context, caller).filter((file) => match(file)),
+        visible(context, caller, GOOGLE_SCOPES.driveRead).filter((file) => match(file)),
         query.get("orderBy"),
     )
     const next = offset + Math.min(size, PAGE_MAX)
@@ -105,10 +110,9 @@ interface Media {
 /** The folder a call names: `root` is the top of the Drive. */
 const folderOf = (name: string): string | null => (name === "root" ? null : name)
 
-/** Whether the caller's Drive has this folder; the top always is there. */
+/** Whether the caller may put a file in this folder of theirs; the top always is there. */
 const holds = (context: SimulationContext<GoogleState>, caller: GoogleCaller, folderId: string | null): boolean =>
-    folderId === null ||
-    context.state.files.some((file) => file.id === folderId && file.profileId === caller.profile.id)
+    folderId === null || visible(context, caller, GOOGLE_SCOPES.driveWrite).some((file) => file.id === folderId)
 
 const noFolder = (name: string): SimulationResponse => googleError(404, "notFound", `File not found: ${name}.`)
 
@@ -191,11 +195,12 @@ const get = (request: SimulationRequest, file: GoogleFile): SimulationResponse =
 }
 
 const content = (request: SimulationRequest, context: SimulationContext<GoogleState>, caller: GoogleCaller) => {
-    const file = visible(context, caller).find((candidate) => candidate.id === request.params.fileId)
+    const file = visible(context, caller, GOOGLE_SCOPES.driveRead).find(
+        (candidate) => candidate.id === request.params.fileId,
+    )
     if (!file) return googleNotFound()
     // a metadata scope reads the file's fields but never its bytes
-    const reads =
-        request.query.get("alt") !== "media" || caller.scopes.some((s) => GOOGLE_SCOPES.driveContent.includes(s))
+    const reads = request.query.get("alt") !== "media" || reaches(caller.scopes, GOOGLE_SCOPES.driveContent, file)
     return reads ? get(request, file) : googleError(403, "insufficientFilePermissions", "Insufficient permissions")
 }
 

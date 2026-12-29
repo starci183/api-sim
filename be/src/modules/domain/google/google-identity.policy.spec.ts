@@ -1,3 +1,4 @@
+import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { googleSubject } from "./google-secret.policy"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
@@ -10,15 +11,8 @@ const SUBJECT: unique symbol = Symbol("google.identity.policy")
 /** The routes of this file, on the simulation harness, over a state the spec holds. */
 const build = async (...scopes: ReadonlyArray<string>) => {
     const state = googleSeed(new Date("2026-01-15T03:00:00.000Z"))
-    state.grants.push({
-        id: "grant-1",
-        clientId: "app-1",
-        profileId: "p-an",
-        scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`),
-        renewalToken: null,
-        revoked: false,
-    })
-    state.tokens.push({ token: "ya29.an", grantId: "grant-1", expiresAt: "2026-01-15T04:00:00.000Z", valid: true })
+    state.grants.push(googleGrant({ scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`) }))
+    state.tokens.push(googleToken())
     const vendor = { ...GOOGLE_VENDOR, routes: GOOGLE_IDENTITY_ROUTES, seed: () => state }
     const moduleRef = await Test.createTestingModule({
         providers: [{ provide: SUBJECT, useFactory: () => vendor }, ...simulationProviders(vendor)],

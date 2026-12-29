@@ -1,3 +1,4 @@
+import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
 import type { SimulationContext, SimulationRequest } from "@modules/platform/simulation"
@@ -29,23 +30,14 @@ const AN = { id: "p-an", name: "Nguyen Thi An", email: "an@example.test", phone:
 const requestOf = (headers: Record<string, string>, query = "") =>
     mock<SimulationRequest>({ headers, query: new URLSearchParams(query) })
 
-const grantOf = (profileId: string) => ({
-    id: "grant-1",
-    clientId: "app-1",
-    profileId,
-    scopes: ["s-read"],
-    renewalToken: null,
-    revoked: false,
-})
-
 /** A grant of a person the simulator no longer has. */
-const strangerGrant = () => grantOf("p-gone")
+const strangerGrant = () => googleGrant({ profileId: "p-gone", scopes: ["s-read"] })
 
 /** One grant of An with a token good for an hour. */
 const contextOf = () => {
     const state = googleSeed(new Date(NOW))
-    state.grants.push(grantOf("p-an"))
-    state.tokens.push({ token: "ya29.an", grantId: "grant-1", expiresAt: "2026-01-15T04:00:00.000Z", valid: true })
+    state.grants.push(googleGrant({ scopes: ["s-read"] }))
+    state.tokens.push(googleToken())
     const context = mock<SimulationContext<GoogleState>>({ state, profiles: [AN] })
     context.now.mockReturnValue(new Date(NOW))
     return context

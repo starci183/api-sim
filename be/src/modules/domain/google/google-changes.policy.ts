@@ -7,22 +7,30 @@ import { GOOGLE_SCOPES } from "./google.templates"
 import { stopChannel, watch } from "./google-watch.policy"
 
 const PAGE_DEFAULT = 100
+const PAGE_MAX = 1000
 
 const list = googleRoute("GET", "/drive/v3/changes", GOOGLE_SCOPES.driveRead, (request, context, caller) => {
     const token = request.query.get("pageToken")
     const from = Number(token)
     const size = Number(request.query.get("pageSize") ?? PAGE_DEFAULT)
     const all = context.state.changes
-    if (token === null || !Number.isInteger(from) || from < 0 || from > all.length || Number.isNaN(size) || size < 1)
+    if (
+        token === null ||
+        !Number.isInteger(from) ||
+        from < 0 ||
+        from > all.length ||
+        !Number.isInteger(size) ||
+        size < 1
+    )
         return googleError(400, "invalid", "Invalid Value")
     const own = all
         .map((change, index) => ({ change, after: index + 1 }))
         .filter(({ change, after }) => after > from && change.profileId === caller.profile.id)
-    const page = own.slice(0, size)
+    const page = own.slice(0, Math.min(size, PAGE_MAX))
     const changes = page.flatMap(({ change }) => {
         const file = context.state.files.find((candidate) => candidate.id === change.fileId)
         // a removed file is gone, so its id alone says whether these scopes ever reached it
-        if (!reaches(caller.scopes, { id: change.fileId })) return []
+        if (!reaches(caller.scopes, GOOGLE_SCOPES.driveRead, { id: change.fileId })) return []
         return [
             {
                 kind: "drive#change",

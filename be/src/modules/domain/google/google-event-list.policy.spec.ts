@@ -81,6 +81,7 @@ describe("the list of events", () => {
         expect(idsOf(answer("orderBy=startTime&singleEvents=true"))).toEqual(["early", "late"])
         expect(idsOf(answer("orderBy=updated"))).toEqual(["late", "early"])
         expect(answer("orderBy=startTime").status).toBe(400)
+        expect(answer("orderBy=summary").status).toBe(400)
     })
 
     it("refuses a time without offset and an empty window", async () => {

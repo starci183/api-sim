@@ -1,3 +1,4 @@
+import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_CHANGES_ROUTES } from "./google-changes.policy"
@@ -9,15 +10,8 @@ const SUBJECT: unique symbol = Symbol("google.changes.policy")
 /** The routes of this file, on the simulation harness, over a state the spec holds. */
 const build = async (...scopes: ReadonlyArray<string>) => {
     const state = googleSeed(new Date("2026-01-15T03:00:00.000Z"))
-    state.grants.push({
-        id: "grant-1",
-        clientId: "app-1",
-        profileId: "p-an",
-        scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`),
-        renewalToken: null,
-        revoked: false,
-    })
-    state.tokens.push({ token: "ya29.an", grantId: "grant-1", expiresAt: "2026-01-15T04:00:00.000Z", valid: true })
+    state.grants.push(googleGrant({ scopes: scopes.map((name) => `https://www.googleapis.com/auth/${name}`) }))
+    state.tokens.push(googleToken())
     const vendor = { ...GOOGLE_VENDOR, routes: GOOGLE_CHANGES_ROUTES, seed: () => state }
     const moduleRef = await Test.createTestingModule({
         providers: [{ provide: SUBJECT, useFactory: () => vendor }, ...simulationProviders(vendor)],
@@ -128,6 +122,35 @@ describe("the Drive change tokens and watch", () => {
 
         expect([missing.status, watched.status, stopped.status]).toEqual([400, 200, 204])
         expect([resource, state.channels]).toEqual([["changes:p-an"], []])
+        await sim.close()
+    })
+})
+
+describe("the size of a page of changes", () => {
+    it("takes at most a thousand, and only a whole number", async () => {
+        const { sim, state } = await build("drive.file")
+        // a drive.file app is shown none of these, so the answer stays small while the page is still counted
+        state.changes.push(
+            ...Array.from({ length: 1001 }, () => ({ profileId: "p-an", fileId: "1Pold", at: AT, removed: true })),
+        )
+        const page = (pageSize: string) =>
+            sim.call("GET", "/drive/v3/changes", { headers: AUTH, query: { pageToken: "0", pageSize } })
+
+        const large = await page("5000")
+        const fraction = await page("1.5")
+
+        expect(large.json).toMatchObject({ nextPageToken: "1000" })
+        expect(fraction.status).toBe(400)
+        await sim.close()
+    })
+
+    it("tells an app with spreadsheets and drive.file nothing of the person's own sheet", async () => {
+        const { sim, state } = await build("drive.file", "spreadsheets")
+        state.changes.push({ profileId: "p-an", fileId: "1Pbookings", at: AT, removed: false })
+
+        const list = await sim.call("GET", "/drive/v3/changes", { headers: AUTH, query: { pageToken: "0" } })
+
+        expect(list.json).toMatchObject({ changes: [] })
         await sim.close()
     })
 })

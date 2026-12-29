@@ -31,13 +31,16 @@ export const watch = (
     const open = context.state.channels.filter((channel) => Date.parse(channel.expiresAt) > now)
     if (open.some((channel) => channel.id === body.id))
         return googleError(400, "channelIdNotUnique", `Channel id ${body.id} not unique`)
+    const end = endOf(body, resource, now)
+    // guess: what Google says to a channel that would be over at once is not published
+    if (end <= now) return googleError(400, "invalid", "Invalid Value: the channel would already have expired.")
     const channel: GoogleChannel = {
         id: body.id,
         resourceId: sha256Url(resource).slice(0, RESOURCE_LENGTH),
         resource,
         address: body.address,
         token: body.token ?? null,
-        expiresAt: new Date(endOf(body, resource, now)).toISOString(),
+        expiresAt: new Date(end).toISOString(),
         messageNumber: 0,
     }
     context.state.channels = [...open, channel]
@@ -58,8 +61,9 @@ export const stopChannel = (
     context: SimulationContext<GoogleState>,
 ): SimulationResponse => {
     const body = jsonBody(request, googleStopSchema)
+    if (!body) return googleError(400, "invalid", "Invalid Value: id and resourceId are required.")
     const found = context.state.channels.find(
-        (channel) => channel.id === body?.id && channel.resourceId === body.resourceId,
+        (channel) => channel.id === body.id && channel.resourceId === body.resourceId,
     )
     if (!found) return googleNotFound()
     context.state.channels = context.state.channels.filter((channel) => channel !== found)

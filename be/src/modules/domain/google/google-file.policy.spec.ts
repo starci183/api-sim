@@ -2,6 +2,7 @@ import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
 import type { SimulationContext } from "@modules/platform/simulation"
 import type { GoogleState } from "./google.contracts"
+import { GOOGLE_SCOPES } from "./google.templates"
 import { googleSeed } from "./google-seed.policy"
 import { addFile, fileResource, reaches, recordChange, removeFile, touchFile } from "./google-file.policy"
 import { googleRefused } from "./google-input.policy"
@@ -29,6 +30,7 @@ const build = async () => {
 }
 
 const NOW = "2026-01-15T03:00:00.000Z"
+const API = "https://www.googleapis.com/auth/"
 const SHEET = "application/vnd.google-apps.spreadsheet"
 
 /** Stops a test whose sample data is not what it expects. */
@@ -44,19 +46,58 @@ const contextOf = () => {
 }
 
 describe("the Drive files", () => {
-    it("reaches every file with a full scope, only the app's own with drive.file", async () => {
+    it("reaches every file with a scope the call accepts, only the app's own with drive.file", async () => {
         const subject = await build()
-        const api = "https://www.googleapis.com/auth/"
-        const scoped = (scope: string) => ["1Aapp", "1Pperson"].map((id) => subject.reaches([`${api}${scope}`], { id }))
+        const scoped = (scope: string, accepted = GOOGLE_SCOPES.driveRead) =>
+            ["1Aapp", "1Pperson"].map((id) => subject.reaches([`${API}${scope}`], accepted, { id }))
 
-        expect(["drive", "drive.readonly", "drive.metadata", "drive.metadata.readonly"].map(scoped)).toEqual(
+        expect(["drive", "drive.readonly", "drive.metadata", "drive.metadata.readonly"].map((s) => scoped(s))).toEqual(
             Array.from({ length: 4 }, () => [true, true]),
         )
         expect(scoped("drive.file")).toEqual([true, false])
-        expect(scoped("calendar")).toEqual([false, false])
-        expect(subject.reaches([], { id: "1Aapp" })).toBe(false)
+        expect([scoped("spreadsheets"), scoped("spreadsheets.readonly"), scoped("calendar")]).toEqual([
+            [false, false],
+            [false, false],
+            [false, false],
+        ])
+        expect(scoped("spreadsheets", GOOGLE_SCOPES.sheetsRead)).toEqual([true, true])
+        expect(subject.reaches([], GOOGLE_SCOPES.driveRead, { id: "1Aapp" })).toBe(false)
     })
 
+    it("does not let a read scope widen what drive.file may write", async () => {
+        const subject = await build()
+        const held = [`${API}drive.file`, `${API}drive.readonly`]
+
+        expect(subject.reaches(held, GOOGLE_SCOPES.driveRead, { id: "1Pperson" })).toBe(true)
+        expect(subject.reaches(held, GOOGLE_SCOPES.driveWrite, { id: "1Pperson" })).toBe(false)
+    })
+
+    it("removes what lies in a folder with it, a change each, even when folders form a loop", async () => {
+        const subject = await build()
+        const context = contextOf()
+        const [folder, note] = context.state.files
+        const inner = { ...(folder ?? fail()), id: "1Pinner", parentId: "1Pfolder" }
+        const deep = { ...(note ?? fail()), id: "1Pdeep", parentId: "1Pinner" }
+        const theirs = { ...(note ?? fail()), id: "1Pbinh", profileId: "p-binh" }
+        context.state.files.push(inner, deep, theirs)
+        const top = { ...(folder ?? fail()), parentId: "1Pinner" }
+        context.state.files[0] = top
+
+        subject.removeFile(context, top)
+
+        expect(context.state.files.map((file) => file.id)).toEqual(["1Pbinh"])
+        expect(context.state.spreadsheets).toEqual([])
+        expect(context.state.changes.map((change) => [change.fileId, change.removed])).toEqual([
+            ["1Pdeep", true],
+            ["1Pinner", true],
+            ["1Pbookings", true],
+            ["1Pnote", true],
+            ["1Pfolder", true],
+        ])
+    })
+})
+
+describe("the life of a Drive file", () => {
     it("adds a file, marks who made it in its id and gives a spreadsheet one tab", async () => {
         const subject = await build()
         const context = contextOf()

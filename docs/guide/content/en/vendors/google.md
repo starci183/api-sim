@@ -91,3 +91,7 @@ curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/google
 - Code lifetime, sync tokens, retry schedule and time zone handling are **guesses**.
 - Resumable upload is not simulated. Spreadsheets export as text only.
 - Drive `q` does not support `or`, `not` or brackets. With `fields`, every field is returned.
+- A reversed range (`B2:A1`) reads as empty; the reference does not say what Google does with it.
+- `drive.file` reaches only files the app created: there is no file picker, so a person cannot hand it another file or folder.
+- Trashing a folder does not trash what is in it (deleting it for good does remove it).
+- The answers to a watch that would already have expired, and to a malformed `channels/stop`, are **guesses**.
