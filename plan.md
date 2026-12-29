@@ -43,49 +43,55 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 
 ## 2. Thiết kế chung
 
-### Một tiến trình, nhiều cổng
+### Hai tiến trình, nhiều cổng
 
 | Cổng | Dùng cho |
 |---|---|
-| 4900 | Màn hình và API điều khiển |
-| 4901 | SePay |
-| 4902 | Meta (Facebook, Instagram) |
-| 4903 | Google |
-| 4904 | TikTok |
-| 4905 | Zalo |
+| 4900 | Màn hình (Next). `/_sim/...` ở cổng này được chuyển tiếp sang 4901 |
+| 4901 | API điều khiển (NestJS) |
+| 4911 | SePay |
+| 4912 | Meta (Facebook, Instagram) |
+| 4913 | Google |
+| 4914 | TikTok |
+| 4915 | Zalo |
+
+`npm start` bật cả hai tiến trình. Các cổng của hãng do tiến trình back end mở.
 
 Mỗi hãng có cổng riêng vì nhiều ứng dụng chỉ đổi được phần `https://tên-miền` của hãng và giữ nguyên đường dẫn. Nếu đặt tất cả sau một cổng rồi phân biệt bằng tiền tố như `/sepay/...`, những ứng dụng đó không nối được. Với cổng riêng, đường dẫn giữ đúng từng ký tự như hãng thật.
 
-Một hãng có nhiều tên miền thì vẫn dùng chung một cổng, vì đường dẫn của chúng không trùng nhau. Ví dụ `www.googleapis.com/calendar/v3` và `sheets.googleapis.com/v4` đều về cổng 4903.
+Một hãng có nhiều tên miền thì vẫn dùng chung một cổng, vì đường dẫn của chúng không trùng nhau. Ví dụ `www.googleapis.com/calendar/v3` và `sheets.googleapis.com/v4` đều về cổng 4913.
+
+Trang đăng nhập của hãng mở ở cổng của hãng đó, rồi chuyển trình duyệt sang màn tương ứng ở cổng 4900.
 
 ### Các phần
 
+Dự án theo cấu trúc app StarCi: back end ở `be/`, màn hình ở `fe/`, khai báo trong `hfs.json`. Không có cơ sở dữ liệu.
+
 ```text
-src/
-  core/       máy chủ HTTP, nhật ký, đồng hồ, chế độ lỗi, gửi webhook, kho dữ liệu
-  vendors/
-    sepay/    routes, webhook, state, seed
-    meta/
-    google/
-    tiktok/
-    zalo/
-  control/    API điều khiển ở cổng 4900
-  ui/         khung màn hình chung và màn hình từng hãng
-tests/
+be/
+  apps/api/                          khởi động và ghép các phần
+  src/modules/platform/simulation/   máy chung: cổng hãng, nhật ký, đồng hồ, chế độ, gửi webhook, kho dữ liệu
+  src/modules/domain/
+    sepay/  meta/  google/  tiktok/  zalo/
+  src/features/api/control/          API điều khiển /_sim
+fe/apps/web/src/
+  features/pages/                    trang của từng hãng, trang đăng nhập, trang nhật ký
+  components/blocks/                 cửa sổ của từng hãng, bảng chế độ, nhật ký
 ```
 
-Mỗi hãng khai báo cùng một bộ thông tin: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các màn hình. Phần `core` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `vendors`.
+Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor` trong `simulation.contracts.ts`: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các lệnh điều khiển. Phần `simulation` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `domain`.
 
 ### Lựa chọn kỹ thuật
 
 | Việc | Chọn | Lý do |
 |---|---|---|
-| Ngôn ngữ | TypeScript, Node từ 22.13 | Cùng hệ với các công cụ StarCi khác |
-| Máy chủ | `node:http`, không dùng framework | Chữ ký tính trên đúng từng byte của nội dung, nên phải tự giữ nội dung gốc |
-| Màn hình | React và Vite | Nhiều trạng thái thay đổi trực tiếp, dễ nhận đóng góp |
-| Cập nhật trực tiếp | Server-Sent Events | Chỉ cần một chiều từ máy chủ, không cần thêm thư viện |
-| Dữ liệu | Trong bộ nhớ, ghi được ra một file JSON | Khởi động nhanh, xoá sạch dễ, không cần cơ sở dữ liệu |
-| Test | Vitest, và Playwright cho màn hình | |
+| Ngôn ngữ | TypeScript, Node từ 24 | Cùng hệ với các công cụ StarCi khác |
+| API điều khiển | NestJS | Theo chuẩn back end StarCi |
+| Cổng của hãng | `node:http` trong tiến trình NestJS | Chữ ký tính trên đúng từng byte của nội dung, và đường dẫn phải giữ nguyên như hãng thật |
+| Màn hình | Next.js và Grammar core của StarCi | Khung điều khiển dùng Grammar. Cửa sổ của hãng nằm trong `Fragment` nên giữ được bố cục riêng của hãng |
+| Cập nhật trực tiếp | Màn hình đọc lại mỗi giây, chỉ lấy dòng mới | Đơn giản và đủ nhanh cho một người dùng |
+| Dữ liệu | Trong bộ nhớ, ghi ra file JSON trong `.sim/` | Khởi động nhanh, xoá sạch dễ, không cần cơ sở dữ liệu |
+| Test | Jest cho back end | Theo chuẩn back end StarCi |
 
 ### Dùng lại gì có sẵn
 
@@ -105,8 +111,8 @@ Tua đồng hồ làm mốc thời gian trong chữ ký lệch với giờ của
 **Cách 1: đổi địa chỉ gốc từng hãng.** Dùng khi ứng dụng có biến cấu hình cho địa chỉ API.
 
 ```text
-SEPAY_BASE_URL=http://127.0.0.1:4901
-META_GRAPH_URL=http://127.0.0.1:4902
+SEPAY_BASE_URL=http://127.0.0.1:4911
+META_GRAPH_URL=http://127.0.0.1:4912
 ```
 
 Tên biến là của ứng dụng, ở trên chỉ là ví dụ.
@@ -115,18 +121,18 @@ Tên biến là của ứng dụng, ở trên chỉ là ví dụ.
 
 ```json
 {
-  "https://my.sepay.vn": "http://127.0.0.1:4901",
-  "https://graph.facebook.com": "http://127.0.0.1:4902",
-  "https://www.facebook.com": "http://127.0.0.1:4902",
-  "https://www.googleapis.com": "http://127.0.0.1:4903",
-  "https://sheets.googleapis.com": "http://127.0.0.1:4903",
-  "https://oauth2.googleapis.com": "http://127.0.0.1:4903",
-  "https://accounts.google.com": "http://127.0.0.1:4903",
-  "https://open.tiktokapis.com": "http://127.0.0.1:4904",
-  "https://www.tiktok.com": "http://127.0.0.1:4904",
-  "https://openapi.zalo.me": "http://127.0.0.1:4905",
-  "https://oauth.zaloapp.com": "http://127.0.0.1:4905",
-  "https://business.openapi.zalo.me": "http://127.0.0.1:4905"
+  "https://my.sepay.vn": "http://127.0.0.1:4911",
+  "https://graph.facebook.com": "http://127.0.0.1:4912",
+  "https://www.facebook.com": "http://127.0.0.1:4912",
+  "https://www.googleapis.com": "http://127.0.0.1:4913",
+  "https://sheets.googleapis.com": "http://127.0.0.1:4913",
+  "https://oauth2.googleapis.com": "http://127.0.0.1:4913",
+  "https://accounts.google.com": "http://127.0.0.1:4913",
+  "https://open.tiktokapis.com": "http://127.0.0.1:4914",
+  "https://www.tiktok.com": "http://127.0.0.1:4914",
+  "https://openapi.zalo.me": "http://127.0.0.1:4915",
+  "https://oauth.zaloapp.com": "http://127.0.0.1:4915",
+  "https://business.openapi.zalo.me": "http://127.0.0.1:4915"
 }
 ```
 
@@ -198,8 +204,7 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `PUT /_sim/mode/:vendor` | `{"mode":"duplicate","times":1}` |
 | `POST /_sim/reset` | Xoá tất cả hoặc một hãng, về dữ liệu mẫu |
 | `POST /_sim/clock` | Tua đồng hồ |
-| `GET /_sim/log` | Nhật ký, lọc theo hãng và loại |
-| `GET /_sim/log/stream` | Nhật ký trực tiếp |
+| `GET /_sim/log` | Nhật ký, lọc theo hãng và loại, `after` để chỉ lấy dòng mới |
 | `POST /_sim/deliveries/:id/replay` | Gửi lại một webhook |
 | `POST /_sim/sepay/transfers` | Khách chuyển khoản |
 | `POST /_sim/meta/messages` | Khách nhắn Trang |
