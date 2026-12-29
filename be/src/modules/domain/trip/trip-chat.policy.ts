@@ -32,6 +32,7 @@ export const tripChatOf = (
     const made: TripChat = {
         chatGroupId: `sim-cg-${context.nextNumber("chat", GROUP_FIRST)}`,
         profileId,
+        guestName: context.profiles.find((each) => each.id === profileId)?.name ?? "",
         reservationId,
         openedBy,
         openedAt: now.toISOString(),

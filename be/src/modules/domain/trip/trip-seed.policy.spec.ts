@@ -6,6 +6,7 @@ import {
     type SimulationHarness,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TRIP_VENDOR } from "./trip-vendor.policy"
+import { TRIP_MESSAGES } from "./messages/trip.messages"
 
 const SUBJECT: unique symbol = Symbol("trip.seed.policy")
 
@@ -42,6 +43,22 @@ describe("a second shop at Trip.com", () => {
         expect(other.settings.values.partnerCode).not.toBe("880100")
         expect(at(lastBody(sim), "hotelCode")).not.toBe("SIM-H1")
         expect(sim.state).toMatchObject({ bookings: [{ tripReservationId: "880000100" }] })
+        await sim.close()
+    })
+})
+
+describe("the account of a hotel at Trip.com", () => {
+    it("gives two shops two names and two ids, and no booking crosses over", async () => {
+        const sim = await build()
+        const other = await sim.openShop({ name: "Second" })
+
+        await other.act("book", { profileId: "p-an" })
+
+        const own = { hotelCode: "SIM-H1", name: TRIP_MESSAGES.vi["seed.hotelName"] }
+        expect(at(sim.state, "property")).toEqual(own)
+        expect(at(other.state, "property", "name")).not.toBe(own.name)
+        expect(at(other.state, "property", "hotelCode")).not.toBe(own.hotelCode)
+        expect(at(sim.state, "bookings")).toHaveLength(1)
         await sim.close()
     })
 })

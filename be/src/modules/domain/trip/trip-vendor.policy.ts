@@ -5,7 +5,7 @@ import { tripSame } from "./trip-auth.policy"
 import { TRIP_MESSAGE_ROUTES } from "./trip-message.policy"
 import { TRIP_ORDER_ROUTES } from "./trip-order.policy"
 import { tripHeard } from "./trip-outcome.policy"
-import { tripDress, tripSeed } from "./trip-seed.policy"
+import { tripDress, tripSeed, TRIP_ACCOUNT } from "./trip-seed.policy"
 import { TRIP_WEBHOOK } from "./trip-webhook.policy"
 import type { TripState } from "./trip.contracts"
 
@@ -39,6 +39,7 @@ export const TRIP_VENDOR: SimulationVendor<TripState> = {
     routes: [...TRIP_MESSAGE_ROUTES, ...TRIP_ORDER_ROUTES],
     actions: TRIP_ACTIONS,
     seed: tripSeed,
+    account: TRIP_ACCOUNT,
     owns: ({ headers }, { settings }) => tripSame(headers.code ?? "", settings.values.partnerCode ?? ""),
     dress: tripDress,
     webhookTried: tripHeard,

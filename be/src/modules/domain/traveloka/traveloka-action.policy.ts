@@ -6,9 +6,11 @@ import { travelokaSoldOut } from "./traveloka-stock.policy"
 import type { TravelokaBooking, TravelokaState, TravelokaStay } from "./traveloka.contracts"
 import {
     travelokaBookingSchema,
+    travelokaCancelSchema,
     travelokaChangeSchema,
     travelokaLookSchema,
     type TravelokaLookBody,
+    type TravelokaWhichBody,
 } from "./traveloka.schema"
 import { TRAVELOKA_MESSAGES } from "./messages/traveloka.messages"
 
@@ -41,6 +43,16 @@ const openBooking = (context: SimulationContext<TravelokaState>, bookingId: stri
     return booking
 }
 
+/** The booking a traveller means: the one named, or their newest that still stands. */
+const bookingOf = (
+    context: SimulationContext<TravelokaState>,
+    { bookingId, profileId }: TravelokaWhichBody,
+): TravelokaBooking => {
+    if (bookingId !== undefined) return openBooking(context, bookingId)
+    const newest = context.state.bookings.find((each) => each.profileId === profileId && each.status !== "Cancel")
+    return openBooking(context, newest?.id ?? "")
+}
+
 const shape = '{"profileId": text, "roomTypeCode"?: text, "nights"?: number, "rooms"?: number, "adults"?: number}'
 
 const book = (input: unknown, context: SimulationContext<TravelokaState>): SimulationActionResult => {
@@ -51,6 +63,7 @@ const book = (input: unknown, context: SimulationContext<TravelokaState>): Simul
     const booking: TravelokaBooking = {
         id: String(context.nextNumber("reservation", FIRST_BOOKING)),
         profileId: body.profileId,
+        guestName: context.profiles.find((each) => each.id === body.profileId)?.name ?? "",
         stay,
         status: "Commit",
         createdAt: context.now().toISOString(),
@@ -60,8 +73,12 @@ const book = (input: unknown, context: SimulationContext<TravelokaState>): Simul
 }
 
 const change = (input: unknown, context: SimulationContext<TravelokaState>): SimulationActionResult => {
-    const body = travelokaInput(input, travelokaChangeSchema, '{"bookingId": text, "nights"?: number}')
-    const booking = openBooking(context, body.bookingId)
+    const body = travelokaInput(
+        input,
+        travelokaChangeSchema,
+        '{"bookingId"?: text, "profileId"?: text, "nights"?: number}',
+    )
+    const booking = bookingOf(context, body)
     const start = Date.parse(`${booking.stay.checkIn}T00:00:00Z`)
     const booked = lodgingNights(booking.stay.checkIn, booking.stay.checkOut).length
     booking.stay = {
@@ -74,8 +91,8 @@ const change = (input: unknown, context: SimulationContext<TravelokaState>): Sim
 }
 
 const cancel = (input: unknown, context: SimulationContext<TravelokaState>): SimulationActionResult => {
-    const body = travelokaInput(input, travelokaBookingSchema, '{"bookingId": text}')
-    const booking = openBooking(context, body.bookingId)
+    const body = travelokaInput(input, travelokaCancelSchema, '{"bookingId"?: text, "profileId"?: text}')
+    const booking = bookingOf(context, body)
     booking.status = "Cancel"
     return lodgingDone([travelokaCancelled(context, booking)], booking)
 }
@@ -111,7 +128,7 @@ export const TRAVELOKA_ACTIONS: ReadonlyArray<SimulationAction<TravelokaState>> 
     {
         name: "cancel",
         summary: "A traveller cancels a booking.",
-        input: travelokaBookingSchema,
+        input: travelokaCancelSchema,
         example: { bookingId: "the id of a booking" },
         run: cancel,
     },

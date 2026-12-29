@@ -7,20 +7,34 @@ type Opening = Parameters<SimulationVendor["seed"]>[1]
 
 type Shop = Opening["shop"]
 
-const BUILT_IN_SHOP = "tiem-mau"
 const BUILT_IN_HOTEL = "SIM-H1"
 const HOTEL_DIGITS = 6
 
 const words = (key: string): string => TRAVELOKA_MESSAGES.vi[key] ?? ""
 
-/** Shows the shop as it is now: the hotel carries the shop's name and a code of its own. */
-export const travelokaDress = (state: TravelokaState, { id, name }: Shop): void => {
-    const hotelCode = id === BUILT_IN_SHOP ? BUILT_IN_HOTEL : `SIM-H${numberFrom(HOTEL_DIGITS, "traveloka-hotel", id)}`
-    state.hotel = { hotelCode, name }
+/** What the hotel is at Traveloka: its own name and the id that says whose call it is. */
+export const TRAVELOKA_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
+    shows: [],
+    fields: [
+        {
+            key: "hotelId",
+            pattern: /^[A-Z0-9-]{3,20}$/,
+            refusal: "A hotel id is 3 to 20 capital letters, digits or dashes.",
+            initial: BUILT_IN_HOTEL,
+            initialElsewhere: (shopId) => `SIM-H${numberFrom(HOTEL_DIGITS, "traveloka-hotel", shopId)}`,
+            identity: true,
+        },
+    ],
+    sample: { name: words("seed.hotelName") },
+}
+
+/** Shows the hotel as it is now, from the shop's account at Traveloka. */
+export const travelokaDress = (state: TravelokaState, _shop: Shop, place: Opening["place"]): void => {
+    state.hotel = { hotelCode: place?.fields.hotelId ?? "", name: place?.name ?? "" }
 }
 
 /** The data a hotel starts with: two rooms, no booking, nothing pushed. */
-export const travelokaSeed = (_now: Date, { shop }: Opening): TravelokaState => {
+export const travelokaSeed = (_now: Date, { shop, place }: Opening): TravelokaState => {
     const state: TravelokaState = {
         hotel: { hotelCode: "", name: "" },
         rooms: [
@@ -42,6 +56,6 @@ export const travelokaSeed = (_now: Date, { shop }: Opening): TravelokaState => 
         ari: [],
         bookings: [],
     }
-    travelokaDress(state, shop)
+    travelokaDress(state, shop, place)
     return state
 }

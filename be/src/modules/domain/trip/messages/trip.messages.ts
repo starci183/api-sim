@@ -3,6 +3,7 @@ import type { MessageBundle } from "@modules/platform/i18n"
 /** The sample texts the screens show: Vietnamese in both languages, since the made-up hotel is Vietnamese. */
 const SEED: Readonly<Record<string, string>> = {
     "seed.roomDeluxe": "Phòng Deluxe giường đôi",
+    "seed.hotelName": "Khách sạn Hoa Sứ",
     "seed.roomTwin": "Phòng hai giường đơn",
     "seed.guestRemark": "Cho mình phòng tầng cao nhé.",
     "seed.cancelReason": "Đổi kế hoạch chuyến đi",

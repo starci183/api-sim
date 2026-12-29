@@ -36,10 +36,16 @@ export const travelokaLookSchema: TravelokaReader<TravelokaLookBody> = z.strictO
     request: z.string().max(500).optional().meta({ description: "What the guest asks of the hotel." }),
 })
 
+/** Which booking a traveller means. */
+export interface TravelokaWhichBody {
+    /** The booking; the traveller's newest when absent. */
+    readonly bookingId?: string | undefined
+    /** The traveller. */
+    readonly profileId?: string | undefined
+}
+
 /** The read body of `change`. */
-export interface TravelokaChangeBody {
-    /** Which booking. */
-    readonly bookingId: string
+export interface TravelokaChangeBody extends TravelokaWhichBody {
     /** The new number of nights. */
     readonly nights?: number | undefined
     /** A request to the hotel. */
@@ -50,7 +56,10 @@ const booking = id.meta({ description: "The booking.", "x-sim-source": "bookings
 
 /** The body of `change`. */
 export const travelokaChangeSchema: TravelokaReader<TravelokaChangeBody> = z.strictObject({
-    bookingId: booking,
+    bookingId: booking.optional(),
+    profileId: id
+        .optional()
+        .meta({ description: "The traveller, whose newest booking is meant.", "x-sim-source": "profiles" }),
     nights: nights.optional().meta({ description: "The new number of nights; one more when absent." }),
     request: z.string().max(500).optional().meta({ description: "What the guest asks of the hotel." }),
 })
@@ -63,3 +72,11 @@ export interface TravelokaBookingBody {
 
 /** The body of `cancel` and `repeat`. */
 export const travelokaBookingSchema: TravelokaReader<TravelokaBookingBody> = z.strictObject({ bookingId: booking })
+
+/** The body of `cancel`. */
+export const travelokaCancelSchema: TravelokaReader<TravelokaWhichBody> = z.strictObject({
+    bookingId: booking.optional(),
+    profileId: id
+        .optional()
+        .meta({ description: "The traveller, whose newest booking is meant.", "x-sim-source": "profiles" }),
+})

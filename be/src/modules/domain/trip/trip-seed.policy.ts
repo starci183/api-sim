@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { TripState } from "./trip.contracts"
 import { TRIP_MESSAGES } from "./messages/trip.messages"
 
@@ -7,7 +7,6 @@ type Opening = Parameters<SimulationVendor["seed"]>[1]
 
 type Shop = Opening["shop"]
 
-const BUILT_IN_SHOP = "tiem-mau"
 const BUILT_IN_HOTEL = "SIM-H1"
 const DAY_MS = 86_400_000
 const HOTEL_DIGITS = 6
@@ -18,14 +17,29 @@ const words = (key: string): string => TRIP_MESSAGES.vi[key] ?? ""
 
 const day = (at: number): string => new Date(at).toISOString().slice(0, 10)
 
-/** Shows the shop as it is now: the hotel carries the shop's name and a code of its own. */
-export const tripDress = (state: TripState, { id, name }: Shop): void => {
-    const hotelCode = id === BUILT_IN_SHOP ? BUILT_IN_HOTEL : `SIM-H${numberFrom(HOTEL_DIGITS, "trip-hotel", id)}`
-    state.property = { hotelCode, name }
+/** What the hotel is at Trip: its own name and the id that says whose call it is. */
+export const TRIP_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
+    shows: [],
+    fields: [
+        {
+            key: "hotelId",
+            pattern: /^[A-Z0-9-]{3,20}$/,
+            refusal: "A hotel id is 3 to 20 capital letters, digits or dashes.",
+            initial: BUILT_IN_HOTEL,
+            initialElsewhere: (shopId) => `SIM-H${numberFrom(HOTEL_DIGITS, "trip-hotel", shopId)}`,
+            identity: true,
+        },
+    ],
+    sample: { name: words("seed.hotelName") },
+}
+
+/** Shows the hotel as it is now, from the shop's account at Trip. */
+export const tripDress = (state: TripState, _shop: Shop, place: Opening["place"]): void => {
+    state.property = { hotelCode: place?.fields.hotelId ?? "", name: place?.name ?? "" }
 }
 
 /** The data a hotel starts with: two rooms, its IM account, and one confirmed booking in the sample. */
-export const tripSeed = (now: Date, { shop, content }: Opening): TripState => {
+export const tripSeed = (now: Date, { shop, place, content }: Opening): TripState => {
     const at = now.getTime()
     const state: TripState = {
         property: { hotelCode: "", name: "" },
@@ -40,6 +54,7 @@ export const tripSeed = (now: Date, { shop, content }: Opening): TripState => {
                       {
                           tripReservationId: FIRST_BOOKING,
                           profileId: "p-an",
+                          guestName: SEED_NAMES["p-an"],
                           stay: {
                               checkIn: day(at + 7 * DAY_MS),
                               checkOut: day(at + 9 * DAY_MS),
@@ -58,6 +73,6 @@ export const tripSeed = (now: Date, { shop, content }: Opening): TripState => {
                 : [],
         chats: [],
     }
-    tripDress(state, shop)
+    tripDress(state, shop, place)
     return state
 }

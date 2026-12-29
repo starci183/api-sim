@@ -54,6 +54,8 @@ export interface TripBooking {
     readonly tripReservationId: string
     /** The person who booked. */
     readonly profileId: string
+    /** The name the booking carries. */
+    readonly guestName?: string
     /** What was booked. */
     stay: TripStay
     /** Where it stands. */
@@ -91,6 +93,8 @@ export interface TripChat {
     readonly chatGroupId: string
     /** The guest. */
     readonly profileId: string
+    /** The name the guest writes under. */
+    readonly guestName?: string
     /** The booking it is about; empty for none. */
     readonly reservationId: string
     /** Who opened it; a chat the property opened expires without an answer. */

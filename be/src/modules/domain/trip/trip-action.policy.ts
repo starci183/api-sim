@@ -9,8 +9,10 @@ import {
     tripCancelSchema,
     tripChangeSchema,
     tripCloseSchema,
+    tripConfirmSchema,
     tripMessageSchema,
     tripRepeatSchema,
+    type TripWhichBody,
 } from "./trip.schema"
 import { TRIP_MESSAGES } from "./messages/trip.messages"
 
@@ -39,6 +41,7 @@ const book = (input: unknown, context: SimulationContext<TripState>): Simulation
     const booking: TripBooking = {
         tripReservationId: String(context.nextNumber("reservation", first)),
         profileId: body.profileId,
+        guestName: context.profiles.find((each) => each.id === body.profileId)?.name ?? "",
         stay: {
             checkIn: lodgingDay(arrival),
             checkOut: lodgingDay(arrival + (body.nights ?? 2) * DAY_MS),
@@ -57,10 +60,18 @@ const book = (input: unknown, context: SimulationContext<TripState>): Simulation
     return lodgingDone([tripCreated(context, booking)], booking)
 }
 
+/** The booking a traveller means: the one named, or their newest that still stands. */
+const bookingOf = (context: SimulationContext<TripState>, { reservationId, profileId }: TripWhichBody): TripBooking => {
+    if (reservationId !== undefined) return openBooking(context, reservationId)
+    const newest = context.state.bookings.find((each) => each.profileId === profileId && each.status !== "Cancelled")
+    return openBooking(context, newest?.tripReservationId ?? "")
+}
+
 const change = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
-    const shape = '{"reservationId": text, "hard"?: true or false, "nights"?: number, "remark"?: text}'
+    const shape =
+        '{"reservationId"?: text, "profileId"?: text, "hard"?: true or false, "nights"?: number, "remark"?: text}'
     const body = tripInput(input, tripChangeSchema, shape)
-    const booking = openBooking(context, body.reservationId)
+    const booking = bookingOf(context, body)
     const hard = body.hard === true
     if (hard) {
         const start = Date.parse(`${booking.stay.checkIn}T00:00:00Z`)
@@ -72,9 +83,9 @@ const change = (input: unknown, context: SimulationContext<TripState>): Simulati
 }
 
 const cancel = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
-    const shape = '{"reservationId": text, "penalty"?: number, "outsidePolicy"?: true or false}'
+    const shape = '{"reservationId"?: text, "profileId"?: text, "penalty"?: number, "outsidePolicy"?: true or false}'
     const body = tripInput(input, tripCancelSchema, shape)
-    const booking = openBooking(context, body.reservationId)
+    const booking = bookingOf(context, body)
     booking.status = "Cancelled"
     const terms = { penalty: body.penalty ?? 0, outsidePolicy: body.outsidePolicy === true }
     return lodgingDone([tripCancelled(context, booking, terms)], booking)
@@ -84,6 +95,29 @@ const repeat = (input: unknown, context: SimulationContext<TripState>): Simulati
     const body = tripInput(input, tripRepeatSchema, '{"reservationId": text}')
     const booking = openBooking(context, body.reservationId)
     return lodgingDone([tripCreated(context, booking)], booking)
+}
+
+/** A booking the hotel has not answered yet. */
+const waiting = (context: SimulationContext<TripState>, reservationId: string): TripBooking => {
+    const booking = openBooking(context, reservationId)
+    if (booking.status !== "Pending" && booking.status !== "OnHold")
+        throw tripRefused("This booking has been answered already.")
+    return booking
+}
+
+const confirm = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
+    const body = tripInput(input, tripConfirmSchema, '{"reservationId": text, "confirmationNo": text}')
+    const booking = waiting(context, body.reservationId)
+    booking.status = "Reserved"
+    booking.hotelConfirmationNo = body.confirmationNo
+    return lodgingDone([], booking)
+}
+
+const reject = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
+    const body = tripInput(input, tripRepeatSchema, '{"reservationId": text}')
+    const booking = waiting(context, body.reservationId)
+    booking.status = "Failed"
+    return lodgingDone([], booking)
 }
 
 const messages = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
@@ -137,6 +171,20 @@ export const TRIP_ACTIONS: ReadonlyArray<SimulationAction<TripState>> = [
         input: tripRepeatSchema,
         example: { reservationId: "880000100" },
         run: repeat,
+    },
+    {
+        name: "confirm",
+        summary: "The hotel confirms a waiting booking in eBooking, with its own confirmation number.",
+        input: tripConfirmSchema,
+        example: { reservationId: "the id of a waiting booking", confirmationNo: "H-1002" },
+        run: confirm,
+    },
+    {
+        name: "reject",
+        summary: "The hotel rejects a waiting booking in eBooking.",
+        input: tripRepeatSchema,
+        example: { reservationId: "the id of a waiting booking" },
+        run: reject,
     },
     {
         name: "messages",

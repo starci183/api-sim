@@ -64,6 +64,8 @@ export interface TravelokaBooking {
     readonly id: string
     /** The person who booked. */
     readonly profileId: string
+    /** The name the booking carries. */
+    readonly guestName?: string
     /** What was booked. */
     stay: TravelokaStay
     /** The last message about it. */

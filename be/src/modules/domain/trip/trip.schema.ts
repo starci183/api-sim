@@ -273,10 +273,23 @@ export const tripBookSchema: TripReader<TripBookBody> = z.strictObject({
     remark: z.string().max(500).optional().meta({ description: "What the guest asks of the hotel." }),
 })
 
+/** Which booking a traveller means. */
+export interface TripWhichBody {
+    /** The booking; the traveller's newest when absent. */
+    readonly reservationId?: string | undefined
+    /** The traveller. */
+    readonly profileId?: string | undefined
+}
+
+const which = z.strictObject({
+    reservationId: id.optional().meta({ description: "The booking.", "x-sim-source": "bookings.tripReservationId" }),
+    profileId: id
+        .optional()
+        .meta({ description: "The traveller, whose newest booking is meant.", "x-sim-source": "profiles" }),
+})
+
 /** The read body of `change`. */
-export interface TripChangeBody {
-    /** Which booking. */
-    readonly reservationId: string
+export interface TripChangeBody extends TripWhichBody {
     /** True when the price changes. */
     readonly hard?: boolean | undefined
     /** Nights. */
@@ -286,17 +299,14 @@ export interface TripChangeBody {
 }
 
 /** The body of `change`. */
-export const tripChangeSchema: TripReader<TripChangeBody> = z.strictObject({
-    reservationId: id.meta({ description: "The booking.", "x-sim-source": "bookings.tripReservationId" }),
+export const tripChangeSchema: TripReader<TripChangeBody> = which.extend({
     hard: z.boolean().optional().meta({ description: "True changes the nights and so the price.", default: false }),
     nights: nights.optional().meta({ description: "With hard: the new number of nights." }),
     remark: z.string().max(500).optional().meta({ description: "What the guest asks of the hotel." }),
 })
 
 /** The read body of `cancel`. */
-export interface TripCancelBody {
-    /** Which booking. */
-    readonly reservationId: string
+export interface TripCancelBody extends TripWhichBody {
     /** What the guest pays for cancelling, whole VND. */
     readonly penalty?: number | undefined
     /** True for a cancel outside the policy. */
@@ -304,8 +314,7 @@ export interface TripCancelBody {
 }
 
 /** The body of `cancel`. */
-export const tripCancelSchema: TripReader<TripCancelBody> = z.strictObject({
-    reservationId: id.meta({ description: "The booking.", "x-sim-source": "bookings.tripReservationId" }),
+export const tripCancelSchema: TripReader<TripCancelBody> = which.extend({
     penalty: z.number().int().min(0).optional().meta({ description: "The penalty in VND.", default: 0 }),
     outsidePolicy: z.boolean().optional().meta({ description: "Customer service cancels outside the policy." }),
 })
@@ -319,6 +328,20 @@ export interface TripRepeatBody {
 /** The body of `repeat`. */
 export const tripRepeatSchema: TripReader<TripRepeatBody> = z.strictObject({
     reservationId: id.meta({ description: "The booking.", "x-sim-source": "bookings.tripReservationId" }),
+})
+
+/** The read body of `confirm`. */
+export interface TripConfirmBody {
+    /** Which booking. */
+    readonly reservationId: string
+    /** The hotel's own confirmation number. */
+    readonly confirmationNo: string
+}
+
+/** The body of `confirm`. */
+export const tripConfirmSchema: TripReader<TripConfirmBody> = z.strictObject({
+    reservationId: id.meta({ description: "The booking.", "x-sim-source": "bookings.tripReservationId" }),
+    confirmationNo: id.meta({ description: "The hotel's confirmation number." }),
 })
 
 /** The read body of `messages`. */

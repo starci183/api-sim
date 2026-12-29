@@ -77,3 +77,40 @@ describe("a traveller at Trip.com", () => {
         await sim.close()
     })
 })
+
+/** The id the traveller's first booking gets, after the one the hotel starts with. */
+const NEW_BOOKING = "880000101"
+
+describe("what the hotel does with a booking in eBooking", () => {
+    it("confirms a waiting booking with its own number, once", async () => {
+        const sim = await build()
+        await sim.act("book", { profileId: "p-an" })
+
+        await sim.act("confirm", { reservationId: NEW_BOOKING, confirmationNo: "H-2001" })
+
+        expect(at(sim.state, "bookings", 0)).toMatchObject({ status: "Reserved", hotelConfirmationNo: "H-2001" })
+        await expect(sim.act("reject", { reservationId: NEW_BOOKING })).rejects.toThrow()
+        await sim.close()
+    })
+
+    it("rejects a waiting booking", async () => {
+        const sim = await build()
+        await sim.act("book", { profileId: "p-an" })
+
+        await sim.act("reject", { reservationId: NEW_BOOKING })
+
+        expect(at(sim.state, "bookings", 0)).toMatchObject({ status: "Failed" })
+        await sim.close()
+    })
+
+    it("takes a change and a cancel of the traveller's newest booking when none is named", async () => {
+        const sim = await build()
+        await sim.act("book", { profileId: "p-an" })
+
+        await sim.act("change", { profileId: "p-an", hard: true })
+        await sim.act("cancel", { profileId: "p-an" })
+
+        expect(at(sim.state, "bookings", 0)).toMatchObject({ tripReservationId: NEW_BOOKING, status: "Cancelled" })
+        await sim.close()
+    })
+})

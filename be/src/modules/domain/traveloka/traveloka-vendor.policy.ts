@@ -4,7 +4,7 @@ import { travelokaNotFound, travelokaServerError, travelokaUnauthorized } from "
 import { TRAVELOKA_ARI_ROUTES } from "./traveloka-ari.policy"
 import { basicOf, travelokaSame } from "./traveloka-auth.policy"
 import { travelokaHeard } from "./traveloka-outcome.policy"
-import { travelokaDress, travelokaSeed } from "./traveloka-seed.policy"
+import { travelokaDress, travelokaSeed, TRAVELOKA_ACCOUNT } from "./traveloka-seed.policy"
 import { TRAVELOKA_WEBHOOK } from "./traveloka-webhook.policy"
 import type { TravelokaState } from "./traveloka.contracts"
 
@@ -32,6 +32,7 @@ export const TRAVELOKA_VENDOR: SimulationVendor<TravelokaState> = {
     routes: TRAVELOKA_ARI_ROUTES,
     actions: TRAVELOKA_ACTIONS,
     seed: travelokaSeed,
+    account: TRAVELOKA_ACCOUNT,
     owns: ({ headers }, { settings }) =>
         travelokaSame(basicOf(headers.authorization ?? "").username, settings.values.username ?? ""),
     dress: travelokaDress,
