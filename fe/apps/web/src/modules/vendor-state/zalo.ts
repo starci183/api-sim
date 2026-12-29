@@ -8,7 +8,7 @@ interface ZaloStatePlace {
 }
 
 /** One message of a chat with an Official Account, as Zalo's data holds it. */
-export interface ZaloStateMessage {
+interface ZaloStateMessage {
     readonly id: string
     readonly from: "customer" | "oa"
     readonly kind: ZaloMessageKind

@@ -1982,7 +1982,6 @@
         "sticker": "Nhãn dán",
         "location": "Vị trí"
       },
-      "welcomeTitle": "{name} trên Zalo",
       "document": "Tài liệu",
       "stickers": {
         "smile": "Mặt cười",
@@ -2144,8 +2143,9 @@
   },
   "preview": {
     "title": "Preview",
+    "open": "Mở Preview",
+    "setup": "Cấu hình",
     "shop": "Tiệm Mẫu",
-    "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
       "lines": {
@@ -2158,7 +2158,6 @@
     },
     "messenger": {
       "title": "Messenger",
-      "category": "Cửa hàng",
       "lines": {
         "hello": "Shop ơi, áo thun trắng còn size M không ạ?",
         "answer": "Dạ còn ạ.",

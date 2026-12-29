@@ -1982,7 +1982,6 @@
         "sticker": "Sticker",
         "location": "Location"
       },
-      "welcomeTitle": "{name} on Zalo",
       "document": "Document",
       "stickers": {
         "smile": "Smile",
@@ -2144,8 +2143,9 @@
   },
   "preview": {
     "title": "Preview",
+    "open": "Open the preview",
+    "setup": "Settings",
     "shop": "Tiệm Mẫu",
-    "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
       "lines": {
@@ -2158,7 +2158,6 @@
     },
     "messenger": {
       "title": "Messenger",
-      "category": "Shop",
       "lines": {
         "hello": "Hi, is the white T-shirt left in M?",
         "answer": "Yes, it is.",
