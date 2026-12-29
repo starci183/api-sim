@@ -4,6 +4,7 @@ import {
     AccessKeyCredentialsService,
     AccessKeysModule,
 } from "@modules/domain/access-keys"
+import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
 import { GOOGLE_SCENARIOS } from "@modules/domain/google"
 import { IdentityModule } from "@modules/domain/identity"
 import { McpModule } from "@modules/domain/mcp"
@@ -41,6 +42,7 @@ export const domainModules = (
             TELEGRAM_SCENARIOS,
             GOOGLE_SCENARIOS,
             TIKTOK_SCENARIOS,
+            CROSS_VENDOR_SCENARIOS,
         ],
     }),
     McpModule.register({ isGlobal: true }),

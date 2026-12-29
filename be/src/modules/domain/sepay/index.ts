@@ -1,4 +1,6 @@
 export { SEPAY_ERROR_KINDS } from "./errors/sepay.error"
 export { SEPAY_MESSAGES } from "./messages/sepay.messages"
+export { sepayTakes } from "./sepay-scenario.policy"
+export type { SepayPlace } from "./sepay-scenario.contracts"
 export { SEPAY_SCENARIOS } from "./sepay-scenario.templates"
 export { SEPAY_VENDOR } from "./sepay-vendor.policy"

@@ -175,7 +175,7 @@ export class ScenarioPlayerService {
 
     private async delivery(run: KeptRun, vendor: string, step: DeliveryStep): Promise<ScenarioOutcome> {
         const outcome = await this.fared(run, vendor, step)
-        run.unheard = step.what === "answered" && outcome.stage === "missed"
+        run.unheard = step.what === "answered" && outcome.stage !== "done"
         return outcome
     }
 

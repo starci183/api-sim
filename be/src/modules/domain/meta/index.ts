@@ -1,4 +1,6 @@
 export { META_ERROR_KINDS } from "./errors/meta.error"
 export { META_MESSAGES } from "./messages/meta.messages"
+export { metaComments, metaReplies, metaSays, metaTakes } from "./meta-scenario.policy"
+export type { MetaPlace } from "./meta-scenario.contracts"
 export { META_SCENARIOS } from "./meta-scenario.templates"
 export { META_VENDOR } from "./vendor.policy"

@@ -4,6 +4,7 @@ export { SCENARIOS_MESSAGES } from "./messages/scenarios.messages"
 export { ScenariosModule } from "./scenarios.module"
 export { ScenariosService } from "./scenarios.service"
 export type {
+    ScenarioAcross,
     ScenarioAt,
     ScenarioBook,
     ScenarioConnection,
@@ -12,6 +13,7 @@ export type {
     ScenarioRunView,
     ScenarioSpeed,
     ScenarioStart,
+    ScenarioStepAcross,
     ScenarioStepAt,
     ScenarioView,
     ScenarioWords,

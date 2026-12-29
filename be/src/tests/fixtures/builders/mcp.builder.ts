@@ -5,6 +5,7 @@
 import type { INestApplicationContext, Provider } from "@nestjs/common"
 import { mock } from "@starci/jest-preset"
 import { simulationProviders } from "./simulation-harness.builder"
+import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
 import { GOOGLE_SCENARIOS, GOOGLE_VENDOR } from "@modules/domain/google"
 import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_SCENARIOS, META_VENDOR } from "@modules/domain/meta"
@@ -36,6 +37,7 @@ const MCP_BOOKS: ReadonlyArray<ScenarioBook> = [
     TIKTOK_SCENARIOS,
     ZALO_SCENARIOS,
     TELEGRAM_SCENARIOS,
+    CROSS_VENDOR_SCENARIOS,
 ]
 
 /** A refusal as a tool answers it. */
