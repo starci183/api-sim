@@ -38,6 +38,8 @@
         "vendor/preview": { "status": "drafted" },
         "vendor/preview-zoom": { "status": "drafted" },
         "vendor/preview-zalo-kinds": { "status": "drafted" },
+        "vendor/preview-zalo-asks": { "status": "drafted" },
+        "vendor/preview-page-owner": { "status": "drafted" },
         "vendor/preview-no-webhook": { "status": "drafted" },
         "vendor/preview-fault": { "status": "drafted" },
         "connect/ai": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
