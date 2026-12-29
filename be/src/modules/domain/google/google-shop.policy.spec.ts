@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -84,6 +85,8 @@ const addEvent = (sim: SimulationHarness, headers: Record<string, string>, summa
             end: { dateTime: "2026-01-16T04:00:00Z" },
         },
     })
+
+afterEach(stopSimulations)
 
 describe("two shops at Google", () => {
     it("keep what their apps write apart, for the same person at the same time", async () => {

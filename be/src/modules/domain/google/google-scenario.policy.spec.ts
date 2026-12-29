@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { googleSignedIn } from "@tests/fixtures/builders/google.builder"
 import { openStory, storyProviders, type StoryStage } from "@tests/fixtures/builders/story.builder"
 import { valueAt } from "@tests/fixtures/builders/telegram.builder"
@@ -34,6 +35,8 @@ const told = [
     ["google-complaint", "ONE"],
     ["google-stars", "THREE"],
 ] as const
+
+afterEach(stopSimulations)
 
 describe("the stories at Google", () => {
     it.each(told)("%s: an app that reads the reviews replies, and no webhook is sent", async (id, stars) => {

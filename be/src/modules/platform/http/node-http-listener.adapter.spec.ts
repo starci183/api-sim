@@ -1,11 +1,18 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
 import { LOGGER, type Logger } from "@modules/platform/logging"
-import type { InboundCall } from "./http-listener.port"
+import type { InboundCall, ListeningServer } from "./http-listener.port"
 import { NodeHttpListener } from "./node-http-listener.adapter"
 import { UndiciRawSender } from "./undici-raw-sender.adapter"
 
 const HOST = "127.0.0.1"
+
+/** The servers of the test that runs; they close after it, also when it threw, or jest would never end. */
+const servers: Array<ListeningServer> = []
+
+afterEach(async () => {
+    await Promise.all(servers.splice(0).map((server) => server.close()))
+})
 
 const build = async () => {
     const moduleRef = await Test.createTestingModule({
@@ -27,6 +34,7 @@ describe("NodeHttpListener", () => {
                 return Promise.resolve({ status: 201, headers: { "x-seen": "yes" }, body: Buffer.from("made") })
             },
         })
+        servers.push(server)
         const bytes = Buffer.from([0x7b, 0x20, 0xc3, 0xa1, 0x7d])
 
         const answer = await sender.send({
@@ -59,6 +67,7 @@ describe("NodeHttpListener", () => {
                 return Promise.resolve({ status: 200, headers: {}, body: Buffer.alloc(0) })
             },
         })
+        servers.push(server)
 
         const answer = await sender.send({
             url: `http://${HOST}:${server.port}/`,

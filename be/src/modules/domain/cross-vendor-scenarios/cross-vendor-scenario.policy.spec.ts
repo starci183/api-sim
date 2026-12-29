@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { googleSignedIn } from "@tests/fixtures/builders/google.builder"
 import {
     openStory,
@@ -116,6 +117,8 @@ const replyToReviews = async (story: StoryStage): Promise<void> => {
 }
 
 const STORIES = ["across-zalo-order", "across-facebook-order"]
+
+afterEach(stopSimulations)
 
 describe("the stories over several vendors", () => {
     it.each(STORIES)("%s: the customer pays what the app itself asked, with its own code", async (id) => {

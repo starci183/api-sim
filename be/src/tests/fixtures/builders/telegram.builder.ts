@@ -82,6 +82,7 @@ export const telegramContext = (overrides: Partial<TelegramContext> = {}): Teleg
     return {
         connection: shop.id,
         shop: { ...shop, accounts: { ...shop.accounts, telegram } },
+        place: null,
         state,
         settings: {
             webhookUrl: "",
@@ -98,6 +99,7 @@ export const telegramContext = (overrides: Partial<TelegramContext> = {}): Teleg
         },
         emit: () => "dlv_1",
         pointWebhook: () => Promise.resolve(null),
+        checkWebhookUrl: () => Promise.resolve(null),
         dropRetries: () => undefined,
         recordCall: () => undefined,
         waitFor: () => new Promise(() => undefined),

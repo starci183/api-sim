@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
 
@@ -13,6 +17,8 @@ const build = async () => {
     const sim = await createSimulationHarness(moduleRef, moduleRef.get<typeof TELEGRAM_VENDOR>(SUBJECT))
     return { sim, bot: telegramBot(sim), chat_id: sampleChatId(sim) }
 }
+
+afterEach(stopSimulations)
 
 describe("the webhook of Telegram", () => {
     it("sends the update as JSON, without a secret header when none is set", async () => {
@@ -52,7 +58,7 @@ describe("the webhook of Telegram", () => {
         const { sim } = await build()
         sim.reply(500)
         await sim.act("messages", { profileId: "p-an", text: "Chao" })
-        const waits = TELEGRAM_VENDOR.webhook.retryDelaysMs
+        const waits = TELEGRAM_VENDOR.webhook?.retryDelaysMs ?? []
 
         await waits.reduce(async (before, wait) => {
             await before

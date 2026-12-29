@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import type { GoogleCode } from "./google.contracts"
 import { GOOGLE_TOKEN_ROUTES } from "./google-token.policy"
@@ -67,6 +68,8 @@ const clientOf = (sim: SimulationHarness) => {
 
 /** One member of an answer. */
 const at = (value: unknown, name: string): unknown => (isRecord(value) ? value[name] : undefined)
+
+afterEach(stopSimulations)
 
 describe("the Google token endpoint", () => {
     it("trades a code once for an hour-long access token and, offline, a refresh token", async () => {

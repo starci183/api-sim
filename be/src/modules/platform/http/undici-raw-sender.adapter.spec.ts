@@ -2,10 +2,18 @@ import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { HttpErrorCode } from "./errors/http.error"
+import type { ListeningServer } from "./http-listener.port"
 import { NodeHttpListener } from "./node-http-listener.adapter"
 import { UndiciRawSender } from "./undici-raw-sender.adapter"
 
 const HOST = "127.0.0.1"
+
+/** The servers of the test that runs; they close after it, also when it threw, or jest would never end. */
+const servers: Array<ListeningServer> = []
+
+afterEach(async () => {
+    await Promise.all(servers.splice(0).map((server) => server.close()))
+})
 
 const build = async () => {
     const moduleRef = await Test.createTestingModule({
@@ -21,6 +29,7 @@ describe("UndiciRawSender", () => {
     it("connects to the pinned address whatever the name says, and returns a redirect unfollowed", async () => {
         const { listener, sender } = await build()
         const server = await listener.listen({ host: HOST, port: 0, maxBodyBytes: 64, onCall: redirecting })
+        servers.push(server)
 
         const answer = await sender.send({
             url: `http://name-that-does-not-exist.invalid:${server.port}/hook`,
@@ -38,6 +47,7 @@ describe("UndiciRawSender", () => {
     it("fails with the network code when nothing listens", async () => {
         const { listener, sender } = await build()
         const server = await listener.listen({ host: HOST, port: 0, maxBodyBytes: 64, onCall: redirecting })
+        servers.push(server)
         await server.close()
 
         await expect(

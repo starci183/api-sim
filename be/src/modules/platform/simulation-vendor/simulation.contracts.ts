@@ -1,5 +1,13 @@
 import type { ActionInputSchema } from "./action-input.schema"
-import type { ShopChatPlace, ShopPost, ShopReport, SimulationOpening, SimulationShop } from "./shop.contracts"
+import type {
+    ShopChatPlace,
+    ShopPost,
+    ShopProfile,
+    ShopReport,
+    ShopVendorAccount,
+    SimulationOpening,
+    SimulationShop,
+} from "./shop.contracts"
 
 /** The bytes of a kept picture, or null when there is no such file. */
 export type PictureBytes = Buffer | null
@@ -78,6 +86,41 @@ export interface SimulationSettingField {
     /** True for a value that says whose call it is: two shops cannot hold the same one. */
     readonly identity?: boolean
 }
+
+/** What a vendor may show of a shop besides its name. */
+export type SimulationAccountShown = Exclude<keyof ShopProfile, "name">
+
+/** Digits a value starts with elsewhere; the same shop always gets the same ones. */
+export type SimulationShopNumber = Pick<SimulationRandomNumber, "prefix" | "digits">
+
+/** One thing a vendor calls the account of a shop by: a property id, a shop domain, a company code. */
+export interface SimulationAccountField {
+    /** The name the value is stored under. */
+    readonly key: string
+    /** The form of a value, over its whole length. */
+    readonly pattern: RegExp
+    /** What to say of a value that has another form, as one plain sentence. */
+    readonly refusal: string
+    /** The value at the built-in shop. */
+    readonly initial: string
+    /** The first value at any other shop: digits made from its id, or a value the vendor makes from that id. */
+    readonly initialElsewhere: SimulationShopNumber | ((shopId: string) => string)
+    /** True for a value that says whose call it is: two shops cannot hold the same one. */
+    readonly identity?: boolean
+}
+
+/** The account a shop has at a vendor, as the vendor declares it. The name always belongs to it. */
+export interface SimulationAccountForm {
+    /** What the vendor really shows of a shop; anything else is refused. */
+    readonly shows: ReadonlyArray<SimulationAccountShown>
+    /** What it calls the account. */
+    readonly fields: ReadonlyArray<SimulationAccountField>
+    /** What the built-in shop shows here before somebody sets it up. */
+    readonly sample?: Partial<ShopProfile>
+}
+
+/** The account of a shop at a vendor, or null at a vendor that declares none. */
+export type SimulationPlace = ShopVendorAccount | null
 
 /** A webhook a vendor wants to send. The engine serialises, signs, sends, logs and retries it. */
 export interface SimulationEvent {
@@ -166,8 +209,13 @@ export interface SimulationWebhookPolicy {
     readonly retryDelaysMs: ReadonlyArray<number>
     /** Whether the vendor publishes this schedule; false when the simulator chose it. */
     readonly scheduleIsPublished: boolean
-    /** Turns the payload of an event into the bytes of the webhook body. */
-    serialize(payload: unknown): Buffer
+    /** How the app says where its webhooks go: in the settings, when absent, or only by a call of the vendor's API. */
+    readonly setBy?: "setting" | "call"
+    /**
+     * Turns the payload of an event into the bytes of the webhook body. `attempt` is 1 for the first send and rises with each
+     * planned retry, for a vendor that writes it into the body.
+     */
+    serialize(payload: unknown, attempt: number): Buffer
     /** Makes the signature headers of one try. */
     sign(input: SimulationSignInput): SimulationSignature
     /** Says from the app's answer whether the webhook arrived and, if not, whether to retry. */
@@ -216,6 +264,8 @@ export interface SimulationContext<State> {
     readonly connection: string
     /** The shop of that connection, as it is now. */
     readonly shop: SimulationShop
+    /** The account of that shop at this vendor, as it is now; null where the vendor declares no form of one. */
+    readonly place: SimulationPlace
     /** The saved data of that connection; the data of another shop is out of reach here. */
     readonly state: State
     /** Where the app takes this vendor's webhooks, and the keys. */
@@ -237,6 +287,11 @@ export interface SimulationContext<State> {
      * stay. Behind the same guard as the settings form: a refused address changes nothing. Retries to the old address are dropped.
      */
     pointWebhook(target: SimulationAppSettings): SimulationRefusal
+    /**
+     * Why the app may not take webhooks at this address, as one plain sentence, or null. For a call that registers a webhook: the vendor
+     * refuses it in its own form at once, not at the first event. Every send is checked again.
+     */
+    checkWebhookUrl(url: string): SimulationRefusal
     /** Gives up every retry that waits, for a vendor whose app now fetches the events itself. */
     dropRetries(): void
     /** Writes a line for a call the app made inside the answer to a webhook. */
@@ -317,6 +372,8 @@ export interface SimulationOwner<State> {
     readonly state: State
     /** The keys. */
     readonly settings: SimulationAppSettings
+    /** The account of the shop at this vendor, with what the vendor calls it; null where it declares no form of one. */
+    readonly place: SimulationPlace
 }
 
 /** Everything the engine knows about one vendor. The engine itself names none. */
@@ -325,14 +382,16 @@ export interface SimulationVendor<State = unknown> {
     readonly id: string
     /** The display name of the vendor. */
     readonly title: string
-    /** Added to the base of the vendor ports. */
-    readonly portOffset: number
+    /** Added to the base of the vendor ports; null for a vendor whose API is not simulated: it has no port and its origin is empty. */
+    readonly portOffset: number | null
     /** The real hosts this vendor replaces; its port accepts them as `Host`, and no webhook ever goes to them. */
     readonly realHosts: ReadonlyArray<string>
     /** The fields of the app settings form, with their first values. */
     readonly settings: ReadonlyArray<SimulationSettingField>
-    /** How this vendor signs, sends and retries its webhooks. */
-    readonly webhook: SimulationWebhookPolicy
+    /** How this vendor signs, sends and retries its webhooks; null for one that sends none: no address can be set and nothing is queued. */
+    readonly webhook: SimulationWebhookPolicy | null
+    /** The account a shop has here: its name and what the vendor calls it. Without it the vendor keeps none. */
+    readonly account?: SimulationAccountForm
     /** The vendor API the port serves; the first match answers. */
     readonly routes: ReadonlyArray<SimulationRoute<State>>
     /** What a person or a test can do at this vendor. */
@@ -348,7 +407,7 @@ export interface SimulationVendor<State = unknown> {
      */
     owns(request: SimulationRequest, own: SimulationOwner<State>): boolean
     /** Writes what the shop shows into the data; called after a seed, at boot and after every change of the shop. */
-    dress?(state: State, shop: SimulationShop): void
+    dress?(state: State, shop: SimulationShop, place: SimulationPlace): void
     /** Carries the tokens given to the app from the old data into the new, so a reset or a load leaves it connected. */
     keep?(old: State, fresh: State): void
     /** What a download of the world takes from this data. */

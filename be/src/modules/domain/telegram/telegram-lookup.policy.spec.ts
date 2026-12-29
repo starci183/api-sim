@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import {
     sampleBot,
     sampleChatId,
@@ -20,6 +24,8 @@ const build = async () => {
     const sim = await createSimulationHarness(moduleRef, moduleRef.get<typeof TELEGRAM_VENDOR>(SUBJECT))
     return { sim, bot: telegramBot(sim), chat_id: sampleChatId(sim) }
 }
+
+afterEach(stopSimulations)
 
 describe("what the bot asks", () => {
     it("tells who it is and whether privacy mode is off", async () => {

@@ -1,7 +1,11 @@
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_CALENDAR_ROUTES } from "./google-calendar.policy"
 import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -39,6 +43,8 @@ const booking = (over: Record<string, unknown> = {}) => ({
     end: { dateTime: "2026-02-01T10:30:00+07:00" },
     ...over,
 })
+
+afterEach(stopSimulations)
 
 describe("the Calendar API", () => {
     it("lists the caller's own calendars", async () => {

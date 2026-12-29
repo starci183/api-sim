@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { sampleBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { ControlSetupService } from "@modules/platform/simulation"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
@@ -17,6 +21,8 @@ const build = async () => {
 }
 
 const REFUSED = { code: "TELEGRAM_INPUT_INVALID" }
+
+afterEach(stopSimulations)
 
 describe("the sample answer at Telegram", () => {
     it("writes as the bot with its buttons, and stops the button that waits", async () => {

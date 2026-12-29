@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -33,6 +34,8 @@ const open = (sim: SimulationHarness, query: Record<string, string> = {}) =>
             ...query,
         },
     })
+
+afterEach(stopSimulations)
 
 describe("the Zalo permission page", () => {
     it("keeps the request and redirects to its screen", async () => {

@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { isRecord } from "@modules/platform/primitives"
 import { ControlSetupService } from "@modules/platform/simulation"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
@@ -17,6 +21,8 @@ const build = async () => {
 }
 
 const REFUSED = { code: "TIKTOK_INPUT_INVALID" }
+
+afterEach(stopSimulations)
 
 describe("the sample video at TikTok", () => {
     it("waits like one an app sent, and is then published on the account", async () => {

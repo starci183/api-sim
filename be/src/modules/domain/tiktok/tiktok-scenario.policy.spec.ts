@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { openStory, storyProviders, type StoryStage } from "@tests/fixtures/builders/story.builder"
 import { TIKTOK_SCENARIOS } from "./tiktok-scenario.templates"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
@@ -53,6 +54,8 @@ const told = [
     ["tiktok-rejected", "video.upload.failed"],
     ["tiktok-revoked", "authorization.removed"],
 ] as const
+
+afterEach(stopSimulations)
 
 describe("the stories at TikTok", () => {
     it.each(told)("%s: the app hears of it once, and every step happens", async (id, event) => {

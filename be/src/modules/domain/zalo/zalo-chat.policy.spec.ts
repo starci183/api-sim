@@ -1,6 +1,10 @@
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { zaloUserId } from "./zalo-secret.policy"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -20,6 +24,8 @@ const at = (value: unknown, ...names: ReadonlyArray<string | number>): unknown =
         if (Array.isArray(found)) return found[Number(name)]
         return isRecord(found) ? found[String(name)] : undefined
     }, value)
+
+afterEach(stopSimulations)
 
 describe("the chat of a profile", () => {
     it("is opened the first time it is used and found after that", async () => {

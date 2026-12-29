@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { openStory, storyProviders, type StoryApp, type StoryStage } from "@tests/fixtures/builders/story.builder"
 import { sampleBot, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import type { SimulationHarness } from "@tests/fixtures/builders/simulation-harness.builder"
@@ -50,6 +51,8 @@ const told = [
     ["telegram-buttons", ["text", "press"]],
     ["telegram-block", ["/start", "kicked", "member", "text"]],
 ] as const
+
+afterEach(stopSimulations)
 
 describe("the stories at Telegram", () => {
     it.each(told)("%s: an app that answers gets the events in order, and every step happens", async (id, expected) => {

@@ -61,6 +61,12 @@
         "be/src/modules/domain",
         "be/src/modules/platform"
       ]
+    },
+    {
+      "id": "stopped-simulations",
+      "run": "ext/rules/project/stopped-simulations.mts",
+      "why": "A spec that starts a simulator opens real ports, and one left open keeps the test run alive for ever; this finds a spec that does not stop them after each test.",
+      "reads": ["ext/rules/project/stopped-simulations.mts", "be/src"]
     }
   ]
 }

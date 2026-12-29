@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { startModule, stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { MCP_VENDORS, mcpProviders } from "@tests/fixtures/builders/mcp.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import {
@@ -42,7 +43,7 @@ const withStories = (shop: WorldFileShop, word: string): WorldFileShop => ({
 /** Two shops with old data, and one of each new thing done at both of them. */
 const build = async () => {
     const moduleRef = await Test.createTestingModule({ providers: mcpProviders() }).compile()
-    await moduleRef.init()
+    await startModule(moduleRef)
     const actions = moduleRef.get(ControlActionService)
     const setup = moduleRef.get(ControlSetupService)
     const file = twoShops()
@@ -78,7 +79,7 @@ const build = async () => {
             await Promise.all(accounts),
         ])
     }
-    return { moduleRef, answers }
+    return { answers }
 }
 
 /** Every text a person wrote in some data: more than one word. */
@@ -90,10 +91,12 @@ const wordsIn = (value: unknown): Array<string> => {
 /** What every shop has from the start, since no app can make it: the lead form with the kind of its Page, and the approved templates. */
 const EQUIPMENT: Readonly<Record<string, number>> = { meta: 2, zalo: 3 }
 
+afterEach(stopSimulations)
+
 describe("a shop somebody made by hand", () => {
     it.each(MCP_VENDORS.map(({ id }) => id))("starts at %s with its own name and nothing of the sample", async (id) => {
         const moduleRef = await Test.createTestingModule({ providers: mcpProviders() }).compile()
-        await moduleRef.init()
+        await startModule(moduleRef)
         const view = moduleRef.get(ControlViewService)
         const { id: shop } = await moduleRef.get(ControlShopService).create({ name: "Quan Thu Hai" })
 
@@ -103,13 +106,12 @@ describe("a shop somebody made by hand", () => {
         const copied = wordsIn(made.state).filter((text) => wordsIn(sample.state).includes(text))
         expect(wordsIn(sample.state)).not.toEqual([])
         expect(copied).toHaveLength(EQUIPMENT[id] ?? 0)
-        await moduleRef.close()
     })
 })
 
 describe("the answers behind the pages of one shop", () => {
     it("hold everything of that shop and no word of the other", async () => {
-        const { moduleRef, answers } = await build()
+        const { answers } = await build()
 
         const [first, second] = [await answers(FIRST), await answers(SECOND)]
 
@@ -117,6 +119,5 @@ describe("the answers behind the pages of one shop", () => {
             expect([first.includes(`ALPHA ${said}`), second.includes(`BETA ${said}`)]).toEqual([true, true])
         expect(["BETA", SECOND, "Quan Thu Hai"].filter((word) => first.includes(word))).toEqual([])
         expect(["ALPHA", FIRST, "Tiem Mau"].filter((word) => second.includes(word))).toEqual([])
-        await moduleRef.close()
     })
 })

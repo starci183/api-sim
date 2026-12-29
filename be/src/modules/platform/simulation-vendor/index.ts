@@ -25,11 +25,18 @@ export type {
     SimulationActionResult,
     SimulationJsonSchema,
     SimulationActionExample,
+    SimulationAccountField,
+    SimulationAccountForm,
+    SimulationAccountShown,
     SimulationAction,
     SimulationVendor,
+    SimulationPlace,
 } from "./simulation.contracts"
 export type {
     ShopPlace,
+    ShopProfile,
+    ShopVendorAccount,
+    ShopVendorFields,
     ShopBankAccount,
     ShopAccount,
     SimulationShop,

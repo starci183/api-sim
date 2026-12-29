@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
@@ -97,6 +98,8 @@ const event = (summary: string, hour = "10") => ({
     start: { dateTime: `2026-02-01T${hour}:00:00+07:00` },
     end: { dateTime: `2026-02-01T${hour}:30:00+07:00` },
 })
+
+afterEach(stopSimulations)
 
 describe("Google as an app uses it", () => {
     it("signs in with PKCE, books an event, and hears it through a watch", async () => {

@@ -6,7 +6,7 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 | ----------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GET /_sim/health`                  |                                                      | `{"status":"ok","version":...}` (no token)                                                                                                  |
 | `GET /_sim/origins`                 |                                                      | Real address to simulator address table                                                                                                     |
-| `GET /_sim/vendors`                 |                                                      | Vendors: address, mode, speed, webhook                                                                                                      |
+| `GET /_sim/vendors`                 |                                                      | Vendors: address, mode, speed, webhook, and what each has at all: `hasApi`, `hasWebhook`, `webhookBy`, `accountForm`                                                                                                      |
 | `GET /_sim/state/<vendor>`          |                                                      | Settings (keys in clear), `fields`, data, `deliveries`                                                                                      |
 | `PUT /_sim/app/<vendor>`            | `{"webhookUrl"?, "values"?}`                         | Change webhook address and settings. Every value is a string                                                                                |
 | `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                   | Change the [mode](./modes.md)                                                                                                               |
@@ -32,7 +32,7 @@ A call that is about one vendor takes `?shop=<id>`, and at SePay `&account=<bank
 | Method and path            | Body or query                                                                                   | Effect                                                                            |
 | -------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `GET /_sim/shops`          | `only`                                                                                          | The shops, the first one first; with `only` that shop alone                       |
-| `POST /_sim/shops`         | `{"name", "facebook"?, "zalo"?, "tiktok"?, "google"?, "telegram"?, "bankAccounts"?}`            | Add a shop, at most 10                                                            |
+| `POST /_sim/shops`         | `{"name", "facebook"?, "zalo"?, "tiktok"?, "google"?, "telegram"?, "places"?, "bankAccounts"?}`            | Add a shop, at most 10                                                            |
 | `PATCH /_sim/shops/<id>`   | as above, all optional                                                                          | Change only the fields given. `bankAccounts` is the whole list                    |
 | `DELETE /_sim/shops/<id>`  |                                                                                                 | Delete a shop with its data and keys (at least one must remain)                   |
 | `GET /_sim/pictures/<id>`  |                                                                                                 | The picture whose id stands in `logo` or `cover` (no token: whoever has the address may see it; the id is random)                                  |
@@ -47,7 +47,7 @@ A call that is about one vendor takes `?shop=<id>`, and at SePay `&account=<bank
 | Parameter | Effect                                                                                                                                                   |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `vendor`  | Only lines of one vendor                                                                                                                                 |
-| `shop`    | Only lines of one shop. Each line names its shop; `""` when it belongs to none |
+| `shop`    | Only lines of one shop. Each line names its shop; `""` when it belongs to none. The sequences then count the lines of that shop alone: keep one `last` for each `shop` you read |
 | `kind`    | Only `api`, `webhook` or `control` lines                                                                                                                 |
 | `q`       | Only lines whose `target` holds this text, at most 200 characters. Case, accents and outer spaces do not count; `%`, `_` and `\` are ordinary characters |
 | `failed`  | `true`: only failed lines, meaning a named `failure`, no answer (`status` is null) or a status of 400 or more                                            |

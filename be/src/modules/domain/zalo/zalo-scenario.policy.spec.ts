@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { openStory, storyProviders, type StoryApp, type StoryStage } from "@tests/fixtures/builders/story.builder"
 import { isRecord } from "@modules/platform/primitives"
 import { ZALO_SCENARIOS } from "./zalo-scenario.templates"
@@ -50,6 +51,8 @@ const told = [
     ["zalo-follow", ["follow", "user_send_text"]],
     ["zalo-after-hours", ["user_send_text", "user_send_text"]],
 ] as const
+
+afterEach(stopSimulations)
 
 describe("the stories at Zalo", () => {
     it.each(told)("%s: an app that answers gets the events in order, and every step happens", async (id, expected) => {

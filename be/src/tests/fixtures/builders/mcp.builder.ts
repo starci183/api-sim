@@ -4,7 +4,7 @@
  */
 import type { INestApplicationContext, Provider } from "@nestjs/common"
 import { mock } from "@starci/jest-preset"
-import { simulationProviders } from "./simulation-harness.builder"
+import { simulationProviders, startModule } from "./simulation-harness.builder"
 import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
 import { GOOGLE_SCENARIOS, GOOGLE_VENDOR } from "@modules/domain/google"
 import { McpModule, McpService } from "@modules/domain/mcp"
@@ -130,7 +130,7 @@ const keeping = () => {
 
 /** A client of the server of a module compiled over `mcpProviders`, after its ports started. */
 export const mcpClient = async (moduleRef: INestApplicationContext): Promise<McpClient> => {
-    await moduleRef.init()
+    await startModule(moduleRef)
     const service = moduleRef.get(McpService)
     const post = async (method: string, params: object): Promise<McpRpcAnswer> => {
         const { written, response } = keeping()

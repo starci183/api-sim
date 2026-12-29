@@ -3,6 +3,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { isRecord } from "@modules/platform/primitives"
 import type { MetaState } from "./meta.contracts"
@@ -26,6 +27,8 @@ const assertState: (value: unknown) => asserts value is MetaState = (value) => {
     expect(isState(value)).toBe(true)
 }
 
+afterEach(stopSimulations)
+
 describe("control actions", () => {
     let sim: SimulationHarness
 
@@ -39,8 +42,6 @@ describe("control actions", () => {
         })
         sim.received.length = 0
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)
@@ -96,8 +97,6 @@ describe("refused control actions", () => {
         })
         sim.received.length = 0
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)

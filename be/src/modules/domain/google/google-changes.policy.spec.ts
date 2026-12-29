@@ -1,6 +1,10 @@
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_CHANGES_ROUTES } from "./google-changes.policy"
 import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -31,6 +35,8 @@ const CHANGES = [
     { profileId: "p-an", fileId: "1Pold", at: AT, removed: true },
     { profileId: "p-an", fileId: "1Aold", at: AT, removed: true },
 ]
+
+afterEach(stopSimulations)
 
 describe("the Drive changes", () => {
     it("starts at the end of the list and answers the caller's changes after a token", async () => {

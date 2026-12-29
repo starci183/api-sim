@@ -43,6 +43,14 @@ const profile = z.strictObject({
 
 const place = z.strictObject({ ...profile.shape, handle: z.string().max(FIELD_MAX).regex(SHOP_HANDLE).optional() })
 
+const vendorPlace = z.strictObject({
+    ...profile.shape,
+    fields: z
+        .record(short, z.string().max(VALUE_MAX))
+        .refine((entries) => Object.keys(entries).length <= MAX.keys)
+        .optional(),
+})
+
 const person = z.strictObject({
     id,
     name: z.string().trim().min(1).max(FIELD_MAX),
@@ -126,6 +134,10 @@ const shop = z.strictObject({
     tiktok: place.optional(),
     google: place.optional(),
     telegram: place.optional(),
+    places: z
+        .record(short, vendorPlace)
+        .refine((entries) => Object.keys(entries).length <= MAX.keys)
+        .optional(),
     bankAccounts: z.array(bankAccount).min(1).max(SHOP_BANK_ACCOUNTS_MAX).optional(),
     posts: z.array(post).max(MAX.posts).optional(),
     conversations: z.array(conversation).max(MAX.conversations).optional(),

@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
 
@@ -16,6 +20,8 @@ const build = async () => {
 
 const ids = (json: unknown): Array<unknown> =>
     [0, 1, 2].map((place) => valueAt(json, "result", place, "update_id")).filter((id) => id !== undefined)
+
+afterEach(stopSimulations)
 
 describe("getUpdates", () => {
     it("is refused while a webhook is set", async () => {

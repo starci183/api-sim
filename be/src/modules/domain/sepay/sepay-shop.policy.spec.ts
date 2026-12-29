@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { SEPAY_VENDOR } from "./sepay-vendor.policy"
@@ -44,6 +45,8 @@ const read = (sim: SimulationHarness, path: string, token = sim.settings.values.
 
 const bodies = (sim: SimulationHarness): Promise<Array<unknown>> =>
     Promise.all(sim.received.map(({ body }): Promise<unknown> => new Response(body).json()))
+
+afterEach(stopSimulations)
 
 describe("two shops at SePay", () => {
     it("answers each token with the accounts and transfers of its shop alone", async () => {

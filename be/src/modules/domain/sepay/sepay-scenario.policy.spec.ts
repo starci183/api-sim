@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { openStory, storyProviders, type StoryStage } from "@tests/fixtures/builders/story.builder"
 import { SEPAY_SCENARIOS } from "./sepay-scenario.templates"
 import { SEPAY_VENDOR } from "./sepay-vendor.policy"
@@ -26,6 +27,8 @@ const told = [
     ["sepay-twice", ["DH1044 350000", "DH1044 350000"]],
     ["sepay-no-code", ["null 350000"]],
 ] as const
+
+afterEach(stopSimulations)
 
 describe("the stories at SePay", () => {
     it.each(told)("%s: an app that takes the notices gets them in the order of the transfers", async (id, expected) => {

@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { openStory, storyProviders, type StoryApp, type StoryStage } from "@tests/fixtures/builders/story.builder"
 import { valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { META_SCENARIOS } from "./meta-scenario.templates"
@@ -67,6 +68,8 @@ const told = [
     ["meta-instagram", ["instagram message", "instagram message"]],
     ["meta-complaint", ["comment add", "comment edited"]],
 ] as const
+
+afterEach(stopSimulations)
 
 describe("the stories at Facebook and Instagram", () => {
     it("says that nothing was sent to an app that has not subscribed the Page", async () => {

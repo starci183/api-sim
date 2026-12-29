@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
 
@@ -53,6 +54,8 @@ const call = (sim: SimulationHarness, token: unknown, path: string, json: unknow
     sim.call("POST", `/v2/post/publish/${path}/`, { headers: bearer(token), json })
 
 const errorOf = (json: unknown) => at(at(json, "error"), "code")
+
+afterEach(stopSimulations)
 
 describe("content posting", () => {
     it("lets an unaudited app post privately only", async () => {

@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { isRecord } from "@modules/platform/primitives"
 import { ControlSetupService } from "@modules/platform/simulation"
 import { META_VENDOR } from "./vendor.policy"
@@ -17,6 +21,8 @@ const build = async () => {
 }
 
 const TAKEN = { code: "META_ACTION_INPUT" }
+
+afterEach(stopSimulations)
 
 describe("the sample answer at Meta", () => {
     it("shows the words in the chat as the Page's, or under a comment, and calls nobody", async () => {

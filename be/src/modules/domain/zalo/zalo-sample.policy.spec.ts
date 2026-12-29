@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { ControlSetupService } from "@modules/platform/simulation"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -14,6 +18,8 @@ const build = async () => {
     const disconnect = () => moduleRef.get(ControlSetupService).app("zalo", { webhookUrl: "" })
     return { sim, disconnect }
 }
+
+afterEach(stopSimulations)
 
 describe("the sample answer at Zalo", () => {
     it("shows the words in the chat as the account's, and calls nobody", async () => {
