@@ -50,6 +50,7 @@ export interface ZaloWords {
 export interface ZaloPhoneView {
     readonly words: ZaloWords
     readonly account: string
+    readonly isVerified: boolean
     /** Two letters that stand for the picture of the account. */
     readonly initials: string
     readonly isFollowing: boolean
@@ -81,7 +82,7 @@ const Header = ({ props }: Pick<ZaloPhoneBaseProps, "props">): ReactElement => (
         <div className={ZALO_PHONE.title}>
             <div className={ZALO_PHONE.name}>
                 {props.account}
-                <PhoneGlyph name="zalo/verified" label={props.words.verified} />
+                {props.isVerified ? <PhoneGlyph name="zalo/verified" label={props.words.verified} /> : null}
             </div>
             <div className={ZALO_PHONE.kind}>{props.words.accountKind}</div>
         </div>

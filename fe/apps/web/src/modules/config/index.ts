@@ -4,6 +4,7 @@ export {
     isVendorId,
     PROFILE_COLORS,
     PROFILE_TONES,
+    personToneOf,
     toStoredPhone,
     VENDOR_GROUPS,
     VENDOR_IDS,

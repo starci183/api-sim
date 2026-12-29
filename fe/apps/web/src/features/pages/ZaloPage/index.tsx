@@ -8,7 +8,7 @@ import { ZaloPageBase } from "./component"
 /** The document title of this page. */
 export const zaloPageMetadata = (): Metadata => simMetadata(VENDORS.zalo.name)
 
-/** The Zalo workbench; `?tab=` opens its settings. */
+/** What Zalo is set to; the person plays on its preview. */
 export const ZaloPage = async (props: VendorPageProps): Promise<ReactElement> => (
     <ZaloPageBase props={await readVendorHeader("zalo", props.searchParams)} />
 )

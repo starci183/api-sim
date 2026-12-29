@@ -38,13 +38,11 @@ parts:
 shapes:
   wide:
     title: Màn rộng
-    was: [signed-in]
     has: [brand, warning, shop, person]
     loading: false
     widths: [1440]
   phone:
     title: Điện thoại
-    was: [signed-out]
     has: [page-name, warning, shop, person]
     loading: false
     widths: [390]

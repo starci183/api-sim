@@ -1,0 +1,30 @@
+schema: 2
+kind: block
+title: App nhận và gửi
+area: vendor
+source: fe/apps/web/src/components/blocks/PreviewTraffic
+at: /zalo/preview
+purpose: Thấy ngay app vừa nhận webhook nào, vừa gọi hãng thế nào, và gửi lại được một webhook.
+parts:
+  lines:
+    title: Các lần nhận và gửi, mới nhất trên cùng
+    actions: [Chọn một dòng]
+    component: ListBox
+    pick: "list-table.choose.role:list"
+  chosen:
+    title: Dòng đang chọn
+    actions: [Gửi lại, Xem nội dung]
+    component: DescriptionList
+    pick: none
+    why: Vài số liệu của đúng một dòng, đọc cạnh danh sách chứ không mở trang khác
+shapes:
+  lines:
+    title: Có lần nhận hoặc gửi
+    has: [lines, chosen]
+    loading: true
+  empty:
+    title: Chưa nhận hay gửi gì
+    has: [lines]
+    loading: false
+considered: []
+review: null
