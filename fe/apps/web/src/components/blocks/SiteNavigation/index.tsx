@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useSideBarStore } from "@/hooks/zustand/side-bar"
 import { VENDOR_GROUPS, VENDORS } from "@/modules/config"
-import { APP_ROUTES, navigation, placeOf } from "@/modules/routes"
+import { APP_ROUTES, navigation, placeOf, vendorHref } from "@/modules/routes"
 import { SiteNavigationBase } from "./component"
 
 /** The side bar of every page of the tool, on a wide screen. */
@@ -23,7 +23,7 @@ export const SiteNavigation = (): ReactElement => {
                 groups: VENDOR_GROUPS.map((group) => ({
                     id: group.id,
                     label: t(`groups.${group.id}`),
-                    vendors: group.vendors.map((id) => ({ id, label: VENDORS[id].name, href: APP_ROUTES[id] })),
+                    vendors: group.vendors.map((id) => ({ id, label: VENDORS[id].name, href: vendorHref(id) })),
                 })),
                 connect: t("connect"),
                 connectHref: APP_ROUTES.connect,

@@ -8,8 +8,9 @@ purpose: Người tích hợp biết hãng chưa có nơi nào để gửi, và 
 parts:
   notice:
     title: Điều đang thiếu
-    component: SurfaceCard
-    pick: "card.choose.role:object"
+    component: Section
+    pick: none
+    why: Đứng thẳng trong khối trắng của trang, tiêu đề tách nó ra, không đóng khung
   address:
     title: Địa chỉ webhook
     actions: [Lưu địa chỉ]

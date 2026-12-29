@@ -6,6 +6,8 @@ import type { ConsentAnswer, ConsentVendorId } from "@/modules/types"
 export interface SignInArgument {
     readonly vendor: ConsentVendorId
     readonly body: ConsentAnswer
+    /** The shop the permission link named; absent for the first. */
+    readonly shop?: string | undefined
 }
 
 interface MutationOptions {
@@ -19,5 +21,5 @@ export const POST_SIM_SIGN_IN_SWR_KEY = "POST_SIM_SIGN_IN_SWR_KEY"
 export const usePostSimSignInSwr = (): SWRMutationResponse<string, Error, string, SignInArgument> =>
     useSWRMutation<string, Error, string, SignInArgument>(
         POST_SIM_SIGN_IN_SWR_KEY,
-        (_key: string, options: MutationOptions) => postSignIn(options.arg.vendor, options.arg.body),
+        (_key: string, options: MutationOptions) => postSignIn(options.arg.vendor, options.arg.body, options.arg.shop),
     )
