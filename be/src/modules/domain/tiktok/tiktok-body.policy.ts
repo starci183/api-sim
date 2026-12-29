@@ -1,4 +1,4 @@
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import type { TiktokReader } from "./tiktok.schema"
 
 /** A body read as JSON, or why it is none. */

@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import { badRequest } from "./telegram-answer.policy"
 import { multipartParts, type TelegramUpload } from "./telegram-multipart.policy"
 import type { TelegramReader } from "./telegram.schema"

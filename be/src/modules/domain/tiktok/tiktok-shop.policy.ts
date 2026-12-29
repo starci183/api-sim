@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { sameSecret } from "./tiktok-secret.policy"
 import type { TiktokState } from "./tiktok.contracts"
 

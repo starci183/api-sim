@@ -39,6 +39,8 @@ interface DynamicsStateTables {
 export interface DynamicsStateData {
     readonly organizationName: string
     readonly environment: string
+    /** The id of the organisation's logo, or null. */
+    readonly logo: string | null
     /** The app user that calls the API, then the seller. */
     readonly users: ReadonlyArray<DynamicsStateUser>
     readonly tables: DynamicsStateTables

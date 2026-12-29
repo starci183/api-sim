@@ -22,7 +22,7 @@ describe("the Google watch delivery", () => {
         const settings = { webhookUrl: "", values: {} }
         const event = { type: "calendar.sync", payload: null }
 
-        expect(subject.GOOGLE_WEBHOOK.serialize({ any: 1 })).toHaveLength(0)
+        expect(subject.GOOGLE_WEBHOOK.serialize({ any: 1 }, 1)).toHaveLength(0)
         expect(
             subject.GOOGLE_WEBHOOK.sign({
                 body: Buffer.alloc(0),

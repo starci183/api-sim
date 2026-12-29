@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { MetaState, MetaToken } from "./meta.contracts"
 
 /** One field asked for, with its `.modifier(value)` parts and its `{…}` sub-fields. */

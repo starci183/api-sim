@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import type { ShopContent } from "./shop.contracts"
+import type { ShopContent } from "@modules/platform/simulation-vendor"
 import { contentAt, worldTime } from "./world-time.policy"
 
 const SUBJECT: unique symbol = Symbol("simulation.world-time.policy")

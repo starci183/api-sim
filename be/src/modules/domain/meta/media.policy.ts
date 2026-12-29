@@ -4,7 +4,7 @@ import {
     type SimulationPicture,
     type SimulationRequest,
     type SimulationResponse,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { MetaAttachment, MetaState } from "./meta.contracts"
 
 const KEPT = 50

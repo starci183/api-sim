@@ -668,7 +668,8 @@
         "webhookKey": "Webhook key",
         "onCreate": "Send on create",
         "onUpdate": "Send on update",
-        "onDelete": "Send on delete"
+        "onDelete": "Send on delete",
+        "organization": "Organization name"
       },
       "choices": {
         "webhookAuth": {

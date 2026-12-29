@@ -36,6 +36,11 @@
     color: #fff;
 }
 
+.dynamics-logo {
+    width: auto;
+    height: 24px;
+}
+
 .dynamics-hub {
     padding-left: 16px;
     border-left: 1px solid #ffffff66;
@@ -296,8 +301,11 @@
 
 .dynamics .dynamics-face {
     flex: none;
+    box-sizing: border-box;
+    align-self: flex-start;
     min-width: 32px;
     padding: 6px 4px;
+    line-height: 20px;
     border-radius: 16px;
     background: #e0e0e0;
     text-align: center;
@@ -426,6 +434,12 @@
     font-family: "Segoe UI", system-ui, sans-serif;
     font-size: 15px;
     text-align: start;
+}
+
+.dynamics-scrim[data-kind="pane"] .dynamics-pane {
+    box-sizing: border-box;
+    height: 100%;
+    max-height: 100%;
 }
 
 .dynamics-scrim[data-kind="dialog"] {

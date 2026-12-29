@@ -62,7 +62,7 @@ const GIVEN: ReadonlySet<string> = new Set(["opportunityId", "leadId", "contactI
 /** The side pane of "Qualify": what will be made, and after it the records that were linked. */
 const Qualify = (props: DeskSkinProps): ReactElement | null => {
     const { desk, row, form, isPending } = props.props
-    if (desk.state === null) return null
+    if (desk.state?.vendor !== "dynamics365") return null
     const { words, data } = desk.state
     const lead = data.tables.lead.find((each) => each.id === row?.id)
     const isDone = lead !== undefined && lead.statecode !== 0
@@ -118,7 +118,7 @@ const Qualify = (props: DeskSkinProps): ReactElement | null => {
 export const DynamicsPane = (props: DynamicsPaneProps): ReactElement | null => {
     const { desk, job, form, kind, isPending } = props.props
     if (job?.ask?.actionId === "dynamics365.qualify") return <Qualify {...props} />
-    if (desk.state === null || !job?.ask) return null
+    if (desk.state?.vendor !== "dynamics365" || !job?.ask) return null
     const { words } = desk.state
     const isClosing = job.ask.actionId === "dynamics365.close"
     const isReady = form?.actionId === job.ask.actionId

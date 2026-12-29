@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { DynamicsRow, DynamicsState, DynamicsTable } from "./dynamics365.contracts"
 import { DYNAMICS_TABLES, lookupColumns } from "./dynamics365-table.policy"
 import { guidOf, typeOf, valueOf } from "./dynamics365-value.policy"

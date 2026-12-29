@@ -8,7 +8,7 @@ type DynamicsConfirmProps = Readonly<DeskSkinProps>
 /** The question before a job that takes something away: disqualify a lead, delete a contact. */
 export const DynamicsConfirm = (props: DynamicsConfirmProps): ReactElement | null => {
     const { desk, job, row } = props.props
-    if (desk.state === null || job === null) return null
+    if (desk.state?.vendor !== "dynamics365" || job === null) return null
     const { words } = desk.state
     const title = (job.id === "delete" ? words.delete : words.disqualify) ?? ""
     return (

@@ -5,11 +5,16 @@ import { InjectTimer, type CancelTimer, type Timer } from "@modules/platform/ret
 import { connectionId, partOfConnection, partsOf, shopOfConnection } from "./connection.policy"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { SEED_PROFILES } from "./profile.policy"
-import type { SimulationOpening, SimulationShop } from "./shop.contracts"
+import type {
+    SimulationOpening,
+    SimulationShop,
+    SimulationProfile,
+    SimulationVendor,
+} from "@modules/platform/simulation-vendor"
+import { placeOf, withPlaces } from "./shop-places.policy"
 import { SAMPLE_SHOP, SAMPLE_SHOP_ID } from "./shop.policy"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogEvent } from "./simulation.log-events"
-import type { SimulationProfile, SimulationVendor } from "./simulation.contracts"
 import type {
     ConnectionChoice,
     LoadedWorld,
@@ -76,6 +81,7 @@ export class SimulationStoreService implements OnApplicationShutdown {
         private readonly seed: VendorSeedService,
     ) {
         this.document = this.load()
+        this.document.shops = this.document.shops.map((shop) => withPlaces(registry.all(), shop))
         for (const vendor of registry.all()) this.settle(vendor)
         this.touch()
     }
@@ -161,13 +167,14 @@ export class SimulationStoreService implements OnApplicationShutdown {
 
     /** Puts another world in place of this one, whole. A shop that keeps its id keeps its keys and tokens. */
     replace(world: StoredWorld, given: GivenSettings = {}): void {
+        const shops = world.shops.map((shop) => withPlaces(this.registry.all(), shop))
         // Everything is made before anything is put in place, so a vendor that cannot open a shop changes nothing.
         const vendors = Object.fromEntries(
             this.registry.all().map((vendor) => {
                 const old = this.document.vendors[vendor.id] ?? {}
-                const fresh = world.shops.flatMap((shop) =>
+                const fresh = shops.flatMap((shop) =>
                     this.connectionsOf(vendor, shop).map((key) => {
-                        const record = this.seed.fresh(vendor, this.opening(shop, key, world), old[key])
+                        const record = this.seed.fresh(vendor, this.opening(vendor, shop, key, world), old[key])
                         const said = given[vendor.id]?.[key]
                         const settings = {
                             webhookUrl: said?.webhookUrl ?? record.settings.webhookUrl,
@@ -179,7 +186,7 @@ export class SimulationStoreService implements OnApplicationShutdown {
                 return [vendor.id, Object.fromEntries(fresh)]
             }),
         )
-        Object.assign(this.document, { ...world, vendors })
+        Object.assign(this.document, { ...world, shops, vendors })
         this.touch()
     }
 
@@ -222,12 +229,18 @@ export class SimulationStoreService implements OnApplicationShutdown {
     }
 
     /** What a connection opens with: what the loaded file tells, the sample at the built-in shop, else nothing yet. */
-    private opening(shop: SimulationShop, connection: string, world: StoredWorld): SimulationOpening {
+    private opening(
+        vendor: SimulationVendor,
+        shop: SimulationShop,
+        connection: string,
+        world: StoredWorld,
+    ): SimulationOpening {
         const told = world.world?.shops.find((each) => each.shop.id === shop.id)?.content
         const people = new Set(world.profiles.map((person) => person.id))
         const isSample = world.world === null && shop.id === SAMPLE_SHOP_ID
         return {
-            shop: shop,
+            shop,
+            place: placeOf(shop, vendor.id),
             part: partOfConnection(connection),
             content: isSample ? "sample" : contentAt(told ?? NO_CONTENT, this.clock.now(), people),
         }
@@ -236,7 +249,11 @@ export class SimulationStoreService implements OnApplicationShutdown {
     private reseed(vendor: SimulationVendor, connection: string): VendorRecord {
         const shop = this.shop(shopOfConnection(connection))
         const connections: VendorConnections = (this.document.vendors[vendor.id] ??= {})
-        const record = this.seed.fresh(vendor, this.opening(shop, connection, this.document), connections[connection])
+        const record = this.seed.fresh(
+            vendor,
+            this.opening(vendor, shop, connection, this.document),
+            connections[connection],
+        )
         connections[connection] = record
         return record
     }
@@ -255,8 +272,8 @@ export class SimulationStoreService implements OnApplicationShutdown {
             const record = this.vendor(vendor.id, key)
             const shop = this.shop(shopOfConnection(key))
             // A file of an older release lacks the parts of the data that release did not have.
-            if (old[key]) this.seed.complete(vendor, this.opening(shop, key, this.document), record)
-            vendor.dress?.(record.state, shop)
+            if (old[key]) this.seed.complete(vendor, this.opening(vendor, shop, key, this.document), record)
+            vendor.dress?.(record.state, shop, placeOf(shop, vendor.id))
         }
     }
 

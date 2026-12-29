@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 import { TelegramError } from "./errors/telegram.error"
 import { telegramFailed, telegramOk, telegramRefused } from "./telegram-answer.policy"
 import { TELEGRAM_COMMAND_METHODS } from "./telegram-command.policy"

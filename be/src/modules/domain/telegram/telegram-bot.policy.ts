@@ -1,5 +1,5 @@
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { matchesToken } from "./telegram-identity.policy"
 import type { TelegramContext } from "./telegram-method.contracts"
 import type { TelegramBot, TelegramStore } from "./telegram.contracts"

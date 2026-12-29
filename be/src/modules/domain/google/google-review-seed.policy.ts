@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation"
+import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { GoogleHeldLocation, GoogleLocation, GoogleReview } from "./google.contracts"
 import { GOOGLE_LOCATION_ID, GOOGLE_SAMPLE_SHOP } from "./google.templates"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"

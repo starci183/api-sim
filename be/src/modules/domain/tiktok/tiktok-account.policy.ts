@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { TiktokAccount, TiktokState, TiktokVideo } from "./tiktok.contracts"
 
 type Shop = SimulationContext<TiktokState>["shop"]

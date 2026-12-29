@@ -1,6 +1,6 @@
 import { simulationInputError } from "./simulation-input.mapper"
 import { isRecord } from "@modules/platform/primitives"
-import type { SimulationSettingField } from "./simulation.contracts"
+import type { SimulationSettingField } from "@modules/platform/simulation-vendor"
 
 const VALUE_MAX = 2000
 const URL_MAX = 2000

@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useDeskStage } from "@/hooks/desk"
+import { useDeskReader, useDeskStage } from "@/hooks/desk"
 import { useIsVendorDown } from "@/hooks/sim"
 import type { VendorId } from "@/modules/config"
 import { DeskStageBase } from "./component"
@@ -18,6 +18,7 @@ type DeskStageProps = { readonly vendor: VendorId; readonly start?: string | und
 export const DeskStage = (props: DeskStageProps): ReactElement => {
     const t = useTranslations("workbench.desk")
     const skin = DESK_SKINS[props.vendor]
+    useDeskReader(skin)
     const isDown = useIsVendorDown(props.vendor)
     const stage = useDeskStage(props.vendor, skin, props.start)
     return (

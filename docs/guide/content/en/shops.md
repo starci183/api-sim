@@ -42,6 +42,8 @@ A control call without `shop` means the first shop of `GET /_sim/shops`. At SePa
 
 The places are `facebook` (with Instagram), `zalo`, `tiktok`, `google`, `telegram`; each takes `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified` and `handle`. Only what the vendor's real API has appears in its answers.
 
+A vendor added later keeps the shop's account under `places.<vendor id>` instead: a name, what that vendor shows of a shop, and in `fields` what it calls the account, such as a property id or a shop domain. `accountForm` in `GET /_sim/vendors` says which of these a vendor has; it is `null` for a vendor without one. The first values are made from the shop's id, a reset keeps what you set, and the world file has the same `places` in each shop.
+
 A picture is a `data:` URL of a PNG, JPEG or WebP: at most 1 MB, 16 to 4096 pixels a side. api-sim looks at the content, not at the name. SVG and picture addresses are refused.
 
 ## The world file

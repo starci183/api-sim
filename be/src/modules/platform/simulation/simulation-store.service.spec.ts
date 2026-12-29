@@ -79,7 +79,7 @@ describe("SimulationStore", () => {
 
         const { store, seed } = await build({ kind: "read", value })
 
-        const opening = { shop: store.shop(), part: "", content: "sample" }
+        const opening = { shop: store.shop(), place: null, part: "", content: "sample" }
         expect(seed.complete.mock.calls).toEqual([[expect.anything(), opening, store.vendor("sample")]])
     })
 

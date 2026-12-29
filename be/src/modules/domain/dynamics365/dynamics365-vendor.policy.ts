@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { DynamicsState } from "./dynamics365.contracts"
 import { DYNAMICS_ACTIONS } from "./dynamics365-action.policy"
 import { dynamicsNotFound, dynamicsServerError, dynamicsUnauthorized } from "./dynamics365-answer.policy"
@@ -31,6 +31,19 @@ export const DYNAMICS365_VENDOR: SimulationVendor<DynamicsState> = {
         { key: "onDelete", kind: "toggle", initial: "true" },
     ],
     webhook: DYNAMICS_WEBHOOK,
+    account: {
+        shows: ["logo"],
+        fields: [
+            {
+                key: "organization",
+                pattern: /^[a-z][a-z0-9]{2,39}$/,
+                refusal: "The organization name is 3 to 40 lowercase letters and digits, the first one a letter.",
+                initial: "tiemmau",
+                initialElsewhere: { prefix: "org", digits: 8 },
+                identity: true,
+            },
+        ],
+    },
     routes: [DYNAMICS_TOKEN_ROUTE, ...DYNAMICS_DATA_ROUTES],
     actions: DYNAMICS_ACTIONS,
     seed: dynamicsSeed,

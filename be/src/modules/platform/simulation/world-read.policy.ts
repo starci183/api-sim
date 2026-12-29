@@ -1,15 +1,24 @@
 import { partsOf, connectionId } from "./connection.policy"
 import { newProfile } from "./profile.policy"
-import type { ShopAccount, ShopBankAccount, ShopContent, ShopPlace, SimulationShop } from "./shop.contracts"
+import type {
+    ShopAccount,
+    ShopBankAccount,
+    ShopContent,
+    ShopPlace,
+    ShopProfile,
+    SimulationShop,
+    SimulationProfile,
+    SimulationVendor,
+} from "@modules/platform/simulation-vendor"
 import { readShopPicture, type ShopPicture } from "./shop-picture.policy"
 import { shopPhone } from "./shop-input.policy"
-import { accountsOf, holderOf, madeBankAccount, plainAccount } from "./shop.policy"
-import type { SimulationProfile, SimulationVendor } from "./simulation.contracts"
+import { accountVendors, plainPlace, shownOf } from "./shop-places.policy"
+import { accountsOf, holderOf, madeBankAccount, plainAccount, plainProfile } from "./shop.policy"
 import type { GivenConnection, GivenSettings } from "./simulation-store.service"
 import type { LoadedWorld, WorldShop } from "./simulation-runtime.contracts"
 import { fileProblems } from "./world-check.policy"
 import { schemaProblems, type WorldProblem } from "./world-problem.policy"
-import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileShop } from "./world.contracts"
+import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileProfile, WorldFileShop } from "./world.contracts"
 import { worldFileSchema } from "./world.schema"
 
 /** A picture of a file and the id it gets. */
@@ -47,9 +56,8 @@ const personOf = (person: WorldFile["people"][number], index: number): Simulatio
     })
 
 /** What a place shows: its own word, else the shop's common one, else nothing. */
-const accountAt = (shop: WorldFileShop, place: ShopPlace, ids: PictureIds): ShopAccount => {
-    const own: WorldFilePlace = shop[place] ?? {}
-    const plain = plainAccount(shop.id, place, shop.name)
+const profileAt = (shop: WorldFileShop, own: WorldFileProfile, ids: PictureIds): ShopProfile => {
+    const plain = plainProfile(shop.name)
     const logo = own.logo ?? shop.logo
     const cover = own.cover ?? shop.cover
     return {
@@ -63,9 +71,32 @@ const accountAt = (shop: WorldFileShop, place: ShopPlace, ids: PictureIds): Shop
         address: own.address ?? shop.address ?? plain.address,
         followers: own.followers ?? shop.followers ?? plain.followers,
         verified: own.verified ?? shop.verified ?? plain.verified,
-        handle: own.handle ?? plain.handle,
     }
 }
+
+const accountAt = (shop: WorldFileShop, place: ShopPlace, ids: PictureIds): ShopAccount => {
+    const own: WorldFilePlace = shop[place] ?? {}
+    return {
+        ...profileAt(shop, own, ids),
+        handle: own.handle ?? plainAccount(shop.id, place, shop.name).handle,
+    }
+}
+
+const placesOf = (
+    shop: WorldFileShop,
+    ids: PictureIds,
+    vendors: ReadonlyArray<SimulationVendor>,
+): SimulationShop["places"] =>
+    Object.fromEntries(
+        accountVendors(vendors).map((vendor) => {
+            const own = shop.places?.[vendor.id] ?? {}
+            const { fields } = plainPlace(vendor, shop.id, shop.name)
+            return [
+                vendor.id,
+                { ...shownOf(vendor.form, profileAt(shop, own, ids)), fields: { ...fields, ...own.fields } },
+            ]
+        }),
+    )
 
 const bankAccountsOf = (shop: WorldFileShop): Array<ShopBankAccount> =>
     shop.bankAccounts?.map((account, index) => ({
@@ -135,11 +166,16 @@ const contentOf = (file: WorldFileShop, accounts: ReadonlyArray<ShopBankAccount>
     }
 }
 
-const shopOf = (file: WorldFileShop, ids: PictureIds, names: PeopleNames): WorldShop => {
+const shopOf = (
+    file: WorldFileShop,
+    ids: PictureIds,
+    names: PeopleNames,
+    vendors: ReadonlyArray<SimulationVendor>,
+): WorldShop => {
     const bankAccounts = bankAccountsOf(file)
     const accounts = accountsOf((place) => accountAt(file, place, ids))
     return {
-        shop: { id: file.id, name: file.name, accounts, bankAccounts },
+        shop: { id: file.id, name: file.name, accounts, places: placesOf(file, ids, vendors), bankAccounts },
         content: { ...contentOf(file, bankAccounts, ids), reviews: reviewsOf(file, names) },
     }
 }
@@ -195,7 +231,7 @@ export const readWorld = (
     })
     const ids: PictureIds = new Map(pictures.map(({ name, id }) => [name, id]))
     const names: PeopleNames = new Map(file.people.map(({ id, name }) => [id, name]))
-    const shops = file.shops.map((shop) => shopOf(shop, ids, names))
+    const shops = file.shops.map((shop) => shopOf(shop, ids, names, vendors))
     return {
         ok: true,
         read: {

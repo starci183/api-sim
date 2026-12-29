@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { META_SEED_COPY } from "./messages/meta.messages"
 import type { MetaLeadForm, MetaPage, MetaState } from "./meta.contracts"
 import { SEED_FORM, SEED_PAGE } from "./seed.templates"

@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { DynamicsRow, DynamicsState, DynamicsTable, DynamicsValue } from "./dynamics365.contracts"
 import { DYNAMICS365_MESSAGES } from "./messages/dynamics365.messages"
 import { titleOf } from "./dynamics365-value.policy"
@@ -168,19 +168,22 @@ const rowOf = (now: Date, shopId: string, owner: string, table: DynamicsTable, s
     return row
 }
 
-/** Shows the shop as it is now: the organisation carries its name. */
-export const dynamicsDress = (state: DynamicsState, { name }: Opening["shop"]): void => {
-    state.organizationName = name
+/** Shows the shop as it is now: the organisation carries the name, logo and address its account at Microsoft says. */
+export const dynamicsDress = (state: DynamicsState, shop: Opening["shop"], place: Opening["place"]): void => {
+    state.organizationName = place?.name ?? shop.name
+    state.environment = place?.fields.organization ?? state.environment
+    state.logo = place?.logo ?? null
 }
 
 /** The data a shop starts with: the sample records at the built-in opening, nothing in a loaded or new shop. */
-export const dynamicsSeed = (now: Date, { shop, content }: Opening): DynamicsState => {
+export const dynamicsSeed = (now: Date, { shop, content, place }: Opening): DynamicsState => {
     const appUserId = fixedGuid(shop.id, "user:app")
     const sellerId = fixedGuid(shop.id, "user:seller")
     const tableOf = (table: DynamicsTable): Array<DynamicsRow> =>
         content === "sample" ? SAMPLES[table].map((sample) => rowOf(now, shop.id, sellerId, table, sample)) : []
     const state: DynamicsState = {
         organizationName: "",
+        logo: null,
         environment: shop.id.replaceAll(/[^a-z0-9]/g, "") || "org",
         organizationId: fixedGuid(shop.id, "organization"),
         businessUnitId: fixedGuid(shop.id, "businessunit"),
@@ -200,6 +203,6 @@ export const dynamicsSeed = (now: Date, { shop, content }: Opening): DynamicsSta
         forgotten: 0,
         tokens: [],
     }
-    dynamicsDress(state, shop)
+    dynamicsDress(state, shop, place)
     return state
 }

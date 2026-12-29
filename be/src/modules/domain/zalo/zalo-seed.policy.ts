@@ -1,5 +1,5 @@
 import { numberFrom } from "@modules/platform/primitives"
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { ZaloConversation, ZaloTemplate, ZaloTemplateParam } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloUserId } from "./zalo-secret.policy"

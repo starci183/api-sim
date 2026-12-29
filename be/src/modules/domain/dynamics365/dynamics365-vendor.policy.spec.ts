@@ -445,6 +445,8 @@ describe("modes and shops", () => {
     it("keeps each shop's environment, keys and records apart", async () => {
         const sim = await started()
         const other = await sim.openShop({ name: "Cloud Shop" })
+        const environments = [sim, other].map((each) => at(each.state, "environment"))
+        expect(new Set(environments).size).toBe(2)
         const { auth, get } = await connected(other)
         await other.call("POST", `${API}/accounts`, { headers: auth, json: { name: "Only here" } })
 

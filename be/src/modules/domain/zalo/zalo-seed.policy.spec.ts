@@ -60,6 +60,7 @@ describe("the Zalo sample data", () => {
 
         const state = subject.zaloSeed(new Date("2026-01-15T03:00:00.000Z"), {
             shop: { ...shop, id: "second", accounts },
+            place: null,
             part,
             content,
         })

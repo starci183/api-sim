@@ -4,7 +4,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { GoogleCode, GoogleGrant, GoogleState } from "./google.contracts"
 import { googleOauthError, googleOk } from "./google-answer.policy"
 import { googleIdToken } from "./google-id-token.policy"
