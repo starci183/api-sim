@@ -5,7 +5,7 @@ import type { ReactElement } from "react"
 import { useWatch } from "react-hook-form"
 import { useVendorSettingsForm } from "@/hooks/rhf"
 import { useIsPhone, useVendorSettings, useVendorView } from "@/hooks/sim"
-import { VENDOR_COMPANIES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import { WebhookNoticeBase } from "./component"
 
 /** What an address looks like: a server on the reader's own computer. */
@@ -34,10 +34,9 @@ export const WebhookNotice = (props: WebhookNoticeProps): ReactElement => {
                 isShown: props.vendor !== "google" && view?.settings.webhookUrl === "",
                 region: isPhone ? "" : received("title"),
                 title: t("title"),
-                description:
-                    props.vendor === "sepay"
-                        ? t("description.sepay")
-                        : t("description.other", { vendor: VENDOR_COMPANIES[props.vendor] }),
+                description: t.has(`description.${props.vendor}`)
+                    ? t(`description.${props.vendor}`)
+                    : t("description.other", { vendor: VENDORS[props.vendor].company }),
                 label: t("label"),
                 placeholder: SAMPLE_ADDRESS,
                 hint: t("hint"),

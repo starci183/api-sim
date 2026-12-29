@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { VENDOR_COMPANIES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import { lastAttemptOf, retriesRemaining } from "@/modules/simulation"
 import type { SimulationDelivery, WebhookFailureView, WebhookResult, WebhookTry } from "@/modules/types"
 import { useLogWords } from "./useLogWords"
@@ -27,7 +27,7 @@ const resultOf = (attempt: Attempt | undefined): WebhookResult => {
 export const useWebhookTries = (vendor: VendorId): WebhookTryWords => {
     const t = useTranslations("workbench.received")
     const { times } = useLogWords()
-    const name = VENDOR_COMPANIES[vendor]
+    const name = VENDORS[vendor].company
 
     const labelOf = (attempt: Attempt | undefined, isShort: boolean): string => {
         if (attempt === undefined) return t("sending")

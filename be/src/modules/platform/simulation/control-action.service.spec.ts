@@ -30,6 +30,7 @@ const build = async () => {
     )
     store.vendor.mockReturnValue(vendorRecord({ deliveries: [storedDelivery({ state: "delivered" })] }))
     sender.replay.mockResolvedValue(storedDelivery())
+    log.mask.mockImplementation((text) => text.replace("hook", "****"))
     const moduleRef = await Test.createTestingModule({
         providers: [
             ControlActionService,
@@ -66,7 +67,7 @@ describe("ControlActionService", () => {
         const shown = await subject.replay("dlv_1")
 
         expect(sender.replay).toHaveBeenCalledWith("dlv_1")
-        expect(shown.state).toBe("delivered")
+        expect(shown).toMatchObject({ state: "delivered", url: "http://127.0.0.1:3000/****" })
         expect(shown).not.toHaveProperty("body")
     })
 })

@@ -40,7 +40,10 @@ const actionValue = z.union([
     z.array(z.string().max(VALUE_MAX)).max(ENTRIES_MAX),
 ])
 
-const vendor = z.string().max(ID_MAX).meta({ description: "The vendor id: sepay, meta, google, tiktok or zalo." })
+const vendor = z
+    .string()
+    .max(ID_MAX)
+    .meta({ description: "The vendor id: sepay, meta, google, tiktok, zalo or telegram." })
 
 /** Which shop a call is about. */
 const shopChoice = z.strictObject({

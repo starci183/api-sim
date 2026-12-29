@@ -1,6 +1,7 @@
 import type { SimulationVendor } from "@modules/platform/simulation"
 import { bearerOf } from "./google-route.policy"
 import { sameSecret } from "./google-secret.policy"
+import { googleShopLocation } from "./google-review-seed.policy"
 import { googleSeed } from "./google-seed.policy"
 import { clientOf, revokedTokenOf } from "./google-token.policy"
 import type { GoogleState } from "./google.contracts"
@@ -23,7 +24,7 @@ export const googleOwns: Vendor["owns"] = (request, { state, settings }) => {
 }
 
 /** The sample accounts at the built-in shop; anywhere else a person's calendar and Drive start empty at the first sign-in. */
-export const googleOpening: Vendor["seed"] = (now, { content }) =>
+export const googleOpening: Vendor["seed"] = (now, { shop, content }) =>
     content === "sample"
         ? googleSeed(now)
         : {
@@ -36,7 +37,39 @@ export const googleOpening: Vendor["seed"] = (now, { content }) =>
               codes: [],
               grants: [],
               tokens: [],
+              locations: [googleShopLocation(shop, content.reviews ?? [])],
+              quotas: [],
           }
+
+/** `84900000001` as the location shows it: `+84 900 000 001`. */
+const shownPhone = (phone: string): string =>
+    phone === "" ? "" : `+${phone.slice(0, 2)} ${phone.slice(2).replaceAll(/\d{3}(?=\d)/g, "$& ")}`
+
+/** Shows the shop as it is now: the title, phone and address of its location. What follows the last comma is the city. */
+export const googleDress: Vendor["dress"] = (state, { accounts: { google } }) => {
+    const comma = google.address.lastIndexOf(",")
+    const shown = {
+        title: google.name,
+        phone: shownPhone(google.phone),
+        street: (comma === -1 ? google.address : google.address.slice(0, comma)).trim(),
+        city: comma === -1 ? "" : google.address.slice(comma + 1).trim(),
+    }
+    state.locations.splice(0, state.locations.length, ...state.locations.map((location) => ({ ...location, ...shown })))
+}
+
+/** The reviews, for a download. Calendars and files have no form in a world file. */
+export const googleTell: Vendor["tell"] = ({ locations }) => ({
+    reviews: locations.flatMap(({ reviews }) =>
+        reviews.map(({ profileId, displayName, stars, comment, updated, reply }) => ({
+            personId: profileId,
+            name: displayName,
+            stars,
+            text: comment,
+            at: updated,
+            reply: reply && { text: reply.comment, at: reply.updated },
+        })),
+    ),
+})
 
 /** Whoever allowed the app stays connected, and its watches stay open; a calendar the new data lacks is there again, empty. */
 export const googleKeep: Vendor["keep"] = (old, fresh) => {

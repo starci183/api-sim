@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { SimulationWebhookPolicy } from "@modules/platform/simulation"
+import type { SimulationSignInput, SimulationSignature, SimulationWebhookPolicy } from "@modules/platform/simulation"
 import { isRecord } from "@modules/platform/primitives"
 
 const SECOND_MS = 1000
@@ -7,7 +7,7 @@ const RETRY_SECONDS = [30, 300, 900, 1800, 3600]
 const TIMEOUT_MS = 2000
 
 /** `X-ZEvent-Signature`: a plain SHA-256 of app id, body, the body's `timestamp` and the OA secret; no HMAC. */
-const sign: SimulationWebhookPolicy["sign"] = ({ body, settings, event, attempt }) => {
+const sign = ({ body, settings, event, attempt }: SimulationSignInput): SimulationSignature => {
     const { appId = "", oaSecretKey = "", signaturePrefix } = settings.values
     const timestamp = isRecord(event.payload) ? String(event.payload.timestamp) : ""
     const signed = `${appId}${body.toString("utf8")}${timestamp}`

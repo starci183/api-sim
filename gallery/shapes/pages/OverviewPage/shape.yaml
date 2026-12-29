@@ -7,16 +7,23 @@ at: /overview
 purpose: Người nối ứng dụng mở ra để biết app đã nối được chưa và cái gì đang hỏng.
 parts:
   overview:
-    title: Việc cần xem và năm hãng
+    title: Việc cần xem và các hãng
     place: open
     answer: Cái gì đang hỏng
     component: Section
     pick: none
     why: Cả thân trang là khối Tổng quan, mỗi phần của nó được chọn trong bản ghi của khối
+  side:
+    title: Nối AI và bảng đổi tên miền
+    place: open
+    answer: Nối thêm gì
+    component: Section
+    pick: none
+    why: Hai thứ dùng khi nối app, đứng ở cột bên cạnh; màn hẹp thì nằm dưới
 shapes:
   ready:
     title: Trang
-    has: [overview]
+    has: [overview, side]
     loading: true
 considered: []
 review: null

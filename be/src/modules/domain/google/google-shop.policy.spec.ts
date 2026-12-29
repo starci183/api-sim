@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import { ControlSetupService, ControlWorldService } from "@modules/platform/simulation"
+import { ControlSetupService, ControlShopService, ControlWorldService } from "@modules/platform/simulation"
 import { isRecord } from "@modules/platform/primitives"
 import {
     createSimulationHarness,
@@ -21,7 +21,12 @@ const build = async () => {
         providers: [{ provide: SUBJECT, useFactory: () => GOOGLE_VENDOR }, ...simulationProviders(GOOGLE_VENDOR)],
     }).compile()
     const sim = await createSimulationHarness(moduleRef, moduleRef.get<typeof GOOGLE_VENDOR>(SUBJECT))
-    return { sim, world: moduleRef.get(ControlWorldService), setup: moduleRef.get(ControlSetupService) }
+    return {
+        sim,
+        shops: moduleRef.get(ControlShopService),
+        world: moduleRef.get(ControlWorldService),
+        setup: moduleRef.get(ControlSetupService),
+    }
 }
 
 /** One member of an answer. */
@@ -38,13 +43,13 @@ const client = ({ settings }: SimulationHarness) => ({
     client_secret: settings.values.clientSecret ?? "",
 })
 
-const openPage = async (sim: SimulationHarness): Promise<URL> => {
+const openPage = async (sim: SimulationHarness, scope = "https://www.googleapis.com/auth/calendar"): Promise<URL> => {
     const { headers } = await sim.call("GET", "/o/oauth2/v2/auth", {
         query: {
             client_id: client(sim).client_id,
             redirect_uri: REDIRECT,
             response_type: "code",
-            scope: "https://www.googleapis.com/auth/calendar",
+            scope,
             access_type: "offline",
         },
     })
@@ -143,6 +148,99 @@ describe("two shops at Google", () => {
 
         expect(page.searchParams.get("shop")).toBe(other.shop)
         expect(at(sim.state, "signInRequests")).toEqual([])
+        await sim.close()
+    })
+})
+
+/** The first lists of an app that reads the reviews of a business, as this person. */
+const business = async (sim: SimulationHarness, profileId = "p-an") => {
+    const page = await openPage(sim, "https://www.googleapis.com/auth/business.manage")
+    const { result } = await sim.act("sign-in", { requestId: page.searchParams.get("request"), allow: true, profileId })
+    const code = new URL(text(result, "redirectTo")).searchParams.get("code") ?? ""
+    const { json } = await trade(sim, { code, grant_type: "authorization_code", redirect_uri: REDIRECT })
+    const headers = { authorization: `Bearer ${text(json, "access_token")}` }
+    const get = (path: string, query: Record<string, string> = {}) => sim.call("GET", path, { headers, query })
+    const account = text((await get("/v1/accounts")).json, "accounts", 0, "name")
+    const readMask = "name,title,phoneNumbers,storefrontAddress"
+    const locations = await get(`/v1/${account}/locations`, { readMask })
+    const location = text(locations.json, "locations", 0, "name")
+    const reviews = await get(`/v4/${account}/${location}/reviews`)
+    return { get, account, location, locations: at(locations.json, "locations"), reviews: reviews.json }
+}
+
+describe("the business location of a shop", () => {
+    it("is the shop's own, for whoever signs in at its app, and closed to the other shop's app", async () => {
+        const { sim } = await build()
+        const other = await sim.openShop({ name: "Second" })
+
+        const [one, two, helper] = [await business(sim), await business(other), await business(other, "p-binh")]
+        const foreign = await two.get(`/v1/${one.location}`, { readMask: "name" })
+
+        expect(one.location).toBe("locations/10000000000000000001")
+        expect(at(one.reviews, "totalReviewCount")).toBe(5)
+        expect(two.locations).toEqual([{ name: two.location, title: "Second" }])
+        expect(two.reviews).toEqual({})
+        expect(helper.locations).toEqual(two.locations)
+        expect(foreign.status).toBe(403)
+        await sim.close()
+    })
+
+    it("shows what the shop is called at Google, its phone and its address", async () => {
+        const { sim, shops } = await build()
+        await shops.update(sim.shop, { google: { name: "New name", phone: "0900000009", address: "1 Road, Town" } })
+
+        const { locations, reviews } = await business(sim)
+
+        expect(locations).toEqual([
+            {
+                name: "locations/10000000000000000001",
+                title: "New name",
+                phoneNumbers: { primaryPhone: "+84 900 000 009" },
+                storefrontAddress: {
+                    regionCode: "VN",
+                    languageCode: "vi",
+                    administrativeArea: "Town",
+                    addressLines: ["1 Road"],
+                },
+            },
+        ])
+        expect(at(reviews, "totalReviewCount")).toBe(5)
+        await sim.close()
+    })
+
+    it("has the reviews of a loaded file, gives them back in a download and again after a reset", async () => {
+        const { sim, world, setup } = await build()
+        const file = twoShops()
+        const reviews = [
+            { name: "A customer", stars: 5, at: "-3d" },
+            { stars: 2, text: "Slow", at: "-3d" },
+            { person: "p-an", stars: 4, text: "Good", at: "-2d", reply: { text: "Thanks", at: "-1d" } },
+        ]
+        await world.load({
+            ...file,
+            shops: file.shops.map((shop, index) => (index === 0 ? { ...shop, reviews } : shop)),
+        })
+
+        const listed = await business(sim)
+        const locationId = listed.location.split("/")[1]
+        await sim.act("reviews", { locationId, profileId: "p-binh", stars: 1, comment: "gone" })
+        const saved = await world.file()
+        await setup.reset({ vendor: "google" })
+        const again = await business(sim)
+
+        expect(at(listed.reviews, "reviews")).toMatchObject([
+            { reviewer: { displayName: "Nguyen Van An" }, starRating: "FOUR", reviewReply: { comment: "Thanks" } },
+            { reviewer: { isAnonymous: true }, comment: "Slow" },
+            { reviewer: { displayName: "A customer" }, starRating: "FIVE" },
+        ])
+        expect(saved.shops[0]?.reviews?.map(({ person, name, stars }) => [person, name, stars])).toEqual([
+            [undefined, "A customer", 5],
+            [undefined, undefined, 2],
+            ["p-an", undefined, 4],
+            ["p-binh", undefined, 1],
+        ])
+        expect(saved.shops[1]?.reviews).toEqual([])
+        expect(at(again.reviews, "totalReviewCount")).toBe(3)
         await sim.close()
     })
 })

@@ -34,7 +34,9 @@ const withStories = (shop: WorldFileShop, word: string): WorldFileShop => ({
     conversations: [
         { on: "zalo", person: "p-an", messages: [{ from: "customer", text: `${word} question`, at: "-5h" }] },
         { on: "facebook", person: "p-an", messages: [{ from: "customer", text: `${word} question`, at: "-4h" }] },
+        { on: "telegram", person: "p-an", messages: [{ from: "customer", text: `${word} question`, at: "-3h" }] },
     ],
+    reviews: [{ person: "p-binh", stars: 4, text: `${word} review`, at: "-6h" }],
 })
 
 /** Two shops with old data, and one of each new thing done at both of them. */
@@ -56,6 +58,7 @@ const build = async () => {
             await setup.app(id, { webhookUrl: `http://127.0.0.1:9/hook/${word}` }, { shop })
         await actions.run("sepay", "transfers", { amount: 1000, content: `${word} transfer` }, { shop })
         await actions.run("zalo", "messages", { profileId: "p-an", text: `${word} message` }, { shop })
+        await actions.run("telegram", "messages", { profileId: "p-an", text: `${word} message` }, { shop })
         await actions.run("meta", "messages", { profileId: "p-an", text: `${word} message` }, { shop })
     }
     await moduleRef.get(WebhookSenderService).settled()
@@ -84,8 +87,8 @@ describe("the answers behind the pages of one shop", () => {
 
         const [first, second] = [await answers(FIRST), await answers(SECOND)]
 
-        expect(first).toContain("ALPHA transfer")
-        expect(second).toContain("BETA transfer")
+        for (const said of ["transfer", "message", "post", "question", "review"])
+            expect([first.includes(`ALPHA ${said}`), second.includes(`BETA ${said}`)]).toEqual([true, true])
         expect(["BETA", SECOND, "Quan Thu Hai"].filter((word) => first.includes(word))).toEqual([])
         expect(["ALPHA", FIRST, "Tiem Mau"].filter((word) => second.includes(word))).toEqual([])
         await moduleRef.close()

@@ -1,6 +1,6 @@
 # Control API
 
-Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` needs `Authorization: Bearer <access token>`. Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok` or `zalo`.
+Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` needs `Authorization: Bearer <access token>`. Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok`, `zalo` or `telegram`.
 
 | Method and path                     | Body or query                                        | Effect                                                                                                                                      |
 | ----------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |

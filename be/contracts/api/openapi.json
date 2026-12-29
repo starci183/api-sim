@@ -1166,6 +1166,9 @@
             },
             "type": "array"
           },
+          "reviews": {
+            "type": "number"
+          },
           "shops": {
             "items": {
               "$ref": "#/components/schemas/WorldShopResponse"
@@ -1184,6 +1187,7 @@
           "people",
           "posts",
           "conversations",
+          "reviews",
           "transactions",
           "hasKeys"
         ],

@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "Công cụ test API và webhook",
       "headline": "Công cụ test\nAPI và webhook",
-      "description": "Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
-      "lead": "Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.",
+      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
+      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu.",
       "open": "Mở công cụ",
       "readDocs": "Đọc tài liệu",
       "header": {
@@ -21,7 +21,7 @@
         "license": "Giấy phép MIT"
       },
       "samples": {
-        "label": "Năm hãng",
+        "label": "Sáu hãng",
         "tabs": "Chọn hãng",
         "previous": "Hãng trước",
         "next": "Hãng sau",
@@ -34,7 +34,8 @@
           "meta": "Đăng nhập, tin nhắn, bình luận, bài đăng, lead form; báo khi có tin, bình luận hoặc lead mới",
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
-          "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi"
+          "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -65,12 +66,11 @@
       "vendors": "Hãng",
       "webhookSet": "Webhook đã điền",
       "webhookMissing": "Chưa điền webhook",
-      "link": "Nối",
       "connect": "Kết nối AI",
       "docs": "Tài liệu",
       "more": "Thêm",
       "closeSheet": "Đóng",
-      "playing": "Người đang đóng vai",
+      "playing": "Đang đóng vai",
       "noPerson": "Chưa chọn người đóng vai",
       "accountMenu": "Người đóng vai và tài khoản",
       "playingFake": "Đang đóng vai (người giả)",
@@ -86,7 +86,14 @@
       "yourAccountLong": "Tài khoản của bạn (dùng để vào api-sim)",
       "signOut": "Đăng xuất",
       "needProfile": "Chọn người đóng vai trước đã, đang chuyển tới trang chọn",
-      "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập"
+      "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
+      "groups": {
+        "social": "Nhắn tin và mạng xã hội",
+        "sales": "Bán hàng và thanh toán"
+      },
+      "collapse": "Thu nhỏ menu",
+      "expand": "Mở rộng menu",
+      "sampleShop": "Tiệm Mẫu"
     },
     "code": {
       "copy": "Chép",
@@ -133,7 +140,7 @@
         "address": {
           "title": "Đổi địa chỉ gốc của hãng trong app",
           "done": "App gọi {vendor} gần nhất lúc {time}.",
-          "open": "Dùng địa chỉ trong bảng dưới đây hoặc bảng đổi tên miền."
+          "open": "Dùng địa chỉ của từng hãng trong danh sách này, hoặc bảng đổi tên miền."
         },
         "webhook": {
           "title": "Điền địa chỉ webhook",
@@ -148,21 +155,12 @@
           "action": "Mở {vendor}"
         }
       },
-      "vendorsTitle": "Năm hãng",
+      "vendorsTitle": "Các hãng",
       "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
-      "columns": {
-        "vendor": "Hãng",
-        "address": "Địa chỉ gọi",
-        "webhook": "Webhook về app",
-        "latest": "Lần gần nhất",
-        "mode": "Chế độ",
-        "open": "Mở"
-      },
       "copyAddress": "Chép địa chỉ {vendor}",
-      "webhookMissing": "Chưa điền",
-      "webhookMissingPhone": "Chưa điền webhook",
+      "webhookMissing": "Chưa điền webhook",
       "neverSent": "Chưa gửi lần nào",
-      "sentAt": "{status} lúc {time}",
+      "sentAt": "App trả {status} lúc {time}",
       "failedAt": "lúc {time}",
       "noAnswer": {
         "status": "Lỗi",
@@ -171,8 +169,8 @@
         "connection": "Không kết nối được",
         "refused": "Không gửi"
       },
-      "retriesLeft": "Còn gửi lại {count} lần",
-      "spent": "Đã hết lượt gửi lại",
+      "retriesLeft": "còn gửi lại {count} lần",
+      "spent": "đã hết lượt gửi lại",
       "connect": {
         "label": "Kết nối AI",
         "title": "Nối AI của bạn",
@@ -181,7 +179,9 @@
       "originsTitle": "Bảng đổi tên miền",
       "domains": "{count} tên miền",
       "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
-      "empty": "Chưa có hãng nào"
+      "empty": "Chưa có hãng nào",
+      "open": "Mở",
+      "side": "Nối app và AI"
     },
     "log": {
       "title": "Nhật ký",
@@ -269,7 +269,8 @@
           "requestJson": "{method}, nội dung JSON",
           "requestText": "{method}, nội dung chữ",
           "requestEmpty": "{method}, không có nội dung"
-        }
+        },
+        "note": "Ghi chú của api-sim"
       },
       "blocks": {
         "requestHeaders": "Header gửi đi",
@@ -465,6 +466,7 @@
         "driveMetadataRead": "Xem thông tin của tệp",
         "sheets": "Xem, sửa, tạo và xoá bảng tính của bạn",
         "sheetsRead": "Xem bảng tính của bạn",
+        "business": "Xem, sửa và xoá Trang doanh nghiệp của bạn trên Google, kể cả trả lời đánh giá",
         "pagesList": "Xem danh sách Trang bạn quản lý",
         "pagesMessaging": "Đọc và trả lời tin nhắn của Trang",
         "pagesEngagement": "Xem nội dung và tương tác trên Trang",
@@ -546,6 +548,13 @@
         "appSecret": "Secret Key của app",
         "oaSecretKey": "OA Secret Key",
         "signaturePrefix": "Tiền tố chữ ký"
+      }
+    },
+    "telegram": {
+      "fields": {
+        "botToken": "Token của bot",
+        "privacyMode": "Chế độ riêng tư trong nhóm",
+        "webhookSecretToken": "Secret token của webhook"
       }
     }
   },
@@ -869,6 +878,23 @@
         },
         "files-delete": {
           "label": "Xoá tệp"
+        },
+        "reviews": {
+          "label": "Viết đánh giá",
+          "role": "Khách của địa điểm",
+          "fields": {
+            "stars": {
+              "label": "Số sao, từ 1 đến 5"
+            },
+            "comment": {
+              "label": "Lời đánh giá",
+              "hint": "Để trống nếu khách chỉ chấm sao. Người này đã đánh giá rồi thì lần này thay lần trước."
+            }
+          }
+        },
+        "reviews-delete": {
+          "label": "Xoá đánh giá",
+          "role": "Khách của địa điểm"
         }
       },
       "tiktok": {
@@ -927,6 +953,84 @@
         },
         "template-delivered": {
           "label": "Báo tin đã tới"
+        }
+      },
+      "telegram": {
+        "messages": {
+          "label": "Nhắn tin",
+          "role": "Khách nhắn cho bot",
+          "fields": {
+            "chatId": {
+              "label": "Nơi nhắn",
+              "none": "Chat riêng với bot"
+            },
+            "replyToId": {
+              "label": "Trả lời tin",
+              "none": "Không, tin mới"
+            },
+            "text_image": {
+              "label": "Lời kèm ảnh"
+            },
+            "image": {
+              "label": "Gửi ảnh",
+              "hint": "Bot nhận một ảnh thay cho chữ."
+            },
+            "picture": {
+              "label": "Ảnh của bạn",
+              "hint": "Không chọn thì gửi ảnh mẫu. Tối đa 1 MB."
+            }
+          }
+        },
+        "press": {
+          "label": "Bấm nút",
+          "role": "Khách bấm nút dưới tin của bot",
+          "fields": {
+            "buttonId": {
+              "label": "Nút"
+            },
+            "profileId": {
+              "label": "Người bấm"
+            }
+          }
+        },
+        "start": {
+          "label": "Bắt đầu bot",
+          "role": "Khách mở bot lần đầu",
+          "fields": {
+            "payload": {
+              "label": "Tham số trong đường dẫn",
+              "hint": "Phần sau ?start= của đường dẫn tới bot: chữ không dấu, số, _ và -."
+            }
+          }
+        },
+        "membership": {
+          "label": "Thêm, gỡ bot",
+          "role": "Thành viên của nhóm",
+          "fields": {
+            "groupId": {
+              "label": "Nhóm"
+            },
+            "isMember": {
+              "label": "Làm gì",
+              "choices": {
+                "true": "Thêm bot vào nhóm",
+                "false": "Gỡ bot khỏi nhóm"
+              }
+            }
+          }
+        },
+        "block": {
+          "label": "Chặn bot",
+          "role": "Khách đã mở bot",
+          "fields": {
+            "isBlocked": {
+              "label": "Khách làm gì",
+              "choices": {
+                "true": "Chặn",
+                "false": "Bỏ chặn"
+              }
+            }
+          }
         }
       }
     },
@@ -1006,6 +1110,9 @@
       "column": {
         "label": "Cột, đếm từ 0"
       },
+      "locationId": {
+        "label": "Địa điểm"
+      },
       "fileId": {
         "label": "Tệp"
       },
@@ -1032,7 +1139,11 @@
     },
     "options": {
       "openedAt": "Mở lúc {time}",
-      "mainCalendar": "{name} (lịch chính)"
+      "mainCalendar": "{name} (lịch chính)",
+      "said": "{person}: {text}",
+      "bot": "Bot",
+      "picture": "Ảnh hoặc tệp",
+      "button": "{text} (tin {message})"
     },
     "lacks": {
       "sepay": {
@@ -1052,7 +1163,8 @@
         "calendars_events": "Lịch này chưa có lịch hẹn nào.",
         "spreadsheets": "Chưa có bảng tính nào.",
         "spreadsheets_tabs_title": "Bảng tính này chưa có trang nào.",
-        "files": "Chưa có tệp nào."
+        "files": "Chưa có tệp nào.",
+        "locations": "Chưa có địa điểm nào."
       },
       "tiktok": {
         "signInRequests": "App của bạn chưa mở trang đăng nhập TikTok.",
@@ -1062,6 +1174,11 @@
       "zalo": {
         "signInRequests": "App của bạn chưa mở trang xin quyền của Zalo.",
         "templateMessages": "App chưa gửi tin theo mẫu nào còn chờ báo."
+      },
+      "telegram": {
+        "bots_chats": "Bot chưa ở nhóm nào.",
+        "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
+        "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
       }
     },
     "problems": {
@@ -1097,7 +1214,12 @@
         "any": "Việc này không báo gì về app.",
         "skipped": {
           "event-type": "Cấu hình chỉ gửi loại giao dịch khác. Đổi \"Loại giao dịch gửi về\" trong Cấu hình rồi làm lại.",
-          "no-code": "Nội dung không có mã thanh toán. Thêm mã, hoặc tắt \"Bỏ qua khi không có mã thanh toán\" trong Cấu hình."
+          "no-code": "Nội dung không có mã thanh toán. Thêm mã, hoặc tắt \"Bỏ qua khi không có mã thanh toán\" trong Cấu hình.",
+          "queued": "Bot chưa có webhook. Update đang chờ app lấy bằng getUpdates.",
+          "privacy": "Chế độ riêng tư đang bật nên trong nhóm bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot. Nhắc tên bot, hoặc tắt chế độ này trong Cấu hình.",
+          "absent": "Bot không còn ở cuộc trò chuyện này nên không nhận được tin.",
+          "filtered": "App không chọn nhận loại update này. Thêm loại đó vào allowed_updates khi gọi setWebhook hoặc getUpdates.",
+          "unchanged": "Bot đã ở sẵn trạng thái này nên Telegram không báo."
         },
         "meta": {
           "unsubscribed": "App chưa đăng ký nhận {field} của Trang này. App cần gọi POST /{page}/subscribed_apps với subscribed_fields={field}, rồi bạn làm lại.",
@@ -1107,7 +1229,8 @@
         },
         "google": {
           "events": "App chưa theo dõi lịch này, hoặc hạn theo dõi đã hết. App cần gọi POST /calendar/v3/calendars/{calendar}/events/watch, rồi bạn làm lại.",
-          "drive": "App chưa theo dõi Drive của người này, hoặc hạn theo dõi đã hết. App cần gọi POST /drive/v3/changes/watch bằng token của người đó, rồi bạn làm lại."
+          "drive": "App chưa theo dõi Drive của người này, hoặc hạn theo dõi đã hết. App cần gọi POST /drive/v3/changes/watch bằng token của người đó, rồi bạn làm lại.",
+          "reviews": "Google không báo về app ở đây. App thấy thay đổi ở lần đọc danh sách đánh giá kế tiếp."
         },
         "tiktok": {
           "inbox": "Video đã vào hộp thư TikTok của người này. TikTok chỉ báo khi họ đăng: làm việc này thêm lần nữa."
@@ -1340,13 +1463,29 @@
         "unfollow": {
           "title": "Khách bỏ quan tâm OA"
         }
+      },
+      "telegram": {
+        "message": {
+          "title": "Khách nhắn tin",
+          "text": "Khách nhắn: {text}",
+          "from": "Tin từ {person}: {text}"
+        },
+        "callback_query": {
+          "title": "Khách bấm nút",
+          "text": "Khách bấm nút: {text}",
+          "from": "{person} bấm nút: {text}"
+        },
+        "my_chat_member": {
+          "title": "Bot được thêm, gỡ hoặc chặn"
+        }
       }
     },
     "notice": {
       "title": "Chưa có địa chỉ webhook",
       "description": {
         "sepay": "SePay chưa có nơi nào để gửi. Chuyển khoản vẫn được ghi, nhưng app không nhận gì.",
-        "other": "{vendor} chưa có nơi nào để gửi. Việc bạn làm vẫn được ghi, nhưng app không nhận gì."
+        "other": "{vendor} chưa có nơi nào để gửi. Việc bạn làm vẫn được ghi, nhưng app không nhận gì.",
+        "telegram": "App đặt địa chỉ bằng setWebhook, hoặc bạn điền ở đây. Chưa có địa chỉ thì app lấy update bằng getUpdates."
       },
       "label": "Địa chỉ webhook",
       "hint": "Nơi app của bạn nhận webhook.",
@@ -1363,7 +1502,7 @@
       "real": "Như thật",
       "fast": "Nhanh gấp 60",
       "time": "Giờ giả lập {time}",
-      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả năm hãng.",
+      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả sáu hãng.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
       "hours": "Số giờ muốn tua",
@@ -1387,6 +1526,7 @@
       "address": "Địa chỉ webhook",
       "addressHint": "Để trống thì {vendor} không gửi gì.",
       "addressHintGoogle": "Google gửi tới địa chỉ app đưa khi bắt đầu theo dõi, không dùng ô này.",
+      "addressHintTelegram": "App gọi setWebhook để đặt địa chỉ này. Để trống thì app lấy update bằng getUpdates.",
       "badUrl": "Địa chỉ phải bắt đầu bằng http:// hoặc https://",
       "save": "Lưu cấu hình",
       "saved": "Đã lưu cấu hình {vendor}",
@@ -1418,7 +1558,79 @@
           "oaSecretKey": "Dùng để tính x-zevent-signature.",
           "signaturePrefix": "Thêm mac= trước chữ ký.",
           "appSecret": "App dùng để đổi mã lấy token."
+        },
+        "telegram": {
+          "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
+          "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
+          "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
         }
+      }
+    }
+  },
+  "phones": {
+    "zalo": {
+      "back": "Quay lại",
+      "verified": "Tài khoản đã xác thực",
+      "accountKind": "Tài khoản OA",
+      "info": "Thông tin tài khoản",
+      "call": "Gọi điện",
+      "menu": "Danh mục",
+      "follow": "Quan tâm",
+      "thread": "Cuộc trò chuyện Zalo",
+      "react": "Thả tim",
+      "sticker": "Nhãn dán",
+      "placeholder": "Tin nhắn",
+      "more": "Thêm",
+      "record": "Ghi âm",
+      "picture": "Gửi ảnh",
+      "send": "Gửi"
+    },
+    "messenger": {
+      "back": "Quay lại",
+      "kind": "Trò chuyện với doanh nghiệp",
+      "privacy": "Quyền riêng tư khi chat với doanh nghiệp",
+      "unfollow": "Bỏ theo dõi",
+      "info": "Thông tin",
+      "profile": "Xem trang",
+      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
+      "thread": "Cuộc trò chuyện Messenger",
+      "add": "Thêm",
+      "camera": "Chụp ảnh",
+      "picture": "Gửi ảnh",
+      "record": "Ghi âm",
+      "placeholder": "Nhắn tin",
+      "emoji": "Biểu tượng cảm xúc",
+      "like": "Thích",
+      "send": "Gửi"
+    }
+  },
+  "preview": {
+    "title": "Preview",
+    "shop": "Tiệm Mẫu",
+    "initials": "TM",
+    "zalo": {
+      "title": "Zalo OA",
+      "welcome": {
+        "title": "Tiệm Mẫu trên Zalo",
+        "text": "Xin chào Nguyễn Thị An\nTiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể.",
+        "act": "Tôi cần tư vấn"
+      },
+      "lines": {
+        "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
+        "ask": "Áo thun còn size M không?",
+        "again": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
+        "greeting": "Dạ Tiệm Mẫu chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
+        "offer": "Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?"
+      }
+    },
+    "messenger": {
+      "title": "Messenger",
+      "category": "Cửa hàng",
+      "lines": {
+        "hello": "Shop ơi, áo thun trắng còn size M không ạ?",
+        "answer": "Dạ còn ạ.",
+        "price": "Áo giá 150.000đ, giao trong ngày.",
+        "order": "Mình lấy một chiếc"
       }
     }
   }

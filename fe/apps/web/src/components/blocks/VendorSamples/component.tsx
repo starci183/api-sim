@@ -89,5 +89,5 @@ const VendorSamplesView = ({ props, on }: VendorSamplesBaseProps): ReactElement 
     </SurfaceCard>
 )
 
-/** The five vendors as tabs: what can be tested, the address to call and one webhook the app would receive. */
+/** The six vendors as tabs: what can be tested, the address to call and one webhook the app would receive. */
 export const VendorSamplesBase = (props: VendorSamplesBaseProps): ReactElement => <VendorSamplesView {...props} />

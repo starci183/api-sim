@@ -35,6 +35,7 @@ const build = async () => {
     store.vendor.mockReturnValue(vendorRecord({ deliveries: [storedDelivery()] }))
     origins.of.mockReturnValue("http://127.0.0.1:4911")
     log.read.mockReturnValue({ run: "run-1", entries: [], last: 3 })
+    log.mask.mockImplementation((text) => text.replace("hook", "****"))
     const moduleRef = await Test.createTestingModule({
         providers: [
             ControlViewService,
@@ -76,6 +77,7 @@ describe("ControlViewService", () => {
         const shown = await view.vendor("sample")
 
         expect(shown.settings.values.apiKey).toBe("key_example")
+        expect(shown.deliveries[0]?.url).toBe("http://127.0.0.1:3000/****")
         expect(Object.keys(shown.deliveries[0] ?? {})).toEqual([
             "id",
             "vendor",
@@ -104,7 +106,7 @@ describe("ControlViewService", () => {
     ] as const)("counts $left retries left $moment", ({ state, retries, nextAttemptAt, left }) => {
         const delivery = storedDelivery({ state, retries, nextAttemptAt })
 
-        expect(shownDelivery(delivery, [1000, 2000, 3000]).retriesLeft).toBe(left)
+        expect(shownDelivery(delivery, [1000, 2000, 3000], (text) => text).retriesLeft).toBe(left)
     })
 
     it("answers the form of an action without its words, and the list with them", async () => {

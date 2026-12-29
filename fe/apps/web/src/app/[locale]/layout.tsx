@@ -5,6 +5,7 @@ import { AppLayout, appLayoutMetadata } from "@/features/layouts/AppLayout"
 import { i18n } from "@/modules/i18n"
 import { Providers } from "./providers"
 import "../globals.css"
+import "../site.fragment.css"
 
 interface LocaleRouteParams {
     readonly locale: string

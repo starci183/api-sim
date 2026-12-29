@@ -70,7 +70,8 @@ export class VendorRequestsService {
         // A call nobody's credentials fit is refused by the first shop's handlers, in the vendor's own words.
         const connection = owner ?? this.store.connection(vendorId)
         const { mode } = this.store.vendor(vendorId, connection).mode
-        const answer = wire(await this.answer(vendor, call, request, connection))
+        const response = await this.answer(vendor, call, request, connection)
+        const answer = wire(response)
         this.log.add({
             vendor: vendorId,
             shop: owner === null ? "" : shopOfConnection(owner),
@@ -87,6 +88,7 @@ export class VendorRequestsService {
             signedText: null,
             deliveryId: null,
             failure: null,
+            ...(response.note === undefined ? {} : { note: response.note }),
         })
         this.store.touch()
         return answer

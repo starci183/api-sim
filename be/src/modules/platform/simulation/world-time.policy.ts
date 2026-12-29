@@ -60,6 +60,10 @@ export const contentAt = (content: ShopContent, now: Date, people: ReadonlySet<s
                 })),
             })),
         transactions: dated(content.transactions, now),
+        reviews: dated(
+            (content.reviews ?? []).filter((review) => isKnown(review.personId)),
+            now,
+        ).map((review) => ({ ...review, reply: dated(review.reply === null ? [] : [review.reply], now)[0] ?? null })),
     }
 }
 

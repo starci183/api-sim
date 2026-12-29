@@ -185,6 +185,70 @@ export interface GoogleToken {
     valid: boolean
 }
 
+/** What the business answered to a review. */
+export interface GoogleReviewReply {
+    /** The words of the owner, at most 4096 bytes. */
+    readonly comment: string
+    /** The simulated ISO instant of the last answer. */
+    readonly updated: string
+}
+
+/** One review of a business location. */
+export interface GoogleReview {
+    /** The `reviewId` of the API; letters, digits, `_` and `-` only. */
+    readonly id: string
+    /** The simulator profile who wrote it; null for a customer nobody can play. */
+    readonly profileId: string | null
+    /** The name shown with it; empty when `isAnonymous`. */
+    readonly displayName: string
+    /** Whether the customer hides who they are. */
+    readonly isAnonymous: boolean
+    /** 1 to 5. */
+    stars: number
+    /** The customer's words; empty for a review of stars only. */
+    comment: string
+    /** The simulated ISO instant it was first left. */
+    readonly created: string
+    /** The ISO instant the customer last changed it; no two reviews of a location share one, and an answer does not move it. */
+    updated: string
+    /** The answer of the business, or null. */
+    reply: GoogleReviewReply | null
+}
+
+/** One place of business on Google Maps. */
+export interface GoogleLocation {
+    /** Digits only; the API names it `locations/<id>`. */
+    readonly id: string
+    /** The profile whose Business Profile account holds it; null when everybody who signs in at the shop's app does. */
+    readonly profileId: string | null
+    /** The name of the business. */
+    readonly title: string
+    /** Its phone number, `+84` first. */
+    readonly phone: string
+    /** Street and number. */
+    readonly street: string
+    /** The city or province. */
+    readonly city: string
+    /** At most one review of each profile, in the order they were first left. */
+    reviews: Array<GoogleReview>
+}
+
+/** A location as the account that asks for it holds it. */
+export interface GoogleHeldLocation extends GoogleLocation {
+    /** The profile whose account it is named after. */
+    readonly profileId: string
+}
+
+/** The calls one Business Profile API with a published quota answered in the running minute. */
+export interface GoogleQuota {
+    /** The real host of the API; each has a quota of its own. */
+    readonly service: string
+    /** The simulated minute the calls are counted in, since 1970. */
+    readonly minute: number
+    /** How many calls it let through. */
+    calls: number
+}
+
 /** Everything the Google simulator holds. */
 export interface GoogleState {
     /** The calendars of every profile. */
@@ -193,6 +257,10 @@ export interface GoogleState {
     readonly files: Array<GoogleFile>
     /** The cells of each spreadsheet file. */
     readonly spreadsheets: Array<GoogleSpreadsheet>
+    /** The business locations of every profile, with their reviews. */
+    readonly locations: Array<GoogleLocation>
+    /** The running minute of each Business Profile API that was called. */
+    quotas: Array<GoogleQuota>
     /** The Drive change lines, the oldest first. */
     readonly changes: Array<GoogleChange>
     /** The open watches; expired ones are dropped at the next notice or watch. */

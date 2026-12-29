@@ -28,6 +28,7 @@ export const useLogDetail = (): ((call: LoggedCall) => LogDetailView) => {
                 { id: "target", term: t("detail.target"), description: `${entry.method} ${entry.target}` },
                 { id: "duration", term: t("columns.duration"), description: t("duration", { ms: entry.durationMs }) },
                 { id: "mode", term: t("detail.mode", { vendor }), description: modes(entry.mode) },
+                ...(entry.note === undefined ? [] : [{ id: "note", term: t("detail.note"), description: entry.note }]),
             ],
             folds: foldsOf(entry),
             openFolds: entry.kind === "webhook" || words.isFailure(entry) ? ["response"] : [],

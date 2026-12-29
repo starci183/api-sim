@@ -73,7 +73,12 @@ const publish = async (sim: SimulationHarness, headers: Record<string, string>, 
     const { json } = await sim.call("POST", "/v2/post/publish/video/init", {
         headers,
         json: {
-            post_info: { title, privacy_level: "SELF_ONLY" },
+            post_info: {
+                title,
+                privacy_level: "SELF_ONLY",
+                brand_content_toggle: false,
+                brand_organic_toggle: false,
+            },
             source_info: { source: "PULL_FROM_URL", video_url: "https://video.example.test/a.mp4" },
         },
     })
@@ -118,6 +123,7 @@ describe("two shops at TikTok", () => {
 
         expect(foreignCode.json).toMatchObject({ error: "invalid_grant" })
         expect(foreignPublish.json).toMatchObject({ error: { code: "invalid_publish_id" } })
+        expect(JSON.stringify(sim.state)).toContain("ALPHA")
         expect(JSON.stringify(other.state)).not.toContain("ALPHA")
         await sim.close()
     })
@@ -125,6 +131,8 @@ describe("two shops at TikTok", () => {
     it("sends each webhook to the address of its shop, with that client key and person", async () => {
         const { sim } = await build()
         const other = await sim.openShop({ name: "Second" })
+        // else a publish finishes by itself after some seconds
+        for (const shop of [sim, other]) await shop.configure({ autoFinish: "false" })
         const [one, two] = [await connect(sim), await connect(other)]
 
         await sim.act("publish-finish", { publishId: await publish(sim, one, "ALPHA") })

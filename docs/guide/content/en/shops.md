@@ -18,7 +18,8 @@ At every vendor a shop has its own app, keys, webhook address, [mode](./modes.md
 | Facebook | An app with one Page and its Instagram account                                                                     |
 | Zalo     | An app with one Official Account                                                                                   |
 | TikTok   | An app, and the shop's TikTok account. At `tiem-mau` that is the account of `p-an`, elsewhere `shop:<shop id>`     |
-| Google   | An OAuth client                                                                                                    |
+| Google   | An OAuth client with one business location. At `tiem-mau` it belongs to `p-an`, elsewhere to whoever signs in |
+| Telegram | One bot                                                                                                            |
 
 ## Set up a shop
 
@@ -45,7 +46,7 @@ A picture is a `data:` URL of a PNG, JPEG or WebP: at most 1 MB, 16 to 4096 pixe
 
 ## The world file
 
-One JSON file describes a whole world: shops, people, old posts, comments, conversations and transfers. Good for a demonstration, or for starting every test from the same place.
+One JSON file describes a whole world: shops, people, old posts, comments, conversations, Google reviews and transfers. Good for a demonstration, or for starting every test from the same place.
 
 ```json
 {
@@ -98,6 +99,15 @@ One JSON file describes a whole world: shops, people, old posts, comments, conve
             { "from": "shop", "text": "Dạ có ạ.", "at": "-4h50m" }
           ]
         }
+      ],
+      "reviews": [
+        {
+          "person": "nam",
+          "stars": 5,
+          "text": "Bánh thơm, giao đúng giờ.",
+          "at": "-3d",
+          "reply": { "text": "Tiệm cảm ơn bạn ạ.", "at": "-2d" }
+        }
       ]
     }
   ]
@@ -121,8 +131,10 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/world > world.
 - `kind`, `description`, `logo` and the like, written on the shop itself, are copied to every vendor that says nothing of its own.
 - Pictures lie in `pictures`: a name of your own to a `data:` URL. `logo`, `cover` and `picture` use that name.
 - Bank accounts with the same word in `connection` share one token, webhook address and key.
+- A review of a `person` carries their name, at most one for each person and shop. With `name` instead it is from a customer nobody can play; with neither the customer hides who they are.
 - Loading sends no webhook: everything in the file is the past.
 - `apiSimWorld` is the version of the form, now `1`. The file may be up to 8 MB.
+- A Telegram conversation holds text and pictures only: no groups, buttons or files.
 - Not in the file: Zalo message templates, lead forms, Google calendars and files, TikTok videos, deliveries and the log.
 
 **Keys**: a saved file holds none. With `?keys=true` it holds the test keys and webhook addresses of every shop; keep such a file to yourself.

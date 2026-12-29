@@ -253,7 +253,10 @@ export class SimulationStoreService implements OnApplicationShutdown {
         )
         for (const key of wanted) {
             const record = this.vendor(vendor.id, key)
-            vendor.dress?.(record.state, this.shop(shopOfConnection(key)))
+            const shop = this.shop(shopOfConnection(key))
+            // A file of an older release lacks the parts of the data that release did not have.
+            if (old[key]) this.seed.complete(vendor, this.opening(shop, key, this.document), record)
+            vendor.dress?.(record.state, shop)
         }
     }
 

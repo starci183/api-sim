@@ -33,14 +33,15 @@ Google là ngoại lệ: thông báo đi đến `address` mà ứng dụng khai 
 
 Chữ ký tính trên **đúng các byte** của thân request. Hãy kiểm tra trên thân thô, trước khi parse JSON.
 
-| Hãng   | Header                                                   | Cách tính                                                                                           |
-| ------ | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| SePay  | `authorization: Apikey <webhookApiKey>`                  | Mặc định (`authMode=apikey`). Không ký thân.                                                        |
-| SePay  | `x-sepay-signature: sha256=<hex>` và `x-sepay-timestamp` | Khi `authMode=hmac`: HMAC-SHA256(`webhookSecret`, `<timestamp>.` + thân). Timestamp tính bằng giây. |
-| Meta   | `x-hub-signature-256: sha256=<hex>`                      | HMAC-SHA256(`appSecret`, thân). Ký tự ngoài ASCII trong thân viết dạng `\uXXXX`.                    |
-| TikTok | `tiktok-signature: t=<giây>,s=<hex>`                     | HMAC-SHA256(`clientSecret`, `<giây>.` + thân).                                                      |
-| Zalo   | `x-zevent-signature: mac=<hex>`                          | SHA-256 thường (không HMAC) của `appId` + thân + `timestamp` trong thân + `oaSecretKey`.            |
-| Google | Không ký                                                 | Không có thân. Nhận biết bằng `x-goog-channel-token`.                                               |
+| Hãng     | Header                                                   | Cách tính                                                                                                  |
+| -------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| SePay    | `authorization: Apikey <webhookApiKey>`                  | Mặc định (`authMode=apikey`). Không ký thân.                                                               |
+| SePay    | `x-sepay-signature: sha256=<hex>` và `x-sepay-timestamp` | Khi `authMode=hmac`: HMAC-SHA256(`webhookSecret`, `<timestamp>.` + thân). Timestamp tính bằng giây.        |
+| Meta     | `x-hub-signature-256: sha256=<hex>`                      | HMAC-SHA256(`appSecret`, thân). Ký tự ngoài ASCII trong thân viết dạng `\uXXXX`.                           |
+| TikTok   | `tiktok-signature: t=<giây>,s=<hex>`                     | HMAC-SHA256(`clientSecret`, `<giây>.` + thân).                                                             |
+| Zalo     | `x-zevent-signature: mac=<hex>`                          | SHA-256 thường (không HMAC) của `appId` + thân + `timestamp` trong thân + `oaSecretKey`.                   |
+| Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`  | Không phải chữ ký: là giá trị app đưa ở `secret_token` khi gọi `setWebhook`. Để trống thì không có header. |
+| Google   | Không ký                                                 | Không có thân. Nhận biết bằng `x-goog-channel-token`.                                                      |
 
 SePay `authMode=none` không gửi header xác thực nào. Zalo đặt `signaturePrefix=false` thì bỏ phần `mac=`.
 
@@ -57,21 +58,23 @@ const ok = request.headers["x-hub-signature-256"] === `sha256=${mac}`
 
 ## Gửi lại
 
-Ứng dụng trả sai thì giả lập gửi lại theo lịch của hãng. Lịch của Meta, TikTok và Google là **suy đoán**.
+Ứng dụng trả sai thì giả lập gửi lại theo lịch của hãng. Lịch của Meta, TikTok, Google và Telegram là **suy đoán**.
 
-| Hãng   | Được coi là nhận                          | Chờ tối đa | Lịch gửi lại                                  |
-| ------ | ----------------------------------------- | ---------- | --------------------------------------------- |
-| SePay  | 200 hoặc 201 kèm JSON `{"success": true}` | 30 giây    | 1, 1, 2, 3, 5, 8, 13 phút (hãng công bố)      |
-| Meta   | 200                                       | 5 giây     | 1s, 1 phút, 5 phút, 15 phút, 1h, 4h, 10h, 20h |
-| Google | 102, 200, 201, 202, 204                   | 10 giây    | 10s, 1 phút, 5 phút, 30 phút, 1h              |
-| TikTok | 200                                       | 10 giây    | 1, 5, 30, 120, 360, 720, 1440, 1440 phút      |
-| Zalo   | Mã 2xx                                    | 2 giây     | 30s, 5 phút, 15 phút, 30 phút, 1h             |
+| Hãng     | Được coi là nhận                          | Chờ tối đa | Lịch gửi lại                                           |
+| -------- | ----------------------------------------- | ---------- | ------------------------------------------------------ |
+| SePay    | 200 hoặc 201 kèm JSON `{"success": true}` | 30 giây    | 1, 1, 2, 3, 5, 8, 13 phút (hãng công bố)               |
+| Meta     | 200                                       | 5 giây     | 1s, 1 phút, 5 phút, 15 phút, 1h, 4h, 10h, 20h          |
+| Google   | 102, 200, 201, 202, 204                   | 10 giây    | 10s, 1 phút, 5 phút, 30 phút, 1h                       |
+| TikTok   | 200                                       | 10 giây    | 1, 5, 30, 120, 360, 720, 1440, 1440 phút               |
+| Zalo     | Mã 2xx                                    | 2 giây     | 30s, 5 phút, 15 phút, 30 phút, 1h                      |
+| Telegram | Mã 2xx                                    | 60 giây    | 10s, 30s, 1 phút, 2 phút, 5 phút, 10 phút, 30 phút, 1h |
 
 Ghi chú:
 
 - SePay: lỗi kết nối và quá hạn luôn được gửi lại. Mã khác 2xx chỉ gửi lại khi `retryOnServerError=true`. 200 với thân sai là lỗi và không gửi lại.
 - Google: chỉ gửi lại khi trả 500, 502, 503, 504, lỗi kết nối hoặc quá hạn.
 - Zalo: chỉ gửi lại khi lỗi kết nối hoặc quá hạn. Lần gửi lại có header `num_retry`.
+- Telegram: gửi lại khi app không trả mã 2xx, khi lỗi kết nối hoặc quá hạn. Phương thức app ghi trong câu trả lời 2xx được thực hiện ([chi tiết](./vendors/telegram.md#update)).
 - Giả lập không tự huỷ đăng ký webhook sau nhiều lần lỗi.
 
 Đổi tốc độ sang nhanh (mọi độ trễ chia 60):

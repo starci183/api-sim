@@ -1,4 +1,4 @@
-import { Page, Stack } from "@starci/grammar/common"
+import { Page, Pane, PaneGrid, PaneSection } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { McpConnect } from "@/components/blocks/McpConnect"
 
@@ -12,12 +12,13 @@ export type ConnectPageBaseProps = { readonly props: ConnectPageView }
 
 /** The keys and the setup of the assistant under the page's title, in one reading column. */
 export const ConnectPageBase = ({ props }: ConnectPageBaseProps): ReactElement => (
-    <Page header={{ title: props.title, breadcrumbs: "root" }}>
-        {/* The outer column stands on the title's start edge; the inner one keeps its full width inside it. */}
-        <Stack gap="region" measure="reading" align="start">
-            <Stack gap="section" measure="reading">
-                <McpConnect />
-            </Stack>
-        </Stack>
+    <Page chrome="panes" headerCollapse="narrow" header={{ title: props.title, breadcrumbs: "root" }}>
+        <PaneGrid label={props.title} areas={["main"]}>
+            <Pane area="main" content="full" scroll label={props.title}>
+                <PaneSection gap="section">
+                    <McpConnect />
+                </PaneSection>
+            </Pane>
+        </PaneGrid>
     </Page>
 )

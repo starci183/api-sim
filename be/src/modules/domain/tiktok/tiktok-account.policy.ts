@@ -50,9 +50,10 @@ export const tiktokDress = (state: TiktokState, shop: Shop): void => {
         followers,
     }
     state.shopProfileId = profileId
-    state.accounts = old
-        ? state.accounts.map((candidate) => (candidate === old ? account : candidate))
-        : [account, ...state.accounts]
+    // the accounts a release before the shops saved have no name, picture or mark of their own
+    const plain = { name: null, avatar: null, verified: false }
+    const others = state.accounts.map((candidate) => (candidate === old ? account : { ...plain, ...candidate }))
+    state.accounts = old ? others : [account, ...others]
 }
 
 /** The videos of a profile that the display API shows: the public ones, the newest first. */

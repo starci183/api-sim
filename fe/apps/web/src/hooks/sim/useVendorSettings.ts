@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import { usePutSimAppSwr } from "@/hooks/swr"
-import { VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import type { SimulationAppChange } from "@/modules/types"
 import { useSimulationWrite } from "./useSimulationWrite"
 import { useVendorView } from "./useVendorView"
@@ -19,7 +19,7 @@ export const useVendorSettings = (vendor: VendorId): VendorSettingsSave => {
     const { reload } = useVendorView(vendor)
     const put = usePutSimAppSwr()
     const write = useSimulationWrite()
-    const name = VENDOR_NAMES[vendor]
+    const name = VENDORS[vendor].name
     return {
         save: async (change) => {
             const done = await write({

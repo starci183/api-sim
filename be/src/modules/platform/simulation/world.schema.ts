@@ -15,6 +15,7 @@ import type { WorldFile } from "./world.contracts"
 import { WORLD_LIMITS as MAX } from "./world-limits.policy"
 
 const AMOUNT_MAX = 1_000_000_000_000
+const STARS_MAX = 5
 const PICTURE_NAME_MAX = 60
 const FIELD_MAX = 60
 const VALUE_MAX = 2000
@@ -76,6 +77,15 @@ const conversation = z.strictObject({
     messages: z.array(message).min(1).max(MAX.messages),
 })
 
+const review = z.strictObject({
+    person: id.optional(),
+    name: z.string().trim().min(1).max(FIELD_MAX).optional(),
+    stars: z.number().int().min(1).max(STARS_MAX),
+    text: z.string().trim().max(MAX.reviewText).optional(),
+    at,
+    reply: z.strictObject({ text: z.string().trim().min(1).max(MAX.reviewText), at }).optional(),
+})
+
 const bankAccount = z.strictObject({
     id: z.string().min(1).max(FIELD_MAX).optional(),
     bank: z.enum(SHOP_BANKS),
@@ -119,6 +129,7 @@ const shop = z.strictObject({
     bankAccounts: z.array(bankAccount).min(1).max(SHOP_BANK_ACCOUNTS_MAX).optional(),
     posts: z.array(post).max(MAX.posts).optional(),
     conversations: z.array(conversation).max(MAX.conversations).optional(),
+    reviews: z.array(review).max(MAX.reviews).optional(),
     transactions: z.array(transaction).max(MAX.transactions).optional(),
     keys: z.array(keys).max(MAX.keys).optional(),
 })

@@ -1,13 +1,15 @@
 /** The only process-environment reader in the web app. Every value has a local default, so a first run needs no env file. */
 export {
     EMAIL_ENDING,
+    isVendorId,
     PROFILE_COLORS,
     PROFILE_TONES,
     toStoredPhone,
-    VENDOR_COMPANIES,
+    VENDOR_GROUPS,
     VENDOR_IDS,
-    VENDOR_NAMES,
+    VENDORS,
     vendorPublicUrl,
+    type VendorGroupId,
     type VendorId,
 } from "./vendors"
 export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"

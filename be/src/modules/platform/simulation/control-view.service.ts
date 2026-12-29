@@ -27,13 +27,20 @@ const retriesLeftOf = (delivery: StoredDelivery, delays: ReadonlyArray<number>):
     return Math.max(0, delays.length - delivery.retries) + planned
 }
 
-/** A delivery without the bytes and the event the engine keeps for later tries; `delays` is the vendor's retry schedule. */
-export const shownDelivery = (delivery: StoredDelivery, delays: ReadonlyArray<number>): SimulationDelivery => ({
+/**
+ * A delivery without the bytes and the event the engine keeps for later tries; `delays` is the vendor's retry schedule and `mask` hides
+ * the secrets in its address.
+ */
+export const shownDelivery = (
+    delivery: StoredDelivery,
+    delays: ReadonlyArray<number>,
+    mask: (text: string) => string,
+): SimulationDelivery => ({
     id: delivery.id,
     vendor: delivery.vendor,
     shop: shopOfConnection(delivery.connection),
     type: delivery.type,
-    url: delivery.url,
+    url: mask(delivery.url),
     state: delivery.state,
     attempts: delivery.attempts,
     nextAttemptAt: delivery.nextAttemptAt,
@@ -103,7 +110,9 @@ export class ControlViewService {
                 settings: record.settings,
                 fields: vendor.settings,
                 state: record.state,
-                deliveries: record.deliveries.map((delivery) => shownDelivery(delivery, vendor.webhook.retryDelaysMs)),
+                deliveries: record.deliveries.map((delivery) =>
+                    shownDelivery(delivery, vendor.webhook.retryDelaysMs, (text) => this.log.mask(text)),
+                ),
             }
         })
     }

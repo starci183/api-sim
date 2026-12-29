@@ -1,6 +1,7 @@
 import {
     SAMPLE_PICTURE,
     type SimulationContext,
+    type SimulationPicture,
     type SimulationRequest,
     type SimulationResponse,
 } from "@modules/platform/simulation"
@@ -29,7 +30,7 @@ export const newAttachment = (context: SimulationContext<MetaState>, type: MetaA
 })
 
 /** A picture somebody sent, kept so that its address serves its own bytes; the newest fifty only. */
-export const keepPicture = (context: SimulationContext<MetaState>, picture: typeof SAMPLE_PICTURE): MetaAttachment => {
+export const keepPicture = (context: SimulationContext<MetaState>, picture: SimulationPicture): MetaAttachment => {
     const name = `${context.randomHex(16)}.${picture.type === "image/jpeg" ? "jpg" : "png"}`
     context.state.media = [...context.state.media, { name, ...picture }].slice(-KEPT)
     return { type: "image", url: `${context.origin}/_media/${name}` }

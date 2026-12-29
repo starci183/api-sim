@@ -42,7 +42,7 @@ const build = async (read: StateRead, dataDir: string | null = "/data") => {
             { provide: VendorSeedService, useValue: seed },
         ],
     }).compile()
-    return { store: moduleRef.get(SimulationStoreService), timer, logger, file }
+    return { store: moduleRef.get(SimulationStoreService), timer, logger, file, seed }
 }
 
 describe("SimulationStore", () => {
@@ -71,6 +71,16 @@ describe("SimulationStore", () => {
         const { store } = await build({ kind: "read", value })
 
         expect(store.vendor("sample").deliveries[0]).toMatchObject({ state: "failed", nextAttemptAt: null })
+    })
+
+    it("gives a saved record the parts of the data an older release did not have", async () => {
+        const record = vendorRecord()
+        const value = { version: 1, profiles: [{ id: "p" }], vendors: { sample: record } }
+
+        const { store, seed } = await build({ kind: "read", value })
+
+        const opening = { shop: store.shop(), part: "", content: "sample" }
+        expect(seed.complete.mock.calls).toEqual([[expect.anything(), opening, store.vendor("sample")]])
     })
 
     it("saves once after a pause, and at once on shutdown", async () => {

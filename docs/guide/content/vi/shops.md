@@ -18,7 +18,8 @@ Một api-sim chứa được tối đa 10 cửa hàng giả cạnh nhau. Lúc �
 | Facebook     | Một ứng dụng với một Trang và tài khoản Instagram của Trang                                                          |
 | Zalo         | Một ứng dụng với một Official Account                                                                                |
 | TikTok       | Một ứng dụng và tài khoản TikTok của cửa hàng. Ở `tiem-mau` đó là tài khoản của `p-an`, ở nơi khác là `shop:<id cửa hàng>` |
-| Google       | Một OAuth client                                                                                                     |
+| Google       | Một OAuth client với một địa điểm kinh doanh. Ở `tiem-mau` địa điểm là của `p-an`, ở nơi khác là của người đăng nhập |
+| Telegram     | Một bot |
 
 ## Tạo và sửa cửa hàng
 
@@ -45,7 +46,7 @@ Các nơi gồm `facebook` (kèm Instagram), `zalo`, `tiktok`, `google`, `telegr
 
 ## Tệp dữ liệu
 
-Một tệp JSON mô tả trọn dữ liệu: cửa hàng, hồ sơ, bài viết cũ, bình luận, cuộc trò chuyện và giao dịch. Tệp này tiện khi giới thiệu sản phẩm, hoặc khi muốn mọi bài kiểm thử bắt đầu từ cùng một chỗ.
+Một tệp JSON mô tả trọn dữ liệu: cửa hàng, hồ sơ, bài viết cũ, bình luận, cuộc trò chuyện, đánh giá Google và giao dịch. Tệp này tiện khi giới thiệu sản phẩm, hoặc khi muốn mọi bài kiểm thử bắt đầu từ cùng một chỗ.
 
 ```json
 {
@@ -98,6 +99,15 @@ Một tệp JSON mô tả trọn dữ liệu: cửa hàng, hồ sơ, bài viết
             { "from": "shop", "text": "Dạ có ạ.", "at": "-4h50m" }
           ]
         }
+      ],
+      "reviews": [
+        {
+          "person": "nam",
+          "stars": 5,
+          "text": "Bánh thơm, giao đúng giờ.",
+          "at": "-3d",
+          "reply": { "text": "Tiệm cảm ơn bạn ạ.", "at": "-2d" }
+        }
       ]
     }
   ]
@@ -121,8 +131,10 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/world > world.
 - `kind`, `description`, `logo` và các trường tương tự ghi ngay trên cửa hàng sẽ được chép sang mọi hãng không ghi riêng.
 - Ảnh nằm trong `pictures`: tên do bạn đặt, giá trị là một `data:` URL. `logo`, `cover` và `picture` dùng tên đó.
 - Các tài khoản ngân hàng ghi cùng một từ ở `connection` thì dùng chung token, địa chỉ webhook và khoá.
+- Đánh giá có `person` thì mang tên người đó, mỗi người chỉ có một đánh giá ở mỗi cửa hàng. Ghi `name` thay cho `person` thì đó là một khách không có trong danh sách hồ sơ; bỏ cả hai thì khách ẩn tên.
 - Nạp tệp không gửi webhook nào, vì mọi thứ trong tệp là chuyện đã qua.
 - `apiSimWorld` là phiên bản của dạng tệp, hiện là `1`. Tệp tối đa 8 MB.
+- Cuộc trò chuyện Telegram trong tệp chỉ có chữ và ảnh, không có nhóm, nút bấm hay tệp đính kèm.
 - Không có trong tệp: mẫu tin Zalo, biểu mẫu khách tiềm năng, lịch và tệp Google, video TikTok, các lần gửi webhook và nhật ký.
 
 **Khoá**: tệp lưu ra không chứa khoá. Với `?keys=true`, tệp có khoá thử và địa chỉ webhook của mọi cửa hàng; hãy giữ tệp đó cho riêng bạn.

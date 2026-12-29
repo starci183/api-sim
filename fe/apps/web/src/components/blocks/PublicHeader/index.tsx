@@ -6,8 +6,11 @@ import { docsHref, REPOSITORY_URL } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
 import { PublicHeaderBase } from "./component"
 
+/** Whether the page below fills the window. */
+type PublicHeaderProps = { readonly isWide: boolean }
+
 /** The header of the pages that need no account. */
-export const PublicHeader = (): ReactElement => {
+export const PublicHeader = (props: PublicHeaderProps): ReactElement => {
     const t = useTranslations("app.landing")
     return (
         <PublicHeaderBase
@@ -20,6 +23,7 @@ export const PublicHeader = (): ReactElement => {
                 repositoryHref: REPOSITORY_URL,
                 signIn: t("header.signIn"),
                 signInHref: APP_ROUTES.signin,
+                isWide: props.isWide,
                 menu: t("header.openMenu"),
             }}
         />

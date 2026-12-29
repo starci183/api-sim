@@ -1,32 +1,19 @@
-import {
-    Accordion,
-    Button,
-    CodeBlock,
-    Section,
-    Stack,
-    Text,
-    type CodeBlockLabels,
-    type SectionRow,
-} from "@starci/grammar/common"
+import { Button, Section, Stack, type SectionRow } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
-import { VendorTable, type AddressCopy, type VendorTableWords } from "@/components/composites/VendorTable"
+import { VendorRows, type AddressCopy, type VendorRowWords } from "@/components/composites/VendorRows"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
+import { VENDOR_GROUPS, VENDOR_IDS, type VendorGroupId } from "@/modules/config"
 import type { DataSlot, OverviewAttention, OverviewRow, OverviewStep, SlotLabels } from "@/modules/types"
 
 /** The words of the overview. */
-export interface OverviewWords extends VendorTableWords {
+export interface OverviewWords extends VendorRowWords {
     readonly attention: string
     readonly steps: string
     readonly stepDone: string
-    readonly vendors: string
     readonly shared: string
-    readonly connect: string
-    readonly connectTitle: string
-    readonly connectDescription: string
-    readonly connectHref: string
-    readonly origins: string
-    readonly originsCount: string
+    /** The name of each group of vendors. */
+    readonly groups: Readonly<Record<VendorGroupId, string>>
 }
 
 /** What the overview draws. */
@@ -36,9 +23,6 @@ export interface OverviewView {
     readonly labels: SlotLabels
     readonly attention: ReadonlyArray<OverviewAttention>
     readonly steps: ReadonlyArray<OverviewStep>
-    /** The origins table as text to copy, empty until it is read. */
-    readonly origins: string
-    readonly codeLabels: Partial<CodeBlockLabels>
     readonly isPhone: boolean
     readonly copy: AddressCopy
     readonly isReplaying: boolean
@@ -50,7 +34,6 @@ export interface OverviewActions {
     readonly command: (command: OverviewAttention["command"]) => void
     readonly retry: () => void
     readonly copy: (row: OverviewRow) => void
-    readonly open: (id: string) => void
 }
 
 /** Props for {@link OverviewBase}. */
@@ -66,7 +49,7 @@ type StepsProps = {
     readonly labels: SlotLabels
 }
 
-/** Props of the table of vendors. */
+/** Props of the lists of vendors. */
 type VendorsProps = {
     readonly words: OverviewWords
     readonly labels: SlotLabels
@@ -75,22 +58,13 @@ type VendorsProps = {
     readonly isLoading: boolean
     readonly copy: AddressCopy
     readonly onCopy: (row: OverviewRow) => void
-    readonly onOpen: (id: string) => void
 }
 
-/** Props of what stands under the table. */
-type RestProps = {
-    readonly words: OverviewWords
-    readonly labels: SlotLabels
-    readonly origins: string
-    readonly codeLabels: Partial<CodeBlockLabels>
-}
-
-/** The five rows drawn as bones while the first read waits. */
-const PLACEHOLDER: ReadonlyArray<OverviewRow> = (["sepay", "meta", "google", "tiktok", "zalo"] as const).map((id) => ({
+/** The rows drawn as bones while the first read waits. */
+const PLACEHOLDER: ReadonlyArray<OverviewRow> = VENDOR_IDS.map((id) => ({
     id,
     name: id,
-    path: "",
+    path: "/",
     origin: "http://127.0.0.1:4911",
     copyLabel: "",
     webhook: "https://app.example.test/hooks",
@@ -122,6 +96,7 @@ const Attention = (props: OverviewBaseProps): ReactElement | null => {
     return (
         <Section
             kind="list"
+            layout="settings"
             title={words.attention}
             count={attention.length}
             items={attention.map((item) => attentionRow(props, item, item.id === main))}
@@ -154,6 +129,7 @@ const Steps = (props: StepsProps): ReactElement | null => {
     return (
         <Section
             kind="list"
+            layout="settings"
             title={words.steps}
             items={steps.map((step) => stepRow(step, words.stepDone))}
             empty={labels.empty}
@@ -161,61 +137,22 @@ const Steps = (props: StepsProps): ReactElement | null => {
     )
 }
 
-/** The five vendors under their title, after the one line that says their data is shared. */
-const Vendors = (props: VendorsProps): ReactElement => (
-    <Section title={props.words.vendors}>
-        <Stack gap="inline">
-            <Text tone="muted">{props.words.shared}</Text>
-            <VendorTable
-                words={props.words}
-                rows={props.rows}
-                isLoading={props.isLoading}
-                isPhone={props.isPhone}
-                empty={props.labels.empty}
-                copy={props.copy}
-                onCopy={props.onCopy}
-                onOpen={props.onOpen}
-            />
-        </Stack>
-    </Section>
-)
-
-/** The door to connecting an AI, and the table of replaced hosts closed with how many it holds. */
-const Rest = (props: RestProps): ReactElement => {
-    const { words, origins, codeLabels, labels } = props
-    return (
-        <>
-            <Section
-                kind="list"
-                ariaLabel={words.connect}
-                items={[
-                    {
-                        id: "connect",
-                        title: words.connectTitle,
-                        description: words.connectDescription,
-                        href: words.connectHref,
-                    },
-                ]}
-                empty={labels.empty}
-            />
-            <Accordion
-                label={words.origins}
-                items={[
-                    {
-                        id: "origins",
-                        title: words.origins,
-                        summary: (
-                            <Text tone="muted" isLoading={origins === ""}>
-                                {words.originsCount}
-                            </Text>
-                        ),
-                        content: <CodeBlock code={origins} language="json" labels={codeLabels} />,
-                    },
-                ]}
-            />
-        </>
-    )
-}
+/** The vendors, one list for each group; the line under the first name says that their data is shared. */
+const Vendors = (props: VendorsProps): ReadonlyArray<ReactElement> =>
+    VENDOR_GROUPS.map((group, index) => (
+        <VendorRows
+            key={group.id}
+            title={props.words.groups[group.id]}
+            note={index === 0 ? props.words.shared : ""}
+            words={props.words}
+            rows={group.vendors.flatMap((id) => props.rows.filter((row) => row.id === id))}
+            isLoading={props.isLoading}
+            isPhone={props.isPhone}
+            empty={props.labels.empty}
+            copy={props.copy}
+            onCopy={props.onCopy}
+        />
+    ))
 
 const OverviewView = (props: OverviewBaseProps): ReactElement => (
     <SlotView
@@ -236,18 +173,11 @@ const OverviewView = (props: OverviewBaseProps): ReactElement => (
                     isLoading={isLoading}
                     copy={props.props.copy}
                     onCopy={props.on.copy}
-                    onOpen={props.on.open}
-                />
-                <Rest
-                    words={props.props.words}
-                    labels={props.props.labels}
-                    origins={props.props.origins}
-                    codeLabels={props.props.codeLabels}
                 />
             </Stack>
         )}
     />
 )
 
-/** What needs a look, the five vendors, the door to an AI and the table that redirects the real hosts. */
+/** What needs a look, or the three steps of a first visit, over the vendors group by group. */
 export const OverviewBase = (props: OverviewBaseProps): ReactElement => <OverviewView {...props} />

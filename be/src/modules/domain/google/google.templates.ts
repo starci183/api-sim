@@ -1,3 +1,5 @@
+import { SEED_NAMES } from "@modules/platform/simulation"
+
 /** The prefix of every Google API scope. */
 const API = "https://www.googleapis.com/auth/"
 
@@ -36,6 +38,10 @@ export interface GoogleScopeSet {
     readonly sheetsRead: Allowed
     /** Writing cells. */
     readonly sheetsWrite: Allowed
+    /** The accounts and locations of a business. */
+    readonly business: Allowed
+    /** The reviews of a location and the answers to them. */
+    readonly reviews: Allowed
     /** Who the person is. */
     readonly identity: Allowed
 }
@@ -57,6 +63,8 @@ export const GOOGLE_SCOPES: GoogleScopeSet = {
     driveWrite: scopes("drive", "drive.file"),
     sheetsRead: scopes("spreadsheets", "spreadsheets.readonly", "drive", "drive.readonly", "drive.file"),
     sheetsWrite: scopes("spreadsheets", "drive", "drive.file"),
+    business: scopes("business.manage"),
+    reviews: scopes("business.manage", "plus.business.manage"),
     identity: GOOGLE_IDENTITY_SCOPES,
 }
 
@@ -67,6 +75,19 @@ export const GOOGLE_FILE_SCOPE: string = `${API}drive.file`
 export const GOOGLE_KNOWN_SCOPES: ReadonlyArray<string> = [
     ...new Set(Object.values<Allowed>({ ...GOOGLE_SCOPES }).flat()),
 ]
+
+/** The real hosts of the Business Profile APIs; each counts its calls apart. */
+export const GOOGLE_BUSINESS_HOSTS = {
+    accounts: "mybusinessaccountmanagement.googleapis.com",
+    locations: "mybusinessbusinessinformation.googleapis.com",
+    reviews: "mybusiness.googleapis.com",
+} as const
+
+/** The id of the built-in shop. */
+export const GOOGLE_SAMPLE_SHOP = "tiem-mau"
+
+/** The location of the built-in shop. */
+export const GOOGLE_LOCATION_ID = "10000000000000000001"
 
 /** The time zone of every sample calendar. */
 export const GOOGLE_TIME_ZONE = "Asia/Ho_Chi_Minh"
@@ -80,9 +101,19 @@ export const GOOGLE_SHEET_TYPE = "application/vnd.google-apps.spreadsheet"
 /** The start of the mime type of every Docs editors file. */
 export const GOOGLE_APPS_PREFIX = "application/vnd.google-apps."
 
+/** A person who has a Google account in a fresh simulator. */
+export interface GoogleSeedOwner {
+    /** The id of the played person. */
+    readonly id: string
+    /** The address of the account, always at `example.test`. */
+    readonly email: string
+    /** The name the account shows. */
+    readonly name: string
+}
+
 /** The three sample accounts: the first people of every fresh simulator. */
-export const GOOGLE_SEED_OWNERS = [
-    { id: "p-an", email: "an@example.test", name: "Nguyen Thi An" },
-    { id: "p-binh", email: "binh@example.test", name: "Tran Van Binh" },
-    { id: "p-chi", email: "chi@example.test", name: "Le Minh Chi" },
-] as const
+export const GOOGLE_SEED_OWNERS: readonly [GoogleSeedOwner, GoogleSeedOwner, GoogleSeedOwner] = [
+    { id: "p-an", email: "an@example.test", name: SEED_NAMES["p-an"] },
+    { id: "p-binh", email: "binh@example.test", name: SEED_NAMES["p-binh"] },
+    { id: "p-chi", email: "chi@example.test", name: SEED_NAMES["p-chi"] },
+]

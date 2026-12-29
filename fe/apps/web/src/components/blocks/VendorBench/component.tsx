@@ -1,4 +1,4 @@
-import { Page, Text } from "@starci/grammar/common"
+import { Page, Pane, PaneGrid, PaneSection, Text } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { VendorAddress, type VendorAddressWords } from "@/components/composites/VendorAddress"
@@ -39,8 +39,8 @@ export type VendorBenchBaseProps = {
     readonly children: ReactNode
 }
 
-/** The name beside the logo, then the address and the two tabs. */
-const headOf = ({ header, address, origin, isAddressRead, isBare, isPhone }: VendorHeadView) => {
+/** The name beside the logo, then the two tabs. */
+const headOf = (header: VendorHeader, isBare: boolean) => {
     const named = {
         title: (
             <Text as="span" role="title.page" startContent={<VendorLogo vendor={header.vendor} size={20} />}>
@@ -52,7 +52,6 @@ const headOf = ({ header, address, origin, isAddressRead, isBare, isPhone }: Ven
     if (isBare) return named
     return {
         ...named,
-        meta: <VendorAddress words={address} address={origin} isLoading={!isAddressRead} isPhone={isPhone} />,
         tabs: {
             label: header.tabsLabel,
             items: header.tabs,
@@ -61,17 +60,32 @@ const headOf = ({ header, address, origin, isAddressRead, isBare, isPhone }: Ven
     }
 }
 
-/** The page of one vendor: its name, the address an app calls and its two tabs. When it cannot be read, only that is said. */
+/** The page of one vendor: its name and its two tabs, then the address an app calls and what is open. When it cannot be read, only that is said. */
 export const VendorBenchBase = (props: VendorBenchBaseProps): ReactElement => (
-    <Page header={headOf(props.props.head)}>
-        <SlotView
-            slot={props.props.answer}
-            placeholder=""
-            labels={props.props.labels}
-            onRetry={props.on.retry}
-            failedPage={{ reason: "offline", description: props.props.errorHint }}
-            render={() => null}
-        />
-        {props.children}
+    <Page chrome="panes" header={headOf(props.props.head.header, props.props.head.isBare)}>
+        <PaneGrid label={props.props.head.header.title} areas={["main"]}>
+            <Pane area="main" content="full" scroll label={props.props.head.header.title}>
+                <PaneSection gap="section">
+                    {props.props.head.isBare ? null : (
+                        // over the part that is open
+                        <VendorAddress
+                            words={props.props.head.address}
+                            address={props.props.head.origin}
+                            isLoading={!props.props.head.isAddressRead}
+                            isPhone={props.props.head.isPhone}
+                        />
+                    )}
+                    <SlotView
+                        slot={props.props.answer}
+                        placeholder=""
+                        labels={props.props.labels}
+                        onRetry={props.on.retry}
+                        failedPage={{ reason: "offline", description: props.props.errorHint }}
+                        render={() => null}
+                    />
+                    {props.children}
+                </PaneSection>
+            </Pane>
+        </PaneGrid>
     </Page>
 )

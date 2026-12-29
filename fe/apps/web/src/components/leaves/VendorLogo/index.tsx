@@ -1,4 +1,11 @@
-import { BrandMark, CHANNEL_LOGOS, facebookLogo, tiktokLogo, type IconSource } from "@starci/grammar/common"
+import {
+    BrandMark,
+    CHANNEL_LOGOS,
+    facebookLogo,
+    telegramLogo,
+    type IconSource,
+    type IconSourceProps,
+} from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
 
@@ -28,6 +35,8 @@ type VendorLogoProps = {
     readonly vendor: VendorId
     /** The side of the square the logo stands in, in pixels; 20 when left out. */
     readonly size?: number
+    /** What the Grammar's icon asks of a picture it draws, by which it finds its own; only `vendorLogoSources` hands it over. */
+    readonly icon?: IconSourceProps
 }
 
 /** The grid of one logo and what stands on it. */
@@ -39,12 +48,31 @@ interface LogoDrawing {
 /** A mark of the Grammar draws itself 16 wide, so a grid of 16 scales it to any size. */
 const GRAMMAR_GRID = "0 0 16 16"
 
+/** The two colours TikTok sets behind its black note, six hex digits each. */
+const TIKTOK_COLORS = { cyan: "25F4EE", red: "FE2C55" } as const
+
+/** Where the note and its two colours stand: the cyan up and to the left, the red down and to the right. */
+const TIKTOK_SHIFT = {
+    back: "translate(.6 .6) scale(.9)",
+    front: "translate(1.8 1.8) scale(.9)",
+    note: "translate(1.2 1.2) scale(.9)",
+} as const
+
 /** The grid and the shapes of each logo: the Grammar's own data, SePay from its owner, Zalo on the plate its owner puts it on. */
 const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     sepay: { viewBox: SEPAY_LOGO.viewBox, mark: <path d={SEPAY_LOGO.path} fill={`#${SEPAY_LOGO.hex}`} /> },
     meta: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={facebookLogo} /> },
     google: { viewBox: GRAMMAR_GRID, mark: <BrandMark name="google" /> },
-    tiktok: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={tiktokLogo} /> },
+    tiktok: {
+        viewBox: "0 0 24 24",
+        mark: (
+            <>
+                <path d={CHANNEL_LOGOS.tiktok.path} transform={TIKTOK_SHIFT.back} fill={`#${TIKTOK_COLORS.cyan}`} />
+                <path d={CHANNEL_LOGOS.tiktok.path} transform={TIKTOK_SHIFT.front} fill={`#${TIKTOK_COLORS.red}`} />
+                <path d={CHANNEL_LOGOS.tiktok.path} transform={TIKTOK_SHIFT.note} />
+            </>
+        ),
+    },
     zalo: {
         viewBox: "0 0 24 24",
         mark: (
@@ -54,6 +82,7 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
             </>
         ),
     },
+    telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
 }
 
 /**
@@ -70,6 +99,7 @@ export const VendorLogo = (props: VendorLogoProps): ReactElement => (
         color="var(--foreground)"
         aria-hidden="true"
         focusable="false"
+        {...props.icon}
     >
         {LOGOS[props.vendor].mark}
     </svg>
@@ -80,9 +110,10 @@ const ICON_SIZE = 16
 
 /** The logo as the icon of a Grammar component that draws its icons itself, such as a place of the side bar. */
 export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
-    sepay: () => <VendorLogo vendor="sepay" size={ICON_SIZE} />,
-    meta: () => <VendorLogo vendor="meta" size={ICON_SIZE} />,
-    google: () => <VendorLogo vendor="google" size={ICON_SIZE} />,
-    tiktok: () => <VendorLogo vendor="tiktok" size={ICON_SIZE} />,
-    zalo: () => <VendorLogo vendor="zalo" size={ICON_SIZE} />,
+    zalo: (icon) => <VendorLogo vendor="zalo" size={ICON_SIZE} icon={icon} />,
+    meta: (icon) => <VendorLogo vendor="meta" size={ICON_SIZE} icon={icon} />,
+    telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
+    tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
+    google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
+    sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
 }

@@ -12,10 +12,10 @@ export interface ActionData {
 /** The source that lists the people of the simulator. */
 export const PROFILES_SOURCE = "profiles"
 
-/** One thing met on the way down a path, with the id of each list element above it. */
+/** One thing met on the way down a path, with each list element above it under the path of its list. */
 interface Found {
     readonly value: unknown
-    readonly above: Readonly<Record<string, string>>
+    readonly above: Readonly<Record<string, Item>>
 }
 
 const isItem = (value: unknown): value is Item => typeof value === "object" && value !== null && !Array.isArray(value)
@@ -28,8 +28,8 @@ const textIn = (item: Item, key: string): string => {
 /** Where a thing keeps its own name, in the order they are tried. */
 const NAME_KEYS: ReadonlyArray<string> = ["name", "summary", "title", "message", "text"]
 
-/** Which things of a list can still be chosen; a list that is not here offers all it holds. */
-const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item) => boolean> = new Map(
+/** Which things of a list can still be chosen, by themselves and what they lie in; a list that is not here offers all it holds. */
+const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item, above: Found["above"]) => boolean> = new Map(
     Object.entries({
         posts: (post: Item) => post.status === "published",
         files: (file: Item) => file.trashed !== true,
@@ -37,8 +37,18 @@ const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item) => boolean> = new Map(
         publishes: (publish: Item) =>
             ["PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD", "SEND_TO_USER_INBOX"].includes(textIn(publish, "status")),
         templateMessages: (message: Item) => message.deliveredAt === null,
+        // the private chat of a person is what an open choice means
+        "bots.chats": (chat: Item) => chat.type === "group",
+        "bots.chats.messages": (message: Item) => message.service === null,
+        "bots.chats.messages.buttons": (button: Item, above: Found["above"]) =>
+            button.kind === "callback" && above["bots.chats"]?.botStatus === "member",
     }),
 )
+
+/** What a list means while nothing of it is chosen, where that is not all of it. */
+const MEANT_WHEN_OPEN: ReadonlyMap<string, (parent: Item | undefined, values: ActionValues) => boolean> = new Map([
+    ["bots.chats", (chat, values) => chat !== undefined && chat.profileId === values.profileId],
+])
 
 const stepInto = (found: Found, key: string, path: string): ReadonlyArray<Found> => {
     if (!isItem(found.value)) return []
@@ -46,7 +56,7 @@ const stepInto = (found: Found, key: string, path: string): ReadonlyArray<Found>
     if (!Array.isArray(next)) return next === undefined ? [] : [{ value: next, above: found.above }]
     return next.map((each: unknown) => ({
         value: each,
-        above: isItem(each) ? { ...found.above, [path]: textIn(each, "id") } : found.above,
+        above: isItem(each) ? { ...found.above, [path]: each } : found.above,
     }))
 }
 
@@ -86,7 +96,10 @@ const isUnderChoice = (
         const isParent = other.source !== "" && field.source.startsWith(`${other.source}.`)
         const value = values[other.name]
         const chosen = typeof value === "string" ? value : ""
-        return !isParent || chosen === "" || found.above[other.source] === chosen
+        if (!isParent) return true
+        const parent = found.above[other.source]
+        if (chosen === "") return MEANT_WHEN_OPEN.get(other.source)?.(parent, values) ?? true
+        return parent !== undefined && textIn(parent, "id") === chosen
     })
 
 /** What a source field can name now, each value once, in the order the vendor lists it. */
@@ -103,7 +116,7 @@ export const optionsOf = (
     const canBeChosen = CAN_BE_CHOSEN.get(field.source)
     const options = walk(data.state, field.source)
         .filter((each) => isUnderChoice(each, field, fields, values))
-        .filter((each) => canBeChosen === undefined || (isItem(each.value) && canBeChosen(each.value)))
+        .filter((each) => canBeChosen === undefined || (isItem(each.value) && canBeChosen(each.value, each.above)))
         .flatMap((each) => optionOf(each.value) ?? [])
     return [...new Map(options.map((each) => [each.value, each] as const)).values()]
 }

@@ -6,7 +6,7 @@ import { useWatch } from "react-hook-form"
 import { useVendorSettingsForm } from "@/hooks/rhf"
 import { useIsVendorDown, useVendorSettings, useVendorView } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
-import { VENDOR_COMPANIES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import type { SimulationSettingField } from "@/modules/types"
 import { VendorSettingsFormBase, type SettingsFormField } from "./component"
 
@@ -23,6 +23,7 @@ const WEBHOOK_SETTINGS: ReadonlySet<string> = new Set([
     "instagramCommentId",
     "oaSecretKey",
     "signaturePrefix",
+    "webhookSecretToken",
 ])
 
 /** The key each way of proving a SePay webhook uses; only the chosen way's key is shown. */
@@ -45,7 +46,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
         values: { ...view?.settings.values },
     })
     const typed = useWatch({ control: form.control })
-    const vendor = VENDOR_COMPANIES[props.vendor]
+    const vendor = VENDORS[props.vendor].company
     const nameOf = (path: string, fallback: string): string => {
         const key = `${props.vendor}.${path}`
         return names.has(key) ? names(key) : fallback
@@ -54,6 +55,10 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
         const key = `hints.${props.vendor}.${field.key}`
         if (t.has(key)) return t(key)
         return field.kind === "toggle" ? t("toggle") : ""
+    }
+    const addressHintOf = (id: VendorId, company: string): string => {
+        if (id === "google") return t("addressHintGoogle")
+        return id === "telegram" ? t("addressHintTelegram") : t("addressHint", { vendor: company })
     }
     const isShown = (field: SimulationSettingField): boolean => {
         const mode = KEY_OF_MODE[field.key]
@@ -79,7 +84,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
                     webhook: t("webhook"),
                     api: t("api", { vendor }),
                     address: t("address"),
-                    addressHint: props.vendor === "google" ? t("addressHintGoogle") : t("addressHint", { vendor }),
+                    addressHint: addressHintOf(props.vendor, vendor),
                     addressError: form.formState.errors.webhookUrl?.message ?? "",
                     save: t("save"),
                     secret: { show: copy("show"), hide: copy("hide"), copy: copy("copy"), copied: copy("copied") },

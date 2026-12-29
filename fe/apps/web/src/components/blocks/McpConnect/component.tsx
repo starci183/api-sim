@@ -259,18 +259,28 @@ const Copied = ({ props, on }: PartProps): ReactElement => (
     </Stack>
 )
 
+/** A part that is read, in one column from the start edge of the pane. */
+const inColumn = (part: ReactElement): ReactElement => (
+    <Stack gap="row" measure="reading" align="start">
+        <Stack gap="inline" measure="reading">
+            {part}
+        </Stack>
+    </Stack>
+)
+
+/** An account without a key is greeted in the middle of the page; everything else is read in one column. */
 const McpConnectView = ({ shape, props, on }: McpConnectBaseProps): ReactElement => {
     switch (shape) {
         case "keys":
-            return <Held props={props} on={on} isFull={false} />
+            return inColumn(<Held props={props} on={on} isFull={false} />)
         case "limit":
-            return <Held props={props} on={on} isFull />
+            return inColumn(<Held props={props} on={on} isFull />)
         case "first-run":
             return <FirstRun props={props} on={on} />
         case "reveal":
-            return <Reveal props={props} on={on} />
+            return inColumn(<Reveal props={props} on={on} />)
         case "copied":
-            return <Copied props={props} on={on} />
+            return inColumn(<Copied props={props} on={on} />)
     }
 }
 

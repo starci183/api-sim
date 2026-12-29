@@ -28,6 +28,8 @@ export type {
     SimulationRetrySpeed,
     SimulationRequest,
     SimulationResponse,
+    SimulationSignInput,
+    SimulationSignature,
     SimulationWebhookPolicy,
     SimulationProfile,
     SimulationContext,
@@ -44,8 +46,8 @@ export type {
 } from "./simulation.contracts"
 export { SimulationModule } from "./simulation.module"
 export type { SimulationOptions } from "./simulation.options"
-export { PICTURE_MAX_URL_LENGTH, readPicture, SAMPLE_PICTURE } from "./picture.policy"
-export type { ClockView, Done, ProfileInput } from "./simulation-runtime.contracts"
+export { PICTURE_MAX_URL_LENGTH, readPicture, SAMPLE_PICTURE, type SimulationPicture } from "./picture.policy"
+export type { Done } from "./simulation-runtime.contracts"
 export { SimulationStoreService } from "./simulation-store.service"
 export { defaultDataDir } from "./state-file.adapter"
 export { VendorOriginsService } from "./vendor-origin.service"
@@ -58,3 +60,4 @@ export {
     CONTROL_VIEW,
     CONTROL_WORLD,
 } from "./control.decorators"
+export { SEED_NAMES } from "./messages/people.messages"

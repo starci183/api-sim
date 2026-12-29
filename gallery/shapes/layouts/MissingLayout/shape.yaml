@@ -7,10 +7,10 @@ at: /khong-co
 purpose: Người gõ sai địa chỉ không bị đưa đi đâu, dù đã đăng nhập hay chưa.
 parts:
   warning:
-    title: Dải cảnh báo giả lập
-    component: Alert
+    title: Câu cảnh báo giả lập
+    component: Badge
     pick: none
-    why: Câu cố định, đứng trên mọi trang và không đóng được
+    why: Câu cố định, không đóng được; khi đã đăng nhập nằm trong thanh trên, khi chưa thì là dải trên cùng
   header:
     title: Đầu trang công khai, khi chưa đăng nhập
     component: TopBar

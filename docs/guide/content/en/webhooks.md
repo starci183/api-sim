@@ -33,14 +33,15 @@ The address is checked when saved and again when sending. Redirects are not foll
 
 The signature covers the **exact bytes** of the request body. Verify it on the raw body, before parsing JSON.
 
-| Vendor | Header                                                    | Computation                                                                                      |
-| ------ | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| SePay  | `authorization: Apikey <webhookApiKey>`                   | Default (`authMode=apikey`). The body is not signed.                                             |
-| SePay  | `x-sepay-signature: sha256=<hex>` and `x-sepay-timestamp` | With `authMode=hmac`: HMAC-SHA256(`webhookSecret`, `<timestamp>.` + body). Timestamp in seconds. |
-| Meta   | `x-hub-signature-256: sha256=<hex>`                       | HMAC-SHA256(`appSecret`, body). Non-ASCII characters in the body are written as `\uXXXX`.        |
-| TikTok | `tiktok-signature: t=<seconds>,s=<hex>`                   | HMAC-SHA256(`clientSecret`, `<seconds>.` + body).                                                |
-| Zalo   | `x-zevent-signature: mac=<hex>`                           | Plain SHA-256 (not HMAC) of `appId` + body + the `timestamp` in the body + `oaSecretKey`.        |
-| Google | Not signed                                                | There is no body. Recognise the notice by `x-goog-channel-token`.                                |
+| Vendor   | Header                                                    | Computation                                                                                             |
+| -------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| SePay    | `authorization: Apikey <webhookApiKey>`                   | Default (`authMode=apikey`). The body is not signed.                                                    |
+| SePay    | `x-sepay-signature: sha256=<hex>` and `x-sepay-timestamp` | With `authMode=hmac`: HMAC-SHA256(`webhookSecret`, `<timestamp>.` + body). Timestamp in seconds.        |
+| Meta     | `x-hub-signature-256: sha256=<hex>`                       | HMAC-SHA256(`appSecret`, body). Non-ASCII characters in the body are written as `\uXXXX`.               |
+| TikTok   | `tiktok-signature: t=<seconds>,s=<hex>`                   | HMAC-SHA256(`clientSecret`, `<seconds>.` + body).                                                       |
+| Zalo     | `x-zevent-signature: mac=<hex>`                           | Plain SHA-256 (not HMAC) of `appId` + body + the `timestamp` in the body + `oaSecretKey`.               |
+| Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`   | Not a signature: the value your app gave as `secret_token` in `setWebhook`. No header when it is empty. |
+| Google   | Not signed                                                | There is no body. Recognise the notice by `x-goog-channel-token`.                                       |
 
 SePay with `authMode=none` sends no authentication header. Zalo with `signaturePrefix=false` drops the `mac=` part.
 
@@ -57,21 +58,23 @@ const ok = request.headers["x-hub-signature-256"] === `sha256=${mac}`
 
 ## Retries
 
-When your app answers wrongly, the simulator retries on the vendor's schedule. The schedules of Meta, TikTok and Google are **guesses**.
+When your app answers wrongly, the simulator retries on the vendor's schedule. The schedules of Meta, TikTok, Google and Telegram are **guesses**.
 
-| Vendor | Counts as received                       | Timeout    | Retry schedule                              |
-| ------ | ---------------------------------------- | ---------- | ------------------------------------------- |
-| SePay  | 200 or 201 with JSON `{"success": true}` | 30 seconds | 1, 1, 2, 3, 5, 8, 13 minutes (published)    |
-| Meta   | 200                                      | 5 seconds  | 1s, 1 min, 5 min, 15 min, 1h, 4h, 10h, 20h  |
-| Google | 102, 200, 201, 202, 204                  | 10 seconds | 10s, 1 min, 5 min, 30 min, 1h               |
-| TikTok | 200                                      | 10 seconds | 1, 5, 30, 120, 360, 720, 1440, 1440 minutes |
-| Zalo   | Any 2xx                                  | 2 seconds  | 30s, 5 min, 15 min, 30 min, 1h              |
+| Vendor   | Counts as received                       | Timeout    | Retry schedule                                    |
+| -------- | ---------------------------------------- | ---------- | ------------------------------------------------- |
+| SePay    | 200 or 201 with JSON `{"success": true}` | 30 seconds | 1, 1, 2, 3, 5, 8, 13 minutes (published)          |
+| Meta     | 200                                      | 5 seconds  | 1s, 1 min, 5 min, 15 min, 1h, 4h, 10h, 20h        |
+| Google   | 102, 200, 201, 202, 204                  | 10 seconds | 10s, 1 min, 5 min, 30 min, 1h                     |
+| TikTok   | 200                                      | 10 seconds | 1, 5, 30, 120, 360, 720, 1440, 1440 minutes       |
+| Zalo     | Any 2xx                                  | 2 seconds  | 30s, 5 min, 15 min, 30 min, 1h                    |
+| Telegram | Any 2xx                                  | 60 seconds | 10s, 30s, 1 min, 2 min, 5 min, 10 min, 30 min, 1h |
 
 Notes:
 
 - SePay: connection failures and timeouts are always retried. A non-2xx answer is retried only with `retryOnServerError=true`. A 200 with the wrong body is a failure and is not retried.
 - Google: only 500, 502, 503, 504, connection failures and timeouts are retried.
 - Zalo: only connection failures and timeouts are retried. A retry carries the `num_retry` header.
+- Telegram: any answer that is not 2xx, connection failures and timeouts are retried. A method named in a 2xx answer is carried out ([details](./vendors/telegram.md#updates)).
 - The simulator never unsubscribes your webhook after repeated failures.
 
 Switch to fast speed (every delay divided by 60):
