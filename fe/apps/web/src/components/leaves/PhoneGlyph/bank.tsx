@@ -30,6 +30,7 @@ export type BankGlyphName =
     | "bank/plus"
     | "bank/scanbox"
     | "bank/down"
+    | "bank/lock"
     | "bank/back"
     | "bank/send"
     | "bank/scan"
@@ -90,6 +91,7 @@ export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
     "bank/plus": lined("M7 14h14M14 7v14"),
     "bank/scanbox": lined("M5 10V5h5M18 5h5v5M23 18v5h-5M10 23H5v-5M9 14h10"),
     "bank/down": lined("m11 8 0 0M5 11l9 8 9-8"),
+    "bank/lock": lined("M7 12V9a7 7 0 0 1 14 0v3M5 12h18v12H5z"),
     "bank/back": { width: 11, height: 18, stroke: 2, shapes: <path d="M9.5 1.5 2 9l7.5 7.5" /> },
     "bank/send": { width: 28, height: 28, stroke: 2, shapes: <path d="M5 14h17m-6-7 7 7-7 7" /> },
     "bank/scan": {

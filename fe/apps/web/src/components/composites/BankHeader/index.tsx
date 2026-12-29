@@ -53,6 +53,25 @@ const PICTURE_GLYPHS: Readonly<Record<PictureAct, PhoneGlyphName>> = {
 
 const CIRCLE_ACTS: ReadonlyArray<PictureAct> = ["card", "more", "settings"]
 
+/** The head of a wallet: a search for its services, the bell and the chat. */
+const Seek = (props: PartProps): ReactElement => (
+    <>
+        <button type="button" className={BANK_HEADER.seek} onClick={() => props.on.act("lookup")}>
+            <PhoneGlyph name="bank/search" />
+            {props.view.words.searchService}
+        </button>
+        <Bell view={props.view} on={props.on} />
+        <button
+            type="button"
+            className={BANK_HEADER.round}
+            aria-label={props.view.words.acts.more}
+            onClick={() => props.on.act("more")}
+        >
+            <PhoneGlyph name="bank/chat" />
+        </button>
+    </>
+)
+
 /** The head of the home, the way each kind of bank has it. */
 const Home = (props: PartProps): ReactElement => {
     const { head } = props.view.theme
@@ -66,6 +85,7 @@ const Home = (props: PartProps): ReactElement => {
                 <Bell view={props.view} on={props.on} />
             </>
         )
+    if (head === "search") return <Seek view={props.view} on={props.on} />
     if (head === "profile")
         return (
             <>
@@ -132,29 +152,6 @@ const Home = (props: PartProps): ReactElement => {
     )
 }
 
-/** The name on the bar of a screen under the home. */
-const titleOf = (step: BankStep, view: BankView): string => {
-    const plain = view.theme.words === "message" ? view.words.toBank : view.words.transfer
-    const formTitle = view.theme.flow.form === "filled" ? plain : view.words.acts.domestic
-    const historyTitle = view.theme.flow.history === "list" ? view.words.history : view.words.paymentAccount
-    const checkTitles = {
-        cards: view.words.checkTitle,
-        rows: view.words.acts.domestic,
-        parties: view.words.confirmTitle,
-    }
-    return {
-        home: view.theme.name,
-        scan: view.theme.flow.scan === "zoom" ? view.words.scanShort : view.words.scan,
-        receivers: view.words.acts.domestic,
-        form: formTitle,
-        confirm: checkTitles[view.theme.flow.check],
-        receipt: view.words.receipt,
-        history: historyTitle,
-        receiver: view.words.receiverTitle,
-        detail: view.words.detailTitle,
-    }[step]
-}
-
 /** The head of the bank app: the bank on the home, the screen's name and the way back elsewhere. */
 export const BankHeader = (props: BankHeaderProps): ReactElement => (
     <Fragment reason="external: a bank app">
@@ -166,7 +163,7 @@ export const BankHeader = (props: BankHeaderProps): ReactElement => (
                     <button type="button" aria-label={props.view.words.back} onClick={props.on.back}>
                         <PhoneGlyph name="bank/back" />
                     </button>
-                    <h2 className={BANK_HEADER.title}>{titleOf(props.step, props.view)}</h2>
+                    <h2 className={BANK_HEADER.title}>{props.view.title}</h2>
                     {props.view.theme.head === "picture" ? (
                         <button type="button" aria-label={props.view.words.acts.places} onClick={props.on.finish}>
                             <PhoneGlyph name={props.step === "scan" ? "bank/flash" : "bank/home"} />

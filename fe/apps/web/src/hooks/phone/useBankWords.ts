@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { BankTheme, BankWords } from "@/modules/types"
 import { useBankAccountWords } from "./useBankAccountWords"
+import { useBankWalletWords } from "./useBankWalletWords"
 
 /** The words of the bank's catalogue. */
 type Words = ReturnType<typeof useTranslations<"phones.bank">>
@@ -50,6 +51,19 @@ const sendingWords = (t: Words, theme: BankTheme) =>
         time: t("time"),
     }) satisfies Partial<BankWords>
 
+/** The names of what only a wallet offers. */
+const walletActWords = (t: Words) => ({
+    places: t("acts.places"),
+    community: t("acts.community"),
+    fastLoan: t("acts.fastLoan"),
+    payLaterWallet: t("acts.payLaterWallet"),
+    loanPay: t("acts.loanPay"),
+    movie: t("acts.movie"),
+    travel: t("acts.travel"),
+    deals: t("acts.deals"),
+    mine: t("acts.mine"),
+})
+
 /** The names of the things the app offers. */
 const actWords = (t: Words): BankWords["acts"] => ({
     send: t("acts.send"),
@@ -77,7 +91,7 @@ const actWords = (t: Words): BankWords["acts"] => ({
     explore: t("acts.explore"),
     myQr: t("acts.myQr"),
     more: t("acts.more"),
-    places: t("acts.places"),
+    ...walletActWords(t),
     savingsService: t("acts.savingsService"),
     buyData: t("acts.buyData"),
     hotel: t("acts.hotel"),
@@ -167,10 +181,9 @@ export const useBankWords = (theme: BankTheme): BankWords => {
         atmHelp: t("atmHelp"),
         receiveQr: t("receiveQr"),
         country: t("country"),
-        keyNext: t("keyNext"),
-        call: t("call"),
         sourceBalance: t("sourceBalance"),
         ...useBankAccountWords(),
+        ...useBankWalletWords(),
         acts: actWords(t),
     }
 }

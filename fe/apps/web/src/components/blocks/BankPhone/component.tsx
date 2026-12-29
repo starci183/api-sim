@@ -12,6 +12,10 @@ import { BankStaged } from "@/components/composites/BankStaged"
 import { BankTabbed } from "@/components/composites/BankTabbed"
 import { BankWho } from "@/components/composites/BankWho"
 import { BankZoom } from "@/components/composites/BankZoom"
+import { BankBanner } from "@/components/composites/BankBanner"
+import { BankEntrance } from "@/components/composites/BankEntrance"
+import { BankLens } from "@/components/composites/BankLens"
+import { BankSafe } from "@/components/composites/BankSafe"
 import { BankActs } from "@/components/composites/BankActs"
 import { BankBar } from "@/components/composites/BankBar"
 import { BankCheck } from "@/components/composites/BankCheck"
@@ -63,9 +67,9 @@ const Section = ({ props, on, section }: SectionProps): ReactElement => {
 }
 
 /* Which part draws a screen is the bank's own choice, kept in its data. */
-const CAMERAS = { frame: BankScan, camera: BankCamera, zoom: BankZoom }
-const ORDERS = { filled: BankForm, picked: BankPickForm, staged: BankStaged }
-const CHECKS = { cards: BankCheck, rows: BankReview, parties: BankParties }
+const CAMERAS = { frame: BankScan, camera: BankCamera, zoom: BankZoom, lens: BankLens }
+const ORDERS = { filled: BankForm, picked: BankPickForm, staged: BankStaged, banner: BankBanner }
+const CHECKS = { cards: BankCheck, rows: BankReview, parties: BankParties, sheet: BankSafe }
 const HISTORIES = { account: BankLedger, tabbed: BankTabbed }
 
 const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
@@ -76,7 +80,10 @@ const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
     const Check = CHECKS[flow.check]
     if (props.stage === "scan") return <Camera view={props} on={on} />
     if (props.stage === "receiver") return <BankWho view={props} on={on} />
-    if (props.stage === "receivers") return <BankReceivers view={props} on={on} />
+    if (props.stage === "receivers") {
+        const Receivers = flow.form === "banner" ? BankEntrance : BankReceivers
+        return <Receivers view={props} on={on} />
+    }
     if (props.stage === "form") return <Order view={props} on={on} />
     if (props.stage === "confirm") return <Check view={props} on={on} />
     if (props.stage === "detail" && props.detail !== undefined) return <BankDetail view={props} line={props.detail} />

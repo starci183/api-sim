@@ -79,7 +79,7 @@ const Wallets = (props: MoneyProps): ReactElement => (
                 <span className={BANK_HOME.muted}>{props.view.words.wallet}</span>
                 <Balance view={props.view} on={props.on} />
             </span>
-            {[props.view.words.pouch, props.view.words.payLater].map((name) => (
+            {[props.view.words.payLater, props.view.words.pouch].map((name) => (
                 <button key={name} type="button" className={BANK_HOME.wallet} onClick={() => props.on.act("more")}>
                     <span className={BANK_HOME.muted}>{name}</span>
                     <b>******</b>

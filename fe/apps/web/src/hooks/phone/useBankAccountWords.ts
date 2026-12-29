@@ -32,6 +32,8 @@ type AccountWords = Pick<
     | "categoryFood"
     | "categoryBills"
     | "categoryTravel"
+    | "keyNext"
+    | "call"
 >
 
 /** Reads those words; apart from the rest only so that each file stays readable. */
@@ -64,5 +66,7 @@ export const useBankAccountWords = (): AccountWords => {
         categoryFood: t("categoryFood"),
         categoryBills: t("categoryBills"),
         categoryTravel: t("categoryTravel"),
+        keyNext: t("keyNext"),
+        call: t("call"),
     }
 }

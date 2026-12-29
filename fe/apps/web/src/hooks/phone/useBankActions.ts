@@ -15,6 +15,7 @@ const LEADS: Readonly<Partial<Record<BankAct, BankStep>>> = {
     pay: "scan",
     history: "history",
     lookup: "history",
+    deals: "history",
 }
 
 /** What the bank app reports, done. */
@@ -23,7 +24,11 @@ export const useBankActions = (book: SepayBook, app: BankApp): BankActions => {
     const { theme } = app
     const open = (): void => {
         if (theme.flow.form !== "filled" && app.content === "")
-            app.writeContent(t("transferWords", { name: plainOf(book.person).toUpperCase() }))
+            app.writeContent(
+                t(theme.words === "message" ? "transferMomo" : "transferWords", {
+                    name: plainOf(book.person).toUpperCase(),
+                }),
+            )
         if (theme.hasReceivers && app.step === "home") return app.go("receivers")
         app.go(theme.flow.form === "staged" && app.step === "receivers" ? "receiver" : "form")
     }

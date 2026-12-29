@@ -39,6 +39,14 @@ export type BankAct =
     | "mobile"
     | "products"
     | "settings"
+    | "community"
+    | "fastLoan"
+    | "payLaterWallet"
+    | "loanPay"
+    | "movie"
+    | "travel"
+    | "deals"
+    | "mine"
     | "savingsService"
     | "buyData"
     | "hotel"
@@ -82,15 +90,17 @@ export interface BankBarData {
     readonly hasNames?: boolean
     /** Whether a round button for help is cut into its right end. */
     readonly hasHelp?: boolean
+    /** Whether the raised button for scanning is named under itself. */
+    readonly hasScanName?: boolean
 }
 
 /** Which shape the screens after the home take in a bank. */
 export interface BankFlow {
     /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
-    readonly form: "filled" | "picked" | "staged"
-    readonly check: "cards" | "rows" | "parties"
+    readonly form: "filled" | "picked" | "staged" | "banner"
+    readonly check: "cards" | "rows" | "parties" | "sheet"
     readonly history: "list" | "account" | "tabbed"
-    readonly scan: "frame" | "camera" | "zoom"
+    readonly scan: "frame" | "camera" | "zoom" | "lens"
 }
 
 /** The kept file of a bank's logo, and the parts of it that are drawn. */
@@ -128,7 +138,7 @@ export interface BankTheme {
     /** Whether the balance stays hidden until the eye is pressed. */
     readonly isHidden: boolean
     /** The head of the home: the bank's name, a greeting, the person's picture and cards, or a large picture. */
-    readonly head: "brand" | "greeting" | "profile" | "picture" | "circles"
+    readonly head: "brand" | "greeting" | "profile" | "picture" | "circles" | "search"
     readonly sections: ReadonlyArray<BankSection>
     readonly shortcuts: ReadonlyArray<BankAct>
     readonly grid: ReadonlyArray<BankAct>
@@ -278,6 +288,32 @@ export interface BankWords {
     readonly fast: string
     readonly sourceAccount: string
     readonly features: string
+    readonly searchService: string
+    readonly bankSend: string
+    readonly bankTitle: string
+    readonly safePay: string
+    readonly sendCard: string
+    readonly receiverName: string
+    readonly accountOrCard: string
+    readonly amountSend: string
+    readonly collectNote: string
+    readonly payNow: string
+    readonly total: string
+    readonly popularBanks: string
+    readonly findBank: string
+    readonly pasteShort: string
+    readonly savedReceivers: string
+    readonly templatesTab: string
+    readonly offers: string
+    readonly chooseCode: string
+    readonly scanTitle: string
+    readonly scanAll: string
+    readonly advanced: string
+    readonly payQr: string
+    readonly scanTab: string
+    readonly receiveQrTab: string
+    readonly paidName: string
+    readonly cardNumberShort: string
     readonly financeGroups: string
     readonly member: string
     readonly toReceiver: string
@@ -344,6 +380,8 @@ export interface BankWords {
 
 /** What the bank app shows. */
 export interface BankView {
+    /** The name on the bar of the screen. */
+    readonly title: string
     readonly theme: BankTheme
     /** Where the pictures of the simulator are served. */
     readonly statics: string

@@ -10,6 +10,7 @@ import { useBankActions } from "./useBankActions"
 import { useBankApp } from "./useBankApp"
 import { useBankDirectory } from "./useBankDirectory"
 import { useBankHistory } from "./useBankHistory"
+import { useBankTitle } from "./useBankTitle"
 import { useBankWords } from "./useBankWords"
 import { useSepayBook } from "./useSepayBook"
 
@@ -33,6 +34,7 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
     const app = useBankApp(book)
     const { theme } = app
     const words = useBankWords(theme)
+    const title = useBankTitle(theme, app.step)
     const { history, receipt, detail } = useBankHistory(app, book.when, book.instant())
     const { directory, picked } = useBankDirectory(app)
     const { payee } = app
@@ -49,6 +51,7 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
             theme,
             statics: staticsUrl(),
             words,
+            title,
             person: book.person,
             payees: book.shop === undefined ? [] : book.shop.bankAccounts,
             payee,
