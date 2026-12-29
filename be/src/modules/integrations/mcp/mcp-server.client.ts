@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import type { McpCall, McpServerDefinition } from "./mcp.contracts"
 import { MCP_TRANSPORT } from "./mcp.config"
 
@@ -28,7 +29,7 @@ const serverOf = (definition: McpServerDefinition): McpServer => {
                 inputSchema: tool.inputSchema,
                 annotations: tool.annotations,
             },
-            async (input: unknown) => {
+            async (input: unknown): Promise<CallToolResult> => {
                 const outcome = await tool.run(input)
                 return { content: [{ type: "text", text: outcome.text }], isError: outcome.isError }
             },
