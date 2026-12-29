@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph, type PhoneGlyphName } from "@/components/branches/PhoneGlyph"
 
 /** What stands on the button, the words for it, and what a press does. */
 type PhoneButtonProps = {

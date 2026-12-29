@@ -1,26 +1,14 @@
-import type { GlyphDrawing } from "./drawing"
-import { GLYPH_INK } from "./classNames"
+import type { GlyphDrawing } from "@/modules/types"
+import { ZALO_INK } from "./classNames"
 
 const PICTURE_PAINT_ID = "zalo-glyph-picture"
 
-/** The names of the glyphs below. */
+/** The names of these glyphs. */
 export type ZaloGlyphName =
-    | "zalo/back"
-    | "zalo/verified"
-    | "zalo/info"
-    | "zalo/call"
-    | "zalo/menu"
-    | "zalo/follow"
-    | "zalo/open"
-    | "zalo/heart"
-    | "zalo/sticker"
-    | "zalo/more"
-    | "zalo/record"
-    | "zalo/picture"
-    | "zalo/send"
+    `zalo/${"back" | "verified" | "info" | "call" | "menu" | "follow" | "open" | "heart" | "sticker" | "more" | "record" | "picture" | "send"}`
 
 /** The glyphs of the Zalo chat. */
-export const ZALO_GLYPHS: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
+export const ZaloGlyphs: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
     "zalo/back": { width: 11, height: 17, stroke: 1.4, shapes: <path d="M9.8 0.9 1.2 8.5 9.8 16.1" /> },
     "zalo/verified": {
         width: 17,
@@ -28,7 +16,7 @@ export const ZALO_GLYPHS: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
         shapes: (
             <>
                 <path
-                    className={GLYPH_INK.white}
+                    className={ZALO_INK.white}
                     d="M8.5 0.3 10.9 1.6 13.7 1.5 14.9 4 17 5.9 16.4 8.6 17 11.2 14.9 13 13.7 15.5 10.9 15.4 8.5 16.7 6.1 15.4 3.3 15.5 2.1 13 0 11.2 0.6 8.6 0 5.9 2.1 4 3.3 1.5 6.1 1.6Z"
                     fill="currentColor"
                     stroke="currentColor"
@@ -36,7 +24,7 @@ export const ZALO_GLYPHS: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
                     strokeLinejoin="round"
                 />
                 <path
-                    className={GLYPH_INK.seal}
+                    className={ZALO_INK.seal}
                     d="M8.5 1.7 10.5 2.8 12.9 2.7 13.9 4.8 15.6 6.4 15.1 8.6 15.6 10.8 13.9 12.3 12.9 14.4 10.5 14.3 8.5 15.3 6.5 14.3 4.1 14.4 3.1 12.3 1.4 10.8 1.9 8.6 1.4 6.4 3.1 4.8 4.1 2.7 6.5 2.8Z"
                     fill="currentColor"
                     stroke="currentColor"
@@ -44,7 +32,7 @@ export const ZALO_GLYPHS: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
                     strokeLinejoin="round"
                 />
                 <path
-                    className={GLYPH_INK.white}
+                    className={ZALO_INK.white}
                     d="m5.3 8.7 2.2 2.1 4.1-4.2"
                     fill="none"
                     stroke="currentColor"
@@ -106,7 +94,7 @@ export const ZALO_GLYPHS: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
         height: 25,
         shapes: (
             <>
-                <circle className={GLYPH_INK.white} cx="12.5" cy="12.5" r="12.5" fill="currentColor" />
+                <circle className={ZALO_INK.white} cx="12.5" cy="12.5" r="12.5" fill="currentColor" />
                 <path
                     d="M12.5 18.7C9.1 16 6.3 13.7 6.3 10.7 6.3 8.7 7.8 7.3 9.6 7.3 10.9 7.3 12 8 12.5 9.2 13 8 14.1 7.3 15.4 7.3 17.2 7.3 18.7 8.7 18.7 10.7 18.7 13.7 15.9 16 12.5 18.7Z"
                     fill="none"
@@ -161,14 +149,14 @@ export const ZALO_GLYPHS: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
             <>
                 <defs>
                     <linearGradient id={PICTURE_PAINT_ID} x1="0" y1="0" x2="0" y2="1">
-                        <stop className={GLYPH_INK.sun} offset="0" stopColor="currentColor" />
-                        <stop className={GLYPH_INK.dusk} offset="1" stopColor="currentColor" />
+                        <stop className={ZALO_INK.sun} offset="0" stopColor="currentColor" />
+                        <stop className={ZALO_INK.dusk} offset="1" stopColor="currentColor" />
                     </linearGradient>
                 </defs>
                 <rect x="0.3" y="0.3" width="24.4" height="22.4" rx="4.5" fill={`url(#${PICTURE_PAINT_ID})`} />
-                <circle className={GLYPH_INK.white} cx="5.3" cy="5.4" r="2.2" fill="currentColor" />
+                <circle className={ZALO_INK.white} cx="5.3" cy="5.4" r="2.2" fill="currentColor" />
                 <path
-                    className={GLYPH_INK.white}
+                    className={ZALO_INK.white}
                     d="M4.7 20.4C3.1 20.4 2.2 19 2.2 17 2.2 14.7 3.7 13 5.5 13 7 13 7.7 13.9 9 13.9 11.1 13.9 12.3 10.5 15.7 10.5 18.2 10.5 19 12.5 20 13.6 21 14.7 22.8 15 22.8 17.3 22.8 19.2 21.7 20.4 20.1 20.4Z"
                     fill="currentColor"
                 />
@@ -180,7 +168,7 @@ export const ZALO_GLYPHS: Readonly<Record<ZaloGlyphName, GlyphDrawing>> = {
         height: 23,
         shapes: (
             <path
-                className={GLYPH_INK.sent}
+                className={ZALO_INK.sent}
                 d="M1.5 1.3 24 11.5 1.5 21.7 5 12.8 15.5 11.5 5 10.2Z"
                 fill="currentColor"
             />

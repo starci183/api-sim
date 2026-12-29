@@ -1,10 +1,10 @@
-import type { GlyphDrawing } from "./drawing"
+import type { GlyphDrawing } from "@/modules/types"
 
-/** The names of the glyphs below. */
-export type BankGlyphName = "bank/back" | "bank/send" | "bank/scan" | "bank/check"
+/** The names of these glyphs. */
+export type BankGlyphName = `bank/${"back" | "send" | "scan" | "check"}`
 
 /** The glyphs of the bank app and of the SePay list. */
-export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
+export const BankGlyphs: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
     "bank/back": { width: 11, height: 18, stroke: 2, shapes: <path d="M9.5 1.5 2 9l7.5 7.5" /> },
     "bank/send": { width: 28, height: 28, stroke: 2, shapes: <path d="M5 14h17m-6-7 7 7-7 7" /> },
     "bank/scan": {

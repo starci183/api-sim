@@ -90,7 +90,7 @@ export type {
     McpSetupView,
     McpToolsView,
 } from "./mcp"
-export type { PhoneScreen, SidedMessage } from "./phone"
+export type { GlyphDrawing, PhoneScreen, SidedMessage } from "./phone"
 export type {
     MetaChatApp,
     MetaPhoneConversation,

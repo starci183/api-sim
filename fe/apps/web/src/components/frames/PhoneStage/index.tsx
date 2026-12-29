@@ -8,7 +8,9 @@ interface PhoneStageProps {
     readonly fit: "pane" | "width"
     /** The button at the phone that opens it over the whole window. */
     readonly tools?: ReactNode
-    /** What stands beside the phone while it is over the whole window; never seen before that. */
+    /** The stories to play, before the phone while it is over the whole window; never seen before that. */
+    readonly stories?: ReactNode
+    /** What stands after the phone while it is over the whole window; never seen before that. */
     readonly beside?: ReactNode
     readonly children: ReactNode
 }
@@ -27,6 +29,7 @@ export const PhoneStage = (props: PhoneStageProps): ReactElement => (
                 </div>
             </div>
             {props.tools === undefined ? null : <div className={PHONE_STAGE.tools}>{props.tools}</div>}
+            {props.stories === undefined ? null : <div className={PHONE_STAGE.stories}>{props.stories}</div>}
             {props.beside === undefined ? null : <div className={PHONE_STAGE.beside}>{props.beside}</div>}
         </div>
     </Fragment>

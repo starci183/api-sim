@@ -51,11 +51,11 @@ const PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     tiktok: <TikTokPhone />,
 }
 
-/** Three columns where there is room; then the phone beside one column; then the phone alone, with two buttons that open the rest over it. */
+/** Three columns where there is room; then the phone beside one column, whose two panes share the height and scroll each on its own, so the whole phone is seen in a low window too; then the phone alone, with two buttons that open the rest over it. */
 const PANES = {
     areas: { base: ["openers", "main"], medium: ["main cast", "main traffic"], wide: ["cast main traffic"] },
     columns: { base: ["fill"], medium: ["fill", "list"], wide: ["list", "fill", "standard"] },
-    rows: { base: ["auto", "fill"], medium: ["auto", "fill"], wide: ["fill"] },
+    rows: { base: ["auto", "fill"], medium: ["fill", "fill"], wide: ["fill"] },
 } as const
 
 /** The name beside the logo, then the two tabs. */
@@ -82,8 +82,8 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
     return (
         <Page chrome="panes" header={headOf(props.header)}>
             <PaneGrid label={props.header.title} {...PANES}>
-                <Pane area="cast" content="full" scroll label={props.words.cast}>
-                    <PaneSection gap="section">
+                <Pane area="cast" content="full">
+                    <PaneSection gap="section" scroll={{ label: props.words.cast }}>
                         {screens === null ? null : <Screens screens={screens} />}
                         <PreviewCast vendor={vendor} quick={quick} />
                     </PaneSection>
@@ -109,8 +109,8 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                         <VendorOtherDrawer vendor={vendor} />
                     </PaneSection>
                 </Pane>
-                <Pane area="traffic" content="full" scroll label={props.words.traffic}>
-                    <PaneSection gap="section">
+                <Pane area="traffic" content="full">
+                    <PaneSection gap="section" scroll={{ label: props.words.traffic }}>
                         <WebhookNotice vendor={vendor} />
                         <PreviewTraffic vendor={vendor} calls={calls} />
                         <VendorScenario vendor={vendor} isCompact />
