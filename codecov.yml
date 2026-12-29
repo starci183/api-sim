@@ -39,6 +39,7 @@ component_management:
       paths:
         - "be/src/modules/domain/access-keys/**"
         - "be/src/modules/domain/google/**"
+        - "be/src/modules/domain/haravan/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
         - "be/src/modules/domain/mcp/**"
@@ -62,6 +63,7 @@ component_management:
       paths:
         - "be/src/modules/domain/access-keys/**"
         - "be/src/modules/domain/google/**"
+        - "be/src/modules/domain/haravan/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
         - "be/src/modules/domain/mcp/**"
