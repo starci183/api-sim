@@ -45,7 +45,11 @@ export class SimulationStoreService implements OnApplicationShutdown {
         private readonly seed: VendorSeedService,
     ) {
         this.document = this.load()
-        for (const vendor of registry.all()) this.document.vendors[vendor.id] ??= seed.fresh(vendor)
+        for (const vendor of registry.all()) {
+            const saved = this.document.vendors[vendor.id]
+            if (saved) seed.complete(vendor, saved)
+            else this.document.vendors[vendor.id] = seed.fresh(vendor)
+        }
         this.touch()
     }
 

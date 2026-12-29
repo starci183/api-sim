@@ -230,7 +230,7 @@ const VENDORS = [
         list: "GOOGLE_ACTIONS",
         seedFile: "google-seed.policy.ts",
         seed: "googleSeed",
-        count: 6,
+        count: 8,
     },
     {
         id: "tiktok",
@@ -367,6 +367,8 @@ const NEEDS_THE_APP = new Set([
     "zalo.template-delivered",
 ])
 
+/** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it. */
+const DONE_BY: ReadonlyMap<string, string> = new Map([["google.reviews-delete", "p-binh"]])
 for (const [id, entry] of real) {
     await test(`${id}: every id field offers what the vendor holds, and no example sentence is ever filled in`, () => {
         const fields = fieldsOf(entry.form)
@@ -389,7 +391,7 @@ for (const [id, entry] of real) {
                 assert.ok(
                     Object.values(fill(id, { ...entry.seed(), ...EMPTY_LISTS }).problems).includes("nothingToChoose"),
                 )
-            else await accept(id, entry.seed())
+            else await accept(id, entry.seed(), {}, DONE_BY.get(id))
         },
     )
 }
