@@ -119,6 +119,8 @@ export interface VendorAccountField {
     readonly refusal: string
     /** True when no two shops may hold the same value. */
     readonly isIdentity: boolean
+    /** True for a value nobody can read again; the shop only says whether it is set. */
+    readonly isSecret: boolean
 }
 
 /** The account a shop has at a vendor: what it shows of the shop, and what it calls the account by. */

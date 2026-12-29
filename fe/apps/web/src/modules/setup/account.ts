@@ -1,5 +1,12 @@
 import { PROFILE_FIELD_KINDS, shopPictureUrl, type ProfileFieldName } from "@/modules/config"
-import type { SetupGroup, SetupRow, Shop, ShopPlaceAccount, SimulationVendorView } from "@/modules/types"
+import type {
+    SetupGroup,
+    SetupRow,
+    Shop,
+    ShopPlaceAccount,
+    SimulationVendorView,
+    VendorAccountField,
+} from "@/modules/types"
 import { accountRows, settingRow, setupRowId, shownSettingFields, type SetupWords } from "./rows"
 
 /** True for a name the web can show and change as part of a shop's profile. */
@@ -33,12 +40,19 @@ const shownGroup = (words: SetupWords, place: ShopPlaceAccount, view: Simulation
     return { id: "shown", title: words.t("sections.shown"), rows: names.map((name) => shownRow(words, place, name)) }
 }
 
+/** What a row says of one value: the value itself, or of a secret only whether it is set. */
+const fieldValue = (words: SetupWords, place: ShopPlaceAccount, field: VendorAccountField): string => {
+    if (field.isSecret) return words.t(place.secrets[field.key] === true ? "secretSet" : "secretNone")
+    const value = place.fields[field.key] ?? ""
+    return value === "" ? words.t("empty") : value
+}
+
 /** The codes and keys the vendor calls the account by. */
 const fieldRows = (words: SetupWords, place: ShopPlaceAccount, view: SimulationVendorView): ReadonlyArray<SetupRow> =>
-    (view.accountForm?.fields ?? []).map(({ key }) => ({
-        id: setupRowId.field(key),
-        title: words.labelOf(key),
-        value: (place.fields[key] ?? "") === "" ? words.t("empty") : (place.fields[key] ?? ""),
+    (view.accountForm?.fields ?? []).map((field) => ({
+        id: setupRowId.field(field.key),
+        title: words.labelOf(field.key),
+        value: fieldValue(words, place, field),
         command: words.t("change"),
     }))
 

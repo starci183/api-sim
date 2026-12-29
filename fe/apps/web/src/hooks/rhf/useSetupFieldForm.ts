@@ -6,6 +6,7 @@ import { useMemo } from "react"
 import { useForm, type UseFormReturn } from "react-hook-form"
 import { z } from "zod"
 import { SHOP_LIMITS } from "@/modules/config"
+import type { SetupOwnRule } from "@/modules/types"
 
 /** What a person types to change one value. */
 export interface SetupFieldValues {
@@ -38,12 +39,6 @@ const ruleOf = (field: string, message: (key: string) => string) => {
     return z.string()
 }
 
-/** A form a vendor declares for one of its values. */
-export interface SetupOwnRule {
-    readonly pattern: string
-    readonly message: string
-}
-
 /** The form of the small dialog that changes one value of a tab. */
 export const useSetupFieldForm = (
     field: string,
@@ -58,7 +53,14 @@ export const useSetupFieldForm = (
                     value:
                         own === undefined
                             ? ruleOf(field, t)
-                            : z.string().trim().regex(new RegExp(own.pattern), own.message),
+                            : z
+                                  .string()
+                                  .trim()
+                                  .refine(
+                                      (typed) =>
+                                          (own.isOptional && typed === "") || new RegExp(own.pattern).test(typed),
+                                      own.message,
+                                  ),
                     number: z.string(),
                     holder: z.string().max(SHOP_LIMITS.holder, t("long")),
                 })

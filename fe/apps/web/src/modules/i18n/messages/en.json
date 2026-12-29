@@ -1920,7 +1920,9 @@
       },
       "webhookByCall": "The app registers it with an API call. Registered now: {url}",
       "webhookByCallNone": "The app registers it with an API call. No address is registered yet.",
-      "seeInPreview": "View in Preview"
+      "seeInPreview": "View in Preview",
+      "secretSet": "Set",
+      "secretWriteOnly": "It cannot be read back once saved. Save it empty to remove it."
     }
   },
   "phones": {

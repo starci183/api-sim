@@ -35,6 +35,8 @@ export interface ShopBankAccount {
 /** A shop's account at a vendor that declares the form of one: what it shows, and what the vendor calls it by. */
 export interface ShopPlaceAccount extends ShopAccount {
     readonly fields: Readonly<Record<string, string>>
+    /** Whether each secret of the account is set, by key. */
+    readonly secrets: Readonly<Record<string, boolean>>
 }
 
 /** One invented shop. `name` is what the simulator calls it; no customer sees it. */
@@ -200,4 +202,12 @@ export interface AccountCardView {
     readonly logo: string
     readonly previewLabel: string
     readonly previewHref: string
+}
+
+/** A form a vendor declares for one of its values. */
+export interface SetupOwnRule {
+    readonly pattern: string
+    readonly message: string
+    /** True where saving nothing takes the value away. */
+    readonly isOptional: boolean
 }

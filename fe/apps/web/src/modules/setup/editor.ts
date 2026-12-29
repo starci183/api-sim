@@ -1,6 +1,7 @@
 import { PROFILE_FIELD_KINDS, SHOP_BANKS, toStoredPhone, type ProfileFieldName, type ShopPlace } from "@/modules/config"
 import type {
     SetupEditorKind,
+    SetupOwnRule,
     Shop,
     ShopBankAccountChange,
     SimulationSettingField,
@@ -68,7 +69,9 @@ const declaredTargetOfRow = (
     }
     const field = view?.accountForm?.fields.find((each) => kind === "field" && each.key === name)
     if (field === undefined) return null
-    return { target: { kind: "field", field }, values: { ...NO_SETUP_VALUES, value: place.fields[name] ?? "" } }
+    // a secret is never read back: its editor starts empty
+    const value = field.isSecret ? "" : (place.fields[name] ?? "")
+    return { target: { kind: "field", field }, values: { ...NO_SETUP_VALUES, value } }
 }
 
 /** What a row's command edits, with what stands there now. */
@@ -133,16 +136,30 @@ export interface EditorHead {
     readonly kind: SetupEditorKind
 }
 
+/** The editor of what the vendor calls the account by; a secret is typed hidden and says it cannot be read back. */
+const headOfField = (words: SetupWords, field: VendorAccountField): EditorHead => {
+    const note = words.noteOf(field.key)
+    const hint = note === "" && field.isSecret ? words.t("secretWriteOnly") : note
+    return { title: words.labelOf(field.key), hint, kind: field.isSecret ? "secret" : "text" }
+}
+
+/** The form a vendor declares for the value being edited, or nothing where the web's own rule holds. */
+export const ownRuleOf = (words: SetupWords, target: SetupTarget | null): SetupOwnRule | undefined =>
+    target?.kind === "field"
+        ? {
+              pattern: target.field.pattern,
+              message: words.refusalOf(target.field),
+              isOptional: target.field.isSecret,
+          }
+        : undefined
+
 /** The heading, the hint and the kind of the editor of one target. */
 export const titleOfTarget = (words: SetupWords, target: SetupTarget): EditorHead => {
     if (target.kind === "webhook") return { title: words.t("webhook"), hint: words.t("webhookHint"), kind: "text" }
     if (target.kind === "bank") {
         return { title: words.t(target.id === "" ? "addAccount" : "editAccount"), hint: "", kind: "bank" }
     }
-    if (target.kind === "field") {
-        const { key } = target.field
-        return { title: words.labelOf(key), hint: words.noteOf(key), kind: "text" }
-    }
+    if (target.kind === "field") return headOfField(words, target.field)
     if (target.kind === "shown") {
         const kind = PROFILE_FIELD_KINDS[target.field]
         return {

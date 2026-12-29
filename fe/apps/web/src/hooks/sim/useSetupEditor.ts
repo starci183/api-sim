@@ -18,6 +18,7 @@ import {
     choicesOfTarget,
     isTargetRemovable,
     NO_SETUP_VALUES,
+    ownRuleOf,
     pictureSentence,
     profileOfRow,
     targetOfRow,
@@ -122,9 +123,7 @@ export const useSetupEditor = (
     const [start, setStart] = useState<SetupValues>(NO_SETUP_VALUES)
     const [fault, setFault] = useState("")
     const field = target?.kind === "profile" || target?.kind === "shown" ? target.field : (target?.kind ?? "")
-    const own =
-        target?.kind === "field" ? { pattern: target.field.pattern, message: words.refusalOf(target.field) } : undefined
-    const form = useSetupFieldForm(field, start, own)
+    const form = useSetupFieldForm(field, start, ownRuleOf(words, target))
     const typed = useWatch({ control: form.control })
     const { errors } = form.formState
 

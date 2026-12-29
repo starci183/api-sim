@@ -10,6 +10,7 @@ export {
     type SetupValues,
     banksWith,
     profileValueToSend,
+    ownRuleOf,
 } from "./editor"
 export { connectionOf } from "./connection"
 export { declaredGroups } from "./account"

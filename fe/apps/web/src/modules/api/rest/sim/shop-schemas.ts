@@ -16,7 +16,11 @@ const account = z.object({
 })
 
 // a declared account keeps no link name, which the older places do
-const placeAccount = account.extend({ handle: z.string().default(""), fields: z.record(z.string(), z.string()) })
+const placeAccount = account.extend({
+    handle: z.string().default(""),
+    fields: z.record(z.string(), z.string()),
+    secrets: z.record(z.string(), z.boolean()).default({}),
+})
 
 const bankAccount = z.object({
     id: z.string(),

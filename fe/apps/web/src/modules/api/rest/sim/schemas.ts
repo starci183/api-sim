@@ -41,7 +41,13 @@ const traits = {
         .object({
             shows: z.array(z.string()),
             fields: z.array(
-                z.object({ key: z.string(), pattern: z.string(), refusal: z.string(), isIdentity: z.boolean() }),
+                z.object({
+                    key: z.string(),
+                    pattern: z.string(),
+                    refusal: z.string(),
+                    isIdentity: z.boolean(),
+                    isSecret: z.boolean().default(false),
+                }),
             ),
         })
         .nullable(),

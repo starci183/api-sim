@@ -104,6 +104,7 @@ export type {
     ShopChange,
     ShopChoice,
     AccountCardView,
+    SetupOwnRule,
     ShopMenuWords,
     ShopPlaceAccount,
     ShopPlaceChange,
