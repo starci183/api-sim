@@ -1720,7 +1720,16 @@
         "message": "App answered the customer",
         "write": "App wrote to Meta",
         "remove": "App removed something at Meta",
-        "read": "App read data"
+        "read": "App read data",
+        "typing": "App is typing",
+        "seen": "App has seen it",
+        "picture": "App sent a picture",
+        "buttons": "App sent buttons",
+        "post": "App published a post",
+        "comment": "App replied to a comment",
+        "profile": "App read a customer's profile",
+        "hide": "App hid or showed a comment",
+        "subscribe": "App subscribed to webhooks"
       }
     },
     "screens": {

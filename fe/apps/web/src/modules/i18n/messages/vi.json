@@ -1717,10 +1717,19 @@
         "permission": "App mở trang xin quyền"
       },
       "meta": {
-        "message": "App đã trả lời khách",
+        "message": "App trả lời khách",
         "write": "App đã gửi lệnh tới Meta",
         "remove": "App đã xoá trên Meta",
-        "read": "App đã đọc dữ liệu"
+        "read": "App đã đọc dữ liệu",
+        "typing": "App đang gõ",
+        "seen": "App đã xem",
+        "picture": "App gửi ảnh",
+        "buttons": "App gửi nút bấm",
+        "post": "App đăng bài",
+        "comment": "App trả lời bình luận",
+        "profile": "App đọc hồ sơ khách",
+        "hide": "App ẩn hoặc hiện bình luận",
+        "subscribe": "App đăng ký nhận webhook"
       }
     },
     "screens": {
