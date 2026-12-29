@@ -675,11 +675,11 @@
 /* the page of banks */
 .bank-acb .acb-banks {
     position: absolute;
-    inset: 0;
+    inset: 44px 0 0;
     z-index: 3;
     display: flex;
     flex-direction: column;
-    padding-top: 50px;
+    padding-top: 6px;
     background: #f6f7fb;
 }
 
@@ -864,5 +864,18 @@
 }
 
 .bank-acb .bank-phone__pad-done {
+    color: #0070ff;
+}
+
+.bank-acb .acb-home__other {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.bank-acb .acb-home__art {
+    align-self: center;
+    width: 70px;
+    height: 56px;
     color: #0070ff;
 }

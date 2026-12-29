@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankArt, type BankArtName } from "@/components/leaves/BankArt"
 import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
 import type { BankAct, BankActions, BankView } from "@/modules/types"
 import { ACB_HOME } from "./classNames"
@@ -16,7 +17,11 @@ const SERVICES: ReadonlyArray<readonly [string, PhoneGlyphName]> = [
 ]
 
 /** The cards of the sideways row under the services. */
-const OTHERS = ["other_pay", "other_shop", "other_video"] as const
+const OTHERS: ReadonlyArray<readonly [string, BankArtName]> = [
+    ["other_pay", "phone"],
+    ["other_shop", "shop"],
+    ["other_video", "video"],
+]
 
 /** The places of the bar, and what each does; the middle one sends money. */
 const BAR: ReadonlyArray<readonly [BankAct | "home", PhoneGlyphName]> = [
@@ -121,8 +126,9 @@ export const BankAcbHome = (props: BankAcbHomeProps): ReactElement => {
                 </div>
                 <b className={ACB_HOME.head}>{view.words.own.otherServices}</b>
                 <div className={ACB_HOME.others}>
-                    {OTHERS.map((name) => (
+                    {OTHERS.map(([name, art]) => (
                         <button key={name} type="button" className={ACB_HOME.other} onClick={() => on.act("more")}>
+                            <BankArt name={art} place={ACB_HOME.art} />
                             {view.words.own[name]}
                         </button>
                     ))}

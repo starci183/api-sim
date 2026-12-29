@@ -142,7 +142,9 @@
 .bank-bidv .bidv-home__banner {
     display: flex;
     flex: none;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
     box-sizing: border-box;
     width: 270px;
     height: 104px;
@@ -782,5 +784,12 @@
 }
 
 .bank-bidv .bank-phone__pad-done {
+    color: #015354;
+}
+
+.bank-bidv .bidv-home__art {
+    align-self: flex-end;
+    width: 52px;
+    height: 42px;
     color: #015354;
 }

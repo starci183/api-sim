@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankArt } from "@/components/leaves/BankArt"
 import { BankLogo } from "@/components/leaves/BankLogo"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
@@ -60,8 +61,12 @@ export const BankBidvHome = (props: BankBidvHomeProps): ReactElement => (
             </button>
         </div>
         <div className={BIDV_HOME.banners}>
-            <p className={BIDV_HOME.banner}>{props.view.words.banner}</p>
+            <p className={BIDV_HOME.banner}>
+                <BankArt name="coins" place={BIDV_HOME.art} />
+                {props.view.words.banner}
+            </p>
             <button type="button" className={BIDV_HOME.banner} onClick={() => props.on.act("scan")}>
+                <BankArt name="code" place={BIDV_HOME.art} />
                 {props.view.words.scanHint}
             </button>
         </div>

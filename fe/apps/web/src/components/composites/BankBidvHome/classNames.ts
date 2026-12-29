@@ -12,5 +12,6 @@ export const BIDV_HOME = {
     send: "bidv-home__send",
     banners: "bidv-home__banners",
     banner: "bidv-home__banner",
+    art: "bidv-home__art",
     dots: "bidv-home__dots",
 } as const

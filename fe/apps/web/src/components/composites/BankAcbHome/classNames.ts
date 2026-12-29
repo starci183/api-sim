@@ -13,6 +13,7 @@ export const ACB_HOME = {
     services: "acb-home__services",
     others: "acb-home__others",
     other: "acb-home__other",
+    art: "acb-home__art",
     bar: "acb-bar",
     item: "acb-bar__item",
     send: "acb-bar__send",
