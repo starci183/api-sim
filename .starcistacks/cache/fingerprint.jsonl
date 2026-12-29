@@ -20,9 +20,9 @@
 {"name":"file:fe/tsconfig.json","sha256":"b8e1cb6f05a72d5e193b5a55718f11a148e7e39eb0015a759aa9d525492579d3"}
 {"name":"file:hfs.json","sha256":"1b5b231aee61903858423f86f39b8f0da90c249b86d75b71a4f80b4e70202d04"}
 {"name":"file:sonar-project.properties","sha256":"782bd6fbfe7cba74024e4e9758cb1f5603cace7d8aa55838e50372b9dd6a7eef"}
-{"name":"hfs","sha256":"2fffa2e4ff2c41e261f384643cc4fabd0184902d4910c2ac2b0647608a45e93a"}
-{"name":"hfs:canon-pins","sha256":"70aa20fe8d2bf3a93968b0ef86bcd692a5594d9579fe3c984ab054dcc0de4043"}
-{"name":"judge:lint","sha256":"3711f0942cb1f9b53775e47f6fd4791b887f98c506182d4d24088fe518e38f4c"}
+{"name":"hfs","sha256":"2486dc88cb7d1a585a47e4d1d050378cc9e356454d8a7dd5c0250f2ae23f21f7"}
+{"name":"hfs:canon-pins","sha256":"0f13aa9aafb127f41662da6ab7c9a9c875a405426dcc33bb5af9da15ee7d1467"}
+{"name":"judge:lint","sha256":"f010d7851df4ae66a342af1f2f32f69babd2d62785e367102d49cd8c23fd1986"}
 {"name":"lock:format","sha256":"275d51588fe77bd48bc71d50a0fee3ba59de74b5b462fb49d464a1569040b0ba"}
 {"name":"lock:lint","sha256":"0a001fb635f89ef962a8b4f44b55c19e45932dc50318b4e60b061f118041264d"}
 {"name":"lock:test","sha256":"fc0d8f8c77f6ff0d4cd2ca3bb281010b0d1ecc13107eb4da5ded210bfeb2a93e"}
@@ -33,8 +33,8 @@
 {"name":"pkg:@starci/eslint-canon-fe","sha256":"b202eea79006c2f7d39b2e48c22db036093225cbc90218a7839d2b5ca25fa7bb"}
 {"name":"pkg:@starci/eslint-grammar","sha256":"1da80a25824cace6894e9d1c886775e659261a704fc5bbf9bfa4525b9d14e3cc"}
 {"name":"pkg:@starci/grammar","sha256":"d48a88f78396fab0d264f39a4b681b3ddf82e3859c06d88a666f00c96df1fda5"}
-{"name":"pkg:@starci/hfs","sha256":"5689efa137bc7be7e92f501ea376ebcee15def2fc6001aacc6cc078012e56d4d"}
-{"name":"pkg:@starci/hfs:canon-pins","sha256":"70aa20fe8d2bf3a93968b0ef86bcd692a5594d9579fe3c984ab054dcc0de4043"}
+{"name":"pkg:@starci/hfs","sha256":"ed5908d7da9408e3e340a865c5b8dd00a8bcdae6e178f684fa57c6c5dc29cf0a"}
+{"name":"pkg:@starci/hfs:canon-pins","sha256":"0f13aa9aafb127f41662da6ab7c9a9c875a405426dcc33bb5af9da15ee7d1467"}
 {"name":"pkg:@starci/jest-preset","sha256":"e127f22905cf00dca0a07e285357c1551d5f311274593f097713450484e485c1"}
 {"name":"pkg:@starci/mail","sha256":"065bcfae2e2f51a4699dbc3b7c9b6f719a10964a597e29c95a8e6fbfaef3701e"}
 {"name":"pkg:@starci/nest-kit","sha256":"ba1c1252bc7a35a1ceca1bbccb02a17d4795d30a73a01089f920660de5b1794d"}

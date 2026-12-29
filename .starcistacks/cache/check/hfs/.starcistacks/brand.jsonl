@@ -1,7 +1,7 @@
-{"data":{},"findings":[],"hash":"a3b1fd70aa4ffa2126149b09b24a46da1ad629d1761409454bd88f3848042f39","path":".starcistacks/brand/brand.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"d04d18e39ab5a07db28c4e3b4421fec9aec81b20a2fb8a6547ad0ec4bd0a0f82","path":".starcistacks/brand/illustration.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"94067abf5a3341c55c1b0cfdb96f3b0572c6f33fe8703e5df8adceef9480a483","path":".starcistacks/brand/illustration.yaml","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"0a45d28b87608b3910e388f283439ef4ea56a76d22e93efd2c74042136d44577","path":".starcistacks/brand/media.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"66a6ca6c9e8cbe8b59b61397d06bf7599b212cec0b8d283b8786ea2fe035b1ac","path":".starcistacks/brand/media.yaml","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"17ade9e6c726dcd751af5d85aa13d0bc448bc0b1e55f4036f1e1b2a43873f64d","path":".starcistacks/brand/references/.gitkeep","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"5a341aeb66a6bf4b70defec46939acdd297d7712651b4a783fde5055ea0fc232","path":".starcistacks/brand/shots/not-found.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"efe1b9cef078e3eab99e3a85274f2f234997b26da22ddbbe64070b0c928e1fea","path":".starcistacks/brand/brand.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e25cb021bb0de30498c38a90af82b16e7789d44c2b170766fd1f913bc145ebb0","path":".starcistacks/brand/illustration.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"72d400abca0944bbfa5f65f33a720eef29786b072b7ebade726aaefb82baec18","path":".starcistacks/brand/illustration.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"daece020dee8469c6f86f0d4b48e8b6a7b6d7fc5b964f00699b7499cc439f427","path":".starcistacks/brand/media.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"02c6ff830d355fb3365da3aedda1c39859d6411d7c1aaa5ce06356cf5120c9ef","path":".starcistacks/brand/media.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"b756ca2aa3789a5f1f3b9acfc3c1d689a2757bda32d658ad1cc0fa5bcb252da4","path":".starcistacks/brand/references/.gitkeep","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"8a160f62bbf649dd1440fef858261b73e8916395842af10100b8ceec12f7989a","path":".starcistacks/brand/shots/not-found.yaml","step":"file-rules","under":"268530574616a3da"}
