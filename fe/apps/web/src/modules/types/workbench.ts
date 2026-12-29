@@ -11,6 +11,8 @@ export interface VendorScreenTab {
 
 /** The head of a vendor page: its name and its screens as tabs. */
 export interface VendorHeader {
+    /** The heading over the phone beside the settings. */
+    readonly previewTitle: string
     readonly vendor: VendorId
     readonly title: string
     readonly tabsLabel: string

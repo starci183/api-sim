@@ -5,7 +5,7 @@ import type { ReactElement } from "react"
 import { useLanguage } from "@/hooks/i18n"
 import { useAccount } from "@/hooks/sim"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
-import { docsHref } from "@/modules/config"
+import { docsHref, personToneOf } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
 import { SiteMoreDrawerBase } from "./component"
 
@@ -29,6 +29,7 @@ export const SiteMoreDrawer = (): ReactElement => {
                 personHref: APP_ROUTES.profiles,
                 personNow: profile === undefined ? t("noPerson") : t("personNow", { name: profile.name }),
                 personName: profile?.name ?? t("noPerson"),
+                personTone: personToneOf(profile?.color),
                 docs: t("docs"),
                 docsHref: docsHref(useLocale()),
                 languageLabel: t("language"),

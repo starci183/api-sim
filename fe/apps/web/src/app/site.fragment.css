@@ -1,13 +1,69 @@
 /* What the simulated vendor phones share: the phone round an app, and the colours of their pictures. */
-/* The screen of an iPhone of 414 by 896 points: what the system draws round an app. One point is one pixel. */
+/* Where a phone stands. It is always laid out at 390 by 780 and scaled as a whole into the room there is, up to its own size. */
+.site-stage {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    container-type: size;
+}
+
+/* A phone that stands aside, since the simulator does not answer, leaves its place to the words about it. */
+.site-stage:has(> * > .site-stage__phone:empty) {
+    display: none;
+}
+
+.site-stage[data-fit="width"] {
+    width: 390px;
+    max-width: 100%;
+    container-type: inline-size;
+}
+
+/* The tangent of the angle between two lengths is their ratio as a plain number, which a scale needs. */
+.site-stage__place {
+    --site-scale: min(1, tan(atan2(100cqw, 390px)), tan(atan2(100cqh, 780px)));
+
+    width: calc(390px * var(--site-scale));
+    height: calc(780px * var(--site-scale));
+}
+
+.site-stage[data-fit="width"] .site-stage__place {
+    --site-scale: min(1, tan(atan2(100cqw, 390px)));
+}
+
+.site-stage__phone {
+    width: 390px;
+    height: 780px;
+    transform: scale(var(--site-scale));
+    transform-origin: 0 0;
+}
+
+/* On a white pane a light phone needs its edge. */
+.site-stage[data-fit="pane"] .site-ios {
+    box-shadow: 0 0 0 1px #d9dde2;
+}
+
+/* On a small screen the phone takes the width, and one scrolls to its foot. */
+@media (max-width: 47.9375rem) {
+    .site-stage[data-fit="pane"] {
+        place-items: start center;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .site-stage[data-fit="pane"] .site-stage__place {
+        --site-scale: min(1, tan(atan2(100cqw, 390px)));
+    }
+}
+
+/* What the system of an iPhone draws round an app. One point is one pixel. */
 .site-ios {
-    container: site-ios / inline-size;
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 414px;
-    max-width: 100%;
-    height: 896px;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     border-radius: 40px;
     font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "Segoe UI", sans-serif;

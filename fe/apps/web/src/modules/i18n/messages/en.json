@@ -94,8 +94,7 @@
         "crm": "Accounting and CRM"
       },
       "collapse": "Shrink the menu",
-      "expand": "Widen the menu",
-      "sampleShop": "Tiệm Mẫu"
+      "expand": "Widen the menu"
     },
     "code": {
       "copy": "Copy",
@@ -344,7 +343,7 @@
       "home": "Back to Overview"
     },
     "status": {
-      "forbidden": "The simulator refused this request",
+      "forbidden": "api-sim refused this request",
       "error": "The control API did not answer",
       "retry": "Try again"
     },
@@ -487,6 +486,106 @@
         "videoList": "See your list of videos",
         "videoPublish": "Post videos to your profile",
         "videoUpload": "Upload videos to your drafts"
+      }
+    },
+    "shop": {
+      "trigger": "Change shop, now showing {name}",
+      "menu": "Shop",
+      "list": "Shops",
+      "commandsLabel": "Shop actions",
+      "commands": {
+        "add": "Add shop",
+        "rename": "Rename",
+        "remove": "Delete shop",
+        "load": "Load from file",
+        "save": "Download",
+        "link": "Copy a link that opens only this shop",
+        "linkCopied": "Link copied"
+      },
+      "close": "Close",
+      "nameLabel": "Shop name",
+      "nameError": "Enter a name of 1 to 60 characters.",
+      "add": {
+        "title": "Add shop",
+        "description": "A new shop has its own keys at every vendor and no data yet.",
+        "save": "Add"
+      },
+      "rename": {
+        "title": "Rename shop",
+        "description": "Only api-sim uses this name; customers do not see it.",
+        "save": "Save"
+      },
+      "remove": {
+        "title": "Delete {name}?",
+        "description": "The keys, webhooks, messages, posts and transactions of this shop at every vendor go with it. This cannot be undone.",
+        "last": "At least one shop must remain.",
+        "confirm": "Delete shop",
+        "cancel": "Keep it"
+      },
+      "save": {
+        "title": "Download",
+        "description": "Saves every shop, the played people and the data as a file that can be loaded again.",
+        "withKeys": "Include keys and webhook addresses",
+        "warning": "A file with keys is private: whoever holds it can call as your app. Do not send it to others.",
+        "save": "Download file"
+      },
+      "load": {
+        "title": "Load from file",
+        "description": "The file replaces everything: shops, played people and all data. Shops that are not in the file are deleted.",
+        "pick": "Choose file",
+        "pickLabel": "World file (JSON)",
+        "load": "Replace everything with this file",
+        "tooBig": "The file is larger than 8 MB.",
+        "notJson": "The file is not valid JSON.",
+        "summary": "The file is valid: {shops} shops, {people} people, {posts} posts, {conversations} conversations, {transactions} transactions.",
+        "broken": "The file has {count, number} problems and was not loaded."
+      },
+      "unknown": {
+        "title": "No such shop",
+        "description": "This link leads to a shop that was deleted, or the address is mistyped. Ask whoever sent it for a new one.",
+        "close": "Close"
+      },
+      "toast": {
+        "createFailed": "The shop was not added",
+        "created": "Shop added",
+        "changeFailed": "Not saved",
+        "changed": "Saved",
+        "removeFailed": "The shop was not deleted",
+        "removed": "Shop deleted",
+        "checkFailed": "The file was not checked",
+        "loadFailed": "The file was not loaded",
+        "loaded": "Everything was replaced by the file",
+        "saveFailed": "The file was not downloaded"
+      },
+      "problems": {
+        "required": "A required field is missing.",
+        "type": "Wrong kind of value, expected {expected}.",
+        "short": "Too short, at least {min}.",
+        "long": "Too long, at most {max}.",
+        "small": "Too small, at least {min}.",
+        "large": "Too large, at most {max}.",
+        "few": "Too few entries, at least {min}.",
+        "many": "Too many entries, at most {max}.",
+        "choice": "Not one of the allowed values: {allowed}.",
+        "form": "Wrong format.",
+        "unknown": "There is no field named {name}.",
+        "version": "Wrong file version, expected {allowed}.",
+        "double": "Used twice: {value}.",
+        "no-person": "There is no person {value}.",
+        "no-picture": "There is no picture {value}.",
+        "no-account": "There is no account {value}.",
+        "not-a-picture": "Not a PNG, JPEG or WebP picture.",
+        "too-heavy": "The picture is heavier than 1 MB.",
+        "too-small": "The picture is too small.",
+        "too-large": "The picture is too large.",
+        "time": "The time is written wrong.",
+        "future": "The time is in the future.",
+        "place": "This place is not simulated yet: {value}.",
+        "empty": "Left empty.",
+        "phone": "Not a valid Vietnamese phone number.",
+        "balance": "The balance does not match the transactions.",
+        "key": "The key {name} is wrong.",
+        "key-taken": "Another shop already uses this key."
       }
     }
   },
@@ -727,7 +826,7 @@
       "settings": "Settings",
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
-      "errorHint": "The simulator does not answer. Check that it is running, then try again.",
+      "errorHint": "api-sim does not answer. Check that it is running, then try again.",
       "empty": "Nothing yet",
       "actionsError": "The actions could not be read"
     },
@@ -1481,9 +1580,9 @@
           "body": "Your app's answer is not what the vendor expects",
           "timeout": "Your app answered too slowly",
           "connection": "Your app could not be reached",
-          "refused": "The simulator does not send to this address"
+          "refused": "api-sim does not send to this address"
         },
-        "next": "{vendor} sends it again at {time}, simulated time.",
+        "next": "{vendor} sends it again at {time}, api-sim's time.",
         "left": "{count} more by {vendor}'s schedule.",
         "leftGuess": "{count} more by api-sim's own schedule, since {vendor} publishes none.",
         "spent": "{vendor} will not send it again.",
@@ -1716,7 +1815,7 @@
       "needed": "Write the address before saving."
     },
     "clock": {
-      "title": "Simulated time and data",
+      "title": "Time and data",
       "summary": "{time}, {speed}",
       "unread": "Reading the time",
       "summaryReal": "retries at real speed",
@@ -1724,7 +1823,7 @@
       "speed": "Retry speed",
       "real": "As real",
       "fast": "60 times faster",
-      "time": "Simulated time {time}",
+      "time": "The time in api-sim: {time}",
       "timeHint": "Moving the time sends the retries that come due. All six vendors share this clock.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
@@ -1739,7 +1838,7 @@
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",
       "failedReset": "{vendor}'s data was not cleared",
-      "failedClock": "The simulated time was not changed",
+      "failedClock": "The time was not changed",
       "failedSpeed": "The retry speed was not changed"
     },
     "settings": {
@@ -1788,10 +1887,232 @@
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
         },
         "dynamics365": {
-          "webhookKey": "Dataverse signs nothing: it sends this key as it is.",
-          "webhookAuthName": "Used with HttpHeader and HttpQueryString.",
+          "onCreate": "Send a webhook for a new record.",
+          "onUpdate": "Send a webhook when a record changes.",
+          "onDelete": "Send a webhook when a record is deleted.",
+          "webhookKey": "Dataverse signs nothing: this key travels as it is with every webhook.",
+          "webhookAuthName": "Only for a header or a query parameter.",
+          "webhookAuth": "How Dynamics sends the key your app checks.",
           "clientSecret": "Your app gets its token with it."
         }
+      }
+    },
+    "stage": {
+      "tab": "Preview",
+      "cast": "Play a customer",
+      "quick": "Quick phrases",
+      "other": "Something else",
+      "otherTitle": "Something else at {vendor}",
+      "openCast": "People and phrases",
+      "traffic": "What your app got and sent",
+      "empty": "Your app has received and sent nothing yet",
+      "emptyHint": "Do something on the phone and the result appears here.",
+      "chosen": "The chosen line",
+      "replay": "Send again",
+      "content": "See the content",
+      "close": "Close",
+      "failed": "This was not done",
+      "openTraffic": "App side"
+    },
+    "quick": {
+      "zalo": {
+        "size": "Do you still have the T-shirt in M?",
+        "hours": "What time do you open?",
+        "picture": "Send a picture"
+      }
+    },
+    "calls": {
+      "zalo": {
+        "message": "App answered the customer",
+        "template": "App sent a template message",
+        "upload": "App uploaded a file",
+        "token": "App asked for a token",
+        "user": "App read the customer's profile",
+        "read": "App read the account's data",
+        "permission": "App opened the permission page"
+      }
+    },
+    "setup": {
+      "sections": {
+        "oa": "OA page",
+        "page": "Facebook Page",
+        "instagram": "Instagram",
+        "account": "TikTok account",
+        "place": "Business profile",
+        "bank": "Bank accounts",
+        "app": "Connect to the app",
+        "bot": "Bot"
+      },
+      "fields": {
+        "zalo": {
+          "logo": {
+            "title": "OA logo",
+            "hint": "Square picture"
+          },
+          "cover": {
+            "title": "Cover photo",
+            "hint": "Top of the OA page"
+          },
+          "name": {
+            "title": "OA name",
+            "hint": ""
+          },
+          "greeting": {
+            "title": "Greeting",
+            "hint": "Read on opening the chat, shown in previews only"
+          },
+          "verified": {
+            "title": "Verified mark",
+            "hint": "Yellow tick beside the OA name"
+          },
+          "kind": {
+            "title": "Industry",
+            "hint": ""
+          },
+          "description": {
+            "title": "About",
+            "hint": ""
+          },
+          "followers": {
+            "title": "Followers",
+            "hint": ""
+          }
+        },
+        "meta": {
+          "logo": {
+            "title": "Profile picture",
+            "hint": "Square picture"
+          },
+          "cover": {
+            "title": "Cover photo",
+            "hint": "Top of the Facebook Page"
+          },
+          "name": {
+            "title": "Page name",
+            "hint": ""
+          },
+          "kind": {
+            "title": "Category",
+            "hint": ""
+          },
+          "followers": {
+            "title": "Followers",
+            "hint": ""
+          },
+          "verified": {
+            "title": "Verified mark",
+            "hint": "Blue tick beside the Page name"
+          },
+          "description": {
+            "title": "About",
+            "hint": ""
+          },
+          "phone": {
+            "title": "Phone number",
+            "hint": ""
+          },
+          "address": {
+            "title": "Address",
+            "hint": ""
+          },
+          "greeting": {
+            "title": "Greeting",
+            "hint": "Shown in previews only"
+          },
+          "handle": {
+            "title": "Username",
+            "hint": ""
+          }
+        },
+        "tiktok": {
+          "logo": {
+            "title": "Profile photo",
+            "hint": "Square picture"
+          },
+          "name": {
+            "title": "Name",
+            "hint": ""
+          },
+          "handle": {
+            "title": "TikTok ID",
+            "hint": ""
+          },
+          "description": {
+            "title": "Bio",
+            "hint": ""
+          },
+          "followers": {
+            "title": "Followers",
+            "hint": ""
+          },
+          "verified": {
+            "title": "Verified badge",
+            "hint": "Beside the account name"
+          }
+        },
+        "google": {
+          "name": {
+            "title": "Business name",
+            "hint": ""
+          },
+          "phone": {
+            "title": "Phone number",
+            "hint": ""
+          },
+          "address": {
+            "title": "Address",
+            "hint": ""
+          }
+        },
+        "telegram": {
+          "logo": {
+            "title": "Profile picture",
+            "hint": "Square picture"
+          },
+          "name": {
+            "title": "Bot name",
+            "hint": ""
+          },
+          "handle": {
+            "title": "Username",
+            "hint": "Ends in bot"
+          }
+        }
+      },
+      "change": "Change",
+      "edit": "Edit",
+      "see": "View",
+      "copy": "Copy",
+      "add": "Add",
+      "empty": "Not filled in",
+      "secretMade": "Made",
+      "secretNone": "None yet",
+      "address": "Address the app calls",
+      "webhook": "Webhook to the app",
+      "webhookHint": "Leave empty to send nothing",
+      "account": "Account shown",
+      "bankOption": "{bank} {number}",
+      "bankLine": "{number} · {holder}",
+      "addAccount": "Add account",
+      "editAccount": "Edit account",
+      "addAccountHint": "Each account has its own keys and webhook",
+      "bank": "Bank",
+      "number": "Account number",
+      "holder": "Account holder",
+      "save": "Save",
+      "close": "Close",
+      "pick": "Choose picture",
+      "removePicture": "Remove picture",
+      "removeAccount": "Delete account",
+      "preview": "What customers see",
+      "errors": {
+        "required": "Required.",
+        "long": "Too long.",
+        "phone": "Not a valid Vietnamese phone number.",
+        "number": "Enter a whole number up to 100,000,000.",
+        "account": "An account number is 6 to 19 digits.",
+        "pictureType": "Only PNG, JPEG or WebP.",
+        "pictureSize": "The picture is heavier than 1 MB."
       }
     }
   },
@@ -1811,7 +2132,19 @@
       "more": "More",
       "record": "Record a voice message",
       "picture": "Send a picture",
-      "send": "Send"
+      "send": "Send",
+      "welcome": "{account} on Zalo",
+      "hello": "Hello {person}",
+      "ask": "I need some advice",
+      "screen": "Chat on Zalo",
+      "kinds": {
+        "image": "Picture",
+        "sticker": "Sticker",
+        "file": "File",
+        "location": "Location",
+        "template": "Template message"
+      },
+      "welcomeTitle": "{name} on Zalo"
     },
     "messenger": {
       "back": "Back",
@@ -1838,16 +2171,11 @@
     "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
-      "welcome": {
-        "title": "Tiệm Mẫu on Zalo",
-        "text": "Hello Nguyễn Thị An\nThe shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can.",
-        "act": "I need some advice"
-      },
       "lines": {
         "received": "We have your message, one moment please.",
         "ask": "Is the T-shirt left in M?",
         "again": "We have your message, one moment please.",
-        "greeting": "Hello from Tiệm Mẫu. The cotton T-shirt is in stock in white, black and blue.",
+        "greeting": "Hello from {shop}. The cotton T-shirt is in stock in white, black and blue.",
         "offer": "One shirt is 150,000đ, and two ship for free. Which colour would you like?"
       }
     },
@@ -1860,6 +2188,12 @@
         "price": "It is 150,000đ and ships today.",
         "order": "I will take one"
       }
-    }
+    },
+    "account": {
+      "name": "Tiệm Mẫu",
+      "kind": "Shop",
+      "greeting": "The shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can."
+    },
+    "person": "Nguyễn Thị An"
   }
 }

@@ -5,7 +5,7 @@ import type { ReactElement } from "react"
 import { useVendorStates } from "@/hooks/sim"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { VENDOR_GROUPS, VENDORS, type VendorId } from "@/modules/config"
-import { APP_ROUTES } from "@/modules/routes"
+import { vendorHref } from "@/modules/routes"
 import { SiteVendorsDrawerBase } from "./component"
 
 /** The sheet behind "Vendors" of the phone's bar. */
@@ -21,7 +21,7 @@ export const SiteVendorsDrawer = (): ReactElement => {
         return {
             id,
             name: VENDORS[id].name,
-            href: APP_ROUTES[id],
+            href: vendorHref(id),
             webhook: state === undefined ? "" : webhook,
             mode: state === undefined || state.mode.mode === "normal" ? "" : modes(state.mode.mode),
         }

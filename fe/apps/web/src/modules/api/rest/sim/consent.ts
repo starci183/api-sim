@@ -1,7 +1,7 @@
 import { z } from "zod"
 import type { ConsentAnswer, ConsentRequest, ConsentState } from "@/modules/types"
 import { callSimulation } from "./client"
-import { getVendorView } from "./operations"
+import { connectionQuery, getVendorView } from "./operations"
 
 /** One open request as any of the four vendors keeps it; each names its client id in its own way. */
 const request = z.object({
@@ -48,16 +48,16 @@ const readConsentState = (value: unknown): ConsentState => {
 }
 
 /** `GET /_sim/state/:vendor`, as far as its permission page reads it. */
-export const getConsentState = (vendor: string): Promise<ConsentState> =>
-    getVendorView(vendor).then((view) => readConsentState(view.state))
+export const getConsentState = (vendor: string, shop?: string): Promise<ConsentState> =>
+    getVendorView(vendor, { shop }).then((view) => readConsentState(view.state))
 
 const signedIn = z.object({ result: z.object({ redirectTo: z.string() }) })
 
 /** `POST /_sim/:vendor/sign-in`: the answer on the permission page; says where the browser goes back to. */
-export const postSignIn = async (vendor: string, body: ConsentAnswer): Promise<string> => {
+export const postSignIn = async (vendor: string, body: ConsentAnswer, shop?: string): Promise<string> => {
     const answer = await callSimulation({
         method: "POST",
-        path: `/${encodeURIComponent(vendor)}/sign-in`,
+        path: `/${encodeURIComponent(vendor)}/sign-in${connectionQuery({ shop })}`,
         body,
         answer: signedIn,
     })
