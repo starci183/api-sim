@@ -104,6 +104,8 @@ const picked = (value: unknown, selection: Selection | null): unknown => {
     if (Array.isArray(value)) return value.map((item: unknown) => picked(item, selection))
     if (!isRecord(value)) return value
     if (Array.isArray(value.data)) return { ...value, data: value.data.map((item: unknown) => picked(item, selection)) }
+    // Graph answers `picture{url}` as `picture: {data: {url}}`.
+    if (isRecord(value.data)) return { ...value, data: picked(value.data, selection) }
     const kept = selection.filter((field) => value[field.name] !== undefined)
     const entries = kept.map((field) => [field.alias, picked(value[field.name], field.children)])
     return value.id === undefined ? Object.fromEntries(entries) : { id: value.id, ...Object.fromEntries(entries) }
