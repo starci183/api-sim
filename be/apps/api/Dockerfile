@@ -37,6 +37,6 @@ RUN mkdir -p /app/.sim && chown node:node /app/.sim
 
 USER node
 # The api, and one port for each simulated vendor (SIM_VENDOR_BASE_PORT and the four after it).
-EXPOSE 3000 4911 4912 4913 4914 4915 4916
+EXPOSE 3000 4911 4912 4913 4914 4915 4916 4924
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "be/dist/apps/api/src/main.js"]

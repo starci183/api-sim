@@ -26,6 +26,7 @@ Then open `http://127.0.0.1:4900`. Sign up with an email and a password: the acc
 | 4900             | web screens                                              |
 | 4901             | API, and the control API under `/_sim`                   |
 | 4911 to 4916     | the vendors: SePay, Meta, Google, TikTok, Zalo, Telegram |
+| 4924             | Trip.com                                                 |
 | 4990, 4993, 4994 | PostgreSQL, storage, storage console                     |
 
 The control API needs an account, except `GET /_sim/health`. A test program signs in at `POST /auth/login` (header `Origin: http://localhost:4900`) and sends `Authorization: Bearer <accessToken>` with every call.
