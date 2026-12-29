@@ -1,5 +1,6 @@
 import type { ReactElement } from "react"
-import { Alert, GrammarRoot } from "@starci/grammar/common"
+import { Alert } from "@starci/grammar/common"
+import { CoreGrammarRoot } from "@starci/grammar/core"
 import { ErrorNotice } from "@/components/composites/ErrorNotice"
 import { bodyClassName } from "./classNames"
 
@@ -35,7 +36,7 @@ export const GlobalErrorNotice = (props: GlobalErrorNoticeProps): ReactElement =
             <title>{props.documentTitle}</title>
         </head>
         <body className={bodyClassName(props.fontClass)}>
-            <GrammarRoot>
+            <CoreGrammarRoot>
                 <Alert kind="callout" tone="cautionary" title={props.warning} />
                 <ErrorNotice
                     title={props.words.title}
@@ -45,7 +46,7 @@ export const GlobalErrorNotice = (props: GlobalErrorNoticeProps): ReactElement =
                     retryLabel={props.words.retry}
                     onRetry={props.onRetry}
                 />
-            </GrammarRoot>
+            </CoreGrammarRoot>
         </body>
     </html>
 )
