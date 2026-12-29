@@ -28,7 +28,8 @@ export const useShopCommands = (): ShopCommands => {
     return {
         create: async (name) => {
             const made = await write({ run: () => post.trigger(name), failed: t("createFailed"), done: t("created") })
-            reload()
+            // the list first: a shop that it does not hold yet would give way to the first one
+            await reload()
             if (made !== undefined) choose(made.id)
             return made !== undefined
         },
@@ -38,7 +39,7 @@ export const useShopCommands = (): ShopCommands => {
                 failed: t("changeFailed"),
                 done: t("changed"),
             })
-            reload()
+            void reload()
             return done !== undefined
         },
         remove: async (id) => {
@@ -47,7 +48,7 @@ export const useShopCommands = (): ShopCommands => {
                 failed: t("removeFailed"),
                 done: t("removed"),
             })
-            reload()
+            void reload()
             return done === true
         },
         isPending: post.isMutating || patch.isMutating || remove.isMutating,

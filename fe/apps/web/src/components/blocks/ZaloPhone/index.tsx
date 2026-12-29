@@ -9,8 +9,11 @@ import { ZaloPhoneBase } from "./component"
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** Whether the chat is the one of the played person, or an invented one that reads nothing and goes nowhere. */
-type ZaloPhoneProps = { readonly isLive?: boolean }
+/**
+ * `isLive`: the chat of the played person, or an invented one that reads nothing and goes nowhere. `opensAtTop`: the chat
+ * shows its beginning, which is what the settings beside it change.
+ */
+type ZaloPhoneProps = { readonly isLive?: boolean; readonly opensAtTop?: boolean }
 
 /** The chat with a Zalo Official Account. */
 export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
@@ -24,7 +27,7 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
         <ZaloPhoneBase
             props={{
                 account: account.name,
-                picture: account.logo ?? undefined,
+                picture: account.logo,
                 isVerified: account.verified,
                 initials: initialsOf(account.name),
                 isFollowing: talk.isFollowing,
@@ -34,6 +37,7 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
                     act: t("ask"),
                 },
                 groups: groupsBySide(talk.messages),
+                topOf: props.opensAtTop === true ? account.greeting : undefined,
                 draft: line.draft,
                 screen: { label: t("screen"), clock: talk.now, battery: BATTERY },
                 words: {
