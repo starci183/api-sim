@@ -92,6 +92,7 @@ export interface SimulationLogPage {
 
 /** What narrows one read of the log. */
 export interface SimulationLogQuery {
+    readonly shop?: string
     readonly vendor?: string
     readonly kind?: SimulationLogKind
     readonly after?: number
@@ -115,6 +116,11 @@ export interface SimulationVendorSummary {
 
 /** What a screen reads about one vendor. */
 export interface SimulationVendorView {
+    /** The shop this is about. */
+    readonly shop: string
+    /** The bank account each connection of the shop is reached by; one empty entry where the vendor keeps one. */
+    readonly accounts: ReadonlyArray<string>
+    readonly account: string
     readonly id: string
     readonly title: string
     readonly origin: string

@@ -14,6 +14,16 @@ export {
 } from "./vendors"
 export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"
 export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
+export {
+    shopPictureUrl,
+    type ShopPlace,
+    SHOP_BANKS,
+    SHOP_LIMITS,
+    SHOP_PICTURE_BYTES,
+    SHOP_PICTURE_TYPES,
+    WORLD_FILE_BYTES,
+} from "./shops"
+export { PROFILE_FIELD_KINDS, SETUP_SECTIONS, type ProfileFieldName, type SetupSection } from "./setup"
 export { NO_ANSWER, WEBHOOK_WAIT_MS } from "./waits"
 export { MCP_KEY_LIMIT, MCP_KEY_NAME_MAX, MCP_SERVER_NAME, MCP_TOOL_NAMES } from "./mcp"
 
