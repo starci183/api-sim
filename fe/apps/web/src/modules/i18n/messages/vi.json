@@ -950,7 +950,7 @@
       "allow": {
         "label": "Trả lời",
         "choices": {
-          "true": "Đồng ý",
+          "true": "Cho phép",
           "false": "Từ chối"
         }
       },
