@@ -22,6 +22,7 @@ import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modul
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { HARAVAN_ERROR_KINDS, HARAVAN_MESSAGES, HARAVAN_VENDOR } from "@modules/domain/haravan"
 import { SAPO_ERROR_KINDS, SAPO_MESSAGES, SAPO_VENDOR } from "@modules/domain/sapo"
+import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
@@ -56,6 +57,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             SAPO_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
+            SCENARIOS_MESSAGES,
         ],
     }),
     ErrorsModule.register({
@@ -78,6 +80,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             SAPO_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
+            SCENARIOS_ERROR_KINDS,
         ],
     }),
     CqrsModule.register({ isGlobal: true }),
