@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
+import { isRecord } from "@modules/platform/primitives"
 import { NORMAL_MODE } from "./mode.policy"
 import { RandomHexService } from "./random-hex.service"
 import type { SimulationVendor } from "./simulation.contracts"
@@ -31,5 +32,11 @@ export class VendorSeedService {
             sequences: {},
             deliveries: [],
         }
+    }
+
+    /** Gives a record that was saved by an older version the parts of the sample data it does not have yet; what it has stays. */
+    complete(vendor: SimulationVendor, record: VendorRecord): void {
+        const sample = vendor.seed(this.clock.now())
+        if (isRecord(sample) && isRecord(record.state)) record.state = { ...sample, ...record.state }
     }
 }
