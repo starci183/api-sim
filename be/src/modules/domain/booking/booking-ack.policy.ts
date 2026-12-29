@@ -73,12 +73,14 @@ const refusalOf = (
 
 const acknowledged = (request: SimulationRequest, context: Context, kind: Kind): SimulationResponse => {
     const at = context.now()
-    const refuse = (status: number, message: string) => bookingXmlFailure(status, message, at, kind.root)
     const read = readXml(request.rawBody, { maxBytes: BODY_MAX })
+    const namespace = read.ok ? read.root.attributes.xmlns : undefined
+    const refuse = (status: number, message: string) => bookingXmlFailure(status, message, at, kind.root, namespace)
+    const accept = () => bookingXml(kind.root, at, [{ name: "Success" }], 200, namespace)
     if (!read.ok) return refuse(400, `The body cannot be read: ${read.reason}`)
     if (read.root.name !== kind.root) return refuse(400, `The root element must be ${kind.root}`)
     // An `Errors` answer says the app could not take them: they stay in the queue.
-    if (childOf(read.root, "Errors")) return bookingXml(kind.root, at, [{ name: "Success" }])
+    if (childOf(read.root, "Errors")) return accept()
     const acked = childrenOf(childOf(read.root, kind.list), kind.item).map((element) => ackedOf(element))
     if (acked.length === 0) return refuse(400, "No reservation is named")
     const isTokenAsked = context.settings.values.strictAck === "true"
@@ -90,7 +92,7 @@ const acknowledged = (request: SimulationRequest, context: Context, kind: Kind):
         if (reservation) taken.push(reservation)
     }
     for (const reservation of taken) reservation.ackPending = null
-    return bookingXml(kind.root, at, [{ name: "Success" }])
+    return accept()
 }
 
 /** The two acknowledgements; nothing is taken unless every reservation named can be. */

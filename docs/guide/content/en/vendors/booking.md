@@ -97,4 +97,6 @@ The documentation is silent or disagrees with itself here, and api-sim picks one
 
 ## Missing
 
+The XML namespace: an answer api-sim begins carries none, and the answer to an acknowledgement repeats the one your app sent.
+
 Message search, tags and attachments, the reservations summary, the signing of notifications (announced for 2027), payment notifications, card data, rooms, rates, availability, content and promotions. No screens imitate Booking.com.

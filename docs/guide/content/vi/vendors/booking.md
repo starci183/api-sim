@@ -97,4 +97,6 @@ Tài liệu không nói hoặc tự mâu thuẫn ở các điểm sau, api-sim c
 
 ## Còn thiếu
 
+Namespace XML: câu trả lời do api-sim tự tạo không có namespace; câu trả lời cho xác nhận đã nhận lặp lại đúng namespace ứng dụng đã gửi.
+
 Tìm tin nhắn, gắn nhãn và tệp đính kèm, tổng hợp đơn đặt phòng, chữ ký của thông báo (dự kiến từ 2027), thông báo thanh toán, dữ liệu thẻ, phòng, giá, lịch trống, nội dung và khuyến mãi. Không có màn hình nào bắt chước Booking.com.

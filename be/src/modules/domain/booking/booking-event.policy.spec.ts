@@ -2,6 +2,7 @@ import { Test } from "@nestjs/testing"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
 import { BOOKING_VENDOR } from "./booking-vendor.policy"
 import { memberOf } from "@tests/fixtures/builders/booking.builder"
+import { bookingJson } from "./booking-body.policy"
 
 const SUBJECT: unique symbol = Symbol("booking-event.policy")
 
@@ -24,7 +25,7 @@ describe("the Booking.com notifications", () => {
         const [got] = sim.received
         const login = `${sim.settings.values.notificationClientId}:${sim.settings.values.notificationClientSecret}`
         expect(got?.headers.authorization).toBe(`Basic ${Buffer.from(login).toString("base64")}`)
-        const body: unknown = await new Response(got?.body).json()
+        const body = bookingJson(Buffer.from(got?.body ?? ""), 16_384)
         expect(memberOf(body, "metadata", "type")).toBe("MESSAGING_API_NEW_MESSAGE")
         expect(memberOf(body, "payload", "sender", "metadata", "participant_type")).toBe("guest")
         await sim.close()

@@ -3,6 +3,7 @@ import { createSimulationHarness, simulationProviders } from "@tests/fixtures/bu
 import { BOOKING_VENDOR } from "./booking-vendor.policy"
 import { memberOf, tokenCall } from "@tests/fixtures/builders/booking.builder"
 import { bookingSecretsIn } from "./booking-token.policy"
+import { bookingJson } from "./booking-body.policy"
 
 const SUBJECT: unique symbol = Symbol("booking-token.policy")
 
@@ -27,7 +28,7 @@ describe("the Booking.com token exchange", () => {
         })
 
         const jwt = String(memberOf(json.json, "jwt"))
-        const claims: unknown = await new Response(Buffer.from(jwt.split(".")[1] ?? "", "base64url")).json()
+        const claims = bookingJson(Buffer.from(jwt.split(".")[1] ?? "", "base64url"), 16_384)
         expect(Number(memberOf(claims, "exp")) - Number(memberOf(claims, "iat"))).toBe(3600)
         expect(memberOf(claims, "iss")).toBe("urn://connectivity-modern-auth/v1")
         expect(xml.text).toContain("<response>")

@@ -2,8 +2,6 @@ import type { SimulationRequest, SimulationResponse } from "@modules/platform/si
 import { writeXml, type XmlNode } from "@modules/platform/xml"
 
 const OK = 200
-// A name of an XML namespace, written in two parts since it is an identifier and never an address that is called.
-const OTA = ["http", "//www.opentravel.org/OTA/2003/05"].join(":")
 
 /** The paths that answer XML. */
 export const isXmlPath = (path: string): boolean => path.startsWith("/hotels/")
@@ -34,12 +32,14 @@ export const bookingXml = (
     at: Date,
     children: ReadonlyArray<XmlNode | undefined>,
     status: number = OK,
+    // only what the app sent: what api-sim itself begins carries no namespace
+    namespace?: string,
 ): SimulationResponse => ({
     status,
     headers: { "content-type": "application/xml; charset=utf-8" },
     body: writeXml({
         name,
-        attributes: { xmlns: OTA, TimeStamp: at.toISOString(), Target: "Production", Version: "2.001" },
+        attributes: { xmlns: namespace, TimeStamp: at.toISOString(), Target: "Production", Version: "2.001" },
         children,
     }),
 })
@@ -56,7 +56,8 @@ export const bookingXmlFailure = (
     message: string,
     at: Date = new Date(0),
     root = "OTA_HotelResNotifRS",
-): SimulationResponse => bookingXml(root, at, [bookingXmlErrors(status, message)], status)
+    namespace?: string,
+): SimulationResponse => bookingXml(root, at, [bookingXmlErrors(status, message)], status, namespace)
 
 /** The 500, in the form of the call; guess: the real body is not documented. */
 export const bookingServerError = ({ path }: SimulationRequest): SimulationResponse =>

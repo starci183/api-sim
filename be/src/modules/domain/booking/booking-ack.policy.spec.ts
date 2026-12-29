@@ -43,7 +43,7 @@ describe("the acknowledgement of reservations", () => {
                     params: {},
                     headers: { authorization: "Bearer a.b.c" },
                     rawBody: Buffer.from(
-                        `<${root}><${list}><${item}><ResGlobalInfo><HotelReservationIDs>` +
+                        `<${root} xmlns="urn:app:names"><${list}><${item}><ResGlobalInfo><HotelReservationIDs>` +
                             `<HotelReservationID ResID_Value="4100200300"/>` +
                             `</HotelReservationIDs></ResGlobalInfo></${item}></${list}></${root}>`,
                     ),
@@ -56,5 +56,6 @@ describe("the acknowledgement of reservations", () => {
 
         expect([wrong?.status, right?.status]).toEqual([400, 200])
         expect(state.reservations[2]?.ackPending).toBeNull()
+        expect(String(right?.body)).toContain('xmlns="urn:app:names"')
     })
 })
