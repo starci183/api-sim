@@ -47,6 +47,9 @@ export const metaMessageSchema: z.ZodType = z.object({
         .max(PICTURE_MAX_URL_LENGTH)
         .optional()
         .meta({ description: "With image: a JPEG or PNG as a data URL; a sample picture when absent." }),
+    quickReply: words
+        .optional()
+        .meta({ description: "The payload of the quick reply tapped; the webhook carries it." }),
 })
 
 /** The input of `read`. */
@@ -98,6 +101,17 @@ export const metaPostSchema: z.ZodType = z.object({
         .boolean()
         .optional()
         .meta({ description: "Adds a sample picture; Instagram always has one.", default: false }),
+    picture: z
+        .string()
+        .max(PICTURE_MAX_URL_LENGTH)
+        .optional()
+        .meta({ description: "With image: a JPEG or PNG as a data URL; a sample picture when absent." }),
+})
+
+/** The input of `likes`. */
+export const metaLikeSchema: z.ZodType = z.object({
+    profileId,
+    postId: id.meta({ description: "A published post.", "x-sim-source": "posts" }),
 })
 
 /** The input of `leads`. */

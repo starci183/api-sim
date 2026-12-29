@@ -3,20 +3,32 @@ import type { ReactElement } from "react"
 import { AccountPanel, type AccountPanelWords } from "@/components/composites/AccountPanel"
 import { PersonLine } from "@/components/composites/PersonLine"
 import { ShopLine } from "@/components/composites/ShopLine"
+import { ShopMenu } from "@/components/composites/ShopMenu"
 import { SiteBrand } from "@/components/composites/SiteBrand"
 import { Icon } from "@/components/leaves/Icon"
+import type { ShopChoice, ShopMenuWords } from "@/modules/types"
+import type { personToneOf } from "@/modules/config"
 import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 
 /** The words and places of the bar. */
 export interface SiteBarView {
     readonly brand: string
     readonly homeHref: string
-    /** The words that say these are not the vendors' pages; nothing closes them. */
+    /** The words that say these are not the vendors' pages; nothing closes them. An empty string on a preview. */
     readonly warning: string
+    /** The words that say changes do not come in for now; an empty string while they do. */
+    readonly lost: string
     /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
     readonly place: string
-    /** The name of the shop on screen. */
-    readonly shop: string
+    /** The shop on screen; absent until the list is read. */
+    readonly shop: ShopChoice | undefined
+    /** The shops of the menu. */
+    readonly shops: ReadonlyArray<ShopChoice>
+    readonly shopWords: ShopMenuWords
+    /** True when this tab shows one shop only: its name stands alone, with no menu. */
+    readonly isOnlyShop: boolean
+    /** The bar whose shop menu is open: both bars are in the page and one is hidden, so each opens its own. */
+    readonly shopMenuIn: ShopBar | null
     /** A signed-in reader has the shop and the person they play in the bar. */
     readonly isSignedIn: boolean
     readonly isAccountOpen: boolean
@@ -24,17 +36,25 @@ export interface SiteBarView {
     readonly role: string
     readonly name: string
     readonly email: string
+    /** The colours of the person's picture, theirs everywhere. */
+    readonly tone: ReturnType<typeof personToneOf>
     readonly account: AccountPanelWords
 }
 
 /** What the bar reports. */
 export interface SiteBarActions {
     readonly setAccountOpen: (isOpen: boolean) => void
+    readonly setShopMenuIn: (bar: ShopBar | null) => void
+    readonly chooseShop: (id: string) => void
+    readonly shopCommand: (id: string) => void
     readonly changeLanguage: (locale: string) => void
     readonly signOut: () => void
     /** The picture was pressed, on a phone. */
     readonly openMore: () => void
 }
+
+/** The two bars of the page: the wide one over the side bar, the narrow one of a phone. */
+export type ShopBar = "wide" | "narrow"
 
 /** Props for {@link SiteBarBase}. */
 export type SiteBarBaseProps = {
@@ -52,7 +72,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
         trigger={
             <PlainPressable size="control">
                 <Cluster gap="inline" align="center" wrap={false}>
-                    <PersonLine name={props.name} caption={props.role} tone="accent" />
+                    <PersonLine name={props.name} caption={props.role} tone={props.tone} />
                     <Icon name="menu" />
                 </Cluster>
             </PlainPressable>
@@ -60,13 +80,34 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
     >
         <AccountPanel
             words={props.account}
-            person={<PersonLine name={props.name} caption={props.email} tone="accent" />}
+            person={<PersonLine name={props.name} caption={props.email} tone={props.tone} />}
             onLeave={() => on.setAccountOpen(false)}
             onLanguage={on.changeLanguage}
             onSignOut={on.signOut}
         />
     </Popover>
 )
+
+/** The shop on screen: its name alone in the one-shop mode, else the switch. */
+const shopOf = ({ props, on }: SiteBarBaseProps, isPictureOnly: boolean): ReactElement | null => {
+    if (props.shop === undefined) return null
+    const bar: ShopBar = isPictureOnly ? "narrow" : "wide"
+    const line = <ShopLine name={props.shop.name} picture={props.shop.picture} isPictureOnly={isPictureOnly} />
+    if (props.isOnlyShop) return line
+    return (
+        <ShopMenu
+            words={props.shopWords}
+            shops={props.shops}
+            current={props.shop}
+            line={line}
+            isPictureOnly={isPictureOnly}
+            isOpen={props.shopMenuIn === bar}
+            onOpen={(isOpen) => on.setShopMenuIn(isOpen ? bar : null)}
+            onChoose={on.chooseShop}
+            onCommand={on.shopCommand}
+        />
+    )
+}
 
 /** The bar over the side bar: the tool's name, the warning, the shop and the person. */
 const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
@@ -75,13 +116,17 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         brand={<SiteBrand name={props.brand} href={props.homeHref} />}
         actions={
             <Cluster gap="section" align="center" wrap={false}>
-                <Badge tone="warning">{props.warning}</Badge>
-                {props.isSignedIn ? <ShopLine name={props.shop} isPictureOnly={false} /> : null}
+                {props.lost === "" ? null : <Badge tone="danger">{props.lost}</Badge>}
+                {props.warning === "" ? null : <Badge tone="warning">{props.warning}</Badge>}
+                {props.isSignedIn ? shopOf({ props, on }, false) : null}
                 {props.isSignedIn ? personMenu({ props, on }) : null}
             </Cluster>
         }
     />
 )
+
+/** The one line under the page's name on a phone: a broken connection is said first. */
+const bannerOf = ({ lost, warning }: SiteBarView): string => (lost === "" ? warning : lost)
 
 /** The bar of a phone: the page's name over the warning, and the two pictures. */
 const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
@@ -93,16 +138,18 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
                 ) : (
                     <Heading level={1}>{props.place}</Heading>
                 )}
-                <Text role="caption" tone="muted">
-                    {props.warning}
-                </Text>
+                {bannerOf(props) === "" ? null : (
+                    <Text role="caption" tone={props.lost === "" ? "muted" : "danger"}>
+                        {bannerOf(props)}
+                    </Text>
+                )}
             </Stack>
         }
         actions={
             props.isSignedIn ? (
                 <Cluster gap="inline" align="center" wrap={false}>
-                    <ShopLine name={props.shop} isPictureOnly />
-                    <Avatar name={props.name} tone="accent" onPress={on.openMore} />
+                    {shopOf({ props, on }, true)}
+                    <Avatar name={props.name} tone={props.tone} onPress={on.openMore} />
                 </Cluster>
             ) : null
         }

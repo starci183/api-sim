@@ -63,14 +63,21 @@ Open **Facebook & Instagram** in the menu, tab **Try it**: choose an action, fil
 
 | Button on screen                          | Action `POST /_sim/meta/<name>`    | Body                                                                  | What it does                                                        |
 | ----------------------------------------- | ---------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| **Send a message**                        | `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?}` | A customer writes (`picture`: JPEG or PNG up to 1 MB as a data URL) |
+| **Send a message**                        | `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?, "quickReply"?}` | A customer writes (`picture`: JPEG or PNG up to 1 MB as a data URL) |
 | **Read the messages**, **Block the Page** | `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Customer reads; customer blocks                                     |
 | **Comment**                               | `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | A customer comments                                                 |
 | **Edit a comment**, **Delete a comment**  | `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Edit or delete a comment                                            |
-| **Publish a post**                        | `posts`                            | `{"message", "platform"?, "image"?, "pageId"?}`                       | Publish a post                                                      |
+| **Like a post** | `likes` | `{"profileId", "postId"}` | Like a post, or take the like back |
+| **Publish a post**                        | `posts`                            | `{"message", "platform"?, "image"?, "picture"?, "pageId"?}`                       | Publish a post                                                      |
 | **Fill in a lead form**                   | `leads`                            | `{"profileId", "formId"?}`                                            | A customer submits a lead                                           |
 | **Grant access**                          | `sign-in`                          | `{"requestId", "allow", "profileId"?, "pageIds"?, "scopes"?}`         | Allow or refuse sign-in                                             |
 | **Verify the webhook**                    | `verify`                           | `{}`                                                                  | Run the webhook verification                                        |
+
+## Quick replies, typing and seen
+
+A message of the Page may carry `message.quick_replies` (text buttons, at most 13; a title is cut at 20 characters). The customer sees them under the last message; a tap sends the title as a message and the webhook carries `message.quick_reply.payload`. `sender_action` `typing_on` shows the typing dots for up to 20 seconds, `typing_off` removes them, and `mark_seen` shows the customer's message as seen. Treating an answer of the Page as seen is an assumption of the simulator.
+
+A like of a Page post sends a `feed` event with `item: "reaction"`, `reaction_type: "like"` and `verb: "add"` or `"remove"`; Instagram sends none.
 
 ## Send a real picture
 

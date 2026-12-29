@@ -3,8 +3,10 @@ import type {
     LogBlock,
     SimulationDelivery,
     SimulationHeaders,
+    SimulationLogEntry,
     SimulationLogKind,
     SimulationLogPage,
+    SimulationVendorView,
 } from "@/modules/types"
 
 /** The last try of a webhook, or nothing while it has none. */
@@ -20,6 +22,32 @@ export const latestDeliveryOf = (deliveries: ReadonlyArray<SimulationDelivery>):
         .filter((each) => each.attempts.length > 0)
         .toSorted((a, b) => (lastAttemptOf(a)?.at ?? "").localeCompare(lastAttemptOf(b)?.at ?? ""))
         .at(-1)
+
+/** How long the log may be behind the vendor's own list: both are read again at once and one answers first. */
+const LOG_BEHIND_MS = 3000
+
+/**
+ * True while a try of a webhook has left and the log has no line of it yet, for the line comes with the app's answer.
+ *
+ * @param entries The lines of the log held now.
+ * @param now The simulated moment; an empty string while it is not read.
+ */
+const isOnItsWay = (delivery: SimulationDelivery, entries: ReadonlyArray<SimulationLogEntry>, now: string): boolean => {
+    const lines = entries.filter((entry) => entry.deliveryId === delivery.id).length
+    const tries = delivery.attempts.length
+    if (delivery.state === "sending") return tries >= lines
+    const last = lastAttemptOf(delivery)
+    if (last === undefined || tries <= lines) return false
+    return Date.parse(now) - Date.parse(last.at) - last.durationMs < LOG_BEHIND_MS
+}
+
+/** The webhooks of a vendor that have left and are not in the log yet, the newest first; none while the vendor is not read. */
+export const onTheirWay = (
+    view: SimulationVendorView | undefined,
+    entries: ReadonlyArray<SimulationLogEntry>,
+    now: string,
+): ReadonlyArray<SimulationDelivery> =>
+    view === undefined ? [] : view.deliveries.filter((each) => isOnItsWay(each, entries, now)).toReversed()
 
 /** Headers as lines of text. */
 export const headerText = (headers: SimulationHeaders): string =>

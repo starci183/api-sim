@@ -16,6 +16,7 @@ import {
     metaCommentEditSchema,
     metaCommentSchema,
     metaLeadSchema,
+    metaLikeSchema,
     metaMessageSchema,
     metaPostSchema,
     metaReadSchema,
@@ -34,7 +35,7 @@ import type {
     MetaPost,
     MetaState,
 } from "./meta.contracts"
-import { emitPost, newPostId } from "./posts.policy"
+import { emitPost, newPostId, toggleLike } from "./posts.policy"
 import { numericId } from "./ids.policy"
 import { answerSignIn } from "./signin.policy"
 import { verifyWebhook } from "./webhook.policy"
@@ -117,7 +118,9 @@ const customerMessage = (context: SimulationContext<MetaState>, input: Input): S
     const body = image ? optionalText(input, "text") : text(input, "text")
     const conversation = conversationOf(context, pageOf(context, input), platform, profileOf(context, input))
     if (conversation.blocked) throw actionInput("This customer blocked the Page; unblock first.")
+    const payload = optionalText(input, "quickReply")
     const message: MetaMessage = {
+        ...(payload === null ? {} : { quickReplyPayload: payload }),
         id: messageId(context, platform),
         from: "customer",
         text: body,
@@ -161,7 +164,7 @@ const pagePost = (context: SimulationContext<MetaState>, input: Input): Simulati
         platform,
         pageId: page.id,
         message,
-        attachments: input.image === true || platform === "instagram" ? [newAttachment(context, "image")] : [],
+        attachments: input.image === true || platform === "instagram" ? [chosenPicture(context, input)] : [],
         status: "published",
         scheduledFor: null,
         at: context.now().toISOString(),
@@ -171,6 +174,13 @@ const pagePost = (context: SimulationContext<MetaState>, input: Input): Simulati
     }
     context.state.posts.unshift(post)
     return { deliveryIds: emitPost(context, page, post), result: post }
+}
+
+const like = (context: SimulationContext<MetaState>, input: Input): SimulationActionResult => {
+    const post = postBy(context, text(input, "postId"))
+    const id = profileOf(context, input)
+    const name = context.profiles.find((one) => one.id === id)?.name ?? META_COPY.someone
+    return { deliveryIds: toggleLike(context, post, { id, name }), result: { id: post.id, likes: post.likes } }
 }
 
 const editComment = (context: SimulationContext<MetaState>, input: Input): SimulationActionResult => {
@@ -264,6 +274,15 @@ export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
             example: { profileId: "p-an", postId: PAGE_POST, message: META_COPY.exampleComment },
         },
         customerComment,
+    ),
+    action(
+        "likes",
+        {
+            summary: "A person likes a post of the Page, or takes the like back.",
+            input: metaLikeSchema,
+            example: { profileId: "p-an", postId: PAGE_POST },
+        },
+        like,
     ),
     action(
         "comments-edit",

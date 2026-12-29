@@ -6,7 +6,6 @@ import {
     Disclosure,
     Section,
     Stack,
-    SurfaceCard,
     Text,
     type BadgeTone,
     type CodeBlockLabels,
@@ -28,7 +27,7 @@ export interface WebhookCardWords {
 
 /** One webhook with everything that travelled. */
 type WebhookCardProps = {
-    /** The name of the region, above the card. */
+    /** The name of the region, above it. */
     readonly label: string
     readonly webhook: WebhookView
     readonly words: WebhookCardWords
@@ -55,7 +54,7 @@ type RawProps = {
 const Raw = (props: RawProps): ReactElement | null => {
     if (props.code === "" && props.note === "") return null
     return (
-        <Stack gap="inline">
+        <Stack gap="identity">
             {props.title === "" ? null : (
                 <Text role="caption" tone="muted">
                     {props.title}
@@ -148,7 +147,7 @@ const Travelled = ({ webhook, words, isLoading }: TravelledProps): ReactElement 
     const answer = <Raw title={words.answer} code={webhook.answer} note={webhook.answerNote} isLoading={isLoading} />
     const isFailed = webhook.failure !== null
     return (
-        <Stack gap="row">
+        <Stack gap="inline">
             {isFailed ? answer : null}
             <Raw title={words.headers} code={webhook.headers} note={webhook.lost} isLoading={isLoading} />
             <Raw
@@ -164,33 +163,29 @@ const Travelled = ({ webhook, words, isLoading }: TravelledProps): ReactElement 
 
 /** The newest webhook: how it ended, each try, what the vendor sent and what the app answered. */
 export const WebhookCard = (props: WebhookCardProps): ReactElement => (
-    <SurfaceCard label={props.label}>
-        <Stack gap="section">
-            <Stack gap="row">
-                <Head webhook={props.webhook} isLoading={props.isLoading} />
-                <Failure
-                    webhook={props.webhook}
-                    words={props.words}
-                    isReplaying={props.isReplaying}
-                    onReplay={props.onReplay}
-                />
-            </Stack>
-            <Tries webhook={props.webhook} words={props.words} />
-            <Travelled webhook={props.webhook} words={props.words} isLoading={props.isLoading} />
-            {props.webhook.signedText === "" ? null : (
-                <Disclosure
-                    kind="quiet"
-                    title={props.words.signed}
-                    body={
-                        <CodeBlock
-                            code={props.webhook.signedText}
-                            label={props.words.signed}
-                            lineNumbers={false}
-                            labels={props.words.code}
-                        />
-                    }
-                />
-            )}
-        </Stack>
-    </SurfaceCard>
+    <Section title={props.label}>
+        <Head webhook={props.webhook} isLoading={props.isLoading} />
+        <Failure
+            webhook={props.webhook}
+            words={props.words}
+            isReplaying={props.isReplaying}
+            onReplay={props.onReplay}
+        />
+        <Tries webhook={props.webhook} words={props.words} />
+        <Travelled webhook={props.webhook} words={props.words} isLoading={props.isLoading} />
+        {props.webhook.signedText === "" ? null : (
+            <Disclosure
+                kind="quiet"
+                title={props.words.signed}
+                body={
+                    <CodeBlock
+                        code={props.webhook.signedText}
+                        label={props.words.signed}
+                        lineNumbers={false}
+                        labels={props.words.code}
+                    />
+                }
+            />
+        )}
+    </Section>
 )

@@ -1,6 +1,13 @@
 /** The SWR wrappers of the control API. */
 export {
     useDeleteMcpKeySwr,
+    useDeleteSimShopSwr,
+    useGetSimShopsSwr,
+    usePostSimWorldSaveSwr,
+    usePatchSimShopSwr,
+    usePostSimShopSwr,
+    usePostSimWorldCheckSwr,
+    usePostSimWorldSwr,
     useDeleteSimProfileSwr,
     useGetMcpKeysSwr,
     useGetSignInOptionsSwr,
@@ -26,4 +33,5 @@ export {
     usePutSimModeSwr,
     usePutSimRetrySpeedSwr,
 } from "./api"
+export { useSubscribeSimActivitySwr } from "./api/sse"
 export { SwrSideEffects } from "./SwrSideEffects"

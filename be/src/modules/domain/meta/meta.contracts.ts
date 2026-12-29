@@ -27,6 +27,14 @@ export interface MetaAttachment {
     readonly url: string
 }
 
+/** One button the Page puts under a message; a tap sends its words with its payload. */
+export interface MetaQuickReply {
+    /** Words on the button and of the message a tap sends; Meta cuts them at 20 characters. */
+    readonly title: string
+    /** What the webhook of the tap carries. */
+    readonly payload: string
+}
+
 /** One message of a conversation. */
 export interface MetaMessage {
     /** Message id, the `mid` of webhooks and answers. */
@@ -47,6 +55,10 @@ export interface MetaMessage {
     readonly commentId: string | null
     /** Id of the webhook that reported it; null when none was queued. */
     readonly deliveryId: string | null
+    /** The buttons a Page message offers. */
+    readonly quickReplies?: ReadonlyArray<MetaQuickReply>
+    /** The payload of the button a customer tapped to send this message. */
+    readonly quickReplyPayload?: string
 }
 
 /** One customer talking to one Page on one platform. Messages stand oldest first. */
@@ -67,6 +79,10 @@ export interface MetaConversation {
     blocked: boolean
     /** Every message of the thread, oldest first. */
     readonly messages: Array<MetaMessage>
+    /** Until when the Page shows as typing (`sender_action`); it goes off by itself after twenty seconds. */
+    typingUntil?: string | null
+    /** When the Page last read what the customer wrote: `mark_seen`, or an answer. */
+    seenByPageAt?: string | null
 }
 
 /** One comment; the Page wrote it when `profileId` is null. */
@@ -107,8 +123,10 @@ export interface MetaPost {
     readonly at: string
     /** Whether the app made it through the API. */
     readonly madeByApp: boolean
-    /** Number of likes; sample data. */
+    /** Number of likes; sample data plus the likes of the played people. */
     likes: number
+    /** The played people who like it. */
+    likedBy?: Array<string>
     /** Comments and replies, oldest first. */
     readonly comments: Array<MetaComment>
 }
@@ -266,6 +284,8 @@ export interface MetaMessageInput {
     readonly image?: boolean
     /** With `image`: a JPEG or PNG of at most one megabyte as a `data:` URL. */
     readonly picture?: string
+    /** The payload of the quick reply the customer tapped; `text` is its words. */
+    readonly quickReply?: string
 }
 
 /** `POST /_sim/meta/read` and `/_sim/meta/block`: the customer reads the Page's messages, or blocks and unblocks it. */
@@ -318,6 +338,24 @@ export interface MetaPostInput {
     readonly pageId?: string
     /** True attaches a sample picture. */
     readonly image?: boolean
+    /** With `image`: a JPEG or PNG of at most one megabyte as a `data:` URL. */
+    readonly picture?: string
+}
+
+/** The played person behind a like. */
+export interface MetaLiker {
+    /** Profile id. */
+    readonly id: string
+    /** Display name of the profile. */
+    readonly name: string
+}
+
+/** `POST /_sim/meta/likes`: a person likes a post of the Page, or takes the like back. */
+export interface MetaLikeInput {
+    /** Simulator profile that likes. */
+    readonly profileId: string
+    /** Post or media liked. */
+    readonly postId: string
 }
 
 /** `POST /_sim/meta/leads`: a person fills in a lead form. */

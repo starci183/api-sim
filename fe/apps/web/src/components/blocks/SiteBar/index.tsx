@@ -3,11 +3,12 @@
 import { useLocale, useTranslations } from "next-intl"
 import { useState, type ReactElement } from "react"
 import { useLanguage } from "@/hooks/i18n"
-import { useAccount, usePlaceName } from "@/hooks/sim"
+import { useAccount, usePlaceName, useShopSwitch } from "@/hooks/sim"
+import { useLiveLinkStore } from "@/hooks/zustand/live-link"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
-import { docsHref } from "@/modules/config"
-import { APP_ROUTES } from "@/modules/routes"
-import { SiteBarBase } from "./component"
+import { docsHref, personToneOf } from "@/modules/config"
+import { APP_ROUTES, isPreviewRoute, navigation } from "@/modules/routes"
+import { SiteBarBase, type ShopBar } from "./component"
 
 /** The bar of every page of the tool. */
 export const SiteBar = (): ReactElement => {
@@ -17,20 +18,30 @@ export const SiteBar = (): ReactElement => {
     const { isSignedIn, email, profile, signOut } = useAccount()
     const open = useSiteSheetStore((state) => state.open)
     const [isAccountOpen, setIsAccountOpen] = useState(false)
+    const shops = useShopSwitch()
+    const [shopBar, setShopBar] = useState<ShopBar>("wide")
+    const isLost = useLiveLinkStore((link) => link.isLost)
+    const isPreview = isPreviewRoute(navigation.usePathname())
     return (
         <SiteBarBase
             props={{
                 brand: t("brand"),
                 homeHref: APP_ROUTES.overview,
-                warning: t("warning"),
+                warning: isPreview ? "" : t("warning"),
+                lost: isLost ? t("lost") : "",
                 place: usePlaceName(),
-                shop: t("sampleShop"),
+                shop: shops.current,
+                shops: shops.shops,
+                shopWords: shops.words,
+                isOnlyShop: shops.isOnly,
+                shopMenuIn: shops.isOpen ? shopBar : null,
                 isSignedIn,
                 isAccountOpen,
                 accountMenu: t("accountMenu"),
                 role: profile === undefined ? "" : t("playing"),
                 name: profile?.name ?? t("noPerson"),
                 email: profile?.email ?? "",
+                tone: personToneOf(profile?.color),
                 account: {
                     playingLabel: t("playingFake"),
                     switchPerson: t("switchPerson"),
@@ -50,6 +61,12 @@ export const SiteBar = (): ReactElement => {
             }}
             on={{
                 setAccountOpen: setIsAccountOpen,
+                setShopMenuIn: (bar) => {
+                    setShopBar(bar ?? shopBar)
+                    shops.open(bar !== null)
+                },
+                chooseShop: shops.choose,
+                shopCommand: shops.command,
                 changeLanguage: language.change,
                 signOut,
                 openMore: () => open("more"),

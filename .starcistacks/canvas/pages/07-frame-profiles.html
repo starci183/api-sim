@@ -178,6 +178,18 @@ section[id^="profiles-"] .banner{margin-top:24px;padding:16px 20px;font-weight:5
 <div class="note"><div class="fm">title: Thanh bên thu gọn · route: mọi trang trong · area: frame</div><p class="intro">Mục tiêu: chừa chỗ cho trang khi người dùng đã quen chỗ của từng hãng. Thao tác: không gọi máy chủ; lựa chọn nhớ trên máy này. Chỉ vẽ ở 1440: ở 390 không có thanh bên. Bố cục: còn lại một cột icon, tên hiện khi rê chuột hoặc khi chọn bằng bàn phím. Nút chính: không có. Lọc: không có. Khác bản hiện tại: thêm nút thu nhỏ và mở rộng ở đầu thanh bên; mặc định là mở. Lưu ý xung đột: không.</p><h4>Nút thu nhỏ</h4><p>Vì sao: đứng ở đầu thanh, cùng một chỗ khi mở và khi thu, nên bấm lại là về như cũ.</p><p>Luật: layout-shell.choose.sidebar</p><p>Grammar: `Sidebar isCollapsed collapseLabel expandLabel toggleSource onCollapsedChange`</p><h4>Các nhóm hãng</h4><p>Vì sao: hãng xếp theo việc của nó; thêm một hãng là thêm một dòng vào nhóm. Cửa sổ thấp thì danh sách cuộn bên trong thanh, nút thu nhỏ và Kết nối AI vẫn đứng yên.</p><p>Luật: layout-shell.choose.sidebar</p><p>Grammar: `Sidebar groups footer`</p><h4>Logo của hãng</h4><p>Vì sao: một cột icon chỉ đọc được khi logo có màu của chủ nó.</p><p>Luật: media/brand/vendor-logo</p><p>Grammar: `VendorLogo`</p></div>
 </div>
 </section>
+<section class="page" data-pid="frame/connection-lost" data-route="/overview" data-title="Khung, mất kết nối" id="frame-connection-lost">
+<h2>Khung, mất kết nối</h2>
+<div class="pid">gallery: frame/connection-lost</div>
+<div class="status">Bản vẽ, chờ duyệt</div>
+<div class="row">
+<div class="frame"><div class="lbl">Khung, luồng thay đổi bị đứt · 1440</div>
+<div class="scr w1440 zoom fix" style="height:160px"><div class="top"><div class="brand">api-sim</div><span class="chip bad">Mất kết nối, đang nối lại</span><span class="chip warn">GIẢ LẬP: không phải trang thật của hãng</span><span class="sw2"><span class="face shop">T</span>Tiệm Mẫu<svg class="ico crt" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span><span class="sw2"><span class="face">NA</span><span class="who2">Nguyễn Thị An<br/><span class="cap">Đang đóng vai</span></span><svg class="ico crt" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div></div></div>
+<div class="frame"><div class="lbl">Khung, luồng thay đổi bị đứt · 390</div>
+<div class="scr w390" style="height:120px"><div class="topm"><span class="tt">Tổng quan<span class="cap" style="color:var(--danger-soft-foreground,#991b1b)">Mất kết nối, đang nối lại</span></span><span class="face shop">T</span><span class="face">NA</span></div></div></div>
+<div class="note"><div class="fm">title: Mất kết nối · route: mọi trang trong · area: frame</div><p class="intro">Mục tiêu: người dùng biết màn hình đang đứng yên vì mất kết nối, không phải vì app chưa làm gì. Dữ liệu: `GET /_sim/stream`; có lại kết nối thì đọc lại mọi thứ rồi dòng này tự mất. Không có nút: trang tự nối lại. Ở 390 câu này thay chỗ câu GIẢ LẬP dưới tên trang cho tới khi nối lại được, vì ở đó chỉ có một dòng. Lưu ý xung đột: không.</p><h4>Dòng mất kết nối</h4><p>Vì sao: ngắn, cùng chỗ với câu luôn đứng trên thanh, nên trang bên dưới không nhảy.</p><p>Luật: badge.choose.tone</p><p>Grammar: `Badge tone="danger"`, ở điện thoại là `Text role="caption" tone="danger"`</p></div>
+</div>
+</section>
 <section class="page" data-pid="profiles/list" data-route="/profiles" data-title="Người đóng vai" id="profiles-list">
 <h2>Người đóng vai</h2>
 <div class="pid">gallery: profiles/list</div>

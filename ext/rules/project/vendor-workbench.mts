@@ -222,7 +222,7 @@ const VENDORS = [
         list: "META_ACTIONS",
         seedFile: "seed.policy.ts",
         seed: "metaSeed",
-        count: 11,
+        count: 12,
     },
     {
         id: "google",

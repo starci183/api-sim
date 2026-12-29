@@ -1,0 +1,55 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+import { useDeleteSimShopSwr, usePatchSimShopSwr, usePostSimShopSwr } from "@/hooks/swr"
+import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
+import type { ShopChange } from "@/modules/types"
+import { useShops } from "./useShops"
+import { useSimulationWrite } from "./useSimulationWrite"
+
+/** The writes to the shops; each answers whether the server took it. */
+export interface ShopCommands {
+    /** Makes a shop and shows it. */
+    readonly create: (name: string) => Promise<boolean>
+    readonly change: (id: string, change: ShopChange) => Promise<boolean>
+    readonly remove: (id: string) => Promise<boolean>
+    readonly isPending: boolean
+}
+
+/** Adds, changes and deletes shops, saying when it did not work, and reads the list again. */
+export const useShopCommands = (): ShopCommands => {
+    const t = useTranslations("app.shop.toast")
+    const { reload } = useShops()
+    const choose = useShopScopeStore((state) => state.choose)
+    const post = usePostSimShopSwr()
+    const patch = usePatchSimShopSwr()
+    const remove = useDeleteSimShopSwr()
+    const write = useSimulationWrite()
+    return {
+        create: async (name) => {
+            const made = await write({ run: () => post.trigger(name), failed: t("createFailed"), done: t("created") })
+            reload()
+            if (made !== undefined) choose(made.id)
+            return made !== undefined
+        },
+        change: async (id, change) => {
+            const done = await write({
+                run: () => patch.trigger({ id, change }),
+                failed: t("changeFailed"),
+                done: t("changed"),
+            })
+            reload()
+            return done !== undefined
+        },
+        remove: async (id) => {
+            const done = await write({
+                run: () => remove.trigger(id).then(() => true),
+                failed: t("removeFailed"),
+                done: t("removed"),
+            })
+            reload()
+            return done === true
+        },
+        isPending: post.isMutating || patch.isMutating || remove.isMutating,
+    }
+}

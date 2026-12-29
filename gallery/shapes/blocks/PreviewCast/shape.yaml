@@ -1,0 +1,32 @@
+schema: 2
+kind: block
+title: Vai và gửi nhanh
+area: vendor
+source: fe/apps/web/src/components/blocks/PreviewCast
+at: /zalo/preview
+purpose: Đổi người đang đóng vai và gửi một câu có sẵn bằng một lần bấm.
+parts:
+  people:
+    title: Vào vai khách
+    actions: [Đóng vai một người]
+    component: ListBox
+    pick: "list-table.choose.role:list"
+  quick:
+    title: Gửi nhanh
+    actions: [Gửi một câu có sẵn]
+    component: Button
+    pick: none
+    why: Mỗi nút gửi ngay một câu, không phải một lựa chọn được giữ lại
+  other:
+    title: Việc khác
+    actions: [Mở biểu mẫu của mọi việc]
+    component: Button
+    pick: none
+    why: Một nút mở ngăn kéo, đứng riêng khỏi các câu gửi nhanh
+shapes:
+  cast:
+    title: Vai và gửi nhanh
+    has: [people, quick, other]
+    loading: true
+considered: []
+review: null
