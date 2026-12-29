@@ -31,7 +31,7 @@
     object-fit: cover;
 }
 
-.bank-bidv .bank-phone__body > :not(.bidv-home__picture) {
+.bank-bidv.bank-phone[data-stage="home"] .bank-phone__body > :not(.bidv-home__picture) {
     position: relative;
 }
 
@@ -325,6 +325,7 @@
 
 .bank-bidv .bidv-order__amount {
     gap: 2px;
+    min-height: 91px;
 }
 
 .bank-bidv .bidv-order__amount > span:first-child,
