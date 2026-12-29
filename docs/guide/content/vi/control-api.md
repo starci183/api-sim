@@ -46,7 +46,7 @@ Lời gọi về một hãng nhận thêm `?shop=<id>`, và ở SePay thêm `&ac
 | Tham số  | Tác dụng                                                                                                                                           |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `vendor` | Chỉ dòng của một hãng                                                                                                                              |
-| `shop`   | Chỉ dòng của một cửa hàng. Mỗi dòng ghi cửa hàng của nó; `""` nếu không thuộc cửa hàng nào |
+| `shop`   | Chỉ dòng của một cửa hàng. Mỗi dòng ghi cửa hàng của nó; `""` nếu không thuộc cửa hàng nào. Khi đó số thứ tự chỉ đếm dòng của cửa hàng ấy: đọc theo `shop` nào thì giữ `last` riêng cho `shop` đó |
 | `kind`   | Chỉ dòng `api`, `webhook` hoặc `control`                                                                                                           |
 | `q`      | Chỉ dòng có `target` chứa đoạn chữ này, tối đa 200 ký tự. Không phân biệt hoa thường, dấu và khoảng trắng hai đầu; `%`, `_` và `\` là ký tự thường |
 | `failed` | `true`: chỉ dòng lỗi, tức là có `failure`, không có phản hồi (`status` là null) hoặc status từ 400 trở lên                                         |

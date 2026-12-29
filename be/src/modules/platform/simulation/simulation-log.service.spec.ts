@@ -127,10 +127,41 @@ describe("SimulationLog.clear", () => {
         log.add(logDraft({ shop: "second" }))
         log.add(logDraft({ shop: "" }))
 
-        expect(log.read({ shop: "second" }).entries.map((line) => line.sequence)).toEqual([2])
+        expect(log.read({ shop: "second" }).entries.map((line) => line.shop)).toEqual(["second"])
         log.clear({ shop: "second" })
 
         expect(log.read({}).entries.map((line) => line.shop)).toEqual(["tiem-mau", ""])
+    })
+
+    it("numbers the lines of one shop by themselves, so nothing tells of the calls of another", async () => {
+        const log = await build()
+        for (const shop of ["tiem-mau", "tiem-mau", "second", "", "tiem-mau"]) log.add(logDraft({ shop }))
+
+        const first = log.read({ shop: "second" })
+        for (const shop of ["tiem-mau", "", "tiem-mau"]) log.add(logDraft({ shop }))
+        const idle = log.read({ shop: "second", after: first.last })
+        log.add(logDraft({ shop: "second" }))
+        const next = log.read({ shop: "second", after: idle.last })
+
+        expect([sequencesOf(first), first.last]).toEqual([[1], 1])
+        expect([sequencesOf(idle), idle.last]).toEqual([[], 1])
+        expect([sequencesOf(next), next.last]).toEqual([[2], 2])
+        expect(log.read({ shop: "nobody" })).toMatchObject({ entries: [], last: 0 })
+        expect(log.read({}).last).toBe(9)
+    })
+
+    it("pages the lines of one shop both ways without a gap or a repeat, also after a reset of it", async () => {
+        const log = await build()
+        for (const shop of ["a", "b", "a", "a", "b", "a", "a"]) log.add(logDraft({ shop }))
+
+        expect(sequencesOf(log.read({ shop: "a", limit: 2 }))).toEqual([4, 5])
+        expect(sequencesOf(log.read({ shop: "a", limit: 2, before: 4 }))).toEqual([2, 3])
+        expect(log.read({ shop: "a", limit: 2, after: 0 })).toMatchObject({ last: 2 })
+        expect(log.read({ shop: "a", after: 2 })).toMatchObject({ last: 5 })
+        log.clear({ shop: "a" })
+        log.add(logDraft({ shop: "a" }))
+        expect(sequencesOf(log.read({ shop: "a", after: 5 }))).toEqual([6])
+        expect(sequencesOf(log.read({}))).toEqual([2, 5, 8])
     })
 
     it("drops every line without a vendor", async () => {

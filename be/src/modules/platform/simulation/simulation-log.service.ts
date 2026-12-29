@@ -27,7 +27,7 @@ export interface LogDraft extends Omit<SimulationLogEntry, "sequence" | "at" | "
 export interface LogQuery {
     /** Only lines of this vendor. */
     readonly vendor?: string
-    /** Only lines of this shop. */
+    /** Only lines of this shop; `after`, `before` and the answer then count the lines of that shop. */
     readonly shop?: string
     /** Only lines of this kind. */
     readonly kind?: SimulationLogEntry["kind"]
@@ -43,13 +43,19 @@ export interface LogQuery {
     readonly limit?: number
 }
 
+/** A line as it is kept: numbered over everything, and once more among the lines of its shop. */
+interface KeptLine {
+    readonly line: SimulationLogEntry
+    readonly inShop: number
+}
+
 /** The lines, the sequence to ask after next time, and which run of the API counts them. */
 export interface LogPage {
     /** An opaque text, new at each start of the API: the log is in memory, so another run counts its sequences from 1 again. */
     readonly run: string
     /** The matching lines, the oldest first. */
     readonly entries: ReadonlyArray<SimulationLogEntry>
-    /** The sequence to send as `after` on the next read. */
+    /** The sequence to send as `after` on the next read with the same `shop`. */
     readonly last: number
 }
 
@@ -62,7 +68,9 @@ const textOf = (body: string | Buffer, headers: SimulationHeaders): string => {
 /** The last lines of what happened. Every secret is masked here, so no caller can forget to. */
 export class SimulationLogService {
     private readonly run: string
-    private lines: Array<SimulationLogEntry> = []
+    private lines: Array<KeptLine> = []
+    /** How many lines each shop has had. */
+    private readonly counts = new Map<string, number>()
     private readonly seen = new Set<string>()
     private sequence = 0
 
@@ -85,7 +93,9 @@ export class SimulationLogService {
         )
         const clean = (text: string): string => maskText(text, secrets).slice(0, BODY_LIMIT)
         this.sequence += 1
-        this.lines.push({
+        const inShop = (this.counts.get(draft.shop) ?? 0) + 1
+        this.counts.set(draft.shop, inShop)
+        const line: SimulationLogEntry = {
             ...draft,
             sequence: this.sequence,
             at: this.clock.now().toISOString(),
@@ -96,7 +106,8 @@ export class SimulationLogService {
             responseBody: clean(responseBody),
             signedText: draft.signedText === null ? null : clean(draft.signedText),
             ...(draft.note === undefined ? {} : { note: clean(draft.note) }),
-        })
+        }
+        this.lines.push({ line, inShop })
         if (this.lines.length > CAPACITY) this.lines.shift()
     }
 
@@ -121,10 +132,11 @@ export class SimulationLogService {
         })
     }
 
-    /** Drops the lines of one vendor, of one shop, of both together, or every line. The sequence goes on, so a reader's `after` still holds. */
+    /** Drops the lines of one vendor, of one shop, of both together, or every line. The sequences go on, so a reader's `after` still holds. */
     clear({ vendor, shop }: ResetChoice = {}): void {
         this.lines = this.lines.filter(
-            (line) => (vendor !== undefined && line.vendor !== vendor) || (shop !== undefined && line.shop !== shop),
+            ({ line }) =>
+                (vendor !== undefined && line.vendor !== vendor) || (shop !== undefined && line.shop !== shop),
         )
     }
 
@@ -133,14 +145,18 @@ export class SimulationLogService {
         return maskText(text, this.secretsOf([], [text]))
     }
 
-    /** The lines a reader asks for. */
+    /** The lines a reader asks for. One who asks for a shop gets the numbers of that shop's lines alone, without gaps that tell of others. */
     read(query: LogQuery): LogPage {
+        const { shop } = query
+        const newest = shop === undefined ? this.sequence : (this.counts.get(shop) ?? 0)
+        const lines = this.lines
+            .filter(({ line }) => shop === undefined || line.shop === shop)
+            .map(({ line, inShop }) => (shop === undefined ? line : { ...line, sequence: inShop }))
         const isFound = targetSearchOf(query.q ?? "")
-        const end = Math.min(this.sequence, (query.before ?? Number.MAX_SAFE_INTEGER) - 1)
-        const matching = this.lines.filter(
+        const end = Math.min(newest, (query.before ?? Number.MAX_SAFE_INTEGER) - 1)
+        const matching = lines.filter(
             (line) =>
                 (query.vendor === undefined || line.vendor === query.vendor) &&
-                (query.shop === undefined || line.shop === query.shop) &&
                 (query.kind === undefined || line.kind === query.kind) &&
                 (query.failed !== true || isFailedLine(line)) &&
                 line.sequence > (query.after ?? 0) &&

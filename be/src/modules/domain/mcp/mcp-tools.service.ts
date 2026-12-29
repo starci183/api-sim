@@ -122,7 +122,7 @@ export class McpToolsService {
             tool(
                 "read_log",
                 "Read the log",
-                "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on.",
+                "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on, with the same `shop`.",
                 mcpLogInput,
                 toolHints("read"),
                 ({ vendor, shop, after, q, failed, limit }) =>

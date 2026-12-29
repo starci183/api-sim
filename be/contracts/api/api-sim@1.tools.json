@@ -119,7 +119,7 @@
         {
             "name": "read_log",
             "title": "Read the log",
-            "description": "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on.",
+            "description": "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on, with the same `shop`.",
             "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "type": "object",
@@ -130,7 +130,7 @@
                         "maxLength": 60
                     },
                     "shop": {
-                        "description": "Only lines of one shop.",
+                        "description": "Only lines of one shop, numbered by themselves.",
                         "type": "string",
                         "maxLength": 60
                     },

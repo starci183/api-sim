@@ -46,7 +46,7 @@ A call that is about one vendor takes `?shop=<id>`, and at SePay `&account=<bank
 | Parameter | Effect                                                                                                                                                   |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `vendor`  | Only lines of one vendor                                                                                                                                 |
-| `shop`    | Only lines of one shop. Each line names its shop; `""` when it belongs to none |
+| `shop`    | Only lines of one shop. Each line names its shop; `""` when it belongs to none. The sequences then count the lines of that shop alone: keep one `last` for each `shop` you read |
 | `kind`    | Only `api`, `webhook` or `control` lines                                                                                                                 |
 | `q`       | Only lines whose `target` holds this text, at most 200 characters. Case, accents and outer spaces do not count; `%`, `_` and `\` are ordinary characters |
 | `failed`  | `true`: only failed lines, meaning a named `failure`, no answer (`status` is null) or a status of 400 or more                                            |
