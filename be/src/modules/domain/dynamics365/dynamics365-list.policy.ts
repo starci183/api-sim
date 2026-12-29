@@ -147,6 +147,7 @@ const delta = async (
     const page = await cursorOf("$skiptoken", options.get("$skiptoken"))
     const until = page?.until ?? read.context.state.sequence
     const { after } = page ?? {}
+    read.context.state.deltaRead = until
     const entries = changesOf(read, since, until).filter(
         ({ key }) => after === undefined || compareKeys([], key, after) > 0,
     )

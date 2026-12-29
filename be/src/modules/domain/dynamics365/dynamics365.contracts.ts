@@ -33,6 +33,8 @@ export interface DynamicsRow {
     statuscode: number
     /** The GUID of the owning user. */
     ownerid: string
+    /** The GUID of the user who changed the record last; absent before the first change. */
+    modifiedby?: string
     /** The other columns by their logical names. */
     columns: Record<string, DynamicsValue>
     /** The lookups by their logical column names, as `parentcustomerid`. */
@@ -89,6 +91,8 @@ export interface DynamicsState {
     sequence: number
     /** Changes up to this number have been forgotten; a delta token before it is refused. */
     forgotten: number
+    /** The number of the last change the app has read through change tracking; absent before its first read. */
+    deltaRead?: number
     /** The living tokens. */
     tokens: Array<DynamicsToken>
 }

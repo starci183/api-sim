@@ -46,7 +46,7 @@ Ghi liên kết bằng `"parentcustomerid_account@odata.bind": "accounts(<guid>)
 
 Thứ Dataverse cũng từ chối thì trả **400** (`$skip`, `$search`, cột không có, `$filter` viết sai). Thứ Dataverse thật nhận mà api-sim chưa làm thì trả **501** với câu bắt đầu bằng `api-sim does not simulate:`, không bao giờ trả một kết quả khác đi: `$apply`, `any` và `all`, các hàm `Microsoft.Dynamics.CRM.*`, lọc xuyên qua liên kết, so cột với cột, ký tự đại diện trong chuỗi, parameter alias, mở rộng một tập hợp, `$batch`, `$metadata`, FetchXML, khoá thay thế, tạo lồng nhau, các entity set và cột chưa giữ.
 
-Cột đang giữ: đọc một bản ghi không kèm `$select`.
+Muốn biết api-sim đang giữ những cột nào, hãy đọc một bản ghi không kèm `$select`.
 
 ## Theo dõi thay đổi
 
@@ -67,6 +67,10 @@ Gọi kèm `Prefer: odata.track-changes`; trang cuối có `@odata.deltaLink`. G
 | `deal`                                   | `{"opportunityId", "salesstage"?, "estimatedvalue"?, ...}`              | Update opportunity               |
 | `close`                                  | `{"opportunityId", "outcome", "actualvalue"?}`                          | Update, kèm Win hoặc Lose        |
 | `delete`                                 | `{"contactId"}` | Delete                           |
+
+## Tình huống
+
+Ba câu chuyện phát bằng một lần bấm (`GET /_sim/scenarios?vendor=dynamics365`): `dynamics365-won` khách tiềm năng mới rồi chốt được đơn, `dynamics365-lost` mất khách vào tay đối thủ, `dynamics365-contact` nhân viên sửa số điện thoại, app cập nhật lại người liên hệ rồi đọc thay đổi qua change tracking.
 
 ## Phần giả định
 

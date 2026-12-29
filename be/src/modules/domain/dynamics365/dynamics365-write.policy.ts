@@ -128,6 +128,7 @@ export const updateRow = (
     row.title = titleOf(row)
     row.version = context.nextNumber("version", FIRST_VERSION)
     row.modifiedon = stampOf(context.now())
+    row.modifiedby = userId
     note(context.state, table, row.id, "upsert")
     const changed = [...Object.keys(write.columns), ...Object.keys(write.lookups ?? {})]
     const sent = [tell(context, { message: "Update", table, row, changed, userId })]

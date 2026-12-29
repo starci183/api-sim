@@ -1759,7 +1759,7 @@
       },
       "dynamics365": {
         "Create_lead": {
-          "title": "Thêm khách tiềm năng mới"
+          "title": "Có khách tiềm năng mới"
         },
         "Update_lead": {
           "title": "Khách tiềm năng vừa được sửa"
@@ -1768,7 +1768,7 @@
           "title": "Khách tiềm năng vừa bị xoá"
         },
         "Create_contact": {
-          "title": "Thêm người liên hệ mới"
+          "title": "Có người liên hệ mới"
         },
         "Update_contact": {
           "title": "Người liên hệ vừa được sửa"
@@ -1777,7 +1777,7 @@
           "title": "Người liên hệ vừa bị xoá"
         },
         "Create_account": {
-          "title": "Thêm công ty mới"
+          "title": "Có công ty mới"
         },
         "Update_account": {
           "title": "Công ty vừa được sửa"
@@ -1786,7 +1786,7 @@
           "title": "Công ty vừa bị xoá"
         },
         "Create_opportunity": {
-          "title": "Thêm cơ hội bán hàng mới"
+          "title": "Có cơ hội bán hàng mới"
         },
         "Update_opportunity": {
           "title": "Cơ hội bán hàng vừa được sửa"

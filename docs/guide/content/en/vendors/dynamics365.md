@@ -68,6 +68,10 @@ Set **Webhook address**. The body is a `RemoteExecutionContext` as JSON (attribu
 | `close`                                | `{"opportunityId", "outcome", "actualvalue"?}`                       | Update, and Win or Lose      |
 | `delete`                               | `{"contactId"}` | Delete                       |
 
+## Stories
+
+Three stories one press plays (`GET /_sim/scenarios?vendor=dynamics365`): `dynamics365-won`, a new lead becomes a won deal; `dynamics365-lost`, a deal lost to a competitor; `dynamics365-contact`, the seller changes a phone number, the app updates the contact and reads the change through change tracking.
+
 ## Assumptions
 
 Microsoft's pages do not say these, so the simulator chose: a wrong secret answers 401 `invalid_client`; the error messages and most codes; the status that goes with each code; the retry comes after 60 seconds; how choices, money and lookups are written in a webhook; the message names `Win` and `Lose`, sent beside `Update`; what `qualify` creates and which messages follow; a column that is empty passes `ne` and `not contains`; formatted values use US number and date forms in UTC+7; names that are only required by the app are not enforced by the API; a webhook may go to any port.
