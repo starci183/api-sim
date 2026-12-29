@@ -15,6 +15,7 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 | `GET /_sim/clock`                   |                                                      | `{now, offsetMs}`                                                                                                                           |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` or `{"reset": true}` | Move the clock and run what became due                                                                                                      |
 | `GET /_sim/log`                     | filters, see [Log](#log)                             | Log; secrets masked, `limit` default 100, at most 2000                                                                                      |
+| `GET /_sim/stream` | `only`, see [Live stream](#live-stream) | What changes, as it happens |
 | `POST /_sim/deliveries/<id>/replay` |                                                      | Send one delivery again                                                                                                                     |
 | `GET /_sim/profiles`                |                                                      | List profiles                                                                                                                               |
 | `POST /_sim/profiles`               | `{"name", "email"?, "phone"?, "color"?}`             | Create a profile                                                                                                                            |
@@ -59,6 +60,33 @@ Without `after` you get the newest matching lines. To read older ones, send `bef
 ```sh
 curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/log?q=transfers&failed=true&limit=50"
 ```
+
+## Live stream
+
+`GET /_sim/stream` stays open and sends one server-sent event for each change, so a script need not poll. A frame says what changed, never what is in it: read the state or the log for that.
+
+```sh
+curl -N -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/stream?only=tiem-mau"
+```
+
+```text
+id: 6f1c.12
+data: {"type":"delivery","id":"dlv_1","vendor":"zalo","shop":"tiem-mau","stage":"sending","status":null,"durationMs":null,"attempt":1}
+```
+
+| `type`                      | When                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `call`                      | Your app called a vendor: `method`, `path`, `status`                                               |
+| `delivery`                  | A webhook moved on. `stage` is `sending` (before the request leaves), `answered`, `failed` or `waiting` for its next try |
+| `state`                     | The data of a shop at a vendor changed; `what` names the action                                     |
+| `clock`, `shops`, `settings` | The clock, the shops and people, or the settings of a vendor changed                               |
+
+- Every frame has `vendor` and `shop`; an empty one means all of them. On a `call`, an empty `shop` means the credentials fit no shop.
+- `only` is the id of one shop: the stream then carries its frames and those for every shop, and nothing of another.
+- After a lost connection, send the last `id` as the `Last-Event-ID` header to get what you missed. The API keeps the last 500 frames, for five minutes after you leave, and none over a restart, so read the state again when you reconnect.
+- An event named `heartbeat` comes every 15 seconds. Ignore it.
+- One account may hold 50 streams; one more ends the oldest.
+- A proxy in front of the simulator must neither compress nor buffer this answer.
 
 ## Sign in from a script
 

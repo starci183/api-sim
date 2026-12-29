@@ -15,6 +15,7 @@ Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0
 | `GET /_sim/clock`                   |                                                        | `{now, offsetMs}`                                                                                                       |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` hoặc `{"reset": true}` | Tua đồng hồ, chạy việc đến hạn                                                                                          |
 | `GET /_sim/log`                     | bộ lọc: [Nhật ký](#nhật-ký)                            | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                                                               |
+| `GET /_sim/stream` | `only`: [Luồng trực tiếp](#luồng-trực-tiếp) | Những gì vừa thay đổi, ngay khi xảy ra |
 | `POST /_sim/deliveries/<id>/replay` |                                                        | Gửi lại một lần gửi                                                                                                     |
 | `GET /_sim/profiles`                |                                                        | Danh sách hồ sơ                                                                                                         |
 | `POST /_sim/profiles`               | `{"name", "email"?, "phone"?, "color"?}`               | Tạo hồ sơ                                                                                                               |
@@ -59,6 +60,33 @@ Không gửi `after` thì nhận các dòng khớp mới nhất. Muốn đọc d
 ```sh
 curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/log?q=transfers&failed=true&limit=50"
 ```
+
+## Luồng trực tiếp
+
+`GET /_sim/stream` giữ kết nối mở và gửi một sự kiện (server-sent events) cho mỗi thay đổi, nên script không phải hỏi đi hỏi lại. Mỗi sự kiện chỉ nói cái gì vừa thay đổi, không kèm nội dung: muốn xem nội dung thì đọc trạng thái hoặc nhật ký.
+
+```sh
+curl -N -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/stream?only=tiem-mau"
+```
+
+```text
+id: 6f1c.12
+data: {"type":"delivery","id":"dlv_1","vendor":"zalo","shop":"tiem-mau","stage":"sending","status":null,"durationMs":null,"attempt":1}
+```
+
+| `type`                      | Khi nào                                                                                            |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `call`                      | App của bạn gọi hãng: `method`, `path`, `status`                                                   |
+| `delivery`                  | Một webhook sang bước mới. `stage` là `sending` (trước khi gửi đi), `answered`, `failed` hoặc `waiting` (chờ gửi lại) |
+| `state`                     | Dữ liệu của một cửa hàng ở một hãng thay đổi; `what` là tên hành động                               |
+| `clock`, `shops`, `settings` | Đồng hồ, cửa hàng và hồ sơ, hoặc cài đặt của hãng thay đổi                                          |
+
+- Sự kiện nào cũng có `vendor` và `shop`; để trống nghĩa là tất cả. Riêng với `call`, `shop` trống nghĩa là khoá không thuộc cửa hàng nào.
+- `only` là id của một cửa hàng: khi đó luồng chỉ có sự kiện của cửa hàng ấy và sự kiện chung, không có gì của cửa hàng khác.
+- Mất kết nối thì gửi `id` cuối cùng trong header `Last-Event-ID` để nhận phần bị lỡ. API giữ 500 sự kiện gần nhất, trong năm phút sau khi bạn rời đi, và không giữ gì qua lần khởi động lại, nên hãy đọc lại trạng thái mỗi khi nối lại.
+- Cứ 15 giây có một sự kiện tên `heartbeat`. Hãy bỏ qua nó.
+- Mỗi tài khoản mở được 50 luồng; mở thêm thì luồng cũ nhất bị đóng.
+- Proxy đặt trước máy giả lập không được nén hay đệm câu trả lời này.
 
 ## Đăng nhập từ script
 
