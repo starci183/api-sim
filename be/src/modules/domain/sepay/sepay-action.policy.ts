@@ -1,6 +1,7 @@
 import { type SimulationAction, type SimulationContext } from "@modules/platform/simulation"
 import { SepayError, SepayErrorCode } from "./errors/sepay.error"
 import type { SepaySkip, SepayState, SepayTransaction } from "./sepay.contracts"
+import { paymentCode } from "./sepay-code.policy"
 import { webhookPayload } from "./sepay-webhook.policy"
 import { sepayTransferSchema } from "./sepay.schema"
 
@@ -9,14 +10,6 @@ const REFERENCE_HEX = 10
 /** A refusal of the action, with the sentence the screen shows. */
 const refused = (message: string): SepayError =>
     new SepayError({ code: SepayErrorCode.InputInvalid, params: { message } })
-
-/** The first word of the content that starts with the prefix, or null. Guess: SePay does not publish its matching. */
-export const paymentCode = (content: string, prefix: string): string | null => {
-    if (!prefix) return null
-    const literal = prefix.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
-    const found = new RegExp(`(?<![A-Za-z0-9])${literal}[A-Za-z0-9]+`, "i").exec(content)
-    return found?.[0] ?? null
-}
 
 /** Why the settings keep this transfer from being sent, or null. */
 const skipOf = (context: SimulationContext<SepayState>, direction: "in" | "out", code: string | null) => {
@@ -34,13 +27,15 @@ const transfer = (input: unknown, context: SimulationContext<SepayState>) => {
     const { amount, content, accountId, direction = "in" } = parsed.data
     const { state } = context
     const account =
-        accountId === undefined ? state.accounts[0] : state.accounts.find((candidate) => candidate.id === accountId)
+        accountId === undefined
+            ? state.accounts[0]
+            : state.accounts.find(({ id, key }) => id === accountId || key === accountId)
     if (!account) throw refused("There is no such bank account.")
     if (direction === "out" && amount > account.balance) throw refused("The account does not hold that much money.")
     const code = paymentCode(content, context.settings.values.codePrefix ?? "")
     account.balance += direction === "in" ? amount : -amount
     const transaction: SepayTransaction = {
-        id: context.nextNumber("transaction", Math.max(0, ...state.transactions.map((row) => row.id))),
+        id: context.nextNumber("transaction", Math.max(state.idsAfter, ...state.transactions.map((row) => row.id))),
         accountId: account.id,
         at: context.now().toISOString(),
         amountIn: direction === "in" ? amount : 0,
