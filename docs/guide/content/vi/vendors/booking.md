@@ -66,7 +66,7 @@ Với `oauth`, bản giả lập gửi `grant_type=client_credentials` cùng hai
 
 ## Hành động
 
-Mở **Booking.com**, tab **Thử**. Script thì gọi `POST /_sim/booking/<tên>`:
+Mở **Booking.com**, tab **Làm thử**. Script thì gọi `POST /_sim/booking/<tên>`:
 
 | Tên             | Body                                                                | Việc xảy ra                           |
 | --------------- | ------------------------------------------------------------------- | ------------------------------------- |
@@ -74,7 +74,7 @@ Mở **Booking.com**, tab **Thử**. Script thì gọi `POST /_sim/booking/<tên
 | `change`        | `{"reservationId", "nights"}`                                       | Khách đổi số đêm                      |
 | `cancel`        | `{"reservationId"}`                                                 | Khách huỷ                             |
 | `messages`      | `{"reservationId", "text", "topic"?}`                               | Khách nhắn tin                        |
-| `flag-phishing` | `{"messageId"}`                                                     | Tin bị gắn cờ lừa đảo và bị xoá chữ   |
+| `flag-phishing` | `{"messageId"}`                                                     | Tin bị gắn cờ lừa đảo và bị xoá nội dung   |
 | `reviews`       | `{"reservationId", "score", "headline"?, "positive"?, "negative"?}` | Khách đánh giá                        |
 | `approve-reply` | `{"reviewId"}`                                                      | Câu trả lời của chỗ nghỉ được duyệt   |
 

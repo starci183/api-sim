@@ -1194,8 +1194,8 @@
               "label": "Nội dung"
             },
             "topic": {
-              "label": "Yêu cầu chọn sẵn",
-              "none": "Không, tin thường",
+              "label": "Yêu cầu đặc biệt",
+              "none": "Không, chỉ nhắn tin",
               "choices": {
                 "checkin": "Giờ nhận phòng",
                 "checkout": "Giờ trả phòng",
@@ -1203,7 +1203,7 @@
                 "bed_type": "Loại giường",
                 "extra_crib": "Thêm nôi",
                 "extra_bed": "Thêm giường",
-                "free_text_parking": "Đậu xe, ghi thêm"
+                "free_text_parking": "Chỗ đậu xe, có ghi chú"
               }
             }
           }
@@ -1218,7 +1218,7 @@
         },
         "reviews": {
           "label": "Khách đánh giá",
-          "role": "Khách đã ở đánh giá",
+          "role": "Khách đã lưu trú viết đánh giá",
           "fields": {
             "reservationId": {
               "label": "Đơn đặt phòng"
@@ -1239,7 +1239,7 @@
           }
         },
         "approve-reply": {
-          "label": "Duyệt trả lời",
+          "label": "Duyệt câu trả lời",
           "fields": {
             "reviewId": {
               "label": "Đánh giá"
