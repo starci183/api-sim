@@ -16,11 +16,13 @@ parts:
     actions: [Gửi một câu có sẵn]
     component: Button
     pick: none
+    why: Mỗi nút gửi ngay một câu, không phải một lựa chọn được giữ lại
   other:
     title: Việc khác
     actions: [Mở biểu mẫu của mọi việc]
     component: Button
     pick: none
+    why: Một nút mở ngăn kéo, đứng riêng khỏi các câu gửi nhanh
 shapes:
   cast:
     title: Vai và gửi nhanh

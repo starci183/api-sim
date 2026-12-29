@@ -65,14 +65,21 @@ Mở **Facebook & Instagram** trên menu, tab **Làm thử**: chọn việc, đi
 
 | Nút trên màn hình                    | Hành động `POST /_sim/meta/<tên>`  | Thân                                                                  | Việc làm                                                           |
 | ------------------------------------ | ---------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| **Khách nhắn tin**                   | `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?}` | Khách nhắn tin (`picture`: ảnh JPEG/PNG tối đa 1 MB dạng data URL) |
+| **Khách nhắn tin**                   | `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?, "quickReply"?}` | Khách nhắn tin (`picture`: ảnh JPEG/PNG tối đa 1 MB dạng data URL) |
 | **Đã đọc tin**, **Chặn Trang**       | `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Khách đọc; khách chặn                                              |
 | **Khách bình luận**                  | `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | Khách bình luận                                                    |
 | **Sửa bình luận**, **Xoá bình luận** | `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Sửa, xoá bình luận                                                 |
-| **Trang đăng bài**                   | `posts`                            | `{"message", "platform"?, "image"?, "pageId"?}`                       | Đăng bài                                                           |
+| **Khách thích bài** | `likes` | `{"profileId", "postId"}` | Thích bài, hoặc bỏ thích |
+| **Trang đăng bài**                   | `posts`                            | `{"message", "platform"?, "image"?, "picture"?, "pageId"?}`                       | Đăng bài                                                           |
 | **Gửi biểu mẫu**                     | `leads`                            | `{"profileId", "formId"?}`                                            | Khách gửi lead                                                     |
 | **Cấp quyền app**                    | `sign-in`                          | `{"requestId", "allow", "profileId"?, "pageIds"?, "scopes"?}`         | Đồng ý hoặc từ chối đăng nhập                                      |
 | **Xác minh webhook**                 | `verify`                           | `{}`                                                                  | Gọi xác minh webhook                                               |
+
+## Nút trả lời nhanh, đang gõ và đã xem
+
+Tin của Trang có thể mang `message.quick_replies` (nút chữ, tối đa 13; tiêu đề bị cắt ở 20 ký tự). Khách thấy các nút dưới tin cuối; bấm một nút thì tiêu đề được gửi thành tin nhắn và webhook mang `message.quick_reply.payload`. `sender_action` `typing_on` hiện ba chấm đang gõ tối đa 20 giây, `typing_off` tắt, `mark_seen` hiện tin của khách là đã xem. Việc coi một câu trả lời của Trang là đã xem là giả định của máy giả lập.
+
+Lượt thích một bài của Trang gửi sự kiện `feed` với `item: "reaction"`, `reaction_type: "like"` và `verb: "add"` hoặc `"remove"`; Instagram không báo.
 
 ## Gửi ảnh thật
 

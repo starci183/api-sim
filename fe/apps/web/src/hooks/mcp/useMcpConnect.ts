@@ -71,7 +71,8 @@ export const useMcpConnect = (): McpConnect => {
             if (key !== undefined) screen.askRevoke(key)
         },
         copyPrompt: (id) => {
-            if (id === "first" || id === "second" || id === "third") void screen.copyPrompt(id, t(id))
+            if (id === "first" || id === "second" || id === "third" || id === "fourth")
+                void screen.copyPrompt(id, t(id))
         },
     }
 }

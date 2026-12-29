@@ -52,5 +52,5 @@ SePay, Meta, Google, TikTok, Zalo, Telegram and KiotViet are names of their owne
 1. [Run it locally](./start.md)
 2. [Point your app at it](./connect.md)
 3. [Webhooks](./webhooks.md) and [modes](./modes.md)
-4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [KiotViet](./vendors/kiotviet.md)
+4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [KiotViet](./vendors/kiotviet.md), [Dynamics 365](./vendors/dynamics365.md)
 5. [Plan](./plan.md)

@@ -1,0 +1,37 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+import type { ReactElement } from "react"
+import { useDeskStage } from "@/hooks/desk"
+import { useIsVendorDown } from "@/hooks/sim"
+import type { VendorId } from "@/modules/config"
+import { DeskStageBase } from "./component"
+import { DESK_SKINS } from "./skins"
+
+/** How full the played phone's battery is. */
+const BATTERY = 82
+
+/** The vendor whose own look stands there. */
+type DeskStageProps = { readonly vendor: VendorId }
+
+/** A vendor's desk in its own look, when it has one. */
+export const DeskStage = (props: DeskStageProps): ReactElement => {
+    const t = useTranslations("workbench.desk")
+    const skin = DESK_SKINS[props.vendor]
+    const isDown = useIsVendorDown(props.vendor)
+    const stage = useDeskStage(props.vendor, skin)
+    return (
+        <DeskStageBase
+            props={{
+                skin,
+                isDown,
+                screen: stage.screen,
+                view: stage.view,
+                notice: t("nothing"),
+                moveKey: stage.moveKey,
+                phone: { label: t("kinds"), clock: stage.now, battery: BATTERY },
+            }}
+            on={stage.on}
+        />
+    )
+}

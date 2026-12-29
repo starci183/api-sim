@@ -48,7 +48,9 @@ export type HeardBody = Readonly<Record<string, unknown>>
 export type StoryApp = (body: HeardBody, at: StoryPlace) => Promise<unknown>
 
 const heardBody = async ({ body }: ReceivedWebhook): Promise<HeardBody> => {
-    const read: unknown = await new Response(body).json()
+    const text = await new Response(body).text()
+    // A vendor may also send XML, which an app of these stories does not read.
+    const read: unknown = text.startsWith("{") ? await new Response(text).json() : null
     return isRecord(read) ? read : {}
 }
 
@@ -128,7 +130,7 @@ export interface StoryStage {
     play(
         scenario: string,
         asked?: Omit<ScenarioStart, "scenario">,
-        during?: (run: ScenarioRunView) => void,
+        during?: (run: ScenarioRunView) => unknown,
     ): Promise<ScenarioRunView>
     /** Stops the ports. */
     close(): Promise<void>
@@ -167,11 +169,12 @@ export const openStory = async (
         await webhooks.settled()
         if (await sender.done()) await quiet()
     }
-    const toItsEnd = async (id: string, during: (run: ScenarioRunView) => void): Promise<ScenarioRunView> => {
+    const toItsEnd = async (id: string, during: (run: ScenarioRunView) => unknown): Promise<ScenarioRunView> => {
         await quiet()
         const run = await scenarios.run(id)
         if (run.stage !== "playing") return run
-        during(run)
+        // An app that polls calls the vendor here; time stands still until it is done.
+        await during(run)
         timer.next()
         return toItsEnd(id, during)
     }

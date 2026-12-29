@@ -1,342 +1,98 @@
 {
-  "areas": [
-    "connect",
-    "consent",
-    "entry",
-    "error",
-    "frame",
-    "landing",
-    "logs",
-    "overview",
-    "profiles",
-    "vendor"
-  ],
-  "pages": {
-    "vendor/setup-zalo": {
-      "status": "drafted"
-    },
-    "vendor/setup-zalo-390": {
-      "status": "drafted"
-    },
-    "vendor/setup-sepay": {
-      "status": "drafted"
-    },
-    "vendor/setup-edit": {
-      "status": "drafted"
-    },
-    "frame/shop-menu": {
-      "status": "drafted"
-    },
-    "frame/shop-remove": {
-      "status": "drafted"
-    },
-    "frame/shop-load": {
-      "status": "drafted"
-    },
-    "frame/shop-save": {
-      "status": "drafted"
-    },
-    "frame/shop-unknown": {
-      "status": "drafted"
-    },
-    "landing/home": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "landing/home-google": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "entry/signin": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "entry/signin-refused": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "entry/signin-google-failed": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "entry/signin-pending": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "entry/signup": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "entry/signup-taken": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "overview/home": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "overview/home-first-visit": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "overview/home-loading": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "overview/home-error": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-zalo": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-meta": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-no-webhook": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-failed": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-editing": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-settings": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-kiotviet": {
-      "status": "drafted"
-    },
-    "vendor/workbench-kiotviet-settings": {
-      "status": "drafted"
-    },
-    "vendor/workbench-loading": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/workbench-error": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/preview": {
-      "status": "drafted"
-    },
-    "vendor/preview-no-webhook": {
-      "status": "drafted"
-    },
-    "vendor/preview-fault": {
-      "status": "drafted"
-    },
-    "connect/ai": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-empty": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-editing": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-created": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-copied": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-revoke": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-limit": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-loading": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "connect/ai-error": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "logs/list": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "logs/list-detail": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "logs/list-empty": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "logs/list-no-match": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "logs/list-loading": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "logs/list-error": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "frame/vendors-sheet": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "frame/more-sheet": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "frame/account-menu": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "frame/rail": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "profiles/list": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "profiles/list-first-visit": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "profiles/editing": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "profiles/list-delete": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "profiles/list-empty": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "profiles/list-loading": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "profiles/list-error": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/google": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/google-pick": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/google-bad-request": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/google-sending": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/google-send-error": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/google-loading": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/google-error": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/meta": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/tiktok": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "consent/zalo": {
-      "status": "built",
-      "approvedAt": "2026-12-29T20:45:00+07:00",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "error/not-found": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "error/broken": {
-      "status": "drafted",
-      "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
-    },
-    "vendor/kiotviet-app-home": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-sell": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-order-new": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-invoices": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-cancel": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-orders": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-customers": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-customer-change": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-goods": {
-      "status": "drafted"
-    },
-    "vendor/kiotviet-app-empty": {
-      "status": "drafted"
+    "areas": ["connect", "consent", "entry", "error", "frame", "landing", "logs", "overview", "preview", "profiles", "vendor"],
+    "pages": {
+        "vendor/setup-zalo": { "status": "drafted" },
+        "vendor/setup-zalo-390": { "status": "drafted" },
+        "vendor/setup-sepay": { "status": "drafted" },
+        "vendor/setup-edit": { "status": "drafted" },
+        "frame/connection-lost": { "status": "drafted" },
+        "frame/shop-menu": { "status": "drafted" },
+        "frame/shop-remove": { "status": "drafted" },
+        "frame/shop-load": { "status": "drafted" },
+        "frame/shop-save": { "status": "drafted" },
+        "frame/shop-unknown": { "status": "drafted" },
+        "preview/messenger": { "status": "drafted" },
+        "preview/instagram": { "status": "drafted" },
+        "preview/page": { "status": "drafted" },
+        "landing/home": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "landing/home-google": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin-refused": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin-google-failed": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signin-pending": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signup": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "entry/signup-taken": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "overview/home": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "overview/home-first-visit": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "overview/home-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "overview/home-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-zalo": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-meta": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-no-webhook": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-failed": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-editing": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-settings": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-dynamics365": { "status": "drafted" },
+        "vendor/desk-dynamics365": { "status": "drafted" },
+        "vendor/desk-misa": { "status": "drafted" },
+        "vendor/desk-booking": { "status": "drafted" },
+        "vendor/desk-states": { "status": "drafted" },
+        "vendor/settings-dynamics365": { "status": "drafted" },
+        "vendor/preview": { "status": "drafted" },
+        "vendor/preview-no-webhook": { "status": "drafted" },
+        "vendor/preview-fault": { "status": "drafted" },
+        "connect/ai": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-empty": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-editing": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-created": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-copied": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-revoke": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-limit": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "connect/ai-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "logs/list": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "logs/list-detail": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "logs/list-empty": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "logs/list-no-match": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "logs/list-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "logs/list-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "frame/vendors-sheet": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "frame/more-sheet": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "frame/account-menu": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "frame/rail": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-first-visit": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/editing": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-delete": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-empty": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-loading": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "profiles/list-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-pick": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-bad-request": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-sending": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-send-error": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-loading": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/google-error": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/meta": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/tiktok": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "consent/zalo": { "status": "built", "approvedAt": "2026-12-29T20:45:00+07:00", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "error/not-found": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "error/broken": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+        "vendor/workbench-kiotviet": { "status": "drafted" },
+        "vendor/workbench-kiotviet-settings": { "status": "drafted" },
+        "vendor/kiotviet-app-home": { "status": "drafted" },
+        "vendor/kiotviet-app-sell": { "status": "drafted" },
+        "vendor/kiotviet-app-order-new": { "status": "drafted" },
+        "vendor/kiotviet-app-invoices": { "status": "drafted" },
+        "vendor/kiotviet-app-cancel": { "status": "drafted" },
+        "vendor/kiotviet-app-orders": { "status": "drafted" },
+        "vendor/kiotviet-app-customers": { "status": "drafted" },
+        "vendor/kiotviet-app-customer-change": { "status": "drafted" },
+        "vendor/kiotviet-app-goods": { "status": "drafted" },
+        "vendor/kiotviet-app-empty": { "status": "drafted" }
     }
-  }
 }

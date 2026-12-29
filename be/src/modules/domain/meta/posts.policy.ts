@@ -3,9 +3,9 @@ import { commentEdge } from "./comments.policy"
 import { badParameter } from "./errors.policy"
 import type { GraphCall, GraphNode, GraphParams } from "./graph.contracts"
 import { graphTime, readEdge } from "./graph.policy"
-import { numericId } from "./ids.policy"
+import { numericId, scopedIdOf } from "./ids.policy"
 import { mediaUrl, newAttachment, publicFiles } from "./media.policy"
-import type { MetaAttachment, MetaPage, MetaPost, MetaState } from "./meta.contracts"
+import type { MetaAttachment, MetaLiker, MetaPage, MetaPost, MetaState } from "./meta.contracts"
 import { objectOf, requiredText, structured, textOf } from "./request.policy"
 import { requirePage } from "./tokens.policy"
 import { send } from "./webhook.policy"
@@ -45,6 +45,34 @@ export const emitPost = (context: SimulationContext<MetaState>, page: MetaPage, 
                 message: post.message,
                 ...(link ? { link } : {}),
                 published: 1,
+                created_time: Math.floor(context.now().getTime() / 1000),
+            },
+        },
+    })
+}
+
+/** A person likes a post or takes the like back; a Page post reports it in the `feed` webhook, Instagram does not. */
+export const toggleLike = (context: SimulationContext<MetaState>, post: MetaPost, person: MetaLiker): Array<string> => {
+    const liked = post.likedBy ?? []
+    const taken = liked.includes(person.id)
+    post.likedBy = taken ? liked.filter((id) => id !== person.id) : [...liked, person.id]
+    post.likes = Math.max(0, post.likes + (taken ? -1 : 1))
+    const page = context.state.pages.find((one) => one.id === post.pageId)
+    if (!page || post.platform === "instagram") return []
+    return send(context, page, {
+        fields: ["feed"],
+        object: "page",
+        kind: "changes",
+        type: "feed",
+        item: {
+            field: "feed",
+            value: {
+                from: { id: scopedIdOf(post.platform, page.id, person.id), name: person.name },
+                item: "reaction",
+                reaction_type: "like",
+                verb: taken ? "remove" : "add",
+                post_id: post.id,
+                parent_id: post.id,
                 created_time: Math.floor(context.now().getTime() / 1000),
             },
         },

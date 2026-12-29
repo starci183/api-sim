@@ -16,6 +16,7 @@
     "@hookform/resolvers": "5.4.0",
     "@reduxjs/toolkit": "2.11.2",
     "@starci/auth": "0.9.6",
+    "@starci/event-stream": "0.2.3",
     "@starci/grammar": "0.64.138",
     "@starci/heroicons": "0.5.3",
     "@starci/next-data": "0.2.4",

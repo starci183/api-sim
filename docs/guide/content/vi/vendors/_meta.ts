@@ -6,4 +6,5 @@ export default {
     zalo: "Zalo",
     telegram: "Telegram",
     kiotviet: "KiotViet",
+    dynamics365: "Dynamics 365",
 }

@@ -37,16 +37,20 @@ export const zaloTakes = (title: ScenarioWords): Step => ({
     title,
 })
 
-/** Whether the account has written to the customer since something was last done. */
-export const zaloHasReplied = ({ state, customer, since }: Moment): boolean =>
-    state.conversations
+/** What the account wrote to the customer since something was last done; null while it wrote nothing. */
+const wroteSince = ({ state, customer, since }: Moment): string | null => {
+    const message = state.conversations
         .filter(({ profileId }) => profileId === customer)
-        .some(({ messages }) => messages.some((message) => message.from === "oa" && message.at >= since))
+        .flatMap(({ messages }) => messages)
+        .findLast(({ from, at }) => from === "oa" && at >= since)
+    return message ? (message.text ?? "") : null
+}
 
 /** The app writes to the customer; without an app these words are shown as a sample. */
 export const zaloReplies = (title: ScenarioWords, sample: string): Step => ({
     expect: "call",
-    what: zaloHasReplied,
+    what: (moment) => wroteSince(moment) !== null,
+    heard: (moment) => wroteSince(moment) ?? "",
     withinMs: APP_WRITES_MS,
     title,
     sample: { do: "sample-answer", input: ({ customer }) => ({ profileId: customer, text: sample }) },

@@ -10,6 +10,7 @@ import {
 } from "@tests/fixtures/builders/simulation.builder"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, type Timer } from "@modules/platform/retry"
+import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import { SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
@@ -42,6 +43,7 @@ const build = async () => {
     const hex = mock<RandomHexService>()
     const webhook = mock<WebhookAttemptService>()
     const timer = mock<Timer>()
+    const activity = mock<SimActivityService>()
     store.vendor.mockReturnValue(record)
     registry.get.mockReturnValue(simulationVendor())
     registry.all.mockReturnValue([simulationVendor()])
@@ -67,9 +69,15 @@ const build = async () => {
             { provide: SimulatedClockService, useValue: clock },
             { provide: RandomHexService, useValue: hex },
             { provide: WebhookAttemptService, useValue: webhook },
+            { provide: SIM_ACTIVITY, useValue: activity },
         ],
     }).compile()
-    return { store, sender: moduleRef.get(WebhookSenderService), record, clock, webhook, timer, registry }
+    /** Where the deliveries stood, in the order it was told. */
+    const stages = () =>
+        activity.publish.mock.calls.flatMap(([frame]) =>
+            frame.type === "delivery" ? [[frame.stage, frame.attempt, frame.status]] : [],
+        )
+    return { store, sender: moduleRef.get(WebhookSenderService), record, clock, webhook, timer, registry, stages }
 }
 
 const event = { type: "thing.made", payload: { id: 1 } }
@@ -118,6 +126,48 @@ describe("WebhookSender", () => {
         await sender.settled()
 
         expect(timer.schedule).toHaveBeenCalledWith(expect.any(Function), 7)
+    })
+})
+
+describe("WebhookSender and those who follow the simulator", () => {
+    it("tells that a webhook is on its way before the app answers, and what came of it after", async () => {
+        const { sender, webhook, stages } = await build()
+        let answer: (tried: Tried) => void = () => undefined
+        webhook.send.mockReturnValueOnce(
+            new Promise((resolve) => {
+                answer = resolve
+            }),
+        )
+
+        sender.emit("sample", event)
+        await Promise.resolve()
+        const whileWaiting = stages()
+        answer(accepted)
+        await sender.settled()
+
+        expect(whileWaiting).toEqual([["sending", 1, null]])
+        expect(stages()).toEqual([
+            ["sending", 1, null],
+            ["answered", 1, 200],
+        ])
+    })
+
+    it("tells of a retry that waits, of each later try and of the one given up", async () => {
+        const { sender, webhook, clock, stages } = await build()
+        webhook.send.mockResolvedValue(rejected)
+
+        sender.emit("sample", event)
+        await sender.settled()
+        await clock.schedule.mock.calls[0]?.[1]()
+        sender.dropRetries("sample", "tiem-mau")
+
+        expect(stages()).toEqual([
+            ["sending", 1, null],
+            ["waiting", 1, 500],
+            ["sending", 2, null],
+            ["waiting", 2, 500],
+            ["failed", 2, 500],
+        ])
     })
 })
 

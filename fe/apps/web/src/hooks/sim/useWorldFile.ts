@@ -66,7 +66,7 @@ export const useWorldFile = (): WorldFileCommands => {
                 failed: t("loadFailed"),
                 done: t("loaded"),
             })
-            reload()
+            void reload()
             await mutate(() => true)
             if (report !== undefined) setPicked({ kind: "none" })
             return report !== undefined

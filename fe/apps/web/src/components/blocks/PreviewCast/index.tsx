@@ -9,7 +9,11 @@ import type { QuickAct } from "@/modules/types"
 import { PreviewCastBase } from "./component"
 
 /** The vendor, and the phrases its preview offers. */
-type PreviewCastProps = { readonly vendor: VendorId; readonly quick: ReadonlyArray<QuickAct> }
+type PreviewCastProps = {
+    readonly vendor: VendorId
+    readonly quick: ReadonlyArray<QuickAct>
+    readonly hasOther?: boolean
+}
 
 /** The people who can be played and their quick phrases, beside a vendor's phone. */
 export const PreviewCast = (props: PreviewCastProps): ReactElement => {
@@ -31,6 +35,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
                 isLoading: profiles === undefined,
                 quick: props.quick,
                 isPending,
+                hasOther: props.hasOther ?? true,
             }}
             on={{
                 play: choose,

@@ -9,6 +9,7 @@ import {
 import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
 import kiotvietIcon from "./kiotviet.png"
+import { DYNAMICS_ICON_PATH } from "@/modules/routes"
 
 /** One logo as plain data. */
 interface SepayLogo {
@@ -87,6 +88,9 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     // KiotViet's own square mark, copied unchanged from the company's CDN
     // (cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2022/11/favicon-128.png); it belongs to its owner.
     kiotviet: { viewBox: "0 0 128 128", mark: <image href={kiotvietIcon.src} width="128" height="128" /> },
+    // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
+    // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
+    dynamics365: { viewBox: "0 0 96 96", mark: <image href={DYNAMICS_ICON_PATH} width="96" height="96" /> },
 }
 
 /**
@@ -121,4 +125,5 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
     kiotviet: (icon) => <VendorLogo vendor="kiotviet" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
+    dynamics365: (icon) => <VendorLogo vendor="dynamics365" size={ICON_SIZE} icon={icon} />,
 }

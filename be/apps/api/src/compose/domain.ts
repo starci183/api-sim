@@ -4,6 +4,7 @@ import {
     AccessKeyCredentialsService,
     AccessKeysModule,
 } from "@modules/domain/access-keys"
+import { DYNAMICS365_SCENARIOS } from "@modules/domain/dynamics365"
 import { IdentityModule } from "@modules/domain/identity"
 import { McpModule } from "@modules/domain/mcp"
 import { LivenessModule } from "@modules/domain/liveness"
@@ -29,7 +30,10 @@ export const domainModules = (
         externalAdmission: SignupAdmissionService,
     }),
     // The demo stories: one book for each vendor.
-    ScenariosModule.register({ isGlobal: true, books: [ZALO_SCENARIOS, SEPAY_SCENARIOS, KIOTVIET_SCENARIOS] }),
+    ScenariosModule.register({
+        isGlobal: true,
+        books: [ZALO_SCENARIOS, SEPAY_SCENARIOS, KIOTVIET_SCENARIOS, DYNAMICS365_SCENARIOS],
+    }),
     McpModule.register({ isGlobal: true }),
     LivenessModule.register({ isGlobal: true }),
     SignupAccessModule.register({ isGlobal: true, ...signupAccess, google }),
