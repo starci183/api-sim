@@ -31,6 +31,8 @@ export interface DeskPlace {
 
 /** What every screen of a skin is given: the desk the reader made, and where the reader of the page stands in it. */
 export interface DeskSkinView {
+    /** The played profile; empty until it is read. */
+    readonly playedId: string
     readonly desk: DeskData
     /** The page of the skin that is open, or null on the records. */
     readonly page: string | null
@@ -79,9 +81,9 @@ export interface DeskSkinProps {
 export interface DeskSkin {
     /** `phone`: the iPhone, 390 by 780. `window`: a browser window, 1024 by 720 in the page and 1280 by 800 opened. */
     readonly frame: "phone" | "window"
-    readonly screens: Readonly<Record<DeskSkinScreen, (props: DeskSkinProps) => ReactElement>>
+    readonly screens: Readonly<Record<DeskSkinScreen, (props: DeskSkinProps) => ReactElement | null>>
     /** Pages that are neither a list nor a record, by id: an overview, a menu, a sale. What is typed there is theirs. */
-    readonly pages?: Readonly<Record<string, (props: DeskSkinProps) => ReactElement>>
+    readonly pages?: Readonly<Record<string, (props: DeskSkinProps) => ReactElement | null>>
     /** The page it opens on, or `list` when left out. */
     readonly start?: string
     /** How a phone app comes to its next screen: pushed from the right, or a sheet from below. */

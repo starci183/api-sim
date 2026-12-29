@@ -12,14 +12,14 @@ import { DESK_SKINS } from "./skins"
 const BATTERY = 82
 
 /** The vendor whose own look stands there. */
-type DeskStageProps = { readonly vendor: VendorId }
+type DeskStageProps = { readonly vendor: VendorId; readonly start?: string | undefined }
 
 /** A vendor's desk in its own look, when it has one. */
 export const DeskStage = (props: DeskStageProps): ReactElement => {
     const t = useTranslations("workbench.desk")
     const skin = DESK_SKINS[props.vendor]
     const isDown = useIsVendorDown(props.vendor)
-    const stage = useDeskStage(props.vendor, skin)
+    const stage = useDeskStage(props.vendor, skin, props.start)
     return (
         <DeskStageBase
             props={{

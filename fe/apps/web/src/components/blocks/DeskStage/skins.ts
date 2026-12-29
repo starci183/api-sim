@@ -8,6 +8,9 @@ import { SapoHome } from "@/components/composites/SapoHome"
 import { SapoList } from "@/components/composites/SapoList"
 import { SapoPos } from "@/components/composites/SapoPos"
 import { SapoRecord } from "@/components/composites/SapoRecord"
+import { DynamicsConfirm } from "@/components/composites/DynamicsConfirm"
+import { DynamicsPane } from "@/components/composites/DynamicsPane"
+import { DynamicsPage } from "@/components/frames/DynamicsPage"
 import type { VendorId } from "@/modules/config"
 import type { DeskSkin } from "@/modules/types"
 
@@ -31,5 +34,15 @@ export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
         start: "overview",
         motion: "push",
         asksFirst: (job) => ["payment", "cancel", "refund"].includes(job.id),
+    },
+    dynamics365: {
+        frame: "window",
+        screens: {
+            list: DynamicsPage,
+            record: DynamicsPage,
+            form: DynamicsPane,
+            dialog: DynamicsConfirm,
+            empty: DynamicsPage,
+        },
     },
 }

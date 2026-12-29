@@ -81,10 +81,20 @@ test("the screen follows the place", () => {
     assert.equal(screenOf(waitFor(startPlace(), "", FORM_JOB), 0, false), "form")
 })
 
-const ROW = { id: "l1", title: "t", createdon: "2026-01-01T00:00:00Z", statecode: 0, statuscode: 1, columns: {} }
+const ROW = {
+    id: "l1",
+    title: "t",
+    createdon: "2026-01-01T00:00:00Z",
+    statecode: 0,
+    statuscode: 1,
+    columns: {},
+    modifiedon: "2026-01-01T00:00:00Z",
+    lookups: {},
+}
 const STATE = {
     organizationName: "Shop",
     environment: "shop",
+    users: [{ id: "u", fullname: "Seller" }],
     tables: { lead: [ROW], contact: [], account: [], opportunity: [] },
 }
 
