@@ -2,7 +2,7 @@ import { Test } from "@nestjs/testing"
 import { FakeClock, mock } from "@starci/jest-preset"
 import { logDraft, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
-import { SimulationLogService } from "./simulation-log.service"
+import { SimulationLogService, type LogPage } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 
@@ -22,6 +22,17 @@ const build = async () => {
         ],
     }).compile()
     return moduleRef.get(SimulationLogService)
+}
+
+const sequencesOf = (page: LogPage): Array<number> => page.entries.map((line) => line.sequence)
+
+/** Five lines: two API calls, two failed webhooks and one call of another vendor. */
+const addMixed = (log: SimulationLogService): void => {
+    log.add(logDraft({ target: "/v1/Orders?note=100%_a\\b" }))
+    log.add(logDraft({ target: "/v1/orders?note=100xxa/b", status: 500 }))
+    log.add(logDraft({ target: "https://app.example.test/hooks", kind: "webhook", status: null }))
+    log.add(logDraft({ target: "https://app.example.test/hooks", kind: "webhook", failure: "timeout" }))
+    log.add(logDraft({ target: "/v1/pay", vendor: "other", status: 399 }))
 }
 
 describe("SimulationLog", () => {
@@ -87,5 +98,78 @@ describe("SimulationLog", () => {
 
         expect(page.entries).toHaveLength(2000)
         expect(page.entries[0]?.sequence).toBe(2)
+    })
+})
+
+describe("SimulationLog search and failures", () => {
+    it("searches the target without regard to case or accents, trimmed", async () => {
+        const log = await build()
+        addMixed(log)
+        const barredD = String.fromCodePoint(0x110)
+        log.add(logDraft({ target: `/${barredD}on-h${String.fromCodePoint(0xe0)}ng` }))
+
+        expect(sequencesOf(log.read({ q: "  ORDERS " }))).toEqual([1, 2])
+        expect(sequencesOf(log.read({ q: "don-hang" }))).toEqual([6])
+        expect(sequencesOf(log.read({ q: "   " }))).toHaveLength(6)
+    })
+
+    it("takes %, _ and a backslash literally", async () => {
+        const log = await build()
+        addMixed(log)
+
+        for (const q of ["%", "_", "\\", "100%_a\\b"]) expect(sequencesOf(log.read({ q }))).toEqual([1])
+    })
+
+    it("searches the target only, so a secret or a body is not found", async () => {
+        const log = await build()
+        log.add(logDraft({ target: `/cb?access_token=${KEY}`, requestBody: "needle-in-body" }))
+
+        expect(log.read({ q: KEY }).entries).toEqual([])
+        expect(log.read({ q: "supersecret" }).entries).toEqual([])
+        expect(log.read({ q: "needle-in-body" }).entries).toEqual([])
+        expect(sequencesOf(log.read({ q: "****9999" }))).toEqual([1])
+    })
+
+    it("answers only the failed lines: a failure, no answer, or a status from 400", async () => {
+        const log = await build()
+        addMixed(log)
+        log.add(logDraft({ status: 400 }))
+
+        expect(sequencesOf(log.read({ failed: true }))).toEqual([2, 3, 4, 6])
+        expect(sequencesOf(log.read({ failed: false }))).toHaveLength(6)
+    })
+
+    it("joins the search and the failures with the vendor and the kind", async () => {
+        const log = await build()
+        addMixed(log)
+
+        expect(sequencesOf(log.read({ q: "hooks", failed: true, kind: "webhook" }))).toEqual([3, 4])
+        expect(sequencesOf(log.read({ q: "orders", failed: true }))).toEqual([2])
+        expect(sequencesOf(log.read({ q: "pay", vendor: "other" }))).toEqual([5])
+        expect(log.read({ q: "pay", vendor: "other", failed: true })).toEqual({ entries: [], last: 5 })
+        expect(log.read({ q: "nothing" })).toEqual({ entries: [], last: 5 })
+    })
+
+    it("pages matches forwards and backwards without a skip or a repeat while lines arrive", async () => {
+        const log = await build()
+        const addPair = () => {
+            log.add(logDraft({ target: "/hit" }))
+            log.add(logDraft({ target: "/miss" }))
+        }
+        for (let index = 0; index < 4; index += 1) addPair()
+
+        const newest = log.read({ q: "hit", limit: 2 })
+        expect(newest).toMatchObject({ entries: [{ sequence: 5 }, { sequence: 7 }], last: 8 })
+        addPair()
+
+        expect(sequencesOf(log.read({ q: "hit", limit: 2, before: 5 }))).toEqual([1, 3])
+        expect(log.read({ q: "hit", before: 1 })).toEqual({ entries: [], last: 0 })
+        expect(log.read({ q: "hit", after: newest.last })).toMatchObject({ entries: [{ sequence: 9 }], last: 10 })
+
+        const first = log.read({ q: "hit", after: 0, limit: 3 })
+        expect(first).toMatchObject({ entries: [{ sequence: 1 }, { sequence: 3 }, { sequence: 5 }], last: 5 })
+        addPair()
+        expect(sequencesOf(log.read({ q: "hit", after: first.last }))).toEqual([7, 9, 11])
+        expect(log.read({ q: "hit", after: 1, before: 7 })).toMatchObject({ entries: [{}, {}], last: 6 })
     })
 })

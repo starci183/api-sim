@@ -13,17 +13,8 @@ type ProfilesPageProps = {
 export const profilesMetadata = async (): Promise<Metadata> =>
     simMetadata((await getTranslations("app.profiles"))("pageTitle"))
 
-/** Choose a profile, or make one. */
+/** Choose who you play, or make a person. */
 export const ProfilesPage = async (props: ProfilesPageProps): Promise<ReactElement> => {
-    const t = await getTranslations("app.profiles")
     const next = (await props.searchParams).next
-    return (
-        <ProfilesPageBase
-            props={{
-                title: t("pageTitle"),
-                description: t("intro"),
-                next: typeof next === "string" ? next : "",
-            }}
-        />
-    )
+    return <ProfilesPageBase props={{ next: typeof next === "string" ? next : "" }} />
 }

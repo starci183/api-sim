@@ -22,6 +22,7 @@ const DELIVERY_MAX = 200
 const TIMES_MAX = 1000
 const FORWARD_MAX_MS = 31_622_400_000
 const LOG_LIMIT_MAX = 100
+const LOG_SEARCH_MAX = 200
 const ENTRIES_MAX = 100
 /** Room for a picture as a data URL; each action bounds its own fields further. */
 const VALUE_MAX = 1_500_000
@@ -108,6 +109,15 @@ export const mcpLogInput: z.ZodType<McpLogInput> = z.strictObject({
         .max(Number.MAX_SAFE_INTEGER)
         .optional()
         .meta({ description: "Only lines after this sequence, oldest first; the newest lines when absent." }),
+    q: z
+        .string()
+        .max(LOG_SEARCH_MAX)
+        .optional()
+        .meta({ description: "Only lines whose target holds these words, taken literally; case and accents ignored." }),
+    failed: z
+        .boolean()
+        .optional()
+        .meta({ description: "True for only failed lines: a named failure, no answer, or a status of 400 or more." }),
     limit: z
         .number()
         .int()

@@ -1,0 +1,30 @@
+import { WorkspaceShell } from "@starci/grammar/common"
+import type { ReactElement, ReactNode } from "react"
+import { SimulationStrip } from "@/components/composites/SimulationStrip"
+import { STRIP_CLASS_NAME } from "./classNames"
+
+/** What the public page hands its frame. */
+type PublicShellProps = {
+    /** The sentence of the strip that says this is not the vendors' page. */
+    readonly warning: string
+    /** The name of the page's main region. */
+    readonly mainLabel: string
+    readonly header: ReactNode
+    readonly children: ReactNode
+}
+
+/** The warning strip, always in view, over the header and the page, at least one screen tall. */
+export const PublicShell = (props: PublicShellProps): ReactElement => (
+    <>
+        <div className={STRIP_CLASS_NAME}>
+            <SimulationStrip warning={props.warning} />
+        </div>
+        <WorkspaceShell
+            viewport="flow"
+            primaryLabel={props.mainLabel}
+            headerLandmark="slot"
+            header={props.header}
+            primary={props.children}
+        />
+    </>
+)

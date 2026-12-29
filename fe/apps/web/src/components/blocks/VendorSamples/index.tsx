@@ -28,6 +28,9 @@ export const VendorSamples = (): ReactElement => {
                 can: t(`capabilities.${vendor}`),
                 addressTerm: t("address"),
                 address: vendorPublicUrl(vendor),
+                copyLabel: t("copy"),
+                copiedLabel: t("copied"),
+                copyErrorLabel: t("copyError"),
                 received: t("received"),
                 code,
             }}

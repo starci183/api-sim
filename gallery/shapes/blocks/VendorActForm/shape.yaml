@@ -1,0 +1,50 @@
+schema: 2
+kind: block
+title: Việc và biểu mẫu
+area: vendor
+source: fe/apps/web/src/components/blocks/VendorActForm
+at: /zalo
+purpose: Người tích hợp đóng vai một người không có thật, chọn một việc và làm nó ở hãng giả lập.
+parts:
+  action:
+    title: Việc
+    actions: [Chọn việc]
+    component: RadioGroup
+    pick: "select.choose.role:words"
+  person:
+    title: Người đang đóng vai
+    actions: [Đổi]
+    component: DropdownMenu
+    pick: "menu.choose.anchor:trigger"
+  fields:
+    title: Các ô của việc
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+  send:
+    title: Nút mang tên của việc
+    actions: [Làm việc đã chọn]
+    component: Button
+    pick: "button.choose.role:text"
+  outcome:
+    title: Điều vừa xảy ra khi không có webhook nào để xem
+    actions: [Mở app của bạn]
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+shapes:
+  single:
+    title: Hãng chỉ có một việc
+    has: [person, fields, send]
+    loading: false
+  several:
+    title: Hãng có nhiều việc
+    has: [action, person, fields, send]
+    loading: true
+  answered:
+    title: Việc đã xong mà app không nhận webhook
+    has: [action, person, fields, send, outcome]
+    loading: false
+considered:
+  - option: SchemaForm của Grammar vẽ thẳng từ schema
+    chosen: false
+    why: Nó không vẽ được lựa chọn hai nút, hai ô giờ đứng cạnh nhau và câu lỗi của từng ô như trong bản vẽ
+review: null

@@ -19,5 +19,7 @@ describe("the MCP tool inputs", () => {
         expect(takesWebhook({ vendor: "sepay", other: 1 })).toBe(false)
         expect(takesWebhook({ vendor: "sepay", values })).toBe(false)
         expect(takesLog({ limit: 101 })).toBe(false)
+        expect(takesLog({ q: "x".repeat(201) })).toBe(false)
+        expect(takesLog({ failed: "true" })).toBe(false)
     })
 })

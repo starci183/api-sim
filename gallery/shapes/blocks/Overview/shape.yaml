@@ -3,30 +3,45 @@ kind: block
 title: Tổng quan
 area: overview
 source: fe/apps/web/src/components/blocks/Overview
-at: /
-purpose: Người mới xem ba bước nối ứng dụng và địa chỉ từng hãng.
+at: /overview
+purpose: Người nối ứng dụng thấy việc đang hỏng, gửi lại webhook hoặc tắt chế độ lỗi ngay tại chỗ, rồi chép địa chỉ từng hãng.
 parts:
-  steps:
-    title: Ba bước nối
-    component: DescriptionList
-    pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
-  vendors:
-    title: Danh sách hãng
-    actions: [Mở]
+  attention:
+    title: Cần xem
+    actions: [Gửi lại webhook, Tắt chế độ lỗi]
     component: Section
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
-  origins:
-    title: Bảng địa chỉ thay thế
-    actions: [Chép]
-    component: CodeBlock
+    why: Mỗi việc là một câu và một nút, chỉ hiện khi có việc
+  steps:
+    title: Nối app trong ba bước
+    actions: [Điền webhook, Mở hãng]
+    component: Section
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    why: Ba bước chỉ còn ở lần đầu, mỗi bước một dòng có trạng thái hoặc nút
+  vendors:
+    title: Năm hãng
+    actions: [Chép địa chỉ, Mở hãng]
+    component: DataTable
+    pick: list-table.choose.role:table
+  connect:
+    title: Nối AI của bạn
+    actions: [Mở Kết nối AI]
+    component: Section
+    pick: none
+    why: Một dòng dẫn sang trang khác
+  origins:
+    title: Bảng đổi tên miền
+    actions: [Mở, Chép]
+    component: Accordion
+    pick: none
+    why: Dùng một lần khi nối app nên gập, hàng đóng nói có bao nhiêu tên miền
 shapes:
   ready:
-    title: Đã đọc
-    has: [steps, vendors, origins]
+    title: Có việc cần xem
+    has: [attention, vendors, connect, origins]
     loading: true
+  first-visit:
+    title: Lần đầu
+    has: [steps, vendors, connect, origins]
 considered: []
 review: null

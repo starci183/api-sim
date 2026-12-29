@@ -4,7 +4,7 @@ title: Trang giới thiệu
 area: landing
 source: fe/apps/web/src/features/pages/LandingPage
 at: /
-purpose: Người lạ hiểu đây là công cụ test API và webhook, xem mỗi hãng gửi gì, rồi vào dùng hoặc đọc tài liệu.
+purpose: Người lạ hiểu đây là công cụ test API và webhook, xem mỗi hãng gửi gì và AI giúp được gì, rồi vào dùng hoặc đọc tài liệu.
 parts:
   opening:
     title: Lời mở
@@ -19,10 +19,16 @@ parts:
     component: Tabs
     pick: "tabs.choose.role:panels"
     why: Năm khung ngang hàng của cùng một thứ, người đọc chỉ cần hãng của mình
+  assistant:
+    title: Để AI bấm giúp
+    place: open
+    actions: [Xem cách nối AI]
+    component: Section
+    pick: "list-table.choose.role:list"
 shapes:
   home:
     title: Trang giới thiệu
-    has: [opening, samples]
+    has: [opening, samples, assistant]
     leads: opening
     loading: false
 considered: []

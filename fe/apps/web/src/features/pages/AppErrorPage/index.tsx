@@ -1,17 +1,21 @@
 import type { ReactElement } from "react"
 import { useTranslations } from "next-intl"
-import { AppErrorPageBase } from "./component"
+import { ErrorNotice } from "@/components/composites/ErrorNotice"
+import { APP_ROUTES, navigation } from "@/modules/routes"
 
 /** The public props of the locale error page: the boundary hands it the retry. */
 type AppErrorPageProps = { readonly onRetry: () => void }
 
-/** A render failure shows the page-level empty state instead of a blank page; retry re-renders the segment. */
+/** A render failure shows the page-level notice instead of a blank page; on the overview itself the way back draws the page again. */
 export const AppErrorPage = (props: AppErrorPageProps): ReactElement => {
-    const t = useTranslations("app.errors.page")
+    const t = useTranslations("app.errors")
+    const pathname = navigation.usePathname()
     return (
-        <AppErrorPageBase
-            props={{ title: t("title"), description: t("description"), homeLabel: t("home"), retryLabel: t("retry") }}
-            on={{ retry: props.onRetry }}
+        <ErrorNotice
+            message={t("message")}
+            homeLabel={t("home")}
+            homeHref={APP_ROUTES.overview}
+            onRetry={pathname === APP_ROUTES.overview ? props.onRetry : undefined}
         />
     )
 }

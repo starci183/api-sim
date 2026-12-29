@@ -1,0 +1,143 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+import { useState } from "react"
+import { usePostSimActionSwr } from "@/hooks/swr"
+import { PROFILES_SOURCE } from "@/modules/action-form"
+import { PROFILE_COLORS, PROFILE_TONES, type VendorId } from "@/modules/config"
+import type {
+    ActionValue,
+    DataSlot,
+    SimulationAction,
+    WorkbenchField,
+    WorkbenchForm,
+    WorkbenchOutcome,
+    WorkbenchPerson,
+} from "@/modules/types"
+import { useActionForm, type ActionDraft, type ActionFormState } from "./useActionForm"
+import { useActionOutcome } from "./useActionOutcome"
+import { NOTHING_CHOSEN } from "./sim.shared"
+import { useActionWords } from "./useActionWords"
+import { useSimulationWrite } from "./useSimulationWrite"
+import { useVendorView } from "./useVendorView"
+
+/** The left side of the workbench: one thing a person does, and doing it. */
+export interface VendorActRead {
+    readonly slot: DataSlot<WorkbenchForm>
+    readonly isPending: boolean
+    readonly choose: (actionId: string) => void
+    readonly change: (name: string, value: ActionValue) => void
+    /** Puts a picture file into a field, as the data URL the vendor takes. */
+    readonly changePicture: (name: string, file: File) => void
+    readonly changePerson: (profileId: string) => void
+    readonly send: () => void
+    readonly reload: () => void
+}
+
+/** What an action left to say, kept until the next one. */
+interface Said {
+    readonly actionId: string
+    readonly outcome: WorkbenchOutcome | null
+}
+
+/** A file as a data URL; one that cannot be read gives an empty text, which clears the field. */
+const asDataUrl = (file: File): Promise<string> =>
+    new Promise((resolve) => {
+        const reader = new FileReader()
+        reader.addEventListener("loadend", () => resolve(typeof reader.result === "string" ? reader.result : ""))
+        reader.readAsDataURL(file)
+    })
+
+/** Two short fields that belong together: the second stands beside the first. */
+const BESIDE: Readonly<Record<string, string>> = { end: "start", column: "row" }
+
+const inRows = (fields: ReadonlyArray<WorkbenchField>): ReadonlyArray<ReadonlyArray<WorkbenchField>> =>
+    fields.reduce<ReadonlyArray<ReadonlyArray<WorkbenchField>>>((rows, field) => {
+        const last = rows.at(-1)
+        return last !== undefined && last.at(-1)?.name === BESIDE[field.name]
+            ? [...rows.slice(0, -1), [...last, field]]
+            : [...rows, [field]]
+    }, [])
+
+const personOf = (form: ActionFormState, draft: ActionDraft, role: string): WorkbenchPerson | null => {
+    const field = draft.fields.find((each) => each.field.source === PROFILES_SOURCE)
+    if (field === undefined && role === "") return null
+    const person = form.profiles?.find((each) => each.id === field?.value) ?? form.profile
+    if (person === undefined) return null
+    return {
+        id: person.id,
+        name: person.name,
+        role,
+        tone: PROFILE_TONES[PROFILE_COLORS.find((each) => each === person.color) ?? PROFILE_COLORS[0]],
+        people: (form.profiles ?? []).map((each) => ({ id: each.id, label: each.name })),
+    }
+}
+
+/** One thing done at a vendor by an invented person: its form in the reader's words and its one send. */
+export const useVendorAct = (vendor: VendorId): VendorActRead => {
+    const t = useTranslations("workbench.act")
+    const form = useActionForm(vendor)
+    const words = useActionWords(vendor, form.profiles)
+    const outcomeOf = useActionOutcome(vendor)
+    const { view, reload } = useVendorView(vendor)
+    const post = usePostSimActionSwr()
+    const write = useSimulationWrite()
+    const [said, setSaid] = useState<Said | null>(null)
+    const { draft } = form
+
+    const formOf = (open: ActionDraft, actions: ReadonlyArray<SimulationAction>): WorkbenchForm => {
+        const { kind } = open.values
+        const facts = {
+            codePrefix: view?.settings.values.codePrefix ?? "",
+            kind: typeof kind === "string" ? kind : "",
+        }
+        const fields = open.fields
+            .filter((each) => each.field.source !== PROFILES_SOURCE)
+            .map((each) => words.fieldOf(open.action, each, facts))
+        const isVerdictHere = said?.actionId === open.action.id
+        return {
+            actions: actions.map((each) => ({ id: each.id, label: words.labelOf(each) })),
+            actionId: open.action.id,
+            person: personOf(form, open, words.roleOf(open.action)),
+            rows: inRows(fields),
+            sendLabel: words.labelOf(open.action),
+            outcome: isVerdictHere ? said.outcome : null,
+        }
+    }
+    const slotOf = (): DataSlot<WorkbenchForm> => {
+        if (draft !== undefined && form.actions !== undefined) return { items: formOf(draft, form.actions) }
+        if (form.isFailed) return { isError: true }
+        // a server that names no action of this vendor has nothing to fill in
+        return form.actions?.length === 0 ? { isEmpty: true } : { isLoading: true }
+    }
+    const send = async (open: ActionDraft): Promise<void> => {
+        const { action, body } = open
+        const label = words.labelOf(action)
+        const outcome = await write({
+            run: () => {
+                setSaid(null)
+                return post.trigger({ path: action.path, body })
+            },
+            failed: t("failed", { action: label }),
+        })
+        if (outcome !== undefined) setSaid({ actionId: action.id, outcome: outcomeOf(action.id, outcome) })
+        reload()
+    }
+    return {
+        slot: slotOf(),
+        isPending: post.isMutating,
+        choose: form.choose,
+        change: (name, value) => form.change(name, value === NOTHING_CHOSEN ? "" : value),
+        changePicture: (name, file) => void asDataUrl(file).then((url) => form.change(name, url)),
+        changePerson: form.changePerson,
+        send: () => {
+            if (draft === undefined) return
+            if (draft.isAccepted) void send(draft)
+            else form.showProblems()
+        },
+        reload: () => {
+            form.reload()
+            reload()
+        },
+    }
+}

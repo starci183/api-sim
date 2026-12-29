@@ -22,7 +22,7 @@ api-sim giả lập API, webhook và màn hình của năm hãng: SePay, Meta (F
 
 Mọi tên, số điện thoại, email (`@example.test`), số tài khoản và giao dịch đều bịa. Đừng bao giờ nhập khoá thật hay dữ liệu khách hàng vào đây.
 
-Các tên SePay, Meta, Google, TikTok và Zalo thuộc về chủ của chúng. Dự án này không chính thức: api-sim không dùng logo của họ và không liên kết với họ.
+Các tên SePay, Meta, Google, TikTok và Zalo thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
 
 ## Giấy phép
 

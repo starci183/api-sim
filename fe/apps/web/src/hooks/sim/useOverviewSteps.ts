@@ -1,0 +1,74 @@
+"use client"
+
+import { useFormatter, useTranslations } from "next-intl"
+import { VENDOR_IDS, VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { APP_ROUTES, settingsTabOf, vendorTabHref } from "@/modules/routes"
+import type { OverviewStep } from "@/modules/types"
+import type { OverviewProgress } from "./useOverview"
+
+/**
+ * The three steps of connecting an app, or none once all are done. `hasMainCommand` says that another button of the
+ * screen leads, so no step's does.
+ */
+export const useOverviewSteps = (): ((
+    progress: OverviewProgress | undefined,
+    hasMainCommand: boolean,
+) => ReadonlyArray<OverviewStep>) => {
+    const t = useTranslations("app.overview.steps")
+    const format = useFormatter()
+
+    return (progress, hasMainCommand) => {
+        if (progress === undefined) return []
+        const { firstCall, webhookVendor, isTried } = progress
+        if (firstCall !== undefined && webhookVendor !== undefined && isTried) return []
+        const called: VendorId | undefined = VENDOR_IDS.find((id) => id === firstCall?.vendor)
+        const vendor = called ?? VENDOR_IDS[0]
+        const time =
+            firstCall === undefined
+                ? ""
+                : format.dateTime(new Date(firstCall.at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        const name = VENDOR_NAMES[vendor]
+        const webhookAction = {
+            label: t("webhook.action"),
+            href: vendorTabHref(vendor, settingsTabOf(vendor)),
+            isMain: !hasMainCommand,
+        }
+        const tryAction = {
+            label: t("try.action", { vendor: name }),
+            href: APP_ROUTES[vendor],
+            isMain: !hasMainCommand && webhookVendor !== undefined,
+        }
+        return [
+            {
+                id: "address",
+                number: 1,
+                title: t("address.title"),
+                description:
+                    called === undefined
+                        ? t("address.open")
+                        : t("address.done", { vendor: VENDOR_NAMES[called], time }),
+                isDone: firstCall !== undefined,
+                action: null,
+            },
+            {
+                id: "webhook",
+                number: 2,
+                title: t("webhook.title"),
+                description:
+                    webhookVendor === undefined
+                        ? t("webhook.open")
+                        : t("webhook.done", { vendor: VENDOR_NAMES[webhookVendor] }),
+                isDone: webhookVendor !== undefined,
+                action: webhookVendor === undefined ? webhookAction : null,
+            },
+            {
+                id: "try",
+                number: 3,
+                title: t("try.title"),
+                description: isTried ? t("try.done") : t("try.open"),
+                isDone: isTried,
+                action: isTried ? null : tryAction,
+            },
+        ]
+    }
+}

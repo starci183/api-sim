@@ -30,6 +30,7 @@ const delivery = z.object({
     ),
     nextAttemptAt: z.string().nullable(),
     scheduleIsPublished: z.boolean(),
+    retriesLeft: z.number(),
 })
 
 /** One row of `GET /_sim/vendors`. */

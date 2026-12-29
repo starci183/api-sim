@@ -1,0 +1,68 @@
+/** How a webhook, a log line and a search are read: pure functions the screens of the simulator share. */
+import type { LogBlock, SimulationDelivery, SimulationHeaders, SimulationLogKind } from "@/modules/types"
+
+/** The last try of a webhook, or nothing while it has none. */
+export const lastAttemptOf = (delivery: SimulationDelivery): SimulationDelivery["attempts"][number] | undefined =>
+    delivery.attempts.at(-1)
+
+/** The tries still to come, as the server counts them: the planned one and those the schedule has after it. */
+export const retriesRemaining = (delivery: SimulationDelivery): number => delivery.retriesLeft
+
+/** The webhook of one vendor whose last try is the newest. */
+export const latestDeliveryOf = (deliveries: ReadonlyArray<SimulationDelivery>): SimulationDelivery | undefined =>
+    deliveries
+        .filter((each) => each.attempts.length > 0)
+        .toSorted((a, b) => (lastAttemptOf(a)?.at ?? "").localeCompare(lastAttemptOf(b)?.at ?? ""))
+        .at(-1)
+
+/** Headers as lines of text. */
+export const headerText = (headers: SimulationHeaders): string =>
+    Object.entries(headers)
+        .map(([name, value]) => `${name}: ${value}`)
+        .join("\n")
+
+/** A JSON value read from a body, or nothing for a body that is not JSON. */
+const parsed = (body: string): unknown => {
+    try {
+        return JSON.parse(body)
+    } catch {
+        return undefined
+    }
+}
+
+/** True for a body that reads as JSON. */
+export const isJson = (body: string): boolean => parsed(body) !== undefined
+
+/** A JSON body laid out; anything else as it came. */
+export const laidOut = (body: string): Pick<LogBlock, "code" | "language"> => {
+    const value = parsed(body)
+    return value === undefined
+        ? { code: body, language: "text" }
+        : { code: JSON.stringify(value, null, 2), language: "json" }
+}
+
+/** The longest reason shown on a closed row. */
+const REASON_LENGTH = 60
+
+const messageOf = (value: unknown): string => {
+    if (typeof value !== "object" || value === null) return ""
+    if ("error" in value && typeof value.error === "string") return value.error
+    return "message" in value && typeof value.message === "string" ? value.message : ""
+}
+
+/** What an answer says in one short line: its error or message field, or the start of a body of plain text. */
+export const reasonOf = (body: string): string => {
+    const value = parsed(body)
+    const text = value === undefined ? (body.trim().split("\n")[0] ?? "") : messageOf(value)
+    return text.length > REASON_LENGTH ? `${text.slice(0, REASON_LENGTH)}…` : text
+}
+
+/** The name of the header a webhook was signed in, or an empty string. */
+export const signatureHeaderOf = (headers: SimulationHeaders): string =>
+    Object.keys(headers).find((name) => /signature/i.test(name)) ?? ""
+
+/** The longest search the log door takes. */
+export const SEARCH_LENGTH = 200
+
+/** The kinds a log line can be of, in the order the filter offers them. */
+export const LOG_KINDS: ReadonlyArray<SimulationLogKind> = ["api", "webhook", "control"]

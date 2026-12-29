@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
+import { isFailedLine, targetSearchOf } from "./log-filter.policy"
 import { findSecrets, maskHeaders, maskText } from "./masking.policy"
 import type { SimulationHeaders, SimulationLogEntry } from "./simulation.contracts"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -27,6 +28,12 @@ export interface LogQuery {
     readonly kind?: SimulationLogEntry["kind"]
     /** Only lines after this sequence, oldest first; without it the newest lines. */
     readonly after?: number
+    /** Only lines before this sequence; with the first line of a page it reads the older ones. */
+    readonly before?: number
+    /** Only lines whose target holds these words, taken literally; case and accents do not count. */
+    readonly q?: string
+    /** True for only the failed lines. */
+    readonly failed?: boolean
     /** The most lines to answer; 100 when absent. */
     readonly limit?: number
 }
@@ -108,16 +115,21 @@ export class SimulationLogService {
 
     /** The lines a reader asks for. */
     read(query: LogQuery): LogPage {
+        const isFound = targetSearchOf(query.q ?? "")
+        const end = Math.min(this.sequence, (query.before ?? Number.MAX_SAFE_INTEGER) - 1)
         const matching = this.lines.filter(
             (line) =>
                 (query.vendor === undefined || line.vendor === query.vendor) &&
                 (query.kind === undefined || line.kind === query.kind) &&
-                line.sequence > (query.after ?? 0),
+                (query.failed !== true || isFailedLine(line)) &&
+                line.sequence > (query.after ?? 0) &&
+                line.sequence <= end &&
+                isFound(line),
         )
         const limit = query.limit ?? DEFAULT_LIMIT
         const entries = query.after === undefined ? matching.slice(-limit) : matching.slice(0, limit)
         const cut = query.after !== undefined && matching.length > entries.length
-        return { entries, last: cut ? (entries.at(-1)?.sequence ?? this.sequence) : this.sequence }
+        return { entries, last: cut ? (entries.at(-1)?.sequence ?? end) : end }
     }
 
     /** The secrets of the settings of every vendor, those of this exchange, and those seen before. */

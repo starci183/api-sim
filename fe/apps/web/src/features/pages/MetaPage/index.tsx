@@ -8,9 +8,7 @@ import { MetaPageBase } from "./component"
 /** The document title of this page. */
 export const metaPageMetadata = (): Metadata => simMetadata(VENDOR_NAMES.meta)
 
-/** The Meta screens, chosen by `?tab=`. */
+/** The Facebook and Instagram workbench; `?tab=` opens its settings. */
 export const MetaPage = async (props: VendorPageProps): Promise<ReactElement> => (
-    <MetaPageBase
-        props={await readVendorHeader("meta", ["messenger", "page", "instagram", "settings"], props.searchParams)}
-    />
+    <MetaPageBase props={await readVendorHeader("meta", props.searchParams)} />
 )

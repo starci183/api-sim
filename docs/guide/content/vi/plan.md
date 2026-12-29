@@ -230,7 +230,7 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
 | `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng, về dữ liệu mẫu                                           |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
-| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng và loại, `after` để chỉ lấy dòng mới                        |
+| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang                        |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |
 | `POST /_sim/:vendor/:action`                                       | Việc người dùng làm ở hãng: chuyển khoản, nhắn tin, bình luận, đồng ý cấp quyền... |
 
@@ -251,7 +251,7 @@ Một bản sao giống hệt trang đăng nhập Google hay Facebook đặt cô
 
 1. **Dải "Giả lập" luôn hiện** trên mọi màn hình, kể cả trang đăng nhập. Không có cấu hình nào tắt được. Tiêu đề tab cũng bắt đầu bằng "[Giả lập]".
 2. **Không có ô mật khẩu, OTP hay số thẻ trên màn hình của hãng.** Đăng nhập ở đó là chọn một hồ sơ. Ô mật khẩu chỉ có ở trang đăng nhập của chính bộ giả lập, trang này không giống hãng nào.
-3. **Không dùng logo và tài sản thương hiệu.** Chỉ theo bố cục và luồng, tên hãng viết bằng chữ thường.
+3. **Logo của hãng chỉ để nhận ra hãng.** Nó đứng cạnh tên hãng, đúng hình và màu của chủ nó, không bao giờ thay cho logo của api-sim. Không chép phông chữ, ảnh hay nguyên trang của hãng. Màn cấp quyền có logo hãng thì vẫn có dải "Giả lập", dòng "Xin quyền giả lập" và không có ô nào để nhập mật khẩu, OTP hay số thẻ.
 4. **Mặc định chỉ nghe ở `127.0.0.1`**, trừ khi người vận hành bật chế độ công khai. Từ chối yêu cầu có `Host` lạ, để trang web khác không lợi dụng trình duyệt gọi vào. Cổng của một hãng nhận thêm tên miền thật của chính hãng đó, vì có ứng dụng đổi địa chỉ nhưng giữ nguyên `Host`. Mở ra mạng ngoài phải bật rõ và có cảnh báo.
 5. **API điều khiển đòi token của một tài khoản** (trừ `health`), và từ chối trình duyệt gọi từ trang khác.
 6. **Webhook không bao giờ gửi tới tên miền thật** của các hãng.

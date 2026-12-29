@@ -86,14 +86,21 @@ describe("ControlViewService", () => {
         ])
     })
 
+    const planned = "2026-01-01T00:01:00.000Z"
+
     it.each([
-        { state: "waiting", retries: 1, left: 1 },
-        { state: "waiting", retries: 2, left: 0 },
-        { state: "waiting", retries: 5, left: 0 },
-        { state: "delivered", retries: 0, left: 0 },
-        { state: "failed", retries: 1, left: 0 },
-    ] as const)("counts $left retries left for a $state delivery after $retries", ({ state, retries, left }) => {
-        expect(shownDelivery(storedDelivery({ state, retries }), [1000, 2000]).retriesLeft).toBe(left)
+        { moment: "the first try", state: "sending", retries: 0, nextAttemptAt: null, left: 3 },
+        { moment: "after the first failure", state: "waiting", retries: 1, nextAttemptAt: planned, left: 3 },
+        { moment: "while the first retry is sent", state: "sending", retries: 1, nextAttemptAt: null, left: 2 },
+        { moment: "in the middle", state: "waiting", retries: 2, nextAttemptAt: planned, left: 2 },
+        { moment: "with the last retry waiting", state: "waiting", retries: 3, nextAttemptAt: planned, left: 1 },
+        { moment: "while the last retry is sent", state: "sending", retries: 3, nextAttemptAt: null, left: 0 },
+        { moment: "delivered", state: "delivered", retries: 1, nextAttemptAt: null, left: 0 },
+        { moment: "failed", state: "failed", retries: 3, nextAttemptAt: null, left: 0 },
+    ] as const)("counts $left retries left $moment", ({ state, retries, nextAttemptAt, left }) => {
+        const delivery = storedDelivery({ state, retries, nextAttemptAt })
+
+        expect(shownDelivery(delivery, [1000, 2000, 3000]).retriesLeft).toBe(left)
     })
 
     it("answers the form of an action without its words, and the list with them", async () => {

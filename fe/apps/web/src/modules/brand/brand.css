@@ -1,18 +1,15 @@
-/* The scaffold's neutral brand layer; replace these values through the brand workflow. */
-:root,
-.light,
-.dark {
-    --accent: #0d9488;
-    --accent-foreground: #051817;
-}
-
+/* The brand of api-sim (.starcistacks/brand/brand.md): one clear blue, dark enough for white words on it, and lighter on a dark ground. */
 :root,
 .light {
-    --info-soft: #ccf3ef;
-    --info-soft-foreground: #0b5c54;
+    --accent: #2563eb;
+    --accent-foreground: #ffffff;
+    --info-soft: #dbe6fe;
+    --info-soft-foreground: #1e40af;
 }
 
 .dark {
-    --info-soft: #0d3b37;
-    --info-soft-foreground: #7fe0d4;
+    --accent: #7da6fa;
+    --accent-foreground: #0b1b3f;
+    --info-soft: #172c5c;
+    --info-soft-foreground: #b3cbfc;
 }

@@ -15,7 +15,8 @@
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
         "menu": "Menu",
-        "back": "Back"
+        "back": "Back",
+        "signIn": "Sign in"
       },
       "footer": {
         "label": "Footer",
@@ -37,21 +38,58 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows"
-        }
+        },
+        "copy": "Copy the address",
+        "copied": "Copied",
+        "copyError": "Could not copy. Select the text and copy it."
+      },
+      "assistant": {
+        "title": "Let an AI press the buttons",
+        "first": "Simulate a customer paying 250,000 VND with the note DH1042",
+        "second": "Make SePay send one webhook twice",
+        "third": "Why did that webhook not reach my app?",
+        "copy": "Copy the sentence",
+        "how": "Connect Claude Code, Cursor or Codex to this MCP address, then say what you want to try.",
+        "address": "MCP address",
+        "copyAddress": "Copy the address",
+        "copied": "Copied",
+        "copyError": "Could not copy. Select the text and copy it.",
+        "needs": "You need to sign in and make a key for the AI.",
+        "connect": "How to connect an AI"
       }
     },
     "title": "API simulator",
     "shell": {
       "brand": "api-sim",
       "warning": "SIMULATION: not the vendor's real page",
+      "places": "Places of the tool",
       "overview": "Overview",
       "logs": "Log",
-      "profiles": "Profiles",
+      "vendors": "Vendors",
+      "webhookSet": "Webhook set",
+      "webhookMissing": "No webhook yet",
+      "link": "Connect",
+      "connect": "Connect AI",
+      "docs": "Docs",
       "more": "More",
-      "chooseProfile": "Choose a profile",
-      "switchProfile": "Switch profile",
+      "closeSheet": "Close",
+      "playing": "The person you play",
+      "noPerson": "No person chosen yet",
+      "account": "Account: {name}",
+      "accountMenu": "Person played and account",
+      "playingFake": "You are playing (made-up person)",
+      "switchPerson": "Play someone else",
+      "person": "Person you play",
+      "personNow": "You are {name} (made-up person)",
+      "language": "Language",
+      "languages": {
+        "vi": "Tiếng Việt",
+        "en": "English"
+      },
+      "yourAccount": "Your account",
+      "yourAccountLong": "Your account (signs in to api-sim)",
       "signOut": "Sign out",
-      "needProfile": "Choose a profile first, taking you to Profiles",
+      "needProfile": "Choose who to play first, taking you there",
       "needSignIn": "Sign in first, going to the sign-in page"
     },
     "code": {
@@ -68,138 +106,209 @@
     },
     "overview": {
       "title": "Overview",
-      "stepsTitle": "Connect your app in 3 steps",
+      "attention": {
+        "title": "Needs a look",
+        "webhook": "The {vendor} webhook did not arrive: {cause} at {time}{rest}",
+        "causes": {
+          "status": "your app answered {status}",
+          "body": "your app answered the wrong content",
+          "timeout": "your app answered too slowly",
+          "connection": "your app could not be reached",
+          "refused": "api-sim does not send to this address"
+        },
+        "rest": {
+          "left": ", retries left: {count}.",
+          "spent": ", no retries left.",
+          "none": "."
+        },
+        "resend": "Send webhook again",
+        "modes": {
+          "duplicate": "{vendor} is in mode {mode}, webhooks arrive twice.",
+          "slow": "{vendor} is in mode {mode}, calls to {vendor} have to wait.",
+          "error": "{vendor} is in mode {mode}, calls to {vendor} get an error.",
+          "expired": "{vendor} is in mode {mode}, tokens in use are refused."
+        },
+        "turnOffError": "Turn error mode off",
+        "turnOff": "Turn this mode off"
+      },
       "steps": {
-        "address": "In your app, point the vendor's base URL at an address below, or use the origins map.",
-        "webhook": "Open the vendor's Settings tab, fill in the webhook address and copy the test keys.",
-        "try": "Try it on the vendor screen and read each request in the Log."
+        "title": "Connect your app in three steps",
+        "done": "Done",
+        "address": {
+          "title": "Point your app at the simulator",
+          "done": "Your app called {vendor} at {time}.",
+          "open": "Use an address in the table below, or the domain table."
+        },
+        "webhook": {
+          "title": "Enter a webhook address",
+          "open": "So the simulated vendor knows where to send results.",
+          "done": "Set for {vendor}.",
+          "action": "Enter webhook"
+        },
+        "try": {
+          "title": "Try one action",
+          "open": "See what your app receives and answers.",
+          "done": "One action tried.",
+          "action": "Open {vendor}"
+        }
       },
-      "vendorsTitle": "Vendors",
-      "originsTitle": "Origins map",
-      "originsHint": "Real hosts and the local address that replaces each.",
-      "address": "Address",
-      "mode": "Mode",
-      "webhook": "Webhook",
+      "vendorsTitle": "Five vendors",
+      "shared": "Sample data is shared by everyone on this install.",
+      "columns": {
+        "vendor": "Vendor",
+        "address": "Address to call",
+        "webhook": "Webhook to your app",
+        "latest": "Latest try",
+        "mode": "Mode",
+        "open": "Open"
+      },
+      "copyAddress": "Copy the {vendor} address",
       "webhookMissing": "Not set",
-      "open": "Open {name}",
-      "empty": "No vendors"
-    },
-    "workspace": {
-      "tabs": "Vendor screens",
-      "screens": {
-        "settings": "Settings"
+      "webhookMissingPhone": "No webhook set",
+      "neverSent": "Never sent",
+      "sentAt": "{status} at {time}",
+      "failedAt": "at {time}",
+      "noAnswer": {
+        "status": "Error",
+        "body": "Wrong answer",
+        "timeout": "Too slow",
+        "connection": "Not reachable",
+        "refused": "Not sent"
       },
-      "empty": "This screen has no content yet"
-    },
-    "webhook": {
-      "title": "No webhook address yet",
-      "description": "Nothing can be sent to your app.",
-      "action": "Set the address"
-    },
-    "settings": {
-      "title": "Settings",
-      "webhookLabel": "Webhook address",
-      "webhookHint": "Where your app receives webhooks, such as http://127.0.0.1:3000/webhook",
-      "badUrl": "The address must start with http:// or https://",
-      "save": "Save",
-      "saved": "Saved",
-      "toggleHint": "On or off",
-      "show": "Show",
-      "hide": "Hide",
-      "copy": "Copy",
-      "copied": "Copied",
-      "copyError": "Could not copy",
-      "empty": "Nothing to set"
-    },
-    "controls": {
-      "title": "Controls",
-      "mode": "Mode",
-      "scope": "Applies",
-      "once": "Next time only",
-      "keep": "Until changed",
-      "errorKind": "Kind of 500",
-      "errorKinds": {
-        "before": "Nothing done",
-        "after": "Done, then fails"
+      "retriesLeft": "Retries left: {count}",
+      "spent": "No retries left",
+      "connect": {
+        "label": "Connect AI",
+        "title": "Connect your AI",
+        "description": "Let Claude Code, Cursor or Codex try the APIs for you."
       },
-      "remaining": "{count} left",
-      "speed": "Retry speed",
-      "speedReal": "Real",
-      "speedFast": "60 times faster",
-      "time": "Simulated time: {time}",
-      "timeUnknown": "Simulated time: reading",
-      "forwardHour": "Forward 1 h",
-      "forwardDay": "Forward 24 h",
-      "customHours": "Hours to move",
-      "forward": "Move",
-      "restore": "Back to real time",
-      "reset": "Reset data",
-      "resetTitle": "Reset this vendor's data?",
-      "resetDescription": "Its test data and log go back to the start. This cannot be undone.",
-      "cancel": "Cancel",
-      "empty": "Unknown vendor",
-      "spoiled": "The tokens in use were spoiled. Your app can get new ones."
+      "originsTitle": "Domain table",
+      "domains": "Domains: {count}",
+      "error": "Could not read from the api-sim server.",
+      "empty": "No vendors yet"
     },
     "log": {
       "title": "Log",
-      "empty": "Nothing yet",
+      "table": "Log lines",
+      "empty": "No lines yet",
+      "emptyHint": "When your app calls a vendor, or api-sim sends a webhook, the line shows here.",
+      "emptyAction": "Pick a vendor",
+      "errorTitle": "Could not load the log",
+      "errorHint": "api-sim did not answer.",
       "replay": "Send again now",
       "filterVendor": "Vendor",
       "filterKind": "Kind",
       "allVendors": "All vendors",
       "allKinds": "All kinds",
+      "everyVendor": "All vendors",
+      "search": "Search by target",
+      "clearSearch": "Clear search",
+      "failedOnly": "Failures\u00a0only",
+      "loadOlder": "Load older lines",
+      "caption": "Lines: {count}, newest first",
+      "noMatch": "No line matches the filters.",
+      "clear": "Clear filters",
+      "columns": {
+        "time": "Time",
+        "vendor": "Vendor",
+        "kind": "Kind",
+        "action": "Call",
+        "result": "Result",
+        "duration": "Duration"
+      },
       "kinds": {
         "api": "API",
         "webhook": "Webhook",
         "control": "Control"
       },
-      "noStatus": "no status",
-      "duration": "{ms} ms",
-      "mode": "Mode",
-      "deliveryState": "Webhook",
-      "states": {
-        "waiting": "Waiting to retry",
-        "sending": "Sending",
-        "delivered": "Delivered",
-        "failed": "Failed"
+      "kindsInline": {
+        "api": "API",
+        "webhook": "webhook",
+        "control": "control"
       },
-      "tries": "Tries",
-      "nextTry": "Next try (simulated)",
-      "schedule": "Retry schedule",
-      "scheduleGuess": "The vendor publishes none; this is the simulator's own guess",
-      "failures": {
-        "status": "Your app answered an error status",
-        "body": "The answer body was not accepted",
-        "timeout": "Your app answered too late",
-        "connection": "Could not connect to your app",
-        "refused": "The simulator does not send to this address"
+      "result": {
+        "status": "App answered {status}",
+        "apiStatus": "Error {status}",
+        "body": "Wrong answer",
+        "timeout": "Too slow",
+        "connection": "Not reachable",
+        "refused": "Not sent to this address",
+        "none": "No status"
+      },
+      "next": "Retry at {time}",
+      "spent": "No retries left",
+      "duration": "{ms} ms",
+      "detail": {
+        "title": "{vendor}, {kind}",
+        "when": "{time}, {date}",
+        "goneTitle": "Line no longer kept",
+        "goneText": "The server no longer has the log line this link names.",
+        "close": "Close",
+        "facts": "Figures",
+        "folds": "What this line holds",
+        "verdict": {
+          "status": "Your app answered with error {status}.",
+          "body": "Your app answered the wrong content.",
+          "timeout": "Your app answered too slowly.",
+          "connection": "api-sim could not reach your app.",
+          "refused": "api-sim does not send to this address.",
+          "accepted": "Your app accepted the webhook.",
+          "api": "api-sim answered {status} to this call.",
+          "control": "api-sim answered {status} to this command.",
+          "next": "api-sim will retry at {time}.",
+          "spent": "No retries left.",
+          "later": "A later try arrived."
+        },
+        "tries": "Times sent: {sent}.",
+        "triesLeft": "Times sent: {sent}, left on the {vendor} schedule: {left}.",
+        "triesLeftGuess": "Times sent: {sent}, left on api-sim's own schedule: {left}.",
+        "guess": "{vendor} does not publish its retry schedule, this one is api-sim's own.",
+        "target": "Target",
+        "mode": "{vendor} mode",
+        "request": "Request",
+        "signature": "Signature",
+        "response": "Answer",
+        "signed": "Signed text kept",
+        "summary": {
+          "requestJson": "{method}, JSON body",
+          "requestText": "{method}, text body",
+          "requestEmpty": "{method}, no body"
+        }
       },
       "blocks": {
-        "requestHeaders": "Request headers",
-        "requestBody": "Request body",
+        "requestHeaders": "Sent headers",
+        "requestBody": "Sent body",
         "signedText": "Signed text",
-        "responseHeaders": "Response headers",
-        "responseBody": "Response body"
+        "responseHeaders": "Answered headers",
+        "responseBody": "Answered body"
       }
     },
     "profiles": {
-      "pageTitle": "Profiles",
-      "intro": "Choose who you are. That person messages, comments and pays on the screens. There is no password.",
-      "title": "Your profiles",
-      "choose": "Choose",
+      "pageTitle": "Played people",
+      "intro": "This person messages, comments and pays at the vendors. There is no password.",
+      "create": "New person",
+      "chooseFirst": "Choose a person to use the tool.",
+      "title": "People",
+      "shared": "Everyone on this installation shares the list.",
+      "choose": "Play",
       "current": "In use",
-      "create": "New profile",
       "edit": "Edit",
       "remove": "Delete",
-      "menu": "Actions for",
-      "empty": "No profiles yet",
-      "save": "Save",
+      "lastOne": "At least one person must stay.",
+      "menu": "Actions for {name}",
+      "empty": "There is nobody to play yet.",
+      "failed": "The api-sim server did not give the list of people.",
+      "createTitle": "New person",
+      "editTitle": "Edit person",
+      "createSave": "Create person",
+      "editSave": "Save changes",
+      "discard": "Discard changes",
       "close": "Close",
-      "createTitle": "New profile",
-      "editTitle": "Edit profile",
+      "saveFailed": "Not saved. Try again in a few minutes.",
       "removeTitle": "Delete {name}?",
-      "removeDescription": "It leaves every vendor. This cannot be undone.",
-      "cancel": "Cancel",
+      "removeDescription": "This person leaves every vendor. This cannot be undone. If you are playing them, you must choose another.",
+      "confirmRemove": "Delete person",
+      "cancel": "Keep this person",
       "name": "Name",
       "email": "Email name",
       "emailEnding": "The email ends with {ending}",
@@ -226,98 +335,59 @@
     },
     "notFound": {
       "title": "Page not found",
-      "description": "This address is not part of the simulator.",
+      "message": "This address is not in api-sim.",
       "home": "Back to Overview"
     },
     "errors": {
-      "page": {
-        "title": "Something went wrong",
-        "description": "This page could not be shown.",
-        "home": "Back to Overview",
-        "retry": "Try again"
-      },
-      "global": {
-        "title": "The application stopped",
-        "description": "Try again or go back to Overview.",
-        "home": "Back to Overview",
-        "retry": "Try again"
-      }
+      "message": "This page ran into an error and cannot be shown yet.",
+      "home": "Back to Overview"
     },
     "status": {
       "forbidden": "The simulator refused this request",
       "error": "The control API did not answer",
       "retry": "Try again"
     },
-    "home": {
-      "title": "Sign in",
-      "signup": "Create an account",
-      "forgot": "Forgot your password?",
-      "resend": "Send the confirmation again"
-    },
-    "signIn": {
-      "title": "Simulator account",
+    "entry": {
+      "label": "api-sim account",
+      "footnote": "Do not use a password you use elsewhere.",
+      "google": "Continue with Google",
+      "googlePending": "Going to Google",
+      "or": "or",
       "email": "Email",
+      "emailPlaceholder": "name@example.test",
       "password": "Password",
-      "submit": "Continue",
-      "working": "Signing in",
-      "refused": "The credentials were refused.",
-      "invalid": "Enter a valid email and password.",
-      "unavailable": "Sign-in is unavailable. Try again shortly.",
+      "reveal": "Show the password",
+      "hide": "Hide the password",
+      "tooMany": "Too many tries. Try again later.",
       "unreachable": "Could not reach the server.",
       "retry": "Try again"
+    },
+    "signIn": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "refused": "The email or the password is wrong.",
+      "invalid": "Enter a valid email and password.",
+      "googleFailed": "Could not sign you in with Google. Try again, or use your email and password.",
+      "question": "No account yet?",
+      "create": "Create an account"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "name": "Full name (optional)",
+      "passwordHint": "At least 8 characters.",
+      "submit": "Create account",
+      "taken": "This email already has an account. Sign in, or use another email.",
+      "password": "The password needs at least 8 characters and at most 72 bytes.",
+      "invalid": "Enter a valid value in every field.",
+      "notAllowed": "This address is not allowed to sign up yet.",
+      "question": "Already have an account?",
+      "signIn": "Sign in"
     },
     "signOut": {
       "signedIn": "Signed in",
       "submit": "Sign out",
       "working": "Signing out",
       "failed": "You are still signed in"
-    },
-    "emailAuth": {
-      "name": "Full name (optional)",
-      "email": "Email",
-      "password": "Password",
-      "newPassword": "New password",
-      "toSignIn": "Back to sign in",
-      "toResend": "Send the confirmation again",
-      "toForgot": "Request a new reset link",
-      "signup": {
-        "title": "Create an account",
-        "description": "Choose a password of at least 8 characters. We email a link to confirm your address.",
-        "submit": "Create account",
-        "done": "The confirmation mail is in the Mailpit test mailbox on this computer. Open it and follow the link."
-      },
-      "resend": {
-        "title": "Confirm your email again",
-        "description": "Enter your address and we email a new confirmation link if the account is waiting for one.",
-        "submit": "Send the link",
-        "done": "If that address is waiting for confirmation, a new mail goes to the Mailpit test mailbox on this computer."
-      },
-      "forgot": {
-        "title": "Forgot your password",
-        "description": "Enter your address and we email a link to choose a new password.",
-        "submit": "Send the link",
-        "done": "If that address has an account, a reset mail goes to the Mailpit test mailbox on this computer."
-      },
-      "reset": {
-        "title": "Choose a new password",
-        "description": "The link works once. Every device is signed out when the password changes.",
-        "submit": "Save password",
-        "done": "Your password is changed. Sign in with the new one."
-      },
-      "confirm": {
-        "title": "Confirm your email",
-        "description": "Press the button to confirm your email address.",
-        "submit": "Confirm email",
-        "done": "Your email is confirmed. You can sign in."
-      },
-      "errors": {
-        "invalid": "Enter a valid value in every field.",
-        "password": "The password needs at least 8 characters and at most 72 bytes.",
-        "link": "The link is invalid or has expired. Request a new one.",
-        "tooMany": "Too many attempts. Try again later.",
-        "unavailable": "This is unavailable. Try again shortly."
-      },
-      "toMailbox": "Open the Mailpit test mailbox"
     },
     "toast": {
       "unauthorizedTitle": "Not signed in",
@@ -330,13 +400,91 @@
       "more": "{count, plural, one {+# more notification} other {+# more notifications}}"
     },
     "consent": {
-      "request": "Request id: {id}",
-      "noRequest": "This address has no request id",
       "titles": {
-        "google": "Sign in with Google",
-        "meta": "Log in with Facebook",
-        "tiktok": "Authorize TikTok",
-        "zalo": "Zalo permission"
+        "google": "[Giả lập] Google permission",
+        "meta": "[Giả lập] Facebook and Instagram permission",
+        "tiktok": "[Giả lập] TikTok permission",
+        "zalo": "[Giả lập] Zalo permission"
+      },
+      "eyebrow": "Simulated permission · {vendor}",
+      "question": "Let the app use this made-up account?",
+      "questionAccount": "Let the app use this made-up Official Account?",
+      "questionPick": "Who are you playing?",
+      "clientLine": "{parameter} {id}",
+      "replyTo": "Answers go to {url}",
+      "playing": "You are playing",
+      "change": "Change person",
+      "people": "People",
+      "create": "New person",
+      "pagesTitle": "Pages the app may use",
+      "pageWithInstagram": "Page, with Instagram @{handle}",
+      "pageOnly": "Page",
+      "accountTitle": "Official Account granted",
+      "accountId": "oa_id {id}",
+      "grantsTitle": "The app asks to",
+      "offline": "Keep working when you do not have the app open",
+      "zaloGrant": "Call the Official Account's API for you, such as reading and sending messages",
+      "zaloNoScope": "Zalo sends no scope name",
+      "noneTicked": "Choose at least one permission.",
+      "allow": "Allow",
+      "deny": "Deny",
+      "sending": "Sending to the app",
+      "sendFailed": "The answer did not reach api-sim. The app has received nothing.",
+      "note": "This page asks for no password, one-time code or card number.",
+      "waiting": "Reading the request",
+      "failedTitle": "The request could not be read",
+      "failedBody": "The api-sim server did not answer. The app has received nothing.",
+      "offlineParameter": "access_type=offline",
+      "refusals": {
+        "google": "Error 400",
+        "meta": "Sign-in refused",
+        "tiktok": "Authorization refused",
+        "zalo": "Invalid app_id or redirect_uri"
+      },
+      "retry": "Try again",
+      "unusableTitle": "This permission request cannot be used",
+      "unusableBody": "The request id in the address is missing, wrong or already answered. Nothing has been sent to the app.",
+      "fixTitle": "What to fix in your app",
+      "fixAgain": "Start again from the {vendor} sign-in button of the app. A request can be answered only once.",
+      "fixPath": "Send the person to {path} of the simulated {vendor}; do not open this page directly.",
+      "fixCheck": "If the browser shows {refusal} instead of this page, check {parameters}.",
+      "openLog": "Open the {vendor} log",
+      "scopes": {
+        "openid": "Know who you are",
+        "email": "Read your email address",
+        "profile": "See your name and picture",
+        "calendar": "See, edit, share and delete all your calendars",
+        "calendarRead": "See all your calendars",
+        "calendarEvents": "See and edit the events of your calendar",
+        "calendarEventsRead": "See the events of your calendar",
+        "calendarList": "See and edit your list of calendars",
+        "calendarListRead": "See your list of calendars",
+        "calendarBusy": "See when you are free or busy",
+        "drive": "See, edit, create and delete all your files",
+        "driveRead": "See and download all your files",
+        "driveFile": "See and edit the files this app made",
+        "driveMetadata": "See and edit information about your files",
+        "driveMetadataRead": "See information about your files",
+        "sheets": "See, edit, create and delete your spreadsheets",
+        "sheetsRead": "See your spreadsheets",
+        "pagesList": "See the list of Pages you manage",
+        "pagesMessaging": "Read and answer the Page's messages",
+        "pagesEngagement": "See the Page's content and reactions",
+        "pagesUserContent": "See other people's posts and comments on the Page",
+        "pagesPosts": "Publish and edit posts on the Page",
+        "pagesReplies": "Answer and moderate comments on the Page",
+        "pagesSettings": "Manage the Page's settings and notices",
+        "instagramBasic": "See the Instagram account linked to the Page",
+        "instagramMessages": "Read and answer Instagram messages",
+        "instagramComments": "Answer and moderate Instagram comments",
+        "instagramPublish": "Publish to Instagram",
+        "leads": "Read what people left on your forms",
+        "userBasic": "See your name and avatar",
+        "userProfile": "See your profile details",
+        "userStats": "See your follower and like counts",
+        "videoList": "See your list of videos",
+        "videoPublish": "Post videos to your profile",
+        "videoUpload": "Upload videos to your drafts"
       }
     }
   },
@@ -350,24 +498,19 @@
         "eventType": "Transactions sent",
         "codePrefix": "Payment code prefix",
         "skipWithoutCode": "Skip without a payment code",
-        "retryOnServerError": "Retry on a server error"
+        "retryOnServerError": "Retry when the app fails"
       },
       "choices": {
         "authMode": {
           "none": "None",
           "apikey": "API key",
-          "hmac": "HMAC-SHA256 signature"
+          "hmac": "HMAC-SHA256"
         },
         "eventType": {
           "all": "All",
           "in": "Money in",
           "out": "Money out"
         }
-      },
-      "screens": {
-        "transactions": "Transactions",
-        "transfer": "Transfer",
-        "webhook": "Webhook"
       }
     },
     "meta": {
@@ -383,22 +526,12 @@
           "id": "id",
           "comment_id": "comment_id"
         }
-      },
-      "screens": {
-        "messenger": "Messenger",
-        "page": "Page",
-        "instagram": "Instagram"
       }
     },
     "google": {
       "fields": {
         "clientId": "Client ID",
         "clientSecret": "Client secret"
-      },
-      "screens": {
-        "calendar": "Calendar",
-        "sheets": "Sheets",
-        "drive": "Drive"
       }
     },
     "tiktok": {
@@ -407,11 +540,6 @@
         "clientSecret": "Client secret",
         "audited": "App passed the audit",
         "autoFinish": "Finish publishing automatically"
-      },
-      "screens": {
-        "profile": "Profile",
-        "publishes": "Publishes",
-        "connected": "Connected apps"
       }
     },
     "zalo": {
@@ -420,10 +548,901 @@
         "appSecret": "App secret key",
         "oaSecretKey": "OA secret key",
         "signaturePrefix": "Signature prefix"
+      }
+    }
+  },
+  "connect": {
+    "title": "Connect AI",
+    "lead": "Claude Code, Cursor or Codex tests for you: plays a paying customer, sends webhooks, reads the log.",
+    "makeKey": "Create key",
+    "shared": "The simulated data is shared: your AI also touches data others are testing.",
+    "full": "You hold {limit} keys already. Revoke one you no longer use to create another.",
+    "setupTitle": "How to connect",
+    "clients": {
+      "claude": "Claude Code",
+      "cursor": "Cursor",
+      "codex": "Codex",
+      "other": "Other apps"
+    },
+    "hint": {
+      "claude": "Run this command in a terminal. It adds the server for all your projects.",
+      "cursor": "Add this to the file ~/.cursor/mcp.json.",
+      "codex": "Add this to the file ~/.codex/config.toml.",
+      "other": "Enter these two values in the app's MCP server settings.",
+      "replace": "Replace apisim_… with your key."
+    },
+    "setup": {
+      "tabs": "AI app",
+      "copyConfig": "Copy setup",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyError": "Could not copy",
+      "address": "Address",
+      "header": "Header Authorization",
+      "copyAddress": "Copy the address",
+      "copyHeader": "Copy the authorization header"
+    },
+    "keys": {
+      "title": "Your keys",
+      "name": "Name",
+      "created": "Created",
+      "lastUsed": "Last used",
+      "expires": "Expires",
+      "actions": "Actions",
+      "never": "Never used",
+      "noExpiry": "No expiry",
+      "revoke": "Revoke",
+      "count": "{count} of {limit}",
+      "errorTitle": "Your keys did not load",
+      "errorDescription": "Keys you created still work.",
+      "retry": "Try again"
+    },
+    "prompts": {
+      "title": "Try telling your AI",
+      "copy": "Copy the sentence",
+      "first": "Simulate a customer paying 250,000 VND with the note DH1042",
+      "second": "Make SePay send a webhook twice, once",
+      "third": "Why did the last webhook not reach my app?"
+    },
+    "tools": {
+      "title": "What your AI can do",
+      "summary": "{count} tools: act, read the log, change test settings",
+      "does": {
+        "list_vendors": "Vendors with their address, mode, retry speed and webhook address",
+        "get_vendor": "One vendor: settings and test keys, data, webhook deliveries",
+        "get_origins": "Which real host each simulator address stands in for",
+        "list_actions": "The actions, each with the JSON Schema of its input and an example",
+        "read_log": "Log lines, by vendor and since a sequence",
+        "read_clock": "The simulated time",
+        "list_profiles": "The invented people",
+        "set_webhook": "Webhook address and setting values of one vendor",
+        "run_action": "Do what a person does at a vendor",
+        "set_mode": "Duplicate, slow, error or expired token; normal to return",
+        "set_retry_speed": "Real retry schedule or a fast one",
+        "replay_webhook": "Send one delivery again",
+        "move_clock": "Move the clock forward, or back to the real time",
+        "create_profile": "Add an invented person",
+        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation"
+      }
+    },
+    "firstRun": {
+      "title": "Let your AI test api-sim for you",
+      "description": "Three steps, about a minute.",
+      "first": {
+        "label": "Create a key",
+        "description": "Name it after the machine or app that will use it."
       },
-      "screens": {
-        "chat": "Chat",
-        "templates": "Templates"
+      "second": {
+        "label": "Paste it into your AI",
+        "description": "Copy a setup with the key filled in and paste it into Claude Code, Cursor or Codex."
+      },
+      "third": {
+        "label": "Say one sentence",
+        "description": "For example: \"Simulate a customer paying 250,000 VND with the note DH1042\"."
+      }
+    },
+    "make": {
+      "title": "Create key",
+      "label": "Key name",
+      "placeholder": "For example: Claude Code on my home machine",
+      "cancel": "Cancel",
+      "close": "Close",
+      "failed": "The key was not created. Try again."
+    },
+    "errors": {
+      "name": "Name it so you know later which AI holds this key.",
+      "nameLong": "A key name holds at most 60 characters."
+    },
+    "reveal": {
+      "title": "Copy this setup now",
+      "before": "Key “{name}” is filled in and is",
+      "once": "shown only once",
+      "after": ". Leave the page and it cannot be seen again.",
+      "copyKey": "Copy the key only",
+      "keyCopied": "Key copied",
+      "close": "Close",
+      "failed": "Could not copy. Select the text and copy it by hand."
+    },
+    "copied": {
+      "title": "Setup copied",
+      "body": "Key “{name}” is in what you just copied. Paste it and it works.",
+      "paste": {
+        "claude": "Paste it into a terminal and press Enter. Then tell your AI:",
+        "cursor": "Paste it into ~/.cursor/mcp.json and save. Then tell your AI:",
+        "codex": "Paste it into ~/.codex/config.toml and save. Then tell your AI:",
+        "other": "Enter it in the app's MCP server settings. Then tell your AI:"
+      },
+      "done": "Done",
+      "again": "Copy again"
+    },
+    "revoke": {
+      "title": "Revoke key “{name}”?",
+      "used": "{name} last used this key",
+      "unused": "This key was never used. Once revoked it cannot call api-sim. This cannot be undone.",
+      "afterUse": ". That AI can no longer call api-sim, at once. This cannot be undone.",
+      "keep": "Keep the key",
+      "confirm": "Revoke key",
+      "failed": "The key was not revoked. Try again."
+    },
+    "leave": {
+      "title": "Close without copying?",
+      "description": "The key is shown once. After closing you must revoke it and create another.",
+      "stay": "Stay",
+      "confirm": "Close"
+    }
+  },
+  "workbench": {
+    "workspace": {
+      "tabs": "Screens of {vendor}",
+      "try": "Try it",
+      "settings": "Settings",
+      "address": "Call address",
+      "errorTitle": "{vendor}'s data could not be read",
+      "errorHint": "The simulator does not answer. Check that it is running, then try again.",
+      "retry": "Try again",
+      "empty": "Nothing yet",
+      "actionsError": "The actions could not be read"
+    },
+    "copy": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "error": "Not copied",
+      "show": "Show the key",
+      "hide": "Hide the key"
+    },
+    "act": {
+      "action": "Action",
+      "choosePerson": "Change",
+      "choosePersonLabel": "Change who you play",
+      "failed": "Not done: {action}",
+      "pictureButton": "Choose a picture",
+      "pictureChosen": "A picture is chosen",
+      "pictureRemove": "Remove it",
+      "placeholder": "Choose"
+    },
+    "actions": {
+      "sepay": {
+        "transfers": {
+          "label": "Transfer money",
+          "role": "Customer sending money",
+          "fields": {
+            "amount": {
+              "label": "Amount (VND)"
+            },
+            "content": {
+              "label": "Transfer note",
+              "hint": "A code starting with {prefix} is read as the payment code."
+            },
+            "accountId": {
+              "label": "Receiving account"
+            },
+            "direction": {
+              "label": "Direction",
+              "choices": {
+                "in": "Money in",
+                "out": "Money out"
+              }
+            }
+          }
+        }
+      },
+      "meta": {
+        "messages": {
+          "label": "Send a message",
+          "role": "Customer writing to the Page",
+          "fields": {
+            "platform": {
+              "label": "Where"
+            },
+            "image": {
+              "label": "Add a sample picture",
+              "hint": "The app gets a picture in the message."
+            },
+            "picture": {
+              "label": "Your own picture",
+              "hint": "Used instead of the sample, 1 MB at most."
+            }
+          }
+        },
+        "read": {
+          "label": "Read the messages",
+          "fields": {}
+        },
+        "block": {
+          "label": "Block the Page",
+          "fields": {
+            "blocked": {
+              "label": "What the customer does",
+              "choices": {
+                "true": "Block",
+                "false": "Unblock"
+              }
+            }
+          }
+        },
+        "comments": {
+          "label": "Comment",
+          "role": "Customer commenting on a post",
+          "fields": {
+            "message": {
+              "label": "Comment"
+            },
+            "parentId": {
+              "label": "Reply to",
+              "none": "Nobody, a new comment"
+            }
+          }
+        },
+        "comments-edit": {
+          "label": "Edit a comment",
+          "fields": {
+            "message": {
+              "label": "New text"
+            }
+          }
+        },
+        "comments-delete": {
+          "label": "Delete a comment",
+          "fields": {}
+        },
+        "posts": {
+          "label": "Publish a post",
+          "fields": {
+            "message": {
+              "label": "Post text"
+            },
+            "platform": {
+              "label": "Where",
+              "choices": {
+                "messenger": "Facebook",
+                "instagram": "Instagram"
+              }
+            },
+            "image": {
+              "label": "Add a sample picture",
+              "hint": "The post carries a picture."
+            }
+          }
+        },
+        "leads": {
+          "label": "Fill in a lead form",
+          "role": "Customer filling in a form",
+          "fields": {}
+        },
+        "sign-in": {
+          "label": "Grant access",
+          "role": "Manager of the Page",
+          "fields": {}
+        },
+        "verify": {
+          "label": "Verify the webhook",
+          "fields": {}
+        }
+      },
+      "google": {
+        "sign-in": {
+          "label": "Grant access",
+          "role": "Owner of the Google account",
+          "fields": {}
+        },
+        "events": {
+          "label": "Save an event",
+          "fields": {
+            "eventId": {
+              "label": "Event",
+              "none": "Create a new event"
+            }
+          }
+        },
+        "events-delete": {
+          "label": "Cancel an event",
+          "fields": {}
+        },
+        "cells": {
+          "label": "Edit a sheet",
+          "fields": {
+            "value": {
+              "label": "New value"
+            }
+          }
+        },
+        "files": {
+          "label": "Create a file",
+          "role": "Owner of the Drive",
+          "fields": {
+            "name": {
+              "label": "File name"
+            },
+            "text": {
+              "label": "File content"
+            }
+          }
+        },
+        "files-delete": {
+          "label": "Delete a file",
+          "fields": {}
+        }
+      },
+      "tiktok": {
+        "sign-in": {
+          "label": "Grant access",
+          "role": "Owner of the TikTok account",
+          "fields": {}
+        },
+        "publish-finish": {
+          "label": "Finish a post",
+          "fields": {}
+        },
+        "revoke": {
+          "label": "Revoke access",
+          "fields": {
+            "profileId": {
+              "label": "Who revokes"
+            }
+          }
+        }
+      },
+      "zalo": {
+        "sign-in": {
+          "label": "Grant access",
+          "fields": {}
+        },
+        "messages": {
+          "label": "Send a message",
+          "role": "Customer writing to the Tiệm Mẫu OA",
+          "fields": {
+            "text_sticker": {
+              "label": "Sticker id",
+              "hint": "Leave it empty to send the sample sticker."
+            },
+            "text_image": {
+              "label": "Text with the picture"
+            },
+            "text_file": {
+              "label": "Text with the file"
+            },
+            "picture": {
+              "label": "Your own picture",
+              "hint": "The sample is sent when none is chosen. 1 MB at most."
+            }
+          }
+        },
+        "follow": {
+          "label": "Follow the OA",
+          "role": "Customer of the Tiệm Mẫu OA",
+          "fields": {
+            "following": {
+              "label": "What the customer does",
+              "choices": {
+                "true": "Follow",
+                "false": "Unfollow"
+              }
+            }
+          }
+        },
+        "template-delivered": {
+          "label": "Report delivery",
+          "fields": {}
+        }
+      }
+    },
+    "fields": {
+      "requestId": {
+        "label": "App asking for access"
+      },
+      "allow": {
+        "label": "Answer",
+        "choices": {
+          "true": "Allow",
+          "false": "Deny"
+        }
+      },
+      "scopes": {
+        "label": "Permissions granted"
+      },
+      "pageIds": {
+        "label": "Pages the app may use"
+      },
+      "profileId": {
+        "label": "Person"
+      },
+      "text": {
+        "label": "Text"
+      },
+      "message": {
+        "label": "Text"
+      },
+      "platform": {
+        "choices": {
+          "messenger": "Messenger",
+          "instagram": "Instagram"
+        }
+      },
+      "pageId": {
+        "label": "Page"
+      },
+      "conversationId": {
+        "label": "Conversation"
+      },
+      "postId": {
+        "label": "Post"
+      },
+      "commentId": {
+        "label": "Comment"
+      },
+      "formId": {
+        "label": "Form"
+      },
+      "calendarId": {
+        "label": "Calendar"
+      },
+      "eventId": {
+        "label": "Event"
+      },
+      "summary": {
+        "label": "Title"
+      },
+      "start": {
+        "label": "Start",
+        "placeholder": "30/12/2026 15:00"
+      },
+      "end": {
+        "label": "End",
+        "placeholder": "30/12/2026 16:00"
+      },
+      "spreadsheetId": {
+        "label": "Spreadsheet"
+      },
+      "tab": {
+        "label": "Sheet"
+      },
+      "row": {
+        "label": "Row, from 0"
+      },
+      "column": {
+        "label": "Column, from 0"
+      },
+      "fileId": {
+        "label": "File"
+      },
+      "publishId": {
+        "label": "Post in progress"
+      },
+      "failReason": {
+        "label": "Result",
+        "none": "Published"
+      },
+      "messageId": {
+        "label": "Template message the app sent"
+      },
+      "kind": {
+        "label": "Kind",
+        "choices": {
+          "text": "Text",
+          "image": "Picture",
+          "sticker": "Sticker",
+          "file": "File",
+          "location": "Location"
+        }
+      }
+    },
+    "options": {
+      "openedAt": "Opened at {time}",
+      "mainCalendar": "{name} (main calendar)"
+    },
+    "lacks": {
+      "sepay": {
+        "accounts": "There is no bank account yet."
+      },
+      "meta": {
+        "signInRequests": "Your app has not opened the Facebook sign-in page yet.",
+        "conversations": "There is no conversation yet.",
+        "posts": "There is no published post yet.",
+        "posts_comments": "There is no comment yet.",
+        "leadForms": "There is no lead form yet.",
+        "pages": "There is no Page yet."
+      },
+      "google": {
+        "signInRequests": "Your app has not opened the Google consent page yet.",
+        "calendars": "There is no calendar yet.",
+        "calendars_events": "This calendar has no event yet.",
+        "spreadsheets": "There is no spreadsheet yet.",
+        "spreadsheets_tabs_title": "This spreadsheet has no sheet yet.",
+        "files": "There is no file yet."
+      },
+      "tiktok": {
+        "signInRequests": "Your app has not opened the TikTok sign-in page yet.",
+        "publishes": "The app has no post in progress.",
+        "grants_profileId": "Nobody has granted the app access yet."
+      },
+      "zalo": {
+        "signInRequests": "Your app has not opened the Zalo permission page yet.",
+        "templateMessages": "No template message of the app is waiting for a report."
+      }
+    },
+    "problems": {
+      "required": "This is needed.",
+      "nothingToChoose": "There is nothing to choose yet.",
+      "notANumber": "It must be a whole number.",
+      "tooSmall": "It must be {minimum, number} or more.",
+      "tooLarge": "It must be {maximum, number} or less.",
+      "tooLong": "It is longer than {maxLength, number} characters.",
+      "notATime": "Write the day and time as 30/12/2026 15:00.",
+      "endBeforeStart": "It must be after the start.",
+      "mixedTimes": "Start and end must both have a time, or both be days."
+    },
+    "outcome": {
+      "signedIn": {
+        "title": "The app has its answer",
+        "description": "This person's browser now goes back to the app.",
+        "action": "Open your app"
+      },
+      "verified": {
+        "title": "The app verified the webhook",
+        "description": "The app returned the text Meta sent."
+      },
+      "notVerified": {
+        "title": "The app did not verify the webhook",
+        "description": "The app must return the hub.challenge text as it is. See the call in the log."
+      },
+      "skipped": {
+        "event-type": {
+          "title": "Recorded, no webhook sent",
+          "description": "The settings send the other kind of transfer only."
+        },
+        "no-code": {
+          "title": "Recorded, no webhook sent",
+          "description": "The note has no payment code, and the settings skip such transfers."
+        }
+      },
+      "silent": {
+        "any": {
+          "title": "Done, no webhook",
+          "description": "This tells the app nothing."
+        },
+        "meta": {
+          "any": {
+            "title": "Done, no webhook",
+            "description": "The app has not subscribed the Page to this, or Meta does not report it."
+          },
+          "block": {
+            "title": "Done, no webhook",
+            "description": "Meta does not tell the app when a customer blocks or unblocks the Page."
+          }
+        },
+        "google": {
+          "any": {
+            "title": "Changed, no webhook",
+            "description": "The app does not watch what changed, so Google sends nothing."
+          }
+        },
+        "zalo": {
+          "follow": {
+            "title": "Nothing changed",
+            "description": "The customer was already in this state, so Zalo sends nothing."
+          }
+        }
+      }
+    },
+    "scenario": {
+      "label": "Scenario",
+      "previous": "Earlier scenarios",
+      "next": "Later scenarios",
+      "scope": "How long",
+      "once": "Next time only",
+      "keep": "Until changed",
+      "errorKind": "The error comes",
+      "before": "Before the work",
+      "after": "After the work",
+      "restore": "Back to normal",
+      "modes": {
+        "duplicate": {
+          "title": "Sending twice",
+          "description": "Every webhook reaches the app twice, exactly alike."
+        },
+        "slow": {
+          "title": "10 seconds late",
+          "description": "Webhooks and answers to the app both take 10 seconds."
+        },
+        "error": {
+          "title": "Answering 500",
+          "description": "Calls to {vendor}'s API get a 500. Webhooks go out as usual."
+        },
+        "expired": {
+          "title": "Tokens are expired",
+          "description": "Calls to {vendor}'s API are told the token expired. Webhooks go out as usual."
+        }
+      },
+      "spoiledTitle": "The tokens in use are expired",
+      "spoiled": "{vendor} is back to normal. Your app can ask for a new token.",
+      "failed": "The scenario was not changed"
+    },
+    "received": {
+      "title": "What your app received",
+      "first": "Your app has received no webhook yet",
+      "firstHint": "Do something in the form and the webhook shows here.",
+      "firstWatch": "The app watches no calendar yet",
+      "firstWatchHint": "Google sends notices only after the app calls events.watch or changes.watch.",
+      "sending": "Sending",
+      "waiting": "Waiting",
+      "sentAt": "{subject}, sent {time}",
+      "times": "Sent {count} times",
+      "duration": "{ms} ms",
+      "try": "Try {number}, {time}",
+      "tries": "Tries",
+      "results": {
+        "status": "App answered {status}",
+        "body": "Wrong answer",
+        "timeout": "Too slow",
+        "connection": "Not reached",
+        "refused": "Not sent"
+      },
+      "failure": {
+        "causes": {
+          "status": "Your app answered {status}",
+          "body": "Your app's answer is not what the vendor expects",
+          "timeout": "Your app answered too slowly",
+          "connection": "Your app could not be reached",
+          "refused": "The simulator does not send to this address"
+        },
+        "next": "{vendor} sends it again at {time}, simulated time.",
+        "left": "{count} more by {vendor}'s schedule.",
+        "leftGuess": "{count} more by api-sim's own schedule, since {vendor} publishes none.",
+        "spent": "{vendor} will not send it again.",
+        "resend": "Send again now"
+      },
+      "headers": "Headers {vendor} sent",
+      "bodyTitle": "Body",
+      "answer": "App's answer",
+      "signed": "Signed text, to compare with the app",
+      "body": {
+        "google": "No body, as with the real Google. The app calls the API to read the change.",
+        "empty": "This webhook has no body.",
+        "meta": "Meta writes accented letters as \\u codes; the app signs exactly this text."
+      },
+      "noAnswerBody": "The app answered with an empty body.",
+      "lost": "The log does not hold this webhook's headers and body.",
+      "earlier": "Earlier",
+      "unsent": "Recent transfers",
+      "log": "See the whole {vendor} log",
+      "moneyIn": "Money in {amount, number} đ",
+      "moneyOut": "Money out {amount, number} đ",
+      "notSent": "Not sent",
+      "replayFailed": "{vendor} did not send it again"
+    },
+    "events": {
+      "channel": "Channel {channel}",
+      "sepay": {
+        "transfer_in": {
+          "title": "Money in",
+          "amount": "Money in {amount, number} đ"
+        },
+        "transfer_out": {
+          "title": "Money out",
+          "amount": "Money out {amount, number} đ"
+        }
+      },
+      "meta": {
+        "messages": {
+          "title": "Customer message",
+          "text": "Customer wrote: {text}",
+          "from": "From {person}: {text}"
+        },
+        "message_echoes": {
+          "title": "The Page replied",
+          "text": "The Page replied: {text}"
+        },
+        "message_deliveries": {
+          "title": "The Page's message arrived"
+        },
+        "message_reads": {
+          "title": "Customer read the messages"
+        },
+        "feed": {
+          "title": "The Page changed"
+        },
+        "feed_comment_add": {
+          "title": "Customer comment",
+          "text": "Customer commented: {text}",
+          "from": "{person} commented: {text}"
+        },
+        "feed_comment_edited": {
+          "title": "Comment edited",
+          "text": "Comment edited: {text}"
+        },
+        "feed_comment_remove": {
+          "title": "Comment deleted"
+        },
+        "feed_status_add": {
+          "title": "The Page posted",
+          "text": "The Page posted: {text}"
+        },
+        "feed_photo_add": {
+          "title": "The Page posted a picture",
+          "text": "The Page posted a picture: {text}"
+        },
+        "feed_video_add": {
+          "title": "The Page posted a video",
+          "text": "The Page posted a video: {text}"
+        },
+        "comments": {
+          "title": "Instagram comment",
+          "text": "Customer commented: {text}",
+          "from": "{person} commented: {text}"
+        },
+        "leadgen": {
+          "title": "Lead form filled in",
+          "form": "Lead form filled in: {form}"
+        }
+      },
+      "google": {
+        "calendar_sync": {
+          "title": "Calendar watch started"
+        },
+        "calendar_exists": {
+          "title": "A calendar changed",
+          "owner": "{owner}'s calendar changed"
+        },
+        "changes_sync": {
+          "title": "Drive watch started"
+        },
+        "changes_change": {
+          "title": "Drive changed"
+        }
+      },
+      "tiktok": {
+        "authorization_removed": {
+          "title": "Access revoked"
+        },
+        "video_upload_failed": {
+          "title": "The video failed"
+        },
+        "video_publish_completed": {
+          "title": "The video is published"
+        }
+      },
+      "zalo": {
+        "user_send_text": {
+          "title": "Customer message",
+          "text": "Customer wrote: {text}",
+          "from": "From {person}: {text}"
+        },
+        "user_send_image": {
+          "title": "Customer sent a picture"
+        },
+        "user_send_sticker": {
+          "title": "Customer sent a sticker"
+        },
+        "user_send_file": {
+          "title": "Customer sent a file"
+        },
+        "user_send_location": {
+          "title": "Customer sent a location"
+        },
+        "oa_send_text": {
+          "title": "The OA replied",
+          "text": "The OA replied: {text}"
+        },
+        "oa_send_image": {
+          "title": "The OA sent a picture"
+        },
+        "oa_send_sticker": {
+          "title": "The OA sent a sticker"
+        },
+        "oa_send_file": {
+          "title": "The OA sent a file"
+        },
+        "user_seen_message": {
+          "title": "Customer read the messages"
+        },
+        "user_received_message": {
+          "title": "The template message arrived"
+        },
+        "follow": {
+          "title": "Customer follows the OA"
+        },
+        "unfollow": {
+          "title": "Customer unfollowed the OA"
+        }
+      }
+    },
+    "notice": {
+      "title": "No webhook address yet",
+      "description": {
+        "sepay": "SePay has nowhere to send. Transfers are still recorded, but the app receives nothing.",
+        "other": "{vendor} has nowhere to send. What you do is still recorded, but the app receives nothing."
+      },
+      "label": "Webhook address",
+      "hint": "Where your app receives webhooks.",
+      "save": "Save the address",
+      "needed": "Write the address before saving."
+    },
+    "clock": {
+      "title": "Simulated time and data",
+      "summary": "{time}, {speed}",
+      "unread": "Reading the time",
+      "summaryReal": "retries at real speed",
+      "summaryFast": "retries 60 times faster",
+      "speed": "Retry speed",
+      "real": "As real",
+      "fast": "60 times faster",
+      "time": "Simulated time {time}",
+      "timeHint": "Moving the time sends the retries that come due. All five vendors share this clock.",
+      "hour": "1 hour ahead",
+      "day": "24 hours ahead",
+      "hours": "Hours ahead",
+      "hoursError": "Write a number above 0.",
+      "forward": "Move",
+      "restore": "Back to real time",
+      "reset": "Clear {vendor}'s data",
+      "resetTitle": "Clear {vendor}'s data?",
+      "resetDescription": "{vendor}'s test data and log go back to the start, for everyone who shares this installation. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Clear the data",
+      "done": "{vendor}'s data is cleared",
+      "failedReset": "{vendor}'s data was not cleared",
+      "failedClock": "The simulated time was not changed",
+      "failedSpeed": "The retry speed was not changed"
+    },
+    "settings": {
+      "webhook": "Webhooks to the app",
+      "api": "The app calls {vendor}'s API",
+      "form": "{vendor} settings",
+      "address": "Webhook address",
+      "addressHint": "Left empty, {vendor} sends nothing.",
+      "addressHintGoogle": "Google sends to the address the app gives when it starts watching, not to this one.",
+      "badUrl": "The address must start with http:// or https://",
+      "save": "Save settings",
+      "saved": "{vendor}'s settings are saved",
+      "failed": "{vendor}'s settings were not saved",
+      "toggle": "On or off.",
+      "hints": {
+        "sepay": {
+          "webhookSecret": "Used to make x-sepay-signature.",
+          "webhookApiKey": "SePay sends this key in the Authorization header.",
+          "apiToken": "The app sends this token when it calls the address at the top.",
+          "skipWithoutCode": "The app gets nothing for a transfer without a code.",
+          "retryOnServerError": "When the app does not answer 2xx."
+        },
+        "meta": {
+          "verifyToken": "Meta sends it when it verifies the webhook address.",
+          "instagramCommentId": "Meta's documents show both names; choose the one your app reads.",
+          "appSecret": "The app uses it to get a token and to check the webhook signature.",
+          "pageToken": "The app sends this token when it acts for the Page."
+        },
+        "google": {
+          "clientSecret": "The app uses it to get a token."
+        },
+        "tiktok": {
+          "clientSecret": "The app uses it to get a token and to check the webhook signature.",
+          "audited": "An app that is not audited can only post private videos.",
+          "autoFinish": "A post finishes by itself after 5 seconds."
+        },
+        "zalo": {
+          "oaSecretKey": "Used to make x-zevent-signature.",
+          "signaturePrefix": "Puts mac= before the signature.",
+          "appSecret": "The app uses it to get a token."
+        }
       }
     }
   }

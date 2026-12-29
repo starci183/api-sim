@@ -14,23 +14,25 @@ const responseOf = (failure: AuthFailure | undefined) =>
 /** What the sign-out hook answers: whether the request runs and the sign-out itself. */
 export interface SignOut {
     readonly pending: boolean
-    readonly signOut: () => void
+    readonly signOut: (onSignedOut?: () => void) => void
 }
 
 /**
  * Ends the reader's session through modules/auth: whether the request runs and the sign-out itself. A failure is reported by
- * modules/toast; a success needs no toast, the session effect moves the reader to signed out.
+ * modules/toast; a success needs no toast, the session effect moves the reader to signed out. `onSignedOut` runs after a success only, and
+ * from the call itself: a change of viewer mounts the page anew, so an effect of the caller would never see it.
  */
 export const useSignOut = (): SignOut => {
     const withToast = useGraphQLWithToast()
     const t = useTranslations("app.signOut")
     const [pending, startTransition] = useTransition()
-    const signOut = (): void =>
+    const signOut = (onSignedOut?: () => void): void =>
         startTransition(async () => {
-            await withToast(async () => responseOf(await authClient.signOut()), {
+            const outcome = await withToast(async () => responseOf(await authClient.signOut()), {
                 showSuccessToast: false,
                 errorMessage: t("failed"),
             })
+            if (outcome.success) onSignedOut?.()
         })
     return { pending, signOut }
 }

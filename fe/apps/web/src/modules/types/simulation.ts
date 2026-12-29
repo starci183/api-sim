@@ -55,6 +55,8 @@ export interface SimulationDelivery {
     readonly attempts: ReadonlyArray<SimulationAttempt>
     readonly nextAttemptAt: string | null
     readonly scheduleIsPublished: boolean
+    /** The retries still to come, the planned one counted; 0 once delivered or failed. */
+    readonly retriesLeft: number
 }
 
 /** What a line of the log records. */
@@ -91,6 +93,11 @@ export interface SimulationLogQuery {
     readonly vendor?: string
     readonly kind?: SimulationLogKind
     readonly after?: number
+    /** Lines older than this sequence number. */
+    readonly before?: number
+    /** Words looked for in the target of a line, at most 200 characters. */
+    readonly q?: string
+    readonly failed?: boolean
     readonly limit?: number
 }
 

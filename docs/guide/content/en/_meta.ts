@@ -6,6 +6,7 @@ export default {
     modes: "Modes",
     vendors: "Vendors",
     "control-api": "Control API",
+    mcp: "MCP for AI clients",
     server: "Public server",
     env: "Environment keys",
     trouble: "Troubleshooting",

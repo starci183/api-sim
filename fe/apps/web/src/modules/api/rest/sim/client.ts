@@ -17,7 +17,7 @@ export class SimulationApiError extends Error {
 /** What one call of the control API sends, and the shape its answer must have. */
 export interface SimulationCall<Answer> {
     readonly method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
-    /** The path below `/_sim`, query included. */
+    /** The path below `/_sim`, query included; or the absolute address of another door of the api. */
     readonly path: string
     readonly answer: z.ZodType<Answer>
     readonly body?: unknown

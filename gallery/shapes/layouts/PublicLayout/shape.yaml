@@ -6,12 +6,17 @@ source: fe/apps/web/src/features/layouts/PublicLayout
 at: /
 purpose: Khung của trang ai cũng xem được, chỉ có tên, hai chỗ để đi và lời nhắc đây không phải trang của hãng.
 parts:
+  warning:
+    title: Dải cảnh báo giả lập
+    component: Alert
+    pick: none
+    why: Câu cố định, đứng trên mọi trang và không đóng được
   header:
     title: Đầu trang
-    actions: [Tài liệu, GitHub]
+    actions: [Tài liệu, GitHub, Đăng nhập]
     component: SiteHeader
     pick: none
-    why: Trang đứng ngoài khung công cụ, chỉ cần tên và hai chỗ để đi
+    why: Trang đứng ngoài khung công cụ, chỉ cần tên, hai chỗ để đi và lối đăng nhập
   footer:
     title: Chân trang
     component: Footer
@@ -20,7 +25,7 @@ parts:
 shapes:
   framed:
     title: Trang công khai
-    has: [header, footer]
+    has: [warning, header, footer]
     loading: false
 considered: []
 review: null

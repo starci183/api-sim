@@ -1,0 +1,32 @@
+schema: 2
+kind: block
+title: Thanh bên
+area: frame
+source: fe/apps/web/src/components/blocks/SiteNavigation
+at: /overview
+purpose: Người tích hợp đi giữa các nơi của công cụ trên màn hình rộng, và biết mình đang đóng vai ai.
+parts:
+  places:
+    title: Các nơi, chia ba nhóm
+    shows: Tổng quan và Nhật ký, năm hãng với logo, Kết nối AI
+    actions: [Mở một nơi]
+    component: Sidebar
+    pick: "sidebar.choose.places:sidebar"
+  person:
+    title: Người đang đóng vai, ở chân thanh
+    actions: [Mở menu của người đang dùng]
+    component: Popover
+    pick: "menu.choose.placement:account"
+shapes:
+  playing:
+    title: Đang đóng vai một người
+    has: [places, person]
+    loading: false
+    widths: [1440]
+  no-profile:
+    title: Chưa chọn người đóng vai
+    has: [places, person]
+    loading: false
+    widths: [1440]
+considered: []
+review: null

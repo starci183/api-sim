@@ -1,0 +1,153 @@
+import { Alert, RadioGroup, Select, Stack, Tabs } from "@starci/grammar/common"
+import type { ReactElement } from "react"
+import { SlotView } from "@/components/composites/SlotView"
+import type { DataSlot, SlotLabels, WorkbenchChoice } from "@/modules/types"
+
+/** The words of the scenarios. */
+export interface VendorScenarioWords {
+    readonly label: string
+    readonly previous: string
+    readonly next: string
+    readonly scope: string
+    readonly errorKind: string
+    readonly restore: string
+}
+
+/** What happens while the vendor does not behave as usual. */
+export interface ScenarioWarning {
+    readonly title: string
+    readonly description: string
+    readonly scope: string
+    /** Before or after the work, for the scenario that answers 500; else an empty string. */
+    readonly errorKind: string
+}
+
+/** The scenario that is on. */
+export interface ScenarioView {
+    readonly mode: string
+    /** Null while the vendor behaves as usual. */
+    readonly warning: ScenarioWarning | null
+}
+
+/** What was said once and needs no answer. */
+export interface ScenarioNotice {
+    readonly tone: "informative" | "negative"
+    readonly title: string
+    readonly description: string
+}
+
+/** What the block draws. */
+export interface VendorScenarioView {
+    readonly words: VendorScenarioWords
+    readonly current: DataSlot<ScenarioView>
+    readonly labels: SlotLabels
+    readonly modes: ReadonlyArray<WorkbenchChoice>
+    readonly scopes: ReadonlyArray<WorkbenchChoice>
+    readonly errorKinds: ReadonlyArray<WorkbenchChoice>
+    readonly notice: ScenarioNotice | null
+    /** Drawn as one closed field: on a phone, and until the scenario is read. */
+    readonly isFolded: boolean
+    /** A phone has no other name beside the field. */
+    readonly isPhone: boolean
+}
+
+/** What the block reports. */
+export interface VendorScenarioActions {
+    readonly mode: (mode: string) => void
+    readonly scope: (scope: string) => void
+    readonly errorKind: (kind: string) => void
+    readonly restore: () => void
+    readonly retry: () => void
+}
+
+/** Props for {@link VendorScenarioBase}. */
+export type VendorScenarioBaseProps = {
+    readonly props: VendorScenarioView
+    readonly on: VendorScenarioActions
+}
+
+const PLACEHOLDER: ScenarioView = { mode: "normal", warning: null }
+
+const asOptions = (choices: ReadonlyArray<WorkbenchChoice>) =>
+    choices.map((choice) => ({ value: choice.id, label: choice.label }))
+
+type WarningProps = VendorScenarioBaseProps & { readonly warning: ScenarioWarning }
+
+/** What is going on, how long it lasts and the way back. */
+const Warning = ({ warning, props, on }: WarningProps): ReactElement => (
+    <Alert
+        tone="cautionary"
+        urgency="polite"
+        title={warning.title}
+        description={warning.description}
+        form={
+            <Stack gap="row">
+                {warning.errorKind === "" ? null : (
+                    <RadioGroup
+                        label={props.words.errorKind}
+                        options={asOptions(props.errorKinds)}
+                        value={warning.errorKind}
+                        onValueChange={on.errorKind}
+                    />
+                )}
+                <RadioGroup
+                    label={props.words.scope}
+                    isLabelHidden
+                    options={asOptions(props.scopes)}
+                    value={warning.scope}
+                    onValueChange={on.scope}
+                />
+            </Stack>
+        }
+        action={{ label: props.words.restore, onAction: on.restore }}
+    />
+)
+
+type ChooserProps = VendorScenarioBaseProps & { readonly mode: string; readonly isLoading: boolean }
+
+const Chooser = ({ mode, isLoading, props, on }: ChooserProps): ReactElement =>
+    props.isFolded ? (
+        <Select
+            label={props.words.label}
+            isLabelHidden={!props.isPhone}
+            options={props.modes}
+            value={mode}
+            isLoading={isLoading}
+            onValueChange={(next) => (next === null ? undefined : on.mode(next))}
+        />
+    ) : (
+        <Tabs
+            kind="filter"
+            shape="pill"
+            label={props.words.label}
+            labelVisibility="always"
+            scrollPreviousLabel={props.words.previous}
+            scrollNextLabel={props.words.next}
+            items={props.modes}
+            selectedKey={mode}
+            onSelect={on.mode}
+        />
+    )
+
+const VendorScenarioView = ({ props, on }: VendorScenarioBaseProps): ReactElement => (
+    <Stack gap="row">
+        <SlotView
+            slot={props.current}
+            placeholder={PLACEHOLDER}
+            labels={props.labels}
+            onRetry={on.retry}
+            render={(current, isLoading) => (
+                <Stack gap="row">
+                    <Chooser mode={current.mode} isLoading={isLoading} props={props} on={on} />
+                    {current.warning === null ? null : <Warning warning={current.warning} props={props} on={on} />}
+                </Stack>
+            )}
+        />
+        {props.notice === null ? null : (
+            <Alert tone={props.notice.tone} title={props.notice.title} description={props.notice.description} />
+        )}
+    </Stack>
+)
+
+/** How the simulated vendor behaves now, and what that does to the app under test. */
+export const VendorScenarioBase = (props: VendorScenarioBaseProps): ReactElement => <VendorScenarioView {...props} />

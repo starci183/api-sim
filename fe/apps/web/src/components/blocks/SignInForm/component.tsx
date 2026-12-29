@@ -1,57 +1,60 @@
-import { Button, Form, Input, Text } from "@starci/grammar/common"
+import { Button, Form, Input } from "@starci/grammar/common"
+import type { ReactElement } from "react"
+import { EntryCard } from "@/components/frames/EntryCard"
+import type { EntryCardView } from "@/modules/types"
 
-/** The notice of a back end that cannot be reached, with its retry. */
-export interface SignInFormUnreachable {
-    readonly message: string
-    readonly retryLabel: string
-    /** True while a try runs. */
-    readonly pending: boolean
-}
-
-/** Copy, pending flag and error state rendered by the sign-in form. */
-export interface SignInFormContent {
-    readonly title: string
+/** The words of the sign-in form and whether a request runs. */
+export interface SignInFormView {
+    readonly card: EntryCardView
+    readonly formId: string
     readonly emailLabel: string
+    readonly emailPlaceholder: string
     readonly passwordLabel: string
+    readonly revealLabel: string
+    readonly hideLabel: string
     readonly submitLabel: string
-    /** True while the sign-in request runs. */
-    readonly pending: boolean
-    /** The resolved message of the last refused sign-in, or undefined. */
-    readonly errorMessage: string | undefined
-    /** Set while the back end cannot be reached: drawn above the form. */
-    readonly unreachable?: SignInFormUnreachable
+    readonly isPending: boolean
 }
 
-/** Actions emitted by the sign-in form. */
+/** What the sign-in form reports. */
 export interface SignInFormActions {
     readonly submit: (input: FormData) => void
     readonly retry: () => void
+    readonly startGoogle: () => void
 }
 
-/** Copy, the pending flag, the first error message and the action supplied by the connected sign-in block. */
-export interface SignInFormBaseProps {
-    readonly props: SignInFormContent
+/** Props for {@link SignInFormBase}. */
+export type SignInFormBaseProps = {
+    readonly props: SignInFormView
     readonly on: SignInFormActions
 }
 
-/** Draws the sign-in form without reading navigation, copy or database state. */
-export const SignInFormBase = (props: SignInFormBaseProps) => (
-    <>
-        {props.props.unreachable === undefined ? null : (
-            <>
-                <Text live="polite">{props.props.unreachable.message}</Text>
-                <Button isPending={props.props.unreachable.pending} onPress={props.on.retry}>
-                    {props.props.unreachable.retryLabel}
-                </Button>
-            </>
-        )}
-        <Form label={props.props.title} isPending={props.props.pending} onSubmit={props.on.submit}>
-            <Input id="sign-in-email" name="email" label={props.props.emailLabel} kind="email" isRequired />
-            <Input id="sign-in-password" name="password" label={props.props.passwordLabel} kind="password" isRequired />
-            {props.props.errorMessage === undefined ? null : <Text live="assertive">{props.props.errorMessage}</Text>}
-            <Button type="submit" variant="primary" isPending={props.props.pending}>
-                {props.props.submitLabel}
+const SignInFormFace = ({ props, on }: SignInFormBaseProps): ReactElement => (
+    <EntryCard {...props.card} onGoogle={on.startGoogle} onRetry={on.retry}>
+        <Form id={props.formId} label={props.card.title} isPending={props.isPending} onSubmit={on.submit}>
+            <Input
+                id="sign-in-email"
+                name="email"
+                kind="email"
+                label={props.emailLabel}
+                placeholder={props.emailPlaceholder}
+                isRequired
+            />
+            <Input
+                id="sign-in-password"
+                name="password"
+                kind="password"
+                label={props.passwordLabel}
+                revealLabel={props.revealLabel}
+                hideLabel={props.hideLabel}
+                isRequired
+            />
+            <Button type="submit" variant="primary" width="fill" isPending={props.isPending}>
+                {props.submitLabel}
             </Button>
         </Form>
-    </>
+    </EntryCard>
 )
+
+/** Draws the sign-in card without reading the session, the address or the server. */
+export const SignInFormBase = (props: SignInFormBaseProps): ReactElement => <SignInFormFace {...props} />
