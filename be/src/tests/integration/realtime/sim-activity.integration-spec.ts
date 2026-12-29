@@ -16,6 +16,11 @@ interface SignedIn {
     readonly accessToken: string
 }
 
+/** A shop as its door answers it. */
+interface ShopAnswer {
+    readonly id: string
+}
+
 const world = useTestWorld({ modules: [], apps: ["api"] })
 const opened: Array<OpenStream> = []
 
@@ -54,9 +59,20 @@ const open = async (call: StreamCall): Promise<OpenStream> => {
     return stream
 }
 
-const transfer = async (token: string): Promise<void> => {
-    await world.apps.api.api.as(token).post("/_sim/sepay/transfers", TRANSFER)
+const transfer = async (token: string, shop?: string): Promise<void> => {
+    const at = shop === undefined ? "" : `?shop=${shop}`
+    await world.apps.api.api.as(token).post(`/_sim/sepay/transfers${at}`, TRANSFER)
 }
+
+/** What the frames of a stream say, without the ids, which each stream counts for itself. */
+const told = (stream: OpenStream): ReadonlyArray<string> => stream.frames().map(({ data }) => data)
+
+/** The shop a frame names; empty for what concerns every shop. */
+const shopOf = (data: string): string => /"shop":"([^"]*)"/.exec(data)?.[1] ?? "none"
+
+/** The numbers at the end of the ids, by which a client resumes. */
+const placesOf = (stream: OpenStream): ReadonlyArray<number> =>
+    stream.frames().map(({ id }) => Number(id.split(".").at(-1)))
 
 const transfersOf = (stream: OpenStream): number =>
     stream.frames().filter(({ data }) => data.includes(TRANSFERRED)).length
@@ -78,7 +94,7 @@ describe("the activity stream of the simulator", () => {
         await Promise.all([seen(one, 1), seen(two, 1)])
 
         expect(transfersOf(one)).toBe(1)
-        expect(two.frames()).toEqual(one.frames())
+        expect(told(two)).toEqual(told(one))
         expect(one.frames().filter(({ data }) => data.includes(TRANSFER.content))).toEqual([])
     })
 
@@ -137,5 +153,43 @@ describe("the activity stream of the simulator", () => {
         expect(new Set(ids).size).toBe(ids.length)
         expect(transfersOf(back)).toBe(1)
         expect(transfersOf(afterRestart)).toBe(1)
+    })
+})
+
+describe("the activity stream of one shop", () => {
+    afterEach(() => {
+        for (const stream of opened.splice(0)) stream.close()
+    })
+
+    it("realtime/foreign-topic-is-isolated: a stream of one shop shows nothing of another, live or resumed", async () => {
+        const token = await account("khanh")
+        const [home] = (await world.apps.api.api.as(token).get<ReadonlyArray<ShopAnswer>>("/_sim/shops")).body
+        const only = home?.id ?? ""
+        const whole = await open({ token })
+        const scoped = await open({ token, only })
+        const other = (await world.apps.api.api.as(token).post<ShopAnswer>("/_sim/shops", { name: "Second shop" })).body
+            .id
+
+        await transfer(token, only)
+        await transfer(token, other)
+        await transfer(token, only)
+        await Promise.all([seen(whole, 3), seen(scoped, 2)])
+        const start = scoped.heartbeats()[0]?.id ?? ""
+        const back = await open({ token, only, after: start })
+        const crossed = await open({ token, only, after: whole.heartbeats()[0]?.id ?? "" })
+        const absent = await open({ token, only: "gone", after: start })
+        await Promise.all([seen(back, 2), seen(crossed, 2)])
+
+        expect(told(whole).join()).toContain(`"shop":"${other}"`)
+        expect(
+            told(scoped)
+                .map((data) => shopOf(data))
+                .filter((shop) => shop !== only),
+        ).toEqual([])
+        expect(told(scoped)).toEqual(told(whole).filter((data) => data.includes(`"shop":"${only}"`)))
+        // Numbered one after the other, so no gap says that something was left out.
+        expect(placesOf(scoped)).toEqual(scoped.frames().map((_, index) => index + 1))
+        expect([back.frames(), crossed.frames()]).toEqual([scoped.frames(), scoped.frames()])
+        expect(told(absent)).toEqual([])
     })
 })

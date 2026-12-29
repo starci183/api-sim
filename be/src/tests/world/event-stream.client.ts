@@ -28,6 +28,8 @@ export interface StreamCall {
     readonly token?: string
     /** The id of the last event it got. */
     readonly after?: string
+    /** The one shop to follow; every one when absent. */
+    readonly only?: string
 }
 
 const eventOf = (block: string): ReceivedEvent => {
@@ -52,8 +54,9 @@ const readInto = async (body: ReadableStream<Uint8Array>, events: Array<Received
 }
 
 /** Opens a stream of server-sent events over a connection of its own and keeps what it brings. */
-export const openEventStream = async (url: string, { token, after }: StreamCall = {}): Promise<OpenStream> => {
+export const openEventStream = async (door: string, { token, after, only }: StreamCall = {}): Promise<OpenStream> => {
     const connection = new AbortController()
+    const url = only === undefined ? door : `${door}?only=${encodeURIComponent(only)}`
     const { ok, status, body } = await fetch(url, {
         signal: connection.signal,
         headers: {

@@ -2424,9 +2424,18 @@
         "operationId": "control.stream",
         "parameters": [
           {
+            "in": "query",
+            "name": "only",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
             "in": "header",
             "name": "last-event-id",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }

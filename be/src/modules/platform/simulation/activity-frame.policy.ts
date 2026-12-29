@@ -6,7 +6,8 @@ import type { StoredDelivery } from "./simulation-runtime.contracts"
 
 const CLOCK = "/_sim/clock"
 const RESET = "/_sim/reset"
-const WHOLE = /^\/_sim\/(shops|world)(\/|$)/
+const SHOPS = /^\/_sim\/shops(\/|$)/
+const WORLD = /^\/_sim\/world(\/|$)/
 const SETTINGS = /^\/_sim\/(app|mode|retry-speed)\//
 
 const STAGES: Readonly<Record<StoredDelivery["state"], DeliveryStage>> = {
@@ -22,7 +23,8 @@ type Place = Pick<SimulationLogEntry, "vendor" | "shop">
 const controlFrames = (target: string, { vendor, shop }: Place): ReadonlyArray<SimActivityFrame> => {
     if (SETTINGS.test(target)) return [{ type: "settings", vendor, shop }]
     if (target === CLOCK) return [{ type: "clock", vendor, shop }]
-    if (WHOLE.test(target))
+    if (SHOPS.test(target)) return [{ type: "shops", vendor, shop }]
+    if (WORLD.test(target))
         return [
             { type: "shops", vendor, shop },
             { type: "clock", vendor: "", shop: "" },
@@ -34,11 +36,11 @@ const controlFrames = (target: string, { vendor, shop }: Place): ReadonlyArray<S
 
 /** The frames of one masked line of the log. A webhook has none here: its delivery tells where it stands. */
 export const lineFrames = (line: SimulationLogEntry): ReadonlyArray<SimActivityFrame> => {
-    const { vendor, shop, sequence, method, target, status } = line
+    const { vendor, shop, method, target, status } = line
     if (line.kind === "webhook") return []
     if (line.kind === "control") return controlFrames(target, line)
     const path = target.split("?", 1)[0] ?? ""
-    const call: SimActivityFrame = { type: "call", vendor, shop, sequence, method, path, status }
+    const call: SimActivityFrame = { type: "call", vendor, shop, method, path, status }
     // Any call but a read may have changed what the vendor keeps.
     return method === "GET" ? [call] : [call, { type: "state", vendor, shop, what: "call", id: null }]
 }

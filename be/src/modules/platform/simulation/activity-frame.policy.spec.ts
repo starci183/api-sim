@@ -50,7 +50,7 @@ describe("lineFrames", () => {
     it("tells of a read as a call alone", async () => {
         const subject = await build()
         expect(subject.lineFrames(lineOf({ target: "/v1/orders?key=1" }))).toEqual([
-            { type: "call", ...place, sequence: 7, method: "GET", path: "/v1/orders", status: 200 },
+            { type: "call", ...place, method: "GET", path: "/v1/orders", status: 200 },
         ])
     })
 
@@ -87,6 +87,13 @@ describe("lineFrames", () => {
             clock,
         )
         expect(subject.lineFrames(lineOf({ kind: "control", target: "/_sim/reset" }))).not.toContainEqual(clock)
+    })
+
+    it("tells of a changed shop alone, for a frame to all would show the other shops that something happened", async () => {
+        const subject = await build()
+        const line = lineOf({ kind: "control", method: "PATCH", target: "/_sim/shops/s-1", vendor: "", shop: "s-1" })
+
+        expect(subject.lineFrames(line)).toEqual([{ type: "shops", vendor: "", shop: "s-1" }])
     })
 })
 

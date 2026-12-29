@@ -2,6 +2,7 @@ import { useDeferredValue } from "react"
 import { useSWRConfig } from "swr"
 import useSWRSubscription, { type SWRSubscriptionResponse } from "swr/subscription"
 import { useLiveLinkStore } from "@/hooks/zustand/live-link"
+import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
 import { streamActivity } from "@/modules/api/sse/sim/stream-activity"
 import type { SimulationPush, SimulationPushType } from "@/modules/types"
 import { GET_SIM_ACTIONS_SWR_KEY } from "../../rest/queries/useGetSimActionsSwr"
@@ -109,13 +110,17 @@ const readInTurn = (
  * The one subscription of the app: every read of the simulator is read again when a push says it is old, and all of
  * them when the stream opens, which closes the gap a broken stream leaves. A hidden tab lets its stream go, for a
  * browser gives one site six connections and a stream holds one of them; it catches up when it is looked at again.
+ * A tab opened for one shop follows that shop alone, and none when there is no such shop.
  */
 export const useSubscribeSimActivitySwr = (isNeeded: boolean): SWRSubscriptionResponse<null, Error> => {
     const { mutate } = useSWRConfig()
     // Not in the first render of a new cache: under the strict mode of React the effect of this hook runs again before the
     // cache around it is set up again, and swr/subscription then finds none.
     const isFollowing = useDeferredValue(isNeeded, false)
-    return useSWRSubscription<null, Error, string | null>(isFollowing ? SUBSCRIBE_SIM_ACTIVITY_SWR_KEY : null, () => {
+    const only = useShopScopeStore((scope) => scope.only)
+    const isScopeKnown = useShopScopeStore((scope) => scope.isAddressRead && !scope.isOnlyUnknown)
+    const key = isFollowing && isScopeKnown ? ([SUBSCRIBE_SIM_ACTIVITY_SWR_KEY, only ?? ""] as const) : null
+    return useSWRSubscription<null, Error, typeof key>(key, () => {
         const link = useLiveLinkStore.getState()
         const onPush = readInTurn((pushes) => mutate((key) => isStale(key, pushes)))
         let following: AbortController | undefined
@@ -129,6 +134,7 @@ export const useSubscribeSimActivitySwr = (isNeeded: boolean): SWRSubscriptionRe
             if (following !== undefined) return
             following = new AbortController()
             streamActivity({
+                only: only ?? undefined,
                 signal: following.signal,
                 onOpen: () => {
                     const opening = link.open()
