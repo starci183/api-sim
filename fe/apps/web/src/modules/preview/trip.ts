@@ -20,8 +20,6 @@ const quickOf = async (): Promise<ReadonlyArray<QuickAct>> => {
     const t = await getTranslations("workbench.quick.trip")
     return [
         { id: "book", label: t("book"), action: "book", body: {} },
-        { id: "change", label: t("change"), action: "change", body: { hard: true } },
-        { id: "cancel", label: t("cancel"), action: "cancel", body: {} },
         { id: "message", label: t("message"), action: "messages", body: { text: t("text") } },
         { id: "breakfast", label: t("breakfast"), action: "messages", body: { text: t("breakfastText") } },
     ]

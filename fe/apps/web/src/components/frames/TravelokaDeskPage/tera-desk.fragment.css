@@ -1,0 +1,324 @@
+/* TERA for Partners on a phone, measured from the store pictures of the app (360 dp wide, drawn at 390). */
+.tera-desk {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #eef1f7;
+    color: #1b1b1f;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.tera-desk button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.tera-desk button:disabled {
+    cursor: default;
+}
+
+.tera-desk button:focus-visible {
+    outline: 2px solid #ff8a00;
+    outline-offset: -2px;
+}
+
+.tera-desk__header {
+    flex: none;
+    box-sizing: border-box;
+    padding: 56px 16px 58px;
+    background: #255adf;
+    color: #fff;
+}
+
+.tera-desk__hotel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.tera-desk__profile {
+    flex: none;
+    color: #fff;
+}
+
+.tera-desk__switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 200px;
+    margin: 14px auto 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.tera-desk__switch span {
+    padding: 5px 0;
+    color: #47537a;
+    font-size: 13px;
+    text-align: center;
+}
+
+.tera-desk__switch span[aria-current="true"] {
+    border-radius: 16px;
+    background: #0b48bd;
+    color: #fff;
+    font-weight: 700;
+}
+
+.tera-desk__bar {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    gap: 14px;
+    box-sizing: border-box;
+    height: 96px;
+    padding: 0 16px 14px;
+    background: #255adf;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.tera-desk__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 34px;
+}
+
+.tera-desk__card {
+    position: relative;
+    margin: 10px 14px 0;
+    padding: 14px;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.tera-desk__card--over {
+    margin-top: -42px;
+}
+
+.tera-desk__grey {
+    color: #687087;
+    font-size: 13px;
+}
+
+.tera-desk__boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.tera-desk .tera-desk__box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    height: 66px;
+    padding: 0 12px;
+    border: 1px solid #dde1ea;
+    border-radius: 8px;
+}
+
+.tera-desk__box b {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 26px;
+}
+
+.tera-desk__box b svg {
+    color: #255adf;
+}
+
+.tera-desk .tera-desk__counts {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.tera-desk__band {
+    height: 10px;
+}
+
+.tera-desk__segment {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 14px;
+    padding: 4px;
+    border-radius: 8px;
+    background: #dfe5f2;
+}
+
+.tera-desk .tera-desk__segment button {
+    height: 32px;
+    border-radius: 6px;
+}
+
+.tera-desk .tera-desk__segment button[aria-pressed="true"] {
+    background: #fff;
+    color: #255adf;
+    font-weight: 700;
+}
+
+.tera-desk .tera-desk__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eceef4;
+    text-align: left;
+}
+
+.tera-desk__row > span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.tera-desk__row > span:last-child {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.tera-desk__chip {
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: #e9eefb;
+    color: #255adf;
+    font-size: 12px;
+}
+
+.tera-desk__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 36px 0;
+    color: #687087;
+}
+
+.tera-desk__empty svg {
+    color: #b9c4e4;
+}
+
+.tera-desk .tera-desk__outline {
+    width: 100%;
+    height: 44px;
+    margin-top: 14px;
+    border: 1px solid #255adf;
+    border-radius: 8px;
+    color: #255adf;
+    font-weight: 700;
+}
+
+.tera-desk__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.tera-desk__status[data-good="true"] {
+    color: #00874a;
+}
+
+.tera-desk__status[data-cancelled="true"] {
+    color: #c4322b;
+}
+
+.tera-desk__fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eceef4;
+}
+
+.tera-desk__fact > span:last-child {
+    text-align: right;
+}
+
+.tera-desk__night {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr 0.9fr 0.9fr 0.9fr;
+    align-items: center;
+    justify-items: center;
+    gap: 4px;
+    min-height: 40px;
+    border-bottom: 1px solid #eceef4;
+    font-size: 13px;
+}
+
+.tera-desk__night > :first-child {
+    justify-self: start;
+}
+
+.tera-desk__marks {
+    color: #687087;
+    font-size: 11px;
+    text-align: center;
+}
+
+.tera-desk__night b {
+    min-width: 34px;
+    padding: 3px 0;
+    border: 1px solid #dde1ea;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.tera-desk .tera-desk__save {
+    width: 100%;
+    height: 42px;
+    margin-top: 12px;
+    border-radius: 7px;
+    background: #ff8a00;
+    color: #fff;
+    font-weight: 700;
+    opacity: 0.45;
+}
+
+.tera-desk__off {
+    opacity: 0.45;
+}
+
+.tera-desk__switch .hotel-unplayed {
+    text-align: center;
+}
+
+.tera-desk__switch .hotel-unplayed summary {
+    justify-content: center;
+    width: 100%;
+    padding: 5px 0;
+    color: #47537a;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.tera-desk__switch .hotel-unplayed p {
+    top: 100%;
+    bottom: auto;
+}

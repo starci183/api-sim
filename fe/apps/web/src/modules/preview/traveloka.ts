@@ -13,8 +13,6 @@ export const readTravelokaPreview = async (): Promise<PreviewFilling> => {
         desk: { jobs: [], skin: "phone" },
         quick: [
             { id: "book", label: quick("book"), action: "book", body: {} },
-            { id: "change", label: quick("change"), action: "change", body: {} },
-            { id: "cancel", label: quick("cancel"), action: "cancel", body: {} },
             { id: "look", label: quick("look"), action: "check-availability", body: {} },
         ],
         calls: [

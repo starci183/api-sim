@@ -6,8 +6,8 @@ import type {
     DeskReader,
     DeskRow,
     DeskWords,
-    TripDeskBooking,
-    TripDeskChat,
+    TripBookingView,
+    TripChatView,
     TripDeskData,
     TripHotelState,
 } from "@/modules/types"
@@ -68,7 +68,7 @@ const APP_WORDS = [
     "chat",
 ] as const
 
-const TONES: Readonly<Record<TripDeskBooking["status"], BadgeTone>> = {
+const TONES: Readonly<Record<TripBookingView["status"], BadgeTone>> = {
     Pending: "warning",
     OnHold: "warning",
     Reserved: "success",
@@ -86,7 +86,7 @@ const bookingOf = (
     booking: TripHotelState["bookings"][number],
     state: TripHotelState,
     words: DeskWords,
-): TripDeskBooking => {
+): TripBookingView => {
     const { stay } = booking
     const nights = nightsOf(stay)
     const room = state.rooms.find((each) => each.roomTypeCode === stay.roomTypeCode)
@@ -115,13 +115,13 @@ const lineText = (content: Readonly<Record<string, unknown>>, words: DeskWords):
 
 const SIDES = { Guest: "guest", System: "system", HotelCustomerService: "hotel" } as const
 
-const chatOf = (chat: TripHotelState["chats"][number], words: DeskWords): TripDeskChat => {
+const chatOf = (chat: TripHotelState["chats"][number], words: DeskWords): TripChatView => {
     const lines = chat.messages.map((message) => ({
         id: message.id,
         side: SIDES[message.from],
         text: lineText(message.content, words),
         time: hotelTime(message.at),
-    })) satisfies TripDeskChat["lines"]
+    })) satisfies TripChatView["lines"]
     return {
         id: chat.chatGroupId,
         guest: guestName(chat.guestName),
@@ -133,7 +133,26 @@ const chatOf = (chat: TripHotelState["chats"][number], words: DeskWords): TripDe
     }
 }
 
-const jobsOf = (booking: TripDeskBooking, words: DeskWords): ReadonlyArray<DeskJob> => {
+/** What the guest still does with a booking; eBooking has no button for it, so it stands beside the phone. */
+const guestJobs = (booking: TripBookingView, words: DeskWords): ReadonlyArray<DeskJob> => {
+    if (booking.status === "Cancelled" || booking.status === "Failed") return []
+    const reservationId = booking.id
+    return (
+        [
+            ["change", { reservationId, hard: true }],
+            ["cancel", { reservationId }],
+        ] as const
+    ).map(([action, body]) => ({
+        id: action,
+        label: words(`jobs.${action}`),
+        aside: words("aside"),
+        isDanger: false,
+        run: { action, body },
+        ask: null,
+    }))
+}
+
+const hotelJobs = (booking: TripBookingView, words: DeskWords): ReadonlyArray<DeskJob> => {
     if (booking.status !== "Pending" && booking.status !== "OnHold") return []
     return [
         {
@@ -153,18 +172,18 @@ const jobsOf = (booking: TripDeskBooking, words: DeskWords): ReadonlyArray<DeskJ
     ]
 }
 
-const bookingRow = (booking: TripDeskBooking, words: DeskWords): DeskRow => ({
+const bookingRow = (booking: TripBookingView, words: DeskWords): DeskRow => ({
     id: booking.id,
     title: booking.guest,
     detail: booking.counts,
     status: booking.statusText,
     tone: TONES[booking.status],
     facts: [],
-    jobs: jobsOf(booking, words),
+    jobs: [...hotelJobs(booking, words), ...guestJobs(booking, words)],
     note: "",
 })
 
-const chatRow = (chat: TripDeskChat, words: DeskWords): DeskRow => ({
+const chatRow = (chat: TripChatView, words: DeskWords): DeskRow => ({
     id: chat.id,
     title: chat.guest,
     detail: chat.preview,
@@ -178,9 +197,9 @@ const chatRow = (chat: TripDeskChat, words: DeskWords): DeskRow => ({
 /** The tabs of the reservations and which bookings stand on each. */
 const TABS = [
     ["all", () => true],
-    ["pending", (booking: TripDeskBooking) => booking.status === "Pending" || booking.status === "OnHold"],
-    ["confirmed", (booking: TripDeskBooking) => booking.status === "Reserved"],
-    ["rejected", (booking: TripDeskBooking) => booking.status === "Failed"],
+    ["pending", (booking: TripBookingView) => booking.status === "Pending" || booking.status === "OnHold"],
+    ["confirmed", (booking: TripBookingView) => booking.status === "Reserved"],
+    ["rejected", (booking: TripBookingView) => booking.status === "Failed"],
 ] as const
 
 /** What the confirmed bookings of the hotel add up to. */

@@ -1,6 +1,8 @@
 /** One booking as TERA writes it. */
-export interface TravelokaDeskBooking {
+export interface TravelokaBookingView {
     readonly id: string
+    /** The id as the list writes it. */
+    readonly reference: string
     readonly guest: string
     readonly room: string
     readonly plan: string
@@ -39,11 +41,13 @@ export interface TravelokaDeskData {
     readonly hotelId: string
     readonly today: string
     /** The bookings that arrive today, and those that leave today. */
-    readonly arriving: ReadonlyArray<TravelokaDeskBooking>
-    readonly leaving: ReadonlyArray<TravelokaDeskBooking>
+    readonly arriving: ReadonlyArray<TravelokaBookingView>
+    readonly leaving: ReadonlyArray<TravelokaBookingView>
+    /** The line of new and canceled bookings on the home. */
+    readonly counts: string
     readonly newCount: number
     readonly canceledCount: number
-    readonly bookings: ReadonlyArray<TravelokaDeskBooking>
+    readonly bookings: ReadonlyArray<TravelokaBookingView>
     readonly rooms: ReadonlyArray<TravelokaDeskRoom>
     readonly words: Readonly<Record<string, string>>
 }
@@ -65,7 +69,7 @@ interface TravelokaHotelBooking {
     readonly profileId: string
     readonly guestName: string
     readonly stay: TravelokaHotelStay
-    readonly status: TravelokaDeskBooking["status"]
+    readonly status: TravelokaBookingView["status"]
     readonly accepted?: boolean | undefined
     readonly providerRef?: string | undefined
     readonly createdAt: string

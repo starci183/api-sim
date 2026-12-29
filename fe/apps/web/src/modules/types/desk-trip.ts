@@ -1,5 +1,5 @@
 /** One booking as eBooking writes it. */
-export interface TripDeskBooking {
+export interface TripBookingView {
     readonly id: string
     readonly guest: string
     readonly counts: string
@@ -24,7 +24,7 @@ export interface TripDeskLine {
 }
 
 /** One chat with a guest. */
-export interface TripDeskChat {
+export interface TripChatView {
     readonly id: string
     readonly guest: string
     readonly reservationId: string
@@ -45,8 +45,8 @@ export interface TripDeskData {
     readonly roomNights: number
     readonly dailyRate: string
     readonly confirmed: number
-    readonly bookings: ReadonlyArray<TripDeskBooking>
-    readonly chats: ReadonlyArray<TripDeskChat>
+    readonly bookings: ReadonlyArray<TripBookingView>
+    readonly chats: ReadonlyArray<TripChatView>
     readonly words: Readonly<Record<string, string>>
 }
 
@@ -66,7 +66,7 @@ interface TripHotelBooking {
     readonly profileId: string
     readonly guestName: string
     readonly stay: TripHotelStay
-    readonly status: TripDeskBooking["status"]
+    readonly status: TripBookingView["status"]
     readonly hotelConfirmationNo: string
     readonly createdAt: string
 }

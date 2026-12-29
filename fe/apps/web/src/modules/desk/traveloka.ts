@@ -2,10 +2,11 @@ import { travelokaStateOf } from "@/modules/vendor-state"
 import { hotelDay, hotelToday, nightsOf } from "./hotel-date"
 import type {
     DeskData,
+    DeskJob,
     DeskReader,
     DeskRow,
     DeskWords,
-    TravelokaDeskBooking,
+    TravelokaBookingView,
     TravelokaDeskData,
     TravelokaDeskRoom,
     TravelokaHotelState,
@@ -62,7 +63,7 @@ const bookingOf = (
     state: TravelokaHotelState,
     words: DeskWords,
     booking: TravelokaHotelState["bookings"][number],
-): TravelokaDeskBooking => {
+): TravelokaBookingView => {
     const { stay, accepted, id, providerRef = "" } = booking
     const room = state.rooms.find((each) => each.roomTypeCode === stay.roomTypeCode)
     const nights = nightsOf(stay)
@@ -70,6 +71,7 @@ const bookingOf = (
     const answer = answerOf(accepted)
     return {
         id,
+        reference: words("reference", { id }),
         guest: booking.guestName,
         room: room?.name ?? stay.roomTypeCode,
         plan: plan?.name ?? stay.ratePlanCode,
@@ -119,7 +121,7 @@ const standingOn = (
     words: DeskWords,
     end: "checkIn" | "checkOut",
     today: string,
-): ReadonlyArray<TravelokaDeskBooking> =>
+): ReadonlyArray<TravelokaBookingView> =>
     state.bookings
         .filter((booking) => booking.status !== "Cancel" && booking.stay[end] === today)
         .map((booking) => bookingOf(state, words, booking))
@@ -132,12 +134,29 @@ const viewOf = (state: TravelokaHotelState, words: DeskWords): TravelokaDeskData
         today: hotelDay(today, words),
         arriving: standingOn(state, words, "checkIn", today),
         leaving: standingOn(state, words, "checkOut", today),
+        counts: words("counts", {
+            fresh: state.bookings.filter((booking) => booking.status !== "Cancel").length,
+            canceled: state.bookings.filter((booking) => booking.status === "Cancel").length,
+        }),
         newCount: state.bookings.filter((booking) => booking.status !== "Cancel").length,
         canceledCount: state.bookings.filter((booking) => booking.status === "Cancel").length,
         bookings: state.bookings.map((booking) => bookingOf(state, words, booking)),
         rooms: state.rooms.map((room) => roomOf(room, state, words)),
         words: Object.fromEntries(APP_WORDS.map((key) => [key, words(`app.${key}`)])),
     }
+}
+
+/** What the guest still does with a booking; TERA has no button for it, so it stands beside the phone. */
+const guestJobs = (booking: TravelokaBookingView, words: DeskWords): ReadonlyArray<DeskJob> => {
+    if (booking.status === "Cancel") return []
+    return (["change", "cancel"] as const).map((action) => ({
+        id: action,
+        label: words(`jobs.${action}`),
+        aside: words("aside"),
+        isDanger: false,
+        run: { action, body: { bookingId: booking.id } },
+        ask: null,
+    }))
 }
 
 const rowOf = (id: string, title: string, detail: string, status: string): DeskRow => ({
@@ -165,9 +184,10 @@ export const readTravelokaDesk: DeskReader = (state, words): DeskData => {
                 id: "bookings",
                 label: words("app.bookings"),
                 empty: words("app.noBookings"),
-                rows: (data?.bookings ?? []).map((booking) =>
-                    rowOf(booking.id, booking.guest, booking.checkIn, booking.statusText),
-                ),
+                rows: (data?.bookings ?? []).map((booking) => ({
+                    ...rowOf(booking.id, booking.guest, booking.checkIn, booking.statusText),
+                    jobs: guestJobs(booking, words),
+                })),
             },
             {
                 id: "rooms",
