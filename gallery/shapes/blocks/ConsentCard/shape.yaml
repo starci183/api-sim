@@ -1,0 +1,74 @@
+schema: 2
+kind: block
+title: Thẻ xin quyền giả lập
+area: vendors
+source: fe/apps/web/src/components/blocks/ConsentCard
+at: /google/consent
+purpose: Người đang thử một app thấy app nào đang hỏi, đóng vai ai, rồi cho phép hoặc từ chối.
+parts:
+  head:
+    title: Dòng xin quyền giả lập của hãng và câu hỏi
+    component: Heading
+    pick: none
+    why: Một khuôn thẻ cho cả bốn hãng; hãng nào là dữ liệu
+  app:
+    title: App đang hỏi và nơi nhận câu trả lời
+    component: Text
+    pick: none
+    why: Chỉ để đọc
+  person:
+    title: Người đang đóng vai, hoặc Official Account được cấp
+    actions: [Đổi người]
+    component: Section
+    pick: none
+    why: Một dòng có mặt chữ và một nút
+  people:
+    title: Danh sách người để chọn
+    actions: [Chọn, Tạo người mới]
+    component: Section
+    pick: none
+    why: Chạm một dòng là chọn người đó
+  grants:
+    title: Trang và quyền app xin
+    actions: [Tick]
+    component: CheckboxGroup
+    pick: none
+    why: Bỏ tick để thử app khi bị cấp thiếu
+  answer:
+    title: Hai nút trả lời và lời báo gửi lỗi
+    actions: [Cho phép, Từ chối]
+    component: Button
+    pick: none
+    why: Một nút chính, từ chối là nút thường
+  note:
+    title: Câu nói trang không hỏi mật khẩu
+    component: Text
+    pick: none
+    why: Câu cố định
+  repair:
+    title: Việc cần sửa trong app
+    actions: [Xem nhật ký]
+    component: Text
+    pick: none
+    why: Người viết app biết ngay phải sửa gì
+  editor:
+    title: Hộp tạo người mới
+    actions: [Tạo người]
+    component: Dialog
+    pick: none
+    why: Tạo người ngay tại đây như trang người đóng vai
+shapes:
+  request:
+    title: App đang xin quyền
+    has: [head, app, person, grants, answer, note]
+    loading: true
+  picking:
+    title: Chọn người đóng vai
+    has: [head, app, people, note, editor]
+    loading: false
+  unusable:
+    title: Yêu cầu không dùng được
+    has: [head, repair]
+    loading: false
+considered: []
+review: null

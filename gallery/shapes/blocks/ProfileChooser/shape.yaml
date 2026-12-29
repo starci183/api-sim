@@ -1,47 +1,66 @@
 schema: 2
 kind: block
-title: Chọn hồ sơ
+title: Người đóng vai
 area: profiles
 source: fe/apps/web/src/components/blocks/ProfileChooser
 at: /profiles
-purpose: Người dùng chọn, tạo, sửa hoặc xoá một hồ sơ thử, không cần mật khẩu.
+purpose: Người dùng chọn mình đang là ai, và tự làm, sửa hay xoá người giả mà không cần mật khẩu.
 parts:
+  head:
+    title: Đầu trang và nút tạo người mới
+    actions: [Tạo người mới]
+    component: Page
+    pick: none
+    why: Đầu trang chuẩn của một trang đọc; không dòng chọn nào nói về nó
+  callout:
+    title: Câu nói cần chọn một người
+    component: Alert
+    pick: none
+    why: Câu dẫn đứng tại chỗ cho người mới đăng nhập
   list:
-    title: Danh sách hồ sơ
-    actions: [Chọn, Sửa, Xoá]
+    title: Người đã có
+    actions: [Đóng vai, Sửa, Xoá]
     component: Section
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
-  create:
-    title: Nút tạo hồ sơ
-    actions: [Tạo hồ sơ]
-    component: Button
+    why: Mỗi người một dòng có mặt chữ, một nút và một menu
+  nobody:
+    title: Chưa có ai
+    actions: [Tạo người mới]
+    component: EmptyNotice
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    why: Chỉ còn một việc làm được
   editor:
-    title: Hộp nhập hồ sơ
-    actions: [Lưu]
+    title: Hộp tạo hoặc sửa một người
+    actions: [Tạo người, Lưu thay đổi, Bỏ thay đổi]
     component: Dialog
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    why: Bốn ô ngắn, sửa mà không rời danh sách
   confirm:
     title: Hỏi trước khi xoá
-    actions: [Xoá]
+    actions: [Giữ người này, Xoá người]
     component: AlertDialog
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    why: Việc không hoàn tác được nên nói hậu quả trước
 shapes:
   ready:
-    title: Có hồ sơ
-    has: [list, create]
+    title: Có người đang đóng vai
+    has: [head, list]
     loading: true
+  first-visit:
+    title: Chưa chọn ai
+    has: [head, callout, list]
+    loading: false
+  empty:
+    title: Chưa có ai
+    has: [head, nobody]
+    loading: false
   editing:
     title: Đang nhập
-    has: [list, editor]
+    has: [head, list, editor]
     loading: false
   removing:
     title: Đang hỏi xoá
-    has: [list, confirm]
+    has: [head, list, confirm]
     loading: false
 considered: []
 review: null

@@ -1,21 +1,22 @@
 schema: 2
 kind: page
-title: Hồ sơ
+title: Người đóng vai
 area: profiles
 source: fe/apps/web/src/features/pages/ProfilesPage
 at: /profiles
-purpose: Người dùng chọn mình là ai trước khi vào màn hình của hãng.
+with: [ProfileChooser]
+purpose: Người dùng chọn mình đang là ai trước khi dùng công cụ.
 parts:
   chooser:
-    title: Danh sách hồ sơ
+    title: Danh sách người
     place: open
     component: Section
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    why: Danh sách là cả trang
 shapes:
   ready:
     title: Trang
     has: [chooser]
-    loading: true
+    loading: false
 considered: []
 review: null
