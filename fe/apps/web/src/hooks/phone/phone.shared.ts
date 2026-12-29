@@ -8,3 +8,13 @@ export const groupsBySide = <Message extends SidedMessage>(
         const last = groups.at(-1)
         return last?.[0]?.side === message.side ? [...groups.slice(0, -1), [...last, message]] : [...groups, [message]]
     }, [])
+
+/** The letters that stand for the picture of an account: the first of its first and of its last word. */
+export const initialsOf = (name: string): string => {
+    const words = name.trim().split(/\s+/)
+    const letters = words.length > 1 ? [words[0], words.at(-1)] : words
+    return letters
+        .map((word) => word?.at(0) ?? "")
+        .join("")
+        .toUpperCase()
+}

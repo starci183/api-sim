@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import { VENDORS } from "@/modules/config"
-import { APP_ROUTES } from "@/modules/routes"
+import { vendorHref } from "@/modules/routes"
 import type { OverviewLatest, OverviewRow, SimulationDelivery } from "@/modules/types"
 import { lastAttemptOf, retriesRemaining } from "@/modules/simulation"
 import type { OverviewVendorRead } from "./useOverview"
@@ -33,7 +33,7 @@ export const useOverviewRows = (): ((vendors: ReadonlyArray<OverviewVendorRead>)
         vendors.map(({ id, summary, latest }) => ({
             id,
             name: VENDORS[id].name,
-            path: APP_ROUTES[id],
+            path: vendorHref(id),
             origin: summary.origin,
             copyLabel: t("copyAddress", { vendor: VENDORS[id].name }),
             webhook: summary.webhookUrl,

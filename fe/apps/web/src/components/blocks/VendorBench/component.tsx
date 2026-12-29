@@ -66,7 +66,7 @@ export const VendorBenchBase = (props: VendorBenchBaseProps): ReactElement => (
         <PaneGrid label={props.props.head.header.title} areas={["main"]}>
             <Pane area="main" content="full" scroll label={props.props.head.header.title}>
                 <PaneSection gap="section">
-                    {props.props.head.isBare ? null : (
+                    {props.props.head.isBare || props.props.head.header.isSettings ? null : (
                         // over the part that is open
                         <VendorAddress
                             words={props.props.head.address}
