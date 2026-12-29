@@ -86,7 +86,8 @@ const cancel = (input: unknown, context: SimulationContext<TripState>): Simulati
     const shape = '{"reservationId"?: text, "profileId"?: text, "penalty"?: number, "outsidePolicy"?: true or false}'
     const body = tripInput(input, tripCancelSchema, shape)
     const booking = bookingOf(context, body)
-    booking.status = "Cancelled"
+    // the hotel has the last word: the booking stands until its answer, at once or by the status report
+    booking.cancelAsked = true
     const terms = { penalty: body.penalty ?? 0, outsidePolicy: body.outsidePolicy === true }
     return lodgingDone([tripCancelled(context, booking, terms)], booking)
 }

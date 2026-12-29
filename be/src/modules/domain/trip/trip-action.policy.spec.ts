@@ -69,6 +69,7 @@ describe("a traveller at Trip.com", () => {
         const sim = await build()
 
         await sim.act("change", { reservationId: "880000100", hard: true, nights: 4 })
+        sim.reply(200, '{"status":"Cancelled"}')
         await sim.act("cancel", { reservationId: "880000100" })
 
         expect(sim.received[0]?.body).toContain('"reservationType":"HardModify"')
@@ -108,6 +109,7 @@ describe("what the hotel does with a booking in eBooking", () => {
         await sim.act("book", { profileId: "p-an" })
 
         await sim.act("change", { profileId: "p-an", hard: true })
+        sim.reply(200, '{"status":"Cancelled"}')
         await sim.act("cancel", { profileId: "p-an" })
 
         expect(at(sim.state, "bookings", 0)).toMatchObject({ tripReservationId: NEW_BOOKING, status: "Cancelled" })

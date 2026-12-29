@@ -6,6 +6,8 @@ export interface TripBookingView {
     readonly room: string
     readonly status: "Pending" | "Reserved" | "Failed" | "OnHold" | "Cancelled"
     readonly statusText: string
+    /** True while the guest's cancel waits for the hotel. */
+    readonly isCancelAsked: boolean
     readonly checkIn: string
     readonly checkOut: string
     readonly nights: string
@@ -67,6 +69,7 @@ interface TripHotelBooking {
     readonly guestName: string
     readonly stay: TripHotelStay
     readonly status: TripBookingView["status"]
+    readonly cancelAsked?: boolean | undefined
     readonly hotelConfirmationNo: string
     readonly createdAt: string
 }

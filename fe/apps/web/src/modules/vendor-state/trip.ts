@@ -20,6 +20,7 @@ const STATE: z.ZodType<TripHotelState> = z.object({
             guestName: z.string().default(""),
             stay: STAY,
             status: z.enum(["Pending", "Reserved", "Failed", "OnHold", "Cancelled"]),
+            cancelAsked: z.boolean().optional(),
             hotelConfirmationNo: z.string(),
             createdAt: z.string(),
         }),

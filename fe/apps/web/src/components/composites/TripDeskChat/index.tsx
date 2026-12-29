@@ -37,7 +37,7 @@ export const TripDeskChat = (props: TripDeskChatProps): ReactElement => {
                     {chat.lines.map((line) => (
                         <div key={line.id} className="trip-desk__bubble" data-side={line.side}>
                             <span className="trip-desk__small">
-                                {line.side === "hotel" ? words.hotelLabel : `${chat.guest} ${line.time}`}
+                                {line.side === "hotel" ? props.data.hotel : `${chat.guest} ${line.time}`}
                             </span>
                             <span className="trip-desk__said">{line.text}</span>
                         </div>

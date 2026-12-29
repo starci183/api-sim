@@ -27,7 +27,7 @@ Mở **Traveloka** trên menu, tab **Cấu hình**. **Địa chỉ webhook** là
 | `ari/accom-rooms/:get`                       | `OTA_HotelAvailRQ`       | Phòng và gói giá của khách sạn  |
 | `ari/accom-availability-restrictions/:push`  | `OTA_HotelAvailNotifRQ`  | Đẩy số phòng còn, đóng bán      |
 
-Lỗi nằm trong `<Errors>` với `Type` và `Code` (`13/15`, `13/135`, `13/249`, `13/320`, `13/321`, `13/392`, `13/402`, `13/404`, `4/175`, `12/448`), HTTP 200; sai tài khoản thì 401. Một lời đẩy có một dòng sai thì không dòng nào được lưu. Sau khi đẩy, khách không đặt được đêm đã đóng hoặc nhiều phòng hơn số còn.
+Lỗi nằm trong `<Errors>` với `Type` và `Code` (`13/15`, `13/135`, `13/249`, `13/320`, `13/321`, `13/392`, `13/402`, `13/404`, `4/175`, `12/448`), HTTP 200; sai tài khoản thì 401. Một lời đẩy có một dòng sai thì không dòng nào được lưu. Sau khi đẩy, khách không đặt được đêm đã đóng hoặc nhiều phòng hơn số còn. `RestrictionStatus` phải có đủ `Restriction` (`Master`, `Arrival` hoặc `Departure`) và `Status` (`Open` hoặc `Close`), thiếu thì lần đẩy bị từ chối với `13/320`.
 
 ## Giả lập gọi app
 

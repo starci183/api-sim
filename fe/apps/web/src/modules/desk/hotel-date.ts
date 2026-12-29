@@ -4,9 +4,13 @@ const DAY_MS = 86_400_000
 /** The hotels of the simulator stand in Vietnam. */
 const ZONE_MS = 7 * 3_600_000
 
+/** The day at the hotel of a calendar day or of an instant. */
+const dayAtHotel = (date: string): string =>
+    date.length > 10 ? new Date(Date.parse(date) + ZONE_MS).toISOString().slice(0, 10) : date
+
 /** A night of a stay as a hotel app writes it, `25 Jun`; the month is the app's own word. */
 export const hotelDay = (date: string, words: DeskWords): string => {
-    const at = new Date(`${date.slice(0, 10)}T00:00:00Z`)
+    const at = new Date(`${dayAtHotel(date)}T00:00:00Z`)
     return words("date", { day: at.getUTCDate(), month: words(`month.${at.getUTCMonth() + 1}`) })
 }
 

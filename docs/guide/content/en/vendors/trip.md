@@ -36,6 +36,8 @@ A refusal is `status: "Failed"` with a `code` (`CB0001`, `CB1001`, `CB1005`, `CB
 
 `bookingCreateRQ`, `bookingModifyRQ` (`SoftModify`, `HardModify`), `bookingCancelRQ`, `sendGuestInstantMessage`. A booking carries the guest's phone and e-mail (`guestPhone`, `guestEmail`) encrypted, as Trip.com sends them. No card and no identity number is sent.
 
+A guest's cancel is a request: the booking stands until the app answers `Cancelled` (at once, or later by `reservationInfoNotify` with `requestType` 2 after answering `Pending`); `Failed` and `Rejected` keep it.
+
 To read them: take the MD5 of the API user name (**Account name** in the setup) as 32 lower-case hex characters. Those characters, as bytes, are the AES-256 key; the last 16 of them are the IV. Decode the field from base64 and decrypt it with AES-CBC and PKCS5 padding. The key comes from a user name, so this hides nothing: treat both fields as personal data. The log here masks them.
 
 HTTP 200 with a JSON `status` counts as received. The answer is shown under **Your app received**.
@@ -65,6 +67,7 @@ Trip.com documents none of these; the simulator chose:
 
 - The app's answer to a booking, a change or a cancel sets the status, `supplierReservationId` and `hotelConfirmationNo` of the booking; `reservationInfoNotify` sets them later.
 - Guest pictures, the `OnHold` and `Commit` flow.
+- A message the hotel types in eBooking: the pages read do not say the app is told of it, so the writing row on the Preview is greyed.
 - Guest reviews: this API has no call to read or answer them.
 - No call lists bookings or messages: none is documented.
 - Content, rates, availability, promotions, contracting and the XML APIs.

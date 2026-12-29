@@ -50,7 +50,7 @@ export const TravelokaDeskRooms = (props: TravelokaDeskRoomsProps): ReactElement
                         ))}
                     </div>
                 ))}
-                <div className="tera-desk__card">
+                <div className="tera-desk__save">
                     <HotelUnplayed label={words.save ?? ""} notice={words.notPlayed ?? ""} />
                 </div>
             </div>

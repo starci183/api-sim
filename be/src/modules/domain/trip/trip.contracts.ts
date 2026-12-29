@@ -68,6 +68,8 @@ export interface TripBooking {
     audit: TripAuditType | null
     /** The simulated ISO instant it was made. */
     readonly createdAt: string
+    /** True from the guest's cancel until the hotel has taken or refused it. */
+    cancelAsked?: boolean
 }
 
 /** Who wrote a chat message. */

@@ -120,7 +120,11 @@ const rowsOf = (message: XmlElement, state: TravelokaState): ReadonlyArray<Trave
         restriction &&
         (!["Master", "Arrival", "Departure"].includes(kind ?? "") || !["Open", "Close"].includes(status ?? ""))
     )
-        return fault("13", "320", "Invalid restriction")
+        return fault(
+            "13",
+            "320",
+            "Invalid restriction: Restriction is Master, Arrival or Departure, Status is Open or Close",
+        )
     const count = (end - start) / DAY_MS + 1
     return Array.from({ length: count }, (_, index) => {
         const date = new Date(start + index * DAY_MS).toISOString().slice(0, 10)

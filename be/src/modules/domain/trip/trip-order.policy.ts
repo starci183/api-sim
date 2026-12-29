@@ -24,6 +24,7 @@ const report = (context: SimulationContext<TripState>, sent: TripReport) => {
     if (reservationStatus === "Cancelled" && requestType !== 2)
         return { ...item, reservationStatus, code: "CB1005", message: "requestType must be 2 for a cancel" }
     booking.status = reservationStatus
+    if (requestType === 2) booking.cancelAsked = false
     booking.supplierReservationId = sent.supplierReservationId ?? booking.supplierReservationId
     booking.hotelConfirmationNo = sent.hotelConfirmationNo ?? booking.hotelConfirmationNo
     return { ...item, reservationStatus }

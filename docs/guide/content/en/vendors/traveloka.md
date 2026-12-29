@@ -27,7 +27,7 @@ Open **Traveloka** in the menu, tab **Settings**. The **webhook address** is whe
 | `ari/accom-rooms/:get`                      | `OTA_HotelAvailRQ`      | Rooms and rate plans             |
 | `ari/accom-availability-restrictions/:push` | `OTA_HotelAvailNotifRQ` | Rooms left and closures          |
 
-Errors come in `<Errors>` with `Type` and `Code` (`13/15`, `13/135`, `13/249`, `13/320`, `13/321`, `13/392`, `13/402`, `13/404`, `4/175`, `12/448`), HTTP 200; a wrong user is 401. A push with one wrong row stores none. After a push a traveller cannot book a closed night or more rooms than are left.
+Errors come in `<Errors>` with `Type` and `Code` (`13/15`, `13/135`, `13/249`, `13/320`, `13/321`, `13/392`, `13/402`, `13/404`, `4/175`, `12/448`), HTTP 200; a wrong user is 401. A push with one wrong row stores none. A `RestrictionStatus` needs both `Restriction` (`Master`, `Arrival` or `Departure`) and `Status` (`Open` or `Close`), else the push is refused with `13/320`. After a push a traveller cannot book a closed night or more rooms than are left.
 
 ## Calls the simulator makes
 

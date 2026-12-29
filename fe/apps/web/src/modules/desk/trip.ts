@@ -53,7 +53,6 @@ const APP_WORDS = [
     "translation",
     "reservationPill",
     "history",
-    "hotelLabel",
     "write",
     "overview",
     "lastDays",
@@ -66,6 +65,7 @@ const APP_WORDS = [
     "notPlayed",
     "back",
     "chat",
+    "cancelAsked",
 ] as const
 
 const TONES: Readonly<Record<TripBookingView["status"], BadgeTone>> = {
@@ -89,6 +89,7 @@ const bookingOf = (
 ): TripBookingView => {
     const { stay } = booking
     const nights = nightsOf(stay)
+    const isCancelAsked = booking.cancelAsked === true && booking.status !== "Cancelled"
     const room = state.rooms.find((each) => each.roomTypeCode === stay.roomTypeCode)
     return {
         id: booking.tripReservationId,
@@ -96,7 +97,8 @@ const bookingOf = (
         counts: words("counts", { nights, guests: stay.adults * stay.rooms, rooms: stay.rooms }),
         room: room?.name ?? stay.roomTypeCode,
         status: booking.status,
-        statusText: words(`status.${booking.status}`),
+        statusText: words(isCancelAsked ? "app.cancelAsked" : `status.${booking.status}`),
+        isCancelAsked,
         checkIn: hotelDay(stay.checkIn, words),
         checkOut: hotelDay(stay.checkOut, words),
         nights: words("nights", { nights }),
@@ -142,14 +144,16 @@ const guestJobs = (booking: TripBookingView, words: DeskWords): ReadonlyArray<De
             ["change", { reservationId, hard: true }],
             ["cancel", { reservationId }],
         ] as const
-    ).map(([action, body]) => ({
-        id: action,
-        label: words(`jobs.${action}`),
-        aside: words("aside"),
-        isDanger: false,
-        run: { action, body },
-        ask: null,
-    }))
+    )
+        .filter(([action]) => action === "change" || !booking.isCancelAsked)
+        .map(([action, body]) => ({
+            id: action,
+            label: words(`jobs.${action}`),
+            aside: words("aside"),
+            isDanger: false,
+            run: { action, body },
+            ask: null,
+        }))
 }
 
 const hotelJobs = (booking: TripBookingView, words: DeskWords): ReadonlyArray<DeskJob> => {
@@ -194,10 +198,14 @@ const chatRow = (chat: TripChatView, words: DeskWords): DeskRow => ({
     note: "",
 })
 
+/** What still waits for the hotel: a new booking, or a cancel it has not answered. */
+const isUnprocessed = (booking: TripBookingView): boolean =>
+    booking.status === "Pending" || booking.status === "OnHold" || booking.isCancelAsked
+
 /** The tabs of the reservations and which bookings stand on each. */
 const TABS = [
     ["all", () => true],
-    ["pending", (booking: TripBookingView) => booking.status === "Pending" || booking.status === "OnHold"],
+    ["pending", (booking: TripBookingView) => isUnprocessed(booking)],
     ["confirmed", (booking: TripBookingView) => booking.status === "Reserved"],
     ["rejected", (booking: TripBookingView) => booking.status === "Failed"],
 ] as const
@@ -226,7 +234,7 @@ const viewOf = (state: TripHotelState, words: DeskWords): TripDeskData => {
     return {
         hotel: state.property.name,
         hotelId: state.property.hotelCode,
-        unprocessed: bookings.filter((booking) => booking.status === "Pending" || booking.status === "OnHold").length,
+        unprocessed: bookings.filter((booking) => isUnprocessed(booking)).length,
         openChats: state.chats.filter((chat) => !chat.closed).length,
         ...figuresOf(state, words),
         bookings,

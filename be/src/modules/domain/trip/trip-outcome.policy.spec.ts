@@ -60,4 +60,31 @@ describe("the app's answer to a booking", () => {
         expect(group.json).toMatchObject({ code: "BM000021" })
         await sim.close()
     })
+
+    it("keeps a cancel the app answers Pending as a request, until the app reports it", async () => {
+        const sim = await build()
+        sim.reply(200, '{"status":"Pending"}')
+        await sim.act("cancel", { reservationId: "880000100" })
+
+        expect(sim.state).toMatchObject({ bookings: [{ status: "Reserved", cancelAsked: true }] })
+
+        await post(sim, "/order/v2/json/reservationInfoNotify", {
+            languageCode: "en-US",
+            reservations: [
+                { tripReservationId: 880000100, requestType: 2, reservationStatus: "Cancelled", bookDetails: {} },
+            ],
+        })
+
+        expect(sim.state).toMatchObject({ bookings: [{ status: "Cancelled", cancelAsked: false }] })
+        await sim.close()
+    })
+
+    it("cancels the booking the app answers Cancelled", async () => {
+        const sim = await build()
+        sim.reply(200, '{"status":"Cancelled"}')
+        await sim.act("cancel", { reservationId: "880000100" })
+
+        expect(sim.state).toMatchObject({ bookings: [{ status: "Cancelled", cancelAsked: false }] })
+        await sim.close()
+    })
 })

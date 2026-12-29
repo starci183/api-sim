@@ -26,6 +26,12 @@ const booked = (booking: TripBooking, status: string): void => {
     if (status === "HoldSuccess") booking.status = "OnHold"
 }
 
+/** What the answer to a cancel means; `Pending` and an unknown word leave the request with the hotel. */
+const cancelled = (booking: TripBooking, status: string): void => {
+    if (status === "Cancelled") booking.status = "Cancelled"
+    if (status === "Cancelled" || status === "Failed" || status === "Rejected") booking.cancelAsked = false
+}
+
 /**
  * Reads the answer of the app to a booking, a change or a cancel: where the booking stands and the hotel's own numbers. A
  * cancel the hotel did not take leaves the booking reserved.
@@ -39,7 +45,7 @@ export const tripHeard: Heard = ({ event, verdict, receipt }, context) => {
     const answer = jsonValue(receipt.body)
     const status = textOf(answer, "status")
     if (event.type === "bookingCreateRQ") booked(booking, status)
-    if (event.type === "bookingCancelRQ" && status !== "Cancelled") booking.status = "Reserved"
+    if (event.type === "bookingCancelRQ") cancelled(booking, status)
     booking.supplierReservationId = textOf(answer, "supplierReservationId") || booking.supplierReservationId
     booking.hotelConfirmationNo = textOf(answer, "hotelConfirmationNo") || booking.hotelConfirmationNo
 }

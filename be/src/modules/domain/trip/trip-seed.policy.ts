@@ -1,3 +1,4 @@
+import { lodgingDay } from "@modules/domain/lodging"
 import { numberFrom } from "@modules/platform/primitives"
 import { SEED_NAMES, type SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { TripState } from "./trip.contracts"
@@ -14,8 +15,6 @@ const HOTEL_DIGITS = 6
 const FIRST_BOOKING = "880000100"
 
 const words = (key: string): string => TRIP_MESSAGES.vi[key] ?? ""
-
-const day = (at: number): string => new Date(at).toISOString().slice(0, 10)
 
 /** What the hotel is at Trip: its own name and the id that says whose call it is. */
 export const TRIP_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
@@ -56,8 +55,8 @@ export const tripSeed = (now: Date, { shop, place, content }: Opening): TripStat
                           profileId: "p-an",
                           guestName: SEED_NAMES["p-an"],
                           stay: {
-                              checkIn: day(at + 7 * DAY_MS),
-                              checkOut: day(at + 9 * DAY_MS),
+                              checkIn: lodgingDay(at + 7 * DAY_MS),
+                              checkOut: lodgingDay(at + 9 * DAY_MS),
                               rooms: 1,
                               adults: 2,
                               roomTypeCode: "DLX",

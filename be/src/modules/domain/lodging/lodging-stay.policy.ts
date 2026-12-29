@@ -8,8 +8,11 @@ export interface LodgingName {
     readonly family: string
 }
 
-/** The calendar day, `YYYY-MM-DD`, of an instant in milliseconds. */
-export const lodgingDay = (at: number): string => new Date(at).toISOString().slice(0, 10)
+// the simulated hotels stand in Vietnam, which has no summer time
+const HOTEL_ZONE_MS = 7 * 3_600_000
+
+/** The calendar day at the hotel, `YYYY-MM-DD`, of an instant in milliseconds. */
+export const lodgingDay = (at: number): string => new Date(at + HOTEL_ZONE_MS).toISOString().slice(0, 10)
 
 /** The calendar days from check-in up to the day before check-out. */
 export const lodgingNights = (checkIn: string, checkOut: string): Array<string> => {
