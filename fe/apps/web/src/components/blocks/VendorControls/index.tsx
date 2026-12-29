@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useIsVendorDown, useVendorTime } from "@/hooks/sim"
-import { VENDOR_NAMES, type VendorId } from "@/modules/config"
+import { VENDORS, type VendorId } from "@/modules/config"
 import { VendorControlsBase } from "./component"
 
 /** The vendor whose retries and data are changed. */
@@ -15,7 +15,7 @@ export const VendorControls = (props: VendorControlsProps): ReactElement | null 
     const format = useFormatter()
     const isDown = useIsVendorDown(props.vendor)
     const time = useVendorTime(props.vendor)
-    const vendor = VENDOR_NAMES[props.vendor]
+    const vendor = VENDORS[props.vendor].name
     const isFast = time.speed === "fast"
     const now = time.now === undefined ? undefined : new Date(time.now)
     const minutes = now && format.dateTime(now, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })

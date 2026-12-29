@@ -1,3 +1,4 @@
+import { SEED_NAMES } from "@modules/platform/simulation"
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { googleSubject } from "./google-secret.policy"
@@ -66,9 +67,9 @@ describe("who a Google token belongs to", () => {
 
         expect(user.json).toEqual({
             sub: googleSubject("p-an"),
-            name: "Nguyen Thi An",
+            name: SEED_NAMES["p-an"],
             given_name: "An",
-            family_name: "Nguyen Thi",
+            family_name: SEED_NAMES["p-an"].slice(0, -" An".length),
         })
         await sim.close()
     })

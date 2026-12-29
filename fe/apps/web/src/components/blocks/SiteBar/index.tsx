@@ -1,8 +1,9 @@
 "use client"
 
 import { useLocale, useTranslations } from "next-intl"
-import type { ReactElement } from "react"
-import { useAccount } from "@/hooks/sim"
+import { useState, type ReactElement } from "react"
+import { useLanguage } from "@/hooks/i18n"
+import { useAccount, usePlaceName } from "@/hooks/sim"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { docsHref } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
@@ -11,18 +12,48 @@ import { SiteBarBase } from "./component"
 /** The bar of every page of the tool. */
 export const SiteBar = (): ReactElement => {
     const t = useTranslations("app.shell")
-    const { isSignedIn, profile } = useAccount()
+    const names = useTranslations("app.shell.languages")
+    const language = useLanguage()
+    const { isSignedIn, email, profile, signOut } = useAccount()
     const open = useSiteSheetStore((state) => state.open)
+    const [isAccountOpen, setIsAccountOpen] = useState(false)
     return (
         <SiteBarBase
             props={{
                 brand: t("brand"),
                 homeHref: APP_ROUTES.overview,
-                docs: t("docs"),
-                docsHref: docsHref(useLocale()),
-                person: isSignedIn ? (profile?.name ?? t("noPerson")) : "",
+                warning: t("warning"),
+                place: usePlaceName(),
+                shop: t("sampleShop"),
+                isSignedIn,
+                isAccountOpen,
+                accountMenu: t("accountMenu"),
+                role: profile === undefined ? "" : t("playing"),
+                name: profile?.name ?? t("noPerson"),
+                email: profile?.email ?? "",
+                account: {
+                    playingLabel: t("playingFake"),
+                    switchPerson: t("switchPerson"),
+                    switchHref: APP_ROUTES.profiles,
+                    docs: t("docs"),
+                    docsHref: docsHref(useLocale()),
+                    languageLabel: t("language"),
+                    languages: [
+                        { id: "vi", label: names("vi") },
+                        { id: "en", label: names("en") },
+                    ],
+                    language: language.current,
+                    accountLabel: t("yourAccountLong"),
+                    account: email,
+                    signOut: t("signOut"),
+                },
             }}
-            on={{ openAccount: () => open("more") }}
+            on={{
+                setAccountOpen: setIsAccountOpen,
+                changeLanguage: language.change,
+                signOut,
+                openMore: () => open("more"),
+            }}
         />
     )
 }

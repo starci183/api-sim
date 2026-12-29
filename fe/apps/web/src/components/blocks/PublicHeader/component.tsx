@@ -12,6 +12,8 @@ export interface PublicHeaderView {
     readonly repositoryHref: string
     readonly signIn: string
     readonly signInHref: string
+    /** The page below fills the window, so the header does too. */
+    readonly isWide: boolean
     /** The name of the menu that holds what a phone has no room for. */
     readonly menu: string
 }
@@ -23,7 +25,7 @@ const PublicHeaderFace = ({ props }: PublicHeaderBaseProps): ReactElement => (
     <TopBar
         aria-label={props.label}
         position="static"
-        measure="page"
+        measure={props.isWide ? "full" : "page"}
         brand={<SiteBrand name={props.brand} />}
         fit={{
             navigationItems: [

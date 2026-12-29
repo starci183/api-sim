@@ -1,3 +1,5 @@
+import { SEED_NAMES } from "@modules/platform/simulation"
+
 /** The prefix of every Google API scope. */
 const API = "https://www.googleapis.com/auth/"
 
@@ -80,9 +82,19 @@ export const GOOGLE_SHEET_TYPE = "application/vnd.google-apps.spreadsheet"
 /** The start of the mime type of every Docs editors file. */
 export const GOOGLE_APPS_PREFIX = "application/vnd.google-apps."
 
+/** A person who has a Google account in a fresh simulator. */
+export interface GoogleSeedOwner {
+    /** The id of the played person. */
+    readonly id: string
+    /** The address of the account, always at `example.test`. */
+    readonly email: string
+    /** The name the account shows. */
+    readonly name: string
+}
+
 /** The three sample accounts: the first people of every fresh simulator. */
-export const GOOGLE_SEED_OWNERS = [
-    { id: "p-an", email: "an@example.test", name: "Nguyen Thi An" },
-    { id: "p-binh", email: "binh@example.test", name: "Tran Van Binh" },
-    { id: "p-chi", email: "chi@example.test", name: "Le Minh Chi" },
-] as const
+export const GOOGLE_SEED_OWNERS: readonly [GoogleSeedOwner, GoogleSeedOwner, GoogleSeedOwner] = [
+    { id: "p-an", email: "an@example.test", name: SEED_NAMES["p-an"] },
+    { id: "p-binh", email: "binh@example.test", name: SEED_NAMES["p-binh"] },
+    { id: "p-chi", email: "chi@example.test", name: SEED_NAMES["p-chi"] },
+]

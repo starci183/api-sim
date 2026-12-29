@@ -1,3 +1,4 @@
+import { SEED_NAMES } from "@modules/platform/simulation"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
 import {
@@ -73,7 +74,7 @@ describe("the Zalo customer detail", () => {
             data: {
                 user_id: USER,
                 user_id_by_app: zaloUserId("app", "p-an", "tiem-mau"),
-                display_name: "Nguyen Thi An",
+                display_name: SEED_NAMES["p-an"],
                 user_is_follower: true,
                 user_last_interaction_date: "16/01/2026",
             },

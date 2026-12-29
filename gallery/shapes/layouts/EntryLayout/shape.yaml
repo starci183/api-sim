@@ -10,7 +10,7 @@ parts:
     title: Dải cảnh báo giả lập
     component: Alert
     pick: none
-    why: Không dòng nào của bảng chọn nói về câu cố định; dải này đứng trên mọi trang và không đóng được
+    why: Không dòng nào của bảng chọn nói về câu cố định; dải này đứng trên mọi trang trừ các trang Preview, và không đóng được
   frame:
     title: Tranh một bên, việc cần làm một bên
     component: EntryFrame

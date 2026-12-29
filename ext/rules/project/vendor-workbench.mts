@@ -59,8 +59,8 @@ const { fieldsOf, firstValues, changedValues, settledValues, optionsOf, shownFie
 
 const NOW = "2026-01-19T02:10:00.000Z"
 const PROFILES = [
-    { id: "p-an", name: "Nguyen Thi An", email: "an@example.test", phone: "84900000001", color: "teal" },
-    { id: "p-binh", name: "Tran Van Binh", email: "binh@example.test", phone: "84900000002", color: "blue" },
+    { id: "p-an", name: "Nguyễn Thị An", email: "an@example.test", phone: "84900000001", color: "teal" },
+    { id: "p-binh", name: "Trần Văn Bình", email: "binh@example.test", phone: "84900000002", color: "blue" },
 ]
 const failures: Array<string> = []
 let passed = 0

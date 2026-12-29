@@ -10,7 +10,7 @@ parts:
     title: Dải cảnh báo giả lập
     component: Alert
     pick: none
-    why: Câu cố định, đứng trên mọi trang và không đóng được
+    why: Câu cố định, đứng trên mọi trang trừ các trang Preview, và không đóng được
   header:
     title: Đầu trang
     actions: [Tài liệu, GitHub, Đăng nhập]
@@ -26,6 +26,10 @@ shapes:
   framed:
     title: Trang công khai
     has: [warning, header, footer]
+    loading: false
+  preview:
+    title: Trang Preview, không có dải cảnh báo
+    has: [header, footer]
     loading: false
 considered: []
 review: null

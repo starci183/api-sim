@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { CONSENT_VENDORS, VENDOR_NAMES } from "@/modules/config"
+import { CONSENT_VENDORS, VENDORS } from "@/modules/config"
 import type { ConsentVendorId } from "@/modules/types"
 
 type ConsentWord =
@@ -52,7 +52,7 @@ export const useConsentWords = (vendor: ConsentVendorId): ConsentWords => {
     const t = useTranslations("app.consent")
     const people = useTranslations("app.profiles")
     const brand = useTranslations("app.landing")("brand")
-    const name = VENDOR_NAMES[vendor]
+    const name = VENDORS[vendor].name
     const facts = CONSENT_VENDORS[vendor]
     return {
         brand,

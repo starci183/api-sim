@@ -65,12 +65,11 @@
       "vendors": "Vendors",
       "webhookSet": "Webhook set",
       "webhookMissing": "No webhook yet",
-      "link": "Connect",
       "connect": "Connect AI",
       "docs": "Docs",
       "more": "More",
       "closeSheet": "Close",
-      "playing": "The person you play",
+      "playing": "You are playing",
       "noPerson": "No person chosen yet",
       "accountMenu": "Person played and account",
       "playingFake": "You are playing (made-up person)",
@@ -86,7 +85,14 @@
       "yourAccountLong": "Your account (signs in to api-sim)",
       "signOut": "Sign out",
       "needProfile": "Choose who to play first, taking you there",
-      "needSignIn": "Sign in first, going to the sign-in page"
+      "needSignIn": "Sign in first, going to the sign-in page",
+      "groups": {
+        "social": "Messaging and social",
+        "sales": "Sales and payments"
+      },
+      "collapse": "Shrink the menu",
+      "expand": "Widen the menu",
+      "sampleShop": "Tiệm Mẫu"
     },
     "code": {
       "copy": "Copy",
@@ -133,7 +139,7 @@
         "address": {
           "title": "Point your app at the simulator",
           "done": "Your app last called {vendor} at {time}.",
-          "open": "Use an address in the table below, or the domain table."
+          "open": "Use the address of each vendor in this list, or the domain table."
         },
         "webhook": {
           "title": "Enter a webhook address",
@@ -148,21 +154,12 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Five vendors",
+      "vendorsTitle": "Vendors",
       "shared": "Sample data is shared by everyone on this install.",
-      "columns": {
-        "vendor": "Vendor",
-        "address": "Address to call",
-        "webhook": "Webhook to your app",
-        "latest": "Latest try",
-        "mode": "Mode",
-        "open": "Open"
-      },
       "copyAddress": "Copy the {vendor} address",
-      "webhookMissing": "Not set",
-      "webhookMissingPhone": "No webhook set",
+      "webhookMissing": "No webhook yet",
       "neverSent": "Never sent",
-      "sentAt": "{status} at {time}",
+      "sentAt": "App answered {status} at {time}",
       "failedAt": "at {time}",
       "noAnswer": {
         "status": "Error",
@@ -171,8 +168,8 @@
         "connection": "Not reachable",
         "refused": "Not sent"
       },
-      "retriesLeft": "Retries left: {count}",
-      "spent": "No retries left",
+      "retriesLeft": "retries left: {count}",
+      "spent": "no retries left",
       "connect": {
         "label": "Connect AI",
         "title": "Connect your AI",
@@ -181,7 +178,9 @@
       "originsTitle": "Domain table",
       "domains": "Domains: {count}",
       "error": "Could not read from the api-sim server.",
-      "empty": "No vendors yet"
+      "empty": "No vendors yet",
+      "open": "Open",
+      "side": "Connect your app and your AI"
     },
     "log": {
       "title": "Log",
@@ -1419,6 +1418,73 @@
           "signaturePrefix": "Puts mac= before the signature.",
           "appSecret": "The app uses it to get a token."
         }
+      }
+    }
+  },
+  "phones": {
+    "zalo": {
+      "back": "Back",
+      "verified": "Verified account",
+      "accountKind": "Official Account",
+      "info": "Account details",
+      "call": "Call",
+      "menu": "Menu",
+      "follow": "Follow",
+      "thread": "Zalo chat",
+      "react": "React with a heart",
+      "sticker": "Stickers",
+      "placeholder": "Message",
+      "more": "More",
+      "record": "Record a voice message",
+      "picture": "Send a picture",
+      "send": "Send"
+    },
+    "messenger": {
+      "back": "Back",
+      "kind": "Business chat",
+      "privacy": "Business chats and your privacy",
+      "unfollow": "Unfollow",
+      "info": "Info",
+      "profile": "View profile",
+      "sent": "{minutes, plural, =0 {Sent just now} other {Sent #m ago}}",
+      "thread": "Messenger chat",
+      "add": "More",
+      "camera": "Take a picture",
+      "picture": "Send a picture",
+      "record": "Record a voice message",
+      "placeholder": "Message",
+      "emoji": "Emoji",
+      "like": "Like",
+      "send": "Send"
+    }
+  },
+  "preview": {
+    "title": "Preview",
+    "shop": "Tiệm Mẫu",
+    "initials": "TM",
+    "zalo": {
+      "title": "Zalo OA",
+      "welcome": {
+        "title": "Tiệm Mẫu on Zalo",
+        "text": "Hello Nguyễn Thị An\nThe shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can.",
+        "act": "I need some advice"
+      },
+      "lines": {
+        "received": "We have your message, one moment please.",
+        "ask": "Is the T-shirt left in M?",
+        "again": "We have your message, one moment please.",
+        "greeting": "Hello from Tiệm Mẫu. The cotton T-shirt is in stock in white, black and blue.",
+        "offer": "One shirt is 150,000đ, and two ship for free. Which colour would you like?"
+      }
+    },
+    "messenger": {
+      "title": "Messenger",
+      "category": "Shop",
+      "lines": {
+        "hello": "Hi, is the white T-shirt left in M?",
+        "answer": "Yes, it is.",
+        "price": "It is 150,000đ and ships today.",
+        "order": "I will take one"
       }
     }
   }
