@@ -2,7 +2,23 @@ import { injector, type TypedParameterDecorator } from "@modules/platform/compos
 import type { ControlActionService } from "./control-action.service"
 import type { ControlProfileService } from "./control-profile.service"
 import type { ControlSetupService } from "./control-setup.service"
+import type { ControlShopService } from "./control-shop.service"
 import type { ControlViewService } from "./control-view.service"
+import type { ControlWorldService } from "./control-world.service"
+
+/** Token of the ControlShopService, exported so a spec can provide it. */
+export const CONTROL_SHOP: unique symbol = Symbol("platform.simulation.control-shop")
+
+/** Injects the ControlShopService. Parameter type: ControlShopService. */
+export const InjectControlShopService = (): TypedParameterDecorator<ControlShopService> =>
+    injector<ControlShopService>(CONTROL_SHOP)
+
+/** Token of the ControlWorldService, exported so a spec can provide it. */
+export const CONTROL_WORLD: unique symbol = Symbol("platform.simulation.control-world")
+
+/** Injects the ControlWorldService. Parameter type: ControlWorldService. */
+export const InjectControlWorldService = (): TypedParameterDecorator<ControlWorldService> =>
+    injector<ControlWorldService>(CONTROL_WORLD)
 
 /** Token of the ControlViewService, exported so a spec can provide it. */
 export const CONTROL_VIEW: unique symbol = Symbol("platform.simulation.control-view")

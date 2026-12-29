@@ -2,9 +2,20 @@ import { Module, type DynamicModule, type Provider } from "@nestjs/common"
 import { ControlActionService } from "./control-action.service"
 import { ControlProfileService } from "./control-profile.service"
 import { ControlSetupService } from "./control-setup.service"
+import { ControlShopService } from "./control-shop.service"
 import { ControlViewService } from "./control-view.service"
-import { CONTROL_ACTION, CONTROL_PROFILE, CONTROL_SETUP, CONTROL_VIEW } from "./control.decorators"
+import { ControlWorldService } from "./control-world.service"
+import {
+    CONTROL_ACTION,
+    CONTROL_PROFILE,
+    CONTROL_SETUP,
+    CONTROL_SHOP,
+    CONTROL_VIEW,
+    CONTROL_WORLD,
+} from "./control.decorators"
 import { RandomHexService } from "./random-hex.service"
+import { ShopPictureFiles } from "./shop-picture.adapter"
+import { ShopPicturesService } from "./shop-picture.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationContextsService } from "./simulation-context.service"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
@@ -18,6 +29,8 @@ import { VendorOriginsService } from "./vendor-origin.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { VendorRequestsService } from "./vendor-request.service"
 import { VendorSeedService } from "./vendor-seed.service"
+import { VendorWaitsService } from "./vendor-wait.service"
+import { VendorWebhooksService } from "./vendor-webhook.service"
 import { WebhookAddressService } from "./webhook-address.service"
 import { WebhookAttemptService } from "./webhook-attempt.service"
 import { WebhookProbeService } from "./webhook-probe.service"
@@ -28,14 +41,18 @@ const CONTROL_ALIASES: Array<Provider> = [
     { provide: CONTROL_ACTION, useExisting: ControlActionService },
     { provide: CONTROL_PROFILE, useExisting: ControlProfileService },
     { provide: CONTROL_SETUP, useExisting: ControlSetupService },
+    { provide: CONTROL_SHOP, useExisting: ControlShopService },
     { provide: CONTROL_VIEW, useExisting: ControlViewService },
+    { provide: CONTROL_WORLD, useExisting: ControlWorldService },
 ]
 
 const PUBLIC = [
     ControlActionService,
     ControlProfileService,
     ControlSetupService,
+    ControlShopService,
     ControlViewService,
+    ControlWorldService,
     SimulatedClockService,
     SimulationStoreService,
     WebhookSenderService,
@@ -47,6 +64,8 @@ export const SIMULATION_SERVICES: Array<Provider> = [
     ...PUBLIC,
     ...CONTROL_ALIASES,
     RandomHexService,
+    ShopPictureFiles,
+    ShopPicturesService,
     SimulationContextsService,
     SimulationLogService,
     StateFile,
@@ -54,6 +73,8 @@ export const SIMULATION_SERVICES: Array<Provider> = [
     VendorRegistryService,
     VendorRequestsService,
     VendorSeedService,
+    VendorWaitsService,
+    VendorWebhooksService,
     WebhookAddressService,
     WebhookAttemptService,
     WebhookProbeService,
@@ -77,7 +98,9 @@ export class SimulationModule extends ConfigurableModuleClass {
                 CONTROL_ACTION,
                 CONTROL_PROFILE,
                 CONTROL_SETUP,
+                CONTROL_SHOP,
                 CONTROL_VIEW,
+                CONTROL_WORLD,
                 SIMULATION_OPTIONS,
                 ...(base.exports ?? []),
             ],

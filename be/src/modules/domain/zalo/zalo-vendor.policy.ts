@@ -5,7 +5,8 @@ import { zaloExpired, zaloNotFound, zaloServerError } from "./zalo-answer.policy
 import { ZALO_AUTHORIZE_ROUTE } from "./zalo-authorize.policy"
 import { ZALO_MESSAGE_ROUTE } from "./zalo-message.policy"
 import { ZALO_OA_ROUTES } from "./zalo-oa.policy"
-import { zaloSeed } from "./zalo-seed.policy"
+import { zaloDress, zaloSeed } from "./zalo-seed.policy"
+import { zaloKeep, zaloOwns, zaloTell } from "./zalo-shop.policy"
 import { ZALO_TOKEN_ROUTE } from "./zalo-token.policy"
 import { ZALO_UPLOAD_ROUTES } from "./zalo-upload.policy"
 import { ZALO_WEBHOOK } from "./zalo-webhook.policy"
@@ -33,6 +34,11 @@ export const ZALO_VENDOR: SimulationVendor<ZaloStore> = {
     ],
     actions: ZALO_ACTIONS,
     seed: zaloSeed,
+    owns: zaloOwns,
+    dress: zaloDress,
+    keep: zaloKeep,
+    tell: zaloTell,
+    chatPlaces: ["zalo"],
     serverError: zaloServerError,
     expiredToken: zaloExpired,
     notFound: zaloNotFound,

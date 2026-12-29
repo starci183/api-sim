@@ -1,7 +1,7 @@
 import type { VendorId } from "@/modules/config"
 
 /** The vendors that show a permission page. */
-export type ConsentVendorId = Exclude<VendorId, "sepay">
+export type ConsentVendorId = Exclude<VendorId, "sepay" | "telegram">
 
 /** One Page of the sample business the person may hand to the app. */
 export interface ConsentPage {

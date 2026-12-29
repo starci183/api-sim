@@ -18,4 +18,6 @@ export interface ZaloUpload {
 export interface ZaloStore extends ZaloState {
     /** The newest uploads, oldest first. */
     uploads: Array<ZaloUpload>
+    /** How many customers followed when this data was made; the shop's own number counts them. */
+    readonly followersAtStart: number
 }

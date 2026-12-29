@@ -31,7 +31,7 @@ describe("the chat of a profile", () => {
 
         expect(opened).toEqual({
             profileId: "p-binh",
-            userId: zaloUserId("oa", "p-binh"),
+            userId: zaloUserId("oa", "p-binh", "tiem-mau"),
             following: false,
             lastCustomerAt: null,
             messages: [],

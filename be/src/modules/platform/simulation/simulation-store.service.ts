@@ -1,33 +1,63 @@
 import { Injectable, type OnApplicationShutdown } from "@nestjs/common"
+import { InjectClock, type Clock } from "@modules/platform/clock"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
-import { isRecord } from "@modules/platform/primitives"
 import { InjectTimer, type CancelTimer, type Timer } from "@modules/platform/retry"
+import { connectionId, partOfConnection, partsOf, shopOfConnection } from "./connection.policy"
+import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { SEED_PROFILES } from "./profile.policy"
+import type { SimulationOpening, SimulationShop } from "./shop.contracts"
+import { SAMPLE_SHOP, SAMPLE_SHOP_ID } from "./shop.policy"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogEvent } from "./simulation.log-events"
-import type { SimulationVendor } from "./simulation.contracts"
-import type { StoreDocument, VendorRecord } from "./simulation-runtime.contracts"
+import type { SimulationProfile, SimulationVendor } from "./simulation.contracts"
+import type {
+    ConnectionChoice,
+    LoadedWorld,
+    ResetChoice,
+    StoreDocument,
+    VendorConnections,
+    VendorRecord,
+} from "./simulation-runtime.contracts"
 import type { SimulationOptions } from "./simulation.options"
 import { StateFile } from "./state-file.adapter"
+import { readDocument } from "./state-upgrade.policy"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { VendorSeedService } from "./vendor-seed.service"
+import { contentAt, NO_CONTENT } from "./world-time.policy"
 
-const isRecordOfVendor = (value: unknown): value is VendorRecord =>
-    isRecord(value) &&
-    isRecord(value.settings) &&
-    isRecord(value.settings.values) &&
-    isRecord(value.mode) &&
-    isRecord(value.sequences) &&
-    Array.isArray(value.deliveries) &&
-    "state" in value
+const notFound = (message: string): SimulationError =>
+    new SimulationError({ code: SimulationErrorCode.NotFound, params: { message } })
 
-const isDocument = (value: unknown): value is StoreDocument =>
-    isRecord(value) &&
-    value.version === 1 &&
-    Array.isArray(value.profiles) &&
-    value.profiles.length > 0 &&
-    isRecord(value.vendors) &&
-    Object.values(value.vendors).every(isRecordOfVendor)
+/** The people and shops a world consists of. */
+export interface StoredWorld {
+    /** The people. */
+    readonly profiles: Array<SimulationProfile>
+    /** The shops, the first one first. */
+    readonly shops: Array<SimulationShop>
+    /** The file a reset returns to, or null for the built-in sample. */
+    readonly world: LoadedWorld | null
+}
+
+/** The loaded world, or null for the built-in sample. */
+export type WorldInUse = LoadedWorld | null
+
+/** What a file says of one connection; what it leaves out stays. */
+export interface GivenConnection {
+    /** Where the webhooks go. */
+    readonly webhookUrl?: string
+    /** Keys and choices by setting. */
+    readonly values: Readonly<Record<string, string>>
+}
+
+/** What a file says of the connections of one vendor. */
+export interface GivenConnections {
+    readonly [connection: string]: GivenConnection
+}
+
+/** The settings a file brings along, by vendor and connection; they win over those that were there. */
+export interface GivenSettings {
+    readonly [vendor: string]: GivenConnections
+}
 
 @Injectable()
 /** The whole state of the simulator, in memory; a change is written after a short pause and at shutdown. */
@@ -38,6 +68,7 @@ export class SimulationStoreService implements OnApplicationShutdown {
 
     constructor(
         @InjectSimulationOptions() private readonly options: SimulationOptions,
+        @InjectClock() private readonly clock: Clock,
         @InjectTimer() private readonly timer: Timer,
         @InjectLogger() private readonly logger: Logger,
         private readonly file: StateFile,
@@ -45,28 +76,116 @@ export class SimulationStoreService implements OnApplicationShutdown {
         private readonly seed: VendorSeedService,
     ) {
         this.document = this.load()
-        for (const vendor of registry.all()) this.document.vendors[vendor.id] ??= seed.fresh(vendor)
+        for (const vendor of registry.all()) this.settle(vendor)
         this.touch()
     }
 
-    /** The record of one vendor, changed in place; `touch` after a change. */
-    vendor(id: string): VendorRecord {
-        this.registry.get(id)
-        const record = this.document.vendors[id]
-        return record ?? this.reseed(this.registry.get(id))
+    /** The record of one connection of a vendor, the first shop's when none is named; changed in place, `touch` after a change. */
+    vendor(id: string, connection: string = this.connection(id)): VendorRecord {
+        const vendor = this.registry.get(id)
+        const record = this.document.vendors[id]?.[connection]
+        if (record) return record
+        if (!this.connections(id).includes(connection)) throw notFound(`No shop "${connection}" at "${id}".`)
+        return this.reseed(vendor, connection)
     }
 
-    /** The profiles, changed in place. */
+    /** True while the connection exists; work that ran while its shop was deleted asks before it goes on. */
+    has(id: string, connection: string): boolean {
+        return this.document.vendors[id]?.[connection] !== undefined
+    }
+
+    /** Every connection of a vendor, in the order of the shops. */
+    connections(id: string): Array<string> {
+        const vendor = this.registry.get(id)
+        return this.document.shops.flatMap((shop) => this.connectionsOf(vendor, shop))
+    }
+
+    /** The connection a caller means; a shop or an account that does not exist is refused. */
+    connection(id: string, choice: ConnectionChoice = {}): string {
+        const vendor = this.registry.get(id)
+        const shop = this.shop(choice.shop)
+        const parts = partsOf(vendor, shop)
+        const account = shop.bankAccounts.find((each) => each.id === choice.account)
+        if (choice.account !== undefined && !account)
+            throw notFound(`No bank account "${choice.account}" at the shop "${shop.id}".`)
+        const part = parts.find((each) => each === account?.connection) ?? parts[0] ?? ""
+        return connectionId(shop.id, part)
+    }
+
+    /** The shops, changed in place; the vendors hear of it through `settleAll`. */
+    shops(): StoreDocument["shops"] {
+        return this.document.shops
+    }
+
+    /** One shop, the first when none is named; one that does not exist is refused. */
+    shop(id?: string): SimulationShop {
+        const shop = id === undefined ? this.document.shops[0] : this.document.shops.find((each) => each.id === id)
+        if (!shop) throw notFound(`No shop "${id ?? ""}".`)
+        return shop
+    }
+
+    /** The people, changed in place. */
     profiles(): StoreDocument["profiles"] {
         return this.document.profiles
     }
 
-    /** Back to the sample data; the app settings stay. Without an id every vendor and the profiles. */
-    reset(id?: string): void {
-        if (id === undefined) this.document.profiles = [...SEED_PROFILES]
-        const vendors = id === undefined ? this.registry.all() : [this.registry.get(id)]
-        for (const vendor of vendors) this.reseed(vendor)
+    /** The world a reset returns to, or null for the built-in sample. */
+    world(): WorldInUse {
+        return this.document.world
+    }
+
+    /** True when any part of the state names this text, such as the id of a picture. */
+    mentions(text: string): boolean {
+        return JSON.stringify(this.document).includes(text)
+    }
+
+    /** After a change of the shops: opens the connections that are new, closes those that are gone, shows the new names. */
+    settleAll(): void {
+        for (const vendor of this.registry.all()) this.settle(vendor)
         this.touch()
+    }
+
+    /** Back to the loaded world, or to the sample data; the keys and the tokens given to the app stay. */
+    reset(choice: ResetChoice = {}): void {
+        const { vendor, shop } = choice
+        const { world, shops } = this.document
+        if (vendor === undefined && shop === undefined) {
+            this.replace(world ? this.storedWorld(world) : { profiles: [...SEED_PROFILES], shops, world: null })
+            return
+        }
+        const id = this.shop(shop).id
+        const vendors = vendor === undefined ? this.registry.all() : [this.registry.get(vendor)]
+        for (const each of vendors) for (const key of this.connectionsOf(each, this.shop(id))) this.reseed(each, key)
+        this.touch()
+    }
+
+    /** Puts another world in place of this one, whole. A shop that keeps its id keeps its keys and tokens. */
+    replace(world: StoredWorld, given: GivenSettings = {}): void {
+        // Everything is made before anything is put in place, so a vendor that cannot open a shop changes nothing.
+        const vendors = Object.fromEntries(
+            this.registry.all().map((vendor) => {
+                const old = this.document.vendors[vendor.id] ?? {}
+                const fresh = world.shops.flatMap((shop) =>
+                    this.connectionsOf(vendor, shop).map((key) => {
+                        const record = this.seed.fresh(vendor, this.opening(shop, key, world), old[key])
+                        const said = given[vendor.id]?.[key]
+                        const settings = {
+                            webhookUrl: said?.webhookUrl ?? record.settings.webhookUrl,
+                            values: { ...record.settings.values, ...said?.values },
+                        }
+                        return [key, { ...record, settings }] as const
+                    }),
+                )
+                return [vendor.id, Object.fromEntries(fresh)]
+            }),
+        )
+        Object.assign(this.document, { ...world, vendors })
+        this.touch()
+    }
+
+    /** What a loaded world puts in place. */
+    storedWorld(world: LoadedWorld): StoredWorld {
+        return { profiles: [...world.people], shops: world.shops.map(({ shop }) => shop), world }
     }
 
     /** Asks for a save soon. */
@@ -98,24 +217,62 @@ export class SimulationStoreService implements OnApplicationShutdown {
         await this.flush()
     }
 
-    private reseed(vendor: SimulationVendor): VendorRecord {
-        const record = this.seed.fresh(vendor, this.document.vendors[vendor.id]?.settings)
-        this.document.vendors[vendor.id] = record
+    private connectionsOf(vendor: SimulationVendor, shop: SimulationShop): Array<string> {
+        return partsOf(vendor, shop).map((part) => connectionId(shop.id, part))
+    }
+
+    /** What a connection opens with: what the loaded file tells, the sample at the built-in shop, else nothing yet. */
+    private opening(shop: SimulationShop, connection: string, world: StoredWorld): SimulationOpening {
+        const told = world.world?.shops.find((each) => each.shop.id === shop.id)?.content
+        const people = new Set(world.profiles.map((person) => person.id))
+        const isSample = world.world === null && shop.id === SAMPLE_SHOP_ID
+        return {
+            shop: shop,
+            part: partOfConnection(connection),
+            content: isSample ? "sample" : contentAt(told ?? NO_CONTENT, this.clock.now(), people),
+        }
+    }
+
+    private reseed(vendor: SimulationVendor, connection: string): VendorRecord {
+        const shop = this.shop(shopOfConnection(connection))
+        const connections: VendorConnections = (this.document.vendors[vendor.id] ??= {})
+        const record = this.seed.fresh(vendor, this.opening(shop, connection, this.document), connections[connection])
+        connections[connection] = record
         return record
+    }
+
+    /** Makes the connections of a vendor those of the shops there are, each showing its shop as it is now. */
+    private settle(vendor: SimulationVendor): void {
+        const old = this.document.vendors[vendor.id] ?? {}
+        const wanted = this.connections(vendor.id)
+        this.document.vendors[vendor.id] = Object.fromEntries(
+            wanted.flatMap((key) => {
+                const record = old[key]
+                return record ? [[key, record]] : []
+            }),
+        )
+        for (const key of wanted) {
+            const record = this.vendor(vendor.id, key)
+            const shop = this.shop(shopOfConnection(key))
+            // A file of an older release lacks the parts of the data that release did not have.
+            if (old[key]) this.seed.complete(vendor, this.opening(shop, key, this.document), record)
+            vendor.dress?.(record.state, shop)
+        }
     }
 
     private load(): StoreDocument {
         const found: ReturnType<StateFile["read"]> =
             this.options.dataDir === null ? { kind: "missing" } : this.file.read(this.options.dataDir)
-        if (found.kind === "read" && isDocument(found.value)) return this.settled(found.value)
+        const document = found.kind === "read" ? readDocument(found.value) : null
+        if (document) return this.settled(document)
         if (found.kind !== "missing")
             this.logger.warn(SimulationLogEvent.StateCorrupted, { folder: this.options.dataDir })
-        return { version: 1, profiles: [...SEED_PROFILES], vendors: {} }
+        return { version: 2, profiles: [...SEED_PROFILES], shops: [SAMPLE_SHOP], world: null, vendors: {} }
     }
 
     /** Queued work is not saved, so a delivery that was waiting when the process stopped has failed. */
     private settled(document: StoreDocument): StoreDocument {
-        for (const record of Object.values(document.vendors)) {
+        for (const record of Object.values(document.vendors).flatMap((connections) => Object.values(connections))) {
             for (const delivery of record.deliveries) {
                 if (delivery.state === "delivered") continue
                 delivery.state = "failed"

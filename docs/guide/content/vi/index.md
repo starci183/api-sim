@@ -1,6 +1,6 @@
 # api-sim
 
-api-sim giả lập API, webhook và màn hình của năm hãng: SePay, Meta (Facebook và Instagram), Google, TikTok và Zalo. Bạn dùng nó để thử tích hợp mà không cần tài khoản thật.
+api-sim giả lập API, webhook và màn hình của sáu hãng: SePay, Meta (Facebook và Instagram), Google, TikTok, Zalo và Telegram. Bạn dùng nó để thử tích hợp mà không cần tài khoản thật.
 
 ## Bạn nhận được gì
 
@@ -26,7 +26,7 @@ Tab **Làm thử**:
 - Bên phải: chọn tình huống ([chế độ](./modes.md)): **Bình thường**, **Gửi trùng**, **Chậm 10 giây**, **Lỗi 500**, **Hết hạn token**.
 - Dưới đó là **App của bạn nhận được**: header, **Thân**, **App trả về** và **Chuỗi đã ký, để so với app**. Khi app trả sai, trang nói lý do, lịch gửi lại và có nút **Gửi lại ngay**.
 - Khi một việc không gửi webhook, dưới nút vừa bấm hiện **Đã xong, không có webhook nào được gửi** kèm lý do, ví dụ chưa có địa chỉ webhook hoặc app chưa đăng ký nhận.
-- **Giờ giả lập và dữ liệu**: **Tốc độ gửi lại**, **Tua 1 giờ**, **Tua 24 giờ**, **Về giờ thật** và nút xoá dữ liệu (ví dụ **Xoá dữ liệu SePay**). Đồng hồ chung cho cả năm hãng.
+- **Giờ giả lập và dữ liệu**: **Tốc độ gửi lại**, **Tua 1 giờ**, **Tua 24 giờ**, **Về giờ thật** và nút xoá dữ liệu (ví dụ **Xoá dữ liệu SePay**). Đồng hồ chung cho cả sáu hãng.
 
 Ứng dụng của bạn mở trang đăng nhập của một hãng thì thấy trang xin quyền giả lập, với **Cho phép** và **Từ chối**.
 
@@ -41,7 +41,7 @@ Tab **Làm thử**:
 
 Mọi tên, số điện thoại, email (`@example.test`), số tài khoản và giao dịch đều bịa. Đừng bao giờ nhập khoá thật hay dữ liệu khách hàng vào đây.
 
-Các tên SePay, Meta, Google, TikTok và Zalo thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
+Các tên SePay, Meta, Google, TikTok, Zalo và Telegram thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
 
 ## Giấy phép
 

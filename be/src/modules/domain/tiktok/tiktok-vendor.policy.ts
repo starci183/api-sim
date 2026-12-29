@@ -31,6 +31,7 @@ export const TIKTOK_VENDOR: SimulationVendor<TiktokState> = {
     ],
     actions: TIKTOK_ACTIONS,
     seed: tiktokSeed,
+    owns: () => true,
     serverError: tiktokServerError,
     expiredToken: tiktokExpired,
     notFound: tiktokNotFound,

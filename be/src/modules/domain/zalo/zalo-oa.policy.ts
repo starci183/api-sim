@@ -17,17 +17,26 @@ const dayOf = (at: string): string =>
 
 const queryOf = (request: SimulationRequest) => parsedText(request.query.get("data") ?? "{}", zaloUserQuerySchema)
 
-const account = zaloRoute("GET", "/v2.0/oa/getoa", (_, context) =>
-    zaloOk({
-        oa_id: context.state.account.id,
-        name: context.state.account.name,
-        description: context.state.account.description,
-        oa_alias: "tiemmau",
-        is_verified: true,
+/** The followers the shop says it has, moved by those who came and went since. */
+const followerCount = ({ shop, state }: SimulationContext<ZaloStore>): number =>
+    Math.max(0, shop.accounts.zalo.followers - state.followersAtStart) + followers(state).length
+
+const account = zaloRoute("GET", "/v2.0/oa/getoa", (_, context) => {
+    const { shop, state } = context
+    const { kind, logo, cover, verified } = shop.accounts.zalo
+    return zaloOk({
+        oa_id: state.account.id,
+        name: state.account.name,
+        description: state.account.description,
+        oa_alias: shop.id.replaceAll("-", ""),
+        is_verified: verified,
         oa_type: 2,
-        num_follower: followers(context.state).length,
-    }),
-)
+        ...(kind === "" ? {} : { cate_name: kind }),
+        num_follower: followerCount(context),
+        ...(logo === null ? {} : { avatar: context.pictureUrl(logo) }),
+        ...(cover === null ? {} : { cover: context.pictureUrl(cover) }),
+    })
+})
 
 const detail = (request: SimulationRequest, context: SimulationContext<ZaloStore>) => {
     const query = queryOf(request)
@@ -36,7 +45,7 @@ const detail = (request: SimulationRequest, context: SimulationContext<ZaloStore
     const profile = context.profiles.find((candidate) => candidate.id === chat.profileId)
     return zaloOk({
         user_id: chat.userId,
-        user_id_by_app: zaloUserId("app", chat.profileId),
+        user_id_by_app: zaloUserId("app", chat.profileId, context.shop.id),
         display_name: profile?.name ?? "",
         user_is_follower: chat.following,
         ...(chat.lastCustomerAt === null ? {} : { user_last_interaction_date: dayOf(chat.lastCustomerAt) }),

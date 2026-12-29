@@ -39,7 +39,7 @@ const signedIn = (sim: SimulationHarness) => {
     return { access_token: "access-a" }
 }
 
-const CUSTOMER = { id: zaloUserId("oa", "p-an") }
+const CUSTOMER = { id: zaloUserId("oa", "p-an", "tiem-mau") }
 const ACCOUNT = { id: "4000000000000000001" }
 
 /** The body of one webhook the app got. */
@@ -63,7 +63,7 @@ describe("the event of a message", () => {
 
         await expect(bodyOf(sim, 0)).resolves.toEqual({
             ...envelope(sim, "user_send_text"),
-            user_id_by_app: zaloUserId("app", "p-an"),
+            user_id_by_app: zaloUserId("app", "p-an", "tiem-mau"),
             sender: CUSTOMER,
             recipient: ACCOUNT,
             message: { msg_id: at(result, "id"), text: "hi" },
@@ -116,7 +116,7 @@ describe("the other events", () => {
 
         await expect(bodyOf(sim, 0)).resolves.toEqual({
             ...envelope(sim, "user_seen_message"),
-            user_id_by_app: zaloUserId("app", "p-an"),
+            user_id_by_app: zaloUserId("app", "p-an", "tiem-mau"),
             sender: CUSTOMER,
             recipient: ACCOUNT,
             message: { msg_ids: ["seed-hello"] },
@@ -133,7 +133,7 @@ describe("the other events", () => {
         await expect(bodyOf(sim, 0)).resolves.toEqual({
             ...envelope(sim, "unfollow"),
             oa_id: ACCOUNT.id,
-            user_id_by_app: zaloUserId("app", "p-an"),
+            user_id_by_app: zaloUserId("app", "p-an", "tiem-mau"),
             follower: CUSTOMER,
             source: "oa_profile",
         })
@@ -152,7 +152,7 @@ describe("the other events", () => {
         await expect(bodyOf(sim, 0)).resolves.toEqual({
             ...envelope(sim, "user_received_message"),
             sender: ACCOUNT,
-            recipient: { id: zaloUserId("app", "p-an") },
+            recipient: { id: zaloUserId("app", "p-an", "tiem-mau") },
             message: {
                 delivery_time: String(Date.parse("2026-01-15T03:00:00.000Z")),
                 msg_id: "msg-1",

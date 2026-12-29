@@ -13,6 +13,9 @@ export class LogRequest {
     /** One vendor. */
     @ApiPropertyOptional({ maxLength: ID_MAX }) @IsOptional() @IsString() @MaxLength(ID_MAX) readonly vendor?: string
 
+    /** One shop. */
+    @ApiPropertyOptional({ maxLength: ID_MAX }) @IsOptional() @IsString() @MaxLength(ID_MAX) readonly shop?: string
+
     /** One kind. */
     @ApiPropertyOptional({ enum: KINDS }) @IsOptional() @IsIn(KINDS) readonly kind?: "api" | "webhook" | "control"
 

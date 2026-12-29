@@ -253,7 +253,7 @@ export class McpToolsService {
                 "Throws away the data of one vendor, or of every vendor with the profiles and the clock, back to the samples. It is shared by everybody on this installation; ask before you call it.",
                 mcpOptionalVendorInput,
                 annotations("destroy"),
-                ({ vendor }) => this.setup.reset(vendor),
+                ({ vendor }) => this.setup.reset(vendor === undefined ? {} : { vendor }),
             ),
         ]
     }

@@ -16,6 +16,6 @@ export const appCredentialSettings = (
     id: AppCredentialName,
     secret: AppCredentialName,
 ): ReadonlyArray<SimulationSettingField> => [
-    { key: id.key, kind: "text", initial: { prefix: id.prefix, hex: 16 } },
+    { key: id.key, kind: "text", identity: true, initial: { prefix: id.prefix, hex: 16 } },
     { key: secret.key, kind: "secret", initial: { prefix: secret.prefix, hex: 32 } },
 ]

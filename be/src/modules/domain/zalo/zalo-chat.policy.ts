@@ -11,7 +11,7 @@ export const conversationOf = (context: SimulationContext<ZaloStore>, profileId:
     if (found) return found
     const opened: ZaloConversation = {
         profileId,
-        userId: zaloUserId("oa", profileId),
+        userId: zaloUserId("oa", profileId, context.shop.id),
         following: false,
         lastCustomerAt: null,
         messages: [],

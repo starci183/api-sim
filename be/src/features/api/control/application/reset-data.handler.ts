@@ -15,6 +15,6 @@ export class ResetDataHandler extends ICQRSHandler<ResetDataCommand, Done> {
     }
 
     protected override process(command: ResetDataCommand): Promise<Done> {
-        return this.setup.reset(command.params.request.vendor)
+        return this.setup.reset(command.params.request)
     }
 }

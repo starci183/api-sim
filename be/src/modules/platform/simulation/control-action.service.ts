@@ -1,9 +1,11 @@
 import { Injectable } from "@nestjs/common"
+import { shopOfConnection } from "./connection.policy"
 import { shownDelivery } from "./control-view.service"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import type { SimulationActionResult, SimulationDelivery } from "./simulation.contracts"
 import { SimulationContextsService } from "./simulation-context.service"
 import { SimulationLogService } from "./simulation-log.service"
+import type { ConnectionChoice, StoredDelivery } from "./simulation-runtime.contracts"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { WebhookSenderService } from "./webhook-sender.service"
@@ -19,24 +21,37 @@ export class ControlActionService {
         private readonly log: SimulationLogService,
     ) {}
 
-    /** Runs the named action of a vendor. */
-    async run(vendorId: string, name: string, input: unknown): Promise<SimulationActionResult> {
+    /** Runs the named action of a vendor at one shop, the first when none is named. */
+    async run(
+        vendorId: string,
+        name: string,
+        input: unknown,
+        choice: ConnectionChoice = {},
+    ): Promise<SimulationActionResult> {
         const action = this.registry.get(vendorId).actions.find((candidate) => candidate.name === name)
         if (!action)
             throw new SimulationError({
                 code: SimulationErrorCode.NotFound,
                 params: { message: `No action "${name}" at "${vendorId}".` },
             })
-        const result = await action.run(input, this.contexts.of(vendorId))
+        const connection = this.store.connection(vendorId, choice)
+        const result = await action.run(input, this.contexts.of(vendorId, connection))
         this.store.touch()
-        this.log.control(vendorId, "POST", `/_sim/${vendorId}/${name}`, input)
+        this.log.control(vendorId, "POST", `/_sim/${vendorId}/${name}`, input, shopOfConnection(connection))
         return result
     }
 
     /** Sends one delivery again now. */
     async replay(deliveryId: string): Promise<SimulationDelivery> {
         const delivery = await this.sender.replay(deliveryId)
-        const stored = this.store.vendor(delivery.vendor).deliveries.find((candidate) => candidate.id === delivery.id)
-        return shownDelivery(stored ?? delivery, this.registry.get(delivery.vendor).webhook.retryDelaysMs)
+        const { retryDelaysMs } = this.registry.get(delivery.vendor).webhook
+        return shownDelivery(this.stored(delivery), retryDelaysMs, (text) => this.log.mask(text))
+    }
+
+    /** The delivery as it is kept now; a reset while it was sent may have dropped it. */
+    private stored(delivery: StoredDelivery): StoredDelivery {
+        const { id, vendor, connection } = delivery
+        if (!this.store.has(vendor, connection)) return delivery
+        return this.store.vendor(vendor, connection).deliveries.find((each) => each.id === id) ?? delivery
     }
 }

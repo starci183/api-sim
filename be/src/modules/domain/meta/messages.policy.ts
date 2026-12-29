@@ -5,7 +5,7 @@ import { MetaErrorCode } from "./errors/meta.error"
 import type { GraphCall, GraphNode, GraphParams } from "./graph.contracts"
 import { graphTime, readEdge, readNode } from "./graph.policy"
 import { scopedIdOf } from "./ids.policy"
-import { mediaUrl, newAttachment } from "./media.policy"
+import { mediaUrl, newAttachment, publicFiles } from "./media.policy"
 import type { MetaAttachment, MetaConversation, MetaMessage, MetaPage, MetaPlatform, MetaState } from "./meta.contracts"
 import { objectOf, textOf } from "./request.policy"
 import { requirePage } from "./tokens.policy"
@@ -232,7 +232,7 @@ const messageNode = (call: GraphCall, conversation: MetaConversation, message: M
                 message.attachments.length === 0
                     ? null
                     : {
-                          data: message.attachments.map(({ type, url }) => ({
+                          data: publicFiles(context, message.attachments).map(({ type, url }) => ({
                               mime_type: type === "image" ? pictureType(url) : type,
                               ...(type === "image" ? { image_data: { url } } : { file_url: url }),
                           })),

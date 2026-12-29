@@ -23,6 +23,7 @@ const WEBHOOK_SETTINGS: ReadonlySet<string> = new Set([
     "instagramCommentId",
     "oaSecretKey",
     "signaturePrefix",
+    "webhookSecretToken",
 ])
 
 /** The key each way of proving a SePay webhook uses; only the chosen way's key is shown. */
@@ -55,6 +56,10 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
         if (t.has(key)) return t(key)
         return field.kind === "toggle" ? t("toggle") : ""
     }
+    const addressHintOf = (id: VendorId, company: string): string => {
+        if (id === "google") return t("addressHintGoogle")
+        return id === "telegram" ? t("addressHintTelegram") : t("addressHint", { vendor: company })
+    }
     const isShown = (field: SimulationSettingField): boolean => {
         const mode = KEY_OF_MODE[field.key]
         return mode === undefined || typed.values?.authMode === mode
@@ -79,7 +84,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
                     webhook: t("webhook"),
                     api: t("api", { vendor }),
                     address: t("address"),
-                    addressHint: props.vendor === "google" ? t("addressHintGoogle") : t("addressHint", { vendor }),
+                    addressHint: addressHintOf(props.vendor, vendor),
                     addressError: form.formState.errors.webhookUrl?.message ?? "",
                     save: t("save"),
                     secret: { show: copy("show"), hide: copy("hide"), copy: copy("copy"), copied: copy("copied") },

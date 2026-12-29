@@ -15,6 +15,7 @@ import {
     googleSignInSchema,
 } from "./google.schema"
 import { googleInput, googleRefused } from "./google-input.policy"
+import { GOOGLE_REVIEW_ACTIONS } from "./google-review-action.policy"
 
 // guess: Google does not publish how long a code lives; the contract says ten minutes
 const CODE_LIFETIME_MS = 10 * 60 * 1000
@@ -178,4 +179,5 @@ export const GOOGLE_ACTIONS: ReadonlyArray<SimulationAction<GoogleState>> = [
         example: { fileId: "1Pnote" },
         run: filesDelete,
     },
+    ...GOOGLE_REVIEW_ACTIONS,
 ]

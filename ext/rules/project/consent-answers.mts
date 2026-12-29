@@ -85,7 +85,14 @@ interface SignIn {
     readonly run: (input: unknown, context: unknown) => unknown
 }
 
+const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.policy.ts")
+/** What the built-in shop starts with. */
+const OPENING = { shop: SAMPLE_SHOP, part: "", content: "sample" }
+
 const contextOf = (state: unknown) => ({
+    connection: SAMPLE_SHOP.id,
+    shop: SAMPLE_SHOP,
+    pictureUrl: (id: string) => `http://127.0.0.1:4999/_pictures/${id}`,
     state,
     settings: { webhookUrl: "http://app.example.test/webhook", values: {} },
     profiles: PROFILES,
@@ -112,13 +119,15 @@ const ASKED = ["pages_messaging", "pages_show_list"]
 for (const vendor of VENDORS) {
     const domain = `be/src/modules/domain/${vendor.id}`
     const actions: ReadonlyArray<SignIn> = (await load(`${domain}/${vendor.actions}.policy.ts`))[vendor.list]
-    const seed: (now: Date) => VendorState = (await load(`${domain}/${vendor.seedFile}.policy.ts`))[vendor.seed]
+    const seed: (now: Date, opening: typeof OPENING) => VendorState = (
+        await load(`${domain}/${vendor.seedFile}.policy.ts`)
+    )[vendor.seed]
     const signIn = actions.find((each) => each.name === "sign-in")
 
     /** Opens one request, answers it as the page does and gives back what was sent and what the vendor kept. */
     const answer = async (allow: boolean, scopes: ReadonlyArray<string>, pageIds: ReadonlyArray<string> = []) => {
         assert.ok(signIn, `${vendor.id} has no sign-in action`)
-        const state = seed(new Date(NOW))
+        const state = seed(new Date(NOW), OPENING)
         state.codes = []
         state.signInRequests = [
             {
@@ -156,7 +165,7 @@ for (const vendor of VENDORS) {
     })
 
     await test(`${vendor.id}: an allow sends what the vendor takes, and the app gets a code`, async () => {
-        const pageIds = vendor.id === "meta" ? (seed(new Date(NOW)).pages ?? []).map((page) => page.id) : []
+        const pageIds = vendor.id === "meta" ? (seed(new Date(NOW), OPENING).pages ?? []).map((page) => page.id) : []
         const { body, state, back } = await answer(true, ASKED, pageIds)
         const granted = vendor.id === "zalo" ? {} : { scopes: ASKED }
         const pages = vendor.id === "meta" ? { pageIds } : {}
@@ -171,7 +180,8 @@ for (const vendor of VENDORS) {
 
     await test(`${vendor.id}: a partial grant keeps only what stayed ticked`, async () => {
         const scopes = ASKED.slice(0, 1)
-        const pageIds = vendor.id === "meta" ? (seed(new Date(NOW)).pages ?? []).slice(0, 1).map((page) => page.id) : []
+        const pageIds =
+            vendor.id === "meta" ? (seed(new Date(NOW), OPENING).pages ?? []).slice(0, 1).map((page) => page.id) : []
         const { state } = await answer(true, scopes, pageIds)
         const [code] = state.codes
         assert.equal(code?.profileId, "p-an")

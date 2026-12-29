@@ -81,10 +81,12 @@ const metaSilence = (action: SilentAction): Silence => {
 }
 
 /** Google sends to the address of a watch, so the address in the settings says nothing here. */
-const googleSilence = ({ actionId, body }: SilentAction): Silence =>
-    actionId.startsWith("google.events")
-        ? { reason: "google.events", values: { calendar: String(body.calendarId) } }
-        : plain("google.drive")
+const googleSilence = ({ actionId, body }: SilentAction): Silence => {
+    if (actionId.startsWith("google.reviews")) return plain("google.reviews")
+    if (actionId.startsWith("google.events"))
+        return { reason: "google.events", values: { calendar: String(body.calendarId) } }
+    return plain("google.drive")
+}
 
 /** Why an action that is done sent the app no webhook, read from its answer and from the vendor's own data. */
 export const silenceOf = (action: SilentAction): Silence => {

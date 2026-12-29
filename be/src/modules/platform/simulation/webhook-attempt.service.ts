@@ -2,7 +2,14 @@ import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
 import { HttpError, HttpErrorCode, InjectRawSender, type RawSender } from "@modules/platform/http"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
-import type { SimulationAttempt, SimulationFailure, SimulationHeaders, SimulationVerdict } from "./simulation.contracts"
+import { shopOfConnection } from "./connection.policy"
+import type {
+    SimulationAttempt,
+    SimulationFailure,
+    SimulationHeaders,
+    SimulationReceipt,
+    SimulationVerdict,
+} from "./simulation.contracts"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationLogEvent } from "./simulation.log-events"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -16,6 +23,8 @@ export interface Tried {
     readonly attempt: SimulationAttempt
     /** Whether it arrived and, if not, whether to try again. */
     readonly verdict: SimulationVerdict
+    /** What the app answered, unmasked, for the vendor alone; null when no answer came. */
+    readonly receipt: SimulationReceipt | null
 }
 
 interface Exchange {
@@ -57,17 +66,19 @@ export class WebhookAttemptService {
             responseHeaders: {},
             responseBody: "",
         }
+        const { mode } = this.store.vendor(delivery.vendor, delivery.connection).mode
         const { verdict, sent } = await this.exchange(delivery, started, exchange)
         const failure = verdict.ok ? null : verdict.failure
         const durationMs = this.clock.now().getTime() - started.getTime()
         this.log.add({
             vendor: delivery.vendor,
+            shop: shopOfConnection(delivery.connection),
             kind: "webhook",
             method: "POST",
             target: delivery.url,
             status: sent.status,
             durationMs,
-            mode: this.store.vendor(delivery.vendor).mode.mode,
+            mode,
             requestHeaders: sent.headers,
             requestBody: Buffer.from(delivery.body, "base64"),
             responseHeaders: sent.responseHeaders,
@@ -84,7 +95,8 @@ export class WebhookAttemptService {
             failure,
             responseBody: this.log.mask(sent.responseBody),
         }
-        return { attempt, verdict }
+        const receipt = sent.status === null ? null : { status: sent.status, body: sent.responseBody }
+        return { attempt, verdict, receipt }
     }
 
     private async exchange(delivery: StoredDelivery, started: Date, empty: Exchange): Promise<Judged> {
@@ -99,7 +111,7 @@ export class WebhookAttemptService {
         let sent = empty
         try {
             const body = Buffer.from(delivery.body, "base64")
-            const { settings } = this.store.vendor(delivery.vendor)
+            const { settings } = this.store.vendor(delivery.vendor, delivery.connection)
             const signature = webhook.sign({
                 body,
                 settings,
