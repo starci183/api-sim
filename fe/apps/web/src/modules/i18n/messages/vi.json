@@ -2232,6 +2232,14 @@
         "create": "App tạo bản ghi",
         "update": "App sửa bản ghi",
         "delete": "App xoá bản ghi"
+      },
+      "haravan": {
+        "orders": "Đọc đơn hàng",
+        "subscribe": "Đăng ký webhook"
+      },
+      "sapo": {
+        "orders": "Đọc đơn hàng",
+        "subscribe": "Đăng ký webhook"
       }
     },
     "setup": {
@@ -2471,6 +2479,259 @@
         "closed": {
           "lead": "Khách này đã đóng nên không còn việc nào.",
           "opportunity": "Cơ hội này đã đóng nên không còn việc nào."
+        }
+      },
+      "haravan": {
+        "title": "Haravan",
+        "walkIn": "Khách lẻ",
+        "money": "{value, number}",
+        "onHand": "Tồn: {count}",
+        "orderCount": "{count} đơn hàng",
+        "closed": "Đơn không còn việc gì để làm.",
+        "kinds": {
+          "orders": "Đơn hàng",
+          "customers": "Khách hàng",
+          "products": "Sản phẩm"
+        },
+        "empty": {
+          "orders": "Chưa có đơn hàng nào",
+          "customers": "Chưa có khách hàng nào",
+          "products": "Chưa có sản phẩm nào"
+        },
+        "fields": {
+          "goods": "Hàng",
+          "total": "Tổng tiền",
+          "payment": "Thanh toán",
+          "channel": "Kênh bán",
+          "note": "Ghi chú",
+          "phone": "Điện thoại",
+          "email": "Email",
+          "price": "Giá bán"
+        },
+        "jobs": {
+          "confirm": "Xác thực đơn hàng",
+          "payment": "Xác nhận thanh toán",
+          "ship": "Giao hàng",
+          "cancel": "Hủy đơn hàng",
+          "refund": "Hoàn tiền",
+          "price": "Đổi giá"
+        },
+        "stages": {
+          "new": "Chờ xác thực",
+          "approved": "Chưa giao hàng",
+          "sent": "Đã giao hàng",
+          "cancelled": "Đã hủy",
+          "refunded": "Đã hoàn tiền"
+        },
+        "payments": {
+          "pending": "Chưa thanh toán",
+          "paid": "Đã thanh toán",
+          "refunded": "Đã hoàn tiền"
+        },
+        "channels": {
+          "web": "Website",
+          "pos": "POS"
+        },
+        "failed": "Chưa làm được: {job}",
+        "app": {
+          "soon": "Chưa có trong bản mô phỏng",
+          "close": "Đóng",
+          "back": "Quay lại",
+          "no": "Không",
+          "send": "Gửi",
+          "search": "Tìm kiếm",
+          "walkIn": "Khách lẻ",
+          "order": "Đơn hàng",
+          "customer": "Khách hàng",
+          "product": "Sản phẩm",
+          "total": "Tổng tiền hàng",
+          "paid": "Khách đã trả",
+          "noOrders": "Chưa có đơn hàng nào",
+          "more": "Thêm",
+          "newOrder": "Tạo đơn hàng",
+          "counter": "Bán tại quầy",
+          "newCustomer": "Tạo khách hàng",
+          "list": "Danh sách đơn hàng",
+          "customers": "Danh sách khách hàng",
+          "export": "Xuất dữ liệu",
+          "allOrders": "Tất cả đơn hàng",
+          "fresh": "Đơn hàng mới",
+          "unsent": "Chưa giao hàng",
+          "unpaid": "Chưa thanh toán",
+          "code": "Mã",
+          "buyer": "Khách hàng",
+          "payment": "Thanh toán",
+          "delivery": "Giao hàng",
+          "amount": "Tổng tiền",
+          "channel": "Kênh",
+          "confirmTitle": "Xác thực đơn hàng",
+          "confirmAsk": "Xác thực đơn hàng {code}",
+          "confirmed": "Đơn hàng đã được xác thực",
+          "confirmHint": "Vui lòng xác thực đơn hàng",
+          "go": "Tiếp tục",
+          "payTitle": "Xác nhận thanh toán đơn hàng",
+          "payAsk": "Xác nhận đã nhận {sum} ₫ cho đơn {code}",
+          "shipTitle": "Giao đơn hàng {code}",
+          "warehouse": "Kho xuất hàng",
+          "place": "Địa điểm mặc định",
+          "carrier": "Giao hàng bằng",
+          "pickCarrier": "Chọn nhà vận chuyển",
+          "ship": "Giao hàng",
+          "cancelTitle": "Hủy đơn hàng",
+          "cancelAsk": "Hủy đơn {code}? Hàng được nhập lại kho.",
+          "refundTitle": "Hoàn tiền",
+          "refundAsk": "Hoàn {sum} ₫ cho đơn {code}",
+          "buyerInfo": "Thông tin người mua",
+          "goods": "Số lượng",
+          "price": "Giá",
+          "line": "Thành tiền",
+          "phone": "Điện thoại",
+          "email": "Email",
+          "orders": "SL đơn hàng",
+          "spent": "Tổng chi tiêu",
+          "stock": "Còn trong kho",
+          "variant": "Mẫu hàng",
+          "paymentBadge": {
+            "pending": "Chờ xử lý",
+            "paid": "Đã thanh toán",
+            "refunded": "Đã nhập trả"
+          },
+          "deliveryBadge": {
+            "none": "Chưa giao hàng",
+            "sent": "Đã giao",
+            "cancelled": "Đã hủy"
+          },
+          "time": "Ngày tạo",
+          "money": "{sum} ₫",
+          "brand": "haravan"
+        }
+      },
+      "sapo": {
+        "title": "Sapo",
+        "walkIn": "Khách lẻ",
+        "money": "{value, number}",
+        "onHand": "Tồn: {count}",
+        "orderCount": "{count} đơn hàng",
+        "closed": "Đơn không còn việc gì để làm.",
+        "kinds": {
+          "orders": "Đơn hàng",
+          "customers": "Khách hàng",
+          "products": "Sản phẩm"
+        },
+        "empty": {
+          "orders": "Chưa có đơn hàng nào",
+          "customers": "Chưa có khách hàng nào",
+          "products": "Chưa có sản phẩm nào"
+        },
+        "fields": {
+          "goods": "Hàng",
+          "total": "Tổng tiền",
+          "payment": "Thanh toán",
+          "channel": "Kênh bán",
+          "note": "Ghi chú",
+          "phone": "Điện thoại",
+          "email": "Email",
+          "price": "Giá bán"
+        },
+        "jobs": {
+          "approve": "Duyệt đơn",
+          "payment": "Nhận tiền",
+          "ship": "Giao hàng",
+          "cancel": "Hủy đơn hàng",
+          "refund": "Hoàn tiền",
+          "price": "Đổi giá"
+        },
+        "stages": {
+          "new": "Chờ duyệt",
+          "approved": "Chưa giao hàng",
+          "sent": "Đã giao hàng",
+          "cancelled": "Đã hủy",
+          "refunded": "Đã hoàn tiền"
+        },
+        "payments": {
+          "pending": "Chưa thanh toán",
+          "paid": "Đã thanh toán",
+          "refunded": "Đã hoàn tiền"
+        },
+        "channels": {
+          "web": "Website",
+          "pos": "POS"
+        },
+        "failed": "Chưa làm được: {job}",
+        "app": {
+          "soon": "Chưa có trong bản mô phỏng",
+          "close": "Đóng",
+          "back": "Quay lại",
+          "no": "Không",
+          "send": "Gửi",
+          "search": "Tìm kiếm",
+          "walkIn": "Khách lẻ",
+          "order": "Đơn hàng",
+          "customer": "Khách hàng",
+          "product": "Sản phẩm",
+          "total": "Tổng tiền hàng",
+          "paid": "Khách đã trả",
+          "noOrders": "Chưa có đơn hàng nào",
+          "more": "Thêm",
+          "greeting": "Chủ cửa hàng",
+          "today": "Hôm nay",
+          "week": "Tuần này",
+          "month": "Tháng này",
+          "revenue": "Doanh thu thuần",
+          "orders": "Tổng đơn",
+          "average": "Giá trị đơn TB",
+          "items": "SL hàng bán",
+          "quick": "Thao tác nhanh",
+          "newOrder": "Tạo đơn hàng",
+          "counter": "POS",
+          "stockTake": "Kiểm kho",
+          "chat": "Chat OmniAI",
+          "waiting": "Đơn hàng chờ xử lý",
+          "toPay": "Chờ thanh toán",
+          "toApprove": "Chờ duyệt",
+          "toShip": "Chờ lấy hàng",
+          "home": "Tổng quan",
+          "ordersTab": "Đơn hàng",
+          "products": "Sản phẩm",
+          "report": "Báo cáo",
+          "count": "{count} đơn hàng",
+          "all": "Tất cả",
+          "record": "Chi tiết đơn hàng",
+          "branch": "Chi nhánh",
+          "mainBranch": "Cửa hàng chính",
+          "paymentTitle": "Thanh toán",
+          "method": "Phương thức thanh toán",
+          "cash": "Tiền mặt",
+          "given": "Tiền khách đưa",
+          "left": "Khách còn phải trả 0₫",
+          "finish": "Hoàn tất",
+          "cancelTitle": "Hủy đơn hàng",
+          "restock": "Nhập lại kho tất cả sản phẩm",
+          "once": "Đơn đã hủy thì không mở lại được.",
+          "refundTitle": "Hoàn tiền",
+          "refundAsk": "Hoàn {sum}₫ cho khách",
+          "refundGo": "Hoàn tiền",
+          "pos": "Cửa hàng chính",
+          "addCustomer": "Thêm khách hàng",
+          "quantity": "Số lượng",
+          "pay": "Thanh toán",
+          "mustPay": "Tổng khách phải trả",
+          "newCustomer": "Thêm khách hàng",
+          "stock": "Tồn: {count}",
+          "ordersOf": "{count} đơn hàng",
+          "paymentBadge": {
+            "pending": "Chưa thanh toán",
+            "paid": "Đã thanh toán",
+            "refunded": "Đã hoàn tiền"
+          },
+          "stage": {
+            "new": "Chờ duyệt",
+            "approved": "Chưa xử lý",
+            "sent": "Đã hoàn thành",
+            "cancelled": "Đã hủy",
+            "refunded": "Đã hoàn tiền"
+          },
+          "money": "{sum}đ"
         }
       }
     }

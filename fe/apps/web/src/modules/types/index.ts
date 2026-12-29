@@ -122,4 +122,14 @@ export type {
 export type { SimulationPush, SimulationPushType } from "./activity"
 export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
 export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
-export type { DeskFailure, DeskPlace, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView } from "./desk-skin"
+export type {
+    DeskFailure,
+    DeskPlace,
+    DeskSkin,
+    DeskSkinActions,
+    DeskSkinProps,
+    DeskSkinScreen,
+    DeskSkinView,
+} from "./desk-skin"
+export type { HaravanStateData, HaravanStateOrder } from "./desk-haravan"
+export type { SapoStateData, SapoStateOrder, SapoStateProduct } from "./desk-sapo"

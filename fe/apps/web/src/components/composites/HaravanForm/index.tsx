@@ -1,0 +1,32 @@
+import { Fragment } from "@starci/grammar/common"
+import type { ReactElement } from "react"
+import { HaravanButton, HaravanScreen, HARAVAN_UI, haravanSay } from "@/components/branches/HaravanScreen"
+import { SkinForm, skinFormTitle } from "@/components/branches/SkinForm"
+import type { DeskSkinProps } from "@/modules/types"
+
+type HaravanFormProps = DeskSkinProps
+
+/** A job that asks for input: a page of the app with its fields. */
+export const HaravanForm = (props: HaravanFormProps): ReactElement => {
+    const view = props.props
+    const t = haravanSay(view.desk)
+    return (
+        <HaravanScreen
+            say={t}
+            shop={view.desk.organization}
+            current={view.kind.id}
+            onOpen={props.on.openKind}
+            body={
+                <Fragment reason="external: the simulated vendor's app">
+                    <div className={HARAVAN_UI.head}>
+                        <HaravanButton label={t("back")} onPress={props.on.back} />
+                        <h3>{skinFormTitle(view)}</h3>
+                    </div>
+                    <div className={HARAVAN_UI.card}>
+                        <SkinForm app="haravan" view={view} actions={props.on} />
+                    </div>
+                </Fragment>
+            }
+        />
+    )
+}

@@ -1,4 +1,6 @@
 import type { DynamicsStateData } from "./desk-dynamics365"
+import type { HaravanStateData } from "./desk-haravan"
+import type { SapoStateData } from "./desk-sapo"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -53,7 +55,7 @@ export interface DeskKind {
 /** The desk of one vendor at one shop. */
 export interface DeskData {
     /** The vendor's records as its own parser read them, for a skin that needs numbers and lines; null when unread. */
-    readonly state: DynamicsDeskState | null
+    readonly state: DynamicsDeskState | HaravanDeskState | SapoDeskState | null
     readonly title: string
     readonly organization: string
     /** The address of the shop at the vendor, for a skin that draws a browser. */
@@ -71,4 +73,20 @@ export type DeskReader = (state: unknown, words: DeskWords) => DeskData
 export interface DynamicsDeskState {
     readonly vendor: "dynamics365"
     readonly data: DynamicsStateData
+}
+
+/** The parsed records of Haravan. */
+export interface HaravanDeskState {
+    readonly vendor: "haravan"
+    readonly data: HaravanStateData
+    /** The words of the app itself, from the reader's `app` messages. */
+    readonly say: DeskWords
+}
+
+/** The parsed records of Sapo. */
+export interface SapoDeskState {
+    readonly vendor: "sapo"
+    readonly data: SapoStateData
+    /** The words of the app itself, from the reader's `app` messages. */
+    readonly say: DeskWords
 }

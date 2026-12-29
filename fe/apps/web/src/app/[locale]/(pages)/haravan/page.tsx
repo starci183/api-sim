@@ -1,12 +1,13 @@
-import { HaravanPage } from "@/features/pages/HaravanPage"
+import type { Metadata } from "next"
+import { setupMetadata, VendorSetupPage } from "@/features/pages/VendorSetupPage"
 
 /** The document title of this page. */
-export { haravanPageMetadata as generateMetadata } from "@/features/pages/HaravanPage"
+export const generateMetadata = (): Metadata => setupMetadata("haravan")
 
 /** What the address carries. */
 type PageProps = { readonly searchParams: Promise<Record<string, string | ReadonlyArray<string> | undefined>> }
 
 /** The route's page slot. */
-const Page = (props: PageProps) => <HaravanPage searchParams={props.searchParams} />
+const Page = (props: PageProps) => <VendorSetupPage vendor="haravan" searchParams={props.searchParams} />
 
 export default Page

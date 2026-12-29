@@ -1,6 +1,8 @@
 import "server-only"
 import { notFound } from "next/navigation"
 import type { PreviewFilling, PreviewScreenId } from "@/modules/types"
+import { readHaravanPreview } from "./haravan"
+import { readSapoPreview } from "./sapo"
 import { readDynamicsPreview } from "./dynamics365"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readZaloPreview } from "./zalo"
@@ -11,6 +13,8 @@ const FILLINGS: Readonly<Partial<Record<PreviewScreenId, () => Promise<PreviewFi
     messenger: readMessengerPreview,
     instagram: readInstagramPreview,
     facebook: readFacebookPreview,
+    haravan: readHaravanPreview,
+    sapo: readSapoPreview,
     dynamics365: readDynamicsPreview,
 }
 
