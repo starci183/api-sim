@@ -90,5 +90,20 @@ export type {
     McpSetupView,
     McpToolsView,
 } from "./mcp"
-export type { Shop, ShopBankAccount } from "./shop"
 export type { PhoneScreen, SidedMessage } from "./phone"
+export type {
+    SetupEditorKind,
+    SetupEditorView,
+    SetupEditorWords,
+    SetupGroup,
+    SetupRow,
+    Shop,
+    ShopAccount,
+    ShopBankAccount,
+    ShopBankAccountChange,
+    ShopChange,
+    ShopChoice,
+    ShopMenuWords,
+    WorldProblem,
+    WorldReport,
+} from "./shop"

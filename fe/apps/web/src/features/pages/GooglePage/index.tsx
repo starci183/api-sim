@@ -8,7 +8,7 @@ import { GooglePageBase } from "./component"
 /** The document title of this page. */
 export const googlePageMetadata = (): Metadata => simMetadata(VENDORS.google.name)
 
-/** What Google is set to; the person plays on its preview. */
+/** The Google workbench; `?tab=` opens its settings. */
 export const GooglePage = async (props: VendorPageProps): Promise<ReactElement> => (
     <GooglePageBase props={await readVendorHeader("google", props.searchParams)} />
 )

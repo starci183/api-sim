@@ -28,6 +28,7 @@ const previewHeader = async (vendor: VendorId, isSettings: boolean): Promise<Ven
             { id: settings, label: t("workspace.settings"), href: vendorTabHref(vendor, settings) },
         ],
         isSettings,
+        previewTitle: t("setup.preview"),
     }
 }
 
@@ -38,6 +39,7 @@ export const readPreviewHeader = (vendor: VendorId): Promise<VendorHeader> => pr
 export const readVendorHeader = async (vendor: VendorId, searchParams: SearchParams): Promise<VendorHeader> => {
     if (hasPreview(vendor)) return previewHeader(vendor, true)
     const t = await getTranslations("workbench.workspace")
+    const setup = await getTranslations("workbench.setup")
     const { tab } = await searchParams
     const settings = settingsTabOf(vendor)
     return {
@@ -49,5 +51,6 @@ export const readVendorHeader = async (vendor: VendorId, searchParams: SearchPar
             { id: settings, label: t("settings"), href: vendorTabHref(vendor, settings) },
         ],
         isSettings: tab === settings,
+        previewTitle: setup("preview"),
     }
 }

@@ -9,12 +9,22 @@ export interface Arrivals {
     readonly settle: (id: string) => void
 }
 
-/** Watches the keys of a list; `ids` is undefined until the list is first read. */
-export const useArrivals = (ids: ReadonlyArray<string> | undefined): Arrivals => {
-    const [seen, setSeen] = useState<ReadonlySet<string>>()
-    if (seen === undefined && ids !== undefined) setSeen(new Set(ids))
+/** What stood at the first read of one list. */
+interface Seen {
+    readonly scope: string
+    readonly ids: ReadonlySet<string>
+}
+
+/**
+ * Watches the keys of a list; `ids` is undefined until the list is first read. `scope` names whose list it is: another
+ * shop's, or another account's, starts anew.
+ */
+export const useArrivals = (scope: string, ids: ReadonlyArray<string> | undefined): Arrivals => {
+    const [seen, setSeen] = useState<Seen>()
+    if (ids !== undefined && seen?.scope !== scope) setSeen({ scope, ids: new Set(ids) })
     return {
-        isNew: (id) => seen !== undefined && !seen.has(id),
-        settle: (id) => setSeen((before) => new Set([...(before ?? []), id])),
+        isNew: (id) => seen?.scope === scope && !seen.ids.has(id),
+        settle: (id) =>
+            setSeen((before) => (before === undefined ? before : { ...before, ids: new Set([...before.ids, id]) })),
     }
 }

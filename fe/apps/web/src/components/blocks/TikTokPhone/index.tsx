@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { initialsOf, useArrivals, useTiktokShop } from "@/hooks/phone"
-import { useVendorAccount } from "@/hooks/sim"
+import { useShops, useVendorAccount } from "@/hooks/sim"
 import { TikTokPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
@@ -15,7 +15,11 @@ export const TikTokPhone = (): ReactElement | null => {
     const format = useFormatter()
     const shop = useTiktokShop()
     const account = useVendorAccount("tiktok")
-    const arrivals = useArrivals(shop.videos?.map((each) => each.id))
+    const shops = useShops()
+    const arrivals = useArrivals(
+        shops.shop?.id ?? "",
+        shop.videos?.map((each) => each.id),
+    )
     const videos = shop.videos ?? []
     const liked = videos.reduce((sum, each) => sum + each.likes, 0)
     const viewsOf = (views: number): string => t("views", { count: format.number(views) })

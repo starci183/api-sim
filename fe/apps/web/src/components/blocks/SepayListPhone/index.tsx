@@ -13,7 +13,10 @@ export const SepayListPhone = (): ReactElement | null => {
     const t = useTranslations("phones.sepay")
     const book = useSepayBook()
     const [openId, setOpenId] = useState<number>()
-    const arrivals = useArrivals(book.transfers?.map((each) => String(each.id)))
+    const arrivals = useArrivals(
+        `${book.shop?.id ?? ""}/${book.account?.id ?? ""}`,
+        book.transfers?.map((each) => String(each.id)),
+    )
     const transfers = book.transfers ?? []
     const moneyIn = transfers.reduce((sum, each) => sum + each.amountIn, 0)
     const moneyOut = transfers.reduce((sum, each) => sum + each.amountOut, 0)

@@ -34,3 +34,30 @@ export const LocalStorage: KeptStorage = {
         }
     },
 }
+
+/** The same for what lasts only as long as the tab. */
+export const SessionStorage: KeptStorage = {
+    getItem: (name) => {
+        try {
+            return window.sessionStorage.getItem(name)
+        } catch {
+            return null
+        }
+    },
+    setItem: (name, value) => {
+        try {
+            window.sessionStorage.setItem(name, value)
+            return true
+        } catch {
+            return false
+        }
+    },
+    removeItem: (name) => {
+        try {
+            window.sessionStorage.removeItem(name)
+            return true
+        } catch {
+            return false
+        }
+    },
+}

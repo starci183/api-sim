@@ -3,7 +3,7 @@
 import { useFormatter, useNow, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useArrivals, useGooglePlace } from "@/hooks/phone"
-import { useVendorAccount } from "@/hooks/sim"
+import { useShops, useVendorAccount } from "@/hooks/sim"
 import { GooglePlacePhoneBase, type PlaceWords } from "./component"
 
 /** How full the battery of the phone is, in percent. */
@@ -34,7 +34,11 @@ export const GooglePlacePhone = (): ReactElement | null => {
     const now = useNow({ updateInterval: 30_000 })
     const place = useGooglePlace()
     const account = useVendorAccount("google")
-    const arrivals = useArrivals(place.reviews?.map((each) => each.id))
+    const { shop } = useShops()
+    const arrivals = useArrivals(
+        shop?.id ?? "",
+        place.reviews?.map((each) => each.id),
+    )
     const reviews = place.reviews ?? []
     const mean = reviews.reduce((sum, each) => sum + each.stars, 0) / Math.max(1, reviews.length)
     const ago = (at: string): string =>

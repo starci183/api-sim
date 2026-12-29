@@ -1,8 +1,8 @@
 "use client"
 
 import { useFormatter, useNow } from "next-intl"
-import { useState } from "react"
-import { usePhoneWorld, useShop } from "@/hooks/sim"
+import { usePhoneWorld, useShops } from "@/hooks/sim"
+import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
 import { sepayBookOf, type SepayStateTransfer } from "@/modules/vendor-state"
 import type { Shop, ShopBankAccount } from "@/modules/types"
 
@@ -29,16 +29,17 @@ export const useSepayBook = (): SepayBook => {
     const format = useFormatter()
     const now = useNow({ updateInterval: 30_000 })
     const world = usePhoneWorld("sepay", true)
-    const { shop } = useShop()
-    const [accountId, setAccountId] = useState("")
-    const account = shop?.bankAccounts.find((each) => each.id === accountId) ?? shop?.bankAccounts[0]
+    const { shop } = useShops()
+    const picked = useShopScopeStore((scope) => scope.account)
+    const choose = useShopScopeStore((scope) => scope.chooseAccount)
+    const account = shop?.bankAccounts.find((each) => each.id === picked) ?? shop?.bankAccounts[0]
     const book = sepayBookOf(world.state)
     return {
         isDown: world.isDown,
         person: world.person,
         shop,
         account,
-        choose: setAccountId,
+        choose,
         transfers: book?.transactions,
         numberOf: (id) => book?.accounts.find((each) => each.id === id)?.accountNumber ?? "",
         clock: world.now,
@@ -47,8 +48,9 @@ export const useSepayBook = (): SepayBook => {
         when: world.timeOf,
         transfer: (amount, content) => {
             const target = book?.accounts.find((each) => each.accountNumber === account?.number)
-            if (target === undefined) return Promise.resolve(false)
-            return world.run("transfers", { amount, content, accountId: target.id })
+            // without a match the connection's own first account is paid
+            const to = target === undefined ? {} : { accountId: target.id }
+            return world.run("transfers", { amount, content, ...to })
         },
     }
 }

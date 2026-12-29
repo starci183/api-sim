@@ -1,6 +1,13 @@
 /** The SWR wrappers of the control API. */
 export {
     useDeleteMcpKeySwr,
+    useDeleteSimShopSwr,
+    useGetSimShopsSwr,
+    usePostSimWorldSaveSwr,
+    usePatchSimShopSwr,
+    usePostSimShopSwr,
+    usePostSimWorldCheckSwr,
+    usePostSimWorldSwr,
     useDeleteSimProfileSwr,
     useGetMcpKeysSwr,
     useGetSignInOptionsSwr,
@@ -13,7 +20,6 @@ export {
     useGetSimProfilesSwr,
     useGetSimVendorViewSwr,
     useGetSimVendorsSwr,
-    useGetSimShopsSwr,
     useGetSimViewsSwr,
     usePatchSimProfileSwr,
     usePostMcpKeySwr,
