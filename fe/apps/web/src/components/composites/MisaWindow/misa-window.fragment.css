@@ -839,6 +839,10 @@
         font-weight: 600;
     }
 
+    .misa-window .misa-fold[aria-expanded="true"] .misa-icon {
+        transform: rotate(180deg);
+    }
+
     .misa-window .misa-filters {
         flex-direction: column;
         align-items: stretch;
