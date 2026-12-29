@@ -1,0 +1,49 @@
+/* The bookings of the hotel: a list of our own, because a row that comes while the screen is open moves in once. */
+.agoda-desk__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.agoda-desk__row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    background: var(--surface);
+}
+
+.agoda-desk__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.agoda-desk__name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.agoda-desk__note {
+    color: var(--muted);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .agoda-desk__arrived {
+        animation: agoda-desk-enter 200ms ease-out;
+    }
+}
+
+@keyframes agoda-desk-enter {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+}

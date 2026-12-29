@@ -6,7 +6,6 @@ import {
     PinnedActionBar,
     Section,
     Stack,
-    SurfaceCard,
     Text,
     type ActOutcome,
 } from "@starci/grammar/common"
@@ -104,9 +103,9 @@ const BONES: ReadonlyArray<McpKeyRow> = ["one", "two"].map((id) => ({
 }))
 
 const Setup = ({ props, on }: PartProps): ReactElement => (
-    <SurfaceCard label={props.setup.words.title}>
+    <Section title={props.setup.words.title}>
         <McpSetup {...props.setup} onPick={on.pickClient} onCopy={on.copySetup} />
-    </SurfaceCard>
+    </Section>
 )
 
 const Keys = ({ props, on }: PartProps): ReactElement => (
