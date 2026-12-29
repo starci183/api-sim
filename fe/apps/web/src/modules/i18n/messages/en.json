@@ -953,6 +953,15 @@
         },
         "template-delivered": {
           "label": "Report delivery"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            }
+          }
         }
       },
       "telegram": {
@@ -1237,7 +1246,8 @@
         },
         "zalo": {
           "follow": "The customer was already in this state, so Zalo sends nothing."
-        }
+        },
+        "sample": "This is a sample answer, on the screen only. The app hears nothing."
       }
     },
     "scenario": {

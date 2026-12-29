@@ -953,6 +953,15 @@
         },
         "template-delivered": {
           "label": "Báo tin đã tới"
+        },
+        "sample-answer": {
+          "label": "Trả lời mẫu",
+          "role": "Máy giả lập, thay cho app",
+          "fields": {
+            "profileId": {
+              "label": "Gửi cho khách"
+            }
+          }
         }
       },
       "telegram": {
@@ -1237,7 +1246,8 @@
         },
         "zalo": {
           "follow": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
-        }
+        },
+        "sample": "Đây là câu trả lời mẫu, chỉ hiện trên màn hình. App không nhận được gì."
       }
     },
     "scenario": {

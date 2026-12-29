@@ -246,7 +246,7 @@ const VENDORS = [
         list: "ZALO_ACTIONS",
         seedFile: "zalo-seed.policy.ts",
         seed: "zaloSeed",
-        count: 4,
+        count: 5,
     },
     {
         id: "telegram",
@@ -263,7 +263,7 @@ const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.poli
 const OPENING = { shop: SAMPLE_SHOP, part: "", content: "sample" }
 
 const emitted = new Set<string>()
-const contextOf = (state: unknown, vendor: string) => {
+const contextOf = (state: unknown, vendor: string, webhookUrl = "http://app.example.test/webhook") => {
     const numbers = new Map<string, number>()
     let sent = 0
     return {
@@ -271,7 +271,7 @@ const contextOf = (state: unknown, vendor: string) => {
         shop: SAMPLE_SHOP,
         pictureUrl: (id: string) => `http://127.0.0.1:4999/_pictures/${id}`,
         state,
-        settings: { webhookUrl: "http://app.example.test/webhook", values: { privacyMode: "true" } },
+        settings: { webhookUrl, values: { privacyMode: "true" } },
         profiles: PROFILES,
         origin: "http://127.0.0.1:4999",
         now: () => new Date(NOW),
@@ -334,7 +334,9 @@ const accept = async (id: string, state: Record<string, unknown>, changes: Value
     assert.deepEqual(filled.problems, {}, `${id} opens with a problem`)
     const read = entry.action.input.safeParse(filled.body)
     assert.ok("success" in read && read.success === true, `${id} refuses ${JSON.stringify(filled.body)}`)
-    const outcome = await entry.action.run(filled.body, contextOf(state, entry.form.vendor))
+    // a sample stands in for an app, so it is taken only while there is none
+    const address = entry.action.name.startsWith("sample-") ? "" : undefined
+    const outcome = await entry.action.run(filled.body, contextOf(state, entry.form.vendor, address))
     return { ...filled, outcome }
 }
 
@@ -687,6 +689,15 @@ await test("tiktok.publish-finish: a video that lands in the inbox is posted by 
 await test("zalo.follow: a customer already in that state changed nothing", async () => {
     const said = await silence("zalo.follow", () => ({}), { following: "true" })
     assert.equal(said.reason, "zalo.follow")
+})
+await test("a sample answer is said to be one, whatever the address is", () => {
+    for (const webhookUrl of ["", "http://app.example.test/webhook"]) {
+        const outcome = { deliveryIds: [], result: {} }
+        const done = { vendor: "zalo", actionId: "zalo.sample-answer", body: {}, state: {}, webhookUrl, outcome }
+        const { reason } = form.silenceOf(done)
+        assert.equal(reason, "sample")
+        for (const language of ["vi", "en"]) assert.ok(silentWords(language, reason), reason)
+    }
 })
 await test("telegram: what the bot is not told says why", async () => {
     const inGroup = { chatId: fill("telegram.membership", seedOf("telegram.membership")).values.groupId ?? "" }
