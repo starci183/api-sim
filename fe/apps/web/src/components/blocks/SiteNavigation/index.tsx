@@ -13,7 +13,7 @@ export const SiteNavigation = (): ReactElement => {
     const t = useTranslations("app.shell")
     const names = useTranslations("app.shell.languages")
     const language = useLanguage()
-    const { isSignedIn, email, profile, tone, signOut } = useAccount()
+    const { isSignedIn, email, profile, signOut } = useAccount()
     const [isAccountOpen, setIsAccountOpen] = useState(false)
     return (
         <SiteNavigationBase
@@ -34,7 +34,6 @@ export const SiteNavigation = (): ReactElement => {
                 accountMenu: t("accountMenu"),
                 name: profile?.name ?? t("noPerson"),
                 role: profile === undefined ? "" : t("playing"),
-                tone,
                 personEmail: profile?.email ?? "",
                 playingLabel: t("playingFake"),
                 switchPerson: t("switchPerson"),

@@ -1,4 +1,4 @@
-import { Avatar, Button, TopBar, type AvatarProps } from "@starci/grammar/common"
+import { Avatar, Button, TopBar } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SiteBrand } from "@/components/composites/SiteBrand"
 import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
@@ -11,7 +11,6 @@ export interface SiteBarView {
     readonly docsHref: string
     /** The name on the picture of the person played; an empty string while nobody is signed in. */
     readonly person: string
-    readonly tone: AvatarProps["tone"] | undefined
 }
 
 /** What the bar reports. */
@@ -28,11 +27,7 @@ export type SiteBarBaseProps = {
 
 const personMark = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <div className={PHONE_ONLY_CLASS_NAME}>
-        <Avatar
-            name={props.person}
-            {...(props.tone === undefined ? {} : { tone: props.tone })}
-            onPress={on.openAccount}
-        />
+        <Avatar name={props.person} tone="accent" onPress={on.openAccount} />
     </div>
 )
 

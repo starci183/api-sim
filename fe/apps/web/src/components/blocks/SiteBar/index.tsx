@@ -11,7 +11,7 @@ import { SiteBarBase } from "./component"
 /** The bar of every page of the tool. */
 export const SiteBar = (): ReactElement => {
     const t = useTranslations("app.shell")
-    const { isSignedIn, profile, tone } = useAccount()
+    const { isSignedIn, profile } = useAccount()
     const open = useSiteSheetStore((state) => state.open)
     return (
         <SiteBarBase
@@ -21,7 +21,6 @@ export const SiteBar = (): ReactElement => {
                 docs: t("docs"),
                 docsHref: docsHref(useLocale()),
                 person: isSignedIn ? (profile?.name ?? t("noPerson")) : "",
-                tone,
             }}
             on={{ openAccount: () => open("more") }}
         />

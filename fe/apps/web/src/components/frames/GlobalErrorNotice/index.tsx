@@ -1,7 +1,7 @@
 import type { ReactElement } from "react"
-import { Alert } from "@starci/grammar/common"
 import { CoreGrammarRoot } from "@starci/grammar/core"
 import { ErrorNotice } from "@/components/composites/ErrorNotice"
+import { SimulationStrip } from "@/components/composites/SimulationStrip"
 import { bodyClassName } from "./classNames"
 
 interface GlobalErrorWords {
@@ -37,7 +37,7 @@ export const GlobalErrorNotice = (props: GlobalErrorNoticeProps): ReactElement =
         </head>
         <body className={bodyClassName(props.fontClass)}>
             <CoreGrammarRoot>
-                <Alert kind="callout" tone="cautionary" title={props.warning} />
+                <SimulationStrip warning={props.warning} />
                 <ErrorNotice
                     title={props.words.title}
                     description={props.words.description}

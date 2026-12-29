@@ -1,13 +1,4 @@
-import {
-    Button,
-    Drawer,
-    Section,
-    Stack,
-    Tabs,
-    type AvatarData,
-    type ListRowData,
-    type PrimaryTabItems,
-} from "@starci/grammar/common"
+import { Button, Drawer, Section, Stack, Tabs, type ListRowData, type PrimaryTabItems } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
 
@@ -23,7 +14,6 @@ export interface SiteMoreDrawerView {
     /** Who is played now, in words. */
     readonly personNow: string
     readonly personName: string
-    readonly tone: AvatarData["tone"] | undefined
     readonly docs: string
     readonly docsHref: string
     readonly languageLabel: string
@@ -62,7 +52,12 @@ const rowsOf = ({ props, on }: SiteMoreDrawerBaseProps): ReadonlyArray<ListRowDa
         description: props.personNow,
         href: props.personHref,
         onFollow: on.close,
-        leading: { avatar: { name: props.personName, ...(props.tone === undefined ? {} : { tone: props.tone }) } },
+        leading: {
+            avatar: {
+                name: props.personName,
+                tone: { soft: "var(--accent-soft)", ink: "var(--accent-soft-foreground)" },
+            },
+        },
     },
     {
         id: "docs",

@@ -8,7 +8,6 @@ import {
     Stack,
     Tabs,
     Text,
-    type AvatarProps,
     type SidebarGroup,
     type PrimaryTabItems,
 } from "@starci/grammar/common"
@@ -45,7 +44,6 @@ export interface SiteNavigationView {
     readonly accountMenu: string
     readonly name: string
     readonly role: string
-    readonly tone: AvatarProps["tone"] | undefined
     readonly personEmail: string
     readonly playingLabel: string
     readonly switchPerson: string
@@ -100,7 +98,7 @@ const accountPanel = ({ props, on }: SiteNavigationBaseProps): ReactElement => (
             <Text role="caption" tone="muted">
                 {props.playingLabel}
             </Text>
-            <PersonLine name={props.name} caption={props.personEmail} tone={props.tone} />
+            <PersonLine name={props.name} caption={props.personEmail} tone="accent" />
             <ListBox
                 label={props.playingLabel}
                 selectionMode="none"
@@ -166,7 +164,7 @@ const personMenu = ({ props, on }: SiteNavigationBaseProps): ReactElement => (
         onOpenChange={on.setAccountOpen}
         trigger={
             <PlainPressable size="control">
-                <PersonLine name={props.name} caption={props.role} tone={props.tone} />
+                <PersonLine name={props.name} caption={props.role} tone="accent" />
             </PlainPressable>
         }
     >

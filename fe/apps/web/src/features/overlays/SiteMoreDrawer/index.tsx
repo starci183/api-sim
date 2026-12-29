@@ -14,7 +14,7 @@ export const SiteMoreDrawer = (): ReactElement => {
     const t = useTranslations("app.shell")
     const names = useTranslations("app.shell.languages")
     const language = useLanguage()
-    const { isSignedIn, email, profile, tone, signOut } = useAccount()
+    const { isSignedIn, email, profile, signOut } = useAccount()
     const isOpen = useSiteSheetStore((state) => state.sheet === "more")
     const close = useSiteSheetStore((state) => state.close)
     return (
@@ -29,7 +29,6 @@ export const SiteMoreDrawer = (): ReactElement => {
                 personHref: APP_ROUTES.profiles,
                 personNow: profile === undefined ? t("noPerson") : t("personNow", { name: profile.name }),
                 personName: profile?.name ?? t("noPerson"),
-                tone,
                 docs: t("docs"),
                 docsHref: docsHref(useLocale()),
                 languageLabel: t("language"),
