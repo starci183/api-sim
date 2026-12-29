@@ -18,7 +18,7 @@ Control API errors look like `{"code": ..., "kind": ..., "message": ..., "params
 | `The webhook address must start with http:// or https:// and carry no user name.` | Bad address                                        | Fix the address                                          |
 | `There is no setting "key".`                                                      | Wrong setting name                                 | Read `fields` at `GET /_sim/state/<vendor>`              |
 | `No action "x" at "sepay".`                                                       | Wrong action name                                  | See the vendor page                                      |
-| `No vendor "x".`                                                                  | Wrong vendor id                                    | `sepay`, `meta`, `google`, `tiktok`, `zalo`              |
+| `No vendor "x".`                                                                  | Wrong vendor id                                    | `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`  |
 | `At least one profile must remain.`                                               | Deleting the last profile                          | Create another one first                                 |
 
 ## It does not start

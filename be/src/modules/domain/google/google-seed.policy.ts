@@ -1,5 +1,6 @@
 import type { GoogleEvent, GoogleFile, GoogleState } from "./google.contracts"
 import { primaryCalendar } from "./google-account.policy"
+import { googleSeedLocation } from "./google-review-seed.policy"
 import { GOOGLE_FOLDER_TYPE, GOOGLE_SEED_OWNERS, GOOGLE_SHEET_TYPE } from "./google.templates"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
 
@@ -38,7 +39,7 @@ const seedFile = (
     lastActor: "person",
 })
 
-/** The sample data: three accounts with calendars, and the shop's Drive of the first. */
+/** The sample data: three accounts with calendars, and the shop of the first with its Drive and its reviews. */
 export const googleSeed = (now: Date): GoogleState => {
     const calendars = GOOGLE_SEED_OWNERS.map((profile) => primaryCalendar(profile))
     calendars[0]?.events.push(
@@ -89,6 +90,8 @@ export const googleSeed = (now: Date): GoogleState => {
                 ],
             },
         ],
+        locations: [googleSeedLocation(now)],
+        quotas: [],
         changes: [],
         channels: [],
         signInRequests: [],

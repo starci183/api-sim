@@ -49,6 +49,8 @@ export interface SimulationResponse {
     readonly json?: unknown
     /** A body sent as it is when there is no `json`. */
     readonly body?: string | Buffer
+    /** A plain sentence for the line of the log, never sent to the app: what the simulator does not do like the real vendor. */
+    readonly note?: string
 }
 
 /** The settings of the simulated app at one vendor: where its webhook goes and the test keys it holds. Every value is a string. */
@@ -73,6 +75,8 @@ export interface SimulationRandomNumber {
     readonly prefix: string
     /** How many random digits follow the prefix. */
     readonly digits: number
+    /** What follows the digits, when the value does not end with them. */
+    readonly tail?: SimulationRandomValue
 }
 
 /** One field of the settings form of a vendor. `secret` values are masked in the log and shown on demand. */
@@ -142,6 +146,34 @@ export type SimulationFailure = "status" | "body" | "timeout" | "connection" | "
 export type SimulationVerdict =
     { readonly ok: true } | { readonly ok: false; readonly failure: SimulationFailure; readonly retry: boolean }
 
+/** What came of one try of a webhook, for a vendor that acts on it. */
+export interface SimulationWebhookOutcome {
+    /** The event as the vendor queued it. */
+    readonly event: SimulationEvent
+    /** How the vendor judged the try. */
+    readonly verdict: SimulationVerdict
+    /** What the app answered, unmasked; null when no answer came. */
+    readonly receipt: SimulationReceipt | null
+    /** True when no retry follows. */
+    readonly isLast: boolean
+}
+
+/** A call the app made without an HTTP call of its own, as the log keeps it. */
+export interface SimulationCallLine {
+    /** The path the call would have had. */
+    readonly target: string
+    /** What the call carried, as text. */
+    readonly requestBody: string
+    /** What the vendor made of it; its `note` goes into the line. */
+    readonly response: SimulationResponse
+}
+
+/** A vendor is done with what it was told, at once or later. */
+export type SimulationHeard = void | Promise<void>
+
+/** Why an address was not taken, as a plain sentence, or null when it was. */
+export type SimulationRefusal = Promise<string | null>
+
 /** How one vendor sends its webhooks. */
 export interface SimulationWebhookPolicy {
     /** How long one try waits for the app, in milliseconds. */
@@ -188,6 +220,12 @@ export type SimulationProbe = Promise<SimulationReceipt | null>
 /** Work a vendor does later, in simulated time. */
 export type SimulationWork<State> = (context: SimulationContext<State>) => void
 
+/** What a waiting call does when it goes on; `isOver` is true when nobody woke it before its time was up. */
+export type SimulationResume<State, Result> = (
+    context: SimulationContext<State>,
+    isOver: boolean,
+) => Result | Promise<Result>
+
 /** What a handler of a vendor works with. `state` is that vendor's own data, changed in place and saved by the engine. */
 export interface SimulationContext<State> {
     /** The connection this work belongs to: one shop at this vendor, or one bank account of it. */
@@ -210,6 +248,19 @@ export interface SimulationContext<State> {
     nextNumber(sequence: string, first: number): number
     /** Queues a webhook. */
     emit(event: SimulationEvent): SimulationDeliveryId
+    /**
+     * Sets where the app takes webhooks, for a vendor whose API lets the app do it; the values given are changed with it and the others
+     * stay. Behind the same guard as the settings form: a refused address changes nothing. Retries to the old address are dropped.
+     */
+    pointWebhook(target: SimulationAppSettings): SimulationRefusal
+    /** Gives up every retry that waits, for a vendor whose app now fetches the events itself. */
+    dropRetries(): void
+    /** Writes a line for a call the app made inside the answer to a webhook. */
+    recordCall(line: SimulationCallLine): void
+    /** Holds a call of the app open, in real time, until `wake` or until `timeoutMs` passed, then goes on with the data as it is then. */
+    waitFor<Result>(timeoutMs: number, resume: SimulationResume<State, Result>): Promise<Result>
+    /** Lets every call of this connection that waits go on. */
+    wake(): void
     /** Sends one GET with these query parameters to the app's webhook address, behind the same guard and into the log. */
     probe(query: SimulationProbeQuery): SimulationProbe
     /** The address of a screen of the simulator, as `/google/consent?request=…`; it names the shop unless that is the first. */
@@ -357,6 +408,10 @@ export interface SimulationVendor<State = unknown> {
      * ones and the mode goes back to `normal` at once. False: there is no refresh; every `token` route answers `expiredToken` while the mode lasts.
      */
     expireTokens(state: State): boolean
+    /** Called after each try of a webhook, once the retry is planned: a vendor may read the app's answer or keep the failure. */
+    webhookTried?(outcome: SimulationWebhookOutcome, context: SimulationContext<State>): SimulationHeard
+    /** Secrets this vendor puts where no name marks them, such as in a path; the log masks them in every text. */
+    secretsIn?(text: string): ReadonlyArray<string>
 }
 
 /** One try of a webhook. */
@@ -438,6 +493,8 @@ export interface SimulationLogEntry {
     readonly deliveryId: string | null
     /** Why a webhook try failed; null for a success and for other lines. */
     readonly failure: SimulationFailure | null
+    /** What the simulator says about the line, as a plain sentence; absent on most. */
+    readonly note?: string
 }
 
 /** What a screen reads about one vendor. */

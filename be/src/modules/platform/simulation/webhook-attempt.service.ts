@@ -3,7 +3,13 @@ import { InjectClock, type Clock } from "@modules/platform/clock"
 import { HttpError, HttpErrorCode, InjectRawSender, type RawSender } from "@modules/platform/http"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
 import { shopOfConnection } from "./connection.policy"
-import type { SimulationAttempt, SimulationFailure, SimulationHeaders, SimulationVerdict } from "./simulation.contracts"
+import type {
+    SimulationAttempt,
+    SimulationFailure,
+    SimulationHeaders,
+    SimulationReceipt,
+    SimulationVerdict,
+} from "./simulation.contracts"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationLogEvent } from "./simulation.log-events"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -17,6 +23,8 @@ export interface Tried {
     readonly attempt: SimulationAttempt
     /** Whether it arrived and, if not, whether to try again. */
     readonly verdict: SimulationVerdict
+    /** What the app answered, unmasked, for the vendor alone; null when no answer came. */
+    readonly receipt: SimulationReceipt | null
 }
 
 interface Exchange {
@@ -87,7 +95,8 @@ export class WebhookAttemptService {
             failure,
             responseBody: this.log.mask(sent.responseBody),
         }
-        return { attempt, verdict }
+        const receipt = sent.status === null ? null : { status: sent.status, body: sent.responseBody }
+        return { attempt, verdict, receipt }
     }
 
     private async exchange(delivery: StoredDelivery, started: Date, empty: Exchange): Promise<Judged> {

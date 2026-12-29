@@ -1,19 +1,23 @@
 import type { SimulationVendor } from "@modules/platform/simulation"
 import type { GoogleState } from "./google.contracts"
 import { GOOGLE_ACTIONS } from "./google-action.policy"
-import { googleNotFound, googleServerError, googleUnauthorized } from "./google-answer.policy"
+import { googleNotFound, googleServerError, googleStatus, googleUnauthorized } from "./google-answer.policy"
 import { GOOGLE_AUTHORIZE_ROUTE } from "./google-authorize.policy"
+import { businessUnauthorized, isBusinessPath } from "./google-business.policy"
 import { GOOGLE_CALENDAR_ROUTES } from "./google-calendar.policy"
 import { GOOGLE_CHANGES_ROUTES } from "./google-changes.policy"
 import { GOOGLE_DRIVE_ROUTES } from "./google-drive.policy"
 import { GOOGLE_FREEBUSY_ROUTE } from "./google-freebusy.policy"
 import { GOOGLE_IDENTITY_ROUTES } from "./google-identity.policy"
 import { googleSeed } from "./google-seed.policy"
+import { GOOGLE_LOCATION_ROUTES } from "./google-location.policy"
+import { GOOGLE_REVIEW_ROUTES } from "./google-review-route.policy"
 import { GOOGLE_SHEETS_ROUTES } from "./google-sheets.policy"
 import { GOOGLE_TOKEN_ROUTES } from "./google-token.policy"
 import { GOOGLE_WEBHOOK } from "./google-webhook.policy"
+import { GOOGLE_BUSINESS_HOSTS } from "./google.templates"
 
-/** Google: sign-in, Calendar, Drive, Sheets and the watch notices. */
+/** Google: sign-in, Calendar, Drive, Sheets, the watch notices, and the reviews of a business. */
 export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
     id: "google",
     title: "Google",
@@ -24,6 +28,7 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
         "openidconnect.googleapis.com",
         "www.googleapis.com",
         "sheets.googleapis.com",
+        ...Object.values(GOOGLE_BUSINESS_HOSTS),
     ],
     settings: [
         { key: "clientId", kind: "text", initial: { prefix: "sim_gc_", hex: 16 } },
@@ -39,12 +44,14 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
         ...GOOGLE_DRIVE_ROUTES,
         ...GOOGLE_CHANGES_ROUTES,
         ...GOOGLE_SHEETS_ROUTES,
+        ...GOOGLE_LOCATION_ROUTES,
+        ...GOOGLE_REVIEW_ROUTES,
     ],
     actions: GOOGLE_ACTIONS,
     seed: googleSeed,
     owns: () => true,
-    serverError: googleServerError,
-    expiredToken: googleUnauthorized,
+    serverError: ({ path }) => (isBusinessPath(path) ? googleStatus(500, "Internal error") : googleServerError()),
+    expiredToken: ({ path }) => (isBusinessPath(path) ? businessUnauthorized() : googleUnauthorized()),
     notFound: googleNotFound,
     expireTokens: (state) => {
         for (const token of state.tokens) token.valid = false

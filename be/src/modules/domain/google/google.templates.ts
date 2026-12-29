@@ -38,6 +38,10 @@ export interface GoogleScopeSet {
     readonly sheetsRead: Allowed
     /** Writing cells. */
     readonly sheetsWrite: Allowed
+    /** The accounts and locations of a business. */
+    readonly business: Allowed
+    /** The reviews of a location and the answers to them. */
+    readonly reviews: Allowed
     /** Who the person is. */
     readonly identity: Allowed
 }
@@ -59,6 +63,8 @@ export const GOOGLE_SCOPES: GoogleScopeSet = {
     driveWrite: scopes("drive", "drive.file"),
     sheetsRead: scopes("spreadsheets", "spreadsheets.readonly", "drive", "drive.readonly", "drive.file"),
     sheetsWrite: scopes("spreadsheets", "drive", "drive.file"),
+    business: scopes("business.manage"),
+    reviews: scopes("business.manage", "plus.business.manage"),
     identity: GOOGLE_IDENTITY_SCOPES,
 }
 
@@ -69,6 +75,13 @@ export const GOOGLE_FILE_SCOPE: string = `${API}drive.file`
 export const GOOGLE_KNOWN_SCOPES: ReadonlyArray<string> = [
     ...new Set(Object.values<Allowed>({ ...GOOGLE_SCOPES }).flat()),
 ]
+
+/** The real hosts of the Business Profile APIs; each counts its calls apart. */
+export const GOOGLE_BUSINESS_HOSTS = {
+    accounts: "mybusinessaccountmanagement.googleapis.com",
+    locations: "mybusinessbusinessinformation.googleapis.com",
+    reviews: "mybusiness.googleapis.com",
+} as const
 
 /** The time zone of every sample calendar. */
 export const GOOGLE_TIME_ZONE = "Asia/Ho_Chi_Minh"

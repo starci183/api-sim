@@ -1,12 +1,13 @@
 import type { VendorId } from "./vendors"
 
-/** The name on each tab: short, so the five stand on one strip. A name is never a translation. */
+/** The name on each tab: short, so the six stand on one strip. A name is never a translation. */
 export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     sepay: "SePay",
     meta: "Facebook",
     google: "Google",
     tiktok: "TikTok",
     zalo: "Zalo",
+    telegram: "Telegram",
 }
 
 /**
@@ -58,5 +59,14 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '  "message": { "text": "Xin chao" },',
         '  "event_name": "user_send_text"',
         "}",
+    ],
+    telegram: [
+        "x-telegram-bot-api-secret-token: sim_…",
+        "{",
+        '  "update_id": 1768446000,',
+        '  "message": {',
+        '    "from": { "id": 2410…, "is_bot": false },',
+        '    "text": "Xin chao"',
+        "  } }",
     ],
 }

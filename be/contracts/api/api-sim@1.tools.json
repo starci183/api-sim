@@ -36,7 +36,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo or telegram."
                     }
                 },
                 "required": [
@@ -199,7 +199,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo or telegram."
                     },
                     "webhookUrl": {
                         "description": "Where this vendor's webhooks go; empty text clears it; unchanged when absent.",
@@ -245,7 +245,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo or telegram."
                     },
                     "action": {
                         "type": "string",
@@ -310,7 +310,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo or telegram."
                     },
                     "mode": {
                         "type": "string",
@@ -365,7 +365,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo or telegram."
                     },
                     "speed": {
                         "type": "string",

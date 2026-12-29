@@ -7,7 +7,7 @@ Name a colour by its token, never by a value.
 
 - Product name: api-sim, always in lower case with the hyphen, also at the start of a sentence.
 - Spoken as: "api-sim" in both languages; what it is in one line: "công cụ test API và webhook" / "a tool to test APIs and webhooks".
-- The five vendors are named in plain text with their own logo beside the name, on every screen, the permission screens too (the owner, 2026-12-29). A logo keeps its owner's shape and
+- The six vendors are named in plain text with their own logo beside the name, on every screen, the permission screens too (the owner, 2026-12-29). A logo keeps its owner's shape and
   colours and is never redrawn, never put into an illustration and never stands where the api-sim logo stands. Their typefaces and page designs are not copied.
 - The logo: a solid cube, and behind it the open frame of the same cube: the real thing and its stand-in. `logo.svg` from 20 px up, `logo-small.svg` below; before the name, never without it
   except as the browser icon.

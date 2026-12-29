@@ -4,4 +4,5 @@ export default {
     google: "Google",
     tiktok: "TikTok",
     zalo: "Zalo",
+    telegram: "Telegram",
 }
