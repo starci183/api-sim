@@ -1,4 +1,4 @@
-import { Page, Pane, PaneGrid, PaneTabs, Text } from "@starci/grammar/common"
+import { Page, Pane, PaneGrid, PaneSection, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankPhone } from "@/components/blocks/BankPhone"
 import { GooglePlacePhone } from "@/components/blocks/GooglePlacePhone"
