@@ -1768,7 +1768,8 @@
           "apiOn": "When off, every call gets 401.",
           "allowOrders": "When off, the order calls are refused.",
           "signatureKey": "KiotViet does not document how the Secret is used; choose what your app checks.",
-          "signatureEncoding": "KiotViet does not document the encoding."
+          "signatureEncoding": "KiotViet does not document the encoding.",
+          "signaturePrefix": "KiotViet does not document whether there is a prefix."
         }
       }
     },

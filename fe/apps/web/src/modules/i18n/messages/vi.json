@@ -1768,7 +1768,8 @@
           "apiOn": "Tắt thì mọi lời gọi nhận 401.",
           "allowOrders": "Tắt thì các lời gọi đơn đặt bị từ chối.",
           "signatureKey": "KiotViet không ghi cách dùng Secret; chọn cách app của bạn kiểm.",
-          "signatureEncoding": "KiotViet không ghi cách viết chữ ký."
+          "signatureEncoding": "KiotViet không ghi cách viết chữ ký.",
+          "signaturePrefix": "KiotViet không ghi có tiền tố này hay không."
         }
       }
     },
