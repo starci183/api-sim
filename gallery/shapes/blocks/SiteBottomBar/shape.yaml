@@ -1,0 +1,32 @@
+schema: 2
+kind: block
+title: Thanh dưới của điện thoại
+area: frame
+source: fe/apps/web/src/components/blocks/SiteBottomBar
+at: /overview
+purpose: Người tích hợp đi giữa các nơi của công cụ bằng ngón cái, trên điện thoại.
+parts:
+  places:
+    title: Tổng quan và Nhật ký
+    actions: [Mở một nơi]
+    component: BottomNav
+    pick: "bottom-nav.choose.compact:more"
+  sheets:
+    title: Hãng và Thêm, mỗi chỗ mở một tấm
+    actions: [Mở tấm Hãng, Mở tấm Thêm]
+    component: BottomNav
+    pick: "bottom-nav.choose.compact:more"
+shapes:
+  places:
+    title: Bốn chỗ
+    has: [places, sheets]
+    loading: false
+    widths: [390]
+considered:
+  - option: Hãng dẫn thẳng tới SePay
+    chosen: false
+    why: Bốn hãng còn lại không có lối đi từ thanh dưới
+  - option: Tấm Thêm có sẵn của BottomNav
+    chosen: false
+    why: Tấm đó chỉ chứa các nơi; tấm được vẽ còn có ngôn ngữ, email và nút Đăng xuất
+review: null

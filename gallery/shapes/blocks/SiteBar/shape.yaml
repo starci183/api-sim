@@ -3,28 +3,35 @@ kind: block
 title: Thanh trên
 area: frame
 source: fe/apps/web/src/components/blocks/SiteBar
-at: /
-purpose: Người dùng chuyển giữa các hãng và thấy mình đang là hồ sơ nào.
+at: /overview
+purpose: Người dùng về trang đầu và mở tài liệu; trên điện thoại thì thấy mình đang đóng vai ai.
 parts:
-  nav:
-    title: Lối đi các trang
-    component: TopBar
-    pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
-  account:
-    title: Hồ sơ đang dùng
-    actions: [Đổi hồ sơ, Thoát hồ sơ]
-    component: DropdownMenu
-    pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+  brand:
+    title: Dấu và tên api-sim, dẫn về Tổng quan
+    actions: [Về Tổng quan]
+    component: Link
+    pick: "identity-mark.choose.role:brand"
+  docs:
+    title: Lối sang trang tài liệu, từ khổ rộng
+    actions: [Mở tài liệu]
+    component: Link
+    pick: "button.choose.role:link"
+  person:
+    title: Ảnh của người đang đóng vai, ở điện thoại
+    actions: [Mở tấm Thêm]
+    component: Avatar
+    pick: "menu.choose.placement:account"
 shapes:
-  chosen:
-    title: Đã chọn hồ sơ
-    has: [nav, account]
+  signed-in:
+    title: Đã đăng nhập
+    has: [brand, docs, person]
     loading: false
-  anonymous:
-    title: Chưa chọn hồ sơ
-    has: [nav]
+  signed-out:
+    title: Chưa đăng nhập
+    has: [brand, docs]
     loading: false
-considered: []
+considered:
+  - option: Mọi nơi của công cụ nằm trên thanh trên
+    chosen: false
+    why: Ở 1280 đến 1440 thanh cắt mất mọi mục sau Zalo
 review: null
