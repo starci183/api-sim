@@ -35,9 +35,12 @@ export interface SiteBarView {
     readonly accountMenu: string
     readonly role: string
     readonly name: string
-    readonly email: string
+    /** The line under the name in the menu: the email of a person. */
+    readonly detail: string
     /** The colours of the person's picture, theirs everywhere. */
     readonly tone: ReturnType<typeof personToneOf>
+    /** The address of their picture; null while letters stand for it. */
+    readonly picture: string | null
     readonly account: AccountPanelWords
 }
 
@@ -72,7 +75,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
         trigger={
             <PlainPressable size="control">
                 <Cluster gap="inline" align="center" wrap={false}>
-                    <PersonLine name={props.name} caption={props.role} tone={props.tone} />
+                    <PersonLine name={props.name} caption={props.role} tone={props.tone} picture={props.picture} />
                     <Icon name="menu" />
                 </Cluster>
             </PlainPressable>
@@ -80,7 +83,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
     >
         <AccountPanel
             words={props.account}
-            person={<PersonLine name={props.name} caption={props.email} tone={props.tone} />}
+            person={<PersonLine name={props.name} caption={props.detail} tone={props.tone} picture={props.picture} />}
             onLeave={() => on.setAccountOpen(false)}
             onLanguage={on.changeLanguage}
             onSignOut={on.signOut}
@@ -128,6 +131,9 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
 /** The one line under the page's name on a phone: a broken connection is said first. */
 const bannerOf = ({ lost, warning }: SiteBarView): string => (lost === "" ? warning : lost)
 
+/** The picture of the one who is played, where they have one. */
+const pictureOf = ({ picture }: SiteBarView) => (picture === null ? {} : { src: picture })
+
 /** The bar of a phone: the page's name over the warning, and the two pictures. */
 const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <TopBar
@@ -149,7 +155,7 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
             props.isSignedIn ? (
                 <Cluster gap="inline" align="center" wrap={false}>
                     {shopOf({ props, on }, true)}
-                    <Avatar name={props.name} tone={props.tone} onPress={on.openMore} />
+                    <Avatar name={props.name} tone={props.tone} {...pictureOf(props)} onPress={on.openMore} />
                 </Cluster>
             ) : null
         }

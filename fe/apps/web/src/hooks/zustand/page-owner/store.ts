@@ -6,7 +6,7 @@ interface PageOwnerState {
     readonly play: (isPage: boolean) => void
 }
 
-/** Who stands before the Facebook Page: the list of people, the phone and its drawer share only this. A reload plays a customer again. */
+/** Who stands before the Facebook Page: the list of people, the phone, its drawer and the top bar share only this. Leaving the phone, or a reload, plays the customer again. */
 export const usePageOwnerStore: UseBoundStore<StoreApi<PageOwnerState>> = create<PageOwnerState>()((set) => ({
     isPage: false,
     play: (isPage) => set({ isPage }),

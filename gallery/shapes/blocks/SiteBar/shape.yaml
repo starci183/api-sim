@@ -27,7 +27,7 @@ parts:
     pick: none
     why: Hiện chỉ có một cửa hàng mẫu nên chưa bấm được
   person:
-    title: Người đang đóng vai
+    title: Người đang đóng vai, hoặc chủ Trang khi đang đóng vai Trang Facebook
     was: [account, docs]
     actions: [Mở menu của người đang dùng]
     component: Popover

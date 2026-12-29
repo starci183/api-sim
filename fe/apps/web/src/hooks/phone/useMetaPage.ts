@@ -1,7 +1,7 @@
 "use client"
 
 import { useFormatter, useTranslations } from "next-intl"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useProfiles, usePhoneWorld, useSimulatedNow } from "@/hooks/sim"
 import { usePageOwnerStore } from "@/hooks/zustand/page-owner"
 import { metaPageIdOf, metaPostsOf } from "@/modules/vendor-state"
@@ -121,6 +121,9 @@ export const useMetaPage = (isLive: boolean, pageName: string): MetaPageRead => 
     const sample = useTranslations("preview")
     const sheet = useSheet()
     const isPage = usePageOwnerStore((owner) => owner.isPage) && isLive
+    const play = usePageOwnerStore((owner) => owner.play)
+    // the owner stands before this phone alone: whoever leaves it plays the customer again
+    useEffect(() => () => play(false), [play])
     const { world, posts } = usePosts(isLive, pageName, isPage)
     const person = isLive ? world.person : sample("person")
     const open = posts?.find((post) => post.id === sheet.openId) ?? null

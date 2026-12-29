@@ -78,6 +78,7 @@
       "switchPerson": "Play someone else",
       "person": "Person you play",
       "personNow": "You are {name} (made-up person)",
+      "ownerNow": "You are {name}, the Page owner",
       "language": "Language",
       "languages": {
         "vi": "Tiếng Việt",

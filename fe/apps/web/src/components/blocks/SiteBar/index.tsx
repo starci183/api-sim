@@ -15,7 +15,7 @@ export const SiteBar = (): ReactElement => {
     const t = useTranslations("app.shell")
     const names = useTranslations("app.shell.languages")
     const language = useLanguage()
-    const { isSignedIn, email, profile, signOut } = useAccount()
+    const { isSignedIn, email, played, signOut } = useAccount()
     const open = useSiteSheetStore((state) => state.open)
     const [isAccountOpen, setIsAccountOpen] = useState(false)
     const shops = useShopSwitch()
@@ -38,10 +38,12 @@ export const SiteBar = (): ReactElement => {
                 isSignedIn,
                 isAccountOpen,
                 accountMenu: t("accountMenu"),
-                role: profile === undefined ? "" : t("playing"),
-                name: profile?.name ?? t("noPerson"),
-                email: profile?.email ?? "",
-                tone: personToneOf(profile?.color),
+                role: played?.role ?? "",
+                name: played?.name ?? t("noPerson"),
+                // the owner of a Page has no email: what they are stands there
+                detail: played?.email === "" ? played.role : (played?.email ?? ""),
+                tone: played?.tone ?? personToneOf(undefined),
+                picture: played?.picture ?? null,
                 account: {
                     playingLabel: t("playingFake"),
                     switchPerson: t("switchPerson"),

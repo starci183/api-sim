@@ -78,6 +78,7 @@
       "switchPerson": "Đổi người đóng vai",
       "person": "Người đóng vai",
       "personNow": "Đang là {name} (người giả)",
+      "ownerNow": "Đang là {name}, chủ trang",
       "language": "Ngôn ngữ",
       "languages": {
         "vi": "Tiếng Việt",
