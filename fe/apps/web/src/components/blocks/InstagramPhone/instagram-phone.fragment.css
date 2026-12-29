@@ -352,3 +352,12 @@
         animation: none;
     }
 }
+
+/* What the system draws over this white head is dark. */
+.instagram-phone ~ .site-ios__status {
+    color: #000;
+}
+
+.instagram-phone ~ .site-ios__status .site-ios__battery {
+    fill: #fff;
+}

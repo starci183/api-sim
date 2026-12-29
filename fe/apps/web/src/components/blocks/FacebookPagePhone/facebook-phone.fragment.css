@@ -432,3 +432,12 @@
         animation: none;
     }
 }
+
+/* What the system draws over this white head is dark. */
+.facebook-phone ~ .site-ios__status {
+    color: #000;
+}
+
+.facebook-phone ~ .site-ios__status .site-ios__battery {
+    fill: #fff;
+}
