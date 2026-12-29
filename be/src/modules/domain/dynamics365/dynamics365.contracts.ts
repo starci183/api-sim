@@ -73,8 +73,10 @@ export interface DynamicsUser {
 export interface DynamicsState {
     /** The name of the organisation, which is the shop's name. */
     organizationName: string
-    /** The first label of the environment's domain. */
-    readonly environment: string
+    /** The first label of the environment's domain: the shop's organization name at Microsoft. */
+    environment: string
+    /** The id of the organisation's kept logo, or null for none. */
+    logo: string | null
     /** GUID of the organisation. */
     readonly organizationId: string
     /** GUID of the one business unit. */

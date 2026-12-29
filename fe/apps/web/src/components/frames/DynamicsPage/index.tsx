@@ -3,19 +3,13 @@ import type { ReactElement } from "react"
 import { DynamicsGrid } from "@/components/composites/DynamicsGrid"
 import { DynamicsMap } from "@/components/composites/DynamicsMap"
 import { DynamicsSheet } from "@/components/composites/DynamicsSheet"
+import { shopPictureUrl } from "@/modules/config"
 import type { DeskSkinProps } from "@/modules/types"
-import { commandsOf, type DynamicsCommand } from "./commands"
+import { commandsOf, newCommands } from "./commands"
 import "./dynamics.fragment.css"
 
 /** What a skin's screen is given. */
 type DynamicsPageProps = Readonly<DeskSkinProps>
-
-/** The action that "+ New" opens for a table; none for opportunities, which come from a lead. */
-const NEW_ACTIONS: Readonly<Record<string, string>> = {
-    lead: "dynamics365.web-lead",
-    contact: "dynamics365.contact",
-    account: "dynamics365.account",
-}
 
 /** Sales Hub: the grid of a table, or one record with the list beside it. */
 export const DynamicsPage = (props: DynamicsPageProps): ReactElement | null => {
@@ -27,16 +21,14 @@ export const DynamicsPage = (props: DynamicsPageProps): ReactElement | null => {
     const record = records.find((each) => each.id === row?.id)
     const open = record !== undefined && row !== null ? { row, record } : null
     const isClosed = (table === "lead" || table === "opportunity") && (open?.record.statecode ?? 0) !== 0
-    const newAction = NEW_ACTIONS[table]
-    const added: ReadonlyArray<DynamicsCommand> =
-        newAction === undefined
-            ? []
-            : [{ id: "new", label: words.new ?? "", onPress: () => props.on.ask(newAction, {}) }]
-    const commands = open === null ? added : commandsOf(props, open.record.id, open.row.jobs)
+    const commands = open === null ? newCommands(props, table) : commandsOf(props, open.record.id, open.row.jobs)
     return (
         <Fragment reason="external: Microsoft Dynamics 365 Sales Hub, simulated">
             <div className="dynamics">
                 <div className="dynamics-top">
+                    {data.logo === null ? null : (
+                        <img className="dynamics-logo" src={shopPictureUrl(data.logo)} alt={data.organizationName} />
+                    )}
                     <strong>{words.app}</strong>
                     <span className="dynamics-hub">{words.hub}</span>
                 </div>

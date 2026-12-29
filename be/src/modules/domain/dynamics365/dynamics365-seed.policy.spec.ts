@@ -39,9 +39,19 @@ describe("the Dynamics 365 sample data", () => {
         const opening = sampleOpening()
         const state = subject.dynamicsSeed(new Date("2026-01-15T03:00:00.000Z"), opening)
 
-        subject.dynamicsDress(state, { ...opening.shop, name: "Cloud Shop" })
+        subject.dynamicsDress(state, { ...opening.shop, name: "Cloud Shop" }, null)
 
         expect(state.organizationName).toBe("Cloud Shop")
+
+        const place = {
+            ...opening.shop.accounts.google,
+            name: "Cloud Co",
+            logo: "p1",
+            fields: { organization: "cloudco" },
+        }
+        subject.dynamicsDress(state, opening.shop, place)
+
+        expect([state.organizationName, state.environment, state.logo]).toEqual(["Cloud Co", "cloudco", "p1"])
         expect(subject.fixedGuid("s1", "a")).toBe(subject.fixedGuid("s1", "a"))
     })
 })

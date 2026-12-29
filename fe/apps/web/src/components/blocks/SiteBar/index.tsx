@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useState, type ReactElement } from "react"
 import { useLanguage } from "@/hooks/i18n"
 import { useAccount, usePlaceName, useShopSwitch } from "@/hooks/sim"
+import { useDeskReaderStore } from "@/hooks/zustand/desk-reader"
 import { useLiveLinkStore } from "@/hooks/zustand/live-link"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { docsHref, personToneOf } from "@/modules/config"
@@ -21,6 +22,7 @@ export const SiteBar = (): ReactElement => {
     const shops = useShopSwitch()
     const [shopBar, setShopBar] = useState<ShopBar>("wide")
     const isLost = useLiveLinkStore((link) => link.isLost)
+    const isStaff = useDeskReaderStore((state) => state.staff > 0)
     const isPreview = isPreviewRoute(navigation.usePathname())
     return (
         <SiteBarBase
@@ -38,8 +40,9 @@ export const SiteBar = (): ReactElement => {
                 isSignedIn,
                 isAccountOpen,
                 accountMenu: t("accountMenu"),
-                role: profile === undefined ? "" : t("playing"),
-                name: profile?.name ?? t("noPerson"),
+                role: profile === undefined || isStaff ? "" : t("playing"),
+                // a staff app is read by the shop itself: the bar names the account, not a played customer
+                name: isStaff ? email : (profile?.name ?? t("noPerson")),
                 email: profile?.email ?? "",
                 tone: personToneOf(profile?.color),
                 account: {

@@ -687,7 +687,8 @@
         "webhookKey": "Khoá webhook",
         "onCreate": "Báo khi có bản ghi mới",
         "onUpdate": "Báo khi bản ghi được sửa",
-        "onDelete": "Báo khi bản ghi bị xoá"
+        "onDelete": "Báo khi bản ghi bị xoá",
+        "organization": "Tên tổ chức"
       },
       "choices": {
         "webhookAuth": {

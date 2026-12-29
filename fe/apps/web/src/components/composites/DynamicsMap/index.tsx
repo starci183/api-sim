@@ -27,10 +27,14 @@ const GLYPHS: Readonly<Record<string, string>> = {
     contact: "M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 17c1-3 4-5 7-5s6 2 7 5",
     lead: "M10 3v14M3 10h14M5 5l10 10M15 5 5 15",
     opportunity: "M3 16l5-6 4 3 5-8M13 5h4v4",
+    activities: "M5 3h10v14H5zM8 2h4v3H8zM7.5 11l2 2 3.5-4",
+    dashboards: "M3,3h6v8H3zM11,3h6v5h-6zM11,10h6v7h-6zM3,13h6v4H3z",
+    competitors: "M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 17c0-3 2-5 5-5s5 2 5 5M13 4a3 3 0 0 1 0 6M14 12c2 0 4 2 4 5",
+    quotes: "M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5",
+    orders: "M3 4h2l2 9h8l2-6H6M8 17h.1M14 17h.1",
+    invoices: "M5 2h10v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5zM8 6h4M8 9h4M8 12h2",
+    products: "M10 2l7 4v8l-7 4-7-4V6zM3 6l7 4 7-4M10 10v8",
 }
-
-/** The glyph of an entry without one of its own. */
-const PLAIN = "M4 4h12v12H4zM4 8h12"
 
 /** One entry's glyph. */
 interface GlyphProps {
@@ -46,7 +50,7 @@ const Glyph = (props: GlyphProps): ReactElement => (
         strokeWidth="1.5"
         aria-hidden="true"
     >
-        <path d={GLYPHS[props.id] ?? PLAIN} />
+        <path d={GLYPHS[props.id]} />
     </svg>
 )
 

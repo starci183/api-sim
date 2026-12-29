@@ -94,6 +94,7 @@ const ROW = {
 const STATE = {
     organizationName: "Shop",
     environment: "shop",
+    logo: null,
     users: [{ id: "u", fullname: "Seller" }],
     tables: { lead: [ROW], contact: [], account: [], opportunity: [] },
 }
