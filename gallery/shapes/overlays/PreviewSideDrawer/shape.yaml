@@ -16,6 +16,11 @@ parts:
     actions: [Chọn một dòng, Gửi lại]
     component: ListBox
     pick: "list-table.choose.role:list"
+  stories:
+    title: Tình huống mẫu
+    actions: [Chạy, Dừng]
+    component: Section
+    pick: "list-table.choose.role:list"
 shapes:
   cast:
     title: Vai và gửi nhanh
@@ -23,7 +28,7 @@ shapes:
     widths: [390]
   traffic:
     title: Phía app
-    has: [traffic]
+    has: [traffic, stories]
     widths: [390]
 considered: []
 review: null
