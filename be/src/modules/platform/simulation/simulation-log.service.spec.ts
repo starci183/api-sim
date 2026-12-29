@@ -4,15 +4,16 @@ import { logDraft, simulationVendor, vendorRecord } from "@tests/fixtures/builde
 import { CLOCK } from "@modules/platform/clock"
 import { SimulationLogService, type LogPage } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
+import type { SimulationVendor } from "./simulation.contracts"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 const KEY = "key_supersecret9999"
 
-const build = async () => {
+const build = async (vendor: Partial<SimulationVendor> = {}) => {
     const store = mock<SimulationStoreService>()
     const registry = mock<VendorRegistryService>()
     store.vendor.mockReturnValue(vendorRecord({ settings: { webhookUrl: "", values: { apiKey: KEY, auth: "key" } } }))
-    registry.all.mockReturnValue([simulationVendor()])
+    registry.all.mockReturnValue([simulationVendor(vendor)])
     const moduleRef = await Test.createTestingModule({
         providers: [
             SimulationLogService,
@@ -171,5 +172,36 @@ describe("SimulationLog search and failures", () => {
         addPair()
         expect(sequencesOf(log.read({ q: "hit", after: first.last }))).toEqual([7, 9, 11])
         expect(log.read({ q: "hit", after: 1, before: 7 })).toMatchObject({ entries: [{}, {}], last: 6 })
+    })
+})
+
+describe("SimulationLog and what a vendor adds", () => {
+    it("masks what only the vendor knows for a secret, in the path, a body, a header and the note", async () => {
+        const log = await build({ secretsIn: (text) => text.match(/key-in-path-\d+/g) ?? [] })
+
+        log.add(
+            logDraft({
+                target: "/bot/key-in-path-1234/me",
+                requestBody: "again key-in-path-1234",
+                responseHeaders: { location: "/key-in-path-1234" },
+                note: "key-in-path-1234 is old",
+            }),
+        )
+
+        expect(log.read({}).entries[0]).toMatchObject({
+            target: "/bot/****1234/me",
+            requestBody: "again ****1234",
+            responseHeaders: { location: "/****1234" },
+            note: "****1234 is old",
+        })
+        expect(log.mask("http://app.test/key-in-path-9876")).toBe("http://app.test/****9876")
+    })
+
+    it("has a note only on a line that was given one", async () => {
+        const log = await build()
+
+        log.add(logDraft())
+
+        expect(log.read({}).entries[0]).not.toHaveProperty("note")
     })
 })

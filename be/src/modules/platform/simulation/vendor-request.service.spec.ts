@@ -154,3 +154,19 @@ describe("VendorRequests behind a public domain", () => {
         expect([own.status, other.status]).toEqual([200, 403])
     })
 })
+
+describe("VendorRequests notes", () => {
+    it("keeps the vendor's note for the log and never sends it", async () => {
+        const { subject, handle, log } = await build()
+        handle.mockReturnValue({ status: 404, json: { done: false }, note: "Not simulated." })
+
+        const answer = await subject.handle("sample", call("/things/7"))
+
+        expect(answer).toEqual({
+            status: 404,
+            headers: { "content-type": "application/json; charset=utf-8" },
+            body: Buffer.from('{"done":false}'),
+        })
+        expect(log.add).toHaveBeenCalledWith(expect.objectContaining({ status: 404, note: "Not simulated." }))
+    })
+})

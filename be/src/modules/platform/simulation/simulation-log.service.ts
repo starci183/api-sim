@@ -84,6 +84,7 @@ export class SimulationLogService {
             responseHeaders: maskHeaders(draft.responseHeaders, secrets),
             responseBody: clean(responseBody),
             signedText: draft.signedText === null ? null : clean(draft.signedText),
+            ...(draft.note === undefined ? {} : { note: clean(draft.note) }),
         })
         if (this.lines.length > CAPACITY) this.lines.shift()
     }
@@ -134,9 +135,12 @@ export class SimulationLogService {
 
     /** The secrets of the settings of every vendor, those of this exchange, and those seen before. */
     private secretsOf(headers: ReadonlyArray<SimulationHeaders>, texts: ReadonlyArray<string>): Array<string> {
-        for (const secret of findSecrets(headers, texts)) this.seen.add(secret)
+        const vendors = this.registry.all()
+        const everything = [...texts, ...headers.flatMap((list) => Object.values(list))]
+        const unnamed = vendors.flatMap((vendor) => everything.flatMap((text) => vendor.secretsIn?.(text) ?? []))
+        for (const secret of [...findSecrets(headers, texts), ...unnamed]) this.seen.add(secret)
         for (const old of [...this.seen].slice(0, Math.max(0, this.seen.size - REMEMBERED))) this.seen.delete(old)
-        const configured = this.registry.all().flatMap((vendor) => {
+        const configured = vendors.flatMap((vendor) => {
             const { values } = this.store.vendor(vendor.id).settings
             return vendor.settings.filter((field) => field.kind === "secret").map((field) => values[field.key] ?? "")
         })

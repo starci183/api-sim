@@ -6,8 +6,8 @@ import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
-import { WebhookProbeService } from "./webhook-probe.service"
-import { WebhookSenderService } from "./webhook-sender.service"
+import { VendorWaitsService } from "./vendor-wait.service"
+import { VendorWebhooksService } from "./vendor-webhook.service"
 
 @Injectable()
 /** What the handlers and actions of one vendor work with; settings and state are read at the moment of use. */
@@ -16,15 +16,17 @@ export class SimulationContextsService {
         @InjectSimulationOptions() private readonly options: SimulationOptions,
         private readonly store: SimulationStoreService,
         private readonly clock: SimulatedClockService,
-        private readonly sender: WebhookSenderService,
         private readonly hex: RandomHexService,
         private readonly origins: VendorOriginsService,
-        private readonly probes: WebhookProbeService,
-    ) {}
+        private readonly webhooks: VendorWebhooksService,
+        private readonly waits: VendorWaitsService,
+    ) {
+        webhooks.useContexts((vendorId) => this.of(vendorId))
+    }
 
     /** The context of one vendor. */
     of(vendorId: string): SimulationContext<unknown> {
-        const { store, clock, sender, hex, options, origins, probes } = this
+        const { store, clock, hex, options, origins, webhooks, waits } = this
         const record = store.vendor(vendorId)
         return {
             state: record.state,
@@ -44,8 +46,16 @@ export class SimulationContextsService {
                 store.touch()
                 return next
             },
-            emit: (event) => sender.emit(vendorId, event),
-            probe: (query) => probes.probe(vendorId, query),
+            emit: (event) => webhooks.emit(vendorId, event),
+            pointWebhook: (target) => webhooks.point(vendorId, target),
+            dropRetries: () => webhooks.dropRetries(vendorId),
+            recordCall: (line) => webhooks.recordCall(vendorId, line),
+            waitFor: async (timeoutMs, resume) => {
+                const isWoken = await waits.wait(vendorId, timeoutMs)
+                return resume(this.of(vendorId), !isWoken)
+            },
+            wake: () => waits.wake(vendorId),
+            probe: (query) => webhooks.probe(vendorId, query),
             screenUrl: (path) => new URL(path, options.uiOrigin).toString(),
             origin: origins.of(vendorId),
             after: (delayMs, work) => {

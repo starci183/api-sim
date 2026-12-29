@@ -8,37 +8,38 @@ import { SimulationContextsService } from "./simulation-context.service"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorOriginsService } from "./vendor-origin.service"
-import { WebhookProbeService } from "./webhook-probe.service"
-import { WebhookSenderService } from "./webhook-sender.service"
+import { VendorWaitsService } from "./vendor-wait.service"
+import { VendorWebhooksService } from "./vendor-webhook.service"
 
 const build = async () => {
     const record = vendorRecord()
     const store = mock<SimulationStoreService>()
     const clock = mock<SimulatedClockService>()
-    const sender = mock<WebhookSenderService>()
+    const webhooks = mock<VendorWebhooksService>()
+    const waits = mock<VendorWaitsService>()
     const hex = mock<RandomHexService>()
     const origins = mock<VendorOriginsService>()
     store.vendor.mockReturnValue(record)
     origins.of.mockReturnValue("http://127.0.0.1:4911")
-    sender.emit.mockReturnValue("dlv_1")
+    webhooks.emit.mockReturnValue("dlv_1")
     const moduleRef = await Test.createTestingModule({
         providers: [
             SimulationContextsService,
             { provide: SIMULATION_OPTIONS, useValue: builder<SimulationOptions>(simulationOptionsBase)() },
             { provide: SimulationStoreService, useValue: store },
             { provide: SimulatedClockService, useValue: clock },
-            { provide: WebhookSenderService, useValue: sender },
+            { provide: VendorWebhooksService, useValue: webhooks },
+            { provide: VendorWaitsService, useValue: waits },
             { provide: RandomHexService, useValue: hex },
             { provide: VendorOriginsService, useValue: origins },
-            { provide: WebhookProbeService, useValue: mock<WebhookProbeService>() },
         ],
     }).compile()
-    return { contexts: moduleRef.get(SimulationContextsService), record, store, clock, sender }
+    return { contexts: moduleRef.get(SimulationContextsService), record, store, clock, webhooks, waits }
 }
 
 describe("SimulationContexts", () => {
     it("gives the vendor its own state, screens, origin and webhooks", async () => {
-        const { contexts, record, sender } = await build()
+        const { contexts, record, webhooks } = await build()
 
         const context = contexts.of("sample")
         const event = { type: "x", payload: 1 }
@@ -48,7 +49,7 @@ describe("SimulationContexts", () => {
         expect(context.screenUrl("/x/consent?request=1")).toBe("http://127.0.0.1:4900/x/consent?request=1")
         expect(context.origin).toBe("http://127.0.0.1:4911")
         expect(context.emit(event)).toBe("dlv_1")
-        expect(sender.emit).toHaveBeenCalledWith("sample", event)
+        expect(webhooks.emit).toHaveBeenCalledWith("sample", event)
     })
 
     it("counts a sequence on from its first number", async () => {
@@ -68,5 +69,46 @@ describe("SimulationContexts", () => {
         expect(clock.schedule).toHaveBeenCalledWith(500, expect.any(Function), "sample")
         expect(work).toHaveBeenCalledWith(expect.objectContaining({ origin: "http://127.0.0.1:4911" }))
         expect(store.touch).toHaveBeenCalled()
+    })
+
+    it("points the webhooks, gives retries up and keeps a line, all for this vendor", async () => {
+        const { contexts, webhooks, waits } = await build()
+        const context = contexts.of("sample")
+        const target = { webhookUrl: "http://127.0.0.1:3000/h", values: { key: "v" } }
+        const line = { target: "/x", requestBody: "", response: { status: 200 } }
+        webhooks.point.mockResolvedValue("no")
+
+        await expect(context.pointWebhook(target)).resolves.toBe("no")
+        context.dropRetries()
+        context.recordCall(line)
+        context.wake()
+
+        expect(webhooks.point).toHaveBeenCalledWith("sample", target)
+        expect(webhooks.dropRetries).toHaveBeenCalledWith("sample")
+        expect(webhooks.recordCall).toHaveBeenCalledWith("sample", line)
+        expect(waits.wake).toHaveBeenCalledWith("sample")
+    })
+
+    it.each([
+        { isWoken: true, isOver: false },
+        { isWoken: false, isOver: true },
+    ])("goes on after a wait with the data as it is then, over: $isOver", async ({ isWoken, isOver }) => {
+        const { contexts, store, waits } = await build()
+        const fresh = vendorRecord({ state: { items: ["new"] } })
+        waits.wait.mockImplementation(() => {
+            store.vendor.mockReturnValue(fresh)
+            return Promise.resolve(isWoken)
+        })
+
+        const seen = await contexts.of("sample").waitFor(30, (context, over) => [context.state, over])
+
+        expect(seen).toEqual([{ items: ["new"] }, isOver])
+        expect(waits.wait).toHaveBeenCalledWith("sample", 30)
+    })
+
+    it("hands the sender its own maker of contexts", async () => {
+        const { webhooks, record } = await build()
+
+        expect(webhooks.useContexts.mock.calls[0]?.[0]("sample").state).toBe(record.state)
     })
 })

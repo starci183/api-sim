@@ -27,6 +27,7 @@ export type {
     SimulationSignInput,
     SimulationSignature,
     SimulationWebhookPolicy,
+    SimulationWebhookOutcome,
     SimulationProfile,
     SimulationContext,
     SimulationRoute,

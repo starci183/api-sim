@@ -46,7 +46,8 @@ export class VendorRequestsService {
         const started = this.clock.now()
         const vendor = this.registry.get(vendorId)
         const { mode } = this.store.vendor(vendorId).mode
-        const answer = wire(await this.answer(vendor, call))
+        const response = await this.answer(vendor, call)
+        const answer = wire(response)
         this.log.add({
             vendor: vendorId,
             kind: "api",
@@ -62,6 +63,7 @@ export class VendorRequestsService {
             signedText: null,
             deliveryId: null,
             failure: null,
+            ...(response.note === undefined ? {} : { note: response.note }),
         })
         this.store.touch()
         return answer

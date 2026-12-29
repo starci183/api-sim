@@ -1,13 +1,19 @@
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
-import { simulationOptionsBase, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import {
+    simulationOptionsBase,
+    simulationVendor,
+    storedDelivery,
+    vendorRecord,
+} from "@tests/fixtures/builders/simulation.builder"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, type Timer } from "@modules/platform/retry"
 import { SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
+import type { SimulationContext, SimulationWebhookOutcome } from "./simulation.contracts"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { WebhookAttemptService, type Tried } from "./webhook-attempt.service"
@@ -15,10 +21,15 @@ import { WebhookSenderService } from "./webhook-sender.service"
 
 const HOOK = "http://127.0.0.1:3000/hook"
 const attempt = { number: 1, at: "2026-01-01T00:00:00.000Z", status: 200, durationMs: 1, responseBody: "" }
-const accepted: Tried = { attempt: { ...attempt, failure: null }, verdict: { ok: true } }
+const accepted: Tried = {
+    attempt: { ...attempt, failure: null },
+    verdict: { ok: true },
+    receipt: { status: 200, body: "taken" },
+}
 const rejected: Tried = {
     attempt: { ...attempt, status: 500, failure: "status" },
     verdict: { ok: false, failure: "status", retry: true },
+    receipt: { status: 500, body: "" },
 }
 
 const build = async () => {
@@ -56,7 +67,7 @@ const build = async () => {
             { provide: WebhookAttemptService, useValue: webhook },
         ],
     }).compile()
-    return { sender: moduleRef.get(WebhookSenderService), record, clock, webhook, timer }
+    return { sender: moduleRef.get(WebhookSenderService), record, clock, webhook, timer, registry }
 }
 
 const event = { type: "thing.made", payload: { id: 1 } }
@@ -147,5 +158,69 @@ describe("WebhookSender retries", () => {
         await expect(sender.replay("dlv_abc")).resolves.toMatchObject({ state: "delivered", attempts: [{}, {}] })
         expect(clock.cancel).toHaveBeenCalledWith(7)
         await expect(sender.replay("none")).rejects.toMatchObject({ code: SimulationErrorCode.NotFound })
+    })
+})
+
+describe("WebhookSender and a vendor that hears of its tries", () => {
+    /** A sender whose vendor keeps every outcome it is told. */
+    const listening = async () => {
+        const built = await build()
+        const heard: Array<SimulationWebhookOutcome> = []
+        const context = mock<SimulationContext<unknown>>()
+        const told: Array<unknown> = []
+        built.registry.get.mockReturnValue(
+            simulationVendor({
+                webhookTried: (outcome, given) => {
+                    heard.push(outcome)
+                    told.push(given)
+                },
+            }),
+        )
+        built.sender.useContexts(() => context)
+        return { ...built, heard, told, context }
+    }
+
+    it("tells the event, the app's own words and whether a retry follows", async () => {
+        const { sender, heard, told, context, clock, webhook } = await listening()
+        webhook.send.mockResolvedValueOnce(rejected)
+
+        sender.emit("sample", event)
+        await sender.settled()
+        await clock.schedule.mock.calls[0]?.[1]()
+
+        expect(heard).toEqual([
+            { event, verdict: rejected.verdict, receipt: { status: 500, body: "" }, isLast: false },
+            { event, verdict: { ok: true }, receipt: { status: 200, body: "taken" }, isLast: true },
+        ])
+        expect(told[0]).toBe(context)
+    })
+
+    it("tells of both copies in duplicate mode, and of a replay", async () => {
+        const { sender, record, heard } = await listening()
+        record.mode = { mode: "duplicate", errorKind: "before", remaining: 1 }
+
+        sender.emit("sample", event)
+        await sender.settled()
+        await sender.replay("dlv_abc")
+
+        expect(heard).toHaveLength(3)
+    })
+})
+
+describe("WebhookSender.dropRetries", () => {
+    it("fails what waits, cancels its retry and leaves the rest", async () => {
+        const { sender, record, clock, webhook } = await build()
+        webhook.send.mockResolvedValue(rejected)
+        sender.emit("sample", event)
+        await sender.settled()
+        record.deliveries = [...record.deliveries, storedDelivery({ id: "dlv_2", state: "sending" })]
+
+        sender.dropRetries("sample")
+
+        expect(record.deliveries.map(({ state, nextAttemptAt }) => [state, nextAttemptAt])).toEqual([
+            ["failed", null],
+            ["sending", null],
+        ])
+        expect(clock.cancel).toHaveBeenCalledWith(7)
     })
 })

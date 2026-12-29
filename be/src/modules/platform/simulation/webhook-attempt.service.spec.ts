@@ -58,6 +58,7 @@ describe("WebhookAttempt", () => {
             address: "127.0.0.1",
         })
         expect(tried).toEqual({
+            receipt: { status: 200, body: "ok" },
             verdict: { ok: true },
             attempt: { number: 1, at: NOW, status: 200, durationMs: 0, failure: null, responseBody: "ok" },
         })
@@ -93,7 +94,7 @@ describe("WebhookAttempt", () => {
         const tried = await subject.send(storedDelivery())
 
         expect(sender.send).not.toHaveBeenCalled()
-        expect(tried.verdict).toEqual({ ok: false, failure: "refused", retry: false })
+        expect(tried).toMatchObject({ verdict: { ok: false, failure: "refused", retry: false }, receipt: null })
     })
 
     it.each([
@@ -107,7 +108,9 @@ describe("WebhookAttempt", () => {
 
         expect(tried.verdict).toEqual({ ok: false, failure, retry: true })
     })
+})
 
+describe("WebhookAttempt with a broken vendor", () => {
     it("logs a signer that throws and gives the delivery up", async () => {
         const { subject, sender, logger } = await build()
         const failure = new Error("bad vendor")
