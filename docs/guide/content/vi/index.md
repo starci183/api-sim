@@ -23,7 +23,7 @@ Tab **Làm thử**:
 
 - Bên trái: chọn việc, điền biểu mẫu, bấm nút của việc đó. Việc do một người làm thì bấm **Đổi** để đóng vai người khác. **Cấp quyền app** chỉ làm được sau khi app đã mở trang đăng nhập của hãng.
 - Hãng chưa có địa chỉ webhook thì trang hỏi ngay tại chỗ (**Lưu địa chỉ**). Google không có ô này.
-- Bên phải: chọn tình huống ([chế độ](./modes.md)): **Bình thường**, **Gửi trùng**, **Chậm 10 giây**, **Lỗi 500**, **Hết hạn token**.
+- Bên phải: chọn cách hãng trả lời ([chế độ](./modes.md)): **Bình thường**, **Gửi trùng**, **Chậm 10 giây**, **Lỗi 500**, **Hết hạn token**.
 - Dưới đó là **App của bạn nhận được**: header, **Thân**, **App trả về** và **Chuỗi đã ký, để so với app**. Khi app trả sai, trang nói lý do, lịch gửi lại và có nút **Gửi lại ngay**.
 - Khi một việc không gửi webhook, dưới nút vừa bấm hiện **Đã xong, không có webhook nào được gửi** kèm lý do, ví dụ chưa có địa chỉ webhook hoặc app chưa đăng ký nhận.
 - **Giờ giả lập và dữ liệu**: **Tốc độ gửi lại**, **Tua 1 giờ**, **Tua 24 giờ**, **Về giờ thật** và nút xoá dữ liệu (ví dụ **Xoá dữ liệu SePay**). Đồng hồ chung cho cả sáu hãng.

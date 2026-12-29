@@ -23,7 +23,7 @@ The **Try it** tab:
 
 - Left: choose an action, fill in the form, press the button of the action. Where a person does it, press **Change** to play someone else. **Grant access** works only after your app has opened the vendor's sign-in page.
 - While a vendor has no webhook address, the page asks for it on the spot (**Save the address**). Google has no such box.
-- Right: choose a scenario ([modes](./modes.md)): **Normal**, **Duplicate**, **10 s slow**, **Error 500**, **Token expired**.
+- Right: choose how the vendor answers ([modes](./modes.md)): **Normal**, **Duplicate**, **10 s slow**, **Error 500**, **Token expired**.
 - Below it, **What your app received**: the headers, the **Body**, the **App's answer** and the **Signed text, to compare with the app**. When your app answers wrongly, the page says why, when it retries, and offers **Send again now**.
 - When an action sends no webhook, **Done, and no webhook was sent** appears under the button you pressed, with the reason, for example no webhook address yet or your app has not subscribed.
 - **Simulated time and data**: **Retry speed**, **1 hour ahead**, **24 hours ahead**, **Back to real time** and the button that clears the data (for example **Clear SePay's data**). All six vendors share the clock.
