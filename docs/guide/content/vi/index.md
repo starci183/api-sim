@@ -8,14 +8,33 @@ api-sim giả lập API, webhook và màn hình của năm hãng: SePay, Meta (F
 - Khoá và token thử, sinh riêng cho mỗi bản chạy.
 - Webhook gửi đến ứng dụng của bạn, ký theo cách của từng hãng.
 - [API điều khiển](./control-api.md) (cần tài khoản) để bài kiểm thử tự động tạo sự kiện, đổi chế độ, tua đồng hồ và đọc nhật ký.
-- Màn hình web để đổi cấu hình và xem nhật ký.
+- Màn hình web để làm thử, đổi cấu hình và xem nhật ký ([trên web](#trên-web)).
+
+## Trên web
+
+Đăng nhập, rồi chọn một người bịa ra để đóng vai (**Đóng vai** ở trang **Người đóng vai**). Menu có:
+
+- **Tổng quan**: việc cần xem, các bước nối app, địa chỉ gọi và webhook của từng hãng, bảng đổi tên miền.
+- Trang của từng hãng, có **Địa chỉ gọi** và hai tab, **Làm thử** và **Cấu hình**.
+- **Nhật ký** (`/logs`): lọc theo loại (**Mọi loại**, **API**, **Webhook**, **Điều khiển**), **Tìm theo đích**, **Hãng** và **Chỉ lỗi**. Bấm một dòng để xem chi tiết; dòng webhook có nút **Gửi lại ngay**.
+- **Kết nối AI** (`/connect`): **Tạo khoá** cho trợ lý AI ([MCP](./mcp.md)).
+
+Tab **Làm thử**:
+
+- Bên trái: chọn việc, điền biểu mẫu, bấm nút của việc đó. Việc do một người làm thì bấm **Đổi** để đóng vai người khác. **Cấp quyền app** chỉ làm được sau khi app đã mở trang đăng nhập của hãng.
+- Hãng chưa có địa chỉ webhook thì trang hỏi ngay tại chỗ (**Lưu địa chỉ**). Google không có ô này.
+- Bên phải: chọn tình huống ([chế độ](./modes.md)): **Bình thường**, **Gửi trùng**, **Chậm 10 giây**, **Lỗi 500**, **Hết hạn token**.
+- Dưới đó là **App của bạn nhận được**: header, **Thân**, **App trả về** và **Chuỗi đã ký, để so với app**. Khi app trả sai, trang nói lý do, lịch gửi lại và có nút **Gửi lại ngay**.
+- Khi một việc không gửi webhook, dưới nút vừa bấm hiện **Đã xong, không có webhook nào được gửi** kèm lý do, ví dụ chưa có địa chỉ webhook hoặc app chưa đăng ký nhận.
+- **Giờ giả lập và dữ liệu**: **Tốc độ gửi lại**, **Tua 1 giờ**, **Tua 24 giờ**, **Về giờ thật** và nút xoá dữ liệu (ví dụ **Xoá dữ liệu SePay**). Đồng hồ chung cho cả năm hãng.
+
+Ứng dụng của bạn mở trang đăng nhập của một hãng thì thấy trang xin quyền giả lập, với **Cho phép** và **Từ chối**.
 
 ## Những gì nó không làm
 
 - Nó không phải dịch vụ của hãng và không gọi đến hãng. Không có giao dịch, tin nhắn hay video thật.
 - Nó không thay cho bước kiểm tra cuối với tài khoản thật. Một số hành vi là **suy đoán**, vì hãng không công bố. Mỗi trang hãng ghi rõ.
 - Nó chỉ có các endpoint ghi trong trang của từng hãng.
-- Màn hình của các hãng chưa hoàn chỉnh. Ở thời điểm viết, chỉ tab cài đặt có nội dung. Việc còn lại làm qua [API điều khiển](./control-api.md).
 - Dữ liệu giả lập không nằm trong cơ sở dữ liệu. Nó nằm trong bộ nhớ và thư mục `.sim/`. PostgreSQL chỉ giữ tài khoản đăng nhập của chính api-sim.
 
 ## Dữ liệu là bịa

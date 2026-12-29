@@ -4,7 +4,7 @@
 
 Lời gọi này cần `$TOKEN`, xem [đăng nhập từ script](./control-api.md#đăng-nhập-từ-script).
 
-Mỗi hãng có một địa chỉ webhook, đặt ở màn hình cài đặt hoặc:
+Mỗi hãng có một địa chỉ webhook, đặt ở tab **Cấu hình** trên trang của hãng (ô **Địa chỉ webhook**) hoặc:
 
 ```sh
 curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/app/sepay \

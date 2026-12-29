@@ -6,18 +6,20 @@ Local address: `http://127.0.0.1:4912`. Public: `https://meta.api-sim.starci.org
 
 ## Settings
 
-| Key                  | Default           | Meaning                                                           |
-| -------------------- | ----------------- | ----------------------------------------------------------------- |
-| `appId`              | `900000000000001` | App id                                                            |
-| `appSecret`          | generated         | Exchanges codes and signs webhooks                                |
-| `verifyToken`        | generated         | Sent in the webhook verification                                  |
-| `pageToken`          | generated         | A sample Page token with every permission, to skip sign-in        |
-| `instagramCommentId` | `id`              | `id` or `comment_id`: field name in the Instagram comment webhook |
+Open **Facebook & Instagram** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.
+
+| Key                  | On screen                      | Default           | Meaning                                                           |
+| -------------------- | ------------------------------ | ----------------- | ----------------------------------------------------------------- |
+| `appId`              | **App ID**                     | `900000000000001` | App id                                                            |
+| `appSecret`          | **App secret**                 | generated         | Exchanges codes and signs webhooks                                |
+| `verifyToken`        | **Verify token**               | generated         | Sent in the webhook verification                                  |
+| `pageToken`          | **Page token**                 | generated         | A sample Page token with every permission, to skip sign-in        |
+| `instagramCommentId` | **Instagram comment id field** | `id`              | `id` or `comment_id`: field name in the Instagram comment webhook |
 
 ## Sign-in and consent
 
 1. Your app opens `GET /v23.0/dialog/oauth?client_id&redirect_uri&state&scope`. The simulator redirects to `<web>/meta/login?request=<id>`.
-2. The person consents with the `sign-in` action (the screen has no allow button yet). The result holds `redirectTo` with a `code` (valid 10 minutes).
+2. On that page, choose who you play, the Pages and the permissions, then press **Allow** (or **Deny**). The browser goes back to `redirect_uri` with a `code` (valid 10 minutes). The page needs you signed in to api-sim. Scripts use the `sign-in` action; its result holds `redirectTo`.
 3. `GET /v23.0/oauth/access_token?client_id&client_secret&redirect_uri&code` returns a user token (1 hour); `grant_type=fb_exchange_token` trades it for a 60 day token.
 4. `GET /v23.0/me/accounts` returns the Page token.
 
@@ -57,22 +59,22 @@ Before any webhook, your app must subscribe fields: `messages`, `message_echoes`
 
 ## Actions
 
-At the time of writing this vendor's screen only has the settings tab. Run the actions below through the API.
+Open **Facebook & Instagram** in the menu, tab **Try it**: choose an action, fill in the form and press the button that carries its name. Where a person does the action, the one you play is shown above the form; press **Change** to play someone else. At the right is **What your app received** ([how to read it](../index.md#in-the-web-app)). Scripts use the API:
 
-| Action `POST /_sim/meta/<name>`    | Body                                                                  | What it does                                                        |
-| ---------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?}` | A customer writes (`picture`: JPEG or PNG up to 1 MB as a data URL) |
-| `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Customer reads; customer blocks                                     |
-| `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | A customer comments                                                 |
-| `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Edit or delete a comment                                            |
-| `posts`                            | `{"message", "platform"?, "image"?, "pageId"?}`                       | Publish a post                                                      |
-| `leads`                            | `{"profileId", "formId"?}`                                            | A customer submits a lead                                           |
-| `sign-in`                          | `{"requestId", "allow", "profileId"?, "pageIds"?, "scopes"?}`         | Allow or refuse sign-in                                             |
-| `verify`                           | `{}`                                                                  | Run the webhook verification                                        |
+| Button on screen                          | Action `POST /_sim/meta/<name>`    | Body                                                                  | What it does                                                        |
+| ----------------------------------------- | ---------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **Send a message**                        | `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?}` | A customer writes (`picture`: JPEG or PNG up to 1 MB as a data URL) |
+| **Read the messages**, **Block the Page** | `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Customer reads; customer blocks                                     |
+| **Comment**                               | `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | A customer comments                                                 |
+| **Edit a comment**, **Delete a comment**  | `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Edit or delete a comment                                            |
+| **Publish a post**                        | `posts`                            | `{"message", "platform"?, "image"?, "pageId"?}`                       | Publish a post                                                      |
+| **Fill in a lead form**                   | `leads`                            | `{"profileId", "formId"?}`                                            | A customer submits a lead                                           |
+| **Grant access**                          | `sign-in`                          | `{"requestId", "allow", "profileId"?, "pageIds"?, "scopes"?}`         | Allow or refuse sign-in                                             |
+| **Verify the webhook**                    | `verify`                           | `{}`                                                                  | Run the webhook verification                                        |
 
 ## Send a real picture
 
-A customer can send your own picture: the field `picture` is a data URL of a JPEG or PNG of at most 1 MB. Set `image: true` with it. Without `picture` a sample picture is used. Your app must subscribe `messages` first.
+A customer can send your own picture: the field `picture` is a data URL of a JPEG or PNG of at most 1 MB. Set `image: true` with it. Without `picture` a sample picture is used. On screen: choose **Send a message**, tick **Add a sample picture**, then **Choose a picture** under **Your own picture**. Your app must subscribe `messages` first.
 
 ```sh
 (printf '{"profileId":"p-an","image":true,"picture":"data:image/jpeg;base64,'; base64 < photo.jpg | tr -d '\n'; printf '"}') \

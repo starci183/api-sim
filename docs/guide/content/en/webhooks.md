@@ -4,7 +4,7 @@
 
 This call needs `$TOKEN`, see [sign in from a script](./control-api.md#sign-in-from-a-script).
 
-Each vendor has one webhook address, set on the settings screen or with:
+Each vendor has one webhook address, set on the **Settings** tab of the vendor's page (**Webhook address**) or with:
 
 ```sh
 curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/app/sepay \

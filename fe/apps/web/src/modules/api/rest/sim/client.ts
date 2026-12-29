@@ -1,6 +1,7 @@
 import axios from "axios"
 import type { z } from "zod"
 import { authClient } from "@/modules/auth"
+import { NO_ANSWER } from "@/modules/config"
 import { readerToken } from "@/modules/reader"
 
 /** A refused or unanswered call of the control API, with the server's own code and sentence. */
@@ -24,9 +25,11 @@ export interface SimulationCall<Answer> {
     readonly body?: unknown
     /** The door is open to everyone and reads no session, so none is asked for. */
     readonly isPublic?: boolean
+    /** Set for a call that answers only after webhooks had their answer; else the wait of an ordinary call. */
+    readonly timeoutMs?: number
 }
 
-/** How long a control call may wait; the slow mode delays the vendors, never this API. */
+/** How long an ordinary control call may wait; the slow mode delays the vendors, never this API. */
 const TIMEOUT_MS = 20_000
 
 /** The body of a refusal. */
@@ -42,13 +45,21 @@ const isProblem = (value: unknown): value is ProblemBody =>
 const http = axios.create({ baseURL: "/_sim", timeout: TIMEOUT_MS, validateStatus: () => true })
 
 /** Sends one call, with the reader's access token when there is one. */
-const send = (call: SimulationCall<unknown>, token: string | undefined) =>
-    http.request<unknown>({
+const send = async (call: SimulationCall<unknown>, token: string | undefined) => {
+    const request = {
         method: call.method,
         url: call.path,
+        ...(call.timeoutMs === undefined ? {} : { timeout: call.timeoutMs }),
         ...(token === undefined ? {} : { headers: { Authorization: `Bearer ${token}` } }),
         ...(call.body === undefined ? {} : { data: call.body }),
-    })
+    }
+    try {
+        return await http.request<unknown>(request)
+    } catch {
+        // every status is an answer, so only a lost connection or a wait that ran out comes here
+        throw new SimulationApiError(NO_ANSWER, "")
+    }
+}
 
 /**
  * Sends the call as the signed-in reader. A 401 renews the access token once and sends again; a second 401 ends the
@@ -77,5 +88,10 @@ export const callSimulation = async <Answer>(call: SimulationCall<Answer>): Prom
     const value: unknown = response.data === "" ? null : response.data
     if (response.status >= 200 && response.status < 300) return call.answer.parse(value)
     if (isProblem(value)) throw new SimulationApiError(String(value.code), String(value.message))
-    throw new SimulationApiError(`http_${response.status}`, String(response.status))
+    // a server error without the API's own body is the forwarding server speaking: the API itself did not answer
+    const isForwarderAlone = response.status >= 500
+    throw new SimulationApiError(
+        isForwarderAlone ? NO_ANSWER : `http_${response.status}`,
+        isForwarderAlone ? "" : String(response.status),
+    )
 }

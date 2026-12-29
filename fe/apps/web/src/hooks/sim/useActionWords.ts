@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { PROFILES_SOURCE } from "@/modules/action-form"
+import { megabytesOf, PROFILES_SOURCE } from "@/modules/action-form"
 import type { VendorId } from "@/modules/config"
 import type {
     SimulationAction,
@@ -73,6 +73,7 @@ export const useActionWords = (
             minimum: field.minimum ?? 0,
             maximum: field.maximum ?? 0,
             maxLength: field.maxLength ?? 0,
+            megabytes: megabytesOf(field.maxLength ?? 0),
         })
     }
     return {

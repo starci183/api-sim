@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useIsPhone, useIsVendorDown, useVendorControls } from "@/hooks/sim"
+import { useIsBenchNarrow, useIsVendorDown, useVendorControls } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
 import { VENDOR_COMPANIES, type VendorId } from "@/modules/config"
 import type { SimulationMode } from "@/modules/types"
@@ -17,14 +17,19 @@ type VendorScenarioProps = { readonly vendor: VendorId }
 export const VendorScenario = (props: VendorScenarioProps): ReactElement | null => {
     const t = useTranslations("workbench.scenario")
     const modes = useTranslations("app.modes")
+    const general = useTranslations("app.toast")
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
-    const isPhone = useIsPhone()
+    const isNarrow = useIsBenchNarrow()
     const controls = useVendorControls(props.vendor)
     const vendor = VENDOR_COMPANIES[props.vendor]
     const noticeOf = (): ScenarioNotice | null => {
         if (controls.problem !== null) {
-            return { tone: "negative", title: t("failed"), description: controls.problem.message }
+            return {
+                tone: "negative",
+                title: t("failed"),
+                description: controls.problem.message || general("defaultHint"),
+            }
         }
         return controls.isSpoiled
             ? {
@@ -70,8 +75,8 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
                     { id: "after", label: t("after") },
                 ],
                 notice: noticeOf(),
-                isFolded: isPhone || controls.slot.isLoading === true,
-                isPhone,
+                isFolded: isNarrow || controls.slot.isLoading === true,
+                isNarrow,
             }}
             on={{
                 mode: (value) => {

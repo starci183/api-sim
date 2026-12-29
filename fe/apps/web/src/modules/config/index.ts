@@ -12,6 +12,7 @@ export {
 } from "./vendors"
 export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"
 export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
+export { NO_ANSWER, WEBHOOK_WAIT_MS } from "./waits"
 export { MCP_KEY_LIMIT, MCP_KEY_NAME_MAX, MCP_SERVER_NAME, MCP_TOOL_NAMES } from "./mcp"
 
 const read = (value: string | undefined, fallback: string): string =>

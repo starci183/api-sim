@@ -67,6 +67,7 @@ export type ActionProblem =
     | "tooSmall"
     | "tooLarge"
     | "tooLong"
+    | "tooBig"
     | "notATime"
     | "endBeforeStart"
     | "mixedTimes"

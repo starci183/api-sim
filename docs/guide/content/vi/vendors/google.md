@@ -6,14 +6,16 @@ Giả lập đăng nhập OAuth/OpenID, Calendar, Drive và Sheets của Google.
 
 ## Cài đặt
 
-| Khoá           | Mặc định | Ý nghĩa                    |
-| -------------- | -------- | -------------------------- |
-| `clientId`     | sinh sẵn | Id ứng dụng (`sim_gc_...`) |
-| `clientSecret` | sinh sẵn | Bí mật (`sim_gs_...`)      |
+Mở **Google** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Ô **Địa chỉ webhook** không dùng cho Google: thông báo đi đến địa chỉ app đưa khi tạo kênh watch.
+
+| Khoá           | Trên màn hình     | Mặc định | Ý nghĩa                    |
+| -------------- | ----------------- | -------- | -------------------------- |
+| `clientId`     | **Client ID**     | sinh sẵn | Id ứng dụng (`sim_gc_...`) |
+| `clientSecret` | **Client Secret** | sinh sẵn | Bí mật (`sim_gs_...`)      |
 
 ## Đăng nhập và cấp quyền
 
-`GET /o/oauth2/v2/auth` (`client_id`, `redirect_uri`, `response_type=code`, `scope`, `state`, `access_type=offline`, `code_challenge` S256, `nonce`) chuyển đến `<web>/google/consent?request=<id>`. Đồng ý bằng hành động `sign-in` (màn hình chưa có nút). `POST /token` đổi mã lấy `access_token` (3599 giây); `refresh_token` chỉ có khi `access_type=offline`, `id_token` khi có scope `openid`. `POST /revoke` thu hồi.
+`GET /o/oauth2/v2/auth` (`client_id`, `redirect_uri`, `response_type=code`, `scope`, `state`, `access_type=offline`, `code_challenge` S256, `nonce`) chuyển đến `<web>/google/consent?request=<id>`. Trên trang đó, chọn người đóng vai và quyền, rồi bấm **Cho phép** hoặc **Từ chối** (cần đã đăng nhập api-sim); script thì dùng hành động `sign-in`. `POST /token` đổi mã lấy `access_token` (3599 giây); `refresh_token` chỉ có khi `access_type=offline`, `id_token` khi có scope `openid`. `POST /revoke` thu hồi.
 
 ## Endpoint
 
@@ -43,15 +45,15 @@ Google không gửi thân. Thông báo có các header `x-goog-channel-id`, `x-g
 
 ## Hành động
 
-Ở thời điểm viết, màn hình của hãng này chỉ có tab cài đặt. Làm các hành động dưới đây bằng API.
+Mở **Google** trên menu, tab **Làm thử**: chọn việc, điền biểu mẫu rồi bấm nút mang tên việc đó. Việc nào do một người làm thì tên người đang đóng vai hiện ở trên biểu mẫu, bấm **Đổi** để đổi người. Bên phải là **App của bạn nhận được** ([cách đọc](../index.md#trên-web)). Script thì dùng API:
 
-| Hành động `POST /_sim/google/<tên>` | Thân                                                       | Việc làm                            |
-| ----------------------------------- | ---------------------------------------------------------- | ----------------------------------- |
-| `sign-in`                           | `{"requestId", "allow", "profileId"?, "scopes"?}`          | Đồng ý đăng nhập                    |
-| `events`                            | `{"calendarId", "eventId"?, "summary"?, "start"?, "end"?}` | Tạo hoặc sửa sự kiện như người dùng |
-| `events-delete`                     | `{"calendarId", "eventId"}`                                | Huỷ sự kiện                         |
-| `cells`                             | `{"spreadsheetId", "tab", "row", "column", "value"}`       | Gõ vào ô                            |
-| `files`, `files-delete`             | `{"profileId", "name", "text"}` / `{"fileId"}`             | Thêm, xoá tệp                       |
+| Nút trên màn hình        | Hành động `POST /_sim/google/<tên>` | Thân                                                       | Việc làm                            |
+| ------------------------ | ----------------------------------- | ---------------------------------------------------------- | ----------------------------------- |
+| **Cấp quyền app**        | `sign-in`                           | `{"requestId", "allow", "profileId"?, "scopes"?}`          | Đồng ý đăng nhập                    |
+| **Đặt lịch hẹn**         | `events`                            | `{"calendarId", "eventId"?, "summary"?, "start"?, "end"?}` | Tạo hoặc sửa sự kiện như người dùng |
+| **Huỷ lịch hẹn**         | `events-delete`                     | `{"calendarId", "eventId"}`                                | Huỷ sự kiện                         |
+| **Sửa trang tính**       | `cells`                             | `{"spreadsheetId", "tab", "row", "column", "value"}`       | Gõ vào ô                            |
+| **Tạo tệp**, **Xoá tệp** | `files`, `files-delete`             | `{"profileId", "name", "text"}` / `{"fileId"}`             | Thêm, xoá tệp                       |
 
 ## Ví dụ từ token đến webhook
 

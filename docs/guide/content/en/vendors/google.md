@@ -6,14 +6,16 @@ Local address: `http://127.0.0.1:4913`. Public: `https://google.api-sim.starci.o
 
 ## Settings
 
-| Key            | Default   | Meaning                      |
-| -------------- | --------- | ---------------------------- |
-| `clientId`     | generated | Client id (`sim_gc_...`)     |
-| `clientSecret` | generated | Client secret (`sim_gs_...`) |
+Open **Google** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The **Webhook address** field is not used by Google: notices go to the address your app gives when it creates a watch channel.
+
+| Key            | On screen         | Default   | Meaning                      |
+| -------------- | ----------------- | --------- | ---------------------------- |
+| `clientId`     | **Client ID**     | generated | Client id (`sim_gc_...`)     |
+| `clientSecret` | **Client secret** | generated | Client secret (`sim_gs_...`) |
 
 ## Sign-in and consent
 
-`GET /o/oauth2/v2/auth` (`client_id`, `redirect_uri`, `response_type=code`, `scope`, `state`, `access_type=offline`, `code_challenge` S256, `nonce`) redirects to `<web>/google/consent?request=<id>`. Consent with the `sign-in` action (the screen has no button yet). `POST /token` exchanges the code for an `access_token` (3599 seconds); `refresh_token` only with `access_type=offline`, `id_token` with the `openid` scope. `POST /revoke` revokes.
+`GET /o/oauth2/v2/auth` (`client_id`, `redirect_uri`, `response_type=code`, `scope`, `state`, `access_type=offline`, `code_challenge` S256, `nonce`) redirects to `<web>/google/consent?request=<id>`. On that page, choose who you play and the permissions, then press **Allow** or **Deny** (you must be signed in to api-sim); scripts use the `sign-in` action. `POST /token` exchanges the code for an `access_token` (3599 seconds); `refresh_token` only with `access_type=offline`, `id_token` with the `openid` scope. `POST /revoke` revokes.
 
 ## Endpoints
 
@@ -43,15 +45,15 @@ Google sends no body. A notice has the headers `x-goog-channel-id`, `x-goog-chan
 
 ## Actions
 
-At the time of writing this vendor's screen only has the settings tab. Run the actions below through the API.
+Open **Google** in the menu, tab **Try it**: choose an action, fill in the form and press the button that carries its name. Where a person does the action, the one you play is shown above the form; press **Change** to play someone else. At the right is **What your app received** ([how to read it](../index.md#in-the-web-app)). Scripts use the API:
 
-| Action `POST /_sim/google/<name>` | Body                                                       | What it does                            |
-| --------------------------------- | ---------------------------------------------------------- | --------------------------------------- |
-| `sign-in`                         | `{"requestId", "allow", "profileId"?, "scopes"?}`          | Allow sign-in                           |
-| `events`                          | `{"calendarId", "eventId"?, "summary"?, "start"?, "end"?}` | Create or change an event as the person |
-| `events-delete`                   | `{"calendarId", "eventId"}`                                | Cancel an event                         |
-| `cells`                           | `{"spreadsheetId", "tab", "row", "column", "value"}`       | Type in a cell                          |
-| `files`, `files-delete`           | `{"profileId", "name", "text"}` / `{"fileId"}`             | Add or delete a file                    |
+| Button on screen                     | Action `POST /_sim/google/<name>` | Body                                                       | What it does                            |
+| ------------------------------------ | --------------------------------- | ---------------------------------------------------------- | --------------------------------------- |
+| **Grant access**                     | `sign-in`                         | `{"requestId", "allow", "profileId"?, "scopes"?}`          | Allow sign-in                           |
+| **Save an event**                    | `events`                          | `{"calendarId", "eventId"?, "summary"?, "start"?, "end"?}` | Create or change an event as the person |
+| **Cancel an event**                  | `events-delete`                   | `{"calendarId", "eventId"}`                                | Cancel an event                         |
+| **Edit a sheet**                     | `cells`                           | `{"spreadsheetId", "tab", "row", "column", "value"}`       | Type in a cell                          |
+| **Create a file**, **Delete a file** | `files`, `files-delete`           | `{"profileId", "name", "text"}` / `{"fileId"}`             | Add or delete a file                    |
 
 ## Example from token to webhook
 

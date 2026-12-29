@@ -6,16 +6,18 @@ Giả lập Zalo Official Account và tin mẫu (template) của Zalo. OA mẫu 
 
 ## Cài đặt
 
-| Khoá              | Mặc định | Ý nghĩa                                      |
-| ----------------- | -------- | -------------------------------------------- |
-| `appId`           | sinh sẵn | Id ứng dụng (`sim_za_...`)                   |
-| `appSecret`       | sinh sẵn | Gửi trong header `secret_key` (`sim_zs_...`) |
-| `oaSecretKey`     | sinh sẵn | Ký webhook (`sim_zk_...`)                    |
-| `signaturePrefix` | `true`   | Có `mac=` trước chữ ký                       |
+Mở **Zalo** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Địa chỉ nhận webhook nằm ở ô **Địa chỉ webhook**; để trống thì không gửi gì.
+
+| Khoá              | Trên màn hình          | Mặc định | Ý nghĩa                                      |
+| ----------------- | ---------------------- | -------- | -------------------------------------------- |
+| `appId`           | **App ID**             | sinh sẵn | Id ứng dụng (`sim_za_...`)                   |
+| `appSecret`       | **Secret Key của app** | sinh sẵn | Gửi trong header `secret_key` (`sim_zs_...`) |
+| `oaSecretKey`     | **OA Secret Key**      | sinh sẵn | Ký webhook (`sim_zk_...`)                    |
+| `signaturePrefix` | **Tiền tố chữ ký**     | `true`   | Có `mac=` trước chữ ký                       |
 
 ## Đăng nhập và cấp quyền
 
-`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) chuyển đến `<web>/zalo/permission?request=<id>`. Đồng ý bằng hành động `sign-in`; chuyển về có `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) đổi mã hoặc `refresh_token` lấy `access_token` (`expires_in` `90000`). Mỗi `refresh_token` chỉ dùng một lần, sống 3 tháng. API gửi token ở header `access_token`.
+`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) chuyển đến `<web>/zalo/permission?request=<id>`. Trên trang đó bấm **Cho phép** hoặc **Từ chối** (cần đã đăng nhập api-sim); script thì dùng hành động `sign-in`. Chuyển về có `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) đổi mã hoặc `refresh_token` lấy `access_token` (`expires_in` `90000`). Mỗi `refresh_token` chỉ dùng một lần, sống 3 tháng. API gửi token ở header `access_token`.
 
 ## Endpoint
 
@@ -43,18 +45,18 @@ Thân có `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `event_n
 
 ## Hành động
 
-Ở thời điểm viết, màn hình của hãng này chỉ có tab cài đặt. Làm các hành động dưới đây bằng API.
+Mở **Zalo** trên menu, tab **Làm thử**: chọn việc, điền biểu mẫu rồi bấm nút mang tên việc đó. Việc nào do một người làm thì tên người đang đóng vai hiện ở trên biểu mẫu, bấm **Đổi** để đổi người. Bên phải là **App của bạn nhận được** ([cách đọc](../index.md#trên-web)). Script thì dùng API:
 
-| Hành động `POST /_sim/zalo/<tên>` | Thân                                          | Việc làm                                                             |
-| --------------------------------- | --------------------------------------------- | -------------------------------------------------------------------- |
-| `sign-in`                         | `{"requestId", "allow"}`                      | Đồng ý cấp quyền                                                     |
-| `messages`                        | `{"profileId", "kind"?, "text"?, "picture"?}` | Khách nhắn; `kind` là `text`, `image`, `sticker`, `file`, `location` |
-| `follow`                          | `{"profileId", "following"?}`                 | Theo dõi hoặc bỏ                                                     |
-| `template-delivered`              | `{"messageId"}`                               | Đánh dấu tin mẫu đã đến                                              |
+| Nút trên màn hình  | Hành động `POST /_sim/zalo/<tên>` | Thân                                          | Việc làm                                                             |
+| ------------------ | --------------------------------- | --------------------------------------------- | -------------------------------------------------------------------- |
+| **Cấp quyền app**  | `sign-in`                         | `{"requestId", "allow"}`                      | Đồng ý cấp quyền                                                     |
+| **Khách nhắn tin** | `messages`                        | `{"profileId", "kind"?, "text"?, "picture"?}` | Khách nhắn; `kind` là `text`, `image`, `sticker`, `file`, `location` |
+| **Quan tâm OA**    | `follow`                          | `{"profileId", "following"?}`                 | Theo dõi hoặc bỏ                                                     |
+| **Báo tin đã tới** | `template-delivered`              | `{"messageId"}`                               | Đánh dấu tin mẫu đã đến                                              |
 
 ## Gửi ảnh thật
 
-Khách có thể gửi ảnh của bạn: trường `picture` là data URL của ảnh JPEG hoặc PNG, tối đa 1 MB. Phải đặt kèm `kind: image`. Bỏ `picture` thì giả lập dùng ảnh mẫu.
+Khách có thể gửi ảnh của bạn: trường `picture` là data URL của ảnh JPEG hoặc PNG, tối đa 1 MB. Phải đặt kèm `kind: image`. Bỏ `picture` thì giả lập dùng ảnh mẫu. Trên màn hình: chọn **Khách nhắn tin**, **Loại tin** là **Ảnh**, rồi **Chọn ảnh** ở mục **Ảnh của bạn**.
 
 ```sh
 (printf '{"profileId":"p-an","kind":"image","picture":"data:image/jpeg;base64,'; base64 < photo.jpg | tr -d '\n'; printf '"}') \

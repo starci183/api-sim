@@ -242,7 +242,13 @@ export const ProfileChooserBase = (props: ProfileChooserBaseProps): ReactElement
                 isOpen={view.isRemoving}
                 onOpenChange={(isOpen) => (isOpen ? undefined : on.close())}
                 onConfirm={on.remove}
-            />
+            >
+                {view.problem === "" ? null : (
+                    <Text tone="danger" live="assertive">
+                        {view.problem}
+                    </Text>
+                )}
+            </AlertDialog>
         </Page>
     )
 }

@@ -6,16 +6,18 @@ Giả lập cổng báo số dư ngân hàng của SePay: danh sách giao dịch
 
 ## Cài đặt
 
-| Khoá                 | Mặc định | Ý nghĩa                                             |
-| -------------------- | -------- | --------------------------------------------------- |
-| `apiToken`           | sinh sẵn | Token Bearer để gọi API (`sim_sepay_...`)           |
-| `authMode`           | `apikey` | `none`, `apikey` hoặc `hmac`: cách xác thực webhook |
-| `webhookApiKey`      | sinh sẵn | Dùng khi `apikey`                                   |
-| `webhookSecret`      | sinh sẵn | Dùng khi `hmac`                                     |
-| `eventType`          | `all`    | `all`, `in`, `out`: loại giao dịch được báo         |
-| `codePrefix`         | `DH`     | Tiền tố mã thanh toán tìm trong nội dung            |
-| `skipWithoutCode`    | `false`  | Không báo nếu không có mã                           |
-| `retryOnServerError` | `false`  | Gửi lại khi trả mã khác 2xx                         |
+Mở **SePay** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Địa chỉ nhận webhook nằm ở ô **Địa chỉ webhook**; để trống thì không gửi gì.
+
+| Khoá                 | Trên màn hình                         | Mặc định | Ý nghĩa                                             |
+| -------------------- | ------------------------------------- | -------- | --------------------------------------------------- |
+| `apiToken`           | **API Token**                         | sinh sẵn | Token Bearer để gọi API (`sim_sepay_...`)           |
+| `authMode`           | **Kiểu xác thực webhook**             | `apikey` | `none`, `apikey` hoặc `hmac`: cách xác thực webhook |
+| `webhookApiKey`      | **API Key của webhook**               | sinh sẵn | Dùng khi `apikey`                                   |
+| `webhookSecret`      | **Secret Key của webhook**            | sinh sẵn | Dùng khi `hmac`                                     |
+| `eventType`          | **Loại giao dịch gửi về**             | `all`    | `all`, `in`, `out`: loại giao dịch được báo         |
+| `codePrefix`         | **Tiền tố mã thanh toán**             | `DH`     | Tiền tố mã thanh toán tìm trong nội dung            |
+| `skipWithoutCode`    | **Bỏ qua khi không có mã thanh toán** | `false`  | Không báo nếu không có mã                           |
+| `retryOnServerError` | **Gửi lại khi app trả lỗi**           | `false`  | Gửi lại khi trả mã khác 2xx                         |
 
 ## Đăng nhập và cấp quyền
 
@@ -43,11 +45,13 @@ Thân có `id`, `gateway`, `transactionDate` (giờ Việt Nam), `accountNumber`
 
 ## Hành động
 
-Ở thời điểm viết, màn hình của hãng này chỉ có tab cài đặt. Làm các hành động dưới đây bằng API.
+Mở **SePay** trên menu, tab **Làm thử**: điền biểu mẫu chuyển khoản rồi bấm **Chuyển khoản**. Bên phải là **App của bạn nhận được** ([cách đọc](../index.md#trên-web)). Script thì dùng API:
 
-| Hành động `POST /_sim/sepay/<tên>` | Thân                                                             | Việc làm                                                               |
-| ---------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `transfers`                        | `{"amount", "content", "accountId"?, "direction"?: "in"\|"out"}` | Tạo một giao dịch. Tài khoản mẫu: id `1` (Vietcombank) và `2` (MBBank) |
+| Nút trên màn hình | Hành động `POST /_sim/sepay/<tên>` | Thân                                                             | Việc làm                                                               |
+| ----------------- | ---------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Chuyển khoản**  | `transfers`                        | `{"amount", "content", "accountId"?, "direction"?: "in"\|"out"}` | Tạo một giao dịch. Tài khoản mẫu: id `1` (Vietcombank) và `2` (MBBank) |
+
+Khi chưa có **Địa chỉ webhook**, trang SePay hỏi địa chỉ ngay tại chỗ (**Lưu địa chỉ**). Các lần chuyển khoản vẫn được ghi và nằm ở **Giao dịch gần đây**.
 
 ## Ví dụ từ token đến webhook
 

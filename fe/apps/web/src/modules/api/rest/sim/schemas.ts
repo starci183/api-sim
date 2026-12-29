@@ -87,6 +87,7 @@ export const logPage: z.ZodType<SimulationLogPage> = z.object({
         }),
     ),
     last: z.number(),
+    run: z.string().optional(),
 })
 
 /** One profile. */

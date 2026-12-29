@@ -6,18 +6,20 @@ Giả lập Graph API cho Facebook Login, Page, Messenger, Instagram và lead fo
 
 ## Cài đặt
 
-| Khoá                 | Mặc định          | Ý nghĩa                                                              |
-| -------------------- | ----------------- | -------------------------------------------------------------------- |
-| `appId`              | `900000000000001` | Id ứng dụng                                                          |
-| `appSecret`          | sinh sẵn          | Đổi mã lấy token và ký webhook                                       |
-| `verifyToken`        | sinh sẵn          | Gửi trong lời xác minh webhook                                       |
-| `pageToken`          | sinh sẵn          | Page token mẫu có mọi quyền, dùng khi chưa muốn làm đăng nhập        |
-| `instagramCommentId` | `id`              | `id` hoặc `comment_id`: tên trường trong webhook bình luận Instagram |
+Mở **Facebook & Instagram** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Địa chỉ nhận webhook nằm ở ô **Địa chỉ webhook**; để trống thì không gửi gì.
+
+| Khoá                 | Trên màn hình                         | Mặc định          | Ý nghĩa                                                              |
+| -------------------- | ------------------------------------- | ----------------- | -------------------------------------------------------------------- |
+| `appId`              | **App ID**                            | `900000000000001` | Id ứng dụng                                                          |
+| `appSecret`          | **App Secret**                        | sinh sẵn          | Đổi mã lấy token và ký webhook                                       |
+| `verifyToken`        | **Verify Token**                      | sinh sẵn          | Gửi trong lời xác minh webhook                                       |
+| `pageToken`          | **Token của Trang**                   | sinh sẵn          | Page token mẫu có mọi quyền, dùng khi chưa muốn làm đăng nhập        |
+| `instagramCommentId` | **Tên trường mã bình luận Instagram** | `id`              | `id` hoặc `comment_id`: tên trường trong webhook bình luận Instagram |
 
 ## Đăng nhập và cấp quyền
 
 1. Ứng dụng mở `GET /v23.0/dialog/oauth?client_id&redirect_uri&state&scope`. Giả lập chuyển đến `<web>/meta/login?request=<id>`.
-2. Người dùng đồng ý bằng hành động `sign-in` (màn hình chưa có nút đồng ý). Kết quả có `redirectTo` chứa `code` (sống 10 phút).
+2. Trên trang đó, chọn người đóng vai, Trang và quyền, rồi bấm **Cho phép** (hoặc **Từ chối**). Trình duyệt về `redirect_uri` kèm `code` (sống 10 phút). Trang này cần bạn đã đăng nhập api-sim. Script thì dùng hành động `sign-in`; kết quả có `redirectTo`.
 3. `GET /v23.0/oauth/access_token?client_id&client_secret&redirect_uri&code` trả user token (1 giờ); `grant_type=fb_exchange_token` đổi lấy token 60 ngày.
 4. `GET /v23.0/me/accounts` trả Page token.
 
@@ -57,22 +59,22 @@ Trước khi có webhook, ứng dụng phải đăng ký trường: `messages`, 
 
 ## Hành động
 
-Ở thời điểm viết, màn hình của hãng này chỉ có tab cài đặt. Làm các hành động dưới đây bằng API.
+Mở **Facebook & Instagram** trên menu, tab **Làm thử**: chọn việc, điền biểu mẫu rồi bấm nút mang tên việc đó. Việc nào do một người làm thì tên người đang đóng vai hiện ở trên biểu mẫu, bấm **Đổi** để đổi người. Bên phải là **App của bạn nhận được** ([cách đọc](../index.md#trên-web)). Script thì dùng API:
 
-| Hành động `POST /_sim/meta/<tên>`  | Thân                                                                  | Việc làm                                                           |
-| ---------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?}` | Khách nhắn tin (`picture`: ảnh JPEG/PNG tối đa 1 MB dạng data URL) |
-| `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Khách đọc; khách chặn                                              |
-| `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | Khách bình luận                                                    |
-| `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Sửa, xoá bình luận                                                 |
-| `posts`                            | `{"message", "platform"?, "image"?, "pageId"?}`                       | Đăng bài                                                           |
-| `leads`                            | `{"profileId", "formId"?}`                                            | Khách gửi lead                                                     |
-| `sign-in`                          | `{"requestId", "allow", "profileId"?, "pageIds"?, "scopes"?}`         | Đồng ý hoặc từ chối đăng nhập                                      |
-| `verify`                           | `{}`                                                                  | Gọi xác minh webhook                                               |
+| Nút trên màn hình                    | Hành động `POST /_sim/meta/<tên>`  | Thân                                                                  | Việc làm                                                           |
+| ------------------------------------ | ---------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Khách nhắn tin**                   | `messages`                         | `{"profileId", "text", "platform"?, "image"?, "picture"?, "pageId"?}` | Khách nhắn tin (`picture`: ảnh JPEG/PNG tối đa 1 MB dạng data URL) |
+| **Đã đọc tin**, **Chặn Trang**       | `read`, `block`                    | `{"conversationId", "blocked"?}`                                      | Khách đọc; khách chặn                                              |
+| **Khách bình luận**                  | `comments`                         | `{"postId", "profileId", "message", "parentId"?}`                     | Khách bình luận                                                    |
+| **Sửa bình luận**, **Xoá bình luận** | `comments-edit`, `comments-delete` | `{"commentId", "message"?}`                                           | Sửa, xoá bình luận                                                 |
+| **Trang đăng bài**                   | `posts`                            | `{"message", "platform"?, "image"?, "pageId"?}`                       | Đăng bài                                                           |
+| **Gửi biểu mẫu**                     | `leads`                            | `{"profileId", "formId"?}`                                            | Khách gửi lead                                                     |
+| **Cấp quyền app**                    | `sign-in`                          | `{"requestId", "allow", "profileId"?, "pageIds"?, "scopes"?}`         | Đồng ý hoặc từ chối đăng nhập                                      |
+| **Xác minh webhook**                 | `verify`                           | `{}`                                                                  | Gọi xác minh webhook                                               |
 
 ## Gửi ảnh thật
 
-Khách có thể gửi ảnh của bạn: trường `picture` là data URL của ảnh JPEG hoặc PNG, tối đa 1 MB. Phải đặt kèm `image: true`. Bỏ `picture` thì giả lập dùng ảnh mẫu. Ứng dụng phải đăng ký trường `messages` trước.
+Khách có thể gửi ảnh của bạn: trường `picture` là data URL của ảnh JPEG hoặc PNG, tối đa 1 MB. Phải đặt kèm `image: true`. Bỏ `picture` thì giả lập dùng ảnh mẫu. Trên màn hình: chọn **Khách nhắn tin**, bật **Gửi kèm ảnh mẫu**, rồi **Chọn ảnh** ở mục **Ảnh của bạn**. Ứng dụng phải đăng ký trường `messages` trước.
 
 ```sh
 (printf '{"profileId":"p-an","image":true,"picture":"data:image/jpeg;base64,'; base64 < photo.jpg | tr -d '\n'; printf '"}') \

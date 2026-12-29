@@ -1,6 +1,6 @@
 # Modes
 
-Each vendor has its own mode, so you can test a failing or slow vendor.
+Each vendor has its own mode, so you can test a failing or slow vendor. In the web app, choose it on the vendor's **Try it** tab: **Normal**, **Duplicate**, **10 s slow**, **Error 500**, **Token expired**. Choose **Next time only** or **Until changed**; **Back to normal** turns it off.
 
 | Mode        | API calls from your app               | Webhooks                           |
 | ----------- | ------------------------------------- | ---------------------------------- |
