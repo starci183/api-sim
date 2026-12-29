@@ -609,7 +609,8 @@
       "copy": "Chép câu",
       "first": "Giả lập khách chuyển 250.000 đ, nội dung DH1042",
       "second": "Cho SePay gửi trùng webhook một lần",
-      "third": "Vì sao webhook vừa rồi không tới app của tôi?"
+      "third": "Vì sao webhook vừa rồi không tới app của tôi?",
+      "fourth": "Chạy tình huống khách mua hàng ở Zalo, rồi cho biết app của tôi trả lời thế nào"
     },
     "tools": {
       "title": "AI làm được những gì",
@@ -629,7 +630,11 @@
         "replay_webhook": "Gửi lại một lần gửi",
         "move_clock": "Tua đồng hồ tới, hoặc về giờ thật",
         "create_profile": "Thêm một người bịa ra",
-        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài"
+        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài",
+        "list_scenarios": "Các tình huống có sẵn ở từng hãng, kèm từng bước",
+        "play_scenario": "Chạy một tình huống, ví dụ khách hỏi size rồi đặt hàng trên Zalo",
+        "read_scenario_run": "Tình huống đang chạy tới bước nào, app có nhận và trả lời không",
+        "stop_scenario_run": "Dừng tình huống đang chạy"
       }
     },
     "firstRun": {
