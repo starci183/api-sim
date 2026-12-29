@@ -2,31 +2,31 @@
 
 Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` cần `Authorization: Bearer <access token>`. Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok` hoặc `zalo`.
 
-| Phương thức và đường dẫn            | Thân hoặc tham số                                      | Tác dụng                                                                                |
-| ----------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `GET /_sim/health`                  |                                                        | `{"status":"ok","version":...}` (không cần token)                                       |
-| `GET /_sim/origins`                 |                                                        | Bảng địa chỉ thật sang giả lập                                                          |
-| `GET /_sim/vendors`                 |                                                        | Các hãng: địa chỉ, chế độ, tốc độ, webhook                                              |
-| `GET /_sim/state/<vendor>`          |                                                        | Cài đặt (khoá hiện rõ), `fields`, dữ liệu, `deliveries`                                 |
-| `PUT /_sim/app/<vendor>`            | `{"webhookUrl"?, "values"?}`                           | Đổi địa chỉ webhook và cài đặt. Mọi giá trị là chuỗi                                    |
-| `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                     | Đổi [chế độ](./modes.md)                                                                |
-| `PUT /_sim/retry-speed/<vendor>`    | `{"speed": "real" \| "fast"}`                          | Tốc độ gửi lại                                                                          |
-| `POST /_sim/reset`                  | `{"vendor"?}`                                          | Về dữ liệu mẫu, giữ cài đặt và webhook. Không có `vendor` thì reset cả hồ sơ và đồng hồ |
-| `GET /_sim/clock`                   |                                                        | `{now, offsetMs}`                                                                       |
-| `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` hoặc `{"reset": true}` | Tua đồng hồ, chạy việc đến hạn                                                          |
-| `GET /_sim/log`                     | bộ lọc: [Nhật ký](#nhật-ký)                            | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                               |
-| `POST /_sim/deliveries/<id>/replay` |                                                        | Gửi lại một lần gửi                                                                     |
-| `GET /_sim/profiles`                |                                                        | Danh sách hồ sơ                                                                         |
-| `POST /_sim/profiles`               | `{"name", "email"?, "phone"?, "color"?}`               | Tạo hồ sơ                                                                               |
-| `PATCH /_sim/profiles/<id>`         | như trên                                               | Sửa hồ sơ                                                                               |
-| `DELETE /_sim/profiles/<id>`        |                                                        | Xoá hồ sơ (phải còn ít nhất một)                                                        |
-| `POST /_sim/<vendor>/<action>`      | theo hành động                                         | Làm việc người dùng làm ở hãng; trả `{deliveryIds, result}`                             |
+| Phương thức và đường dẫn            | Thân hoặc tham số                                      | Tác dụng                                                                                                                |
+| ----------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `GET /_sim/health`                  |                                                        | `{"status":"ok","version":...}` (không cần token)                                                                       |
+| `GET /_sim/origins`                 |                                                        | Bảng địa chỉ thật sang giả lập                                                                                          |
+| `GET /_sim/vendors`                 |                                                        | Các hãng: địa chỉ, chế độ, tốc độ, webhook                                                                              |
+| `GET /_sim/state/<vendor>`          |                                                        | Cài đặt (khoá hiện rõ), `fields`, dữ liệu, `deliveries`                                                                 |
+| `PUT /_sim/app/<vendor>`            | `{"webhookUrl"?, "values"?}`                           | Đổi địa chỉ webhook và cài đặt. Mọi giá trị là chuỗi                                                                    |
+| `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                     | Đổi [chế độ](./modes.md)                                                                                                |
+| `PUT /_sim/retry-speed/<vendor>`    | `{"speed": "real" \| "fast"}`                          | Tốc độ gửi lại                                                                                                          |
+| `POST /_sim/reset`                  | `{"vendor"?}`                                          | Về dữ liệu mẫu, giữ cài đặt và webhook; xoá nhật ký của hãng đó. Không có `vendor` thì xoá cả nhật ký, hồ sơ và đồng hồ |
+| `GET /_sim/clock`                   |                                                        | `{now, offsetMs}`                                                                                                       |
+| `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` hoặc `{"reset": true}` | Tua đồng hồ, chạy việc đến hạn                                                                                          |
+| `GET /_sim/log`                     | bộ lọc: [Nhật ký](#nhật-ký)                            | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                                                               |
+| `POST /_sim/deliveries/<id>/replay` |                                                        | Gửi lại một lần gửi                                                                                                     |
+| `GET /_sim/profiles`                |                                                        | Danh sách hồ sơ                                                                                                         |
+| `POST /_sim/profiles`               | `{"name", "email"?, "phone"?, "color"?}`               | Tạo hồ sơ                                                                                                               |
+| `PATCH /_sim/profiles/<id>`         | như trên                                               | Sửa hồ sơ                                                                                                               |
+| `DELETE /_sim/profiles/<id>`        |                                                        | Xoá hồ sơ (phải còn ít nhất một)                                                                                        |
+| `POST /_sim/<vendor>/<action>`      | theo hành động                                         | Làm việc người dùng làm ở hãng; trả `{deliveryIds, result}`                                                             |
 
 Danh sách hành động nằm ở trang của từng hãng.
 
 ## Nhật ký
 
-`GET /_sim/log` trả `{entries, last}`: các dòng xếp cũ trước và số thứ tự để gửi làm `after` ở lần đọc sau. Máy chủ giữ 2000 dòng gần nhất trong bộ nhớ. Tham số nào cũng không bắt buộc, gửi nhiều thì lọc đồng thời.
+`GET /_sim/log` trả `{run, entries, last}`: các dòng xếp cũ trước và số thứ tự để gửi làm `after` ở lần đọc sau. Máy chủ giữ 2000 dòng gần nhất trong bộ nhớ. `run` là một chuỗi đổi mỗi lần API khởi động, lúc số thứ tự đếm lại từ 1: khi thấy nó khác chuỗi đang có, hãy bỏ các dòng cũ và đọc lại không kèm `after`. Tham số nào cũng không bắt buộc, gửi nhiều thì lọc đồng thời.
 
 | Tham số  | Tác dụng                                                                                                                                           |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,7 +38,7 @@ Danh sách hành động nằm ở trang của từng hãng.
 | `before` | Chỉ các dòng trước số thứ tự này                                                                                                                   |
 | `limit`  | Tối đa bấy nhiêu dòng, mặc định 100                                                                                                                |
 
-Không gửi `after` thì nhận các dòng khớp mới nhất. Muốn đọc dòng cũ hơn, gửi `before` bằng số thứ tự của dòng đầu tiên đang có, đến khi `entries` rỗng. Muốn đọc dòng mới hơn, gửi `after` bằng `last`. Dòng mới luôn có số thứ tự lớn hơn nên cả hai cách đều không sót và không lặp. Chỉ tìm trong `target`, không tìm trong header hay nội dung.
+Không gửi `after` thì nhận các dòng khớp mới nhất. Muốn đọc dòng cũ hơn, gửi `before` bằng số thứ tự của dòng đầu tiên đang có, đến khi `entries` rỗng. Muốn đọc dòng mới hơn, gửi `after` bằng `last`. Dòng mới luôn có số thứ tự lớn hơn, kể cả sau khi reset, nên cả hai cách đều không sót và không lặp. Chỉ tìm trong `target`, không tìm trong header hay nội dung.
 
 ```sh
 curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/log?q=transfers&failed=true&limit=50"
@@ -46,7 +46,7 @@ curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/log?q=transfe
 
 ## Đăng nhập từ script
 
-Bạn cần một tài khoản đã xác nhận email ([cách tạo](./start.md#đăng-ký-và-đăng-nhập)). Đặt email và mật khẩu vào biến môi trường `SIM_EMAIL`, `SIM_PASSWORD` (tên do bạn chọn), đừng ghi vào kho mã.
+Bạn cần một tài khoản ([cách tạo](./start.md#đăng-ký-và-đăng-nhập)). Đặt email và mật khẩu vào biến môi trường `SIM_EMAIL`, `SIM_PASSWORD` (tên do bạn chọn), đừng ghi vào kho mã.
 
 ```sh
 TOKEN=$(curl -s -X POST http://127.0.0.1:4901/auth/login \

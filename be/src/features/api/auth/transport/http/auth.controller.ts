@@ -7,10 +7,6 @@ import type { AccessGrant, GoogleRedirect, JwksDocument } from "@modules/integra
 import { InjectCommandBus, InjectQueryBus } from "@modules/platform/cqrs"
 import { RateLimit, RateTier } from "@modules/platform/http-security"
 import { SignupCommand } from "../../application/signup.command"
-import { ResendCommand } from "../../application/resend.command"
-import { ConfirmCommand } from "../../application/confirm.command"
-import { ForgotCommand } from "../../application/forgot.command"
-import { ResetCommand } from "../../application/reset.command"
 import { GetJwksQuery } from "../../application/get-jwks.query"
 import { GoogleBeginCommand } from "../../application/google-begin.command"
 import { GoogleCompleteCommand } from "../../application/google-complete.command"
@@ -20,21 +16,21 @@ import { LoginCommand } from "../../application/login.command"
 import { LogoutCommand } from "../../application/logout.command"
 import { RefreshCommand } from "../../application/refresh.command"
 import { SessionCommand } from "../../application/session.command"
-import { ForgotRequest } from "./dto/forgot.request"
 import { GoogleStartRequest } from "./dto/google-start.request"
 import { LoginRequest } from "./dto/login.request"
 import { ProviderStartRequest } from "./dto/provider-start.request"
-import { ResendRequest } from "./dto/resend.request"
-import { ResetRequest } from "./dto/reset.request"
 import { SignupRequest } from "./dto/signup.request"
-import { TokenRequest } from "./dto/token.request"
 import {
+    ApiBadRequestResponse,
+    ApiConflictResponse,
     ApiDefaultResponse,
     ApiExtension,
+    ApiForbiddenResponse,
     ApiFoundResponse,
     ApiOkResponse,
     ApiOperation,
     ApiProperty,
+    ApiTooManyRequestsResponse,
 } from "@nestjs/swagger"
 
 /** The one error body every operation answers as `default`: its machine code and its message. */
@@ -78,7 +74,7 @@ const GITHUB = "github"
 
 @Controller("auth")
 @ApiDefaultResponse({ type: ErrorResponse })
-/** The cookie doors of sign-in: email and password, the email doors (sign up, confirm, resend, forgot, reset), Google, GitHub, refresh, session, sign-out and the public keys. */
+/** The cookie doors of sign-in: email and password, sign-up, Google, GitHub, refresh, session, sign-out and the public keys. */
 export class AuthController {
     constructor(
         @InjectCommandBus() private readonly commandBus: CommandBus,
@@ -188,63 +184,40 @@ export class AuthController {
         )
     }
 
-    /** Creates an unconfirmed account and mails the confirmation link; always answers 204. */
+    /** Creates an account and signs the person in, as the login door does; an address that already has one is refused with IDENTITY_EMAIL_TAKEN. */
     @Post("signup")
     @ApiOperation({ operationId: "auth.signup", security: [] })
     @ApiExtension("x-public-reason", "auth-handshake")
-    @HttpCode(204)
+    @ApiOkResponse({ type: AccessGrantResponse })
+    @ApiBadRequestResponse({
+        type: ErrorResponse,
+        description: "IDENTITY_PASSWORD_INVALID or HTTP_SECURITY_REQUEST_INVALID",
+    })
+    @ApiForbiddenResponse({
+        type: ErrorResponse,
+        description: "HTTP_SECURITY_ORIGIN_REJECTED or the rule of who may sign up",
+    })
+    @ApiConflictResponse({
+        type: ErrorResponse,
+        description: "IDENTITY_EMAIL_TAKEN",
+    })
+    @ApiTooManyRequestsResponse({
+        type: ErrorResponse,
+        description: "IDENTITY_TOO_MANY_ATTEMPTS or HTTP_SECURITY_RATE_LIMITED",
+    })
+    @HttpCode(200)
     @Public({ reason: PublicReason.AuthHandshake })
     @RateLimit(RateTier.Strict)
-    signup(@Body() body: SignupRequest): Promise<void> {
+    signup(
+        @Body() body: SignupRequest,
+        @Req() req: Request,
+        @Res({ passthrough: true }) res: Response,
+    ): Promise<AccessGrant> {
         return this.commandBus.execute(
             new SignupCommand({
-                request: { email: body.email, password: body.password, name: body.name, language: body.language },
+                request: { exchange: { req, res }, email: body.email, password: body.password, name: body.name },
             }),
         )
-    }
-
-    /** Mails a new confirmation link; always answers 204. */
-    @Post("resend")
-    @ApiOperation({ operationId: "auth.resend", security: [] })
-    @ApiExtension("x-public-reason", "auth-handshake")
-    @HttpCode(204)
-    @Public({ reason: PublicReason.AuthHandshake })
-    @RateLimit(RateTier.Strict)
-    resend(@Body() body: ResendRequest): Promise<void> {
-        return this.commandBus.execute(new ResendCommand({ request: { email: body.email, language: body.language } }))
-    }
-
-    /** Spends a confirmation link; a spent, expired or unknown link is refused with IDENTITY_RESET_TOKEN_INVALID. */
-    @Post("confirm")
-    @ApiOperation({ operationId: "auth.confirm", security: [] })
-    @ApiExtension("x-public-reason", "auth-handshake")
-    @HttpCode(204)
-    @Public({ reason: PublicReason.AuthHandshake })
-    @RateLimit(RateTier.Strict)
-    confirm(@Body() body: TokenRequest): Promise<void> {
-        return this.commandBus.execute(new ConfirmCommand({ request: { token: body.token } }))
-    }
-
-    /** Mails a password reset link when the address has an account; always answers 204. */
-    @Post("forgot")
-    @ApiOperation({ operationId: "auth.forgot", security: [] })
-    @ApiExtension("x-public-reason", "auth-handshake")
-    @HttpCode(204)
-    @Public({ reason: PublicReason.AuthHandshake })
-    @RateLimit(RateTier.Strict)
-    forgot(@Body() body: ForgotRequest): Promise<void> {
-        return this.commandBus.execute(new ForgotCommand({ request: { email: body.email, language: body.language } }))
-    }
-
-    /** Spends a reset link and sets the new password; every session of the person ends. */
-    @Post("reset")
-    @ApiOperation({ operationId: "auth.reset", security: [] })
-    @ApiExtension("x-public-reason", "auth-handshake")
-    @HttpCode(204)
-    @Public({ reason: PublicReason.AuthHandshake })
-    @RateLimit(RateTier.Strict)
-    reset(@Body() body: ResetRequest): Promise<void> {
-        return this.commandBus.execute(new ResetCommand({ request: { token: body.token, password: body.password } }))
     }
 
     /** The public keys access tokens verify against. */

@@ -11,7 +11,7 @@ export type SignupMode = "open" | "allowlist" | "closed"
 
 /** Which ways of signing in work on this installation. */
 export interface SignInOptions {
-    /** Whether a Google client is configured. */
+    /** Whether Google sign-in works: a Google client is configured and sign-up is not closed. */
     readonly google: boolean
     /** Who may create an account. */
     readonly signup: SignupMode

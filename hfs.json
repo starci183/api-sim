@@ -12,6 +12,7 @@
         }
       ],
       "kinds": ["api"],
+      "signUp": "direct",
       "connections": [
         {
           "name": "core",
@@ -37,6 +38,7 @@
   "docs": {
     "sites": [{ "name": "guide", "stack": "nextra", "locales": ["vi", "en"], "defaultLocale": "vi" }]
   },
+  "deps": { "devAllowsLocalRegistry": true },
   "databases": {
     "core": {
       "schema": "public",

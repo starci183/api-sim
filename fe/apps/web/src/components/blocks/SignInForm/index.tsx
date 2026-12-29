@@ -41,6 +41,7 @@ export const SignInForm = (props: SignInFormProps): ReactElement => {
         unavailable,
     }
     const problem = failure === undefined ? undefined : problems[failure]
+    const googleFailed = t(doors.isByList ? "googleNotListed" : "googleFailed")
     const isPending = pending || isRetrying || session.status === "signed-in"
     return (
         <SignInFormBase
@@ -57,7 +58,7 @@ export const SignInForm = (props: SignInFormProps): ReactElement => {
                                   isWaiting: doors.google === "asking",
                                   isPending: doors.isLeaving,
                               },
-                    googleProblem: props.isGoogleFailed && problem === undefined ? t("googleFailed") : undefined,
+                    googleProblem: props.isGoogleFailed && problem === undefined ? googleFailed : undefined,
                     problem: problem ?? (isUnreachable ? unavailable : undefined),
                     door: doors.canSignUp
                         ? { question: t("question"), label: t("create"), href: signUpHref(props.next) }

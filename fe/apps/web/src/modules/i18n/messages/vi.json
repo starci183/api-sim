@@ -366,6 +366,7 @@
       "refused": "Email hoặc mật khẩu không đúng.",
       "invalid": "Hãy nhập email và mật khẩu hợp lệ.",
       "googleFailed": "Chưa đăng nhập được bằng Google. Thử lại, hoặc dùng email và mật khẩu.",
+      "googleNotListed": "Chưa đăng nhập được bằng Google. Máy chủ này chỉ nhận các email có trong danh sách. Thử lại bằng email đó, hoặc hỏi người vận hành.",
       "question": "Chưa có tài khoản?",
       "create": "Tạo tài khoản"
     },
@@ -696,7 +697,6 @@
       "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
       "errorHint": "Máy chủ giả lập không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
-      "retry": "Thử lại",
       "empty": "Chưa có gì",
       "actionsError": "Chưa đọc được các việc làm thử"
     },
@@ -761,8 +761,7 @@
           }
         },
         "read": {
-          "label": "Đã đọc tin",
-          "fields": {}
+          "label": "Đã đọc tin"
         },
         "block": {
           "label": "Chặn Trang",
@@ -798,8 +797,7 @@
           }
         },
         "comments-delete": {
-          "label": "Xoá bình luận",
-          "fields": {}
+          "label": "Xoá bình luận"
         },
         "posts": {
           "label": "Trang đăng bài",
@@ -822,24 +820,20 @@
         },
         "leads": {
           "label": "Gửi biểu mẫu",
-          "role": "Khách điền biểu mẫu",
-          "fields": {}
+          "role": "Khách điền biểu mẫu"
         },
         "sign-in": {
           "label": "Cấp quyền app",
-          "role": "Người quản lý Trang",
-          "fields": {}
+          "role": "Người quản lý Trang"
         },
         "verify": {
-          "label": "Xác minh webhook",
-          "fields": {}
+          "label": "Xác minh webhook"
         }
       },
       "google": {
         "sign-in": {
           "label": "Cấp quyền app",
-          "role": "Chủ tài khoản Google",
-          "fields": {}
+          "role": "Chủ tài khoản Google"
         },
         "events": {
           "label": "Đặt lịch hẹn",
@@ -851,8 +845,7 @@
           }
         },
         "events-delete": {
-          "label": "Huỷ lịch hẹn",
-          "fields": {}
+          "label": "Huỷ lịch hẹn"
         },
         "cells": {
           "label": "Sửa trang tính",
@@ -875,19 +868,16 @@
           }
         },
         "files-delete": {
-          "label": "Xoá tệp",
-          "fields": {}
+          "label": "Xoá tệp"
         }
       },
       "tiktok": {
         "sign-in": {
           "label": "Cấp quyền app",
-          "role": "Chủ tài khoản TikTok",
-          "fields": {}
+          "role": "Chủ tài khoản TikTok"
         },
         "publish-finish": {
-          "label": "Xong bài đăng",
-          "fields": {}
+          "label": "Xong bài đăng"
         },
         "revoke": {
           "label": "Rút quyền app",
@@ -900,8 +890,7 @@
       },
       "zalo": {
         "sign-in": {
-          "label": "Cấp quyền app",
-          "fields": {}
+          "label": "Cấp quyền app"
         },
         "messages": {
           "label": "Khách nhắn tin",
@@ -937,8 +926,7 @@
           }
         },
         "template-delivered": {
-          "label": "Báo tin đã tới",
-          "fields": {}
+          "label": "Báo tin đã tới"
         }
       }
     },

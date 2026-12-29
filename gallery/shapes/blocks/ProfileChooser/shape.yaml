@@ -8,6 +8,7 @@ purpose: Người dùng chọn mình đang là ai, và tự làm, sửa hay xoá
 parts:
   head:
     title: Đầu trang và nút tạo người mới
+    was: [create]
     actions: [Tạo người mới]
     component: Page
     pick: none

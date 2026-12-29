@@ -5,8 +5,10 @@ import { MissingNotice } from "@/components/blocks/MissingNotice"
 import { simMetadata } from "@/modules/metadata"
 
 /** The document title of the not-found page, from the catalog of the requested locale. */
-export const appNotFoundMetadata = async (): Promise<Metadata> =>
-    simMetadata((await getTranslations("app.notFound"))("title"))
+export const appNotFoundMetadata = async (): Promise<Metadata> => {
+    const t = await getTranslations("app.notFound")
+    return simMetadata(t("title"))
+}
 
 /** Shown when a route calls `notFound()`: the page-level empty state, its words in the app's locale. */
 export const AppNotFoundPage = (): ReactElement => <MissingNotice />

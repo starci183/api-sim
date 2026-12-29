@@ -15,6 +15,6 @@ export class ListMcpKeysHandler extends ICQRSHandler<ListMcpKeysQuery, AccessKey
     }
 
     protected override process(query: ListMcpKeysQuery): Promise<AccessKeyPage> {
-        return this.keys.list(query.params.principal.id, query.params.request.page)
+        return this.keys.list(query.params.principal, query.params.request.page)
     }
 }

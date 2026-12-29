@@ -5,7 +5,6 @@ import { parseHttpSecurityConfig } from "@modules/platform/http-security"
 import { parseLoggingConfig } from "@modules/platform/logging"
 import { parseSignupAccessConfig } from "@modules/domain/signup-access"
 import { parsePassportConfig } from "@modules/integrations/passport"
-import { parseMailConfig } from "@modules/integrations/mail"
 import { parseObjectStorageConfig } from "@modules/integrations/object-storage"
 import { defaultDataDir, parseSimulationConfig } from "@modules/platform/simulation"
 import type { ApiOptions } from "./api.options"
@@ -29,8 +28,6 @@ export interface ApiEnv {
     readonly signupAccess: ReturnType<typeof parseSignupAccessConfig>
     /** S3-compatible object storage. */
     readonly objectStorage: ReturnType<typeof parseObjectStorageConfig>
-    /** Outgoing mail: the SMTP server and the app's own mail settings. */
-    readonly mail: ReturnType<typeof parseMailConfig>
     /** The engine's settings, from the `SIM_*` keys. */
     readonly simulation: ApiOptions["simulation"]
 }
@@ -45,6 +42,5 @@ export const readApiEnv = (env: EnvSource): ApiEnv => ({
     passport: parsePassportConfig(env),
     signupAccess: parseSignupAccessConfig(env),
     objectStorage: parseObjectStorageConfig(env),
-    mail: parseMailConfig(env),
     simulation: { ...parseSimulationConfig(env, defaultDataDir(__dirname)), version: VERSION },
 })

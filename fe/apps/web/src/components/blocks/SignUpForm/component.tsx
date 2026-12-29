@@ -25,6 +25,10 @@ export interface SignUpFormView {
 /** What the sign-up form reports. */
 export interface SignUpFormActions {
     readonly submit: (input: FormData) => void
+    /** The reader changes the email, so what the server said of the last one is over. */
+    readonly amendEmail: () => void
+    /** The same for the password. */
+    readonly amendPassword: () => void
     readonly retry: () => void
     readonly startGoogle: () => void
 }
@@ -46,6 +50,7 @@ const SignUpFormFace = ({ props, on }: SignUpFormBaseProps): ReactElement => (
                 label={props.emailLabel}
                 placeholder={props.emailPlaceholder}
                 errorMessage={props.emailError}
+                onValueChange={on.amendEmail}
                 isRequired
             />
             <Input
@@ -55,6 +60,7 @@ const SignUpFormFace = ({ props, on }: SignUpFormBaseProps): ReactElement => (
                 label={props.passwordLabel}
                 description={props.passwordHint}
                 errorMessage={props.passwordError}
+                onValueChange={on.amendPassword}
                 revealLabel={props.revealLabel}
                 hideLabel={props.hideLabel}
                 isRequired

@@ -366,6 +366,7 @@
       "refused": "The email or the password is wrong.",
       "invalid": "Enter a valid email and password.",
       "googleFailed": "Could not sign you in with Google. Try again, or use your email and password.",
+      "googleNotListed": "Could not sign you in with Google. This server lets in only the emails on its list. Try again with one of them, or ask the operator.",
       "question": "No account yet?",
       "create": "Create an account"
     },
@@ -696,7 +697,6 @@
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
       "errorHint": "The simulator does not answer. Check that it is running, then try again.",
-      "retry": "Try again",
       "empty": "Nothing yet",
       "actionsError": "The actions could not be read"
     },
@@ -761,8 +761,7 @@
           }
         },
         "read": {
-          "label": "Read the messages",
-          "fields": {}
+          "label": "Read the messages"
         },
         "block": {
           "label": "Block the Page",
@@ -798,8 +797,7 @@
           }
         },
         "comments-delete": {
-          "label": "Delete a comment",
-          "fields": {}
+          "label": "Delete a comment"
         },
         "posts": {
           "label": "Publish a post",
@@ -822,24 +820,20 @@
         },
         "leads": {
           "label": "Fill in a lead form",
-          "role": "Customer filling in a form",
-          "fields": {}
+          "role": "Customer filling in a form"
         },
         "sign-in": {
           "label": "Grant access",
-          "role": "Manager of the Page",
-          "fields": {}
+          "role": "Manager of the Page"
         },
         "verify": {
-          "label": "Verify the webhook",
-          "fields": {}
+          "label": "Verify the webhook"
         }
       },
       "google": {
         "sign-in": {
           "label": "Grant access",
-          "role": "Owner of the Google account",
-          "fields": {}
+          "role": "Owner of the Google account"
         },
         "events": {
           "label": "Save an event",
@@ -851,8 +845,7 @@
           }
         },
         "events-delete": {
-          "label": "Cancel an event",
-          "fields": {}
+          "label": "Cancel an event"
         },
         "cells": {
           "label": "Edit a sheet",
@@ -875,19 +868,16 @@
           }
         },
         "files-delete": {
-          "label": "Delete a file",
-          "fields": {}
+          "label": "Delete a file"
         }
       },
       "tiktok": {
         "sign-in": {
           "label": "Grant access",
-          "role": "Owner of the TikTok account",
-          "fields": {}
+          "role": "Owner of the TikTok account"
         },
         "publish-finish": {
-          "label": "Finish a post",
-          "fields": {}
+          "label": "Finish a post"
         },
         "revoke": {
           "label": "Revoke access",
@@ -900,8 +890,7 @@
       },
       "zalo": {
         "sign-in": {
-          "label": "Grant access",
-          "fields": {}
+          "label": "Grant access"
         },
         "messages": {
           "label": "Send a message",
@@ -937,8 +926,7 @@
           }
         },
         "template-delivered": {
-          "label": "Report delivery",
-          "fields": {}
+          "label": "Report delivery"
         }
       }
     },

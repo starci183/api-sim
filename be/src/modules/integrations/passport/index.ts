@@ -2,7 +2,6 @@ export {
     ApiKeyVerifier,
     issueApiKey,
     AuthError,
-    digestOf,
     isAcceptablePassword,
     isPresentablePassword,
     normalizeEmail,

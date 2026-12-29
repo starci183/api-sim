@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common"
-import type { McpInputSchema, McpTool, McpToolAnnotations } from "@modules/integrations/mcp"
+import type { McpTool, McpToolAnnotations } from "@modules/integrations/mcp"
 import { InjectErrorsService, type ErrorsService } from "@modules/platform/errors"
 import { InjectRequestLocale, type RequestLocale } from "@modules/platform/i18n"
 import {
@@ -26,6 +26,7 @@ import {
     mcpRunActionInput,
     mcpVendorInput,
     mcpWebhookInput,
+    type McpInputSchema,
 } from "./mcp.schema"
 
 const LOG_DEFAULT = 20

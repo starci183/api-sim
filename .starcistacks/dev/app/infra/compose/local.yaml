@@ -99,22 +99,6 @@ services:
             { echo "set role core_owner;"; cat "$$file"; echo "reset role;"; echo "insert into starci_migrations.local_ledger (name) values ('$$name');"; } | sql --single-transaction
           fi
         done
-  mail:
-    image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
-    environment:
-      MP_SMTP_BIND_ADDR: 0.0.0.0:1025
-      MP_UI_BIND_ADDR: 0.0.0.0:8025
-      MP_MAX_MESSAGES: "500"
-    ports:
-      - "127.0.0.1:4991:1025"
-      - "127.0.0.1:4992:8025"
-    healthcheck:
-      test: ["CMD", "/mailpit", "readyz"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
-      start_period: 5s
-    restart: unless-stopped
   storage:
     image: ghcr.io/starci183/minio:RELEASE.2025-10-15T17-29-55Z-starci.2@sha256:0b365441aab4784a0bbfe3190a6be62d7cc1bb4a2d641979d06990740cf772ff
     depends_on:
@@ -144,8 +128,6 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
-      mail:
-        condition: service_healthy
       storage:
         condition: service_healthy
     extra_hosts:
@@ -164,11 +146,6 @@ services:
       # Unset: anyone may sign up. `none` closes sign-up; a comma-separated list admits those addresses only.
       AUTH_SIGNUP_ALLOWED: ${AUTH_SIGNUP_ALLOWED:-}
       AUTH_JWT_PRIVATE_KEY_FILE: /run/secrets/AUTH_JWT_PRIVATE_KEY
-      MAIL_HOST: mail
-      MAIL_PORT: "1025"
-      MAIL_SECURITY: none
-      MAIL_FROM: no-reply@api-sim.example.invalid
-      MAIL_FROM_NAME: api-sim
       STORAGE_ENDPOINT: "http://storage:9000"
       STORAGE_REGION: us-east-1
       STORAGE_BUCKET: api-sim-local

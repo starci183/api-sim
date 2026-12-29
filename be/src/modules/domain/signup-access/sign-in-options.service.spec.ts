@@ -14,12 +14,16 @@ const build = async (given: SignupAccessRules) => {
 
 describe("SignInOptionsService.read", () => {
     it.each([
-        { allowlist: null, google: true, signup: "open" },
-        { allowlist: ["a@example.test"], google: true, signup: "allowlist" },
-        { allowlist: [], google: false, signup: "closed" },
-    ])("answers $signup sign-up and google $google, and nothing else", async ({ allowlist, google, signup }) => {
-        const options = await build({ allowlist, google })
+        { allowlist: null, configured: true, google: true, signup: "open" },
+        { allowlist: null, configured: false, google: false, signup: "open" },
+        { allowlist: ["a@example.test"], configured: true, google: true, signup: "allowlist" },
+        { allowlist: [], configured: true, google: false, signup: "closed" },
+    ])(
+        "answers $signup sign-up and google $google, and nothing else",
+        async ({ allowlist, configured, google, signup }) => {
+            const options = await build({ allowlist, google: configured })
 
-        await expect(options.read()).resolves.toEqual({ google, signup })
-    })
+            await expect(options.read()).resolves.toEqual({ google, signup })
+        },
+    )
 })

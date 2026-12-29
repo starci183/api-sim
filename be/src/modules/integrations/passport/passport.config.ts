@@ -6,7 +6,7 @@ const REFRESH_TTL_SECONDS = 2_592_000
 const REFRESH_COOKIE_NAME = "refresh_token"
 const BCRYPT_COST = 10
 const LOGIN_ATTEMPTS = 10
-const RESET_ATTEMPTS = 5
+const SIGNUP_ATTEMPTS = 5
 const ATTEMPT_WINDOW_MS = 900_000
 
 /** The Google client, or null when the deployment declares none (the Google door is then unavailable). */
@@ -44,7 +44,8 @@ export const parsePassportConfig = (env: EnvSource): PassportOptions => ({
     },
     budget: {
         loginAttempts: env.int("AUTH_LOGIN_ATTEMPTS", LOGIN_ATTEMPTS),
-        resetAttempts: env.int("AUTH_RESET_ATTEMPTS", RESET_ATTEMPTS),
+        // The package counts sign-ups of one address against this limit; no reset door is left to share it.
+        resetAttempts: env.int("AUTH_SIGNUP_ATTEMPTS", SIGNUP_ATTEMPTS),
         windowMs: env.duration("AUTH_ATTEMPT_WINDOW", ATTEMPT_WINDOW_MS),
     },
 })

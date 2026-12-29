@@ -8,10 +8,12 @@ purpose: Người mới mở trang này một lần để tạo tài khoản và
 parts:
   sign-up:
     title: Thẻ tạo tài khoản
+    was: [band, form]
     place: open
     actions: [Tiếp tục với Google, Tạo tài khoản, Đăng nhập]
     component: SurfaceCard
     pick: "card.choose.role:sign-in"
+    why: Tạo tài khoản chỉ cần email và mật khẩu, nên cả trang là một thẻ
 shapes:
   signed-out:
     title: Tạo tài khoản

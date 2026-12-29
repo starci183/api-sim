@@ -82,13 +82,13 @@ Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor
 
 ### Đăng nhập và hồ sơ
 
-Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, thư xác nhận đọc ở hộp thư thử Mailpit chạy cùng trong Docker. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
+Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, đăng ký xong là vào được ngay. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
 
-Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký. Endpoint của các hãng chỉ kiểm token giả của hãng.
+Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký, kể cả lần đầu vào bằng Google hay GitHub. Endpoint của các hãng chỉ kiểm token giả của hãng.
 
 ### Docker
 
-`docker compose up` chạy `api`, `web`, Postgres, Mailpit và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
+`docker compose up` chạy `api`, `web`, Postgres và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
 
 ### Lựa chọn kỹ thuật
 
@@ -187,9 +187,9 @@ Mỗi hãng có chế độ riêng. Đặt được "chỉ lần tới" hoặc "
 
 ## 5. Màn hình
 
-**Đã có:** trang giới thiệu công khai; đăng ký, xác nhận thư, đăng nhập, quên mật khẩu; trang tổng quan, hồ sơ, nhật ký; với mỗi hãng: tab cài đặt, bảng chế độ, tốc độ gửi lại, tua đồng hồ, nhật ký.
+**Đã có:** trang giới thiệu công khai; đăng ký, đăng nhập; trang tổng quan, hồ sơ, nhật ký; trang tạo khoá cho trợ lý AI; với mỗi hãng: tab thử hành động, tab cài đặt, chế độ, tốc độ gửi lại, tua đồng hồ, những gì ứng dụng đã nhận; trang xin quyền của hãng có nút cho phép và từ chối.
 
-**Chưa làm:** cửa sổ của từng hãng (giao dịch, chat, trang, lịch, video, tin mẫu) và nút cho phép hoặc từ chối trên các trang đăng nhập của hãng. Hiện làm những việc này bằng hành động `POST /_sim/<hãng>/<tên>`. Danh sách màn hình theo từng hãng ở các mục 8 đến 12 là kế hoạch.
+**Chưa làm:** cửa sổ giống màn hình thật của từng hãng (giao dịch, chat, trang, lịch, video, tin mẫu). Hiện làm những việc này bằng form trên trang của hãng hoặc hành động `POST /_sim/<hãng>/<tên>`. Danh sách màn hình theo từng hãng ở các mục 8 đến 12 là kế hoạch.
 
 Khung dự kiến:
 
@@ -228,9 +228,9 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `GET /_sim/state/:vendor`                                          | Toàn bộ dữ liệu hiện có của hãng                                                   |
 | `PUT /_sim/app/:vendor`                                            | Địa chỉ webhook, khoá, tuỳ chọn                                                    |
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
-| `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng, về dữ liệu mẫu                                           |
+| `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng cùng nhật ký, về dữ liệu mẫu                              |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
-| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang                        |
+| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang    |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |
 | `POST /_sim/:vendor/:action`                                       | Việc người dùng làm ở hãng: chuyển khoản, nhắn tin, bình luận, đồng ý cấp quyền... |
 
@@ -468,10 +468,10 @@ Nguồn: [webhook](https://developers.zalo.me/docs/official-account/webhook/tong
 | Chặng                        | Đã có                                                                                    | Chưa làm                                                                  |
 | ---------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 0. Khung chung               | Cổng hãng, kho dữ liệu, nhật ký, đồng hồ, webhook và gửi lại, năm chế độ, API điều khiển | Dải và khung theo đúng mọi tiêu chí chưa được kiểm lại trên bản chạy thật |
-| 1. SePay, Facebook/Instagram | API, webhook, đăng nhập                                                                  | Cửa sổ màn hình, nút cho phép, ảnh chụp trong README, ứng dụng mẫu        |
-| 2. Google                    | API, webhook, đăng nhập                                                                  | Màn hình Calendar, Sheets, Drive                                          |
-| 3. TikTok                    | API, webhook, đăng nhập                                                                  | Màn hình                                                                  |
-| 4. Zalo                      | API, webhook, cấp quyền, tin mẫu                                                         | Màn hình; đối chiếu tài liệu ZBS mới                                      |
+| 1. SePay, Facebook/Instagram | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng, ảnh chụp trong README, ứng dụng mẫu                      |
+| 2. Google                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ Calendar, Sheets, Drive                                            |
+| 3. TikTok                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng                                                           |
+| 4. Zalo                      | API, webhook, cấp quyền, tin mẫu, form hành động, trang xin quyền                        | Cửa sổ của hãng; đối chiếu tài liệu ZBS mới                               |
 | 5. Hãng tiếp theo            |                                                                                          | Toàn bộ                                                                   |
 
 Tiêu chí của từng chặng:

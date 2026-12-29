@@ -1,4 +1,4 @@
-# The production stack: the api with its simulated vendors, the web, the database, the object store and the mailbox. The all-zero digests are
+# The production stack: the api with its simulated vendors, the web, the database and the object store. The all-zero digests are
 # replaced by the deploy. Hosts are declared in application-stacks.yaml (environments.prod/app.ingress): the server's shared Traefik routes them, this
 # stack publishes no port. No secret is written here either: the deploy makes each one from its sealed member and grants it by
 # environments.prod/app.deploy.secrets.grants, as the file /run/secrets/<KEY> with the variable <KEY>_FILE beside it. The server holds other projects too, so every service carries limits, and one service calls another by its alias
@@ -18,11 +18,8 @@ services:
       AUTH_JWT_AUDIENCE: api-sim
       AUTH_JWT_KEY_ID: production-1
       AUTH_COOKIE_DOMAIN: api-sim.starci.org
-      MAIL_HOST: api-sim-prod-app-mailbox
-      MAIL_PORT: "1025"
-      MAIL_SECURITY: none
-      MAIL_FROM: no-reply@api-sim.starci.org
-      MAIL_FROM_NAME: api-sim
+      # Closed until the owner decides who may sign up: a list of addresses, or no key for anybody.
+      AUTH_SIGNUP_ALLOWED: none
       STORAGE_ENDPOINT: https://storage.api-sim.starci.org
       STORAGE_REGION: us-east-1
       STORAGE_BUCKET: api-sim-prod-app
@@ -227,40 +224,6 @@ services:
         condition: on-failure
         max_attempts: 3
         delay: 10s
-  # Every mail of the app stays here: a person who signs up can only be confirmed by somebody who may open this mailbox (the login is the sealed key MP_UI_AUTH).
-  mailbox:
-    image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
-    environment:
-      MP_MAX_MESSAGES: "500"
-      MP_SMTP_AUTH_ACCEPT_ANY: "true"
-      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
-    networks:
-      app:
-        aliases: [api-sim-prod-app-mailbox]
-      edge: {}
-    healthcheck:
-      test: ["CMD", "/mailpit", "readyz"]
-      interval: 30s
-      timeout: 5s
-      start_period: 10s
-      retries: 3
-    deploy:
-      replicas: 1
-      placement:
-        constraints: ["node.role == manager"]
-      resources:
-        limits: {cpus: "0.25", memory: 128M}
-      update_config:
-        parallelism: 1
-        order: start-first
-        failure_action: rollback
-        monitor: 30s
-      rollback_config:
-        parallelism: 1
-        order: start-first
-      restart_policy:
-        condition: on-failure
-        delay: 5s
 networks:
   app:
     driver: overlay

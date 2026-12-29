@@ -1,38 +1,57 @@
-import type { useTranslations } from "next-intl"
-import type { ConsentButtonsWords } from "@/components/composites/ConsentButtons"
-import type { ConsentNoticeWords } from "@/components/composites/ConsentNotice"
-import type { ConsentTicksWords } from "@/components/composites/ConsentTicks"
-import type { ProfileDialogWords } from "@/components/composites/ProfileDialog"
+"use client"
+
+import { useTranslations } from "next-intl"
 import { CONSENT_VENDORS, VENDOR_NAMES } from "@/modules/config"
 import type { ConsentVendorId } from "@/modules/types"
 
-/** The words of the card. */
-export interface ConsentCardWords
-    extends ProfileDialogWords, ConsentTicksWords, ConsentButtonsWords, ConsentNoticeWords {
-    readonly brand: string
-    readonly eyebrow: string
-    readonly question: string
-    readonly questionPick: string
-    readonly playing: string
-    readonly change: string
-    readonly people: string
-    readonly create: string
-    readonly accountTitle: string
-    readonly note: string
-    readonly failedTitle: string
-    readonly unusableTitle: string
-}
+type ConsentWord =
+    | "brand"
+    | "eyebrow"
+    | "question"
+    | "questionPick"
+    | "playing"
+    | "change"
+    | "people"
+    | "create"
+    | "pagesTitle"
+    | "accountTitle"
+    | "grantsTitle"
+    | "offline"
+    | "offlineParameter"
+    | "zaloGrant"
+    | "zaloNoScope"
+    | "noneTicked"
+    | "allow"
+    | "deny"
+    | "sending"
+    | "sendFailed"
+    | "note"
+    | "failedTitle"
+    | "failedBody"
+    | "retry"
+    | "unusableTitle"
+    | "unusableBody"
+    | "fixTitle"
+    | "openLog"
+    | "createTitle"
+    | "editTitle"
+    | "createSave"
+    | "editSave"
+    | "discard"
+    | "close"
+    | "name"
+    | "email"
+    | "phone"
+    | "color"
 
-type ConsentTranslator = ReturnType<typeof useTranslations<"app.consent">>
-type ProfilesTranslator = ReturnType<typeof useTranslations<"app.profiles">>
+/** The words of a permission page: one text for each part, and the steps that mend a request nobody can answer. */
+export type ConsentWords = Readonly<Record<ConsentWord, string>> & { readonly fixes: ReadonlyArray<string> }
 
-/** The card's words for one vendor. */
-export const wordsOf = (
-    t: ConsentTranslator,
-    people: ProfilesTranslator,
-    brand: string,
-    vendor: ConsentVendorId,
-): ConsentCardWords => {
+/** The words of one vendor's permission page, those of the dialog that makes a person among them. */
+export const useConsentWords = (vendor: ConsentVendorId): ConsentWords => {
+    const t = useTranslations("app.consent")
+    const people = useTranslations("app.profiles")
+    const brand = useTranslations("app.landing")("brand")
     const name = VENDOR_NAMES[vendor]
     const facts = CONSENT_VENDORS[vendor]
     return {

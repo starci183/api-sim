@@ -71,7 +71,7 @@ describe("McpToolsService.tools", () => {
 
     it("asks for twenty lines of the log when no limit is given", async () => {
         const { run, view } = await build()
-        view.lines.mockResolvedValue({ entries: [], last: 0 })
+        view.lines.mockResolvedValue({ run: "run-1", entries: [], last: 0 })
 
         await run("read_log", {})
 
@@ -80,7 +80,7 @@ describe("McpToolsService.tools", () => {
 
     it("passes the search and the failures of read_log on", async () => {
         const { run, view } = await build()
-        view.lines.mockResolvedValue({ entries: [], last: 0 })
+        view.lines.mockResolvedValue({ run: "run-1", entries: [], last: 0 })
 
         await run("read_log", { q: "orders", failed: true })
 

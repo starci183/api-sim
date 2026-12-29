@@ -18,9 +18,14 @@ parts:
     pick: "button.choose.role:link"
   person:
     title: Ảnh của người đang đóng vai, ở điện thoại
+    was: [account]
     actions: [Mở tấm Thêm]
     component: Avatar
     pick: "menu.choose.placement:account"
+  nav:
+    title: Lối đi các trang
+    place: omitted
+    why: Các nơi của công cụ nằm ở thanh bên (SiteNavigation), trên điện thoại ở thanh dưới (SiteBottomBar)
 shapes:
   signed-in:
     title: Đã đăng nhập

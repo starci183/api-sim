@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
+import { InjectIds, type Ids } from "@modules/platform/ids"
 import { isFailedLine, targetSearchOf } from "./log-filter.policy"
 import { findSecrets, maskHeaders, maskText } from "./masking.policy"
 import type { SimulationHeaders, SimulationLogEntry } from "./simulation.contracts"
@@ -38,8 +39,10 @@ export interface LogQuery {
     readonly limit?: number
 }
 
-/** The lines and the sequence to ask after next time. */
+/** The lines, the sequence to ask after next time, and which run of the API counts them. */
 export interface LogPage {
+    /** An opaque text, new at each start of the API: the log is in memory, so another run counts its sequences from 1 again. */
+    readonly run: string
     /** The matching lines, the oldest first. */
     readonly entries: ReadonlyArray<SimulationLogEntry>
     /** The sequence to send as `after` on the next read. */
@@ -54,7 +57,8 @@ const textOf = (body: string | Buffer, headers: SimulationHeaders): string => {
 @Injectable()
 /** The last lines of what happened. Every secret is masked here, so no caller can forget to. */
 export class SimulationLogService {
-    private readonly lines: Array<SimulationLogEntry> = []
+    private readonly run: string
+    private lines: Array<SimulationLogEntry> = []
     private readonly seen = new Set<string>()
     private sequence = 0
 
@@ -62,7 +66,10 @@ export class SimulationLogService {
         @InjectClock() private readonly clock: Clock,
         private readonly store: SimulationStoreService,
         private readonly registry: VendorRegistryService,
-    ) {}
+        @InjectIds() ids: Ids,
+    ) {
+        this.run = ids.next()
+    }
 
     /** Adds one line. */
     add(draft: LogDraft): void {
@@ -108,6 +115,11 @@ export class SimulationLogService {
         })
     }
 
+    /** Drops the lines of one vendor, or every line. The sequence goes on, so a reader's `after` still holds. */
+    clear(vendorId?: string): void {
+        this.lines = vendorId === undefined ? [] : this.lines.filter((line) => line.vendor !== vendorId)
+    }
+
     /** A text with every known secret masked, for what is shown outside the log. */
     mask(text: string): string {
         return maskText(text, this.secretsOf([], [text]))
@@ -129,7 +141,7 @@ export class SimulationLogService {
         const limit = query.limit ?? DEFAULT_LIMIT
         const entries = query.after === undefined ? matching.slice(-limit) : matching.slice(0, limit)
         const cut = query.after !== undefined && matching.length > entries.length
-        return { entries, last: cut ? (entries.at(-1)?.sequence ?? end) : end }
+        return { run: this.run, entries, last: cut ? (entries.at(-1)?.sequence ?? end) : end }
     }
 
     /** The secrets of the settings of every vendor, those of this exchange, and those seen before. */
