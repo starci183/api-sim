@@ -11,4 +11,4 @@ Grammar: EntryFrame (artwork, identity, footer), SocialSignIn (chỉ một provi
 Hành động chính: "Đăng nhập".
 Lọc: không có.
 Việc đổi: thêm Google; bỏ ba liên kết xếp dọc.
-Xung đột: không. Dải cảnh báo đứng ở mọi màn hình theo luật 1, mục 7 của docs/guide/content/vi/plan.md.
+Xung đột: không. Dải cảnh báo đứng ở mọi màn hình trừ các trang Preview, theo luật 1, mục 7 của docs/guide/content/vi/plan.md.
