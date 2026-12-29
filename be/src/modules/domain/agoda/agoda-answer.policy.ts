@@ -1,4 +1,4 @@
-import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 
 /** The id of an answer the engine asks for without a request context. */
 const NO_REQUEST = "00000000-0000-4000-8000-000000000000"

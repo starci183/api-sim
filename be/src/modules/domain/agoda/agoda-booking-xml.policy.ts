@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationDeliveryId, SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationDeliveryId, SimulationProfile } from "@modules/platform/simulation-vendor"
 import { writeXml, type XmlNode } from "@modules/platform/xml"
 import type { AgodaBooking, AgodaState } from "./agoda.contracts"
 import { AGODA_MESSAGES } from "./messages/agoda.messages"

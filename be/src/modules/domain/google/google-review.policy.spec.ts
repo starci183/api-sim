@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { googleReview } from "@tests/fixtures/builders/google.builder"
 import type { GoogleState } from "./google.contracts"
 import { googleSeedLocation } from "./google-review-seed.policy"

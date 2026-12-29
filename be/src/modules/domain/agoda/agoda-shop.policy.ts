@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { AgodaState } from "./agoda.contracts"
 import { matchesSecret } from "./agoda-secret.policy"
 import { AGODA_TOKEN_PATH } from "./agoda-token.policy"

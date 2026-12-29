@@ -84,6 +84,16 @@ describe("what one part of a world file says of another", () => {
             { transactions: [{ account: "other", amount: 1, content: "", at: "-1d" }] },
             "shops[1].transactions[0].account no-account",
         ],
+        [{ reviews: [{ person: "p-x", stars: 5, at: "-1d" }] }, "shops[1].reviews[0].person no-person"],
+        [{ reviews: [{ person: "p-an", name: "A", stars: 5, at: "-1d" }] }, "shops[1].reviews[0].name unknown"],
+        [
+            { reviews: [1, 2].map((stars) => ({ person: "p-an", stars, at: "-1d" })) },
+            "shops[1].reviews[1].person double",
+        ],
+        [
+            { reviews: [{ stars: 5, at: "-1d", reply: { text: "a", at: "2027-01-01T00:00:00Z" } }] },
+            "shops[1].reviews[0].reply.at future",
+        ],
         [{ keys: [{ vendor: "nobody" }] }, "shops[1].keys[0].vendor place"],
         [{ keys: [{ vendor: "sample", account: "other" }] }, "shops[1].keys[0].account no-account"],
         [{ keys: [{ vendor: "sample", values: { nope: "1" } }] }, "shops[1].keys[0].values.nope key"],

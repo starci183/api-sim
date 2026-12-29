@@ -1,4 +1,4 @@
-import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation-vendor"
 import type { GoogleCalendar, GoogleState } from "./google.contracts"
 import { GOOGLE_TIME_ZONE } from "./google.templates"
 

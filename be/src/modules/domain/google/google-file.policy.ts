@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleActor, GoogleFile, GoogleState } from "./google.contracts"
 import { notify } from "./google-notice.policy"
 import { GOOGLE_FILE_SCOPE, GOOGLE_SHEET_TYPE } from "./google.templates"

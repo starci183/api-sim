@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { AgodaBooking, AgodaConversation, AgodaState } from "./agoda.contracts"
 import { dayAfter } from "./agoda-booking.policy"
 import { AGODA_FIRST, writableUntilOf } from "./agoda-chat.policy"

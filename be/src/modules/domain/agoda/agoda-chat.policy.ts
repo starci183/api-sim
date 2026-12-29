@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { AgodaBooking, AgodaConversation, AgodaMessage, AgodaMessageDraft, AgodaState } from "./agoda.contracts"
 
 const DAY_MS = 86_400_000

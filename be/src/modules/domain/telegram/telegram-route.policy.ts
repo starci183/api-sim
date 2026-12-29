@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { telegramNotFound, telegramUnauthorized } from "./telegram-answer.policy"
 import { botContext, botOfToken } from "./telegram-bot.policy"
 import { fileBytes } from "./telegram-lookup.policy"

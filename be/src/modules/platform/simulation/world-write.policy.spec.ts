@@ -37,6 +37,7 @@ describe("a world written as a file", () => {
             name: "",
             people: [PERSON],
             shops: [{ shop: SAMPLE_SHOP, report }],
+            vendors: [],
             pictures: {},
             nameOf: () => undefined,
             now: NOW,
@@ -67,9 +68,20 @@ describe("a world written as a file", () => {
                     report: {
                         posts: [{ ...post, comments: [comment, { ...comment, personId: "p-gone" }] }],
                         conversations: [{ on: "zalo", personId: "p-an", messages: [message] }],
+                        reviews: [
+                            {
+                                personId: "p-gone",
+                                name: "Gone",
+                                stars: 3,
+                                text: "",
+                                at: "2026-01-01T00:00:00.000Z",
+                                reply: null,
+                            },
+                        ],
                     },
                 },
             ],
+            vendors: [],
             pictures: {},
             nameOf: () => undefined,
             now: NOW,

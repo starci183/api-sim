@@ -2,10 +2,12 @@ import { Injectable } from "@nestjs/common"
 import { clockOwner, shopOfConnection } from "./connection.policy"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
-import type { ShopInput, SimulationShop } from "./shop.contracts"
+import type { SimulationShop } from "@modules/platform/simulation-vendor"
+import type { ShopInput } from "./shop-input.contracts"
 import { inputPictures, newShop, withShopInput, type KeptPictures } from "./shop-input.policy"
 import { readShopPicture, SHOP_PICTURE_FAULTS, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
+import { sharedPlaceSentence, withPlacesInput } from "./shop-places.policy"
 import { SHOPS_MAX } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { simulationInputError } from "./simulation-input.mapper"
@@ -39,7 +41,7 @@ export class ControlShopService {
         // Read after the pictures are kept: another call may have changed the shops meanwhile.
         const shops = this.store.shops()
         if (shops.length >= SHOPS_MAX) throw simulationInputError(`There can be at most ${SHOPS_MAX} shops.`)
-        const shop = this.distinct(newShop(`s-${this.hex.of(ID_HEX)}`, input, kept))
+        const shop = this.distinct(this.placed(newShop(`s-${this.hex.of(ID_HEX)}`, input, kept), input, kept))
         shops.push(shop)
         const settled = this.settled("POST", "/_sim/shops", shop)
         await this.prune()
@@ -51,7 +53,7 @@ export class ControlShopService {
         this.store.shop(id)
         const kept = await this.kept(input)
         const shops = this.store.shops()
-        const changed = this.distinct(withShopInput(this.store.shop(id), input, kept))
+        const changed = this.distinct(this.placed(withShopInput(this.store.shop(id), input, kept), input, kept))
         shops.splice(
             shops.findIndex((shop) => shop.id === id),
             1,
@@ -80,7 +82,7 @@ export class ControlShopService {
     async picture(id: string): Promise<ShopPicture> {
         const found = await this.pictures.find(id)
         if (found) return found
-        throw new SimulationError({ code: SimulationErrorCode.NotFound, params: { message: `No picture "${id}".` } })
+        throw new SimulationError({ code: SimulationErrorCode.NotFound, params: { message: "No such picture." } })
     }
 
     /** Removes the pictures nothing names any more. */
@@ -99,14 +101,17 @@ export class ControlShopService {
         return new Map(read.map(({ url }, index) => [url, ids[index] ?? ""]))
     }
 
-    /** A bank account number leads to one shop. */
+    /** The shop with its accounts at the vendors that declare the form of one. */
+    private placed(shop: SimulationShop, input: ShopInput, kept: KeptPictures): SimulationShop {
+        return withPlacesInput(this.registry.all(), shop, input.places, kept)
+    }
+
+    /** A bank account number leads to one shop, and so does what a vendor knows a shop by. */
     private distinct(shop: SimulationShop): SimulationShop {
-        const taken = new Set(
-            this.store
-                .shops()
-                .filter((each) => each.id !== shop.id)
-                .flatMap((each) => each.bankAccounts.map((account) => account.number)),
-        )
+        const others = this.store.shops().filter((each) => each.id !== shop.id)
+        const shared = sharedPlaceSentence(this.registry.all(), shop, others)
+        if (shared !== null) throw simulationInputError(shared)
+        const taken = new Set(others.flatMap((each) => each.bankAccounts.map((account) => account.number)))
         const double = shop.bankAccounts.find((account) => taken.has(account.number))
         if (double) throw simulationInputError(`Another shop already has the bank account ${double.number}.`)
         return shop

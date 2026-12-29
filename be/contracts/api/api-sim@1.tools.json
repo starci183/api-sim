@@ -8,11 +8,17 @@
         {
             "name": "list_vendors",
             "title": "List vendors",
-            "description": "The simulated vendors: id, address of its API, mode, retry speed and webhook address. Start here.",
+            "description": "The simulated vendors: id, address of its API, mode, retry speed and webhook address, as one shop is connected there. Start here.",
             "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "type": "object",
-                "properties": {},
+                "properties": {
+                    "shop": {
+                        "description": "A shop id from list_shops; the first shop when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
                 "additionalProperties": false
             },
             "annotations": {
@@ -37,6 +43,16 @@
                         "type": "string",
                         "maxLength": 60,
                         "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or agoda."
+                    },
+                    "shop": {
+                        "description": "A shop id from list_shops; the first shop when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "account": {
+                        "description": "At SePay, the id of one of the shop's bank accounts; the first connection when absent.",
+                        "type": "string",
+                        "maxLength": 60
                     }
                 },
                 "required": [
@@ -103,13 +119,18 @@
         {
             "name": "read_log",
             "title": "Read the log",
-            "description": "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on.",
+            "description": "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on, with the same `shop`.",
             "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "type": "object",
                 "properties": {
                     "vendor": {
                         "description": "Only lines of one vendor.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "shop": {
+                        "description": "Only lines of one shop, numbered by themselves.",
                         "type": "string",
                         "maxLength": 60
                     },
@@ -201,6 +222,16 @@
                         "maxLength": 60,
                         "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or agoda."
                     },
+                    "shop": {
+                        "description": "A shop id from list_shops; the first shop when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "account": {
+                        "description": "At SePay, the id of one of the shop's bank accounts; the first connection when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
                     "webhookUrl": {
                         "description": "Where this vendor's webhooks go; empty text clears it; unchanged when absent.",
                         "type": "string",
@@ -246,6 +277,16 @@
                         "type": "string",
                         "maxLength": 60,
                         "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or agoda."
+                    },
+                    "shop": {
+                        "description": "A shop id from list_shops; the first shop when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "account": {
+                        "description": "At SePay, the id of one of the shop's bank accounts; the first connection when absent.",
+                        "type": "string",
+                        "maxLength": 60
                     },
                     "action": {
                         "type": "string",
@@ -312,6 +353,16 @@
                         "maxLength": 60,
                         "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or agoda."
                     },
+                    "shop": {
+                        "description": "A shop id from list_shops; the first shop when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "account": {
+                        "description": "At SePay, the id of one of the shop's bank accounts; the first connection when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
                     "mode": {
                         "type": "string",
                         "enum": [
@@ -366,6 +417,16 @@
                         "type": "string",
                         "maxLength": 60,
                         "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or agoda."
+                    },
+                    "shop": {
+                        "description": "A shop id from list_shops; the first shop when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "account": {
+                        "description": "At SePay, the id of one of the shop's bank accounts; the first connection when absent.",
+                        "type": "string",
+                        "maxLength": 60
                     },
                     "speed": {
                         "type": "string",
@@ -499,13 +560,18 @@
         {
             "name": "reset_data",
             "title": "Reset the data",
-            "description": "Throws away the data of one vendor, or of every vendor with the profiles and the clock, back to the samples. It is shared by everybody on this installation; ask before you call it.",
+            "description": "Throws away the data of one vendor, of one shop, or of everything with the profiles and the clock, back to the loaded world or the samples; keys stay. It is shared by everybody on this installation; ask before you call it.",
             "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "type": "object",
                 "properties": {
                     "vendor": {
-                        "description": "One vendor id; every vendor when absent.",
+                        "description": "Only this vendor: at the shop named, else at the first shop.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "shop": {
+                        "description": "Only this shop, at every vendor when no vendor is named.",
                         "type": "string",
                         "maxLength": 60
                     }
@@ -652,6 +718,1189 @@
             "annotations": {
                 "readOnlyHint": false,
                 "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "list_shops",
+            "title": "List shops",
+            "description": "The invented shops. Each has an app, keys, a webhook address and data of its own at every vendor. The first is the one meant wherever no shop is named.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "create_shop",
+            "title": "Add a shop",
+            "description": "Adds an invented shop, with new keys at every vendor and no data yet. Never give the name or picture of a real shop.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 400,
+                        "description": "An invented name, 1 to 60 characters; every vendor shows it."
+                    },
+                    "facebook": {
+                        "description": "What it shows at Facebook and Instagram; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "zalo": {
+                        "description": "What it shows at Zalo; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "tiktok": {
+                        "description": "What it shows at TikTok; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "google": {
+                        "description": "What it shows at Google; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "telegram": {
+                        "description": "What it shows at Telegram; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "places": {
+                        "description": "What it has at the other vendors, by vendor id; list_vendors says in accountForm which vendors take one and which fields.",
+                        "type": "object",
+                        "propertyNames": {
+                            "type": "string",
+                            "maxLength": 60
+                        },
+                        "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "description": "The name customers see there, 1 to 60 characters.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "logo": {
+                                    "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "cover": {
+                                    "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "kind": {
+                                    "description": "The kind of business.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "description": {
+                                    "description": "One or two sentences.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "greeting": {
+                                    "description": "What a customer reads on opening the chat.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "phone": {
+                                    "description": "An invented Vietnamese number.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "address": {
+                                    "description": "An invented street address.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "followers": {
+                                    "description": "How many people follow it.",
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000000
+                                },
+                                "verified": {
+                                    "description": "The vendor's mark of a verified account.",
+                                    "type": "boolean"
+                                },
+                                "fields": {
+                                    "description": "What the vendor calls the account, by the keys of accountForm.fields.",
+                                    "type": "object",
+                                    "propertyNames": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "additionalProperties": {
+                                        "type": "string",
+                                        "maxLength": 400
+                                    }
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
+                    "bankAccounts": {
+                        "description": "The whole list of bank accounts at SePay, 1 to 5; an account left out is removed with its transfers.",
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "description": "The id of an account to keep; absent for a new one.",
+                                    "type": "string",
+                                    "maxLength": 60
+                                },
+                                "bank": {
+                                    "type": "string",
+                                    "maxLength": 60,
+                                    "description": "The short name of the bank, such as Vietcombank or MBBank."
+                                },
+                                "number": {
+                                    "type": "string",
+                                    "maxLength": 60,
+                                    "description": "An invented account number, 6 to 19 digits."
+                                },
+                                "holder": {
+                                    "description": "The name it is registered under; made from the shop's name when absent.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                }
+                            },
+                            "required": [
+                                "bank",
+                                "number"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "required": [
+                    "name"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "update_shop",
+            "title": "Change a shop",
+            "description": "Changes what a shop shows at the vendors named, or its bank accounts. One vendor changes no other.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "shop": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "A shop id from list_shops."
+                    },
+                    "name": {
+                        "description": "What the simulator calls the shop; no vendor shows it.",
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "facebook": {
+                        "description": "What it shows at Facebook and Instagram; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "zalo": {
+                        "description": "What it shows at Zalo; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "tiktok": {
+                        "description": "What it shows at TikTok; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "google": {
+                        "description": "What it shows at Google; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "telegram": {
+                        "description": "What it shows at Telegram; fields left out stay as they are.",
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "The name customers see there, 1 to 60 characters.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "logo": {
+                                "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "cover": {
+                                "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "maxLength": 1400000
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "kind": {
+                                "description": "The kind of business.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "description": {
+                                "description": "One or two sentences.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "greeting": {
+                                "description": "What a customer reads on opening the chat.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "phone": {
+                                "description": "An invented Vietnamese number.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "address": {
+                                "description": "An invented street address.",
+                                "type": "string",
+                                "maxLength": 400
+                            },
+                            "followers": {
+                                "description": "How many people follow it.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000000
+                            },
+                            "verified": {
+                                "description": "The vendor's mark of a verified account.",
+                                "type": "boolean"
+                            },
+                            "handle": {
+                                "description": "The name in links, where the vendor has one.",
+                                "type": "string",
+                                "maxLength": 400
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    "places": {
+                        "description": "What it has at the other vendors, by vendor id; list_vendors says in accountForm which vendors take one and which fields.",
+                        "type": "object",
+                        "propertyNames": {
+                            "type": "string",
+                            "maxLength": 60
+                        },
+                        "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "description": "The name customers see there, 1 to 60 characters.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "logo": {
+                                    "description": "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "cover": {
+                                    "description": "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away.",
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "maxLength": 1400000
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "kind": {
+                                    "description": "The kind of business.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "description": {
+                                    "description": "One or two sentences.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "greeting": {
+                                    "description": "What a customer reads on opening the chat.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "phone": {
+                                    "description": "An invented Vietnamese number.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "address": {
+                                    "description": "An invented street address.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                },
+                                "followers": {
+                                    "description": "How many people follow it.",
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000000
+                                },
+                                "verified": {
+                                    "description": "The vendor's mark of a verified account.",
+                                    "type": "boolean"
+                                },
+                                "fields": {
+                                    "description": "What the vendor calls the account, by the keys of accountForm.fields.",
+                                    "type": "object",
+                                    "propertyNames": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    },
+                                    "additionalProperties": {
+                                        "type": "string",
+                                        "maxLength": 400
+                                    }
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
+                    "bankAccounts": {
+                        "description": "The whole list of bank accounts at SePay, 1 to 5; an account left out is removed with its transfers.",
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "description": "The id of an account to keep; absent for a new one.",
+                                    "type": "string",
+                                    "maxLength": 60
+                                },
+                                "bank": {
+                                    "type": "string",
+                                    "maxLength": 60,
+                                    "description": "The short name of the bank, such as Vietcombank or MBBank."
+                                },
+                                "number": {
+                                    "type": "string",
+                                    "maxLength": 60,
+                                    "description": "An invented account number, 6 to 19 digits."
+                                },
+                                "holder": {
+                                    "description": "The name it is registered under; made from the shop's name when absent.",
+                                    "type": "string",
+                                    "maxLength": 400
+                                }
+                            },
+                            "required": [
+                                "bank",
+                                "number"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "required": [
+                    "shop"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "delete_shop",
+            "title": "Delete a shop",
+            "description": "Deletes a shop with its keys and data; the last one stays. It is shared by everybody on this installation; ask before you call it.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "shop": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "A shop id from list_shops."
+                    }
+                },
+                "required": [
+                    "shop"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "load_world",
+            "title": "Load a world",
+            "description": "Replaces the shops, the people and their data by those of a world file, or with check only lists its mistakes. A file with a mistake changes nothing. It is shared by everybody on this installation; ask before you call it.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "world": {
+                        "type": "object",
+                        "properties": {
+                            "apiSimWorld": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "apiSimWorld"
+                        ],
+                        "additionalProperties": {},
+                        "description": "The world file: {apiSimWorld: 1, people: [{id, name}], shops: [{id, name, ...}]}, as the guide page Shops describes it."
+                    },
+                    "check": {
+                        "description": "True only reads the file and lists its mistakes.",
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "world"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "load_sample_world",
+            "title": "Return to the sample",
+            "description": "Throws away every shop and person and returns to the built-in sample. It is shared by everybody on this installation; ask before you call it.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": true,
                 "idempotentHint": true,
                 "openWorldHint": false
             },

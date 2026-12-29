@@ -1,4 +1,4 @@
-import { noActionInput } from "./action-input.schema"
+import { noActionInput } from "@modules/platform/simulation-vendor"
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, mock } from "@starci/jest-preset"
@@ -60,6 +60,10 @@ describe("ControlViewService", () => {
         await expect(view.vendors()).resolves.toEqual([
             {
                 id: "sample",
+                hasApi: true,
+                hasWebhook: true,
+                webhookBy: "setting",
+                accountForm: null,
                 shop: "tiem-mau",
                 title: "Sample",
                 origin: "http://127.0.0.1:4911",
@@ -120,6 +124,7 @@ describe("ControlViewService", () => {
             "vendor",
             "method",
             "path",
+            "query",
             "input",
             "example",
         ])

@@ -46,6 +46,16 @@
           "path": {
             "type": "string"
           },
+          "query": {
+            "items": {
+              "enum": [
+                "shop",
+                "account"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "vendor": {
             "type": "string"
           }
@@ -55,6 +65,7 @@
           "vendor",
           "method",
           "path",
+          "query",
           "input",
           "example"
         ],
@@ -1138,6 +1149,12 @@
             "maxLength": 400,
             "type": "string"
           },
+          "places": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ShopVendorAccountRequest"
+            },
+            "type": "object"
+          },
           "telegram": {
             "$ref": "#/components/schemas/ShopAccountRequest"
           },
@@ -1166,13 +1183,130 @@
           },
           "name": {
             "type": "string"
+          },
+          "places": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ShopVendorAccountResponse"
+            },
+            "type": "object"
           }
         },
         "required": [
           "id",
           "name",
           "accounts",
+          "places",
           "bankAccounts"
+        ],
+        "type": "object"
+      },
+      "ShopVendorAccountRequest": {
+        "properties": {
+          "address": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "cover": {
+            "maxLength": 1400000,
+            "nullable": true,
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "maxLength": 400,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "followers": {
+            "maximum": 100000000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "greeting": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "kind": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "logo": {
+            "maxLength": 1400000,
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "ShopVendorAccountResponse": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "cover": {
+            "nullable": true,
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "followers": {
+            "type": "number"
+          },
+          "greeting": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "logo": {
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "logo",
+          "cover",
+          "kind",
+          "description",
+          "greeting",
+          "phone",
+          "address",
+          "followers",
+          "verified",
+          "fields"
         ],
         "type": "object"
       },
@@ -1220,8 +1354,67 @@
         ],
         "type": "object"
       },
+      "VendorAccountFieldResponse": {
+        "properties": {
+          "isIdentity": {
+            "type": "boolean"
+          },
+          "key": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "refusal": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "pattern",
+          "refusal",
+          "isIdentity"
+        ],
+        "type": "object"
+      },
+      "VendorAccountFormResponse": {
+        "properties": {
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/VendorAccountFieldResponse"
+            },
+            "type": "array"
+          },
+          "shows": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "shows",
+          "fields"
+        ],
+        "type": "object"
+      },
       "VendorSummaryResponse": {
         "properties": {
+          "accountForm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorAccountFormResponse"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "hasApi": {
+            "type": "boolean"
+          },
+          "hasWebhook": {
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },
@@ -1244,11 +1437,23 @@
           "title": {
             "type": "string"
           },
+          "webhookBy": {
+            "enum": [
+              "setting",
+              "call"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
           "webhookUrl": {
             "type": "string"
           }
         },
         "required": [
+          "hasApi",
+          "hasWebhook",
+          "webhookBy",
+          "accountForm",
           "id",
           "shop",
           "title",
@@ -1263,6 +1468,15 @@
         "properties": {
           "account": {
             "type": "string"
+          },
+          "accountForm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorAccountFormResponse"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
           },
           "accounts": {
             "items": {
@@ -1281,6 +1495,12 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "hasApi": {
+            "type": "boolean"
+          },
+          "hasWebhook": {
+            "type": "boolean"
           },
           "id": {
             "type": "string"
@@ -1311,9 +1531,21 @@
           },
           "title": {
             "type": "string"
+          },
+          "webhookBy": {
+            "enum": [
+              "setting",
+              "call"
+            ],
+            "nullable": true,
+            "type": "string"
           }
         },
         "required": [
+          "hasApi",
+          "hasWebhook",
+          "webhookBy",
+          "accountForm",
           "id",
           "shop",
           "accounts",
@@ -1355,6 +1587,9 @@
             },
             "type": "array"
           },
+          "reviews": {
+            "type": "number"
+          },
           "shops": {
             "items": {
               "$ref": "#/components/schemas/WorldShopResponse"
@@ -1373,6 +1608,7 @@
           "people",
           "posts",
           "conversations",
+          "reviews",
           "transactions",
           "hasKeys"
         ],
@@ -2031,15 +2267,12 @@
             "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
+        "security": [],
         "summary": "",
         "tags": [
           "ReadPicture"
-        ]
+        ],
+        "x-public-reason": "public-asset"
       }
     },
     "/_sim/profiles": {

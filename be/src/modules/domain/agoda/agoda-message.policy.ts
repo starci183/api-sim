@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { AgodaBooking, AgodaConversation, AgodaMessage, AgodaState } from "./agoda.contracts"
 import { agodaData, agodaRefusal, AGODA_MESSAGING, uuidOf } from "./agoda-answer.policy"
 import { addMessage, conversationOf } from "./agoda-chat.policy"

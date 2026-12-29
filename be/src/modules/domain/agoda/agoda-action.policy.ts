@@ -1,4 +1,4 @@
-import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
+import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { AgodaBooking, AgodaState } from "./agoda.contracts"
 import { AGODA_MESSAGES } from "./messages/agoda.messages"
 import { pushHint } from "./agoda-booking-xml.policy"

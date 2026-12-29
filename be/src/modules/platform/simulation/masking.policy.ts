@@ -1,4 +1,4 @@
-import type { SimulationHeaders } from "./simulation.contracts"
+import type { SimulationHeaders } from "@modules/platform/simulation-vendor"
 
 /** The end of a name whose value is a secret wherever it stands: header, query, form, JSON or a string inside any of them. */
 const SECRET_NAME = /secret_key|secret|token|code_verifier/gi

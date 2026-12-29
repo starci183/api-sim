@@ -2,6 +2,10 @@
 export interface SepayAccount {
     /** A number as text; the API's `since_id` compares it as a number. */
     readonly id: string
+    /** What the shop calls the account in the simulator; a transfer may name it by this too. */
+    readonly key: string
+    /** The shop's own word for the account, the API's `label`. */
+    readonly label: string
     /** The short name of the bank, the key of the bank table and the webhook's `gateway`. */
     readonly bank: string
     /** The number the customer transfers to. */
@@ -45,10 +49,14 @@ export type SepaySkip = "no-address" | "event-type" | "no-code"
 
 /** Everything the SePay simulator holds. The newest transfer stands first. */
 export interface SepayState {
-    /** The accounts of the shop; a transfer that names none goes to the first. */
-    readonly accounts: Array<SepayAccount>
+    /** Which bank accounts of the shop these are: those with this connection word. */
+    readonly connection: string
+    /** The last transaction id before the first transfer here; two connections never count from the same one. */
+    readonly idsAfter: number
+    /** The accounts of this connection; a transfer that names none goes to the first. */
+    accounts: Array<SepayAccount>
     /** Every transfer, the newest first. */
-    readonly transactions: Array<SepayTransaction>
+    transactions: Array<SepayTransaction>
     /** The real times, in ms, of the latest API calls, for the limit of two a second. */
     recentCalls: Array<number>
 }

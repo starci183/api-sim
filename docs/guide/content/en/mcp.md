@@ -81,7 +81,14 @@ The usual order is `list_vendors`, `set_webhook`, `run_action`, `read_log`.
 | `move_clock`      | Move the clock forward, or back to the real time                            |
 | `list_profiles`   | The invented people                                                         |
 | `create_profile`  | Add an invented person                                                      |
-| `reset_data`      | Throw data away and go back to the samples. It affects everybody who shares the installation |
+| `list_shops`      | The invented [shops](./shops.md)                                            |
+| `create_shop`, `update_shop` | Add a shop, change what it shows at a vendor or its bank accounts |
+| `delete_shop`     | Delete a shop with its keys and data                                        |
+| `load_world`      | Load a [world file](./shops.md#the-world-file), or only check it            |
+| `load_sample_world` | Return to the built-in sample                                             |
+| `reset_data`      | Throw data away and go back to the loaded world or the samples, for one vendor, one shop or everything. It affects everybody who shares the installation |
+
+A tool that is about a vendor takes `shop`, and at SePay `account`; without them it means the first shop. Saving a world file is done with `GET /_sim/world`, since answers here are cut.
 
 ## Limits
 

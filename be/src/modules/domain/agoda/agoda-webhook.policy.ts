@@ -3,7 +3,7 @@ import type {
     SimulationDeliveryId,
     SimulationVendor,
     SimulationWebhookPolicy,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { isRecord } from "@modules/platform/primitives"
 import type { AgodaConversation, AgodaMessage, AgodaState } from "./agoda.contracts"
 import { uuidOf } from "./agoda-answer.policy"

@@ -3,8 +3,8 @@ import type {
     SimulationProfile,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
-import type { GoogleLocation, GoogleState } from "./google.contracts"
+} from "@modules/platform/simulation-vendor"
+import type { GoogleHeldLocation, GoogleLocation, GoogleState } from "./google.contracts"
 import { googleStatus } from "./google-answer.policy"
 import { bearerOf, callerOf, type GoogleCaller, type GoogleWork } from "./google-route.policy"
 import { googleSubject } from "./google-secret.policy"
@@ -79,12 +79,20 @@ export const businessRoute = (call: GoogleBusinessCall, work: GoogleWork): Simul
 /** The account behind a token: the only one its call lists and the only one it may name. */
 export const accountOf = (caller: GoogleCaller): string => businessAccountOf(caller.profile.id)
 
+/** A location named after its own account, or after this one when it belongs to nobody in particular. */
+export const heldLocation = (location: GoogleLocation, profileId: SimulationProfile["id"]): GoogleHeldLocation => ({
+    ...location,
+    profileId: location.profileId ?? profileId,
+})
+
 /** The locations behind a token. Every call finds its location here, so this alone decides what a caller sees. */
 export const locationsOf = (
     context: SimulationContext<GoogleState>,
     caller: GoogleCaller,
-): ReadonlyArray<GoogleLocation> =>
-    context.state.locations.filter((location) => location.profileId === caller.profile.id)
+): ReadonlyArray<GoogleHeldLocation> =>
+    context.state.locations
+        .map((location) => heldLocation(location, caller.profile.id))
+        .filter((location) => location.profileId === caller.profile.id)
 
 /** The sizes a list accepts. */
 interface PageSizes {

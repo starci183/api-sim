@@ -3,8 +3,8 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
-import type { GoogleLocation, GoogleReview, GoogleState } from "./google.contracts"
+} from "@modules/platform/simulation-vendor"
+import type { GoogleHeldLocation, GoogleReview, GoogleState } from "./google.contracts"
 import { googleOk } from "./google-answer.policy"
 import { jsonBody } from "./google-body.policy"
 import {
@@ -31,7 +31,7 @@ const route = (
 ): SimulationRoute<GoogleState> => businessRoute({ method, pattern, scopes: GOOGLE_SCOPES.reviews }, work)
 
 /** The work of a call on one location of the caller. */
-type LocationWork = (request: SimulationRequest, location: GoogleLocation) => SimulationResponse
+type LocationWork = (request: SimulationRequest, location: GoogleHeldLocation) => SimulationResponse
 
 const onLocation =
     (work: LocationWork): GoogleWork =>
@@ -46,7 +46,7 @@ type ReviewWork = (
     request: SimulationRequest,
     context: SimulationContext<GoogleState>,
     review: GoogleReview,
-    location: GoogleLocation,
+    location: GoogleHeldLocation,
 ) => SimulationResponse
 
 const onReview =

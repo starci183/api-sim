@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { AgodaBooking, AgodaBookingDraft, AgodaState } from "./agoda.contracts"
 import { AGODA_FIRST } from "./agoda-chat.policy"
 

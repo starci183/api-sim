@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { commentEdge } from "./comments.policy"
 import { badParameter } from "./errors.policy"
 import type { GraphCall, GraphNode, GraphParams } from "./graph.contracts"

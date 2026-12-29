@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 // guess: Zalo answers its errors with HTTP 200 and a negative `error`
 const OK = 200

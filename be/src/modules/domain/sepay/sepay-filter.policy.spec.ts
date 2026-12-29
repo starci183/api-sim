@@ -1,8 +1,15 @@
 import { Test } from "@nestjs/testing"
+import { sampleOpening } from "@tests/fixtures/builders/simulation.builder"
 import { countedAccounts, listedTransactions } from "./sepay-filter.policy"
 import { sepaySeed } from "./sepay-seed.policy"
 
-const state = sepaySeed(new Date("2026-01-15T03:00:00.000Z"))
+/** The two accounts of the built-in shop, before their sample transfers. */
+const ACCOUNTS: Parameters<typeof sampleOpening>[0] = [
+    { id: "1", bank: "Vietcombank", number: "0000111122", holder: "TIEM MAU", connection: "", balance: 5_000_000 },
+    { id: "2", bank: "MBBank", number: "0000333344", holder: "TIEM MAU", connection: "", balance: 1_200_000 },
+]
+
+const state = sepaySeed(new Date("2026-01-15T03:00:00.000Z"), sampleOpening(ACCOUNTS))
 
 const SUBJECT: unique symbol = Symbol("sepay.filter.policy")
 

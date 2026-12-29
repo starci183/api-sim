@@ -1,7 +1,7 @@
-import { ApiProperty } from "@nestjs/swagger"
+import { ApiExtraModels, ApiProperty } from "@nestjs/swagger"
 
-/** What one place shows of a shop. */
-export class ShopAccountResponse {
+/** What any vendor may show of a shop. */
+export class ShopProfileResponse {
     /** The name. */
     @ApiProperty() readonly name!: string
     /** The id of the logo under `/_sim/pictures`, or null. */
@@ -22,8 +22,18 @@ export class ShopAccountResponse {
     @ApiProperty() readonly followers!: number
     /** The mark of a verified account. */
     @ApiProperty() readonly verified!: boolean
+}
+
+/** What one place shows of a shop. */
+export class ShopAccountResponse extends ShopProfileResponse {
     /** The name in links; empty at a place that has none. */
     @ApiProperty() readonly handle!: string
+}
+
+/** The account of a shop at a vendor that declares the form of one. */
+export class ShopVendorAccountResponse extends ShopProfileResponse {
+    /** What the vendor calls the account, by key. */
+    @ApiProperty({ type: "object", additionalProperties: { type: "string" } }) readonly fields!: object
 }
 
 /** The profile of a shop at every place. */
@@ -56,6 +66,7 @@ export class ShopBankAccountResponse {
     @ApiProperty() readonly balance!: number
 }
 
+@ApiExtraModels(ShopVendorAccountResponse)
 /** One invented shop. */
 export class ShopResponse {
     /** The id. */
@@ -64,6 +75,12 @@ export class ShopResponse {
     @ApiProperty() readonly name!: string
     /** What each place shows of it. */
     @ApiProperty({ type: ShopAccountsResponse }) readonly accounts!: ShopAccountsResponse
+    /** Its accounts at the vendors that declare the form of one, by vendor id. */
+    @ApiProperty({
+        type: "object",
+        additionalProperties: { $ref: "#/components/schemas/ShopVendorAccountResponse" },
+    })
+    readonly places!: object
     /** Where it is paid. */
     @ApiProperty({ type: [ShopBankAccountResponse] }) readonly bankAccounts!: ReadonlyArray<ShopBankAccountResponse>
 }

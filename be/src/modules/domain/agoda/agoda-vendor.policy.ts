@@ -1,4 +1,5 @@
-import { appCredentialSettings, type SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { appCredentialSettings } from "@modules/platform/simulation"
 import type { AgodaState } from "./agoda.contracts"
 import { AGODA_ACTIONS } from "./agoda-action.policy"
 import { agodaExpired, agodaNotFound, agodaServerError } from "./agoda-answer.policy"

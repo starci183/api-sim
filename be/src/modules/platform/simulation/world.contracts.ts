@@ -1,4 +1,4 @@
-import type { ShopChatPlace, ShopPlace, ShopPost } from "./shop.contracts"
+import type { ShopChatPlace, ShopPlace, ShopPost } from "@modules/platform/simulation-vendor"
 
 /** The pictures of a world file by the name the file gives them, each a PNG, JPEG or WebP picture as a `data:` URL. */
 export interface WorldFilePictures {
@@ -52,6 +52,17 @@ export interface WorldFileProfile {
 export interface WorldFilePlace extends WorldFileProfile {
     /** The name in links there, without the `@`. */
     readonly handle?: string | undefined
+}
+
+/** The account of the shop at a vendor that declares the form of one; a missing field is the shop's. */
+export interface WorldFileVendorPlace extends WorldFileProfile {
+    /** What the vendor calls the account, by key; a missing one is made from the shop's id. */
+    readonly fields?: WorldFileValues | undefined
+}
+
+/** The same by the id of the vendor. */
+export interface WorldFileVendorPlaces {
+    readonly [vendor: string]: WorldFileVendorPlace
 }
 
 /** One answer to a comment. */
@@ -108,6 +119,30 @@ export interface WorldFileConversation {
     readonly messages: ReadonlyArray<WorldFileMessage>
 }
 
+/** What the shop answered to a review. */
+export interface WorldFileReviewReply {
+    /** The words. */
+    readonly text: string
+    /** A moment with its zone, or a time before now. */
+    readonly at: string
+}
+
+/** One old Google review. Without `person` and `name` the customer hides who they are. */
+export interface WorldFileReview {
+    /** The id of a person, who has at most one. */
+    readonly person?: string | undefined
+    /** The invented name of a customer nobody can play. */
+    readonly name?: string | undefined
+    /** 1 to 5. */
+    readonly stars: number
+    /** The words; stars only when absent. */
+    readonly text?: string | undefined
+    /** A moment with its zone, or a time before now. */
+    readonly at: string
+    /** The answer of the shop. */
+    readonly reply?: WorldFileReviewReply | undefined
+}
+
 /** One bank account. */
 export interface WorldFileBankAccount {
     /** What the transfers name it by; its number when absent. */
@@ -156,12 +191,16 @@ export interface WorldFileShop extends WorldFileProfile, Partial<Record<ShopPlac
     readonly id: string
     /** What the simulator calls it, and its name at every place that has none of its own. */
     readonly name: string
+    /** Its accounts at the other vendors, by vendor id. */
+    readonly places?: WorldFileVendorPlaces | undefined
     /** Where it is paid; one made-up account when absent. */
     readonly bankAccounts?: ReadonlyArray<WorldFileBankAccount> | undefined
     /** The posts. */
     readonly posts?: ReadonlyArray<WorldFilePost> | undefined
     /** The conversations, one for each person and place. */
     readonly conversations?: ReadonlyArray<WorldFileConversation> | undefined
+    /** The Google reviews. */
+    readonly reviews?: ReadonlyArray<WorldFileReview> | undefined
     /** The transfers. */
     readonly transactions?: ReadonlyArray<WorldFileTransaction> | undefined
     /** Addresses and keys. */

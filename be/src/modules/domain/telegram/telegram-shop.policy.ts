@@ -1,6 +1,6 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { matchesToken } from "./telegram-identity.policy"
-import type { TelegramStore } from "./telegram.contracts"
+import type { TelegramBot, TelegramMessage, TelegramStore } from "./telegram.contracts"
 
 type Vendor = Required<SimulationVendor<TelegramStore>>
 
@@ -23,3 +23,32 @@ export const telegramKeep: Vendor["keep"] = (old, fresh) => {
         if (before) bot.webhook = { ...before.webhook, lastError: null }
     }
 }
+
+/** The picture of a message as a file can hold it: one the bot has by its bytes, any other by its address. */
+const pictureOf = ({ files }: TelegramBot, { photo }: TelegramMessage): string | null => {
+    if (photo === null) return null
+    const kept = files.find(({ id }) => id === photo.fileId)
+    return kept && kept.content !== "" ? `data:${kept.type};base64,${kept.content}` : photo.url
+}
+
+/** The private chats, for a download. A file of shops has no form for groups, buttons and documents. */
+export const telegramTell: Vendor["tell"] = ({ bots }) => ({
+    conversations: bots.flatMap((bot) =>
+        bot.chats.flatMap(({ profileId, messages }) =>
+            profileId === null
+                ? []
+                : [
+                      {
+                          on: "telegram" as const,
+                          personId: profileId,
+                          messages: messages.map((message) => ({
+                              from: message.profileId === null ? ("shop" as const) : ("customer" as const),
+                              text: message.text === "" ? (message.document?.name ?? "") : message.text,
+                              picture: pictureOf(bot, message),
+                              at: message.at,
+                          })),
+                      },
+                  ],
+        ),
+    ),
+})

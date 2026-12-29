@@ -1,4 +1,4 @@
-import { readPicture } from "@modules/platform/simulation"
+import { readPicture } from "@modules/platform/simulation-vendor"
 import { addMessage, openedChat } from "./telegram-chat.policy"
 import { trimmed, withFound } from "./telegram-entity.policy"
 import { keepPhoto, photoOf, samplePhoto } from "./telegram-file.policy"

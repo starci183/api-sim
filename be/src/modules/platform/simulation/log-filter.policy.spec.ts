@@ -1,7 +1,7 @@
 import { Test } from "@nestjs/testing"
 import { logDraft } from "@tests/fixtures/builders/simulation.builder"
 import { foldForSearch, isFailedLine, queryFlagOf, targetSearchOf } from "./log-filter.policy"
-import type { SimulationLogEntry } from "./simulation.contracts"
+import type { SimulationLogEntry } from "./simulation-view.contracts"
 
 const LOG_FILTER_POLICY: unique symbol = Symbol("simulation.log-filter.policy")
 

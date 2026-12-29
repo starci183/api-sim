@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import { googleFileSchema, googleStopSchema } from "./google.schema"
 import { jsonBody, jsonText } from "./google-body.policy"
 

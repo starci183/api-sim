@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { numericId, scopedIdOf } from "./ids.policy"
 import type { MetaAttachment, MetaComment, MetaConversation, MetaPage, MetaPost, MetaState } from "./meta.contracts"
 import { SEED_CHATS, SEED_PAGE, SEED_POSTS, type SeedChat, type SeedPost } from "./seed.templates"

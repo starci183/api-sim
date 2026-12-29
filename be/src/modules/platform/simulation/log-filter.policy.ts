@@ -1,5 +1,5 @@
 import type { TransformFnParams } from "class-transformer"
-import type { SimulationLogEntry } from "./simulation.contracts"
+import type { SimulationLogEntry } from "./simulation-view.contracts"
 
 /**
  * A text as the log search compares it: lower case, without accents, the barred d (U+0111) read as `d`. The log screen

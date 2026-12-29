@@ -1,4 +1,4 @@
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 import type { GoogleReader } from "./google.schema"
 
 /** A body read as JSON, or why it is none. */

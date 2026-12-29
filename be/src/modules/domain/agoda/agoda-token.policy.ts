@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { AgodaState } from "./agoda.contracts"
 import { matchesSecret } from "./agoda-secret.policy"
 

@@ -1,13 +1,16 @@
-import type { SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationProfile } from "@modules/platform/simulation-vendor"
 import { badRequest, refusal } from "./telegram-answer.policy"
 import { personUser, telegramUserId } from "./telegram-identity.policy"
 import type { TelegramContext } from "./telegram-method.contracts"
 import { textParam, type TelegramParams } from "./telegram-params.policy"
 import type { TelegramBot, TelegramChat, TelegramMessage } from "./telegram.contracts"
 
-const MESSAGES_KEPT = 200
-/** The sample data uses 1 to 3. */
-const SEEDED_MESSAGES = 3
+/** How many messages a chat keeps, the newest. */
+export const MESSAGES_KEPT = 200
+
+/** The highest message number the bot started with; its next message goes on from there. */
+const highestNumber = ({ chats }: TelegramBot): number =>
+    chats.flatMap(({ messages }) => messages).reduce((highest, { id }) => Math.max(highest, Number(id)), 0)
 
 /** What a new message is made of. */
 export type TelegramMessageDraft = Pick<TelegramMessage, "profileId"> &
@@ -77,7 +80,7 @@ export const addMessage = (
         service: null,
         isSeen: true,
         ...draft,
-        id: String(context.nextNumber("message", SEEDED_MESSAGES)),
+        id: String(context.nextNumber("message", highestNumber(context.state))),
         at: context.now().toISOString(),
         editedAt: null,
     }

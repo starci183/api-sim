@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto"
-import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation"
+import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation-vendor"
 import { TELEGRAM_BOT_ID } from "./telegram.templates"
 
 /** The digits of a bot id, a colon as it is or URL-encoded, and what only the bot may know. */

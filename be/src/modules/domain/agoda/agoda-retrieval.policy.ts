@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import { childOf, childrenOf, readXml, writeXml, type XmlElement, type XmlNode } from "@modules/platform/xml"
 import type { AgodaBooking, AgodaState } from "./agoda.contracts"
 import { bookingDetail, bookingLine } from "./agoda-booking-xml.policy"

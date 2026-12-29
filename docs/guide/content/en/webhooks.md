@@ -12,6 +12,8 @@ curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/app/sep
   -d '{"webhookUrl":"http://127.0.0.1:3000/webhooks/sepay"}'
 ```
 
+With several [shops](./shops.md), each has its own address: add `?shop=<id>`, and at SePay `&account=<bank account id>`.
+
 Send an empty string to clear it. With no address nothing is sent.
 
 If api-sim runs in Docker (way 1), `127.0.0.1` is the container itself. Use `http://host.docker.internal:3000/...`.
