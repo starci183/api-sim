@@ -8,6 +8,7 @@ import {
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
+import { BOOKING_MARK } from "./booking"
 
 /** One logo as plain data. */
 interface SepayLogo {
@@ -83,6 +84,7 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    booking: { viewBox: "0 0 24 24", mark: <image href={BOOKING_MARK} width="24" height="24" /> },
 }
 
 /**
@@ -115,5 +117,6 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
+    booking: (icon) => <VendorLogo vendor="booking" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
 }

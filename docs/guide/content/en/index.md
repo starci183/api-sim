@@ -1,6 +1,6 @@
 # api-sim
 
-api-sim simulates the APIs, webhooks and screens of six vendors: SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo and Telegram. Use it to test an integration without real accounts.
+api-sim simulates the APIs, webhooks and screens of seven vendors: SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo, Telegram and Booking.com. Use it to test an integration without real accounts.
 
 ## What you get
 
@@ -26,7 +26,7 @@ The **Try it** tab:
 - Right: choose a scenario ([modes](./modes.md)): **Normal**, **Duplicate**, **10 s slow**, **Error 500**, **Token expired**.
 - Below it, **What your app received**: the headers, the **Body**, the **App's answer** and the **Signed text, to compare with the app**. When your app answers wrongly, the page says why, when it retries, and offers **Send again now**.
 - When an action sends no webhook, **Done, and no webhook was sent** appears under the button you pressed, with the reason, for example no webhook address yet or your app has not subscribed.
-- **Simulated time and data**: **Retry speed**, **1 hour ahead**, **24 hours ahead**, **Back to real time** and the button that clears the data (for example **Clear SePay's data**). All six vendors share the clock.
+- **Simulated time and data**: **Retry speed**, **1 hour ahead**, **24 hours ahead**, **Back to real time** and the button that clears the data (for example **Clear SePay's data**). All seven vendors share the clock.
 
 When your app opens a vendor's sign-in page, it gets a simulated permission page with **Allow** and **Deny**.
 
@@ -41,7 +41,7 @@ When your app opens a vendor's sign-in page, it gets a simulated permission page
 
 Every name, phone number, email (`@example.test`), account number and transaction is invented. Never enter a real key or customer data here.
 
-SePay, Meta, Google, TikTok, Zalo and Telegram are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
+SePay, Meta, Google, TikTok, Zalo, Telegram and Booking.com are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
 
 ## Licence
 
@@ -52,5 +52,5 @@ SePay, Meta, Google, TikTok, Zalo and Telegram are names of their owners. So are
 1. [Run it locally](./start.md)
 2. [Point your app at it](./connect.md)
 3. [Webhooks](./webhooks.md) and [modes](./modes.md)
-4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md)
+4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Booking.com](./vendors/booking.md)
 5. [Plan](./plan.md)

@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "Công cụ test API và webhook",
       "headline": "Công cụ test\nAPI và webhook",
-      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
-      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu.",
+      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và Booking.com bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
+      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và Booking.com bằng dữ liệu mẫu.",
       "open": "Mở công cụ",
       "readDocs": "Đọc tài liệu",
       "header": {
@@ -21,7 +21,7 @@
         "license": "Giấy phép MIT"
       },
       "samples": {
-        "label": "Sáu hãng",
+        "label": "Bảy hãng",
         "tabs": "Chọn hãng",
         "previous": "Hãng trước",
         "next": "Hãng sau",
@@ -35,7 +35,8 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
-          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
+          "booking": "Đặt phòng, tin nhắn và đánh giá của khách; thông báo khi khách nhắn"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -89,6 +90,7 @@
       "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
       "groups": {
         "social": "Nhắn tin và mạng xã hội",
+        "travel": "Khách sạn",
         "sales": "Bán hàng và thanh toán"
       },
       "collapse": "Thu nhỏ menu",
@@ -555,6 +557,23 @@
         "botToken": "Token của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
+      }
+    },
+    "booking": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "notificationAuth": "Cách xác thực thông báo",
+        "tokenUrl": "Token URL",
+        "notificationClientId": "Client ID cho thông báo",
+        "notificationClientSecret": "Client secret cho thông báo",
+        "strictAck": "Bắt buộc mã phản hồi"
+      },
+      "choices": {
+        "notificationAuth": {
+          "oauth": "OAuth",
+          "basic": "Basic"
+        }
       }
     }
   },
@@ -1032,6 +1051,102 @@
             }
           }
         }
+      },
+      "booking": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách của chỗ nghỉ",
+          "fields": {
+            "daysAhead": {
+              "label": "Nhận phòng sau (ngày)"
+            },
+            "nights": {
+              "label": "Số đêm"
+            }
+          }
+        },
+        "change": {
+          "label": "Đổi số đêm",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "messages": {
+          "label": "Khách nhắn tin",
+          "role": "Khách nhắn cho chỗ nghỉ",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "text": {
+              "label": "Nội dung"
+            },
+            "topic": {
+              "label": "Yêu cầu chọn sẵn",
+              "none": "Không, tin thường",
+              "choices": {
+                "checkin": "Giờ nhận phòng",
+                "checkout": "Giờ trả phòng",
+                "parking": "Chỗ đậu xe",
+                "bed_type": "Loại giường",
+                "extra_crib": "Thêm nôi",
+                "extra_bed": "Thêm giường",
+                "free_text_parking": "Đậu xe, ghi thêm"
+              }
+            }
+          }
+        },
+        "flag-phishing": {
+          "label": "Gắn cờ lừa đảo",
+          "fields": {
+            "messageId": {
+              "label": "Tin nhắn"
+            }
+          }
+        },
+        "reviews": {
+          "label": "Khách đánh giá",
+          "role": "Khách đã ở đánh giá",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "score": {
+              "label": "Điểm (1 đến 10)"
+            },
+            "headline": {
+              "label": "Tiêu đề"
+            },
+            "positive": {
+              "label": "Khen",
+              "hint": "Để trống cả ba ô thì đánh giá chỉ có điểm."
+            },
+            "negative": {
+              "label": "Chê"
+            }
+          }
+        },
+        "approve-reply": {
+          "label": "Duyệt trả lời",
+          "fields": {
+            "reviewId": {
+              "label": "Đánh giá"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1294,11 @@
         "bots_chats": "Bot chưa ở nhóm nào.",
         "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
         "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
+      },
+      "booking": {
+        "reservations": "Chưa có đơn đặt phòng nào.",
+        "conversations_messages": "Chưa có tin nhắn nào.",
+        "reviews": "Chưa có đánh giá nào."
       }
     },
     "problems": {
@@ -1478,6 +1598,19 @@
         "my_chat_member": {
           "title": "Bot được thêm, gỡ hoặc chặn"
         }
+      },
+      "booking": {
+        "MESSAGING_API_NEW_MESSAGE": {
+          "title": "Khách nhắn tin",
+          "text": "Khách nhắn: {text}",
+          "from": "Tin từ {person}: {text}"
+        },
+        "ACCSEC_PARTNER_PHISHING": {
+          "title": "Cảnh báo tin lừa đảo"
+        },
+        "OAUTH_TOKEN": {
+          "title": "Xin token trước khi gửi thông báo"
+        }
       }
     },
     "notice": {
@@ -1502,7 +1635,7 @@
       "real": "Như thật",
       "fast": "Nhanh gấp 60",
       "time": "Giờ giả lập {time}",
-      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả sáu hãng.",
+      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả bảy hãng.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
       "hours": "Số giờ muốn tua",
@@ -1563,6 +1696,12 @@
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
+        },
+        "booking": {
+          "clientId": "App đổi client ID và client secret lấy token.",
+          "notificationAuth": "OAuth: xin token ở token URL trước. Basic: gửi kèm header Basic.",
+          "tokenUrl": "Địa chỉ cấp token của app, dùng khi chọn OAuth.",
+          "strictAck": "Bật thì xác nhận đã nhận phải kèm mã phản hồi của đơn."
         }
       }
     }

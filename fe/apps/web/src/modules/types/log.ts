@@ -26,7 +26,7 @@ export interface LogRowView {
     readonly id: string
     readonly time: string
     /** The vendor's id, or nothing for a change that concerns all. */
-    readonly vendor: "sepay" | "meta" | "google" | "tiktok" | "zalo" | "telegram" | undefined
+    readonly vendor: "sepay" | "meta" | "google" | "tiktok" | "zalo" | "telegram" | "booking" | undefined
     readonly vendorName: string
     readonly kind: string
     readonly method: string

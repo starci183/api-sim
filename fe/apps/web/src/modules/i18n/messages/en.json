@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
       "headline": "A tool to test\nAPIs and webhooks",
-      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data, to test the APIs and webhooks of your app.",
-      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data.",
+      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and Booking.com with sample data, to test the APIs and webhooks of your app.",
+      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and Booking.com with sample data.",
       "open": "Open the tool",
       "readDocs": "Read the docs",
       "header": {
@@ -21,7 +21,7 @@
         "license": "MIT license"
       },
       "samples": {
-        "label": "Six vendors",
+        "label": "Seven vendors",
         "tabs": "Choose a vendor",
         "previous": "Previous vendors",
         "next": "Next vendors",
@@ -35,7 +35,8 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
-          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
+          "booking": "Reservations, guest messages and reviews; a notice when a guest writes"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -89,6 +90,7 @@
       "needSignIn": "Sign in first, going to the sign-in page",
       "groups": {
         "social": "Messaging and social",
+        "travel": "Hotels",
         "sales": "Sales and payments"
       },
       "collapse": "Shrink the menu",
@@ -555,6 +557,23 @@
         "botToken": "Bot token",
         "privacyMode": "Privacy mode in groups",
         "webhookSecretToken": "Webhook secret token"
+      }
+    },
+    "booking": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "notificationAuth": "How notifications prove themselves",
+        "tokenUrl": "Token URL",
+        "notificationClientId": "Client ID for notifications",
+        "notificationClientSecret": "Client secret for notifications",
+        "strictAck": "Require the response token"
+      },
+      "choices": {
+        "notificationAuth": {
+          "oauth": "OAuth",
+          "basic": "Basic"
+        }
       }
     }
   },
@@ -1032,6 +1051,102 @@
             }
           }
         }
+      },
+      "booking": {
+        "book": {
+          "label": "Guest books",
+          "role": "A guest of the property",
+          "fields": {
+            "daysAhead": {
+              "label": "Arrives in (days)"
+            },
+            "nights": {
+              "label": "Nights"
+            }
+          }
+        },
+        "change": {
+          "label": "Change the nights",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "nights": {
+              "label": "New number of nights"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            }
+          }
+        },
+        "messages": {
+          "label": "Guest writes",
+          "role": "A guest writes to the property",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "text": {
+              "label": "Words"
+            },
+            "topic": {
+              "label": "Special request",
+              "none": "None, a plain message",
+              "choices": {
+                "checkin": "Check-in time",
+                "checkout": "Check-out time",
+                "parking": "Parking",
+                "bed_type": "Bed type",
+                "extra_crib": "Extra cot",
+                "extra_bed": "Extra bed",
+                "free_text_parking": "Parking, with a note"
+              }
+            }
+          }
+        },
+        "flag-phishing": {
+          "label": "Flag as phishing",
+          "fields": {
+            "messageId": {
+              "label": "Message"
+            }
+          }
+        },
+        "reviews": {
+          "label": "Guest reviews",
+          "role": "A guest reviews the stay",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "score": {
+              "label": "Score (1 to 10)"
+            },
+            "headline": {
+              "label": "Headline"
+            },
+            "positive": {
+              "label": "Liked",
+              "hint": "With all three empty the review has a score only."
+            },
+            "negative": {
+              "label": "Did not like"
+            }
+          }
+        },
+        "approve-reply": {
+          "label": "Approve the reply",
+          "fields": {
+            "reviewId": {
+              "label": "Review"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1294,11 @@
         "bots_chats": "The bot is in no group yet.",
         "bots_chats_messages": "This chat has no messages yet.",
         "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
+      },
+      "booking": {
+        "reservations": "There is no reservation yet.",
+        "conversations_messages": "There is no message yet.",
+        "reviews": "There is no review yet."
       }
     },
     "problems": {
@@ -1478,6 +1598,19 @@
         "my_chat_member": {
           "title": "Bot added, removed or blocked"
         }
+      },
+      "booking": {
+        "MESSAGING_API_NEW_MESSAGE": {
+          "title": "A guest wrote",
+          "text": "Guest: {text}",
+          "from": "From {person}: {text}"
+        },
+        "ACCSEC_PARTNER_PHISHING": {
+          "title": "Phishing warning"
+        },
+        "OAUTH_TOKEN": {
+          "title": "Token asked before a notification"
+        }
       }
     },
     "notice": {
@@ -1502,7 +1635,7 @@
       "real": "As real",
       "fast": "60 times faster",
       "time": "Simulated time {time}",
-      "timeHint": "Moving the time sends the retries that come due. All six vendors share this clock.",
+      "timeHint": "Moving the time sends the retries that come due. All seven vendors share this clock.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
       "hours": "Hours ahead",
@@ -1563,6 +1696,12 @@
           "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
           "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
+        },
+        "booking": {
+          "clientId": "The app trades the client ID and secret for a token.",
+          "notificationAuth": "OAuth: a token is asked at the token URL first. Basic: a Basic header goes along.",
+          "tokenUrl": "Where the app gives a token, used with OAuth.",
+          "strictAck": "When on, an acknowledgement must carry the response token."
         }
       }
     }

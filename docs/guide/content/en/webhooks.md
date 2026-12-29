@@ -38,6 +38,7 @@ The signature covers the **exact bytes** of the request body. Verify it on the r
 | Meta     | `x-hub-signature-256: sha256=<hex>`                       | HMAC-SHA256(`appSecret`, body). Non-ASCII characters in the body are written as `\uXXXX`.               |
 | TikTok   | `tiktok-signature: t=<seconds>,s=<hex>`                   | HMAC-SHA256(`clientSecret`, `<seconds>.` + body).                                                       |
 | Zalo     | `x-zevent-signature: mac=<hex>`                           | Plain SHA-256 (not HMAC) of `appId` + body + the `timestamp` in the body + `oaSecretKey`.               |
+| Booking.com | `authorization: Bearer <token>` or `authorization: Basic ...` | See [Booking.com](./vendors/booking.md). The body is not signed. |
 | Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`   | Not a signature: the value your app gave as `secret_token` in `setWebhook`. No header when it is empty. |
 | Google   | Not signed                                                | There is no body. Recognise the notice by `x-goog-channel-token`.                                       |
 
@@ -65,6 +66,7 @@ When your app answers wrongly, the simulator retries on the vendor's schedule. T
 | Google   | 102, 200, 201, 202, 204                  | 10 seconds | 10s, 1 min, 5 min, 30 min, 1h                     |
 | TikTok   | 200                                      | 10 seconds | 1, 5, 30, 120, 360, 720, 1440, 1440 minutes       |
 | Zalo     | Any 2xx                                  | 2 seconds  | 30s, 5 min, 15 min, 30 min, 1h                    |
+| Booking.com | 200 | 10 seconds | 1, 5, 30 minutes |
 | Telegram | Any 2xx                                  | 60 seconds | 10s, 30s, 1 min, 2 min, 5 min, 10 min, 30 min, 1h |
 
 Notes:
