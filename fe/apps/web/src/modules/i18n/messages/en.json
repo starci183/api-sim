@@ -1616,6 +1616,13 @@
                 "unreply": "The app takes its answer back",
                 "reviews": "The app reads reviews",
                 "read": "The app reads Google data"
+            },
+            "tiktok": {
+                "publish": "The app posts a video",
+                "videos": "The app reads videos",
+                "user": "The app reads the profile",
+                "token": "The app asks for a token",
+                "read": "The app reads TikTok data"
             }
         }
     },
@@ -1729,6 +1736,21 @@
             "stars": "{count} stars",
             "anonymous": "Anonymous customer",
             "edited": "Edited {ago}"
+        },
+        "tiktok": {
+            "label": "Short video app",
+            "loading": "Loading",
+            "follow": "Follow",
+            "following": "Following",
+            "followers": "Followers",
+            "likes": "Likes",
+            "comments": "Comments",
+            "shares": "Shares",
+            "views": "{count} views",
+            "empty": "No public videos yet",
+            "watch": "Watch {title}",
+            "back": "Back",
+            "next": "Next video"
         }
     },
     "preview": {

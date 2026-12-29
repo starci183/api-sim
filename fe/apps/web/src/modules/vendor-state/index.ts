@@ -2,3 +2,4 @@
 export { zaloChatOf, type ZaloStateMessage } from "./zalo"
 export { googlePlaceOf, type GoogleStateReview } from "./google"
 export { sepayBookOf, type SepayStateTransfer } from "./sepay"
+export { tiktokShopOf, type TiktokStateVideo } from "./tiktok"

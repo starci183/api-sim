@@ -1616,6 +1616,13 @@
                 "unreply": "App gỡ câu trả lời",
                 "reviews": "App đọc đánh giá",
                 "read": "App đọc dữ liệu Google"
+            },
+            "tiktok": {
+                "publish": "App đăng video",
+                "videos": "App đọc video",
+                "user": "App đọc hồ sơ",
+                "token": "App xin token",
+                "read": "App đọc dữ liệu TikTok"
             }
         }
     },
@@ -1729,6 +1736,21 @@
             "stars": "{count} sao",
             "anonymous": "Khách ẩn danh",
             "edited": "Đã sửa {ago}"
+        },
+        "tiktok": {
+            "label": "Ứng dụng video ngắn",
+            "loading": "Đang tải",
+            "follow": "Follow",
+            "following": "Đang follow",
+            "followers": "Follower",
+            "likes": "Thích",
+            "comments": "Bình luận",
+            "shares": "Chia sẻ",
+            "views": "{count} lượt xem",
+            "empty": "Chưa có video công khai nào",
+            "watch": "Xem video {title}",
+            "back": "Quay lại",
+            "next": "Video tiếp theo"
         }
     },
     "preview": {

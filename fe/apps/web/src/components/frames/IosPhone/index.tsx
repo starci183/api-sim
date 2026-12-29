@@ -9,7 +9,7 @@ interface IosPhoneProps {
     /** The ground under the app: it decides the colour of the home bar. */
     readonly tone: "light" | "dark"
     /** The colour of the status bar: white unless the app under it is light at its top. */
-    readonly ink?: "dark"
+    readonly ink?: "dark" | undefined
     readonly children: ReactNode
 }
 

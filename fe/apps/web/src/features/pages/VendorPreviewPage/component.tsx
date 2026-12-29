@@ -6,6 +6,7 @@ import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { SepayListPhone } from "@/components/blocks/SepayListPhone"
+import { TikTokPhone } from "@/components/blocks/TikTokPhone"
 import { VendorAnswer } from "@/components/blocks/VendorAnswer"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
@@ -40,6 +41,7 @@ const PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     sepay: <BankPhone />,
     "sepay-shop": <SepayListPhone />,
     google: <GooglePlacePhone />,
+    tiktok: <TikTokPhone />,
 }
 
 /** Three columns where there is room; then the phone beside one column; then the phone alone, with two buttons that open the rest over it. */
