@@ -4,6 +4,8 @@ Giả lập đăng nhập OAuth/OpenID, Calendar, Drive và Sheets của Google.
 
 Địa chỉ trên máy: `http://127.0.0.1:4913`. Công khai: `https://google.api-sim.starci.org`.
 
+Mỗi [cửa hàng](../shops.md) thêm vào có khoá, địa chỉ webhook và dữ liệu riêng ở đây; thêm `?shop=<id>` vào các lời gọi `/_sim` bên dưới.
+
 ## Cài đặt
 
 Mở **Google** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu cấu hình**. Ô **Địa chỉ webhook** không dùng cho Google: thông báo đi đến địa chỉ app đưa khi tạo kênh watch.

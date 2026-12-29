@@ -17,6 +17,7 @@ Nothing in this plan has been checked against a real vendor. Where vendor docume
 - The [control API](./control-api.md) under `/_sim`. Every call except `health` needs an account.
 - Sign-up and sign-in with email and password. Sign-up signs you in at once.
 - Real pictures (JPEG or PNG, up to 1 MB) for Meta and Zalo customer messages.
+- Up to ten [shops](./shops.md) side by side, each with its own keys, webhook address and data at every vendor, and a world file to load and save.
 - A webhook allow list, and a [public mode](./server.md) with one host name per vendor.
 - Web screens: landing page, account pages, overview, profiles, log, access keys for AI clients, and for each vendor a page to try its actions and a settings tab. The vendor consent pages have allow and deny buttons.
 - This documentation site, in Vietnamese and English.

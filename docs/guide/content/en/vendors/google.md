@@ -4,6 +4,8 @@ Simulates Google OAuth/OpenID sign-in, Calendar, Drive and Sheets. A profile's m
 
 Local address: `http://127.0.0.1:4913`. Public: `https://google.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below.
+
 ## Settings
 
 Open **Google** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The **Webhook address** field is not used by Google: notices go to the address your app gives when it creates a watch channel.

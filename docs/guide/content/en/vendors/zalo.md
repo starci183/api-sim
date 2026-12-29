@@ -4,6 +4,8 @@ Simulates the Zalo Official Account and template messages. Sample OA `4000000000
 
 Local address: `http://127.0.0.1:4915`. Public: `https://zalo.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below.
+
 ## Settings
 
 Open **Zalo** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.

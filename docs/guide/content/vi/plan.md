@@ -228,7 +228,8 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `GET /_sim/state/:vendor`                                          | Toàn bộ dữ liệu hiện có của hãng                                                   |
 | `PUT /_sim/app/:vendor`                                            | Địa chỉ webhook, khoá, tuỳ chọn                                                    |
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
-| `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng cùng nhật ký, về dữ liệu mẫu                              |
+| `/_sim/shops`, `/_sim/world`                                       | [Cửa hàng](./shops.md): tối đa 10, khoá và dữ liệu riêng ở mỗi hãng; nạp, lưu tệp  |
+| `POST /_sim/reset`                                                 | Xoá tất cả, một hãng hoặc một cửa hàng, về tệp đã nạp hoặc dữ liệu mẫu             |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
 | `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang    |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |
