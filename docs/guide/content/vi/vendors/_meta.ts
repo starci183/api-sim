@@ -5,4 +5,5 @@ export default {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    dynamics365: "Dynamics 365",
 }
