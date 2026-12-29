@@ -4,6 +4,8 @@ Simulates SePay's bank balance notices: transactions, accounts and a webhook whe
 
 Local address: `http://127.0.0.1:4911`. Public: `https://sepay.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below. Each bank account has its own token, webhook address and key: add `&account=<id>`. The two sample accounts share one.
+
 ## Settings
 
 Open **SePay** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.

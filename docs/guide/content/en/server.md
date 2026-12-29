@@ -18,7 +18,7 @@ The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 
 ## Read before using it
 
-- **Everybody on that server shares one set of simulation data.** Others can see what you create, switch modes or reset it.
+- **Everybody on that server shares one set of simulation data.** Others can see what you create, switch modes or reset it. A [shop](./shops.md) of your own keeps your keys and webhook address apart from theirs, but everybody can still see and change it.
 - **Never enter a real key or customer data.**
 - A new account works right after sign-up.
 - A script signs in at `https://api.api-sim.starci.org/auth/login` with `Origin: https://api-sim.starci.org`, then calls `https://api-sim.starci.org/_sim/...` with the token ([how](./control-api.md#sign-in-from-a-script)).

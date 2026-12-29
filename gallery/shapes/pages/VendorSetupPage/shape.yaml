@@ -1,0 +1,27 @@
+schema: 2
+kind: page
+title: Cấu hình của Zalo và Facebook & Instagram
+area: vendor
+source: fe/apps/web/src/features/pages/VendorSetupPage
+at: /zalo
+purpose: Người tích hợp đặt hồ sơ cửa hàng, địa chỉ webhook và các khoá của một hãng đã có trang Preview riêng.
+parts:
+  tabs:
+    title: Tên hãng, Preview và Cấu hình
+    place: frame
+    component: Page
+    pick: "tabs.choose.role:panels"
+    why: Tên hãng và hai tab phải thấy ngay
+  settings:
+    title: Cấu hình
+    place: open
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+    why: Đây là việc người đọc đến để làm
+shapes:
+  settings:
+    title: Cấu hình
+    has: [tabs, settings]
+    loading: false
+considered: []
+review: null

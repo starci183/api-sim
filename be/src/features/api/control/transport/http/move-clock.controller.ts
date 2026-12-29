@@ -2,11 +2,13 @@ import { Body, Controller, HttpCode, Post } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type ClockView } from "@modules/platform/simulation"
+import { ControlApi, type ControlSetupService } from "@modules/platform/simulation"
 import { MoveClockCommand } from "../../application/move-clock.command"
 import { ClockRequest } from "./dto/clock.request"
 import { ErrorResponse } from "./dto/error.response"
 import { ClockResponse } from "./dto/clock.response"
+
+type ClockView = Awaited<ReturnType<ControlSetupService["move"]>>
 
 @Controller("_sim")
 @ApiDefaultResponse({ type: ErrorResponse })

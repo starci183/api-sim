@@ -17,7 +17,7 @@ export interface ConsentStateRead {
 
 const UNREAD: ConsentState = { requests: [], pages: [], account: undefined }
 
-/** The vendor's side of a permission page, polled like every vendor view. */
+/** The vendor's side of a permission page. */
 export const useConsentRead = (vendor: ConsentVendorId): ConsentStateRead => {
     const read = useGetSimConsentSwr(vendor, useLinkShop())
     const isFailed = read.data === undefined && read.error !== undefined

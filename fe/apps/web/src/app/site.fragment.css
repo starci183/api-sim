@@ -1,60 +1,197 @@
 /* What the simulated vendor phones share: the phone round an app, and the colours of their pictures. */
-/* Where a phone stands. It is always laid out at 390 by 780 and scaled as a whole into the room there is, up to its own size. */
+/* Where a phone stands. Its screen is always laid out at 390 by 780 and scaled as a whole, with the room its case takes round it. */
 .site-stage {
+    --site-phone-width: 426px;
+    --site-phone-height: 810px;
+    --site-phone-side: 18px;
+    --site-phone-top: 15px;
+
+    position: relative;
     display: grid;
-    place-items: center;
     flex: 1;
     min-height: 0;
     width: 100%;
-    container-type: size;
 }
 
 /* A phone that stands aside, since the simulator does not answer, leaves its place to the words about it. */
-.site-stage:has(> * > .site-stage__phone:empty) {
+.site-stage:has(.site-stage__phone:empty) {
     display: none;
 }
 
 .site-stage[data-fit="width"] {
-    width: 390px;
+    width: var(--site-phone-width);
     max-width: 100%;
+}
+
+.site-stage__room {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    container-type: size;
+}
+
+.site-stage[data-fit="width"] .site-stage__room {
     container-type: inline-size;
 }
 
 /* The tangent of the angle between two lengths is their ratio as a plain number, which a scale needs. */
 .site-stage__place {
-    --site-scale: min(1, tan(atan2(100cqw, 390px)), tan(atan2(100cqh, 780px)));
+    --site-by-width: tan(atan2(100cqw, var(--site-phone-width)));
+    --site-by-height: tan(atan2(100cqh, var(--site-phone-height)));
+    --site-scale: min(1, var(--site-by-width), var(--site-by-height));
 
-    width: calc(390px * var(--site-scale));
-    height: calc(780px * var(--site-scale));
+    position: relative;
+    width: calc(var(--site-phone-width) * var(--site-scale));
+    height: calc(var(--site-phone-height) * var(--site-scale));
+    transform-origin: 0 0;
 }
 
 .site-stage[data-fit="width"] .site-stage__place {
-    --site-scale: min(1, tan(atan2(100cqw, 390px)));
+    --site-scale: min(1, var(--site-by-width));
 }
 
 .site-stage__phone {
+    position: absolute;
+    top: calc(var(--site-phone-top) * var(--site-scale));
+    left: calc(var(--site-phone-side) * var(--site-scale));
     width: 390px;
     height: 780px;
     transform: scale(var(--site-scale));
     transform-origin: 0 0;
 }
 
-/* On a white pane a light phone needs its edge. */
-.site-stage[data-fit="pane"] .site-ios {
-    box-shadow: 0 0 0 1px #d9dde2;
+.site-stage__tools {
+    position: absolute;
+    top: 0;
+    right: 0;
 }
 
-/* On a small screen the phone takes the width, and one scrolls to its foot. */
+.site-stage__beside {
+    display: none;
+}
+
+/* The phone over the whole window: it may grow past its own size, and only what the app received stands beside it. */
+.site-stage[data-zoomed] {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    background: var(--background);
+}
+
+.site-stage[data-zoomed] .site-stage__room {
+    margin: 16px;
+}
+
+.site-stage[data-zoomed] .site-stage__place {
+    --site-scale: min(var(--site-by-width), var(--site-by-height));
+}
+
+.site-stage[data-zoomed] .site-stage__tools {
+    top: 16px;
+    right: 24px;
+}
+
+.site-stage[data-zoomed] .site-stage__beside {
+    display: block;
+    min-height: 0;
+    padding: 72px 24px 24px 0;
+    overflow-y: auto;
+}
+
+/* Where the panes stand under each other, by the width they have, a button beside the two others opens it; this one only brings it back. */
+@container (max-width: 47.9375rem) {
+    .site-stage:not([data-zoomed]) .site-stage__tools {
+        display: none;
+    }
+}
+
+/* On a small screen the phone has no case and takes the width, and one scrolls to its foot. */
 @media (max-width: 47.9375rem) {
-    .site-stage[data-fit="pane"] {
+    .site-stage {
+        --site-phone-width: 390px;
+        --site-phone-height: 780px;
+        --site-phone-side: 0px;
+        --site-phone-top: 0px;
+    }
+
+    .site-stage[data-fit="pane"] .site-stage__room {
         place-items: start center;
         overflow-y: auto;
         scrollbar-width: none;
     }
 
     .site-stage[data-fit="pane"] .site-stage__place {
-        --site-scale: min(1, tan(atan2(100cqw, 390px)));
+        --site-scale: min(1, var(--site-by-width));
     }
+
+    .site-stage[data-zoomed] {
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    }
+
+    .site-stage[data-zoomed] .site-stage__room {
+        margin: 56px 0 0;
+    }
+
+    .site-stage[data-zoomed] .site-stage__place {
+        --site-scale: max(min(1, var(--site-by-width)), min(var(--site-by-width), var(--site-by-height)));
+    }
+
+    .site-stage[data-zoomed] .site-stage__tools {
+        top: 8px;
+        right: 12px;
+    }
+
+    .site-stage[data-zoomed] .site-stage__beside {
+        display: none;
+    }
+}
+
+/* The case of an iPhone: a dark metal rim with a light edge, and the keys on its sides. It stands round the screen, never on it. */
+.site-ios-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.site-ios-body__rim {
+    position: absolute;
+    inset: -15px;
+    border-radius: 65px;
+    background: #08090a;
+    box-shadow:
+        inset 0 0 0 1px #9a9da3,
+        inset 0 0 0 3px #45474c,
+        inset 0 0 0 4px #1b1c1f;
+}
+
+.site-ios-body__key {
+    position: absolute;
+    left: -18px;
+    width: 4px;
+    height: 62px;
+    border-radius: 2px;
+    background: linear-gradient(#5b5e64, #3a3c41 12%, #3a3c41 88%, #222327);
+}
+
+.site-ios-body__key[data-key="action"] {
+    top: 135px;
+    height: 32px;
+}
+
+.site-ios-body__key[data-key="louder"] {
+    top: 197px;
+}
+
+.site-ios-body__key[data-key="quieter"] {
+    top: 273px;
+}
+
+.site-ios-body__key[data-key="side"] {
+    top: 221px;
+    right: -18px;
+    left: auto;
+    height: 98px;
 }
 
 /* What the system of an iPhone draws round an app. One point is one pixel. */
@@ -65,7 +202,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 40px;
+    border-radius: 50px;
     font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "Segoe UI", sans-serif;
     text-align: start;
     text-rendering: geometricprecision;
@@ -132,6 +269,37 @@
     background: #000;
 }
 
+.site-ios__island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    z-index: 1;
+    width: 120px;
+    height: 34px;
+    border-radius: 17px;
+    background: radial-gradient(circle at 103px 17px, #1d2a44 0 2px, #0b0e16 5px, #000 6px);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* On a real phone the screen stands alone: no case, no island, and square corners where it touches both edges. */
+@media (max-width: 47.9375rem) {
+    .site-ios-body__rim,
+    .site-ios-body__key,
+    .site-ios__island {
+        display: none;
+    }
+
+    .site-ios {
+        border-radius: 40px;
+        box-shadow: 0 0 0 1px #d9dde2;
+    }
+
+    .site-stage[data-zoomed] .site-ios {
+        border-radius: 0;
+    }
+}
+
 /* The round picture of an account that has none: its letters on a disc. */
 .site-face__ring {
     fill: #fff;
@@ -148,6 +316,10 @@
 }
 
 /* The colours a glyph keeps whatever stands round it. */
+.site-ink-blue {
+    color: #0866ff;
+}
+
 .site-ink-white {
     color: #fff;
 }
@@ -178,4 +350,8 @@
 
 .site-ink-sent {
     color: #0068ff;
+}
+
+.site-face__picture {
+    clip-path: circle(50%);
 }

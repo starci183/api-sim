@@ -1,0 +1,38 @@
+import type { ReactElement } from "react"
+import { MessengerPhone } from "@/components/blocks/MessengerPhone"
+import { VendorBench } from "@/components/blocks/VendorBench"
+import { VendorControls } from "@/components/blocks/VendorControls"
+import { VendorScenario } from "@/components/blocks/VendorScenario"
+import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
+import { ZaloPhone } from "@/components/blocks/ZaloPhone"
+import { PhoneStage } from "@/components/frames/PhoneStage"
+import { VendorSettings } from "@/components/frames/VendorSettings"
+import type { VendorHeader } from "@/modules/types"
+
+/** The vendors whose previews are pages of their own, so their plain address is only the setup. */
+export type SetupVendor = "zalo" | "meta"
+
+/** The head of the page, of one of those vendors. */
+export type SetupHeader = VendorHeader & Readonly<Record<"vendor", SetupVendor>>
+
+/** Props for {@link VendorSetupPageBase}. */
+export type VendorSetupPageBaseProps = { readonly props: SetupHeader }
+
+/** The sample phone beside the settings of each; it reads the shop on screen itself. */
+const PHONES: Readonly<Record<SetupVendor, ReactElement>> = {
+    zalo: <ZaloPhone />,
+    meta: <MessengerPhone />,
+}
+
+/** What a vendor with a preview of its own is set to. */
+export const VendorSetupPageBase = ({ props }: VendorSetupPageBaseProps): ReactElement => (
+    <VendorBench header={props}>
+        <VendorSettings
+            setup={<VendorSettingsForm vendor={props.vendor} />}
+            scenario={<VendorScenario vendor={props.vendor} />}
+            controls={<VendorControls vendor={props.vendor} />}
+            previewTitle={props.previewTitle}
+            preview={<PhoneStage fit="width">{PHONES[props.vendor]}</PhoneStage>}
+        />
+    </VendorBench>
+)

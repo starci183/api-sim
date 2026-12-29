@@ -1,0 +1,21 @@
+schema: 2
+kind: block
+title: Nút phóng to điện thoại
+area: vendor
+source: fe/apps/web/src/components/blocks/PhoneZoom
+at: /zalo/preview
+purpose: Xem chuyển động thật ở cỡ lớn, vẫn đúng cuộc trò chuyện đang mở.
+parts:
+  zoom:
+    title: Phóng to, Thu nhỏ
+    actions: [Phóng to điện thoại ra cả cửa sổ, Đưa điện thoại về chỗ cũ]
+    component: IconButton
+    pick: none
+    why: Một việc cạnh điện thoại, tên nằm trong tooltip
+shapes:
+  zoom:
+    title: Một nút
+    has: [zoom]
+    loading: false
+considered: []
+review: null

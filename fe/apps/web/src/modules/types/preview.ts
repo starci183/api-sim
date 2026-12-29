@@ -20,7 +20,7 @@ export interface NamedCall {
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId = "zalo"
+export type PreviewScreenId = "zalo" | "messenger" | "instagram" | "facebook"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {
@@ -63,6 +63,8 @@ export interface TrafficRow {
     readonly time: string
     readonly label: string
     readonly isFailure: boolean
+    /** A webhook that has left and waits for the app: it is neither a success nor a failure yet. */
+    readonly isSending?: boolean
 }
 
 /** What a vendor shows of the shop: every phone is drawn from this alone. */

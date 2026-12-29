@@ -1,8 +1,10 @@
 import { QueryHandler } from "@nestjs/cqrs"
 import { ICQRSHandler } from "@modules/platform/cqrs"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
-import { type ControlSetupService, type ClockView, InjectControlSetupService } from "@modules/platform/simulation"
+import { type ControlSetupService, InjectControlSetupService } from "@modules/platform/simulation"
 import { ReadClockQuery } from "./read-clock.query"
+
+type ClockView = Awaited<ReturnType<ControlSetupService["move"]>>
 
 @QueryHandler(ReadClockQuery)
 /** Asks for the simulated time. */

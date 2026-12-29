@@ -24,6 +24,12 @@ export const MCP_TOOL_NAMES = [
     "move_clock",
     "create_profile",
     "reset_data",
+    "list_shops",
+    "create_shop",
+    "update_shop",
+    "delete_shop",
+    "load_world",
+    "load_sample_world",
 ] as const
 
 /** One tool of the MCP server. */

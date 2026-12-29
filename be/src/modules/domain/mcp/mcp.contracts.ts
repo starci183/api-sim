@@ -1,4 +1,18 @@
-import type { McpCall } from "@modules/integrations/mcp"
+import type { McpCall, McpTool, McpToolAnnotations } from "@modules/integrations/mcp"
+import type { ControlShopService } from "@modules/platform/simulation"
+import type { McpInputSchema } from "./mcp.schema"
+
+type ShopInput = Parameters<ControlShopService["create"]>[0]
+
+/** Makes one tool out of its words, its input and its work. */
+export type McpToolOf = <Input>(
+    name: string,
+    title: string,
+    description: string,
+    inputSchema: McpInputSchema<Input>,
+    hints: McpToolAnnotations,
+    run: (input: Input) => Promise<unknown>,
+) => McpTool
 
 /** One request to the MCP door. */
 export interface McpRequest extends McpCall {
@@ -6,8 +20,22 @@ export interface McpRequest extends McpCall {
     readonly language: string | undefined
 }
 
-/** One vendor. */
-export interface McpVendorInput {
+/** Which shop a call is about; the first shop when absent. */
+export interface McpShopChoice {
+    /** The id of a shop. */
+    readonly shop?: string | undefined
+    /** The id of a bank account, at SePay. */
+    readonly account?: string | undefined
+}
+
+/** One shop, or the first. */
+export interface McpOptionalShopInput {
+    /** The id of a shop. */
+    readonly shop?: string | undefined
+}
+
+/** One vendor, as one shop is connected there. */
+export interface McpVendorInput extends McpShopChoice {
     /** The vendor id. */
     readonly vendor: string
 }
@@ -17,6 +45,9 @@ export interface McpOptionalVendorInput {
     /** The vendor id; every vendor when absent. */
     readonly vendor?: string | undefined
 }
+
+/** The input of `reset_data`. */
+export interface McpResetInput extends McpOptionalVendorInput, McpOptionalShopInput {}
 
 /** The input of `set_webhook`. */
 export interface McpWebhookInput extends McpVendorInput {
@@ -57,6 +88,8 @@ export interface McpRetryInput extends McpVendorInput {
 export interface McpLogInput {
     /** Only one vendor. */
     readonly vendor?: string | undefined
+    /** Only one shop. */
+    readonly shop?: string | undefined
     /** Only lines after this sequence. */
     readonly after?: number | undefined
     /** Only lines whose target holds these words. */
@@ -91,4 +124,27 @@ export interface McpProfileInput {
     readonly phone?: string | undefined
     /** The avatar colour. */
     readonly color?: string | undefined
+}
+
+/** The input of `create_shop`. */
+export interface McpCreateShopInput extends ShopInput {
+    /** The invented name, which every vendor shows. */
+    readonly name: string
+}
+
+/** The input of `delete_shop`. */
+export interface McpShopIdInput {
+    /** The id of the shop. */
+    readonly shop: string
+}
+
+/** The input of `update_shop`. */
+export interface McpUpdateShopInput extends ShopInput, McpShopIdInput {}
+
+/** The input of `load_world`. */
+export interface McpLoadWorldInput {
+    /** The file. */
+    readonly world: Readonly<Record<string, unknown>>
+    /** True only reads it. */
+    readonly check?: boolean | undefined
 }

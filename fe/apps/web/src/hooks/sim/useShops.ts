@@ -13,7 +13,8 @@ export interface ShopsRead {
     readonly isOnly: boolean
     readonly isOnlyUnknown: boolean
     readonly choose: (id: string) => void
-    readonly reload: () => void
+    /** Reads the list again; settles once the new list is here. */
+    readonly reload: () => Promise<unknown>
 }
 
 const NONE: ReadonlyArray<Shop> = []
@@ -31,6 +32,6 @@ export const useShops = (): ShopsRead => {
         isOnly: scope.isOnly,
         isOnlyUnknown,
         choose,
-        reload: () => void read.mutate(),
+        reload: () => read.mutate(),
     }
 }

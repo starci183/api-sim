@@ -60,6 +60,7 @@
     "shell": {
       "brand": "api-sim",
       "warning": "GIẢ LẬP: không phải trang thật của hãng",
+      "lost": "Mất kết nối, đang nối lại",
       "places": "Các nơi của công cụ",
       "overview": "Tổng quan",
       "logs": "Nhật ký",
@@ -154,7 +155,6 @@
           "action": "Mở {vendor}"
         }
       },
-      "vendorsTitle": "Các hãng",
       "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
       "copyAddress": "Chép địa chỉ {vendor}",
       "webhookMissing": "Chưa điền webhook",
@@ -728,7 +728,13 @@
         "replay_webhook": "Gửi lại một lần gửi",
         "move_clock": "Tua đồng hồ tới, hoặc về giờ thật",
         "create_profile": "Thêm một người bịa ra",
-        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài"
+        "reset_data": "Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài",
+        "list_shops": "Các cửa hàng và những gì mỗi cửa hàng hiện ở từng hãng",
+        "create_shop": "Thêm một cửa hàng với khoá và địa chỉ webhook riêng",
+        "update_shop": "Đổi tên, ảnh, mô tả của một cửa hàng ở một hãng",
+        "delete_shop": "Xoá một cửa hàng cùng dữ liệu và khoá của nó",
+        "load_world": "Thay toàn bộ dữ liệu bằng một tệp, hoặc chỉ kiểm tra tệp đó",
+        "load_sample_world": "Bỏ tệp đã nạp, về dữ liệu mẫu có sẵn"
       }
     },
     "firstRun": {
@@ -865,6 +871,10 @@
             "picture": {
               "label": "Ảnh của bạn",
               "hint": "Thay ảnh mẫu, tối đa 1 MB."
+            },
+            "quickReply": {
+              "label": "Nút trả lời nhanh",
+              "hint": "Dữ liệu của nút khách vừa bấm."
             }
           }
         },
@@ -923,6 +933,10 @@
             "image": {
               "label": "Kèm ảnh mẫu",
               "hint": "Bài đăng có thêm một ảnh."
+            },
+            "picture": {
+              "label": "Ảnh của bài",
+              "hint": "Thay cho ảnh mẫu, tối đa 1 MB."
             }
           }
         },
@@ -936,6 +950,10 @@
         },
         "verify": {
           "label": "Xác minh webhook"
+        },
+        "likes": {
+          "label": "Khách thích bài",
+          "role": "Khách thích một bài"
         }
       },
       "google": {
@@ -1098,7 +1116,7 @@
           "fields": {
             "payload": {
               "label": "Tham số trong đường dẫn",
-              "hint": "Phần sau tham số start của đường dẫn tới bot: chữ không dấu, số, _ và -."
+              "hint": "Phần nằm sau start= trong đường dẫn tới bot: chữ không dấu, số, _ và -."
             }
           }
         },
@@ -1340,7 +1358,7 @@
       }
     },
     "scenario": {
-      "label": "Tình huống",
+      "label": "Cách {vendor} trả lời",
       "previous": "Xem tình huống trước",
       "next": "Xem tình huống sau",
       "scope": "Kéo dài",
@@ -1610,7 +1628,7 @@
       "restore": "Về giờ thật",
       "reset": "Xoá dữ liệu {vendor}",
       "resetTitle": "Xoá dữ liệu {vendor}?",
-      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
+      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} ở cửa hàng đang mở trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
       "cancel": "Thôi",
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",
@@ -1677,16 +1695,23 @@
       "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
       "chosen": "Dòng đang chọn",
       "replay": "Gửi lại",
+      "awaiting": "Chờ app trả lời",
       "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
-      "openTraffic": "Phía app"
+      "openTraffic": "Phía app",
+      "enlarge": "Phóng to",
+      "reduce": "Thu nhỏ"
     },
     "quick": {
       "zalo": {
         "size": "Áo thun còn size M không?",
         "hours": "Tiệm mở cửa mấy giờ?",
         "picture": "Gửi một ảnh"
+      },
+      "meta": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Mấy giờ tiệm mở cửa?"
       }
     },
     "calls": {
@@ -1698,6 +1723,20 @@
         "user": "App đọc hồ sơ khách",
         "read": "App đọc dữ liệu OA",
         "permission": "App mở trang xin quyền"
+      },
+      "meta": {
+        "message": "App đã trả lời khách",
+        "write": "App đã gửi lệnh tới Meta",
+        "remove": "App đã xoá trên Meta",
+        "read": "App đã đọc dữ liệu"
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Màn hình của Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Trang Facebook"
       }
     },
     "setup": {
@@ -1722,8 +1761,7 @@
             "hint": "Đầu trang OA"
           },
           "name": {
-            "title": "Tên OA",
-            "hint": ""
+            "title": "Tên OA"
           },
           "greeting": {
             "title": "Lời chào",
@@ -1734,16 +1772,13 @@
             "hint": "Tích vàng cạnh tên OA"
           },
           "kind": {
-            "title": "Ngành hàng",
-            "hint": ""
+            "title": "Ngành hàng"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "followers": {
-            "title": "Người quan tâm",
-            "hint": ""
+            "title": "Người quan tâm"
           }
         },
         "meta": {
@@ -1756,40 +1791,33 @@
             "hint": "Đầu Trang Facebook"
           },
           "name": {
-            "title": "Tên Trang",
-            "hint": ""
+            "title": "Tên Trang"
           },
           "kind": {
-            "title": "Hạng mục",
-            "hint": ""
+            "title": "Hạng mục"
           },
           "followers": {
-            "title": "Người theo dõi",
-            "hint": ""
+            "title": "Người theo dõi"
           },
           "verified": {
             "title": "Dấu đã xác minh",
             "hint": "Tích xanh cạnh tên Trang"
           },
           "description": {
-            "title": "Giới thiệu",
-            "hint": ""
+            "title": "Giới thiệu"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           },
           "greeting": {
             "title": "Lời chào",
             "hint": "Chỉ hiện ở Preview"
           },
           "handle": {
-            "title": "Tên người dùng",
-            "hint": ""
+            "title": "Tên người dùng"
           }
         },
         "tiktok": {
@@ -1798,20 +1826,16 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên",
-            "hint": ""
+            "title": "Tên"
           },
           "handle": {
-            "title": "TikTok ID",
-            "hint": ""
+            "title": "TikTok ID"
           },
           "description": {
-            "title": "Tiểu sử",
-            "hint": ""
+            "title": "Tiểu sử"
           },
           "followers": {
-            "title": "Follower",
-            "hint": ""
+            "title": "Follower"
           },
           "verified": {
             "title": "Tích xanh đã xác minh",
@@ -1820,16 +1844,13 @@
         },
         "google": {
           "name": {
-            "title": "Tên doanh nghiệp",
-            "hint": ""
+            "title": "Tên doanh nghiệp"
           },
           "phone": {
-            "title": "Số điện thoại",
-            "hint": ""
+            "title": "Số điện thoại"
           },
           "address": {
-            "title": "Địa chỉ",
-            "hint": ""
+            "title": "Địa chỉ"
           }
         },
         "telegram": {
@@ -1838,8 +1859,7 @@
             "hint": "Ảnh vuông"
           },
           "name": {
-            "title": "Tên bot",
-            "hint": ""
+            "title": "Tên bot"
           },
           "handle": {
             "title": "Tên người dùng",
@@ -1921,7 +1941,6 @@
       "unfollow": "Bỏ theo dõi",
       "info": "Thông tin",
       "profile": "Xem trang",
-      "sent": "{minutes, plural, =0 {Vừa gửi} other {Đã gửi # phút trước}}",
       "thread": "Cuộc trò chuyện Messenger",
       "add": "Thêm",
       "camera": "Chụp ảnh",
@@ -1930,7 +1949,62 @@
       "placeholder": "Nhắn tin",
       "emoji": "Biểu tượng cảm xúc",
       "like": "Thích",
-      "send": "Gửi"
+      "send": "Gửi",
+      "typing": "Trang đang gõ",
+      "seen": "Trang đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "sentNow": "Đã gửi",
+      "screen": "Messenger"
+    },
+    "instagram": {
+      "back": "Quay lại",
+      "call": "Gọi thoại",
+      "video": "Gọi video",
+      "profile": "Xem trang cá nhân",
+      "thread": "Tin nhắn",
+      "camera": "Máy ảnh",
+      "record": "Tin nhắn thoại",
+      "picture": "Gửi ảnh",
+      "emoji": "Nhãn dán",
+      "placeholder": "Nhắn tin...",
+      "send": "Gửi",
+      "typing": "Đang gõ",
+      "seen": "Đã xem",
+      "photo": "Ảnh",
+      "replies": "Câu trả lời gợi ý",
+      "facts": "{followers} người theo dõi",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Quay lại",
+      "search": "Tìm kiếm",
+      "more": "Tùy chọn khác",
+      "followers": "người theo dõi",
+      "message": "Nhắn tin",
+      "follow": "Theo dõi",
+      "tabs": "Các mục của Trang",
+      "posts": "Bài viết",
+      "about": "Giới thiệu",
+      "photos": "Ảnh",
+      "empty": "Trang chưa có bài viết nào.",
+      "like": "Thích",
+      "comment": "Bình luận",
+      "share": "Chia sẻ",
+      "photo": "Ảnh của bài viết",
+      "cover": "Ảnh bìa",
+      "sheet": "Bình luận",
+      "close": "Đóng bình luận",
+      "author": "Tác giả",
+      "reply": "Trả lời",
+      "cancel": "Huỷ",
+      "write": "Viết bình luận...",
+      "send": "Gửi bình luận",
+      "answering": "Đang trả lời {name}",
+      "comments": "{count, plural, other {# bình luận}}",
+      "screen": "Trang Facebook"
     }
   },
   "preview": {
@@ -1962,6 +2036,12 @@
       "kind": "Cửa hàng",
       "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Trang Facebook"
+    }
   }
 }

@@ -11,7 +11,8 @@
           "contract": "rest"
         }
       ],
-      "kinds": ["api"],
+      "kinds": ["api", "realtime"],
+      "patterns": ["realtime"],
       "signUp": "direct",
       "connections": [
         {

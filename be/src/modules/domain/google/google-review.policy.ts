@@ -1,12 +1,12 @@
 import type { SimulationContext, SimulationProfile } from "@modules/platform/simulation"
-import type { GoogleLocation, GoogleReview, GoogleState } from "./google.contracts"
+import type { GoogleHeldLocation, GoogleLocation, GoogleReview, GoogleState } from "./google.contracts"
 import { businessAccountOf } from "./google-business.policy"
 
 const ID_HEX = 32
 const STAR_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"] as const
 
 /** The full name of a location in the reviews API, with the account that holds it. */
-export const locationPath = (location: GoogleLocation): string =>
+export const locationPath = (location: GoogleHeldLocation): string =>
     `accounts/${businessAccountOf(location.profileId)}/locations/${location.id}`
 
 /**
@@ -14,7 +14,7 @@ export const locationPath = (location: GoogleLocation): string =>
  * only has no `comment` and one with a name has no `isAnonymous`. `withReplyState` is off for `get`, which does not say it.
  */
 export const reviewResource = (
-    location: GoogleLocation,
+    location: GoogleHeldLocation,
     review: GoogleReview,
     withReplyState: boolean,
 ): Record<string, unknown> => ({

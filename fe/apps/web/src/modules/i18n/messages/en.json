@@ -60,6 +60,7 @@
     "shell": {
       "brand": "api-sim",
       "warning": "SIMULATION: not the vendor's real page",
+      "lost": "Connection lost, reconnecting",
       "places": "Places of the tool",
       "overview": "Overview",
       "logs": "Log",
@@ -154,7 +155,6 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Vendors",
       "shared": "Sample data is shared by everyone on this install.",
       "copyAddress": "Copy the {vendor} address",
       "webhookMissing": "No webhook yet",
@@ -728,7 +728,13 @@
         "replay_webhook": "Send one delivery again",
         "move_clock": "Move the clock forward, or back to the real time",
         "create_profile": "Add an invented person",
-        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation"
+        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation",
+        "list_shops": "The shops and what each shows at every vendor",
+        "create_shop": "Add a shop with keys and a webhook address of its own",
+        "update_shop": "Change the name, pictures or description of a shop at one vendor",
+        "delete_shop": "Delete a shop with its data and keys",
+        "load_world": "Replace all data with a file, or only check that file",
+        "load_sample_world": "Forget the loaded file and return to the built-in sample"
       }
     },
     "firstRun": {
@@ -865,6 +871,10 @@
             "picture": {
               "label": "Your own picture",
               "hint": "Used instead of the sample, 1 MB at most."
+            },
+            "quickReply": {
+              "label": "Quick reply",
+              "hint": "The payload of the button the customer tapped."
             }
           }
         },
@@ -923,6 +933,10 @@
             "image": {
               "label": "Add a sample picture",
               "hint": "The post carries a picture."
+            },
+            "picture": {
+              "label": "Picture of the post",
+              "hint": "Used instead of the sample, 1 MB at most."
             }
           }
         },
@@ -936,6 +950,10 @@
         },
         "verify": {
           "label": "Verify the webhook"
+        },
+        "likes": {
+          "label": "Like a post",
+          "role": "Customer liking a post"
         }
       },
       "google": {
@@ -1340,7 +1358,7 @@
       }
     },
     "scenario": {
-      "label": "Scenario",
+      "label": "How {vendor} answers",
       "previous": "Earlier scenarios",
       "next": "Later scenarios",
       "scope": "How long",
@@ -1610,7 +1628,7 @@
       "restore": "Back to real time",
       "reset": "Clear {vendor}'s data",
       "resetTitle": "Clear {vendor}'s data?",
-      "resetDescription": "{vendor}'s test data and log go back to the start, for everyone who shares this installation. This cannot be undone.",
+      "resetDescription": "{vendor}'s test data and log at the shop you are looking at go back to the start, for everyone who shares this installation. This cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",
@@ -1677,16 +1695,23 @@
       "emptyHint": "Do something on the phone and the result appears here.",
       "chosen": "The chosen line",
       "replay": "Send again",
+      "awaiting": "Waiting for your app to answer",
       "content": "See the content",
       "close": "Close",
       "failed": "This was not done",
-      "openTraffic": "App side"
+      "openTraffic": "App side",
+      "enlarge": "Enlarge",
+      "reduce": "Reduce"
     },
     "quick": {
       "zalo": {
         "size": "Do you still have the T-shirt in M?",
         "hours": "What time do you open?",
         "picture": "Send a picture"
+      },
+      "meta": {
+        "size": "Do you still have the T-shirt in M?",
+        "hours": "What time do you open?"
       }
     },
     "calls": {
@@ -1698,6 +1723,20 @@
         "user": "App read the customer's profile",
         "read": "App read the account's data",
         "permission": "App opened the permission page"
+      },
+      "meta": {
+        "message": "App answered the customer",
+        "write": "App wrote to Meta",
+        "remove": "App removed something at Meta",
+        "read": "App read data"
+      }
+    },
+    "screens": {
+      "meta": {
+        "label": "Screens of Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Facebook Page"
       }
     },
     "setup": {
@@ -1722,8 +1761,7 @@
             "hint": "Top of the OA page"
           },
           "name": {
-            "title": "OA name",
-            "hint": ""
+            "title": "OA name"
           },
           "greeting": {
             "title": "Greeting",
@@ -1734,16 +1772,13 @@
             "hint": "Yellow tick beside the OA name"
           },
           "kind": {
-            "title": "Industry",
-            "hint": ""
+            "title": "Industry"
           },
           "description": {
-            "title": "About",
-            "hint": ""
+            "title": "About"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           }
         },
         "meta": {
@@ -1756,40 +1791,33 @@
             "hint": "Top of the Facebook Page"
           },
           "name": {
-            "title": "Page name",
-            "hint": ""
+            "title": "Page name"
           },
           "kind": {
-            "title": "Category",
-            "hint": ""
+            "title": "Category"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           },
           "verified": {
             "title": "Verified mark",
             "hint": "Blue tick beside the Page name"
           },
           "description": {
-            "title": "About",
-            "hint": ""
+            "title": "About"
           },
           "phone": {
-            "title": "Phone number",
-            "hint": ""
+            "title": "Phone number"
           },
           "address": {
-            "title": "Address",
-            "hint": ""
+            "title": "Address"
           },
           "greeting": {
             "title": "Greeting",
             "hint": "Shown in previews only"
           },
           "handle": {
-            "title": "Username",
-            "hint": ""
+            "title": "Username"
           }
         },
         "tiktok": {
@@ -1798,20 +1826,16 @@
             "hint": "Square picture"
           },
           "name": {
-            "title": "Name",
-            "hint": ""
+            "title": "Name"
           },
           "handle": {
-            "title": "TikTok ID",
-            "hint": ""
+            "title": "TikTok ID"
           },
           "description": {
-            "title": "Bio",
-            "hint": ""
+            "title": "Bio"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           },
           "verified": {
             "title": "Verified badge",
@@ -1820,16 +1844,13 @@
         },
         "google": {
           "name": {
-            "title": "Business name",
-            "hint": ""
+            "title": "Business name"
           },
           "phone": {
-            "title": "Phone number",
-            "hint": ""
+            "title": "Phone number"
           },
           "address": {
-            "title": "Address",
-            "hint": ""
+            "title": "Address"
           }
         },
         "telegram": {
@@ -1838,8 +1859,7 @@
             "hint": "Square picture"
           },
           "name": {
-            "title": "Bot name",
-            "hint": ""
+            "title": "Bot name"
           },
           "handle": {
             "title": "Username",
@@ -1921,7 +1941,6 @@
       "unfollow": "Unfollow",
       "info": "Info",
       "profile": "View profile",
-      "sent": "{minutes, plural, =0 {Sent just now} other {Sent #m ago}}",
       "thread": "Messenger chat",
       "add": "More",
       "camera": "Take a picture",
@@ -1930,7 +1949,62 @@
       "placeholder": "Message",
       "emoji": "Emoji",
       "like": "Like",
-      "send": "Send"
+      "send": "Send",
+      "typing": "The Page is typing",
+      "seen": "Seen by the Page",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "sentNow": "Sent",
+      "screen": "Messenger"
+    },
+    "instagram": {
+      "back": "Back",
+      "call": "Audio call",
+      "video": "Video call",
+      "profile": "View profile",
+      "thread": "Messages",
+      "camera": "Camera",
+      "record": "Voice message",
+      "picture": "Send a picture",
+      "emoji": "Stickers",
+      "placeholder": "Message...",
+      "send": "Send",
+      "typing": "Typing",
+      "seen": "Seen",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "facts": "{followers} followers",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Back",
+      "search": "Search",
+      "more": "More options",
+      "followers": "followers",
+      "message": "Message",
+      "follow": "Follow",
+      "tabs": "Page sections",
+      "posts": "Posts",
+      "about": "About",
+      "photos": "Photos",
+      "empty": "This Page has no posts yet.",
+      "like": "Like",
+      "comment": "Comment",
+      "share": "Share",
+      "photo": "Picture of the post",
+      "cover": "Cover picture",
+      "sheet": "Comments",
+      "close": "Close comments",
+      "author": "Author",
+      "reply": "Reply",
+      "cancel": "Cancel",
+      "write": "Write a comment...",
+      "send": "Send comment",
+      "answering": "Replying to {name}",
+      "comments": "{count, plural, one {# comment} other {# comments}}",
+      "screen": "Facebook Page"
     }
   },
   "preview": {
@@ -1962,6 +2036,12 @@
       "kind": "Shop",
       "greeting": "The shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Facebook Page"
+    }
   }
 }
