@@ -1,3 +1,4 @@
-export { groupsBySide } from "./phone.shared"
+export { groupsBySide, initialsOf } from "./phone.shared"
+export { usePhoneDraft } from "./usePhoneDraft"
 export { useSampleTalk } from "./useSampleTalk"
-export { useShopFace } from "./useShopFace"
+export { useZaloTalk } from "./useZaloTalk"

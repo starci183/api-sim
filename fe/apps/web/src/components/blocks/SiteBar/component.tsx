@@ -7,13 +7,14 @@ import { ShopMenu } from "@/components/composites/ShopMenu"
 import { SiteBrand } from "@/components/composites/SiteBrand"
 import { Icon } from "@/components/leaves/Icon"
 import type { ShopChoice, ShopMenuWords } from "@/modules/types"
+import type { personToneOf } from "@/modules/config"
 import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 
 /** The words and places of the bar. */
 export interface SiteBarView {
     readonly brand: string
     readonly homeHref: string
-    /** The words that say these are not the vendors' pages; nothing closes them. */
+    /** The words that say these are not the vendors' pages; nothing closes them. An empty string on a preview. */
     readonly warning: string
     /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
     readonly place: string
@@ -32,6 +33,8 @@ export interface SiteBarView {
     readonly role: string
     readonly name: string
     readonly email: string
+    /** The colours of the person's picture, theirs everywhere. */
+    readonly tone: ReturnType<typeof personToneOf>
     readonly account: AccountPanelWords
 }
 
@@ -63,7 +66,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
         trigger={
             <PlainPressable size="control">
                 <Cluster gap="inline" align="center" wrap={false}>
-                    <PersonLine name={props.name} caption={props.role} tone="accent" />
+                    <PersonLine name={props.name} caption={props.role} tone={props.tone} />
                     <Icon name="menu" />
                 </Cluster>
             </PlainPressable>
@@ -71,7 +74,7 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
     >
         <AccountPanel
             words={props.account}
-            person={<PersonLine name={props.name} caption={props.email} tone="accent" />}
+            person={<PersonLine name={props.name} caption={props.email} tone={props.tone} />}
             onLeave={() => on.setAccountOpen(false)}
             onLanguage={on.changeLanguage}
             onSignOut={on.signOut}
@@ -106,7 +109,7 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         brand={<SiteBrand name={props.brand} href={props.homeHref} />}
         actions={
             <Cluster gap="section" align="center" wrap={false}>
-                <Badge tone="warning">{props.warning}</Badge>
+                {props.warning === "" ? null : <Badge tone="warning">{props.warning}</Badge>}
                 {props.isSignedIn ? shopOf({ props, on }, false) : null}
                 {props.isSignedIn ? personMenu({ props, on }) : null}
             </Cluster>
@@ -124,16 +127,18 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
                 ) : (
                     <Heading level={1}>{props.place}</Heading>
                 )}
-                <Text role="caption" tone="muted">
-                    {props.warning}
-                </Text>
+                {props.warning === "" ? null : (
+                    <Text role="caption" tone="muted">
+                        {props.warning}
+                    </Text>
+                )}
             </Stack>
         }
         actions={
             props.isSignedIn ? (
                 <Cluster gap="inline" align="center" wrap={false}>
                     {shopOf({ props, on }, true)}
-                    <Avatar name={props.name} tone="accent" onPress={on.openMore} />
+                    <Avatar name={props.name} tone={props.tone} onPress={on.openMore} />
                 </Cluster>
             ) : null
         }

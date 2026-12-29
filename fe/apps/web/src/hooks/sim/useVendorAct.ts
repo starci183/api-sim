@@ -6,7 +6,7 @@ import { useFocusHome } from "@/hooks/effects"
 import { usePostSimActionSwr } from "@/hooks/swr"
 import { useVendorSilenceStore } from "@/hooks/zustand/vendor-silence"
 import { PROFILES_SOURCE } from "@/modules/action-form"
-import { PROFILE_COLORS, PROFILE_TONES, type VendorId } from "@/modules/config"
+import { personToneOf, type VendorId } from "@/modules/config"
 import type {
     ActionValue,
     DataSlot,
@@ -73,7 +73,7 @@ const personOf = (form: ActionFormState, draft: ActionDraft, role: string): Work
         id: person.id,
         name: person.name,
         role,
-        tone: PROFILE_TONES[PROFILE_COLORS.find((each) => each === person.color) ?? PROFILE_COLORS[0]],
+        tone: personToneOf(person.color),
         people: (form.profiles ?? []).map((each) => ({ id: each.id, label: each.name })),
     }
 }

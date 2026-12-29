@@ -1,4 +1,4 @@
-import { Fragment, Stack, Text } from "@starci/grammar/common"
+import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneButton } from "@/components/composites/PhoneButton"
 import { PhoneForm } from "@/components/frames/PhoneForm"
@@ -48,8 +48,6 @@ export interface ZaloWords {
 
 /** What the chat shows. */
 export interface ZaloPhoneView {
-    /** The heading over the phone, when it stands beside settings. */
-    readonly heading?: string | undefined
     readonly words: ZaloWords
     readonly account: string
     /** Two letters that stand for the picture of the account. */
@@ -184,12 +182,4 @@ const ZaloPhoneFace = ({ props, on }: ZaloPhoneBaseProps): ReactElement => (
 )
 
 /** Draws the chat with a Zalo Official Account as the person who writes to it sees it, on the screen of an iPhone. */
-export const ZaloPhoneBase = (props: ZaloPhoneBaseProps): ReactElement => {
-    if (props.props.heading === undefined) return <ZaloPhoneFace {...props} />
-    return (
-        <Stack gap="row">
-            <Text role="title.section">{props.props.heading}</Text>
-            <ZaloPhoneFace {...props} />
-        </Stack>
-    )
-}
+export const ZaloPhoneBase = (props: ZaloPhoneBaseProps): ReactElement => <ZaloPhoneFace {...props} />

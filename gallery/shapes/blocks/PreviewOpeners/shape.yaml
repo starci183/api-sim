@@ -1,0 +1,21 @@
+schema: 2
+kind: block
+title: Hai nút mở phần bên cạnh điện thoại
+area: vendor
+source: fe/apps/web/src/components/blocks/PreviewOpeners
+at: /zalo/preview
+purpose: Khi hẹp, hai phần bên cạnh điện thoại vẫn mở được bằng một lần bấm.
+parts:
+  openers:
+    title: Vai và gửi nhanh, Phía app
+    actions: [Mở vai và gửi nhanh, Mở phía app]
+    component: Button
+    pick: none
+    why: Chỉ hiện khi trang không đủ chỗ cho cột bên cạnh
+shapes:
+  openers:
+    title: Hai nút
+    has: [openers]
+    loading: false
+considered: []
+review: null

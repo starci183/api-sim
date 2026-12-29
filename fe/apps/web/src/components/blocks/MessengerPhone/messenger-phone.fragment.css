@@ -304,21 +304,6 @@
     opacity: 1;
 }
 
-/* A screen narrower than the measured one gives the room to the field. */
-@container (width < 400px) {
-    .messenger-phone form button {
-        width: 38px;
-    }
-
-    .messenger-phone__box {
-        margin: 0 4px;
-    }
-
-    .messenger-phone input {
-        padding-left: 14px;
-    }
-}
-
 /* A bubble ends where its longest line ends: a wrapped text leaves its box as wide as it may grow, so the ground is drawn to the lines instead. */
 @supports (anchor-scope: --messenger-phone-words) {
     .messenger-phone__group[data-side="page"] .messenger-phone__bubble {

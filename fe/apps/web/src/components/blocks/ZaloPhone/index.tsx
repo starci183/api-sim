@@ -1,65 +1,41 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useState, type ReactElement } from "react"
-import { groupsBySide, useSampleTalk, useShopFace } from "@/hooks/phone"
-import { ZaloPhoneBase, type ZaloMessage } from "./component"
-
-/** The lines of the sample: who says each and when. The words stand in the catalog under the same names. */
-const LINES = [
-    { id: "received", side: "account", time: "12:30" },
-    { id: "ask", side: "person", time: "12:42" },
-    { id: "again", side: "account", time: "12:42" },
-    { id: "greeting", side: "account", time: "12:43" },
-    { id: "offer", side: "account", time: "13:13" },
-] as const
+import type { ReactElement } from "react"
+import { groupsBySide, initialsOf, usePhoneDraft, useZaloTalk } from "@/hooks/phone"
+import { useVendorAccount } from "@/hooks/sim"
+import { ZaloPhoneBase } from "./component"
 
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** Whether the phone shows the shop on screen instead of the sample. */
-type ZaloPhoneProps = { readonly isCurrentShop?: boolean }
+/** Whether the chat is the one of the played person, or an invented one that reads nothing and goes nowhere. */
+type ZaloPhoneProps = { readonly isLive?: boolean }
 
-/** The chat with a sample Official Account: what a person writes is added to the talk and goes nowhere. */
-export const ZaloPhone = (props: ZaloPhoneProps): ReactElement => {
+/** The chat with a Zalo Official Account. */
+export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
     const t = useTranslations("phones.zalo")
-    const sample = useTranslations("preview")
-    const [isFollowing, setIsFollowing] = useState(false)
-    const talk = useSampleTalk()
-    const heading = useTranslations("workbench.setup")
-    const now = talk.clock("13:20")
-    const face = useShopFace("zalo", props.isCurrentShop === true)
-    // the sample talk names the sample shop, so a phone of one's own shop holds only what is typed on it
-    const lines = props.isCurrentShop === true ? [] : LINES
+    const account = useVendorAccount("zalo")
+    const isLive = props.isLive === true
+    const talk = useZaloTalk(isLive)
+    const line = usePhoneDraft(talk.say)
+    if (talk.isDown) return null
     return (
         <ZaloPhoneBase
             props={{
-                account: face?.name ?? sample("shop"),
-                initials: face?.initials ?? sample("initials"),
-                picture: face?.picture,
-                isVerified: face?.isVerified ?? true,
-                isFollowing,
+                account: account.name,
+                picture: account.logo ?? undefined,
+                isVerified: account.verified,
+                initials: initialsOf(account.name),
+                isFollowing: talk.isFollowing,
                 welcome: {
-                    title: face === undefined ? sample("zalo.welcome.title") : t("welcomeTitle", { name: face.name }),
-                    text: face === undefined ? sample("zalo.welcome.text") : face.greeting,
-                    act: sample("zalo.welcome.act"),
+                    title: t("welcome", { account: account.name }),
+                    text: `${t("hello", { person: talk.person })}\n${account.greeting}`,
+                    act: t("ask"),
                 },
-                groups: groupsBySide<ZaloMessage>([
-                    ...lines.map((line) => ({
-                        ...line,
-                        text: sample(`zalo.lines.${line.id}`),
-                        time: talk.clock(line.time),
-                    })),
-                    ...talk.said.map((text, index) => ({
-                        id: `mine-${index}`,
-                        side: "person" as const,
-                        text,
-                        time: now,
-                    })),
-                ]),
-                draft: talk.draft,
-                heading: props.isCurrentShop === true ? heading("preview") : undefined,
-                screen: { label: sample("zalo.title"), clock: now, battery: BATTERY },
+                groups: groupsBySide(talk.messages),
+                draft: line.draft,
+                screen: { label: t("screen"), clock: talk.now, battery: BATTERY },
                 words: {
                     back: t("back"),
                     verified: t("verified"),
@@ -78,12 +54,7 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement => {
                     send: t("send"),
                 },
             }}
-            on={{
-                follow: () => setIsFollowing(true),
-                write: talk.write,
-                submit: talk.submit,
-                take: talk.say,
-            }}
+            on={{ follow: talk.follow, write: line.write, submit: line.submit, take: (act) => void talk.say(act) }}
         />
     )
 }

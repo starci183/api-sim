@@ -11,7 +11,11 @@ import { VendorScenarioBase, type ScenarioNotice } from "./component"
 const MODES: ReadonlyArray<SimulationMode> = ["normal", "duplicate", "slow", "error", "expired"]
 
 /** The vendor whose behaviour is chosen. */
-type VendorScenarioProps = { readonly vendor: VendorId }
+type VendorScenarioProps = {
+    readonly vendor: VendorId
+    /** Beside a phone the scenarios stand in one closed field, whatever the width of the page. */
+    readonly isCompact?: boolean
+}
 
 /** The scenario one simulated vendor plays. */
 export const VendorScenario = (props: VendorScenarioProps): ReactElement | null => {
@@ -20,7 +24,8 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
     const general = useTranslations("app.toast")
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
-    const isNarrow = useIsBenchNarrow()
+    const isPageNarrow = useIsBenchNarrow()
+    const isNarrow = props.isCompact === true || isPageNarrow
     const controls = useVendorControls(props.vendor)
     const vendor = VENDORS[props.vendor].company
     const noticeOf = (): ScenarioNotice | null => {

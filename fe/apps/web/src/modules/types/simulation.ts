@@ -80,6 +80,8 @@ export interface SimulationLogEntry {
     readonly signedText: string | null
     readonly deliveryId: string | null
     readonly failure: SimulationFailure | null
+    /** What the vendor adds to the line, such as a method nobody simulates; an older line has none. */
+    readonly note?: string | undefined
 }
 
 /** The lines of the log after a sequence number, and the last number the server has. */

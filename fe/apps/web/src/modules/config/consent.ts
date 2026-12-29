@@ -75,6 +75,8 @@ const SCOPE_KEYS: Readonly<Record<string, string>> = {
     "auth/drive.metadata.readonly": "driveMetadataRead",
     "auth/spreadsheets": "sheets",
     "auth/spreadsheets.readonly": "sheetsRead",
+    "auth/business.manage": "business",
+    "auth/plus.business.manage": "business",
     pages_show_list: "pagesList",
     pages_messaging: "pagesMessaging",
     pages_read_engagement: "pagesEngagement",

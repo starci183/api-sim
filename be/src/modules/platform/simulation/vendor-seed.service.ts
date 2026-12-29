@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
-import { numberFrom } from "@modules/platform/primitives"
+import { isRecord, numberFrom } from "@modules/platform/primitives"
 import { NORMAL_MODE } from "./mode.policy"
 import { RandomHexService } from "./random-hex.service"
 import type { SimulationOpening } from "./shop.contracts"
 import { SAMPLE_SHOP_ID } from "./shop.policy"
-import type { SimulationSettingField, SimulationVendor } from "./simulation.contracts"
+import type { SimulationRandomValue, SimulationSettingField, SimulationVendor } from "./simulation.contracts"
 import type { VendorRecord } from "./simulation-runtime.contracts"
 
 const RANDOM_HEX = 32
@@ -42,10 +42,22 @@ export class VendorSeedService {
         }
     }
 
+    /** Gives a record that was saved by an older version the parts of the first data it does not have yet; what it has stays. */
+    complete(vendor: SimulationVendor, opening: SimulationOpening, record: VendorRecord): void {
+        const first = vendor.seed(this.clock.now(), opening)
+        if (isRecord(first) && isRecord(record.state)) Object.assign(record.state, { ...first, ...record.state })
+    }
+
     private first(field: SimulationSettingField, shopId: string): string {
         const { initial, initialElsewhere } = field
-        if (shopId !== SAMPLE_SHOP_ID && initialElsewhere)
-            return `${initialElsewhere.prefix}${numberFrom(initialElsewhere.digits, this.hex.of(RANDOM_HEX))}`
-        return typeof initial === "string" ? initial : `${initial.prefix}${this.hex.of(initial.hex)}`
+        if (shopId !== SAMPLE_SHOP_ID && initialElsewhere) {
+            const { prefix, digits, tail } = initialElsewhere
+            return `${prefix}${numberFrom(digits, this.hex.of(RANDOM_HEX))}${tail ? this.random(tail) : ""}`
+        }
+        return typeof initial === "string" ? initial : this.random(initial)
+    }
+
+    private random({ prefix, hex }: SimulationRandomValue): string {
+        return `${prefix}${this.hex.of(hex)}`
     }
 }

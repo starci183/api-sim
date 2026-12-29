@@ -13,6 +13,15 @@ type DoneAction = SilentAction & { readonly vendor: VendorId }
 /** Why no webhook went out, where the app or its settings can end that. */
 const LACKING: ReadonlySet<string> = new Set(["noAddress", "meta.unsubscribed", "google.events", "google.drive"])
 
+/** Why no webhook went out, where a setting decides it. */
+const DECIDED_IN_SETTINGS: ReadonlySet<string> = new Set([
+    "noAddress",
+    "skipped.event-type",
+    "skipped.no-code",
+    "skipped.privacy",
+    "skipped.queued",
+])
+
 const textIn = (result: unknown, key: string): string => {
     if (typeof result !== "object" || result === null) return ""
     const value: unknown = new Map<string, unknown>(Object.entries(result)).get(key)
@@ -32,7 +41,7 @@ export const useActionOutcome = (): ((done: DoneAction) => WorkbenchOutcome | nu
     const silent = (done: DoneAction): WorkbenchOutcome => {
         const { reason, values } = silenceOf(done)
         const isKnown = t.has(`silent.${reason}`)
-        const isInSettings = reason === "noAddress" || reason.startsWith("skipped.")
+        const isInSettings = DECIDED_IN_SETTINGS.has(reason)
         return {
             title: t("silent.title"),
             description: t(`silent.${isKnown ? reason : "any"}`, values),

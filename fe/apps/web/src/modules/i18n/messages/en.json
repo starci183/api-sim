@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
       "headline": "A tool to test\nAPIs and webhooks",
-      "description": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data, to test the APIs and webhooks of your app.",
-      "lead": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data.",
+      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data, to test the APIs and webhooks of your app.",
+      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data.",
       "open": "Open the tool",
       "readDocs": "Read the docs",
       "header": {
@@ -21,7 +21,7 @@
         "license": "MIT license"
       },
       "samples": {
-        "label": "Five vendors",
+        "label": "Six vendors",
         "tabs": "Choose a vendor",
         "previous": "Previous vendors",
         "next": "Next vendors",
@@ -34,7 +34,8 @@
           "meta": "Sign-in, messages, comments, posts, lead forms; notices of new messages, comments and leads",
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
-          "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows"
+          "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -267,7 +268,8 @@
           "requestJson": "{method}, JSON body",
           "requestText": "{method}, text body",
           "requestEmpty": "{method}, no body"
-        }
+        },
+        "note": "Note from api-sim"
       },
       "blocks": {
         "requestHeaders": "Sent headers",
@@ -339,7 +341,7 @@
       "home": "Back to Overview"
     },
     "status": {
-      "forbidden": "The simulator refused this request",
+      "forbidden": "api-sim refused this request",
       "error": "The control API did not answer",
       "retry": "Try again"
     },
@@ -463,6 +465,7 @@
         "driveMetadataRead": "See information about your files",
         "sheets": "See, edit, create and delete your spreadsheets",
         "sheetsRead": "See your spreadsheets",
+        "business": "See, edit and delete your Google business listings, and answer reviews",
         "pagesList": "See the list of Pages you manage",
         "pagesMessaging": "Read and answer the Page's messages",
         "pagesEngagement": "See the Page's content and reactions",
@@ -645,6 +648,13 @@
         "oaSecretKey": "OA secret key",
         "signaturePrefix": "Signature prefix"
       }
+    },
+    "telegram": {
+      "fields": {
+        "botToken": "Bot token",
+        "privacyMode": "Privacy mode in groups",
+        "webhookSecretToken": "Webhook secret token"
+      }
     }
   },
   "connect": {
@@ -794,7 +804,7 @@
       "settings": "Settings",
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
-      "errorHint": "The simulator does not answer. Check that it is running, then try again.",
+      "errorHint": "api-sim does not answer. Check that it is running, then try again.",
       "empty": "Nothing yet",
       "actionsError": "The actions could not be read"
     },
@@ -967,6 +977,23 @@
         },
         "files-delete": {
           "label": "Delete a file"
+        },
+        "reviews": {
+          "label": "Leave a review",
+          "role": "Customer of the location",
+          "fields": {
+            "stars": {
+              "label": "Stars, 1 to 5"
+            },
+            "comment": {
+              "label": "Words of the review",
+              "hint": "Leave it empty for stars only. If this person has a review already, this one replaces it."
+            }
+          }
+        },
+        "reviews-delete": {
+          "label": "Delete a review",
+          "role": "Customer of the location"
         }
       },
       "tiktok": {
@@ -1025,6 +1052,84 @@
         },
         "template-delivered": {
           "label": "Report delivery"
+        }
+      },
+      "telegram": {
+        "messages": {
+          "label": "Send a message",
+          "role": "Customer writing to the bot",
+          "fields": {
+            "chatId": {
+              "label": "Where",
+              "none": "Private chat with the bot"
+            },
+            "replyToId": {
+              "label": "Reply to",
+              "none": "None, a new message"
+            },
+            "text_image": {
+              "label": "Text with the picture"
+            },
+            "image": {
+              "label": "Send a picture",
+              "hint": "The bot gets a picture instead of a text."
+            },
+            "picture": {
+              "label": "Your own picture",
+              "hint": "The sample is sent when none is chosen. 1 MB at most."
+            }
+          }
+        },
+        "press": {
+          "label": "Press a button",
+          "role": "Customer pressing a button of the bot",
+          "fields": {
+            "buttonId": {
+              "label": "Button"
+            },
+            "profileId": {
+              "label": "Who presses"
+            }
+          }
+        },
+        "start": {
+          "label": "Start the bot",
+          "role": "Customer opening the bot",
+          "fields": {
+            "payload": {
+              "label": "Parameter of the link",
+              "hint": "What follows ?start= in the link to the bot: letters, digits, _ and -."
+            }
+          }
+        },
+        "membership": {
+          "label": "Add or remove",
+          "role": "Member of the group",
+          "fields": {
+            "groupId": {
+              "label": "Group"
+            },
+            "isMember": {
+              "label": "What to do",
+              "choices": {
+                "true": "Add the bot",
+                "false": "Remove the bot"
+              }
+            }
+          }
+        },
+        "block": {
+          "label": "Block the bot",
+          "role": "Customer who opened the bot",
+          "fields": {
+            "isBlocked": {
+              "label": "What the customer does",
+              "choices": {
+                "true": "Block",
+                "false": "Unblock"
+              }
+            }
+          }
         }
       }
     },
@@ -1104,6 +1209,9 @@
       "column": {
         "label": "Column, from 0"
       },
+      "locationId": {
+        "label": "Location"
+      },
       "fileId": {
         "label": "File"
       },
@@ -1130,7 +1238,11 @@
     },
     "options": {
       "openedAt": "Opened at {time}",
-      "mainCalendar": "{name} (main calendar)"
+      "mainCalendar": "{name} (main calendar)",
+      "said": "{person}: {text}",
+      "bot": "Bot",
+      "picture": "Picture or file",
+      "button": "{text} (message {message})"
     },
     "lacks": {
       "sepay": {
@@ -1150,7 +1262,8 @@
         "calendars_events": "This calendar has no event yet.",
         "spreadsheets": "There is no spreadsheet yet.",
         "spreadsheets_tabs_title": "This spreadsheet has no sheet yet.",
-        "files": "There is no file yet."
+        "files": "There is no file yet.",
+        "locations": "There is no location yet."
       },
       "tiktok": {
         "signInRequests": "Your app has not opened the TikTok sign-in page yet.",
@@ -1160,6 +1273,11 @@
       "zalo": {
         "signInRequests": "Your app has not opened the Zalo permission page yet.",
         "templateMessages": "No template message of the app is waiting for a report."
+      },
+      "telegram": {
+        "bots_chats": "The bot is in no group yet.",
+        "bots_chats_messages": "This chat has no messages yet.",
+        "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
       }
     },
     "problems": {
@@ -1195,7 +1313,12 @@
         "any": "This tells the app nothing.",
         "skipped": {
           "event-type": "The settings send the other kind of transfer only. Change \"Transactions sent\" in the settings, then do this again.",
-          "no-code": "The note has no payment code. Add one, or turn off \"Skip without a payment code\" in the settings."
+          "no-code": "The note has no payment code. Add one, or turn off \"Skip without a payment code\" in the settings.",
+          "queued": "The bot has no webhook. The update waits for the app to call getUpdates.",
+          "privacy": "Privacy mode is on, so in a group the bot sees only commands, mentions of it and replies to it. Mention the bot, or turn the mode off in the settings.",
+          "absent": "The bot is no longer in this chat, so it hears nothing.",
+          "filtered": "The app did not ask for this kind of update. Add it to allowed_updates in setWebhook or getUpdates.",
+          "unchanged": "The bot was already in this state, so Telegram sends nothing."
         },
         "meta": {
           "unsubscribed": "The app has not subscribed this Page to {field}. The app needs to call POST /{page}/subscribed_apps with subscribed_fields={field}, then do this again.",
@@ -1205,7 +1328,8 @@
         },
         "google": {
           "events": "The app does not watch this calendar, or its watch has ended. The app needs to call POST /calendar/v3/calendars/{calendar}/events/watch, then do this again.",
-          "drive": "The app does not watch this person's Drive, or its watch has ended. The app needs to call POST /drive/v3/changes/watch with that person's token, then do this again."
+          "drive": "The app does not watch this person's Drive, or its watch has ended. The app needs to call POST /drive/v3/changes/watch with that person's token, then do this again.",
+          "reviews": "Google does not tell the app here. The app sees the change the next time it reads the list of reviews."
         },
         "tiktok": {
           "inbox": "The video is in this person's TikTok inbox. TikTok reports it when they post it: do this once more."
@@ -1277,9 +1401,9 @@
           "body": "Your app's answer is not what the vendor expects",
           "timeout": "Your app answered too slowly",
           "connection": "Your app could not be reached",
-          "refused": "The simulator does not send to this address"
+          "refused": "api-sim does not send to this address"
         },
-        "next": "{vendor} sends it again at {time}, simulated time.",
+        "next": "{vendor} sends it again at {time}, api-sim's time.",
         "left": "{count} more by {vendor}'s schedule.",
         "leftGuess": "{count} more by api-sim's own schedule, since {vendor} publishes none.",
         "spent": "{vendor} will not send it again.",
@@ -1438,13 +1562,29 @@
         "unfollow": {
           "title": "Customer unfollowed the OA"
         }
+      },
+      "telegram": {
+        "message": {
+          "title": "Customer message",
+          "text": "Customer wrote: {text}",
+          "from": "From {person}: {text}"
+        },
+        "callback_query": {
+          "title": "Button pressed",
+          "text": "Button pressed: {text}",
+          "from": "{person} pressed: {text}"
+        },
+        "my_chat_member": {
+          "title": "Bot added, removed or blocked"
+        }
       }
     },
     "notice": {
       "title": "No webhook address yet",
       "description": {
         "sepay": "SePay has nowhere to send. Transfers are still recorded, but the app receives nothing.",
-        "other": "{vendor} has nowhere to send. What you do is still recorded, but the app receives nothing."
+        "other": "{vendor} has nowhere to send. What you do is still recorded, but the app receives nothing.",
+        "telegram": "The app sets the address with setWebhook, or you fill it in here. Without an address the app gets updates with getUpdates."
       },
       "label": "Webhook address",
       "hint": "Where your app receives webhooks.",
@@ -1452,7 +1592,7 @@
       "needed": "Write the address before saving."
     },
     "clock": {
-      "title": "Simulated time and data",
+      "title": "Time and data",
       "summary": "{time}, {speed}",
       "unread": "Reading the time",
       "summaryReal": "retries at real speed",
@@ -1460,8 +1600,8 @@
       "speed": "Retry speed",
       "real": "As real",
       "fast": "60 times faster",
-      "time": "Simulated time {time}",
-      "timeHint": "Moving the time sends the retries that come due. All five vendors share this clock.",
+      "time": "The time in api-sim: {time}",
+      "timeHint": "Moving the time sends the retries that come due. All six vendors share this clock.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
       "hours": "Hours ahead",
@@ -1475,7 +1615,7 @@
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",
       "failedReset": "{vendor}'s data was not cleared",
-      "failedClock": "The simulated time was not changed",
+      "failedClock": "The time was not changed",
       "failedSpeed": "The retry speed was not changed"
     },
     "settings": {
@@ -1485,6 +1625,7 @@
       "address": "Webhook address",
       "addressHint": "Left empty, {vendor} sends nothing.",
       "addressHintGoogle": "Google sends to the address the app gives when it starts watching, not to this one.",
+      "addressHintTelegram": "The app sets this address with setWebhook. Leave it empty and the app gets updates with getUpdates.",
       "badUrl": "The address must start with http:// or https://",
       "save": "Save settings",
       "saved": "{vendor}'s settings are saved",
@@ -1516,7 +1657,47 @@
           "oaSecretKey": "Used to make x-zevent-signature.",
           "signaturePrefix": "Puts mac= before the signature.",
           "appSecret": "The app uses it to get a token."
+        },
+        "telegram": {
+          "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
+          "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
+          "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
         }
+      }
+    },
+    "stage": {
+      "tab": "Preview",
+      "cast": "Play a customer",
+      "quick": "Quick phrases",
+      "other": "Something else",
+      "otherTitle": "Something else at {vendor}",
+      "openCast": "People and phrases",
+      "traffic": "What your app got and sent",
+      "empty": "Your app has received and sent nothing yet",
+      "emptyHint": "Do something on the phone and the result appears here.",
+      "chosen": "The chosen line",
+      "replay": "Send again",
+      "content": "See the content",
+      "close": "Close",
+      "failed": "This was not done",
+      "openTraffic": "App side"
+    },
+    "quick": {
+      "zalo": {
+        "size": "Do you still have the T-shirt in M?",
+        "hours": "What time do you open?",
+        "picture": "Send a picture"
+      }
+    },
+    "calls": {
+      "zalo": {
+        "message": "App answered the customer",
+        "template": "App sent a template message",
+        "upload": "App uploaded a file",
+        "token": "App asked for a token",
+        "user": "App read the customer's profile",
+        "read": "App read the account's data",
+        "permission": "App opened the permission page"
       }
     },
     "setup": {
@@ -1527,7 +1708,8 @@
         "account": "TikTok account",
         "place": "Business profile",
         "bank": "Bank accounts",
-        "app": "Connect to the app"
+        "app": "Connect to the app",
+        "bot": "Bot"
       },
       "fields": {
         "zalo": {
@@ -1649,6 +1831,20 @@
             "title": "Address",
             "hint": ""
           }
+        },
+        "telegram": {
+          "logo": {
+            "title": "Profile picture",
+            "hint": "Square picture"
+          },
+          "name": {
+            "title": "Bot name",
+            "hint": ""
+          },
+          "handle": {
+            "title": "Username",
+            "hint": "Ends in bot"
+          }
         }
       },
       "change": "Change",
@@ -1705,6 +1901,17 @@
       "record": "Record a voice message",
       "picture": "Send a picture",
       "send": "Send",
+      "welcome": "{account} on Zalo",
+      "hello": "Hello {person}",
+      "ask": "I need some advice",
+      "screen": "Chat on Zalo",
+      "kinds": {
+        "image": "Picture",
+        "sticker": "Sticker",
+        "file": "File",
+        "location": "Location",
+        "template": "Template message"
+      },
       "welcomeTitle": "{name} on Zalo"
     },
     "messenger": {
@@ -1732,11 +1939,6 @@
     "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
-      "welcome": {
-        "title": "Tiệm Mẫu on Zalo",
-        "text": "Hello Nguyễn Thị An\nThe shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can.",
-        "act": "I need some advice"
-      },
       "lines": {
         "received": "We have your message, one moment please.",
         "ask": "Is the T-shirt left in M?",
@@ -1754,6 +1956,12 @@
         "price": "It is 150,000đ and ships today.",
         "order": "I will take one"
       }
-    }
+    },
+    "account": {
+      "name": "Tiệm Mẫu",
+      "kind": "Shop",
+      "greeting": "The shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can."
+    },
+    "person": "Nguyễn Thị An"
   }
 }

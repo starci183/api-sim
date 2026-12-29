@@ -34,10 +34,9 @@ export const WebhookNotice = (props: WebhookNoticeProps): ReactElement => {
                 isShown: props.vendor !== "google" && view?.settings.webhookUrl === "",
                 region: isPhone ? "" : received("title"),
                 title: t("title"),
-                description:
-                    props.vendor === "sepay"
-                        ? t("description.sepay")
-                        : t("description.other", { vendor: VENDORS[props.vendor].company }),
+                description: t.has(`description.${props.vendor}`)
+                    ? t(`description.${props.vendor}`)
+                    : t("description.other", { vendor: VENDORS[props.vendor].company }),
                 label: t("label"),
                 placeholder: SAMPLE_ADDRESS,
                 hint: t("hint"),

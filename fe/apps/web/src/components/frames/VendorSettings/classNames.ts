@@ -7,4 +7,4 @@ export const SETTINGS_CLASS_NAME: string | undefined = cn("flex", "flex-col", "g
 export const LISTS_CLASS_NAME: string | undefined = cn("flex", "min-w-0", "flex-1", "flex-col", "gap-8")
 
 /** What customers see. */
-export const PREVIEW_CLASS_NAME: string | undefined = cn("shrink-0", "self-center", "empty:hidden", "xl:self-start")
+export const PREVIEW_CLASS_NAME: string | undefined = cn("flex", "w-full", "shrink-0", "flex-col", "gap-4", "xl:w-80")

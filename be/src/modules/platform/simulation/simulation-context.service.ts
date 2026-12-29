@@ -8,8 +8,8 @@ import { pictureUrl } from "./shop-picture.policy"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
-import { WebhookProbeService } from "./webhook-probe.service"
-import { WebhookSenderService } from "./webhook-sender.service"
+import { VendorWaitsService } from "./vendor-wait.service"
+import { VendorWebhooksService } from "./vendor-webhook.service"
 
 @Injectable()
 /** What the handlers and actions of one connection work with; settings and state are read at the moment of use. */
@@ -18,15 +18,17 @@ export class SimulationContextsService {
         @InjectSimulationOptions() private readonly options: SimulationOptions,
         private readonly store: SimulationStoreService,
         private readonly clock: SimulatedClockService,
-        private readonly sender: WebhookSenderService,
         private readonly hex: RandomHexService,
         private readonly origins: VendorOriginsService,
-        private readonly probes: WebhookProbeService,
-    ) {}
+        private readonly webhooks: VendorWebhooksService,
+        private readonly waits: VendorWaitsService,
+    ) {
+        webhooks.useContexts((vendorId, connection) => this.of(vendorId, connection))
+    }
 
     /** The context of one connection of a vendor, the first shop's when none is named. */
     of(vendorId: string, connection: string = this.store.connection(vendorId)): SimulationContext<unknown> {
-        const { store, clock, sender, hex, origins, probes } = this
+        const { store, clock, hex, origins, webhooks, waits } = this
         const record = store.vendor(vendorId, connection)
         const shopId = shopOfConnection(connection)
         return {
@@ -51,8 +53,16 @@ export class SimulationContextsService {
                 store.touch()
                 return next
             },
-            emit: (event) => sender.emit(vendorId, event, connection),
-            probe: (query) => probes.probe(vendorId, query, connection),
+            emit: (event) => webhooks.emit(vendorId, event, connection),
+            pointWebhook: (target) => webhooks.point(vendorId, target, connection),
+            dropRetries: () => webhooks.dropRetries(vendorId, connection),
+            recordCall: (line) => webhooks.recordCall(vendorId, line, connection),
+            waitFor: async (timeoutMs, resume) => {
+                const isWoken = await waits.wait(clockOwner(vendorId, connection), timeoutMs)
+                return resume(this.of(vendorId, connection), !isWoken)
+            },
+            wake: () => waits.wake(clockOwner(vendorId, connection)),
+            probe: (query) => webhooks.probe(vendorId, query, connection),
             screenUrl: (path) => this.screenUrl(path, shopId),
             origin: origins.of(vendorId),
             pictureUrl: (id) => pictureUrl(origins.of(vendorId), id),

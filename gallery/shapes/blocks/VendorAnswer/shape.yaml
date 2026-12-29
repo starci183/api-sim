@@ -1,0 +1,21 @@
+schema: 2
+kind: block
+title: api-sim không trả lời
+area: vendor
+source: fe/apps/web/src/components/blocks/VendorAnswer
+at: /zalo/preview
+purpose: Khi api-sim không trả lời, người đọc biết cần kiểm tra gì và thử lại được.
+parts:
+  notice:
+    title: Câu báo và nút Thử lại
+    actions: [Thử lại]
+    component: EmptyNotice
+    pick: none
+    why: Đứng ở chỗ của điện thoại, các phần khác cùng lui đi
+shapes:
+  down:
+    title: Không trả lời
+    has: [notice]
+    loading: false
+considered: []
+review: null

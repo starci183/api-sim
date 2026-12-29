@@ -77,6 +77,7 @@ const POLICIES = [
     "google/google-webhook.policy.ts",
     "meta/webhook.policy.ts",
     "sepay/sepay-webhook.policy.ts",
+    "telegram/telegram-webhook.policy.ts",
     "tiktok/tiktok-webhook.policy.ts",
     "zalo/zalo-webhook.policy.ts",
 ]

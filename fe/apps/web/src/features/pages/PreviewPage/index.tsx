@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server"
 import type { ReactElement } from "react"
 import { MessengerPhone } from "@/components/blocks/MessengerPhone"
 import { ZaloPhone } from "@/components/blocks/ZaloPhone"
+import { PhoneStage } from "@/components/frames/PhoneStage"
 import { simMetadata } from "@/modules/metadata"
 
 /** The document title of this page. */
@@ -16,10 +17,14 @@ export const PreviewPage = async (): Promise<ReactElement> => {
         <Page measure="full" header={{ title: t("title"), breadcrumbs: "root" }}>
             <Cluster gap="section" align="start">
                 <Section title={t("zalo.title")}>
-                    <ZaloPhone />
+                    <PhoneStage fit="width">
+                        <ZaloPhone />
+                    </PhoneStage>
                 </Section>
                 <Section title={t("messenger.title")}>
-                    <MessengerPhone />
+                    <PhoneStage fit="width">
+                        <MessengerPhone />
+                    </PhoneStage>
                 </Section>
             </Cluster>
         </Page>

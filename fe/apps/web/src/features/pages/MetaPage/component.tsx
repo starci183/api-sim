@@ -5,10 +5,11 @@ import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorReceived } from "@/components/blocks/VendorReceived"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { MessengerPhone } from "@/components/blocks/MessengerPhone"
-import { VendorSetup } from "@/components/blocks/VendorSetup"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
 import { VendorSettings } from "@/components/frames/VendorSettings"
 import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
+import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
+import { PhoneStage } from "@/components/frames/PhoneStage"
 import type { VendorHeader } from "@/modules/types"
 
 /** Props for {@link MetaPageBase}. */
@@ -19,8 +20,13 @@ export const MetaPageBase = ({ props }: MetaPageBaseProps): ReactElement => (
     <VendorBench header={props}>
         {props.isSettings ? (
             <VendorSettings
-                preview={<MessengerPhone isCurrentShop />}
-                setup={<VendorSetup vendor="meta" />}
+                preview={
+                    <PhoneStage fit="width">
+                        <MessengerPhone />
+                    </PhoneStage>
+                }
+                previewTitle={props.previewTitle}
+                setup={<VendorSettingsForm vendor="meta" />}
                 scenario={<VendorScenario vendor="meta" />}
                 controls={<VendorControls vendor="meta" />}
             />
