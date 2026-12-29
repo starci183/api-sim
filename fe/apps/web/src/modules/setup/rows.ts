@@ -31,7 +31,7 @@ export const setupRowId = {
 const KEY_OF_MODE: Readonly<Record<string, string>> = { webhookApiKey: "apikey", webhookSecret: "hmac" }
 
 /** The fields the view declares that stand on screen. */
-export const shownFields = (view: SimulationVendorView): ReadonlyArray<SimulationSettingField> =>
+export const shownSettingFields = (view: SimulationVendorView): ReadonlyArray<SimulationSettingField> =>
     view.fields.filter((field) => {
         const mode = KEY_OF_MODE[field.key]
         return mode === undefined || view.settings.values.authMode === mode
@@ -137,6 +137,6 @@ export const appGroup = (words: SetupWords, shop: Shop, view: SimulationVendorVi
             value: view.settings.webhookUrl === "" ? words.t("empty") : view.settings.webhookUrl,
             command: words.t("change"),
         },
-        ...shownFields(view).map((field) => settingRow(words, field, view.settings.values[field.key] ?? "")),
+        ...shownSettingFields(view).map((field) => settingRow(words, field, view.settings.values[field.key] ?? "")),
     ],
 })
