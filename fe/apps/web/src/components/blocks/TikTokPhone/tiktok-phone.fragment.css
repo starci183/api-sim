@@ -1,0 +1,179 @@
+.tiktok-phone {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+    overflow-y: auto;
+    color: #161823;
+    background: #fff;
+    font-size: 14px;
+    text-align: center;
+}
+
+.tiktok-phone__face {
+    display: flex;
+    flex: none;
+    margin-top: 60px;
+}
+
+.tiktok-phone__handle {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.tiktok-phone__counts {
+    display: flex;
+    gap: 32px;
+    margin-top: 12px;
+}
+
+.tiktok-phone__count {
+    display: flex;
+    flex-direction: column;
+}
+
+.tiktok-phone__count > strong {
+    font-size: 17px;
+}
+
+.tiktok-phone__count > small {
+    color: #75767b;
+    font-size: 13px;
+}
+
+.tiktok-phone__follow {
+    flex: none;
+    width: 220px;
+    height: 40px;
+    margin-top: 16px;
+    border-radius: 4px;
+    color: #fff;
+    background: #fe2c55;
+    font-weight: 600;
+    opacity: 0.5;
+}
+
+.tiktok-phone__name {
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.tiktok-phone__bio {
+    padding: 8px 24px 16px;
+}
+
+.tiktok-phone__none {
+    padding: 48px 24px;
+    color: #75767b;
+}
+
+.tiktok-phone__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex: none;
+    gap: 1px;
+    width: 100%;
+    padding-top: 1px;
+    border-top: 1px solid #e3e3e4;
+}
+
+.tiktok-phone__cell {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 172px;
+    padding: 6px;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* The covers the videos of the data name by colour. */
+.tiktok-phone [data-cover] {
+    background: #3a3b45;
+}
+
+.tiktok-phone [data-cover="violet"] {
+    background: #6b4a9e;
+}
+
+.tiktok-phone [data-cover="teal"] {
+    background: #1f7a72;
+}
+
+.tiktok-phone [data-cover="blue"] {
+    background: #1f5f8b;
+}
+
+.tiktok-phone [data-cover="orange"] {
+    background: #a8602c;
+}
+
+.tiktok-phone [data-cover="green"] {
+    background: #3b6b4a;
+}
+
+.tiktok-phone__film {
+    display: flex;
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.tiktok-phone__top {
+    position: absolute;
+    top: 56px;
+    left: 8px;
+}
+
+.tiktok-phone__play {
+    color: rgb(255 255 255 / 70%);
+    cursor: pointer;
+}
+
+.tiktok-phone__side {
+    display: flex;
+    position: absolute;
+    right: 12px;
+    bottom: 96px;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tiktok-phone__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.tiktok-phone__caption {
+    display: flex;
+    position: absolute;
+    right: 80px;
+    bottom: 24px;
+    left: 16px;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+}
+
+/* What comes while the screen is open moves in once. */
+@media (prefers-reduced-motion: no-preference) {
+    .tiktok-phone__arrived {
+        animation: tiktok-phone-enter 200ms ease-out;
+    }
+}
+
+@keyframes tiktok-phone-enter {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+}

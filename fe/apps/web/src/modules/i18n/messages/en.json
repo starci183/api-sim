@@ -1109,7 +1109,7 @@
           "fields": {
             "payload": {
               "label": "Parameter of the link",
-              "hint": "What follows ?start= in the link to the bot: letters, digits, _ and -."
+              "hint": "The part added at the end of the link that opens the bot: letters, digits, _ and -."
             }
           }
         },
@@ -1704,11 +1704,22 @@
       "meta": {
         "size": "Do you still have the T-shirt in M?",
         "hours": "What time do you open?"
+      },
+      "sepay": {
+        "order": "Pay 150,000 for DH1003",
+        "plain": "Send 50,000, no code",
+        "orderContent": "DH1003 payment",
+        "plainContent": "Money transfer"
       }
     },
     "calls": {
       "zalo": {
         "message": "App answered the customer",
+        "ask": "App asked for the customer's details",
+        "buttons": "App sent buttons",
+        "sticker": "App sent a sticker",
+        "picture": "App sent a picture",
+        "file": "App sent a file",
         "template": "App sent a template message",
         "upload": "App uploaded a file",
         "token": "App asked for a token",
@@ -1730,6 +1741,24 @@
         "profile": "App read a customer's profile",
         "hide": "App hid or showed a comment",
         "subscribe": "App subscribed to webhooks"
+      },
+      "sepay": {
+        "transactions": "The app reads transactions",
+        "accounts": "The app reads bank accounts",
+        "read": "The app reads SePay data"
+      },
+      "google": {
+        "reply": "The app answers a review",
+        "unreply": "The app takes its answer back",
+        "reviews": "The app reads reviews",
+        "read": "The app reads Google data"
+      },
+      "tiktok": {
+        "publish": "The app posts a video",
+        "videos": "The app reads videos",
+        "user": "The app reads the profile",
+        "token": "The app asks for a token",
+        "read": "The app reads TikTok data"
       }
     },
     "screens": {
@@ -2025,6 +2054,85 @@
       "answering": "Replying to {name}",
       "comments": "{count, plural, one {# comment} other {# comments}}",
       "screen": "Facebook Page"
+    },
+    "bank": {
+      "label": "The customer's bank app",
+      "name": "Your bank",
+      "back": "Back",
+      "hello": "Hello",
+      "transfer": "Transfer",
+      "scan": "Scan a QR code",
+      "saved": "Saved payees",
+      "scanHint": "The shop's code for receiving money",
+      "useCode": "Use this code",
+      "to": "Transfer to",
+      "holder": "Payee",
+      "bank": "Bank",
+      "number": "Account number",
+      "amount": "Amount (VND)",
+      "content": "Message",
+      "next": "Continue",
+      "confirmTitle": "Confirm the transfer",
+      "confirm": "Confirm transfer",
+      "receipt": "Receipt",
+      "success": "Money sent",
+      "reference": "Reference",
+      "time": "Time",
+      "done": "Done",
+      "loading": "Loading"
+    },
+    "sepay": {
+      "label": "The shop's SePay",
+      "name": "Transactions",
+      "back": "Back",
+      "title": "Transaction list",
+      "difference": "Difference:",
+      "count": "{count, plural, one {# transaction} other {# transactions}}",
+      "empty": "No transaction yet.",
+      "detail": "Transaction",
+      "account": "Account",
+      "content": "Message",
+      "time": "Time",
+      "reference": "Reference",
+      "balance": "Balance after it",
+      "loading": "Loading",
+      "customerSide": "The customer's bank app",
+      "shopSide": "The shop's SePay",
+      "sides": "Choose a screen"
+    },
+    "google": {
+      "label": "A place on the map app",
+      "back": "Back",
+      "reviews": "Reviews",
+      "rate": "Rate and review",
+      "write": "Write a review",
+      "owner": "Response from the owner",
+      "edit": "Edit",
+      "remove": "Delete",
+      "empty": "No review yet.",
+      "comment": "Share your experience",
+      "publish": "Post",
+      "deleteTitle": "Delete this review?",
+      "keep": "Keep it",
+      "loading": "Loading",
+      "stars": "{count} stars",
+      "anonymous": "Anonymous customer",
+      "edited": "Edited {ago}"
+    },
+    "tiktok": {
+      "label": "Short video app",
+      "loading": "Loading",
+      "follow": "Follow",
+      "following": "Following",
+      "followers": "Followers",
+      "likes": "Likes",
+      "comments": "Comments",
+      "shares": "Shares",
+      "views": "{count} views",
+      "empty": "No public videos yet",
+      "watch": "Watch {title}",
+      "back": "Back",
+      "next": "Next video"
     }
   },
   "preview": {

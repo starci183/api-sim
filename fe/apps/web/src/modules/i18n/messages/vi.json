@@ -1109,7 +1109,7 @@
           "fields": {
             "payload": {
               "label": "Tham số trong đường dẫn",
-              "hint": "Phần sau ?start= của đường dẫn tới bot: chữ không dấu, số, _ và -."
+              "hint": "Phần thêm vào cuối đường dẫn mở bot. Chỉ dùng chữ không dấu, số, _ và -."
             }
           }
         },
@@ -1704,11 +1704,22 @@
       "meta": {
         "size": "Áo thun còn size M không?",
         "hours": "Mấy giờ tiệm mở cửa?"
+      },
+      "sepay": {
+        "order": "Chuyển 150.000đ cho đơn DH1003",
+        "plain": "Chuyển 50.000đ không mã đơn",
+        "orderContent": "DH1003 thanh toán",
+        "plainContent": "Chuyển tiền"
       }
     },
     "calls": {
       "zalo": {
         "message": "App trả lời khách",
+        "ask": "App xin thông tin khách",
+        "buttons": "App gửi nút bấm",
+        "sticker": "App gửi nhãn dán",
+        "picture": "App gửi ảnh",
+        "file": "App gửi tệp",
         "template": "App gửi tin theo mẫu",
         "upload": "App tải tệp lên",
         "token": "App xin token",
@@ -1730,6 +1741,24 @@
         "profile": "App đọc hồ sơ khách",
         "hide": "App ẩn hoặc hiện bình luận",
         "subscribe": "App đăng ký nhận webhook"
+      },
+      "sepay": {
+        "transactions": "App đọc giao dịch",
+        "accounts": "App đọc tài khoản ngân hàng",
+        "read": "App đọc dữ liệu SePay"
+      },
+      "google": {
+        "reply": "App trả lời đánh giá",
+        "unreply": "App gỡ câu trả lời",
+        "reviews": "App đọc đánh giá",
+        "read": "App đọc dữ liệu Google"
+      },
+      "tiktok": {
+        "publish": "App đăng video",
+        "videos": "App đọc video",
+        "user": "App đọc hồ sơ",
+        "token": "App xin token",
+        "read": "App đọc dữ liệu TikTok"
       }
     },
     "screens": {
@@ -2025,6 +2054,85 @@
       "answering": "Đang trả lời {name}",
       "comments": "{count, plural, other {# bình luận}}",
       "screen": "Trang Facebook"
+    },
+    "bank": {
+      "label": "App ngân hàng của khách",
+      "name": "Ngân hàng của bạn",
+      "back": "Quay lại",
+      "hello": "Xin chào",
+      "transfer": "Chuyển tiền",
+      "scan": "Quét mã QR",
+      "saved": "Người nhận đã lưu",
+      "scanHint": "Mã nhận tiền của cửa hàng",
+      "useCode": "Dùng mã này",
+      "to": "Chuyển đến",
+      "holder": "Người nhận",
+      "bank": "Ngân hàng",
+      "number": "Số tài khoản",
+      "amount": "Số tiền (đ)",
+      "content": "Nội dung",
+      "next": "Tiếp tục",
+      "confirmTitle": "Xác nhận chuyển tiền",
+      "confirm": "Xác nhận chuyển",
+      "receipt": "Biên lai",
+      "success": "Chuyển tiền thành công",
+      "reference": "Mã giao dịch",
+      "time": "Thời gian",
+      "done": "Xong",
+      "loading": "Đang tải"
+    },
+    "sepay": {
+      "label": "SePay của cửa hàng",
+      "name": "Giao dịch",
+      "back": "Quay lại",
+      "title": "Danh sách giao dịch",
+      "difference": "Chênh lệch:",
+      "count": "{count, plural, other {# giao dịch}}",
+      "empty": "Chưa có giao dịch nào.",
+      "detail": "Chi tiết giao dịch",
+      "account": "Tài khoản",
+      "content": "Nội dung",
+      "time": "Thời gian",
+      "reference": "Mã tham chiếu",
+      "balance": "Số dư sau giao dịch",
+      "loading": "Đang tải",
+      "customerSide": "App ngân hàng của khách",
+      "shopSide": "SePay của cửa hàng",
+      "sides": "Chọn màn"
+    },
+    "google": {
+      "label": "Địa điểm trên app bản đồ",
+      "back": "Quay lại",
+      "reviews": "Bài đánh giá",
+      "rate": "Xếp hạng và đánh giá",
+      "write": "Viết bài đánh giá",
+      "owner": "Phản hồi từ chủ sở hữu",
+      "edit": "Sửa",
+      "remove": "Xóa",
+      "empty": "Chưa có bài đánh giá nào.",
+      "comment": "Chia sẻ trải nghiệm của bạn",
+      "publish": "Đăng",
+      "deleteTitle": "Xóa bài đánh giá này?",
+      "keep": "Giữ lại",
+      "loading": "Đang tải",
+      "stars": "{count} sao",
+      "anonymous": "Khách ẩn danh",
+      "edited": "Đã sửa {ago}"
+    },
+    "tiktok": {
+      "label": "Ứng dụng video ngắn",
+      "loading": "Đang tải",
+      "follow": "Follow",
+      "following": "Đang follow",
+      "followers": "Follower",
+      "likes": "Thích",
+      "comments": "Bình luận",
+      "shares": "Chia sẻ",
+      "views": "{count} lượt xem",
+      "empty": "Chưa có video công khai nào",
+      "watch": "Xem video {title}",
+      "back": "Quay lại",
+      "next": "Video tiếp theo"
     }
   },
   "preview": {

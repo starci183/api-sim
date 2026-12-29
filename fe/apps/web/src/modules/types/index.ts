@@ -112,6 +112,7 @@ export type {
     SetupRow,
     Shop,
     ShopAccount,
+    ShopBankAccount,
     ShopBankAccountChange,
     ShopChange,
     ShopChoice,

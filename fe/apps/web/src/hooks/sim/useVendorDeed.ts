@@ -27,7 +27,11 @@ export const useVendorDeed = (vendor: VendorId, isNeeded = true): VendorDeed => 
             if (profile === undefined) return undefined
             const outcome = await write({
                 run: () =>
-                    post.trigger({ path: `/_sim/${vendor}/${action}`, body: { profileId: profile.id, ...body } }),
+                    post.trigger({
+                        path: `/_sim/${vendor}/${action}`,
+                        // a transfer names no person, and the action refuses a field it does not know
+                        body: vendor === "sepay" ? body : { profileId: profile.id, ...body },
+                    }),
                 failed: t("failed"),
             })
             await refresh()

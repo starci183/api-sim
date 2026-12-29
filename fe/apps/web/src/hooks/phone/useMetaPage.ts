@@ -72,7 +72,7 @@ const usePosts = (isLive: boolean, pageName: string) => {
     const clock = useGetSimClockSwr(isLive).data?.now
     const { profiles } = useProfiles()
     const all = metaPostsOf(world.state)?.filter((post) => post.platform === "messenger" && post.status === "published")
-    const isNew = useArrivals(
+    const arrivals = useArrivals(
         `${world.personId}:${metaPageIdOf(world.state)}`,
         all?.flatMap((post) => [post.id, ...post.comments.map((comment) => comment.id)]),
     )
@@ -89,7 +89,7 @@ const usePosts = (isLive: boolean, pageName: string) => {
             isReply: one.parentId !== null,
             text: one.message,
             when: when(one.at),
-            isNew: isNew(one.id),
+            isNew: arrivals.isNew(one.id),
         }
     }
     const posts = all
@@ -101,7 +101,7 @@ const usePosts = (isLive: boolean, pageName: string) => {
             when: when(post.at),
             likes: post.likes,
             isLiked: post.likedBy?.includes(world.personId) === true,
-            isNew: isNew(post.id),
+            isNew: arrivals.isNew(post.id),
             comments: threaded(visible(post.comments, world.personId)).map((each) => commentOf(each)),
         }))
     return { world, posts: isLive ? posts : [] }
