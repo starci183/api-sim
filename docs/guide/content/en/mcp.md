@@ -1,0 +1,76 @@
+# MCP for AI clients
+
+api-sim has an MCP server, so an AI client (a coding assistant, for example) can use the simulator for you: set the webhook address, make a customer transfer money or write a message, and read the log. It does what the [control API](./control-api.md) does.
+
+| Where       | MCP address                            |
+| ----------- | -------------------------------------- |
+| On your PC  | `http://127.0.0.1:4901/mcp`            |
+| Public server | `https://api.api-sim.starci.org/mcp` |
+
+It speaks streamable HTTP, keeps no session and answers JSON. Every call needs `Authorization: Bearer <your key>`.
+
+All data is invented and shared by everybody who uses the same installation. Never enter a real API key, password or customer data, and tell your AI client the same.
+
+## Make a key
+
+Sign in to the web app, open **Connect AI** in the menu (`/connect`), type a name and create the key. Copy it right away: it starts with `apisim_` and is shown only once. You can have 10 live keys. Revoke a key on the same page; it stops working at once. A key also stops working when its account is disabled or deleted.
+
+From a script, the same is `GET /mcp-keys`, `POST /mcp-keys` with `{"name": "..."}` and `DELETE /mcp-keys/<id>`, with your [access token](./control-api.md#sign-in-from-a-script).
+
+Keep the key out of your repository. The examples below read it from an environment variable named `APISIM_KEY` (any name works).
+
+## Claude Code
+
+```sh
+claude mcp add --transport http api-sim https://api.api-sim.starci.org/mcp \
+  --header "Authorization: Bearer $APISIM_KEY"
+```
+
+Your shell puts the value of the key into the command, and Claude Code saves it in its own settings.
+
+## Codex
+
+In `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.api-sim]
+url = "https://api.api-sim.starci.org/mcp"
+bearer_token_env_var = "APISIM_KEY"
+```
+
+## Other clients
+
+A client that connects to a remote MCP server over streamable HTTP and lets you set a header needs only:
+
+- URL: `https://api.api-sim.starci.org/mcp` (or `http://127.0.0.1:4901/mcp`)
+- Header: `Authorization: Bearer <your key>`
+
+## Tools
+
+The usual order is `list_vendors`, `set_webhook`, `run_action`, `read_log`.
+
+| Tool              | Does                                                                        |
+| ----------------- | --------------------------------------------------------------------------- |
+| `list_vendors`    | Vendors with their address, mode, retry speed and webhook address            |
+| `get_vendor`      | One vendor: settings and test keys, data, webhook deliveries                 |
+| `get_origins`     | Which real host each simulator address stands in for                        |
+| `set_webhook`     | Webhook address and setting values of one vendor                            |
+| `list_actions`    | The actions, each with the JSON Schema of its input and an example          |
+| `run_action`      | Do what a person does at a vendor                                           |
+| `set_mode`        | Duplicate, slow, error or expired token; `normal` to return                  |
+| `set_retry_speed` | Real retry schedule or a fast one                                           |
+| `read_log`        | Log lines, by vendor and since a sequence                                   |
+| `replay_webhook`  | Send one delivery again                                                     |
+| `read_clock`      | The simulated time                                                          |
+| `move_clock`      | Move the clock forward, or back to the real time                            |
+| `list_profiles`   | The invented people                                                         |
+| `create_profile`  | Add an invented person                                                      |
+| `reset_data`      | Throw data away and go back to the samples. It affects everybody who shares the installation |
+
+## Limits
+
+- Long texts in an answer (log bodies, file contents) are cut at 2000 characters and marked.
+- `read_log` answers 20 lines unless you ask for more, at most 100.
+- One request body is at most 1.5 MB.
+- At most 600 requests a minute from one address.
+- Only `POST` works; `GET` and `DELETE` answer 405. A browser page of another site is refused.
