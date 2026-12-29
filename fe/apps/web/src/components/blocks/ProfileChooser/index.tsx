@@ -5,7 +5,7 @@ import type { ReactElement } from "react"
 import { useFocusHome } from "@/hooks/effects"
 import { useCurrentProfile, useIsPhone, useProfileEditor, useProfiles } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
-import { PROFILE_COLORS, PROFILE_TONES } from "@/modules/config"
+import { personToneOf, PROFILE_COLORS, PROFILE_TONES } from "@/modules/config"
 import { navigation, safeNextPath } from "@/modules/routes"
 import type { SimulationProfile } from "@/modules/types"
 import { ProfileChooserBase, type ChooserProfile, type ProfileChooserWords } from "./component"
@@ -15,9 +15,6 @@ type ProfileChooserProps = {
     /** Where to go after choosing. */
     readonly next?: string
 }
-
-const toneOf = (profile: SimulationProfile): (typeof PROFILE_TONES)[keyof typeof PROFILE_TONES] =>
-    PROFILE_TONES[PROFILE_COLORS.find((each) => each === profile.color) ?? PROFILE_COLORS[0]]
 
 type ProfilesTranslator = ReturnType<typeof useTranslations<"app.profiles">>
 
@@ -74,8 +71,8 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
             name: profile.name,
             email: profile.email,
             phone: profile.phone,
-            soft: toneOf(profile).soft,
-            ink: toneOf(profile).ink,
+            soft: personToneOf(profile.color).soft,
+            ink: personToneOf(profile.color).ink,
             isCurrent: profile.id === current.profile?.id,
             menuLabel: t("menu", { name: profile.name }),
         })),

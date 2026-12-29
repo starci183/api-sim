@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement, ReactNode } from "react"
-import { useIsPhone, useVendorView } from "@/hooks/sim"
+import { useIsPhone, useShops, useVendorView } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
-import { vendorPublicUrl } from "@/modules/config"
+import { callAddressOf, vendorPublicUrl } from "@/modules/config"
 import type { VendorHeader } from "@/modules/types"
 import { VendorBenchBase } from "./component"
 
@@ -19,6 +19,7 @@ export const VendorBench = (props: VendorBenchProps): ReactElement => {
     const t = useTranslations("workbench")
     const labelsOf = useSlotLabels()
     const isPhone = useIsPhone()
+    const { shop } = useShops()
     const { vendor, title } = props.header
     const { view, slot, reload } = useVendorView(vendor)
     return (
@@ -32,7 +33,7 @@ export const VendorBench = (props: VendorBenchProps): ReactElement => {
                         copiedLabel: t("copy.copied"),
                         copyErrorLabel: t("copy.error"),
                     },
-                    origin: view?.origin ?? vendorPublicUrl(vendor),
+                    origin: callAddressOf(vendor, shop?.id, view?.origin ?? vendorPublicUrl(vendor)),
                     isAddressRead: view !== undefined,
                     isBare: slot.isError === true,
                     isPhone,

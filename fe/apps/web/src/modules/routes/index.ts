@@ -55,6 +55,26 @@ export const settingsTabOf = (vendor: VendorId): string => (vendor === "sepay" ?
 export const vendorTabHref = (vendor: VendorId, tab: string): string =>
     `${APP_ROUTES[vendor]}?tab=${encodeURIComponent(tab)}`
 
+/** The vendors that have a preview; the others open on their form until they have one too. */
+const WITH_PREVIEW: ReadonlySet<VendorId> = new Set(["zalo"])
+
+/** True for a vendor whose first tab is its preview. */
+export const hasPreview = (vendor: VendorId): boolean => WITH_PREVIEW.has(vendor)
+
+/** The preview of one vendor: its phone, who is played and what the app received. */
+export const vendorPreviewHref = (vendor: VendorId): string => `${APP_ROUTES[vendor]}/preview`
+
+/** Where a vendor opens. */
+export const vendorHref = (vendor: VendorId): string =>
+    hasPreview(vendor) ? vendorPreviewHref(vendor) : APP_ROUTES[vendor]
+
+/** True for the pages that show phones: they carry no words about what this tool is but its name. */
+export const isPreviewRoute = (pathname: string): boolean => pathname.split("/").includes("preview")
+
+/** The log with one line of it open. */
+export const logLineHref = (vendor: VendorId, line: string): string =>
+    `${APP_ROUTES.logs}?vendor=${vendor}&line=${encodeURIComponent(line)}`
+
 /** The log narrowed to one vendor. */
 export const vendorLogHref = (vendor: VendorId): string => `${APP_ROUTES.logs}?vendor=${vendor}`
 

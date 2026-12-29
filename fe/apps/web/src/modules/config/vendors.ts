@@ -74,8 +74,16 @@ export const PROFILE_TONES: Readonly<Record<(typeof PROFILE_COLORS)[number], Pro
     green: { soft: "var(--color-green-100)", ink: "var(--color-green-800)", swatch: "var(--color-green-600)" },
 }
 
+/** The avatar of a played person, by the colour they were given; the same everywhere the person is shown. */
+export const personToneOf = (color: string | undefined): ProfileTone =>
+    PROFILE_TONES[PROFILE_COLORS.find((each) => each === color) ?? PROFILE_COLORS[0]]
+
 /** The fixed ending of every profile's address: it can reach nobody. */
 export const EMAIL_ENDING = "@example.test"
 
 /** The number the server stores: `84` first and digits only, with a leading 0 or +84 read the same way. */
 export const toStoredPhone = (typed: string): string => typed.replaceAll(/[\s.+-]/g, "").replace(/^0/, "84")
+
+/** The base address the app of one shop calls. Sapo gives every shop a host of its own: here the shop's id stands after the vendor's address. */
+export const callAddressOf = (vendor: VendorId, shopId: string | undefined, origin: string): string =>
+    vendor === "sapo" && shopId !== undefined ? `${origin}/${shopId}` : origin

@@ -1,6 +1,7 @@
 import { Button, Drawer, Section, Stack, Tabs, type ListRowData, type PrimaryTabItems } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
+import type { personToneOf } from "@/modules/config"
 
 /** What the sheet says. */
 export interface SiteMoreDrawerView {
@@ -14,6 +15,8 @@ export interface SiteMoreDrawerView {
     /** Who is played now, in words. */
     readonly personNow: string
     readonly personName: string
+    /** The colours of the person's picture, theirs everywhere. */
+    readonly personTone: ReturnType<typeof personToneOf>
     readonly docs: string
     readonly docsHref: string
     readonly languageLabel: string
@@ -55,7 +58,7 @@ const rowsOf = ({ props, on }: SiteMoreDrawerBaseProps): ReadonlyArray<ListRowDa
         leading: {
             avatar: {
                 name: props.personName,
-                tone: { soft: "var(--accent-soft)", ink: "var(--accent-soft-foreground)" },
+                tone: props.personTone,
             },
         },
     },

@@ -94,8 +94,7 @@
         "sales": "Bán hàng và thanh toán"
       },
       "collapse": "Thu nhỏ menu",
-      "expand": "Mở rộng menu",
-      "sampleShop": "Tiệm Mẫu"
+      "expand": "Mở rộng menu"
     },
     "code": {
       "copy": "Chép",
@@ -344,7 +343,7 @@
       "home": "Về Tổng quan"
     },
     "status": {
-      "forbidden": "Bộ giả lập từ chối yêu cầu này",
+      "forbidden": "api-sim từ chối yêu cầu này",
       "error": "Chưa gọi được API điều khiển",
       "retry": "Thử lại"
     },
@@ -503,6 +502,106 @@
       "questionShop": "Cho app dùng tiệm giả này?",
       "shopTitle": "Tiệm được cấp",
       "shopId": "Mã tiệm {id}"
+    },
+    "shop": {
+      "trigger": "Đổi cửa hàng, đang xem {name}",
+      "menu": "Cửa hàng",
+      "list": "Các cửa hàng",
+      "commandsLabel": "Việc với cửa hàng",
+      "commands": {
+        "add": "Thêm cửa hàng",
+        "rename": "Đổi tên",
+        "remove": "Xoá cửa hàng",
+        "load": "Nạp từ file",
+        "save": "Tải về",
+        "link": "Chép link chỉ mở cửa hàng này",
+        "linkCopied": "Đã chép link"
+      },
+      "close": "Đóng",
+      "nameLabel": "Tên cửa hàng",
+      "nameError": "Nhập tên từ 1 đến 60 ký tự.",
+      "add": {
+        "title": "Thêm cửa hàng",
+        "description": "Cửa hàng mới có khoá riêng ở mọi hãng và chưa có dữ liệu.",
+        "save": "Thêm"
+      },
+      "rename": {
+        "title": "Đổi tên cửa hàng",
+        "description": "Tên này chỉ dùng trong api-sim, khách không thấy.",
+        "save": "Lưu"
+      },
+      "remove": {
+        "title": "Xoá {name}?",
+        "description": "Khoá, webhook, tin nhắn, bài đăng và giao dịch của cửa hàng này ở mọi hãng cũng bị xoá. Không lấy lại được.",
+        "last": "Phải còn ít nhất một cửa hàng.",
+        "confirm": "Xoá cửa hàng",
+        "cancel": "Không xoá"
+      },
+      "save": {
+        "title": "Tải về",
+        "description": "Tải toàn bộ cửa hàng, người đang đóng vai và dữ liệu thành một file để nạp lại sau.",
+        "withKeys": "Kèm khoá và địa chỉ webhook",
+        "warning": "File có khoá là file riêng tư: ai giữ file gọi được như app của bạn. Đừng gửi cho người khác.",
+        "save": "Tải file về"
+      },
+      "load": {
+        "title": "Nạp từ file",
+        "description": "File thay toàn bộ: cửa hàng, người đang đóng vai và mọi dữ liệu. Cửa hàng không có trong file bị xoá.",
+        "pick": "Chọn file",
+        "pickLabel": "File thế giới giả lập (JSON)",
+        "load": "Thay toàn bộ bằng file này",
+        "tooBig": "File lớn hơn 8 MB.",
+        "notJson": "File không phải JSON đúng.",
+        "summary": "File hợp lệ: {shops} cửa hàng, {people} người, {posts} bài đăng, {conversations} cuộc trò chuyện, {transactions} giao dịch.",
+        "broken": "File có {count, number} chỗ sai, chưa nạp được."
+      },
+      "unknown": {
+        "title": "Không có cửa hàng này",
+        "description": "Link này dẫn đến một cửa hàng đã bị xoá hoặc gõ sai. Nhờ người gửi link gửi lại.",
+        "close": "Đóng"
+      },
+      "toast": {
+        "createFailed": "Chưa thêm được cửa hàng",
+        "created": "Đã thêm cửa hàng",
+        "changeFailed": "Chưa lưu được",
+        "changed": "Đã lưu",
+        "removeFailed": "Chưa xoá được cửa hàng",
+        "removed": "Đã xoá cửa hàng",
+        "checkFailed": "Chưa kiểm tra được file",
+        "loadFailed": "Chưa nạp được file",
+        "loaded": "Đã thay toàn bộ bằng file",
+        "saveFailed": "Chưa tải được file"
+      },
+      "problems": {
+        "required": "Thiếu mục bắt buộc.",
+        "type": "Sai kiểu giá trị, cần {expected}.",
+        "short": "Quá ngắn, ít nhất {min}.",
+        "long": "Quá dài, nhiều nhất {max}.",
+        "small": "Quá nhỏ, ít nhất {min}.",
+        "large": "Quá lớn, nhiều nhất {max}.",
+        "few": "Quá ít mục, ít nhất {min}.",
+        "many": "Quá nhiều mục, nhiều nhất {max}.",
+        "choice": "Không nằm trong các giá trị được chọn: {allowed}.",
+        "form": "Sai định dạng.",
+        "unknown": "Không có mục tên {name}.",
+        "version": "Phiên bản file không đúng, cần {allowed}.",
+        "double": "Bị trùng: {value}.",
+        "no-person": "Không có người {value}.",
+        "no-picture": "Không có ảnh {value}.",
+        "no-account": "Không có tài khoản {value}.",
+        "not-a-picture": "Không phải ảnh PNG, JPEG hoặc WebP.",
+        "too-heavy": "Ảnh nặng quá 1 MB.",
+        "too-small": "Ảnh nhỏ quá.",
+        "too-large": "Ảnh to quá.",
+        "time": "Thời điểm viết sai.",
+        "future": "Thời điểm ở tương lai.",
+        "place": "Chưa giả lập nơi này: {value}.",
+        "empty": "Để trống.",
+        "phone": "Số điện thoại Việt Nam không đúng.",
+        "balance": "Số dư không khớp các giao dịch.",
+        "key": "Khoá {name} sai.",
+        "key-taken": "Khoá đã được cửa hàng khác dùng."
+      }
     }
   },
   "vendors": {
@@ -740,7 +839,7 @@
       "settings": "Cấu hình",
       "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
-      "errorHint": "Máy chủ giả lập không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
+      "errorHint": "api-sim không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
       "empty": "Chưa có gì",
       "actionsError": "Chưa đọc được các việc làm thử"
     },
@@ -1453,9 +1552,9 @@
           "body": "App của bạn trả nội dung không đúng",
           "timeout": "App của bạn trả lời quá chậm",
           "connection": "Không kết nối được tới app của bạn",
-          "refused": "Máy chủ giả lập không gửi tới địa chỉ này"
+          "refused": "api-sim không gửi tới địa chỉ này"
         },
-        "next": "{vendor} gửi lại lúc {time} giờ giả lập.",
+        "next": "{vendor} gửi lại lúc {time}, giờ của api-sim.",
         "left": "Còn {count} lần theo lịch của {vendor}.",
         "leftGuess": "Còn {count} lần theo lịch api-sim tự đặt, vì {vendor} không công bố lịch.",
         "spent": "{vendor} không gửi lại nữa.",
@@ -1705,7 +1804,7 @@
       "needed": "Điền địa chỉ trước khi lưu."
     },
     "clock": {
-      "title": "Giờ giả lập và dữ liệu",
+      "title": "Giờ và dữ liệu",
       "summary": "{time}, {speed}",
       "unread": "Đang đọc giờ",
       "summaryReal": "gửi lại như thật",
@@ -1713,7 +1812,7 @@
       "speed": "Tốc độ gửi lại",
       "real": "Như thật",
       "fast": "Nhanh gấp 60",
-      "time": "Giờ giả lập {time}",
+      "time": "Giờ của api-sim: {time}",
       "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả sáu hãng.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
@@ -1728,7 +1827,7 @@
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",
       "failedReset": "Chưa xoá được dữ liệu {vendor}",
-      "failedClock": "Chưa đổi được giờ giả lập",
+      "failedClock": "Chưa đổi được giờ",
       "failedSpeed": "Chưa đổi được tốc độ gửi lại"
     },
     "settings": {
@@ -1786,8 +1885,226 @@
           "clientSecret": "Ký hmac của đường quay về OAuth.",
           "signWebhooks": "Sapo không công bố chữ ký webhook, nên mặc định tắt."
         }
+      }
+    },
+    "stage": {
+      "tab": "Preview",
+      "cast": "Vào vai khách",
+      "quick": "Gửi nhanh",
+      "other": "Việc khác",
+      "otherTitle": "Việc khác ở {vendor}",
+      "openCast": "Vai và gửi nhanh",
+      "traffic": "App nhận và gửi",
+      "empty": "App chưa nhận hay gửi gì",
+      "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
+      "chosen": "Dòng đang chọn",
+      "replay": "Gửi lại",
+      "content": "Xem nội dung",
+      "close": "Đóng",
+      "failed": "Chưa làm được việc này",
+      "openTraffic": "Phía app"
+    },
+    "quick": {
+      "zalo": {
+        "size": "Áo thun còn size M không?",
+        "hours": "Tiệm mở cửa mấy giờ?",
+        "picture": "Gửi một ảnh"
+      }
+    },
+    "calls": {
+      "zalo": {
+        "message": "App trả lời khách",
+        "template": "App gửi tin theo mẫu",
+        "upload": "App tải tệp lên",
+        "token": "App xin token",
+        "user": "App đọc hồ sơ khách",
+        "read": "App đọc dữ liệu OA",
+        "permission": "App mở trang xin quyền"
+      }
+    },
+    "setup": {
+      "sections": {
+        "oa": "Trang OA",
+        "page": "Trang Facebook",
+        "instagram": "Instagram",
+        "account": "Tài khoản TikTok",
+        "place": "Địa điểm",
+        "bank": "Tài khoản ngân hàng",
+        "app": "Nối với app",
+        "bot": "Bot"
       },
-      "addressHintSapo": "Sapo không dùng ô này: app tự tạo webhook bằng lời gọi POST /admin/webhooks.json."
+      "fields": {
+        "zalo": {
+          "logo": {
+            "title": "Logo OA",
+            "hint": "Ảnh vuông"
+          },
+          "cover": {
+            "title": "Ảnh bìa",
+            "hint": "Đầu trang OA"
+          },
+          "name": {
+            "title": "Tên OA",
+            "hint": ""
+          },
+          "greeting": {
+            "title": "Lời chào",
+            "hint": "Khách đọc khi mở chat, chỉ hiện ở Preview"
+          },
+          "verified": {
+            "title": "Dấu đã xác minh",
+            "hint": "Tích vàng cạnh tên OA"
+          },
+          "kind": {
+            "title": "Ngành hàng",
+            "hint": ""
+          },
+          "description": {
+            "title": "Giới thiệu",
+            "hint": ""
+          },
+          "followers": {
+            "title": "Người quan tâm",
+            "hint": ""
+          }
+        },
+        "meta": {
+          "logo": {
+            "title": "Ảnh đại diện",
+            "hint": "Ảnh vuông"
+          },
+          "cover": {
+            "title": "Ảnh bìa",
+            "hint": "Đầu Trang Facebook"
+          },
+          "name": {
+            "title": "Tên Trang",
+            "hint": ""
+          },
+          "kind": {
+            "title": "Hạng mục",
+            "hint": ""
+          },
+          "followers": {
+            "title": "Người theo dõi",
+            "hint": ""
+          },
+          "verified": {
+            "title": "Dấu đã xác minh",
+            "hint": "Tích xanh cạnh tên Trang"
+          },
+          "description": {
+            "title": "Giới thiệu",
+            "hint": ""
+          },
+          "phone": {
+            "title": "Số điện thoại",
+            "hint": ""
+          },
+          "address": {
+            "title": "Địa chỉ",
+            "hint": ""
+          },
+          "greeting": {
+            "title": "Lời chào",
+            "hint": "Chỉ hiện ở Preview"
+          },
+          "handle": {
+            "title": "Tên người dùng",
+            "hint": ""
+          }
+        },
+        "tiktok": {
+          "logo": {
+            "title": "Ảnh hồ sơ",
+            "hint": "Ảnh vuông"
+          },
+          "name": {
+            "title": "Tên",
+            "hint": ""
+          },
+          "handle": {
+            "title": "TikTok ID",
+            "hint": ""
+          },
+          "description": {
+            "title": "Tiểu sử",
+            "hint": ""
+          },
+          "followers": {
+            "title": "Follower",
+            "hint": ""
+          },
+          "verified": {
+            "title": "Tích xanh đã xác minh",
+            "hint": "Cạnh tên tài khoản"
+          }
+        },
+        "google": {
+          "name": {
+            "title": "Tên doanh nghiệp",
+            "hint": ""
+          },
+          "phone": {
+            "title": "Số điện thoại",
+            "hint": ""
+          },
+          "address": {
+            "title": "Địa chỉ",
+            "hint": ""
+          }
+        },
+        "telegram": {
+          "logo": {
+            "title": "Ảnh đại diện",
+            "hint": "Ảnh vuông"
+          },
+          "name": {
+            "title": "Tên bot",
+            "hint": ""
+          },
+          "handle": {
+            "title": "Tên người dùng",
+            "hint": "Kết thúc bằng bot"
+          }
+        }
+      },
+      "change": "Đổi",
+      "edit": "Sửa",
+      "see": "Xem",
+      "copy": "Chép",
+      "add": "Thêm",
+      "empty": "Chưa điền",
+      "secretMade": "Đã tạo",
+      "secretNone": "Chưa có",
+      "address": "Địa chỉ app gọi",
+      "webhook": "Webhook về app",
+      "webhookHint": "Để trống để không gửi",
+      "account": "Tài khoản đang xem",
+      "bankOption": "{bank} {number}",
+      "bankLine": "{number} · {holder}",
+      "addAccount": "Thêm tài khoản",
+      "editAccount": "Sửa tài khoản",
+      "addAccountHint": "Mỗi tài khoản có khoá và webhook riêng",
+      "bank": "Ngân hàng",
+      "number": "Số tài khoản",
+      "holder": "Chủ tài khoản",
+      "save": "Lưu",
+      "close": "Đóng",
+      "pick": "Chọn ảnh",
+      "removePicture": "Bỏ ảnh",
+      "removeAccount": "Xoá tài khoản",
+      "preview": "Khách sẽ thấy",
+      "errors": {
+        "required": "Không được để trống.",
+        "long": "Quá dài.",
+        "phone": "Số điện thoại Việt Nam không đúng.",
+        "number": "Nhập số nguyên, tối đa 100.000.000.",
+        "account": "Số tài khoản gồm 6 đến 19 chữ số.",
+        "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
+        "pictureSize": "Ảnh nặng quá 1 MB."
+      },
+      "webhookByCall": "App tự tạo bằng lời gọi POST /admin/webhooks.json"
     }
   },
   "phones": {
@@ -1806,7 +2123,19 @@
       "more": "Thêm",
       "record": "Ghi âm",
       "picture": "Gửi ảnh",
-      "send": "Gửi"
+      "send": "Gửi",
+      "welcome": "{account} trên Zalo",
+      "hello": "Xin chào {person}",
+      "ask": "Tôi cần tư vấn",
+      "screen": "Trò chuyện trên Zalo",
+      "kinds": {
+        "image": "Ảnh",
+        "sticker": "Nhãn dán",
+        "file": "Tệp",
+        "location": "Vị trí",
+        "template": "Tin theo mẫu"
+      },
+      "welcomeTitle": "{name} trên Zalo"
     },
     "messenger": {
       "back": "Quay lại",
@@ -1833,16 +2162,11 @@
     "initials": "TM",
     "zalo": {
       "title": "Zalo OA",
-      "welcome": {
-        "title": "Tiệm Mẫu trên Zalo",
-        "text": "Xin chào Nguyễn Thị An\nTiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể.",
-        "act": "Tôi cần tư vấn"
-      },
       "lines": {
         "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
         "ask": "Áo thun còn size M không?",
         "again": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
-        "greeting": "Dạ Tiệm Mẫu chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
+        "greeting": "Dạ {shop} chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
         "offer": "Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?"
       }
     },
@@ -1855,6 +2179,12 @@
         "price": "Áo giá 150.000đ, giao trong ngày.",
         "order": "Mình lấy một chiếc"
       }
-    }
+    },
+    "account": {
+      "name": "Tiệm Mẫu",
+      "kind": "Cửa hàng",
+      "greeting": "Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn, tiệm trả lời sớm nhất có thể."
+    },
+    "person": "Nguyễn Thị An"
   }
 }

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { appNameOf, useConsent, useConsentWords, useIsPhone, useProfileEditor, type Consent } from "@/hooks/sim"
-import { CONSENT_VENDORS, PROFILE_COLORS, PROFILE_TONES, scopeKey, scopeName } from "@/modules/config"
+import { CONSENT_VENDORS, personToneOf, PROFILE_COLORS, PROFILE_TONES, scopeKey, scopeName } from "@/modules/config"
 import { mapSlot } from "@/hooks/slot"
 import { APP_ROUTES } from "@/modules/routes"
 import type { ConsentVendorId, SimulationProfile } from "@/modules/types"
@@ -16,7 +16,7 @@ type ConsentCardProps = {
 }
 
 const faceOfPerson = (profile: SimulationProfile): ConsentFace => {
-    const tone = PROFILE_TONES[PROFILE_COLORS.find((each) => each === profile.color) ?? PROFILE_COLORS[0]]
+    const tone = personToneOf(profile.color)
     return { id: profile.id, name: profile.name, detail: profile.email, soft: tone.soft, ink: tone.ink }
 }
 
