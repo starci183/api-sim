@@ -64,6 +64,8 @@ export type SimulationLogKind = "api" | "webhook" | "control"
 
 /** One line of the log. */
 export interface SimulationLogEntry {
+    /** Names the line whatever the question narrows by; an address carries it. */
+    readonly id: string
     readonly sequence: number
     readonly at: string
     readonly vendor: string
@@ -94,6 +96,8 @@ export interface SimulationLogPage {
 
 /** What narrows one read of the log. */
 export interface SimulationLogQuery {
+    /** Only the line of this id. */
+    readonly id?: string
     readonly shop?: string
     readonly vendor?: string
     readonly kind?: SimulationLogKind

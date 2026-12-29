@@ -56,14 +56,14 @@ export const usePreviewTraffic = (vendor: VendorId, calls: ReadonlyArray<NamedCa
     const words = useLogWords()
     const detailOf = useLogDetail()
     const now = useSimulatedNow() ?? ""
-    const log = useSimulationLog({ vendor, kind: undefined, query: "", isFailedOnly: false, line: 0 })
+    const log = useSimulationLog({ vendor, kind: undefined, query: "", isFailedOnly: false, line: "" })
 
     const titleOf = ({ entry, delivery }: LoggedCall): string =>
         delivery === undefined ? callName(entry, calls) : nameOf({ delivery, entry, isEarlier: false }).title
     const rowOf = (call: LoggedCall): TrafficRow => {
         const { isFailure, label } = words.resultOf(call.entry, call.delivery)
         return {
-            id: String(call.entry.sequence),
+            id: call.entry.id,
             title: titleOf(call),
             time: words.times.exact(call.entry.at),
             label,
@@ -84,12 +84,12 @@ export const usePreviewTraffic = (vendor: VendorId, calls: ReadonlyArray<NamedCa
     const lines = "items" in shown ? shown.items : undefined
     const entries = lines?.map(({ entry }) => entry) ?? []
     const sending = onTheirWay(view, entries, now)
-    const open = lines?.find(({ entry }) => String(entry.sequence) === chosen) ?? lines?.[0]
+    const open = lines?.find(({ entry }) => entry.id === chosen) ?? lines?.[0]
     return {
         slot: mapSlot(shown, (read) =>
             [...sending.map((each) => sendingRowOf(each)), ...read.map((line) => rowOf(line))].slice(0, SHOWN_LINES),
         ),
-        chosenId: open === undefined ? "" : String(open.entry.sequence),
+        chosenId: open === undefined ? "" : open.entry.id,
         choose: setChosen,
         detail: open === undefined ? null : detailOf(open),
         replay: log.replay,

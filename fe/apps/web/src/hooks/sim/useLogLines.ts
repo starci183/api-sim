@@ -15,7 +15,7 @@ export interface LogQuery {
     readonly kind: SimulationLogKind | undefined
     readonly query: string
     readonly isFailedOnly: boolean
-    /** The sequence number of the open line, or an empty string. */
+    /** The id of the open line, or an empty string. */
     readonly line: string
 }
 
@@ -42,10 +42,10 @@ export interface LogLinesRead {
 }
 
 /** The last line of each webhook, the only one that says what happens to it next. */
-const lastLinesOf = (calls: ReadonlyArray<LoggedCall>): ReadonlySet<number> => {
-    const last = new Map<string, number>()
+const lastLinesOf = (calls: ReadonlyArray<LoggedCall>): ReadonlySet<string> => {
+    const last = new Map<string, string>()
     for (const { entry } of calls.toReversed()) {
-        if (entry.deliveryId !== null) last.set(entry.deliveryId, entry.sequence)
+        if (entry.deliveryId !== null) last.set(entry.deliveryId, entry.id)
     }
     return new Set(last.values())
 }
@@ -61,11 +61,11 @@ export const useLogLines = (query: LogQuery): LogLinesRead => {
         kind: query.kind,
         query: asked,
         isFailedOnly: query.isFailedOnly,
-        line: Number.parseInt(query.line, 10) || 0,
+        line: query.line,
     })
 
     const rowOf = ({ entry, delivery }: LoggedCall, isLast: boolean): LogRowView => ({
-        id: String(entry.sequence),
+        id: entry.id,
         time: words.times.exact(entry.at),
         vendor: words.vendorIdOf(entry.vendor),
         vendorName: words.vendorNameOf(entry.vendor),
@@ -78,7 +78,7 @@ export const useLogLines = (query: LogQuery): LogLinesRead => {
     return {
         slot: mapSlot(log.slot, (calls) => {
             const last = lastLinesOf(calls)
-            return { rows: calls.map((call) => rowOf(call, last.has(call.entry.sequence))) }
+            return { rows: calls.map((call) => rowOf(call, last.has(call.entry.id))) }
         }),
         isSettled: log.isSettled,
         detail: log.open === undefined ? null : detailOf(log.open),

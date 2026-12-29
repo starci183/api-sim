@@ -1798,6 +1798,15 @@
         "parameters": [
           {
             "in": "query",
+            "name": "id",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "vendor",
             "required": false,
             "schema": {

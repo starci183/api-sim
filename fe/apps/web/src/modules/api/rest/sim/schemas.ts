@@ -71,6 +71,7 @@ export const vendorView: z.ZodType<SimulationVendorView> = z.object({
 export const logPage: z.ZodType<SimulationLogPage> = z.object({
     entries: z.array(
         z.object({
+            id: z.string(),
             sequence: z.number(),
             at: z.string(),
             vendor: z.string(),

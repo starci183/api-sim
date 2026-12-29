@@ -15,6 +15,7 @@ interface Subject {
 
 const lineOf = (over: Partial<SimulationLogEntry>): SimulationLogEntry => ({
     ...logDraft(),
+    id: "line-1",
     sequence: 1,
     at: "2026-01-01T00:00:00.000Z",
     requestBody: "",
