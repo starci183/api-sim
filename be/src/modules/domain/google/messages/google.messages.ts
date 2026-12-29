@@ -15,6 +15,10 @@ const SEED = {
     "seed.headService": "Dịch vụ",
     "seed.rowCustomer": "Trần Văn Bình",
     "seed.rowService": "Tư vấn tại tiệm",
+    "example.summary": "Tư vấn khách hàng",
+    "example.cell": "Khách mới",
+    "example.fileName": "Ghi chú.txt",
+    "example.fileText": "Nội dung ghi chú",
 } as const
 
 /** Display text of the Google codes and of the sample data. */

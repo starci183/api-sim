@@ -134,7 +134,7 @@ export const GOOGLE_ACTIONS: ReadonlyArray<SimulationAction<GoogleState>> = [
         input: googleEventActionSchema,
         example: {
             calendarId: "an@example.test",
-            summary: "Tu van khach hang",
+            summary: GOOGLE_MESSAGES.vi["example.summary"] ?? "",
             start: "2026-01-20T03:00:00Z",
             end: "2026-01-20T04:00:00Z",
         },
@@ -156,7 +156,7 @@ export const GOOGLE_ACTIONS: ReadonlyArray<SimulationAction<GoogleState>> = [
             tab: GOOGLE_MESSAGES.vi["seed.tab"] ?? "",
             row: 1,
             column: 1,
-            value: "Khach moi",
+            value: GOOGLE_MESSAGES.vi["example.cell"] ?? "",
         },
         run: cells,
     },
@@ -164,7 +164,11 @@ export const GOOGLE_ACTIONS: ReadonlyArray<SimulationAction<GoogleState>> = [
         name: "files",
         summary: "A person adds a text file to their Drive.",
         input: googleFileActionSchema,
-        example: { profileId: "p-an", name: "ghi-chu.txt", text: "Noi dung ghi chu" },
+        example: {
+            profileId: "p-an",
+            name: GOOGLE_MESSAGES.vi["example.fileName"] ?? "",
+            text: GOOGLE_MESSAGES.vi["example.fileText"] ?? "",
+        },
         run: files,
     },
     {

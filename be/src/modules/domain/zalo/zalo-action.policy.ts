@@ -1,6 +1,7 @@
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation"
 import type { ZaloConversation } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
+import { ZALO_MESSAGES } from "./messages/zalo.messages"
 import { addMessage, conversationOf } from "./zalo-chat.policy"
 import { customerDraft } from "./zalo-customer.policy"
 import { deliveredEvent, followEvent, messageEvent, seenEvent } from "./zalo-event.policy"
@@ -94,7 +95,7 @@ export const ZALO_ACTIONS: ReadonlyArray<SimulationAction<ZaloStore>> = [
         name: "messages",
         summary: "A customer sends a message to the official account.",
         input: zaloMessageSchema,
-        example: { profileId: "p-an", kind: "text", text: "Shop con hang khong?" },
+        example: { profileId: "p-an", kind: "text", text: ZALO_MESSAGES.vi["example.message"] ?? "" },
         run: messages,
     },
     {
