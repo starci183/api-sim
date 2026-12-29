@@ -22,4 +22,4 @@ specs:
       - when: An address that has an account, a short password, or two sign-ups at once arrive.
         expect: Refused by name, limited, and only one account is made.
       - when: A door of a mail is called.
-        expect: 404.
+        expect: The answer is 404.
