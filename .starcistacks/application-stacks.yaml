@@ -8,6 +8,9 @@ sides: {be: true, fe: true, packages: false}
 # A GitHub package.json repository URL also enables the managed block.
 sources:
   - repository: api-sim
+# Gates the owner switched off; every other gate runs.
+gates:
+  sonar: {run: off, reason: "owner 2026-12-29: a test tool; lint, types, tests and coverage still judge it"}
 backing:
   db:
     provider: postgres
