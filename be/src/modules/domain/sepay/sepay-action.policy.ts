@@ -29,8 +29,11 @@ const transfer = (input: unknown, context: SimulationContext<SepayState>) => {
     const account =
         accountId === undefined
             ? state.accounts[0]
-            : state.accounts.find(({ id, key }) => id === accountId || key === accountId)
-    if (!account) throw refused("There is no such bank account.")
+            : state.accounts.find(({ id, key, accountNumber }) => [id, key, accountNumber].includes(accountId))
+    if (!account)
+        throw refused(
+            `There is no bank account "${accountId ?? ""}" here. Name its shop with "shop", and with "account" the account of a shop that has several.`,
+        )
     if (direction === "out" && amount > account.balance) throw refused("The account does not hold that much money.")
     const code = paymentCode(content, context.settings.values.codePrefix ?? "")
     account.balance += direction === "in" ? amount : -amount
