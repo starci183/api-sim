@@ -1,6 +1,7 @@
 import { createI18nNavigation, type I18nNavigation } from "@starci/next-i18n/navigation"
 import { i18n } from "@/modules/i18n"
 import type { VendorId } from "@/modules/config"
+import { sitePathnameOf } from "./site-path"
 
 /** The locale-aware router, `redirect` and path of the app; it stands here and not in modules/i18n, which the proxy loads. */
 export const navigation: I18nNavigation<typeof i18n.locales, typeof i18n.localePrefix> = createI18nNavigation(i18n)
@@ -53,11 +54,13 @@ export const settingsTabOf = (vendor: VendorId): string => (vendor === "sepay" ?
 export const vendorTabHref = (vendor: VendorId, tab: string): string =>
     `${APP_ROUTES[vendor]}?tab=${encodeURIComponent(tab)}`
 
-/** A path of this origin that may be returned to after signing in, or the overview for anything else. */
+/** The pages that lead into the tool: nobody is sent back to one after signing in. */
+const ENTRANCES: ReadonlySet<string> = new Set([APP_ROUTES.home, APP_ROUTES.signin, APP_ROUTES.signup])
+
+/** The address to go to after signing in: `next` when it stays on this site, the overview for anything else. */
 export const safeNextPath = (next: string | undefined): string => {
-    const isPath = next !== undefined && /^\/(?![/\\])[^\\]*$/.test(next)
-    const path = next?.split("?", 1)[0]
-    return isPath && path !== APP_ROUTES.home && path !== APP_ROUTES.signin ? next : APP_ROUTES.overview
+    const pathname = next === undefined ? undefined : sitePathnameOf(next)
+    return next === undefined || pathname === undefined || ENTRANCES.has(pathname) ? APP_ROUTES.overview : next
 }
 
 /** The profiles page, remembering where the reader was going. */

@@ -1,0 +1,15 @@
+{
+  "schema": "starci/project-ext",
+  "api": 1,
+  "checks": [
+    {
+      "id": "return-path",
+      "run": "ext/rules/project/return-path.mts",
+      "why": "After signing in, the web app goes to an address anybody can write into a link; this gives the function that decides the addresses that would lead a browser off the site.",
+      "reads": [
+        "ext/rules/project/return-path.mts",
+        "fe/apps/web/src/modules/routes"
+      ]
+    }
+  ]
+}
