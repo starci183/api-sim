@@ -25,8 +25,6 @@ export const readTelegramPreview = async (): Promise<PreviewFilling> => {
     const named = ["POST", "GET"].flatMap((method): ReadonlyArray<NamedCall> => [
         ...METHODS.map(({ holds, id }) => ({ method, path: "/bot", holds, label: calls(id) })),
         { method, path: "/file/", label: calls("download") },
-        // the pictures of the chat, which this screen reads and no bot does
-        { method, path: "/files/", label: calls("view") },
         { method, path: "/", label: calls("other") },
     ])
     return {

@@ -1116,7 +1116,7 @@
           "fields": {
             "payload": {
               "label": "Parameter of the link",
-              "hint": "What follows ?start= in the link to the bot: letters, digits, _ and -."
+              "hint": "The part added at the end of the link that opens the bot: letters, digits, _ and -."
             }
           }
         },
@@ -1717,6 +1717,12 @@
       "meta": {
         "size": "Is this one still available?",
         "hours": "What time do you open?"
+      },
+      "sepay": {
+        "order": "Pay 150,000 for DH1003",
+        "plain": "Send 50,000, no code",
+        "orderContent": "DH1003 payment",
+        "plainContent": "Money transfer"
       }
     },
     "calls": {
@@ -1733,13 +1739,18 @@
         "updates": "App waited for new messages",
         "file": "App asked where a file is",
         "download": "App downloaded a file",
-        "view": "The preview opened a picture",
         "other": "App called the bot's API"
       },
       "zalo": {
         "message": "App answered the customer",
+        "ask": "App asked for the customer's details",
+        "buttons": "App sent buttons",
+        "sticker": "App sent a sticker",
+        "picture": "App sent a picture",
+        "file": "App sent a file",
         "template": "App sent a template message",
         "upload": "App uploaded a file",
+        "download": "App downloaded a file",
         "token": "App asked for a token",
         "user": "App read the customer's profile",
         "read": "App read the account's data",
@@ -1749,7 +1760,34 @@
         "message": "App answered the customer",
         "write": "App wrote to Meta",
         "remove": "App removed something at Meta",
-        "read": "App read data"
+        "read": "App read data",
+        "typing": "App is typing",
+        "seen": "App has seen it",
+        "picture": "App sent a picture",
+        "buttons": "App sent buttons",
+        "post": "App published a post",
+        "comment": "App replied to a comment",
+        "profile": "App read a customer's profile",
+        "hide": "App hid or showed a comment",
+        "subscribe": "App subscribed to webhooks"
+      },
+      "sepay": {
+        "transactions": "The app reads transactions",
+        "accounts": "The app reads bank accounts",
+        "read": "The app reads SePay data"
+      },
+      "google": {
+        "reply": "The app answers a review",
+        "unreply": "The app takes its answer back",
+        "reviews": "The app reads reviews",
+        "read": "The app reads Google data"
+      },
+      "tiktok": {
+        "publish": "The app posts a video",
+        "videos": "The app reads videos",
+        "user": "The app reads the profile",
+        "token": "The app asks for a token",
+        "read": "The app reads TikTok data"
       }
     },
     "screens": {
@@ -1757,7 +1795,7 @@
         "label": "Screens of Meta",
         "messenger": "Messenger",
         "instagram": "Instagram",
-        "facebook": "Facebook Page"
+        "facebook": "Page"
       }
     },
     "setup": {
@@ -1977,11 +2015,14 @@
       "kinds": {
         "image": "Picture",
         "sticker": "Sticker",
-        "file": "File",
-        "location": "Location",
-        "template": "Template message"
+        "location": "Location"
       },
-      "welcomeTitle": "{name} on Zalo"
+      "document": "Document",
+      "stickers": {
+        "smile": "Smile",
+        "thanks": "Heart",
+        "ok": "OK"
+      }
     },
     "messenger": {
       "back": "Back",
@@ -2054,13 +2095,94 @@
       "answering": "Replying to {name}",
       "comments": "{count, plural, one {# comment} other {# comments}}",
       "screen": "Facebook Page"
+    },
+    "bank": {
+      "label": "The customer's bank app",
+      "name": "Your bank",
+      "back": "Back",
+      "hello": "Hello",
+      "transfer": "Transfer",
+      "scan": "Scan a QR code",
+      "saved": "Saved payees",
+      "scanHint": "The shop's code for receiving money",
+      "useCode": "Use this code",
+      "to": "Transfer to",
+      "holder": "Payee",
+      "bank": "Bank",
+      "number": "Account number",
+      "amount": "Amount (VND)",
+      "content": "Message",
+      "next": "Continue",
+      "confirmTitle": "Confirm the transfer",
+      "confirm": "Confirm transfer",
+      "receipt": "Receipt",
+      "success": "Money sent",
+      "reference": "Reference",
+      "time": "Time",
+      "done": "Done",
+      "loading": "Loading"
+    },
+    "sepay": {
+      "label": "The shop's SePay",
+      "name": "Transactions",
+      "back": "Back",
+      "title": "Transaction list",
+      "difference": "Difference:",
+      "count": "{count, plural, one {# transaction} other {# transactions}}",
+      "empty": "No transaction yet.",
+      "detail": "Transaction",
+      "account": "Account",
+      "content": "Message",
+      "time": "Time",
+      "reference": "Reference",
+      "balance": "Balance after it",
+      "loading": "Loading",
+      "customerSide": "Bank app",
+      "shopSide": "SePay",
+      "sides": "Choose a screen"
+    },
+    "google": {
+      "label": "A place on the map app",
+      "back": "Back",
+      "reviews": "Reviews",
+      "rate": "Rate and review",
+      "write": "Write a review",
+      "owner": "Response from the owner",
+      "edit": "Edit",
+      "remove": "Delete",
+      "empty": "No review yet.",
+      "comment": "Share your experience",
+      "publish": "Post",
+      "deleteTitle": "Delete this review?",
+      "keep": "Keep it",
+      "loading": "Loading",
+      "stars": "{count} stars",
+      "anonymous": "Anonymous customer",
+      "edited": "Edited {ago}"
+    },
+    "tiktok": {
+      "label": "Short video app",
+      "loading": "Loading",
+      "follow": "Follow",
+      "following": "Following",
+      "followers": "Followers",
+      "likes": "Likes",
+      "comments": "Comments",
+      "shares": "Shares",
+      "views": "{count} views",
+      "empty": "No public videos yet",
+      "watch": "Watch {title}",
+      "back": "Back",
+      "next": "Next video"
     }
   },
   "preview": {
     "title": "Preview",
+    "open": "Open the preview",
+    "setup": "Settings",
     "shop": "Tiệm Mẫu",
-    "initials": "TM",
     "telegram": {
+      "title": "Telegram",
       "lines": {
         "hello": "Hello, how can {shop} help you?",
         "ask": "Is this one still available?",
@@ -2083,7 +2205,6 @@
     },
     "messenger": {
       "title": "Messenger",
-      "category": "Shop",
       "lines": {
         "hello": "Hi, is this one still available?",
         "answer": "Yes, it is.",

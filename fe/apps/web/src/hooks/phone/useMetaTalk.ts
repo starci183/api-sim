@@ -90,7 +90,7 @@ export const useMetaTalk = (app: MetaChatApp, isLive: boolean): MetaTalk => {
     const world = usePhoneWorld("meta", isLive)
     const clock = useSimulatedNow(isLive)
     const thread = metaThreadOf(world.state, app, world.personId)
-    const isNew = useArrivals(
+    const arrivals = useArrivals(
         `${app}:${world.personId}:${metaPageIdOf(world.state)}`,
         world.state === undefined ? undefined : (thread?.messages.map((message) => message.id) ?? []),
     )
@@ -102,7 +102,7 @@ export const useMetaTalk = (app: MetaChatApp, isLive: boolean): MetaTalk => {
         side: message.from === "page" ? ("page" as const) : ("person" as const),
         text: message.text === "" ? null : message.text,
         picture: message.attachments.find((each) => each.type === "image")?.url ?? null,
-        isNew: isNew(message.id),
+        isNew: arrivals.isNew(message.id),
     }))
     const first = thread?.messages[0]?.at
     return {

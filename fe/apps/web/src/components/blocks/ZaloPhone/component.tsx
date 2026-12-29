@@ -1,24 +1,17 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneButton } from "@/components/composites/PhoneButton"
+import { PhoneFileButton } from "@/components/composites/PhoneFileButton"
 import { PhoneForm } from "@/components/frames/PhoneForm"
 import { PhoneInput } from "@/components/composites/PhoneInput"
+import { ZaloMessage } from "@/components/composites/ZaloMessage"
+import { ZaloTray } from "@/components/composites/ZaloTray"
 import { IosPhone } from "@/components/frames/IosPhone"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
-import type { PhoneScreen } from "@/modules/types"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
+import type { PhoneScreen, ZaloMessageWords, ZaloTalkMessage, ZaloTrayView } from "@/modules/types"
 import { ZALO_PHONE } from "./classNames"
 import "./zalo-phone.fragment.css"
-
-/** One message of the chat. */
-export interface ZaloMessage {
-    readonly id: string
-    /** Who wrote it: the Official Account, or the person whose phone this is. */
-    readonly side: "account" | "person"
-    readonly text: string
-    /** The time it was sent, written as the reader's language writes it. */
-    readonly time: string
-}
 
 /** The card an Official Account greets a person with, and the one thing it offers. */
 export interface ZaloWelcome {
@@ -37,7 +30,6 @@ export interface ZaloWords {
     readonly menu: string
     readonly follow: string
     readonly thread: string
-    readonly react: string
     readonly sticker: string
     readonly placeholder: string
     readonly more: string
@@ -49,6 +41,7 @@ export interface ZaloWords {
 /** What the chat shows. */
 export interface ZaloPhoneView {
     readonly words: ZaloWords
+    readonly messageWords: ZaloMessageWords
     readonly account: string
     /** Two letters that stand for the picture of the account. */
     readonly initials: string
@@ -58,9 +51,13 @@ export interface ZaloPhoneView {
     readonly isFollowing: boolean
     readonly welcome?: ZaloWelcome
     /** The messages in the order they were said, those one side wrote in a row together. */
-    readonly groups: ReadonlyArray<ReadonlyArray<ZaloMessage>>
+    readonly groups: ReadonlyArray<ReadonlyArray<ZaloTalkMessage>>
     /** Given, the talk shows its beginning, and goes back there when this changes; left out, it stays at its end. */
     readonly topOf?: string | undefined
+    /** Pictures, stickers, a place and a file can be sent; in the sample only a line can. */
+    readonly canSendAll: boolean
+    /** What stands open under the field; null while nothing does. */
+    readonly tray: ZaloTrayView | null
     /** What stands in the field, not sent yet. */
     readonly draft: string
     readonly screen: PhoneScreen
@@ -73,6 +70,10 @@ export interface ZaloPhoneActions {
     /** The person takes the one thing the welcome card offers. */
     readonly take: (act: string) => void
     readonly submit: () => void
+    /** Opens one of the two trays, or closes it. */
+    readonly open: (kind: ZaloTrayView["kind"]) => void
+    readonly pick: (id: string) => void
+    readonly sendPicture: (picture: string) => void
 }
 
 /** Props for {@link ZaloPhoneBase}. */
@@ -134,22 +135,14 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
                             </span>
                         ) : null}
                         {group.map((message, index) => (
-                            <div key={message.id} className={ZALO_PHONE.bubble}>
-                                <span className={ZALO_PHONE.words}>{message.text}</span>
-                                {index === group.length - 1 ? (
-                                    <span className={ZALO_PHONE.time}>{message.time}</span>
-                                ) : null}
-                                {message.id === lastAnswer ? (
-                                    <button
-                                        type="button"
-                                        className={ZALO_PHONE.heart}
-                                        aria-label={props.words.react}
-                                        disabled
-                                    >
-                                        <PhoneGlyph name="zalo/heart" />
-                                    </button>
-                                ) : null}
-                            </div>
+                            <ZaloMessage
+                                key={message.id}
+                                message={message}
+                                account={props.account}
+                                words={props.messageWords}
+                                isLast={index === group.length - 1}
+                                hasHeart={message.id === lastAnswer}
+                            />
                         ))}
                     </div>
                 ))}
@@ -160,15 +153,18 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
 
 const Composer = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
     const isEmpty = props.draft.trim() === ""
+    const picker = props.canSendAll ? { onPick: on.sendPicture } : {}
+    const opener = (kind: ZaloTrayView["kind"]) =>
+        props.canSendAll ? { onPress: () => on.open(kind), isOpen: props.tray?.kind === kind } : {}
     return (
         <PhoneForm onSubmit={on.submit}>
-            <PhoneButton glyph="zalo/sticker" label={props.words.sticker} />
+            <PhoneButton glyph="zalo/sticker" label={props.words.sticker} {...opener("stickers")} />
             <PhoneInput label={props.words.placeholder} value={props.draft} onWrite={on.write} />
             {isEmpty ? (
                 <>
-                    <PhoneButton glyph="zalo/more" label={props.words.more} />
+                    <PhoneButton glyph="zalo/more" label={props.words.more} {...opener("more")} />
                     <PhoneButton glyph="zalo/record" label={props.words.record} />
-                    <PhoneButton glyph="zalo/picture" label={props.words.picture} />
+                    <PhoneFileButton glyph="zalo/picture" label={props.words.picture} {...picker} />
                 </>
             ) : (
                 <PhoneButton glyph="zalo/send" label={props.words.send} isSubmit />
@@ -190,6 +186,7 @@ const ZaloPhoneFace = ({ props, on }: ZaloPhoneBaseProps): ReactElement => (
                 )}
                 <Thread props={props} on={on} />
                 <Composer props={props} on={on} />
+                {props.tray === null ? null : <ZaloTray tray={props.tray} onPick={on.pick} />}
             </div>
         </IosPhone>
     </Fragment>

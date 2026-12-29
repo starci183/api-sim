@@ -1,6 +1,6 @@
-import type { GlyphDrawing } from "./drawing"
+import type { GlyphDrawing } from "@/modules/types"
 
-/** The names of the glyphs below. */
+/** The names of these glyphs. */
 export type TelegramGlyphName =
     | "telegram/back"
     | "telegram/attach"
@@ -13,7 +13,7 @@ export type TelegramGlyphName =
     | "telegram/taken"
 
 /** The glyphs of the Telegram chat. */
-export const TELEGRAM_GLYPHS: Readonly<Record<TelegramGlyphName, GlyphDrawing>> = {
+export const TelegramGlyphs: Readonly<Record<TelegramGlyphName, GlyphDrawing>> = {
     "telegram/back": { width: 11, height: 18, stroke: 2.2, shapes: <path d="M9.6 1.5 1.8 9l7.8 7.5" /> },
     "telegram/attach": {
         width: 22,

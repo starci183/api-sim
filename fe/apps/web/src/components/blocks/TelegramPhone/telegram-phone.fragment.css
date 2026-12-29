@@ -46,15 +46,6 @@
     flex: none;
 }
 
-/* What the system draws over this light ground is dark. */
-.telegram-phone ~ .site-ios__status {
-    color: #000;
-}
-
-.telegram-phone ~ .site-ios__status .site-ios__battery {
-    fill: #fff;
-}
-
 /* The head floats over the ground of the chat; the talk ends below it. */
 .telegram-phone__header {
     position: absolute;

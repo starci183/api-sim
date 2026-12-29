@@ -92,7 +92,7 @@ export const useTelegramTalk = (isLive: boolean): TelegramTalk => {
     const state = telegramTalkOf(world.state, world.personId)
     const { chat, presses } = state
     const ids = [...(chat?.messages ?? []), ...presses].map(({ id }) => id)
-    const isNew = useArrivals(`${shopId}:${world.personId}`, world.state === undefined ? undefined : ids)
+    const { isNew } = useArrivals(`${shopId}:${world.personId}`, world.state === undefined ? undefined : ids)
     const { bubbleOf, quoteOf } = useBubbles(state, world.timeOf, isNew)
     const notice = useNotice(presses, isNew)
     if (!isLive) return sample

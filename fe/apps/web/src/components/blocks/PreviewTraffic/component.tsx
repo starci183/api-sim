@@ -45,6 +45,12 @@ export interface PreviewTrafficActions {
 /** Props for {@link PreviewTrafficBase}. */
 export type PreviewTrafficBaseProps = { readonly props: PreviewTrafficView; readonly on: PreviewTrafficActions }
 
+/** The colour of an outcome: none while the app has not answered yet. */
+const toneOf = (row: TrafficRow): "neutral" | "danger" | "success" => {
+    if (row.isSending) return "neutral"
+    return row.isFailure ? "danger" : "success"
+}
+
 /** The lines drawn as bones. */
 const BONES: ReadonlyArray<TrafficRow> = ["one", "two", "three"].map((id) => ({
     id,
@@ -52,6 +58,7 @@ const BONES: ReadonlyArray<TrafficRow> = ["one", "two", "three"].map((id) => ({
     time: "00:00:00",
     label: "200",
     isFailure: false,
+    isSending: false,
 }))
 
 type RowsProps = PreviewTrafficBaseProps & { readonly rows: ReadonlyArray<TrafficRow>; readonly isLoading: boolean }
@@ -70,7 +77,7 @@ const Rows = ({ rows, isLoading, props, on }: RowsProps): ReactElement =>
                 id: row.id,
                 label: row.title,
                 description: row.time,
-                trailing: <Badge tone={row.isFailure ? "danger" : "success"}>{row.label}</Badge>,
+                trailing: <Badge tone={toneOf(row)}>{row.label}</Badge>,
             }))}
             selectedIds={[props.chosenId]}
             onSelectionChange={([id]) => (id === undefined ? undefined : on.choose(id))}

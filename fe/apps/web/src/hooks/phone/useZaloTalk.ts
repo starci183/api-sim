@@ -3,15 +3,19 @@
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { usePhoneWorld, useVendorAccount } from "@/hooks/sim"
-import { zaloChatOf, type ZaloStateMessage } from "@/modules/vendor-state"
+import type { SimulationActionBody, ZaloTalkMessage } from "@/modules/types"
+import { zaloChatOf } from "@/modules/vendor-state"
+import { useArrivals } from "./useArrivals"
 import { useSampleTalk } from "./useSampleTalk"
 
-/** One message of the chat, on the side of who wrote it. */
-export interface ZaloTalkMessage {
+/** The stickers api-sim has; each is served at the address of the vendor. */
+const STICKERS = ["smile", "thanks", "ok"] as const
+
+/** A sticker a person can send. */
+interface ZaloSticker {
+    readonly name: (typeof STICKERS)[number]
     readonly id: string
-    readonly side: "account" | "person"
-    readonly text: string
-    readonly time: string
+    readonly picture: string
 }
 
 /** A chat with an Official Account. */
@@ -25,7 +29,13 @@ export interface ZaloTalk {
     readonly follow: () => void
     /** Sends a line and says whether it was taken. */
     readonly say: (text: string) => Promise<boolean>
+    readonly stickers: ReadonlyArray<ZaloSticker>
+    /** Sends anything but a line; undefined in the sample, whose buttons then take no press. */
+    readonly send: ((body: SimulationActionBody) => void) | undefined
 }
+
+/** A message that carries words alone. */
+const PLAIN = { kind: "text", url: null, fileName: null, place: null } as const
 
 /** The lines of the sample: who says each and when. The words stand in the catalog under the same names. */
 const LINES = [
@@ -50,11 +60,20 @@ const useSampleZaloTalk = (): ZaloTalk => {
         isFollowing,
         messages: [
             ...LINES.map((line) => ({
+                ...PLAIN,
                 ...line,
                 text: t(`zalo.lines.${line.id}`, { shop }),
                 time: talk.clock(line.time),
+                isNew: false,
             })),
-            ...talk.said.map((text, index) => ({ id: `mine-${index}`, side: "person" as const, text, time: now })),
+            ...talk.said.map((text, index) => ({
+                ...PLAIN,
+                id: `mine-${index}`,
+                side: "person" as const,
+                text,
+                time: now,
+                isNew: true,
+            })),
         ],
         now,
         follow: () => setIsFollowing(true),
@@ -62,17 +81,21 @@ const useSampleZaloTalk = (): ZaloTalk => {
             talk.say(text)
             return Promise.resolve(true)
         },
+        stickers: [],
+        send: undefined,
     }
 }
 
 /** The chat of the played person with the Official Account, or the invented one: a sample asks the server for nothing. */
 export const useZaloTalk = (isLive: boolean): ZaloTalk => {
-    const t = useTranslations("phones.zalo.kinds")
     const sample = useSampleZaloTalk()
     const world = usePhoneWorld("zalo", isLive)
-    if (!isLive) return sample
     const chat = zaloChatOf(world.state, world.personId)
-    const wordsOf = ({ kind, text }: ZaloStateMessage): string => text ?? (kind === "text" ? "" : t(kind))
+    const arrivals = useArrivals(
+        `${world.shop}:${world.personId}`,
+        world.state === undefined || world.personId === "" ? undefined : chat.messages.map((message) => message.id),
+    )
+    if (!isLive) return sample
     return {
         isDown: world.isDown,
         person: world.person,
@@ -80,11 +103,22 @@ export const useZaloTalk = (isLive: boolean): ZaloTalk => {
         messages: chat.messages.map((message) => ({
             id: message.id,
             side: message.from === "oa" ? "account" : "person",
-            text: wordsOf(message),
+            kind: message.kind,
+            text: message.text,
+            url: message.url,
+            fileName: message.fileName,
+            place: message.location === null ? null : `${message.location.latitude}, ${message.location.longitude}`,
             time: world.timeOf(message.at),
+            isNew: arrivals.isNew(message.id),
         })),
         now: world.now,
         follow: () => void world.run("follow", {}),
         say: (text) => world.run("messages", { text }),
+        stickers: STICKERS.map((name) => ({
+            name,
+            id: `sticker-${name}`,
+            picture: `${world.origin}/files/sticker-${name}`,
+        })),
+        send: (body) => void world.run("messages", body),
     }
 }

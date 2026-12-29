@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { groupsBySide, initialsOf, usePhoneDraft, useZaloTalk } from "@/hooks/phone"
+import { groupsBySide, initialsOf, usePhoneDraft, useZaloTalk, useZaloTray } from "@/hooks/phone"
 import { useVendorAccount } from "@/hooks/sim"
 import { ZaloPhoneBase } from "./component"
 
@@ -22,6 +22,8 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
     const isLive = props.isLive === true
     const talk = useZaloTalk(isLive)
     const line = usePhoneDraft(talk.say)
+    const tray = useZaloTray(talk)
+    const { send } = talk
     if (talk.isDown) return null
     return (
         <ZaloPhoneBase
@@ -39,6 +41,14 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
                 groups: groupsBySide(talk.messages),
                 topOf: props.opensAtTop === true ? account.greeting : undefined,
                 draft: line.draft,
+                canSendAll: send !== undefined,
+                tray: tray.tray,
+                messageWords: {
+                    react: t("react"),
+                    picture: t("kinds.image"),
+                    sticker: t("kinds.sticker"),
+                    place: t("kinds.location"),
+                },
                 screen: { label: t("screen"), clock: talk.now, battery: BATTERY },
                 words: {
                     back: t("back"),
@@ -49,7 +59,6 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
                     menu: t("menu"),
                     follow: t("follow"),
                     thread: t("thread"),
-                    react: t("react"),
                     sticker: t("sticker"),
                     placeholder: t("placeholder"),
                     more: t("more"),
@@ -58,7 +67,15 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
                     send: t("send"),
                 },
             }}
-            on={{ follow: talk.follow, write: line.write, submit: line.submit, take: (act) => void talk.say(act) }}
+            on={{
+                follow: talk.follow,
+                write: line.write,
+                submit: line.submit,
+                take: (act) => void talk.say(act),
+                open: tray.open,
+                pick: tray.pick,
+                sendPicture: (picture) => send?.({ kind: "image", picture }),
+            }}
         />
     )
 }

@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import { TelegramQuoteLine } from "@/components/leaves/TelegramQuoteLine"
 import type {
     TelegramAttachment,

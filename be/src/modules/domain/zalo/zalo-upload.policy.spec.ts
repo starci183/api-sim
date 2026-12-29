@@ -136,7 +136,7 @@ describe("the files of the vendor port", () => {
         const unknown = await sim.call("GET", "/files/sticker-none")
 
         expect(sticker.headers["content-type"]).toBe("image/svg+xml")
-        expect(sticker.text).toContain(">thanks</text>")
+        expect(sticker.text).toContain("#ff5a6e")
         expect(unknown.status).toBe(404)
         await sim.close()
     })

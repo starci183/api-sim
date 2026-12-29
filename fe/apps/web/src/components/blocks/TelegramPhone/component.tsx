@@ -189,7 +189,7 @@ const Notice = ({ notice, bot, close, closeNotice }: NoticeProps): ReactElement 
 
 const TelegramPhoneFace = ({ props, on }: TelegramPhoneBaseProps): ReactElement => (
     <Fragment reason="external: Telegram">
-        <IosPhone screen={props.screen} tone="light">
+        <IosPhone screen={props.screen} tone="light" ink="dark">
             <div className={TELEGRAM_PHONE.root}>
                 <header className={TELEGRAM_PHONE.header}>
                     <span className={TELEGRAM_PHONE.back}>

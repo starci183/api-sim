@@ -4,6 +4,8 @@ export const PHONE_PICTURE = {
     instagram: "instagram-phone__picture",
     cover: "facebook-phone__cover",
     post: "facebook-phone__photo",
+    zalo: "zalo-phone__picture",
+    zaloSticker: "zalo-phone__sticker",
 } as const
 
 /** Where a picture stands. */

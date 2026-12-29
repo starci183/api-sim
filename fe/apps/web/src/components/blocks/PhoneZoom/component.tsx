@@ -16,11 +16,11 @@ export interface PhoneZoomActions {
 /** Props for {@link PhoneZoomBase}. */
 export type PhoneZoomBaseProps = { readonly props: PhoneZoomView; readonly on: PhoneZoomActions }
 
-/** The button at a phone: it opens the phone over the whole window, and brings it back. */
+/** The button at a phone: it opens the phone over the whole window, and brings it back. Its words stand beside it, never over the phone. */
 export const PhoneZoomBase = (props: PhoneZoomBaseProps): ReactElement => (
     <Tooltip
         content={props.props.label}
-        placement="bottom"
+        placement="end"
         trigger={
             <IconButton
                 source={props.props.isZoomed ? ICON_SOURCES.reduce : ICON_SOURCES.enlarge}

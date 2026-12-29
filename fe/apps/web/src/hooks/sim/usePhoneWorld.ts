@@ -17,6 +17,10 @@ export interface PhoneWorld {
     readonly person: string
     /** The vendor's own data, to be read with `modules/vendor-state`. */
     readonly state: unknown
+    /** The id of the shop on screen; an empty string until it is read. */
+    readonly shop: string
+    /** The address the vendor stands at, where its files are served; an empty string until it is read. */
+    readonly origin: string
     /** The clock of the status bar, by the time of api-sim; an empty string until it is read. */
     readonly now: string
     /** Writes the time something happened. */
@@ -37,6 +41,8 @@ export const usePhoneWorld = (vendor: VendorId, isLive: boolean): PhoneWorld => 
         personId: profile?.id ?? "",
         person: profile?.name ?? "",
         state: view?.state,
+        shop: view?.shop ?? "",
+        origin: view?.origin ?? "",
         now: now === undefined ? "" : times.short(now),
         timeOf: times.short,
         run: async (action, body) => (await run(action, body)) !== undefined,

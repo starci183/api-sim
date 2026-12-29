@@ -164,6 +164,23 @@ describe("VendorRequests", () => {
     })
 })
 
+describe("VendorRequests for a picture on a page", () => {
+    it("answers a picture a page shows without a log line and without spending the mode", async () => {
+        const { subject, record, log } = await build()
+        const mode = { mode: "error", errorKind: "before", remaining: 1 } as const
+        record.mode = mode
+        const plain = call("/things/1")
+
+        await expect(
+            subject.handle("sample", { ...plain, headers: { ...plain.headers, "sec-fetch-dest": "image" } }),
+        ).resolves.toMatchObject({ status: 200 })
+        expect(record.mode).toEqual(mode)
+        expect(log.add).not.toHaveBeenCalled()
+        await expect(subject.handle("sample", plain)).resolves.toMatchObject({ status: 500 })
+        expect(log.add).toHaveBeenCalledTimes(1)
+    })
+})
+
 describe("VendorRequests with two shops", () => {
     const twoShops = async (owns: SimulationVendor["owns"]) => {
         const built = await build({}, owns)

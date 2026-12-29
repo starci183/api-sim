@@ -90,7 +90,7 @@ export type {
     McpSetupView,
     McpToolsView,
 } from "./mcp"
-export type { PhoneScreen, SidedMessage } from "./phone"
+export type { GlyphDrawing, PhoneScreen, SidedMessage } from "./phone"
 export type {
     SetupEditorKind,
     SetupEditorView,
@@ -99,6 +99,7 @@ export type {
     SetupRow,
     Shop,
     ShopAccount,
+    ShopBankAccount,
     ShopBankAccountChange,
     ShopChange,
     ShopChoice,
@@ -134,3 +135,4 @@ export type {
     TelegramTalk,
 } from "./telegram-phone"
 export type { SimulationPush, SimulationPushType } from "./activity"
+export type { ZaloMessageKind, ZaloMessageWords, ZaloTalkMessage, ZaloTrayItem, ZaloTrayView } from "./zalo-phone"

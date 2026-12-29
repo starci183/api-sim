@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { MetaChatApp, PhoneFaceView } from "@/modules/types"
 import { PHONE_CHAT_NAME } from "./classNames"
 

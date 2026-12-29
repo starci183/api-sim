@@ -1,21 +1,12 @@
-import type { GlyphDrawing } from "./drawing"
-import { GLYPH_INK } from "./classNames"
+import type { GlyphDrawing } from "@/modules/types"
+import { MESSENGER_INK } from "./classNames"
 
-/** The names of the glyphs below. */
+/** The names of these glyphs. */
 export type MessengerGlyphName =
-    | "messenger/back"
-    | "messenger/unfollow"
-    | "messenger/info"
-    | "messenger/add"
-    | "messenger/camera"
-    | "messenger/picture"
-    | "messenger/record"
-    | "messenger/emoji"
-    | "messenger/like"
-    | "messenger/send"
+    `messenger/${"back" | "unfollow" | "info" | "add" | "camera" | "picture" | "record" | "emoji" | "like" | "send"}`
 
 /** The glyphs of the Messenger chat. */
-export const MESSENGER_GLYPHS: Readonly<Record<MessengerGlyphName, GlyphDrawing>> = {
+export const MessengerGlyphs: Readonly<Record<MessengerGlyphName, GlyphDrawing>> = {
     "messenger/back": {
         width: 12,
         height: 21,
@@ -35,11 +26,11 @@ export const MESSENGER_GLYPHS: Readonly<Record<MessengerGlyphName, GlyphDrawing>
         height: 40,
         shapes: (
             <>
-                <circle className={GLYPH_INK.coal} cx="20" cy="20" r="20" />
+                <circle className={MESSENGER_INK.coal} cx="20" cy="20" r="20" />
                 <g transform="translate(12 12)">
                     <path d="M4.4 0h7.2c0.9 0 1.4 0.5 1.7 1.1H2.7C3 0.5 3.5 0 4.4 0ZM2.6 2.2h10.8l0.6 1.3H2ZM3.2 4.5h9.6c2 0 3.2 1.2 3.2 3.2v5c0 2.1-1.2 3.3-3.3 3.3H3.3C1.2 16 0 14.8 0 12.7v-5c0-2 1.2-3.2 3.2-3.2Z" />
                     <path
-                        className={GLYPH_INK.coal}
+                        className={MESSENGER_INK.coal}
                         d="m5.4 7.4 5.2 5.4m0-5.4-5.2 5.4"
                         fill="none"
                         stroke="currentColor"
@@ -55,12 +46,12 @@ export const MESSENGER_GLYPHS: Readonly<Record<MessengerGlyphName, GlyphDrawing>
         height: 40,
         shapes: (
             <>
-                <circle className={GLYPH_INK.coal} cx="20" cy="20" r="20" />
+                <circle className={MESSENGER_INK.coal} cx="20" cy="20" r="20" />
                 <g transform="translate(10 10)">
                     <circle cx="10" cy="10" r="10" />
-                    <circle className={GLYPH_INK.coal} cx="10" cy="5.3" r="1.7" fill="currentColor" />
+                    <circle className={MESSENGER_INK.coal} cx="10" cy="5.3" r="1.7" fill="currentColor" />
                     <path
-                        className={GLYPH_INK.coal}
+                        className={MESSENGER_INK.coal}
                         d="M10 9.6v5.2"
                         stroke="currentColor"
                         strokeWidth="2.9"
@@ -77,7 +68,7 @@ export const MESSENGER_GLYPHS: Readonly<Record<MessengerGlyphName, GlyphDrawing>
             <>
                 <circle cx="11" cy="11" r="11" />
                 <path
-                    className={GLYPH_INK.black}
+                    className={MESSENGER_INK.black}
                     d="M11 5.7v10.6M5.7 11h10.6"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -93,7 +84,7 @@ export const MESSENGER_GLYPHS: Readonly<Record<MessengerGlyphName, GlyphDrawing>
             <>
                 <path d="M9.2 0h5.6c1.2 0 1.9 0.4 2.5 1.3l0.6 0.9c0.4 0.6 0.8 0.8 1.6 0.8h0.7C22.6 3 24 4.4 24 6.7v9.6c0 2.4-1.3 3.7-3.7 3.7H3.7C1.3 20 0 18.7 0 16.3V6.7C0 4.4 1.4 3 3.8 3h0.7C5.3 3 5.7 2.8 6.1 2.2L6.7 1.3C7.3 0.4 8 0 9.2 0Z" />
                 <circle
-                    className={GLYPH_INK.black}
+                    className={MESSENGER_INK.black}
                     cx="12"
                     cy="11"
                     r="5.1"
@@ -139,10 +130,10 @@ export const MESSENGER_GLYPHS: Readonly<Record<MessengerGlyphName, GlyphDrawing>
         shapes: (
             <>
                 <circle cx="11" cy="11" r="11" />
-                <ellipse className={GLYPH_INK.slate} cx="7.2" cy="9" rx="1.5" ry="2" fill="currentColor" />
-                <ellipse className={GLYPH_INK.slate} cx="14.8" cy="9" rx="1.5" ry="2" fill="currentColor" />
+                <ellipse className={MESSENGER_INK.slate} cx="7.2" cy="9" rx="1.5" ry="2" fill="currentColor" />
+                <ellipse className={MESSENGER_INK.slate} cx="14.8" cy="9" rx="1.5" ry="2" fill="currentColor" />
                 <path
-                    className={GLYPH_INK.slate}
+                    className={MESSENGER_INK.slate}
                     d="M6.3 14.9c2.6 2.2 6.8 2.2 9.4 0"
                     fill="none"
                     stroke="currentColor"
