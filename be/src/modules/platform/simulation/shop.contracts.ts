@@ -77,7 +77,7 @@ export interface ShopPost {
     readonly on: "facebook" | "instagram"
     /** The words; empty for a picture alone. */
     readonly text: string
-    /** The id of its kept picture, or null; a vendor's report may hold a `data:` URL here. */
+    /** Its picture or null: an id in a file, an address below `/_sim/pictures/` at a vendor, which may tell a `data:` URL. */
     readonly picture: string | null
     /** How many people liked it. */
     readonly likes: number
@@ -93,7 +93,7 @@ export interface ShopMessage {
     readonly from: "customer" | "shop"
     /** The words; empty for a picture alone. */
     readonly text: string
-    /** The id of its kept picture, or null; a vendor's report may hold a `data:` URL here. */
+    /** Its picture or null: an id in a file, an address below `/_sim/pictures/` at a vendor, which may tell a `data:` URL. */
     readonly picture: string | null
     /** The simulated ISO instant. */
     readonly at: string

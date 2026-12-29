@@ -3,7 +3,7 @@ import { partOfConnection, shopOfConnection } from "./connection.policy"
 import { SAMPLE_PICTURE } from "./picture.policy"
 import { SEED_PROFILES } from "./profile.policy"
 import type { ShopReport, SimulationShop } from "./shop.contracts"
-import { readShopPicture, SHOP_PICTURE_ID, type ShopPicture } from "./shop-picture.policy"
+import { pictureIdIn, readShopPicture, SHOP_PICTURE_ID, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
@@ -118,7 +118,7 @@ export class ControlWorldService {
         })
         const urls = await this.urlsOf(shops)
         const names = new Map([...urls.keys()].map((picture, index) => [picture, `picture-${index + 1}`]))
-        const nameOf: PictureName = (picture) => (picture === null ? undefined : names.get(picture))
+        const nameOf: PictureName = (picture) => (picture === null ? undefined : names.get(pictureIdIn(picture)))
         return writeWorld({
             name: this.store.world()?.name ?? "",
             people: this.store.profiles(),
@@ -223,7 +223,8 @@ export class ControlWorldService {
             ...(report.posts ?? []).map(({ picture }) => picture),
             ...(report.conversations ?? []).flatMap(({ messages }) => messages.map(({ picture }) => picture)),
         ])
-        const wanted = [...new Set(shown)].filter((picture) => picture !== null).slice(0, WORLD_LIMITS.pictures)
+        const named = shown.flatMap((picture) => (picture === null ? [] : [pictureIdIn(picture)]))
+        const wanted = [...new Set(named)].slice(0, WORLD_LIMITS.pictures)
         const read = await Promise.all(wanted.map(async (picture) => [picture, await this.urlOf(picture)] as const))
         return new Map(read)
     }

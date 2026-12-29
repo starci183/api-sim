@@ -40,6 +40,13 @@ const BUILT_IN_SHOP: SimulationShop = {
     bankAccounts: [{ id: "1", bank: "ACB", number: "0000111122", holder: "SAMPLE", connection: "", balance: 0 }],
 }
 
+/** What a vendor is seeded with for the built-in shop. */
+export const sampleOpening = (): Parameters<SimulationVendor["seed"]>[1] => ({
+    shop: BUILT_IN_SHOP,
+    part: "",
+    content: "sample",
+})
+
 /** A kit builder of `T`. */
 type Build<T> = (overrides?: Partial<T>) => T
 

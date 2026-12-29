@@ -47,7 +47,7 @@ describe("what a file tells of a shop", () => {
         const comment = { personId: "p-an", text: "a", at: "-1h", replies: [] }
         const content: ShopContent = {
             posts: [
-                { on: "facebook", text: "new", picture: null, likes: 0, at: "-1d", comments: [] },
+                { on: "facebook", text: "new", picture: "abc", likes: 0, at: "-1d", comments: [] },
                 {
                     on: "facebook",
                     text: "old",
@@ -70,6 +70,7 @@ describe("what a file tells of a shop", () => {
             ["old", "2026-01-13T03:00:00.000Z"],
             ["new", "2026-01-14T03:00:00.000Z"],
         ])
+        expect(opened.posts.map(({ picture }) => picture)).toEqual([null, "/_sim/pictures/abc"])
         expect(opened.posts[0]?.comments.map(({ personId }) => personId)).toEqual(["p-an", null])
         expect(opened.conversations.map(({ personId }) => personId)).toEqual(["p-an"])
     })

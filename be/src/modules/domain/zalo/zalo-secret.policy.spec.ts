@@ -42,12 +42,20 @@ describe("the Zalo secrets", () => {
         const subject = await build()
         const profiles = Array.from({ length: 200 }, (_, index) => `p-${index}`)
 
-        const official = profiles.map((profile) => subject.zaloUserId("oa", profile))
-        const app = profiles.map((profile) => subject.zaloUserId("app", profile))
+        const official = profiles.map((profile) => subject.zaloUserId("oa", profile, "tiem-mau"))
+        const app = profiles.map((profile) => subject.zaloUserId("app", profile, "tiem-mau"))
 
         expect(official.filter((id) => !/^3\d{18}$/.test(id))).toEqual([])
         expect(app.filter((id) => !/^5\d{18}$/.test(id))).toEqual([])
         expect(new Set([...official, ...app]).size).toBe(400)
-        expect(subject.zaloUserId("oa", "p-7")).toBe(official[7])
+        expect(subject.zaloUserId("oa", "p-7", "tiem-mau")).toBe(official[7])
+    })
+
+    it("keeps the ids an app of the built-in shop has stored, and gives another shop others", async () => {
+        const subject = await build()
+
+        expect(subject.zaloUserId("oa", "p-an", "tiem-mau")).toBe("3465906121058194236")
+        expect(subject.zaloUserId("app", "p-an", "tiem-mau")).toBe("5121916129617077511")
+        expect(subject.zaloUserId("oa", "p-an", "second")).not.toBe("3465906121058194236")
     })
 })

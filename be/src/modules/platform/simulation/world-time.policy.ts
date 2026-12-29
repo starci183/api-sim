@@ -1,4 +1,5 @@
 import type { ShopComment, ShopContent } from "./shop.contracts"
+import { screenPicture } from "./shop-picture.policy"
 
 const AGO = /^-(?=\d)(?:(\d{1,4})d)?(?:(\d{1,2})h)?(?:(\d{1,2})m)?$/
 const MOMENT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/
@@ -32,7 +33,10 @@ const dated = <Item extends Dated>(items: ReadonlyArray<Item>, now: Date): Array
         .toSorted((one, two) => one.time - two.time)
         .map(({ item, time }) => ({ ...item, at: new Date(time).toISOString() }))
 
-/** What a shop's file tells, at the time it is opened: only of people who exist, and every list oldest first. */
+/**
+ * What a shop's file tells, at the time it is opened: only of people who exist, every list oldest first, and every picture
+ * as an address a screen can show.
+ */
 export const contentAt = (content: ShopContent, now: Date, people: ReadonlySet<string>): ShopContent => {
     const isKnown = (personId: string | null): boolean => personId === null || people.has(personId)
     const comments = (list: ReadonlyArray<ShopComment>): Array<ShopComment> =>
@@ -41,10 +45,20 @@ export const contentAt = (content: ShopContent, now: Date, people: ReadonlySet<s
             now,
         ).map((comment) => ({ ...comment, replies: comments(comment.replies) }))
     return {
-        posts: dated(content.posts, now).map((post) => ({ ...post, comments: comments(post.comments) })),
+        posts: dated(content.posts, now).map((post) => ({
+            ...post,
+            picture: screenPicture(post.picture),
+            comments: comments(post.comments),
+        })),
         conversations: content.conversations
             .filter((conversation) => isKnown(conversation.personId))
-            .map((conversation) => ({ ...conversation, messages: dated(conversation.messages, now) })),
+            .map((conversation) => ({
+                ...conversation,
+                messages: dated(conversation.messages, now).map((message) => ({
+                    ...message,
+                    picture: screenPicture(message.picture),
+                })),
+            })),
         transactions: dated(content.transactions, now),
     }
 }

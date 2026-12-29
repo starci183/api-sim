@@ -1,6 +1,13 @@
 import { Test } from "@nestjs/testing"
 import { pngBytes, pngUrl } from "@tests/fixtures/builders/world.builder"
-import { checkedShopPicture, pictureHeaders, readShopPicture, SHOP_PICTURE_MAX_BYTES } from "./shop-picture.policy"
+import {
+    checkedShopPicture,
+    pictureHeaders,
+    pictureIdIn,
+    readShopPicture,
+    screenPicture,
+    SHOP_PICTURE_MAX_BYTES,
+} from "./shop-picture.policy"
 
 const SUBJECT: unique symbol = Symbol("simulation.shop-picture.policy")
 
@@ -8,13 +15,20 @@ const SUBJECT: unique symbol = Symbol("simulation.shop-picture.policy")
 interface Subject {
     readonly checkedShopPicture: typeof checkedShopPicture
     readonly pictureHeaders: typeof pictureHeaders
+    readonly pictureIdIn: typeof pictureIdIn
     readonly readShopPicture: typeof readShopPicture
+    readonly screenPicture: typeof screenPicture
 }
 
 /** The policy, resolved through a testing module. */
 const build = async () => {
     const moduleRef = await Test.createTestingModule({
-        providers: [{ provide: SUBJECT, useValue: { checkedShopPicture, pictureHeaders, readShopPicture } }],
+        providers: [
+            {
+                provide: SUBJECT,
+                useValue: { checkedShopPicture, pictureHeaders, pictureIdIn, readShopPicture, screenPicture },
+            },
+        ],
     }).compile()
     return moduleRef.get<Subject>(SUBJECT)
 }
@@ -101,5 +115,16 @@ describe("a picture of a shop", () => {
             "x-content-type-options": "nosniff",
             "content-security-policy": "default-src 'none'; sandbox",
         })
+    })
+})
+
+describe("the address of a kept picture for a screen", () => {
+    it("holds the id, which is read back out of it; another text stays as it is", async () => {
+        const subject = await build()
+
+        expect(subject.screenPicture("abc")).toBe("/_sim/pictures/abc")
+        expect(subject.screenPicture(null)).toBeNull()
+        expect(subject.pictureIdIn("/_sim/pictures/abc")).toBe("abc")
+        expect(subject.pictureIdIn("data:image/png;base64,AAAA")).toBe("data:image/png;base64,AAAA")
     })
 })

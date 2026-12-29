@@ -42,7 +42,7 @@ export const messageEvent = (
     const customer = { id: chat.userId }
     const carried = attachment(message)
     return emit(context, `${mine ? "user" : "oa"}_send_${message.kind}`, {
-        user_id_by_app: zaloUserId("app", chat.profileId),
+        user_id_by_app: zaloUserId("app", chat.profileId, context.shop.id),
         sender: mine ? customer : account,
         recipient: mine ? account : customer,
         message: {
@@ -60,7 +60,7 @@ export const seenEvent = (
     messageIds: ReadonlyArray<string>,
 ): SimulationDeliveryId =>
     emit(context, "user_seen_message", {
-        user_id_by_app: zaloUserId("app", chat.profileId),
+        user_id_by_app: zaloUserId("app", chat.profileId, context.shop.id),
         sender: { id: chat.userId },
         recipient: { id: context.state.account.id },
         message: { msg_ids: messageIds },
@@ -70,7 +70,7 @@ export const seenEvent = (
 export const followEvent = (context: SimulationContext<ZaloStore>, chat: ZaloConversation): SimulationDeliveryId =>
     emit(context, chat.following ? "follow" : "unfollow", {
         oa_id: context.state.account.id,
-        user_id_by_app: zaloUserId("app", chat.profileId),
+        user_id_by_app: zaloUserId("app", chat.profileId, context.shop.id),
         follower: { id: chat.userId },
         source: "oa_profile",
     })
@@ -83,6 +83,6 @@ export const deliveredEvent = (
     emit(context, "user_received_message", {
         sender: { id: context.state.account.id },
         // guess: the recipient of a phone send is named by the id of the app
-        recipient: { id: zaloUserId("app", sent.profileId ?? sent.phone) },
+        recipient: { id: zaloUserId("app", sent.profileId ?? sent.phone, context.shop.id) },
         message: { delivery_time: String(context.now().getTime()), msg_id: sent.id, tracking_id: sent.trackingId },
     })

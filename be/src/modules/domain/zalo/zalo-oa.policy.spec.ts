@@ -40,7 +40,7 @@ const signedIn = (sim: SimulationHarness) => {
     return { access_token: "access-a" }
 }
 
-const USER = zaloUserId("oa", "p-an")
+const USER = zaloUserId("oa", "p-an", "tiem-mau")
 
 const get = (sim: SimulationHarness, path: string, data?: string) =>
     sim.call("GET", path, { headers: signedIn(sim), ...(data === undefined ? {} : { query: { data } }) })
@@ -72,7 +72,7 @@ describe("the Zalo customer detail", () => {
         expect(detail.json).toMatchObject({
             data: {
                 user_id: USER,
-                user_id_by_app: zaloUserId("app", "p-an"),
+                user_id_by_app: zaloUserId("app", "p-an", "tiem-mau"),
                 display_name: "Nguyen Thi An",
                 user_is_follower: true,
                 user_last_interaction_date: "16/01/2026",
@@ -84,7 +84,7 @@ describe("the Zalo customer detail", () => {
     it("leaves the day out for a customer who never wrote", async () => {
         const sim = await build()
         await sim.act("follow", { profileId: "p-binh", following: false })
-        const query = JSON.stringify({ user_id: zaloUserId("oa", "p-binh") })
+        const query = JSON.stringify({ user_id: zaloUserId("oa", "p-binh", "tiem-mau") })
 
         const detail = await get(sim, "/v3.0/oa/user/detail", query)
 
@@ -131,7 +131,7 @@ describe("the Zalo follower lists", () => {
             total: 2,
             count: 1,
             offset: 1,
-            users: [{ user_id: zaloUserId("oa", "p-binh") }],
+            users: [{ user_id: zaloUserId("oa", "p-binh", "tiem-mau") }],
         })
         expect(at(past.json, "data")).toEqual({ total: 2, count: 0, offset: 2, users: [] })
         await sim.close()

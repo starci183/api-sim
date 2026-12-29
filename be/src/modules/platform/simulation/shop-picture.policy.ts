@@ -50,6 +50,15 @@ export const PICTURE_PATH = "/_pictures/"
 /** The address of a kept picture on a vendor port. */
 export const pictureUrl = (origin: string, id: string): string => `${origin}${PICTURE_PATH}${id}`
 
+/** The path below which the control API serves them to the screens. */
+const SCREEN_PICTURE_PATH = "/_sim/pictures/"
+
+/** The address of a kept picture for a screen, as the old posts and messages of a file carry it; null for none. */
+export const screenPicture = (id: string | null): string | null => (id === null ? null : `${SCREEN_PICTURE_PATH}${id}`)
+
+/** The id in such an address; every other text as it is. */
+export const pictureIdIn = (address: string): string => address.replace(SCREEN_PICTURE_PATH, "")
+
 /** The headers of a picture by name. */
 export interface PictureHeaders {
     readonly [name: string]: string
