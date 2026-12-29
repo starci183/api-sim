@@ -1,0 +1,13 @@
+version: 1
+purpose: The control doors of the simulator, over HTTP with a real database.
+specs:
+  control-doors.e2e-spec.ts:
+    rerunWhen:
+      - The guard of the /_sim doors, the health door or the body limit changes.
+    addWhen:
+      - A control door gets another rule of access.
+    scenarios:
+      - when: A caller reads a control door without a token, with one, and asks for health.
+        expect: 401 without a token, 200 to a signed-in account, and health answers anyone.
+      - when: A body over the limit is sent.
+        expect: 413 in the app's error shape.

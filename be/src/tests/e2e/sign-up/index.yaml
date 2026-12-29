@@ -1,0 +1,25 @@
+version: 1
+purpose: The sign-up and sign-in doors over HTTP, with the list of invited addresses and without a mail.
+specs:
+  sign-up-access.e2e-spec.ts:
+    rerunWhen:
+      - AUTH_SIGNUP_ALLOWED, the sign-up door or the Google door changes.
+    addWhen:
+      - Another door can make an account.
+    scenarios:
+      - when: A listed address and another one sign up.
+        expect: The listed one is signed in; the other is refused and nothing is stored for it.
+      - when: The api holds no Google client.
+        expect: The Google door says it is unavailable, and the list does not close it.
+  sign-up.e2e-spec.ts:
+    rerunWhen:
+      - The sign-up door, the login door, their limits or the session cookie changes.
+    addWhen:
+      - Sign-up answers another case or takes another field.
+    scenarios:
+      - when: A new address signs up.
+        expect: The person is signed in with the answer and the cookie of the login door, and the address stays unproven.
+      - when: An address that has an account, a short password, or two sign-ups at once arrive.
+        expect: Refused by name, limited, and only one account is made.
+      - when: A door of a mail is called.
+        expect: 404.
