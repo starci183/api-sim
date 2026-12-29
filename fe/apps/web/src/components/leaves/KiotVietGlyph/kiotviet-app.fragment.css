@@ -704,3 +704,20 @@
         visibility: hidden;
     }
 }
+
+.kiotviet-app__dialog > span {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.kiotviet-app__card.kiotviet-app__line {
+    width: auto;
+    padding: 12px;
+    border-bottom: 0;
+}
+
+.kiotviet-app__card.kiotviet-app__row {
+    width: auto;
+    padding: 12px;
+    border-bottom: 0;
+}

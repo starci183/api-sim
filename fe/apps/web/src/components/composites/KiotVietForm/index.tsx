@@ -47,8 +47,8 @@ export const KiotVietForm = (props: KiotVietFormProps): ReactElement => {
                         <span className={KV.avatar} data-large="true">
                             <KiotVietGlyph name="camera" />
                         </span>
-                        {fields
-                            .filter((field) => shape.seen.includes(field.name))
+                        {shape.seen
+                            .flatMap((name) => fields.filter((field) => field.name === name))
                             .map((field) => (
                                 <label key={field.name} className={KV.field}>
                                     <span>{filled(words, LABELS[field.name] ?? "")}</span>
