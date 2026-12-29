@@ -30,7 +30,7 @@ export const Parties = (props: PartiesProps): ReactElement => {
                         {ui("add")}
                     </button>
                 </div>
-                <div className="misa-table">
+                <div className="misa-table" data-rows="entries">
                     <table>
                         <thead>
                             <tr>
@@ -47,11 +47,23 @@ export const Parties = (props: PartiesProps): ReactElement => {
                                 if (entry === undefined) return null
                                 return (
                                     <tr key={row.id} data-enter={props.props.newRowIds.includes(row.id)}>
-                                        <td>{entry.code}</td>
-                                        <td>{entry.name}</td>
-                                        <td>{isItems ? entry.unit : entry.phone}</td>
-                                        {isItems ? <td className="misa-num">{money(entry.price)}</td> : null}
-                                        <td>
+                                        <td data-cell="code">{entry.code}</td>
+                                        <td data-cell="name">
+                                            <button
+                                                type="button"
+                                                className="misa-name misa-cover"
+                                                onClick={() => on.openRow(row.id)}
+                                            >
+                                                {entry.name}
+                                            </button>
+                                        </td>
+                                        <td data-cell="more">{isItems ? entry.unit : entry.phone}</td>
+                                        {isItems ? (
+                                            <td className="misa-num" data-cell="total">
+                                                {money(entry.price)}
+                                            </td>
+                                        ) : null}
+                                        <td className="misa-wide" data-cell="job">
                                             <RowJobs row={row} press={on.press} />
                                         </td>
                                     </tr>

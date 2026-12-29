@@ -1,5 +1,5 @@
 import { Fragment } from "@starci/grammar/common"
-import type { ReactElement } from "react"
+import { useState, type ReactElement } from "react"
 import { MisaGlyph } from "@/components/leaves/MisaGlyph"
 import type { MisaDeskState } from "@/modules/types"
 
@@ -30,9 +30,19 @@ interface FiltersProps {
 /** The row of choices above the requests. */
 export const Filters = (props: FiltersProps): ReactElement => {
     const { ui, chosen } = props
+    const [isOpen, setIsOpen] = useState(false)
     return (
         <Fragment reason="external: MISA AMIS">
-            <div className="misa-filters">
+            <button
+                type="button"
+                className="misa-fold misa-narrow"
+                aria-expanded={isOpen}
+                onClick={() => setIsOpen(!isOpen)}
+            >
+                {ui("filters")}
+                <MisaGlyph name="caret" />
+            </button>
+            <div className="misa-filters" data-open={isOpen}>
                 <label className="misa-field">
                     <span>{ui("type")} *</span>
                     <select value={chosen.type} onChange={(e) => props.choose({ ...chosen, type: e.target.value })}>
@@ -59,7 +69,7 @@ export const Filters = (props: FiltersProps): ReactElement => {
                     {ui("fetch")}
                 </button>
                 <span className="misa-grow" />
-                <button type="button" className="misa-link" onClick={props.openConnect}>
+                <button type="button" className="misa-link misa-wide" onClick={props.openConnect}>
                     <MisaGlyph name="gear" />
                     {ui("connectData")}
                 </button>

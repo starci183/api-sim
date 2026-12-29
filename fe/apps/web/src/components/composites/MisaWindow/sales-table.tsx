@@ -2,7 +2,7 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskSkinProps, MisaDeskState } from "@/modules/types"
 import { day, money, requestOf } from "./format"
-import { NoData, RowJobs } from "./pieces"
+import { Table, NoData, RowJobs } from "./pieces"
 
 const HEADS: ReadonlyArray<readonly [string, string]> = [
     ["c_posted", ""],
@@ -23,41 +23,37 @@ export const SalesTable = (props: SalesTableProps): ReactElement => {
     const { rows } = props.props.kind
     return (
         <Fragment reason="external: MISA AMIS">
-            <div className="misa-table">
-                <table>
-                    <thead>
-                        <tr>
-                            {HEADS.map(([head, look]) => (
-                                <th key={head} className={look}>
-                                    {books.ui(head)}
-                                </th>
-                            ))}
+            <Table
+                name="vouchers"
+                ui={books.ui}
+                heads={HEADS}
+                body={rows.map((row) => {
+                    const request = requestOf(books, row.id)
+                    if (request === undefined) return null
+                    return (
+                        <tr key={row.id} data-enter={props.props.newRowIds.includes(row.id)}>
+                            <td data-cell="date">{day(request.date)}</td>
+                            <td data-cell="number">
+                                <button
+                                    type="button"
+                                    className="misa-link misa-cover"
+                                    onClick={() => on.openRow(row.id)}
+                                >
+                                    {row.title}
+                                </button>
+                            </td>
+                            <td data-cell="name">{request.customerName}</td>
+                            <td className="misa-num" data-cell="total">
+                                {money(request.total)}
+                            </td>
+                            <td className="misa-wide" data-cell="job">
+                                <RowJobs row={row} press={on.press} />
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        {rows.map((row) => {
-                            const request = requestOf(books, row.id)
-                            if (request === undefined) return null
-                            return (
-                                <tr key={row.id} data-enter={props.props.newRowIds.includes(row.id)}>
-                                    <td>{day(request.date)}</td>
-                                    <td>
-                                        <button type="button" className="misa-link" onClick={() => on.openRow(row.id)}>
-                                            {row.title}
-                                        </button>
-                                    </td>
-                                    <td>{request.customerName}</td>
-                                    <td className="misa-num">{money(request.total)}</td>
-                                    <td>
-                                        <RowJobs row={row} press={on.press} />
-                                    </td>
-                                </tr>
-                            )
-                        })}
-                    </tbody>
-                </table>
-                {rows.length === 0 ? <NoData label={books.ui("empty")} /> : null}
-            </div>
+                    )
+                })}
+                after={rows.length === 0 ? <NoData label={books.ui("empty")} /> : null}
+            />
         </Fragment>
     )
 }

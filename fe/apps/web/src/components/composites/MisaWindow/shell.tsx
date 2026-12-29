@@ -1,25 +1,10 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import type { DeskSkinProps, MisaDeskState } from "@/modules/types"
-import { MisaGlyph, type GlyphName } from "@/components/leaves/MisaGlyph"
+import { MisaGlyph } from "@/components/leaves/MisaGlyph"
+import { MENU, NarrowMenu } from "./menu"
 import { Greyed } from "./pieces"
 import "./misa-window.fragment.css"
-
-const MENU: ReadonlyArray<GlyphName> = [
-    "ava",
-    "overview",
-    "cash",
-    "bank",
-    "buy",
-    "sell",
-    "invoice",
-    "stock",
-    "tools",
-    "assets",
-    "payroll",
-    "tax",
-    "costing",
-]
 
 /** The tabs of the sales module; those the simulator plays name the kind of record they open. */
 const TABS: ReadonlyArray<readonly [string, string]> = [
@@ -77,6 +62,7 @@ type TopProps = Pick<ChromeProps, "words" | "company" | "openConnect">
 
 const Top = ({ words, company, openConnect }: TopProps): ReactElement => (
     <header className="misa-top">
+        <NarrowMenu words={words} />
         <b className="misa-top__company">{company}</b>
         <span className="misa-db">{words("database")}</span>
         <Greyed

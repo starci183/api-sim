@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
+import { MisaGlyph } from "@/components/leaves/MisaGlyph"
 import type { DeskRow, DeskSkinProps, MisaDeskState } from "@/modules/types"
 import { requestOf } from "./format"
 import { Close } from "./pieces"
@@ -49,6 +50,14 @@ export const Requests = (props: RequestsProps): ReactElement => {
                     <h2>{ui("requests")}</h2>
                     <span className="misa-input misa-input--app">{ui("app")}</span>
                     <span className="misa-grow" />
+                    <button
+                        type="button"
+                        className="misa-x misa-narrow"
+                        aria-label={ui("connectData")}
+                        onClick={() => on.go("connect")}
+                    >
+                        <MisaGlyph name="gear" />
+                    </button>
                     <Close label={ui("close")} close={() => on.openKind("vouchers")} />
                 </div>
                 <Filters

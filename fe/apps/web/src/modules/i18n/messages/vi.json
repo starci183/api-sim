@@ -2521,7 +2521,10 @@
           "state_booked": "Đã lập",
           "state_failed": "Không thành công",
           "openApi": "Open API",
-          "companyCode": "Mã công ty"
+          "companyCode": "Mã công ty",
+          "menu": "Trình đơn",
+          "filters": "Bộ lọc",
+          "appName": "AMIS Kế toán"
         },
         "accountant": "Kế toán viên"
       },

@@ -2,6 +2,7 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { MisaDeskState, MisaLine } from "@/modules/types"
 import { money, quantity } from "./format"
+import { Table } from "./pieces"
 
 const HEADS: ReadonlyArray<readonly [string, string]> = [
     ["c_itemCode", ""],
@@ -21,30 +22,26 @@ interface VoucherLinesProps {
 /** What was sold, line by line. */
 export const VoucherLines = (props: VoucherLinesProps): ReactElement => (
     <Fragment reason="external: MISA AMIS">
-        <div className="misa-table">
-            <table>
-                <thead>
-                    <tr>
-                        {HEADS.map(([head, look]) => (
-                            <th key={head} className={look}>
-                                {props.ui(head)}
-                            </th>
-                        ))}
-                    </tr>
-                </thead>
-                <tbody>
-                    {props.lines.map((line, index) => (
-                        <tr key={`${line.code}-${index}`}>
-                            <td>{line.code}</td>
-                            <td>{line.name}</td>
-                            <td>{line.unit}</td>
-                            <td className="misa-num">{quantity(line.quantity)}</td>
-                            <td className="misa-num">{money(line.unitPrice)}</td>
-                            <td className="misa-num">{money(line.amount)}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
+        <Table
+            name="lines"
+            ui={props.ui}
+            heads={HEADS}
+            body={props.lines.map((line, index) => (
+                <tr key={`${line.code}-${index}`}>
+                    <td data-cell="code">{line.code}</td>
+                    <td data-cell="name">{line.name}</td>
+                    <td data-cell="more">{line.unit}</td>
+                    <td className="misa-num" data-cell="count">
+                        {quantity(line.quantity)}
+                    </td>
+                    <td className="misa-num" data-cell="price">
+                        {money(line.unitPrice)}
+                    </td>
+                    <td className="misa-num" data-cell="total">
+                        {money(line.amount)}
+                    </td>
+                </tr>
+            ))}
+        />
     </Fragment>
 )

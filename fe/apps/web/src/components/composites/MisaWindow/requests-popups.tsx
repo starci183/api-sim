@@ -39,6 +39,9 @@ export const Popups = (props: PopupsProps): ReactElement => {
                         <Close label={ui("close")} close={props.closeNotice} />
                     </div>
                     <p className="misa-note">{ui("noticeText")}</p>
+                    <button type="button" className="misa-button misa-narrow" onClick={props.closeNotice}>
+                        {ui("close")}
+                    </button>
                 </aside>
             ) : null}
         </Fragment>

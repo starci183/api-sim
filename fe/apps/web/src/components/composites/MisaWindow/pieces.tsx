@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import { MisaGlyph, type GlyphName } from "@/components/leaves/MisaGlyph"
-import type { DeskJob, DeskRow } from "@/modules/types"
+import type { DeskJob, DeskRow, MisaDeskState } from "@/modules/types"
 
 /** The word of an empty list. */
 interface NoDataProps {
@@ -87,3 +87,33 @@ export const Greyed = (props: GreyedProps): ReactElement => {
         </Fragment>
     )
 }
+
+/** Which rows these are, the words, the columns with the look of their cells, and the rows. */
+interface TableProps {
+    readonly name: string
+    readonly ui: MisaDeskState["ui"]
+    readonly heads: ReadonlyArray<readonly [string, string]>
+    readonly body: ReadonlyArray<ReactElement | null>
+    readonly after?: ReactElement | null
+}
+
+/** A table of the books; a narrow window reads each of its rows as a card. */
+export const Table = (props: TableProps): ReactElement => (
+    <Fragment reason="external: MISA AMIS">
+        <div className="misa-table" data-rows={props.name}>
+            <table>
+                <thead>
+                    <tr>
+                        {props.heads.map(([head, look]) => (
+                            <th key={head} className={look}>
+                                {props.ui(head)}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>{props.body}</tbody>
+            </table>
+            {props.after}
+        </div>
+    </Fragment>
+)

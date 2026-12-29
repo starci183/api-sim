@@ -715,3 +715,414 @@
     border: 0;
     color: inherit;
 }
+
+/* The same screens in a window as narrow as a phone: tables become cards, panels fill the screen. */
+.misa-window {
+    container: misa / inline-size;
+}
+
+.misa-window .misa-narrow {
+    display: none;
+}
+
+.misa-window .misa-cover,
+.misa-window .misa-name {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: start;
+}
+
+.misa-window .misa-link.misa-cover {
+    color: #1e6fd0;
+}
+
+@container misa (max-width: 560px) {
+    .misa-window .misa-wide,
+    .misa-window .misa-rail,
+    .misa-window .misa-search,
+    .misa-window .misa-initials,
+    .misa-window .misa-top__button:not(.misa-narrow, [aria-label]),
+    .misa-window .misa-tab[data-off="true"],
+    .misa-window .misa-connect nav,
+    .misa-window .misa-table thead {
+        display: none;
+    }
+
+    .misa-window .misa-narrow {
+        display: flex;
+    }
+
+    .misa-window .misa-top__button.misa-narrow,
+    .misa-window .misa-x.misa-narrow {
+        display: grid;
+    }
+
+    .misa-window .misa-x,
+    .misa-window .misa-top__button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .misa-window .misa-button,
+    .misa-window .misa-input,
+    .misa-window .misa-link,
+    .misa-window input:not([type="checkbox"]),
+    .misa-window select {
+        min-height: 40px;
+    }
+
+    .misa-window .misa-top,
+    .misa-window .misa-head {
+        gap: 8px;
+        height: auto;
+        min-height: 52px;
+        padding: 4px 8px 4px 12px;
+    }
+
+    .misa-window .misa-top .misa-top__button:last-of-type {
+        margin-inline-start: auto;
+    }
+
+    .misa-window .misa-head .misa-input {
+        display: none;
+    }
+
+    .misa-window .misa-head h2 {
+        min-width: 0;
+        font-size: 17px;
+    }
+
+    .misa-window .misa-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        height: auto;
+        padding: 0 8px;
+        white-space: normal;
+    }
+
+    .misa-window .misa-tab {
+        justify-content: center;
+        min-height: 44px;
+        text-align: center;
+    }
+
+    .misa-window .misa-module {
+        padding: 0 8px 8px;
+    }
+
+    .misa-window .misa-title {
+        flex-wrap: wrap;
+    }
+
+    .misa-window .misa-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .misa-window .misa-fold {
+        justify-content: space-between;
+        align-items: center;
+        flex: none;
+        min-height: 44px;
+        padding: 0 16px;
+        border: 0;
+        border-bottom: 1px solid #e0e2e7;
+        background: #fff;
+        font-weight: 600;
+    }
+
+    .misa-window .misa-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .misa-window .misa-filters[data-open="false"] {
+        display: none;
+    }
+
+    .misa-window .misa-filters .misa-grow {
+        display: none;
+    }
+
+    /* every table is a column of cards */
+    .misa-window .misa-table {
+        overflow: hidden auto;
+        background: transparent;
+    }
+
+    .misa-window .misa-table > * {
+        display: block;
+    }
+
+    .misa-window .misa-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 0;
+    }
+
+    .misa-window .misa-table tr {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 4px 8px;
+        padding: 10px 12px;
+        border: 1px solid #e0e2e7;
+        border-radius: 6px;
+        background: #fff;
+    }
+
+    .misa-window .misa-table td {
+        height: auto;
+        padding: 0;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .misa-window .misa-table td[data-cell="name"] {
+        grid-column: 1 / -1;
+        font-weight: 600;
+    }
+
+    .misa-window .misa-cover::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+    }
+
+    .misa-window [data-rows="requests"] {
+        padding: 0 8px;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="number"] {
+        grid-area: 1 / 1;
+        font-weight: 700;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="date"] {
+        grid-area: 1 / 2;
+        align-self: center;
+        color: #6b7079;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="name"] {
+        grid-row: 2;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="code"] {
+        grid-area: 3 / 1;
+        color: #6b7079;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="type"] {
+        grid-area: 3 / 2 / 4 / -1;
+        color: #6b7079;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="state"] {
+        grid-area: 4 / 1 / 5 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="job"] {
+        grid-area: 5 / 1 / 6 / -1;
+    }
+
+    .misa-window [data-rows="requests"] td[data-cell="job"] > * {
+        justify-content: center;
+        width: 100%;
+        min-height: 40px;
+        border: 1px solid #109864;
+        border-radius: 6px;
+        background: #109864;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .misa-window [data-rows="vouchers"] td[data-cell="number"] {
+        grid-area: 1 / 1;
+    }
+
+    .misa-window [data-rows="vouchers"] td[data-cell="date"] {
+        grid-area: 1 / 2;
+        align-self: center;
+        color: #6b7079;
+    }
+
+    .misa-window [data-rows="vouchers"] td[data-cell="total"] {
+        grid-column: 1 / -1;
+        font-weight: 700;
+    }
+
+    .misa-window [data-rows="entries"] td[data-cell="total"] {
+        grid-column: 3;
+        font-weight: 700;
+    }
+
+    .misa-window [data-rows="lines"] td[data-cell="code"],
+    .misa-window [data-rows="lines"] td[data-cell="more"] {
+        color: #6b7079;
+    }
+
+    .misa-window [data-rows="lines"] td[data-cell="name"] {
+        grid-row: 1;
+    }
+
+    .misa-window [data-rows="lines"] td[data-cell="count"] {
+        grid-area: 3 / 1;
+    }
+
+    .misa-window [data-rows="lines"] td[data-cell="price"] {
+        grid-area: 3 / 2;
+        text-align: start;
+    }
+
+    .misa-window [data-rows="lines"] td[data-cell="price"]::before {
+        content: "x ";
+    }
+
+    .misa-window [data-rows="lines"] td[data-cell="total"] {
+        grid-area: 3 / 3;
+        font-weight: 700;
+    }
+
+    /* a voucher reads from the top down, its jobs stay at the bottom */
+    .misa-window .misa-full {
+        overflow: hidden auto;
+    }
+
+    .misa-window .misa-form {
+        flex-direction: column-reverse;
+    }
+
+    .misa-window .misa-form__fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .misa-window .misa-form__fields [data-field] {
+        grid-column: 1 / -1;
+    }
+
+    .misa-window .misa-form__fields [data-field="f_customer"] {
+        order: -1;
+    }
+
+    .misa-window .misa-form__fields [data-field="f_customerCode"],
+    .misa-window .misa-form__fields [data-field="f_tax"],
+    .misa-window .misa-form__fields [data-field="f_posted"],
+    .misa-window .misa-form__fields [data-field="f_date"] {
+        grid-column: auto;
+    }
+
+    .misa-window .misa-full [data-rows="lines"] {
+        flex: none;
+        padding: 0 16px;
+        overflow: visible;
+    }
+
+    .misa-window .misa-sums {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .misa-window .misa-sums > * {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .misa-window .misa-bottom {
+        position: sticky;
+        bottom: 0;
+        height: auto;
+        margin-block-start: auto;
+        padding: 10px 16px;
+    }
+
+    .misa-window .misa-bottom .misa-grow {
+        display: none;
+    }
+
+    .misa-window .misa-bottom .misa-button,
+    .misa-window .misa-drawer__foot .misa-button {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .misa-window .misa-drawer {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 16px 12px;
+    }
+
+    /* one line of news does not take the whole screen: a sheet from below */
+    .misa-window .misa-notices {
+        top: auto;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        padding-block-end: 12px;
+        border-inline-start: 0;
+        border-block-start: 1px solid #d8dbe0;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .misa-window .misa-notices > .misa-button {
+        justify-content: center;
+        margin: 8px 16px 0;
+    }
+
+    .misa-window .misa-notices__head .misa-x {
+        display: none;
+    }
+
+    .misa-window .misa-connect > div {
+        min-width: 0;
+    }
+
+    .misa-window .misa-na {
+        width: max-content;
+        max-width: calc(100% - 32px);
+        white-space: normal;
+    }
+
+    .misa-window .misa-modules {
+        z-index: 5;
+        background: #161921;
+        color: #fff;
+    }
+
+    .misa-window .misa-modules .misa-head {
+        color: #1f2329;
+    }
+
+    .misa-window .misa-modules nav {
+        display: flex;
+        flex-direction: column;
+        padding: 8px;
+    }
+
+    .misa-window .misa-modules nav > button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 40px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: #8b919d;
+        text-align: start;
+    }
+
+    .misa-window .misa-modules nav > [aria-current="page"] {
+        background: #109864;
+        color: #fff;
+    }
+}
