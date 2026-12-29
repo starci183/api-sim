@@ -1,28 +1,22 @@
 schema: 2
 kind: page
-title: Sign up
-area: auth
+title: Tạo tài khoản
+area: entry
 source: fe/apps/web/src/features/pages/AppSignupPage
 at: /auth/signup
-purpose: A new reader opens this once to make an account and then confirms the address by mail.
+purpose: Người mới mở trang này một lần để tạo tài khoản và vào thẳng công cụ.
 parts:
-  band:
-    title: The title of the page
-    place: frame
-    component: Page
-    pick: "page-header.choose.head:page"
-    why: The title tells the reader which door of the sign-in this is
-  form:
-    title: The form of this door
+  sign-up:
+    title: Thẻ tạo tài khoản
     place: open
-    actions: [Send]
-    component: Form
-    pick: "card.choose.role:form"
-    why: An account needs an email and a password, and nothing else is asked here
+    actions: [Tiếp tục với Google, Tạo tài khoản, Đăng nhập]
+    component: SurfaceCard
+    pick: "card.choose.role:sign-in"
 shapes:
-  door:
-    title: The door
-    has: [band, form]
+  signed-out:
+    title: Tạo tài khoản
+    has: [sign-up]
+    leads: sign-up
     loading: false
 considered: []
 review: null
