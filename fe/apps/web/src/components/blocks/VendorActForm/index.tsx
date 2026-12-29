@@ -24,9 +24,11 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
                 words: {
                     action: t("act.action"),
                     choosePerson: t("act.choosePerson"),
+                    choosePersonRest: t("act.choosePersonRest"),
                     placeholder: t("act.placeholder"),
                     pictureButton: t("act.pictureButton"),
                     pictureChosen: t("act.pictureChosen"),
+                    pictureRemove: t("act.pictureRemove"),
                     toggle: t("settings.toggle"),
                 },
                 form: act.slot,

@@ -45,10 +45,10 @@ export interface VendorScenarioView {
     readonly scopes: ReadonlyArray<WorkbenchChoice>
     readonly errorKinds: ReadonlyArray<WorkbenchChoice>
     readonly notice: ScenarioNotice | null
-    /** Drawn as one closed field: on a phone, and until the scenario is read. */
+    /** Drawn as one closed field: where the scenarios do not fit on a line, and until the scenario is read. */
     readonly isFolded: boolean
-    /** A phone has no other name beside the field. */
-    readonly isPhone: boolean
+    /** The scenarios do not fit on a line: the field that stays carries its name. */
+    readonly isNarrow: boolean
 }
 
 /** What the block reports. */
@@ -109,7 +109,7 @@ const Chooser = ({ mode, isLoading, props, on }: ChooserProps): ReactElement =>
     props.isFolded ? (
         <Select
             label={props.words.label}
-            isLabelHidden={!props.isPhone}
+            isLabelHidden={!props.isNarrow}
             options={props.modes}
             value={mode}
             isLoading={isLoading}

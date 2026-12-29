@@ -55,10 +55,14 @@ const momentProblem = (typed: string, typedStart: string): ActionProblem | undef
     return Date.parse(moment) < Date.parse(start) ? "endBeforeStart" : undefined
 }
 
+/** How large a file may be, in megabytes, when it travels as base64 text of at most `length` characters. */
+export const megabytesOf = (length: number): number => Math.round((length * 3) / 4 / 1_048_576)
+
 const filledProblem = (field: SchemaField, typed: string, values: ActionValues): ActionProblem | undefined => {
     if (field.kind === "number") return numberProblem(field, typed)
     if (field.kind === "moment") return momentProblem(typed, field.name === "end" ? textOf(values.start) : "")
-    return field.maxLength !== undefined && typed.length > field.maxLength ? "tooLong" : undefined
+    if (field.maxLength === undefined || typed.length <= field.maxLength) return undefined
+    return field.kind === "picture" ? "tooBig" : "tooLong"
 }
 
 /** Why one field is not accepted, or nothing when it is. */

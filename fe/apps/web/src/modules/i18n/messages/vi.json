@@ -72,7 +72,6 @@
       "closeSheet": "Đóng",
       "playing": "Người đang đóng vai",
       "noPerson": "Chưa chọn người đóng vai",
-      "account": "Người dùng: {name}",
       "accountMenu": "Người đóng vai và tài khoản",
       "playingFake": "Đang đóng vai (người giả)",
       "switchPerson": "Đổi người đóng vai",
@@ -133,7 +132,7 @@
         "done": "Đã xong",
         "address": {
           "title": "Đổi địa chỉ gốc của hãng trong app",
-          "done": "App đã gọi {vendor} lúc {time}.",
+          "done": "App gọi {vendor} gần nhất lúc {time}.",
           "open": "Dùng địa chỉ trong bảng dưới đây hoặc bảng đổi tên miền."
         },
         "webhook": {
@@ -302,6 +301,7 @@
       "discard": "Bỏ thay đổi",
       "close": "Đóng",
       "saveFailed": "Chưa lưu được. Thử lại sau ít phút.",
+      "removeFailed": "Chưa xoá được. Thử lại sau ít phút.",
       "removeTitle": "Xoá {name}?",
       "removeDescription": "Người này mất khỏi mọi hãng. Không hoàn tác được. Nếu bạn đang đóng vai họ, bạn phải chọn người khác.",
       "confirmRemove": "Xoá người",
@@ -382,9 +382,6 @@
       "signIn": "Đăng nhập"
     },
     "signOut": {
-      "signedIn": "Đã đăng nhập",
-      "submit": "Đăng xuất",
-      "working": "Đang đăng xuất",
       "failed": "Chưa đăng xuất được"
     },
     "toast": {
@@ -393,6 +390,8 @@
       "defaultSuccess": "Đã hoàn tất",
       "defaultError": "Chưa thực hiện được",
       "defaultHint": "Hãy thử lại sau ít phút.",
+      "unansweredTitle": "Mất kết nối khi đang chờ trả lời",
+      "unansweredDescription": "Việc vừa bấm có thể đã xong. Xem lại trước khi bấm lần nữa.",
       "region": "Thông báo",
       "dismiss": "Đóng thông báo",
       "more": "+{count} thông báo"
@@ -675,7 +674,7 @@
     },
     "revoke": {
       "title": "Thu hồi khoá “{name}”?",
-      "used": "{name} vừa dùng khoá này",
+      "used": "{name} dùng khoá này lần cuối",
       "unused": "Khoá này chưa được dùng lần nào. Thu hồi rồi thì không gọi được api-sim bằng khoá này nữa. Không hoàn tác được.",
       "afterUse": ". AI đó sẽ không gọi được api-sim nữa, ngay lập tức. Không hoàn tác được.",
       "keep": "Giữ khoá",
@@ -711,7 +710,7 @@
     "act": {
       "action": "Việc",
       "choosePerson": "Đổi",
-      "choosePersonLabel": "Đổi người đang đóng vai",
+      "choosePersonRest": "người đang đóng vai",
       "failed": "Chưa làm được: {action}",
       "pictureButton": "Chọn ảnh",
       "pictureChosen": "Đã chọn ảnh",
@@ -1084,6 +1083,7 @@
       "tooSmall": "Phải từ {minimum, number} trở lên.",
       "tooLarge": "Phải từ {maximum, number} trở xuống.",
       "tooLong": "Dài quá {maxLength, number} ký tự.",
+      "tooBig": "Ảnh này lớn hơn {megabytes, number} MB. Chọn ảnh nhỏ hơn.",
       "notATime": "Điền ngày và giờ như 30/12/2026 15:00.",
       "endBeforeStart": "Phải sau giờ bắt đầu.",
       "mixedTimes": "Bắt đầu và kết thúc phải cùng có giờ, hoặc cùng chỉ có ngày."

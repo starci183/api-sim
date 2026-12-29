@@ -44,7 +44,7 @@
         "title": "Let an AI press the buttons",
         "first": "Simulate a customer paying 250,000 VND with the note DH1042",
         "second": "Make SePay send one webhook twice",
-        "third": "Why did that webhook not reach my app?",
+        "third": "Why did the last webhook not reach my app?",
         "copy": "Copy the sentence",
         "how": "Connect Claude Code, Cursor or Codex to this MCP address, then say what you want to try.",
         "address": "MCP address",
@@ -72,7 +72,6 @@
       "closeSheet": "Close",
       "playing": "The person you play",
       "noPerson": "No person chosen yet",
-      "account": "Account: {name}",
       "accountMenu": "Person played and account",
       "playingFake": "You are playing (made-up person)",
       "switchPerson": "Play someone else",
@@ -133,7 +132,7 @@
         "done": "Done",
         "address": {
           "title": "Point your app at the simulator",
-          "done": "Your app called {vendor} at {time}.",
+          "done": "Your app last called {vendor} at {time}.",
           "open": "Use an address in the table below, or the domain table."
         },
         "webhook": {
@@ -302,6 +301,7 @@
       "discard": "Discard changes",
       "close": "Close",
       "saveFailed": "Not saved. Try again in a few minutes.",
+      "removeFailed": "Not deleted. Try again in a few minutes.",
       "removeTitle": "Delete {name}?",
       "removeDescription": "This person leaves every vendor. This cannot be undone. If you are playing them, you must choose another.",
       "confirmRemove": "Delete person",
@@ -382,27 +382,26 @@
       "signIn": "Sign in"
     },
     "signOut": {
-      "signedIn": "Signed in",
-      "submit": "Sign out",
-      "working": "Signing out",
       "failed": "You are still signed in"
     },
     "toast": {
       "unauthorizedTitle": "Not signed in",
       "unauthorizedDescription": "Sign in to continue.",
-      "defaultSuccess": "The change was saved",
+      "defaultSuccess": "Done",
       "defaultError": "That did not go through",
       "defaultHint": "Try again in a few minutes.",
+      "unansweredTitle": "The connection was lost while waiting",
+      "unansweredDescription": "What you pressed may already be done. Look before you press again.",
       "region": "Notifications",
       "dismiss": "Close the notification",
       "more": "{count, plural, one {+# more notification} other {+# more notifications}}"
     },
     "consent": {
       "titles": {
-        "google": "[Giả lập] Google permission",
-        "meta": "[Giả lập] Facebook and Instagram permission",
-        "tiktok": "[Giả lập] TikTok permission",
-        "zalo": "[Giả lập] Zalo permission"
+        "google": "[Simulated] Google permission",
+        "meta": "[Simulated] Facebook and Instagram permission",
+        "tiktok": "[Simulated] TikTok permission",
+        "zalo": "[Simulated] Zalo permission"
       },
       "eyebrow": "Simulated permission · {vendor}",
       "question": "Let the app use this made-up account?",
@@ -599,7 +598,7 @@
       "title": "Try telling your AI",
       "copy": "Copy the sentence",
       "first": "Simulate a customer paying 250,000 VND with the note DH1042",
-      "second": "Make SePay send a webhook twice, once",
+      "second": "Make SePay send one webhook twice",
       "third": "Why did the last webhook not reach my app?"
     },
     "tools": {
@@ -711,11 +710,11 @@
     "act": {
       "action": "Action",
       "choosePerson": "Change",
-      "choosePersonLabel": "Change who you play",
+      "choosePersonRest": "the person you play",
       "failed": "Not done: {action}",
       "pictureButton": "Choose a picture",
       "pictureChosen": "A picture is chosen",
-      "pictureRemove": "Remove it",
+      "pictureRemove": "Remove the picture",
       "placeholder": "Choose"
     },
     "actions": {
@@ -1084,6 +1083,7 @@
       "tooSmall": "It must be {minimum, number} or more.",
       "tooLarge": "It must be {maximum, number} or less.",
       "tooLong": "It is longer than {maxLength, number} characters.",
+      "tooBig": "This picture is larger than {megabytes, number} MB. Choose a smaller one.",
       "notATime": "Write the day and time as 30/12/2026 15:00.",
       "endBeforeStart": "It must be after the start.",
       "mixedTimes": "Start and end must both have a time, or both be days."

@@ -9,6 +9,7 @@ import {
     Select,
     Stack,
     SurfaceCard,
+    VisuallyHidden,
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ActionField, type ActionFieldWords } from "@/components/composites/ActionField"
@@ -29,6 +30,8 @@ import { PAIR_CLASS_NAME } from "./classNames"
 export interface VendorActFormWords extends ActionFieldWords {
     readonly action: string
     readonly choosePerson: string
+    /** What stands after it for a reader who hears the button and does not see the person beside it. */
+    readonly choosePersonRest: string
 }
 
 /** What the form draws. */
@@ -120,6 +123,7 @@ const Actions = ({ form, props, on }: ActionsProps): ReactElement | null => {
 type PersonProps = {
     readonly person: WorkbenchPerson
     readonly label: string
+    readonly labelRest: string
     readonly onChoose: (profileId: string) => void
 }
 
@@ -128,7 +132,11 @@ const Person = (props: PersonProps): ReactElement => (
     <Cluster gap="row" justify="between" align="center" wrap={false}>
         <PersonLine name={props.person.name} caption={props.person.role} tone={props.person.tone} />
         <DropdownMenu
-            trigger={<Button variant="link">{props.label}</Button>}
+            trigger={
+                <Button variant="link" endContent={<VisuallyHidden>{` ${props.labelRest}`}</VisuallyHidden>}>
+                    {props.label}
+                </Button>
+            }
             placement="bottom end"
             entries={[
                 {
@@ -185,7 +193,12 @@ const Filled = ({ form, props, on, isLoading }: FilledProps): ReactElement => {
             <Stack gap="row">
                 <Actions form={form} props={props} on={on} />
                 {form.person === null ? null : (
-                    <Person person={form.person} label={props.words.choosePerson} onChoose={on.person} />
+                    <Person
+                        person={form.person}
+                        label={props.words.choosePerson}
+                        labelRest={props.words.choosePersonRest}
+                        onChoose={on.person}
+                    />
                 )}
                 {form.rows.map((row) => (
                     <Row key={row[0]?.name} row={row} props={props} on={on} isLoading={isLoading} />

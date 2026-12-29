@@ -1,21 +1,11 @@
-import {
-    CheckboxGroup,
-    FileButton,
-    Input,
-    NumberField,
-    RadioGroup,
-    Select,
-    Switch,
-    Textarea,
-} from "@starci/grammar/common"
+import { CheckboxGroup, Input, NumberField, RadioGroup, Select, Switch, Textarea } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { ActionValue, WorkbenchField } from "@/modules/types"
+import { PictureField, type PictureFieldWords } from "./PictureField"
 
 /** The words of a field that no action gives. */
-export interface ActionFieldWords {
+export interface ActionFieldWords extends PictureFieldWords {
     readonly placeholder: string
-    readonly pictureButton: string
-    readonly pictureChosen: string
     /** The hint of a switch that has none of its own. */
     readonly toggle: string
 }
@@ -111,20 +101,6 @@ const Toggle = ({ field, hint, isLoading, onChange }: ToggleProps): ReactElement
     />
 )
 
-type PictureProps = FieldLook & { readonly text: string; readonly onPicture: (file: File) => void }
-
-const Picture = ({ field, text, isLoading, onPicture }: PictureProps): ReactElement => (
-    <FileButton
-        label={field.label}
-        text={text}
-        accept="image/jpeg,image/png"
-        isLoading={isLoading}
-        {...(field.hint === "" ? {} : { description: field.hint })}
-        {...(field.error === "" ? {} : { errorMessage: field.error })}
-        onFilesChange={([file]) => (file === undefined ? undefined : onPicture(file))}
-    />
-)
-
 /** One field in the look its kind and its choices ask for. */
 export const ActionField = (props: ActionFieldProps): ReactElement => {
     const { field, words, isLoading } = props
@@ -141,11 +117,12 @@ export const ActionField = (props: ActionFieldProps): ReactElement => {
             return <Toggle field={field} isLoading={isLoading} hint={words.toggle} onChange={props.onChange} />
         case "picture":
             return (
-                <Picture
+                <PictureField
                     field={field}
                     isLoading={isLoading}
-                    text={field.value === "" ? words.pictureButton : words.pictureChosen}
+                    words={words}
                     onPicture={props.onPicture}
+                    onRemove={() => props.onChange("")}
                 />
             )
         case "segments":

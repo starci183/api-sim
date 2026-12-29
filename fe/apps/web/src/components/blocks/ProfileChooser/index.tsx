@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
+import { useFocusHome } from "@/hooks/effects"
 import { useCurrentProfile, useIsPhone, useProfileEditor, useProfiles } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
 import { PROFILE_COLORS, PROFILE_TONES } from "@/modules/config"
@@ -63,6 +64,8 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
         router.push(safeNextPath(props.next))
     }
     const editor = useProfileEditor(pick)
+    useFocusHome(String(profiles?.length ?? 0), t("title"))
+    const refusal = t(editor.removing === undefined ? "saveFailed" : "removeFailed")
     const words = chooserWords(t, editor.removing?.name ?? "")
     const find = (id: string): SimulationProfile | undefined => profiles?.find((each) => each.id === id)
     const rows = mapSlot(slot, (read): ReadonlyArray<ChooserProfile> =>
@@ -93,7 +96,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
                 })),
                 isRemoving: editor.removing !== undefined,
                 isPending: editor.isPending,
-                problem: editor.problem === null ? "" : t("saveFailed"),
+                problem: editor.problem === null ? "" : refusal,
             }}
             on={{
                 choose: pick,

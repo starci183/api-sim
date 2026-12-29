@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
+import { useFocusHome } from "@/hooks/effects"
 import { useIsPhone } from "@/hooks/sim"
 import { MCP_KEY_LIMIT } from "@/modules/config"
 import type { McpKeysView, McpSetupView } from "@/modules/types"
@@ -27,6 +28,13 @@ interface McpConnect extends McpPageWords, McpOnceWords, McpQuestions {
     readonly copyPrompt: (id: string) => void
 }
 
+/** Where a reader goes on at each stage, when what had the focus is gone: the words of a heading or a button there. */
+const homeOf = (stage: McpStage, page: McpPageWords & McpOnceWords, keysTitle: string): string => {
+    if (stage === "reveal") return page.reveal.title
+    if (stage === "copied") return page.copied.title
+    return stage === "first-run" ? page.head.makeLabel : keysTitle
+}
+
 /** The keys, the picked program and the key on screen, put into words. */
 export const useMcpConnect = (): McpConnect => {
     const t = useTranslations("connect.prompts")
@@ -42,13 +50,19 @@ export const useMcpConnect = (): McpConnect => {
         return isFull ? "limit" : "keys"
     }
     const isLoading = read.slot.isLoading === true
-    return {
+    const stage = stageOf()
+    const keys = useMcpKeysView(read.slot, isFull)
+    const page = {
         ...useMcpPageWords({ isFull, isLoading, isPhone, copiedPrompt: screen.copiedPrompt }),
         ...useMcpOnceWords(screen),
+    }
+    useFocusHome(`${stage} ${count ?? 0}`, homeOf(stage, page, keys.words.title))
+    return {
+        ...page,
         ...useMcpQuestions(screen),
-        stage: stageOf(),
+        stage,
         isPhone,
-        keys: useMcpKeysView(read.slot, isFull),
+        keys,
         setup: useMcpSetupView(screen, isPhone),
         screen,
         reload: read.reload,

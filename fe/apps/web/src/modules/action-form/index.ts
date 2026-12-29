@@ -2,5 +2,5 @@
 export { fieldsOf } from "./schema"
 export { optionsOf, PROFILES_SOURCE } from "./sources"
 export { changedValues, firstValues, settledValues, type ActionStart } from "./values"
-export { bodyOf, problemOf, shownFields } from "./request"
+export { bodyOf, megabytesOf, problemOf, shownFields } from "./request"
 export { silenceOf, type SilentAction } from "./silence"

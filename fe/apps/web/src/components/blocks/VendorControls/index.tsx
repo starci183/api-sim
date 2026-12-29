@@ -19,7 +19,7 @@ export const VendorControls = (props: VendorControlsProps): ReactElement | null 
     const isFast = time.speed === "fast"
     const now = time.now === undefined ? undefined : new Date(time.now)
     const minutes = now && format.dateTime(now, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-    const exact = now && format.dateTime(now, { dateStyle: "short", timeStyle: "medium" })
+    const exact = now && format.dateTime(now, { dateStyle: "short", timeStyle: "medium", hourCycle: "h23" })
     if (isDown) return null
     return (
         <VendorControlsBase

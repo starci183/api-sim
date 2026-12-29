@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import { useState } from "react"
+import { useFocusHome } from "@/hooks/effects"
 import { usePostSimActionSwr } from "@/hooks/swr"
 import { useVendorSilenceStore } from "@/hooks/zustand/vendor-silence"
 import { PROFILES_SOURCE } from "@/modules/action-form"
@@ -77,6 +78,10 @@ const personOf = (form: ActionFormState, draft: ActionDraft, role: string): Work
     }
 }
 
+/** True while a picture is chosen; the button that takes it back is gone with it. */
+const hasPicture = (draft: ActionDraft | undefined): boolean =>
+    draft?.fields.some((each) => each.field.kind === "picture" && each.value !== "") === true
+
 /** One thing done at a vendor by an invented person: its form in the reader's words and its one send. */
 export const useVendorAct = (vendor: VendorId): VendorActRead => {
     const t = useTranslations("workbench.act")
@@ -90,6 +95,7 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
     const write = useSimulationWrite()
     const [said, setSaid] = useState<Said | null>(null)
     const { draft } = form
+    useFocusHome(String(hasPicture(draft)), t("pictureButton"))
 
     const formOf = (open: ActionDraft, actions: ReadonlyArray<SimulationAction>): WorkbenchForm => {
         const { kind } = open.values
