@@ -81,6 +81,32 @@ const build = async () => {
     return { moduleRef, answers }
 }
 
+/** Every text a person wrote in some data: more than one word. */
+const wordsIn = (value: unknown): Array<string> => {
+    if (typeof value === "string") return value.trim().includes(" ") ? [value] : []
+    return typeof value === "object" && value !== null ? Object.values(value).flatMap((part) => wordsIn(part)) : []
+}
+
+/** What every shop has from the start, since no app can make it: the lead form with the kind of its Page, and the approved templates. */
+const EQUIPMENT: Readonly<Record<string, number>> = { meta: 2, zalo: 3 }
+
+describe("a shop somebody made by hand", () => {
+    it.each(MCP_VENDORS.map(({ id }) => id))("starts at %s with its own name and nothing of the sample", async (id) => {
+        const moduleRef = await Test.createTestingModule({ providers: mcpProviders() }).compile()
+        await moduleRef.init()
+        const view = moduleRef.get(ControlViewService)
+        const { id: shop } = await moduleRef.get(ControlShopService).create({ name: "Quan Thu Hai" })
+
+        const sample = await view.vendor(id)
+        const made = await view.vendor(id, { shop })
+
+        const copied = wordsIn(made.state).filter((text) => wordsIn(sample.state).includes(text))
+        expect(wordsIn(sample.state)).not.toEqual([])
+        expect(copied).toHaveLength(EQUIPMENT[id] ?? 0)
+        await moduleRef.close()
+    })
+})
+
 describe("the answers behind the pages of one shop", () => {
     it("hold everything of that shop and no word of the other", async () => {
         const { moduleRef, answers } = await build()
