@@ -5,11 +5,13 @@ import type {
     McpModeInput,
     McpOptionalShopInput,
     McpOptionalVendorInput,
+    McpPlayInput,
     McpProfileInput,
     McpReplayInput,
     McpResetInput,
     McpRetryInput,
     McpRunActionInput,
+    McpRunInput,
     McpVendorInput,
     McpWebhookInput,
 } from "./mcp.contracts"
@@ -54,6 +56,9 @@ const shopChoice = z.strictObject({
         description: "At SePay, the id of one of the shop's bank accounts; the first connection when absent.",
     }),
 })
+
+/** An id that may be left out. */
+const optionalId: z.ZodType<string | undefined> = z.string().max(ID_MAX).optional()
 
 /** No input. */
 export const mcpNoInput: z.ZodType<Record<string, never>> = z.strictObject({})
@@ -161,6 +166,31 @@ export const mcpLogInput: z.ZodType<McpLogInput> = z.strictObject({
         .max(LOG_LIMIT_MAX)
         .optional()
         .meta({ description: "At most this many lines.", default: 20 }),
+})
+
+/** The input of `list_scenarios`. */
+export const mcpScenariosInput: z.ZodType<McpOptionalVendorInput> = z.strictObject({
+    vendor: optionalId.meta({
+        description: "One vendor id, or across for the stories over several vendors; all when absent.",
+    }),
+})
+
+/** The input of `play_scenario`. */
+export const mcpPlayInput: z.ZodType<McpPlayInput> = z.strictObject({
+    scenario: z.string().max(ID_MAX).meta({ description: "A story id from list_scenarios." }),
+    shop: optionalId.meta({ description: "The shop it plays at; the first when absent." }),
+    profile: optionalId.meta({
+        description: "Who plays the customer, from list_profiles; the story's own person when absent.",
+    }),
+    speed: z
+        .union([z.literal(1), z.literal(3)])
+        .optional()
+        .meta({ description: "1 for pauses as between people, 3 for three times as fast.", default: 1 }),
+})
+
+/** The input of `read_scenario_run` and `stop_scenario_run`. */
+export const mcpRunInput: z.ZodType<McpRunInput> = z.strictObject({
+    run: z.string().max(ID_MAX).meta({ description: "The run, as play_scenario answered its id." }),
 })
 
 /** The input of `replay_webhook`. */

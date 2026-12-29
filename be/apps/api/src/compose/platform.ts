@@ -12,7 +12,9 @@ import { I18nModule } from "@modules/platform/i18n"
 import { IdsModule } from "@modules/platform/ids"
 import { HTTP_ERROR_KINDS, HTTP_MESSAGES, HttpModule } from "@modules/platform/http"
 import { LoggingModule } from "@modules/platform/logging"
+import { RealtimeModule } from "@modules/platform/realtime"
 import { RetryModule } from "@modules/platform/retry"
+import { SimActivityModule } from "@modules/platform/sim-activity"
 import { SIMULATION_ERROR_KINDS, SIMULATION_MESSAGES, SimulationModule } from "@modules/platform/simulation"
 import { SEPAY_ERROR_KINDS, SEPAY_MESSAGES, SEPAY_VENDOR } from "@modules/domain/sepay"
 import { META_ERROR_KINDS, META_MESSAGES, META_VENDOR } from "@modules/domain/meta"
@@ -20,6 +22,7 @@ import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/dom
 import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import { MISA_ERROR_KINDS, MISA_MESSAGES, MISA_VENDOR } from "@modules/domain/misa"
@@ -55,6 +58,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             MISA_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
+            SCENARIOS_MESSAGES,
         ],
     }),
     ErrorsModule.register({
@@ -76,6 +80,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             MISA_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
+            SCENARIOS_ERROR_KINDS,
         ],
     }),
     CqrsModule.register({ isGlobal: true }),
@@ -87,6 +92,8 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
         isGlobal: true,
         connections: [{ ...options.database, entities: CORE_ENTITIES }],
     }),
+    RealtimeModule.register({ isGlobal: true }),
+    SimActivityModule.register({ isGlobal: true }),
     // Every vendor of the simulator, in the order of its port; each brings its kinds and messages above.
     SimulationModule.register({
         isGlobal: true,
