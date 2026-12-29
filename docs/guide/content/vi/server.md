@@ -1,10 +1,12 @@
 # Máy chủ công khai
 
-Kho mã có khai báo cho một bản chạy công khai. Ở thời điểm viết, nó **chưa được triển khai**.
+Một bản chạy công khai cho nhóm phát triển dùng chung. Bản này chạy trên Docker Swarm, chỉ có môi trường prod; bản dev chạy trên máy của bạn ([bắt đầu](./start.md)).
 
 | Cái gì       | Địa chỉ                             |
 | ------------ | ----------------------------------- |
 | Màn hình     | `https://api-sim.starci.org`        |
+| API đăng nhập | `https://api.api-sim.starci.org` |
+| Hộp thư | `https://mail.api-sim.starci.org` |
 | Tài liệu này | `https://doc.api-sim.starci.org`    |
 | SePay        | `https://sepay.api-sim.starci.org`  |
 | Meta         | `https://meta.api-sim.starci.org`   |

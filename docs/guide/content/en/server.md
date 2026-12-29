@@ -1,10 +1,12 @@
 # Public server
 
-The repository declares a public installation. At the time of writing it is **not deployed**.
+A public installation the development team shares. It runs on Docker Swarm and is the only deployed environment; development runs on your own machine ([start](./start.md)).
 
 | What               | Address                             |
 | ------------------ | ----------------------------------- |
 | Screens            | `https://api-sim.starci.org`        |
+| Sign-in API | `https://api.api-sim.starci.org` |
+| Mailbox | `https://mail.api-sim.starci.org` |
 | This documentation | `https://doc.api-sim.starci.org`    |
 | SePay              | `https://sepay.api-sim.starci.org`  |
 | Meta               | `https://meta.api-sim.starci.org`   |

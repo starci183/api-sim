@@ -7,6 +7,14 @@
 {"data":{},"findings":[],"hash":"f5b852cb9e54cf34e6e836b6e0748fbe01e8b9f3386fa98e0ce197c401d3c8ad","path":".starcistacks/prod/app/infra/swarm/releases/previous.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"ab297f6d2cf79e07bb01472c93d1aa2ad921ecdfb2db4066e25751a1b37606ea","path":".starcistacks/prod/app/infra/swarm/stack.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"e3ec8b28b7b0565ceb9a939e2126d4a1f78341948a8d5c09120b0a1b7f6a2084","path":".starcistacks/prod/app/runtime/env/KEYS.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"d0a027f72a9ef453b865fe52776394c03ea86cc9cf7d0921535da3ccaa962fa3","path":".starcistacks/prod/app/secrets/auth-jwt-private-key.enc.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"cc5007ba7fc8c7feb5a99f993132120ce99901dcb243e1c1bfd6a973d8a98133","path":".starcistacks/prod/app/secrets/core-db-url.enc.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"185ff86c8f86921b0942c52e274d37f69137a43219fbd7ed904816b6e8c3a445","path":".starcistacks/prod/app/secrets/db-app.enc.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"f9d12e9af7d4b58cb4b4a031e9b77b9a6c74d0156236c5a655437956632f3698","path":".starcistacks/prod/app/secrets/db-password.enc.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"9a652ae7752f2b9b0c9337f0b598ec9a2207a577a186db9718b915bc7bad606b","path":".starcistacks/prod/app/secrets/sim-webhook-hosts.enc.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"3f694b37ce80d5551c656f5ecce067cfb17e6f95da89ce615c8710b3cd5b3219","path":".starcistacks/prod/app/secrets/storage-access-key-id.enc.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"7f184d09bd10260c3eef1d2be0d824bb2d16665a00b442be66bfcf0bea40fef1","path":".starcistacks/prod/app/secrets/storage-secret-access-key.enc.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"253e7d71d861591d7532fd2c337cf46e392602ffc93017fd95d9d9ad43041c4a","path":".starcistacks/prod/app/secrets/vps.enc.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"17ade9e6c726dcd751af5d85aa13d0bc448bc0b1e55f4036f1e1b2a43873f64d","path":".starcistacks/prod/app/seeds/data/.gitkeep","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"17ade9e6c726dcd751af5d85aa13d0bc448bc0b1e55f4036f1e1b2a43873f64d","path":".starcistacks/prod/app/seeds/files/.gitkeep","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"7ba371791de8baee5050a95e20c189b8997e0688c811fa051c2786512fbc13ef","path":".starcistacks/prod/app/seeds/seeds.yaml","step":"file-rules","under":"268530574616a3da"}

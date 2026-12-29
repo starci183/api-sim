@@ -1,11 +1,17 @@
 # Production prerequisite record
 
-Status: pending owner execution. This record states intended configuration and contains no completed operational receipt.
+Status: the owner approved the deploy on 2026-12-29. Each section below holds its receipt once the step is done.
 
 ## DNS
 
-Ten names of the zone `starci.org` point at the shared edge of the server: `api-sim.starci.org`, `doc.api-sim.starci.org`, `api.api-sim.starci.org`, `storage.api-sim.starci.org`, `mail.api-sim.starci.org`, and one for each simulated vendor, `sepay`, `meta`, `google`, `tiktok` and `zalo` under `api-sim.starci.org`. Record the dated receipt here once they resolve.
+Ten names of the zone `starci.org` point at the shared edge of the server: `api-sim.starci.org`, `doc.api-sim.starci.org`, `api.api-sim.starci.org`, `storage.api-sim.starci.org`, `mail.api-sim.starci.org`, and one for each simulated vendor, `sepay`, `meta`, `google`, `tiktok` and `zalo` under `api-sim.starci.org`. Receipt 2026-12-29: `starci vps domain add` made the ten DNS-only A records to the edge address of the server; all ten were seen to resolve.
 
 ## TLS
 
 The shared Traefik of the server issues and renews the certificates by DNS-01 (resolver `cf`). This stack holds no certificate. Record the dated HTTPS check of the ten names here.
+
+## Access
+
+Receipt 2026-12-29: `starci vps grant` made the deploy user of this unit on the server. The deploy of GitHub uses a second key of that user, forced through `starci-ssh-gate` (docker transport and the named operations, no shell). The GitHub Environment `prod-app` accepts refs `v*` only and holds `SOPS_AGE_KEY`, the one key of CI that opens the members of this unit.
+
+To take the access of GitHub back: remove the line of `api-sim-prod-app-ci` from the `authorized_keys` of the deploy user, then seal the members to a new key.

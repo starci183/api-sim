@@ -20,10 +20,10 @@
 {"data":{},"findings":[],"hash":"7378dc446b6d319dd496a26575c255ed0f5d0ce4d4c77f4a3b9ddbcc9970cb0d","path":"docs/guide/content/en/vendors/_meta.ts","step":"file-rules","under":"268530574616a3da"}
 {"findings":[],"hash":"f87e322027c082a61c74d4a1aedbefd3da14945bb9b2dca4502611a3ac1b385e","path":"docs/guide/content/en/vendors/_meta.ts","step":"unit:image-inputs-imports","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"dde1007dcbf2af503be1887a05c9dbb3f712bac372fae20d95694776d4eab6eb","path":"docs/guide/content/en/vendors/facebook.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"3c90cdd26c54e61ff46045961c38446e33769501ff6de49e8b1d9a4cbed8ef81","path":"docs/guide/content/en/vendors/google.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"5de1688e8e12dc169e204dd8637017ec3309b31586ee2eddfc796bcfa00a45a8","path":"docs/guide/content/en/vendors/google.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"207147f90129b85111c6e8322019e9a19df2b0342a70e4364261a779a0d7bbb1","path":"docs/guide/content/en/vendors/sepay.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"9b69bf4c0fdf1d4dc04e65e9c52a266305567a522ac1c9161615410d8020af21","path":"docs/guide/content/en/vendors/tiktok.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"6d12a83298ea39fdfe4b2e511c9a9391a9b7e1f00ca319123cc08241dc9faa6e","path":"docs/guide/content/en/vendors/zalo.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e56e15dc098bb37391f259885394805bf5ac6a32bddc51e8eb033084a1863cd8","path":"docs/guide/content/en/vendors/zalo.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"91e9e9f5c76601944aa1d7571e01f3edfa7e70cb53eee1d1e967da047829855f","path":"docs/guide/content/en/webhooks.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"d201c9818bf5a4756100ad1750ca26c66bb46fcc660dbeccdd555360c95fda54","path":"docs/guide/content/vi/_meta.ts","step":"file-rules","under":"268530574616a3da"}
 {"findings":[],"hash":"2f2936b7d74c8fd625664f36fcddd5811e09537d4eb8644a5f212dbb92a5cd48","path":"docs/guide/content/vi/_meta.ts","step":"unit:image-inputs-imports","under":"268530574616a3da"}
@@ -39,10 +39,10 @@
 {"data":{},"findings":[],"hash":"7378dc446b6d319dd496a26575c255ed0f5d0ce4d4c77f4a3b9ddbcc9970cb0d","path":"docs/guide/content/vi/vendors/_meta.ts","step":"file-rules","under":"268530574616a3da"}
 {"findings":[],"hash":"f87e322027c082a61c74d4a1aedbefd3da14945bb9b2dca4502611a3ac1b385e","path":"docs/guide/content/vi/vendors/_meta.ts","step":"unit:image-inputs-imports","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"ce584ffa294d7148d3239c4aaa5003811ceb1c57775962fee0bfb10df570c84a","path":"docs/guide/content/vi/vendors/facebook.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"e39e12294282c2a6e6b428ec26c91878bb3cff1fd5980cc58eade2e6175fdd9c","path":"docs/guide/content/vi/vendors/google.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"4aeafcbe745c13d54879a0c03c4cfeeac43c135573278dd789aaa2f344239fcf","path":"docs/guide/content/vi/vendors/google.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"ac517aa0828a421137ad6cb49406105893749be857634773a743a70cb6c47749","path":"docs/guide/content/vi/vendors/sepay.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"866303f81e149e0c89221c4fed37d17532672a3b1d955faf9024fb6cdc5719c3","path":"docs/guide/content/vi/vendors/tiktok.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"067f2f004334c247a3a027aa24493b20cd1d8f3845333180b2fe28bda09599f2","path":"docs/guide/content/vi/vendors/zalo.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"f092c5689259c21f8808e3568439559285378488737e580ac8824143805596cb","path":"docs/guide/content/vi/vendors/zalo.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"d6d793f4750f15a63df174e0eaee8fb798e2ac43876e05613dd1fe2b1ab76b0e","path":"docs/guide/content/vi/webhooks.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"b97a7d1661a3585a5f97b418e0ff04a6a2b38fbdea31ec63db0158799260e077","path":"docs/guide/mdx-components.ts","step":"file-rules","under":"268530574616a3da"}
 {"data":["nextra-theme-docs"],"findings":[],"hash":"9b3ef35254f37179202ab95546e4c990fc8e9097650a7f76cf6811faf2ac171b","path":"docs/guide/mdx-components.ts","step":"unit:image-inputs-imports","under":"268530574616a3da"}
