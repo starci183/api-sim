@@ -373,6 +373,7 @@ Nguồn: [OAuth cho web](https://developers.google.com/identity/protocols/oauth2
 | Calendar       | `www.googleapis.com`    | `/calendar/v3`: danh sách lịch, tạo, sửa, xoá sự kiện, `freeBusy`, `events/watch`, `channels/stop` |
 | Drive          | `www.googleapis.com`    | `/drive/v3`: `about`, danh sách, tạo, đọc, tải và xuất file, `changes`                             |
 | Sheets         | `sheets.googleapis.com` | `/v4/spreadsheets/{id}/values/{range}` đọc, và `:append`                                           |
+| Đánh giá       | `mybusiness*`, ba miền  | Tài khoản, địa điểm, danh sách đánh giá, trả lời và xoá câu trả lời                                |
 
 - Chỉ trả `refresh_token` khi xin `access_type=offline`.
 - Từ chối thì quay về với `error=access_denied`.
@@ -543,6 +544,7 @@ Chưa có điều nào trong kế hoạch này được thử với hãng thật
 | Meta   | Mã bình luận Instagram nằm ở `id` hay `comment_id`                       | Theo kiểu đăng nhập, chọn được                            |
 | Meta   | Các mốc gửi lại cụ thể                                                   | Tự đặt                                                    |
 | Google | Các mốc gửi lại của thông báo lịch                                       | Tự đặt                                                    |
+| Google | Câu trả lời của chủ có làm đổi `updateTime` của đánh giá không           | Không đổi                                                 |
 | TikTok | Các mốc gửi lại; thời hạn token trong ví dụ khác với phần chữ            | Tự đặt; theo phần chữ                                     |
 | TikTok | `post.publish.failed` có nhắc tới nhưng không có trong danh sách sự kiện | Chưa gửi                                                  |
 | Zalo   | Giá trị chữ ký có tiền tố `mac=` hay không                               | Có, đổi được                                              |

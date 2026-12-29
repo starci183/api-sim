@@ -41,4 +41,20 @@ describe("the Google sample data", () => {
         expect(ids).toContain("1Pbookings")
         expect(state.spreadsheets[0]?.tabs[0]?.rows[1]?.[0]).toBe("2026-03-02")
     })
+
+    it("has one shop with reviews of every kind an app has to show, each at its own time and all in the past", async () => {
+        const subject = await build()
+
+        const state = subject.googleSeed(new Date("2026-03-01T00:00:00.000Z"))
+
+        const reviews = state.locations.flatMap((location) => location.reviews)
+        expect(state.locations.map((location) => location.profileId)).toEqual(["p-an"])
+        expect(reviews.map((review) => review.stars)).toEqual([5, 4, 1, 3, 2])
+        expect(reviews.filter((review) => review.reply !== null).map((review) => review.stars)).toEqual([5, 1])
+        expect(reviews.filter((review) => review.comment === "").map((review) => review.stars)).toEqual([4])
+        expect(reviews.filter((review) => review.isAnonymous).map((review) => review.displayName)).toEqual([""])
+        expect(new Set(reviews.map((review) => review.updated)).size).toBe(5)
+        expect(reviews.every((review) => review.updated < "2026-03-01T00:00:00.000Z")).toBe(true)
+        expect(reviews.every((review) => /^[A-Za-z0-9_-]+$/.test(review.id))).toBe(true)
+    })
 })
