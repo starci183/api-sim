@@ -3,8 +3,10 @@ import type { ReactElement } from "react"
 import { AccountPanel, type AccountPanelWords } from "@/components/composites/AccountPanel"
 import { PersonLine } from "@/components/composites/PersonLine"
 import { ShopLine } from "@/components/composites/ShopLine"
+import { ShopMenu } from "@/components/composites/ShopMenu"
 import { SiteBrand } from "@/components/composites/SiteBrand"
 import { Icon } from "@/components/leaves/Icon"
+import type { ShopChoice, ShopMenuWords } from "@/modules/types"
 import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 
 /** The words and places of the bar. */
@@ -15,8 +17,14 @@ export interface SiteBarView {
     readonly warning: string
     /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
     readonly place: string
-    /** The name of the shop on screen. */
-    readonly shop: string
+    /** The shop on screen; absent until the list is read. */
+    readonly shop: ShopChoice | undefined
+    /** The shops of the menu. */
+    readonly shops: ReadonlyArray<ShopChoice>
+    readonly shopWords: ShopMenuWords
+    /** True when this tab shows one shop only: its name stands alone, with no menu. */
+    readonly isOnlyShop: boolean
+    readonly isShopMenuOpen: boolean
     /** A signed-in reader has the shop and the person they play in the bar. */
     readonly isSignedIn: boolean
     readonly isAccountOpen: boolean
@@ -30,6 +38,9 @@ export interface SiteBarView {
 /** What the bar reports. */
 export interface SiteBarActions {
     readonly setAccountOpen: (isOpen: boolean) => void
+    readonly setShopMenuOpen: (isOpen: boolean) => void
+    readonly chooseShop: (id: string) => void
+    readonly shopCommand: (id: string) => void
     readonly changeLanguage: (locale: string) => void
     readonly signOut: () => void
     /** The picture was pressed, on a phone. */
@@ -68,6 +79,26 @@ const personMenu = ({ props, on }: SiteBarBaseProps): ReactElement => (
     </Popover>
 )
 
+/** The shop on screen: its name alone in the one-shop mode, else the switch. */
+const shopOf = ({ props, on }: SiteBarBaseProps, isPictureOnly: boolean): ReactElement | null => {
+    if (props.shop === undefined) return null
+    const line = <ShopLine name={props.shop.name} picture={props.shop.picture} isPictureOnly={isPictureOnly} />
+    if (props.isOnlyShop) return line
+    return (
+        <ShopMenu
+            words={props.shopWords}
+            shops={props.shops}
+            current={props.shop}
+            line={line}
+            isPictureOnly={isPictureOnly}
+            isOpen={props.isShopMenuOpen}
+            onOpen={on.setShopMenuOpen}
+            onChoose={on.chooseShop}
+            onCommand={on.shopCommand}
+        />
+    )
+}
+
 /** The bar over the side bar: the tool's name, the warning, the shop and the person. */
 const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <TopBar
@@ -76,7 +107,7 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         actions={
             <Cluster gap="section" align="center" wrap={false}>
                 <Badge tone="warning">{props.warning}</Badge>
-                {props.isSignedIn ? <ShopLine name={props.shop} isPictureOnly={false} /> : null}
+                {props.isSignedIn ? shopOf({ props, on }, false) : null}
                 {props.isSignedIn ? personMenu({ props, on }) : null}
             </Cluster>
         }
@@ -101,7 +132,7 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         actions={
             props.isSignedIn ? (
                 <Cluster gap="inline" align="center" wrap={false}>
-                    <ShopLine name={props.shop} isPictureOnly />
+                    {shopOf({ props, on }, true)}
                     <Avatar name={props.name} tone="accent" onPress={on.openMore} />
                 </Cluster>
             ) : null
