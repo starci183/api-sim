@@ -12,7 +12,6 @@ A public installation the development team shares. It runs on Docker Swarm and i
 | Google             | `https://google.api-sim.starci.org`   |
 | TikTok             | `https://tiktok.api-sim.starci.org`   |
 | Zalo               | `https://zalo.api-sim.starci.org`     |
-| Booking.com        | `https://booking.api-sim.starci.org`  |
 | Telegram           | `https://telegram.api-sim.starci.org` |
 
 The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.

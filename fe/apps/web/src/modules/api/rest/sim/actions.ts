@@ -1,6 +1,7 @@
 import { z } from "zod"
 import type { SimulationAction, SimulationActionBody, SimulationActionOutcome } from "@/modules/types"
 import { callSimulation } from "./client"
+import { connectionQuery, type SimulationConnection } from "./operations"
 
 /** The door the paths of the list start with; the client adds it itself. */
 const DOOR = "/_sim"
@@ -21,10 +22,16 @@ export const getActions = (): Promise<ReadonlyArray<SimulationAction>> =>
     callSimulation({ method: "GET", path: "/actions", answer: actions })
 
 /** Runs one action at its own path. */
-export const postAction = (path: string, body: SimulationActionBody): Promise<SimulationActionOutcome> =>
-    callSimulation({
+export const postAction = (
+    path: string,
+    body: SimulationActionBody,
+    connection?: SimulationConnection,
+): Promise<SimulationActionOutcome> => {
+    const relative = path.startsWith(`${DOOR}/`) ? path.slice(DOOR.length) : path
+    return callSimulation({
         method: "POST",
-        path: path.startsWith(`${DOOR}/`) ? path.slice(DOOR.length) : path,
+        path: relative + connectionQuery(connection),
         body,
         answer: outcome,
     })
+}

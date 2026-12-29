@@ -58,6 +58,16 @@ export type {
     ConsentState,
     ConsentVendorId,
 } from "./consent"
+export type {
+    CastPerson,
+    NamedCall,
+    PreviewFilling,
+    PreviewScreenId,
+    PreviewScreens,
+    QuickAct,
+    TrafficRow,
+    VendorAccount,
+} from "./preview"
 export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
 export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"
 export type {
@@ -81,3 +91,18 @@ export type {
     McpToolsView,
 } from "./mcp"
 export type { PhoneScreen, SidedMessage } from "./phone"
+export type {
+    SetupEditorKind,
+    SetupEditorView,
+    SetupEditorWords,
+    SetupGroup,
+    SetupRow,
+    Shop,
+    ShopAccount,
+    ShopBankAccountChange,
+    ShopChange,
+    ShopChoice,
+    ShopMenuWords,
+    WorldProblem,
+    WorldReport,
+} from "./shop"

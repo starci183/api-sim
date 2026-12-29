@@ -7,6 +7,7 @@ import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
 import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
+import { VendorSettings } from "@/components/frames/VendorSettings"
 import type { VendorHeader } from "@/modules/types"
 
 /** Props for {@link BookingPageBase}. */
@@ -16,7 +17,11 @@ export type BookingPageBaseProps = { readonly props: VendorHeader }
 export const BookingPageBase = ({ props }: BookingPageBaseProps): ReactElement => (
     <VendorBench header={props}>
         {props.isSettings ? (
-            <VendorSettingsForm vendor="booking" />
+            <VendorSettings
+                setup={<VendorSettingsForm vendor="booking" />}
+                scenario={<VendorScenario vendor="booking" />}
+                controls={<VendorControls vendor="booking" />}
+            />
         ) : (
             <VendorWorkspace
                 // what one does, as an invented person

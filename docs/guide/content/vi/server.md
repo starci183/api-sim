@@ -12,7 +12,6 @@ Một bản chạy công khai cho nhóm phát triển dùng chung. Bản này ch
 | Google        | `https://google.api-sim.starci.org`   |
 | TikTok        | `https://tiktok.api-sim.starci.org`   |
 | Zalo          | `https://zalo.api-sim.starci.org`     |
-| Booking.com        | `https://booking.api-sim.starci.org`  |
 | Telegram      | `https://telegram.api-sim.starci.org` |
 
 Các địa chỉ hãng được tạo từ `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
