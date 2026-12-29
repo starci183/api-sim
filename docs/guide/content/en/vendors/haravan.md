@@ -58,7 +58,7 @@ Only 200 within 5 seconds counts. Otherwise it is sent again 19 times over about
 
 ## Actions
 
-Tab **Try**, or `POST /_sim/haravan/<name>`: `web-order`, `pos-sale` (a counter sale is an order with `source_name` `pos`, possibly without a customer), `payment`, `confirm`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall`.
+Tab **Preview**, or `POST /_sim/haravan/<name>`: `web-order`, `pos-sale` (a counter sale is an order with `source_name` `pos`, possibly without a customer), `payment`, `confirm`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall`.
 
 ## The five modes
 
@@ -74,8 +74,9 @@ Haravan does not document these; do not build an app that depends on them:
 - The default `status` of the order list is `any`; the largest `limit` of customers and products is 50; the default order is newest first.
 - The `id_token` is signed HS256 with `appSecret`; the real one is signed with a key pair.
 - The shop bears the name it has in the simulator's shop menu.
+- A refund (`refund`) turns a paid order to `refunded` and sends `orders/updated`.
 
-Missing: creating and deleting orders, writing customers and products by API, inventory, refunds, transactions as resources, themes, app billing.
+Missing: creating and deleting orders, writing customers and products by API, inventory, refunds by API, transactions as resources, themes, app billing.
 
 ## Example
 

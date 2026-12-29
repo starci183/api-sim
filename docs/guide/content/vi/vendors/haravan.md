@@ -58,7 +58,7 @@ Chỉ 200 trong 5 giây là thành công. Ngoài ra gửi lại 19 lần trong k
 
 ## Hành động
 
-Tab **Làm thử**, hoặc `POST /_sim/haravan/<tên>`: `web-order` (khách đặt trên web), `pos-sale` (thu ngân bán tại quầy, đơn `source_name` là `pos`, có thể không có khách), `payment`, `confirm`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall`.
+Tab **Preview**, hoặc `POST /_sim/haravan/<tên>`: `web-order` (khách đặt trên web), `pos-sale` (thu ngân bán tại quầy, đơn `source_name` là `pos`, có thể không có khách), `payment`, `confirm`, `ship`, `cancel`, `refund`, `customer`, `product`, `sign-in`, `uninstall`.
 
 ## Năm chế độ
 
@@ -74,8 +74,9 @@ Haravan không ghi những điều sau, giả lập chọn như dưới; đừng
 - `status` mặc định của danh sách đơn là `any`; `limit` tối đa của khách và sản phẩm là 50; thứ tự mặc định là mới nhất trước.
 - `id_token` được ký HS256 bằng `appSecret`; bản thật ký bằng cặp khoá.
 - Tiệm trong giả lập lấy tên đang đặt trong menu cửa hàng.
+- Hoàn tiền (`refund`): đơn đã trả chuyển sang `refunded` và gửi `orders/updated`.
 
-Chưa làm: tạo và xoá đơn, ghi khách và sản phẩm qua API, tồn kho, hoàn tiền, giao dịch riêng, giao diện cửa hàng, phí ứng dụng.
+Chưa làm: tạo và xoá đơn, ghi khách và sản phẩm qua API, tồn kho, hoàn tiền qua API, giao dịch riêng, giao diện cửa hàng, phí ứng dụng.
 
 ## Ví dụ
 
