@@ -12,14 +12,29 @@ import {
     type ControlSetupService,
     type ControlViewService,
 } from "@modules/platform/simulation"
+import { SCENARIOS, type ScenarioRunView, type ScenariosService } from "@modules/domain/scenarios"
 import { MCP_TEXT_MAX } from "./mcp-result.mapper"
 import { McpToolsService } from "./mcp-tools.service"
+
+/** A run that has just begun. */
+const PLAYED: ScenarioRunView = {
+    id: "run-1",
+    scenario: "",
+    vendor: "zalo",
+    shop: "",
+    profile: "",
+    speed: 1,
+    stage: "playing",
+    startedAt: "2026-01-15T03:00:00.000Z",
+    steps: [],
+}
 
 const build = async () => {
     const view = mock<ControlViewService>()
     const setup = mock<ControlSetupService>()
     const actions = mock<ControlActionService>()
     const profiles = mock<ControlProfileService>()
+    const scenarios = mock<ScenariosService>()
     const errors = mock<ErrorsService>()
     errors.describe.mockReturnValue({ code: "ERRORS_INTERNAL", kind: "internal", status: 500, params: {} })
     errors.text.mockReturnValue("Something went wrong.")
@@ -32,13 +47,14 @@ const build = async () => {
             { provide: CONTROL_SETUP, useValue: setup },
             { provide: CONTROL_ACTION, useValue: actions },
             { provide: CONTROL_PROFILE, useValue: profiles },
+            { provide: SCENARIOS, useValue: scenarios },
             { provide: ERRORS_SERVICE, useValue: errors },
             { provide: REQUEST_LOCALE, useValue: locale },
         ],
     }).compile()
     const tools = moduleRef.get(McpToolsService).tools("en")
     const run = (name: string, input: unknown) => tools.find((one) => one.name === name)?.run(input)
-    return { tools, run, view, setup }
+    return { tools, run, view, setup, scenarios }
 }
 
 describe("McpToolsService.tools", () => {
@@ -56,6 +72,8 @@ describe("McpToolsService.tools", () => {
             "read_log",
             "read_clock",
             "list_profiles",
+            "list_scenarios",
+            "read_scenario_run",
         ])
         expect(marked("destructiveHint")).toEqual(["reset_data"])
     })
@@ -95,5 +113,19 @@ describe("McpToolsService.tools", () => {
 
         expect(answer?.isError).toBe(true)
         expect(answer?.text).not.toContain("/var/data")
+    })
+})
+
+describe("McpToolsService.tools, the stories", () => {
+    it("plays a story at the shop, with the person and the speed that were asked for", async () => {
+        const { run, scenarios } = await build()
+        scenarios.start.mockImplementation((asked) =>
+            Promise.resolve({ ...PLAYED, ...asked, shop: asked.shop ?? "", profile: asked.profile ?? "", speed: 3 }),
+        )
+
+        const answer = await run("play_scenario", { scenario: "zalo-order", shop: "s-2", profile: "p-chi", speed: 3 })
+
+        expect(answer?.isError).toBe(false)
+        expect(answer?.text).toMatch(/"scenario": ?"zalo-order".*"shop": ?"s-2".*"profile": ?"p-chi".*"speed": ?3/s)
     })
 })
