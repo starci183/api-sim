@@ -1027,6 +1027,10 @@
             "comment": {
               "label": "Words of the review",
               "hint": "Leave it empty for stars only. If this person has a review already, this one replaces it."
+            },
+            "isNew": {
+              "label": "Write a new review",
+              "hint": "Deletes the review this person has and writes another, instead of changing it."
             }
           }
         },
@@ -2072,7 +2076,6 @@
       "stop": "Stop",
       "again": "Play again",
       "back": "Back to the list",
-      "phone": "See the {vendor} phone",
       "customer": "Customer: {name}",
       "ms": "{ms} ms",
       "seconds": "{seconds} s",

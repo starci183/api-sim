@@ -1027,6 +1027,10 @@
             "comment": {
               "label": "Lời đánh giá",
               "hint": "Để trống nếu khách chỉ chấm sao. Người này đã đánh giá rồi thì lần này thay lần trước."
+            },
+            "isNew": {
+              "label": "Viết đánh giá mới",
+              "hint": "Xoá đánh giá người này đã có rồi viết cái khác, thay vì sửa."
             }
           }
         },
@@ -2072,7 +2076,6 @@
       "stop": "Dừng",
       "again": "Chạy lại",
       "back": "Về danh sách",
-      "phone": "Xem điện thoại {vendor}",
       "customer": "Khách: {name}",
       "ms": "{ms} ms",
       "seconds": "{seconds} giây",
