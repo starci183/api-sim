@@ -18,6 +18,8 @@ export interface PreviewCastView {
     readonly quick: ReadonlyArray<QuickAct>
     /** One thing is on its way: the next press waits for it. */
     readonly isPending: boolean
+    /** Whether there is a form of everything else behind a button; beside a desk the form stands open. */
+    readonly hasOther: boolean
 }
 
 /** What it reports. */
@@ -69,8 +71,10 @@ export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => (
     <Stack gap="section" align="stretch">
         <People {...props} />
         {props.props.quick.length === 0 ? null : <Quick {...props} />}
-        <Cluster gap="inline">
-            <Button onPress={props.on.openOther}>{props.props.words.other}</Button>
-        </Cluster>
+        {props.props.hasOther ? (
+            <Cluster gap="inline">
+                <Button onPress={props.on.openOther}>{props.props.words.other}</Button>
+            </Cluster>
+        ) : null}
     </Stack>
 )

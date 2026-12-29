@@ -120,3 +120,4 @@ export type {
     WorldReport,
 } from "./shop"
 export type { SimulationPush, SimulationPushType } from "./activity"
+export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"

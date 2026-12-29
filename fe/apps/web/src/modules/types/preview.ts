@@ -25,7 +25,7 @@ export interface NamedCall {
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId = "zalo" | "messenger" | "instagram" | "facebook"
+export type PreviewScreenId = "zalo" | "messenger" | "instagram" | "facebook" | "dynamics365"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {
@@ -43,11 +43,18 @@ export interface PreviewScreens {
     readonly current: string
 }
 
+/** The jobs of a desk that belong to no row, as action ids without the vendor. */
+export interface PreviewDesk {
+    readonly jobs: ReadonlyArray<string>
+}
+
 /** What one screen of a preview is filled with; everything else is the same for every vendor. */
 export interface PreviewFilling {
     readonly vendor: VendorId
     /** The screens of a vendor that has several; null for one that has a single one. */
     readonly screens: PreviewScreens | null
+    /** For a vendor without a phone: the middle is its desk, and these are the jobs that belong to no row. */
+    readonly desk?: PreviewDesk
     /** What the played person sends with one press. */
     readonly quick: ReadonlyArray<QuickAct>
     /** What the calls of the app are named in the list beside the phone. */

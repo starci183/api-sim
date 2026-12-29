@@ -355,3 +355,84 @@
 .site-face__picture {
     clip-path: circle(50%);
 }
+
+/* The desk of a vendor without a phone: the vendor's colour on its head alone. */
+.site-desk {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-height: 0;
+}
+
+.site-desk__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    color: #fff;
+}
+
+.site-desk[data-vendor="dynamics365"] .site-desk__head {
+    background: #002050;
+}
+
+.site-desk__mark {
+    flex: none;
+    padding: 8px 8px 4px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.site-desk__names,
+.site-desk__row {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.site-desk__title {
+    font-weight: 600;
+}
+
+.site-desk__organization {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    opacity: 0.85;
+}
+
+.site-desk__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.site-desk__row {
+    text-align: start;
+}
+
+.site-desk__detail {
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.65;
+}
+
+.site-desk__row[data-enter="true"] {
+    animation: site-desk-enter 200ms ease-out;
+}
+
+@keyframes site-desk-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-desk__row[data-enter="true"] {
+        animation: none;
+    }
+}

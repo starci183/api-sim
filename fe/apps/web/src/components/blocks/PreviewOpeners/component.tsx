@@ -7,6 +7,8 @@ export interface PreviewOpenersView {
     readonly cast: string
     readonly traffic: string
     readonly enlarge: string
+    /** Only a phone is opened over the whole window. */
+    readonly hasZoom: boolean
 }
 
 /** What the buttons open. */
@@ -28,6 +30,8 @@ export const PreviewOpenersBase = (props: PreviewOpenersBaseProps): ReactElement
         <Button variant="border" onPress={props.on.openTraffic}>
             {props.props.traffic}
         </Button>
-        <IconButton source={ICON_SOURCES.enlarge} label={props.props.enlarge} onPress={props.on.enlarge} />
+        {props.props.hasZoom ? (
+            <IconButton source={ICON_SOURCES.enlarge} label={props.props.enlarge} onPress={props.on.enlarge} />
+        ) : null}
     </Cluster>
 )

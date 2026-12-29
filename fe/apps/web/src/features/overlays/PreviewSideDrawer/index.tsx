@@ -9,6 +9,9 @@ import { PreviewSideDrawerBase } from "./component"
 /** Which part it holds, and what the vendor fills it with. */
 type PreviewSideDrawerProps = { readonly side: "cast" | "traffic"; readonly filling: PreviewFilling }
 
+/** The word over each side; beside a desk the people stand with the jobs. */
+const TITLES = { cast: "openCast", desk: "openDesk", traffic: "openTraffic" } as const
+
 /** One part of a preview over its phone, on a screen without room beside it. */
 export const PreviewSideDrawer = (props: PreviewSideDrawerProps): ReactElement => {
     const t = useTranslations("workbench.stage")
@@ -20,7 +23,7 @@ export const PreviewSideDrawer = (props: PreviewSideDrawerProps): ReactElement =
                 side: props.side,
                 filling: props.filling,
                 isOpen,
-                title: props.side === "cast" ? t("openCast") : t("openTraffic"),
+                title: t(TITLES[props.side === "cast" && props.filling.desk !== undefined ? "desk" : props.side]),
                 closeLabel: t("close"),
             }}
             on={{ close }}

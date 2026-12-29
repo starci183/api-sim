@@ -1927,7 +1927,8 @@
       "failed": "This was not done",
       "openTraffic": "App side",
       "enlarge": "Enlarge",
-      "reduce": "Reduce"
+      "reduce": "Reduce",
+      "openDesk": "People and jobs"
     },
     "quick": {
       "zalo": {
@@ -1964,6 +1965,14 @@
         "profile": "App read a customer's profile",
         "hide": "App hid or showed a comment",
         "subscribe": "App subscribed to webhooks"
+      },
+      "dynamics365": {
+        "token": "The app asks for a token",
+        "changes": "The app reads what has changed",
+        "read": "The app reads data",
+        "create": "The app makes a record",
+        "update": "The app changes a record",
+        "delete": "The app deletes a record"
       }
     },
     "screens": {
@@ -2155,6 +2164,74 @@
         "account": "An account number is 6 to 19 digits.",
         "pictureType": "Only PNG, JPEG or WebP.",
         "pictureSize": "The picture is heavier than 1 MB."
+      }
+    },
+    "desk": {
+      "kinds": "Kinds of record",
+      "nothing": "No records yet",
+      "dynamics365": {
+        "title": "Sales Hub",
+        "failed": "Could not do: {job}",
+        "money": "{value, number} đ",
+        "active": "Active",
+        "inactive": "Inactive",
+        "kinds": {
+          "lead": "Leads",
+          "opportunity": "Opportunities",
+          "contact": "Contacts",
+          "account": "Accounts"
+        },
+        "empty": {
+          "lead": "No leads yet",
+          "opportunity": "No opportunities yet",
+          "contact": "No contacts yet",
+          "account": "No accounts yet"
+        },
+        "fields": {
+          "telephone1": "Phone",
+          "emailaddress1": "Email",
+          "description": "Message",
+          "jobtitle": "Job title",
+          "address1_city": "City",
+          "closeprobability": "Probability (%)",
+          "actualclosedate": "Closed on"
+        },
+        "leadStatus": {
+          "1": "New",
+          "2": "Contacted",
+          "3": "Qualified",
+          "4": "Lost",
+          "5": "Cannot contact",
+          "6": "No longer interested",
+          "7": "Canceled"
+        },
+        "dealStatus": {
+          "1": "In progress",
+          "2": "On hold",
+          "3": "Won",
+          "4": "Canceled",
+          "5": "Out-sold"
+        },
+        "stage": {
+          "0": "Qualify",
+          "1": "Develop",
+          "2": "Propose",
+          "3": "Close"
+        },
+        "jobs": {
+          "qualify": "Qualify",
+          "contacted": "Mark contacted",
+          "lost": "Lost",
+          "won": "Won",
+          "sold": "Lost",
+          "stage": "Move to {stage}",
+          "edit": "Edit",
+          "delete": "Delete"
+        },
+        "closed": {
+          "lead": "This lead is closed, so there is nothing left to do.",
+          "opportunity": "This opportunity is closed, so there is nothing left to do."
+        }
       }
     }
   },

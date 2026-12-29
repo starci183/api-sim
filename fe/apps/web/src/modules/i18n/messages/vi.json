@@ -1927,7 +1927,8 @@
       "failed": "Chưa làm được việc này",
       "openTraffic": "Phía app",
       "enlarge": "Phóng to",
-      "reduce": "Thu nhỏ"
+      "reduce": "Thu nhỏ",
+      "openDesk": "Vai và việc"
     },
     "quick": {
       "zalo": {
@@ -1964,6 +1965,14 @@
         "profile": "App đọc hồ sơ khách",
         "hide": "App ẩn hoặc hiện bình luận",
         "subscribe": "App đăng ký nhận webhook"
+      },
+      "dynamics365": {
+        "token": "App xin token",
+        "changes": "App đọc phần dữ liệu vừa đổi",
+        "read": "App đọc dữ liệu",
+        "create": "App tạo bản ghi",
+        "update": "App sửa bản ghi",
+        "delete": "App xoá bản ghi"
       }
     },
     "screens": {
@@ -2155,6 +2164,74 @@
         "account": "Số tài khoản gồm 6 đến 19 chữ số.",
         "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
         "pictureSize": "Ảnh nặng quá 1 MB."
+      }
+    },
+    "desk": {
+      "kinds": "Loại bản ghi",
+      "nothing": "Chưa có bản ghi nào",
+      "dynamics365": {
+        "title": "Sales Hub",
+        "failed": "Không làm được: {job}",
+        "money": "{value, number} đ",
+        "active": "Đang dùng",
+        "inactive": "Ngừng dùng",
+        "kinds": {
+          "lead": "Khách tiềm năng",
+          "opportunity": "Cơ hội",
+          "contact": "Liên hệ",
+          "account": "Công ty"
+        },
+        "empty": {
+          "lead": "Chưa có khách tiềm năng nào",
+          "opportunity": "Chưa có cơ hội bán hàng nào",
+          "contact": "Chưa có người liên hệ nào",
+          "account": "Chưa có công ty nào"
+        },
+        "fields": {
+          "telephone1": "Điện thoại",
+          "emailaddress1": "Email",
+          "description": "Lời nhắn",
+          "jobtitle": "Chức danh",
+          "address1_city": "Thành phố",
+          "closeprobability": "Khả năng thành công (%)",
+          "actualclosedate": "Ngày chốt"
+        },
+        "leadStatus": {
+          "1": "Mới",
+          "2": "Đã liên hệ",
+          "3": "Đã thành cơ hội",
+          "4": "Mất khách",
+          "5": "Không liên lạc được",
+          "6": "Không còn quan tâm",
+          "7": "Đã huỷ"
+        },
+        "dealStatus": {
+          "1": "Đang theo",
+          "2": "Tạm hoãn",
+          "3": "Bán được",
+          "4": "Khách huỷ",
+          "5": "Mất vào tay đối thủ"
+        },
+        "stage": {
+          "0": "Đánh giá",
+          "1": "Phát triển",
+          "2": "Đề xuất",
+          "3": "Chốt"
+        },
+        "jobs": {
+          "qualify": "Chuyển thành cơ hội",
+          "contacted": "Đã liên hệ",
+          "lost": "Mất khách",
+          "won": "Bán được",
+          "sold": "Mất khách",
+          "stage": "Sang bước {stage}",
+          "edit": "Sửa",
+          "delete": "Xoá"
+        },
+        "closed": {
+          "lead": "Khách này đã đóng nên không còn việc nào.",
+          "opportunity": "Cơ hội này đã đóng nên không còn việc nào."
+        }
       }
     }
   },

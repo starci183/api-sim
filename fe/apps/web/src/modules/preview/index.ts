@@ -1,5 +1,6 @@
 import "server-only"
 import type { PreviewFilling, PreviewScreenId } from "@/modules/types"
+import { readDynamicsPreview } from "./dynamics365"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readZaloPreview } from "./zalo"
 
@@ -9,6 +10,7 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     messenger: readMessengerPreview,
     instagram: readInstagramPreview,
     facebook: readFacebookPreview,
+    dynamics365: readDynamicsPreview,
 }
 
 /** What one screen of a preview is filled with, in the reader's language. */

@@ -8,6 +8,8 @@ import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { VendorAnswer } from "@/components/blocks/VendorAnswer"
+import { VendorActForm } from "@/components/blocks/VendorActForm"
+import { VendorDesk } from "@/components/blocks/VendorDesk"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
@@ -36,7 +38,7 @@ export interface VendorPreviewView {
 export type VendorPreviewPageBaseProps = { readonly props: VendorPreviewView }
 
 /** The phone of each screen; it reads the vendor's data itself. */
-const PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
+const PHONES: Readonly<Record<Exclude<PreviewScreenId, "dynamics365">, ReactElement>> = {
     zalo: <ZaloPhone isLive />,
     messenger: <MessengerPhone isLive />,
     instagram: <InstagramPhone isLive />,
@@ -75,18 +77,19 @@ const Screens = ({ screens }: ScreensProps): ReactElement => (
 
 /** The one frame of every vendor's preview: who is played, the phone in the white pane, and what the app under test received and sent. */
 export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
-    const { vendor, screens, quick, calls } = props.filling
+    const { vendor, screens, quick, calls, desk } = props.filling
     return (
         <Page chrome="panes" header={headOf(props.header)}>
             <PaneGrid label={props.header.title} {...PANES}>
                 <Pane area="cast" content="full" scroll label={props.words.cast}>
                     <PaneSection gap="section">
-                        <PreviewCast vendor={vendor} quick={quick} />
+                        <PreviewCast vendor={vendor} quick={quick} hasOther={desk === undefined} />
+                        {desk === undefined ? null : <VendorActForm vendor={vendor} only={desk.jobs} />}
                     </PaneSection>
                 </Pane>
                 <Pane area="openers" content="full">
                     <PaneSection>
-                        <PreviewOpeners />
+                        <PreviewOpeners hasZoom={desk === undefined} />
                         <PreviewSideDrawer side="cast" filling={props.filling} />
                         <PreviewSideDrawer side="traffic" filling={props.filling} />
                     </PaneSection>
@@ -95,14 +98,20 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                     <PaneSection grow>
                         {screens === null ? null : <Screens screens={screens} />}
                         <VendorAnswer vendor={vendor} />
-                        <PhoneStage
-                            fit="pane"
-                            tools={<PhoneZoom vendor={vendor} />}
-                            beside={<PreviewTraffic vendor={vendor} calls={calls} />}
-                        >
-                            {PHONES[props.screen]}
-                        </PhoneStage>
-                        <VendorOtherDrawer vendor={vendor} />
+                        {props.screen === "dynamics365" ? (
+                            <VendorDesk vendor={vendor} />
+                        ) : (
+                            <>
+                                <PhoneStage
+                                    fit="pane"
+                                    tools={<PhoneZoom vendor={vendor} />}
+                                    beside={<PreviewTraffic vendor={vendor} calls={calls} />}
+                                >
+                                    {PHONES[props.screen]}
+                                </PhoneStage>
+                                <VendorOtherDrawer vendor={vendor} />
+                            </>
+                        )}
                     </PaneSection>
                 </Pane>
                 <Pane area="traffic" content="full" scroll label={props.words.traffic}>
