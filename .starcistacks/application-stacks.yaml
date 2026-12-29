@@ -269,50 +269,9 @@ environments:
         retention: Thirty daily encrypted exports
         owner: Production operator
         restoreProof: .starcistacks/prod/app/infra/swarm/recovery/restore-proof.md
-    # The owner seals real values to the server's key; the dev machine holds public halves only.
-    secrets:
-      - name: core-db-url
-        runtimeName: "api-sim-prod-app-core-db-url-v1"
-        version: 1
-        where: secrets/core-db-url
-        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
-        keyCustody: The server's own identity, never printed
-      - name: db-password
-        runtimeName: "api-sim-prod-app-db-password-v1"
-        version: 1
-        where: secrets/db-password
-        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
-        keyCustody: The server's own identity, never printed
-      - name: auth-jwt-private-key
-        runtimeName: "api-sim-prod-app-auth-jwt-private-key-v1"
-        version: 1
-        where: secrets/auth-jwt-private-key
-        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
-        keyCustody: The server's own identity, never printed
-      - name: storage-access-key-id
-        runtimeName: "api-sim-prod-app-storage-access-key-id-v1"
-        version: 1
-        where: secrets/storage-access-key-id
-        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
-        keyCustody: The server's own identity, never printed
-      - name: storage-secret-access-key
-        runtimeName: "api-sim-prod-app-storage-secret-access-key-v1"
-        version: 1
-        where: secrets/storage-secret-access-key
-        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
-        keyCustody: The server's own identity, never printed
-      - name: mailbox-auth
-        runtimeName: "api-sim-prod-app-mailbox-auth-v1"
-        version: 1
-        where: secrets/mailbox-auth
-        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
-        keyCustody: The server's own identity, never printed
-      - name: sim-webhook-hosts
-        runtimeName: "api-sim-prod-app-sim-webhook-hosts-v1"
-        version: 1
-        where: secrets/sim-webhook-hosts
-        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
-        keyCustody: The server's own identity, never printed
+    # Every secret is a sealed member under secrets/, opened by the server and by the release environment of GitHub only. The deploy names each
+    # Swarm secret by its content and grants it (deploy.secrets.grants), so none is declared by hand here.
+    secrets: []
     # What `starci app stack` deploys (verbs: prepare, deploy, verify, rollback); names and shapes only, never a value.
     # Add a backup block (digest-pinned tar helper image) once the stateful volumes are provisioned.
     deploy:
@@ -368,13 +327,11 @@ environments:
           - service: storage
             filePointers: true
             from:
-              - member: storage-access-key-id
-              - member: storage-secret-access-key
+              - member: storage-root
           - service: storage-init
             filePointers: true
             from:
-              - member: storage-access-key-id
-              - member: storage-secret-access-key
+              - member: storage-root
       # Release tasks: an idempotent write the release owes the data (a catalogue sync, a seed upsert) is declared under tasks and listed in postDeploy.
       # A deploy runs postDeploy after the stack converged and before verify, which stays read-only. Uncomment and name the real command:
       # tasks:
