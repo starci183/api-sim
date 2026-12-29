@@ -53,9 +53,8 @@ export const useSepayBook = (): SepayBook => {
         ago: (at) => format.relativeTime(new Date(at), new Date(Math.max(now.getTime(), Date.parse(at)))),
         when: world.timeOf,
         transfer: (amount, content) => {
-            const target = book?.accounts.find((each) => each.accountNumber === account?.number)
-            // without a match the connection's own first account is paid
-            const to = target === undefined ? {} : { accountId: target.id }
+            // the account is named by its number; without one the connection's own first account is paid
+            const to = account === undefined ? {} : { accountId: account.number }
             return world.run("transfers", { amount, content, ...to })
         },
     }
