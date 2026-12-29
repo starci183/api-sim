@@ -58,7 +58,7 @@ export const BankWho = (props: BankWhoProps): ReactElement => (
                     {bank.logo === null ? (
                         <PhoneGlyph name="bank/bank" />
                     ) : (
-                        <BankLogo logo={bank.logo} statics={props.view.statics} part="mark" height={24} />
+                        <BankLogo logo={bank.logo} statics={props.view.statics} part="mark" height={24} isBoxed />
                     )}
                     {bank.short}
                 </button>

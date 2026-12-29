@@ -16,6 +16,13 @@ const QUICK = [
     ["1,000,000", "1000000"],
 ] as const
 
+/** Once the pad has taken its room, brings the field being typed into back into sight above it. */
+const revealField = (pad: HTMLDivElement | null): void => {
+    const field = pad === null ? null : document.activeElement
+    const shown = field?.closest("label") ?? field
+    shown?.scrollIntoView({ block: "nearest" })
+}
+
 /**
  * The number pad under the order: the phone's own, or the one a bank draws itself, with quick amounts and three noughts at once.
  * Pressing a key keeps the field it types into.
@@ -25,7 +32,7 @@ export const BankPad = (props: BankPadProps): ReactElement => {
     const isOwn = form === "staged" || form === "floating"
     return (
         <Fragment reason="external: a bank app">
-            <div className={BANK_PAD.pad} onMouseDown={(event) => event.preventDefault()}>
+            <div ref={revealField} className={BANK_PAD.pad} onMouseDown={(event) => event.preventDefault()}>
                 <span className={BANK_PAD.bar}>
                     <button type="button" className={BANK_PAD.done} onClick={() => props.on.showPad(false)}>
                         {isOwn ? props.view.words.keyDone : props.view.words.keyNext}

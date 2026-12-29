@@ -1390,7 +1390,7 @@
 }
 
 .bank-phone .bank-phone__pad-done {
-    color: #0a6b44;
+    color: var(--bank-phone-main);
     font-weight: 700;
     line-height: 40px;
 }

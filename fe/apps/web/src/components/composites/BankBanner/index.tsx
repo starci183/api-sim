@@ -22,7 +22,13 @@ const QUICK = [
 const Head = (props: ViewProps): ReactElement => (
     <div className={BANK_BANNER.head} data-to={props.view.picked?.code}>
         <span className={BANK_BANNER.logo} aria-hidden="true">
-            <BankLogo logo={props.view.picked?.logo ?? null} statics={props.view.statics} part="mark" height={24} />
+            <BankLogo
+                logo={props.view.picked?.logo ?? null}
+                statics={props.view.statics}
+                part="mark"
+                height={24}
+                isBoxed
+            />
         </span>
         <span>
             <b>{props.view.picked?.short}</b>

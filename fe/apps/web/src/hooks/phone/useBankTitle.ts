@@ -20,7 +20,7 @@ export const useBankTitle = (theme: BankTheme, step: BankStep): string => {
         cards: words.checkTitle,
         rows: words.acts.domestic,
         parties: words.confirmTitle,
-        sheet: words.safePay,
+        sheet: words.payCheck,
         summary: words.summary,
     }
     const scans = { frame: words.scan, camera: words.scan, zoom: words.scanShort, lens: words.scanTitle }

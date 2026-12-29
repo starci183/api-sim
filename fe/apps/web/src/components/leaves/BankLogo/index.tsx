@@ -9,6 +9,8 @@ type BankLogoProps = {
     readonly statics: string
     readonly part: "mark" | "full"
     readonly height: number
+    /** In a small place among other banks: a wide mark is fitted into a little more than a square. */
+    readonly isBoxed?: boolean
 }
 
 /** The same, once there is a logo to draw. */
@@ -22,7 +24,10 @@ const Mark = (props: MarkProps): ReactElement => {
         <Fragment reason="external: a bank app">
             <svg
                 viewBox={view}
-                width={Math.round((props.height * width) / height)}
+                width={Math.min(
+                    Math.round((props.height * width) / height),
+                    props.isBoxed === true ? Math.round(props.height * 1.3) : Infinity,
+                )}
                 height={props.height}
                 aria-hidden="true"
                 focusable="false"
@@ -65,5 +70,5 @@ export const BankLogo = (props: BankLogoProps): ReactElement => {
                 </svg>
             </Fragment>
         )
-    return <Mark logo={props.logo} statics={props.statics} part={props.part} height={props.height} />
+    return <Mark {...props} logo={props.logo} />
 }
