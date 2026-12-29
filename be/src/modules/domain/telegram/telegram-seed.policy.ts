@@ -1,6 +1,7 @@
 import type { SimulationVendor } from "@modules/platform/simulation"
 import { TELEGRAM_MESSAGES } from "./messages/telegram.messages"
 import { MESSAGES_KEPT, newChat } from "./telegram-chat.policy"
+import { OLD_FILE } from "./telegram-file.policy"
 import { telegramUserId } from "./telegram-identity.policy"
 import type { TelegramBot, TelegramChat, TelegramMessage, TelegramPhoto, TelegramStore } from "./telegram.contracts"
 import { TELEGRAM_GROUP_ID } from "./telegram.templates"
@@ -81,9 +82,9 @@ const sampleChats = (now: Date): Array<TelegramChat> => {
 /** The side of an old picture: a file of a shop does not say how large its pictures are. */
 const OLD_SIDE = 512
 
-/** An old picture, shown from its address. The bot never held the file, so `getFile` does not find it. */
+/** An old picture, shown from its address; its bytes stay with the pictures of the shop. */
 const oldPhoto = (picture: string, number: number): TelegramPhoto => ({
-    fileId: `sim_tgf_old_${number}`,
+    fileId: `${OLD_FILE}${number}`,
     uniqueId: `sim_old_${number}`,
     width: OLD_SIDE,
     height: OLD_SIDE,

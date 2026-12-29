@@ -1,5 +1,6 @@
 import { badRequest, type TelegramResult } from "./telegram-answer.policy"
 import { chatBody, chatParam } from "./telegram-chat.policy"
+import { oldPhotoOf, oldPhotoPath } from "./telegram-file.policy"
 import { botUser, personUser, telegramUserId, type TelegramOwner, type TelegramUser } from "./telegram-identity.policy"
 import type { TelegramContext, TelegramMethodTable } from "./telegram-method.contracts"
 import { textParam, type TelegramParams } from "./telegram-params.policy"
@@ -76,9 +77,12 @@ const getChatMember = (params: TelegramParams, context: TelegramContext): Telegr
     }
 }
 
-const getFile = (params: TelegramParams, { state }: TelegramContext): TelegramResult => {
+const getFile = (params: TelegramParams, context: TelegramContext): TelegramResult => {
     const id = textParam(params, "file_id")
-    const file = state.files.find((candidate) => candidate.id === id)
+    const old = oldPhotoOf(context, id)
+    // `file_size` is left out: the documentation has it optional, and a file of shops does not say it
+    if (old) return { result: { file_id: old.fileId, file_unique_id: old.uniqueId, file_path: oldPhotoPath(old) } }
+    const file = context.state.files.find((candidate) => candidate.id === id)
     if (!file) throw badRequest("file not found")
     if (file.content === "")
         throw badRequest("the simulator keeps no bytes of this file: it is over 5 MB, or newer files took its room")

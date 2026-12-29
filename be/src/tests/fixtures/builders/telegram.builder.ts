@@ -106,6 +106,7 @@ export const telegramContext = (overrides: Partial<TelegramContext> = {}): Teleg
         screenUrl: (path) => `http://127.0.0.1:4900${path}`,
         origin: "http://127.0.0.1:4916",
         pictureUrl: (id) => `http://127.0.0.1:4916/_pictures/${id}`,
+        pictureBytes: () => Promise.resolve(null),
         ...overrides,
     }
 }

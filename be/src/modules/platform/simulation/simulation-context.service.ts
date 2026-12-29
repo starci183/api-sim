@@ -5,6 +5,7 @@ import { clockOwner, shopOfConnection } from "./connection.policy"
 import type { SimulationContext } from "./simulation.contracts"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { pictureUrl } from "./shop-picture.policy"
+import { ShopPicturesService } from "./shop-picture.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
@@ -22,6 +23,7 @@ export class SimulationContextsService {
         private readonly origins: VendorOriginsService,
         private readonly webhooks: VendorWebhooksService,
         private readonly waits: VendorWaitsService,
+        private readonly pictures: ShopPicturesService,
     ) {
         webhooks.useContexts((vendorId, connection) => this.of(vendorId, connection))
     }
@@ -66,6 +68,7 @@ export class SimulationContextsService {
             screenUrl: (path) => this.screenUrl(path, shopId),
             origin: origins.of(vendorId),
             pictureUrl: (id) => pictureUrl(origins.of(vendorId), id),
+            pictureBytes: async (id) => (await this.pictures.find(id))?.bytes ?? null,
             after: (delayMs, work) => {
                 clock.schedule(
                     delayMs,

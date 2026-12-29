@@ -1,6 +1,6 @@
 import { badRequest, refusal, type TelegramResult } from "./telegram-answer.policy"
 import { addMessage, writableChat, type TelegramMessageDraft } from "./telegram-chat.policy"
-import { documentOf, fileParam, photoOf } from "./telegram-file.policy"
+import { documentOf, fileParam, oldPhotoOf, photoOf } from "./telegram-file.policy"
 import { markupParam, placedButtons } from "./telegram-markup.policy"
 import { messageBody } from "./telegram-message.policy"
 import type { TelegramContext, TelegramMethodTable } from "./telegram-method.contracts"
@@ -77,7 +77,8 @@ const sendMessage = (params: TelegramParams, context: TelegramContext): Telegram
 const sendPhoto = (params: TelegramParams, context: TelegramContext): TelegramResult =>
     send(params, context, () => {
         const caption = captionText(params)
-        return { ...caption, photo: photoOf(context, fileParam(params, context, "photo")) }
+        const old = oldPhotoOf(context, textParam(params, "photo"))
+        return { ...caption, photo: old ?? photoOf(context, fileParam(params, context, "photo")) }
     })
 
 const sendDocument = (params: TelegramParams, context: TelegramContext): TelegramResult =>

@@ -1,4 +1,5 @@
 import type { ActionInputSchema } from "./action-input.schema"
+import type { PictureBytes } from "./shop-picture.adapter"
 import type { ShopChatPlace, ShopPost, ShopReport, SimulationOpening, SimulationShop } from "./shop.contracts"
 
 /** The five ways a simulated vendor can behave. */
@@ -269,6 +270,8 @@ export interface SimulationContext<State> {
     readonly origin: string
     /** The address at which this vendor's port serves a kept picture of a shop. */
     pictureUrl(id: string): string
+    /** The bytes of a kept picture of a shop, for a vendor whose API hands files over itself; null when it is gone. */
+    pictureBytes(id: string): Promise<PictureBytes>
     /** Runs `work` once the simulated clock has moved this far; it is kept across `emit` and dropped by a reset. */
     after(delayMs: number, work: SimulationWork<State>): void
 }

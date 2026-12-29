@@ -6,6 +6,7 @@ import { RandomHexService } from "./random-hex.service"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationContextsService } from "./simulation-context.service"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
+import { ShopPicturesService } from "./shop-picture.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorOriginsService } from "./vendor-origin.service"
 import { VendorWaitsService } from "./vendor-wait.service"
@@ -20,6 +21,7 @@ const build = async () => {
     const waits = mock<VendorWaitsService>()
     const hex = mock<RandomHexService>()
     const origins = mock<VendorOriginsService>()
+    const pictures = mock<ShopPicturesService>()
     store.vendor.mockReturnValue(record)
     origins.of.mockReturnValue("http://127.0.0.1:4911")
     webhooks.emit.mockReturnValue("dlv_1")
@@ -33,9 +35,10 @@ const build = async () => {
             { provide: VendorWaitsService, useValue: waits },
             { provide: RandomHexService, useValue: hex },
             { provide: VendorOriginsService, useValue: origins },
+            { provide: ShopPicturesService, useValue: pictures },
         ],
     }).compile()
-    return { contexts: moduleRef.get(SimulationContextsService), record, store, clock, webhooks, waits }
+    return { contexts: moduleRef.get(SimulationContextsService), record, store, clock, webhooks, waits, pictures }
 }
 
 describe("SimulationContexts", () => {
@@ -111,5 +114,17 @@ describe("SimulationContexts", () => {
         const { webhooks, record } = await build()
 
         expect(webhooks.useContexts.mock.calls[0]?.[0]("sample", "tiem-mau").state).toBe(record.state)
+    })
+})
+
+describe("the pictures of a shop", () => {
+    it("hands over the bytes of a kept picture, and nothing for one that is gone", async () => {
+        const { contexts, pictures } = await build()
+        const bytes = Buffer.from("picture")
+        pictures.find.mockResolvedValueOnce({ type: "image/png", bytes }).mockResolvedValueOnce(null)
+        const context = contexts.of("sample")
+
+        expect([await context.pictureBytes("a"), await context.pictureBytes("b")]).toEqual([bytes, null])
+        expect(pictures.find).toHaveBeenCalledWith("a")
     })
 })

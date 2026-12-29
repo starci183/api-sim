@@ -15,8 +15,12 @@ const CONTENT_MAX = 5 * 1_048_576
 const PHOTO_MAX = 10 * 1_048_576
 const SIDES_MAX = 10_000
 const RATIO_MAX = 20
+const NAME_OF_OLD = /^photos\/(.+)\.jpg$/
 const ID_HEX = 40
 const UNIQUE_HEX = 14
+
+/** How the id of a picture begins that came with the old chats of a shop. */
+export const OLD_FILE = "sim_tgf_old_"
 
 const base64Length = (bytes: number): number => Math.ceil(bytes / 3) * 4
 
@@ -78,6 +82,24 @@ const linkedDocument = (context: TelegramContext, address: string): TelegramFile
         bytes: Buffer.from(TELEGRAM_MESSAGES.vi["seed.linkedFile"] ?? ""),
     })
 
+/** A picture of the old chats of a shop by its id: the bot may fetch it and send it again as any other. */
+export const oldPhotoOf = ({ state }: TelegramContext, id: string): TelegramPhoto | undefined =>
+    id.startsWith(OLD_FILE)
+        ? state.chats
+              .flatMap(({ messages }) => messages)
+              .flatMap(({ photo }) => photo ?? [])
+              .find(({ fileId }) => fileId === id)
+        : undefined
+
+/** Where the bot loads an old picture from. */
+export const oldPhotoPath = ({ fileId }: TelegramPhoto): string => `photos/${fileId}.jpg`
+
+/** The bytes of the old picture at a path, from the pictures of the shop; null for any other path. */
+export const oldPhotoBytes = async (context: TelegramContext, path: string): Promise<Buffer | null> => {
+    const photo = oldPhotoOf(context, NAME_OF_OLD.exec(path)?.[1] ?? "")
+    return photo === undefined ? null : await context.pictureBytes(photo.url.slice(photo.url.lastIndexOf("/") + 1))
+}
+
 /** The file a `photo` or `document` parameter names: an upload of this call, an address, or a file sent before. */
 export const fileParam = (
     params: TelegramParams,
@@ -96,6 +118,7 @@ export const fileParam = (
         return kind === "photo" ? samplePhoto(context) : linkedDocument(context, text)
     }
     if (text === "" || text.startsWith("attach://")) throw badRequest(`there is no ${kind} in the request`)
+    if (oldPhotoOf(context, text)) throw badRequest(`a photo can't be resent as a ${kind}`)
     const known = context.state.files.find((file) => file.id === text)
     if (!known) throw badRequest("file not found")
     if (known.kind !== kind) throw badRequest(`a ${known.kind} can't be resent as a ${kind}`)

@@ -6,6 +6,7 @@ import type {
 } from "@modules/platform/simulation"
 import { telegramNotFound, telegramUnauthorized } from "./telegram-answer.policy"
 import { botContext, botOfToken } from "./telegram-bot.policy"
+import { oldPhotoBytes } from "./telegram-file.policy"
 import { fileBytes } from "./telegram-lookup.policy"
 import type { TelegramContext } from "./telegram-method.contracts"
 import { runMethod } from "./telegram-method.policy"
@@ -30,27 +31,31 @@ const withBot = (
 const call: SimulationRoute<TelegramStore>["handle"] = (request, context) =>
     withBot(request, context, (own) => runMethod(request.params.method ?? "", () => paramsOfRequest(request), own))
 
-const served = (file: TelegramFile | undefined, type?: string): SimulationResponse | null =>
-    file === undefined || file.content === ""
+const served = (bytes: Buffer | null, type: string): SimulationResponse | null =>
+    bytes === null
         ? null
-        : {
-              status: 200,
-              headers: { "content-type": type ?? file.type, "x-content-type-options": "nosniff" },
-              body: fileBytes(file),
-          }
+        : { status: 200, headers: { "content-type": type, "x-content-type-options": "nosniff" }, body: bytes }
+
+/** The bytes of a file the bot holds, or null when there is none or they were dropped. */
+const heldBytes = (file: TelegramFile | undefined): Buffer | null =>
+    file === undefined || file.content === "" ? null : fileBytes(file)
+
+const DOWNLOAD = "application/octet-stream"
 
 /** The types a browser may show by itself; anything else is handed over as a download would be. */
 const SHOWN = new Set(["image/png", "image/jpeg"])
 
 const download: SimulationRoute<TelegramStore>["handle"] = (request, context) =>
-    withBot(request, context, ({ state }) => {
-        const file = state.files.find(({ path }) => path === request.params.path)
-        return served(file, "application/octet-stream") ?? telegramNotFound()
+    withBot(request, context, async (own) => {
+        const path = request.params.path ?? ""
+        const held = heldBytes(own.state.files.find((file) => file.path === path))
+        return served(held ?? (await oldPhotoBytes(own, path)), DOWNLOAD) ?? telegramNotFound()
     })
 
 const preview: SimulationRoute<TelegramStore>["handle"] = ({ params }, { state }) => {
     const file = state.bots.flatMap(({ files }) => files).find(({ id }) => id === params.fileId)
-    return served(file, SHOWN.has(file?.type ?? "") ? undefined : "application/octet-stream") ?? { status: 404 }
+    const type = file?.type ?? ""
+    return served(heldBytes(file), SHOWN.has(type) ? type : DOWNLOAD) ?? { status: 404 }
 }
 
 /** The Bot API, its files, and the same files for the screens. */

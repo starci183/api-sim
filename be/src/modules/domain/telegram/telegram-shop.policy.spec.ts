@@ -1,7 +1,7 @@
 import { Test } from "@nestjs/testing"
 import { ControlWorldService, SimulationStoreService } from "@modules/platform/simulation"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
-import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
+import { pngBytes, pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
 
@@ -133,20 +133,24 @@ describe("what a shop's bot leaves behind", () => {
     })
 })
 
+/** Loads two shops of which the first talked with a person at Telegram: a text, then a picture of the shop. */
+const loadOldChat = async (world: ControlWorldService): Promise<void> => {
+    const file = twoShops()
+    const messages = [
+        { from: "customer" as const, text: "ALPHA question", at: "-3h" },
+        { from: "shop" as const, picture: "blue", at: "-2h" },
+    ]
+    const conversations = [{ on: "telegram" as const, person: "p-an", messages }]
+    await world.load({
+        ...file,
+        shops: file.shops.map((shop, index) => (index === 0 ? { ...shop, conversations } : shop)),
+    })
+}
+
 describe("a shop's bot and a world file", () => {
     it("starts with the old chats of the file, goes on numbering after them, and tells them again", async () => {
         const { sim, world } = await build()
-        const file = twoShops()
-        const messages = [
-            { from: "customer" as const, text: "ALPHA question", at: "-3h" },
-            { from: "shop" as const, picture: "blue", at: "-2h" },
-        ]
-        const conversations = [{ on: "telegram" as const, person: "p-an", messages }]
-
-        await world.load({
-            ...file,
-            shops: file.shops.map((shop, index) => (index === 0 ? { ...shop, conversations } : shop)),
-        })
+        await loadOldChat(world)
         const chats = structuredClone(valueAt(sampleBot(sim), "chats"))
         const chat_id = sampleChatId(sim)
         const sent = await telegramBot(sim).call("sendMessage", { chat_id, text: "ALPHA answer" })
@@ -169,6 +173,29 @@ describe("a shop's bot and a world file", () => {
         const pictures = [1, 3].map((index) => again.pictures?.[String(valueAt(told, "messages", index, "picture"))])
         expect(pictures[0]).toBe(pngUrl([20, 90, 160]))
         expect(pictures[1]).toMatch(/^data:image\/png;base64,/)
+        await sim.close()
+    })
+
+    it("lets the bot fetch an old picture and send it again, to the bot alone", async () => {
+        const { sim, world } = await build()
+        await loadOldChat(world)
+        const bot = telegramBot(sim)
+        const chat_id = sampleChatId(sim)
+        const file_id = valueAt(sampleBot(sim), "chats", 0, "messages", 1, "photo", "fileId")
+
+        const file = await bot.call("getFile", { file_id })
+        const path = String(valueAt(file.json, "result", "file_path"))
+        const bytes = await sim.call("GET", `/file${bot.path(path)}`)
+        const again = await bot.call("sendPhoto", { chat_id, photo: file_id, caption: "ALPHA picture" })
+        const asDocument = await bot.call("sendDocument", { chat_id, document: file_id })
+
+        expect(file.json).toMatchObject({ ok: true, result: { file_id, file_path: "photos/sim_tgf_old_2.jpg" } })
+        expect(bytes.status).toBe(200)
+        expect(bytes.text).toBe(pngBytes().toString("utf8"))
+        expect(valueAt(again.json, "result", "photo", 0, "file_id")).toBe(file_id)
+        expect(asDocument.status).toBe(400)
+        expect((await sim.call("GET", `/file${bot.path("photos/sim_tgf_old_9.jpg")}`)).status).toBe(404)
+        expect((await sim.call("GET", `/file/bot7000000001:wrong/${path}`)).status).toBe(401)
         await sim.close()
     })
 })
