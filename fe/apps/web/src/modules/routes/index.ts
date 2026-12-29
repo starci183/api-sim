@@ -1,5 +1,6 @@
 import { createI18nNavigation, type I18nNavigation } from "@starci/next-i18n/navigation"
 import { i18n } from "@/modules/i18n"
+import type { VendorId } from "@/modules/config"
 
 /** The locale-aware router, `redirect` and path of the app; it stands here and not in modules/i18n, which the proxy loads. */
 export const navigation: I18nNavigation<typeof i18n.locales, typeof i18n.localePrefix> = createI18nNavigation(i18n)
@@ -7,9 +8,50 @@ export const navigation: I18nNavigation<typeof i18n.locales, typeof i18n.localeP
 /** Every internal destination the web app links to, named once. */
 export const APP_ROUTES = {
     home: "/",
+    signin: "/auth/signin",
     signup: "/auth/signup",
     resend: "/auth/resend",
     forgot: "/auth/forgot",
     confirm: "/auth/confirm",
     reset: "/auth/reset",
+    overview: "/overview",
+    profiles: "/profiles",
+    logs: "/logs",
+    sepay: "/sepay",
+    meta: "/meta",
+    google: "/google",
+    tiktok: "/tiktok",
+    zalo: "/zalo",
 } as const
+
+/** The sign-in screens a vendor shows a person testing another app: the profile is chosen on the screen itself. */
+const VENDOR_SIGN_IN_ROUTES: Readonly<Record<string, VendorId>> = {
+    "/google/consent": "google",
+    "/meta/login": "meta",
+    "/tiktok/authorize": "tiktok",
+    "/zalo/permission": "zalo",
+}
+
+/** True for the pages that send nobody to choose a profile first, besides the front door. */
+export const isOpenRoute = (pathname: string): boolean =>
+    pathname === APP_ROUTES.home || pathname.startsWith("/auth/") || Object.hasOwn(VENDOR_SIGN_IN_ROUTES, pathname)
+
+/** The tab of a vendor page that holds its settings form. */
+export const settingsTabOf = (vendor: VendorId): string => (vendor === "sepay" ? "webhook" : "settings")
+
+/** The address of one screen of a vendor: its tabs live in the URL. */
+export const vendorTabHref = (vendor: VendorId, tab: string): string =>
+    `${APP_ROUTES[vendor]}?tab=${encodeURIComponent(tab)}`
+
+/** A path of this origin that may be returned to after signing in, or the overview for anything else. */
+export const safeNextPath = (next: string | undefined): string => {
+    const isPath = next !== undefined && /^\/(?![/\\])[^\\]*$/.test(next)
+    const path = next?.split("?", 1)[0]
+    return isPath && path !== APP_ROUTES.home && path !== APP_ROUTES.signin ? next : APP_ROUTES.overview
+}
+
+/** The profiles page, remembering where the reader was going. */
+export const profilesHref = (next: string): string => `${APP_ROUTES.profiles}?next=${encodeURIComponent(next)}`
+
+/** The sign-in page, remembering where the reader was going. */
+export const signInHref = (next: string): string => `${APP_ROUTES.signin}?next=${encodeURIComponent(next)}`

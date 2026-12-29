@@ -1,0 +1,30 @@
+schema: 2
+kind: block
+title: Thanh trên
+area: frame
+source: fe/apps/web/src/components/blocks/SiteBar
+at: /
+purpose: Người dùng chuyển giữa các hãng và thấy mình đang là hồ sơ nào.
+parts:
+  nav:
+    title: Lối đi các trang
+    component: TopBar
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  account:
+    title: Hồ sơ đang dùng
+    actions: [Đổi hồ sơ, Thoát hồ sơ]
+    component: DropdownMenu
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  chosen:
+    title: Đã chọn hồ sơ
+    has: [nav, account]
+    loading: false
+  anonymous:
+    title: Chưa chọn hồ sơ
+    has: [nav]
+    loading: false
+considered: []
+review: null

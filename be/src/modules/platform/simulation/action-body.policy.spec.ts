@@ -1,0 +1,48 @@
+import { Test } from "@nestjs/testing"
+import { ACTION_BODY_LIMIT_BYTES, isActionRequest } from "./action-body.policy"
+import { PICTURE_MAX_URL_LENGTH } from "./picture.policy"
+
+const SUBJECT: unique symbol = Symbol("simulation.action-body.policy")
+
+/** The function under test. */
+interface Subject {
+    readonly isActionRequest: typeof isActionRequest
+}
+
+/** The policy, resolved through a testing module. */
+const build = async () => {
+    const moduleRef = await Test.createTestingModule({
+        providers: [{ provide: SUBJECT, useValue: { isActionRequest } }],
+    }).compile()
+    return moduleRef.get<Subject>(SUBJECT)
+}
+
+describe("the action door", () => {
+    it("is a POST to a vendor and an action under _sim, whatever the case, final slash and query", async () => {
+        const subject = await build()
+
+        for (const url of ["/_sim/zalo/messages", "/_SIM/meta/sendMessage/?x=1", "/_sim/zalo/follow?a=/b/c"])
+            expect(subject.isActionRequest("POST", url)).toBe(true)
+    })
+
+    it("is no other method, root or depth, and no missing part", async () => {
+        const subject = await build()
+        const calls: ReadonlyArray<readonly [string | undefined, string | undefined]> = [
+            ["PUT", "/_sim/zalo/messages"],
+            [undefined, "/_sim/zalo/messages"],
+            ["POST", undefined],
+            ["POST", ""],
+            ["POST", "/_sim/reset"],
+            ["POST", "/_sim/deliveries/1/replay"],
+            ["POST", "/_sim//messages"],
+            ["POST", "/_sim/zalo//"],
+            ["POST", "/api/zalo/messages"],
+        ]
+
+        expect(calls.filter(([method, url]) => subject.isActionRequest(method, url))).toEqual([])
+    })
+
+    it("has room for a data URL of a one megabyte picture", () => {
+        expect(ACTION_BODY_LIMIT_BYTES).toBeGreaterThan(PICTURE_MAX_URL_LENGTH)
+    })
+})

@@ -1,0 +1,133 @@
+import { Injectable } from "@nestjs/common"
+import { InjectClock, type Clock } from "@modules/platform/clock"
+import { findSecrets, maskHeaders, maskText } from "./masking.policy"
+import type { SimulationHeaders, SimulationLogEntry } from "./simulation.contracts"
+import { SimulationStoreService } from "./simulation-store.service"
+import { VendorRegistryService } from "./vendor-registry.service"
+
+const CAPACITY = 2000
+const BODY_LIMIT = 20_000
+const REMEMBERED = 500
+const DEFAULT_LIMIT = 100
+const TEXT_TYPE = /json|text|urlencoded|xml|javascript|multipart|^$/i
+
+/** A line before it is numbered and masked; bodies are still bytes. */
+export interface LogDraft extends Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "responseBody"> {
+    /** The request body as received, not yet masked. */
+    readonly requestBody: string | Buffer
+    /** The answer body as sent or received, not yet masked. */
+    readonly responseBody: string | Buffer
+}
+
+/** Which lines to read. */
+export interface LogQuery {
+    /** Only lines of this vendor. */
+    readonly vendor?: string
+    /** Only lines of this kind. */
+    readonly kind?: SimulationLogEntry["kind"]
+    /** Only lines after this sequence, oldest first; without it the newest lines. */
+    readonly after?: number
+    /** The most lines to answer; 100 when absent. */
+    readonly limit?: number
+}
+
+/** The lines and the sequence to ask after next time. */
+export interface LogPage {
+    /** The matching lines, the oldest first. */
+    readonly entries: ReadonlyArray<SimulationLogEntry>
+    /** The sequence to send as `after` on the next read. */
+    readonly last: number
+}
+
+const textOf = (body: string | Buffer, headers: SimulationHeaders): string => {
+    if (typeof body === "string") return body
+    return TEXT_TYPE.test(headers["content-type"] ?? "") ? body.toString("utf8") : `[${body.length} bytes]`
+}
+
+@Injectable()
+/** The last lines of what happened. Every secret is masked here, so no caller can forget to. */
+export class SimulationLogService {
+    private readonly lines: Array<SimulationLogEntry> = []
+    private readonly seen = new Set<string>()
+    private sequence = 0
+
+    constructor(
+        @InjectClock() private readonly clock: Clock,
+        private readonly store: SimulationStoreService,
+        private readonly registry: VendorRegistryService,
+    ) {}
+
+    /** Adds one line. */
+    add(draft: LogDraft): void {
+        const requestBody = textOf(draft.requestBody, draft.requestHeaders)
+        const responseBody = textOf(draft.responseBody, draft.responseHeaders)
+        const secrets = this.secretsOf(
+            [draft.requestHeaders, draft.responseHeaders],
+            [draft.target, requestBody, responseBody, draft.signedText ?? ""],
+        )
+        const clean = (text: string): string => maskText(text, secrets).slice(0, BODY_LIMIT)
+        this.sequence += 1
+        this.lines.push({
+            ...draft,
+            sequence: this.sequence,
+            at: this.clock.now().toISOString(),
+            target: clean(draft.target),
+            requestHeaders: maskHeaders(draft.requestHeaders, secrets),
+            requestBody: clean(requestBody),
+            responseHeaders: maskHeaders(draft.responseHeaders, secrets),
+            responseBody: clean(responseBody),
+            signedText: draft.signedText === null ? null : clean(draft.signedText),
+        })
+        if (this.lines.length > CAPACITY) this.lines.shift()
+    }
+
+    /** Adds the line of one change made through the control API or a screen. */
+    control(vendor: string, method: string, target: string, input: unknown): void {
+        this.add({
+            vendor,
+            kind: "control",
+            method,
+            target,
+            status: 200,
+            durationMs: 0,
+            mode: "normal",
+            requestHeaders: {},
+            requestBody: JSON.stringify(input) ?? "",
+            responseHeaders: {},
+            responseBody: "",
+            signedText: null,
+            deliveryId: null,
+            failure: null,
+        })
+    }
+
+    /** A text with every known secret masked, for what is shown outside the log. */
+    mask(text: string): string {
+        return maskText(text, this.secretsOf([], [text]))
+    }
+
+    /** The lines a reader asks for. */
+    read(query: LogQuery): LogPage {
+        const matching = this.lines.filter(
+            (line) =>
+                (query.vendor === undefined || line.vendor === query.vendor) &&
+                (query.kind === undefined || line.kind === query.kind) &&
+                line.sequence > (query.after ?? 0),
+        )
+        const limit = query.limit ?? DEFAULT_LIMIT
+        const entries = query.after === undefined ? matching.slice(-limit) : matching.slice(0, limit)
+        const cut = query.after !== undefined && matching.length > entries.length
+        return { entries, last: cut ? (entries.at(-1)?.sequence ?? this.sequence) : this.sequence }
+    }
+
+    /** The secrets of the settings of every vendor, those of this exchange, and those seen before. */
+    private secretsOf(headers: ReadonlyArray<SimulationHeaders>, texts: ReadonlyArray<string>): Array<string> {
+        for (const secret of findSecrets(headers, texts)) this.seen.add(secret)
+        for (const old of [...this.seen].slice(0, Math.max(0, this.seen.size - REMEMBERED))) this.seen.delete(old)
+        const configured = this.registry.all().flatMap((vendor) => {
+            const { values } = this.store.vendor(vendor.id).settings
+            return vendor.settings.filter((field) => field.kind === "secret").map((field) => values[field.key] ?? "")
+        })
+        return [...this.seen, ...configured]
+    }
+}

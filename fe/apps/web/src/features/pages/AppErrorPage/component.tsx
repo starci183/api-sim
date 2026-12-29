@@ -1,3 +1,4 @@
+import type { ReactElement } from "react"
 import { ErrorNotice } from "@/components/composites/ErrorNotice"
 import { APP_ROUTES } from "@/modules/routes"
 
@@ -23,6 +24,6 @@ export type AppErrorPageBaseProps = {
 }
 
 /** Draw the failure of the locale segment as the page-level empty state: home as the primary, retry as the secondary. */
-export const AppErrorPageBase = (props: AppErrorPageBaseProps) => (
+export const AppErrorPageBase = (props: AppErrorPageBaseProps): ReactElement => (
     <ErrorNotice {...props.props} homeHref={APP_ROUTES.home} onRetry={props.on.retry} />
 )

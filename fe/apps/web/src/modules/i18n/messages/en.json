@@ -1,16 +1,261 @@
 {
   "app": {
-    "title": "api-sim",
+    "landing": {
+      "brand": "api-sim",
+      "title": "A tool to test APIs and webhooks",
+      "description": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data, to test the APIs and webhooks of your app.",
+      "lead": "Simulates SePay, Facebook, Google, TikTok and Zalo with sample data.",
+      "open": "Open the tool",
+      "readDocs": "Read the docs",
+      "header": {
+        "label": "Header",
+        "navigation": "Links",
+        "docs": "Docs",
+        "github": "GitHub",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "menu": "Menu",
+        "back": "Back"
+      },
+      "footer": {
+        "label": "Footer",
+        "notice": "An independent tool, not part of those vendors. Do not enter real passwords or keys.",
+        "license": "MIT license"
+      },
+      "samples": {
+        "label": "Five vendors",
+        "tabs": "Choose a vendor",
+        "previous": "Previous vendors",
+        "next": "Next vendors",
+        "can": "You can test",
+        "address": "Address to call",
+        "received": "Webhook your app receives",
+        "noBody": "No body, as with real Google.",
+        "capabilities": {
+          "sepay": "Money-in and money-out notices; transaction and account lists",
+          "meta": "Sign-in, messages, comments, posts, lead forms; notices of new messages, comments and leads",
+          "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
+          "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
+          "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows"
+        }
+      }
+    },
+    "title": "API simulator",
     "shell": {
-      "brand": "api-sim"
+      "brand": "api-sim",
+      "warning": "SIMULATION: not the vendor's real page",
+      "overview": "Overview",
+      "logs": "Log",
+      "profiles": "Profiles",
+      "more": "More",
+      "chooseProfile": "Choose a profile",
+      "switchProfile": "Switch profile",
+      "signOut": "Sign out",
+      "needProfile": "Choose a profile first, taking you to Profiles",
+      "needSignIn": "Sign in first, going to the sign-in page"
+    },
+    "code": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyError": "Could not copy"
+    },
+    "modes": {
+      "normal": "Normal",
+      "duplicate": "Duplicate",
+      "slow": "10 s slow",
+      "error": "Error 500",
+      "expired": "Token expired"
+    },
+    "overview": {
+      "title": "Overview",
+      "stepsTitle": "Connect your app in 3 steps",
+      "steps": {
+        "address": "In your app, point the vendor's base URL at an address below, or use the origins map.",
+        "webhook": "Open the vendor's Settings tab, fill in the webhook address and copy the test keys.",
+        "try": "Try it on the vendor screen and read each request in the Log."
+      },
+      "vendorsTitle": "Vendors",
+      "originsTitle": "Origins map",
+      "originsHint": "Real hosts and the local address that replaces each.",
+      "address": "Address",
+      "mode": "Mode",
+      "webhook": "Webhook",
+      "webhookMissing": "Not set",
+      "open": "Open {name}",
+      "empty": "No vendors"
+    },
+    "workspace": {
+      "tabs": "Vendor screens",
+      "screens": {
+        "settings": "Settings"
+      },
+      "empty": "This screen has no content yet"
+    },
+    "webhook": {
+      "title": "No webhook address yet",
+      "description": "Nothing can be sent to your app.",
+      "action": "Set the address"
+    },
+    "settings": {
+      "title": "Settings",
+      "webhookLabel": "Webhook address",
+      "webhookHint": "Where your app receives webhooks, such as http://127.0.0.1:3000/webhook",
+      "badUrl": "The address must start with http:// or https://",
+      "save": "Save",
+      "saved": "Saved",
+      "toggleHint": "On or off",
+      "show": "Show",
+      "hide": "Hide",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyError": "Could not copy",
+      "empty": "Nothing to set"
+    },
+    "controls": {
+      "title": "Controls",
+      "mode": "Mode",
+      "scope": "Applies",
+      "once": "Next time only",
+      "keep": "Until changed",
+      "errorKind": "Kind of 500",
+      "errorKinds": {
+        "before": "Nothing done",
+        "after": "Done, then fails"
+      },
+      "remaining": "{count} left",
+      "speed": "Retry speed",
+      "speedReal": "Real",
+      "speedFast": "60 times faster",
+      "time": "Simulated time: {time}",
+      "timeUnknown": "Simulated time: reading",
+      "forwardHour": "Forward 1 h",
+      "forwardDay": "Forward 24 h",
+      "customHours": "Hours to move",
+      "forward": "Move",
+      "restore": "Back to real time",
+      "reset": "Reset data",
+      "resetTitle": "Reset this vendor's data?",
+      "resetDescription": "Its test data and log go back to the start. This cannot be undone.",
+      "cancel": "Cancel",
+      "empty": "Unknown vendor",
+      "spoiled": "The tokens in use were spoiled. Your app can get new ones."
+    },
+    "log": {
+      "title": "Log",
+      "empty": "Nothing yet",
+      "replay": "Send again now",
+      "filterVendor": "Vendor",
+      "filterKind": "Kind",
+      "allVendors": "All vendors",
+      "allKinds": "All kinds",
+      "kinds": {
+        "api": "API",
+        "webhook": "Webhook",
+        "control": "Control"
+      },
+      "noStatus": "no status",
+      "duration": "{ms} ms",
+      "mode": "Mode",
+      "deliveryState": "Webhook",
+      "states": {
+        "waiting": "Waiting to retry",
+        "sending": "Sending",
+        "delivered": "Delivered",
+        "failed": "Failed"
+      },
+      "tries": "Tries",
+      "nextTry": "Next try (simulated)",
+      "schedule": "Retry schedule",
+      "scheduleGuess": "The vendor publishes none; this is the simulator's own guess",
+      "failures": {
+        "status": "Your app answered an error status",
+        "body": "The answer body was not accepted",
+        "timeout": "Your app answered too late",
+        "connection": "Could not connect to your app",
+        "refused": "The simulator does not send to this address"
+      },
+      "blocks": {
+        "requestHeaders": "Request headers",
+        "requestBody": "Request body",
+        "signedText": "Signed text",
+        "responseHeaders": "Response headers",
+        "responseBody": "Response body"
+      }
+    },
+    "profiles": {
+      "pageTitle": "Profiles",
+      "intro": "Choose who you are. That person messages, comments and pays on the screens. There is no password.",
+      "title": "Your profiles",
+      "choose": "Choose",
+      "current": "In use",
+      "create": "New profile",
+      "edit": "Edit",
+      "remove": "Delete",
+      "menu": "Actions for",
+      "empty": "No profiles yet",
+      "save": "Save",
+      "close": "Close",
+      "createTitle": "New profile",
+      "editTitle": "Edit profile",
+      "removeTitle": "Delete {name}?",
+      "removeDescription": "It leaves every vendor. This cannot be undone.",
+      "cancel": "Cancel",
+      "name": "Name",
+      "email": "Email name",
+      "emailEnding": "The email ends with {ending}",
+      "phone": "Made-up phone number",
+      "color": "Avatar colour",
+      "colors": {
+        "teal": "Teal",
+        "blue": "Blue",
+        "violet": "Violet",
+        "pink": "Pink",
+        "red": "Red",
+        "orange": "Orange",
+        "amber": "Amber",
+        "green": "Green"
+      },
+      "errors": {
+        "name": "Enter a name, 60 characters at most",
+        "email": "Lower-case letters, digits and . _ + - only",
+        "phone": "0 or 84, then 9 digits"
+      }
+    },
+    "loading": {
+      "message": "Loading"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "This address is not part of the simulator.",
+      "home": "Back to Overview"
+    },
+    "errors": {
+      "page": {
+        "title": "Something went wrong",
+        "description": "This page could not be shown.",
+        "home": "Back to Overview",
+        "retry": "Try again"
+      },
+      "global": {
+        "title": "The application stopped",
+        "description": "Try again or go back to Overview.",
+        "home": "Back to Overview",
+        "retry": "Try again"
+      }
+    },
+    "status": {
+      "forbidden": "The simulator refused this request",
+      "error": "The control API did not answer",
+      "retry": "Try again"
     },
     "home": {
-      "title": "Home",
+      "title": "Sign in",
       "signup": "Create an account",
-      "forgot": "Forgot your password?"
+      "forgot": "Forgot your password?",
+      "resend": "Send the confirmation again"
     },
     "signIn": {
-      "title": "Sign in",
+      "title": "Simulator account",
       "email": "Email",
       "password": "Password",
       "submit": "Continue",
@@ -27,44 +272,6 @@
       "working": "Signing out",
       "failed": "You are still signed in"
     },
-    "toast": {
-      "unauthorizedTitle": "Not signed in",
-      "unauthorizedDescription": "Sign in to continue.",
-      "defaultSuccess": "The change was saved",
-      "defaultError": "That did not go through",
-      "defaultHint": "Try again in a few minutes.",
-      "region": "Notifications",
-      "dismiss": "Close the notification",
-      "more": "{count, plural, one {+# more notification} other {+# more notifications}}"
-    },
-    "loading": {
-      "message": "Loading"
-    },
-    "notFound": {
-      "title": "Page not found",
-      "description": "The address you opened does not exist or has moved.",
-      "home": "Back to the home page"
-    },
-    "errors": {
-      "page": {
-        "title": "Something went wrong",
-        "description": "Something went wrong while showing this page. You can try again or go back to the home page.",
-        "home": "Back to the home page",
-        "retry": "Try again"
-      },
-      "global": {
-        "title": "The application could not continue",
-        "description": "The application could not continue. You can try again or go back to the home page.",
-        "home": "Back to the home page",
-        "retry": "Try again"
-      }
-    },
-    "guide": {
-      "open": "View guide",
-      "title": "Getting started",
-      "description": "Sign in to use the application. You can close this guide and open it again at any time.",
-      "close": "Close"
-    },
     "emailAuth": {
       "name": "Full name (optional)",
       "email": "Email",
@@ -77,19 +284,19 @@
         "title": "Create an account",
         "description": "Choose a password of at least 8 characters. We email a link to confirm your address.",
         "submit": "Create account",
-        "done": "Check your inbox: we sent a link to confirm your email."
+        "done": "The confirmation mail is in the Mailpit test mailbox on this computer. Open it and follow the link."
       },
       "resend": {
         "title": "Confirm your email again",
         "description": "Enter your address and we email a new confirmation link if the account is waiting for one.",
         "submit": "Send the link",
-        "done": "If that address is waiting for confirmation, a new link is on its way."
+        "done": "If that address is waiting for confirmation, a new mail goes to the Mailpit test mailbox on this computer."
       },
       "forgot": {
         "title": "Forgot your password",
         "description": "Enter your address and we email a link to choose a new password.",
         "submit": "Send the link",
-        "done": "If that address has an account, a reset link is on its way."
+        "done": "If that address has an account, a reset mail goes to the Mailpit test mailbox on this computer."
       },
       "reset": {
         "title": "Choose a new password",
@@ -109,6 +316,114 @@
         "link": "The link is invalid or has expired. Request a new one.",
         "tooMany": "Too many attempts. Try again later.",
         "unavailable": "This is unavailable. Try again shortly."
+      },
+      "toMailbox": "Open the Mailpit test mailbox"
+    },
+    "toast": {
+      "unauthorizedTitle": "Not signed in",
+      "unauthorizedDescription": "Sign in to continue.",
+      "defaultSuccess": "The change was saved",
+      "defaultError": "That did not go through",
+      "defaultHint": "Try again in a few minutes.",
+      "region": "Notifications",
+      "dismiss": "Close the notification",
+      "more": "{count, plural, one {+# more notification} other {+# more notifications}}"
+    },
+    "consent": {
+      "request": "Request id: {id}",
+      "noRequest": "This address has no request id",
+      "titles": {
+        "google": "Sign in with Google",
+        "meta": "Log in with Facebook",
+        "tiktok": "Authorize TikTok",
+        "zalo": "Zalo permission"
+      }
+    }
+  },
+  "vendors": {
+    "sepay": {
+      "fields": {
+        "apiToken": "API token",
+        "authMode": "Webhook authentication",
+        "webhookApiKey": "Webhook API key",
+        "webhookSecret": "Webhook secret key",
+        "eventType": "Transactions sent",
+        "codePrefix": "Payment code prefix",
+        "skipWithoutCode": "Skip without a payment code",
+        "retryOnServerError": "Retry on a server error"
+      },
+      "choices": {
+        "authMode": {
+          "none": "None",
+          "apikey": "API key",
+          "hmac": "HMAC-SHA256 signature"
+        },
+        "eventType": {
+          "all": "All",
+          "in": "Money in",
+          "out": "Money out"
+        }
+      },
+      "screens": {
+        "transactions": "Transactions",
+        "transfer": "Transfer",
+        "webhook": "Webhook"
+      }
+    },
+    "meta": {
+      "fields": {
+        "appId": "App ID",
+        "appSecret": "App secret",
+        "verifyToken": "Verify token",
+        "pageToken": "Page token",
+        "instagramCommentId": "Instagram comment id field"
+      },
+      "choices": {
+        "instagramCommentId": {
+          "id": "id",
+          "comment_id": "comment_id"
+        }
+      },
+      "screens": {
+        "messenger": "Messenger",
+        "page": "Page",
+        "instagram": "Instagram"
+      }
+    },
+    "google": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret"
+      },
+      "screens": {
+        "calendar": "Calendar",
+        "sheets": "Sheets",
+        "drive": "Drive"
+      }
+    },
+    "tiktok": {
+      "fields": {
+        "clientKey": "Client key",
+        "clientSecret": "Client secret",
+        "audited": "App passed the audit",
+        "autoFinish": "Finish publishing automatically"
+      },
+      "screens": {
+        "profile": "Profile",
+        "publishes": "Publishes",
+        "connected": "Connected apps"
+      }
+    },
+    "zalo": {
+      "fields": {
+        "appId": "App ID",
+        "appSecret": "App secret key",
+        "oaSecretKey": "OA secret key",
+        "signaturePrefix": "Signature prefix"
+      },
+      "screens": {
+        "chat": "Chat",
+        "templates": "Templates"
       }
     }
   }

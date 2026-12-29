@@ -13,6 +13,13 @@ import { IdsModule } from "@modules/platform/ids"
 import { HTTP_ERROR_KINDS, HTTP_MESSAGES, HttpModule } from "@modules/platform/http"
 import { LoggingModule } from "@modules/platform/logging"
 import { RetryModule } from "@modules/platform/retry"
+import { SIMULATION_ERROR_KINDS, SIMULATION_MESSAGES, SimulationModule } from "@modules/platform/simulation"
+import { SEPAY_ERROR_KINDS, SEPAY_MESSAGES, SEPAY_VENDOR } from "@modules/domain/sepay"
+import { META_ERROR_KINDS, META_MESSAGES, META_VENDOR } from "@modules/domain/meta"
+import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/domain/tiktok"
+import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
+import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
 
 /**
@@ -28,7 +35,20 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
     HttpModule.register({ isGlobal: true, ...options.http }),
     I18nModule.register({
         isGlobal: true,
-        bundles: [HTTP_MESSAGES, ERRORS_MESSAGES, HTTP_SECURITY_MESSAGES, IDENTITY_MESSAGES],
+        bundles: [
+            HTTP_MESSAGES,
+            ERRORS_MESSAGES,
+            HTTP_SECURITY_MESSAGES,
+            IDENTITY_MESSAGES,
+            SIMULATION_MESSAGES,
+            // One per vendor, in the order of `vendors` below.
+            SEPAY_MESSAGES,
+            META_MESSAGES,
+            TIKTOK_MESSAGES,
+            GOOGLE_MESSAGES,
+            ZALO_MESSAGES,
+            SIGNUP_ACCESS_MESSAGES,
+        ],
     }),
     ErrorsModule.register({
         isGlobal: true,
@@ -39,6 +59,13 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             HTTP_SECURITY_ERROR_KINDS,
             IDENTITY_ERROR_KINDS,
             PASSPORT_ERROR_KINDS,
+            SIMULATION_ERROR_KINDS,
+            SEPAY_ERROR_KINDS,
+            META_ERROR_KINDS,
+            TIKTOK_ERROR_KINDS,
+            GOOGLE_ERROR_KINDS,
+            ZALO_ERROR_KINDS,
+            SIGNUP_ACCESS_ERROR_KINDS,
         ],
     }),
     CqrsModule.register({ isGlobal: true }),
@@ -49,5 +76,11 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
     DatabaseModule.register({
         isGlobal: true,
         connections: [{ ...options.database, entities: CORE_ENTITIES }],
+    }),
+    // Every vendor of the simulator, in the order of its port; each brings its kinds and messages above.
+    SimulationModule.register({
+        isGlobal: true,
+        ...options.simulation,
+        vendors: [SEPAY_VENDOR, META_VENDOR, GOOGLE_VENDOR, TIKTOK_VENDOR, ZALO_VENDOR],
     }),
 ]

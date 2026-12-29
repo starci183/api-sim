@@ -1,0 +1,7 @@
+{
+    "areas": ["landing"],
+    "pages": {
+        "landing/home": { "status": "drafted", "board": "https://claude.ai/artifact/4YpSFRQ2MS9knUvvJ3uCVB" },
+        "landing/home-google": { "status": "drafted", "board": "https://claude.ai/artifact/4YpSFRQ2MS9knUvvJ3uCVB" }
+    }
+}

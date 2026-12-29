@@ -1,0 +1,13 @@
+{"data":{},"findings":[],"hash":"a5dde1e41f8b9e017145021fe9485eaa8b9389d11a83cf174bab83ce5ff69832","path":".starcistacks/prod/app/README.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"bfabbcffac7ec5dfdffe7b730dc966402e9f6e6f5803cfde82fbfdd876168e90","path":".starcistacks/prod/app/environment.json","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"f5e113ac3c5d926182928c61d6df8a960e3f62c6d447f7adc299fb0646aab142","path":".starcistacks/prod/app/infra/swarm/owner-actions.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"4fc71bb58a56faff5ec144ea4438b8297636009df163537c20d78d61d11f4cf7","path":".starcistacks/prod/app/infra/swarm/recovery/restore-proof.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"3fa52a705b41276ee084a1ece97307fa0a0bd1fc1c72b021367f48d0958859f4","path":".starcistacks/prod/app/infra/swarm/releases/current.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"5aa8c1c0cd70efd4e35d0c3d978717be349c05d7e7109e7acdfa20360d46b091","path":".starcistacks/prod/app/infra/swarm/releases/images.lock.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"f5b852cb9e54cf34e6e836b6e0748fbe01e8b9f3386fa98e0ce197c401d3c8ad","path":".starcistacks/prod/app/infra/swarm/releases/previous.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"ab297f6d2cf79e07bb01472c93d1aa2ad921ecdfb2db4066e25751a1b37606ea","path":".starcistacks/prod/app/infra/swarm/stack.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e3ec8b28b7b0565ceb9a939e2126d4a1f78341948a8d5c09120b0a1b7f6a2084","path":".starcistacks/prod/app/runtime/env/KEYS.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"17ade9e6c726dcd751af5d85aa13d0bc448bc0b1e55f4036f1e1b2a43873f64d","path":".starcistacks/prod/app/seeds/data/.gitkeep","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"17ade9e6c726dcd751af5d85aa13d0bc448bc0b1e55f4036f1e1b2a43873f64d","path":".starcistacks/prod/app/seeds/files/.gitkeep","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"7ba371791de8baee5050a95e20c189b8997e0688c811fa051c2786512fbc13ef","path":".starcistacks/prod/app/seeds/seeds.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"17ade9e6c726dcd751af5d85aa13d0bc448bc0b1e55f4036f1e1b2a43873f64d","path":".starcistacks/prod/app/seeds/sql/.gitkeep","step":"file-rules","under":"268530574616a3da"}

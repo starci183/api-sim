@@ -4,10 +4,18 @@ import { ACCESS_TOKEN_VERIFIER } from "@modules/domain/identity"
 import { OWN_TOKEN_VERIFIER } from "@modules/integrations/passport"
 import { OBJECT_STORAGE } from "@modules/integrations/object-storage"
 
+/** One token the proof replaces, and its double. */
+export interface WiringOverride {
+    /** The injection token replaced. */
+    readonly token: unknown
+    /** The double bound to it. */
+    readonly value: unknown
+}
+
 /** What a wiring proof hands the compiled root: public options and the infrastructure doubles. */
 export interface WiringProof {
     readonly options: Readonly<Record<string, unknown>>
-    readonly overrides: ReadonlyArray<{ readonly token: unknown; readonly value: unknown }>
+    readonly overrides: ReadonlyArray<WiringOverride>
 }
 
 /** Compiles the real API root with public configuration and explicit infrastructure doubles. */
@@ -38,6 +46,7 @@ export const buildWiringProof = (): WiringProof => ({
             cookie: { name: "refresh_token" },
             budget: { loginAttempts: 10, resetAttempts: 5, windowMs: 900000 },
         },
+        signupAccess: {},
         objectStorage: {
             endpoint: "https://storage.fixture.example",
             region: "us-east-1",
@@ -56,6 +65,18 @@ export const buildWiringProof = (): WiringProof => ({
             defaultLanguage: "en",
             confirmTtlSeconds: 86400,
             resetTtlSeconds: 3600,
+        },
+        // Port 0 gives each vendor a free port, and no state is written.
+        simulation: {
+            listen: "127.0.0.1",
+            publicHost: "127.0.0.1",
+            vendorBasePort: 0,
+            dataDir: null,
+            uiOrigin: "https://app.fixture.example",
+            webhookHosts: [],
+            version: "0.0.0",
+            slowDelayMs: 0,
+            saveDelayMs: 0,
         },
     },
     overrides: [

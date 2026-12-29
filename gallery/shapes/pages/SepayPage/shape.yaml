@@ -1,0 +1,41 @@
+schema: 2
+kind: page
+title: SePay
+area: vendors
+source: fe/apps/web/src/features/pages/SepayPage
+at: /sepay
+purpose: Người tích hợp đặt webhook, chỉnh cách giả lập và xem nhật ký của SePay.
+parts:
+  tabs:
+    title: Các màn hình của hãng
+    place: frame
+    component: Page
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  window:
+    title: Cửa sổ của hãng
+    place: open
+    component: Section
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  controls:
+    title: Thanh điều khiển
+    place: accordion
+    answer: Chế độ đang dùng
+    component: Disclosure
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  log:
+    title: Nhật ký của hãng
+    place: accordion
+    answer: Các lời gọi gần nhất
+    component: Disclosure
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Trang
+    has: [tabs, window, controls, log]
+    loading: true
+considered: []
+review: null

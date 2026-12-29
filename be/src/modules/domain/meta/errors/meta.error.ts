@@ -1,0 +1,51 @@
+import { DomainError, type ErrorKind } from "@modules/platform/errors"
+
+/** Every refusal the simulated Graph API answers with. */
+export enum MetaErrorCode {
+    /** The token ran out or was invalidated. */
+    TokenExpired = "META_TOKEN_EXPIRED",
+    /** No token, or one the simulator never gave. */
+    TokenInvalid = "META_TOKEN_INVALID",
+    /** The object does not exist or cannot be loaded. */
+    MissingObject = "META_MISSING_OBJECT",
+    /** A parameter is missing or wrong. */
+    Parameter = "META_PARAMETER",
+    /** The customer last wrote more than 24 hours ago. */
+    OutsideWindow = "META_OUTSIDE_WINDOW",
+    /** The customer blocked the Page. */
+    Blocked = "META_BLOCKED",
+    /** The token may not do this. */
+    Permission = "META_PERMISSION",
+    /** Too many calls of the app. */
+    AppRate = "META_APP_RATE",
+    /** Too many calls with the token of one Page. */
+    PageRate = "META_PAGE_RATE",
+    /** Too many messages of one Page. */
+    CallRate = "META_CALL_RATE",
+    /** The comment already has its one private reply. */
+    AlreadyReplied = "META_ALREADY_REPLIED",
+    /** The Instagram container is not ready to be published. */
+    MediaNotReady = "META_MEDIA_NOT_READY",
+    /** The body of a control action is wrong. */
+    ActionInput = "META_ACTION_INPUT",
+}
+
+/** How each code travels inside the engine; the wire shape is in `errors.policy`. */
+export const META_ERROR_KINDS: Record<MetaErrorCode, ErrorKind> = {
+    [MetaErrorCode.TokenExpired]: "forbidden",
+    [MetaErrorCode.TokenInvalid]: "forbidden",
+    [MetaErrorCode.MissingObject]: "not-found",
+    [MetaErrorCode.Parameter]: "invalid",
+    [MetaErrorCode.OutsideWindow]: "forbidden",
+    [MetaErrorCode.Blocked]: "forbidden",
+    [MetaErrorCode.Permission]: "forbidden",
+    [MetaErrorCode.AppRate]: "unavailable",
+    [MetaErrorCode.PageRate]: "unavailable",
+    [MetaErrorCode.CallRate]: "unavailable",
+    [MetaErrorCode.AlreadyReplied]: "invalid",
+    [MetaErrorCode.MediaNotReady]: "invalid",
+    [MetaErrorCode.ActionInput]: "invalid",
+}
+
+/** A refusal of the simulated Graph API or of a control action; `params.detail` names what was wrong. */
+export class MetaError extends DomainError<MetaErrorCode> {}

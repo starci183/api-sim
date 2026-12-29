@@ -1,0 +1,62 @@
+import type { VendorId } from "./vendors"
+
+/** The name on each tab: short, so the five stand on one strip. A name is never a translation. */
+export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
+    sepay: "SePay",
+    meta: "Facebook",
+    google: "Google",
+    tiktok: "TikTok",
+    zalo: "Zalo",
+}
+
+/**
+ * One shortened webhook of each vendor, as the simulator sends it: the header names and body fields are those of
+ * `be/src/modules/domain/<vendor>`, the ids and signatures are invented. All have the same number of lines, so the panel
+ * keeps its height when the tab changes; Google's ends with the sentence that it has no body, in the reader's language.
+ */
+export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> = {
+    sepay: [
+        "authorization: Apikey sim_…",
+        "{",
+        '  "id": 92704,',
+        '  "transferType": "in",',
+        '  "transferAmount": 250000,',
+        '  "content": "DH1042"',
+        "}",
+    ],
+    meta: [
+        "x-hub-signature-256: sha256=9f2c…",
+        "{",
+        '  "object": "page",',
+        '  "entry": [{ "messaging": [{',
+        '    "sender": { "id": "2410…" },',
+        '    "message": { "text": "Xin chao" }',
+        "  }] }] }",
+    ],
+    google: [
+        "x-goog-channel-id: lich-hen",
+        "x-goog-channel-token: sim_…",
+        "x-goog-resource-id: 7Kq…",
+        "x-goog-resource-state: exists",
+        "x-goog-message-number: 2",
+        "",
+    ],
+    tiktok: [
+        "tiktok-signature: t=1767…,s=5d41…",
+        "{",
+        '  "client_key": "sim_ck_…",',
+        '  "event": "video.publish.completed",',
+        '  "user_openid": "a81f…",',
+        String.raw`  "content": "{\"share_id\":\"v_…\"}"`,
+        "}",
+    ],
+    zalo: [
+        "x-zevent-signature: mac=3a7b…",
+        "{",
+        '  "app_id": "sim_za_…",',
+        '  "sender": { "id": "5102…" },',
+        '  "message": { "text": "Xin chao" },',
+        '  "event_name": "user_send_text"',
+        "}",
+    ],
+}

@@ -1,0 +1,77 @@
+import { simulationInputError } from "./simulation-input.mapper"
+import type { SimulationProfile } from "./simulation.contracts"
+import type { ProfileInput } from "./simulation-runtime.contracts"
+
+/** The colours of an avatar. */
+export const PROFILE_COLORS: ReadonlyArray<string> = [
+    "red",
+    "orange",
+    "amber",
+    "green",
+    "teal",
+    "blue",
+    "violet",
+    "pink",
+]
+
+const LOCAL_PART = /^[a-z0-9][a-z0-9._+-]{0,39}$/
+const PHONE = /^84\d{8,10}$/
+const NAME_MAX = 60
+
+/** The people every fresh simulator starts with; all invented. */
+export const SEED_PROFILES: ReadonlyArray<SimulationProfile> = [
+    { id: "p-an", name: "Nguyen Thi An", email: "an@example.test", phone: "84900000001", color: "teal" },
+    { id: "p-binh", name: "Tran Van Binh", email: "binh@example.test", phone: "84900000002", color: "blue" },
+    { id: "p-chi", name: "Le Minh Chi", email: "chi@example.test", phone: "84900000003", color: "violet" },
+    { id: "p-dung", name: "Pham Quoc Dung", email: "dung@example.test", phone: "84900000004", color: "orange" },
+    { id: "p-em", name: "Vo Hong Em", email: "em@example.test", phone: "84900000005", color: "pink" },
+]
+
+const nameOf = (value: string): string => {
+    const name = value.trim()
+    if (name.length < 1 || name.length > NAME_MAX)
+        throw simulationInputError(`The name must have 1 to ${NAME_MAX} characters.`)
+    return name
+}
+
+/** Only the part before `@` is kept: every address is at `example.test`. */
+const emailOf = (value: string): string => {
+    const local = value.trim().toLowerCase().split("@")[0] ?? ""
+    if (!LOCAL_PART.test(local)) throw simulationInputError("The email name may hold letters, digits and . _ + - only.")
+    return `${local}@example.test`
+}
+
+const phoneOf = (value: string): string => {
+    const digits = value.replaceAll(/[\s.+()-]/g, "").replace(/^0/, "84")
+    if (!PHONE.test(digits))
+        throw simulationInputError("The phone number must be a Vietnamese number such as 84900000001.")
+    return digits
+}
+
+const colorOf = (value: string): string => {
+    if (!PROFILE_COLORS.includes(value))
+        throw simulationInputError(`The colour must be one of: ${PROFILE_COLORS.join(", ")}.`)
+    return value
+}
+
+/** The profile after `input`: a given field is checked and replaced, a missing one stays. */
+export const withInput = (current: SimulationProfile, input: ProfileInput): SimulationProfile => ({
+    id: current.id,
+    name: input.name === undefined ? current.name : nameOf(input.name),
+    email: input.email === undefined ? current.email : emailOf(input.email),
+    phone: input.phone === undefined ? current.phone : phoneOf(input.phone),
+    color: input.color === undefined ? current.color : colorOf(input.color),
+})
+
+/** A new profile: the name is required, the rest is made up from the id's `digits`. */
+export const newProfile = (id: string, digits: number, input: ProfileInput): SimulationProfile =>
+    withInput(
+        {
+            id,
+            name: nameOf(input.name ?? ""),
+            email: `user${digits}@example.test`,
+            phone: `849${String(digits).padStart(8, "0")}`,
+            color: PROFILE_COLORS[digits % PROFILE_COLORS.length] ?? "teal",
+        },
+        input,
+    )

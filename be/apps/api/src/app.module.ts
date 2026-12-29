@@ -1,9 +1,11 @@
 import { Module, type DynamicModule } from "@nestjs/common"
 import { APP_FILTER, APP_GUARD } from "@nestjs/core"
 import { AuthGuard, CredentialGuard } from "@modules/domain/identity"
+import { SignupGuard } from "@modules/domain/signup-access"
 import { passportKit } from "@modules/integrations/passport"
 import { ErrorsFilter } from "@modules/platform/errors"
 import { OriginGuard, RateLimitGuard } from "@modules/platform/http-security"
+import { ControlOriginGuard } from "@modules/platform/simulation"
 import { platformModules } from "./compose/platform"
 import { domainModules } from "./compose/domain"
 import { systemModules } from "./compose/system"
@@ -23,7 +25,7 @@ export class AppModule {
             imports: [
                 ...platformModules(options),
                 ...integrationModules(options),
-                ...domainModules(passport.verify),
+                ...domainModules(passport.verify, options.signupAccess),
                 ...systemModules(),
                 ...apiModules(),
                 ...webhooksModules(),
@@ -35,6 +37,9 @@ export class AppModule {
                 { provide: APP_GUARD, useClass: OriginGuard },
                 { provide: APP_GUARD, useClass: CredentialGuard },
                 { provide: APP_GUARD, useClass: AuthGuard },
+                // After the four: each decides only its own doors, the control API and sign-up.
+                { provide: APP_GUARD, useClass: ControlOriginGuard },
+                { provide: APP_GUARD, useClass: SignupGuard },
             ],
         }
     }

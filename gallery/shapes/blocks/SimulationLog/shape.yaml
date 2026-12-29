@@ -1,0 +1,30 @@
+schema: 2
+kind: block
+title: Nhật ký trực tiếp
+area: log
+source: fe/apps/web/src/components/blocks/SimulationLog
+at: /logs
+purpose: Người tích hợp mở từng lời gọi để xem đầu đề, nội dung, chữ ký và lần gửi lại.
+parts:
+  filters:
+    title: Bộ lọc
+    component: Select
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  lines:
+    title: Các dòng nhật ký
+    actions: [Gửi lại ngay]
+    component: Disclosure
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  all:
+    title: Mọi hãng
+    has: [filters, lines]
+    loading: true
+  vendor:
+    title: Một hãng
+    has: [lines]
+    loading: true
+considered: []
+review: null

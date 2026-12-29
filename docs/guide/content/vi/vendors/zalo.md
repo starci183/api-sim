@@ -1,0 +1,136 @@
+# Zalo
+
+Giả lập Zalo Official Account và tin mẫu (template) của Zalo. OA mẫu `4000000000000000001` tên "Tiệm Mẫu". Hồ sơ `p-an` đã theo dõi OA và vừa nhắn.
+
+Địa chỉ trên máy: `http://127.0.0.1:4915`. Công khai: `https://zalo.api-sim.starci.org`.
+
+## Cài đặt
+
+| Khoá              | Mặc định | Ý nghĩa                                      |
+| ----------------- | -------- | -------------------------------------------- |
+| `appId`           | sinh sẵn | Id ứng dụng (`sim_za_...`)                   |
+| `appSecret`       | sinh sẵn | Gửi trong header `secret_key` (`sim_zs_...`) |
+| `oaSecretKey`     | sinh sẵn | Ký webhook (`sim_zk_...`)                    |
+| `signaturePrefix` | `true`   | Có `mac=` trước chữ ký                       |
+
+## Đăng nhập và cấp quyền
+
+`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) chuyển đến `<web>/zalo/permission?request=<id>`. Đồng ý bằng hành động `sign-in`; chuyển về có `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) đổi mã hoặc `refresh_token` lấy `access_token` (`expires_in` `90000`). Mỗi `refresh_token` chỉ dùng một lần, sống 3 tháng. API gửi token ở header `access_token`.
+
+## Endpoint
+
+| Phương thức và đường dẫn                                                                                | Việc làm                                 |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `GET /v4/oa/permission`, `POST /v4/oa/access_token`                                                     | OAuth                                    |
+| `GET /v2.0/oa/getoa`                                                                                    | Thông tin OA                             |
+| `GET /v3.0/oa/user/detail`, `GET /v3.0/oa/user/getlist`, `GET /v2.0/oa/getfollowers`                    | Người theo dõi (tham số `data` là JSON)  |
+| `POST /v3.0/oa/message/cs`                                                                              | Gửi tin tư vấn                           |
+| `POST /v2.0/oa/upload/image`, `/file`                                                                   | Tải ảnh (1 MB) và tệp (5 MB)             |
+| `GET /files/:fileId`                                                                                    | Tệp đã tải                               |
+| `POST /message/template`, `GET /message/status`, `/message/quota`, `/template/all`, `/template/info/v2` | Tin mẫu (máy `business.openapi.zalo.me`) |
+
+## Sự kiện webhook
+
+| Sự kiện                 | Khi nào               |
+| ----------------------- | --------------------- |
+| `user_send_<kind>`      | Khách nhắn            |
+| `oa_send_<kind>`        | OA nhắn               |
+| `user_seen_message`     | Khách đọc             |
+| `follow`, `unfollow`    | Theo dõi, bỏ theo dõi |
+| `user_received_message` | Tin mẫu đã đến        |
+
+Thân có `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `event_name`, `timestamp`. Tin mẫu có sẵn: `500001` (`customer_name`, `date`, `code`), `500002` (`customer_name`, `amount`); `500003` đang chờ duyệt.
+
+## Hành động
+
+Ở thời điểm viết, màn hình của hãng này chỉ có tab cài đặt. Làm các hành động dưới đây bằng API.
+
+| Hành động `POST /_sim/zalo/<tên>` | Thân                                          | Việc làm                                                             |
+| --------------------------------- | --------------------------------------------- | -------------------------------------------------------------------- |
+| `sign-in`                         | `{"requestId", "allow"}`                      | Đồng ý cấp quyền                                                     |
+| `messages`                        | `{"profileId", "kind"?, "text"?, "picture"?}` | Khách nhắn; `kind` là `text`, `image`, `sticker`, `file`, `location` |
+| `follow`                          | `{"profileId", "following"?}`                 | Theo dõi hoặc bỏ                                                     |
+| `template-delivered`              | `{"messageId"}`                               | Đánh dấu tin mẫu đã đến                                              |
+
+## Gửi ảnh thật
+
+Khách có thể gửi ảnh của bạn: trường `picture` là data URL của ảnh JPEG hoặc PNG, tối đa 1 MB. Phải đặt kèm `kind: image`. Bỏ `picture` thì giả lập dùng ảnh mẫu.
+
+```sh
+(printf '{"profileId":"p-an","kind":"image","picture":"data:image/jpeg;base64,'; base64 < photo.jpg | tr -d '\n'; printf '"}') \
+  | curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/zalo/messages \
+    -H 'content-type: application/json' -d @-
+```
+
+Webhook chỉ mang **URL** của ảnh, không mang byte:
+
+```json
+{
+  "app_id": "<appId>",
+  "user_id_by_app": "...",
+  "sender": { "id": "<user_id>" },
+  "recipient": { "id": "4000000000000000001" },
+  "message": {
+    "msg_id": "...",
+    "attachments": [
+      {
+        "type": "image",
+        "payload": { "url": "http://127.0.0.1:4915/files/<id>", "thumbnail": "http://127.0.0.1:4915/files/<id>" }
+      }
+    ]
+  },
+  "event_name": "user_send_image",
+  "timestamp": "1800000000000"
+}
+```
+
+Ứng dụng nên làm:
+
+1. Kiểm chữ ký `x-zevent-signature` trên thân thô ([cách ký](../webhooks.md#cách-ký)).
+2. Trả 200 ngay.
+3. Sau đó mới tải ảnh bằng `GET` vào URL. URL này không cần token. Giả lập chỉ giữ các ảnh mới nhất, nên hãy tải sớm.
+
+URL dùng `SIM_PUBLIC_HOST` (mặc định `127.0.0.1`). Ứng dụng chạy trong container khác có thể không với tới địa chỉ này.
+
+## Ví dụ từ token đến webhook
+
+Các lời gọi `/_sim` cần `$TOKEN`: xem [đăng nhập từ script](../control-api.md#đăng-nhập-từ-script). Endpoint của hãng chỉ dùng token của hãng.
+
+Đặt địa chỉ webhook của ứng dụng bạn trước (ở đây là cổng 3000; với Docker dùng `host.docker.internal`).
+
+```sh
+# 1. webhook
+curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/app/zalo -H 'content-type: application/json' \
+  -d '{"webhookUrl":"http://127.0.0.1:3000/webhooks/zalo"}'
+
+# 2. appId, appSecret, oaSecretKey: settings.values
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/state/zalo
+
+# 3. người dùng cấp quyền (đọc request=... trong header Location)
+curl -i "http://127.0.0.1:4915/v4/oa/permission?app_id=<appId>&redirect_uri=http://127.0.0.1:3000/callback&state=s1"
+curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/zalo/sign-in -H 'content-type: application/json' \
+  -d '{"requestId":"<request>","allow":true}'
+
+# 4. đổi code lấy token
+curl -X POST http://127.0.0.1:4915/v4/oa/access_token -H 'secret_key: <appSecret>' \
+  -d app_id=<appId> -d grant_type=authorization_code -d code=<code>
+
+# 5. khách nhắn: giả lập gửi webhook
+curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/zalo/messages -H 'content-type: application/json' \
+  -d '{"profileId":"p-an","text":"Xin chao"}'
+
+# 6. lấy user_id rồi trả lời
+curl -G http://127.0.0.1:4915/v3.0/oa/user/getlist -H 'access_token: <access_token>' \
+  --data-urlencode 'data={"offset":0,"count":10}'
+curl -X POST http://127.0.0.1:4915/v3.0/oa/message/cs -H 'access_token: <access_token>' \
+  -H 'content-type: application/json' \
+  -d '{"recipient":{"user_id":"<user_id>"},"message":{"text":"Chao ban"}}'
+```
+
+## Giới hạn đã biết
+
+- Lỗi trả HTTP 200 với `error` âm, ví dụ `-220` token hết hạn, `-213` chưa theo dõi, `-230` quá 7 ngày. Các số là **suy đoán**, cũng như hạn mức tin mẫu 500 mỗi ngày.
+- Tài liệu tin mẫu mới của Zalo chưa được đối chiếu lại.
+- Không huỷ đăng ký webhook khi lỗi.
+- Hạn mức tin mẫu chỉ giảm, không tự đầy lại khi sang ngày. Reset hãng để đầy lại.
+- Tải tệp lên nhận cả `text/plain`. Zalo thật có thể chỉ nhận PDF và Word, chưa đối chiếu lại.

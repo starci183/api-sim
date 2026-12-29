@@ -1,0 +1,21 @@
+schema: 2
+kind: block
+title: Cài đặt hãng
+area: vendors
+source: fe/apps/web/src/components/blocks/VendorSettingsForm
+at: /sepay
+purpose: Người tích hợp đặt địa chỉ webhook và chép khoá thử.
+parts:
+  fields:
+    title: Các ô cài đặt
+    actions: [Hiện, Chép, Lưu]
+    component: Form
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Đã đọc
+    has: [fields]
+    loading: true
+considered: []
+review: null

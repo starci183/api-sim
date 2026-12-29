@@ -1,0 +1,32 @@
+schema: 2
+kind: block
+title: Tổng quan
+area: overview
+source: fe/apps/web/src/components/blocks/Overview
+at: /
+purpose: Người mới xem ba bước nối ứng dụng và địa chỉ từng hãng.
+parts:
+  steps:
+    title: Ba bước nối
+    component: DescriptionList
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  vendors:
+    title: Danh sách hãng
+    actions: [Mở]
+    component: Section
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  origins:
+    title: Bảng địa chỉ thay thế
+    actions: [Chép]
+    component: CodeBlock
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Đã đọc
+    has: [steps, vendors, origins]
+    loading: true
+considered: []
+review: null

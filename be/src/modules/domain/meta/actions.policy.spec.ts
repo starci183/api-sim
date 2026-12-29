@@ -1,0 +1,131 @@
+import { Test } from "@nestjs/testing"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    type SimulationHarness,
+} from "@tests/fixtures/builders/simulation-harness.builder"
+import { isRecord } from "@modules/platform/primitives"
+import type { MetaState } from "./meta.contracts"
+import { META_VENDOR } from "./vendor.policy"
+
+const PAGE = "100900000000001"
+
+const SUBJECT: unique symbol = Symbol("meta.actions.policy")
+
+/** The vendor, resolved through a testing module, running on the simulation harness. */
+const start = async (): Promise<SimulationHarness> => {
+    const moduleRef = await Test.createTestingModule({
+        providers: [{ provide: SUBJECT, useFactory: () => META_VENDOR }, ...simulationProviders(META_VENDOR)],
+    }).compile()
+    return createSimulationHarness(moduleRef, moduleRef.get<typeof META_VENDOR>(SUBJECT))
+}
+
+const isState = (value: unknown): boolean => isRecord(value) && Array.isArray(value.pages)
+
+const assertState: (value: unknown) => asserts value is MetaState = (value) => {
+    expect(isState(value)).toBe(true)
+}
+
+describe("control actions", () => {
+    let sim: SimulationHarness
+
+    beforeEach(async () => {
+        sim = await start()
+        await sim.call("POST", `/${PAGE}/subscribed_apps`, {
+            form: {
+                access_token: sim.settings.values.pageToken ?? "",
+                subscribed_fields: "messages,feed,leadgen,comments,message_reads",
+            },
+        })
+        sim.received.length = 0
+    })
+    afterEach(() => sim.close())
+
+    const state = (): MetaState => {
+        const value: unknown = sim.state
+        assertState(value)
+        return value
+    }
+    const lastBody = (): string => sim.received.at(-1)?.body ?? ""
+
+    it("sends feed events for a comment added, edited and removed", async () => {
+        const postId = state().posts[0]?.id ?? ""
+        await sim.act("comments", { profileId: "p-an", postId, message: "a" })
+        const id = state().posts[0]?.comments.at(-1)?.id ?? ""
+        expect(lastBody()).toContain('"verb":"add"')
+        await sim.act("comments-edit", { commentId: id, message: "b" })
+        expect(lastBody()).toContain('"verb":"edited"')
+        await sim.act("comments-delete", { commentId: id })
+        expect(lastBody()).toContain('"verb":"remove"')
+        expect(state().posts[0]?.comments.some((one) => one.id === id)).toBe(false)
+    })
+
+    it("sends Instagram events, with the comment id key the settings choose", async () => {
+        await sim.act("messages", { profileId: "p-chi", platform: "instagram", text: "a" })
+        expect(lastBody()).toContain('"object":"instagram"')
+        const postId = state().posts.find((one) => one.platform === "instagram")?.id
+        await sim.act("comments", { profileId: "p-em", postId, message: "a" })
+        expect(lastBody()).toContain('"field":"comments"')
+        expect(lastBody()).toContain('"id":"18')
+        await sim.configure({ instagramCommentId: "comment_id" })
+        await sim.act("comments", { profileId: "p-em", postId, message: "b" })
+        expect(lastBody()).toContain('"comment_id":"18')
+    })
+
+    it("sends feed and leadgen events for a Page post and a lead", async () => {
+        await sim.act("posts", { message: "a", image: true })
+        expect(lastBody()).toContain('"item":"photo"')
+        await sim.act("posts", { message: "b", platform: "instagram" })
+        await sim.act("leads", { profileId: "p-an" })
+        expect(lastBody()).toContain('"field":"leadgen"')
+        await sim.act("messages", { profileId: "p-dung", image: true })
+        expect(lastBody()).toContain('"attachments"')
+    })
+})
+
+describe("refused control actions", () => {
+    let sim: SimulationHarness
+
+    beforeEach(async () => {
+        sim = await start()
+        await sim.call("POST", `/${PAGE}/subscribed_apps`, {
+            form: {
+                access_token: sim.settings.values.pageToken ?? "",
+                subscribed_fields: "messages,feed,leadgen,comments,message_reads",
+            },
+        })
+        sim.received.length = 0
+    })
+    afterEach(() => sim.close())
+
+    const state = (): MetaState => {
+        const value: unknown = sim.state
+        assertState(value)
+        return value
+    }
+
+    it.each([
+        ["messages", { profileId: "nobody", text: "a" }],
+        ["messages", { profileId: "p-an" }],
+        ["messages", { profileId: "p-an", text: "a", pageId: "1" }],
+        ["read", { conversationId: "x" }],
+        ["comments", { profileId: "p-an", postId: "x", message: "a" }],
+        ["comments-edit", { commentId: "x", message: "a" }],
+        ["leads", { profileId: "p-an", formId: "x" }],
+        ["sign-in", { requestId: "x", allow: true }],
+        ["sign-in", { requestId: "x" }],
+        ["posts", { message: 5 }],
+    ])("refuses %s with a wrong body", async (name, input) => {
+        await expect(sim.act(name, input)).rejects.toMatchObject({ code: "META_ACTION_INPUT" })
+    })
+
+    it("refuses a message of a blocked customer and unblocks", async () => {
+        const conversationId = state().conversations[0]?.id
+        await sim.act("block", { conversationId })
+        await expect(sim.act("messages", { profileId: "p-an", text: "a" })).rejects.toMatchObject({
+            code: "META_ACTION_INPUT",
+        })
+        await sim.act("block", { conversationId, blocked: false })
+        expect((await sim.act("messages", { profileId: "p-an", text: "a" })).deliveryIds).toHaveLength(1)
+    })
+})

@@ -7,6 +7,8 @@ export interface AppHomePageContent {
     readonly title: string
     readonly signupLabel: string
     readonly signupHref: string
+    readonly resendLabel: string
+    readonly resendHref: string
     readonly forgotLabel: string
     readonly forgotHref: string
 }
@@ -18,9 +20,10 @@ export type AppHomePageBaseProps = {
 
 /** Draws the front door as one Grammar Page (R325): the title heads the band, the body the sign-in form or the reader and sign-out. */
 export const AppHomePageBase = (props: AppHomePageBaseProps) => (
-    <Page header={{ title: props.props.title, breadcrumbs: "root" }}>
+    <Page header={{ title: props.props.title, breadcrumbs: "root" }} measure="narrow">
         <SignInForm />
         <Link href={props.props.signupHref}>{props.props.signupLabel}</Link>
+        <Link href={props.props.resendHref}>{props.props.resendLabel}</Link>
         <Link href={props.props.forgotHref}>{props.props.forgotLabel}</Link>
         <SignOutButton />
     </Page>

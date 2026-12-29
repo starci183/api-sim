@@ -1,0 +1,32 @@
+schema: 2
+kind: block
+title: Thanh điều khiển
+area: vendors
+source: fe/apps/web/src/components/blocks/VendorControls
+at: /sepay
+purpose: Người tích hợp chọn cách hãng cư xử, tua đồng hồ và đặt lại dữ liệu.
+parts:
+  modes:
+    title: Chế độ và tốc độ gửi lại
+    component: RadioGroup
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  clock:
+    title: Đồng hồ giả lập
+    actions: [Tua 1 giờ, Tua 24 giờ, Tua, Về giờ thật]
+    component: Button
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  reset:
+    title: Đặt lại
+    actions: [Đặt lại]
+    component: AlertDialog
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Mở thanh
+    has: [modes, clock, reset]
+    loading: true
+considered: []
+review: null

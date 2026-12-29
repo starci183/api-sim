@@ -1,0 +1,59 @@
+# api-sim plan
+
+Updated 29/12/2026. A shorter English version of the [Vietnamese plan](https://github.com/starci183/api-sim/blob/main/docs/guide/content/vi/plan.md), which is the full one. Back to the [overview](./index.md).
+
+## Scope
+
+The simulator serves the APIs, webhooks, OAuth sign-in and screens of five vendors: SePay, Meta (Facebook and Instagram), Google, TikTok and Zalo. It also reproduces situations that are hard to get from a real vendor: duplicates, delays, server errors and expired tokens. An app in any language can use it, because it only speaks HTTP.
+
+It does not replace a final test with the real vendor, never forwards a request to a vendor, does not simulate app review, advertising or ranking, and is not a load testing tool.
+
+Nothing in this plan has been checked against a real vendor. Where vendor documents are silent or contradict each other, the code picks one behaviour; each [vendor page](./vendors/sepay.md) says which ones are guesses.
+
+## What exists
+
+- APIs, webhooks, retries and vendor sign-in for all five vendors.
+- Five modes, a clock that can be moved, a log, delivery replay and reset.
+- The [control API](./control-api.md) under `/_sim`. Every call except `health` needs an account.
+- Sign-up and sign-in with email and password, with confirmation mail.
+- Real pictures (JPEG or PNG, up to 1 MB) for Meta and Zalo customer messages.
+- A webhook allow list, and a [public mode](./server.md) with one host name per vendor.
+- Web screens: landing page, account pages, overview, profiles, log, and a settings tab per vendor.
+- This documentation site, in Vietnamese and English.
+
+## What is not done
+
+- The vendor windows: transactions, chats, pages, calendar, videos and template messages.
+- Allow and deny buttons on the vendor consent pages. Use the `POST /_sim/<vendor>/<action>` calls instead.
+- Ending a Messenger subscription after an hour of failures, and a Zalo one when delivery keeps failing.
+- A log warning when a Google watch address uses plain HTTP.
+- Checking Zalo template messages against the newer ZBS Template Message documents.
+- SePay OAuth 2.0 webhook authentication.
+- Screenshots in the README and a small example app that receives webhooks.
+- A guide for contributors and for adding a vendor.
+
+## Safety rules
+
+These are required for every change.
+
+1. A "simulation" banner shows on every screen and cannot be turned off.
+2. No password, OTP or card field on a vendor screen. Signing in there means choosing a profile. A password field exists only on the simulator's own account pages.
+3. No logos or brand assets. Vendor names are plain text.
+4. It listens on `127.0.0.1` only, unless the operator turns on public mode. Unknown `Host` headers are refused.
+5. The control API needs an account token and refuses browser calls from other sites.
+6. Webhooks are never sent to a vendor's real domain.
+7. All sample data is invented; email addresses use `example.test`.
+8. Before each push, files and git history are scanned for keys, tokens and real people's data.
+
+## Order of work
+
+| Stage                            | Done                                                                           | Not done                                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| 0. Common frame                  | Vendor ports, data store, log, clock, webhooks and retries, modes, control API | Rechecking the banner and layout criteria on a live run                                                  |
+| 1. SePay, Facebook and Instagram | API, webhooks, sign-in                                                         | Windows, consent buttons, screenshots, example app                                                       |
+| 2. Google                        | API, webhooks, sign-in                                                         | Calendar, Sheets and Drive screens                                                                       |
+| 3. TikTok                        | API, webhooks, sign-in                                                         | Screens                                                                                                  |
+| 4. Zalo                          | API, webhooks, permission, template messages                                   | Screens, ZBS documents                                                                                   |
+| 5. Next vendors                  |                                                                                | Not chosen. Candidates: payOS, VNPay, MoMo, GHN, GHTK, Telegram, email, KiotViet, Haravan, Sapo, YouTube |
+
+Publishing to npm is not planned for now.

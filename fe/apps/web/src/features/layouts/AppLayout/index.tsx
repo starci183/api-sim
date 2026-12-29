@@ -1,10 +1,9 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import type { ComponentType, ReactElement, ReactNode } from "react"
-import { SiteShell } from "@/components/frames/SiteShell"
 import { brandFontClass } from "@/modules/brand"
 import { siteUrl } from "@/modules/config"
-import { APP_ROUTES } from "@/modules/routes"
+import { simMetadata } from "@/modules/metadata"
 
 /** What the client providers are told by the locale segment. */
 interface ProviderSettings {
@@ -27,21 +26,16 @@ type AppLayoutProps = {
 /** The document title and absolute metadata base for the requested locale. */
 export const appLayoutMetadata = async (locale: string): Promise<Metadata> => {
     const t = await getTranslations({ locale, namespace: "app" })
-    return { title: t("title"), metadataBase: new URL(siteUrl()) }
+    return { ...simMetadata(t("title")), metadataBase: new URL(siteUrl()) }
 }
 
-/** The document of one locale: the client providers, and in them the server-resolved app chrome around the routed body. */
-export const AppLayout = async (props: AppLayoutProps): Promise<ReactElement> => {
-    const t = await getTranslations("app.shell")
+/** The document of one locale: the client providers around the routed body; each route group brings its own frame. */
+export const AppLayout = (props: AppLayoutProps): ReactElement => {
     const Provide = props.provide
     return (
-        <html lang={props.locale}>
+        <html lang={props.locale} suppressHydrationWarning>
             <body className={brandFontClass}>
-                <Provide {...props.settings}>
-                    <SiteShell brand={t("brand")} homeHref={APP_ROUTES.home}>
-                        {props.content}
-                    </SiteShell>
-                </Provide>
+                <Provide {...props.settings}>{props.content}</Provide>
             </body>
         </html>
     )

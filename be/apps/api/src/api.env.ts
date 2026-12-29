@@ -3,9 +3,13 @@ import { parseDatabaseConfig } from "@modules/platform/database"
 import { parseHttpConfig } from "@modules/platform/http"
 import { parseHttpSecurityConfig } from "@modules/platform/http-security"
 import { parseLoggingConfig } from "@modules/platform/logging"
+import { parseSignupAccessConfig } from "@modules/domain/signup-access"
 import { parsePassportConfig } from "@modules/integrations/passport"
 import { parseMailConfig } from "@modules/integrations/mail"
 import { parseObjectStorageConfig } from "@modules/integrations/object-storage"
+import { defaultDataDir, parseSimulationConfig } from "@modules/platform/simulation"
+import type { ApiOptions } from "./api.options"
+import { VERSION } from "./openapi"
 
 /** The API environment values required before composition. */
 export interface ApiEnv {
@@ -21,10 +25,14 @@ export interface ApiEnv {
     readonly database: ReturnType<typeof parseDatabaseConfig>
     /** Google OAuth, the app's own access tokens and the refresh cookie. */
     readonly passport: ReturnType<typeof parsePassportConfig>
+    /** Who may create an account: AUTH_SIGNUP_ALLOWED. */
+    readonly signupAccess: ReturnType<typeof parseSignupAccessConfig>
     /** S3-compatible object storage. */
     readonly objectStorage: ReturnType<typeof parseObjectStorageConfig>
     /** Outgoing mail: the SMTP server and the app's own mail settings. */
     readonly mail: ReturnType<typeof parseMailConfig>
+    /** The engine's settings, from the `SIM_*` keys. */
+    readonly simulation: ApiOptions["simulation"]
 }
 
 /** Reads the API environment; missing or invalid values fail boot, and secrets use `_FILE` first. */
@@ -35,6 +43,8 @@ export const readApiEnv = (env: EnvSource): ApiEnv => ({
     http: parseHttpConfig(env),
     database: parseDatabaseConfig(env, "core"),
     passport: parsePassportConfig(env),
+    signupAccess: parseSignupAccessConfig(env),
     objectStorage: parseObjectStorageConfig(env),
     mail: parseMailConfig(env),
+    simulation: { ...parseSimulationConfig(env, defaultDataDir(__dirname)), version: VERSION },
 })

@@ -1,0 +1,21 @@
+schema: 2
+kind: page
+title: Tổng quan
+area: overview
+source: fe/apps/web/src/features/pages/OverviewPage
+at: /overview
+purpose: Người mới đến xem cách nối ứng dụng và địa chỉ của từng hãng giả lập.
+parts:
+  overview:
+    title: Cách nối và danh sách hãng
+    place: open
+    component: Section
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Trang
+    has: [overview]
+    loading: true
+considered: []
+review: null

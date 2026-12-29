@@ -9,11 +9,12 @@
     "url": "git+https://github.com/starci183/api-sim.git"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=22.13"
   },
   "packageManager": "npm@11.6.2",
   "workspaces": [
-    "fe/apps/*"
+    "fe/apps/*",
+    "fe/packages/*"
   ],
   "dependencies": {
     "@nestjs/common": "11.2.5",
@@ -21,19 +22,28 @@
     "@nestjs/cqrs": "11.0.3",
     "@nestjs/platform-express": "11.2.7",
     "@nestjs/swagger": "11.4.8",
+    "@nestjs/typeorm": "11.0.3",
+    "@starci/auth": "0.9.6",
     "@starci/common": "1.0.4",
+    "@starci/mail": "0.3.4",
     "@starci/nest-kit": "0.2.10",
+    "@starci/object-storage": "0.3.6",
+    "@starci/seed": "0.3.5",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
+    "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "tslib": "2.9.1",
+    "typeorm": "0.3.31",
     "undici": "6.29.1",
     "winston": "3.19.0",
     "winston-loki": "6.1.7",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@graphql-codegen/cli": "7.4.6",
+    "@graphql-codegen/client-preset": "6.2.3",
     "@nestjs/testing": "11.2.5",
     "@starci/eslint-canon-be": "3.28.34",
     "@starci/eslint-canon-fe": "9.22.31",
@@ -41,11 +51,13 @@
     "@starci/jest-preset": "2.14.0",
     "@starci/prettier-config": "1.1.2",
     "@starci/stylelint-canon": "2.10.5",
+    "@starci/test-world": "2.2.12",
     "@starci/tsconfig": "2.1.4",
     "@tailwindcss/postcss": "4.3.3",
     "@types/express": "4.17.25",
     "@types/jest": "29.5.14",
     "@types/node": "22.20.4",
+    "@types/pg": "8.23.1",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
@@ -77,22 +89,35 @@
   },
   "scripts": {
     "prepare": "husky",
-    "start": "node scripts/start.mts",
-    "dev": "node scripts/start.mts --dev",
     "dev:be": "cd be && ts-node-dev --respawn --transpile-only --debounce 1000 --watch src,apps -r tsconfig-paths/register apps/api/src/main.ts",
     "dev:fe": "npm run codegen --silent && turbo run dev --filter=@api-sim/web",
     "start:api": "node be/dist/apps/api/src/main.js",
     "start:web": "npm run start -w @api-sim/web",
+    "docker:build": "npm run docker:build:api && npm run docker:build:web",
+    "docker:build:api": "docker build -f be/apps/api/Dockerfile -t api-sim/api:dev .",
+    "docker:build:web": "docker build -f fe/apps/web/Dockerfile -t api-sim/web:dev .",
     "build:be": "cd be && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
     "build:fe": "npm run codegen --silent && turbo run build --filter=./fe/apps/*",
     "codegen": "node scripts/codegen.mts",
+    "codegen:graphql": "node scripts/codegen.mts --graphql",
     "typecheck": "npm run codegen --silent && tsc -p be/tsconfig.json && turbo run typecheck",
     "lint": "npm run codegen --silent && starci app check --gate lint",
     "lint:fix": "npm run codegen --silent && starci app check --gate lint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "typecheck:tests": "tsc -p be/src/tests/tsconfig.json",
     "test": "cd be && jest --selectProjects unit --coverage",
-    "contract:emit": "starci app emit",
-    "build": "npm run build:be && npm run build:fe"
+    "test:integration": "npm run typecheck:tests && cd be && jest --selectProjects integration",
+    "test:e2e": "npm run typecheck:tests && cd be && jest --selectProjects e2e",
+    "test:contract": "npm run typecheck:tests && cd be && jest --selectProjects contract",
+    "db:create": "docker create --name api-sim-dev-db -p 127.0.0.1:54322:5432 -e POSTGRES_HOST_AUTH_METHOD=trust -v api-sim-dev-db-data:/var/lib/postgresql/data ghcr.io/starci183/postgresql:17.11-starci.2@sha256:237841989904e76ef9bf6929696d7a08563646ba28ec4948d544ac148e086f1e",
+    "db:start": "docker start api-sim-dev-db",
+    "db:stop": "docker stop api-sim-dev-db",
+    "db:reset": "docker rm -f api-sim-dev-db && docker volume rm api-sim-dev-db-data && npm run db:create && npm run db:start",
+    "db:new": "starci app db new",
+    "db:push": "starci app db migrate --db-url-env DATABASE_URL --execute",
+    "db:plan": "starci app db migrate --db-url-env DATABASE_URL",
+    "db:dump": "starci app db dump --db-url-env DATABASE_URL --out ../api-sim-db-backups",
+    "contract:emit": "starci app emit"
   }
 }

@@ -16,15 +16,13 @@ import { ReduxProvider } from "@/redux"
 type AppProvidersProps = { readonly children: ReactNode }
 
 /**
- * The SWR defaults of the app: no refetch on focus or reconnect (a hook that needs fresh data opts in with its own
- * refreshInterval), duplicate requests collapsed for a minute, at most two retries of a failing key, and no stale data
- * across a key change (the loading state shows instead).
+ * The SWR defaults of the app: reads that need to be live poll on their own, a key is retried twice, and no old data
+ * stays across a key change.
  */
 const SWR_DEFAULTS = {
     revalidateOnFocus: false,
-    revalidateOnReconnect: false,
-    dedupingInterval: 60_000,
     errorRetryCount: 2,
+    dedupingInterval: 500,
     keepPreviousData: false,
 } as const
 

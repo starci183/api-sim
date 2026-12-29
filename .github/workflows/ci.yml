@@ -368,9 +368,10 @@ jobs:
       - name: build fe
         run: npm run build:fe
         env:
-          NEXT_PUBLIC_API_URL: "https://api.api-sim.example.invalid"
-          NEXT_PUBLIC_SITE_URL: "https://api-sim.example.invalid"
-          NEXT_PUBLIC_STATICS_URL: "https://storage.api-sim.example.invalid/api-sim-prod-app/statics"
+          NEXT_PUBLIC_API_URL: "https://api.api-sim.starci.org"
+          NEXT_PUBLIC_DOCS_URL: "https://doc.api-sim.starci.org"
+          NEXT_PUBLIC_SITE_URL: "https://api-sim.starci.org"
+          NEXT_PUBLIC_STATICS_URL: "https://storage.api-sim.starci.org/api-sim-prod-app/statics"
       - name: build cache save
         if: always()
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0

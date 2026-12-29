@@ -1,10 +1,39 @@
-/** The only process-environment reader in the web app. */
-const required = (name: string, value: string | undefined): string => {
-    if (value === undefined || value === "") throw new Error(`${name} is not set`)
-    return value
-}
+/** The only process-environment reader in the web app. Every value has a local default, so a first run needs no env file. */
+export {
+    EMAIL_ENDING,
+    PROFILE_COLORS,
+    PROFILE_TONES,
+    toStoredPhone,
+    VENDOR_IDS,
+    VENDOR_NAMES,
+    vendorPublicUrl,
+    type VendorId,
+} from "./vendors"
+export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
+
+const read = (value: string | undefined, fallback: string): string =>
+    value === undefined || value === "" ? fallback : value
 
 /** The public origin used for metadata. */
-export const siteUrl = (): string => required("NEXT_PUBLIC_SITE_URL", process.env.NEXT_PUBLIC_SITE_URL)
+export const siteUrl = (): string => read(process.env.NEXT_PUBLIC_SITE_URL, "http://127.0.0.1:4900")
+
 /** The public origin of the API whose auth doors modules/auth calls; the browser holds no credential of its own. */
-export const apiUrl = (): string => required("NEXT_PUBLIC_API_URL", process.env.NEXT_PUBLIC_API_URL)
+export const apiUrl = (): string => read(process.env.NEXT_PUBLIC_API_URL, "http://127.0.0.1:4901")
+
+/** The public origin of the documentation site. */
+const docsUrl = (): string => read(process.env.NEXT_PUBLIC_DOCS_URL, "https://doc.api-sim.starci.org")
+
+/** The documentation in one language: the site answers under `/vi` and `/en`. */
+export const docsHref = (locale: string): string => `${docsUrl()}/${locale}`
+
+/** The source code of the tool. */
+export const REPOSITORY_URL = "https://github.com/starci183/api-sim"
+
+/** The test mailbox (Mailpit) where the mails of sign-up and password reset are read. */
+export const mailboxUrl = (): string => "http://127.0.0.1:4992"
+
+/** Where the control API listens; the proxy forwards `/_sim` there. Read at run time, never inlined into a build. */
+export const simApiOrigin = (): string => read(process.env.SIM_API_ORIGIN, "http://127.0.0.1:4901")
+
+/** One extra host name the web answers to beside this computer's own, or an empty string. */
+export const simPublicHost = (): string => read(process.env.SIM_PUBLIC_HOST, "")

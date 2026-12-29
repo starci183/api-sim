@@ -102,9 +102,9 @@ describe("drainOutputAtExit", () => {
         const { events, host } = fakeProcess()
         const logger = await appLogger()
         drainOutputAtExit(logger, undefined, host, () => new AbortController().signal)
-        expect(events.listeners("uncaughtException").map((listener) => Reflect.get(listener, ENDS_PROCESS))).toEqual([
-            true,
-        ])
+        expect(
+            events.listeners("uncaughtException").map((listener): unknown => Reflect.get(listener, ENDS_PROCESS)),
+        ).toEqual([true])
         events.emit("uncaughtException", new Error("boom"), "uncaughtException")
         expect(logger.warn).toHaveBeenCalledWith("process.ending", { origin: "uncaughtException" })
     })

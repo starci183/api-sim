@@ -1,0 +1,151 @@
+import type { SimulationOptions } from "./simulation.options"
+import { Test } from "@nestjs/testing"
+import { builder, mock } from "@starci/jest-preset"
+import { simulationOptionsBase, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import { LOGGER, type Logger } from "@modules/platform/logging"
+import { TIMER, type Timer } from "@modules/platform/retry"
+import { SimulationErrorCode } from "./errors/simulation.error"
+import { RandomHexService } from "./random-hex.service"
+import { SimulatedClockService } from "./simulated-clock.service"
+import { SIMULATION_OPTIONS } from "./simulation.decorators"
+import { SimulationStoreService } from "./simulation-store.service"
+import { VendorRegistryService } from "./vendor-registry.service"
+import { WebhookAttemptService, type Tried } from "./webhook-attempt.service"
+import { WebhookSenderService } from "./webhook-sender.service"
+
+const HOOK = "http://127.0.0.1:3000/hook"
+const attempt = { number: 1, at: "2026-01-01T00:00:00.000Z", status: 200, durationMs: 1, responseBody: "" }
+const accepted: Tried = { attempt: { ...attempt, failure: null }, verdict: { ok: true } }
+const rejected: Tried = {
+    attempt: { ...attempt, status: 500, failure: "status" },
+    verdict: { ok: false, failure: "status", retry: true },
+}
+
+const build = async () => {
+    const record = vendorRecord({ settings: { webhookUrl: HOOK, values: {} } })
+    const store = mock<SimulationStoreService>()
+    const registry = mock<VendorRegistryService>()
+    const clock = mock<SimulatedClockService>()
+    const hex = mock<RandomHexService>()
+    const webhook = mock<WebhookAttemptService>()
+    const timer = mock<Timer>()
+    store.vendor.mockReturnValue(record)
+    registry.get.mockReturnValue(simulationVendor())
+    registry.all.mockReturnValue([simulationVendor()])
+    clock.now.mockReturnValue(new Date("2026-01-01T00:00:00.000Z"))
+    clock.schedule.mockReturnValue(7)
+    hex.of.mockReturnValue("abc")
+    webhook.send.mockResolvedValue(accepted)
+    timer.schedule.mockImplementation((callback) => {
+        callback()
+        return jest.fn()
+    })
+    const moduleRef = await Test.createTestingModule({
+        providers: [
+            WebhookSenderService,
+            {
+                provide: SIMULATION_OPTIONS,
+                useValue: builder<SimulationOptions>(simulationOptionsBase)({ slowDelayMs: 7 }),
+            },
+            { provide: TIMER, useValue: timer },
+            { provide: LOGGER, useValue: mock<Logger>() },
+            { provide: SimulationStoreService, useValue: store },
+            { provide: VendorRegistryService, useValue: registry },
+            { provide: SimulatedClockService, useValue: clock },
+            { provide: RandomHexService, useValue: hex },
+            { provide: WebhookAttemptService, useValue: webhook },
+        ],
+    }).compile()
+    return { sender: moduleRef.get(WebhookSenderService), record, clock, webhook, timer }
+}
+
+const event = { type: "thing.made", payload: { id: 1 } }
+
+describe("WebhookSender", () => {
+    it("queues nothing without an address", async () => {
+        const { sender, record } = await build()
+        record.settings = { webhookUrl: "", values: {} }
+
+        expect(sender.emit("sample", event)).toBeNull()
+        expect(record.deliveries).toEqual([])
+    })
+
+    it("serialises once, sends to the event's own address first and ends delivered", async () => {
+        const { sender, record, webhook } = await build()
+
+        const id = sender.emit("sample", { ...event, url: "http://127.0.0.1:1/own" })
+        await sender.settled()
+
+        expect(id).toBe("dlv_abc")
+        expect(webhook.send).toHaveBeenCalledTimes(1)
+        expect(record.deliveries[0]).toMatchObject({
+            url: "http://127.0.0.1:1/own",
+            body: Buffer.from('{"id":1}').toString("base64"),
+            state: "delivered",
+        })
+    })
+
+    it("sends one delivery twice in duplicate mode and spends the mode", async () => {
+        const { sender, record, webhook } = await build()
+        record.mode = { mode: "duplicate", errorKind: "before", remaining: 1 }
+
+        sender.emit("sample", event)
+        await sender.settled()
+
+        expect(webhook.send.mock.calls.map(([delivery]) => delivery.id)).toEqual(["dlv_abc", "dlv_abc"])
+        expect(record.deliveries).toHaveLength(1)
+        expect(record.mode.mode).toBe("normal")
+    })
+
+    it("waits the injected delay in slow mode", async () => {
+        const { sender, record, timer } = await build()
+        record.mode = { mode: "slow", errorKind: "before", remaining: null }
+
+        sender.emit("sample", event)
+        await sender.settled()
+
+        expect(timer.schedule).toHaveBeenCalledWith(expect.any(Function), 7)
+    })
+})
+
+describe("WebhookSender retries", () => {
+    it("retries on the simulated clock with the vendor's schedule, then gives up", async () => {
+        const { sender, record, clock, webhook } = await build()
+        webhook.send.mockResolvedValue(rejected)
+
+        sender.emit("sample", event)
+        await sender.settled()
+        expect(record.deliveries[0]).toMatchObject({ state: "waiting", nextAttemptAt: "2026-01-01T00:01:00.000Z" })
+        await clock.schedule.mock.calls[0]?.[1]()
+        await clock.schedule.mock.calls[1]?.[1]()
+
+        expect(clock.schedule.mock.calls.map(([delay, , owner]) => [delay, owner])).toEqual([
+            [60_000, "sample"],
+            [120_000, "sample"],
+        ])
+        expect(record.deliveries[0]).toMatchObject({ state: "failed", nextAttemptAt: null })
+        expect(webhook.send).toHaveBeenCalledTimes(3)
+    })
+
+    it("waits a sixtieth at fast speed", async () => {
+        const { sender, record, clock, webhook } = await build()
+        record.retrySpeed = "fast"
+        webhook.send.mockResolvedValue(rejected)
+
+        sender.emit("sample", event)
+        await sender.settled()
+
+        expect(clock.schedule.mock.calls[0]?.[0]).toBe(1000)
+    })
+
+    it("replays now, cancels the waiting retry on success and refuses an unknown id", async () => {
+        const { sender, webhook, clock } = await build()
+        webhook.send.mockResolvedValueOnce(rejected)
+        sender.emit("sample", event)
+        await sender.settled()
+
+        await expect(sender.replay("dlv_abc")).resolves.toMatchObject({ state: "delivered", attempts: [{}, {}] })
+        expect(clock.cancel).toHaveBeenCalledWith(7)
+        await expect(sender.replay("none")).rejects.toMatchObject({ code: SimulationErrorCode.NotFound })
+    })
+})

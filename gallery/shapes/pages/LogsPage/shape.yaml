@@ -1,0 +1,22 @@
+schema: 2
+kind: page
+title: Nhật ký
+area: log
+source: fe/apps/web/src/features/pages/LogsPage
+at: /logs
+purpose: Người tích hợp xem mọi lời gọi và webhook của tất cả hãng.
+parts:
+  log:
+    title: Nhật ký có bộ lọc
+    place: open
+    answer: Các lời gọi gần nhất
+    component: Disclosure
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Trang
+    has: [log]
+    loading: true
+considered: []
+review: null

@@ -32,7 +32,20 @@ const nextConfig: NextConfig = {
     outputFileTracingRoot: WORKSPACE_ROOT,
     turbopack: { root: WORKSPACE_ROOT },
     poweredByHeader: false,
+    // Without this the locale rewrite of a server bound to 127.0.0.1 is taken for another host and redirects forever.
+    skipProxyUrlNormalize: true,
     images: { remotePatterns: staticsPatterns() },
+    allowedDevOrigins: ["127.0.0.1"],
+    headers: async () => [
+        {
+            source: "/:path*",
+            headers: [
+                { key: "X-Frame-Options", value: "DENY" },
+                { key: "Referrer-Policy", value: "no-referrer" },
+                { key: "X-Robots-Tag", value: "noindex, nofollow" },
+            ],
+        },
+    ],
 }
 
 export default withNextIntl(nextConfig)

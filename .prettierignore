@@ -10,3 +10,4 @@ contracts/
 .starcistacks/
 **/__generated__/
 **/i18n/messages/**
+docs/guide/

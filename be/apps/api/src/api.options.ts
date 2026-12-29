@@ -1,4 +1,5 @@
 import type { PassportOptions } from "@modules/integrations/passport"
+import type { SignupAccessOptions } from "@modules/domain/signup-access"
 import type { MailOptions } from "@modules/integrations/mail"
 import type { ObjectStorageOptions } from "@modules/integrations/object-storage"
 import type { ServerOptions } from "@modules/platform/config"
@@ -6,6 +7,7 @@ import type { DatabaseConnectionOptions } from "@modules/platform/database"
 import type { HttpOptions } from "@modules/platform/http"
 import type { HttpSecurityOptions } from "@modules/platform/http-security"
 import type { LoggingOptions } from "@modules/platform/logging"
+import type { SimulationOptions } from "@modules/platform/simulation"
 
 /** Everything the API needs from its environment, parsed by `api.env.ts` and handed to `AppModule.register`. */
 export interface ApiOptions {
@@ -21,8 +23,12 @@ export interface ApiOptions {
     readonly database: DatabaseConnectionOptions
     /** Google OAuth, the app's own access tokens and the refresh cookie. */
     readonly passport: PassportOptions
+    /** Who may create an account; absent means anyone. */
+    readonly signupAccess: SignupAccessOptions
     /** S3-compatible object storage. */
     readonly objectStorage: ObjectStorageOptions
     /** Outgoing mail: the SMTP server and the app's own mail settings. */
     readonly mail: MailOptions
+    /** The engine's settings; its vendors are composed, not configured. */
+    readonly simulation: Omit<SimulationOptions, "vendors">
 }

@@ -1,0 +1,21 @@
+schema: 2
+kind: page
+title: Màn đăng nhập zalo
+area: vendors
+source: fe/apps/web/src/features/pages/ZaloPermissionPage
+at: /zalo/permission
+purpose: Người đang thử một ứng dụng chọn hồ sơ rồi trả lời yêu cầu đăng nhập của hãng giả lập.
+parts:
+  frame:
+    title: Tiêu đề và khung đăng nhập
+    place: open
+    component: Page
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Trang
+    has: [frame]
+    loading: false
+considered: []
+review: null

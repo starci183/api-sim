@@ -1,0 +1,6 @@
+*
+!docs/guide/
+docs/guide/node_modules
+docs/guide/.next
+docs/guide/public/_pagefind
+docs/guide/**/*.tsbuildinfo

@@ -11,13 +11,17 @@
           "contract": "rest"
         }
       ],
-      "kinds": [
-        "api"
+      "kinds": ["api"],
+      "connections": [
+        {
+          "name": "core",
+          "envPrefix": "CORE_DB",
+          "owner": "api",
+          "isolation": "schema",
+          "provider": "postgres"
+        }
       ],
-      "connections": [],
-      "optionalSlots": [
-        "be.contract.openapi"
-      ]
+      "optionalSlots": ["be.contract.openapi"]
     },
     "fe": {
       "grammar": "core",
@@ -27,9 +31,16 @@
           "kind": "next"
         }
       ],
-      "reads": [
-        "be/contracts/"
-      ]
+      "reads": ["be/contracts/"]
+    }
+  },
+  "docs": {
+    "sites": [{ "name": "guide", "stack": "nextra", "locales": ["vi", "en"], "defaultLocale": "vi" }]
+  },
+  "databases": {
+    "core": {
+      "schema": "public",
+      "apps": ["api"]
     }
   }
 }

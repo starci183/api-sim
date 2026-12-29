@@ -15,9 +15,11 @@ backing:
 components:
   api:
     role: service
+    stateful: true
+    volumes: [sim-data]
     image: "api-sim/api:v0.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000"
     compose: infra/swarm/stack.yaml
-    purpose: The application's REST API, its own Google and password sign-in and its storage integration.
+    purpose: The REST API with sign-in, and the simulated vendors, each on a port of its own.
     required: true
   web:
     role: service
@@ -46,19 +48,30 @@ components:
     image: "api-sim/static-assets:v0.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000"
     compose: infra/swarm/stack.yaml
     purpose: The Swarm job that mirrors the repo-owned statics/ into the storage bucket through S3 once per statics image (contexts/media/statics/deployed-media.yaml).
-  ingress:
-    role: ingress
-    stateful: true
-    volumes: [ingress-data, ingress-config-data]
-    image: caddy:2.10.2@sha256:c3d7ee5d2b11f9dc54f947f68a734c84e9c9666c92c88a7f30b9cba5da182adb
+  docs:
+    role: service
+    image: "api-sim/docs:v0.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000"
     compose: infra/swarm/stack.yaml
-    purpose: The single declared ingress; certificates and persistent volumes are owner-provisioned.
+    purpose: Serves the documentation site docs/guide, built from this repository.
     required: true
-# Job images (.starcistacks/images/<name>, context the app root), built and pushed with every release: static-assets carries statics/ for the storage-init job.
+  mailbox:
+    role: service
+    image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
+    compose: infra/swarm/stack.yaml
+    purpose: Keeps every mail of the app on the server behind a user and password; nothing is sent to the outside.
+    required: true
+# The database of every deployed unit runs in its own stack: a deploy makes the roles, gives core_app the sealed password and migrates inside the container.
+# No service is granted the member db-app; the api reads the same password inside core-db-url.
+database:
+  target: stack
+  service: db
+  appPassword: {member: db-app, key: DB_APP_PASSWORD}
+# Images of .starcistacks/images/<name> (context the app root), built and pushed with every release: static-assets carries statics/ for the storage-init
+# job, docs serves the documentation site docs/guide.
 images:
-  jobs: [static-assets]
+  jobs: [static-assets, docs]
 stacks:
-  app: {summary: The app, its api, web, database, object store and ingress.}
+  app: {summary: "The app, its api with the simulated vendors, web, database, object store and mailbox."}
 environments:
   dev/app:
     status: supported
@@ -129,6 +142,7 @@ environments:
             GOOGLE_CALLBACK_URL: "http://localhost:${port.api}/auth/google/callback"
             AUTH_JWT_ISSUER: "http://localhost:${port.api}"
             AUTH_WEB_ORIGIN: "http://localhost:${port.web}"
+            SIM_UI_ORIGIN: "http://localhost:${port.web}"
             AUTH_JWT_AUDIENCE: api-sim
             AUTH_JWT_KEY_ID: dev-1
             MAIL_HOST: 127.0.0.1
@@ -175,7 +189,8 @@ environments:
       web: {replicas: 1, port: 3000}
       db: {replicas: 1, port: 5432}
       storage: {replicas: 1, port: 9000}
-      ingress: {replicas: 1, port: 443, httpPort: 80}
+      mailbox: {replicas: 1, port: 8025}
+      docs: {replicas: 1, port: 3000}
     runbook: README.md
     # Opt in to the server's shared monitoring stack (`starci vps up`, contexts/machine/monitoring/opt-in.yaml); absent, nothing changes.
     # monitoring:
@@ -196,19 +211,35 @@ environments:
     # Call the server's shared services (`starci vps up`, contexts/machine/shared-services/opt-in.yaml); absent, nothing changes.
     # services:
     #   embeddings: {member: ai, key: EMBEDDINGS_API_KEY, consumers: [api]}
+    # The server's shared Traefik publishes the hosts: this stack runs no ingress and publishes no port. Each simulated vendor has a name of its own
+    # (SIM_VENDOR_DOMAIN), so an app under test keeps the vendor's own paths and only changes the host.
     ingress:
-      component: ingress
-      hosts: ["api-sim.example.invalid", "api.api-sim.example.invalid", "storage.api-sim.example.invalid"]
+      kind: shared-edge
+      network: edge
+      certResolver: cf
+      entrypoint: websecure
+      routes:
+        - {host: api-sim.starci.org, service: web, port: 3000}
+        - {host: doc.api-sim.starci.org, service: docs, port: 3000}
+        - {host: api.api-sim.starci.org, service: api, port: 3001}
+        - {host: storage.api-sim.starci.org, service: storage, port: 9000}
+        - {host: mail.api-sim.starci.org, service: mailbox, port: 8025}
+        - {host: sepay.api-sim.starci.org, service: api, port: 4911}
+        - {host: meta.api-sim.starci.org, service: api, port: 4912}
+        - {host: google.api-sim.starci.org, service: api, port: 4913}
+        - {host: tiktok.api-sim.starci.org, service: api, port: 4914}
+        - {host: zalo.api-sim.starci.org, service: api, port: 4915}
     dns:
-      - host: "api-sim.example.invalid"
-        owner: Production operator
-        receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns
-      - host: "api.api-sim.example.invalid"
-        owner: Production operator
-        receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns
-      - host: "storage.api-sim.example.invalid"
-        owner: Production operator
-        receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns
+      - {host: api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: doc.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: api.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: storage.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: mail.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: sepay.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: meta.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: google.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: tiktok.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: zalo.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
     tls:
       owner: Production operator
       receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#tls
@@ -218,9 +249,9 @@ environments:
       previous: .starcistacks/prod/app/infra/swarm/releases/previous.yaml
       healthAssertions: [API /health/live, API /health/ready, Web /health/live, Signed-in REST request over TLS]
     backup:
-      - component: ingress
-        target: Owner-provisioned encrypted off-host storage for both ingress volumes
-        retention: Thirty daily snapshots
+      - component: api
+        target: None needed; the simulation data is invented and a reset makes it anew
+        retention: None
         owner: Production operator
         restoreProof: .starcistacks/prod/app/infra/swarm/recovery/restore-proof.md
       - component: storage
@@ -233,48 +264,59 @@ environments:
         retention: Thirty daily encrypted exports
         owner: Production operator
         restoreProof: .starcistacks/prod/app/infra/swarm/recovery/restore-proof.md
-    # Scaffolding seals generated placeholders to this app's own recipient; set real values before use.
+    # The owner seals real values to the server's key; the dev machine holds public halves only.
     secrets:
       - name: core-db-url
         runtimeName: "api-sim-prod-app-core-db-url-v1"
         version: 1
         where: secrets/core-db-url
-        recipientPolicy: This app's own age recipient configured in .sops.yaml
-        keyCustody: SOPS_AGE_KEY in the host's untracked .claude/secret.env
+        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
+        keyCustody: The server's own identity, never printed
       - name: db-password
         runtimeName: "api-sim-prod-app-db-password-v1"
         version: 1
         where: secrets/db-password
-        recipientPolicy: This app's own age recipient configured in .sops.yaml
-        keyCustody: SOPS_AGE_KEY in the host's untracked .claude/secret.env
-      - name: google-client-secret
-        runtimeName: "api-sim-prod-app-google-client-secret-v1"
-        version: 1
-        where: secrets/google-client-secret
-        recipientPolicy: This app's own age recipient configured in .sops.yaml
-        keyCustody: SOPS_AGE_KEY in the host's untracked .claude/secret.env
+        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
+        keyCustody: The server's own identity, never printed
       - name: auth-jwt-private-key
         runtimeName: "api-sim-prod-app-auth-jwt-private-key-v1"
         version: 1
         where: secrets/auth-jwt-private-key
-        recipientPolicy: This app's own age recipient configured in .sops.yaml
-        keyCustody: SOPS_AGE_KEY in the host's untracked .claude/secret.env
+        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
+        keyCustody: The server's own identity, never printed
       - name: storage-access-key-id
         runtimeName: "api-sim-prod-app-storage-access-key-id-v1"
         version: 1
         where: secrets/storage-access-key-id
-        recipientPolicy: This app's own age recipient configured in .sops.yaml
-        keyCustody: SOPS_AGE_KEY in the host's untracked .claude/secret.env
+        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
+        keyCustody: The server's own identity, never printed
       - name: storage-secret-access-key
         runtimeName: "api-sim-prod-app-storage-secret-access-key-v1"
         version: 1
         where: secrets/storage-secret-access-key
-        recipientPolicy: This app's own age recipient configured in .sops.yaml
-        keyCustody: SOPS_AGE_KEY in the host's untracked .claude/secret.env
+        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
+        keyCustody: The server's own identity, never printed
+      - name: mailbox-auth
+        runtimeName: "api-sim-prod-app-mailbox-auth-v1"
+        version: 1
+        where: secrets/mailbox-auth
+        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
+        keyCustody: The server's own identity, never printed
+      - name: sim-webhook-hosts
+        runtimeName: "api-sim-prod-app-sim-webhook-hosts-v1"
+        version: 1
+        where: secrets/sim-webhook-hosts
+        recipientPolicy: The prod/app rule of .sops.yaml, the server key and its backup key
+        keyCustody: The server's own identity, never printed
     # What `starci app stack` deploys (verbs: prepare, deploy, verify, rollback); names and shapes only, never a value.
     # Add a backup block (digest-pinned tar helper image) once the stateful volumes are provisioned.
     deploy:
       stack: api-sim-prod-app
+      remote:
+        host: vps
+        releasesBase: /srv/api-sim-prod-app
+        sealed: vps
+        serverRecipient: age1dypvrqkgumsr0e37d5ejenzs6gnczfqwwtegusat35t5sy7ne57sfn3kd8
       # The image registry. The canon scaffold writes `public` (the owner's default: images cost nothing there); the value belongs to the app from now on
       # and no command rewrites it. While it is public, `starci app stack build --push` scans every image for secret material first.
       registry:
@@ -285,29 +327,35 @@ environments:
           app: api
         storage-init:
           app: static-assets
+        docs:
+          app: docs
         web:
           app: web
           # Public browser configuration; replace these placeholders before deployment.
           buildArgs:
             values:
-              NEXT_PUBLIC_SITE_URL: "https://api-sim.example.invalid"
-              NEXT_PUBLIC_API_URL: "https://api.api-sim.example.invalid"
-              NEXT_PUBLIC_STATICS_URL: "https://storage.api-sim.example.invalid/api-sim-prod-app/statics"
+              NEXT_PUBLIC_SITE_URL: "https://api-sim.starci.org"
+              NEXT_PUBLIC_API_URL: "https://api.api-sim.starci.org"
+              NEXT_PUBLIC_DOCS_URL: "https://doc.api-sim.starci.org"
+              NEXT_PUBLIC_STATICS_URL: "https://storage.api-sim.starci.org/api-sim-prod-app/statics"
       volumes:
         - api-sim-prod-app-db-data
         - api-sim-prod-app-storage-data
-        - api-sim-prod-app-ingress-data
-        - api-sim-prod-app-ingress-config-data
+        - api-sim-prod-app-sim-data
       secrets:
         grants:
           - service: api
             filePointers: true
             from:
               - member: core-db-url
-              - member: google-client-secret
               - member: auth-jwt-private-key
               - member: storage-access-key-id
               - member: storage-secret-access-key
+              - member: sim-webhook-hosts
+          - service: mailbox
+            filePointers: true
+            from:
+              - member: mailbox-auth
           - service: db
             filePointers: true
             from:
@@ -330,28 +378,33 @@ environments:
       verify:
         http:
           - name: api liveness
-            url: "https://api.api-sim.example.invalid/health/live"
+            url: "https://api.api-sim.starci.org/health/live"
             status: 200
             retry: true
           - name: api readiness
-            url: "https://api.api-sim.example.invalid/health/ready"
+            url: "https://api.api-sim.starci.org/health/ready"
             status: 200
             retry: true
           - name: web liveness
-            url: "https://api-sim.example.invalid/health/live"
+            url: "https://api-sim.starci.org/health/live"
+            status: 200
+            retry: true
+          - name: documentation
+            url: "https://doc.api-sim.starci.org/vi"
             status: 200
             retry: true
 data:
   stores:
     - {id: database, kind: database, level: logical, component: db, adapter: {module: be/src/modules/integrations/seed/database.adapter.ts}}
   derived:
-    - {component: ingress, rebuild: the ingress re-issues its certificates (ACME)}
+    - {component: api, rebuild: a reset of the simulator makes its invented data anew}
     - {component: storage, rebuild: the storage entrypoint reloads the repo-owned statics/ into the bucket (contexts/media/statics/init-load.yaml)}
 k8s:
   status: deferred
   reason: Production uses Docker Swarm with its own PostgreSQL service; Kubernetes belongs to a later deployment.
 ci:
   secrets:
+    - {name: SEED_STANDARD_TOKEN, scope: repository, purpose: Read token for a private seed standard the deploy workflow may fetch, optional: true}
     - {name: SONAR_TOKEN, scope: repository, purpose: Sonar analysis token provisioned for this app}
     - {name: SOPS_AGE_KEY, scope: environment, environment: prod/app, purpose: Decrypt app members during deployment, optional: true}
   vars:

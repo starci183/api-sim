@@ -1,0 +1,47 @@
+schema: 2
+kind: block
+title: Chọn hồ sơ
+area: profiles
+source: fe/apps/web/src/components/blocks/ProfileChooser
+at: /profiles
+purpose: Người dùng chọn, tạo, sửa hoặc xoá một hồ sơ thử, không cần mật khẩu.
+parts:
+  list:
+    title: Danh sách hồ sơ
+    actions: [Chọn, Sửa, Xoá]
+    component: Section
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  create:
+    title: Nút tạo hồ sơ
+    actions: [Tạo hồ sơ]
+    component: Button
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  editor:
+    title: Hộp nhập hồ sơ
+    actions: [Lưu]
+    component: Dialog
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+  confirm:
+    title: Hỏi trước khi xoá
+    actions: [Xoá]
+    component: AlertDialog
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Có hồ sơ
+    has: [list, create]
+    loading: true
+  editing:
+    title: Đang nhập
+    has: [list, editor]
+    loading: false
+  removing:
+    title: Đang hỏi xoá
+    has: [list, confirm]
+    loading: false
+considered: []
+review: null

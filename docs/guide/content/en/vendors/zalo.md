@@ -1,0 +1,136 @@
+# Zalo
+
+Simulates the Zalo Official Account and template messages. Sample OA `4000000000000000001` named "Tiệm Mẫu". The profile `p-an` follows it and wrote recently.
+
+Local address: `http://127.0.0.1:4915`. Public: `https://zalo.api-sim.starci.org`.
+
+## Settings
+
+| Key               | Default   | Meaning                                        |
+| ----------------- | --------- | ---------------------------------------------- |
+| `appId`           | generated | App id (`sim_za_...`)                          |
+| `appSecret`       | generated | Sent in the `secret_key` header (`sim_zs_...`) |
+| `oaSecretKey`     | generated | Signs webhooks (`sim_zk_...`)                  |
+| `signaturePrefix` | `true`    | Put `mac=` before the signature                |
+
+## Sign-in and consent
+
+`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) redirects to `<web>/zalo/permission?request=<id>`. Consent with the `sign-in` action; the redirect back carries `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) trades a code or `refresh_token` for an `access_token` (`expires_in` `90000`). Each `refresh_token` works once and lives 3 months. API calls send the token in the `access_token` header.
+
+## Endpoints
+
+| Method and path                                                                                         | What it does                                        |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `GET /v4/oa/permission`, `POST /v4/oa/access_token`                                                     | OAuth                                               |
+| `GET /v2.0/oa/getoa`                                                                                    | OA info                                             |
+| `GET /v3.0/oa/user/detail`, `GET /v3.0/oa/user/getlist`, `GET /v2.0/oa/getfollowers`                    | Followers (the `data` parameter is JSON)            |
+| `POST /v3.0/oa/message/cs`                                                                              | Send a consultation message                         |
+| `POST /v2.0/oa/upload/image`, `/file`                                                                   | Upload a picture (1 MB) or file (5 MB)              |
+| `GET /files/:fileId`                                                                                    | Uploaded files                                      |
+| `POST /message/template`, `GET /message/status`, `/message/quota`, `/template/all`, `/template/info/v2` | Template messages (host `business.openapi.zalo.me`) |
+
+## Webhook events
+
+| Event                   | When               |
+| ----------------------- | ------------------ |
+| `user_send_<kind>`      | Customer writes    |
+| `oa_send_<kind>`        | OA writes          |
+| `user_seen_message`     | Customer reads     |
+| `follow`, `unfollow`    | Follow, unfollow   |
+| `user_received_message` | Template delivered |
+
+The body has `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `event_name`, `timestamp`. Sample templates: `500001` (`customer_name`, `date`, `code`), `500002` (`customer_name`, `amount`); `500003` is pending.
+
+## Actions
+
+At the time of writing this vendor's screen only has the settings tab. Run the actions below through the API.
+
+| Action `POST /_sim/zalo/<name>` | Body                                          | What it does                                                              |
+| ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------- |
+| `sign-in`                       | `{"requestId", "allow"}`                      | Grant access                                                              |
+| `messages`                      | `{"profileId", "kind"?, "text"?, "picture"?}` | Customer writes; `kind` is `text`, `image`, `sticker`, `file`, `location` |
+| `follow`                        | `{"profileId", "following"?}`                 | Follow or unfollow                                                        |
+| `template-delivered`            | `{"messageId"}`                               | Mark a template as delivered                                              |
+
+## Send a real picture
+
+A customer can send your own picture: the field `picture` is a data URL of a JPEG or PNG of at most 1 MB. Set `kind: image` with it. Without `picture` a sample picture is used.
+
+```sh
+(printf '{"profileId":"p-an","kind":"image","picture":"data:image/jpeg;base64,'; base64 < photo.jpg | tr -d '\n'; printf '"}') \
+  | curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/zalo/messages \
+    -H 'content-type: application/json' -d @-
+```
+
+The webhook carries only a **URL**, not the bytes:
+
+```json
+{
+  "app_id": "<appId>",
+  "user_id_by_app": "...",
+  "sender": { "id": "<user_id>" },
+  "recipient": { "id": "4000000000000000001" },
+  "message": {
+    "msg_id": "...",
+    "attachments": [
+      {
+        "type": "image",
+        "payload": { "url": "http://127.0.0.1:4915/files/<id>", "thumbnail": "http://127.0.0.1:4915/files/<id>" }
+      }
+    ]
+  },
+  "event_name": "user_send_image",
+  "timestamp": "1800000000000"
+}
+```
+
+Your app should:
+
+1. Check the `x-zevent-signature` signature on the raw body ([signing](../webhooks.md#how-each-vendor-signs)).
+2. Answer 200 at once.
+3. Only then download the picture with a `GET` on the URL. It needs no token. Only the newest pictures are kept, so download soon.
+
+The URL uses `SIM_PUBLIC_HOST` (default `127.0.0.1`). An app in another container may not reach that address.
+
+## Example from token to webhook
+
+`/_sim` calls need `$TOKEN`: see [sign in from a script](../control-api.md#sign-in-from-a-script). The vendor's own endpoints take the vendor's token only.
+
+Set your app's webhook address first (port 3000 here; with Docker use `host.docker.internal`).
+
+```sh
+# 1. webhook
+curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/app/zalo -H 'content-type: application/json' \
+  -d '{"webhookUrl":"http://127.0.0.1:3000/webhooks/zalo"}'
+
+# 2. appId, appSecret, oaSecretKey: settings.values
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/state/zalo
+
+# 3. grant access (read request=... from the Location header)
+curl -i "http://127.0.0.1:4915/v4/oa/permission?app_id=<appId>&redirect_uri=http://127.0.0.1:3000/callback&state=s1"
+curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/zalo/sign-in -H 'content-type: application/json' \
+  -d '{"requestId":"<request>","allow":true}'
+
+# 4. exchange the code
+curl -X POST http://127.0.0.1:4915/v4/oa/access_token -H 'secret_key: <appSecret>' \
+  -d app_id=<appId> -d grant_type=authorization_code -d code=<code>
+
+# 5. a customer writes: the webhook is sent
+curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/zalo/messages -H 'content-type: application/json' \
+  -d '{"profileId":"p-an","text":"Xin chao"}'
+
+# 6. get the user_id, then reply
+curl -G http://127.0.0.1:4915/v3.0/oa/user/getlist -H 'access_token: <access_token>' \
+  --data-urlencode 'data={"offset":0,"count":10}'
+curl -X POST http://127.0.0.1:4915/v3.0/oa/message/cs -H 'access_token: <access_token>' \
+  -H 'content-type: application/json' \
+  -d '{"recipient":{"user_id":"<user_id>"},"message":{"text":"Chao ban"}}'
+```
+
+## Known limits
+
+- Errors are HTTP 200 with a negative `error`, for example `-220` expired token, `-213` not a follower, `-230` past 7 days. The numbers are **guesses**, as is the template quota of 500 a day.
+- The newer Zalo template documentation has not been checked again.
+- No webhook unsubscribe on failures.
+- The template quota only goes down and does not refill on the next day. Reset the vendor to refill it.
+- File upload also accepts `text/plain`. The real Zalo may accept only PDF and Word; this has not been checked again.

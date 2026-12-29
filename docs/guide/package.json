@@ -1,0 +1,29 @@
+{
+  "name": "api-sim-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 4980",
+    "build": "next build",
+    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind",
+    "start": "next start -p 4980",
+    "typecheck": "tsc --noEmit"
+  },
+  "overrides": {
+    "zod": "4.1.12"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "nextra": "4.6.1",
+    "nextra-theme-docs": "4.6.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@starci/tsconfig": "2.1.4",
+    "@types/node": "22.20.4",
+    "@types/react": "19.3.0",
+    "pagefind": "1.6.0",
+    "typescript": "5.9.3"
+  }
+}

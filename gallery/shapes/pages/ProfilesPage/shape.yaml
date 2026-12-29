@@ -1,0 +1,21 @@
+schema: 2
+kind: page
+title: Hồ sơ
+area: profiles
+source: fe/apps/web/src/features/pages/ProfilesPage
+at: /profiles
+purpose: Người dùng chọn mình là ai trước khi vào màn hình của hãng.
+parts:
+  chooser:
+    title: Danh sách hồ sơ
+    place: open
+    component: Section
+    pick: none
+    why: Chưa tra bảng chọn thành phần cho phần này
+shapes:
+  ready:
+    title: Trang
+    has: [chooser]
+    loading: true
+considered: []
+review: null

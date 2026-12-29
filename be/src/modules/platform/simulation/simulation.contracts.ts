@@ -6,8 +6,11 @@ export type SimulationErrorKind = "before" | "after"
 
 /** The mode of one vendor; `remaining` counts the uses left, and null keeps the mode until it is changed. */
 export interface SimulationModeSetting {
+    /** How the vendor answers while this setting lasts. */
     readonly mode: SimulationMode
+    /** Read only in mode `error`: fail before or after the work. */
     readonly errorKind: SimulationErrorKind
+    /** Uses left before the vendor is `normal` again; null has no limit. */
     readonly remaining: number | null
 }
 
@@ -19,43 +22,65 @@ export type SimulationHeaders = Readonly<Record<string, string>>
 
 /** One call the app made to a vendor port. `rawBody` holds the exact bytes. */
 export interface SimulationRequest {
+    /** The HTTP method as sent, such as `POST`. */
     readonly method: string
+    /** The path without the query string. */
     readonly path: string
     /** The `:name` parts of the matched route pattern, URL-decoded. */
     readonly params: Readonly<Record<string, string>>
+    /** The parsed query string. */
     readonly query: URLSearchParams
+    /** The headers of the call, lower-case names. */
     readonly headers: SimulationHeaders
+    /** The body as the exact bytes received, for parsing and signature checks. */
     readonly rawBody: Buffer
 }
 
 /** The answer of a vendor. A `json` body is serialised by the engine; `body` goes out byte for byte. */
 export interface SimulationResponse {
+    /** The HTTP status sent back. */
     readonly status: number
+    /** Headers to send; a `json` answer gets its `content-type` without one here. */
     readonly headers?: SimulationHeaders
+    /** A value the engine serialises; it wins over `body`. */
     readonly json?: unknown
+    /** A body sent as it is when there is no `json`. */
     readonly body?: string | Buffer
 }
 
 /** The settings of the simulated app at one vendor: where its webhook goes and the test keys it holds. Every value is a string. */
 export interface SimulationAppSettings {
+    /** Where the app takes webhooks; empty when none is set, so none is queued. */
     readonly webhookUrl: string
+    /** The setting fields of the vendor by key, such as its test keys. */
     readonly values: Readonly<Record<string, string>>
+}
+
+/** How a random test value is made at the first run. */
+export interface SimulationRandomValue {
+    /** Put in front of the random characters. */
+    readonly prefix: string
+    /** How many random hex characters follow the prefix. */
+    readonly hex: number
 }
 
 /** One field of the settings form of a vendor. `secret` values are masked in the log and shown on demand. */
 export interface SimulationSettingField {
+    /** The name under which the value is stored in the app settings. */
     readonly key: string
+    /** Which control the screen shows; `toggle` holds `true` or `false`. */
     readonly kind: "text" | "secret" | "choice" | "toggle"
     /** The allowed values of a `choice`. */
     readonly choices?: ReadonlyArray<string>
     /** The first value: fixed text, or a random test value with this prefix and this many hex characters. */
-    readonly initial: string | { readonly prefix: string; readonly hex: number }
+    readonly initial: string | SimulationRandomValue
 }
 
 /** A webhook a vendor wants to send. The engine serialises, signs, sends, logs and retries it. */
 export interface SimulationEvent {
     /** The vendor's own event name, shown in the log. */
     readonly type: string
+    /** The event data that `serialize` turns into the body. */
     readonly payload: unknown
     /** Where it goes when it is not the app's `webhookUrl`: a watch channel names its own address. */
     readonly url?: string
@@ -65,22 +90,33 @@ export interface SimulationEvent {
 
 /** What a vendor signs. `timestampSeconds` is always the real time of this machine, never the simulated clock. */
 export interface SimulationSignInput {
+    /** The bytes that will be sent, from `serialize`. */
     readonly body: Buffer
+    /** The app settings of the vendor, with the keys to sign with. */
     readonly settings: SimulationAppSettings
+    /** The real Unix time of this try, in seconds. */
     readonly timestampSeconds: number
+    /** The same instant in milliseconds. */
     readonly timestampMs: number
+    /** The event as the vendor queued it. */
     readonly event: SimulationEvent
+    /** 1 for the first try, 2 for the first retry. */
+    readonly attempt: number
 }
 
 /** The headers the vendor adds, and the exact text it signed (keys left out) for the log. */
 export interface SimulationSignature {
+    /** Signature headers added to the call; they win over the event's own. */
     readonly headers: SimulationHeaders
+    /** The text that was signed, for the log; null when nothing is signed. */
     readonly signedText: string | null
 }
 
 /** What the app answered to one webhook try. */
 export interface SimulationReceipt {
+    /** The HTTP status the app answered. */
     readonly status: number
+    /** The answer body as text. */
     readonly body: string
 }
 
@@ -89,83 +125,133 @@ export type SimulationFailure = "status" | "body" | "timeout" | "connection" | "
 
 /** How a vendor judges one answer. */
 export type SimulationVerdict =
-    | { readonly ok: true }
-    | { readonly ok: false; readonly failure: SimulationFailure; readonly retry: boolean }
+    { readonly ok: true } | { readonly ok: false; readonly failure: SimulationFailure; readonly retry: boolean }
 
 /** How one vendor sends its webhooks. */
 export interface SimulationWebhookPolicy {
+    /** How long one try waits for the app, in milliseconds. */
     readonly timeoutMs: number
     /** The wait before each retry, in simulated time; an empty list never retries. */
     readonly retryDelaysMs: ReadonlyArray<number>
     /** Whether the vendor publishes this schedule; false when the simulator chose it. */
     readonly scheduleIsPublished: boolean
+    /** Turns the payload of an event into the bytes of the webhook body. */
     serialize(payload: unknown): Buffer
+    /** Makes the signature headers of one try. */
     sign(input: SimulationSignInput): SimulationSignature
+    /** Says from the app's answer whether the webhook arrived and, if not, whether to retry. */
     judge(receipt: SimulationReceipt, settings: SimulationAppSettings): SimulationVerdict
     /** Whether a connection failure or a timeout is sent again. */
     readonly retriesUnreachable: boolean
 }
 
+/** One made-up person of the simulator: chosen at the front door and at the sign-in page of every vendor. There is no password. */
+export interface SimulationProfile {
+    /** The key vendors derive their own ids from, such as `p-an`. */
+    readonly id: string
+    /** The person's full name. */
+    readonly name: string
+    /** Always at `example.test`. */
+    readonly email: string
+    /** An invented Vietnamese number, `84` first and digits only. */
+    readonly phone: string
+    /** The colour of the avatar, one of a fixed set of names. */
+    readonly color: string
+}
+
+/** The id of a queued webhook, or null when no address is set. */
+export type SimulationDeliveryId = string | null
+
+/** The query parameters of a call that checks the webhook address, as `hub.challenge`. */
+export interface SimulationProbeQuery {
+    readonly [name: string]: string
+}
+
+/** What the app answered to a call that checks its webhook address, or null when it could not be reached or is not allowed. */
+export type SimulationProbe = Promise<SimulationReceipt | null>
+
+/** Work a vendor does later, in simulated time. */
+export type SimulationWork<State> = (context: SimulationContext<State>) => void
+
 /** What a handler of a vendor works with. `state` is that vendor's own data, changed in place and saved by the engine. */
 export interface SimulationContext<State> {
+    /** The vendor's saved data. */
     readonly state: State
+    /** Where the app takes this vendor's webhooks, and the keys. */
     readonly settings: SimulationAppSettings
+    /** Every profile; a vendor derives its own ids (a PSID, an open_id) from the profile's id and keeps them in its state. */
+    readonly profiles: ReadonlyArray<SimulationProfile>
     /** The simulated time, which can be moved forward. */
     now(): Date
+    /** The real time of this machine, for a timestamp that is part of what the vendor signs. */
+    realNow(): Date
     /** A random lower-case hex string of this length. */
     randomHex(length: number): string
     /** The next number of a named sequence of this vendor; it starts after `first`. */
     nextNumber(sequence: string, first: number): number
-    /** Queues a webhook and returns the delivery id, or null when no address is set. */
-    emit(event: SimulationEvent): string | null
+    /** Queues a webhook. */
+    emit(event: SimulationEvent): SimulationDeliveryId
+    /** Sends one GET with these query parameters to the app's webhook address, behind the same guard and into the log. */
+    probe(query: SimulationProbeQuery): SimulationProbe
     /** The address of a screen of the simulator, as `/google/consent?request=…`. */
     screenUrl(path: string): string
     /** The address of this vendor's own port. */
     readonly origin: string
     /** Runs `work` once the simulated clock has moved this far; it is kept across `emit` and dropped by a reset. */
-    after(delayMs: number, work: (context: SimulationContext<State>) => void): void
+    after(delayMs: number, work: SimulationWork<State>): void
 }
+
+/** The answer of a handler, at once or later. */
+export type SimulationAnswer = SimulationResponse | Promise<SimulationResponse>
 
 /** One route of a vendor. The first route whose method and pattern match answers. */
 export interface SimulationRoute<State> {
+    /** The HTTP method that must match. */
     readonly method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
     /** The vendor's own path with `:name` parts; a last part `*name` takes the rest. */
     readonly pattern: string
     /** `token` routes answer the expired-token error in mode `expired`; `open` routes (sign-in, token exchange) do not. */
     readonly access: "token" | "open"
-    handle(
-        request: SimulationRequest,
-        context: SimulationContext<State>,
-    ): SimulationResponse | Promise<SimulationResponse>
+    /** Answers one call that matched the route and passed the mode. */
+    handle(request: SimulationRequest, context: SimulationContext<State>): SimulationAnswer
 }
 
 /** What a control action answers: the ids a test waits for, and what the vendor made. */
 export interface SimulationActionResult {
+    /** The webhooks the action queued. */
     readonly deliveryIds: ReadonlyArray<string>
+    /** What the vendor made, returned as JSON to the caller. */
     readonly result: unknown
 }
 
+/** The outcome of an action, at once or later. */
+export type SimulationOutcome = SimulationActionResult | Promise<SimulationActionResult>
+
 /** One thing the person at the screen, or a test, does at a vendor: `POST /_sim/<vendor>/<name>`. */
 export interface SimulationAction<State> {
+    /** The last part of the action's control path. */
     readonly name: string
     /** Checks the body and throws `SimulationInputError` with a plain sentence when it is wrong. */
-    run(
-        input: unknown,
-        context: SimulationContext<State>,
-    ): SimulationActionResult | Promise<SimulationActionResult>
+    run(input: unknown, context: SimulationContext<State>): SimulationOutcome
 }
 
 /** Everything the engine knows about one vendor. The engine itself names none. */
 export interface SimulationVendor<State = unknown> {
+    /** The key of the vendor in paths, saved data and port names. */
     readonly id: string
+    /** The display name of the vendor. */
     readonly title: string
     /** Added to the base of the vendor ports. */
     readonly portOffset: number
     /** The real hosts this vendor replaces; its port accepts them as `Host`, and no webhook ever goes to them. */
     readonly realHosts: ReadonlyArray<string>
+    /** The fields of the app settings form, with their first values. */
     readonly settings: ReadonlyArray<SimulationSettingField>
+    /** How this vendor signs, sends and retries its webhooks. */
     readonly webhook: SimulationWebhookPolicy
+    /** The vendor API the port serves; the first match answers. */
     readonly routes: ReadonlyArray<SimulationRoute<State>>
+    /** What a person or a test can do at this vendor. */
     readonly actions: ReadonlyArray<SimulationAction<State>>
     /** Invented data only: `example.test` addresses, made-up names and numbers. It must survive JSON. */
     seed(now: Date): State
@@ -175,29 +261,46 @@ export interface SimulationVendor<State = unknown> {
     expiredToken(request: SimulationRequest): SimulationResponse
     /** The vendor's own answer to an unknown path. */
     notFound(request: SimulationRequest): SimulationResponse
-    /** Invalidates the tokens in use when mode `expired` is set; a refresh then gives a good one. False: the vendor has no refresh, and the mode stays until changed. */
+    /**
+     * Invalidates the tokens in use when mode `expired` is set. True: the app can get a new token, so the handlers alone refuse the old
+     * ones and the mode goes back to `normal` at once. False: there is no refresh; every `token` route answers `expiredToken` while the mode lasts.
+     */
     expireTokens(state: State): boolean
 }
 
 /** One try of a webhook. */
 export interface SimulationAttempt {
+    /** 1 for the first try. */
     readonly number: number
+    /** The real ISO instant the try started. */
     readonly at: string
+    /** The HTTP status of the app; null when no answer came. */
     readonly status: number | null
+    /** How long the try took, in milliseconds. */
     readonly durationMs: number
+    /** Why it failed; null when it succeeded. */
     readonly failure: SimulationFailure | null
+    /** The app's answer, or why it was not sent, with secrets masked. */
     readonly responseBody: string
 }
 
 /** One webhook with every try so far. `nextAttemptAt` is simulated time. */
 export interface SimulationDelivery {
+    /** The id a replay names. */
     readonly id: string
+    /** The id of the vendor that sends it. */
     readonly vendor: string
+    /** The event name of the vendor. */
     readonly type: string
+    /** The address the tries go to. */
     readonly url: string
+    /** `waiting` for a try, `sending` now, or finished as `delivered` or `failed`. */
     readonly state: "waiting" | "sending" | "delivered" | "failed"
+    /** The tries so far, the oldest first. */
     readonly attempts: ReadonlyArray<SimulationAttempt>
+    /** The simulated ISO instant of the next retry; null when none is planned. */
     readonly nextAttemptAt: string | null
+    /** False when the retry waits are the simulator's own guess. */
     readonly scheduleIsPublished: boolean
 }
 
@@ -205,32 +308,56 @@ export interface SimulationDelivery {
 export interface SimulationLogEntry {
     /** Rises by one a line; a reader asks for the lines after the last one it has. */
     readonly sequence: number
+    /** The real ISO instant the line was added. */
     readonly at: string
+    /** The vendor id; empty for a change that concerns all, such as the clock. */
     readonly vendor: string
+    /** A call to a vendor port, a webhook try, or a control change. */
     readonly kind: "api" | "webhook" | "control"
+    /** The HTTP method. */
     readonly method: string
+    /** The path with its query, or the URL a webhook went to. */
     readonly target: string
+    /** The HTTP status; null when a webhook got no answer. */
     readonly status: number | null
+    /** How long the exchange took, in milliseconds; 0 for a control change. */
     readonly durationMs: number
+    /** The mode the vendor was in; `normal` for a control change. */
     readonly mode: SimulationMode
+    /** The headers sent with the request. */
     readonly requestHeaders: SimulationHeaders
+    /** The request body as text, at most 20 000 characters; binary shows its size. */
     readonly requestBody: string
+    /** The headers of the answer. */
     readonly responseHeaders: SimulationHeaders
+    /** The answer body, cut and masked like the request body. */
     readonly responseBody: string
+    /** What a webhook signature covered; null otherwise. */
     readonly signedText: string | null
+    /** The delivery a webhook line is a try of; null for other lines. */
     readonly deliveryId: string | null
+    /** Why a webhook try failed; null for a success and for other lines. */
     readonly failure: SimulationFailure | null
 }
 
 /** What a screen reads about one vendor. */
 export interface SimulationVendorView {
+    /** The vendor id. */
     readonly id: string
+    /** The display name of the vendor. */
     readonly title: string
+    /** The local base URL of its port. */
     readonly origin: string
+    /** The mode now set. */
     readonly mode: SimulationModeSetting
+    /** How fast its webhook retries run. */
     readonly retrySpeed: SimulationRetrySpeed
+    /** The app settings, secrets in clear. */
     readonly settings: SimulationAppSettings
+    /** The description of each setting, for the form. */
     readonly fields: ReadonlyArray<SimulationSettingField>
+    /** The vendor's data, in its own shape. */
     readonly state: unknown
+    /** Its webhooks, without the kept body and event. */
     readonly deliveries: ReadonlyArray<SimulationDelivery>
 }

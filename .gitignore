@@ -89,6 +89,9 @@ fe/apps/*/AGENTS.md
 
 # Host-local agent credentials and app age identity never enter Git.
 .claude/
+# docs sites (hfs.json docs.sites): what each site's build writes, never tracked
+docs/guide/out/
+docs/guide/public/_pagefind/
 # <<< starci managed block <<<
 
 # The data and the random test keys of a running simulator, on this computer only.

@@ -1,0 +1,4 @@
+{"data":{},"findings":[],"hash":"ab0bb43d8f2f901df03f54d26158f1cd9e768a2b990d454394ef84df64fb04c4","path":"gallery/README.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"d7d7c3566257fff76168ec26d03378677c0b2867d3eca437a27804f25e9748c6","path":"gallery/index.html","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"b4250343d9aa4b42d89d4b0e627b1193ad7b8ee2b74775f1eb64957a2b25f161","path":"gallery/package.json","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e31cebd72d2a424b6b901f71cab3039525e062d63d45823ecaa6a0443ddb4c71","path":"gallery/vite.config.js","step":"file-rules","under":"268530574616a3da"}

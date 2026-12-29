@@ -1,0 +1,116 @@
+import { builder } from "@starci/jest-preset"
+import type {
+    SimulationOptions,
+    SimulationVendor,
+    SimulationLogEntry,
+    SimulationStoreService,
+} from "@modules/platform/simulation"
+
+type LogDraft = Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "responseBody"> & {
+    readonly requestBody: string | Buffer
+    readonly responseBody: string | Buffer
+}
+
+type StoredDelivery = ReturnType<SimulationStoreService["vendor"]>["deliveries"][number]
+
+type VendorRecord = ReturnType<SimulationStoreService["vendor"]>
+
+/** A kit builder of `T`. */
+type Build<T> = (overrides?: Partial<T>) => T
+
+/** A vendor with no name of anybody: one key, one choice, no route and no action unless a spec gives them. */
+export const simulationVendor: Build<SimulationVendor> = builder<SimulationVendor>({
+    id: "sample",
+    title: "Sample",
+    portOffset: 0,
+    realHosts: ["api.vendor.example.com"],
+    settings: [
+        { key: "apiKey", kind: "secret", initial: { prefix: "key_", hex: 8 } },
+        { key: "auth", kind: "choice", choices: ["none", "key"], initial: "key" },
+    ],
+    webhook: {
+        timeoutMs: 2000,
+        retryDelaysMs: [60_000, 120_000],
+        scheduleIsPublished: true,
+        retriesUnreachable: true,
+        serialize: (payload) => Buffer.from(JSON.stringify(payload)),
+        sign: ({ body, settings, timestampSeconds }) => ({
+            headers: {
+                "x-sample-time": String(timestampSeconds),
+                authorization: `Apikey ${settings.values.apiKey ?? ""}`,
+            },
+            signedText: `${timestampSeconds}.${body.toString("utf8")}`,
+        }),
+        judge: (receipt) =>
+            receipt.status === 200 ? { ok: true } : { ok: false, failure: "status", retry: receipt.status >= 500 },
+    },
+    routes: [],
+    actions: [],
+    seed: (now) => ({ seededAt: now.toISOString(), items: [] }),
+    serverError: () => ({ status: 500, json: { error: "server" } }),
+    expiredToken: () => ({ status: 401, json: { error: "expired" } }),
+    notFound: () => ({ status: 404, json: { error: "unknown" } }),
+    expireTokens: () => true,
+})
+
+/** Options of an engine that keeps nothing on disk and takes free ports. */
+export const simulationOptionsBase: SimulationOptions = {
+    vendors: [],
+    listen: "127.0.0.1",
+    publicHost: "127.0.0.1",
+    vendorBasePort: 0,
+    dataDir: null,
+    uiOrigin: "http://127.0.0.1:4900",
+    webhookHosts: [],
+    version: "0.0.0",
+    slowDelayMs: 0,
+    saveDelayMs: 0,
+}
+
+/** The same, with overrides. */
+export const simulationOptions: Build<SimulationOptions> = builder<SimulationOptions>(simulationOptionsBase)
+
+/** The record of a vendor nobody has touched. */
+export const vendorRecord = (overrides: Partial<VendorRecord> = {}): VendorRecord => ({
+    state: { items: [] },
+    settings: { webhookUrl: "", values: { apiKey: "key_example", auth: "key" } },
+    mode: { mode: "normal", errorKind: "before", remaining: null },
+    retrySpeed: "real",
+    sequences: {},
+    deliveries: [],
+    ...overrides,
+})
+
+/** A delivery that was not tried yet. */
+export const storedDelivery = (overrides: Partial<StoredDelivery> = {}): StoredDelivery => ({
+    id: "dlv_1",
+    vendor: "sample",
+    type: "thing.made",
+    url: "http://127.0.0.1:3000/hook",
+    state: "sending",
+    attempts: [],
+    nextAttemptAt: null,
+    scheduleIsPublished: true,
+    body: Buffer.from('{"id":1}').toString("base64"),
+    event: { type: "thing.made", payload: { id: 1 } },
+    retries: 0,
+    ...overrides,
+})
+
+/** A log line before masking. */
+export const logDraft: Build<LogDraft> = builder<LogDraft>({
+    vendor: "sample",
+    kind: "api",
+    method: "GET",
+    target: "/",
+    status: 200,
+    durationMs: 0,
+    mode: "normal",
+    requestHeaders: {},
+    requestBody: "",
+    responseHeaders: {},
+    responseBody: "",
+    signedText: null,
+    deliveryId: null,
+    failure: null,
+})

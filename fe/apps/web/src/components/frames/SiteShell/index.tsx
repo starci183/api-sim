@@ -1,25 +1,31 @@
-import type { ReactNode } from "react"
-import { Link, TopBar, WorkspaceShell, type TopBarFit } from "@starci/grammar/common"
+import { Alert, Stack, WorkspaceShell } from "@starci/grammar/common"
+import type { ReactElement, ReactNode } from "react"
 
 /** What the app chrome hands the shell. */
 type SiteShellProps = {
-    readonly brand: string
-    readonly homeHref: string
-    /** The bar's links and actions (`TopBar fit`): what does not fit the row moves into the menu. */
-    readonly fit?: TopBarFit
+    /** The sentence of the strip that says these are not the vendors' pages. */
+    readonly warning: string
+    /** The name of the page's main region. */
+    readonly mainLabel: string
+    /** The bar with the places and the reader. */
+    readonly bar: ReactNode
     readonly children: ReactNode
 }
 
-/** The app chrome: wordmark header and routed body. It stands inside the client providers, whose Grammar root routes its links. */
-export const SiteShell = (props: SiteShellProps) => (
+/**
+ * The frame of every page: the warning strip that cannot be closed, the bar and the routed body. The viewport is fixed,
+ * so the strip stays in view however far the page is scrolled.
+ */
+export const SiteShell = (props: SiteShellProps): ReactElement => (
     <WorkspaceShell
-        viewport="flow"
-        primaryLabel={props.brand}
+        viewport="fixed"
+        primaryLabel={props.mainLabel}
+        headerLandmark="slot"
         header={
-            <TopBar
-                brand={<Link href={props.homeHref}>{props.brand}</Link>}
-                {...(props.fit === undefined ? {} : { fit: props.fit })}
-            />
+            <Stack gap="identity">
+                <Alert kind="callout" tone="cautionary" title={props.warning} />
+                {props.bar}
+            </Stack>
         }
         primary={props.children}
     />

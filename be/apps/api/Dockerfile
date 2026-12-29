@@ -20,7 +20,8 @@ COPY turbo.json ./
 COPY be/tsconfig.json be/tsconfig.build.json be/
 COPY be/src be/src
 COPY be/apps/api be/apps/api
-{{copyRootInputs}}RUN npm run build:be
+COPY hfs.json hfs.json
+RUN npm run build:be
 
 FROM node:22.24.0-alpine3.24 AS runtime
 WORKDIR /app
@@ -31,8 +32,11 @@ COPY --from=manifests /app ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 COPY --from=build /app/be/dist be/dist
+# The simulator's state (.sim) is a volume the app user writes.
+RUN mkdir -p /app/.sim && chown node:node /app/.sim
 
 USER node
-EXPOSE 3000
+# The api, and one port for each simulated vendor (SIM_VENDOR_BASE_PORT and the four after it).
+EXPOSE 3000 4911 4912 4913 4914 4915
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "be/dist/apps/api/src/main.js"]

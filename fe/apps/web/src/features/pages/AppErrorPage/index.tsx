@@ -1,3 +1,4 @@
+import type { ReactElement } from "react"
 import { useTranslations } from "next-intl"
 import { AppErrorPageBase } from "./component"
 
@@ -5,7 +6,7 @@ import { AppErrorPageBase } from "./component"
 type AppErrorPageProps = { readonly onRetry: () => void }
 
 /** A render failure shows the page-level empty state instead of a blank page; retry re-renders the segment. */
-export const AppErrorPage = (props: AppErrorPageProps) => {
+export const AppErrorPage = (props: AppErrorPageProps): ReactElement => {
     const t = useTranslations("app.errors.page")
     return (
         <AppErrorPageBase

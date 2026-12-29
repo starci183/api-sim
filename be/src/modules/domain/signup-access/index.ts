@@ -1,0 +1,6 @@
+export { SIGNUP_ACCESS_ERROR_KINDS } from "./errors/signup-access.error"
+export { SIGNUP_ACCESS_MESSAGES } from "./messages/signup-access.messages"
+export { parseSignupAccessConfig } from "./signup-access.config"
+export { SignupAccessModule } from "./signup-access.module"
+export type { SignupAccessOptions } from "./signup-access.options"
+export { SignupGuard } from "./signup.guard"

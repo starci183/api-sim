@@ -1,0 +1,167 @@
+/** The web app's mirror of the control API's shapes (`be/src/modules/platform/simulation/simulation.contracts.ts`); the two sides import nothing of each other. */
+
+/** The five ways a simulated vendor can behave. */
+export type SimulationMode = "normal" | "duplicate" | "slow" | "error" | "expired"
+
+/** What a vendor in mode `error` did before it answered 500: nothing, or the whole job. */
+export type SimulationErrorKind = "before" | "after"
+
+/** The mode of one vendor; `remaining` counts the uses left, and null keeps the mode until it is changed. */
+interface SimulationModeSetting {
+    readonly mode: SimulationMode
+    readonly errorKind: SimulationErrorKind
+    readonly remaining: number | null
+}
+
+/** The speed of the webhook retries: the vendor's own schedule, or sixty times faster. */
+export type SimulationRetrySpeed = "real" | "fast"
+
+/** One header list as it travels. */
+export type SimulationHeaders = Readonly<Record<string, string>>
+
+/** The webhook address and the test values of the simulated app at one vendor. */
+interface SimulationAppSettings {
+    readonly webhookUrl: string
+    readonly values: Readonly<Record<string, string>>
+}
+
+/** One field of the settings form of a vendor. */
+export interface SimulationSettingField {
+    readonly key: string
+    readonly kind: "text" | "secret" | "choice" | "toggle"
+    readonly choices?: ReadonlyArray<string> | undefined
+}
+
+/** Why a try failed, as a stable code. */
+type SimulationFailure = "status" | "body" | "timeout" | "connection" | "refused"
+
+/** One try of a webhook. */
+interface SimulationAttempt {
+    readonly number: number
+    readonly at: string
+    readonly status: number | null
+    readonly durationMs: number
+    readonly failure: SimulationFailure | null
+    readonly responseBody: string
+}
+
+/** One webhook with every try so far. `nextAttemptAt` is simulated time. */
+export interface SimulationDelivery {
+    readonly id: string
+    readonly vendor: string
+    readonly type: string
+    readonly url: string
+    readonly state: "waiting" | "sending" | "delivered" | "failed"
+    readonly attempts: ReadonlyArray<SimulationAttempt>
+    readonly nextAttemptAt: string | null
+    readonly scheduleIsPublished: boolean
+}
+
+/** What a line of the log records. */
+export type SimulationLogKind = "api" | "webhook" | "control"
+
+/** One line of the log. */
+export interface SimulationLogEntry {
+    readonly sequence: number
+    readonly at: string
+    readonly vendor: string
+    readonly kind: SimulationLogKind
+    readonly method: string
+    readonly target: string
+    readonly status: number | null
+    readonly durationMs: number
+    readonly mode: SimulationMode
+    readonly requestHeaders: SimulationHeaders
+    readonly requestBody: string
+    readonly responseHeaders: SimulationHeaders
+    readonly responseBody: string
+    readonly signedText: string | null
+    readonly deliveryId: string | null
+    readonly failure: SimulationFailure | null
+}
+
+/** The lines of the log after a sequence number, and the last number the server has. */
+export interface SimulationLogPage {
+    readonly entries: ReadonlyArray<SimulationLogEntry>
+    readonly last: number
+}
+
+/** What narrows one read of the log. */
+export interface SimulationLogQuery {
+    readonly vendor?: string
+    readonly kind?: SimulationLogKind
+    readonly after?: number
+    readonly limit?: number
+}
+
+/** One row of the vendor list. */
+export interface SimulationVendorSummary {
+    readonly id: string
+    readonly title: string
+    readonly origin: string
+    readonly mode: SimulationModeSetting
+    readonly retrySpeed: SimulationRetrySpeed
+    readonly webhookUrl: string
+}
+
+/** What a screen reads about one vendor. */
+export interface SimulationVendorView {
+    readonly id: string
+    readonly title: string
+    readonly origin: string
+    readonly mode: SimulationModeSetting
+    readonly retrySpeed: SimulationRetrySpeed
+    readonly settings: SimulationAppSettings
+    readonly fields: ReadonlyArray<SimulationSettingField>
+    /** The vendor's own data, read by that vendor's screens. */
+    readonly state?: unknown
+    readonly deliveries: ReadonlyArray<SimulationDelivery>
+}
+
+/** What the settings form saves. */
+export interface SimulationAppChange {
+    readonly webhookUrl?: string
+    readonly values?: Readonly<Record<string, string>>
+}
+
+/** What the control bar asks of a vendor's mode. */
+export interface SimulationModeChange {
+    readonly mode: SimulationMode
+    readonly times?: number
+    readonly errorKind?: SimulationErrorKind
+}
+
+/** One made-up person of the simulator. */
+export interface SimulationProfile {
+    readonly id: string
+    readonly name: string
+    readonly email: string
+    readonly phone: string
+    readonly color: string
+}
+
+/** What a person fills in to create or change a profile. */
+export interface SimulationProfileDraft {
+    readonly name: string
+    readonly email: string
+    readonly phone: string
+    readonly color: string
+}
+
+/** The simulated time and how far it stands ahead of this computer's clock. */
+export interface SimulationClock {
+    readonly now: string
+    readonly offsetMs: number
+}
+
+/** A move of the simulated clock. */
+export interface SimulationClockMove {
+    readonly forwardMs?: number
+    readonly reset?: true
+}
+
+/** A refusal of the control API, or `unreachable` when no answer came. */
+export interface SimulationProblem {
+    readonly code: string
+    readonly message: string
+}

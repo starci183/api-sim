@@ -1,0 +1,7 @@
+{"data":{},"findings":[],"hash":"4056ff7495e36ff78b5d097d98d8913f0762d0bfbbb0e81cd0c479428fbec333","path":"be/eslint.config.mjs","step":"file-rules","under":"268530574616a3da"}
+{"data":[{"line":1,"registrations":[],"runtime":true,"specifier":"@starci/eslint-canon-be"}],"findings":[],"hash":"2a45b8be272442932e700fe12de4e56edea81ead1927e5c7db2d67d19b7e2ac1","path":"be/eslint.config.mjs","step":"unit:package-imports","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"1d46593d51cf51b8a7978a8e6f9ba1f1a561abb73891fab027558e6ac0f50d0c","path":"be/jest.config.js","step":"file-rules","under":"268530574616a3da"}
+{"data":[{"line":1,"registrations":[],"runtime":true,"specifier":"@starci/jest-preset"}],"findings":[],"hash":"61e576ad4c7550482815af6dd4339a81e70e4e1b05d4455c0e89b1e38b85d830","path":"be/jest.config.js","step":"unit:package-imports","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"49438f9d3f9bad1a60f7f448e396ba104bea4771f5680c5f47064b81c0b20248","path":"be/nest-cli.json","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"0333a08e050967ae86f689193ebd2490988a8d117d9c888ed0e6b8c9bbbc6f8d","path":"be/tsconfig.build.json","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"28f8004236fd4740582fb25fdd9e0432eddfec0bbdf24ca8b57950dbd1cbb8ea","path":"be/tsconfig.json","step":"file-rules","under":"268530574616a3da"}

@@ -3,9 +3,9 @@
 #
 #   docker build -f fe/apps/web/Dockerfile -t api-sim/web:<tag> .
 #
-# NEXT_PUBLIC_* values are published to every browser by design, so they are the one kind of build argument:
-# add `ARG NEXT_PUBLIC_<NAME>` here and pass it with `--build-arg`. The HFS_DOCKER_* rules of the app check
-# judge it. No secret is built in: credentials are mounted at run time and .dockerignore keeps them out of the build context.
+# NEXT_PUBLIC_* values reach every browser by design and are inlined by the build; each has a local default. Run-time settings, read when a request comes:
+# SIM_API_ORIGIN (the control API, default http://127.0.0.1:4901) and SIM_PUBLIC_HOST (one more Host name the web answers
+# to, besides this computer's). No secret is built in.
 
 FROM node:22.24.0-alpine3.24 AS manifests
 WORKDIR /app
@@ -18,6 +18,12 @@ WORKDIR /app
 COPY --from=manifests /app ./
 RUN npm ci --ignore-scripts
 
+ARG NEXT_PUBLIC_SITE_URL=http://127.0.0.1:4900
+ARG NEXT_PUBLIC_API_URL=http://127.0.0.1:4901
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_DOCS_URL=https://doc.api-sim.starci.org
+ENV NEXT_PUBLIC_DOCS_URL=$NEXT_PUBLIC_DOCS_URL
 COPY turbo.json ./
 COPY scripts scripts
 COPY fe/tsconfig.json fe/tsconfig.json
@@ -39,5 +45,5 @@ COPY --from=build --chown=node:node /app/fe/apps/web/public ./fe/apps/web/public
 
 USER node
 EXPOSE 3000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "fe/apps/web/server.js"]

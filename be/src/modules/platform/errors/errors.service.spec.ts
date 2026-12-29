@@ -60,6 +60,23 @@ describe("ErrorsService", () => {
             expect(logger.error).toHaveBeenCalledWith(ErrorsLogEvent.Unhandled, error)
         })
 
+        it("answers 413 with the limit to a body the parser refused for its size, and logs no error", async () => {
+            const { service, logger } = await build()
+            const error = Object.assign(new Error("request entity too large"), {
+                expose: true,
+                status: 413,
+                limit: 102400,
+            })
+
+            expect(service.describe(error)).toEqual({
+                code: ErrorsErrorCode.BodyTooLarge,
+                kind: "invalid",
+                status: 413,
+                params: { limit: 102400 },
+            })
+            expect(logger.error).not.toHaveBeenCalled()
+        })
+
         it("masks any other failure as internal, and logs it", async () => {
             const { service, logger } = await build()
             const error = new Error("boom")

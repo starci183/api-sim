@@ -8,6 +8,7 @@ import { ERRORS_ERROR_KINDS, ErrorsErrorCode } from "./errors/errors.error"
 import { ErrorsLogEvent } from "./errors.log-events"
 import type { ErrorsOptions } from "./errors.options"
 import { HTTP_STATUS_BY_KIND } from "./http-status.policy"
+import { transportFault } from "./transport-fault.policy"
 
 @Injectable()
 /** Turns any failure into the one description the transport answers with: declared codes keep their code and kind, everything else is masked. */
@@ -22,12 +23,14 @@ export class ErrorsService {
         this.kinds = new Map([...options.kinds, ERRORS_ERROR_KINDS].flatMap((table) => Object.entries(table)))
     }
 
-    /** Describes `error`: a DomainError of a composed capability keeps its code; anything else is logged and masked as internal. */
+    /** Describes `error`: a DomainError of a composed capability keeps its code, a request the framework refused says so; anything else is logged and masked as internal. */
     describe(error: unknown): ErrorDescription {
         if (isDomainError(error)) {
             const kind = this.kinds.get(error.code)
             if (kind !== undefined) return this.build(error.code, kind, error.params)
         }
+        const fault = transportFault(error)
+        if (fault !== null) return fault
         this.logger.error(ErrorsLogEvent.Unhandled, error)
         return this.build(ErrorsErrorCode.Internal, "internal", {})
     }

@@ -1,0 +1,65 @@
+# API điều khiển
+
+Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` cần `Authorization: Bearer <access token>`. Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok` hoặc `zalo`.
+
+| Phương thức và đường dẫn            | Thân hoặc tham số                                      | Tác dụng                                                                                |
+| ----------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `GET /_sim/health`                  |                                                        | `{"status":"ok","version":...}` (không cần token)                                       |
+| `GET /_sim/origins`                 |                                                        | Bảng địa chỉ thật sang giả lập                                                          |
+| `GET /_sim/vendors`                 |                                                        | Các hãng: địa chỉ, chế độ, tốc độ, webhook                                              |
+| `GET /_sim/state/<vendor>`          |                                                        | Cài đặt (khoá hiện rõ), `fields`, dữ liệu, `deliveries`                                 |
+| `PUT /_sim/app/<vendor>`            | `{"webhookUrl"?, "values"?}`                           | Đổi địa chỉ webhook và cài đặt. Mọi giá trị là chuỗi                                    |
+| `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                     | Đổi [chế độ](./modes.md)                                                                |
+| `PUT /_sim/retry-speed/<vendor>`    | `{"speed": "real" \| "fast"}`                          | Tốc độ gửi lại                                                                          |
+| `POST /_sim/reset`                  | `{"vendor"?}`                                          | Về dữ liệu mẫu, giữ cài đặt và webhook. Không có `vendor` thì reset cả hồ sơ và đồng hồ |
+| `GET /_sim/clock`                   |                                                        | `{now, offsetMs}`                                                                       |
+| `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` hoặc `{"reset": true}` | Tua đồng hồ, chạy việc đến hạn                                                          |
+| `GET /_sim/log`                     | `?vendor&kind=api\|webhook\|control&after&limit`       | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                               |
+| `POST /_sim/deliveries/<id>/replay` |                                                        | Gửi lại một lần gửi                                                                     |
+| `GET /_sim/profiles`                |                                                        | Danh sách hồ sơ                                                                         |
+| `POST /_sim/profiles`               | `{"name", "email"?, "phone"?, "color"?}`               | Tạo hồ sơ                                                                               |
+| `PATCH /_sim/profiles/<id>`         | như trên                                               | Sửa hồ sơ                                                                               |
+| `DELETE /_sim/profiles/<id>`        |                                                        | Xoá hồ sơ (phải còn ít nhất một)                                                        |
+| `POST /_sim/<vendor>/<action>`      | theo hành động                                         | Làm việc người dùng làm ở hãng; trả `{deliveryIds, result}`                             |
+
+Danh sách hành động nằm ở trang của từng hãng.
+
+## Đăng nhập từ script
+
+Bạn cần một tài khoản đã xác nhận email ([cách tạo](./start.md#đăng-ký-và-đăng-nhập)). Đặt email và mật khẩu vào biến môi trường `SIM_EMAIL`, `SIM_PASSWORD` (tên do bạn chọn), đừng ghi vào kho mã.
+
+```sh
+TOKEN=$(curl -s -X POST http://127.0.0.1:4901/auth/login \
+  -H 'Origin: http://localhost:4900' -H 'content-type: application/json' \
+  -d "{\"email\":\"$SIM_EMAIL\",\"password\":\"$SIM_PASSWORD\"}" \
+  | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).accessToken')
+```
+
+- Header `Origin` là bắt buộc ở `/auth/login` và phải là địa chỉ web. Các lời gọi `/_sim` có Bearer thì không cần.
+- Token sống 15 phút (`expiresIn` trong câu trả lời). Hết hạn thì đăng nhập lại.
+- Đăng nhập bị giới hạn 30 lần mỗi phút, nên hãy dùng lại token.
+
+## Hồ sơ
+
+- `name` từ 1 đến 60 ký tự.
+- `email`: chỉ giữ phần trước `@`, tên miền luôn là `@example.test`.
+- `phone`: số Việt Nam; `0900000009` thành `84900000009`.
+- `color`: `red`, `orange`, `amber`, `green`, `teal`, `blue`, `violet`, `pink`.
+
+## Dùng trong bài kiểm thử
+
+```sh
+# 1. Bắt đầu sạch
+curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/reset -H 'content-type: application/json' -d '{}'
+# 2. Gây sự kiện
+curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/sepay/transfers -H 'content-type: application/json' \
+  -d '{"amount":150000,"content":"DH1003 thanh toan"}'
+# 3. Đọc trạng thái lần gửi
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/state/sepay
+```
+
+Dữ liệu dùng chung: đừng chạy song song các bài kiểm thử trên cùng một hãng.
+
+## Chặn gọi từ trình duyệt
+
+Lời gọi không có `Origin` vẫn cần token. Trình duyệt từ trang khác bị từ chối (xem [lỗi thường gặp](./trouble.md)).
