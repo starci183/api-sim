@@ -22,6 +22,7 @@ import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modul
 import { TRAVELOKA_ERROR_KINDS, TRAVELOKA_MESSAGES, TRAVELOKA_VENDOR } from "@modules/domain/traveloka"
 import { TRIP_ERROR_KINDS, TRIP_MESSAGES, TRIP_VENDOR } from "@modules/domain/trip"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
@@ -56,6 +57,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TRAVELOKA_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
+            SCENARIOS_MESSAGES,
         ],
     }),
     ErrorsModule.register({
@@ -78,6 +80,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TRAVELOKA_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
+            SCENARIOS_ERROR_KINDS,
         ],
     }),
     CqrsModule.register({ isGlobal: true }),

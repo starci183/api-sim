@@ -1,6 +1,7 @@
 import { readPicture, SAMPLE_PICTURE, type SimulationContext } from "@modules/platform/simulation"
 import type { ZaloStore } from "./zalo-store.contracts"
-import type { ZaloDraft } from "./zalo-chat.policy"
+import type { ZaloConversation } from "./zalo.contracts"
+import { conversationOf, type ZaloDraft } from "./zalo-chat.policy"
 import { zaloRefused } from "./zalo-input.policy"
 import type { ZaloMessageBody } from "./zalo.schema"
 import { ZALO_STICKERS } from "./zalo.templates"
@@ -10,6 +11,12 @@ import { ZALO_MESSAGES } from "./messages/zalo.messages"
 // an invented place
 const PLACE = { latitude: 10.762, longitude: 106.66 }
 const words = (key: string): string => ZALO_MESSAGES.vi[key] ?? ""
+
+/** The chat of a person there is, opened the first time. */
+export const knownChat = (context: SimulationContext<ZaloStore>, profileId: string): ZaloConversation => {
+    if (!context.profiles.some((profile) => profile.id === profileId)) throw zaloRefused("There is no such profile.")
+    return conversationOf(context, profileId)
+}
 
 /** The picture the person chose, or the sample one. */
 const picture = (context: SimulationContext<ZaloStore>, chosen: string | undefined) => {
