@@ -1,10 +1,12 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import type { ReactElement } from "react"
+import { useState, type ReactElement } from "react"
 import { useIsPhone, useOverviewView } from "@/hooks/sim"
+import { useCopy } from "@/hooks/reuseables"
 import { useSlotLabels } from "@/hooks/slot"
-import { APP_ROUTES } from "@/modules/routes"
+import { VENDOR_IDS } from "@/modules/config"
+import { APP_ROUTES, navigation } from "@/modules/routes"
 import { OverviewBase } from "./component"
 
 /** The first screen: what is failing, what each vendor is doing now, and how to connect on a first visit. */
@@ -13,7 +15,10 @@ export const Overview = (): ReactElement => {
     const code = useTranslations("app.code")
     const labelsOf = useSlotLabels()
     const isPhone = useIsPhone()
+    const router = navigation.useRouter()
     const read = useOverviewView()
+    const clipboard = useCopy()
+    const [copiedId, setCopiedId] = useState("")
     const codeLabels = { copy: code("copy"), copied: code("copied"), copyError: code("copyError") }
     return (
         <OverviewBase
@@ -39,7 +44,7 @@ export const Overview = (): ReactElement => {
                     connectDescription: t("connect.description"),
                     connectHref: APP_ROUTES.connect,
                     origins: t("originsTitle"),
-                    originsCount: t("domains", { count: read.origins?.count ?? 0 }),
+                    originsCount: read.origins === undefined ? "" : t("domains", { count: read.origins.count }),
                 },
                 vendors: read.slot,
                 labels: { ...labelsOf(t("empty")), error: t("error") },
@@ -48,6 +53,7 @@ export const Overview = (): ReactElement => {
                 origins: read.origins?.code ?? "",
                 codeLabels,
                 isPhone,
+                copy: { id: copiedId, state: clipboard.state },
                 isReplaying: read.isReplaying,
                 isRestoring: read.isRestoring,
             }}
@@ -55,6 +61,14 @@ export const Overview = (): ReactElement => {
                 command: (command) =>
                     "replay" in command ? read.replay(command.replay) : read.restore(command.restore),
                 retry: read.reload,
+                open: (id) => {
+                    const vendor = VENDOR_IDS.find((each) => each === id)
+                    if (vendor !== undefined) router.push(APP_ROUTES[vendor])
+                },
+                copy: (row) => {
+                    setCopiedId(row.id)
+                    void clipboard.copy(row.origin)
+                },
             }}
         />
     )

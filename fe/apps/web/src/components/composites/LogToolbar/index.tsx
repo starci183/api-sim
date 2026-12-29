@@ -25,33 +25,19 @@ type LogToolbarProps = {
     readonly failedLabel: string
     readonly isFailedOnly: boolean
     readonly isLoading: boolean
+    readonly isPhone: boolean
     readonly onKind: (kind: string) => void
     readonly onSearch: (query: string) => void
     readonly onVendor: (vendor: string) => void
     readonly onFailedOnly: (isFailedOnly: boolean) => void
 }
 
-/** The one row of filters above the log: kind, search, vendor and failures only. */
-export const LogToolbar = (props: LogToolbarProps): ReactElement => (
-    <Cluster gap="row" align="center" wrap>
-        <Tabs
-            kind="filter"
-            shape="pill"
-            label={props.kindLabel}
-            items={[...props.kinds]}
-            selectedKey={props.kind}
-            onSelect={props.onKind}
-        />
-        <SearchField
-            label={props.searchLabel}
-            isLabelHidden
-            placeholder={props.searchLabel}
-            value={props.query}
-            onValueChange={props.onSearch}
-            clearLabel={props.clearLabel}
-            measure="toolbar"
-            isLoading={props.isLoading}
-        />
+/**
+ * The filters above the log: kind, search, vendor and failures only. Each stands directly in the section's filter row,
+ * which lays them in one line; on a phone the vendor and the switch share one.
+ */
+export const LogToolbar = (props: LogToolbarProps): ReactElement => {
+    const select = (
         <Select
             label={props.vendorLabel}
             isLabelHidden
@@ -61,7 +47,9 @@ export const LogToolbar = (props: LogToolbarProps): ReactElement => (
             isLoading={props.isLoading}
             {...(props.vendorMark === undefined ? {} : { icon: vendorLogoSources[props.vendorMark] })}
         />
-        <Cluster gap="inline" align="center">
+    )
+    const failed = (
+        <Cluster gap="inline" align="center" wrap={false}>
             <Switch
                 label={props.failedLabel}
                 isLabelHidden
@@ -72,5 +60,38 @@ export const LogToolbar = (props: LogToolbarProps): ReactElement => (
             />
             <Text as="span">{props.failedLabel}</Text>
         </Cluster>
-    </Cluster>
-)
+    )
+    return (
+        <>
+            <Tabs
+                kind="filter"
+                shape="pill"
+                label={props.kindLabel}
+                items={[...props.kinds]}
+                selectedKey={props.kind}
+                onSelect={props.onKind}
+            />
+            <SearchField
+                label={props.searchLabel}
+                isLabelHidden
+                placeholder={props.searchLabel}
+                value={props.query}
+                onValueChange={props.onSearch}
+                clearLabel={props.clearLabel}
+                measure="toolbar"
+                isLoading={props.isLoading}
+            />
+            {props.isPhone ? (
+                <Cluster gap="row" align="center" justify="between" wrap={false}>
+                    {select}
+                    {failed}
+                </Cluster>
+            ) : (
+                <>
+                    {select}
+                    {failed}
+                </>
+            )}
+        </>
+    )
+}

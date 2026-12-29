@@ -155,6 +155,7 @@ const Toolbar = ({ props, on }: LogParts): ReactElement => (
         failedLabel={props.words.failedOnly}
         isFailedOnly={props.filters.isFailedOnly}
         isLoading={props.isToolbarLoading}
+        isPhone={props.isPhone}
         onKind={on.pickKind}
         onSearch={on.search}
         onVendor={on.pickVendor}

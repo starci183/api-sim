@@ -1,5 +1,6 @@
 import {
     Accordion,
+    Button,
     CodeBlock,
     Section,
     Stack,
@@ -9,7 +10,7 @@ import {
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
-import { VendorTable, type VendorTableWords } from "@/components/composites/VendorTable"
+import { VendorTable, type AddressCopy, type VendorTableWords } from "@/components/composites/VendorTable"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
 import type { DataSlot, OverviewAttention, OverviewRow, OverviewStep, SlotLabels } from "@/modules/types"
 
@@ -39,6 +40,7 @@ export interface OverviewView {
     readonly origins: string
     readonly codeLabels: Partial<CodeBlockLabels>
     readonly isPhone: boolean
+    readonly copy: AddressCopy
     readonly isReplaying: boolean
     readonly isRestoring: boolean
 }
@@ -47,6 +49,8 @@ export interface OverviewView {
 export interface OverviewActions {
     readonly command: (command: OverviewAttention["command"]) => void
     readonly retry: () => void
+    readonly copy: (row: OverviewRow) => void
+    readonly open: (id: string) => void
 }
 
 /** Props for {@link OverviewBase}. */
@@ -69,6 +73,9 @@ type VendorsProps = {
     readonly isPhone: boolean
     readonly rows: ReadonlyArray<OverviewRow>
     readonly isLoading: boolean
+    readonly copy: AddressCopy
+    readonly onCopy: (row: OverviewRow) => void
+    readonly onOpen: (id: string) => void
 }
 
 /** Props of what stands under the table. */
@@ -83,7 +90,7 @@ type RestProps = {
 const PLACEHOLDER: ReadonlyArray<OverviewRow> = (["sepay", "meta", "google", "tiktok", "zalo"] as const).map((id) => ({
     id,
     name: id,
-    href: "",
+    path: "",
     origin: "http://127.0.0.1:4911",
     copyLabel: "",
     webhook: "https://app.example.test/hooks",
@@ -92,16 +99,20 @@ const PLACEHOLDER: ReadonlyArray<OverviewRow> = (["sepay", "meta", "google", "ti
     isFaulty: false,
 }))
 
-const attentionRow = (props: OverviewBaseProps, item: OverviewAttention, isMain: boolean): SectionRow => ({
-    id: item.id,
-    title: item.sentence,
-    action: {
-        label: item.actionLabel,
-        variant: isMain ? "primary" : "border",
-        isPending: "replay" in item.command ? props.props.isReplaying : props.props.isRestoring,
-        press: () => props.on.command(item.command),
-    },
-})
+/** One thing to look at; on a phone its button takes the whole width, under the sentence. */
+const attentionRow = (props: OverviewBaseProps, item: OverviewAttention, isMain: boolean): SectionRow => {
+    const variant = isMain ? "primary" : "border"
+    const isPending = "replay" in item.command ? props.props.isReplaying : props.props.isRestoring
+    const press = (): void => props.on.command(item.command)
+    const action = { label: item.actionLabel, variant, isPending, press } as const
+    if (!props.props.isPhone) return { id: item.id, title: item.sentence, action }
+    const detail = (
+        <Button variant={variant} width="fill" isPending={isPending} onPress={press}>
+            {item.actionLabel}
+        </Button>
+    )
+    return { id: item.id, title: item.sentence, detail }
+}
 
 /** What needs a look, shown only while something does; the first webhook that did not arrive leads. */
 const Attention = (props: OverviewBaseProps): ReactElement | null => {
@@ -161,6 +172,9 @@ const Vendors = (props: VendorsProps): ReactElement => (
                 isLoading={props.isLoading}
                 isPhone={props.isPhone}
                 empty={props.labels.empty}
+                copy={props.copy}
+                onCopy={props.onCopy}
+                onOpen={props.onOpen}
             />
         </Stack>
     </Section>
@@ -220,6 +234,9 @@ const OverviewView = (props: OverviewBaseProps): ReactElement => (
                     isPhone={props.props.isPhone}
                     rows={rows}
                     isLoading={isLoading}
+                    copy={props.props.copy}
+                    onCopy={props.on.copy}
+                    onOpen={props.on.open}
                 />
                 <Rest
                     words={props.props.words}

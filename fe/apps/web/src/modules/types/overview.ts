@@ -33,7 +33,7 @@ export interface OverviewLatest {
 export interface OverviewRow {
     readonly id: OverviewVendorId
     readonly name: string
-    readonly href: string
+    readonly path: string
     readonly origin: string
     readonly copyLabel: string
     /** The webhook address, or an empty string. */

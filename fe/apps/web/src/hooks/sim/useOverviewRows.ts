@@ -33,7 +33,7 @@ export const useOverviewRows = (): ((vendors: ReadonlyArray<OverviewVendorRead>)
         vendors.map(({ id, summary, latest }) => ({
             id,
             name: VENDOR_NAMES[id],
-            href: APP_ROUTES[id],
+            path: APP_ROUTES[id],
             origin: summary.origin,
             copyLabel: t("copyAddress", { vendor: VENDOR_NAMES[id] }),
             webhook: summary.webhookUrl,
