@@ -31,6 +31,8 @@ export interface DeskPlace {
 
 /** What every screen of a skin is given: the desk the reader made, and where the reader of the page stands in it. */
 export interface DeskSkinView {
+    /** The played profile; empty until it is read. */
+    readonly playedId: string
     readonly desk: DeskData
     /** The page of the skin that is open, or null on the records. */
     readonly page: string | null

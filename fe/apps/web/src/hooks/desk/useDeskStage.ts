@@ -1,12 +1,12 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useState } from "react"
-import { usePhoneWorld, useVendorAct } from "@/hooks/sim"
+import { useCurrentProfile, usePhoneWorld, useVendorAct } from "@/hooks/sim"
 import { useDeskPickStore } from "@/hooks/zustand/desk-pick"
+import { useDeskPlaceStore } from "@/hooks/zustand/desk-place"
 import type { VendorId } from "@/modules/config"
 import { goToPage, openKind, openRow, screenOf, startPlace, stepBack, waitFor } from "@/modules/desk"
-import type { DeskJob, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView } from "@/modules/types"
+import type { DeskJob, DeskPlace, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView } from "@/modules/types"
 import { useDesk } from "./useDesk"
 
 /** A vendor's own look as its frame reads it. */
@@ -22,13 +22,19 @@ export interface DeskStageRead {
 }
 
 /** Where the reader stands in a skin, over the shared desk's records, jobs and forms. */
-export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined): DeskStageRead => {
+export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined, start?: string): DeskStageRead => {
     const t = useTranslations("workbench.desk")
     const desk = useDesk(vendor)
     const act = useVendorAct(vendor)
     const world = usePhoneWorld(vendor, true)
     const pick = useDeskPickStore((state) => state.pick)
-    const [place, setPlace] = useState(() => startPlace(skin?.start))
+    const { profile } = useCurrentProfile()
+    const key = `${vendor}:${start ?? ""}`
+    const kept = useDeskPlaceStore((state) => state.places[key])
+    const keep = useDeskPlaceStore((state) => state.keep)
+    const place = kept ?? startPlace(start ?? skin?.start)
+    const setPlace = (move: (was: DeskPlace) => DeskPlace): void =>
+        keep(key, move(useDeskPlaceStore.getState().places[key] ?? place))
     const data = "items" in desk.slot ? desk.slot.items : undefined
     const kind = data?.kinds.find((each) => each.id === place.kindId) ?? data?.kinds[0]
     const row = kind?.rows.find((each) => each.id === (place.waiting?.rowId ?? place.rowId)) ?? null
@@ -43,6 +49,7 @@ export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined): Desk
             data === undefined || kind === undefined
                 ? null
                 : {
+                      playedId: profile?.id ?? "",
                       desk: data,
                       page: place.page,
                       kind,

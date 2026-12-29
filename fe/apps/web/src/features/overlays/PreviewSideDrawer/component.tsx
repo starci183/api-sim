@@ -1,5 +1,6 @@
 import { Drawer, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { DeskAside } from "@/components/blocks/DeskAside"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { VendorActForm } from "@/components/blocks/VendorActForm"
@@ -32,6 +33,7 @@ type SideProps = { readonly filling: PreviewFilling }
 
 const TrafficSide = ({ filling }: SideProps): ReactElement => (
     <Stack gap="section">
+        {filling.desk?.skin === "window" ? <DeskAside vendor={filling.vendor} start={filling.desk.start} /> : null}
         <WebhookNotice vendor={filling.vendor} />
         <PreviewTraffic vendor={filling.vendor} calls={filling.calls} />
         <VendorScenario vendor={filling.vendor} isCompact />
@@ -45,6 +47,7 @@ const CastSide = ({ filling }: SideProps): ReactElement => (
         {filling.desk === undefined || filling.desk.skin !== undefined ? null : (
             <VendorActForm vendor={filling.vendor} only={filling.desk.jobs} />
         )}
+        {filling.desk?.skin === undefined ? null : <DeskAside vendor={filling.vendor} start={filling.desk.start} />}
     </Stack>
 )
 

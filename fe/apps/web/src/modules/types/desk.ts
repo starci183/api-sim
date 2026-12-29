@@ -17,6 +17,11 @@ export interface DeskAsk {
 
 /** One thing that can be done with a row of a desk: at once, or in the form beside the desk. */
 export interface DeskJob {
+    /**
+     * Who does it, where the vendor's app has no button for it (the guest, a booking site): a skin leaves it out and
+     * the column beside the frame lists it for the open record.
+     */
+    readonly aside?: string
     readonly id: string
     readonly label: string
     /** True for one that takes something away or gives it up. */
