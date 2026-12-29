@@ -110,7 +110,7 @@
 }
 
 .tera-desk__card--over {
-    margin-top: -42px;
+    margin-top: 12px;
 }
 
 .tera-desk__grey {
@@ -313,9 +313,9 @@
     justify-content: center;
     width: 100%;
     padding: 5px 0;
-    color: #47537a;
+    color: #33406b;
     font-size: 13px;
-    opacity: 0.75;
+    opacity: 1;
 }
 
 .tera-desk__switch .hotel-unplayed p {

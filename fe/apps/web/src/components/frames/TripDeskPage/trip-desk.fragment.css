@@ -509,3 +509,8 @@
     width: 100%;
     padding: 5px 0;
 }
+
+.trip-desk .trip-desk__row:has(> svg) {
+    justify-content: flex-start;
+    gap: 10px;
+}
