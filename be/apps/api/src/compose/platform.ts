@@ -23,6 +23,7 @@ import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/za
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import { MISA_ERROR_KINDS, MISA_MESSAGES, MISA_VENDOR } from "@modules/domain/misa"
+import { EZCLOUD_VENDOR, IPOS_VENDOR } from "@modules/domain/key-vendors"
 import type { ApiOptions } from "../api.options"
 
 /**
@@ -98,6 +99,8 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_VENDOR,
             TELEGRAM_VENDOR,
             MISA_VENDOR,
+            EZCLOUD_VENDOR,
+            IPOS_VENDOR,
         ],
     }),
 ]
