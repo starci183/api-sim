@@ -1,6 +1,6 @@
 import { Page, Pane, PaneGrid, PaneSection, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { VendorKeysForm } from "@/components/blocks/VendorKeysForm"
+import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import type { VendorId } from "@/modules/config"
 
@@ -29,7 +29,7 @@ export const KeyVendorPageBase = ({ props }: KeyVendorPageBaseProps): ReactEleme
         <PaneGrid label={props.title} areas={["main"]}>
             <Pane area="main" content="full" scroll label={props.title}>
                 <PaneSection gap="section">
-                    <VendorKeysForm vendor={props.vendor} />
+                    <VendorSettingsForm vendor={props.vendor} />
                 </PaneSection>
             </Pane>
         </PaneGrid>

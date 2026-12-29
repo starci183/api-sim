@@ -12,15 +12,15 @@ Here the keys are generated: open **MISA AMIS**, tab **Settings**, copy the **Cl
 
 ## Endpoints
 
-| Path (after `/apis/amiskt/v1/`)                                        | What it does                                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `POST token`                                                           | Get a token                                                                |
-| `POST get_dictionary`, `get_dictionary_delete`, `save_dictionary`      | Catalogues: read, read the removed, write                                  |
-| `POST save`, `DELETE delete`                                           | Send and delete voucher requests (at most 500 lines)                       |
+| Path (after `/apis/amiskt/v1/`)                                        | What it does                                                                |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `POST token`                                                           | Get a token                                                                 |
+| `POST get_dictionary`, `get_dictionary_delete`, `save_dictionary`      | Catalogues: read, read the removed, write                                   |
+| `POST save`, `DELETE delete`                                           | Send and delete voucher requests (at most 500 lines)                        |
 | `POST get_voucher_request_status`                                      | Status of up to 50 `org_refid`: 0 not booked, 1 booked, 2 booking, 3 failed |
-| `POST get_list_acc_obj_debt`                                           | Debts (`data_type` 0 receivable, 1 payable)                                |
-| `POST get_list_inventory_balance`, `get_list_inventory_balance_delete` | Stock                                                                      |
-| `POST get_call_back_detail_error`                                      | Undelivered callbacks                                                             |
+| `POST get_list_acc_obj_debt`                                           | Debts (`data_type` 0 receivable, 1 payable)                                 |
+| `POST get_list_inventory_balance`, `get_list_inventory_balance_delete` | Stock                                                                       |
+| `POST get_call_back_detail_error`                                      | Undelivered callbacks                                                       |
 
 `save` checks the required fields of voucher types 20, 13, 11, 5 and 1; other types need only `voucher_type`, `org_refid` and `reftype`. A booked request can be neither changed nor deleted (`IsCreatedVoucher`).
 
@@ -32,7 +32,7 @@ The body holds `success`, `app_id`, `error_code`, `error_message`, `signature`, 
 
 ## Actions
 
-The **Try** tab plays the accountant and the AMIS administrator: book, fail to book, delete a voucher, add, change and remove customers and items, book a debt, move stock, cut the connection, and make the next request fail or lose its callback. Scripts use `POST /_sim/misa/<name>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. No action sends a callback: MISA answers only the app's own calls.
+The **Preview** tab is the accountant's desk: the vouchers the app asked for, each with its state, and what the app sent and received. It also plays the accountant and the AMIS administrator: book, fail to book, delete a voucher, add, change and remove customers and items, book a debt, move stock, cut the connection, and make the next request fail or lose its callback. Scripts use `POST /_sim/misa/<name>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. No action sends a callback: MISA answers only the app's own calls.
 
 ## Assumptions
 

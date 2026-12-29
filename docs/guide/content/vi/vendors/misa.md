@@ -12,15 +12,15 @@ Giả lập open API của AMIS Kế toán (`/amiskt/v1`). Ghi dữ liệu là g
 
 ## Endpoint
 
-| Đường dẫn (sau `/apis/amiskt/v1/`)                                                            | Việc làm                                                  |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `POST token`                                                                                  | Lấy token                                                 |
-| `POST get_dictionary`, `get_dictionary_delete`, `save_dictionary`                             | Danh mục: đọc, đọc mục đã xóa, ghi                        |
-| `POST save`, `DELETE delete`                                                                  | Gửi và xóa đề nghị lập chứng từ (tối đa 500 dòng)         |
-| `POST get_voucher_request_status`                                                             | Trạng thái tối đa 50 `org_refid`: 0 chưa lập, 1 đã lập, 2 đang lập, 3 lỗi |
-| `POST get_list_acc_obj_debt`                                                                  | Công nợ (`data_type` 0 phải thu, 1 phải trả)              |
-| `POST get_list_inventory_balance`, `get_list_inventory_balance_delete`                        | Tồn kho                                                   |
-| `POST get_call_back_detail_error`                                                             | Callback không tới được app                               |
+| Đường dẫn (sau `/apis/amiskt/v1/`)                                     | Việc làm                                                                  |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `POST token`                                                           | Lấy token                                                                 |
+| `POST get_dictionary`, `get_dictionary_delete`, `save_dictionary`      | Danh mục: đọc, đọc mục đã xóa, ghi                                        |
+| `POST save`, `DELETE delete`                                           | Gửi và xóa đề nghị lập chứng từ (tối đa 500 dòng)                         |
+| `POST get_voucher_request_status`                                      | Trạng thái tối đa 50 `org_refid`: 0 chưa lập, 1 đã lập, 2 đang lập, 3 lỗi |
+| `POST get_list_acc_obj_debt`                                           | Công nợ (`data_type` 0 phải thu, 1 phải trả)                              |
+| `POST get_list_inventory_balance`, `get_list_inventory_balance_delete` | Tồn kho                                                                   |
+| `POST get_call_back_detail_error`                                      | Callback không tới được app                                               |
 
 `save` kiểm tra trường bắt buộc của chứng từ loại 20, 13, 11, 5, 1; loại khác chỉ cần `voucher_type`, `org_refid`, `reftype`. Đề nghị đã lập chứng từ không sửa, không xóa được (`IsCreatedVoucher`).
 
@@ -32,7 +32,7 @@ Thân gồm `success`, `app_id`, `error_code`, `error_message`, `signature`, `da
 
 ## Hành động
 
-Tab **Làm thử** đóng vai kế toán và quản trị AMIS: **Lập chứng từ**, **Báo không lập được**, **Xoá chứng từ đã lập**, thêm, sửa, xóa khách và hàng, ghi công nợ, nhập xuất kho, ngắt kết nối, và chọn để đề nghị kế tiếp bị lỗi hoặc mất callback. Script dùng `POST /_sim/misa/<tên>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. Không hành động nào gửi callback: MISA chỉ gọi lại cho lệnh của chính app.
+Tab **Preview** là bàn làm việc của kế toán: các chứng từ app gửi sang kèm trạng thái, và những gì app đã nhận và gửi. Ở đó bạn đóng vai kế toán và quản trị AMIS: **Lập chứng từ**, **Báo không lập được**, **Xoá chứng từ đã lập**, thêm, sửa, xóa khách và hàng, ghi công nợ, nhập xuất kho, ngắt kết nối, và chọn để đề nghị kế tiếp bị lỗi hoặc mất callback. Script dùng `POST /_sim/misa/<tên>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. Không hành động nào gửi callback: MISA chỉ gọi lại cho lệnh của chính app.
 
 ## Giả định
 
