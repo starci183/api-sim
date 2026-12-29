@@ -36,6 +36,7 @@ const headingOf = (view: BankView): string | undefined => {
         vietcombank: view.words.favourites,
         tpbank: view.words.features,
         acb: view.words.features,
+        vietinbank: view.words.favourites,
     }
     return headings[view.theme.id]
 }
@@ -47,11 +48,11 @@ export const BankActs = (props: BankActsProps): ReactElement => {
         return (
             <Fragment reason="external: a bank app">
                 <div className={BANK_ACTS.pills}>
-                    <button type="button" className={BANK_ACTS.pill} onClick={() => on.act("history")}>
-                        {view.words.personalFinance}
+                    <button type="button" className={BANK_ACTS.pill} onClick={() => on.act("finance")}>
+                        {view.words.financeGroups}
                     </button>
-                    <button type="button" className={BANK_ACTS.pill} onClick={() => on.act("myQr")}>
-                        {view.words.myQr}
+                    <button type="button" className={BANK_ACTS.pill} onClick={() => on.act("history")}>
+                        {view.words.transferHistory}
                     </button>
                 </div>
             </Fragment>
@@ -78,7 +79,9 @@ export const BankActs = (props: BankActsProps): ReactElement => {
                 <span className={BANK_ACTS.heading}>
                     <b>{heading}</b>
                     <button type="button" onClick={() => on.act("more")}>
-                        {view.theme.head === "picture" ? view.words.adjust : view.words.search}
+                        {view.theme.head === "picture" || view.theme.head === "circles"
+                            ? view.words.adjust
+                            : view.words.search}
                         {view.theme.head === "picture" ? <PhoneGlyph name="bank/sliders" /> : null}
                     </button>
                 </span>

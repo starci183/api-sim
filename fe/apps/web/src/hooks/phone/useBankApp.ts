@@ -17,6 +17,7 @@ const BACK: Readonly<Record<BankStep, BankStep>> = {
     home: "home",
     scan: "home",
     receivers: "home",
+    receiver: "receivers",
     form: "home",
     confirm: "form",
     receipt: "home",

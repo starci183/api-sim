@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankMoney } from "@/components/leaves/BankMoney"
-import { BankTabs } from "@/components/leaves/BankTabs"
+import { BankSplitTabs } from "@/components/leaves/BankSplitTabs"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
 import type { BankActions, BankLine, BankView } from "@/modules/types"
 import { BIDV_BOOK } from "./classNames"
@@ -51,7 +51,7 @@ export const BankBidvBook = (props: BankBidvBookProps): ReactElement => {
                     <PhoneGlyph name="bank/search" />
                     {view.words.search}
                 </button>
-                <BankTabs
+                <BankSplitTabs
                     tabs={view.tabs}
                     chosen={view.tab}
                     row={BIDV_BOOK.tabs}

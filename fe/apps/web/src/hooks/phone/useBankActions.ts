@@ -16,6 +16,7 @@ const LEADS: Readonly<Partial<Record<BankAct, BankStep>>> = {
     pay: "scan",
     history: "history",
     lookup: "history",
+    deals: "history",
 }
 
 /** What the bank app reports, done. */
@@ -24,11 +25,13 @@ export const useBankActions = (book: SepayBook, app: BankApp): BankActions => {
     const { theme } = app
     const ownText = useBankOwnWords(theme).words?.transferWords
     const open = (): void => {
-        if (theme.flow.form === "picked" && app.content === "") {
+        if (theme.flow.form !== "filled" && app.content === "") {
             const name = plainOf(book.person).toUpperCase()
-            app.writeContent(ownText === undefined ? t("transferWords", { name }) : ownText.replace("{name}", name))
+            const key = theme.words === "message" ? "transferMomo" : "transferWords"
+            app.writeContent(ownText === undefined ? t(key, { name }) : ownText.replace("{name}", name))
         }
-        app.go(theme.hasReceivers && app.step === "home" ? "receivers" : "form")
+        if (theme.hasReceivers && app.step === "home") return app.go("receivers")
+        app.go(theme.flow.form === "staged" && app.step === "receivers" ? "receiver" : "form")
     }
     return {
         back: app.back,
@@ -46,9 +49,10 @@ export const useBankActions = (book: SepayBook, app: BankApp): BankActions => {
         choose: (id) => {
             book.choose(id)
             const account = book.shop?.bankAccounts.find((each) => each.id === id)
-            if (theme.flow.form !== "picked" || account === undefined) return
+            if (theme.flow.form === "filled" || account === undefined) return
             app.writeNumber(account.number)
             app.pickBank(DIRECTORY.find((each) => bankKeyOf(each.short) === bankKeyOf(account.bank))?.code ?? "")
+            if (app.step === "receivers") app.go("form")
         },
         openSheet: app.openSheet,
         closeSheet: () => app.openSheet(undefined),

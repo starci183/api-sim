@@ -1,31 +1,30 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { BankTab } from "@/modules/types"
+import { BANK_TABS } from "./classNames"
 
-/** The tabs, the chosen one, the classes of the bank's row and tab, and the way to choose. */
+/** A row of tabs: their names, the one that is shown, how the row looks, and what a press on another does. */
 type BankTabsProps = {
-    readonly tabs: ReadonlyArray<readonly [BankTab, string]>
-    readonly chosen: BankTab
-    readonly row: string
-    readonly tab: string
-    readonly onChoose: (tab: BankTab) => void
+    readonly names: ReadonlyArray<string>
+    readonly at: number
+    readonly look: keyof typeof BANK_TABS
+    readonly onOther: () => void
 }
 
-/** The tabs of a history that splits money in and money out. */
+/** The tabs of a screen of a bank app; only one of them is played. */
 export const BankTabs = (props: BankTabsProps): ReactElement => (
     <Fragment reason="external: a bank app">
-        <div className={props.row}>
-            {props.tabs.map(([tab, name]) => (
+        <span className={BANK_TABS[props.look].row}>
+            {props.names.map((name, at) => (
                 <button
-                    key={tab}
+                    key={name}
                     type="button"
-                    className={props.tab}
-                    aria-pressed={tab === props.chosen}
-                    onClick={() => props.onChoose(tab)}
+                    className={BANK_TABS[props.look].tab}
+                    aria-pressed={at === props.at}
+                    onClick={() => (at === props.at ? undefined : props.onOther())}
                 >
                     {name}
                 </button>
             ))}
-        </div>
+        </span>
     </Fragment>
 )

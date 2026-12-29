@@ -1,1 +1,435 @@
-/* What is cake's own: every selector starts with .bank-cake.bank-phone, every animation name with bank-cake. */
+/*
+ * Cake alone: the home as the app of December 2026 has it, the transfer in the order of the one before it.
+ * Its colours are with the others in bank-phone.fragment.css.
+ * Sizes are points of a screen 390 wide: a number read on a 360 wide screen is taken times 1.083.
+ */
+.bank-cake.bank-phone .bank-phone__header {
+    min-height: 100px;
+    gap: 10px;
+    padding: 0 10px 8px;
+}
+
+.bank-cake.bank-phone[data-stage="home"] .bank-phone__header {
+    background: linear-gradient(180deg, #7cc4f0, #c5e6fa);
+    color: #071a38;
+}
+
+.bank-cake.bank-phone .bank-phone__head-tabs {
+    display: flex;
+    flex: none;
+    margin-right: auto;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 55%);
+}
+
+.bank-cake.bank-phone .bank-phone__head-tab {
+    min-height: 32px;
+    margin: 3px;
+    flex: none;
+    width: auto;
+    padding-inline: 12px;
+    white-space: nowrap;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+.bank-cake.bank-phone .bank-phone__head-tab[aria-pressed="true"] {
+    background: #fff;
+    font-weight: 700;
+}
+
+.bank-cake.bank-phone .bank-phone__header .bank-phone__round,
+.bank-cake.bank-phone .bank-phone__header .bank-phone__face {
+    display: block;
+    box-sizing: border-box;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 9px;
+    border-radius: 50%;
+    background: #fff;
+    color: #071a38;
+}
+
+.bank-cake.bank-phone .bank-phone__header .bank-phone__round svg,
+.bank-cake.bank-phone .bank-phone__header .bank-phone__face svg {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+}
+
+.bank-cake.bank-phone[data-stage="home"] .bank-phone__body {
+    padding: 12px 10px 110px;
+    border-radius: 22px 22px 0 0;
+    background: #fff;
+}
+
+.bank-cake.bank-phone[data-stage="home"] {
+    background: #c5e6fa;
+}
+
+.bank-cake.bank-phone .bank-phone__two {
+    gap: 12px;
+}
+
+.bank-cake.bank-phone .bank-phone__two .bank-phone__card {
+    min-height: 74px;
+    border: 2px solid var(--bank-phone-button);
+}
+
+.bank-cake.bank-phone .bank-phone__two button.bank-phone__card {
+    padding: 10px 12px;
+    text-align: start;
+    border-color: #3b82f6;
+}
+
+.bank-cake.bank-phone .bank-phone__two .bank-phone__muted {
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.bank-cake.bank-phone .bank-phone__acts {
+    row-gap: 14px;
+}
+
+.bank-cake.bank-phone .bank-phone__act .bank-phone__tile {
+    box-sizing: border-box;
+    width: 58px;
+    height: 58px;
+    padding: 16px;
+    border-radius: 50%;
+    background: #f2f3f7;
+    color: var(--bank-phone-button);
+}
+
+.bank-cake.bank-phone .bank-phone__bar {
+    position: absolute;
+    right: 15px;
+    bottom: 22px;
+    left: 15px;
+    height: 70px;
+    margin: 0;
+    padding: 6px;
+}
+
+.bank-cake.bank-phone .bank-phone__bar .bank-phone__item {
+    color: var(--bank-phone-button);
+    font-size: 8px;
+    text-transform: uppercase;
+}
+
+.bank-cake.bank-phone .bank-phone__bar .bank-phone__item span {
+    color: #6b7280;
+}
+
+.bank-cake.bank-phone .bank-phone__bar .bank-phone__middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 66px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: #6b7280;
+    font-size: 8px;
+    text-transform: uppercase;
+}
+
+.bank-cake.bank-phone .bank-phone__bar .bank-phone__middle > svg {
+    box-sizing: border-box;
+    width: 54px;
+    height: 34px;
+    padding: 6px 16px;
+    border-radius: 14px;
+    background: var(--bank-phone-button);
+    color: #fff;
+}
+
+.bank-cake.bank-phone .bank-phone__middle small {
+    background: none;
+    color: #6b7280;
+    font-weight: 400;
+}
+
+/* where the money goes */
+.bank-cake.bank-phone .bank-phone__dest-card,
+.bank-cake.bank-phone .bank-phone__dest-rows {
+    border-radius: 14px;
+    background: #fff;
+}
+
+.bank-cake.bank-phone .bank-phone__dest-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 66px;
+    padding: 0 14px;
+    text-align: start;
+}
+
+.bank-cake.bank-phone .bank-phone__dest-face {
+    display: block;
+    flex: none;
+    box-sizing: border-box;
+    width: 38px;
+    height: 38px;
+    padding: 9px;
+    border-radius: 50%;
+    background: #ffeaf5;
+    color: var(--bank-phone-button);
+}
+
+.bank-cake.bank-phone .bank-phone__dest-words {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bank-cake.bank-phone .bank-phone__dest-words small,
+.bank-cake.bank-phone .bank-phone__dest-ai small,
+.bank-cake.bank-phone .bank-phone__dest-payee small {
+    color: #7a8194;
+    font-size: 12px;
+}
+
+.bank-cake.bank-phone .bank-phone__dest-row > svg {
+    width: 12px;
+    height: 12px;
+    color: #9aa0ae;
+}
+
+.bank-cake.bank-phone .bank-phone__dest-ai {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(90deg, #ff47ab, #3b82f6) border-box;
+    text-align: start;
+}
+
+.bank-cake.bank-phone .bank-phone__dest-payee {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 10px 14px;
+    text-align: start;
+}
+
+/* the order */
+.bank-cake.bank-phone[data-stage="form"] .bank-phone__body {
+    gap: 10px;
+    padding: 8px 12px 26px;
+    overflow: hidden;
+}
+
+.bank-cake.bank-phone .bank-phone__float-fields {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.bank-cake.bank-phone .bank-phone__float-fields > * {
+    flex: none;
+}
+
+.bank-cake.bank-phone .bank-phone__float-bank,
+.bank-cake.bank-phone .bank-phone__float-source,
+.bank-cake.bank-phone .bank-phone__float-holder,
+.bank-cake.bank-phone .bank-phone__float-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 6px 14px;
+    border: 1px solid #e3e5ec;
+    border-radius: 8px;
+    background: #fff;
+    text-align: start;
+}
+
+.bank-cake.bank-phone .bank-phone__float-source {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+}
+
+.bank-cake.bank-phone .bank-phone__float-holder {
+    min-height: 40px;
+    font-weight: 700;
+}
+
+.bank-cake.bank-phone .bank-phone__float-names {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.bank-cake.bank-phone .bank-phone__float-mark {
+    display: flex;
+}
+
+.bank-cake.bank-phone .bank-phone__float-fields small {
+    color: #7a8194;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-bank > svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-field {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+
+.bank-cake.bank-phone .bank-phone__float-field:focus-within {
+    border-color: #0f9d9a;
+}
+
+.bank-cake.bank-phone .bank-phone__float-field:focus-within small {
+    color: #0f9d9a;
+}
+
+.bank-cake.bank-phone .bank-phone__float-field small {
+    flex-basis: 100%;
+}
+
+.bank-cake.bank-phone .bank-phone__float-field input {
+    flex: 1 1 200px;
+    min-width: 0;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-available {
+    color: #7a8194;
+    font-size: 11px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-quick {
+    display: flex;
+    gap: 6px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-quick button {
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #f2f3f7;
+    font-size: 12px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-rule {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #7a8194;
+    font-size: 11px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-go,
+.bank-cake.bank-phone .bank-phone__summary-go {
+    flex: none;
+    height: 46px;
+    border-radius: 999px;
+    background: var(--bank-phone-button);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.bank-cake.bank-phone .bank-phone__float-go:disabled {
+    background: #e7e8ee;
+    color: #9aa0ae;
+}
+
+/* the summary */
+.bank-cake.bank-phone[data-stage="confirm"] .bank-phone__body {
+    gap: 12px;
+    padding: 8px 8px 26px;
+}
+
+.bank-cake.bank-phone .bank-phone__summary-sum,
+.bank-cake.bank-phone .bank-phone__summary-card {
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.bank-cake.bank-phone .bank-phone__summary-sum .bank-phone__amount {
+    font-size: 30px;
+    line-height: 40px;
+}
+
+.bank-cake.bank-phone .bank-phone__summary-pair {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+}
+
+.bank-cake.bank-phone .bank-phone__summary-pair dt {
+    flex: none;
+    color: #7a8194;
+    font-size: 13px;
+}
+
+.bank-cake.bank-phone .bank-phone__summary-pair dd {
+    text-align: end;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.bank-cake.bank-phone .bank-phone__summary-go {
+    margin: auto 8px 0;
+}
+
+/* its own number pad */
+.bank-cake.bank-phone .bank-phone__pad {
+    background: #fff;
+}
+
+.bank-cake.bank-phone .bank-phone__quick {
+    display: none;
+}
+
+.bank-cake.bank-phone .bank-phone__key {
+    border-radius: 12px;
+    background: #f5f6f9;
+    box-shadow: none;
+    font-weight: 700;
+}
+
+.bank-cake.bank-phone .bank-phone__pad-done {
+    width: 100%;
+    height: 45px;
+    border-radius: 999px;
+    background: var(--bank-phone-button);
+    color: #fff;
+}
+
+.bank-cake.bank-phone[data-stage="scan"] .bank-phone__body {
+    background: none;
+}

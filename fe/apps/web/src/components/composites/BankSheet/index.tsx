@@ -32,7 +32,16 @@ const Banks = (props: BankSheetProps): ReactElement => (
                             )}
                         </span>
                         <span>
-                            <b>{bank.short}</b>
+                            <b>
+                                {bank.short}
+                                {props.view.theme.flow.form === "staged" ? (
+                                    <em>
+                                        {bank.code === props.view.theme.id
+                                            ? props.view.words.sameSystem
+                                            : props.view.words.fastTag}
+                                    </em>
+                                ) : null}
+                            </b>
                             <small>{bank.full}</small>
                         </span>
                     </button>

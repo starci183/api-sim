@@ -1,5 +1,4 @@
 import type { BankTheme } from "@/modules/types"
-import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of VietinBank, as far as its look goes. */
 export const VIETINBANK: BankTheme = {
@@ -17,14 +16,14 @@ export const VIETINBANK: BankTheme = {
     words: "content",
     isPaleTop: true,
     isHidden: true,
-    head: "brand",
-    sections: ["person", "balance", "pills", "grid", "recent"],
+    head: "circles",
+    sections: ["person", "balance", "pills", "grid"],
     shortcuts: [],
-    grid: ["domestic", "bill", "save", "loan", "invest", "topup"],
+    grid: ["domestic", "mobile", "savingsService", "buyData", "bill", "hotel", "lucky", "tuition", "loanProducts"],
     columns: 3,
     bar: { kind: "float", items: ["card", "scan", "lookup"] },
-    flow: PLAIN_FLOW,
-    form: ["bank", "number", "holder", "amount", "content"],
-    scanRow: ["myQr"],
+    flow: { form: "staged", check: "parties", history: "tabbed", scan: "zoom" },
+    form: ["sourceCard", "receiverCard", "dealTitle", "amount", "content", "category"],
+    scanRow: ["gift", "pick", "history"],
     hasReceivers: true,
 }

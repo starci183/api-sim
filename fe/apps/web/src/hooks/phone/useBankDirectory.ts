@@ -25,7 +25,10 @@ export const useBankDirectory = (app: BankApp): BankDirectory => {
     }))
     const sought = soughtOf(app.search)
     return {
-        directory: all.filter((each) => soughtOf(`${each.short} ${each.full}`).includes(sought)),
+        // the person's own bank comes first in its own app
+        directory: all
+            .filter((each) => soughtOf(`${each.short} ${each.full}`).includes(sought))
+            .toSorted((one, other) => Number(other.code === app.theme.id) - Number(one.code === app.theme.id)),
         picked: all.find((each) => each.code === app.bankCode),
     }
 }

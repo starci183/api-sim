@@ -6,6 +6,7 @@ export const BANK_HEADER = {
     title: "bank-phone__title",
     brand: "bank-phone__brand",
     face: "bank-phone__face",
+    seek: "bank-phone__seek",
     round: "bank-phone__round",
     hello: "bank-phone__hello",
     cards: "bank-phone__cards",

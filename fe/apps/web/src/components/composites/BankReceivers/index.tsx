@@ -39,10 +39,7 @@ export const BankReceivers = (props: BankReceiversProps): ReactElement => (
                     key={payee.id}
                     type="button"
                     className={BANK_RECEIVERS.row}
-                    onClick={() => {
-                        props.on.choose(payee.id)
-                        props.on.openForm()
-                    }}
+                    onClick={() => props.on.choose(payee.id)}
                 >
                     <span className={BANK_RECEIVERS.face} aria-hidden="true">
                         <PhoneGlyph name="bank/bank" />

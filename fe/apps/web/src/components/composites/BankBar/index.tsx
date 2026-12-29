@@ -15,7 +15,7 @@ const nameOf = (item: BankBarItem, view: BankView): string => {
 
 /** The foot of the home, for a bank that has one; the floating one is icons alone. */
 export const BankBar = (props: BankBarProps): ReactElement | null => {
-    const { kind, items, hasNames, hasHelp } = props.view.theme.bar
+    const { kind, items, hasNames, scanName, hasHelp } = props.view.theme.bar
     if (kind === "none") return null
     return (
         <Fragment reason="external: a bank app">
@@ -27,12 +27,19 @@ export const BankBar = (props: BankBarProps): ReactElement | null => {
                         className={item === "scan" ? BANK_BAR.middle : BANK_BAR.item}
                         aria-label={nameOf(item, props.view)}
                         data-active={item === "home"}
-                        onClick={() => (item === "home" || item === "me" ? props.on.act("more") : props.on.act(item))}
+                        onClick={() =>
+                            item === "home" || item === "me" || item === "mine"
+                                ? props.on.act("more")
+                                : props.on.act(item)
+                        }
                     >
                         <PhoneGlyph name={`bank-act/${item}`} />
                         {(kind === "float" && hasNames !== true) || item === "scan" ? null : (
                             <span>{nameOf(item, props.view)}</span>
                         )}
+                        {item === "scan" && scanName !== undefined ? (
+                            <small className={BANK_BAR.scanName}>{props.view.words[scanName]}</small>
+                        ) : null}
                     </button>
                 ))}
                 {hasHelp === true ? (

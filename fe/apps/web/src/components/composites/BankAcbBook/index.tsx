@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankMoney } from "@/components/leaves/BankMoney"
-import { BankTabs } from "@/components/leaves/BankTabs"
+import { BankSplitTabs } from "@/components/leaves/BankSplitTabs"
 import type { BankActions, BankView } from "@/modules/types"
 import { ACB_BOOK } from "./classNames"
 
@@ -13,7 +13,7 @@ export const BankAcbBook = (props: BankAcbBookProps): ReactElement => {
     const { view, on } = props
     return (
         <Fragment reason="external: a bank app">
-            <BankTabs
+            <BankSplitTabs
                 tabs={view.tabs}
                 chosen={view.tab}
                 row={ACB_BOOK.tabs}

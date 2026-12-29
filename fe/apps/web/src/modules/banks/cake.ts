@@ -1,5 +1,4 @@
 import type { BankTheme } from "@/modules/types"
-import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of Cake, as far as its look goes. */
 export const CAKE: BankTheme = {
@@ -8,16 +7,16 @@ export const CAKE: BankTheme = {
     logo: { file: "cake.svg", width: 180, height: 180, whole: "0 0 180 180", mark: "0 0 180 180", isFull: false },
     money: { group: ".", before: "", after: ` ${String.fromCodePoint(0x111)}` },
     words: "content",
-    isPaleTop: false,
+    isPaleTop: true,
     isHidden: false,
-    head: "profile",
+    head: "switch",
     sections: ["pots", "grid", "recent"],
     shortcuts: [],
-    grid: ["send", "history", "advance", "loan"],
+    grid: ["send", "cardTopup", "bills", "gift", "globalx", "fund", "power", "water"],
     columns: 4,
-    bar: { kind: "tabs", items: ["home", "save", "scan", "loan", "invest"] },
-    flow: PLAIN_FLOW,
-    form: ["payees", "bank", "number", "holder", "amount", "content", "chips"],
+    bar: { kind: "float", items: ["save", "loan", "scan", "card", "invest"], hasNames: true, scanName: "scanShort" },
+    flow: { form: "floating", check: "summary", history: "list", scan: "frame" },
+    form: [],
     scanRow: ["pick"],
-    hasReceivers: false,
+    hasReceivers: true,
 }

@@ -39,6 +39,24 @@ export type BankAct =
     | "mobile"
     | "products"
     | "settings"
+    | "community"
+    | "fastLoan"
+    | "payLaterWallet"
+    | "loanPay"
+    | "movie"
+    | "travel"
+    | "deals"
+    | "mine"
+    | "cardTopup"
+    | "bills"
+    | "globalx"
+    | "fund"
+    | "savingsService"
+    | "buyData"
+    | "hotel"
+    | "lucky"
+    | "tuition"
+    | "loanProducts"
 
 /** One part of the home, in the order a bank stacks them. */
 export type BankSection =
@@ -76,15 +94,25 @@ export interface BankBarData {
     readonly hasNames?: boolean
     /** Whether a round button for help is cut into its right end. */
     readonly hasHelp?: boolean
+    /** The words under the raised button for scanning, where the bank names it. */
+    readonly scanName?: "scanAll" | "scanShort"
 }
 
 /** Which shape the screens after the home take in a bank. */
 export interface BankFlow {
     /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
-    readonly form: "filled" | "picked"
-    readonly check: "cards" | "rows"
-    readonly history: "list" | "account"
-    readonly scan: "frame" | "camera"
+    readonly form: "filled" | "picked" | "staged" | "banner" | "floating" | "stacked" | "sectioned"
+    readonly check: "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks"
+    readonly history: "list" | "account" | "tabbed" | "days" | "notices"
+    readonly scan: "frame" | "camera" | "zoom" | "lens" | "viewfinder"
+    /** A home drawn as one piece, where the sections of the shared home do not make it. */
+    readonly home?: "skyline" | "tiles"
+    /** One line opened over the history, where it is not the shared page of one line. */
+    readonly detail?: "drawer" | "page"
+    /** The list of banks as a page of the bank's own, where it is not the shared sheet. */
+    readonly banks?: "lettered"
+    /** A bar of the bank's own over its screens, in place of the shared head; the receipt keeps the shared one. */
+    readonly top?: "bar"
 }
 
 /** The kept file of a bank's logo, and the parts of it that are drawn. */
@@ -119,10 +147,12 @@ export interface BankTheme {
     readonly words: "content" | "message"
     /** Whether the head is pale, so the status bar over it takes dark ink. */
     readonly isPaleTop: boolean
+    /** Whether the head over the receipt is dark, so the status bar over it takes white ink. */
+    readonly isDarkReceipt?: boolean
     /** Whether the balance stays hidden until the eye is pressed. */
     readonly isHidden: boolean
     /** The head of the home: the bank's name, a greeting, the person's picture and cards, or a large picture. */
-    readonly head: "brand" | "greeting" | "profile" | "picture"
+    readonly head: "brand" | "greeting" | "profile" | "picture" | "circles" | "search" | "switch"
     readonly sections: ReadonlyArray<BankSection>
     readonly shortcuts: ReadonlyArray<BankAct>
     readonly grid: ReadonlyArray<BankAct>
@@ -166,7 +196,7 @@ export interface BankLine {
     readonly date: string
     /** The time of day with its seconds. */
     readonly clock: string
-    /** The money left after this line, written as the bank writes it; empty where the list does not keep it. */
+    /** What the account held after it. */
     readonly after: string
 }
 
@@ -200,7 +230,8 @@ export interface BankPayee {
 }
 
 /** Where the person stands in the bank app. */
-export type BankStep = "home" | "scan" | "receivers" | "form" | "confirm" | "receipt" | "history" | "detail"
+export type BankStep =
+    "home" | "scan" | "receivers" | "receiver" | "form" | "confirm" | "receipt" | "history" | "detail"
 
 /** The fixed words of the bank app. */
 export interface BankWords {
@@ -279,6 +310,86 @@ export interface BankWords {
     readonly fast: string
     readonly sourceAccount: string
     readonly features: string
+    readonly recentReceivers: string
+    readonly personalTab: string
+    readonly businessTab: string
+    readonly mainAccount: string
+    readonly loanCard: string
+    readonly sendTo: string
+    readonly toCake: string
+    readonly toCakeHint: string
+    readonly toOther: string
+    readonly toOtherHint: string
+    readonly toCard: string
+    readonly toCardHint: string
+    readonly byAi: string
+    readonly byAiHint: string
+    readonly sendToNumber: string
+    readonly receivingBank: string
+    readonly numberField: string
+    readonly available: string
+    readonly noteField: string
+    readonly noteRule: string
+    readonly quickBreakfast: string
+    readonly quickLunch: string
+    readonly quickDinner: string
+    readonly quickCoffee: string
+    readonly summary: string
+    readonly receivingAccount: string
+    readonly dealType: string
+    readonly dealFast: string
+    readonly searchService: string
+    readonly bankSend: string
+    readonly bankTitle: string
+    readonly safePay: string
+    readonly sendCard: string
+    readonly receiverName: string
+    readonly accountOrCard: string
+    readonly amountSend: string
+    readonly collectNote: string
+    readonly payNow: string
+    readonly total: string
+    readonly popularBanks: string
+    readonly findBank: string
+    readonly pasteShort: string
+    readonly savedReceivers: string
+    readonly templatesTab: string
+    readonly offers: string
+    readonly chooseCode: string
+    readonly scanTitle: string
+    readonly scanAll: string
+    readonly advanced: string
+    readonly payQr: string
+    readonly scanTab: string
+    readonly receiveQrTab: string
+    readonly paidName: string
+    readonly cardNumberShort: string
+    readonly financeGroups: string
+    readonly member: string
+    readonly toReceiver: string
+    readonly transferInfo: string
+    readonly source: string
+    readonly napas: string
+    readonly cardNumber: string
+    readonly accountAlias: string
+    readonly suggestedBanks: string
+    readonly sameSystem: string
+    readonly fastTag: string
+    readonly confirmTitle: string
+    readonly confirmAll: string
+    readonly checkCarefully: string
+    readonly keyDone: string
+    readonly tabFunctions: string
+    readonly tabHistoryShort: string
+    readonly tabInfo: string
+    readonly recentDeals: string
+    readonly twoWeeks: string
+    readonly oneMonth: string
+    readonly custom: string
+    readonly scanShort: string
+    readonly categoryFood: string
+    readonly categoryBills: string
+    readonly categoryTravel: string
     readonly wordmark: string
     readonly rank: string
     readonly adjust: string
@@ -321,6 +432,8 @@ export interface BankWords {
 
 /** What the bank app shows. */
 export interface BankView {
+    /** The name on the bar of the screen. */
+    readonly title: string
     readonly theme: BankTheme
     /** Where the pictures of the simulator are served. */
     readonly statics: string

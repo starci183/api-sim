@@ -79,7 +79,7 @@ const Wallets = (props: MoneyProps): ReactElement => (
                 <span className={BANK_HOME.muted}>{props.view.words.wallet}</span>
                 <Balance view={props.view} on={props.on} />
             </span>
-            {[props.view.words.pouch, props.view.words.payLater].map((name) => (
+            {[props.view.words.payLater, props.view.words.pouch].map((name) => (
                 <button key={name} type="button" className={BANK_HOME.wallet} onClick={() => props.on.act("more")}>
                     <span className={BANK_HOME.muted}>{name}</span>
                     <b>******</b>
@@ -114,7 +114,10 @@ export const BankHome = (props: BankHomeProps): ReactElement | null => {
                     <span className={BANK_HOME.face} aria-hidden="true">
                         <PhoneGlyph name="bank/user" />
                     </span>
-                    <b>{view.person}</b>
+                    <b>
+                        {view.person}
+                        {view.theme.head === "circles" ? <small>{view.words.member}</small> : null}
+                    </b>
                 </div>
             </Fragment>
         )
@@ -123,11 +126,11 @@ export const BankHome = (props: BankHomeProps): ReactElement | null => {
             <Fragment reason="external: a bank app">
                 <div className={BANK_HOME.two}>
                     <div className={BANK_HOME.card}>
-                        <span className={BANK_HOME.muted}>{view.words.personal}</span>
+                        <span className={BANK_HOME.muted}>{view.words.mainAccount}</span>
                         <Balance view={view} on={on} />
                     </div>
-                    <button type="button" className={BANK_HOME.card} onClick={() => on.act("save")}>
-                        <span className={BANK_HOME.muted}>{view.words.savings}</span>
+                    <button type="button" className={BANK_HOME.card} onClick={() => on.act("loan")}>
+                        <span className={BANK_HOME.muted}>{view.words.loanCard}</span>
                         <b>******</b>
                     </button>
                 </div>
@@ -139,8 +142,19 @@ export const BankHome = (props: BankHomeProps): ReactElement | null => {
             <div className={BANK_HOME.card}>
                 <span className={BANK_HOME.muted}>
                     {view.theme.id === "mbbank" ? view.words.totalBalance : view.maskedNumber}
+                    {view.theme.head === "circles" ? <PhoneGlyph name="bank/copy" /> : null}
                 </span>
                 <Balance view={view} on={on} />
+                {view.theme.head === "circles" ? (
+                    <button
+                        type="button"
+                        className={BANK_HOME.go}
+                        aria-label={view.words.history}
+                        onClick={() => on.act("history")}
+                    >
+                        <PhoneGlyph name="bank/arrow" />
+                    </button>
+                ) : null}
             </div>
         </Fragment>
     )
