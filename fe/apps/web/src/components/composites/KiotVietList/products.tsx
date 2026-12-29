@@ -1,4 +1,4 @@
-import { KiotVietGlyph, filled, moneyOf } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietGlyph, KiotVietTool, filled, moneyOf } from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { KV } from "./classNames"
@@ -15,15 +15,17 @@ export const KiotVietProducts = (props: KiotVietProductsProps): ReactElement => 
         <Fragment reason="external: the simulated KiotViet app">
             <div className={KV.head}>
                 <h2 className={KV.headTitle}>{filled(words, "goods")}</h2>
-                <KiotVietGlyph name="search" />
-                <KiotVietGlyph name="sort" />
-                <KiotVietGlyph name="more" />
+                <KiotVietTool name="search" label={filled(words, "notHere")} onPress={onUnplayed} />
+                <KiotVietTool name="sort" label={filled(words, "notHere")} onPress={onUnplayed} />
+                <KiotVietTool name="more" label={filled(words, "notHere")} onPress={onUnplayed} />
             </div>
             <div className={KV.chips}>
                 <button type="button" className={KV.chip} data-off="true" onClick={onUnplayed}>
                     {filled(words, "allKinds")}
                 </button>
-                <span className={KV.chip}>{filled(words, "sellPrice")}</span>
+                <button type="button" className={KV.chip} data-off="true" onClick={onUnplayed}>
+                    {filled(words, "sellPrice")}
+                </button>
             </div>
             <KiotVietTotals
                 head={filled(words, "totalStock")}

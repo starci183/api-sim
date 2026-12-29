@@ -1,4 +1,4 @@
-import { KiotVietGlyph, filled } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietGlyph, KiotVietTool, filled } from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { KV } from "./classNames"
@@ -18,22 +18,22 @@ export const KiotVietPick = (props: KiotVietPickProps): ReactElement => {
         <Fragment reason="external: the simulated KiotViet app">
             <div className={KV.head}>
                 <h2 className={KV.headTitle}>{filled(words, "sale")}</h2>
-                <KiotVietGlyph name="page" />
+                <KiotVietTool name="page" label={filled(words, "notHere")} onPress={props.onUnplayed} />
             </div>
             <div className={KV.chips}>
                 <span className={KV.search}>
                     <KiotVietGlyph name="search" />
                     {filled(words, "search")}
                 </span>
-                <KiotVietGlyph name="plus" />
-                <KiotVietGlyph name="scan" />
+                <KiotVietTool name="plus" label={filled(words, "notHere")} onPress={props.onUnplayed} />
+                <KiotVietTool name="scan" label={filled(words, "notHere")} onPress={props.onUnplayed} />
             </div>
             <div className={KV.row}>
                 <span className={KV.name}>
                     {filled(words, "walkIn")}
                     <span className={KV.meta}>{filled(words, "priceBook")}</span>
                 </span>
-                <KiotVietGlyph name="sort" />
+                <KiotVietTool name="sort" label={filled(words, "notHere")} onPress={props.onUnplayed} />
             </div>
             <div className={KV.body}>
                 {data.products.map((product) => (
@@ -65,7 +65,7 @@ export const KiotVietPick = (props: KiotVietPickProps): ReactElement => {
                     >
                         {filled(words, "sale")}
                     </button>
-                    <button type="button" className={KV.pick} onClick={props.onUnplayed}>
+                    <button type="button" className={KV.pick} data-off="true" onClick={props.onUnplayed}>
                         <KiotVietGlyph name="more" />
                     </button>
                 </div>

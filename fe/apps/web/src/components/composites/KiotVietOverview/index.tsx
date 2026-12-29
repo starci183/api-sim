@@ -1,4 +1,11 @@
-import { KiotVietGlyph, KiotVietNav, KiotVietToast, filled, kiotvietOf } from "@/components/leaves/KiotVietGlyph"
+import {
+    KiotVietGlyph,
+    KiotVietNav,
+    KiotVietToast,
+    KiotVietTool,
+    filled,
+    kiotvietOf,
+} from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
@@ -31,8 +38,8 @@ export const KiotVietOverview = (props: KiotVietOverviewProps): ReactElement => 
                         <VendorLogo vendor="kiotviet" size={24} />
                         {filled(words, "brand")}
                     </span>
-                    <KiotVietGlyph name="bell" />
-                    <KiotVietGlyph name="mail" />
+                    <KiotVietTool name="bell" label={filled(words, "notHere")} onPress={() => setTaps(taps + 1)} />
+                    <KiotVietTool name="mail" label={filled(words, "notHere")} onPress={() => setTaps(taps + 1)} />
                 </div>
                 <div className={KV.body}>
                     <div className={KV.card}>

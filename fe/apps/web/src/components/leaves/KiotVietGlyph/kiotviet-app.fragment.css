@@ -607,9 +607,27 @@
 .kiotviet-app__bars {
     display: block;
     width: 100%;
-    height: 130px;
+    height: auto;
     margin-top: 12px;
-    border-bottom: 1px solid #d0d0d6;
+}
+
+.kiotviet-app__axis {
+    stroke: #d0d0d6;
+}
+
+.kiotviet-app__day-sum,
+.kiotviet-app__day-name {
+    font-size: 9px;
+    text-anchor: middle;
+}
+
+.kiotviet-app__day-sum {
+    fill: #1c1c1e;
+    font-weight: 600;
+}
+
+.kiotviet-app__day-name {
+    fill: #6b6e76;
 }
 
 .kiotviet-app__day-bar {
@@ -720,4 +738,15 @@
     width: auto;
     padding: 12px;
     border-bottom: 0;
+}
+
+/* What was done is said at the foot, over the home bar. */
+.kiotviet-app__toast[data-tone="done"] {
+    bottom: 28px;
+}
+
+.kiotviet-app button.kiotviet-app__card.kiotviet-app__row {
+    width: calc(100% - 24px);
+    margin: 12px;
+    padding: 12px;
 }

@@ -1,6 +1,6 @@
 # KiotViet
 
-Giả lập Public API của KiotViet bản bán lẻ và webhook của nó. KiotViet FnB là sản phẩm khác, không có ở đây. Cửa hàng mẫu tên gọi `tiemmau` có hai chi nhánh, ba hàng hoá, hai khách, một hoá đơn và một đơn đặt hàng.
+Giả lập Public API của KiotViet bản bán lẻ và webhook của nó. KiotViet FnB là sản phẩm khác, không có ở đây. Cửa hàng mẫu tên gọi `tiemmau` có hai chi nhánh, ba hàng hoá, hai khách, một hóa đơn và một đơn đặt hàng.
 
 Địa chỉ trên máy: `http://127.0.0.1:4917`. Công khai: `https://kiotviet.api-sim.starci.org`. Một cổng này thay cả `id.kiotviet.vn` (lấy token) lẫn `public.kiotapi.com` (API).
 
@@ -33,12 +33,12 @@ Danh sách phân trang bằng `currentItem` (từ 0) và `pageSize` (mặc đị
 | `GET /branches`, `/users`, `/BankAccounts`, `/settings`, `/categories`                | Chi nhánh, nhân viên, tài khoản, thiết lập, nhóm hàng |
 | `GET /products`, `/products/{id}`, `/products/code/{code}`, `/productOnHands`         | Hàng hoá và tồn kho (chỉ đọc)              |
 | `GET /customers`, `/customers/{id}`, `/customers/code/{code}`, `/customers/group`     | Khách hàng và nhóm khách                   |
-| `POST /customers`, `PUT /customers/{id}`, `DELETE /customers/{id}`                    | Thêm, sửa, xoá khách                       |
-| `GET /invoices`, `/invoices/{id}`, `/invoices/code/{code}`, `POST /invoices`          | Hoá đơn                                    |
+| `POST /customers`, `PUT /customers/{id}`, `DELETE /customers/{id}`                    | Thêm, sửa, xóa khách                       |
+| `GET /invoices`, `/invoices/{id}`, `/invoices/code/{code}`, `POST /invoices`          | Hóa đơn                                    |
 | `PUT /invoices/{id}`                                                                  | Sửa `status`, `soldById`, `description`    |
-| `DELETE /invoices`                                                                    | Huỷ; `id` và `isVoidPayment` nằm trong thân |
-| `POST /payments`                                                                      | Thu nợ một hoá đơn                         |
-| `GET /orders`, `/orders/{id}`, `/orders/code/{code}`, `POST`, `PUT`, `DELETE`         | Đơn đặt hàng; `makeInvoice: true` tạo luôn hoá đơn |
+| `DELETE /invoices`                                                                    | Hủy; `id` và `isVoidPayment` nằm trong thân |
+| `POST /payments`                                                                      | Thu nợ một hóa đơn                         |
+| `GET /orders`, `/orders/{id}`, `/orders/code/{code}`, `POST`, `PUT`, `DELETE`         | Đơn đặt hàng; `makeInvoice: true` tạo luôn hóa đơn |
 | `POST /webhooks`, `GET /webhooks`, `GET /webhooks/{id}`, `DELETE /webhooks/{id}`      | Đăng ký webhook                            |
 
 ## Webhook
@@ -53,12 +53,12 @@ KiotViet không có ô nhập địa chỉ webhook: app đăng ký bằng lời 
 
 | Loại               | Khi nào                                       |
 | ------------------ | --------------------------------------------- |
-| `invoice.update`   | Bán, huỷ, sửa hoá đơn, thu nợ                 |
-| `order.update`     | Đặt, sửa, hoàn thành, huỷ đơn                 |
+| `invoice.update`   | Bán, hủy, sửa hóa đơn, thu nợ                 |
+| `order.update`     | Đặt, sửa, hoàn thành, hủy đơn                 |
 | `customer.update`  | Thêm, sửa khách; tổng tiền của khách đổi      |
-| `customer.delete`  | Xoá khách; thân chỉ là `{"RemoveId":[…]}`     |
+| `customer.delete`  | Xóa khách; thân chỉ là `{"RemoveId":[…]}`     |
 | `product.update`   | Đổi giá                                       |
-| `stock.update`     | Bán, huỷ, đặt hàng, nhập hàng                 |
+| `stock.update`     | Bán, hủy, đặt hàng, nhập hàng                 |
 
 Các loại còn lại của KiotViet đăng ký được nhưng giả lập không gửi. Thân dùng khoá PascalCase: `Id`, `Attempt`, `Notifications[{Action, Data[]}]`. Chữ ký nằm ở header `X-Hub-Signature`, là HMAC SHA-256 của đúng các byte thân với `Secret`; đăng ký không có `Secret` thì không có header. Trả 200 trong 5 giây là đã nhận; trả 400, 401, 403, 404 hoặc 405 thì không gửi lại.
 
@@ -69,12 +69,12 @@ Mở **KiotViet** trên menu, tab **Làm thử**, hoặc gọi `POST /_sim/kiotv
 | Hành động         | Thân                                                            | Việc làm                |
 | ----------------- | --------------------------------------------------------------- | ----------------------- |
 | `sell`            | `{"branchId", "productId", "quantity", "customerId"?, "method"?}` | Thu ngân bán hàng       |
-| `cancel-invoice`  | `{"invoiceId"}`                                                 | Huỷ hoá đơn             |
+| `cancel-invoice`  | `{"invoiceId"}`                                                 | Hủy hóa đơn             |
 | `take-order`      | `{"branchId", "productId", "quantity", "customerId"?}`          | Nhận đơn đặt            |
-| `complete-order`  | `{"orderId"}`                                                   | Đơn thành hoá đơn       |
+| `complete-order`  | `{"orderId"}`                                                   | Đơn thành hóa đơn       |
 | `add-customer`    | `{"name", "contactNumber"?, "address"?, "comments"?}`           | Thêm khách              |
 | `edit-customer`   | `{"customerId", "name"?, …}`                                    | Sửa khách               |
-| `delete-customer` | `{"customerId"}`                                                | Xoá khách               |
+| `delete-customer` | `{"customerId"}`                                                | Xóa khách               |
 | `change-price`    | `{"productId", "basePrice"}`                                    | Đổi giá                 |
 | `receive-stock`   | `{"branchId", "productId", "quantity"}`                         | Nhập hàng               |
 
@@ -85,11 +85,11 @@ KiotViet không công bố các điều sau, giả lập tự chọn. Đừng co
 - **Chữ ký**: khoá HMAC là byte hay chuỗi Base64, chữ ký viết hex hay Base64, có tiền tố `sha256=` hay không. Vì vậy có ba lựa chọn ở **Cấu hình**. Nên bắt một lần giao thật từ gian hàng thật trước khi dùng.
 - Thân và mã của lỗi (`responseStatus`), mã 429 khi quá 5000 lời gọi GET một giờ mỗi gian hàng, lỗi của lời gọi lấy token.
 - Gửi lại tối đa hai lần, sau 1 phút và 10 phút; `Attempt` tăng 1, 2, 3 theo lần gửi (cách KiotViet thật đếm là giả định).
-- `Action` có dạng `<loại>.<retailerId>`; số trạng thái đơn đặt hàng (1 phiếu tạm, 2 đang giao, 3 hoàn thành, 4 đã huỷ); cách viết thời gian; cách viết tham số mảng.
+- `Action` có dạng `<loại>.<retailerId>`; số trạng thái đơn đặt hàng (1 phiếu tạm, 2 đang giao, 3 hoàn thành, 4 đã hủy); cách viết thời gian; cách viết tham số mảng.
 - Đăng ký trùng loại bị từ chối.
 
 ## Chưa có
 
-Giá bán theo bảng giá, ghi hàng hoá và nhóm hàng, lời gọi hàng loạt, nhà cung cấp, nhập hàng, chuyển kho, trả hàng, sổ quỹ, voucher, hoá đơn điện tử, giao vận, thanh toán QR. `PUT /invoices/{id}` chưa đổi được dòng hàng.
+Giá bán theo bảng giá, ghi hàng hoá và nhóm hàng, lời gọi hàng loạt, nhà cung cấp, nhập hàng, chuyển kho, trả hàng, sổ quỹ, voucher, hóa đơn điện tử, giao vận, thanh toán QR. `PUT /invoices/{id}` chưa đổi được dòng hàng.
 
 Nhãn hiệu và logo KiotViet thuộc chủ sở hữu của chúng.

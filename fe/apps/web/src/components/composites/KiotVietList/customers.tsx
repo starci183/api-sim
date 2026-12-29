@@ -16,7 +16,9 @@ export const KiotVietCustomers = (props: KiotVietCustomersProps): ReactElement =
         <Fragment reason="external: the simulated KiotViet app">
             <KiotVietBar title={filled(words, "customers")} {...menuHead(props)} />
             <div className={KV.chips}>
-                <span className={KV.chip}>{filled(words, "allTime")}</span>
+                <button type="button" className={KV.chip} data-off="true" onClick={props.onUnplayed}>
+                    {filled(words, "allTime")}
+                </button>
             </div>
             <KiotVietTotals
                 head={filled(words, "totalSold")}

@@ -37,7 +37,7 @@
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
           "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
           "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi",
-          "kiotviet": "Hàng, khách, hoá đơn và đơn đặt của cửa hàng; webhook khi có thay đổi"
+          "kiotviet": "Hàng, khách, hóa đơn và đơn đặt của cửa hàng; webhook khi có thay đổi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -1389,11 +1389,11 @@
           }
         },
         "cancel-invoice": {
-          "label": "Huỷ hoá đơn",
+          "label": "Hủy hóa đơn",
           "role": "Thu ngân của Tiệm Mẫu",
           "fields": {
             "invoiceId": {
-              "label": "Hoá đơn"
+              "label": "Hóa đơn"
             }
           }
         },
@@ -1465,7 +1465,7 @@
           }
         },
         "delete-customer": {
-          "label": "Xoá khách",
+          "label": "Xóa khách",
           "role": "Nhân viên cửa hàng",
           "fields": {
             "customerId": {
@@ -1659,7 +1659,7 @@
         "branches": "Chưa có chi nhánh nào.",
         "products": "Chưa có hàng nào.",
         "customers": "Chưa có khách nào.",
-        "invoices": "Không còn hoá đơn nào để huỷ.",
+        "invoices": "Không còn hóa đơn nào để hủy.",
         "orders": "Không có đơn đặt nào đang mở."
       }
     },
@@ -2011,7 +2011,7 @@
       },
       "kiotviet": {
         "invoice_update": {
-          "title": "Hoá đơn đổi"
+          "title": "Hóa đơn đổi"
         },
         "order_update": {
           "title": "Đơn đặt đổi"
@@ -2020,7 +2020,7 @@
           "title": "Khách đổi"
         },
         "customer_delete": {
-          "title": "Khách bị xoá"
+          "title": "Khách bị xóa"
         },
         "product_update": {
           "title": "Hàng đổi"
@@ -2205,16 +2205,16 @@
         "hooks": "App xem các webhook",
         "addOrder": "App tạo đơn đặt",
         "changeOrder": "App sửa đơn đặt",
-        "addInvoice": "App tạo hoá đơn",
-        "changeInvoice": "App sửa hoá đơn",
-        "cancelInvoice": "App huỷ hoá đơn",
+        "addInvoice": "App tạo hóa đơn",
+        "changeInvoice": "App sửa hóa đơn",
+        "cancelInvoice": "App hủy hóa đơn",
         "addCustomer": "App thêm khách",
         "changeCustomer": "App sửa khách",
-        "removeCustomer": "App xoá khách",
+        "removeCustomer": "App xóa khách",
         "products": "App đọc danh sách hàng",
         "customers": "App đọc danh sách khách",
         "orders": "App đọc đơn đặt",
-        "invoices": "App đọc hoá đơn",
+        "invoices": "App đọc hóa đơn",
         "read": "App đọc dữ liệu cửa hàng"
       }
     },
@@ -2609,7 +2609,7 @@
       "kiotviet": {
         "title": "KiotViet",
         "kinds": {
-          "invoices": "Hoá đơn",
+          "invoices": "Hóa đơn",
           "orders": "Đặt hàng",
           "customers": "Khách hàng",
           "products": "Hàng hoá"
@@ -2621,10 +2621,10 @@
           "products": "Chưa có hàng hoá"
         },
         "jobs": {
-          "cancel": "Huỷ hoá đơn",
+          "cancel": "Hủy hóa đơn",
           "complete": "Xử lý đặt hàng",
           "edit": "Sửa",
-          "delete": "Xoá khách hàng",
+          "delete": "Xóa khách hàng",
           "price": "Đổi giá bán",
           "receive": "Nhập hàng"
         },
@@ -2645,11 +2645,11 @@
           "tabOverview": "Tổng quan",
           "tabGoods": "Hàng hoá",
           "tabSale": "Bán hàng",
-          "tabInvoices": "Hoá đơn",
+          "tabInvoices": "Hóa đơn",
           "tabMore": "Nhiều hơn",
           "notHere": "Chưa có trong bản mô phỏng",
           "today": "Hôm nay",
-          "bills": "hoá đơn",
+          "bills": "hóa đơn",
           "returns": "0 phiếu trả hàng",
           "revenue": "Doanh thu",
           "loan": "Vay vốn",
@@ -2717,14 +2717,14 @@
           "update": "Cập nhật",
           "returnGoods": "Trả hàng",
           "share": "Chia sẻ",
-          "cancelInvoice": "Huỷ hoá đơn",
+          "cancelInvoice": "Hủy hóa đơn",
           "back": "Quay lại",
           "delete": "Xóa",
           "cancelQuestionTitle": "Hủy hóa đơn",
           "cancelQuestion": "Bạn có chắc chắn muốn hủy hóa đơn [name] ?",
           "cancelReceipt": "Đồng thời hủy phiếu thanh toán",
-          "deleteQuestionTitle": "Xoá khách hàng",
-          "deleteQuestion": "Bạn có chắc chắn muốn xoá khách hàng [name] ?",
+          "deleteQuestionTitle": "Xóa khách hàng",
+          "deleteQuestion": "Bạn có chắc chắn muốn xóa khách hàng [name] ?",
           "process": "Xử lý đặt hàng",
           "handle": "Xử lý",
           "basicInfo": "THÔNG TIN CƠ BẢN",

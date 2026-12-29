@@ -36,7 +36,7 @@ export const KiotVietBasket = (props: KiotVietBasketProps): ReactElement => {
                         ))}
                     </select>
                 </label>
-                <button type="button" className={KV.cardRow} onClick={props.onUnplayed}>
+                <button type="button" className={KV.cardRow} data-off="true" onClick={props.onUnplayed}>
                     <span>{filled(words, "priceBook")}</span>
                 </button>
                 <div className={KV.card}>

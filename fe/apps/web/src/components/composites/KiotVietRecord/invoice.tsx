@@ -55,7 +55,7 @@ export const KiotVietInvoice = (props: KiotVietInvoiceProps): ReactElement => {
             </div>
             <div className={KV.foot}>
                 <div className={KV.buttons}>
-                    <button type="button" className={KV.button} data-look="text" onClick={onUnplayed}>
+                    <button type="button" className={KV.button} data-look="text" data-off="true" onClick={onUnplayed}>
                         <KiotVietGlyph name="pen" />
                         {filled(words, "update")}
                     </button>

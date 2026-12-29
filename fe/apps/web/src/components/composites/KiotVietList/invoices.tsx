@@ -1,8 +1,8 @@
-import { KiotVietGlyph, filled } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietGlyph, KiotVietTool, filled } from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { KV } from "./classNames"
-import { standingSum, type KiotVietListingProps } from "./contracts"
+import { standing, standingSum, type KiotVietListingProps } from "./contracts"
 import { KiotVietDocuments } from "./documents"
 import { KiotVietTotals } from "./totals"
 
@@ -16,18 +16,18 @@ export const KiotVietInvoices = (props: KiotVietInvoicesProps): ReactElement => 
         <Fragment reason="external: the simulated KiotViet app">
             <div className={KV.head}>
                 <h2 className={KV.headTitle}>{filled(words, "invoices")}</h2>
-                <KiotVietGlyph name="search" />
-                <KiotVietGlyph name="sort" />
+                <KiotVietTool name="search" label={filled(words, "notHere")} onPress={props.onUnplayed} />
+                <KiotVietTool name="sort" label={filled(words, "notHere")} onPress={props.onUnplayed} />
             </div>
             <div className={KV.chips}>
-                <span className={KV.chip}>
+                <button type="button" className={KV.chip} data-off="true" onClick={props.onUnplayed}>
                     <KiotVietGlyph name="filter" />
-                </span>
-                <span className={KV.chip}>{filled(words, "thisMonth")}</span>
+                    {filled(words, "thisMonth")}
+                </button>
             </div>
             <KiotVietTotals
                 head={filled(words, "totalGoods")}
-                count={`${data.invoices.length} ${filled(words, "bills")}`}
+                count={`${standing(data.invoices).length} ${filled(words, "bills")}`}
                 total={standingSum(data.invoices)}
             />
             <div className={KV.body}>

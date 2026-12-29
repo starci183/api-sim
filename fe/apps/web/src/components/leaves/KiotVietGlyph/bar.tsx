@@ -17,6 +17,8 @@ interface KiotVietBarAction {
     readonly icon?: KiotVietGlyphName
     readonly onPress?: () => void
     readonly isDisabled?: boolean
+    /** A place the simulation does not play: drawn grey. */
+    readonly isOff?: boolean
 }
 
 /** What the bar over a screen holds. */
@@ -41,6 +43,7 @@ const actionOf = (action: KiotVietBarAction): ReactElement => {
                     className={action.icon === undefined ? KV_GLYPH.link : undefined}
                     aria-label={action.label}
                     disabled={action.isDisabled}
+                    data-off={action.isOff}
                     onClick={action.onPress}
                 >
                     {face}

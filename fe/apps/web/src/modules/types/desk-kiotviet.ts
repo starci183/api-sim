@@ -194,6 +194,9 @@ export interface KiotVietMenuLeave {
 export interface KiotVietMenuTool {
     readonly label: string
     readonly icon: "search" | "sort"
+    /** A place the simulation does not play: greyed, and pressing it says so. */
+    readonly isOff: boolean
+    readonly onPress: () => void
 }
 
 /** The head of a list reached from the menu. */

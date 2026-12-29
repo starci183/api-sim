@@ -1,13 +1,13 @@
 /** The words of the stories at KiotViet: titles in both languages; what people write is Vietnamese, as the invented shop is. */
 export const KIOTVIET_SCENARIO_WORDS = {
     takesOrder: { vi: "App nhận được đơn đặt", en: "The app is told of the order" },
-    takesInvoice: { vi: "App nhận được hoá đơn", en: "The app is told of the invoice" },
+    takesInvoice: { vi: "App nhận được hóa đơn", en: "The app is told of the invoice" },
     takesStock: { vi: "App nhận được số tồn mới", en: "The app is told of the new stock" },
     takesCustomer: { vi: "App nhận được thông tin khách", en: "The app is told of the customer" },
     order: {
         title: { vi: "Đơn mới, khách đến lấy", en: "A new order, then collected" },
         summary: {
-            vi: "Nhân viên nhận đơn đặt, ít lâu sau khách đến lấy và trả tiền. App phải biết có đơn mới, rồi biết đơn đã thành hoá đơn.",
+            vi: "Nhân viên nhận đơn đặt, ít lâu sau khách đến lấy và trả tiền. App phải biết có đơn mới, rồi biết đơn đã thành hóa đơn.",
             en: "The staff takes an order and the customer collects and pays a little later. The app has to learn of the new order, then that it became an invoice.",
         },
         takes: { vi: "Nhân viên nhận đơn đặt cho khách", en: "The staff takes an order" },
@@ -23,14 +23,14 @@ export const KIOTVIET_SCENARIO_WORDS = {
         receives: { vi: "Cửa hàng nhập thêm 30 món", en: "The store receives 30 more" },
     },
     cancelled: {
-        title: { vi: "Huỷ hoá đơn vừa bán", en: "An invoice is cancelled" },
+        title: { vi: "Hủy hóa đơn vừa bán", en: "An invoice is cancelled" },
         summary: {
-            vi: "Thu ngân bán xong thì khách đổi ý, hoá đơn bị huỷ và hàng về kho. App không được tính hoá đơn đã huỷ vào doanh thu.",
+            vi: "Thu ngân bán xong thì khách đổi ý, hóa đơn bị hủy và hàng về kho. App không được tính hóa đơn đã hủy vào doanh thu.",
             en: "The customer changes their mind right after the sale: the invoice is cancelled and the goods return. The app must not count it as revenue.",
         },
         sells: { vi: "Thu ngân bán một món", en: "The cashier sells an item" },
         cancels: {
-            vi: "Khách đổi ý, thu ngân huỷ hoá đơn",
+            vi: "Khách đổi ý, thu ngân hủy hóa đơn",
             en: "The customer changes their mind and the invoice is cancelled",
         },
     },
