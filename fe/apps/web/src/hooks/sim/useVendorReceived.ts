@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl"
 import { mapSlot } from "@/hooks/slot"
 import { useGetSimLogSwr, usePostSimReplaySwr } from "@/hooks/swr"
+import { useVendorSilenceStore } from "@/hooks/zustand/vendor-silence"
 import { VENDOR_NAMES, type VendorId } from "@/modules/config"
 import type { ReceivedSlot, SimulationVendorView } from "@/modules/types"
 import { useSimulationWrite } from "./useSimulationWrite"
@@ -33,15 +34,20 @@ export const useVendorReceived = (vendor: VendorId): VendorReceivedRead => {
     const unsentOf = useUnsentTransfers()
     const post = usePostSimReplaySwr()
     const write = useSimulationWrite()
+    const silentAfter = useVendorSilenceStore((state) => state.silentAfter[vendor])
     const isLogRead = log.data !== undefined || log.error !== undefined
 
     const dataOf = (read: SimulationVendorView) => {
         const newest = read.deliveries.toReversed()
         const hasNoAddress = sendsToSettings(vendor) && read.settings.webhookUrl === ""
         const [latest] = newest
+        // the last action made no webhook, and none has come since
+        const isSilent = latest !== undefined && latest.id === silentAfter
+        const isLatestApart = !hasNoAddress && !isSilent
         return {
-            latest: hasNoAddress || latest === undefined ? null : latestOf(latest),
-            earlier: newest.slice(hasNoAddress ? 0 : 1, EARLIER_ROWS + 1).map((each) => rowOf(each)),
+            latest: isLatestApart && latest !== undefined ? latestOf(latest) : null,
+            isSilent,
+            earlier: newest.slice(isLatestApart ? 1 : 0, EARLIER_ROWS + 1).map((each) => rowOf(each)),
             unsent: vendor === "sepay" && hasNoAddress ? unsentOf(read.state) : [],
             hasNoAddress,
         }

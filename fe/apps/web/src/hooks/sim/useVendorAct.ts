@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { usePostSimActionSwr } from "@/hooks/swr"
+import { useVendorSilenceStore } from "@/hooks/zustand/vendor-silence"
 import { PROFILES_SOURCE } from "@/modules/action-form"
 import { PROFILE_COLORS, PROFILE_TONES, type VendorId } from "@/modules/config"
 import type {
@@ -38,6 +39,8 @@ export interface VendorActRead {
 interface Said {
     readonly actionId: string
     readonly outcome: WorkbenchOutcome | null
+    /** The address in the settings at that time; saving another one takes the words away. */
+    readonly webhookUrl: string
 }
 
 /** A file as a data URL; one that cannot be read gives an empty text, which clears the field. */
@@ -59,10 +62,11 @@ const inRows = (fields: ReadonlyArray<WorkbenchField>): ReadonlyArray<ReadonlyAr
             : [...rows, [field]]
     }, [])
 
+/** Who does it, for an action whose request names a person. */
 const personOf = (form: ActionFormState, draft: ActionDraft, role: string): WorkbenchPerson | null => {
     const field = draft.fields.find((each) => each.field.source === PROFILES_SOURCE)
-    if (field === undefined && role === "") return null
-    const person = form.profiles?.find((each) => each.id === field?.value) ?? form.profile
+    if (field === undefined) return null
+    const person = form.profiles?.find((each) => each.id === field.value) ?? form.profile
     if (person === undefined) return null
     return {
         id: person.id,
@@ -78,8 +82,10 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
     const t = useTranslations("workbench.act")
     const form = useActionForm(vendor)
     const words = useActionWords(vendor, form.profiles)
-    const outcomeOf = useActionOutcome(vendor)
-    const { view, reload } = useVendorView(vendor)
+    const outcomeOf = useActionOutcome()
+    const { view, reload, refresh } = useVendorView(vendor)
+    const setSilentAfter = useVendorSilenceStore((state) => state.setSilentAfter)
+    const webhookUrl = view?.settings.webhookUrl ?? ""
     const post = usePostSimActionSwr()
     const write = useSimulationWrite()
     const [said, setSaid] = useState<Said | null>(null)
@@ -94,7 +100,7 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
         const fields = open.fields
             .filter((each) => each.field.source !== PROFILES_SOURCE)
             .map((each) => words.fieldOf(open.action, each, facts))
-        const isVerdictHere = said?.actionId === open.action.id
+        const isVerdictHere = said?.actionId === open.action.id && said.webhookUrl === webhookUrl
         return {
             actions: actions.map((each) => ({ id: each.id, label: words.labelOf(each) })),
             actionId: open.action.id,
@@ -120,8 +126,11 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
             },
             failed: t("failed", { action: label }),
         })
-        if (outcome !== undefined) setSaid({ actionId: action.id, outcome: outcomeOf(action.id, outcome) })
-        reload()
+        if (outcome === undefined) return reload()
+        const toSay = outcomeOf({ vendor, actionId: action.id, body, outcome, state: view?.state, webhookUrl })
+        setSaid({ actionId: action.id, outcome: toSay, webhookUrl })
+        const newest = ((await refresh()) ?? view)?.deliveries.at(-1)
+        setSilentAfter(vendor, outcome.deliveryIds.length > 0 ? undefined : newest?.id)
     }
     return {
         slot: slotOf(),

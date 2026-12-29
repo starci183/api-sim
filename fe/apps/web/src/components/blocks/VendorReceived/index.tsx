@@ -30,6 +30,8 @@ export const VendorReceived = (props: VendorReceivedProps): ReactElement | null 
                     log: t("log", { vendor: VENDOR_NAMES[props.vendor] }),
                     first: t(isGoogle ? "firstWatch" : "first"),
                     firstHint: t(isGoogle ? "firstWatchHint" : "firstHint"),
+                    silent: t("silent"),
+                    silentHint: t("silentHint"),
                     tries: t("tries"),
                     headers: t("headers", { vendor: VENDOR_COMPANIES[props.vendor] }),
                     body: t("bodyTitle"),

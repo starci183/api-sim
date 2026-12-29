@@ -722,7 +722,6 @@
       "sepay": {
         "transfers": {
           "label": "Transfer money",
-          "role": "Customer sending money",
           "fields": {
             "amount": {
               "label": "Amount (VND)"
@@ -1103,42 +1102,30 @@
         "title": "The app did not verify the webhook",
         "description": "The app must return the hub.challenge text as it is. See the call in the log."
       },
-      "skipped": {
-        "event-type": {
-          "title": "Recorded, no webhook sent",
-          "description": "The settings send the other kind of transfer only."
-        },
-        "no-code": {
-          "title": "Recorded, no webhook sent",
-          "description": "The note has no payment code, and the settings skip such transfers."
-        }
-      },
       "silent": {
-        "any": {
-          "title": "Done, no webhook",
-          "description": "This tells the app nothing."
+        "title": "Done, and no webhook was sent",
+        "settings": "Open the settings",
+        "noAddress": "There is no webhook address yet. Write it on this page or in the settings, then do this again.",
+        "any": "This tells the app nothing.",
+        "skipped": {
+          "event-type": "The settings send the other kind of transfer only. Change \"Transactions sent\" in the settings, then do this again.",
+          "no-code": "The note has no payment code. Add one, or turn off \"Skip without a payment code\" in the settings."
         },
         "meta": {
-          "any": {
-            "title": "Done, no webhook",
-            "description": "The app has not subscribed the Page to this, or Meta does not report it."
-          },
-          "block": {
-            "title": "Done, no webhook",
-            "description": "Meta does not tell the app when a customer blocks or unblocks the Page."
-          }
+          "unsubscribed": "The app has not subscribed this Page to {field}. The app needs to call POST /{page}/subscribed_apps with subscribed_fields={field}, then do this again.",
+          "read": "The customer has no unread message from the Page, so Meta sends nothing.",
+          "instagram": "For Instagram, Meta reports new comments only, not posts, edits or removals.",
+          "never": "Meta does not tell the app when a customer blocks or unblocks the Page."
         },
         "google": {
-          "any": {
-            "title": "Changed, no webhook",
-            "description": "The app does not watch what changed, so Google sends nothing."
-          }
+          "events": "The app does not watch this calendar, or its watch has ended. The app needs to call POST /calendar/v3/calendars/{calendar}/events/watch, then do this again.",
+          "drive": "The app does not watch this person's Drive, or its watch has ended. The app needs to call POST /drive/v3/changes/watch with that person's token, then do this again."
+        },
+        "tiktok": {
+          "inbox": "The video is in this person's TikTok inbox. TikTok reports it when they post it: do this once more."
         },
         "zalo": {
-          "follow": {
-            "title": "Nothing changed",
-            "description": "The customer was already in this state, so Zalo sends nothing."
-          }
+          "follow": "The customer was already in this state, so Zalo sends nothing."
         }
       }
     },
@@ -1173,12 +1160,15 @@
       },
       "spoiledTitle": "The tokens in use are expired",
       "spoiled": "{vendor} is back to normal. Your app can ask for a new token.",
+      "spoiledMeta": "Facebook & Instagram is back to normal. Your app can ask for a new token. The ready Page token in the settings works again only after the data is reset.",
       "failed": "The scenario was not changed"
     },
     "received": {
       "title": "What your app received",
       "first": "Your app has received no webhook yet",
       "firstHint": "Do something in the form and the webhook shows here.",
+      "silent": "What you just did sent no webhook",
+      "silentHint": "The result is right under the button you pressed. Earlier webhooks are below.",
       "firstWatch": "The app watches no calendar yet",
       "firstWatchHint": "Google sends notices only after the app calls events.watch or changes.watch.",
       "sending": "Sending",

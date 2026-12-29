@@ -27,7 +27,7 @@ parts:
     pick: "button.choose.role:text"
   outcome:
     title: Điều vừa xảy ra khi không có webhook nào để xem
-    actions: [Mở app của bạn]
+    actions: [Mở app của bạn, Mở Cấu hình]
     component: Alert
     pick: "toast-alert.choose.owner:wrong"
 shapes:

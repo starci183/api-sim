@@ -556,6 +556,91 @@ await test("zalo.template-delivered: a message that already arrived is not offer
     assert.deepEqual(fill("zalo.template-delivered", state).body, { messageId: "t-2" })
 })
 
+// Why an action made no webhook, asked of the vendors' real actions: each reason has its words in both languages.
+/** Sends one form and names the reason, with what the reader is told to call. */
+const silence = async (id: string, change: (state: Record<string, unknown>) => object, changes: Values = {}) => {
+    const { webhookUrl = "http://app.example.test/hook", ...state } = {
+        ...seedOf(id),
+        ...change(seedOf(id)),
+    } as Record<string, unknown>
+    const before = structuredClone(state)
+    const { body, outcome } = await accept(id, state, changes)
+    const vendor = id.split(".")[0] ?? ""
+    const done = { vendor, actionId: id, body, state: before, webhookUrl: String(webhookUrl) }
+    assert.deepEqual((outcome as { deliveryIds: unknown }).deliveryIds, [], `${id} made a webhook`)
+    const { reason, values } = form.silenceOf({ ...done, outcome: outcome as { deliveryIds: ReadonlyArray<string> } })
+    for (const language of ["vi", "en"]) {
+        const text = silentWords(language, reason)
+        assert.ok(text !== undefined, `${language} has no words for ${reason}`)
+        const named = [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1] ?? "")
+        for (const name of named) assert.ok((values[name] ?? "") !== "", `${reason} does not say its ${name}`)
+    }
+    return { reason, values }
+}
+const silentWords = (language: string, reason: string): string | undefined => {
+    const file = path.join(ROOT, `fe/apps/web/src/modules/i18n/messages/${language}.json`)
+    const silent: unknown = JSON.parse(readFileSync(file, "utf8")).workbench.outcome.silent
+    const found = reason
+        .split(".")
+        .reduce<unknown>((at, key) => (at as Record<string, unknown> | undefined)?.[key], silent)
+    return typeof found === "string" ? found : undefined
+}
+const PAGE = "100900000000001"
+const unsubscribed = (state: Record<string, unknown>) => ({
+    pages: (state.pages as Array<object>).map((page) => ({ ...page, subscribedFields: [] })),
+})
+for (const [id, field] of [
+    ["meta.messages", "messages"],
+    ["meta.comments", "feed"],
+    ["meta.comments-edit", "feed"],
+    ["meta.comments-delete", "feed"],
+    ["meta.posts", "feed"],
+    ["meta.leads", "leadgen"],
+] as const) {
+    await test(`${id}: a Page without a subscription names the call and the field`, async () => {
+        const said = await silence(id, unsubscribed)
+        assert.deepEqual(said, { reason: "meta.unsubscribed", values: { page: PAGE, field } })
+    })
+}
+await test("meta: what Meta never reports is not blamed on the app", async () => {
+    assert.equal((await silence("meta.block", unsubscribed)).reason, "meta.never")
+    assert.equal((await silence("meta.posts", unsubscribed, { platform: "instagram" })).reason, "meta.instagram")
+})
+await test("google: an app that watches nothing is told which watch to call", async () => {
+    const said = await silence("google.events", () => ({}))
+    assert.deepEqual(said, { reason: "google.events", values: { calendar: "an@example.test" } })
+    for (const id of ["google.cells", "google.files", "google.files-delete"])
+        assert.equal((await silence(id, () => ({}))).reason, "google.drive")
+})
+await test("tiktok.publish-finish: a video that lands in the inbox is posted by the same action", async () => {
+    const waiting = { id: "v-1", title: "a", kind: "inbox", source: "PULL_FROM_URL", profileId: "p-an" }
+    const publishes = (status: string) => () => ({ publishes: [{ ...waiting, status }], accounts: [], videos: [] })
+    const said = await silence("tiktok.publish-finish", publishes("PROCESSING_DOWNLOAD"))
+    assert.equal(said.reason, "tiktok.inbox")
+    const state = { ...seedOf("tiktok.publish-finish"), ...publishes("SEND_TO_USER_INBOX")() }
+    const { outcome } = await accept("tiktok.publish-finish", state)
+    assert.equal((outcome as { deliveryIds: ReadonlyArray<string> }).deliveryIds.length, 1)
+})
+await test("zalo.follow: a customer already in that state changed nothing", async () => {
+    const said = await silence("zalo.follow", () => ({}), { following: "true" })
+    assert.equal(said.reason, "zalo.follow")
+})
+await test("an empty address is the reason at each vendor that sends to the settings, and SePay's own reasons stay", () => {
+    const done = { body: {}, state: {}, webhookUrl: "" }
+    for (const actionId of ["sepay.transfers", "meta.messages", "tiktok.revoke", "zalo.messages"]) {
+        const outcome = { deliveryIds: [], result: { skipped: "no-address" } }
+        const vendor = actionId.split(".")[0] ?? ""
+        assert.equal(form.silenceOf({ ...done, vendor, actionId, outcome }).reason, "noAddress")
+    }
+    for (const skipped of ["event-type", "no-code"]) {
+        const outcome = { deliveryIds: [], result: { skipped } }
+        const { reason } = form.silenceOf({ ...done, vendor: "sepay", actionId: "sepay.transfers", outcome })
+        assert.equal(reason, `skipped.${skipped}`)
+        for (const language of ["vi", "en"]) assert.ok(silentWords(language, reason))
+    }
+    for (const language of ["vi", "en"]) assert.ok(silentWords(language, "noAddress"))
+})
+
 // 4. A webhook as the reader sees it.
 const { laidOutBody, factsOf }: typeof import("../../../fe/apps/web/src/modules/webhook-text/index.ts") = await load(
     "fe/apps/web/src/modules/webhook-text/index.ts",

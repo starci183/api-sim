@@ -722,7 +722,6 @@
       "sepay": {
         "transfers": {
           "label": "Chuyển khoản",
-          "role": "Khách chuyển tiền",
           "fields": {
             "amount": {
               "label": "Số tiền (đồng)"
@@ -1103,42 +1102,30 @@
         "title": "App chưa xác minh webhook",
         "description": "App phải trả lại đúng chuỗi hub.challenge. Xem lời gọi trong nhật ký."
       },
-      "skipped": {
-        "event-type": {
-          "title": "Đã ghi, không gửi webhook",
-          "description": "Cấu hình chỉ gửi loại giao dịch khác."
-        },
-        "no-code": {
-          "title": "Đã ghi, không gửi webhook",
-          "description": "Nội dung không có mã thanh toán, và cấu hình bỏ qua giao dịch như vậy."
-        }
-      },
       "silent": {
-        "any": {
-          "title": "Đã xong, không có webhook",
-          "description": "Việc này không báo gì về app."
+        "title": "Đã xong, không có webhook nào được gửi",
+        "settings": "Mở Cấu hình",
+        "noAddress": "Chưa có địa chỉ webhook. Điền địa chỉ ở trang này hoặc trong Cấu hình rồi làm lại.",
+        "any": "Việc này không báo gì về app.",
+        "skipped": {
+          "event-type": "Cấu hình chỉ gửi loại giao dịch khác. Đổi \"Loại giao dịch gửi về\" trong Cấu hình rồi làm lại.",
+          "no-code": "Nội dung không có mã thanh toán. Thêm mã, hoặc tắt \"Bỏ qua khi không có mã thanh toán\" trong Cấu hình."
         },
         "meta": {
-          "any": {
-            "title": "Đã xong, không có webhook",
-            "description": "App chưa đăng ký nhận loại tin này cho Trang, hoặc Meta không báo việc này."
-          },
-          "block": {
-            "title": "Đã xong, không có webhook",
-            "description": "Meta không báo cho app khi khách chặn hay bỏ chặn Trang."
-          }
+          "unsubscribed": "App chưa đăng ký nhận {field} của Trang này. App cần gọi POST /{page}/subscribed_apps với subscribed_fields={field}, rồi bạn làm lại.",
+          "read": "Khách không có tin chưa đọc nào của Trang nên Meta không báo gì.",
+          "instagram": "Với Instagram, Meta chỉ báo bình luận mới; bài đăng, sửa và xoá bình luận thì không.",
+          "never": "Meta không báo cho app khi khách chặn hay bỏ chặn Trang."
         },
         "google": {
-          "any": {
-            "title": "Đã đổi, không có webhook",
-            "description": "App chưa theo dõi thứ vừa đổi nên Google không báo."
-          }
+          "events": "App chưa theo dõi lịch này, hoặc hạn theo dõi đã hết. App cần gọi POST /calendar/v3/calendars/{calendar}/events/watch, rồi bạn làm lại.",
+          "drive": "App chưa theo dõi Drive của người này, hoặc hạn theo dõi đã hết. App cần gọi POST /drive/v3/changes/watch bằng token của người đó, rồi bạn làm lại."
+        },
+        "tiktok": {
+          "inbox": "Video đã vào hộp thư TikTok của người này. TikTok chỉ báo khi họ đăng: làm việc này thêm lần nữa."
         },
         "zalo": {
-          "follow": {
-            "title": "Không có gì đổi",
-            "description": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
-          }
+          "follow": "Khách đã ở sẵn trạng thái này nên Zalo không báo."
         }
       }
     },
@@ -1173,12 +1160,15 @@
       },
       "spoiledTitle": "Đã làm hết hạn token đang dùng",
       "spoiled": "{vendor} đã về bình thường. App của bạn có thể xin token mới.",
+      "spoiledMeta": "Facebook & Instagram đã về bình thường. App của bạn có thể xin token mới. Token Trang có sẵn trong Cấu hình chỉ dùng lại được sau khi xoá dữ liệu.",
       "failed": "Chưa đổi được tình huống"
     },
     "received": {
       "title": "App của bạn nhận được",
       "first": "App chưa nhận webhook nào",
       "firstHint": "Làm một việc ở biểu mẫu, webhook sẽ hiện ở đây.",
+      "silent": "Việc vừa làm không có webhook",
+      "silentHint": "Xem kết quả ngay dưới nút bạn vừa bấm. Các webhook trước đó ở bên dưới.",
       "firstWatch": "App chưa theo dõi lịch nào",
       "firstWatchHint": "Google chỉ báo sau khi app gọi events.watch hoặc changes.watch.",
       "sending": "Đang gửi",
