@@ -50,12 +50,12 @@ export const agodaDetailRequest = (bookingId: string): string =>
 
 /** The element at the end of a chain in an XML answer, or undefined when the answer has no such element. */
 export const xmlElementOf = (answer: string, ...names: ReadonlyArray<string>): ReturnType<typeof pathOf> => {
-    const read = readXml(answer)
+    const read = readXml(Buffer.from(answer))
     return read.ok ? pathOf(read.root, ...names) : undefined
 }
 
 /** The text of the element at the end of a chain in an XML answer, or an empty text. */
 export const xmlTextOf = (answer: string, ...names: ReadonlyArray<string>): string => {
-    const read = readXml(answer)
+    const read = readXml(Buffer.from(answer))
     return read.ok ? xmlText(read.root, ...names) : ""
 }

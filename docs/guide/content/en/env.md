@@ -6,7 +6,7 @@
 | ---------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SIM_LISTEN`           | `127.0.0.1`             | Address the API and the vendor ports listen on. Anything but `127.0.0.1` lets other machines in, and the simulator logs a warning.              |
 | `SIM_PUBLIC_HOST`      | `127.0.0.1`             | Host written into simulator addresses and accepted in the `Host` header. The web app reads it too.                                              |
-| `SIM_VENDOR_BASE_PORT` | `4911`                  | Port of SePay; Meta, Google, TikTok, Zalo and Telegram take the next five. `0` picks free ports.                                                |
+| `SIM_VENDOR_BASE_PORT` | `4911`                  | Port of SePay; Meta, Google, TikTok, Zalo and Telegram take the next five, Agoda the port 12 above it. `0` picks free ports.                                                |
 | `SIM_VENDOR_DOMAIN`    | unset                   | A bare domain (such as `example.com`). Vendors are at `https://<vendor>.<domain>`; webhooks go to listed hosts only. A bad value stops the API. |
 | `SIM_CONTROL_HOSTS`    | empty                   | Extra host names allowed to call the control API, comma separated.                                                                              |
 | `SIM_UI_ORIGIN`        | `http://127.0.0.1:4900` | Address of the web app. Vendor sign-in pages redirect there; a browser on this origin may call the control API.                                 |

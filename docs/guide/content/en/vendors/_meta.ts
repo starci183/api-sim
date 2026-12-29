@@ -5,4 +5,5 @@ export default {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    agoda: "Agoda",
 }

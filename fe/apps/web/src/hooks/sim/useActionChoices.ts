@@ -26,6 +26,8 @@ export const useActionChoices = (profiles: ReadonlyArray<SimulationProfile> | un
             return option.item.primary === true ? t("options.mainCalendar", { name: option.value }) : option.name
         }
         if (source === "grants.profileId") return personOf(option.value) || option.name
+        if (source === "bookings")
+            return [option.name, personOf(option.profileId)].filter((each) => each !== "").join(", ")
         if (source === "conversations") {
             const platform = option.item.platform === "instagram" ? "Instagram" : "Messenger"
             return `${personOf(option.profileId) || option.name}, ${platform}`
