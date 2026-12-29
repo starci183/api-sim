@@ -89,7 +89,9 @@
       "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
       "groups": {
         "social": "Nhắn tin và mạng xã hội",
-        "sales": "Bán hàng và thanh toán"
+        "sales": "Bán hàng và thanh toán",
+        "hotel": "Khách sạn",
+        "accounting": "Kế toán và CRM"
       },
       "collapse": "Thu nhỏ menu",
       "expand": "Mở rộng menu",
@@ -555,6 +557,24 @@
         "botToken": "Token của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
+      }
+    },
+    "misa": {
+      "fields": {
+        "clientId": "ClientID",
+        "accessCode": "Mã truy cập"
+      }
+    },
+    "ezcloud": {
+      "fields": {
+        "apiKeyId": "API Key ID",
+        "apiKeySecret": "API Key Secret"
+      }
+    },
+    "ipos": {
+      "fields": {
+        "apiKeyId": "API Key ID",
+        "apiKeySecret": "API Key Secret"
       }
     }
   },
@@ -1032,6 +1052,168 @@
             }
           }
         }
+      },
+      "misa": {
+        "book": {
+          "label": "Lập chứng từ",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "orgRefid": {
+              "label": "Đề nghị app đã gửi"
+            }
+          }
+        },
+        "fail-booking": {
+          "label": "Báo không lập được",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "orgRefid": {
+              "label": "Đề nghị app đã gửi"
+            },
+            "reason": {
+              "label": "Lý do"
+            }
+          }
+        },
+        "unbook": {
+          "label": "Xoá chứng từ đã lập",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "orgRefid": {
+              "label": "Đề nghị app đã gửi"
+            }
+          }
+        },
+        "add-customer": {
+          "label": "Thêm khách hàng",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "name": {
+              "label": "Tên"
+            },
+            "phone": {
+              "label": "Số điện thoại"
+            }
+          }
+        },
+        "edit-customer": {
+          "label": "Sửa khách hàng",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "customerId": {
+              "label": "Khách hàng hoặc nhà cung cấp"
+            },
+            "name": {
+              "label": "Tên"
+            },
+            "phone": {
+              "label": "Số điện thoại"
+            }
+          }
+        },
+        "remove-customer": {
+          "label": "Xoá khách hàng",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "customerId": {
+              "label": "Khách hàng hoặc nhà cung cấp"
+            }
+          }
+        },
+        "add-item": {
+          "label": "Thêm hàng hoá",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "name": {
+              "label": "Tên"
+            },
+            "price": {
+              "label": "Giá bán, đồng"
+            }
+          }
+        },
+        "edit-item": {
+          "label": "Sửa hàng hoá",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "itemId": {
+              "label": "Vật tư, hàng hoá"
+            },
+            "name": {
+              "label": "Tên"
+            },
+            "price": {
+              "label": "Giá bán, đồng"
+            }
+          }
+        },
+        "remove-item": {
+          "label": "Xoá hàng hoá",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "itemId": {
+              "label": "Vật tư, hàng hoá"
+            }
+          }
+        },
+        "debt": {
+          "label": "Ghi nhận công nợ",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "customerId": {
+              "label": "Khách hàng hoặc nhà cung cấp"
+            },
+            "amount": {
+              "label": "Số tiền, đồng"
+            },
+            "side": {
+              "label": "Loại công nợ",
+              "choices": {
+                "receivable": "Phải thu",
+                "payable": "Phải trả"
+              }
+            }
+          }
+        },
+        "stock-move": {
+          "label": "Nhập hoặc xuất kho",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "itemId": {
+              "label": "Vật tư, hàng hoá"
+            },
+            "quantity": {
+              "label": "Số lượng"
+            }
+          }
+        },
+        "connection": {
+          "label": "Ngắt hoặc nối lại app",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "connected": {
+              "label": "Kết nối",
+              "choices": {
+                "true": "Đang nối",
+                "false": "Đã ngắt"
+              }
+            }
+          }
+        },
+        "next-processing": {
+          "label": "Chọn kết quả lần gửi tới",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "outcome": {
+              "label": "Lần app gửi tới",
+              "choices": {
+                "normal": "Bình thường",
+                "fail": "Xử lý lỗi",
+                "lose-callback": "Mất callback"
+              }
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1179,6 +1361,11 @@
         "bots_chats": "Bot chưa ở nhóm nào.",
         "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
         "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
+      },
+      "misa": {
+        "requests": "App chưa gửi đề nghị chứng từ nào.",
+        "objects": "Sổ chưa có khách hàng nào.",
+        "items": "Sổ chưa có hàng hoá nào."
       }
     },
     "problems": {
@@ -1478,6 +1665,17 @@
         "my_chat_member": {
           "title": "Bot được thêm, gỡ hoặc chặn"
         }
+      },
+      "misa": {
+        "callback_1": {
+          "title": "Kết quả lập đề nghị"
+        },
+        "callback_2": {
+          "title": "Kết quả xoá đề nghị"
+        },
+        "callback_7": {
+          "title": "Kết quả ghi danh mục"
+        }
       }
     },
     "notice": {
@@ -1563,8 +1761,13 @@
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
+        },
+        "misa": {
+          "clientId": "App gửi mã này trong header clientid.",
+          "accessCode": "App đổi mã này lấy access token."
         }
-      }
+      },
+      "keys": "Cấu hình"
     }
   },
   "phones": {

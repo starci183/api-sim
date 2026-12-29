@@ -5,4 +5,8 @@ export default {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    "sepay-v2": "SePay API v2",
+    misa: "MISA AMIS",
+    ezcloud: "ezCloud",
+    ipos: "iPOS.vn",
 }

@@ -256,6 +256,14 @@ const VENDORS = [
         seed: "telegramSeed",
         count: 5,
     },
+    {
+        id: "misa",
+        actions: "misa-action.policy.ts",
+        list: "MISA_ACTIONS",
+        seedFile: "misa-seed.policy.ts",
+        seed: "misaSeed",
+        count: 13,
+    },
 ]
 
 const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.policy.ts")
@@ -359,7 +367,7 @@ const signInRequest = (id: string, scopes: ReadonlyArray<string>) => ({
 })
 
 /** Nothing the app made yet, whatever a fresh simulator already holds. */
-const EMPTY_LISTS = { signInRequests: [], publishes: [], grants: [], templateMessages: [] }
+const EMPTY_LISTS = { signInRequests: [], publishes: [], grants: [], templateMessages: [], requests: [] }
 
 const NEEDS_THE_APP = new Set([
     "meta.sign-in",
@@ -369,6 +377,9 @@ const NEEDS_THE_APP = new Set([
     "tiktok.revoke",
     "zalo.sign-in",
     "zalo.template-delivered",
+    "misa.book",
+    "misa.fail-booking",
+    "misa.unbook",
 ])
 
 /** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it. */

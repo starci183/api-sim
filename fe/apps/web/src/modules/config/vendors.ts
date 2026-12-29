@@ -1,5 +1,5 @@
 /** The groups the vendors stand in, in the order every list of vendors shows them. */
-export const VENDOR_GROUP_IDS = ["social", "sales"] as const
+export const VENDOR_GROUP_IDS = ["social", "sales", "hotel", "accounting"] as const
 
 /** One group of vendors: its words are `app.shell.groups.<id>`. */
 export type VendorGroupId = (typeof VENDOR_GROUP_IDS)[number]
@@ -11,13 +11,18 @@ interface VendorEntry {
     /** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */
     readonly company: string
     readonly group: VendorGroupId
+    /** True where only a pair of keys is kept: no address to call, no webhook and nothing to try. */
+    readonly keysOnly?: boolean
 }
 
 /** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
-export const VENDOR_IDS = ["zalo", "meta", "telegram", "tiktok", "google", "sepay"] as const
+export const VENDOR_IDS = ["zalo", "meta", "telegram", "tiktok", "google", "sepay", "ipos", "ezcloud", "misa"] as const
 
 /** One simulated vendor's id. */
 export type VendorId = (typeof VENDOR_IDS)[number]
+
+/** The product's own name, the same in every language. */
+const MISA_NAME = "MISA AMIS"
 
 /** What the tool knows of each vendor: its group decides under which heading it stands in every list. */
 export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
@@ -27,10 +32,16 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     tiktok: { name: "TikTok", company: "TikTok", group: "social" },
     google: { name: "Google", company: "Google", group: "social" },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
+    ipos: { name: "iPOS.vn", company: "iPOS.vn", group: "sales", keysOnly: true },
+    ezcloud: { name: "ezCloud", company: "ezCloud", group: "hotel", keysOnly: true },
+    misa: { name: MISA_NAME, company: "MISA", group: "accounting" },
 }
 
 /** True for the id of a vendor the simulator has. */
 export const isVendorId = (id: string): id is VendorId => Object.hasOwn(VENDORS, id)
+
+/** The vendors the simulator answers for: every one but those that only keep a pair of keys. */
+export const API_VENDOR_IDS: ReadonlyArray<VendorId> = VENDOR_IDS.filter((id) => VENDORS[id].keysOnly !== true)
 
 /** The vendors of one group. */
 interface VendorGroup {

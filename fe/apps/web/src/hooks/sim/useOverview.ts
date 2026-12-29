@@ -9,7 +9,7 @@ import {
     useGetSimViewsSwr,
     usePutSimModeSwr,
 } from "@/hooks/swr"
-import { VENDOR_IDS, type VendorId } from "@/modules/config"
+import { API_VENDOR_IDS, type VendorId } from "@/modules/config"
 import type { DataSlot, SimulationDelivery, SimulationLogEntry, SimulationVendorSummary } from "@/modules/types"
 import { latestDeliveryOf } from "@/modules/simulation"
 import { useSimulationWrite } from "./useSimulationWrite"
@@ -48,13 +48,13 @@ export interface OverviewRead {
 }
 
 const isVendorAction = (entry: SimulationLogEntry): boolean =>
-    VENDOR_IDS.some((id) => entry.target.startsWith(`/_sim/${id}/`))
+    API_VENDOR_IDS.some((id) => entry.target.startsWith(`/_sim/${id}/`))
 
 /** The vendors, their webhooks, the steps still open, and the two commands the overview gives. */
 export const useOverview = (): OverviewRead => {
     const vendors = useGetSimVendorsSwr()
     const origins = useGetSimOriginsSwr()
-    const views = useGetSimViewsSwr(VENDOR_IDS)
+    const views = useGetSimViewsSwr(API_VENDOR_IDS)
     // each kind for itself: among the newest lines of all kinds a call is soon pushed out by what came after it
     const calls = useGetSimLogSwr(undefined, "api")
     const actions = useGetSimLogSwr(undefined, "control")
@@ -64,7 +64,7 @@ export const useOverview = (): OverviewRead => {
     const mode = usePutSimModeSwr()
 
     const readOf = (summary: SimulationVendorSummary): ReadonlyArray<OverviewVendorRead> => {
-        const id = VENDOR_IDS.find((each) => each === summary.id)
+        const id = API_VENDOR_IDS.find((each) => each === summary.id)
         if (id === undefined) return []
         const view = views.data?.find((each) => each.id === id)
         return [{ id, summary, latest: view === undefined ? undefined : latestDeliveryOf(view.deliveries) }]
@@ -74,7 +74,7 @@ export const useOverview = (): OverviewRead => {
         if (calls.data === undefined || actions.data === undefined) return undefined
         return {
             latestCall: calls.data.entries.at(-1),
-            webhookVendor: VENDOR_IDS.find((id) =>
+            webhookVendor: API_VENDOR_IDS.find((id) =>
                 vendors.data?.some((each) => each.id === id && each.webhookUrl !== ""),
             ),
             isTried:
@@ -97,7 +97,7 @@ export const useOverview = (): OverviewRead => {
         origins: origins.data,
         replay: (id) => {
             const sender = views.data?.find((view) => view.deliveries.some((each) => each.id === id))
-            const vendor = VENDOR_IDS.find((each) => each === sender?.id)
+            const vendor = API_VENDOR_IDS.find((each) => each === sender?.id)
             if (vendor !== undefined) replay(id, vendor)
         },
         isReplaying,

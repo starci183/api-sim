@@ -25,7 +25,12 @@ export const Overview = (): ReactElement => {
                     steps: t("steps.title"),
                     stepDone: t("steps.done"),
                     shared: t("shared"),
-                    groups: { social: groups("social"), sales: groups("sales") },
+                    groups: {
+                        social: groups("social"),
+                        sales: groups("sales"),
+                        hotel: groups("hotel"),
+                        accounting: groups("accounting"),
+                    },
                     open: t("open"),
                     webhookMissing: t("webhookMissing"),
                     neverSent: t("neverSent"),

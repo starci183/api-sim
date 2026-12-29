@@ -1,6 +1,6 @@
 # api-sim
 
-api-sim giả lập API, webhook và màn hình của sáu hãng: SePay, Meta (Facebook và Instagram), Google, TikTok, Zalo và Telegram. Bạn dùng nó để thử tích hợp mà không cần tài khoản thật.
+api-sim giả lập API, webhook và màn hình của bảy hãng: SePay, Meta (Facebook và Instagram), Google, TikTok, Zalo, Telegram và MISA AMIS. Bạn dùng nó để thử tích hợp mà không cần tài khoản thật.
 
 ## Bạn nhận được gì
 
@@ -41,7 +41,7 @@ Tab **Làm thử**:
 
 Mọi tên, số điện thoại, email (`@example.test`), số tài khoản và giao dịch đều bịa. Đừng bao giờ nhập khoá thật hay dữ liệu khách hàng vào đây.
 
-Các tên SePay, Meta, Google, TikTok, Zalo và Telegram thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
+Các tên SePay, Meta, Google, TikTok, Zalo, Telegram, MISA AMIS, ezCloud và iPOS.vn thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
 
 ## Giấy phép
 

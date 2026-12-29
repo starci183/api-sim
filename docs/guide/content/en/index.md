@@ -1,6 +1,6 @@
 # api-sim
 
-api-sim simulates the APIs, webhooks and screens of six vendors: SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo and Telegram. Use it to test an integration without real accounts.
+api-sim simulates the APIs, webhooks and screens of seven vendors: SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo, Telegram and MISA AMIS. Use it to test an integration without real accounts.
 
 ## What you get
 
@@ -41,7 +41,7 @@ When your app opens a vendor's sign-in page, it gets a simulated permission page
 
 Every name, phone number, email (`@example.test`), account number and transaction is invented. Never enter a real key or customer data here.
 
-SePay, Meta, Google, TikTok, Zalo and Telegram are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
+SePay, Meta, Google, TikTok, Zalo, Telegram, MISA AMIS, ezCloud and iPOS.vn are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
 
 ## Licence
 

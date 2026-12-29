@@ -21,6 +21,9 @@ export const APP_ROUTES = {
     tiktok: "/tiktok",
     zalo: "/zalo",
     telegram: "/telegram",
+    misa: "/misa",
+    ezcloud: "/ezcloud",
+    ipos: "/ipos",
 } as const
 
 /** The sign-in screens a vendor shows a person testing another app: the profile is chosen on the screen itself. */

@@ -1,3 +1,5 @@
+// the types of an imported picture, which a fresh clone has no next-env.d.ts to bring
+/// <reference types="next/image-types/global" />
 import {
     BrandMark,
     CHANNEL_LOGOS,
@@ -8,6 +10,13 @@ import {
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
+// The marks belong to their owners and are copied unchanged from their sites; each only says which vendor is meant.
+// https://ezcloud.vn/wp-content/uploads/2020/08/cropped-ezcloud-thay-doi-logo-2-192x192.jpg
+import ezcloudMark from "./marks/ezcloud.jpg"
+// https://ipos.vn/wp-content/uploads/2025/08/cropped-cropped-ipos-favicon-192x192.png
+import iposMark from "./marks/ipos.png"
+// https://amis.misa.vn/wp-content/uploads/2020/12/favicon.ico
+import misaMark from "./marks/misa-amis.png"
 
 /** One logo as plain data. */
 interface SepayLogo {
@@ -83,6 +92,9 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    misa: { viewBox: GRAMMAR_GRID, mark: <image href={misaMark.src} width="16" height="16" /> },
+    ezcloud: { viewBox: GRAMMAR_GRID, mark: <image href={ezcloudMark.src} width="16" height="16" /> },
+    ipos: { viewBox: GRAMMAR_GRID, mark: <image href={iposMark.src} width="16" height="16" /> },
 }
 
 /**
@@ -116,4 +128,7 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
+    misa: (icon) => <VendorLogo vendor="misa" size={ICON_SIZE} icon={icon} />,
+    ezcloud: (icon) => <VendorLogo vendor="ezcloud" size={ICON_SIZE} icon={icon} />,
+    ipos: (icon) => <VendorLogo vendor="ipos" size={ICON_SIZE} icon={icon} />,
 }
