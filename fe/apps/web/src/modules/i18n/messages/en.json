@@ -1253,6 +1253,9 @@
                         "bookingId": {
                             "label": "Booking"
                         },
+                        "profileId": {
+                            "label": "Guest"
+                        },
                         "nights": {
                             "label": "New number of nights"
                         },
@@ -1266,6 +1269,9 @@
                     "fields": {
                         "bookingId": {
                             "label": "Booking"
+                        },
+                        "profileId": {
+                            "label": "Guest"
                         }
                     }
                 },
@@ -1335,6 +1341,9 @@
                         "reservationId": {
                             "label": "Booking"
                         },
+                        "profileId": {
+                            "label": "Guest"
+                        },
                         "hard": {
                             "label": "Change the price too"
                         },
@@ -1352,6 +1361,9 @@
                         "reservationId": {
                             "label": "Booking"
                         },
+                        "profileId": {
+                            "label": "Guest"
+                        },
                         "penalty": {
                             "label": "Penalty (VND)"
                         },
@@ -1362,6 +1374,27 @@
                 },
                 "repeat": {
                     "label": "Send the booking again",
+                    "fields": {
+                        "reservationId": {
+                            "label": "Booking"
+                        }
+                    }
+                },
+                "confirm": {
+                    "label": "Hotel confirms",
+                    "role": "You are the hotel front desk",
+                    "fields": {
+                        "reservationId": {
+                            "label": "Booking"
+                        },
+                        "confirmationNo": {
+                            "label": "Hotel confirmation number"
+                        }
+                    }
+                },
+                "reject": {
+                    "label": "Hotel rejects",
+                    "role": "You are the hotel front desk",
                     "fields": {
                         "reservationId": {
                             "label": "Booking"

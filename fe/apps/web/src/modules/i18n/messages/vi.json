@@ -1253,6 +1253,9 @@
                         "bookingId": {
                             "label": "Đơn đặt phòng"
                         },
+                        "profileId": {
+                            "label": "Khách đặt"
+                        },
                         "nights": {
                             "label": "Số đêm mới"
                         },
@@ -1266,6 +1269,9 @@
                     "fields": {
                         "bookingId": {
                             "label": "Đơn đặt phòng"
+                        },
+                        "profileId": {
+                            "label": "Khách đặt"
                         }
                     }
                 },
@@ -1335,6 +1341,9 @@
                         "reservationId": {
                             "label": "Đơn đặt phòng"
                         },
+                        "profileId": {
+                            "label": "Khách đặt"
+                        },
                         "hard": {
                             "label": "Đổi số đêm, tính lại giá"
                         },
@@ -1352,6 +1361,9 @@
                         "reservationId": {
                             "label": "Đơn đặt phòng"
                         },
+                        "profileId": {
+                            "label": "Khách đặt"
+                        },
                         "penalty": {
                             "label": "Phí phạt (đồng)"
                         },
@@ -1362,6 +1374,27 @@
                 },
                 "repeat": {
                     "label": "Gửi lại đơn",
+                    "fields": {
+                        "reservationId": {
+                            "label": "Đơn đặt phòng"
+                        }
+                    }
+                },
+                "confirm": {
+                    "label": "Khách sạn xác nhận",
+                    "role": "Bạn là lễ tân khách sạn",
+                    "fields": {
+                        "reservationId": {
+                            "label": "Đơn đặt phòng"
+                        },
+                        "confirmationNo": {
+                            "label": "Số xác nhận của khách sạn"
+                        }
+                    }
+                },
+                "reject": {
+                    "label": "Khách sạn từ chối",
+                    "role": "Bạn là lễ tân khách sạn",
                     "fields": {
                         "reservationId": {
                             "label": "Đơn đặt phòng"
