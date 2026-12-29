@@ -38,6 +38,7 @@ component_management:
       name: api
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/agoda/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
@@ -61,6 +62,7 @@ component_management:
       name: tier-b
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/agoda/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"

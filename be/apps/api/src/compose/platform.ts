@@ -20,6 +20,7 @@ import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/dom
 import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { AGODA_ERROR_KINDS, AGODA_MESSAGES, AGODA_VENDOR } from "@modules/domain/agoda"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
@@ -50,6 +51,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             GOOGLE_MESSAGES,
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
+            AGODA_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
         ],
@@ -70,6 +72,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             GOOGLE_ERROR_KINDS,
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
+            AGODA_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
         ],
@@ -87,6 +90,6 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
     SimulationModule.register({
         isGlobal: true,
         ...options.simulation,
-        vendors: [SEPAY_VENDOR, META_VENDOR, GOOGLE_VENDOR, TIKTOK_VENDOR, ZALO_VENDOR, TELEGRAM_VENDOR],
+        vendors: [SEPAY_VENDOR, META_VENDOR, GOOGLE_VENDOR, TIKTOK_VENDOR, ZALO_VENDOR, TELEGRAM_VENDOR, AGODA_VENDOR],
     }),
 ]
