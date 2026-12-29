@@ -31,6 +31,29 @@ const phrasesOf = async (app: MetaChatApp): Promise<ReadonlyArray<QuickAct>> => 
     }))
 }
 
+/**
+ * What tells one call from another at the Graph API, whose addresses hold ids: a word of the address or of the body. A message
+ * with buttons or quick replies is looked for before a picture, and both before the plain answer.
+ */
+const TOLD_CALLS = [
+    ["POST", "typing_on", "typing"],
+    ["POST", "typing_off", "typing"],
+    ["POST", "mark_seen", "seen"],
+    ["POST", "quick_replies", "buttons"],
+    ["POST", '"template"', "buttons"],
+    ["POST", '"image"', "picture"],
+    ["POST", "/messages", "message"],
+    ["POST", "is_hidden", "hide"],
+    ["POST", "/comments", "comment"],
+    ["POST", "/replies", "comment"],
+    ["POST", "/feed", "post"],
+    ["POST", "/photos", "post"],
+    ["POST", "/media_publish", "post"],
+    ["POST", "/subscribed_apps", "subscribe"],
+    ["GET", "first_name", "profile"],
+    ["GET", "profile_pic", "profile"],
+] as const
+
 /** What the list beside the phone calls the calls of the app. */
 const fillingOf = async (
     current: (typeof SCREENS)[number],
@@ -42,9 +65,9 @@ const fillingOf = async (
         screens: await screensOf(current),
         quick,
         calls: [
-            { method: "POST", path: "/v27.0/me/messages", label: t("message") },
-            { method: "POST", path: "/v", label: t("write") },
-            { method: "DELETE", path: "/v", label: t("remove") },
+            ...TOLD_CALLS.map(([method, holds, name]) => ({ method, path: "/", holds, label: t(name) })),
+            { method: "POST", path: "/", label: t("write") },
+            { method: "DELETE", path: "/", label: t("remove") },
             { method: "GET", path: "/", label: t("read") },
         ],
     }
