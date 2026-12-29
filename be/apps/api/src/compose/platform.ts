@@ -21,6 +21,7 @@ import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/dom
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { HARAVAN_ERROR_KINDS, HARAVAN_MESSAGES, HARAVAN_VENDOR } from "@modules/domain/haravan"
+import { SAPO_ERROR_KINDS, SAPO_MESSAGES, SAPO_VENDOR } from "@modules/domain/sapo"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
@@ -52,6 +53,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
             HARAVAN_MESSAGES,
+            SAPO_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
         ],
@@ -73,6 +75,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
             HARAVAN_ERROR_KINDS,
+            SAPO_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
         ],
@@ -98,6 +101,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_VENDOR,
             TELEGRAM_VENDOR,
             HARAVAN_VENDOR,
+            SAPO_VENDOR,
         ],
     }),
 ]
