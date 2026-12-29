@@ -1,6 +1,6 @@
-{"data":{},"findings":[],"hash":"5f1c6d273df1810769ccf32ab836746e7b221082585ce46f653944a2aff4cd38","path":"db/migrations/core/20261229024038_baseline.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"19cc19d4f1f779998593b24112f8ee99bc42d81c6272d1b4ef27c8309d0efe81","path":"db/migrations/core/20261229024038_baseline.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"6e2565874260568286fab0ddc884d907966073ff52bfbdda25ddd6fa52d88d54","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"85697c4f7d64680d71513d401a87351326bc162149bf5407ebb8931772721981","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"be2e1b5ac60831bbdd53a09ffb74a349c1e31f0682b3380120754e749ef2d433","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"b6402a40658464ce284df21b62c798129006322fc4d1115de47ba9aaa1e4f405","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"3130658c1f689c58648711859edde045464619da5b6b3d60bfe9b73dbca781bb","path":"db/migrations/core/20261229024038_baseline.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"8c43568619b7bb884965ee592bbad096d241daf86dd79ba0d442dc9e0bce02c3","path":"db/migrations/core/20261229024038_baseline.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"114e3a4b9eec1a45dd2774e89c51e189c84da1df80c5ed7aee2828c96d8c21fb","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"fdd27bc9ae749f569c00423d58b9f8f68d824c67e52337958101b3ee05762f3b","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e504cb71eca01dcfbd5144f36553a2403d08db3d73fa2725243a9d58c69da397","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"530fadd349672f85c72a16dab2810dd490adea21f4ee376be37d01d0a5d5a546","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"unit:recurring-observations","under":"268530574616a3da"}

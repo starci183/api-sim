@@ -1,2 +1,2 @@
-{"data":{"settings":"1ec5ee511da7c0f87fc30e18"},"findings":[],"hash":"7459c4999f6a959dc9604b86ac44d27635273c1223d59fb7b062ec74348e8eb1","path":"be/contracts/api/api-sim@1.tools.json","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"1ec5ee511da7c0f87fc30e18"},"findings":[],"hash":"e1d1d6f252ddc2b837ad86629c80054e29582ca50613345d523a944e9807ddb2","path":"be/contracts/api/openapi.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"d68a34d6509ddf3d31262944"},"findings":[],"hash":"7459c4999f6a959dc9604b86ac44d27635273c1223d59fb7b062ec74348e8eb1","path":"be/contracts/api/api-sim@1.tools.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"d68a34d6509ddf3d31262944"},"findings":[],"hash":"e1d1d6f252ddc2b837ad86629c80054e29582ca50613345d523a944e9807ddb2","path":"be/contracts/api/openapi.json","step":"prettier","under":"d923457eb2da74f0"}
