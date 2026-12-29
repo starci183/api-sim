@@ -212,6 +212,8 @@ const uninstall = (_: unknown, context: Context) => {
 
 const example = { profileId: "p-an" }
 const exampleOrder = { orderId: HARAVAN_IDS.order + 1 }
+/** The counter sale of a fresh shop, the one order already paid. */
+const examplePaid = { orderId: HARAVAN_IDS.order + 2 }
 
 /** What the person at the screen does at Haravan. */
 export const HARAVAN_ACTIONS: ReadonlyArray<SimulationAction<HaravanStore>> = [
@@ -261,7 +263,7 @@ export const HARAVAN_ACTIONS: ReadonlyArray<SimulationAction<HaravanStore>> = [
         name: "refund",
         summary: "Staff give the money of a paid order back.",
         input: haravanOrderSchema,
-        example: exampleOrder,
+        example: examplePaid,
         run: refund,
     },
     {

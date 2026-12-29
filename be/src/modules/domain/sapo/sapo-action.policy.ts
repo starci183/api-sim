@@ -233,6 +233,8 @@ const action = (
 
 const buyer = { profileId: "p-an" }
 const anOrder = { orderId: SAPO_IDS.order + 1 }
+/** The counter sale of a fresh shop, the one order already paid. */
+const aPaidOrder = { orderId: SAPO_IDS.order + 2 }
 
 /** What the person at the screen does at Sapo. */
 export const SAPO_ACTIONS: ReadonlyArray<SimulationAction<SapoStore>> = [
@@ -241,7 +243,7 @@ export const SAPO_ACTIONS: ReadonlyArray<SimulationAction<SapoStore>> = [
     action("payment", "The money of an order arrives.", sapoOrderSchema, anOrder, payment),
     action("ship", "Staff send the goods of an order.", sapoOrderSchema, anOrder, ship),
     action("cancel", "Staff cancel an order; the goods go back.", sapoCancelOrderSchema, anOrder, cancel),
-    action("refund", "Staff give the money of a paid order back.", sapoOrderSchema, anOrder, refund),
+    action("refund", "Staff give the money of a paid order back.", sapoOrderSchema, aPaidOrder, refund),
     action(
         "customer",
         "Staff add a customer or change their note.",
