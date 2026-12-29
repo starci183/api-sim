@@ -5,6 +5,6 @@ import type { SignInOptions } from "@/modules/types"
 /** The cache key of this read. */
 export const GET_SIGN_IN_OPTIONS_SWR_KEY = "GET_SIGN_IN_OPTIONS_SWR_KEY"
 
-/** The ways into the tool the server offers now. */
-export const useGetSignInOptionsSwr = (): SWRResponse<SignInOptions, Error> =>
-    useSWR<SignInOptions, Error>(GET_SIGN_IN_OPTIONS_SWR_KEY, () => getSignInOptions())
+/** The ways into the tool the server offers now; not asked while `isNeeded` is false. */
+export const useGetSignInOptionsSwr = (isNeeded: boolean): SWRResponse<SignInOptions, Error> =>
+    useSWR<SignInOptions, Error>(isNeeded ? GET_SIGN_IN_OPTIONS_SWR_KEY : null, () => getSignInOptions())
