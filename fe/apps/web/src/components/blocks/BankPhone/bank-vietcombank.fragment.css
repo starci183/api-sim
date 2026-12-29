@@ -187,3 +187,25 @@
 .bank-vietcombank.bank-phone .bank-phone__source {
     background: linear-gradient(90deg, #a9cf72, #2f7a45);
 }
+
+/* Sizes laid beside the recordings once more. */
+.bank-vietcombank.bank-phone .bank-phone__fields .bank-phone__field {
+    min-height: 61px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__dock {
+    gap: 4px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__dock .bank-phone__next {
+    height: 52px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__chips .bank-phone__chip {
+    flex: none;
+    width: 82px;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+}

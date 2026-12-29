@@ -433,3 +433,49 @@
 .bank-cake.bank-phone[data-stage="scan"] .bank-phone__body {
     background: none;
 }
+
+/* Sizes laid beside the recordings once more. */
+.bank-cake.bank-phone .bank-phone__head-tabs .bank-phone__head-tab {
+    min-height: 32px;
+    height: 32px;
+}
+
+.bank-cake.bank-phone .bank-phone__two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.bank-cake.bank-phone .bank-phone__two .bank-phone__card {
+    min-height: 74px;
+    height: 74px;
+}
+
+.bank-cake.bank-phone .bank-phone__act {
+    min-height: 0;
+    height: 94px;
+}
+
+.bank-cake.bank-phone .bank-phone__act .bank-phone__tile {
+    width: 61px;
+    height: 61px;
+    padding: 17px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-bank {
+    min-height: 58px;
+}
+
+.bank-cake.bank-phone .bank-phone__float-field {
+    min-height: 46px;
+    padding-block: 3px;
+}
+
+.bank-cake.bank-phone .bank-phone__two .bank-phone__balance {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.bank-cake.bank-phone .bank-phone__acts .bank-phone__fast {
+    display: none;
+}

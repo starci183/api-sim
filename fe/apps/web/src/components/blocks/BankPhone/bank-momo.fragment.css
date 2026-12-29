@@ -727,3 +727,30 @@
 .bank-momo.bank-phone .bank-phone__safe-rows dt {
     flex: none;
 }
+
+/* Sizes laid beside the recordings once more. */
+.bank-momo.bank-phone .bank-phone__header .bank-phone__seek {
+    height: 45px;
+}
+
+.bank-momo.bank-phone .bank-phone__home > .bank-phone__card:not(:has(.bank-phone__acts)) {
+    min-height: 127px;
+}
+
+.bank-momo.bank-phone .bank-phone__acts {
+    row-gap: 12px;
+}
+
+.bank-momo.bank-phone .bank-phone__bar {
+    padding-bottom: 17px;
+}
+
+.bank-momo.bank-phone .bank-phone__banner-go,
+.bank-momo.bank-phone .bank-phone__safe-go {
+    height: 52px;
+    border-radius: 9px;
+}
+
+.bank-momo.bank-phone .bank-phone__chooser-grid {
+    padding: 0 8px;
+}
