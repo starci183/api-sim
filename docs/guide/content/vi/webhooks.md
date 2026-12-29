@@ -39,6 +39,7 @@ Chữ ký tính trên **đúng các byte** của thân request. Hãy kiểm tra 
 | TikTok   | `tiktok-signature: t=<giây>,s=<hex>`                     | HMAC-SHA256(`clientSecret`, `<giây>.` + thân).                                                             |
 | Zalo     | `x-zevent-signature: mac=<hex>`                          | SHA-256 thường (không HMAC) của `appId` + thân + `timestamp` trong thân + `oaSecretKey`.                   |
 | Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`  | Không phải chữ ký: là giá trị app đưa ở `secret_token` khi gọi `setWebhook`. Để trống thì không có header. |
+| KiotViet | `x-hub-signature: sha256=<hex>` | HMAC-SHA256 của thân với `Secret` của đăng ký. Khoá, cách viết và tiền tố là giả định, đổi được ở Cấu hình. |
 | Google   | Không ký                                                 | Không có thân. Nhận biết bằng `x-goog-channel-token`.                                                      |
 
 SePay `authMode=none` không gửi header xác thực nào. Zalo đặt `signaturePrefix=false` thì bỏ phần `mac=`.
@@ -66,6 +67,7 @@ const ok = request.headers["x-hub-signature-256"] === `sha256=${mac}`
 | TikTok   | 200                                       | 10 giây    | 1, 5, 30, 120, 360, 720, 1440, 1440 phút               |
 | Zalo     | Mã 2xx                                    | 2 giây     | 30s, 5 phút, 15 phút, 30 phút, 1h                      |
 | Telegram | Mã 2xx                                    | 60 giây    | 10s, 30s, 1 phút, 2 phút, 5 phút, 10 phút, 30 phút, 1h |
+| KiotViet | 200 | 5 giây | 1 phút, 10 phút (phỏng đoán); 400, 401, 403, 404, 405 thì ngừng |
 
 Ghi chú:
 

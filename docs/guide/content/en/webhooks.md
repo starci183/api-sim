@@ -39,6 +39,7 @@ The signature covers the **exact bytes** of the request body. Verify it on the r
 | TikTok   | `tiktok-signature: t=<seconds>,s=<hex>`                   | HMAC-SHA256(`clientSecret`, `<seconds>.` + body).                                                       |
 | Zalo     | `x-zevent-signature: mac=<hex>`                           | Plain SHA-256 (not HMAC) of `appId` + body + the `timestamp` in the body + `oaSecretKey`.               |
 | Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`   | Not a signature: the value your app gave as `secret_token` in `setWebhook`. No header when it is empty. |
+| KiotViet | `x-hub-signature: sha256=<hex>` | HMAC-SHA256 of the body with the `Secret` of the registration. Key form, encoding and prefix are assumed and can be changed in the settings. |
 | Google   | Not signed                                                | There is no body. Recognise the notice by `x-goog-channel-token`.                                       |
 
 SePay with `authMode=none` sends no authentication header. Zalo with `signaturePrefix=false` drops the `mac=` part.
@@ -66,6 +67,7 @@ When your app answers wrongly, the simulator retries on the vendor's schedule. T
 | TikTok   | 200                                      | 10 seconds | 1, 5, 30, 120, 360, 720, 1440, 1440 minutes       |
 | Zalo     | Any 2xx                                  | 2 seconds  | 30s, 5 min, 15 min, 30 min, 1h                    |
 | Telegram | Any 2xx                                  | 60 seconds | 10s, 30s, 1 min, 2 min, 5 min, 10 min, 30 min, 1h |
+| KiotViet | 200 | 5 seconds | 1 min, 10 min (guess); 400, 401, 403, 404, 405 stop |
 
 Notes:
 
