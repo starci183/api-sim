@@ -122,6 +122,8 @@ interface EncodedBody {
 export interface HarnessOptions {
     /** The time the clock starts at. */
     readonly now?: string
+    /** Every vendor the engine runs, when more than the one given. */
+    readonly vendors?: ReadonlyArray<SimulationVendor>
 }
 
 const bodyOf = (init: HarnessRequest): EncodedBody => {
@@ -181,7 +183,10 @@ export class ReceivingSender implements RawSender {
 
 /** The engine with one vendor, built from its services, with a clock the spec moves. */
 export const simulationProviders = (vendor: SimulationVendor, options: HarnessOptions = {}): Array<Provider> => [
-    { provide: SIMULATION_OPTIONS, useFactory: () => simulationOptions({ vendors: [vendor] }) },
+    {
+        provide: SIMULATION_OPTIONS,
+        useFactory: () => simulationOptions({ vendors: [...(options.vendors ?? [vendor])] }),
+    },
     { provide: CLOCK, useFactory: () => new FakeClock(options.now ?? START) },
     { provide: LOGGER, useFactory: () => mock<Logger>() },
     { provide: IDS, useClass: SystemIds },

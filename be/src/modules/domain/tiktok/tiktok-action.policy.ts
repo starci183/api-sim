@@ -86,7 +86,25 @@ const revoke = (input: unknown, context: SimulationContext<TiktokState>) => {
 
 /** What the person at the screen does at TikTok. */
 export const TIKTOK_ACTIONS: ReadonlyArray<SimulationAction<TiktokState>> = [
-    { name: "sign-in", run: signIn },
-    { name: "publish-finish", run: publishFinish },
-    { name: "revoke", run: revoke },
+    {
+        name: "sign-in",
+        summary: "A person answers the TikTok sign-in page the app opened.",
+        input: tiktokSignInSchema,
+        example: { requestId: "the id of a pending sign-in page", allow: true, profileId: "p-an" },
+        run: signIn,
+    },
+    {
+        name: "publish-finish",
+        summary: "TikTok finishes processing a video the app published, well or with a reason it failed.",
+        input: tiktokFinishSchema,
+        example: { publishId: "the id of a waiting publish" },
+        run: publishFinish,
+    },
+    {
+        name: "revoke",
+        summary: "A person removes the app in TikTok, and the app is told.",
+        input: tiktokRevokeSchema,
+        example: { profileId: "the id of a profile that allowed the app" },
+        run: revoke,
+    },
 ]

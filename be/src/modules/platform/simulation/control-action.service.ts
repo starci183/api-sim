@@ -37,6 +37,6 @@ export class ControlActionService {
     async replay(deliveryId: string): Promise<SimulationDelivery> {
         const delivery = await this.sender.replay(deliveryId)
         const stored = this.store.vendor(delivery.vendor).deliveries.find((candidate) => candidate.id === delivery.id)
-        return stored ? shownDelivery(stored) : delivery
+        return shownDelivery(stored ?? delivery, this.registry.get(delivery.vendor).webhook.retryDelaysMs)
     }
 }

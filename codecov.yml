@@ -37,15 +37,18 @@ component_management:
     - component_id: api
       name: api
       paths:
+        - "be/src/modules/domain/access-keys/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
+        - "be/src/modules/domain/mcp/**"
         - "be/src/modules/domain/meta/**"
         - "be/src/modules/domain/sepay/**"
         - "be/src/modules/domain/signup-access/**"
         - "be/src/modules/domain/tiktok/**"
         - "be/src/modules/domain/zalo/**"
         - "be/src/modules/integrations/mail/**"
+        - "be/src/modules/integrations/mcp/**"
         - "be/src/modules/integrations/object-storage/**"
         - "be/src/modules/integrations/passport/**"
         - "be/src/modules/integrations/seed/**"
@@ -57,15 +60,18 @@ component_management:
     - component_id: tier-b
       name: tier-b
       paths:
+        - "be/src/modules/domain/access-keys/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
+        - "be/src/modules/domain/mcp/**"
         - "be/src/modules/domain/meta/**"
         - "be/src/modules/domain/sepay/**"
         - "be/src/modules/domain/signup-access/**"
         - "be/src/modules/domain/tiktok/**"
         - "be/src/modules/domain/zalo/**"
         - "be/src/modules/integrations/mail/**"
+        - "be/src/modules/integrations/mcp/**"
         - "be/src/modules/integrations/object-storage/**"
         - "be/src/modules/integrations/passport/**"
         - "be/src/modules/integrations/seed/**"

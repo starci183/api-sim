@@ -1,3 +1,4 @@
+import { noActionInput } from "./action-input.schema"
 import type { SimulationActionResult } from "./simulation.contracts"
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
@@ -18,7 +19,9 @@ const build = async () => {
     const store = mock<SimulationStoreService>()
     const sender = mock<WebhookSenderService>()
     const log = mock<SimulationLogService>()
-    registry.get.mockReturnValue(simulationVendor({ actions: [{ name: "do", run }] }))
+    registry.get.mockReturnValue(
+        simulationVendor({ actions: [{ name: "do", summary: "Does it.", input: noActionInput, example: {}, run }] }),
+    )
     store.vendor.mockReturnValue(vendorRecord({ deliveries: [storedDelivery({ state: "delivered" })] }))
     sender.replay.mockResolvedValue(storedDelivery())
     const moduleRef = await Test.createTestingModule({

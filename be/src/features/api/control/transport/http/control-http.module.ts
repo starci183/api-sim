@@ -16,6 +16,7 @@ import { ReadClockController } from "./read-clock.controller"
 import { MoveClockController } from "./move-clock.controller"
 import { ReadLogController } from "./read-log.controller"
 import { ReplayDeliveryController } from "./replay-delivery.controller"
+import { ListActionsController } from "./list-actions.controller"
 import { RunActionController } from "./run-action.controller"
 import { ConfigurableModuleClass } from "./control-http.module-definition"
 
@@ -25,6 +26,7 @@ import { ConfigurableModuleClass } from "./control-http.module-definition"
     controllers: [
         CheckHealthController,
         ListOriginsController,
+        ListActionsController,
         ListVendorsController,
         ReadVendorController,
         ListProfilesController,

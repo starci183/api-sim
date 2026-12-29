@@ -1,0 +1,517 @@
+{
+    "contract": "api-sim@1",
+    "server": {
+        "name": "api-sim",
+        "version": "1.0.0"
+    },
+    "tools": [
+        {
+            "name": "list_vendors",
+            "title": "List vendors",
+            "description": "The simulated vendors: id, address of its API, mode, retry speed and webhook address. Start here.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "get_vendor",
+            "title": "Read one vendor",
+            "description": "Everything about one vendor: settings and test keys, the setting fields, its invented data and its webhook deliveries. Long texts are cut.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                    }
+                },
+                "required": [
+                    "vendor"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "get_origins",
+            "title": "List addresses",
+            "description": "Which real vendor host each local address of the simulator stands in for.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "list_actions",
+            "title": "List actions",
+            "description": "The actions run_action takes: for each vendor, a summary, the JSON Schema of its input and one example input. Read it before run_action.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "description": "One vendor id; every vendor when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "read_log",
+            "title": "Read the log",
+            "description": "Lines of the log: calls your app made, webhooks sent to it and changes made here. Secrets are masked and long bodies cut. Pass `last` of the answer as `after` to read on.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "description": "Only lines of one vendor.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "after": {
+                        "description": "Only lines after this sequence, oldest first; the newest lines when absent.",
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                    },
+                    "limit": {
+                        "description": "At most this many lines.",
+                        "default": 20,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "read_clock",
+            "title": "Read the clock",
+            "description": "The simulated time and how far it stands from the real time.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "list_profiles",
+            "title": "List profiles",
+            "description": "The invented people who act as customers and sign in at the vendors.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "set_webhook",
+            "title": "Set the webhook",
+            "description": "Sets where one vendor sends its webhooks, and its setting values such as test keys. A refused address changes nothing.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                    },
+                    "webhookUrl": {
+                        "description": "Where this vendor's webhooks go; empty text clears it; unchanged when absent.",
+                        "type": "string",
+                        "maxLength": 2048
+                    },
+                    "values": {
+                        "description": "Settings by field key, as get_vendor lists them in `fields`; every value is a text.",
+                        "type": "object",
+                        "propertyNames": {
+                            "type": "string",
+                            "maxLength": 60
+                        },
+                        "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 2048
+                        }
+                    }
+                },
+                "required": [
+                    "vendor"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "run_action",
+            "title": "Run an action",
+            "description": "Does what a person does at a vendor, such as a customer transferring money or writing a message; the vendor then sends its webhooks. Answers the ids of the deliveries and what was made.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                    },
+                    "action": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "description": "An action name from list_actions."
+                    },
+                    "input": {
+                        "description": "The action's input object, as the `input` schema of list_actions says.",
+                        "type": "object",
+                        "propertyNames": {
+                            "type": "string",
+                            "maxLength": 60
+                        },
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 1500000
+                                },
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "maxItems": 100,
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "maxLength": 1500000
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "vendor",
+                    "action"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "set_mode",
+            "title": "Set the mode",
+            "description": "Makes one vendor duplicate webhooks, answer slowly or with errors, or expire its tokens; `normal` returns it.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                    },
+                    "mode": {
+                        "type": "string",
+                        "enum": [
+                            "normal",
+                            "duplicate",
+                            "slow",
+                            "error",
+                            "expired"
+                        ],
+                        "description": "How the vendor behaves from now on."
+                    },
+                    "times": {
+                        "description": "How many calls the mode lasts; until changed when absent.",
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                    },
+                    "errorKind": {
+                        "description": "In mode error: fail before the work (default) or after it.",
+                        "type": "string",
+                        "enum": [
+                            "before",
+                            "after"
+                        ]
+                    }
+                },
+                "required": [
+                    "vendor",
+                    "mode"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "set_retry_speed",
+            "title": "Set the retry speed",
+            "description": "How fast failed webhooks of one vendor are sent again.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "The vendor id: sepay, meta, google, tiktok or zalo."
+                    },
+                    "speed": {
+                        "type": "string",
+                        "enum": [
+                            "real",
+                            "fast"
+                        ],
+                        "description": "The vendor's own retry schedule, or sixty times faster."
+                    }
+                },
+                "required": [
+                    "vendor",
+                    "speed"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "replay_webhook",
+            "title": "Replay a webhook",
+            "description": "Sends one delivery again now.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "deliveryId": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "The delivery, as an action or the log names it."
+                    }
+                },
+                "required": [
+                    "deliveryId"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "move_clock",
+            "title": "Move the clock",
+            "description": "Moves the simulated clock forward, running the retries that become due, or returns to the real time.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "forwardMs": {
+                        "description": "Move the simulated clock forward by this many milliseconds; not with reset.",
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 31622400000
+                    },
+                    "reset": {
+                        "description": "True returns to the real time; not with forwardMs.",
+                        "type": "boolean"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "create_profile",
+            "title": "Add a profile",
+            "description": "Adds an invented person. Never give a real name, address or number.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "description": "An invented name, 1 to 60 characters."
+                    },
+                    "email": {
+                        "description": "Only the part before @ is kept; the domain is example.test.",
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "description": "An invented Vietnamese number.",
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "color": {
+                        "description": "The avatar colour.",
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "name"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "reset_data",
+            "title": "Reset the data",
+            "description": "Throws away the data of one vendor, or of every vendor with the profiles and the clock, back to the samples. It is shared by everybody on this installation; ask before you call it.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "description": "One vendor id; every vendor when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        }
+    ]
+}

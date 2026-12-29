@@ -25,6 +25,15 @@ describe("the action door", () => {
             expect(subject.isActionRequest("POST", url)).toBe(true)
     })
 
+    it("is also a POST to the MCP door, which runs the same actions", async () => {
+        const subject = await build()
+
+        expect(subject.isActionRequest("POST", "/mcp")).toBe(true)
+        expect(subject.isActionRequest("POST", "/MCP/")).toBe(true)
+        expect(subject.isActionRequest("GET", "/mcp")).toBe(false)
+        expect(subject.isActionRequest("POST", "/mcp-keys")).toBe(false)
+    })
+
     it("is no other method, root or depth, and no missing part", async () => {
         const subject = await build()
         const calls: ReadonlyArray<readonly [string | undefined, string | undefined]> = [

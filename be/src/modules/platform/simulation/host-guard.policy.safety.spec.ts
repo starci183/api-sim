@@ -1,3 +1,4 @@
+import { noActionInput } from "./action-input.schema"
 import { Test } from "@nestjs/testing"
 import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
 import { simulationVendor } from "@tests/fixtures/builders/simulation.builder"
@@ -54,6 +55,9 @@ describe("safety", () => {
                     actions: [
                         {
                             name: "poke",
+                            summary: "Emits.",
+                            input: noActionInput,
+                            example: {},
                             run: (_input, context) => ({
                                 deliveryIds: [context.emit({ type: "poked", payload: {}, url }) ?? ""],
                                 result: null,

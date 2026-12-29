@@ -8,7 +8,7 @@ import type {
 } from "./simulation.contracts"
 
 /** A delivery as the engine keeps it: what the screens see, plus the bytes and the event a later try needs. */
-export interface StoredDelivery extends SimulationDelivery {
+export interface StoredDelivery extends Omit<SimulationDelivery, "retriesLeft"> {
     /** Where the delivery stands; the sender changes it between tries. */
     state: SimulationDelivery["state"]
     /** The tries so far; the sender replaces the list after each one. */

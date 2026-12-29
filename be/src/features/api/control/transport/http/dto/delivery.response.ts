@@ -20,4 +20,6 @@ export class DeliveryResponse {
     @ApiProperty({ oneOf: [{ type: "string" }, { type: "null" }] }) readonly nextAttemptAt!: string | null
     /** Whether the vendor publishes its retry schedule. */
     @ApiProperty() readonly scheduleIsPublished!: boolean
+    /** Retries the schedule still has beyond those already scheduled; 0 once delivered or failed. */
+    @ApiProperty({ minimum: 0 }) readonly retriesLeft!: number
 }

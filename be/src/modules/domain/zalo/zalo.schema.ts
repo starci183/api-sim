@@ -136,7 +136,13 @@ export interface ZaloSignInBody {
 }
 
 /** The body of `sign-in`. */
-export const zaloSignInSchema: ZaloReader<ZaloSignInBody> = z.strictObject({ requestId: id, allow: z.boolean() })
+export const zaloSignInSchema: ZaloReader<ZaloSignInBody> = z.strictObject({
+    requestId: id.meta({
+        description: "The permission page the app opened.",
+        "x-sim-source": "signInRequests",
+    }),
+    allow: z.boolean().meta({ description: "True allows the app, false refuses it." }),
+})
 
 /** The read body of `messages`. */
 export interface ZaloMessageBody {
@@ -152,11 +158,21 @@ export interface ZaloMessageBody {
 
 /** The body of `messages`. */
 export const zaloMessageSchema: ZaloReader<ZaloMessageBody> = z.strictObject({
-    profileId: id,
-    kind: z.enum(["text", "image", "sticker", "file", "location"]).optional(),
-    text: z.string().max(TEXT_MAX).optional(),
+    profileId: id.meta({
+        description: "The customer who writes to the official account.",
+        "x-sim-source": "profiles",
+    }),
+    kind: z
+        .enum(["text", "image", "sticker", "file", "location"])
+        .optional()
+        .meta({ description: "What the message holds.", default: "text" }),
+    text: z.string().max(TEXT_MAX).optional().meta({ description: "The words, or the sticker id of a sticker." }),
     // readPicture judges its bytes
-    picture: z.string().max(PICTURE_MAX_URL_LENGTH).optional(),
+    picture: z
+        .string()
+        .max(PICTURE_MAX_URL_LENGTH)
+        .optional()
+        .meta({ description: "With kind image: a JPEG or PNG as a data URL; a sample picture when absent." }),
 })
 
 /** The read body of `follow`. */
@@ -169,8 +185,11 @@ export interface ZaloFollowBody {
 
 /** The body of `follow`. */
 export const zaloFollowSchema: ZaloReader<ZaloFollowBody> = z.strictObject({
-    profileId: id,
-    following: z.boolean().optional(),
+    profileId: id.meta({
+        description: "The customer.",
+        "x-sim-source": "profiles",
+    }),
+    following: z.boolean().optional().meta({ description: "True follows, false unfollows.", default: true }),
 })
 
 /** The read body of `template-delivered`. */
@@ -180,4 +199,9 @@ export interface ZaloDeliveredBody {
 }
 
 /** The body of `template-delivered`. */
-export const zaloDeliveredSchema: ZaloReader<ZaloDeliveredBody> = z.strictObject({ messageId: id })
+export const zaloDeliveredSchema: ZaloReader<ZaloDeliveredBody> = z.strictObject({
+    messageId: id.meta({
+        description: "A template message the app sent.",
+        "x-sim-source": "templateMessages",
+    }),
+})

@@ -83,8 +83,32 @@ const templateDelivered = (input: unknown, context: SimulationContext<ZaloStore>
 
 /** What the person at the screen does at Zalo. */
 export const ZALO_ACTIONS: ReadonlyArray<SimulationAction<ZaloStore>> = [
-    { name: "sign-in", run: signIn },
-    { name: "messages", run: messages },
-    { name: "follow", run: follow },
-    { name: "template-delivered", run: templateDelivered },
+    {
+        name: "sign-in",
+        summary: "The owner of the official account answers the permission page the app opened.",
+        input: zaloSignInSchema,
+        example: { requestId: "the id of a pending permission page", allow: true },
+        run: signIn,
+    },
+    {
+        name: "messages",
+        summary: "A customer sends a message to the official account.",
+        input: zaloMessageSchema,
+        example: { profileId: "p-an", kind: "text", text: "Shop con hang khong?" },
+        run: messages,
+    },
+    {
+        name: "follow",
+        summary: "A customer follows or unfollows the official account.",
+        input: zaloFollowSchema,
+        example: { profileId: "p-an", following: false },
+        run: follow,
+    },
+    {
+        name: "template-delivered",
+        summary: "A template message reaches the phone, and Zalo reports it.",
+        input: zaloDeliveredSchema,
+        example: { messageId: "the id of a template message the app sent" },
+        run: templateDelivered,
+    },
 ]

@@ -186,10 +186,24 @@ export interface GoogleSignInBody {
 
 /** The body of `sign-in`. */
 export const googleSignInSchema: GoogleReader<GoogleSignInBody> = z.strictObject({
-    requestId: text,
-    allow: z.boolean(),
-    profileId: id.optional(),
-    scopes: z.array(id).max(LIST_MAX).optional(),
+    requestId: text.meta({
+        description: "The sign-in page the app opened.",
+        "x-sim-source": "signInRequests",
+    }),
+    allow: z.boolean().meta({ description: "True allows the app, false refuses it." }),
+    profileId: id.optional().meta({
+        description: "Who signs in; needed to allow.",
+        "x-sim-source": "profiles",
+    }),
+    scopes: z
+        .array(
+            id.meta({
+                "x-sim-source": "signInRequests.scopes",
+            }),
+        )
+        .max(LIST_MAX)
+        .optional()
+        .meta({ description: "The permissions ticked; all the app asked for when absent." }),
 })
 
 /** The read body of `events`. */
@@ -210,11 +224,17 @@ const moment = z.union([z.iso.date().max(ID_MAX), z.iso.datetime({ offset: true 
 
 /** The body of `events`. */
 export const googleEventActionSchema: GoogleReader<GoogleEventActionBody> = z.strictObject({
-    calendarId: id,
-    eventId: id.optional(),
-    summary: text.optional(),
-    start: moment.optional(),
-    end: moment.optional(),
+    calendarId: id.meta({
+        description: "The calendar.",
+        "x-sim-source": "calendars",
+    }),
+    eventId: id.optional().meta({
+        description: "The event to change; a new event when absent.",
+        "x-sim-source": "calendars.events",
+    }),
+    summary: text.optional().meta({ description: "The title of the event." }),
+    start: moment.optional().meta({ description: "Start: an instant with offset, or a date for a whole day." }),
+    end: moment.optional().meta({ description: "End, in the same form as start." }),
 })
 
 /** The read body of `events-delete`. */
@@ -227,8 +247,14 @@ export interface GoogleEventDeleteBody {
 
 /** The body of `events-delete`. */
 export const googleEventDeleteSchema: GoogleReader<GoogleEventDeleteBody> = z.strictObject({
-    calendarId: id,
-    eventId: id,
+    calendarId: id.meta({
+        description: "The calendar.",
+        "x-sim-source": "calendars",
+    }),
+    eventId: id.meta({
+        description: "The event to delete.",
+        "x-sim-source": "calendars.events",
+    }),
 })
 
 /** The read body of `cells`. */
@@ -247,11 +273,17 @@ export interface GoogleCellBody {
 
 /** The body of `cells`. */
 export const googleCellSchema: GoogleReader<GoogleCellBody> = z.strictObject({
-    spreadsheetId: id,
-    tab: id,
-    row: z.number().int().nonnegative().max(ROWS_MAX),
-    column: z.number().int().nonnegative().max(LIST_MAX),
-    value: text,
+    spreadsheetId: id.meta({
+        description: "The spreadsheet.",
+        "x-sim-source": "spreadsheets",
+    }),
+    tab: id.meta({
+        description: "The title of the tab.",
+        "x-sim-source": "spreadsheets.tabs.title",
+    }),
+    row: z.number().int().nonnegative().max(ROWS_MAX).meta({ description: "Row number; 0 is the first." }),
+    column: z.number().int().nonnegative().max(LIST_MAX).meta({ description: "Column number; 0 is column A." }),
+    value: text.meta({ description: "What the person types into the cell." }),
 })
 
 /** The read body of `files`. */
@@ -266,9 +298,12 @@ export interface GoogleFileActionBody {
 
 /** The body of `files`. */
 export const googleFileActionSchema: GoogleReader<GoogleFileActionBody> = z.strictObject({
-    profileId: id,
-    name: z.string().min(1).max(ID_MAX),
-    text,
+    profileId: id.meta({
+        description: "Whose Drive.",
+        "x-sim-source": "profiles",
+    }),
+    name: z.string().min(1).max(ID_MAX).meta({ description: "The file name." }),
+    text: text.meta({ description: "The text the file holds." }),
 })
 
 /** The read body of `files-delete`. */
@@ -278,4 +313,9 @@ export interface GoogleFileDeleteBody {
 }
 
 /** The body of `files-delete`. */
-export const googleFileDeleteSchema: GoogleReader<GoogleFileDeleteBody> = z.strictObject({ fileId: id })
+export const googleFileDeleteSchema: GoogleReader<GoogleFileDeleteBody> = z.strictObject({
+    fileId: id.meta({
+        description: "The file to delete.",
+        "x-sim-source": "files",
+    }),
+})

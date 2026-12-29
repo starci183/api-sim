@@ -1,5 +1,10 @@
 import { Injectable } from "@nestjs/common"
-import type { SimulationDelivery, SimulationVendorView } from "./simulation.contracts"
+import type {
+    SimulationActionDescription,
+    SimulationActionForm,
+    SimulationDelivery,
+    SimulationVendorView,
+} from "./simulation.contracts"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogService, type LogPage, type LogQuery } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -8,8 +13,8 @@ import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 
-/** A delivery without the bytes and the event the engine keeps for later tries. */
-export const shownDelivery = (delivery: StoredDelivery): SimulationDelivery => ({
+/** A delivery without the bytes and the event the engine keeps for later tries; `delays` is the vendor's retry schedule. */
+export const shownDelivery = (delivery: StoredDelivery, delays: ReadonlyArray<number>): SimulationDelivery => ({
     id: delivery.id,
     vendor: delivery.vendor,
     type: delivery.type,
@@ -18,6 +23,10 @@ export const shownDelivery = (delivery: StoredDelivery): SimulationDelivery => (
     attempts: delivery.attempts,
     nextAttemptAt: delivery.nextAttemptAt,
     scheduleIsPublished: delivery.scheduleIsPublished,
+    retriesLeft:
+        delivery.state === "delivered" || delivery.state === "failed"
+            ? 0
+            : Math.max(0, delays.length - delivery.retries),
 })
 
 @Injectable()
@@ -72,8 +81,41 @@ export class ControlViewService {
                 settings: record.settings,
                 fields: vendor.settings,
                 state: record.state,
-                deliveries: record.deliveries.map((delivery) => shownDelivery(delivery)),
+                deliveries: record.deliveries.map((delivery) => shownDelivery(delivery, vendor.webhook.retryDelaysMs)),
             }
+        })
+    }
+
+    /** Every action as a screen draws its form: the catalog of `actions` without its words. */
+    forms(): Promise<Array<SimulationActionForm>> {
+        return this.actions().then((actions) =>
+            actions.map(({ id, vendor, method, path, input, example }) => ({
+                id,
+                vendor,
+                method,
+                path,
+                input,
+                example,
+            })),
+        )
+    }
+
+    /** The actions of one vendor, or of all, with their input as JSON Schema: the one catalog of the control API and MCP. */
+    actions(vendorId?: string): Promise<Array<SimulationActionDescription>> {
+        return Promise.resolve().then(() => {
+            const vendors = vendorId === undefined ? this.registry.all() : [this.registry.get(vendorId)]
+            return vendors.flatMap((vendor) =>
+                vendor.actions.map((action) => ({
+                    id: `${vendor.id}.${action.name}`,
+                    vendor: vendor.id,
+                    method: "POST" as const,
+                    path: `/_sim/${vendor.id}/${action.name}`,
+                    action: action.name,
+                    summary: action.summary,
+                    input: action.input.toJSONSchema({ io: "input" }),
+                    example: action.example,
+                })),
+            )
         })
     }
 

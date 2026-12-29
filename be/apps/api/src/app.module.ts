@@ -25,7 +25,11 @@ export class AppModule {
             imports: [
                 ...platformModules(options),
                 ...integrationModules(options),
-                ...domainModules(passport.verify, options.signupAccess),
+                ...domainModules(
+                    passport.verify,
+                    options.signupAccess,
+                    options.passport.google !== null && options.passport.google !== undefined,
+                ),
                 ...systemModules(),
                 ...apiModules(),
                 ...webhooksModules(),
