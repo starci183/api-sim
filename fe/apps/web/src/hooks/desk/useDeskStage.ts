@@ -65,7 +65,7 @@ export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined): Desk
             ask: (actionId, values) => {
                 ask(actionId, values)
                 const job = { id: actionId, label: "", isDanger: false, run: null, ask: { actionId, values } }
-                setPlace((was) => waitFor(was, "", job))
+                setPlace((was) => waitFor(was, was.rowId, job))
             },
             confirm: () => {
                 const { waiting } = place
@@ -78,8 +78,7 @@ export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined): Desk
                     const job = { id: run.action, label: t("kinds"), isDanger: false, run, ask: null }
                     return desk.press("", job)
                 }
-                act.send()
-                return true
+                return act.sendAndTell()
             },
             back: () => setPlace(stepBack),
         },

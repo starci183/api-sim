@@ -5,6 +5,8 @@ const ROW = z.object({
     id: z.string(),
     title: z.string(),
     createdon: z.string(),
+    modifiedon: z.string(),
+    lookups: z.record(z.string(), z.object({ table: z.string(), id: z.string() })),
     statecode: z.number(),
     statuscode: z.number(),
     columns: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])),
@@ -13,6 +15,7 @@ const ROW = z.object({
 const STATE = z.object({
     organizationName: z.string(),
     environment: z.string(),
+    users: z.array(z.object({ id: z.string(), fullname: z.string() })),
     tables: z.object({
         lead: z.array(ROW),
         contact: z.array(ROW),

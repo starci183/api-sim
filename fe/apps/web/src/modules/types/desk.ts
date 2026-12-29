@@ -62,7 +62,7 @@ export interface DeskData {
 }
 
 /** The words of a desk, from `workbench.desk.<vendor>`. */
-export type DeskWords = (key: string, values?: Readonly<Record<string, string | number>>) => string
+export type DeskWords = (key: string, values?: Readonly<Record<string, string | number | Date>>) => string
 
 /** Makes the desk of a vendor from the data the simulator holds of the shop. */
 export type DeskReader = (state: unknown, words: DeskWords) => DeskData
@@ -71,4 +71,11 @@ export type DeskReader = (state: unknown, words: DeskWords) => DeskData
 export interface DynamicsDeskState {
     readonly vendor: "dynamics365"
     readonly data: DynamicsStateData
+    /** The words of the vendor's own screens, by key; the same in every language of the site. */
+    readonly words: Readonly<Record<string, string>>
+    /**
+     * What the screens write for a record, by id and column, where it is not the stored value: moments, money, and
+     * `reason`, the vendor's own word for the status.
+     */
+    readonly shown: Readonly<Record<string, Readonly<Record<string, string>>>>
 }

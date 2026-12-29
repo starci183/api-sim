@@ -79,9 +79,9 @@ export interface DeskSkinProps {
 export interface DeskSkin {
     /** `phone`: the iPhone, 390 by 780. `window`: a browser window, 1024 by 720 in the page and 1280 by 800 opened. */
     readonly frame: "phone" | "window"
-    readonly screens: Readonly<Record<DeskSkinScreen, (props: DeskSkinProps) => ReactElement>>
+    readonly screens: Readonly<Record<DeskSkinScreen, (props: DeskSkinProps) => ReactElement | null>>
     /** Pages that are neither a list nor a record, by id: an overview, a menu, a sale. What is typed there is theirs. */
-    readonly pages?: Readonly<Record<string, (props: DeskSkinProps) => ReactElement>>
+    readonly pages?: Readonly<Record<string, (props: DeskSkinProps) => ReactElement | null>>
     /** The page it opens on, or `list` when left out. */
     readonly start?: string
     /** How a phone app comes to its next screen: pushed from the right, or a sheet from below. */
