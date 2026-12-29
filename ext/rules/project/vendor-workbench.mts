@@ -262,7 +262,7 @@ const VENDORS = [
         list: "HARAVAN_ACTIONS",
         seedFile: "haravan-seed.policy.ts",
         seed: "haravanSeed",
-        count: 10,
+        count: 11,
     },
     {
         id: "sapo",
@@ -270,7 +270,7 @@ const VENDORS = [
         list: "SAPO_ACTIONS",
         seedFile: "sapo-seed.policy.ts",
         seed: "sapoSeed",
-        count: 9,
+        count: 10,
     },
 ]
 
@@ -391,6 +391,15 @@ const NEEDS_THE_APP = new Set([
 
 /** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it. */
 const DONE_BY: ReadonlyMap<string, string> = new Map([["google.reviews-delete", "p-binh"]])
+/** What the person has done before an action can be: a refund gives back the money of a paid order. */
+const paidOrders = (state: unknown): object => {
+    const { orders } = state as { readonly orders: ReadonlyArray<object> }
+    return { ...(state as object), orders: orders.map((order) => ({ ...order, financial_status: "paid" })) }
+}
+const BEFORE: ReadonlyMap<string, (state: unknown) => object> = new Map([
+    ["haravan.refund", paidOrders],
+    ["sapo.refund", paidOrders],
+])
 for (const [id, entry] of real) {
     await test(`${id}: every id field offers what the vendor holds, and no example sentence is ever filled in`, () => {
         const fields = fieldsOf(entry.form)
@@ -413,7 +422,7 @@ for (const [id, entry] of real) {
                 assert.ok(
                     Object.values(fill(id, { ...entry.seed(), ...EMPTY_LISTS }).problems).includes("nothingToChoose"),
                 )
-            else await accept(id, entry.seed(), {}, DONE_BY.get(id))
+            else await accept(id, BEFORE.get(id)?.(entry.seed()) ?? entry.seed(), {}, DONE_BY.get(id))
         },
     )
 }

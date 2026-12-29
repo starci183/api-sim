@@ -11,6 +11,8 @@ interface VendorEntry {
     /** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */
     readonly company: string
     readonly group: VendorGroupId
+    /** True where an app registers its webhooks by call: the settings have no webhook address. */
+    readonly registersWebhooksByCall?: true
 }
 
 /** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
@@ -28,7 +30,7 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     google: { name: "Google", company: "Google", group: "social" },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
     haravan: { name: "Haravan", company: "Haravan", group: "sales" },
-    sapo: { name: "Sapo", company: "Sapo", group: "sales" },
+    sapo: { name: "Sapo", company: "Sapo", group: "sales", registersWebhooksByCall: true },
 }
 
 /** True for the id of a vendor the simulator has. */

@@ -1,6 +1,7 @@
 import {
     callAddressOf,
     PROFILE_FIELD_KINDS,
+    VENDORS,
     shopPictureUrl,
     type ProfileFieldName,
     type SetupSection,
@@ -123,11 +124,11 @@ const accountRows = (words: SetupWords, shop: Shop, view: SimulationVendorView):
     return [{ id: setupRowId.account, title: words.t("account"), value: view.account, options }]
 }
 
-/** Where the webhooks go: one address typed here, and at Sapo none, for its app makes each webhook by a call. */
-const webhookRow = (words: SetupWords, url: string): SetupRow => {
-    const row = { id: setupRowId.webhook, title: words.t("webhook") }
-    if (words.vendor === "sapo") return { ...row, value: words.t("webhookByCall") }
-    return { ...row, value: url === "" ? words.t("empty") : url, command: words.t("change") }
+/** The address the webhooks go to; none where the app registers its addresses by call. */
+const webhookRows = (words: SetupWords, view: SimulationVendorView): ReadonlyArray<SetupRow> => {
+    if (VENDORS[words.vendor].registersWebhooksByCall) return []
+    const value = view.settings.webhookUrl === "" ? words.t("empty") : view.settings.webhookUrl
+    return [{ id: setupRowId.webhook, title: words.t("webhook"), value, command: words.t("change") }]
 }
 
 /** What connects the app to this shop at this vendor. */
@@ -142,7 +143,7 @@ export const appGroup = (words: SetupWords, shop: Shop, view: SimulationVendorVi
             value: callAddressOf(words.vendor, shop.id, view.origin),
             command: words.t("copy"),
         },
-        webhookRow(words, view.settings.webhookUrl),
+        ...webhookRows(words, view),
         ...shownFields(view).map((field) => settingRow(words, field, view.settings.values[field.key] ?? "")),
     ],
 })

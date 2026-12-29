@@ -32,6 +32,8 @@ const NAME_KEYS: ReadonlyArray<string> = ["name", "summary", "title", "message",
 const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item, above: Found["above"]) => boolean> = new Map(
     Object.entries({
         posts: (post: Item) => post.status === "published",
+        // nothing more is done to a cancelled order at Haravan and Sapo
+        orders: (order: Item) => (order.cancelled_at ?? order.cancelled_on ?? null) === null,
         files: (file: Item) => file.trashed !== true,
         "calendars.events": (event: Item) => event.status !== "cancelled",
         publishes: (publish: Item) =>

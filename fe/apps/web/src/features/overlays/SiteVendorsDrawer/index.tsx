@@ -22,7 +22,8 @@ export const SiteVendorsDrawer = (): ReactElement => {
             id,
             name: VENDORS[id].name,
             href: vendorHref(id),
-            webhook: state === undefined ? "" : webhook,
+            // no address stands in the settings of a vendor whose app registers them by call
+            webhook: state === undefined || VENDORS[id].registersWebhooksByCall === true ? "" : webhook,
             mode: state === undefined || state.mode.mode === "normal" ? "" : modes(state.mode.mode),
         }
     }

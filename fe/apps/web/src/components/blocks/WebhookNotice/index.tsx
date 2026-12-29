@@ -30,8 +30,10 @@ export const WebhookNotice = (props: WebhookNoticeProps): ReactElement => {
     return (
         <WebhookNoticeBase
             props={{
-                // Google and Sapo send to the address the app gives by a call
-                isShown: !["google", "sapo"].includes(props.vendor) && view?.settings.webhookUrl === "",
+                isShown:
+                    props.vendor !== "google" &&
+                    !VENDORS[props.vendor].registersWebhooksByCall &&
+                    view?.settings.webhookUrl === "",
                 region: isPhone ? "" : received("title"),
                 title: t("title"),
                 description: t.has(`description.${props.vendor}`)

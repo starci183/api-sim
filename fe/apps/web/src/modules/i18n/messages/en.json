@@ -182,7 +182,8 @@
       "error": "Could not read from the api-sim server.",
       "empty": "No vendors yet",
       "open": "Open",
-      "side": "Connect your app and your AI"
+      "side": "Connect your app and your AI",
+      "webhookRegistered": "Registered by the app"
     },
     "log": {
       "title": "Log",
@@ -835,7 +836,7 @@
   "workbench": {
     "workspace": {
       "tabs": "Screens of {vendor}",
-      "try": "Try it",
+      "try": "Preview",
       "settings": "Settings",
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
@@ -1192,6 +1193,10 @@
           "label": "Cancel the order",
           "role": "Staff of the shop"
         },
+        "refund": {
+          "label": "Refund the money",
+          "role": "Staff of the shop"
+        },
         "customer": {
           "label": "Add or change a customer",
           "role": "Staff of the shop"
@@ -1228,6 +1233,10 @@
         },
         "cancel": {
           "label": "Cancel the order",
+          "role": "Staff of the shop"
+        },
+        "refund": {
+          "label": "Refund the money",
           "role": "Staff of the shop"
         },
         "customer": {
@@ -1487,7 +1496,8 @@
         },
         "zalo": {
           "follow": "The customer was already in this state, so Zalo sends nothing."
-        }
+        },
+        "unregistered": "The app has not registered a webhook for this kind of event, or the registration has stopped. The app registers it through the vendor's API, then do this again."
       }
     },
     "scenario": {
@@ -1577,7 +1587,9 @@
       "moneyIn": "Money in {amount, number} đ",
       "moneyOut": "Money out {amount, number} đ",
       "notSent": "Not sent",
-      "replayFailed": "{vendor} did not send it again"
+      "replayFailed": "{vendor} did not send it again",
+      "firstRegister": "The app has received no webhook yet",
+      "firstRegisterHint": "The vendor sends only after the app registers its address with an API call."
     },
     "events": {
       "channel": "Channel {channel}",
@@ -2103,8 +2115,7 @@
         "account": "An account number is 6 to 19 digits.",
         "pictureType": "Only PNG, JPEG or WebP.",
         "pictureSize": "The picture is heavier than 1 MB."
-      },
-      "webhookByCall": "Made by the app with POST /admin/webhooks.json"
+      }
     }
   },
   "phones": {
