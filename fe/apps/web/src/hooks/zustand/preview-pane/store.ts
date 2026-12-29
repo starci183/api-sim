@@ -1,7 +1,7 @@
 import { create, type StoreApi, type UseBoundStore } from "zustand"
 
-/** What can stand over the phone of a preview: the people, the traffic, or the form of everything else. */
-type PreviewPane = "cast" | "traffic" | "other"
+/** What can stand over the phone of a preview: the people, the traffic, the form of everything else, or the phone itself over the whole window. */
+type PreviewPane = "cast" | "traffic" | "other" | "zoom"
 
 /** Which part stands over the phone; the first two only where there is no room beside it. */
 interface PreviewPaneState {

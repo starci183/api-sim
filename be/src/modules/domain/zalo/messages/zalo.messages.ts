@@ -3,7 +3,6 @@ import type { MessageBundle } from "@modules/platform/i18n"
 /** The sample texts the screens show: Vietnamese in both languages, since the made-up shop is Vietnamese. */
 const SEED: Readonly<Record<string, string>> = {
     "seed.oaName": "Tiệm Mẫu",
-    "seed.oaDescription": "Tiệm thử nghiệm, không phải doanh nghiệp thật.",
     "seed.customerHello": "Cho mình hỏi lịch hẹn ngày mai còn chỗ không?",
     "example.message": "Shop còn hàng không?",
     "example.sample": "Dạ còn ạ.",

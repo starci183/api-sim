@@ -245,3 +245,111 @@ describe("META_VENDOR, tokens and webhooks", () => {
         expect(picture.headers["content-type"]).toBe("image/png")
     })
 })
+
+describe("META_VENDOR at what the phones show", () => {
+    let sim: SimulationHarness
+
+    beforeEach(async () => {
+        sim = await start()
+        await sim.call("POST", `/v27.0/${PAGE}/subscribed_apps`, {
+            headers: bearer(),
+            form: { subscribed_fields: "messages,feed" },
+        })
+        sim.received.length = 0
+    })
+    afterEach(() => sim.close())
+
+    const state = (): MetaState => {
+        const value: unknown = sim.state
+        assertState(value)
+        return value
+    }
+    const bearer = () => ({ authorization: `Bearer ${sim.settings.values.pageToken ?? ""}` })
+    const chat = () => state().conversations.find((one) => one.profileId === "p-an")
+    const send = (json: object) => sim.call("POST", "/me/messages", { headers: bearer(), json })
+
+    it("keeps the quick replies of a Page message and sends the payload of a tap", async () => {
+        const psid = chat()?.scopedId ?? ""
+        const sent = await send({
+            recipient: { id: psid },
+            message: {
+                text: "Pick a size",
+                quick_replies: [
+                    { content_type: "text", title: "An extremely long size name", payload: "SIZE_M" },
+                    { content_type: "user_email" },
+                ],
+            },
+        })
+        expect(sent.status).toBe(200)
+        expect(chat()?.messages.at(-1)?.quickReplies).toEqual([{ title: "An extremely long si", payload: "SIZE_M" }])
+        sim.received.length = 0
+        await sim.act("messages", { profileId: "p-an", text: "Medium", quickReply: "SIZE_M" })
+        expect(sim.received[0]?.body).toContain('"quick_reply":{"payload":"SIZE_M"}')
+    })
+
+    it.each([
+        [[{ content_type: "text", title: "a" }]],
+        [Array.from({ length: 14 }, () => ({ title: "a", payload: "b" }))],
+        ["x"],
+    ])("refuses quick replies %j", async (quickReplies) => {
+        const sent = await send({
+            recipient: { id: chat()?.scopedId },
+            message: { text: "a", quick_replies: quickReplies },
+        })
+        expect(sent.status).toBe(400)
+    })
+
+    it("shows typing and seen as the sender actions say, and an answer ends the typing", async () => {
+        const recipient = { id: chat()?.scopedId }
+        await send({ recipient, sender_action: "typing_on" })
+        expect(Date.parse(chat()?.typingUntil ?? "")).toBeGreaterThan(0)
+        await send({ recipient, sender_action: "mark_seen" })
+        expect(chat()?.seenByPageAt).toBeTruthy()
+        await send({ recipient, sender_action: "typing_off" })
+        expect(chat()?.typingUntil).toBeNull()
+        await send({ recipient, sender_action: "typing_on" })
+        await send({ recipient, message: { text: "a" } })
+        expect(chat()?.typingUntil).toBeNull()
+        expect((await send({ recipient, sender_action: "dance" })).status).toBe(400)
+    })
+})
+
+describe("META_VENDOR at the Page a customer sees", () => {
+    let sim: SimulationHarness
+
+    beforeEach(async () => {
+        sim = await start()
+        await sim.call("POST", `/v27.0/${PAGE}/subscribed_apps`, {
+            headers: { authorization: `Bearer ${sim.settings.values.pageToken ?? ""}` },
+            form: { subscribed_fields: "messages,feed" },
+        })
+        sim.received.length = 0
+    })
+    afterEach(() => sim.close())
+
+    const post = () => {
+        const value: unknown = sim.state
+        assertState(value)
+        return value.posts.find((one) => one.platform === "messenger")
+    }
+
+    it("likes a post once per person and takes the like back, telling the app each time", async () => {
+        const postId = post()?.id ?? ""
+        const before = post()?.likes ?? 0
+        await sim.act("likes", { profileId: "p-an", postId })
+        expect(post()?.likes).toBe(before + 1)
+        expect(sim.received.at(-1)?.body).toContain('"item":"reaction","reaction_type":"like","verb":"add"')
+        await sim.act("likes", { profileId: "p-an", postId })
+        expect(post()?.likes).toBe(before)
+        expect(sim.received.at(-1)?.body).toContain('"verb":"remove"')
+    })
+
+    it("publishes a post of the Page with the picture its owner chose", async () => {
+        const picture = "data:text/plain;base64,aGk="
+        await expect(sim.act("posts", { message: "a", image: true, picture })).rejects.toMatchObject({
+            code: "META_ACTION_INPUT",
+        })
+        await sim.act("posts", { message: "a", image: true })
+        expect(post()?.attachments[0]?.url).toContain("/_media/")
+    })
+})

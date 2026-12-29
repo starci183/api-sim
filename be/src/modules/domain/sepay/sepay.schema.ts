@@ -24,7 +24,7 @@ export const sepayTransferSchema: z.ZodType<SepayTransferBody> = z.strictObject(
         .max(CONTENT_MAX)
         .meta({ description: "The transfer text the customer types; the payment code is searched in it." }),
     accountId: z.string().max(ID_MAX).optional().meta({
-        description: "The receiving bank account; the first one when absent.",
+        description: "The receiving bank account by its id or number; the first one when absent.",
         "x-sim-source": "accounts",
     }),
     direction: z

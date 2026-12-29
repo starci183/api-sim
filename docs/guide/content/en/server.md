@@ -15,12 +15,13 @@ A public installation the development team shares. It runs on Docker Swarm and i
 | Telegram           | `https://telegram.api-sim.starci.org` |
 | Haravan | `https://haravan.api-sim.starci.org` |
 | Sapo | `https://sapo.api-sim.starci.org` |
+| Dynamics 365       | `https://dynamics365.api-sim.starci.org` |
 
 The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 
 ## Read before using it
 
-- **Everybody on that server shares one set of simulation data.** Others can see what you create, switch modes or reset it.
+- **Everybody on that server shares one set of simulation data.** Others can see what you create, switch modes or reset it. A [shop](./shops.md) of your own keeps your keys and webhook address apart from theirs, but everybody can still see and change it.
 - **Never enter a real key or customer data.**
 - A new account works right after sign-up.
 - A script signs in at `https://api.api-sim.starci.org/auth/login` with `Origin: https://api-sim.starci.org`, then calls `https://api-sim.starci.org/_sim/...` with the token ([how](./control-api.md#sign-in-from-a-script)).
@@ -31,8 +32,8 @@ The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 ## Set up your own domain
 
 1. Set `SIM_VENDOR_DOMAIN=<your-domain>`. Each vendor is then at `https://<vendor>.<your-domain>`.
-2. Point DNS for `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `haravan`, `sapo` and for the web app at your server.
-3. Put an HTTPS proxy in front of ports 4911 to 4916, 4918, 4919 that keeps the `Host` header.
+2. Point DNS for `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `haravan`, `sapo`, `dynamics365` and for the web app at your server.
+3. Put an HTTPS proxy in front of ports 4911 to 4916, 4918, 4919, 4920 that keeps the `Host` header.
 4. Set `SIM_PUBLIC_HOST` to the host name of the web app, `SIM_UI_ORIGIN` to its address, and `SIM_LISTEN=0.0.0.0` inside a container.
 5. List the hosts that may receive webhooks in `SIM_WEBHOOK_HOSTS`.
 6. Limit sign-up with `AUTH_SIGNUP_ALLOWED`: a comma-separated list of emails, or `none` to close it. Empty means anyone may sign up.

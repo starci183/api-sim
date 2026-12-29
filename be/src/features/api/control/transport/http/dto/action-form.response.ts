@@ -10,6 +10,8 @@ export class ActionFormResponse {
     @ApiProperty({ enum: ["POST"] }) readonly method!: "POST"
     /** The path of the control API that runs it, `/_sim/<vendor>/<action>`. */
     @ApiProperty() readonly path!: string
+    /** The query parameters that say at which connection it runs: `shop`, and `account` where each bank account has its own. */
+    @ApiProperty({ type: [String], enum: ["shop", "account"] }) readonly query!: ReadonlyArray<"shop" | "account">
     /**
      * The input as JSON Schema: `type`, `properties`, `required`, `enum`, `minimum`, `maximum`, `maxLength`, `default` and an
      * English `description` per field. A field that holds the id of something the vendor already has carries

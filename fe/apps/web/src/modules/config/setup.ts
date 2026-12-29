@@ -83,5 +83,7 @@ export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSectio
     // the simulator keeps no profile of a shop at these two: only what connects the app stands on their tab
     haravan: [],
     sapo: [],
+    // a CRM shows its customers nothing: only what connects the app
+    dynamics365: [],
     telegram: [{ id: "bot", place: "telegram", fields: ["logo", "name", "handle"] }],
 }

@@ -8,7 +8,7 @@ import type { ReactNode } from "react"
 import { SWRConfig, useSWRConfig } from "swr"
 import { useSession, useViewerId } from "@/hooks/auth"
 import { useAuthSessionEffect, useShopScopeEffect } from "@/hooks/effects"
-import { SwrSideEffects } from "@/hooks/swr"
+import { SwrSideEffects, useSubscribeSimActivitySwr } from "@/hooks/swr"
 import { viewerCache } from "@/modules/viewer-cache"
 import { ReduxProvider } from "@/redux"
 
@@ -16,7 +16,7 @@ import { ReduxProvider } from "@/redux"
 type AppProvidersProps = { readonly children: ReactNode }
 
 /**
- * The SWR defaults of the app: reads that need to be live poll on their own, a key is retried twice, and no old data
+ * The SWR defaults of the app: the stream of changes says when a read is old, a key is retried twice, and no old data
  * stays across a key change.
  */
 const SWR_DEFAULTS = {
@@ -38,6 +38,12 @@ const ShopScopeEffect = (): null => {
     return null
 }
 
+/** Follows what changes in the simulator for a signed-in reader, whatever page is open. Renders nothing. */
+const SimActivityEffect = (): null => {
+    useSubscribeSimActivitySwr(useSession().status === "signed-in")
+    return null
+}
+
 /** Points the writes of viewerCache at the SWR cache around it. Renders nothing. */
 const ViewerCacheBinding = (): null => {
     viewerCache.bind(useSWRConfig().mutate)
@@ -53,6 +59,7 @@ const renderViewerScope = (viewerId: ViewerId, children: ReactNode): ReactNode =
         <ViewerCacheBinding />
         <SwrSideEffects />
         <ShopScopeEffect />
+        <SimActivityEffect />
         {children}
     </SWRConfig>
 )

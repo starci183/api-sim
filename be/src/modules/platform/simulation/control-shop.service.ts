@@ -80,7 +80,7 @@ export class ControlShopService {
     async picture(id: string): Promise<ShopPicture> {
         const found = await this.pictures.find(id)
         if (found) return found
-        throw new SimulationError({ code: SimulationErrorCode.NotFound, params: { message: `No picture "${id}".` } })
+        throw new SimulationError({ code: SimulationErrorCode.NotFound, params: { message: "No such picture." } })
     }
 
     /** Removes the pictures nothing names any more. */

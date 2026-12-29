@@ -8,7 +8,7 @@ purpose: Người lạ chọn hãng của mình và xem test được gì, gọi
 parts:
   vendors:
     title: Chọn hãng, mỗi hãng có logo cạnh tên
-    actions: [SePay, Facebook, Google, TikTok, Zalo, Telegram, Haravan, Sapo]
+    actions: [SePay, Facebook, Google, TikTok, Zalo, Telegram, Haravan, Sapo, Dynamics 365]
     component: Tabs
     pick: "tabs.choose.role:panels"
     why: Mỗi hãng có một khung riêng, chỉ xem một khung một lúc
@@ -32,7 +32,7 @@ shapes:
   body:
     title: Hãng đang chọn
     has: [vendors, facts, address, sample]
-    covers: [SePay, Facebook, TikTok, Zalo, Telegram, Google chỉ gửi header]
+    covers: [SePay, Facebook, TikTok, Zalo, Telegram, Dynamics 365, Google chỉ gửi header]
     loading: false
 considered: []
 review: null

@@ -1,4 +1,6 @@
 import { Injectable } from "@nestjs/common"
+import { InjectSimActivity, type SimActivityService } from "@modules/platform/sim-activity"
+import { actionFrame } from "./activity-frame.policy"
 import { shopOfConnection } from "./connection.policy"
 import { shownDelivery } from "./control-view.service"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
@@ -19,6 +21,7 @@ export class ControlActionService {
         private readonly contexts: SimulationContextsService,
         private readonly sender: WebhookSenderService,
         private readonly log: SimulationLogService,
+        @InjectSimActivity() private readonly activity: SimActivityService,
     ) {}
 
     /** Runs the named action of a vendor at one shop, the first when none is named. */
@@ -37,7 +40,9 @@ export class ControlActionService {
         const connection = this.store.connection(vendorId, choice)
         const result = await action.run(input, this.contexts.of(vendorId, connection))
         this.store.touch()
-        this.log.control(vendorId, "POST", `/_sim/${vendorId}/${name}`, input, shopOfConnection(connection))
+        const shop = shopOfConnection(connection)
+        this.log.control(vendorId, "POST", `/_sim/${vendorId}/${name}`, input, shop)
+        this.activity.publish(actionFrame({ vendor: vendorId, shop }, name, result.result))
         return result
     }
 

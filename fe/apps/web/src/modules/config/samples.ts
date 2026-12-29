@@ -10,6 +10,7 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     telegram: "Telegram",
     haravan: "Haravan",
     sapo: "Sapo",
+    dynamics365: "Dynamics 365",
 }
 
 /**
@@ -87,6 +88,14 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '  "order_number": 1103,',
         '  "financial_status": "pending",',
         '  "total_price": "320000.00"',
+    ],
+    dynamics365: [
+        "x-ms-dynamics-request-name: Create",
+        "x-webhook-key: sim_dk_…",
+        "{",
+        '  "MessageName": "Create",',
+        '  "PrimaryEntityName": "lead",',
+        '  "PrimaryEntityId": "7f1e…"',
         "}",
     ],
 }

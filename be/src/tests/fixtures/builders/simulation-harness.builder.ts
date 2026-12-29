@@ -25,6 +25,7 @@ import { NodeHttpListener, UndiciRawSender, HTTP_LISTENER, RAW_SENDER, type RawS
 import { IDS, SystemIds } from "@modules/platform/ids"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, SystemTimerService } from "@modules/platform/retry"
+import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import {
     ControlActionService,
     ControlSetupService,
@@ -207,6 +208,7 @@ export const simulationProviders = (vendor: SimulationVendor, options: HarnessOp
     { provide: TIMER, useClass: SystemTimerService },
     { provide: HTTP_LISTENER, useClass: NodeHttpListener },
     { provide: RAW_SENDER, useClass: ReceivingSender },
+    { provide: SIM_ACTIVITY, useFactory: () => mock<SimActivityService>() },
     ...SIMULATION_SERVICES,
 ]
 

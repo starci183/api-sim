@@ -4,6 +4,8 @@ Simulates Google OAuth/OpenID sign-in, Calendar, Drive, Sheets and the reviews o
 
 Local address: `http://127.0.0.1:4913`. Public: `https://google.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here, so what an app writes in the calendar or Drive of a person is seen by that shop's app only; add `?shop=<id>` to the `/_sim` calls below.
+
 ## Settings
 
 Open **Google** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The **Webhook address** field is not used by Google: notices go to the address your app gives when it creates a watch channel.
@@ -44,7 +46,7 @@ Open **Google** in the menu, choose the **Settings** tab, change the values and 
 Google spreads these calls over three hosts; all of them are the same simulator address: `mybusinessaccountmanagement.googleapis.com` (accounts), `mybusinessbusinessinformation.googleapis.com` (locations) and `mybusiness.googleapis.com` (reviews, version 4.9). Ask for the scope `https://www.googleapis.com/auth/business.manage` on the same sign-in as Calendar, Drive and Sheets. The older `plus.business.manage` opens the review calls only.
 
 1. `GET /v1/accounts` gives `accounts[].name`, `accounts/{a}`. Everybody has their one personal account.
-2. `GET /v1/accounts/{a}/locations?readMask=name,title` gives `locations[].name`, `locations/{l}`, without the account. The sample location belongs to `an@example.test`; for the other profiles the answer is `{}`.
+2. `GET /v1/accounts/{a}/locations?readMask=name,title` gives `locations[].name`, `locations/{l}`, without the account. The sample location belongs to `an@example.test`; for the other profiles the answer is `{}`. The location of any other [shop](../shops.md) belongs to whoever signs in at its app. Title, phone and address are what the shop shows at `google`.
 3. `GET /v4/accounts/{a}/locations/{l}/reviews?pageSize=50&orderBy=updateTime desc` gives `reviews`, `averageRating`, `totalReviewCount` and, while there is more, `nextPageToken`. The other orders are `rating` and `rating desc`.
 4. `PUT /v4/accounts/{a}/locations/{l}/reviews/{reviewId}/reply` with `{"comment"}` writes the reply; a second call replaces it. It takes at most 4096 **bytes** of UTF-8, so roughly 1400 to 4000 Vietnamese letters; more answers 400, and a review its customer deleted answers 404.
 

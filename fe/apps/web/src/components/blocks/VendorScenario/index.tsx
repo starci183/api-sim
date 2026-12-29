@@ -50,7 +50,7 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
         <VendorScenarioBase
             props={{
                 words: {
-                    label: t("label"),
+                    label: t("label", { vendor }),
                     previous: t("previous"),
                     next: t("next"),
                     scope: t("scope"),

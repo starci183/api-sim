@@ -12,7 +12,9 @@ import { I18nModule } from "@modules/platform/i18n"
 import { IdsModule } from "@modules/platform/ids"
 import { HTTP_ERROR_KINDS, HTTP_MESSAGES, HttpModule } from "@modules/platform/http"
 import { LoggingModule } from "@modules/platform/logging"
+import { RealtimeModule } from "@modules/platform/realtime"
 import { RetryModule } from "@modules/platform/retry"
+import { SimActivityModule } from "@modules/platform/sim-activity"
 import { SIMULATION_ERROR_KINDS, SIMULATION_MESSAGES, SimulationModule } from "@modules/platform/simulation"
 import { SEPAY_ERROR_KINDS, SEPAY_MESSAGES, SEPAY_VENDOR } from "@modules/domain/sepay"
 import { META_ERROR_KINDS, META_MESSAGES, META_VENDOR } from "@modules/domain/meta"
@@ -22,10 +24,29 @@ import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modul
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { HARAVAN_ERROR_KINDS, HARAVAN_MESSAGES, HARAVAN_VENDOR } from "@modules/domain/haravan"
 import { SAPO_ERROR_KINDS, SAPO_MESSAGES, SAPO_VENDOR } from "@modules/domain/sapo"
+import { DYNAMICS365_ERROR_KINDS, DYNAMICS365_MESSAGES, DYNAMICS365_VENDOR } from "@modules/domain/dynamics365"
 import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
+
+/** Every vendor of the simulator, in the order of its port; each brings its kinds and messages below. */
+const simulationModule = (options: ApiOptions): DynamicModule =>
+    SimulationModule.register({
+        isGlobal: true,
+        ...options.simulation,
+        vendors: [
+            SEPAY_VENDOR,
+            META_VENDOR,
+            GOOGLE_VENDOR,
+            TIKTOK_VENDOR,
+            ZALO_VENDOR,
+            TELEGRAM_VENDOR,
+            HARAVAN_VENDOR,
+            SAPO_VENDOR,
+            DYNAMICS365_VENDOR,
+        ],
+    })
 
 /**
  * The platform area of the API: every platform capability, registered once and app-wide. A composition group holds
@@ -55,6 +76,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TELEGRAM_MESSAGES,
             HARAVAN_MESSAGES,
             SAPO_MESSAGES,
+            DYNAMICS365_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
             SCENARIOS_MESSAGES,
@@ -78,6 +100,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TELEGRAM_ERROR_KINDS,
             HARAVAN_ERROR_KINDS,
             SAPO_ERROR_KINDS,
+            DYNAMICS365_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
             SCENARIOS_ERROR_KINDS,
@@ -92,19 +115,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
         isGlobal: true,
         connections: [{ ...options.database, entities: CORE_ENTITIES }],
     }),
-    // Every vendor of the simulator, in the order of its port; each brings its kinds and messages above.
-    SimulationModule.register({
-        isGlobal: true,
-        ...options.simulation,
-        vendors: [
-            SEPAY_VENDOR,
-            META_VENDOR,
-            GOOGLE_VENDOR,
-            TIKTOK_VENDOR,
-            ZALO_VENDOR,
-            TELEGRAM_VENDOR,
-            HARAVAN_VENDOR,
-            SAPO_VENDOR,
-        ],
-    }),
+    RealtimeModule.register({ isGlobal: true }),
+    SimActivityModule.register({ isGlobal: true }),
+    simulationModule(options),
 ]

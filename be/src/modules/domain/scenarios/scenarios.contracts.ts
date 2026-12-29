@@ -26,6 +26,8 @@ export interface ScenarioMoment<State> {
     readonly state: State
     /** The simulated ISO instant at which the last thing was done; what the app did after it is an answer to it. */
     readonly since: string
+    /** What the app wrote last, as a step before kept it by `heard`; empty until then. */
+    readonly heard: string
 }
 
 /** The names of the actions of a place. */
@@ -73,6 +75,8 @@ interface CallStep<Id extends string, State, Deed> extends StepBase<Id> {
     readonly expect: "call"
     /** Whether it has done so. */
     what(moment: ScenarioMoment<State>): boolean
+    /** The words the app wrote, for a later step to go by: its own order code, its own price. */
+    heard?(moment: ScenarioMoment<State>): string
     /** How long the app has, in real milliseconds; the speed does not change it. */
     readonly withinMs: number
     /** What the app is expected to do. */
@@ -85,11 +89,13 @@ interface CallStep<Id extends string, State, Deed> extends StepBase<Id> {
 export type ScenarioDeliverySign = "answered" | "failed" | "resent"
 
 /** The webhooks of the last deed are watched. */
-interface DeliveryStep<Id extends string> extends StepBase<Id> {
+interface DeliveryStep<Id extends string, State> extends StepBase<Id> {
     /** The vendor calls the app. */
     readonly expect: "delivery"
     /** What is expected of the webhooks. */
     readonly what: ScenarioDeliverySign
+    /** Whether an app without a webhook address, which fetches what happened, has taken it. */
+    taken?(moment: ScenarioMoment<State>): boolean
     /** How long is waited, in real milliseconds; the speed does not change it. */
     readonly withinMs: number
     /** What the app is expected to do. */
@@ -98,7 +104,7 @@ interface DeliveryStep<Id extends string> extends StepBase<Id> {
 
 /** The four kinds of a step. */
 type StepOf<Id extends string, State, Deed> =
-    DeedStep<Id, Deed> | WaitStep<Id> | CallStep<Id, State, Deed> | DeliveryStep<Id>
+    DeedStep<Id, Deed> | WaitStep<Id> | CallStep<Id, State, Deed> | DeliveryStep<Id, State>
 
 /** One step of a story at this place. */
 export type ScenarioStepAt<Place extends ScenarioPlace> = StepOf<Place["id"], Place["state"], DeedOf<Place>>
@@ -310,4 +316,10 @@ export interface KeptRun extends Omit<ScenarioRunView, "stage" | "steps"> {
     deedAt: number
     /** The webhooks the last deed queued. */
     deliveryIds: ReadonlyArray<string>
+    /** What the app wrote last, as a step kept it. */
+    heard: string
+    /** The vendors an app was seen at; one that fetches is not seen while it works on what it took. */
+    readonly connected: Set<string>
+    /** Whether the app did not take the webhook of the last deed, so its answer is hardly to be expected. */
+    unheard: boolean
 }

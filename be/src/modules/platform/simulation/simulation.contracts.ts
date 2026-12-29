@@ -321,6 +321,8 @@ export interface SimulationActionForm {
     readonly method: "POST"
     /** The path of the control API that runs it. */
     readonly path: string
+    /** The optional query parameters that say at which connection it runs: the shop, and its bank account where each has its own. */
+    readonly query: ReadonlyArray<"shop" | "account">
     /** The input the action takes. */
     readonly input: SimulationJsonSchema
     /** One example input; ids of things made at run time (a sign-in request, a publish) stand as placeholders. */

@@ -3,15 +3,23 @@
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useIsPhone, useIsVendorDown, useVendorAct } from "@/hooks/sim"
-import { useSlotLabels } from "@/hooks/slot"
+import { mapSlot, useSlotLabels } from "@/hooks/slot"
 import type { VendorId } from "@/modules/config"
 import { VendorActFormBase } from "./component"
 
 /** The vendor something is done at. */
-type VendorActFormProps = { readonly vendor: VendorId }
+type VendorActFormProps = {
+    readonly vendor: VendorId
+    /**
+     * Beside a desk: only these actions, as a short list, and without the person, who is chosen over it. The jobs that
+     * belong to a record stand on its row.
+     */
+    readonly only?: ReadonlyArray<string>
+}
 
 /** Doing one thing at a simulated vendor as an invented person. */
 export const VendorActForm = (props: VendorActFormProps): ReactElement | null => {
+    const only = props.only?.map((id) => `${props.vendor}.${id}`)
     const t = useTranslations("workbench")
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
@@ -31,7 +39,18 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
                     pictureRemove: t("act.pictureRemove"),
                     toggle: t("settings.toggle"),
                 },
-                form: act.slot,
+                form:
+                    only === undefined
+                        ? act.slot
+                        : mapSlot(act.slot, (form) => ({
+                              ...form,
+                              person: null,
+                              // a job a row asked for joins the list while it is open
+                              actions: form.actions.filter(
+                                  (each) => only.includes(each.id) || each.id === form.actionId,
+                              ),
+                          })),
+                isList: only !== undefined,
                 labels: { ...labelsOf(t("workspace.empty")), error: t("workspace.actionsError") },
                 isPending: act.isPending,
                 isPhone,

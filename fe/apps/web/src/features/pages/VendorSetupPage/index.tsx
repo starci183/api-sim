@@ -1,0 +1,19 @@
+import type { Metadata } from "next"
+import type { ReactElement } from "react"
+import { VENDORS, type VendorId } from "@/modules/config"
+import { simMetadata } from "@/modules/metadata"
+import { readVendorHeader, type VendorPageProps } from "@/modules/workspace"
+import { VendorSetupPageBase } from "./component"
+
+/** The document title of the setup of one vendor. */
+export const setupMetadata = (vendor: VendorId): Metadata => simMetadata(VENDORS[vendor].name)
+
+/** Props for {@link VendorSetupPage}. */
+type VendorSetupPageProps = VendorPageProps & { readonly vendor: VendorId }
+
+/** What one vendor is set to; the person plays on its previews. */
+export const VendorSetupPage = async (props: VendorSetupPageProps): Promise<ReactElement> => (
+    <VendorSetupPageBase
+        props={{ ...(await readVendorHeader(props.vendor, props.searchParams)), vendor: props.vendor }}
+    />
+)

@@ -28,6 +28,10 @@ export const useSetupRows = (
     const words: SetupWords = {
         vendor,
         t,
+        profileHint: (field) => {
+            const key = `fields.${vendor}.${field}.hint`
+            return t.has(key) ? t(key) : ""
+        },
         followers: (count) => format.number(count),
         nameOf: (key) => nameIn(`fields.${key}`, key),
         hintOf: (field) => {

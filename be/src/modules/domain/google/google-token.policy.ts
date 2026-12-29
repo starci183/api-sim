@@ -89,7 +89,8 @@ const refresh = ({ form, context }: TokenCall): SimulationResponse => {
 }
 
 /** The client id and secret of a token call, from the form or a `Basic` header. */
-const clientOf = (request: SimulationRequest, form: URLSearchParams): ReadonlyArray<string> => {
+export const clientOf = (request: SimulationRequest): ReadonlyArray<string> => {
+    const form = new URLSearchParams(request.rawBody.toString("utf8"))
     const header = request.headers.authorization ?? ""
     if (!header.startsWith("Basic ")) return [form.get("client_id") ?? "", form.get("client_secret") ?? ""]
     const pair = Buffer.from(header.slice("Basic ".length), "base64").toString("utf8")
@@ -99,7 +100,7 @@ const clientOf = (request: SimulationRequest, form: URLSearchParams): ReadonlyAr
 
 const token = (request: SimulationRequest, context: SimulationContext<GoogleState>): SimulationResponse => {
     const form = new URLSearchParams(request.rawBody.toString("utf8"))
-    const [clientId = "", clientSecret = ""] = clientOf(request, form)
+    const [clientId = "", clientSecret = ""] = clientOf(request)
     const { values } = context.settings
     if (!sameSecret(clientId, values.clientId ?? ""))
         return googleOauthError("invalid_client", "The OAuth client was not found.", 401)
@@ -111,9 +112,13 @@ const token = (request: SimulationRequest, context: SimulationContext<GoogleStat
     return googleOauthError("unsupported_grant_type", `Invalid grant_type: ${grantType ?? ""}`)
 }
 
+/** The token a revoke call names, in the body or the query. */
+export const revokedTokenOf = (request: SimulationRequest): string =>
+    new URLSearchParams(request.rawBody.toString("utf8")).get("token") ?? request.query.get("token") ?? ""
+
 /** Ends the grant behind an access or refresh token, and every other grant of that person to this client. */
 const revoke = (request: SimulationRequest, context: SimulationContext<GoogleState>): SimulationResponse => {
-    const given = new URLSearchParams(request.rawBody.toString("utf8")).get("token") ?? request.query.get("token") ?? ""
+    const given = revokedTokenOf(request)
     const { grants, tokens } = context.state
     const byAccess = tokens.find((candidate) => candidate.valid && sameSecret(given, candidate.token))
     const found = grants.find(

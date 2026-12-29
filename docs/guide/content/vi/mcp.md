@@ -76,12 +76,23 @@ Thứ tự thường dùng: `list_vendors`, `set_webhook`, `run_action`, `read_l
 | `set_mode`        | Gửi trùng, chậm, lỗi hoặc hết hạn token; `normal` để trở lại           |
 | `set_retry_speed` | Gửi lại theo lịch thật hay lịch nhanh                                  |
 | `read_log`        | Nhật ký, lọc theo hãng, từ một số thứ tự, theo chữ trong đích (`q`) hoặc chỉ dòng lỗi (`failed`)                             |
+| `list_scenarios` | Các tình huống có sẵn ở từng hãng, kèm từng bước |
+| `play_scenario` | Chạy một tình huống, ví dụ khách hỏi size rồi đặt hàng trên Zalo |
+| `read_scenario_run` | Tình huống đang chạy tới bước nào, app có nhận và trả lời không |
+| `stop_scenario_run` | Dừng tình huống đang chạy |
 | `replay_webhook`  | Gửi lại một lần gửi                                                    |
 | `read_clock`      | Giờ giả lập                                                            |
 | `move_clock`      | Tua đồng hồ tới, hoặc về giờ thật                                      |
 | `list_profiles`   | Những người bịa ra                                                     |
 | `create_profile`  | Thêm một người bịa ra                                                  |
-| `reset_data`      | Xoá dữ liệu, về dữ liệu mẫu. Ảnh hưởng mọi người dùng chung bản cài    |
+| `list_shops`      | Các [cửa hàng](./shops.md) giả |
+| `create_shop`, `update_shop` | Thêm cửa hàng, sửa những gì nó hiện ở một hãng hoặc tài khoản ngân hàng |
+| `delete_shop`     | Xoá cửa hàng cùng khoá và dữ liệu |
+| `load_world`      | Nạp [tệp dữ liệu](./shops.md#tệp-dữ-liệu), hoặc chỉ đọc thử |
+| `load_sample_world` | Về dữ liệu mẫu có sẵn |
+| `reset_data`      | Bỏ dữ liệu của một hãng, một cửa hàng hoặc tất cả, về tệp đã nạp hoặc dữ liệu mẫu. Ảnh hưởng tới mọi người dùng chung bản cài |
+
+Công cụ nói về một hãng nhận thêm `shop`, ở SePay thêm `account`; không ghi thì hiểu là cửa hàng đầu tiên. Muốn lưu tệp dữ liệu thì dùng `GET /_sim/world`, vì câu trả lời ở đây bị cắt ngắn.
 
 ## Giới hạn
 

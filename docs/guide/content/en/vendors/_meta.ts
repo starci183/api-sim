@@ -7,4 +7,5 @@ export default {
     telegram: "Telegram",
     haravan: "Haravan",
     sapo: "Sapo",
+    dynamics365: "Dynamics 365",
 }

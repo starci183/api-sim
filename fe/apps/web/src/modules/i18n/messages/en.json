@@ -37,7 +37,8 @@
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
           "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
           "haravan": "Orders, customers, products; HMAC signed webhooks when an order changes",
-          "sapo": "Orders, customers, products; webhooks made by calls"
+          "sapo": "Orders, customers, products; webhooks made by calls",
+          "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -91,10 +92,12 @@
       "needSignIn": "Sign in first, going to the sign-in page",
       "groups": {
         "social": "Messaging and social",
-        "sales": "Sales and payments"
+        "sales": "Sales and payments",
+        "crm": "Accounting and CRM"
       },
       "collapse": "Shrink the menu",
-      "expand": "Widen the menu"
+      "expand": "Widen the menu",
+      "lost": "Connection lost, reconnecting"
     },
     "code": {
       "copy": "Copy",
@@ -156,7 +159,6 @@
           "action": "Open {vendor}"
         }
       },
-      "vendorsTitle": "Vendors",
       "shared": "Sample data is shared by everyone on this install.",
       "copyAddress": "Copy the {vendor} address",
       "webhookMissing": "No webhook yet",
@@ -691,6 +693,26 @@
         "clientSecret": "Client secret",
         "signWebhooks": "Sign webhooks as assumed"
       }
+    },
+    "dynamics365": {
+      "fields": {
+        "tenantId": "Tenant ID",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "webhookAuth": "How the webhook proves itself",
+        "webhookAuthName": "Header or parameter name",
+        "webhookKey": "Webhook key",
+        "onCreate": "Send on create",
+        "onUpdate": "Send on update",
+        "onDelete": "Send on delete"
+      },
+      "choices": {
+        "webhookAuth": {
+          "WebhookKey": "WebhookKey",
+          "HttpHeader": "HttpHeader",
+          "HttpQueryString": "HttpQueryString"
+        }
+      }
     }
   },
   "connect": {
@@ -744,7 +766,8 @@
       "copy": "Copy the sentence",
       "first": "Simulate a customer paying 250,000 VND with the note DH1042",
       "second": "Make SePay send one webhook twice",
-      "third": "Why did the last webhook not reach my app?"
+      "third": "Why did the last webhook not reach my app?",
+      "fourth": "Play the story of a customer who orders on Zalo, then tell me how my app answered"
     },
     "tools": {
       "title": "What your AI can do",
@@ -764,7 +787,17 @@
         "replay_webhook": "Send one delivery again",
         "move_clock": "Move the clock forward, or back to the real time",
         "create_profile": "Add an invented person",
-        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation"
+        "reset_data": "Throw data away and go back to the samples. It affects everybody who shares the installation",
+        "list_scenarios": "The demo stories of each vendor, with their steps",
+        "play_scenario": "Play a story, such as a customer who asks and orders on Zalo",
+        "read_scenario_run": "How far a story is, and whether the app took and answered each event",
+        "stop_scenario_run": "Stop a story that is playing",
+        "list_shops": "The shops and what each shows at every vendor",
+        "create_shop": "Add a shop with keys and a webhook address of its own",
+        "update_shop": "Change the name, pictures or description of a shop at one vendor",
+        "delete_shop": "Delete a shop with its data and keys",
+        "load_world": "Replace all data with a file, or only check that file",
+        "load_sample_world": "Forget the loaded file and return to the built-in sample"
       }
     },
     "firstRun": {
@@ -901,6 +934,10 @@
             "picture": {
               "label": "Your own picture",
               "hint": "Used instead of the sample, 1 MB at most."
+            },
+            "quickReply": {
+              "label": "Quick reply",
+              "hint": "The payload of the button the customer tapped."
             }
           }
         },
@@ -959,6 +996,10 @@
             "image": {
               "label": "Add a sample picture",
               "hint": "The post carries a picture."
+            },
+            "picture": {
+              "label": "Picture of the post",
+              "hint": "Used instead of the sample, 1 MB at most."
             }
           }
         },
@@ -972,6 +1013,10 @@
         },
         "verify": {
           "label": "Verify the webhook"
+        },
+        "likes": {
+          "label": "Like a post",
+          "role": "Customer liking a post"
         }
       },
       "google": {
@@ -1088,6 +1133,15 @@
         },
         "template-delivered": {
           "label": "Report delivery"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            }
+          }
         }
       },
       "telegram": {
@@ -1258,6 +1312,157 @@
         "uninstall": {
           "label": "Remove the app",
           "role": "Owner of the shop"
+        }
+      },
+      "dynamics365": {
+        "web-lead": {
+          "label": "Web form filled in",
+          "role": "A customer filling in a contact form",
+          "fields": {
+            "profileId": {
+              "label": "Who fills it in"
+            },
+            "subject": {
+              "label": "What they ask",
+              "hint": "Left empty, a sample sentence."
+            },
+            "company": {
+              "label": "Company"
+            },
+            "description": {
+              "label": "Message"
+            }
+          }
+        },
+        "lead-status": {
+          "label": "Update a lead",
+          "role": "The seller",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "status": {
+              "label": "Status",
+              "choices": {
+                "contacted": "Contacted",
+                "lost": "Lost",
+                "cannot-contact": "Cannot contact",
+                "no-longer-interested": "No longer interested",
+                "canceled": "Canceled"
+              }
+            }
+          }
+        },
+        "qualify": {
+          "label": "Qualify a lead",
+          "role": "The seller",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "opportunity": {
+              "label": "Also open an opportunity"
+            }
+          }
+        },
+        "contact": {
+          "label": "Contact",
+          "role": "The seller",
+          "fields": {
+            "contactId": {
+              "label": "Which contact to change",
+              "none": "A new contact"
+            },
+            "firstname": {
+              "label": "First name"
+            },
+            "lastname": {
+              "label": "Last name"
+            },
+            "emailaddress1": {
+              "label": "E-mail"
+            },
+            "telephone1": {
+              "label": "Phone"
+            },
+            "jobtitle": {
+              "label": "Job title"
+            },
+            "accountId": {
+              "label": "Company",
+              "none": "None"
+            }
+          }
+        },
+        "account": {
+          "label": "Company",
+          "role": "The seller",
+          "fields": {
+            "accountId": {
+              "label": "Which company to change",
+              "none": "A new company"
+            },
+            "name": {
+              "label": "Company name"
+            },
+            "emailaddress1": {
+              "label": "E-mail"
+            },
+            "telephone1": {
+              "label": "Phone"
+            },
+            "address1_city": {
+              "label": "City"
+            }
+          }
+        },
+        "deal": {
+          "label": "Move the stage",
+          "role": "The seller",
+          "fields": {
+            "opportunityId": {
+              "label": "Opportunity"
+            },
+            "salesstage": {
+              "label": "Stage",
+              "hint": "0 Qualify, 1 Develop, 2 Propose, 3 Close."
+            },
+            "estimatedvalue": {
+              "label": "Estimated value"
+            },
+            "closeprobability": {
+              "label": "Probability (%)"
+            }
+          }
+        },
+        "close": {
+          "label": "Close an opportunity",
+          "role": "The seller",
+          "fields": {
+            "opportunityId": {
+              "label": "Opportunity"
+            },
+            "outcome": {
+              "label": "Outcome",
+              "choices": {
+                "won": "Won",
+                "canceled": "Canceled",
+                "out-sold": "Out-sold"
+              }
+            },
+            "actualvalue": {
+              "label": "Closing value"
+            }
+          }
+        },
+        "delete": {
+          "label": "Delete a contact",
+          "role": "The administrator",
+          "fields": {
+            "contactId": {
+              "label": "Contact"
+            }
+          }
         }
       }
     },
@@ -1442,6 +1647,12 @@
         "orders": "The shop has no order yet.",
         "products_variants": "The shop has no variant yet.",
         "signInRequests": "Your app has not opened the Sapo permission page yet."
+      },
+      "dynamics365": {
+        "tables_lead": "There is no lead left.",
+        "tables_contact": "There is no contact left.",
+        "tables_account": "There is no company left.",
+        "tables_opportunity": "There is no opportunity left."
       }
     },
     "problems": {
@@ -1501,11 +1712,12 @@
         "zalo": {
           "follow": "The customer was already in this state, so Zalo sends nothing."
         },
-        "unregistered": "The app has not registered a webhook for this kind of event, or the registration has stopped. The app registers it through the vendor's API, then do this again."
+        "unregistered": "The app has not registered a webhook for this kind of event, or the registration has stopped. The app registers it through the vendor's API, then do this again.",
+        "sample": "This is a sample answer, on the screen only. The app hears nothing."
       }
     },
     "scenario": {
-      "label": "Scenario",
+      "label": "How {vendor} answers",
       "previous": "Earlier scenarios",
       "next": "Later scenarios",
       "scope": "How long",
@@ -1805,6 +2017,50 @@
         "order_transactions/create": {
           "title": "Payment recorded"
         }
+      },
+      "dynamics365": {
+        "Create_lead": {
+          "title": "New Lead"
+        },
+        "Update_lead": {
+          "title": "Lead updated"
+        },
+        "Delete_lead": {
+          "title": "Lead deleted"
+        },
+        "Create_contact": {
+          "title": "New Contact"
+        },
+        "Update_contact": {
+          "title": "Contact updated"
+        },
+        "Delete_contact": {
+          "title": "Contact deleted"
+        },
+        "Create_account": {
+          "title": "New Company"
+        },
+        "Update_account": {
+          "title": "Company updated"
+        },
+        "Delete_account": {
+          "title": "Company deleted"
+        },
+        "Create_opportunity": {
+          "title": "New Opportunity"
+        },
+        "Update_opportunity": {
+          "title": "Opportunity updated"
+        },
+        "Delete_opportunity": {
+          "title": "Opportunity deleted"
+        },
+        "Win_opportunity": {
+          "title": "Opportunity won"
+        },
+        "Lose_opportunity": {
+          "title": "Opportunity lost"
+        }
       }
     },
     "notice": {
@@ -1838,7 +2094,7 @@
       "restore": "Back to real time",
       "reset": "Clear {vendor}'s data",
       "resetTitle": "Clear {vendor}'s data?",
-      "resetDescription": "{vendor}'s test data and log go back to the start, for everyone who shares this installation. This cannot be undone.",
+      "resetDescription": "{vendor}'s test data and log at the shop you are looking at go back to the start, for everyone who shares this installation. This cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",
@@ -1900,6 +2156,15 @@
           "apiKey": "Call the API with HTTP Basic and the API secret.",
           "clientSecret": "Signs the hmac of the OAuth redirect.",
           "signWebhooks": "Sapo publishes no webhook signature, so it is off."
+        },
+        "dynamics365": {
+          "onCreate": "Send a webhook for a new record.",
+          "onUpdate": "Send a webhook when a record changes.",
+          "onDelete": "Send a webhook when a record is deleted.",
+          "webhookKey": "Dataverse signs nothing: this key travels as it is with every webhook.",
+          "webhookAuthName": "Only for a header or a query parameter.",
+          "webhookAuth": "How Dynamics sends the key your app checks.",
+          "clientSecret": "Your app gets its token with it."
         }
       }
     },
@@ -1918,13 +2183,21 @@
       "content": "See the content",
       "close": "Close",
       "failed": "This was not done",
-      "openTraffic": "App side"
+      "openTraffic": "App side",
+      "awaiting": "Waiting for your app to answer",
+      "enlarge": "Enlarge",
+      "reduce": "Reduce",
+      "openDesk": "People and jobs"
     },
     "quick": {
       "zalo": {
         "size": "Do you still have the T-shirt in M?",
         "hours": "What time do you open?",
         "picture": "Send a picture"
+      },
+      "meta": {
+        "size": "Do you still have the T-shirt in M?",
+        "hours": "What time do you open?"
       }
     },
     "calls": {
@@ -1936,6 +2209,29 @@
         "user": "App read the customer's profile",
         "read": "App read the account's data",
         "permission": "App opened the permission page"
+      },
+      "meta": {
+        "message": "App answered the customer",
+        "write": "App wrote to Meta",
+        "remove": "App removed something at Meta",
+        "read": "App read data",
+        "typing": "App is typing",
+        "seen": "App has seen it",
+        "picture": "App sent a picture",
+        "buttons": "App sent buttons",
+        "post": "App published a post",
+        "comment": "App replied to a comment",
+        "profile": "App read a customer's profile",
+        "hide": "App hid or showed a comment",
+        "subscribe": "App subscribed to webhooks"
+      },
+      "dynamics365": {
+        "token": "The app asks for a token",
+        "changes": "The app reads what has changed",
+        "read": "The app reads data",
+        "create": "The app makes a record",
+        "update": "The app changes a record",
+        "delete": "The app deletes a record"
       }
     },
     "setup": {
@@ -1960,8 +2256,7 @@
             "hint": "Top of the OA page"
           },
           "name": {
-            "title": "OA name",
-            "hint": ""
+            "title": "OA name"
           },
           "greeting": {
             "title": "Greeting",
@@ -1972,16 +2267,13 @@
             "hint": "Yellow tick beside the OA name"
           },
           "kind": {
-            "title": "Industry",
-            "hint": ""
+            "title": "Industry"
           },
           "description": {
-            "title": "About",
-            "hint": ""
+            "title": "About"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           }
         },
         "meta": {
@@ -1994,40 +2286,33 @@
             "hint": "Top of the Facebook Page"
           },
           "name": {
-            "title": "Page name",
-            "hint": ""
+            "title": "Page name"
           },
           "kind": {
-            "title": "Category",
-            "hint": ""
+            "title": "Category"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           },
           "verified": {
             "title": "Verified mark",
             "hint": "Blue tick beside the Page name"
           },
           "description": {
-            "title": "About",
-            "hint": ""
+            "title": "About"
           },
           "phone": {
-            "title": "Phone number",
-            "hint": ""
+            "title": "Phone number"
           },
           "address": {
-            "title": "Address",
-            "hint": ""
+            "title": "Address"
           },
           "greeting": {
             "title": "Greeting",
             "hint": "Shown in previews only"
           },
           "handle": {
-            "title": "Username",
-            "hint": ""
+            "title": "Username"
           }
         },
         "tiktok": {
@@ -2036,20 +2321,16 @@
             "hint": "Square picture"
           },
           "name": {
-            "title": "Name",
-            "hint": ""
+            "title": "Name"
           },
           "handle": {
-            "title": "TikTok ID",
-            "hint": ""
+            "title": "TikTok ID"
           },
           "description": {
-            "title": "Bio",
-            "hint": ""
+            "title": "Bio"
           },
           "followers": {
-            "title": "Followers",
-            "hint": ""
+            "title": "Followers"
           },
           "verified": {
             "title": "Verified badge",
@@ -2058,16 +2339,13 @@
         },
         "google": {
           "name": {
-            "title": "Business name",
-            "hint": ""
+            "title": "Business name"
           },
           "phone": {
-            "title": "Phone number",
-            "hint": ""
+            "title": "Phone number"
           },
           "address": {
-            "title": "Address",
-            "hint": ""
+            "title": "Address"
           }
         },
         "telegram": {
@@ -2076,8 +2354,7 @@
             "hint": "Square picture"
           },
           "name": {
-            "title": "Bot name",
-            "hint": ""
+            "title": "Bot name"
           },
           "handle": {
             "title": "Username",
@@ -2120,6 +2397,82 @@
         "pictureType": "Only PNG, JPEG or WebP.",
         "pictureSize": "The picture is heavier than 1 MB."
       }
+    },
+    "screens": {
+      "meta": {
+        "label": "Screens of Meta",
+        "messenger": "Messenger",
+        "instagram": "Instagram",
+        "facebook": "Facebook Page"
+      }
+    },
+    "desk": {
+      "kinds": "Kinds of record",
+      "nothing": "No records yet",
+      "dynamics365": {
+        "title": "Sales Hub",
+        "failed": "Could not do: {job}",
+        "money": "{value, number} đ",
+        "active": "Active",
+        "inactive": "Inactive",
+        "kinds": {
+          "lead": "Leads",
+          "opportunity": "Opportunities",
+          "contact": "Contacts",
+          "account": "Accounts"
+        },
+        "empty": {
+          "lead": "No leads yet",
+          "opportunity": "No opportunities yet",
+          "contact": "No contacts yet",
+          "account": "No accounts yet"
+        },
+        "fields": {
+          "telephone1": "Phone",
+          "emailaddress1": "Email",
+          "description": "Message",
+          "jobtitle": "Job title",
+          "address1_city": "City",
+          "closeprobability": "Probability (%)",
+          "actualclosedate": "Closed on"
+        },
+        "leadStatus": {
+          "1": "New",
+          "2": "Contacted",
+          "3": "Qualified",
+          "4": "Lost",
+          "5": "Cannot contact",
+          "6": "No longer interested",
+          "7": "Canceled"
+        },
+        "dealStatus": {
+          "1": "In progress",
+          "2": "On hold",
+          "3": "Won",
+          "4": "Canceled",
+          "5": "Out-sold"
+        },
+        "stage": {
+          "0": "Qualify",
+          "1": "Develop",
+          "2": "Propose",
+          "3": "Close"
+        },
+        "jobs": {
+          "qualify": "Qualify",
+          "contacted": "Mark contacted",
+          "lost": "Lost",
+          "won": "Won",
+          "sold": "Lost",
+          "stage": "Move to {stage}",
+          "edit": "Edit",
+          "delete": "Delete"
+        },
+        "closed": {
+          "lead": "This lead is closed, so there is nothing left to do.",
+          "opportunity": "This opportunity is closed, so there is nothing left to do."
+        }
+      }
     }
   },
   "phones": {
@@ -2159,7 +2512,6 @@
       "unfollow": "Unfollow",
       "info": "Info",
       "profile": "View profile",
-      "sent": "{minutes, plural, =0 {Sent just now} other {Sent #m ago}}",
       "thread": "Messenger chat",
       "add": "More",
       "camera": "Take a picture",
@@ -2168,7 +2520,62 @@
       "placeholder": "Message",
       "emoji": "Emoji",
       "like": "Like",
-      "send": "Send"
+      "send": "Send",
+      "typing": "The Page is typing",
+      "seen": "Seen by the Page",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "sentNow": "Sent",
+      "screen": "Messenger"
+    },
+    "instagram": {
+      "back": "Back",
+      "call": "Audio call",
+      "video": "Video call",
+      "profile": "View profile",
+      "thread": "Messages",
+      "camera": "Camera",
+      "record": "Voice message",
+      "picture": "Send a picture",
+      "emoji": "Stickers",
+      "placeholder": "Message...",
+      "send": "Send",
+      "typing": "Typing",
+      "seen": "Seen",
+      "photo": "Picture",
+      "replies": "Suggested replies",
+      "facts": "{followers} followers",
+      "account": "{handle} · Instagram",
+      "screen": "Instagram",
+      "sampleHandle": "tiem.mau"
+    },
+    "facebook": {
+      "back": "Back",
+      "search": "Search",
+      "more": "More options",
+      "followers": "followers",
+      "message": "Message",
+      "follow": "Follow",
+      "tabs": "Page sections",
+      "posts": "Posts",
+      "about": "About",
+      "photos": "Photos",
+      "empty": "This Page has no posts yet.",
+      "like": "Like",
+      "comment": "Comment",
+      "share": "Share",
+      "photo": "Picture of the post",
+      "cover": "Cover picture",
+      "sheet": "Comments",
+      "close": "Close comments",
+      "author": "Author",
+      "reply": "Reply",
+      "cancel": "Cancel",
+      "write": "Write a comment...",
+      "send": "Send comment",
+      "answering": "Replying to {name}",
+      "comments": "{count, plural, one {# comment} other {# comments}}",
+      "screen": "Facebook Page"
     }
   },
   "preview": {
@@ -2200,6 +2607,12 @@
       "kind": "Shop",
       "greeting": "The shop is open from 8 am to 9 pm every day. For a price or an appointment, leave a message and we will answer as soon as we can."
     },
-    "person": "Nguyễn Thị An"
+    "person": "Nguyễn Thị An",
+    "instagram": {
+      "title": "Instagram"
+    },
+    "page": {
+      "title": "Facebook Page"
+    }
   }
 }
