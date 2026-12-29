@@ -561,3 +561,12 @@
         animation: none;
     }
 }
+
+/* KiotViet's screens have white heads: the phone writes its own status dark there. */
+.site-ios:has(.kiotviet-app) .site-ios__status {
+    color: #111;
+}
+
+.site-ios:has(.kiotviet-app) .site-ios__battery {
+    fill: #fff;
+}
