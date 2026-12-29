@@ -1998,8 +1998,8 @@
       "reference": "Mã tham chiếu",
       "balance": "Số dư sau giao dịch",
       "loading": "Đang tải",
-      "customerSide": "App ngân hàng của khách",
-      "shopSide": "SePay của cửa hàng",
+      "customerSide": "Khách trả",
+      "shopSide": "Cửa hàng nhận",
       "sides": "Chọn màn"
     },
     "google": {

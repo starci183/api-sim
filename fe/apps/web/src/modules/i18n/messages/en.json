@@ -1998,8 +1998,8 @@
       "reference": "Reference",
       "balance": "Balance after it",
       "loading": "Loading",
-      "customerSide": "The customer's bank app",
-      "shopSide": "The shop's SePay",
+      "customerSide": "Customer",
+      "shopSide": "Shop",
       "sides": "Choose a screen"
     },
     "google": {

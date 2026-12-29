@@ -47,6 +47,7 @@
 }
 
 .google-place-phone__cover {
+    flex: none;
     display: grid;
     place-items: center;
     height: 150px;

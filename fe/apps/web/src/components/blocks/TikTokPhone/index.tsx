@@ -37,7 +37,7 @@ export const TikTokPhone = (): ReactElement | null => {
                 name: account.name,
                 initials: initialsOf(account.name),
                 handle: `@${account.handle === "" ? shop.username : account.handle}`,
-                bio: account.description === "" ? shop.bio : account.description,
+                bio: account.description,
                 counts: [
                     { label: t("following"), value: format.number(shop.following) },
                     { label: t("followers"), value: format.number(account.followers) },

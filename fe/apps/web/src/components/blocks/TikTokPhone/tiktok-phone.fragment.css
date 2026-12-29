@@ -92,7 +92,7 @@
     cursor: pointer;
 }
 
-/* The still under the numbers, darkened so that white words stay readable on it. */
+/* The still under the numbers. */
 .tiktok-phone__cell img,
 .tiktok-phone__film > img {
     position: absolute;
@@ -100,11 +100,27 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.62);
+}
+
+/* Only as dark as the white words on it need. */
+.tiktok-phone__film > img {
+    filter: brightness(0.72);
+}
+
+.tiktok-phone__cell::after {
+    content: "";
+    position: absolute;
+    inset: 60% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 55%));
 }
 
 .tiktok-phone__cell span {
     position: relative;
+    z-index: 1;
+}
+
+.tiktok-phone__film > :not(img) {
+    text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
 }
 
 /* The colours the data names, under a still that has not come yet. */

@@ -9,7 +9,6 @@ export interface TiktokShop {
     readonly isDown: boolean
     readonly isRead: boolean
     readonly username: string
-    readonly bio: string
     readonly following: number
     /** The public videos, the newest first; nothing until they are read. */
     readonly videos: ReadonlyArray<TiktokStateVideo> | undefined
@@ -33,7 +32,6 @@ export const useTiktokShop = (): TiktokShop => {
         isDown: world.isDown,
         isRead: shop !== undefined,
         username: shop?.account.username ?? "",
-        bio: shop?.account.bio ?? "",
         following: shop?.account.following ?? 0,
         videos,
         open: videos?.[at],
