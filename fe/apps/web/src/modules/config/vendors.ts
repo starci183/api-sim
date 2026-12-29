@@ -11,6 +11,8 @@ interface VendorEntry {
     /** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */
     readonly company: string
     readonly group: VendorGroupId
+    /** True where an app registers its webhooks by call: the settings have no webhook address. */
+    readonly registersWebhooksByCall?: true
 }
 
 /** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
@@ -26,7 +28,7 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     telegram: { name: "Telegram", company: "Telegram", group: "social" },
     tiktok: { name: "TikTok", company: "TikTok", group: "social" },
     google: { name: "Google", company: "Google", group: "social" },
-    kiotviet: { name: "KiotViet", company: "KiotViet", group: "sales" },
+    kiotviet: { name: "KiotViet", company: "KiotViet", group: "sales", registersWebhooksByCall: true },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
 }
 
@@ -72,6 +74,10 @@ export const PROFILE_TONES: Readonly<Record<(typeof PROFILE_COLORS)[number], Pro
     amber: { soft: "var(--color-amber-100)", ink: "var(--color-amber-800)", swatch: "var(--color-amber-600)" },
     green: { soft: "var(--color-green-100)", ink: "var(--color-green-800)", swatch: "var(--color-green-600)" },
 }
+
+/** The avatar of a played person, by the colour they were given; the same everywhere the person is shown. */
+export const personToneOf = (color: string | undefined): ProfileTone =>
+    PROFILE_TONES[PROFILE_COLORS.find((each) => each === color) ?? PROFILE_COLORS[0]]
 
 /** The fixed ending of every profile's address: it can reach nobody. */
 export const EMAIL_ENDING = "@example.test"

@@ -17,6 +17,7 @@ export {
     putRetrySpeed,
     readLogPage,
 } from "./sim/operations"
+export { deleteShop, getShops, getWorld, patchShop, postShop, postWorld, postWorldCheck } from "./sim/shops"
 export { getActions, postAction } from "./sim/actions"
 export { getConsentState, postSignIn } from "./sim/consent"
 /** The ways into the tool. */

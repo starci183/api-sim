@@ -1,26 +1,40 @@
+import { Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { VendorActForm } from "@/components/blocks/VendorActForm"
 import { VendorBench } from "@/components/blocks/VendorBench"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorHooks } from "@/components/blocks/VendorHooks"
-import { VendorReceived } from "@/components/blocks/VendorReceived"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
+import { VendorSettings } from "@/components/frames/VendorSettings"
 import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
-import type { VendorHeader } from "@/modules/types"
+import type { NamedCall, VendorHeader } from "@/modules/types"
+
+/** What the page draws. */
+export interface KiotVietPageView {
+    readonly header: VendorHeader
+    readonly calls: ReadonlyArray<NamedCall>
+}
 
 /** Props for {@link KiotVietPageBase}. */
-export type KiotVietPageBaseProps = { readonly props: VendorHeader }
+export type KiotVietPageBaseProps = { readonly props: KiotVietPageView }
 
-/** The KiotViet page: one thing to do beside what the app received, or the settings. */
+/** The KiotViet page: one thing to do beside what the app sent and received, or the settings. */
 export const KiotVietPageBase = ({ props }: KiotVietPageBaseProps): ReactElement => (
-    <VendorBench header={props}>
-        {props.isSettings ? (
-            <>
-                <VendorSettingsForm vendor="kiotviet" />
-                {/* the addresses the app registered by call */}
-                <VendorHooks vendor="kiotviet" />
-            </>
+    <VendorBench header={props.header}>
+        {props.header.isSettings ? (
+            <VendorSettings
+                setup={
+                    <Stack gap="section">
+                        <VendorSettingsForm vendor="kiotviet" />
+                        {/* the addresses the app registered by call */}
+                        <VendorHooks vendor="kiotviet" />
+                    </Stack>
+                }
+                scenario={<VendorScenario vendor="kiotviet" />}
+                controls={<VendorControls vendor="kiotviet" />}
+            />
         ) : (
             <VendorWorkspace
                 // what one does, as an invented person
@@ -29,7 +43,7 @@ export const KiotVietPageBase = ({ props }: KiotVietPageBaseProps): ReactElement
                 notice={null}
                 // what it does to the app under test
                 scenario={<VendorScenario vendor="kiotviet" />}
-                received={<VendorReceived vendor="kiotviet" />}
+                received={<PreviewTraffic vendor="kiotviet" calls={props.calls} />}
                 controls={<VendorControls vendor="kiotviet" />}
             />
         )}

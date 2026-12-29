@@ -18,12 +18,9 @@ export const VendorReceived = (props: VendorReceivedProps): ReactElement | null 
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
     const received = useVendorReceived(props.vendor)
-    // Google and KiotViet are told where to send by a call, so their first notice says which one
-    const firstKeyOf: Partial<Record<VendorId, "firstWatch" | "firstRegister">> = {
-        google: "firstWatch",
-        kiotviet: "firstRegister",
-    }
-    const first = firstKeyOf[props.vendor] ?? "first"
+    // a vendor that is told where to send by a call says which call in its first notice
+    const byCall = VENDORS[props.vendor].registersWebhooksByCall ? "firstRegister" : "first"
+    const first = props.vendor === "google" ? "firstWatch" : byCall
     if (isDown) return null
     return (
         <VendorReceivedBase

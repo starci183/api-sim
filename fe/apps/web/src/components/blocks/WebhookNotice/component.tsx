@@ -1,4 +1,4 @@
-import { Button, Form, Input, Stack, SurfaceCard, Text } from "@starci/grammar/common"
+import { Button, Form, Input, Stack, Section, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 
 /** What the notice says. */
@@ -65,9 +65,9 @@ const Notice = ({ props, on }: WebhookNoticeBaseProps): ReactElement => (
 const WebhookNoticeView = ({ props, on }: WebhookNoticeBaseProps): ReactElement | null => {
     if (!props.isShown) return null
     return (
-        <SurfaceCard {...(props.region === "" ? { ariaLabel: props.title } : { label: props.region })}>
+        <Section {...(props.region === "" ? { ariaLabel: props.title } : { title: props.region })}>
             <Notice props={props} on={on} />
-        </SurfaceCard>
+        </Section>
     )
 }
 
