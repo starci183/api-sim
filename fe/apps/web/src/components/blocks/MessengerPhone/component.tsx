@@ -1,4 +1,4 @@
-import { Fragment } from "@starci/grammar/common"
+import { Fragment, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneButton } from "@/components/composites/PhoneButton"
 import { PhoneForm } from "@/components/frames/PhoneForm"
@@ -39,10 +39,14 @@ export interface MessengerWords {
 
 /** What the chat shows. */
 export interface MessengerPhoneView {
+    /** The heading over the phone, when it stands beside settings. */
+    readonly heading?: string | undefined
     readonly words: MessengerWords
     readonly page: string
     /** Two letters that stand for the picture of the Page. */
     readonly initials: string
+    /** The address of the Page's picture, when it has one. */
+    readonly picture?: string | undefined
     readonly category: string
     /** How many other chats wait unread; left out when there is none. */
     readonly unread?: number
@@ -72,7 +76,7 @@ const Header = ({ props }: Pick<MessengerPhoneBaseProps, "props">): ReactElement
             <PhoneGlyph name="messenger/back" />
             {props.unread === undefined ? null : <span className={MESSENGER_PHONE.unread}>{props.unread}</span>}
         </button>
-        <PhoneFace initials={props.initials} size={36} />
+        <PhoneFace initials={props.initials} picture={props.picture} size={36} />
         <div className={MESSENGER_PHONE.title}>
             <div className={MESSENGER_PHONE.name}>{props.page}</div>
             <div className={MESSENGER_PHONE.kind}>{props.words.kind}</div>
@@ -82,7 +86,7 @@ const Header = ({ props }: Pick<MessengerPhoneBaseProps, "props">): ReactElement
 
 const Head = ({ props }: Pick<MessengerPhoneBaseProps, "props">): ReactElement => (
     <div className={MESSENGER_PHONE.head}>
-        <PhoneFace initials={props.initials} size={100} />
+        <PhoneFace initials={props.initials} picture={props.picture} size={100} />
         <div className={MESSENGER_PHONE.name}>{props.page}</div>
         <div className={MESSENGER_PHONE.category}>{props.category}</div>
         <button type="button" className={MESSENGER_PHONE.privacy} disabled>
@@ -113,7 +117,7 @@ const Thread = ({ props }: Pick<MessengerPhoneBaseProps, "props">): ReactElement
                 <div key={group[0]?.id} className={MESSENGER_PHONE.group} data-side={group[0]?.side}>
                     {group[0]?.side === "page" ? (
                         <span className={MESSENGER_PHONE.avatar}>
-                            <PhoneFace initials={props.initials} size={28} />
+                            <PhoneFace initials={props.initials} picture={props.picture} size={28} />
                         </span>
                     ) : null}
                     {group.map((message) => (
@@ -164,4 +168,12 @@ const MessengerPhoneFace = ({ props, on }: MessengerPhoneBaseProps): ReactElemen
 )
 
 /** Draws a Messenger chat with a Page as the person who writes to it sees it, on the screen of an iPhone. */
-export const MessengerPhoneBase = (props: MessengerPhoneBaseProps): ReactElement => <MessengerPhoneFace {...props} />
+export const MessengerPhoneBase = (props: MessengerPhoneBaseProps): ReactElement => {
+    if (props.props.heading === undefined) return <MessengerPhoneFace {...props} />
+    return (
+        <Stack gap="row">
+            <Text role="title.section">{props.props.heading}</Text>
+            <MessengerPhoneFace {...props} />
+        </Stack>
+    )
+}
