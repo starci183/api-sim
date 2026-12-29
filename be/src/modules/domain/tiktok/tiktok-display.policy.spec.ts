@@ -1,3 +1,4 @@
+import { SEED_NAMES } from "@modules/platform/simulation"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
 import {
@@ -58,7 +59,7 @@ describe("the display API", () => {
         const videos = await sim.call("POST", "/v2/video/list/?fields=id", { headers: bearer(token), json: {} })
 
         expect(basic.json).toMatchObject({
-            data: { user: { open_id: at(token, "open_id"), display_name: "Nguyen Thi An" } },
+            data: { user: { open_id: at(token, "open_id"), display_name: SEED_NAMES["p-an"] } },
             error: { code: "ok", message: "" },
         })
         expect([beyond.status, beyond.json]).toMatchObject([401, { error: { code: "scope_not_authorized" } }])

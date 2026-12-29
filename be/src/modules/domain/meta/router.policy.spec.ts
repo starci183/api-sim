@@ -1,3 +1,4 @@
+import { SEED_NAMES } from "@modules/platform/simulation"
 import { Test } from "@nestjs/testing"
 import {
     createSimulationHarness,
@@ -68,7 +69,7 @@ describe("the Graph paths", () => {
         expect((await get(`/${PAGE}/conversations`, { user_id: person })).json).toMatchObject({ data: [{}] })
         expect((await get(`/${person}`, { fields: "name,profile_pic" })).json).toMatchObject({
             id: person,
-            name: "Nguyen Thi An",
+            name: SEED_NAMES["p-an"],
         })
         expect((await get(`/${state().conversations[0]?.id}`)).status).toBe(200)
         expect((await get(`/${IG}`, { fields: "username,media.limit(1){caption}" })).json).toMatchObject({
