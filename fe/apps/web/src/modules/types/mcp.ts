@@ -107,6 +107,8 @@ export interface McpKeysWords {
 export interface McpKeysView {
     readonly slot: DataSlot<ReadonlyArray<McpKeyRow>>
     readonly labels: SlotLabels
+    /** What still holds while the list cannot be read. */
+    readonly failedDescription: string
     readonly words: McpKeysWords
     readonly locale: string
     /** How many of the allowed keys are held, when the account is full; else empty. */

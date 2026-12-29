@@ -22,7 +22,8 @@ export const useMcpKeysView = (slot: DataSlot<ReadonlyArray<McpKey>>, isFull: bo
                 expires: key.expiresAt === null ? t("noExpiry") : day(key.expiresAt),
             })),
         ),
-        labels: { empty: t("failed"), forbidden: t("failed"), error: t("failed"), retry: t("retry") },
+        labels: { empty: t("errorTitle"), forbidden: t("errorTitle"), error: t("errorTitle"), retry: t("retry") },
+        failedDescription: t("errorDescription"),
         words: {
             title: t("title"),
             name: t("name"),

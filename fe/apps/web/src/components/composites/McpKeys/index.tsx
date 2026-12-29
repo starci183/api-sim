@@ -34,10 +34,10 @@ export const McpKeys = (props: McpKeysProps): ReactElement => {
     return (
         <DataTable
             label={words.title}
-            phone="cards"
+            phone="list"
             isLoading={props.isLoading}
             columns={[
-                { id: "name", label: words.name, isRowHeader: true },
+                { id: "name", label: words.name, isRowHeader: true, isMultiline: true },
                 { id: "created", label: words.created },
                 { id: "lastUsed", label: words.lastUsed },
                 { id: "expires", label: words.expires },

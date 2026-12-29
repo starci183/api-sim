@@ -32,8 +32,7 @@ export const McpMakeDialog = (props: McpMakeDialogProps): ReactElement => (
                 label={props.label}
                 placeholder={props.placeholder}
                 value={props.name}
-                isInvalid={props.errorMessage !== ""}
-                errorMessage={props.errorMessage}
+                {...(props.errorMessage === "" ? {} : { isInvalid: true, errorMessage: props.errorMessage })}
                 autoFocus
                 onValueChange={props.onChange}
             />

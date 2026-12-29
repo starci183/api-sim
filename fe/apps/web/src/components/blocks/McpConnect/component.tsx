@@ -1,6 +1,7 @@
 import {
     AlertDialog,
     Button,
+    Cluster,
     EmptyNotice,
     PinnedActionBar,
     Section,
@@ -114,6 +115,7 @@ const Keys = ({ props, on }: PartProps): ReactElement => (
             slot={props.keys.slot}
             placeholder={BONES}
             labels={props.keys.labels}
+            failedCard={{ description: props.keys.failedDescription }}
             onRetry={on.retry}
             render={(rows, isLoading) => (
                 <McpKeys
@@ -135,7 +137,13 @@ const PinnedMake = ({ props, on }: PartProps): ReactElement => (
             <Text role="caption" tone="muted">
                 {props.head.note}
             </Text>
-            <Button variant="primary" width="fill" isDisabled={props.head.isDisabled} onPress={on.openMake}>
+            <Button
+                variant="primary"
+                width="fill"
+                startGlyph="plus"
+                isDisabled={props.head.isDisabled}
+                onPress={on.openMake}
+            >
                 {props.head.makeLabel}
             </Button>
         </Stack>
@@ -165,19 +173,24 @@ const Held = ({ props, on, isFull }: HeldProps): ReactElement => {
 
 const FirstRun = ({ props, on }: PartProps): ReactElement => (
     <Stack gap="section">
-        <Stack gap="row" align="center">
+        <Stack gap="row">
             <EmptyNotice
-                scope="page"
                 media={{ icon: ICON_SOURCES.key }}
                 message={props.firstRun.title}
                 description={props.firstRun.description}
                 steps={[...props.firstRun.steps]}
-                {...(props.isPhone ? {} : { actionLabel: props.head.makeLabel, onAction: on.openMake })}
             />
             {props.isPhone ? null : (
-                <Text role="caption" tone="muted">
-                    {props.head.note}
-                </Text>
+                <Stack gap="inline" align="center">
+                    <Cluster gap="identity" justify="center">
+                        <Button variant="primary" startGlyph="plus" onPress={on.openMake}>
+                            {props.head.makeLabel}
+                        </Button>
+                    </Cluster>
+                    <Text role="caption" tone="muted">
+                        {props.head.note}
+                    </Text>
+                </Stack>
             )}
         </Stack>
         {props.isPhone ? <PinnedMake props={props} on={on} /> : null}

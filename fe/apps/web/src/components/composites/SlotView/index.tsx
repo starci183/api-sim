@@ -9,6 +9,11 @@ interface FailedPage {
     readonly reason: "failed" | "offline"
 }
 
+/** A region whose failure stands on a card of its own, with what still holds under the message. */
+interface FailedCard {
+    readonly description: string
+}
+
 /** A read that carries its whole page, and what stands there before there is anything. */
 interface EmptyPage {
     readonly icon: IconSource
@@ -27,6 +32,8 @@ type SlotViewProps<T> = {
     readonly onRetry?: () => void
     /** Set when the read carries the whole page: its failure then takes the page's place. */
     readonly failedPage?: FailedPage
+    /** Set when the region's failure stands on a card with a second line. */
+    readonly failedCard?: FailedCard
     /** Set when the empty read takes the page's place, with the way to fill it; the message is `labels.empty`. */
     readonly emptyPage?: EmptyPage
     readonly render: (items: T, isLoading: boolean) => ReactNode
@@ -69,6 +76,9 @@ export const SlotView = <T,>(props: SlotViewProps<T>): ReactElement => {
             <EmptyNotice
                 isError
                 {...failurePlace(props.failedPage)}
+                {...(props.failedCard === undefined
+                    ? {}
+                    : { frame: "card", description: props.failedCard.description })}
                 message={labels.error}
                 actionLabel={labels.retry}
                 {...(props.onRetry === undefined ? {} : { onAction: props.onRetry })}
