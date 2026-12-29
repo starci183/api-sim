@@ -101,6 +101,11 @@ export class WebhookAttemptService {
 
     private async exchange(delivery: StoredDelivery, started: Date, empty: Exchange): Promise<Judged> {
         const { webhook } = this.registry.get(delivery.vendor)
+        if (!webhook)
+            return {
+                verdict: failed("refused", false),
+                sent: { ...empty, responseBody: "This vendor sends no webhooks." },
+            }
         const allowed = await this.address.check(delivery.url)
         if (!allowed.ok) {
             const verdict = allowed.unresolvable

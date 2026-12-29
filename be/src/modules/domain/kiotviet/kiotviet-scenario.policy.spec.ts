@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { member } from "@tests/fixtures/builders/kiotviet.builder"
 import { openStory, storyProviders, type StoryStage } from "@tests/fixtures/builders/story.builder"
 import { KIOTVIET_SCENARIOS } from "./kiotviet-scenario.templates"
 import { KIOTVIET_VENDOR } from "./kiotviet-vendor.policy"
@@ -21,7 +22,8 @@ const build = async () => {
 /** Registers an address for every kind of event the stories send, the way an app does. */
 const register = async (story: StoryStage): Promise<void> => {
     const store = story.at("kiotviet")
-    const { clientId = "", clientSecret = "", retailer = "" } = store?.settings.values ?? {}
+    const { clientId = "", clientSecret = "" } = store?.settings.values ?? {}
+    const retailer = String(member(member(store?.state, "front"), "retailer"))
     const token = await store?.call("POST", "/connect/token", {
         form: {
             scopes: "PublicApi.Access",

@@ -18,7 +18,7 @@ export class VendorOriginsService {
     /** The port a vendor asks for; 0 when it takes a free one. */
     portFor(id: string): number {
         const base = this.options.vendorBasePort
-        return base === 0 ? 0 : base + this.registry.get(id).portOffset
+        return base === 0 ? 0 : base + (this.registry.get(id).portOffset ?? 0)
     }
 
     /** Records the port a vendor got. */
@@ -26,8 +26,9 @@ export class VendorOriginsService {
         this.bound.set(id, port)
     }
 
-    /** `https://<vendor>.<domain>` behind an ingress, else `http://<public host>:<port>`. */
+    /** `https://<vendor>.<domain>` behind an ingress, else `http://<public host>:<port>`; empty for a vendor without a port. */
     of(id: string): string {
+        if (this.registry.get(id).portOffset === null) return ""
         const host = vendorHost(id, this.options.vendorDomain)
         if (host !== null) return `https://${host}`
         return `http://${bracketed(this.options.publicHost)}:${this.bound.get(id) ?? this.portFor(id)}`
@@ -38,6 +39,7 @@ export class VendorOriginsService {
         return Object.fromEntries(
             this.registry
                 .all()
+                .filter((vendor) => vendor.portOffset !== null)
                 .flatMap((vendor) => vendor.realHosts.map((host) => [`https://${host}`, this.of(vendor.id)])),
         )
     }

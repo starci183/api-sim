@@ -25,7 +25,7 @@ describe("the store a request belongs to", () => {
         const { kiotvietOwns } = await build()
         const state = store()
         state.tokens = [{ value: "tok", expiresAt: "2026-01-16T00:00:00.000Z" }]
-        const connection = { state, settings: { webhookUrl: "", values: { clientId: "sim_kv_1" } } }
+        const connection = { state, place: null, settings: { webhookUrl: "", values: { clientId: "sim_kv_1" } } }
         const request = (path: string, body: string, authorization?: string) => ({
             method: "POST",
             path,

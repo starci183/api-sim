@@ -70,6 +70,7 @@ const product = ({ key, unit, onHand, ...good }: Good, at: string): KiotVietProd
 const furnished = (retailerId: number, now: Date): KiotVietStore => {
     const at = new Date(now.getTime() - 300 * DAY_MS).toISOString()
     return {
+        front: { name: "", logo: null, retailer: "", branch: "" },
         retailerId,
         tokens: [],
         reads: { since: now.toISOString(), count: 0 },

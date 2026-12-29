@@ -1,6 +1,6 @@
 import { phoneOf } from "./profile.policy"
-import type { ShopAccount, ShopBankAccount, SimulationShop } from "@modules/platform/simulation-vendor"
-import type { ShopAccountInput, ShopBankAccountInput, ShopInput } from "./shop-input.contracts"
+import type { ShopAccount, ShopBankAccount, ShopProfile, SimulationShop } from "@modules/platform/simulation-vendor"
+import type { ShopAccountInput, ShopBankAccountInput, ShopInput, ShopKeyed } from "./shop-input.contracts"
 import {
     accountsOf,
     holderOf,
@@ -49,7 +49,8 @@ const pictureOf = (value: string | null | undefined, current: string | null, kep
     return value === null ? null : (kept.get(value) ?? null)
 }
 
-const withAccount = (current: ShopAccount, input: ShopAccountInput, kept: KeptPictures): ShopAccount => ({
+/** The profile after an input: what is given is checked and replaced, the rest stays. */
+export const withProfile = (current: ShopProfile, input: ShopAccountInput, kept: KeptPictures): ShopProfile => ({
     name: input.name === undefined ? current.name : textOf("name", input.name),
     logo: pictureOf(input.logo, current.logo, kept),
     cover: pictureOf(input.cover, current.cover, kept),
@@ -60,6 +61,10 @@ const withAccount = (current: ShopAccount, input: ShopAccountInput, kept: KeptPi
     address: input.address === undefined ? current.address : textOf("address", input.address),
     followers: input.followers === undefined ? current.followers : followersOf(input.followers),
     verified: input.verified ?? current.verified,
+})
+
+const withAccount = (current: ShopAccount, input: ShopAccountInput, kept: KeptPictures): ShopAccount => ({
+    ...withProfile(current, input, kept),
     handle: input.handle === undefined ? current.handle : handleOf(input.handle),
 })
 
@@ -97,11 +102,17 @@ const bankAccountsOf = (
     return accounts
 }
 
+const isMap = <Value>(given: ShopKeyed<Value>): given is ReadonlyMap<string, Value> => given instanceof Map
+
+/** What stands under each key, whichever way it was given. */
+export const entriesOf = <Value>(given: ShopKeyed<Value>): ReadonlyArray<[string, Value]> =>
+    isMap(given) ? [...given] : Object.entries(given)
+
 /** Every picture an input brings, as its `data:` URL. */
 export const inputPictures = (input: ShopInput): Array<string> =>
-    SHOP_PLACES.flatMap((place) => [input[place]?.logo, input[place]?.cover]).filter(
-        (picture): picture is string => typeof picture === "string",
-    )
+    [...SHOP_PLACES.map((place) => input[place]), ...entriesOf(input.places ?? {}).map(([, account]) => account)]
+        .flatMap((account) => [account?.logo, account?.cover])
+        .filter((picture): picture is string => typeof picture === "string")
 
 /** The shop after `input`: what is given is checked and replaced at that place alone, the rest stays. */
 export const withShopInput = (current: SimulationShop, input: ShopInput, kept: KeptPictures): SimulationShop => {
@@ -121,6 +132,7 @@ export const newShop = (id: string, input: ShopInput, kept: KeptPictures): Simul
         id,
         name,
         accounts: accountsOf((place) => plainAccount(id, place, name)),
+        places: {},
         bankAccounts: [madeBankAccount(id, name)],
     }
     return withShopInput(start, input, kept)

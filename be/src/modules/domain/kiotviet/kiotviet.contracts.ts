@@ -258,8 +258,22 @@ export interface KiotVietReads {
     count: number
 }
 
+/** What the store shows of the shop, written from the shop's account at KiotViet. */
+export interface KiotVietFront {
+    /** The shop's name at KiotViet. */
+    readonly name: string
+    /** The id or address of the logo, or null for none. */
+    readonly logo: string | null
+    /** What an app sends in the Retailer header. */
+    readonly retailer: string
+    /** The name of the main branch. */
+    readonly branch: string
+}
+
 /** Everything one store keeps. */
 export interface KiotVietStore {
+    /** The shop's account, as the store shows it. */
+    front: KiotVietFront
     /** The number of the store. */
     readonly retailerId: number
     /** The tokens that were given. */

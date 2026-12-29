@@ -34,7 +34,7 @@ export class VendorSeedService {
             ]),
         )
         const state = vendor.seed(this.clock.now(), opening)
-        vendor.dress?.(state, opening.shop)
+        vendor.dress?.(state, opening.shop, opening.place)
         if (kept) vendor.keep?.(kept.state, state)
         return {
             state,

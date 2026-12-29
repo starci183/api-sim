@@ -13,7 +13,7 @@ export class LogRequest {
     /** One vendor. */
     @ApiPropertyOptional({ maxLength: ID_MAX }) @IsOptional() @IsString() @MaxLength(ID_MAX) readonly vendor?: string
 
-    /** One shop. */
+    /** One shop; `after`, `before` and the answer then count the lines of that shop alone. */
     @ApiPropertyOptional({ maxLength: ID_MAX }) @IsOptional() @IsString() @MaxLength(ID_MAX) readonly shop?: string
 
     /** One kind. */

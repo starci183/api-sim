@@ -682,7 +682,6 @@
     },
     "kiotviet": {
       "fields": {
-        "retailer": "Tên gian hàng (Retailer)",
         "clientId": "Client ID",
         "clientSecret": "Mã bảo mật (Client Secret)",
         "apiOn": "Cho phép gọi API",
@@ -2125,7 +2124,6 @@
           "clientSecret": "App dùng để lấy token."
         },
         "kiotviet": {
-          "retailer": "App gửi trong header Retailer.",
           "clientSecret": "App dùng để lấy token.",
           "apiOn": "Tắt thì mọi lời gọi nhận 401.",
           "allowOrders": "Tắt thì các lời gọi đơn đặt bị từ chối.",
@@ -2372,6 +2370,16 @@
           "handle": {
             "title": "Tên người dùng",
             "hint": "Kết thúc bằng bot"
+          }
+        },
+        "kiotviet": {
+          "retailer": {
+            "title": "Tên gian hàng (Retailer)",
+            "hint": "App gửi trong header Retailer."
+          },
+          "branch": {
+            "title": "Chi nhánh",
+            "hint": "Tên chi nhánh trung tâm"
           }
         }
       },

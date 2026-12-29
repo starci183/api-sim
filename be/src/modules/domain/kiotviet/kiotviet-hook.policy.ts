@@ -45,7 +45,7 @@ const SECRET_MIN = 8
 const isSecret = (secret: string): boolean =>
     /^[A-Za-z0-9+/]+={0,2}$/.test(secret) && Buffer.from(secret, "base64").length >= SECRET_MIN
 
-const register = (request: SimulationRequest, context: Context): SimulationResponse => {
+const register = async (request: SimulationRequest, context: Context): Promise<SimulationResponse> => {
     const read = kiotvietBody(request, webhookSchema)
     if ("refusal" in read) return read.refusal
     const { Type, Url, IsActive, Description, Secret } = read.body.Webhook
@@ -54,6 +54,8 @@ const register = (request: SimulationRequest, context: Context): SimulationRespo
     if (context.state.webhooks.some((hook) => hook.type === Type))
         return kiotvietError(400, "This type has a webhook already")
     if (Secret && !isSecret(Secret)) return kiotvietError(400, "Secret is 8 characters or more, Base64-encoded")
+    const refused = await context.checkWebhookUrl(Url)
+    if (refused !== null) return kiotvietError(400, refused)
     const hook: KiotVietRegistration = {
         id: String(context.nextNumber("webhook", FIRST_ID)),
         type: Type,

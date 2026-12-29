@@ -2,7 +2,7 @@ import { createSimulationHarness, simulationProviders } from "@tests/fixtures/bu
 import { KIOTVIET_VENDOR } from "./kiotviet-vendor.policy"
 import { Test } from "@nestjs/testing"
 import { createHmac } from "node:crypto"
-import { SECRET_TEXT, connectedHeaders, register } from "@tests/fixtures/builders/kiotviet.builder"
+import { SECRET_TEXT, connectedHeaders, member, parsedBody, register } from "@tests/fixtures/builders/kiotviet.builder"
 import { KIOTVIET_WEBHOOK } from "./kiotviet-webhook.policy"
 
 const SUBJECT: unique symbol = Symbol("kiotviet.webhook.policy")
@@ -78,7 +78,7 @@ describe("delivery", () => {
         expect(judged.map((verdict) => (verdict.ok ? "ok" : verdict.retry))).toEqual(["ok", true, false, false, true])
     })
 
-    it("tries three times with the same bytes when the app fails", async () => {
+    it("tries three times when the app fails, numbering each attempt", async () => {
         const sim = await build()
         const headers = await connectedHeaders(sim)
         await register(sim, headers, "customer.update")
@@ -90,7 +90,7 @@ describe("delivery", () => {
         await sim.forward(3_600_000)
 
         expect(sim.received).toHaveLength(3)
-        expect(new Set(sim.received.map((hook) => hook.body)).size).toBe(1)
+        expect(sim.received.map((hook) => member(parsedBody(hook.body), "Attempt"))).toEqual([1, 2, 3])
         await sim.close()
     })
 })

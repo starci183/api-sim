@@ -12,9 +12,10 @@ At the real KiotViet the store owner makes the keys under the store settings, **
 
 `POST /connect/token`, `Content-Type: application/x-www-form-urlencoded`, body `scopes=PublicApi.Access&grant_type=client_credentials&client_id=…&client_secret=…`. A token lives 24 hours; there is no refresh token. Every API call sends `Retailer: <store name>` and `Authorization: Bearer <token>`.
 
+The store name (the `Retailer` header, `tiemmau` by default) and the name of the main branch are the shop's account at KiotViet: one set for each shop, and no two shops hold the same store name.
+
 | Key                 | On screen               | Default   | Meaning                                                 |
 | ------------------- | ----------------------- | --------- | ------------------------------------------------------- |
-| `retailer`          | **Store name**          | `tiemmau` | The value of the `Retailer` header                      |
 | `clientId`          | **Client ID**           | generated | `sim_kv_…`                                              |
 | `clientSecret`      | **Client secret**       | generated | `sim_ks_…`                                              |
 | `apiOn`             | **API connection**      | `true`    | Off: no token is given and calls get 401                |
@@ -83,7 +84,7 @@ KiotViet does not publish the following; the simulator chose. A green test here 
 
 - **The signature**: whether the HMAC key is the decoded bytes or the Base64 text, whether the digest is hex or Base64, and whether it has a `sha256=` prefix. Hence the three settings. Capture one real delivery from a real store before relying on it.
 - The body and codes of errors (`responseStatus`), 429 after 5000 GET calls an hour per store, the errors of the token call.
-- At most two retries, after 1 and 10 minutes; a retry sends the same bytes, so `Attempt` stays 1.
+- At most two retries, after 1 and 10 minutes; `Attempt` counts 1, 2, 3 with the sends (how the real KiotViet counts is assumed).
 - `Action` is `<type>.<retailerId>`; the order status numbers (1 draft, 2 delivering, 3 done, 4 cancelled); the way times and array parameters are written.
 - A second registration of a type is refused.
 

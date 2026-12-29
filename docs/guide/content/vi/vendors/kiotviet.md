@@ -12,9 +12,10 @@ Với KiotViet thật, chủ gian hàng tự tạo khoá trong phần **Thiết 
 
 `POST /connect/token`, `Content-Type: application/x-www-form-urlencoded`, thân `scopes=PublicApi.Access&grant_type=client_credentials&client_id=…&client_secret=…`. Token sống 24 giờ, không có refresh token. Mọi lời gọi API gửi hai header `Retailer: <tên gian hàng>` và `Authorization: Bearer <token>`.
 
+Tên gian hàng (header `Retailer`, mặc định `tiemmau`) và tên chi nhánh trung tâm là tài khoản của cửa hàng ở KiotViet: mỗi cửa hàng một bộ, hai cửa hàng không trùng tên gian hàng.
+
 | Khoá                | Trên màn hình             | Mặc định  | Ý nghĩa                                                     |
 | ------------------- | ------------------------- | --------- | ----------------------------------------------------------- |
-| `retailer`          | **Tên gian hàng**         | `tiemmau` | Giá trị của header `Retailer`                               |
 | `clientId`          | **Client ID**             | sinh sẵn  | `sim_kv_…`                                                  |
 | `clientSecret`      | **Mã bảo mật**            | sinh sẵn  | `sim_ks_…`                                                  |
 | `apiOn`             | **Kết nối API**           | `true`    | Tắt thì không cấp token, lời gọi nhận 401                   |
@@ -83,7 +84,7 @@ KiotViet không công bố các điều sau, giả lập tự chọn. Đừng co
 
 - **Chữ ký**: khoá HMAC là byte hay chuỗi Base64, chữ ký viết hex hay Base64, có tiền tố `sha256=` hay không. Vì vậy có ba lựa chọn ở **Cấu hình**. Nên bắt một lần giao thật từ gian hàng thật trước khi dùng.
 - Thân và mã của lỗi (`responseStatus`), mã 429 khi quá 5000 lời gọi GET một giờ mỗi gian hàng, lỗi của lời gọi lấy token.
-- Gửi lại tối đa hai lần, sau 1 phút và 10 phút; lần gửi lại có đúng các byte cũ, nên `Attempt` luôn là 1.
+- Gửi lại tối đa hai lần, sau 1 phút và 10 phút; `Attempt` tăng 1, 2, 3 theo lần gửi (cách KiotViet thật đếm là giả định).
 - `Action` có dạng `<loại>.<retailerId>`; số trạng thái đơn đặt hàng (1 phiếu tạm, 2 đang giao, 3 hoàn thành, 4 đã huỷ); cách viết thời gian; cách viết tham số mảng.
 - Đăng ký trùng loại bị từ chối.
 

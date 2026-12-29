@@ -31,7 +31,7 @@ export const tokenForm = (sim: SimulationHarness): Record<string, string> => ({
 export const connectedHeaders = async (sim: SimulationHarness): Promise<Record<string, string>> => {
     const answer = await sim.call("POST", "/connect/token", { form: tokenForm(sim) })
     return {
-        retailer: sim.settings.values.retailer ?? "",
+        retailer: String(member(member(sim.state, "front"), "retailer")),
         authorization: `Bearer ${String(member(answer.json, "access_token"))}`,
     }
 }

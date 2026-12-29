@@ -1,6 +1,7 @@
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { appCredentialSettings } from "@modules/platform/simulation"
 import type { KiotVietStore } from "./kiotviet.contracts"
+import { KIOTVIET_ACCOUNT, kiotvietDress } from "./kiotviet-account.policy"
 import { KIOTVIET_ACTIONS } from "./kiotviet-action.policy"
 import { kiotvietNotFound, kiotvietServerError, kiotvietUnauthorized } from "./kiotviet-answer.policy"
 import { KIOTVIET_CATALOG_ROUTES } from "./kiotviet-catalog.policy"
@@ -20,13 +21,6 @@ export const KIOTVIET_VENDOR: SimulationVendor<KiotVietStore> = {
     portOffset: 6,
     realHosts: ["public.kiotapi.com", "id.kiotviet.vn"],
     settings: [
-        {
-            key: "retailer",
-            kind: "text",
-            identity: true,
-            initial: "tiemmau",
-            initialElsewhere: { prefix: "cuahang", digits: 6 },
-        },
         ...appCredentialSettings({ key: "clientId", prefix: "sim_kv_" }, { key: "clientSecret", prefix: "sim_ks_" }),
         { key: "apiOn", kind: "toggle", initial: "true" },
         { key: "allowOrders", kind: "toggle", initial: "true" },
@@ -34,6 +28,8 @@ export const KIOTVIET_VENDOR: SimulationVendor<KiotVietStore> = {
         { key: "signatureEncoding", kind: "choice", choices: ["hex", "base64"], initial: "hex" },
         { key: "signaturePrefix", kind: "toggle", initial: "true" },
     ],
+    account: KIOTVIET_ACCOUNT,
+    dress: kiotvietDress,
     webhook: KIOTVIET_WEBHOOK,
     webhookTried: kiotvietTried,
     routes: [

@@ -53,7 +53,7 @@ export const kiotvietRoute = (
     access: "token",
     handle: (request, context) => {
         const { values } = context.settings
-        const isStore = request.headers.retailer === values.retailer
+        const isStore = request.headers.retailer === context.place?.fields.retailer
         if (values.apiOn !== "true" || !isStore || !isLiving(request, context)) return kiotvietUnauthorized()
         if (method === "GET" && isOverLimit(context)) return kiotvietLimited()
         return work(request, context)

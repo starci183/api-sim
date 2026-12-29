@@ -231,7 +231,7 @@ const harnessOf = async (
     const { received, answer } = sender
     const own = [choice.shop, choice.account].filter((part) => part !== undefined)
     const webhookUrl = [`${RECEIVER_ORIGIN}/webhook`, ...own].join("/")
-    await setup.app(vendor.id, { webhookUrl }, choice)
+    if (vendor.webhook) await setup.app(vendor.id, { webhookUrl }, choice)
 
     return {
         shop,

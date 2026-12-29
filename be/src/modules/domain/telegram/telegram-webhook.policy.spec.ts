@@ -52,7 +52,7 @@ describe("the webhook of Telegram", () => {
         const { sim } = await build()
         sim.reply(500)
         await sim.act("messages", { profileId: "p-an", text: "Chao" })
-        const waits = TELEGRAM_VENDOR.webhook.retryDelaysMs
+        const waits = TELEGRAM_VENDOR.webhook?.retryDelaysMs ?? []
 
         await waits.reduce(async (before, wait) => {
             await before

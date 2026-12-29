@@ -682,7 +682,6 @@
     },
     "kiotviet": {
       "fields": {
-        "retailer": "Store name (Retailer)",
         "clientId": "Client ID",
         "clientSecret": "Client secret",
         "apiOn": "Allow API calls",
@@ -2125,7 +2124,6 @@
           "clientSecret": "Your app gets its token with it."
         },
         "kiotviet": {
-          "retailer": "The app sends it in the Retailer header.",
           "clientSecret": "The app gets its token with it.",
           "apiOn": "When off, every call gets 401.",
           "allowOrders": "When off, the order calls are refused.",
@@ -2372,6 +2370,16 @@
           "handle": {
             "title": "Username",
             "hint": "Ends in bot"
+          }
+        },
+        "kiotviet": {
+          "retailer": {
+            "title": "Store name (Retailer)",
+            "hint": "The app sends it in the Retailer header."
+          },
+          "branch": {
+            "title": "Branch",
+            "hint": "The name of the main branch"
           }
         }
       },

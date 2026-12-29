@@ -39,7 +39,13 @@ export const KIOTVIET_WEBHOOK: SimulationWebhookPolicy = {
     retryDelaysMs: RETRY_DELAYS_MS,
     scheduleIsPublished: false,
     retriesUnreachable: true,
-    serialize: (payload) => Buffer.from(JSON.stringify(isRecord(payload) ? payload.body : payload)),
+    setBy: "call",
+    // each planned retry is a new attempt, and the body says which
+    serialize: (payload, attempt) => {
+        const body = isRecord(payload) ? payload.body : payload
+        const numbered = isRecord(body) && "Attempt" in body ? { ...body, Attempt: attempt } : body
+        return Buffer.from(JSON.stringify(numbered))
+    },
     sign,
     judge: ({ status }) =>
         status === 200 ? { ok: true } : { ok: false, failure: "status", retry: !STOPPING_STATUSES.has(status) },

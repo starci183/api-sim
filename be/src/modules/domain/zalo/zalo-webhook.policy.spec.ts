@@ -57,7 +57,7 @@ describe("the Zalo webhook", () => {
     it("sends the payload as compact JSON and retries a missed connection within the hour", async () => {
         const subject = await build()
 
-        expect(subject.serialize({ a: "x" }).toString("utf8")).toBe('{"a":"x"}')
+        expect(subject.serialize({ a: "x" }, 1).toString("utf8")).toBe('{"a":"x"}')
         expect(subject.retriesUnreachable).toBe(true)
         expect(subject.retryDelaysMs).toEqual([30_000, 300_000, 900_000, 1_800_000, 3_600_000])
     })
