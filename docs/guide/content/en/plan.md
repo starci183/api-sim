@@ -18,13 +18,12 @@ Nothing in this plan has been checked against a real vendor. Where vendor docume
 - Sign-up and sign-in with email and password. Sign-up signs you in at once.
 - Real pictures (JPEG or PNG, up to 1 MB) for Meta and Zalo customer messages.
 - A webhook allow list, and a [public mode](./server.md) with one host name per vendor.
-- Web screens: landing page, account pages, overview, profiles, log, and a settings tab per vendor.
+- Web screens: landing page, account pages, overview, profiles, log, access keys for AI clients, and for each vendor a page to try its actions and a settings tab. The vendor consent pages have allow and deny buttons.
 - This documentation site, in Vietnamese and English.
 
 ## What is not done
 
-- The vendor windows: transactions, chats, pages, calendar, videos and template messages.
-- Allow and deny buttons on the vendor consent pages. Use the `POST /_sim/<vendor>/<action>` calls instead.
+- Windows that look like the vendor's own: transactions, chats, pages, calendar, videos and template messages. The forms on the vendor page do these actions meanwhile.
 - Ending a Messenger subscription after an hour of failures, and a Zalo one when delivery keeps failing.
 - A log warning when a Google watch address uses plain HTTP.
 - Checking Zalo template messages against the newer ZBS Template Message documents.
@@ -50,10 +49,10 @@ These are required for every change.
 | Stage                            | Done                                                                           | Not done                                                                                                 |
 | -------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | 0. Common frame                  | Vendor ports, data store, log, clock, webhooks and retries, modes, control API | Rechecking the banner and layout criteria on a live run                                                  |
-| 1. SePay, Facebook and Instagram | API, webhooks, sign-in                                                         | Windows, consent buttons, screenshots, example app                                                       |
-| 2. Google                        | API, webhooks, sign-in                                                         | Calendar, Sheets and Drive screens                                                                       |
-| 3. TikTok                        | API, webhooks, sign-in                                                         | Screens                                                                                                  |
-| 4. Zalo                          | API, webhooks, permission, template messages                                   | Screens, ZBS documents                                                                                   |
+| 1. SePay, Facebook and Instagram | API, webhooks, sign-in, action forms, consent pages                            | Vendor windows, screenshots, example app                                                                 |
+| 2. Google                        | API, webhooks, sign-in, action forms, consent page                             | Calendar, Sheets and Drive windows                                                                       |
+| 3. TikTok                        | API, webhooks, sign-in, action forms, consent page                             | Vendor windows                                                                                           |
+| 4. Zalo                          | API, webhooks, permission, template messages, action forms, consent page       | Vendor windows, ZBS documents                                                                            |
 | 5. Next vendors                  |                                                                                | Not chosen. Candidates: payOS, VNPay, MoMo, GHN, GHTK, Telegram, email, KiotViet, Haravan, Sapo, YouTube |
 
 Publishing to npm is not planned for now.
