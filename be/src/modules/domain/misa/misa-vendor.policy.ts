@@ -25,8 +25,23 @@ export const MISA_VENDOR: SimulationVendor<MisaStore> = {
     routes: [MISA_TOKEN_ROUTE, ...MISA_CATALOGUE_ROUTES, ...MISA_VOUCHER_ROUTES, ...MISA_REPORT_ROUTES],
     actions: MISA_ACTIONS,
     seed: misaSeed,
-    dress: (state, shop) => {
-        state.companyName = shop.name
+    // the company of the books: its name is the shop's account at MISA, its code says which company an app speaks of
+    account: {
+        shows: [],
+        fields: [
+            {
+                key: "companyCode",
+                pattern: /^[A-Za-z0-9_-]{2,30}$/,
+                refusal: "A company code has 2 to 30 letters, digits, dashes or underscores.",
+                initial: "demoshop",
+                initialElsewhere: { prefix: "shop", digits: 6 },
+                identity: true,
+            },
+        ],
+    },
+    dress: (state, shop, place) => {
+        state.companyName = place?.name ?? shop.name
+        state.companyCode = place?.fields.companyCode ?? ""
     },
     // every call names its app in `ClientID`, the token call too
     owns: ({ headers }, { settings }) => matchesSecret(headers.clientid ?? "", settings.values.clientId ?? ""),

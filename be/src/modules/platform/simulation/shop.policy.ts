@@ -1,7 +1,12 @@
 import { numberFrom } from "@modules/platform/primitives"
 import { SAMPLE_SHOP_COPY } from "./messages/shop.messages"
-import { SEED_PROFILES } from "./profile.policy"
-import type { ShopAccount, ShopBankAccount, ShopPlace, SimulationShop } from "@modules/platform/simulation-vendor"
+import type {
+    ShopAccount,
+    ShopBankAccount,
+    ShopPlace,
+    ShopProfile,
+    SimulationShop,
+} from "@modules/platform/simulation-vendor"
 
 /** The places a shop has a profile at. */
 export const SHOP_PLACES: ReadonlyArray<ShopPlace> = ["facebook", "zalo", "tiktok", "google", "telegram"]
@@ -57,8 +62,8 @@ const HANDLES: Readonly<Record<ShopPlace, (id: string) => string>> = {
     google: () => "",
 }
 
-/** What a place shows of a shop nobody has set up there: the name and nothing else. */
-export const plainAccount = (shopId: string, place: ShopPlace, name: string): ShopAccount => ({
+/** What a customer sees of a shop nobody has set up: the name and nothing else. */
+export const plainProfile = (name: string): ShopProfile => ({
     name,
     logo: null,
     cover: null,
@@ -69,6 +74,11 @@ export const plainAccount = (shopId: string, place: ShopPlace, name: string): Sh
     address: "",
     followers: 0,
     verified: false,
+})
+
+/** What a place shows of a shop nobody has set up there. */
+export const plainAccount = (shopId: string, place: ShopPlace, name: string): ShopAccount => ({
+    ...plainProfile(name),
     handle: HANDLES[place](shopId),
 })
 
@@ -91,7 +101,6 @@ const SAMPLE_ACCOUNTS: Readonly<Record<ShopPlace, Partial<ShopAccount>>> = {
         verified: true,
     },
     tiktok: {
-        name: SEED_PROFILES[0]?.name ?? "",
         description: SAMPLE_SHOP_COPY.bio,
         followers: 1280,
         handle: "tiemmau",
@@ -108,6 +117,7 @@ export const SAMPLE_SHOP: SimulationShop = {
         ...plainAccount(SAMPLE_SHOP_ID, place, SAMPLE_SHOP_COPY.name),
         ...SAMPLE_ACCOUNTS[place],
     })),
+    places: {},
     bankAccounts: [
         {
             id: "1",

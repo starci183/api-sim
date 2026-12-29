@@ -49,6 +49,10 @@ export const MisaConnect = (props: MisaConnectProps): ReactElement => {
                                 <span>{ui("allow")}</span>
                             </label>
                             <span className="misa-field">
+                                <span>{ui("companyCode")}</span>
+                                <span className="misa-input">{data.companyCode}</span>
+                            </span>
+                            <span className="misa-field">
                                 <span>{ui("code")}</span>
                                 <span className="misa-input">{MASKED}</span>
                             </span>

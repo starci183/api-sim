@@ -31,6 +31,7 @@ const ENTRY = z.object({ id: z.string(), name: z.string(), data: z.record(z.stri
 
 const STATE = z.object({
     companyName: TEXT,
+    companyCode: TEXT,
     connected: z.boolean(),
     requests: z.array(
         z.object({
@@ -108,6 +109,7 @@ export const misaStateOf = (data: unknown): MisaStateData | null => {
     const customers = state.objects.map((entry) => entryOf(entry, "account_object_code"))
     return {
         companyName: state.companyName,
+        companyCode: state.companyCode,
         connected: state.connected,
         requests: state.requests.map((request) => requestOf(request, customers, items)).toReversed(),
         customers: customers.toReversed(),

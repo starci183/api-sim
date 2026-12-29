@@ -35,3 +35,25 @@ describe("two shops at MISA AMIS", () => {
         expect(MISA_VENDOR.realHosts).toEqual(["developer.misa.vn"])
     })
 })
+
+describe("the company of a shop at MISA AMIS", () => {
+    it("gives two shops two names and two codes, and no call crosses over", async () => {
+        const moduleRef = await Test.createTestingModule({ providers: misaProviders() }).compile()
+        const vendor = moduleRef.get<typeof MISA_VENDOR>(MISA_SUBJECT)
+        const first = await misaSimulation(moduleRef, vendor)
+        const second = await first.openShop({ name: "Second" })
+
+        const [one, two] = [await misaApp(first), await misaApp(second)]
+        const books = [first.state, second.state]
+        const foreign = await first.call("POST", "/apis/amiskt/v1/get_dictionary", {
+            headers: { ...one.headers, "x-misa-accesstoken": String(two.headers["x-misa-accesstoken"]) },
+            json: { data_type: 1 },
+        })
+
+        expect(new Set(books.map((each) => at(each, "companyName"))).size).toBe(2)
+        expect(new Set(books.map((each) => at(each, "companyCode"))).size).toBe(2)
+        expect(at(books[0], "companyCode")).toBe("demoshop")
+        expect(at(foreign.json, "ErrorCode")).toBe("InvalidAccessToken")
+        await first.close()
+    })
+})

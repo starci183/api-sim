@@ -1,4 +1,3 @@
-import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
 import {
@@ -7,6 +6,9 @@ import {
     type SimulationHarness,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
+
+/** The name of the built-in shop, not that of the played person who signs in. */
+const SHOP_NAME: unknown = expect.stringMatching(/^Ti.m M.u$/)
 
 const SUBJECT: unique symbol = Symbol("tiktok.vendor.policy")
 
@@ -59,7 +61,7 @@ describe("the display API", () => {
         const videos = await sim.call("POST", "/v2/video/list/?fields=id", { headers: bearer(token), json: {} })
 
         expect(basic.json).toMatchObject({
-            data: { user: { open_id: at(token, "open_id"), display_name: SEED_NAMES["p-an"] } },
+            data: { user: { open_id: at(token, "open_id"), display_name: SHOP_NAME } },
             error: { code: "ok", message: "" },
         })
         expect([beyond.status, beyond.json]).toMatchObject([401, { error: { code: "scope_not_authorized" } }])

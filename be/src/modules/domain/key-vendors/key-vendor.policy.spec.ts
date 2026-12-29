@@ -5,7 +5,7 @@ import { EZCLOUD_VENDOR, IPOS_VENDOR, keyVendor } from "./key-vendor.policy"
 const SUBJECT: unique symbol = Symbol("key.vendor")
 
 const simulation = async () => {
-    const vendor = keyVendor("keys", "Keys", 0)
+    const vendor = keyVendor("keys", "Keys")
     const moduleRef = await Test.createTestingModule({
         providers: [{ provide: SUBJECT, useFactory: () => vendor }, ...simulationProviders(vendor)],
     }).compile()
@@ -33,13 +33,8 @@ describe("a vendor that publishes no API", () => {
         await sim.close()
     })
 
-    it("answers no call", async () => {
-        const sim = await simulation()
-
-        const answer = await sim.call("GET", "/anything")
-
-        expect(answer.status).toBe(404)
-        await sim.close()
+    it("has no port and no webhook", () => {
+        expect([EZCLOUD_VENDOR.portOffset, IPOS_VENDOR.webhook]).toEqual([null, null])
     })
 
     it("is ezCloud and iPOS.vn", () => {

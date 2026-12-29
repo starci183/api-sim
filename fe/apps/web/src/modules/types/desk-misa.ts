@@ -44,6 +44,7 @@ export interface MisaEntryRecord {
 /** The books as the MISA skin draws them. */
 export interface MisaStateData {
     readonly companyName: string
+    readonly companyCode: string
     readonly connected: boolean
     readonly requests: ReadonlyArray<MisaRequestRecord>
     readonly customers: ReadonlyArray<MisaEntryRecord>

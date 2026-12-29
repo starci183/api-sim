@@ -9,24 +9,16 @@ const nothing = (): SimulationResponse => ({ status: 404, json: { error: "api-si
  * A vendor that publishes no API: each shop keeps an API key id and secret for it, both typed by the person. There is no
  * route, no webhook, no action and no sample; the two fields are the simulator's assumption.
  */
-export const keyVendor = (id: string, title: string, portOffset: number): SimulationVendor<KeyStore> => ({
+export const keyVendor = (id: string, title: string): SimulationVendor<KeyStore> => ({
     id,
     title,
-    portOffset,
+    portOffset: null,
     realHosts: [],
     settings: [
         { key: "apiKeyId", kind: "text", initial: "" },
         { key: "apiKeySecret", kind: "secret", initial: "" },
     ],
-    webhook: {
-        timeoutMs: 1,
-        retryDelaysMs: [],
-        scheduleIsPublished: false,
-        retriesUnreachable: false,
-        serialize: () => Buffer.alloc(0),
-        sign: () => ({ headers: {}, signedText: null }),
-        judge: () => ({ ok: true }),
-    },
+    webhook: null,
     routes: [],
     actions: [],
     seed: () => ({}),
@@ -38,7 +30,7 @@ export const keyVendor = (id: string, title: string, portOffset: number): Simula
 })
 
 /** ezCloud, the hotel software. */
-export const EZCLOUD_VENDOR: SimulationVendor<KeyStore> = keyVendor("ezcloud", "ezCloud", 26)
+export const EZCLOUD_VENDOR: SimulationVendor<KeyStore> = keyVendor("ezcloud", "ezCloud")
 
 /** iPOS.vn, the sales software. */
-export const IPOS_VENDOR: SimulationVendor<KeyStore> = keyVendor("ipos", "iPOS.vn", 27)
+export const IPOS_VENDOR: SimulationVendor<KeyStore> = keyVendor("ipos", "iPOS.vn")

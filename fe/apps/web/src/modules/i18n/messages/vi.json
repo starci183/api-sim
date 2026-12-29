@@ -2335,6 +2335,14 @@
             "title": "Tên người dùng",
             "hint": "Kết thúc bằng bot"
           }
+        },
+        "misa": {
+          "name": {
+            "title": "Tên công ty"
+          },
+          "companyCode": {
+            "title": "Mã công ty"
+          }
         }
       },
       "change": "Đổi",
@@ -2512,7 +2520,8 @@
           "state_waiting": "Chưa lập",
           "state_booked": "Đã lập",
           "state_failed": "Không thành công",
-          "openApi": "Open API"
+          "openApi": "Open API",
+          "companyCode": "Mã công ty"
         }
       },
       "kinds": "Loại bản ghi",

@@ -6,6 +6,7 @@ import { clockOwner, shopOfConnection } from "./connection.policy"
 import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { pictureUrl } from "./shop-picture.policy"
+import { placeOf } from "./shop-places.policy"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
@@ -38,6 +39,9 @@ export class SimulationContextsService {
             get shop() {
                 return store.shop(shopId)
             },
+            get place() {
+                return placeOf(store.shop(shopId), vendorId)
+            },
             state: record.state,
             get settings() {
                 return store.vendor(vendorId, connection).settings
@@ -57,6 +61,7 @@ export class SimulationContextsService {
             },
             emit: (event) => webhooks.emit(vendorId, event, connection),
             pointWebhook: (target) => webhooks.point(vendorId, target, connection),
+            checkWebhookUrl: (url) => webhooks.refusal(url),
             dropRetries: () => webhooks.dropRetries(vendorId, connection),
             recordCall: (line) => webhooks.recordCall(vendorId, line, connection),
             waitFor: async (timeoutMs, resume) => {

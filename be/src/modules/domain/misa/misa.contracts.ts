@@ -113,6 +113,8 @@ export interface MisaCallback {
 export interface MisaStore {
     /** The name of the company the books belong to: the shop's. */
     companyName: string
+    /** The code of that company, as the shop set it. */
+    companyCode: string
     /** False once the administrator cut the connection in AMIS. */
     connected: boolean
     /** The next processing of a request fails. */

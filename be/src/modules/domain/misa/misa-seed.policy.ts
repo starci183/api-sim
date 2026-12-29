@@ -110,11 +110,12 @@ const emptied = (books: MisaStore, seeding: Seeding, shopName: string): MisaStor
  * The books of a shop: three parties, three items, a warehouse and what is owed; a shop made by hand starts with none of
  * them. No app is connected.
  */
-export const misaSeed = (now: Date, { shop, content }: Opening): MisaStore => {
+export const misaSeed = (now: Date, { shop, place, content }: Opening): MisaStore => {
     const id = (key: string): string => misaGuid(shop.id, key)
     const seeding: Seeding = { id, at: new Date(now.getTime() - DAY_MS).toISOString(), branchId: id("branch") }
     const books: MisaStore = {
-        companyName: shop.name,
+        companyName: place?.name ?? shop.name,
+        companyCode: place?.fields.companyCode ?? "",
         connected: true,
         failNext: false,
         loseNext: false,
