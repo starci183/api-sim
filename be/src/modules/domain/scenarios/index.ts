@@ -6,6 +6,7 @@ export { ScenariosService } from "./scenarios.service"
 export type {
     ScenarioAt,
     ScenarioBook,
+    ScenarioConnection,
     ScenarioMoment,
     ScenarioOutcome,
     ScenarioRunView,

@@ -4,12 +4,16 @@ import {
     AccessKeyCredentialsService,
     AccessKeysModule,
 } from "@modules/domain/access-keys"
+import { GOOGLE_SCENARIOS } from "@modules/domain/google"
 import { IdentityModule } from "@modules/domain/identity"
 import { McpModule } from "@modules/domain/mcp"
+import { META_SCENARIOS } from "@modules/domain/meta"
 import { LivenessModule } from "@modules/domain/liveness"
 import { ScenariosModule } from "@modules/domain/scenarios"
 import { SEPAY_SCENARIOS } from "@modules/domain/sepay"
 import { SignupAccessModule, SignupAdmissionService, type SignupAccessOptions } from "@modules/domain/signup-access"
+import { TELEGRAM_SCENARIOS } from "@modules/domain/telegram"
+import { TIKTOK_SCENARIOS } from "@modules/domain/tiktok"
 import { ZALO_SCENARIOS } from "@modules/domain/zalo"
 import type { VerifyAccessToken } from "@modules/integrations/passport"
 
@@ -28,7 +32,17 @@ export const domainModules = (
         externalAdmission: SignupAdmissionService,
     }),
     // The demo stories: one book for each vendor.
-    ScenariosModule.register({ isGlobal: true, books: [ZALO_SCENARIOS, SEPAY_SCENARIOS] }),
+    ScenariosModule.register({
+        isGlobal: true,
+        books: [
+            ZALO_SCENARIOS,
+            SEPAY_SCENARIOS,
+            META_SCENARIOS,
+            TELEGRAM_SCENARIOS,
+            GOOGLE_SCENARIOS,
+            TIKTOK_SCENARIOS,
+        ],
+    }),
     McpModule.register({ isGlobal: true }),
     LivenessModule.register({ isGlobal: true }),
     SignupAccessModule.register({ isGlobal: true, ...signupAccess, google }),

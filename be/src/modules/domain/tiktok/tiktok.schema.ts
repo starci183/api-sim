@@ -190,3 +190,20 @@ export const tiktokRevokeSchema: z.ZodType<TiktokRevokeBody> = z.strictObject({
         "x-sim-source": "grants.profileId",
     }),
 })
+
+/** The read body of `sample-publish`. */
+export interface TiktokSampleBody {
+    /** Whose account it goes to. */
+    readonly profileId: string
+    /** The caption. */
+    readonly title: string
+}
+
+/** The body of `sample-publish`. */
+export const tiktokSampleSchema: z.ZodType<TiktokSampleBody> = z.strictObject({
+    profileId: z.string().max(ID_MAX).meta({
+        description: "The person whose account the video goes to.",
+        "x-sim-source": "profiles",
+    }),
+    title: z.string().max(ID_MAX).meta({ description: "The caption of the sample." }),
+})

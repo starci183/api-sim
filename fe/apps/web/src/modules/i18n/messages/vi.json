@@ -842,6 +842,22 @@
         },
         "verify": {
           "label": "Xác minh webhook"
+        },
+        "sample-answer": {
+          "label": "Trả lời mẫu",
+          "role": "Máy giả lập, thay cho app",
+          "fields": {
+            "profileId": {
+              "label": "Gửi cho khách"
+            },
+            "platform": {
+              "label": "Nơi trả lời"
+            },
+            "commentId": {
+              "label": "Dưới bình luận",
+              "none": "Không, nhắn riêng cho khách"
+            }
+          }
         }
       },
       "google": {
@@ -900,6 +916,15 @@
         "reviews-delete": {
           "label": "Xoá đánh giá",
           "role": "Khách của địa điểm"
+        },
+        "sample-answer": {
+          "label": "Trả lời mẫu",
+          "role": "Máy giả lập, thay cho app",
+          "fields": {
+            "profileId": {
+              "label": "Đánh giá của khách"
+            }
+          }
         }
       },
       "tiktok": {
@@ -915,6 +940,18 @@
           "fields": {
             "profileId": {
               "label": "Người rút quyền"
+            }
+          }
+        },
+        "sample-publish": {
+          "label": "Đăng video mẫu",
+          "role": "Máy giả lập, thay cho app",
+          "fields": {
+            "profileId": {
+              "label": "Tài khoản đăng"
+            },
+            "title": {
+              "label": "Lời của video"
             }
           }
         }
@@ -1043,6 +1080,19 @@
                 "true": "Chặn",
                 "false": "Bỏ chặn"
               }
+            }
+          }
+        },
+        "sample-answer": {
+          "label": "Trả lời mẫu",
+          "role": "Máy giả lập, thay cho app",
+          "fields": {
+            "profileId": {
+              "label": "Gửi cho khách"
+            },
+            "buttons": {
+              "label": "Nút dưới tin",
+              "hint": "Mỗi nút một dòng."
             }
           }
         }

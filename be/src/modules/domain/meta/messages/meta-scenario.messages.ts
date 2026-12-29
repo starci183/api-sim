@@ -1,0 +1,50 @@
+/** The words of the stories at Facebook and Instagram: titles in both languages; what people write is Vietnamese, as the invented shop is. */
+export const META_SCENARIO_WORDS = {
+    takes: { vi: "App nhận tin của khách", en: "The app receives the customer's message" },
+    comment: {
+        title: { vi: "Bình luận dưới bài rồi nhắn tin riêng", en: "Comments on a post, then a private chat" },
+        summary: {
+            vi: "Khách hỏi giá dưới bài viết. App nhắn riêng cho khách trên Messenger, khách hỏi tiếp về ship.",
+            en: "A customer asks for the price under a post. The app writes to them privately on Messenger and they go on to ask about delivery.",
+        },
+        comments: { vi: "Khách bình luận hỏi giá", en: "The customer asks for the price in a comment" },
+        question: "Áo này giá bao nhiêu vậy shop?",
+        takes: { vi: "App nhận bình luận", en: "The app receives the comment" },
+        writes: { vi: "App nhắn riêng cho khách", en: "The app writes to the customer privately" },
+        private: "Chào bạn, áo này 350.000đ, còn đủ size S, M, L ạ. Bạn cần size nào để em giữ hàng?",
+        asks: { vi: "Khách hỏi tiếp trên Messenger", en: "The customer asks on in Messenger" },
+        delivery: "Size M nha. Ship về Đà Nẵng mấy ngày vậy ạ?",
+        replies: { vi: "App trả lời về giao hàng", en: "The app answers about delivery" },
+        days: "Dạ Đà Nẵng 2 đến 3 ngày là tới, phí ship 30.000đ ạ. Em lên đơn cho bạn nhé?",
+    },
+    instagram: {
+        title: { vi: "Hỏi giá trên Instagram", en: "Asks for the price on Instagram" },
+        summary: {
+            vi: "Khách nhắn tin cho tài khoản Instagram của tiệm hỏi giá váy, app báo giá, khách xin giữ hàng.",
+            en: "A customer messages the shop's Instagram account about a dress, the app quotes the price and the customer asks to have it kept.",
+        },
+        asks: { vi: "Khách hỏi giá váy", en: "The customer asks the price of a dress" },
+        question: "Váy hoa trong story hôm qua còn không shop, giá sao ạ?",
+        quotes: { vi: "App báo giá", en: "The app quotes the price" },
+        price: "Dạ váy hoa còn size S và M, giá 420.000đ ạ.",
+        keeps: { vi: "Khách xin giữ hàng", en: "The customer asks to have it kept" },
+        keep: "Giữ giúp mình size S nha, chiều mình ghé lấy",
+        confirms: { vi: "App xác nhận giữ hàng", en: "The app confirms" },
+        kept: "Em giữ cho bạn tới 20 giờ tối nay ạ. Địa chỉ tiệm có trong phần giới thiệu nhé.",
+    },
+    complaint: {
+        title: { vi: "Bình luận chê, được trả lời rồi sửa lại", en: "Complains, is answered, then rewrites" },
+        summary: {
+            vi: "Khách chê giao chậm ngay dưới bài viết. App trả lời công khai, khách nguôi giận và sửa lại bình luận.",
+            en: "A customer complains about a late delivery under a post. The app answers in public, the customer calms down and edits the comment.",
+        },
+        complains: { vi: "Khách chê dưới bài viết", en: "The customer complains under a post" },
+        bad: "Đặt 5 ngày chưa thấy hàng, nhắn tin không ai trả lời. Quá tệ!",
+        takes: { vi: "App nhận bình luận chê", en: "The app receives the complaint" },
+        answers: { vi: "App trả lời dưới bình luận", en: "The app answers under the comment" },
+        sorry: "Tiệm xin lỗi bạn vì giao trễ. Đơn của bạn sẽ tới trong hôm nay, tiệm gửi lại phí ship cho bạn nhé.",
+        edits: { vi: "Khách sửa lại bình luận", en: "The customer edits the comment" },
+        better: "Đã nhận được hàng, tiệm xử lý nhanh và có xin lỗi. Cảm ơn shop.",
+        learns: { vi: "App biết bình luận đã đổi", en: "The app learns that the comment changed" },
+    },
+} as const

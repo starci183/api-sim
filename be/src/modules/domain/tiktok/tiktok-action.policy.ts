@@ -3,8 +3,16 @@ import { TiktokError, TiktokErrorCode } from "./errors/tiktok.error"
 import type { TiktokState } from "./tiktok.contracts"
 import { accountOf } from "./tiktok-account.policy"
 import { completePublish, failPublish, isOpen } from "./tiktok-finish.policy"
+import { TIKTOK_MESSAGES } from "./messages/tiktok.messages"
+import { tiktokSamplePublish } from "./tiktok-sample.policy"
 import { tiktokEvent } from "./tiktok-webhook.policy"
-import { tiktokFinishSchema, tiktokRevokeSchema, tiktokSignInSchema, type TiktokReader } from "./tiktok.schema"
+import {
+    tiktokFinishSchema,
+    tiktokRevokeSchema,
+    tiktokSampleSchema,
+    tiktokSignInSchema,
+    type TiktokReader,
+} from "./tiktok.schema"
 import { TIKTOK_FAIL_REASONS } from "./tiktok.templates"
 
 // guess: the lifetime of a code is not documented
@@ -106,5 +114,12 @@ export const TIKTOK_ACTIONS: ReadonlyArray<SimulationAction<TiktokState>> = [
         input: tiktokRevokeSchema,
         example: { profileId: "the id of a profile that allowed the app" },
         run: revoke,
+    },
+    {
+        name: "sample-publish",
+        summary: "The simulator publishes a sample video in the place of an app; only while no app is connected.",
+        input: tiktokSampleSchema,
+        example: { profileId: "p-an", title: TIKTOK_MESSAGES.vi["seed.videoPacking"] ?? "" },
+        run: tiktokSamplePublish,
     },
 ]

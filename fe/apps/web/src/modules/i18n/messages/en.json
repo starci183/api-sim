@@ -842,6 +842,22 @@
         },
         "verify": {
           "label": "Verify the webhook"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            },
+            "platform": {
+              "label": "Where"
+            },
+            "commentId": {
+              "label": "Under a comment",
+              "none": "None, a private message"
+            }
+          }
         }
       },
       "google": {
@@ -900,6 +916,15 @@
         "reviews-delete": {
           "label": "Delete a review",
           "role": "Customer of the location"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "Review of the customer"
+            }
+          }
         }
       },
       "tiktok": {
@@ -915,6 +940,18 @@
           "fields": {
             "profileId": {
               "label": "Who revokes"
+            }
+          }
+        },
+        "sample-publish": {
+          "label": "Publish a sample video",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "Account it goes to"
+            },
+            "title": {
+              "label": "Caption"
             }
           }
         }
@@ -1043,6 +1080,19 @@
                 "true": "Block",
                 "false": "Unblock"
               }
+            }
+          }
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            },
+            "buttons": {
+              "label": "Buttons under it",
+              "hint": "One button on each line."
             }
           }
         }

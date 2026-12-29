@@ -222,7 +222,7 @@ const VENDORS = [
         list: "META_ACTIONS",
         seedFile: "seed.policy.ts",
         seed: "metaSeed",
-        count: 10,
+        count: 11,
     },
     {
         id: "google",
@@ -230,7 +230,7 @@ const VENDORS = [
         list: "GOOGLE_ACTIONS",
         seedFile: "google-seed.policy.ts",
         seed: "googleSeed",
-        count: 8,
+        count: 9,
     },
     {
         id: "tiktok",
@@ -238,7 +238,7 @@ const VENDORS = [
         list: "TIKTOK_ACTIONS",
         seedFile: "tiktok-seed.policy.ts",
         seed: "tiktokSeed",
-        count: 3,
+        count: 4,
     },
     {
         id: "zalo",
@@ -254,7 +254,7 @@ const VENDORS = [
         list: "TELEGRAM_ACTIONS",
         seedFile: "telegram-seed.policy.ts",
         seed: "telegramSeed",
-        count: 5,
+        count: 6,
     },
 ]
 
@@ -373,8 +373,12 @@ const NEEDS_THE_APP = new Set([
     "zalo.template-delivered",
 ])
 
-/** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it. */
-const DONE_BY: ReadonlyMap<string, string> = new Map([["google.reviews-delete", "p-binh"]])
+/** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it, and only a
+ * review that is there is answered. */
+const DONE_BY: ReadonlyMap<string, string> = new Map([
+    ["google.reviews-delete", "p-binh"],
+    ["google.sample-answer", "p-binh"],
+])
 for (const [id, entry] of real) {
     await test(`${id}: every id field offers what the vendor holds, and no example sentence is ever filled in`, () => {
         const fields = fieldsOf(entry.form)
