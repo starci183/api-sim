@@ -2451,6 +2451,16 @@
               }
             },
             "description": "Frames that say what changed; the reads hold what it is."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
           }
         },
         "security": [
