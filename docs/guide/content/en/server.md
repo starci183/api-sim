@@ -6,7 +6,6 @@ A public installation the development team shares. It runs on Docker Swarm and i
 | ------------------ | ----------------------------------- |
 | Screens            | `https://api-sim.starci.org`        |
 | Sign-in API | `https://api.api-sim.starci.org` |
-| Mailbox | `https://mail.api-sim.starci.org` |
 | This documentation | `https://doc.api-sim.starci.org`    |
 | SePay              | `https://sepay.api-sim.starci.org`  |
 | Meta               | `https://meta.api-sim.starci.org`   |
@@ -20,9 +19,9 @@ The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 
 - **Everybody on that server shares one set of simulation data.** Others can see what you create, switch modes or reset it.
 - **Never enter a real key or customer data.**
-- A new account must be confirmed from a mail in the server's mailbox, which has a password. The operator decides who gets in.
+- A new account works right after sign-up; there is no confirmation mail.
 - A script signs in at `https://api.api-sim.starci.org/auth/login` with `Origin: https://api-sim.starci.org`, then calls `https://api-sim.starci.org/_sim/...` with the token ([how](./control-api.md#sign-in-from-a-script)).
-- `AUTH_SIGNUP_ALLOWED` decides who may sign up.
+- Only `AUTH_SIGNUP_ALLOWED` decides who may sign up. The operator sets it.
 - Vendor endpoints only check the vendor's simulated token; they need no api-sim account.
 - Webhooks only reach hosts the operator lists. See [webhooks](./webhooks.md#which-hosts-may-receive).
 

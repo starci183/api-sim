@@ -15,7 +15,7 @@ Nothing in this plan has been checked against a real vendor. Where vendor docume
 - APIs, webhooks, retries and vendor sign-in for all five vendors.
 - Five modes, a clock that can be moved, a log, delivery replay and reset.
 - The [control API](./control-api.md) under `/_sim`. Every call except `health` needs an account.
-- Sign-up and sign-in with email and password, with confirmation mail.
+- Sign-up and sign-in with email and password. Sign-up signs you in at once, without a confirmation mail.
 - Real pictures (JPEG or PNG, up to 1 MB) for Meta and Zalo customer messages.
 - A webhook allow list, and a [public mode](./server.md) with one host name per vendor.
 - Web screens: landing page, account pages, overview, profiles, log, and a settings tab per vendor.

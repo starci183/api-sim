@@ -8,6 +8,7 @@ Lỗi của API điều khiển có dạng `{"code": ..., "kind": ..., "message"
 | `You need to sign in to do this.` / `Bạn cần đăng nhập để thực hiện thao tác này.` (401) | Gọi `/_sim` không có token hoặc token hết hạn | [Đăng nhập lại](./control-api.md#đăng-nhập-từ-script)       |
 | `The origin of the request is not allowed.`                                              | `POST /auth/login` thiếu `Origin`             | Thêm `-H 'Origin: http://localhost:4900'`                   |
 | `Địa chỉ này chưa được phép đăng ký.` / `This address may not sign up.`                  | `AUTH_SIGNUP_ALLOWED` không có email này      | Thêm email, hoặc bỏ biến                                    |
+| `Email này đã có tài khoản. Hãy đăng nhập, hoặc dùng email khác.` / `This email already has an account. Sign in, or use another email.` | Email đã được đăng ký | Đăng nhập, hoặc đăng ký bằng email khác |
 | `Unknown Host.`                                                                          | Gọi `/_sim` bằng tên máy lạ                   | Thêm tên vào `SIM_CONTROL_HOSTS`                            |
 | `Calls from another site are refused.`                                                   | Trang web khác gọi `/_sim` từ trình duyệt     | Gọi từ máy chủ hoặc dòng lệnh                               |
 | `This Origin may not call the control API.`                                              | `Origin` không phải địa chỉ web               | Đặt `SIM_UI_ORIGIN`                                         |

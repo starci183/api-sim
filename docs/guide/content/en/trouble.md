@@ -8,6 +8,7 @@ Control API errors look like `{"code": ..., "kind": ..., "message": ..., "params
 | `You need to sign in to do this.` (401)                                           | A `/_sim` call without a token, or an expired one  | [Sign in again](./control-api.md#sign-in-from-a-script)  |
 | `The origin of the request is not allowed.`                                       | `POST /auth/login` without `Origin`                | Add `-H 'Origin: http://localhost:4900'`                 |
 | `This address may not sign up.`                                                   | `AUTH_SIGNUP_ALLOWED` does not list this email     | Add it, or unset the key                                 |
+| `This email already has an account. Sign in, or use another email.` | Somebody signed up with this email before | Sign in, or sign up with another email |
 | `Unknown Host.`                                                                   | `/_sim` was called with an unknown host name       | Add it to `SIM_CONTROL_HOSTS`                            |
 | `Calls from another site are refused.`                                            | Another web page called `/_sim` from a browser     | Call from a server or the command line                   |
 | `This Origin may not call the control API.`                                       | The `Origin` is not the web app                    | Set `SIM_UI_ORIGIN`                                      |

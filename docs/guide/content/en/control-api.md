@@ -26,7 +26,7 @@ The actions are listed on each vendor page.
 
 ## Sign in from a script
 
-You need an account with a confirmed email ([how](./start.md#sign-up-and-sign-in)). Put the email and password in environment variables such as `SIM_EMAIL` and `SIM_PASSWORD` (your names); never commit them.
+You need an account ([how](./start.md#sign-up-and-sign-in)). Put the email and password in environment variables such as `SIM_EMAIL` and `SIM_PASSWORD` (your names); never commit them.
 
 ```sh
 TOKEN=$(curl -s -X POST http://127.0.0.1:4901/auth/login \

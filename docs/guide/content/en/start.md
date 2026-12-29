@@ -45,8 +45,6 @@ Everything listens on `127.0.0.1`.
 | 4914       | TikTok                                                     |
 | 4915       | Zalo                                                       |
 | 4990       | PostgreSQL                                                 |
-| 4991       | Mail (SMTP)                                                |
-| 4992       | Mailpit, the test mailbox                                  |
 | 4993, 4994 | Storage and its console                                    |
 
 Every `/_sim` call except `/_sim/health` needs the token of an account (see the [control API](./control-api.md#sign-in-from-a-script)). The vendor ports need no api-sim account, so do not expose them to an outside network.
@@ -55,9 +53,11 @@ Every `/_sim` call except `/_sim/health` needs the token of an account (see the 
 
 1. Open <http://localhost:4900>, press the button that opens the tool to reach sign-in, then choose sign up.
 2. Enter an email and a password (at least 8 characters). This account belongs to api-sim only, so use a password you use nowhere else.
-3. Open Mailpit at <http://127.0.0.1:4992>. The confirmation mail is there; no mail leaves your machine.
-4. Follow the link in the mail, then press **Xác nhận email** (the screens are in Vietnamese; English is under `/en`).
-5. Sign in.
+3. Submit the form. The account works at once and you are signed in; there is no confirmation mail. The screens are in Vietnamese; English is under `/en`.
+
+- An email has one account. Signing up with it again is refused.
+- There is no forgotten password screen. If you lose the password, sign up with another email.
+- api-sim does not check that an email is yours. If the server offers Google sign-in and the real owner of the email comes in that way, the account is theirs: the password, the sessions and the access keys made before are revoked.
 
 `AUTH_SIGNUP_ALLOWED` limits who may sign up: empty means anyone, `none` closes sign-up, anything else is a comma-separated list of emails.
 

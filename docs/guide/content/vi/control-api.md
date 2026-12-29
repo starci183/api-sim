@@ -26,7 +26,7 @@ Danh sách hành động nằm ở trang của từng hãng.
 
 ## Đăng nhập từ script
 
-Bạn cần một tài khoản đã xác nhận email ([cách tạo](./start.md#đăng-ký-và-đăng-nhập)). Đặt email và mật khẩu vào biến môi trường `SIM_EMAIL`, `SIM_PASSWORD` (tên do bạn chọn), đừng ghi vào kho mã.
+Bạn cần một tài khoản ([cách tạo](./start.md#đăng-ký-và-đăng-nhập)). Đặt email và mật khẩu vào biến môi trường `SIM_EMAIL`, `SIM_PASSWORD` (tên do bạn chọn), đừng ghi vào kho mã.
 
 ```sh
 TOKEN=$(curl -s -X POST http://127.0.0.1:4901/auth/login \

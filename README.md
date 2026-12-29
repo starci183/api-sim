@@ -19,14 +19,14 @@ A local simulator of the SePay, Meta, Google, TikTok and Zalo APIs, with their w
 docker compose -f .starcistacks/dev/app/infra/compose/local.yaml up --build --wait
 ```
 
-Then open `http://127.0.0.1:4900`. Sign up, open the mail at `http://127.0.0.1:4992`, follow its link and sign in. `down` in place of `up --build --wait` stops it; `down --volumes` also erases its accounts, data and keys.
+Then open `http://127.0.0.1:4900`. Sign up with an email and a password: the account works at once, no mail is sent. `down` in place of `up --build --wait` stops it; `down --volumes` also erases its accounts, data and keys.
 
-| Port (127.0.0.1)             | What answers                                                 |
-| ---------------------------- | ------------------------------------------------------------ |
-| 4900                         | web screens                                                  |
-| 4901                         | API, and the control API under `/_sim`                       |
-| 4911 to 4915                 | the vendors: SePay, Meta, Google, TikTok, Zalo               |
-| 4990, 4991, 4992, 4993, 4994 | PostgreSQL, mail SMTP, mail screen, storage, storage console |
+| Port (127.0.0.1) | What answers                                   |
+| ---------------- | ---------------------------------------------- |
+| 4900             | web screens                                    |
+| 4901             | API, and the control API under `/_sim`         |
+| 4911 to 4915     | the vendors: SePay, Meta, Google, TikTok, Zalo |
+| 4990, 4993, 4994 | PostgreSQL, storage, storage console           |
 
 The control API needs an account, except `GET /_sim/health`. A test program signs in at `POST /auth/login` (header `Origin: http://localhost:4900`) and sends `Authorization: Bearer <accessToken>` with every call.
 
@@ -36,7 +36,7 @@ A webhook to an application on your computer goes to `host.docker.internal`. The
 
 ## Stack
 
-NestJS, Next.js, PostgreSQL, Mailpit and S3-compatible storage, run with Docker.
+NestJS, Next.js, PostgreSQL and S3-compatible storage, run with Docker.
 
 ## Repository layout
 
@@ -47,7 +47,7 @@ NestJS, Next.js, PostgreSQL, Mailpit and S3-compatible storage, run with Docker.
 
 ## Development
 
-Node 22.13 or newer, Docker, `sops` and `age`. The database, mail and storage run in Docker, the API and the web app natively, on the same ports:
+Node 22.13 or newer, Docker, `sops` and `age`. The database and storage run in Docker, the API and the web app natively, on the same ports:
 
 ```sh
 npm ci

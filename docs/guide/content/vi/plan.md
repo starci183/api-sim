@@ -82,13 +82,13 @@ Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor
 
 ### Đăng nhập và hồ sơ
 
-Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, thư xác nhận đọc ở hộp thư thử Mailpit chạy cùng trong Docker. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
+Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, đăng ký xong là vào được ngay, không có thư xác nhận. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
 
 Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký. Endpoint của các hãng chỉ kiểm token giả của hãng.
 
 ### Docker
 
-`docker compose up` chạy `api`, `web`, Postgres, Mailpit và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
+`docker compose up` chạy `api`, `web`, Postgres và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
 
 ### Lựa chọn kỹ thuật
 
@@ -187,7 +187,7 @@ Mỗi hãng có chế độ riêng. Đặt được "chỉ lần tới" hoặc "
 
 ## 5. Màn hình
 
-**Đã có:** trang giới thiệu công khai; đăng ký, xác nhận thư, đăng nhập, quên mật khẩu; trang tổng quan, hồ sơ, nhật ký; với mỗi hãng: tab cài đặt, bảng chế độ, tốc độ gửi lại, tua đồng hồ, nhật ký.
+**Đã có:** trang giới thiệu công khai; đăng ký, đăng nhập; trang tổng quan, hồ sơ, nhật ký; với mỗi hãng: tab cài đặt, bảng chế độ, tốc độ gửi lại, tua đồng hồ, nhật ký.
 
 **Chưa làm:** cửa sổ của từng hãng (giao dịch, chat, trang, lịch, video, tin mẫu) và nút cho phép hoặc từ chối trên các trang đăng nhập của hãng. Hiện làm những việc này bằng hành động `POST /_sim/<hãng>/<tên>`. Danh sách màn hình theo từng hãng ở các mục 8 đến 12 là kế hoạch.
 
