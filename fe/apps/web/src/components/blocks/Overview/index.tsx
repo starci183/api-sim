@@ -29,7 +29,6 @@ export const Overview = (): ReactElement => {
                         social: groups("social"),
                         sales: groups("sales"),
                         hotel: groups("hotel"),
-                        accounting: groups("accounting"),
                         crm: groups("crm"),
                     },
                     open: t("open"),

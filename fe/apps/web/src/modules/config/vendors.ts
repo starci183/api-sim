@@ -1,5 +1,5 @@
 /** The groups the vendors stand in, in the order every list of vendors shows them. */
-export const VENDOR_GROUP_IDS = ["social", "sales", "hotel", "accounting", "crm"] as const
+export const VENDOR_GROUP_IDS = ["social", "sales", "hotel", "crm"] as const
 
 /** One group of vendors: its words are `app.shell.groups.<id>`. */
 export type VendorGroupId = (typeof VENDOR_GROUP_IDS)[number]
@@ -45,7 +45,7 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     sepay: { name: "SePay", company: "SePay", group: "sales" },
     ipos: { name: "iPOS.vn", company: "iPOS.vn", group: "sales", keysOnly: true },
     ezcloud: { name: "ezCloud", company: "ezCloud", group: "hotel", keysOnly: true },
-    misa: { name: MISA_NAME, company: "MISA", group: "accounting" },
+    misa: { name: MISA_NAME, company: "MISA", group: "crm" },
     dynamics365: { name: "Dynamics 365", company: "Microsoft", group: "crm" },
 }
 

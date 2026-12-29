@@ -92,7 +92,6 @@
         "social": "Messaging and social",
         "sales": "Sales and payments",
         "hotel": "Hotels",
-        "accounting": "Accounting and CRM",
         "crm": "Accounting and CRM"
       },
       "collapse": "Shrink the menu",
@@ -2522,7 +2521,8 @@
           "state_failed": "Không thành công",
           "openApi": "Open API",
           "companyCode": "Mã công ty"
-        }
+        },
+        "accountant": "The accountant"
       },
       "kinds": "Kinds of record",
       "nothing": "No records yet",

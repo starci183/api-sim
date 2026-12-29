@@ -92,7 +92,6 @@
         "social": "Nhắn tin và mạng xã hội",
         "sales": "Bán hàng và thanh toán",
         "hotel": "Khách sạn",
-        "accounting": "Kế toán và CRM",
         "crm": "Kế toán và CRM"
       },
       "collapse": "Thu nhỏ menu",
@@ -2522,7 +2521,8 @@
           "state_failed": "Không thành công",
           "openApi": "Open API",
           "companyCode": "Mã công ty"
-        }
+        },
+        "accountant": "Kế toán viên"
       },
       "kinds": "Loại bản ghi",
       "nothing": "Chưa có bản ghi nào",
