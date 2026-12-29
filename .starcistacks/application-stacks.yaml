@@ -57,12 +57,6 @@ components:
     compose: infra/swarm/stack.yaml
     purpose: Serves the documentation site docs/guide, built from this repository.
     required: true
-  mailbox:
-    role: service
-    image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
-    compose: infra/swarm/stack.yaml
-    purpose: Keeps every mail of the app on the server behind a user and password; nothing is sent to the outside.
-    required: true
 # The database of every deployed unit runs in its own stack: a deploy makes the roles, gives core_app the sealed password and migrates inside the container.
 # No service is granted the member db-app; the api reads the same password inside core-db-url.
 database:
@@ -76,7 +70,7 @@ images:
   registry: {host: ghcr.io, visibility: public}
   jobs: [static-assets, docs]
 stacks:
-  app: {summary: "The app, its api with the simulated vendors, web, database, object store and mailbox."}
+  app: {summary: "The app, its api with the simulated vendors, web, database and object store."}
 environments:
   dev/app:
     status: supported
@@ -185,7 +179,6 @@ environments:
       web: {replicas: 1, port: 3000}
       db: {replicas: 1, port: 5432}
       storage: {replicas: 1, port: 9000}
-      mailbox: {replicas: 1, port: 8025}
       docs: {replicas: 1, port: 3000}
     runbook: README.md
     # Opt in to the server's shared monitoring stack (`starci vps up`, contexts/machine/monitoring/opt-in.yaml); absent, nothing changes.
@@ -219,7 +212,6 @@ environments:
         - {host: doc.api-sim.starci.org, service: docs, port: 3000}
         - {host: api.api-sim.starci.org, service: api, port: 3001}
         - {host: storage.api-sim.starci.org, service: storage, port: 9000}
-        - {host: mail.api-sim.starci.org, service: mailbox, port: 8025}
         - {host: sepay.api-sim.starci.org, service: api, port: 4911}
         - {host: meta.api-sim.starci.org, service: api, port: 4912}
         - {host: google.api-sim.starci.org, service: api, port: 4913}
@@ -230,7 +222,6 @@ environments:
       - {host: doc.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: api.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: storage.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
-      - {host: mail.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: sepay.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: meta.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: google.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
@@ -307,10 +298,6 @@ environments:
               - member: storage-access-key-id
               - member: storage-secret-access-key
               - member: sim-webhook-hosts
-          - service: mailbox
-            filePointers: true
-            from:
-              - member: mailbox-auth
           - service: db
             filePointers: true
             from:
