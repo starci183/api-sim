@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useCurrentProfile, useProfileEditor, useProfiles } from "@/hooks/sim"
+import { useCurrentProfile, useIsPhone, useProfileEditor, useProfiles } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
 import { PROFILE_COLORS, PROFILE_TONES } from "@/modules/config"
 import { navigation, safeNextPath } from "@/modules/routes"
@@ -55,6 +55,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
     const t = useTranslations("app.profiles")
     const labelsOf = useSlotLabels()
     const router = navigation.useRouter()
+    const isPhone = useIsPhone()
     const { profiles, slot, reload } = useProfiles()
     const current = useCurrentProfile()
     const pick = (id: string): void => {
@@ -68,7 +69,8 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
         read.map((profile) => ({
             id: profile.id,
             name: profile.name,
-            detail: `${profile.email} · ${profile.phone}`,
+            email: profile.email,
+            phone: profile.phone,
             soft: toneOf(profile).soft,
             ink: toneOf(profile).ink,
             isCurrent: profile.id === current.profile?.id,
@@ -79,6 +81,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
         <ProfileChooserBase
             props={{
                 words,
+                isPhone,
                 profiles: rows,
                 labels: { ...labelsOf(t("empty")), error: t("failed") },
                 isChoosingFirst: current.isReady && current.profile === undefined,

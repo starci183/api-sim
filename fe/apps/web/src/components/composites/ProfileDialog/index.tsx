@@ -44,6 +44,8 @@ type ProfileDialogProps = {
     readonly words: ProfileDialogWords
     readonly colorOptions: ReadonlyArray<ProfileColorOption>
     readonly isPending: boolean
+    /** On a phone the footer's buttons stack, the primary one first. */
+    readonly isPhone: boolean
     /** The sentence of a save the server refused; an empty string when there is none. */
     readonly problem: string
     readonly onChange: (key: string, value: string) => void
@@ -60,6 +62,32 @@ interface FieldFault {
 const invalidOf = (input: ProfileDialogInput): FieldFault =>
     input.errorMessage ? { errorMessage: input.errorMessage, isInvalid: true } : {}
 
+/** What the dialog's footer draws. */
+type FooterProps = Pick<ProfileDialogProps, "words" | "isPending" | "isPhone" | "onSave" | "onClose"> & {
+    readonly isEditing: boolean
+}
+
+/** Saving, and dropping the changes of a person being edited. */
+const Footer = (props: FooterProps): ReactElement => {
+    const { words } = props
+    const discard = props.isEditing ? (
+        <Button variant="border" onPress={props.onClose}>
+            {words.discard}
+        </Button>
+    ) : null
+    const save = (
+        <Button variant="primary" onPress={props.onSave} isPending={props.isPending}>
+            {props.isEditing ? words.editSave : words.createSave}
+        </Button>
+    )
+    return (
+        <>
+            {props.isPhone ? save : discard}
+            {props.isPhone ? discard : save}
+        </>
+    )
+}
+
 /** Making or changing one played person, over the screen it was asked from. There is no password. */
 export const ProfileDialog = (props: ProfileDialogProps): ReactElement => {
     const { form, words } = props
@@ -70,16 +98,14 @@ export const ProfileDialog = (props: ProfileDialogProps): ReactElement => {
             onOpenChange={(isOpen) => (isOpen ? undefined : props.onClose())}
             closeLabel={words.close}
             footer={
-                <>
-                    {form?.isEditing ? (
-                        <Button variant="border" onPress={props.onClose}>
-                            {words.discard}
-                        </Button>
-                    ) : null}
-                    <Button variant="primary" onPress={props.onSave} isPending={props.isPending}>
-                        {form?.isEditing ? words.editSave : words.createSave}
-                    </Button>
-                </>
+                <Footer
+                    words={words}
+                    isEditing={form?.isEditing === true}
+                    isPending={props.isPending}
+                    isPhone={props.isPhone}
+                    onSave={props.onSave}
+                    onClose={props.onClose}
+                />
             }
         >
             {form === null ? null : (

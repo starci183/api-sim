@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { appNameOf, useConsent, useProfileEditor, type Consent } from "@/hooks/sim"
+import { appNameOf, useConsent, useIsPhone, useProfileEditor, type Consent } from "@/hooks/sim"
 import { CONSENT_VENDORS, PROFILE_COLORS, PROFILE_TONES, scopeKey, scopeName } from "@/modules/config"
 import { mapSlot } from "@/hooks/slot"
 import { APP_ROUTES } from "@/modules/routes"
@@ -103,6 +103,7 @@ const ticksOf = (
 /** The permission page of one vendor. No password, one-time code or card number is asked for. */
 export const ConsentCard = (props: ConsentCardProps): ReactElement => {
     const t = useTranslations("app.consent")
+    const isPhone = useIsPhone()
     const people = useTranslations("app.profiles")
     const brand = useTranslations("app.landing")("brand")
     const consent = useConsent(props.vendor, props.requestId)
@@ -131,6 +132,7 @@ export const ConsentCard = (props: ConsentCardProps): ReactElement => {
                     color: PROFILE_TONES[color].swatch,
                 })),
                 isPending: editor.isPending,
+                isPhone,
                 problem: editor.problem === null ? "" : people("saveFailed"),
             }}
             on={{

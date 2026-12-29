@@ -1,5 +1,6 @@
-import { CheckboxGroup, Stack, Text } from "@starci/grammar/common"
+import { CheckboxGroup, Cluster, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { Icon } from "@/components/leaves/Icon"
 
 /** One tick: a permission or a Page, with the vendor's own name under it. */
 export interface ConsentOption {
@@ -39,16 +40,18 @@ type ConsentTicksProps = {
 const optionsOf = (options: ReadonlyArray<ConsentOption>) =>
     options.map((option) => ({
         value: option.value,
-        label: option.label,
-        ...(option.detail === ""
-            ? {}
-            : {
-                  description: (
-                      <Text role="caption" tone="muted" mono>
-                          {option.detail}
-                      </Text>
-                  ),
-              }),
+        // The vendor's name is part of the label, so it stands close under it and on its edge.
+        label:
+            option.detail === "" ? (
+                option.label
+            ) : (
+                <Stack gap="identity">
+                    <Text>{option.label}</Text>
+                    <Text role="caption" tone="muted" mono>
+                        {option.detail}
+                    </Text>
+                </Stack>
+            ),
     }))
 
 /** The Pages and permissions the app asks for, all ticked until the person takes one away. */
@@ -89,12 +92,16 @@ export const ConsentTicks = (props: ConsentTicksProps): ReactElement => {
                 {...(isNoneTicked ? { errorMessage: words.noneTicked, isInvalid: true } : {})}
             />
             {props.isOffline ? (
-                <Stack gap="identity">
-                    <Text>{words.offline}</Text>
-                    <Text role="caption" tone="muted" mono>
-                        {words.offlineParameter}
-                    </Text>
-                </Stack>
+                // The clock takes the column of the boxes above, so the words stand on their labels' edge.
+                <Cluster gap="inline" align="start" wrap={false}>
+                    <Icon name="later" />
+                    <Stack gap="identity">
+                        <Text>{words.offline}</Text>
+                        <Text role="caption" tone="muted" mono>
+                            {words.offlineParameter}
+                        </Text>
+                    </Stack>
+                </Cluster>
             ) : null}
         </Stack>
     )

@@ -51,6 +51,8 @@ export interface ConsentCardView {
     readonly form: ProfileDialogForm | null
     readonly colorOptions: ReadonlyArray<ProfileColorOption>
     readonly isPending: boolean
+    /** On a phone the dialog's buttons stack, the primary one first. */
+    readonly isPhone: boolean
     readonly problem: string
 }
 
@@ -230,6 +232,7 @@ export const ConsentCardBase = (props: ConsentCardBaseProps): ReactElement => (
                 words={props.props.words}
                 colorOptions={props.props.colorOptions}
                 isPending={props.props.isPending}
+                isPhone={props.props.isPhone}
                 problem={props.props.problem}
                 onChange={props.on.change}
                 onSave={props.on.save}

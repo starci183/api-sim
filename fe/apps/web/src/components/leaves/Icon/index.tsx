@@ -5,6 +5,7 @@ import {
     CheckIcon,
     ChevronRightIcon,
     ClipboardDocumentIcon,
+    ClockIcon,
     DocumentTextIcon,
     EllipsisHorizontalIcon,
     HomeIcon,
@@ -29,6 +30,7 @@ type IconName =
     | "done"
     | "copy"
     | "key"
+    | "later"
 
 /** The glyph of each meaning, for a Grammar component that draws the icon itself. */
 export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
@@ -47,6 +49,8 @@ export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
     copy: ClipboardDocumentIcon,
     /** An access key. */
     key: KeyIcon,
+    /** It goes on after the person has left. */
+    later: ClockIcon,
 }
 
 /** Which glyph is drawn. */

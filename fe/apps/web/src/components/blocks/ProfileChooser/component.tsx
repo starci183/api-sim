@@ -2,10 +2,13 @@ import {
     Alert,
     AlertDialog,
     Button,
+    Cluster,
     EmptyNotice,
     Page,
+    PinnedActionBar,
     Section,
     Stack,
+    Text,
     type ActOutcome,
     type ListRowData,
 } from "@starci/grammar/common"
@@ -23,7 +26,8 @@ import type { DataSlot, SlotLabels } from "@/modules/types"
 export interface ChooserProfile {
     readonly id: string
     readonly name: string
-    readonly detail: string
+    readonly email: string
+    readonly phone: string
     /** The token of the avatar's plate. */
     readonly soft: `var(--${string})`
     /** The token of the avatar's letters. */
@@ -65,6 +69,8 @@ export interface ProfileChooserView {
     readonly isRemoving: boolean
     readonly isPending: boolean
     readonly problem: string
+    /** On a phone the row's command stands under its text and the page's command at the lower end. */
+    readonly isPhone: boolean
 }
 
 /** What the page reports. */
@@ -86,25 +92,54 @@ export type ProfileChooserBaseProps = {
     readonly on: ProfileChooserActions
 }
 
+/** What the line under the title needs. */
+type LeadProps = ProfileChooserBaseProps & { readonly hasCreate: boolean }
+
 /** The shape of the rows while the list is read. */
 const PLACEHOLDER: ReadonlyArray<ChooserProfile> = ["1", "2", "3", "4", "5"].map((id) => ({
     id,
     name: id,
-    detail: id,
+    email: id,
+    phone: id,
     soft: "var(--color-blue-100)",
     ink: "var(--color-blue-800)",
     isCurrent: false,
     menuLabel: id,
 }))
 
+/** The email and the phone of a row: one line on a wide screen, one under the other on a phone. */
+const detailOf = (email: string, phone: string, isPhone: boolean): ListRowData["description"] =>
+    isPhone ? (
+        <Stack gap="identity">
+            <Text tone="muted">{email}</Text>
+            <Text tone="muted">{phone}</Text>
+        </Stack>
+    ) : (
+        `${email} · ${phone}`
+    )
+
+/** The row's command: at the row's end on a wide screen, under the row's text on a phone. */
+const chooseOf = (label: string, choose: () => void, isPhone: boolean): Pick<ListRowData, "action" | "detail"> =>
+    isPhone
+        ? {
+              detail: (
+                  <Cluster gap="inline">
+                      <Button variant="border" onPress={choose}>
+                          {label}
+                      </Button>
+                  </Cluster>
+              ),
+          }
+        : { action: { label, press: choose, variant: "border" } }
+
 const rowOf = ({ props, on }: ProfileChooserBaseProps, profile: ChooserProfile, isOnly: boolean): ListRowData => ({
     id: profile.id,
     title: profile.name,
-    description: profile.detail,
+    description: detailOf(profile.email, profile.phone, props.isPhone),
     leading: { avatar: { name: profile.name, seed: profile.id, tone: { soft: profile.soft, ink: profile.ink } } },
     ...(profile.isCurrent
         ? { badges: [{ label: props.words.current, tone: "accent" }] }
-        : { action: { label: props.words.choose, press: () => on.choose(profile.id), variant: "border" } }),
+        : chooseOf(props.words.choose, () => on.choose(profile.id), props.isPhone)),
     menu: {
         label: profile.menuLabel,
         entries: [
@@ -131,14 +166,40 @@ const People = (props: ProfileChooserBaseProps): ReactElement => (
             <Section
                 kind="list"
                 title={props.props.words.title}
-                caption={props.props.words.shared}
                 count={profiles.length}
                 isLoading={isLoading}
+                // Between the head and the card: the sentence is read before the list it is about.
+                filter={
+                    <Text role="caption" tone="muted">
+                        {props.props.words.shared}
+                    </Text>
+                }
                 items={profiles.map((profile) => rowOf(props, profile, profiles.length === 1))}
                 empty={props.props.words.empty}
             />
         )}
     />
+)
+
+/** The line under the title with the command that makes a person beside it; on a phone the command is pinned below. */
+const Lead = ({ props, on, hasCreate }: LeadProps): ReactElement => (
+    <Cluster gap="row" justify="between" align="start" wrap={false}>
+        <Text tone="muted">{props.words.intro}</Text>
+        {hasCreate && !props.isPhone ? (
+            <Button variant="primary" onPress={on.create}>
+                {props.words.create}
+            </Button>
+        ) : null}
+    </Cluster>
+)
+
+/** The page's command at the lower edge of a phone, as on the connect page. */
+const PinnedCreate = ({ props, on }: ProfileChooserBaseProps): ReactElement => (
+    <PinnedActionBar label={props.words.create}>
+        <Button variant="primary" width="fill" onPress={on.create}>
+            {props.words.create}
+        </Button>
+    </PinnedActionBar>
 )
 
 /** The played people: choose who you are, and make, change or delete one. */
@@ -147,35 +208,25 @@ export const ProfileChooserBase = (props: ProfileChooserBaseProps): ReactElement
     const isNobody = "items" in view.profiles && view.profiles.items?.length === 0
     const hasCreate = !isNobody && view.profiles.isError !== true
     return (
-        <Page
-            header={{
-                title: view.words.pageTitle,
-                description: view.words.intro,
-                breadcrumbs: "root",
-                ...(hasCreate
-                    ? {
-                          actions: (
-                              <Button variant="primary" onPress={on.create}>
-                                  {view.words.create}
-                              </Button>
-                          ),
-                      }
-                    : {}),
-            }}
-            measure="reading"
-        >
-            <Stack gap="section">
-                {view.isChoosingFirst && !isNobody ? <Alert kind="callout" title={view.words.chooseFirst} /> : null}
-                {isNobody ? (
-                    <EmptyNotice message={view.words.empty} actionLabel={view.words.create} onAction={on.create} />
-                ) : (
-                    <People {...props} />
-                )}
+        <Page header={{ title: view.words.pageTitle, breadcrumbs: "root" }}>
+            {/* The outer column stands on the title's start edge; the inner one keeps its full width inside it. */}
+            <Stack gap="region" measure="reading" align="start">
+                <Stack gap="section" measure="reading">
+                    <Lead {...props} hasCreate={hasCreate} />
+                    {view.isChoosingFirst && !isNobody ? <Alert kind="callout" title={view.words.chooseFirst} /> : null}
+                    {isNobody ? (
+                        <EmptyNotice message={view.words.empty} actionLabel={view.words.create} onAction={on.create} />
+                    ) : (
+                        <People {...props} />
+                    )}
+                </Stack>
             </Stack>
+            {hasCreate && view.isPhone ? <PinnedCreate {...props} /> : null}
             <ProfileDialog
                 form={view.form}
                 words={view.words}
                 colorOptions={view.colorOptions}
+                isPhone={view.isPhone}
                 isPending={view.isPending}
                 problem={view.problem}
                 onChange={on.change}
