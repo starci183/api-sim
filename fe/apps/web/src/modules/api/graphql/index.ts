@@ -1,1 +1,1 @@
-export type { GraphQLResponse } from "./types"
+export type { GraphQLFailure, GraphQLResponse } from "./types"

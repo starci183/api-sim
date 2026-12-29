@@ -21,5 +21,5 @@ export {
     putRetrySpeed,
     readLogPage,
 } from "./rest"
-export type { GraphQLResponse } from "./graphql"
+export type { GraphQLFailure, GraphQLResponse } from "./graphql"
 export { deleteMcpKey, getMcpKeys, getSignInOptions, postMcpKey } from "./rest"

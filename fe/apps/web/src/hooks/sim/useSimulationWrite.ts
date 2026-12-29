@@ -1,6 +1,8 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useRef } from "react"
+import { NO_ANSWER } from "@/modules/config"
 import { useGraphQLWithToast } from "@/modules/toast"
 import { toProblem } from "./sim.shared"
 
@@ -16,8 +18,10 @@ export interface SimulationWrite<Answer> {
 /**
  * Runs writes to the simulator one at a time and says how they ended. A second press while one is on its way does
  * nothing: the lock is set before the page is drawn again, which a disabled button is not.
+ * A write whose answer was lost may have been carried out, so it is not said to have failed.
  */
 export const useSimulationWrite = (): (<Answer>(write: SimulationWrite<Answer>) => Promise<Answer | undefined>) => {
+    const t = useTranslations("app.toast")
     const withToast = useGraphQLWithToast()
     const isRunning = useRef(false)
     return async <Answer>(write: SimulationWrite<Answer>): Promise<Answer | undefined> => {
@@ -31,12 +35,14 @@ export const useSimulationWrite = (): (<Answer>(write: SimulationWrite<Answer>) 
                         (error: unknown) => {
                             const problem = toProblem(error)
                             const code = problem?.code ?? "unknown"
-                            return { success: false as const, error: code, kind: code, message: problem?.message ?? "" }
+                            const kind = code === NO_ANSWER ? "unavailable" : code
+                            return { success: false as const, error: code, kind, message: problem?.message ?? "" }
                         },
                     ),
                 {
                     showSuccessToast: write.done !== undefined,
                     errorMessage: write.failed,
+                    unanswered: { title: t("unansweredTitle"), description: t("unansweredDescription") },
                     ...(write.done === undefined ? {} : { successMessage: write.done }),
                 },
             )

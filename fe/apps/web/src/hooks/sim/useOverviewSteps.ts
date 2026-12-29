@@ -19,14 +19,14 @@ export const useOverviewSteps = (): ((
 
     return (progress, hasMainCommand) => {
         if (progress === undefined) return []
-        const { firstCall, webhookVendor, isTried } = progress
-        if (firstCall !== undefined && webhookVendor !== undefined && isTried) return []
-        const called: VendorId | undefined = VENDOR_IDS.find((id) => id === firstCall?.vendor)
+        const { latestCall, webhookVendor, isTried } = progress
+        if (latestCall !== undefined && webhookVendor !== undefined && isTried) return []
+        const called: VendorId | undefined = VENDOR_IDS.find((id) => id === latestCall?.vendor)
         const vendor = called ?? VENDOR_IDS[0]
         const time =
-            firstCall === undefined
+            latestCall === undefined
                 ? ""
-                : format.dateTime(new Date(firstCall.at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+                : format.dateTime(new Date(latestCall.at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
         const name = VENDOR_NAMES[vendor]
         const webhookAction = {
             label: t("webhook.action"),
@@ -47,7 +47,7 @@ export const useOverviewSteps = (): ((
                     called === undefined
                         ? t("address.open")
                         : t("address.done", { vendor: VENDOR_NAMES[called], time }),
-                isDone: firstCall !== undefined,
+                isDone: latestCall !== undefined,
                 action: null,
             },
             {

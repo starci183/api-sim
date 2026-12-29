@@ -31,7 +31,13 @@ export const useLogWords = (): LogWords => {
     const t = useTranslations("app.log")
     const format = useFormatter()
     const times: LogTimes = {
-        exact: (at) => format.dateTime(new Date(at), { timeStyle: "medium" }),
+        exact: (at) =>
+            format.dateTime(new Date(at), {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hourCycle: "h23",
+            }),
         short: (at) => format.dateTime(new Date(at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
         day: (at) => format.dateTime(new Date(at), { weekday: "long", day: "numeric", month: "numeric" }),
     }

@@ -1,10 +1,10 @@
 "use client"
 
 import { mapSlot, slotOfSwr } from "@/hooks/slot"
-import { useGetSimLogLineSwr, useGetSimLogSwr, useGetSimViewsSwr, usePostSimReplaySwr } from "@/hooks/swr"
+import { useGetSimLogLineSwr, useGetSimLogSwr, useGetSimViewsSwr } from "@/hooks/swr"
 import { VENDOR_IDS, type VendorId } from "@/modules/config"
 import type { DataSlot, SimulationDelivery, SimulationLogEntry, SimulationLogKind } from "@/modules/types"
-import { isAccepted } from "./sim.shared"
+import { useWebhookReplay } from "./useWebhookReplay"
 
 /** One line of the log with the webhook behind it. */
 export interface LoggedCall {
@@ -46,7 +46,7 @@ export const useSimulationLog = (ask: SimulationLogAsk): SimulationLogRead => {
     const isOutside = ask.line !== 0 && log.data !== undefined && held === undefined
     const linked = useGetSimLogLineSwr(isOutside ? ask.line : 0)
     const views = useGetSimViewsSwr(ask.vendor === undefined || isOutside ? VENDOR_IDS : [ask.vendor])
-    const replay = usePostSimReplaySwr()
+    const { replay, isReplaying } = useWebhookReplay(() => Promise.all([log.mutate(), views.mutate()]))
     const deliveries = new Map(views.data?.flatMap((view) => view.deliveries.map((each) => [each.id, each] as const)))
     const callOf = (entry: SimulationLogEntry): LoggedCall => ({
         entry,
@@ -62,7 +62,10 @@ export const useSimulationLog = (ask: SimulationLogAsk): SimulationLogRead => {
         isLoadingOlder: log.isLoadingOlder,
         loadOlder: log.loadOlder,
         reload: () => void log.mutate(),
-        replay: (id) => void isAccepted(replay.trigger(id)).then(() => Promise.all([log.mutate(), views.mutate()])),
-        isReplaying: replay.isMutating,
+        replay: (id) => {
+            const vendor = VENDOR_IDS.find((each) => each === deliveries.get(id)?.vendor)
+            if (vendor !== undefined) replay(id, vendor)
+        },
+        isReplaying,
     }
 }

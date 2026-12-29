@@ -12,6 +12,7 @@ import type {
     SimulationVendorSummary,
     SimulationVendorView,
 } from "@/modules/types"
+import { WEBHOOK_WAIT_MS } from "@/modules/config"
 import { callSimulation } from "./client"
 import { clock, logPage, profile, vendorSummaries, vendorView } from "./schemas"
 
@@ -60,16 +61,22 @@ export const getLog = (query: SimulationLogQuery): Promise<SimulationLogPage> =>
 /** The log page a cache holds, or nothing when it holds none. */
 export const readLogPage = (value: unknown): SimulationLogPage | undefined => logPage.safeParse(value).data
 
-/** `POST /_sim/deliveries/:id/replay`: send one webhook again now. */
+/** `POST /_sim/deliveries/:id/replay`: send one webhook again now; it answers once the app under test did. */
 export const postReplay = (id: string): Promise<unknown> =>
-    callSimulation({ method: "POST", path: `/deliveries/${encodeURIComponent(id)}/replay`, body: {}, answer: ignored })
+    callSimulation({
+        method: "POST",
+        path: `/deliveries/${encodeURIComponent(id)}/replay`,
+        body: {},
+        answer: ignored,
+        timeoutMs: WEBHOOK_WAIT_MS,
+    })
 
 /** `GET /_sim/clock`. */
 export const getClock = (): Promise<SimulationClock> => callSimulation({ method: "GET", path: "/clock", answer: clock })
 
-/** `POST /_sim/clock`: move the simulated clock forward, or put it back on this computer's time. */
+/** `POST /_sim/clock`: move the simulated clock forward, or put it back on this computer's time. It answers once the retries that came due are sent. */
 export const postClock = (move: SimulationClockMove): Promise<SimulationClock> =>
-    callSimulation({ method: "POST", path: "/clock", body: move, answer: clock })
+    callSimulation({ method: "POST", path: "/clock", body: move, answer: clock, timeoutMs: WEBHOOK_WAIT_MS })
 
 /** `GET /_sim/profiles`. */
 export const getProfiles = (): Promise<ReadonlyArray<SimulationProfile>> =>

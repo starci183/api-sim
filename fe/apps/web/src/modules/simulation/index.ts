@@ -1,5 +1,11 @@
 /** How a webhook, a log line and a search are read: pure functions the screens of the simulator share. */
-import type { LogBlock, SimulationDelivery, SimulationHeaders, SimulationLogKind } from "@/modules/types"
+import type {
+    LogBlock,
+    SimulationDelivery,
+    SimulationHeaders,
+    SimulationLogKind,
+    SimulationLogPage,
+} from "@/modules/types"
 
 /** The last try of a webhook, or nothing while it has none. */
 export const lastAttemptOf = (delivery: SimulationDelivery): SimulationDelivery["attempts"][number] | undefined =>
@@ -63,6 +69,20 @@ export const signatureHeaderOf = (headers: SimulationHeaders): string =>
 
 /** The longest search the log door takes. */
 export const SEARCH_LENGTH = 200
+
+/** True for two pages of one start of the API, whose numbers can stand together. */
+const isSameRun = (held: SimulationLogPage, next: SimulationLogPage): boolean =>
+    held.run === next.run && next.last >= held.last
+
+/** The lines held with the ones after them, the oldest dropped over `room`; nothing when the API started anew. */
+export const joinedPage = (
+    held: SimulationLogPage,
+    next: SimulationLogPage,
+    room: number,
+): SimulationLogPage | undefined =>
+    isSameRun(held, next)
+        ? { ...next, entries: [...held.entries, ...next.entries].slice(-Math.max(room, held.entries.length)) }
+        : undefined
 
 /** The kinds a log line can be of, in the order the filter offers them. */
 export const LOG_KINDS: ReadonlyArray<SimulationLogKind> = ["api", "webhook", "control"]

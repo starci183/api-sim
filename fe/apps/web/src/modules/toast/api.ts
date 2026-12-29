@@ -1,5 +1,5 @@
 import { toastQueue } from "@starci/grammar/common"
-import type { GraphQLResponse } from "@/modules/api"
+import type { GraphQLFailure, GraphQLResponse } from "@/modules/api"
 
 /** The app's general words, for an action that has none of its own; the use*WithToast hooks resolve them from the catalog. */
 export interface ToastMessages {
@@ -8,6 +8,12 @@ export interface ToastMessages {
     readonly defaultSuccess: string
     readonly defaultError: string
     readonly defaultHint: string
+}
+
+/** The line and the next step of an action that got no answer. */
+export interface UnansweredWords {
+    readonly title: string
+    readonly description: string
 }
 
 /** What a run*WithToast call takes: the action's own words (contexts/code/fe/error/user-words.yaml). */
@@ -20,6 +26,8 @@ export interface RunWithToastOptions {
     readonly errorMessage?: string
     /** What to do next, under the line when the back end gave no reason. */
     readonly hint?: string
+    /** What to say when nobody answered (kind `unavailable`): the action may have been done, so it is not told as failed. */
+    readonly unanswered?: UnansweredWords
 }
 
 /** True when the failure is a refusal of the caller (kind `unauthenticated` or `forbidden`). */
@@ -31,6 +39,22 @@ const lastFailures = new Map<string, string>()
 /** The line that names an action when it fails: its own, else the general one. */
 const failureLine = (messages: ToastMessages, options: RunWithToastOptions): string =>
     options.errorMessage ?? messages.defaultError
+
+/** The words of one failure: a refusal of the caller, no answer at all, or what did not happen with its reason. */
+const failureWords = (
+    failure: GraphQLFailure,
+    messages: ToastMessages,
+    options: RunWithToastOptions,
+): UnansweredWords => {
+    if (isRefusal(failure.kind)) {
+        return { title: messages.unauthorizedTitle, description: messages.unauthorizedDescription }
+    }
+    if (failure.kind === "unavailable" && options.unanswered !== undefined) return options.unanswered
+    return {
+        title: failureLine(messages, options),
+        description: failure.message || (options.hint ?? messages.defaultHint),
+    }
+}
 
 /** Toasts one GraphQLResponse: what was done, or what did not happen with the reason or the next step under it. */
 export const showGraphQLToast = <T>(
@@ -44,10 +68,7 @@ export const showGraphQLToast = <T>(
         return
     }
     const line = failureLine(messages, options)
-    const words = isRefusal(response.kind)
-        ? { title: messages.unauthorizedTitle, description: messages.unauthorizedDescription }
-        : { title: line, description: response.message || (options.hint ?? messages.defaultHint) }
-    lastFailures.set(line, toastQueue.add({ ...words, tone: "negative" }))
+    lastFailures.set(line, toastQueue.add({ ...failureWords(response, messages, options), tone: "negative" }))
 }
 
 /** Closes the toast of the action's last failure: a new try has begun, so that answer is old. */

@@ -2,6 +2,7 @@ import { useState } from "react"
 import useSWR, { unstable_serialize, useSWRConfig, type SWRResponse } from "swr"
 import useSWRMutation from "swr/mutation"
 import { getLog, readLogPage } from "@/modules/api"
+import { joinedPage } from "@/modules/simulation"
 import type { SimulationLogKind, SimulationLogPage, SimulationLogQuery } from "@/modules/types"
 
 /** The cache key of this read. */
@@ -47,7 +48,7 @@ const narrowedBy = (
 
 /**
  * The log, read every second. The first read asks for the newest {@link KEPT_LINES}; each later one only for the lines
- * after the number the server last gave. A server whose number went back was reset, so the log is read again.
+ * after the number the server last gave. A server that started anew counts from the beginning, so the log is read again.
  */
 export const useGetSimLogSwr = (
     vendor: string | undefined,
@@ -57,7 +58,7 @@ export const useGetSimLogSwr = (
     const { cache } = useSWRConfig()
     const key = [GET_SIM_LOG_SWR_KEY, vendor ?? "all", kind ?? "all", search.query, search.isFailedOnly] as const
     const narrowed = narrowedBy(vendor, kind, search)
-    const [exhaustedKey, setExhaustedKey] = useState("")
+    const [exhausted, setExhausted] = useState("")
     // A failed read of older lines resolves to nothing: the lines held stay and the way to ask again stays with them.
     const olderRead = useSWRMutation(
         [...key, "older"],
@@ -68,9 +69,7 @@ export const useGetSimLogSwr = (
         const kept = readLogPage(cache.get(unstable_serialize(key))?.data)
         if (kept === undefined) return getLog(narrowed)
         const next = await getLog({ ...narrowed, after: kept.last })
-        if (next.last < kept.last) return getLog(narrowed)
-        const room = Math.max(KEPT_LINES, kept.entries.length)
-        return { entries: [...kept.entries, ...next.entries].slice(-room), last: next.last }
+        return joinedPage(kept, next, KEPT_LINES) ?? getLog(narrowed)
     }
     const log = useSWR<SimulationLogPage, Error>(key, read, {
         refreshInterval: 1000,
@@ -78,20 +77,23 @@ export const useGetSimLogSwr = (
         keepPreviousData: true,
     })
     const first = log.data?.entries[0]?.sequence
+    // what was asked and of which start of the API: nothing older there says nothing of the next start
+    const asked = `${log.data?.run ?? ""} ${unstable_serialize(key)}`
     const loadOlder = async (before: number): Promise<void> => {
         const older = await olderRead.trigger(before).then((page): SimulationLogPage | undefined => page)
         if (older === undefined) return
         if (older.entries.length === 0) {
-            setExhaustedKey(unstable_serialize(key))
+            setExhausted(asked)
             return
         }
-        await log.mutate((page) => page && { entries: [...older.entries, ...page.entries], last: page.last }, {
-            revalidate: false,
-        })
+        // lines of another start of the API do not stand before these; the next read brings the log of the new start
+        const withOlder = (page: SimulationLogPage | undefined): SimulationLogPage | undefined =>
+            page?.run === older.run ? page && { ...page, entries: [...older.entries, ...page.entries] } : page
+        await log.mutate(withOlder, { revalidate: false })
     }
     return {
         ...log,
-        hasOlder: (log.data?.entries.length ?? 0) >= KEPT_LINES && exhaustedKey !== unstable_serialize(key),
+        hasOlder: (log.data?.entries.length ?? 0) >= KEPT_LINES && exhausted !== asked,
         isLoadingOlder: olderRead.isMutating,
         loadOlder: () => {
             if (first !== undefined) void loadOlder(first)

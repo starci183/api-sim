@@ -2,6 +2,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
+import { WEBHOOK_WAIT_MS } from "./src/modules/config"
 
 /** The `next/image` remote patterns of the repo-owned statics: the origin and path of NEXT_PUBLIC_STATICS_URL, when the build holds it. */
 const staticsPatterns = (): NonNullable<NonNullable<NextConfig["images"]>["remotePatterns"]> => {
@@ -28,7 +29,8 @@ const WORKSPACE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..",
 const nextConfig: NextConfig = {
     output: "standalone",
     reactStrictMode: true,
-    experimental: { rootParams: true },
+    // Next cuts a forwarded call after 30 seconds, which is as long as SePay waits for the app: `/_sim` needs more.
+    experimental: { rootParams: true, proxyTimeout: WEBHOOK_WAIT_MS },
     outputFileTracingRoot: WORKSPACE_ROOT,
     turbopack: { root: WORKSPACE_ROOT },
     poweredByHeader: false,

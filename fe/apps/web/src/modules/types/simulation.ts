@@ -86,6 +86,8 @@ export interface SimulationLogEntry {
 export interface SimulationLogPage {
     readonly entries: ReadonlyArray<SimulationLogEntry>
     readonly last: number
+    /** Which start of the API these lines are of; the numbers begin again at each. An older API does not say it. */
+    readonly run?: string | undefined
 }
 
 /** What narrows one read of the log. */

@@ -1,14 +1,13 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { mapSlot } from "@/hooks/slot"
-import { useGetSimLogSwr, usePostSimReplaySwr } from "@/hooks/swr"
+import { useGetSimLogSwr } from "@/hooks/swr"
 import { useVendorSilenceStore } from "@/hooks/zustand/vendor-silence"
-import { VENDOR_NAMES, type VendorId } from "@/modules/config"
+import type { VendorId } from "@/modules/config"
 import type { ReceivedSlot, SimulationVendorView } from "@/modules/types"
-import { useSimulationWrite } from "./useSimulationWrite"
 import { useUnsentTransfers } from "./useUnsentTransfers"
 import { useVendorView } from "./useVendorView"
+import { useWebhookReplay } from "./useWebhookReplay"
 import { useWebhookViews } from "./useWebhookViews"
 
 /** The right side of the workbench: what the app under test received. */
@@ -27,13 +26,14 @@ const sendsToSettings = (vendor: VendorId): boolean => vendor !== "google"
 
 /** The webhooks of one vendor as they were sent, with what the app answered, and sending the newest again. */
 export const useVendorReceived = (vendor: VendorId): VendorReceivedRead => {
-    const t = useTranslations("workbench.received")
     const { view, slot, reload } = useVendorView(vendor)
     const log = useGetSimLogSwr(vendor, "webhook")
     const { latestOf, rowOf } = useWebhookViews(vendor, view?.state, log.data?.entries)
     const unsentOf = useUnsentTransfers()
-    const post = usePostSimReplaySwr()
-    const write = useSimulationWrite()
+    const { replay, isReplaying } = useWebhookReplay(async () => {
+        await log.mutate()
+        reload()
+    })
     const silentAfter = useVendorSilenceStore((state) => state.silentAfter[vendor])
     const isLogRead = log.data !== undefined || log.error !== undefined
 
@@ -52,15 +52,10 @@ export const useVendorReceived = (vendor: VendorId): VendorReceivedRead => {
             hasNoAddress,
         }
     }
-    const replay = async (id: string): Promise<void> => {
-        await write({ run: () => post.trigger(id), failed: t("replayFailed", { vendor: VENDOR_NAMES[vendor] }) })
-        await log.mutate()
-        reload()
-    }
     return {
         slot: isLogRead ? mapSlot(slot, dataOf) : { isLoading: true },
-        replay: (id) => void replay(id),
-        isReplaying: post.isMutating,
+        replay: (id) => replay(id, vendor),
+        isReplaying,
         reload,
     }
 }
