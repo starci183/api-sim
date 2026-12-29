@@ -46,6 +46,7 @@
         "vendor/desk-booking": { "status": "drafted" },
         "vendor/desk-states": { "status": "drafted" },
         "vendor/settings-dynamics365": { "status": "drafted" },
+        "vendor/preview-haravan-mobile": { "status": "drafted" },
         "vendor/preview": { "status": "drafted" },
         "vendor/preview-no-webhook": { "status": "drafted" },
         "vendor/preview-fault": { "status": "drafted" },
