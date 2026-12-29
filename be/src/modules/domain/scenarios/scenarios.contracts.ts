@@ -54,14 +54,27 @@ interface StepBase<Id extends string> {
     readonly screen?: string
 }
 
+/** A transfer a customer makes: what they write into the app of their bank. */
+export interface ScenarioPayment {
+    /** Whole dong. */
+    readonly amount: number
+    /** The text of the transfer. */
+    readonly content: string
+}
+
 /** What a step says of the deed in it. */
-interface DeedHead<Id extends string> extends StepBase<Id> {
+interface DeedHead<Id extends string, State> extends StepBase<Id> {
     /** What happens, as the person beside the screen would say it. */
     readonly title: ScenarioWords
+    /**
+     * The transfer this deed is. It is told when the step begins and done some seconds later, so that a screen can show the
+     * customer filling it in; null when there is nothing to pay.
+     */
+    payment?(moment: ScenarioMoment<State>): ScenarioPayment | null
 }
 
 /** A person does something at the vendor. */
-type DeedStep<Id extends string, Deed> = DeedHead<Id> & Deed
+type DeedStep<Id extends string, State, Deed> = DeedHead<Id, State> & Deed
 
 /** Time passes, as it does between two people. */
 interface WaitStep<Id extends string> extends StepBase<Id> {
@@ -106,7 +119,7 @@ interface DeliveryStep<Id extends string, State> extends StepBase<Id> {
 
 /** The four kinds of a step. */
 type StepOf<Id extends string, State, Deed> =
-    DeedStep<Id, Deed> | WaitStep<Id> | CallStep<Id, State, Deed> | DeliveryStep<Id, State>
+    DeedStep<Id, State, Deed> | WaitStep<Id> | CallStep<Id, State, Deed> | DeliveryStep<Id, State>
 
 /** One step of a story at this place. */
 export type ScenarioStepAt<Place extends ScenarioPlace> = StepOf<Place["id"], Place["state"], DeedOf<Place>>
@@ -228,6 +241,8 @@ export interface ScenarioOutcome {
     readonly status: number | null
     /** What stands behind the stage; null when the stage says all. */
     readonly reason: ScenarioReason | null
+    /** The transfer the step is, from its beginning on; null at any other step. */
+    readonly payment: ScenarioPayment | null
 }
 
 /** The deliveries a step judges. */

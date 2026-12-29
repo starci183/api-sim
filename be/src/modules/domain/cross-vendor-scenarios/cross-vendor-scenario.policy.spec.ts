@@ -128,6 +128,7 @@ describe("the stories over several vendors", () => {
 
         const paid = (await story.heard()).filter(({ transferType }) => transferType === "in")
         expect(paid.map(({ transferAmount, content }) => [transferAmount, content])).toEqual([[390_000, "SO9001"]])
+        expect(run.steps.flatMap(({ payment }) => payment ?? [])).toEqual([{ amount: 390_000, content: "SO9001" }])
         expect(run.steps.filter(({ stage }) => stage !== "done")).toEqual([])
         await story.close()
     })

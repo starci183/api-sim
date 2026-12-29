@@ -110,6 +110,46 @@ describe("ScenarioPlayerService.step", () => {
     })
 })
 
+describe("ScenarioPlayerService.payment", () => {
+    const PAYS: ScenarioStep = {
+        ...SAYS,
+        payment: ({ heard }) => ({ amount: 390_000, content: heard }),
+        input: ({ heard }) => ({ content: heard }),
+    }
+
+    it("tells the transfer as it is made later, with what the app wrote before it", async () => {
+        const { player, actions } = await build()
+        const run = running({ heard: "SO9001" })
+
+        const payment = player.payment(run, STORY, PAYS)
+        await player.step(run, STORY, PAYS)
+
+        expect(payment).toEqual({ amount: 390_000, content: "SO9001" })
+        expect(actions.run).toHaveBeenCalledWith("sample", "messages", { content: "SO9001" }, { shop: "tiem-mau" })
+    })
+
+    it("leaves the time a transfer takes on a phone, by the speed of the run", async () => {
+        const { player, clock } = await build()
+
+        await player.step(running(), STORY, PAYS)
+        const slow = elapsed(clock)
+        await player.step(running({ speed: 3 }), STORY, PAYS)
+
+        expect([slow, elapsed(clock) - slow]).toEqual([4200, 1400])
+    })
+
+    it("is null at a deed that pays nothing, a pause and a wait for the app", async () => {
+        const { player } = await build()
+        const steps: Array<ScenarioStep> = [
+            SAYS,
+            { wait: 1000 },
+            { expect: "call", what: () => true, withinMs: 1000, title: WORDS },
+        ]
+
+        expect(steps.map((step) => player.payment(running(), STORY, step))).toEqual([null, null, null])
+    })
+})
+
 describe("ScenarioPlayerService.step, what the app is expected to do", () => {
     it("ticks a call of the app with the time since the deed, or gives up when the time is over", async () => {
         const { player, clock } = await build()
@@ -216,7 +256,7 @@ describe("ScenarioPlayerService.step, what it remembers of the app in a run", ()
 
         const outcome = await player.step(running({ deliveryIds: ["dlv_1"] }), STORY, step)
 
-        expect(outcome).toEqual({ stage: "done", durationMs: 48, status: 200, reason: null })
+        expect(outcome).toEqual({ stage: "done", durationMs: 48, status: 200, reason: null, payment: null })
     })
 })
 

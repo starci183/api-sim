@@ -1,13 +1,29 @@
-import type { ScenarioDeliverySign, ScenarioOutcome, ScenarioReason, WatchedDelivery } from "./scenarios.contracts"
+import type {
+    ScenarioDeliverySign,
+    ScenarioOutcome,
+    ScenarioPayment,
+    ScenarioReason,
+    WatchedDelivery,
+} from "./scenarios.contracts"
 
 /** A judgement, or null while it is too early for one. */
 export type ScenarioJudgement = ScenarioOutcome | null
 
 /** Before its turn. */
-export const WAITING_STEP: ScenarioOutcome = { stage: "waiting", durationMs: null, status: null, reason: null }
+export const WAITING_STEP: ScenarioOutcome = {
+    stage: "waiting",
+    durationMs: null,
+    status: null,
+    reason: null,
+    payment: null,
+}
 
-/** While it is played. */
-export const RUNNING_STEP: ScenarioOutcome = { ...WAITING_STEP, stage: "running" }
+/** While it is played; `payment` is the transfer it is. */
+export const runningStep = (payment: ScenarioPayment | null = null): ScenarioOutcome => ({
+    ...WAITING_STEP,
+    stage: "running",
+    payment,
+})
 
 /** It happened. */
 export const doneStep = (durationMs: number, status: number | null = null): ScenarioOutcome => ({
@@ -15,6 +31,7 @@ export const doneStep = (durationMs: number, status: number | null = null): Scen
     durationMs,
     status,
     reason: null,
+    payment: null,
 })
 
 /** It did not come as told. */
@@ -22,7 +39,7 @@ export const missedStep = (
     reason: ScenarioReason,
     durationMs: number | null = null,
     status: number | null = null,
-): ScenarioOutcome => ({ stage: "missed", durationMs, status, reason })
+): ScenarioOutcome => ({ stage: "missed", durationMs, status, reason, payment: null })
 
 /** No app is there; `reason` is `sample` when the simulator answered in its place. */
 export const unconnectedStep = (reason: "sample" | null = null): ScenarioOutcome => ({
@@ -30,6 +47,7 @@ export const unconnectedStep = (reason: "sample" | null = null): ScenarioOutcome
     durationMs: null,
     status: null,
     reason,
+    payment: null,
 })
 
 type Try = WatchedDelivery["attempts"][number]

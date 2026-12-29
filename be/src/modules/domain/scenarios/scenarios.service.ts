@@ -8,7 +8,7 @@ import { InjectSimActivity, type SimActivityFrame, type SimActivityService } fro
 import type { SimulationStoreService } from "@modules/platform/simulation"
 import { ScenariosError, ScenariosErrorCode } from "./errors/scenarios.error"
 import { InjectScenarioBooks, InjectSimulationData } from "./scenario-books.decorators"
-import { RUNNING_STEP, WAITING_STEP } from "./scenario-outcome.policy"
+import { runningStep, WAITING_STEP } from "./scenario-outcome.policy"
 import { ScenarioPlayerService } from "./scenario-player.service"
 import { toRunView, toScenarioView } from "./scenario-view.mapper"
 import type {
@@ -151,8 +151,9 @@ export class ScenariosService implements OnModuleDestroy {
 
     private async play(run: KeptRun, scenario: Scenario, step: ScenarioStep, index: number): Promise<void> {
         if (run.stopped) return
-        this.move(run, index, RUNNING_STEP)
-        const outcome = await this.player.step(run, scenario, step)
+        const payment = this.player.payment(run, scenario, step)
+        this.move(run, index, runningStep(payment))
+        const outcome = { ...(await this.player.step(run, scenario, step)), payment }
         if (run.stopped) {
             run.steps[index] = WAITING_STEP
             return

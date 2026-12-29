@@ -654,6 +654,15 @@
             "nullable": true,
             "type": "number"
           },
+          "payment": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScenarioPaymentResponse"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
           "reason": {
             "enum": [
               "no-answer",
@@ -686,7 +695,23 @@
           "stage",
           "durationMs",
           "status",
-          "reason"
+          "reason",
+          "payment"
+        ],
+        "type": "object"
+      },
+      "ScenarioPaymentResponse": {
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "content"
         ],
         "type": "object"
       },
@@ -793,6 +818,10 @@
             ],
             "type": "string"
           },
+          "screen": {
+            "nullable": true,
+            "type": "string"
+          },
           "title": {
             "allOf": [
               {
@@ -809,6 +838,7 @@
         "required": [
           "kind",
           "vendor",
+          "screen",
           "title"
         ],
         "type": "object"

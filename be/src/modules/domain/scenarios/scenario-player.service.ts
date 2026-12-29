@@ -25,11 +25,14 @@ import type {
     ScenarioDeed,
     ScenarioMoment,
     ScenarioOutcome,
+    ScenarioPayment,
     ScenarioStep,
 } from "./scenarios.contracts"
 
 /** How long a person takes to write or tap before it is done, at speed 1. */
 const HAND_MS = 1200
+/** How long a customer takes for a transfer at speed 1: they open the app of the bank, fill it in, check it and confirm. */
+const TRANSFER_MS = 4200
 /** How often the data is looked at while the app is waited for. */
 const LOOK_MS = 100
 /** How long an answer is still waited for when the app did not take the message it would answer. */
@@ -63,6 +66,12 @@ export class ScenarioPlayerService {
         @InjectClock() private readonly clock: Clock,
     ) {}
 
+    /** The transfer a step is, as it would be made now; null for a step that is none. */
+    payment(run: KeptRun, scenario: Scenario, step: ScenarioStep): ScenarioPayment | null {
+        if (!("do" in step) || step.payment === undefined) return null
+        return step.payment(this.moment(run, vendorOfStep(scenario, step)))
+    }
+
     /** Plays one step and says what came of it. A refusal of the vendor is an outcome; anything else that fails is thrown. */
     async step(run: KeptRun, scenario: Scenario, step: ScenarioStep): Promise<ScenarioOutcome> {
         const vendor = vendorOfStep(scenario, step)
@@ -72,7 +81,7 @@ export class ScenarioPlayerService {
             await this.pause(run, delayMs)
             return doneStep(delayMs)
         }
-        if ("do" in step) return this.deed(run, vendor, step)
+        if ("do" in step) return this.deed(run, vendor, step, step.payment === undefined ? HAND_MS : TRANSFER_MS)
         return step.expect === "call" ? this.call(run, vendor, step) : this.delivery(run, vendor, step)
     }
 
@@ -126,8 +135,13 @@ export class ScenarioPlayerService {
         return run.connected.has(vendor)
     }
 
-    private async deed(run: KeptRun, vendor: string, deed: ScenarioDeed): Promise<ScenarioOutcome> {
-        await this.pause(run, HAND_MS / run.speed)
+    private async deed(
+        run: KeptRun,
+        vendor: string,
+        deed: ScenarioDeed,
+        handMs: number = HAND_MS,
+    ): Promise<ScenarioOutcome> {
+        await this.pause(run, handMs / run.speed)
         if (run.stopped) return missedStep("no-answer")
         return this.act(run, vendor, deed)
     }

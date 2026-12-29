@@ -1,10 +1,4 @@
-/** What a customer copies into a transfer. */
-export interface ToldPayment {
-    /** Whole dong. */
-    readonly amount: number
-    /** The text of the transfer: the order code. */
-    readonly content: string
-}
+import type { ScenarioPayment } from "@modules/domain/scenarios"
 
 const ORDER_CODE = /\b[A-Z]{2,6}\d{2,}\b/
 // 350.000 or 1,250,000, and not a part of a phone number with dots in it
@@ -16,7 +10,7 @@ const THOUSANDS = /(?<![\d.,])(\d{1,5})k\b/gi
  * The payment a customer reads in what the app wrote: its order code, and the largest amount in it, which is the total. What
  * the words do not say is taken from `otherwise`.
  */
-export const toldPayment = (words: string, otherwise: ToldPayment): ToldPayment => {
+export const toldPayment = (words: string, otherwise: ScenarioPayment): ScenarioPayment => {
     const amounts = [
         ...[...words.matchAll(GROUPED)].map(([text]) => Number(text.replaceAll(/[.,]/g, ""))),
         ...[...words.matchAll(THOUSANDS)].map(([, digits]) => Number(digits) * 1000),

@@ -10,6 +10,7 @@ const APP_TAKES_MS = 32_000
 export const sepayPays = (title: ScenarioWords, amount: number, content: string): Step => ({
     do: "transfers",
     title,
+    payment: () => ({ amount, content }),
     input: () => ({ amount, content }),
 })
 
