@@ -47,7 +47,9 @@ export type HeardBody = Readonly<Record<string, unknown>>
 export type StoryApp = (body: HeardBody, at: StoryPlace) => Promise<unknown>
 
 const heardBody = async ({ body }: ReceivedWebhook): Promise<HeardBody> => {
-    const read: unknown = await new Response(body).json()
+    const text = await new Response(body).text()
+    // A vendor may also send XML, which an app of these stories does not read.
+    const read: unknown = text.startsWith("{") ? await new Response(text).json() : null
     return isRecord(read) ? read : {}
 }
 
