@@ -13,6 +13,7 @@ import { GET_SIM_LOG_SWR_KEY } from "../../rest/queries/useGetSimLogSwr"
 import { GET_SIM_ORIGINS_SWR_KEY } from "../../rest/queries/useGetSimOriginsSwr"
 import { GET_SIM_PROFILES_SWR_KEY } from "../../rest/queries/useGetSimProfilesSwr"
 import { GET_SIM_SHOPS_SWR_KEY } from "../../rest/queries/useGetSimShopsSwr"
+import { GET_SIM_STORY_RUNS_SWR_KEY } from "../../rest/queries/useGetSimStoryRunsSwr"
 import { GET_SIM_VENDOR_VIEW_SWR_KEY } from "../../rest/queries/useGetSimVendorViewSwr"
 import { GET_SIM_VENDORS_SWR_KEY } from "../../rest/queries/useGetSimVendorsSwr"
 import { GET_SIM_VIEWS_SWR_KEY } from "../../rest/queries/useGetSimViewsSwr"
@@ -30,6 +31,7 @@ const ALL_READS: ReadonlySet<string> = new Set([
     GET_SIM_ORIGINS_SWR_KEY,
     GET_SIM_PROFILES_SWR_KEY,
     GET_SIM_SHOPS_SWR_KEY,
+    GET_SIM_STORY_RUNS_SWR_KEY,
     GET_SIM_VENDOR_VIEW_SWR_KEY,
     GET_SIM_VENDORS_SWR_KEY,
     GET_SIM_VIEWS_SWR_KEY,
@@ -42,7 +44,7 @@ const STALE_READS: Readonly<Record<SimulationPushType, ReadonlySet<string>>> = {
     call: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_CONSENT_SWR_KEY]),
     delivery: new Set([GET_SIM_LOG_SWR_KEY, ...VIEWS]),
     state: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_CONSENT_SWR_KEY, ...VIEWS]),
-    scenario: new Set([GET_SIM_LOG_SWR_KEY]),
+    scenario: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_STORY_RUNS_SWR_KEY]),
     clock: new Set([GET_SIM_CLOCK_SWR_KEY, GET_SIM_LOG_SWR_KEY, ...VIEWS]),
     settings: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_VENDORS_SWR_KEY, ...VIEWS]),
     shops: ALL_READS,
@@ -61,6 +63,7 @@ const PLACES: Readonly<Record<string, KeyPlace>> = {
     [GET_SIM_VIEWS_SWR_KEY]: { vendor: 1, shop: 2 },
     [GET_SIM_CONSENT_SWR_KEY]: { vendor: 1, shop: 2 },
     [GET_SIM_VENDORS_SWR_KEY]: { shop: 1 },
+    [GET_SIM_STORY_RUNS_SWR_KEY]: { shop: 1 },
 }
 
 /** The key a hook gave its read: a name alone, or a name and what it asks for. */

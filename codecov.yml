@@ -38,11 +38,13 @@ component_management:
       name: api
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/cross-vendor-scenarios/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
         - "be/src/modules/domain/mcp/**"
         - "be/src/modules/domain/meta/**"
+        - "be/src/modules/domain/scenarios/**"
         - "be/src/modules/domain/sepay/**"
         - "be/src/modules/domain/signup-access/**"
         - "be/src/modules/domain/telegram/**"
@@ -61,11 +63,13 @@ component_management:
       name: tier-b
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/cross-vendor-scenarios/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
         - "be/src/modules/domain/mcp/**"
         - "be/src/modules/domain/meta/**"
+        - "be/src/modules/domain/scenarios/**"
         - "be/src/modules/domain/sepay/**"
         - "be/src/modules/domain/signup-access/**"
         - "be/src/modules/domain/telegram/**"

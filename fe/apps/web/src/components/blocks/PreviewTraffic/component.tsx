@@ -45,12 +45,6 @@ export interface PreviewTrafficActions {
 /** Props for {@link PreviewTrafficBase}. */
 export type PreviewTrafficBaseProps = { readonly props: PreviewTrafficView; readonly on: PreviewTrafficActions }
 
-/** The colour of an outcome: none while the app has not answered yet. */
-const toneOf = (row: TrafficRow): "neutral" | "danger" | "success" => {
-    if (row.isSending) return "neutral"
-    return row.isFailure ? "danger" : "success"
-}
-
 /** The lines drawn as bones. */
 const BONES: ReadonlyArray<TrafficRow> = ["one", "two", "three"].map((id) => ({
     id,
@@ -60,6 +54,12 @@ const BONES: ReadonlyArray<TrafficRow> = ["one", "two", "three"].map((id) => ({
     isFailure: false,
     isSending: false,
 }))
+
+/** A webhook on its way, and an answer the app did not write, are neither a success nor a failure of the app. */
+const toneOf = (row: TrafficRow) => {
+    if (row.isSending === true || row.isSample === true) return "neutral"
+    return row.isFailure ? "danger" : "success"
+}
 
 type RowsProps = PreviewTrafficBaseProps & { readonly rows: ReadonlyArray<TrafficRow>; readonly isLoading: boolean }
 

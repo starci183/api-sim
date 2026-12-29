@@ -551,6 +551,26 @@
         "properties": {},
         "type": "object"
       },
+      "PlayScenarioRequest": {
+        "properties": {
+          "profile": {
+            "maxLength": 60,
+            "type": "string"
+          },
+          "shop": {
+            "maxLength": 60,
+            "type": "string"
+          },
+          "speed": {
+            "enum": [
+              1,
+              3
+            ],
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
       "ProfileRequest": {
         "properties": {
           "color": {
@@ -625,6 +645,186 @@
         },
         "required": [
           "speed"
+        ],
+        "type": "object"
+      },
+      "ScenarioOutcomeResponse": {
+        "properties": {
+          "durationMs": {
+            "nullable": true,
+            "type": "number"
+          },
+          "reason": {
+            "enum": [
+              "no-answer",
+              "app-error",
+              "no-failure",
+              "not-sent",
+              "nothing-there",
+              "refused",
+              "sample"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "waiting",
+              "running",
+              "done",
+              "missed",
+              "unconnected"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "stage",
+          "durationMs",
+          "status",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "ScenarioResponse": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioStepResponse"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ScenarioWordsResponse"
+          },
+          "title": {
+            "$ref": "#/components/schemas/ScenarioWordsResponse"
+          },
+          "vendor": {
+            "type": "string"
+          },
+          "vendors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "vendor",
+          "vendors",
+          "title",
+          "summary",
+          "steps"
+        ],
+        "type": "object"
+      },
+      "ScenarioRunResponse": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "shop": {
+            "type": "string"
+          },
+          "speed": {
+            "enum": [
+              1,
+              3
+            ],
+            "type": "number"
+          },
+          "stage": {
+            "enum": [
+              "playing",
+              "finished",
+              "stopped",
+              "failed"
+            ],
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioOutcomeResponse"
+            },
+            "type": "array"
+          },
+          "vendor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "scenario",
+          "vendor",
+          "shop",
+          "profile",
+          "speed",
+          "stage",
+          "startedAt",
+          "steps"
+        ],
+        "type": "object"
+      },
+      "ScenarioStepResponse": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "do",
+              "wait",
+              "expect"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScenarioWordsResponse"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "vendor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "vendor",
+          "title"
+        ],
+        "type": "object"
+      },
+      "ScenarioWordsResponse": {
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "vi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "vi",
+          "en"
         ],
         "type": "object"
       },
@@ -2157,6 +2357,252 @@
         "summary": "",
         "tags": [
           "SetRetrySpeed"
+        ]
+      }
+    },
+    "/_sim/scenarios": {
+      "get": {
+        "operationId": "scenarios.list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "vendor",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ScenarioResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ListScenarios"
+        ]
+      }
+    },
+    "/_sim/scenarios/runs": {
+      "get": {
+        "operationId": "scenarios.listRuns",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "shop",
+            "required": false,
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ScenarioRunResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ListScenarioRuns"
+        ]
+      }
+    },
+    "/_sim/scenarios/runs/{run}": {
+      "delete": {
+        "operationId": "scenarios.stopRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioRunResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "StopScenarioRun"
+        ]
+      },
+      "get": {
+        "operationId": "scenarios.readRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioRunResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ReadScenarioRun"
+        ]
+      }
+    },
+    "/_sim/scenarios/{id}/runs": {
+      "post": {
+        "operationId": "scenarios.play",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioRunResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "PlayScenario"
         ]
       }
     },

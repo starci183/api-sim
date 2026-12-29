@@ -150,3 +150,15 @@ export type {
 } from "./telegram-phone"
 export type { SimulationPush, SimulationPushType } from "./activity"
 export type { ZaloMessageKind, ZaloMessageWords, ZaloTalkMessage, ZaloTrayItem, ZaloTrayView } from "./zalo-phone"
+export type {
+    DemoStory,
+    StoryGroup,
+    StoryOutcome,
+    StoryReason,
+    StoryRow,
+    StoryRun,
+    StoryRunView,
+    StorySpeed,
+    StoryStepView,
+    StoryText,
+} from "./story"

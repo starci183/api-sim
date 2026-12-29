@@ -8,6 +8,7 @@ import { telegramInput, telegramInvalid } from "./telegram-input.policy"
 import { messageBody } from "./telegram-message.policy"
 import type { TelegramContext } from "./telegram-method.contracts"
 import { writeMessage, type TelegramDone } from "./telegram-person.policy"
+import { sampleAnswer } from "./telegram-sample.policy"
 import { changeStatus, noteMembership } from "./telegram-status.policy"
 import { pushUpdate } from "./telegram-update.policy"
 import type {
@@ -22,6 +23,7 @@ import {
     telegramMembershipSchema,
     telegramMessageSchema,
     telegramPressSchema,
+    telegramSampleSchema,
     telegramStartSchema,
 } from "./telegram.schema"
 import { TELEGRAM_GROUP_ID } from "./telegram.templates"
@@ -191,5 +193,13 @@ export const TELEGRAM_ACTIONS: ReadonlyArray<SimulationAction<TelegramStore>> = 
         input: telegramBlockSchema,
         example: { profileId: "p-an", isBlocked: true },
         run: atBot(block),
+    },
+    {
+        name: "sample-answer",
+        summary:
+            "The simulator writes a sample answer to a person in the place of an app; only while no app is connected.",
+        input: telegramSampleSchema,
+        example: { profileId: "p-an", text: TELEGRAM_MESSAGES.vi["example.sample"] ?? "" },
+        run: atBot(sampleAnswer),
     },
 ]

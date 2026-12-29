@@ -4,6 +4,7 @@ export default {
     connect: "Point your app at it",
     webhooks: "Webhooks",
     modes: "Modes",
+    scenarios: "Stories",
     vendors: "Vendors",
     shops: "Shops",
     "control-api": "Control API",

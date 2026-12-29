@@ -1,4 +1,7 @@
 export { GOOGLE_ERROR_KINDS } from "./errors/google.error"
+export { googleReplies, googleReviews } from "./google-scenario.policy"
+export type { GooglePlace } from "./google-scenario.contracts"
+export { GOOGLE_SCENARIOS } from "./google-scenario.templates"
 export { GOOGLE_VENDOR } from "./google-vendor.policy"
 export type { GoogleGrant, GoogleReview, GoogleToken } from "./google.contracts"
 export { GOOGLE_MESSAGES } from "./messages/google.messages"

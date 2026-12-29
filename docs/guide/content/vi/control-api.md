@@ -23,7 +23,7 @@ Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0
 | `DELETE /_sim/profiles/<id>`        |                                                        | Xoá hồ sơ (phải còn ít nhất một)                                                                                        |
 | `POST /_sim/<vendor>/<action>`      | theo hành động                                         | Làm việc người dùng làm ở hãng; trả `{deliveryIds, result}`                                                             |
 
-Danh sách hành động nằm ở trang của từng hãng.
+Danh sách hành động nằm ở trang của từng hãng. Các lời gọi `/_sim/scenarios` nằm ở trang [Tình huống](./scenarios.md#chạy-từ-script).
 
 ## Cửa hàng
 

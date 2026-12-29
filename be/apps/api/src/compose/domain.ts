@@ -4,10 +4,18 @@ import {
     AccessKeyCredentialsService,
     AccessKeysModule,
 } from "@modules/domain/access-keys"
+import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
+import { GOOGLE_SCENARIOS } from "@modules/domain/google"
 import { IdentityModule } from "@modules/domain/identity"
 import { McpModule } from "@modules/domain/mcp"
+import { META_SCENARIOS } from "@modules/domain/meta"
 import { LivenessModule } from "@modules/domain/liveness"
+import { ScenariosModule } from "@modules/domain/scenarios"
+import { SEPAY_SCENARIOS } from "@modules/domain/sepay"
 import { SignupAccessModule, SignupAdmissionService, type SignupAccessOptions } from "@modules/domain/signup-access"
+import { TELEGRAM_SCENARIOS } from "@modules/domain/telegram"
+import { TIKTOK_SCENARIOS } from "@modules/domain/tiktok"
+import { ZALO_SCENARIOS } from "@modules/domain/zalo"
 import type { VerifyAccessToken } from "@modules/integrations/passport"
 
 /** The domain capabilities of the API, with the verifier of the app's own access tokens. */
@@ -23,6 +31,19 @@ export const domainModules = (
         credentialAuthenticator: AccessKeyAuthenticatorService,
         accountCredentials: AccessKeyCredentialsService,
         externalAdmission: SignupAdmissionService,
+    }),
+    // The demo stories: one book for each vendor.
+    ScenariosModule.register({
+        isGlobal: true,
+        books: [
+            ZALO_SCENARIOS,
+            SEPAY_SCENARIOS,
+            META_SCENARIOS,
+            TELEGRAM_SCENARIOS,
+            GOOGLE_SCENARIOS,
+            TIKTOK_SCENARIOS,
+            CROSS_VENDOR_SCENARIOS,
+        ],
     }),
     McpModule.register({ isGlobal: true }),
     LivenessModule.register({ isGlobal: true }),

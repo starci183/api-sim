@@ -264,6 +264,23 @@ export const telegramStartSchema: TelegramReader<TelegramStartBody> = z.strictOb
         .meta({ description: "The start parameter of a link to the bot: letters, digits, _ and -, at most 64." }),
 })
 
+/** The read body of `sample-answer`. */
+export interface TelegramSampleBody {
+    /** The person written to. */
+    readonly profileId: string
+    /** The words. */
+    readonly text: string
+    /** The labels of buttons under it, one in a row. */
+    readonly buttons?: ReadonlyArray<string> | undefined
+}
+
+/** The body of `sample-answer`. */
+export const telegramSampleSchema: TelegramReader<TelegramSampleBody> = z.strictObject({
+    profileId: id.meta({ description: "The person who is written to.", "x-sim-source": "profiles" }),
+    text: words.min(1).meta({ description: "The words of the sample." }),
+    buttons: z.array(id).max(10).optional().meta({ description: "Labels of buttons under it, one in a row." }),
+})
+
 /** The read body of `membership`. */
 export interface TelegramMembershipBody {
     /** The group. */

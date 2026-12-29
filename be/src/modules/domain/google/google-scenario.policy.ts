@@ -1,0 +1,43 @@
+import type { ScenarioConnection, ScenarioMoment, ScenarioStepAt, ScenarioWords } from "@modules/domain/scenarios"
+import { hasReviewsApp } from "./google-sample.policy"
+import type { GooglePlace } from "./google-scenario.contracts"
+import type { GoogleReview, GoogleState } from "./google.contracts"
+
+type Moment = ScenarioMoment<GoogleState>
+
+type Step = ScenarioStepAt<GooglePlace>
+
+// an app reads the reviews on a schedule of its own, no webhook wakes it
+const APP_READS_MS = 120_000
+
+/** The review of the customer at the first location of the shop. */
+const reviewOf = ({ state, customer }: Moment): GoogleReview | undefined =>
+    state.locations[0]?.reviews.find(({ profileId }) => profileId === customer)
+
+/** The customer leaves this review, or turns theirs into it. */
+export const googleReviews = (title: ScenarioWords, stars: number, comment: string): Step => ({
+    do: "reviews",
+    title,
+    input: ({ state, customer }) => {
+        const [location] = state.locations
+        return location ? { locationId: location.id, profileId: customer, stars, comment } : null
+    },
+})
+
+/** The app replies to the review; without an app these words are shown as a sample. */
+export const googleReplies = (title: ScenarioWords, sample: string): Step => ({
+    expect: "call",
+    what: (moment) => (reviewOf(moment)?.reply?.updated ?? "") >= moment.since,
+    withinMs: APP_READS_MS,
+    title,
+    sample: {
+        do: "sample-answer",
+        input: ({ state, customer }) => {
+            const [location] = state.locations
+            return location ? { locationId: location.id, profileId: customer, text: sample } : null
+        },
+    },
+})
+
+/** An app that only reads needs no webhook address; a consent tells that one is there. */
+export const isGoogleConnected = ({ state }: ScenarioConnection<GoogleState>): boolean => hasReviewsApp(state)

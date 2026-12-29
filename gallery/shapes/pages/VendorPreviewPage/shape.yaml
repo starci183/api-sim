@@ -25,10 +25,17 @@ parts:
     why: Kết quả của việc vừa làm phải thấy cùng lúc với điện thoại
     component: ListBox
     pick: "list-table.choose.role:list"
+  stories:
+    title: Tình huống mẫu
+    place: open
+    why: Bấm một lần là có việc để xem; đứng cạnh phần app nhận và gửi, bên trái điện thoại khi phóng to
+    actions: [Chạy, Dừng]
+    component: Section
+    pick: "list-table.choose.role:list"
 shapes:
   preview:
     title: Preview
-    has: [phone, cast, traffic]
+    has: [phone, cast, traffic, stories]
     leads: phone
     loading: true
 considered: []

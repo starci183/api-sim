@@ -708,7 +708,8 @@
       "copy": "Copy the sentence",
       "first": "Simulate a customer paying 250,000 VND with the note DH1042",
       "second": "Make SePay send one webhook twice",
-      "third": "Why did the last webhook not reach my app?"
+      "third": "Why did the last webhook not reach my app?",
+      "fourth": "Play the story of a customer who orders on Zalo, then tell me how my app answered"
     },
     "tools": {
       "title": "What your AI can do",
@@ -734,7 +735,11 @@
         "update_shop": "Change the name, pictures or description of a shop at one vendor",
         "delete_shop": "Delete a shop with its data and keys",
         "load_world": "Replace all data with a file, or only check that file",
-        "load_sample_world": "Forget the loaded file and return to the built-in sample"
+        "load_sample_world": "Forget the loaded file and return to the built-in sample",
+        "list_scenarios": "The demo stories of each vendor, with their steps",
+        "play_scenario": "Play a story, such as a customer who asks and orders on Zalo",
+        "read_scenario_run": "How far a story is, and whether the app took and answered each event",
+        "stop_scenario_run": "Stop a story that is playing"
       }
     },
     "firstRun": {
@@ -954,6 +959,22 @@
         "likes": {
           "label": "Like a post",
           "role": "Customer liking a post"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            },
+            "platform": {
+              "label": "Where"
+            },
+            "commentId": {
+              "label": "Under a comment",
+              "none": "None, a private message"
+            }
+          }
         }
       },
       "google": {
@@ -1012,6 +1033,15 @@
         "reviews-delete": {
           "label": "Delete a review",
           "role": "Customer of the location"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "Review of the customer"
+            }
+          }
         }
       },
       "tiktok": {
@@ -1027,6 +1057,18 @@
           "fields": {
             "profileId": {
               "label": "Who revokes"
+            }
+          }
+        },
+        "sample-publish": {
+          "label": "Publish a sample video",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "Account it goes to"
+            },
+            "title": {
+              "label": "Caption"
             }
           }
         }
@@ -1070,6 +1112,15 @@
         },
         "template-delivered": {
           "label": "Report delivery"
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            }
+          }
         }
       },
       "telegram": {
@@ -1146,6 +1197,19 @@
                 "true": "Block",
                 "false": "Unblock"
               }
+            }
+          }
+        },
+        "sample-answer": {
+          "label": "Sample answer",
+          "role": "The simulator, in place of an app",
+          "fields": {
+            "profileId": {
+              "label": "To the customer"
+            },
+            "buttons": {
+              "label": "Buttons under it",
+              "hint": "One button on each line."
             }
           }
         }
@@ -1354,13 +1418,14 @@
         },
         "zalo": {
           "follow": "The customer was already in this state, so Zalo sends nothing."
-        }
+        },
+        "sample": "This is a sample answer, on the screen only. The app hears nothing."
       }
     },
     "scenario": {
       "label": "How {vendor} answers",
-      "previous": "Earlier scenarios",
-      "next": "Later scenarios",
+      "previous": "Earlier answers",
+      "next": "Later answers",
       "scope": "How long",
       "once": "Next time only",
       "keep": "Until changed",
@@ -1389,7 +1454,7 @@
       "spoiledTitle": "The tokens in use are expired",
       "spoiled": "{vendor} is back to normal. Your app can ask for a new token.",
       "spoiledMeta": "Facebook & Instagram is back to normal. Your app can ask for a new token. The ready Page token in the settings works again only after the data is reset.",
-      "failed": "The scenario was not changed"
+      "failed": "The way the vendor answers was not changed"
     },
     "received": {
       "title": "What your app received",
@@ -1487,7 +1552,7 @@
           "text": "Comment edited: {text}"
         },
         "feed_comment_remove": {
-          "title": "Comment deleted"
+          "title": "Customer's comment deleted"
         },
         "feed_status_add": {
           "title": "The Page posted",
@@ -1502,13 +1567,36 @@
           "text": "The Page posted a video: {text}"
         },
         "comments": {
-          "title": "Instagram comment",
+          "title": "New Instagram comment",
           "text": "Customer commented: {text}",
           "from": "{person} commented: {text}"
         },
         "leadgen": {
           "title": "Lead form filled in",
           "form": "Lead form filled in: {form}"
+        },
+        "feed_comment_add_page": {
+          "title": "The Page commented",
+          "text": "The Page commented: {text}"
+        },
+        "feed_comment_add_page_reply": {
+          "title": "The Page replied to a comment",
+          "text": "The Page replied to a comment: {text}"
+        },
+        "feed_comment_edited_page": {
+          "title": "The Page edited its comment",
+          "text": "The Page edited its comment: {text}"
+        },
+        "feed_comment_remove_page": {
+          "title": "The Page's comment deleted"
+        },
+        "comments_page": {
+          "title": "The Page commented",
+          "text": "The Page commented: {text}"
+        },
+        "comments_page_reply": {
+          "title": "The Page replied to a comment",
+          "text": "The Page replied to a comment: {text}"
         }
       },
       "google": {
@@ -1594,6 +1682,9 @@
         },
         "my_chat_member": {
           "title": "Bot added, removed or blocked"
+        },
+        "message_joined": {
+          "title": "Bot added to a group"
         }
       }
     },
@@ -1701,7 +1792,9 @@
       "failed": "This was not done",
       "openTraffic": "App side",
       "enlarge": "Enlarge",
-      "reduce": "Reduce"
+      "reduce": "Reduce",
+      "sampleTitle": "The simulator answered for your app",
+      "sample": "Sample answer"
     },
     "quick": {
       "telegram": {
@@ -1964,6 +2057,50 @@
         "pictureType": "Only PNG, JPEG or WebP.",
         "pictureSize": "The picture is heavier than 1 MB."
       }
+    },
+    "stories": {
+      "title": "Stories",
+      "across": "Across vendors",
+      "empty": "There are no stories yet",
+      "speed": "Speed",
+      "speeds": {
+        "normal": "1x",
+        "fast": "3x"
+      },
+      "length": "{count, plural, one {# step} other {# steps}}",
+      "play": "Play: {story}",
+      "stop": "Stop",
+      "again": "Play again",
+      "back": "Back to the list",
+      "phone": "See the {vendor} phone",
+      "customer": "Customer: {name}",
+      "ms": "{ms} ms",
+      "seconds": "{seconds} s",
+      "endings": {
+        "finished": "Played to the end",
+        "stopped": "Stopped",
+        "failed": "Cut short, the vendor refused this step"
+      },
+      "notes": {
+        "unconnected": "No app connected",
+        "sample": "No app connected, this is a sample answer",
+        "noAnswer": "Your app has not done this",
+        "appError": "Your app answered {status}",
+        "appSilent": "Your app did not answer the webhook",
+        "noFailure": "Your app took it at once, so nothing was sent again",
+        "notSent": "This webhook is off in the settings",
+        "nothingThere": "There is nothing to do this step with",
+        "refused": "The vendor refused this step"
+      },
+      "states": {
+        "complete": "Done",
+        "running": "Playing",
+        "upcoming": "Not yet",
+        "error": "Your app did not do it",
+        "paused": "No app connected"
+      },
+      "failed": "This story could not be played",
+      "stopFailed": "The story could not be stopped"
     }
   },
   "phones": {

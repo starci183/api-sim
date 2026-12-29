@@ -54,6 +54,8 @@ export interface FacebookPageView {
     readonly posts: ReadonlyArray<PhoneCountedPost> | undefined
     /** The post whose comments are open, or null. */
     readonly open: PhonePost | null
+    /** The open comments stand at their end. */
+    readonly isAtNewest: boolean
     /** The words over the field while a comment is being answered, or null. */
     readonly answering: string | null
     readonly me: PhonePerson
@@ -232,10 +234,12 @@ const Sheet = ({ props, on }: FacebookPagePhoneBaseProps): ReactElement | null =
                     {props.words.sheet}
                     <PhoneButton glyph="meta/close" label={props.words.close} onPress={() => on.openPost(null)} />
                 </div>
-                <div className={FACEBOOK_PHONE.list} tabIndex={0}>
-                    {props.open.comments.map((comment) => (
-                        <Comment key={comment.id} props={props} on={on} comment={comment} />
-                    ))}
+                <div className={FACEBOOK_PHONE.list} data-newest={props.isAtNewest} tabIndex={0}>
+                    <div>
+                        {props.open.comments.map((comment) => (
+                            <Comment key={comment.id} props={props} on={on} comment={comment} />
+                        ))}
+                    </div>
                 </div>
                 {props.answering === null ? null : (
                     <div className={FACEBOOK_PHONE.target}>

@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import type { McpTool } from "@modules/integrations/mcp"
+import { InjectScenariosService, type ScenariosService } from "@modules/domain/scenarios"
 import { InjectErrorsService, type ErrorsService } from "@modules/platform/errors"
 import { InjectRequestLocale, type RequestLocale } from "@modules/platform/i18n"
 import {
@@ -24,11 +25,14 @@ import {
     mcpNoInput,
     mcpOptionalShopInput,
     mcpOptionalVendorInput,
+    mcpPlayInput,
     mcpProfileInput,
     mcpReplayInput,
     mcpResetInput,
     mcpRetryInput,
     mcpRunActionInput,
+    mcpRunInput,
+    mcpScenariosInput,
     mcpVendorInput,
     mcpWebhookInput,
 } from "./mcp.schema"
@@ -56,6 +60,7 @@ export class McpToolsService {
         @InjectControlActionService() private readonly actions: ControlActionService,
         @InjectControlProfileService() private readonly profiles: ControlProfileService,
         private readonly shops: McpShopToolsService,
+        @InjectScenariosService() private readonly scenarios: ScenariosService,
         @InjectErrorsService() private readonly errors: ErrorsService,
         @InjectRequestLocale() private readonly requestLocale: RequestLocale,
     ) {}
@@ -76,7 +81,13 @@ export class McpToolsService {
                 }
             },
         })
-        return [...this.readTools(tool), ...this.settingTools(tool), ...this.actTools(tool), ...this.shops.tools(tool)]
+        return [
+            ...this.readTools(tool),
+            ...this.settingTools(tool),
+            ...this.actTools(tool),
+            ...this.shops.tools(tool),
+            ...this.storyTools(tool),
+        ]
     }
 
     private refusal(error: unknown, language: string | undefined): string {
@@ -261,6 +272,43 @@ export class McpToolsService {
                         ...(vendor === undefined ? {} : { vendor }),
                         ...(shop === undefined ? {} : { shop }),
                     }),
+            ),
+        ]
+    }
+
+    private storyTools(tool: McpToolOf): Array<McpTool> {
+        return [
+            tool(
+                "list_scenarios",
+                "List demo stories",
+                "Ready-made stories of what happens at a vendor, such as a customer who asks and orders on Zalo or pays too little at SePay, with their steps.",
+                mcpScenariosInput,
+                toolHints("read"),
+                ({ vendor }) => this.scenarios.list(vendor),
+            ),
+            tool(
+                "play_scenario",
+                "Play a demo story",
+                "Plays a story step by step through the same actions a person has, so the app gets true webhooks, and answers the run at once. One story plays at a shop at a time.",
+                mcpPlayInput,
+                toolHints("act", true),
+                (input) => this.scenarios.start(input),
+            ),
+            tool(
+                "read_scenario_run",
+                "Read a story's run",
+                "How far a run is, and of each step whether it happened, whether the app answered in time and how long it took. Steps stand in the order of list_scenarios.",
+                mcpRunInput,
+                toolHints("read"),
+                ({ run }) => this.scenarios.run(run),
+            ),
+            tool(
+                "stop_scenario_run",
+                "Stop a story's run",
+                "Ends a run where it is. What it did at the vendor stays.",
+                mcpRunInput,
+                toolHints("set"),
+                ({ run }) => this.scenarios.stop(run),
             ),
         ]
     }

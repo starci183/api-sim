@@ -5,13 +5,15 @@
 import type { INestApplicationContext, Provider } from "@nestjs/common"
 import { mock } from "@starci/jest-preset"
 import { simulationProviders } from "./simulation-harness.builder"
-import { GOOGLE_VENDOR } from "@modules/domain/google"
+import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
+import { GOOGLE_SCENARIOS, GOOGLE_VENDOR } from "@modules/domain/google"
 import { McpModule, McpService } from "@modules/domain/mcp"
-import { META_VENDOR } from "@modules/domain/meta"
-import { SEPAY_VENDOR } from "@modules/domain/sepay"
-import { TELEGRAM_VENDOR } from "@modules/domain/telegram"
-import { TIKTOK_VENDOR } from "@modules/domain/tiktok"
-import { ZALO_VENDOR } from "@modules/domain/zalo"
+import { META_SCENARIOS, META_VENDOR } from "@modules/domain/meta"
+import { ScenariosModule, type ScenarioBook } from "@modules/domain/scenarios"
+import { SEPAY_SCENARIOS, SEPAY_VENDOR } from "@modules/domain/sepay"
+import { TELEGRAM_SCENARIOS, TELEGRAM_VENDOR } from "@modules/domain/telegram"
+import { TIKTOK_SCENARIOS, TIKTOK_VENDOR } from "@modules/domain/tiktok"
+import { ZALO_SCENARIOS, ZALO_VENDOR } from "@modules/domain/zalo"
 import { McpServerModule, type McpResponseSink } from "@modules/integrations/mcp"
 import { ERRORS_SERVICE, type ErrorsService } from "@modules/platform/errors"
 import { REQUEST_LOCALE, type RequestLocale } from "@modules/platform/i18n"
@@ -25,6 +27,17 @@ export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
     TIKTOK_VENDOR,
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
+]
+
+/** The demo stories of each. */
+const MCP_BOOKS: ReadonlyArray<ScenarioBook> = [
+    SEPAY_SCENARIOS,
+    META_SCENARIOS,
+    GOOGLE_SCENARIOS,
+    TIKTOK_SCENARIOS,
+    ZALO_SCENARIOS,
+    TELEGRAM_SCENARIOS,
+    CROSS_VENDOR_SCENARIOS,
 ]
 
 /** A refusal as a tool answers it. */
@@ -74,6 +87,7 @@ export const mcpProviders = (): Array<Provider> => [
     ...simulationProviders(SEPAY_VENDOR, { vendors: MCP_VENDORS }),
     ...(McpServerModule.register({}).providers ?? []),
     ...(McpModule.register({}).providers ?? []),
+    ...(ScenariosModule.register({ books: MCP_BOOKS }).providers ?? []),
     { provide: ERRORS_SERVICE, useFactory: errorsOfSpecs },
     { provide: REQUEST_LOCALE, useFactory: localeOfSpecs },
 ]

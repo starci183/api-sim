@@ -23,7 +23,7 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 | `DELETE /_sim/profiles/<id>`        |                                                      | Delete a profile (at least one must remain)                                                                                                 |
 | `POST /_sim/<vendor>/<action>`      | per action                                           | Do what a person does at the vendor; answers `{deliveryIds, result}`                                                                        |
 
-The actions are listed on each vendor page.
+The actions are listed on each vendor page. The calls under `/_sim/scenarios` are on the page [Stories](./scenarios.md#run-one-from-a-script).
 
 ## Shops
 

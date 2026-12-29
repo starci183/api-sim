@@ -19,6 +19,7 @@ export {
 } from "./sim/operations"
 export { deleteShop, getShops, getWorld, patchShop, postShop, postWorld, postWorldCheck } from "./sim/shops"
 export { getActions, postAction } from "./sim/actions"
+export { deleteStoryRun, getStories, getStoryRuns, postStoryRun } from "./sim/stories"
 export { getConsentState, postSignIn } from "./sim/consent"
 /** The ways into the tool. */
 export { getSignInOptions } from "./auth/operations"

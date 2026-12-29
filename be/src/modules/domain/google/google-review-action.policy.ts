@@ -3,7 +3,8 @@ import type { GoogleLocation, GoogleState } from "./google.contracts"
 import { heldLocation } from "./google-business.policy"
 import { googleInput, googleRefused } from "./google-input.policy"
 import { leaveReview, reviewResource } from "./google-review.policy"
-import { googleReviewActionSchema, googleReviewDeleteSchema } from "./google-review.schema"
+import { googleSampleAnswer } from "./google-sample.policy"
+import { googleReviewActionSchema, googleReviewDeleteSchema, googleSampleSchema } from "./google-review.schema"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
 
 const locationNamed = (context: SimulationContext<GoogleState>, id: string): GoogleLocation => {
@@ -54,5 +55,16 @@ export const GOOGLE_REVIEW_ACTIONS: ReadonlyArray<SimulationAction<GoogleState>>
         input: googleReviewDeleteSchema,
         example: { locationId: "10000000000000000001", profileId: "p-binh" },
         run: reviewsDelete,
+    },
+    {
+        name: "sample-answer",
+        summary: "The simulator replies to a review in the place of an app; only while no app is connected.",
+        input: googleSampleSchema,
+        example: {
+            locationId: "10000000000000000001",
+            profileId: "p-binh",
+            text: GOOGLE_MESSAGES.vi["example.sample"] ?? "",
+        },
+        run: googleSampleAnswer,
     },
 ]

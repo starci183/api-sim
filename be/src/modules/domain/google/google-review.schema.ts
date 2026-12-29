@@ -104,3 +104,20 @@ export interface GoogleReviewDeleteBody {
 
 /** The body of `reviews-delete`. */
 export const googleReviewDeleteSchema: GoogleReader<GoogleReviewDeleteBody> = z.strictObject({ locationId, profileId })
+
+/** The read body of `sample-answer`. */
+export interface GoogleSampleBody {
+    /** The location. */
+    readonly locationId: string
+    /** The customer whose review is answered. */
+    readonly profileId: string
+    /** The words. */
+    readonly text: string
+}
+
+/** The body of `sample-answer`. */
+export const googleSampleSchema: GoogleReader<GoogleSampleBody> = z.strictObject({
+    locationId,
+    profileId,
+    text: z.string().min(1).max(TEXT_MAX).meta({ description: "The words of the sample." }),
+})

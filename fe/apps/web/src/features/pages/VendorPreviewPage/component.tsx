@@ -6,6 +6,7 @@ import { MessengerPhone } from "@/components/blocks/MessengerPhone"
 import { BankPhone } from "@/components/blocks/BankPhone"
 import { GooglePlacePhone } from "@/components/blocks/GooglePlacePhone"
 import { PhoneZoom } from "@/components/blocks/PhoneZoom"
+import { DemoStories } from "@/components/blocks/DemoStories"
 import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
@@ -104,6 +105,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                         <PhoneStage
                             fit="pane"
                             tools={<PhoneZoom vendor={vendor} />}
+                            stories={<DemoStories vendor={vendor} />}
                             beside={<PreviewTraffic vendor={vendor} calls={calls} />}
                         >
                             {PHONES[props.screen]}
@@ -113,8 +115,10 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 </Pane>
                 <Pane area="traffic" content="full">
                     <PaneSection gap="section" scroll={{ label: props.words.traffic }}>
+                        <DemoStories vendor={vendor} part="run" />
                         <WebhookNotice vendor={vendor} />
                         <PreviewTraffic vendor={vendor} calls={calls} />
+                        <DemoStories vendor={vendor} part="list" />
                         <VendorScenario vendor={vendor} isCompact />
                         <VendorControls vendor={vendor} />
                     </PaneSection>

@@ -1590,6 +1590,143 @@
             "execution": {
                 "taskSupport": "forbidden"
             }
+        },
+        {
+            "name": "list_scenarios",
+            "title": "List demo stories",
+            "description": "Ready-made stories of what happens at a vendor, such as a customer who asks and orders on Zalo or pays too little at SePay, with their steps.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "vendor": {
+                        "description": "One vendor id, or across for the stories over several vendors; all when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "play_scenario",
+            "title": "Play a demo story",
+            "description": "Plays a story step by step through the same actions a person has, so the app gets true webhooks, and answers the run at once. One story plays at a shop at a time.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "scenario": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "A story id from list_scenarios."
+                    },
+                    "shop": {
+                        "description": "The shop it plays at; the first when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "profile": {
+                        "description": "Who plays the customer, from list_profiles; the story's own person when absent.",
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "speed": {
+                        "description": "1 for pauses as between people, 3 for three times as fast.",
+                        "default": 1,
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "const": 1
+                            },
+                            {
+                                "type": "number",
+                                "const": 3
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "scenario"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "read_scenario_run",
+            "title": "Read a story's run",
+            "description": "How far a run is, and of each step whether it happened, whether the app answered in time and how long it took. Steps stand in the order of list_scenarios.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "run": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "The run, as play_scenario answered its id."
+                    }
+                },
+                "required": [
+                    "run"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
+        },
+        {
+            "name": "stop_scenario_run",
+            "title": "Stop a story's run",
+            "description": "Ends a run where it is. What it did at the vendor stays.",
+            "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "run": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "The run, as play_scenario answered its id."
+                    }
+                },
+                "required": [
+                    "run"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "execution": {
+                "taskSupport": "forbidden"
+            }
         }
     ]
 }

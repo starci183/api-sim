@@ -1,7 +1,8 @@
-import { Button, Cluster, Page, Section } from "@starci/grammar/common"
+import { Button, Cluster, Page, Section, Stack } from "@starci/grammar/common"
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import type { ReactElement } from "react"
+import { DemoStories } from "@/components/blocks/DemoStories"
 import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
 import { InstagramPhone } from "@/components/blocks/InstagramPhone"
 import { MessengerPhone } from "@/components/blocks/MessengerPhone"
@@ -32,22 +33,25 @@ const PHONES = [
     { id: "telegram", vendor: "telegram", href: vendorPreviewHref("telegram"), phone: <TelegramPhone /> },
 ] as const satisfies ReadonlyArray<SamplePhone>
 
-/** Every vendor's phone with invented talk in it, and the way to play it. It is open to everyone, stands in no menu and reads nothing from the server. */
+/** Every vendor's phone with invented talk in it, and the way to play it. It is open to everyone and stands in no menu; a reader with a session also finds every demo story over the phones. */
 export const PreviewPage = async (): Promise<ReactElement> => {
     const t = await getTranslations("preview")
     return (
         <Page measure="full" header={{ title: t("title"), breadcrumbs: "root" }}>
-            <Cluster gap="section" align="start">
-                {PHONES.map(({ id, vendor, href, phone }) => (
-                    <Section key={id} title={t(`${id}.title`)}>
-                        <Cluster gap="inline">
-                            <Button href={href}>{t("open")}</Button>
-                            <Button href={vendorTabHref(vendor, settingsTabOf(vendor))}>{t("setup")}</Button>
-                        </Cluster>
-                        <PhoneStage fit="width">{phone}</PhoneStage>
-                    </Section>
-                ))}
-            </Cluster>
+            <Stack gap="region">
+                <DemoStories />
+                <Cluster gap="section" align="start">
+                    {PHONES.map(({ id, vendor, href, phone }) => (
+                        <Section key={id} title={t(`${id}.title`)}>
+                            <Cluster gap="inline">
+                                <Button href={href}>{t("open")}</Button>
+                                <Button href={vendorTabHref(vendor, settingsTabOf(vendor))}>{t("setup")}</Button>
+                            </Cluster>
+                            <PhoneStage fit="width">{phone}</PhoneStage>
+                        </Section>
+                    ))}
+                </Cluster>
+            </Stack>
         </Page>
     )
 }

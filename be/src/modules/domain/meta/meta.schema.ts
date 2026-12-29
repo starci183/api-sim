@@ -1,5 +1,6 @@
 import { PICTURE_MAX_URL_LENGTH } from "@modules/platform/simulation-vendor"
 import { z } from "zod"
+import type { MetaSampleInput } from "./meta.contracts"
 
 /**
  * The inputs of the Meta actions as schemas, for the action catalog. The actions read their input by hand
@@ -58,6 +59,14 @@ export const metaReadSchema: z.ZodType = z.object({ conversationId })
 export const metaBlockSchema: z.ZodType = z.object({
     conversationId,
     blocked: z.boolean().optional().meta({ description: "False unblocks.", default: true }),
+})
+
+/** The input of `sample-answer`. */
+export const metaSampleSchema: z.ZodType<MetaSampleInput> = z.object({
+    profileId,
+    platform,
+    commentId: commentId.optional(),
+    text: words.min(1).meta({ description: "The words of the sample." }),
 })
 
 /** The input of `comments`. */

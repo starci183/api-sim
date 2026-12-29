@@ -20,9 +20,11 @@ import {
     metaMessageSchema,
     metaPostSchema,
     metaReadSchema,
+    metaSampleSchema,
     metaSignInSchema,
     metaVerifySchema,
 } from "./meta.schema"
+import { metaSampleAnswer } from "./meta-sample.policy"
 import { conversationOf, emitMessage, markRead, messageId } from "./messages.policy"
 import type {
     MetaAttachment,
@@ -327,6 +329,13 @@ export const META_ACTIONS: ReadonlyArray<SimulationAction<MetaState>> = [
         },
         signIn,
     ),
+    {
+        name: "sample-answer",
+        summary: "The simulator writes a sample answer in the place of an app; only while no app is connected.",
+        input: metaSampleSchema,
+        example: { profileId: "p-an", platform: "messenger", text: META_COPY.exampleSample },
+        run: metaSampleAnswer,
+    },
     {
         name: "verify",
         summary: "Meta calls the app's webhook address with the verification challenge.",

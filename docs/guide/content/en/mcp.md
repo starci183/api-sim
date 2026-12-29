@@ -76,6 +76,10 @@ The usual order is `list_vendors`, `set_webhook`, `run_action`, `read_log`.
 | `set_mode`        | Duplicate, slow, error or expired token; `normal` to return                  |
 | `set_retry_speed` | Real retry schedule or a fast one                                           |
 | `read_log`        | Log lines, by vendor, since a sequence, by text in the target (`q`) or only failures (`failed`)                                   |
+| `list_scenarios` | The demo stories of each vendor, with their steps |
+| `play_scenario` | Play a story, such as a customer who asks and orders on Zalo |
+| `read_scenario_run` | How far a story is, and whether the app took and answered each event |
+| `stop_scenario_run` | Stop a story that is playing |
 | `replay_webhook`  | Send one delivery again                                                     |
 | `read_clock`      | The simulated time                                                          |
 | `move_clock`      | Move the clock forward, or back to the real time                            |

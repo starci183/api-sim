@@ -100,6 +100,24 @@ export interface McpLogInput {
     readonly limit?: number | undefined
 }
 
+/** The input of `play_scenario`. */
+export interface McpPlayInput {
+    /** The story. */
+    readonly scenario: string
+    /** The shop it plays at. */
+    readonly shop?: string | undefined
+    /** Who plays the customer. */
+    readonly profile?: string | undefined
+    /** How fast the pauses pass. */
+    readonly speed?: 1 | 3 | undefined
+}
+
+/** The input of `read_scenario_run` and `stop_scenario_run`. */
+export interface McpRunInput {
+    /** The run. */
+    readonly run: string
+}
+
 /** The input of `replay_webhook`. */
 export interface McpReplayInput {
     /** The delivery. */

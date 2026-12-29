@@ -4,6 +4,7 @@ export default {
     connect: "Trỏ ứng dụng vào giả lập",
     webhooks: "Webhook",
     modes: "Các chế độ",
+    scenarios: "Tình huống",
     vendors: "Nhà cung cấp",
     shops: "Cửa hàng",
     "control-api": "API điều khiển",

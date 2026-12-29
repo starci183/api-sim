@@ -1,0 +1,52 @@
+/** The words of the stories over several vendors: titles in both languages; what people write is Vietnamese. */
+export const CROSS_VENDOR_SCENARIO_WORDS = {
+    takes: { vi: "App nhận tin của khách", en: "The app receives the customer's message" },
+    pays: { vi: "Khách chuyển khoản đúng số tiền", en: "The customer transfers the amount" },
+    learnsPaid: { vi: "App nhận báo tiền vào", en: "The app hears that the money came in" },
+    confirms: { vi: "App báo khách đã nhận tiền", en: "The app tells the customer that it was paid" },
+    praises: { vi: "Khách khen 5 sao trên Google", en: "The customer leaves 5 stars on Google" },
+    reads: {
+        vi: "App đọc được đánh giá và trả lời, chờ tối đa 2 phút",
+        en: "The app reads the review and replies, within 2 minutes",
+    },
+    zalo: {
+        title: { vi: "Mua hàng từ Zalo tới lời khen trên Google", en: "From a question on Zalo to praise on Google" },
+        summary: {
+            vi: "Khách hỏi áo trên Zalo, chốt đơn, chuyển khoản qua SePay rồi khen tiệm trên Google. App phải nối được bốn việc đó thành một đơn.",
+            en: "A customer asks about a shirt on Zalo, orders, pays through SePay and praises the shop on Google. The app has to see one order in all four.",
+        },
+        asks: { vi: "Khách hỏi áo trên Zalo", en: "The customer asks about a shirt on Zalo" },
+        question: "Tiệm ơi, áo sơ mi trắng còn size M không, giá sao ạ?",
+        quotes: { vi: "App báo giá", en: "The app quotes the price" },
+        price: "Dạ còn size M ạ, giá 350.000đ. Bạn lấy thì em lên đơn luôn nhé?",
+        orders: { vi: "Khách chốt đơn", en: "The customer orders" },
+        order: "Lấy mình một cái, giao về quận 3 nha",
+        details: { vi: "App gửi mã đơn và số tiền", en: "The app sends the order code and the amount" },
+        transfer: "Đơn DH1046 của bạn, tổng 350.000đ. Bạn chuyển khoản, nội dung ghi DH1046 giúp em nhé.",
+        paid: "Em nhận được 350.000đ cho đơn DH1046 rồi ạ. Chiều nay em giao, cảm ơn bạn!",
+        praise: "Nhắn Zalo trả lời liền, chuyển khoản xong chiều có hàng. Áo đẹp, đúng size.",
+        thanks: "Tiệm cảm ơn bạn đã ủng hộ! Hẹn gặp bạn lần sau nhé.",
+    },
+    meta: {
+        title: {
+            vi: "Mua hàng từ Facebook tới lời khen trên Google",
+            en: "From a Facebook comment to praise on Google",
+        },
+        summary: {
+            vi: "Khách bình luận hỏi giá, app nhắn riêng, khách chốt đơn trên Messenger, chuyển khoản qua SePay rồi khen tiệm trên Google.",
+            en: "A customer asks for a price in a comment, the app writes privately, they order in Messenger, pay through SePay and praise the shop on Google.",
+        },
+        comments: { vi: "Khách bình luận hỏi giá", en: "The customer asks for the price in a comment" },
+        question: "Túi này nhiêu tiền vậy shop?",
+        learnsComment: { vi: "App nhận bình luận", en: "The app receives the comment" },
+        writes: { vi: "App nhắn riêng cho khách", en: "The app writes to the customer privately" },
+        price: "Chào bạn, túi này 480.000đ, có màu đen và nâu ạ. Bạn thích màu nào?",
+        orders: { vi: "Khách chốt đơn trên Messenger", en: "The customer orders in Messenger" },
+        order: "Màu nâu nha shop, cho mình đặt một cái",
+        details: { vi: "App gửi mã đơn và số tiền", en: "The app sends the order code and the amount" },
+        transfer: "Đơn DH1047 của bạn: 1 túi nâu, tổng 480.000đ. Bạn chuyển khoản, nội dung ghi DH1047 nhé.",
+        paid: "Em nhận được 480.000đ cho đơn DH1047 rồi ạ. Mai hàng tới, cảm ơn bạn!",
+        praise: "Hỏi giá dưới bài mà được nhắn riêng ngay. Túi giống hình, đóng gói kỹ.",
+        thanks: "Cảm ơn bạn đã tin tiệm! Bạn dùng túi vui nhé.",
+    },
+} as const

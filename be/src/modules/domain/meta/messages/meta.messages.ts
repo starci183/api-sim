@@ -39,6 +39,7 @@ export const META_COPY = {
     title: "Facebook và Instagram",
     appName: "Ứng dụng thử",
     someone: "Người dùng",
+    exampleSample: "Dạ còn ạ.",
     exampleMessage: "Shop còn hàng không?",
     exampleComment: "Giá bao nhiêu vậy shop?",
     exampleCommentEdit: "Giá bao nhiêu vậy shop ơi?",

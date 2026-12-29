@@ -16,6 +16,7 @@ import {
     HomeIcon,
     KeyIcon,
     ListBulletIcon,
+    PlayIcon,
 } from "@heroicons/react/24/outline"
 import { RobotIcon } from "@starci/heroicons/24/outline"
 import { Icon as GrammarIcon, type IconSource } from "@starci/grammar/common"
@@ -41,6 +42,7 @@ type IconName =
     | "later"
     | "enlarge"
     | "reduce"
+    | "play"
 
 /** The glyph of each meaning, for a Grammar component that draws the icon itself. */
 export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
@@ -68,6 +70,8 @@ export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
     /** It opens over the whole window, and goes back. */
     enlarge: ArrowsPointingOutIcon,
     reduce: ArrowsPointingInIcon,
+    /** It plays something from its start. */
+    play: PlayIcon,
 }
 
 /** Which glyph is drawn. */

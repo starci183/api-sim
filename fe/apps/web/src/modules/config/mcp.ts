@@ -30,6 +30,10 @@ export const MCP_TOOL_NAMES = [
     "delete_shop",
     "load_world",
     "load_sample_world",
+    "list_scenarios",
+    "play_scenario",
+    "read_scenario_run",
+    "stop_scenario_run",
 ] as const
 
 /** One tool of the MCP server. */

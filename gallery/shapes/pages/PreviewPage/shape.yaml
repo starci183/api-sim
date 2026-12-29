@@ -6,6 +6,13 @@ source: fe/apps/web/src/features/pages/PreviewPage
 at: /preview
 purpose: Xem cạnh nhau màn hình của từng hãng như khách thấy trên điện thoại, không cần đăng nhập.
 parts:
+  stories:
+    title: Tình huống mẫu
+    place: open
+    why: Người đã đăng nhập chọn một tình huống rồi xem nó chạy; đứng trước các điện thoại mẫu
+    actions: [Chạy, Dừng]
+    component: Section
+    pick: "list-table.choose.role:list"
   zalo:
     title: Zalo OA
     place: open
@@ -27,5 +34,10 @@ shapes:
     leads: zalo
     loading: false
     covers: [cạnh nhau khi rộng, xuống hàng khi hẹp, chồng dọc trên điện thoại]
+  stories:
+    title: Người đã đăng nhập, có tình huống mẫu
+    has: [stories, zalo, messenger]
+    leads: stories
+    loading: true
 considered: []
 review: null

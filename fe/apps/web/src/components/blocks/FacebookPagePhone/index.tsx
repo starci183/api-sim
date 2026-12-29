@@ -36,6 +36,7 @@ export const FacebookPagePhone = (props: FacebookPagePhoneProps): ReactElement |
                     counted: t("comments", { count: post.comments.length }),
                 })),
                 open: page.open,
+                isAtNewest: page.isAtNewest,
                 answering: page.target === null ? null : t("answering", { name: page.target.author }),
                 me: { name: page.person, initial: initialsOf(page.person) },
                 draft: page.draft,

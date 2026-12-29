@@ -308,6 +308,18 @@ export interface MetaCommentInput {
     readonly parentId?: string
 }
 
+/** `POST /_sim/meta/sample-answer`: the simulator answers in the place of an app that is not there. */
+export interface MetaSampleInput {
+    /** The customer who is answered. */
+    readonly profileId: string
+    /** Chat product to write in; Messenger when absent. */
+    readonly platform?: MetaPlatform | undefined
+    /** Comment answered in public, in place of a message. */
+    readonly commentId?: string | undefined
+    /** The words. */
+    readonly text: string
+}
+
 /** `POST /_sim/meta/comments-edit` (with `message`) and `/_sim/meta/comments-delete`. */
 export interface MetaCommentChangeInput {
     /** Comment to edit or delete. */

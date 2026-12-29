@@ -192,6 +192,20 @@ export const zaloFollowSchema: ZaloReader<ZaloFollowBody> = z.strictObject({
     following: z.boolean().optional().meta({ description: "True follows, false unfollows.", default: true }),
 })
 
+/** The read body of `sample-answer`. */
+export interface ZaloSampleBody {
+    /** The customer written to. */
+    readonly profileId: string
+    /** The words. */
+    readonly text: string
+}
+
+/** The body of `sample-answer`. */
+export const zaloSampleSchema: ZaloReader<ZaloSampleBody> = z.strictObject({
+    profileId: id.meta({ description: "The customer who is written to.", "x-sim-source": "profiles" }),
+    text: z.string().min(1).max(TEXT_MAX).meta({ description: "The words of the sample." }),
+})
+
 /** The read body of `template-delivered`. */
 export interface ZaloDeliveredBody {
     /** The template message. */

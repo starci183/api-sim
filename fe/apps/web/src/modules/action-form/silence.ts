@@ -91,6 +91,7 @@ const googleSilence = ({ actionId, body }: SilentAction): Silence => {
 
 /** Why an action that is done sent the app no webhook, read from its answer and from the vendor's own data. */
 export const silenceOf = (action: SilentAction): Silence => {
+    if (action.actionId.includes(".sample-")) return plain("sample")
     const skipped = textIn(action.outcome.result, "skipped")
     if (skipped !== "" && skipped !== "no-address") return plain(`skipped.${skipped}`)
     if (action.vendor === "google") return googleSilence(action)

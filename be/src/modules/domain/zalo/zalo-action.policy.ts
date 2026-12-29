@@ -2,10 +2,11 @@ import type { SimulationAction, SimulationContext } from "@modules/platform/simu
 import type { ZaloConversation } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { ZALO_MESSAGES } from "./messages/zalo.messages"
-import { addMessage, conversationOf } from "./zalo-chat.policy"
-import { customerDraft } from "./zalo-customer.policy"
+import { addMessage } from "./zalo-chat.policy"
+import { customerDraft, knownChat } from "./zalo-customer.policy"
 import { deliveredEvent, followEvent, messageEvent, seenEvent } from "./zalo-event.policy"
 import { zaloInput, zaloRefused } from "./zalo-input.policy"
+import { ZALO_SAMPLE_ACTION } from "./zalo-sample.policy"
 import { zaloDeliveredSchema, zaloFollowSchema, zaloMessageSchema, zaloSignInSchema } from "./zalo.schema"
 
 // the documented life of a code
@@ -31,11 +32,6 @@ const signIn = (input: unknown, context: SimulationContext<ZaloStore>) => {
     if (pending.state !== null) target.searchParams.set("state", pending.state)
     context.state.signInRequests = context.state.signInRequests.filter((candidate) => candidate !== pending)
     return { deliveryIds: [], result: { redirectTo: target.toString() } }
-}
-
-const knownChat = (context: SimulationContext<ZaloStore>, profileId: string): ZaloConversation => {
-    if (!context.profiles.some((profile) => profile.id === profileId)) throw zaloRefused("There is no such profile.")
-    return conversationOf(context, profileId)
 }
 
 /** Marks what the account wrote as read; the customer reads it on writing back. */
@@ -112,4 +108,5 @@ export const ZALO_ACTIONS: ReadonlyArray<SimulationAction<ZaloStore>> = [
         example: { messageId: "the id of a template message the app sent" },
         run: templateDelivered,
     },
+    ZALO_SAMPLE_ACTION,
 ]

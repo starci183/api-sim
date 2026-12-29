@@ -1,0 +1,46 @@
+import type { ScenarioAt, ScenarioBook } from "@modules/domain/scenarios"
+import type { GooglePlace } from "./google-scenario.contracts"
+import { googleReplies, googleReviews, isGoogleConnected } from "./google-scenario.policy"
+import type { GoogleState } from "./google.contracts"
+import { GOOGLE_SCENARIO_WORDS } from "./messages/google-scenario.messages"
+
+const { reads, praise, complaint, stars } = GOOGLE_SCENARIO_WORDS
+
+const PRAISE: ScenarioAt<GooglePlace> = {
+    id: "google-praise",
+    vendor: "google",
+    title: praise.title,
+    summary: praise.summary,
+    customer: "p-em",
+    steps: [googleReviews(praise.writes, 5, praise.words), googleReplies(reads, praise.thanks)],
+}
+
+const COMPLAINT: ScenarioAt<GooglePlace> = {
+    id: "google-complaint",
+    vendor: "google",
+    title: complaint.title,
+    summary: complaint.summary,
+    customer: "p-dung",
+    steps: [
+        googleReviews(complaint.writes, 1, complaint.words),
+        googleReplies(reads, complaint.sorry),
+        { wait: 4000 },
+        googleReviews(complaint.edits, 4, complaint.better),
+    ],
+}
+
+const STARS: ScenarioAt<GooglePlace> = {
+    id: "google-stars",
+    vendor: "google",
+    title: stars.title,
+    summary: stars.summary,
+    customer: "p-em",
+    steps: [googleReviews(stars.gives, 3, ""), googleReplies(reads, stars.asks)],
+}
+
+/** The stories at Google. */
+export const GOOGLE_SCENARIOS: ScenarioBook<GoogleState> = {
+    vendor: "google",
+    scenarios: [PRAISE, COMPLAINT, STARS],
+    isConnected: isGoogleConnected,
+}
