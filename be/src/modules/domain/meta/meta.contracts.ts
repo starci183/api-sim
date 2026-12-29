@@ -6,13 +6,13 @@ export interface MetaPage {
     /** Numeric Page id, as Graph paths name it. */
     readonly id: string
     /** Name people see on the Page. */
-    readonly name: string
+    name: string
     /** Business category shown with the Page. */
-    readonly category: string
+    category: string
     /** Id of the linked Instagram account. */
     readonly instagramId: string
     /** Handle of the linked account, without `@`. */
-    readonly instagramUsername: string
+    instagramUsername: string
     /** Follower count of the Page; sample data. */
     followers: number
     /** The webhook fields the app subscribed this Page to. */
@@ -23,7 +23,7 @@ export interface MetaPage {
 export interface MetaAttachment {
     /** How the file is sent and shown. */
     readonly type: "image" | "video" | "audio" | "file"
-    /** Absolute address on the vendor port. */
+    /** Absolute address on the vendor port, or the control API's own for a picture out of a loaded file. */
     readonly url: string
 }
 
