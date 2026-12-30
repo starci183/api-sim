@@ -14,7 +14,7 @@ import { MISA_VOUCHER_ROUTES } from "./misa-voucher.policy"
 export const MISA_VENDOR: SimulationVendor<MisaStore> = {
     id: "misa",
     title: "MISA AMIS",
-    portOffset: 21,
+    portOffset: 10,
     realHosts: ["developer.misa.vn"],
     settings: [
         { key: "clientId", kind: "text", identity: true, initial: { prefix: "sim_misa_", hex: 16 } },
