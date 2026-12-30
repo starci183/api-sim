@@ -59,7 +59,7 @@ export const TravelokaDeskHome = (props: TravelokaDeskHomeProps): ReactElement =
     ] as const
     return (
         <Fragment reason="external: TERA">
-            <header className="tera-desk__header">
+            <header className="tera-desk__header" data-status-bar="light">
                 <div className="tera-desk__hotel">
                     {data.hotel}
                     <span className="tera-desk__profile">

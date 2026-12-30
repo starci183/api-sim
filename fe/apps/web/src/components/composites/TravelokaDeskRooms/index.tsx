@@ -2,6 +2,7 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { HotelGlyph } from "@/components/leaves/HotelGlyph"
 import { HotelUnplayed } from "@/components/leaves/HotelUnplayed"
+import { TravelokaBar } from "@/components/leaves/TravelokaBar"
 import type { DeskSkinProps, TravelokaDeskData } from "@/modules/types"
 
 /** The stock of the hotel's rooms. */
@@ -17,12 +18,12 @@ export const TravelokaDeskRooms = (props: TravelokaDeskRoomsProps): ReactElement
     const heads = [words.day, words.available, words.notForSale, words.noCheckInShort, words.noCheckOutShort]
     return (
         <Fragment reason="external: TERA">
-            <header className="tera-desk__bar">
-                <button type="button" aria-label={words.back} onClick={() => on.go("home")}>
-                    <HotelGlyph name="back" />
-                </button>
-                {words.allotment}
-            </header>
+            <TravelokaBar
+                title={words.allotment ?? ""}
+                backLabel={words.back ?? ""}
+                icon={<HotelGlyph name="back" />}
+                back={() => on.go("home")}
+            />
             <div className="tera-desk__scroll">
                 {data.rooms.map((room) => (
                     <div key={room.id} className="tera-desk__card">

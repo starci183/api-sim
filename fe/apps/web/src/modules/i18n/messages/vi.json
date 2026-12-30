@@ -702,7 +702,8 @@
                 "webhookKey": "Khoá webhook",
                 "onCreate": "Báo khi có bản ghi mới",
                 "onUpdate": "Báo khi bản ghi được sửa",
-                "onDelete": "Báo khi bản ghi bị xoá"
+                "onDelete": "Báo khi bản ghi bị xoá",
+                "organization": "Tên tổ chức"
             },
             "choices": {
                 "webhookAuth": {
@@ -2236,7 +2237,10 @@
             "awaiting": "Chờ app trả lời",
             "enlarge": "Phóng to",
             "reduce": "Thu nhỏ",
-            "openDesk": "Vai và việc"
+            "openDesk": "Vai và việc",
+            "shape": "Kiểu màn hình",
+            "desktop": "Máy tính",
+            "phone": "Điện thoại"
         },
         "quick": {
             "zalo": {
@@ -2552,7 +2556,7 @@
                 "app": {
                     "app": "Dynamics 365",
                     "hub": "Sales Hub",
-                    "new": "+ New",
+                    "new": "New",
                     "rows": "Rows",
                     "nothing": "We didn't find anything to show here",
                     "saved": "- Saved",
@@ -2845,7 +2849,8 @@
                     "cancel": "Khách huỷ phòng"
                 }
             },
-            "aside": "Việc khác"
+            "aside": "Việc khác",
+            "send": "Gửi"
         }
     },
     "phones": {

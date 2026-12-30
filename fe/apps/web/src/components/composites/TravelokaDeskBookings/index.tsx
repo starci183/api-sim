@@ -1,6 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { HotelGlyph } from "@/components/leaves/HotelGlyph"
+import { TravelokaBar } from "@/components/leaves/TravelokaBar"
 import type { DeskSkinProps, TravelokaDeskData } from "@/modules/types"
 
 /** Every booking of the hotel. */
@@ -15,12 +16,12 @@ export const TravelokaDeskBookings = (props: TravelokaDeskBookingsProps): ReactE
     const { words } = data
     return (
         <Fragment reason="external: TERA">
-            <header className="tera-desk__bar">
-                <button type="button" aria-label={words.back} onClick={() => on.go("home")}>
-                    <HotelGlyph name="back" />
-                </button>
-                {words.bookings}
-            </header>
+            <TravelokaBar
+                title={words.bookings ?? ""}
+                backLabel={words.back ?? ""}
+                icon={<HotelGlyph name="back" />}
+                back={() => on.go("home")}
+            />
             <div className="tera-desk__scroll">
                 <div className="tera-desk__card">
                     {data.bookings.length === 0 ? (
