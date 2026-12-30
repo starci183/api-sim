@@ -1,9 +1,46 @@
-import { KiotVietBar, KiotVietGlyph, filled, kiotvietOf } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietBar } from "@/components/branches/KiotVietBar"
+import { KiotVietGlyph } from "@/components/leaves/KiotVietGlyph"
+import { filled, kiotvietOf } from "@/modules/config"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskSkinProps, SimulationActionBody, WorkbenchField } from "@/modules/types"
 import { KV } from "./classNames"
-import { FORMS, LABELS, NUMBERS } from "./forms"
+
+/** What one form of the app is: its name, the fields its action sends and the ones the person sees. */
+interface Shape {
+    readonly title: string
+    readonly sent: ReadonlyArray<string>
+    readonly seen: ReadonlyArray<string>
+}
+
+/** The forms by the action each sends. */
+const FORMS: Readonly<Record<string, Shape>> = {
+    "add-customer": {
+        title: "newCustomer",
+        sent: ["name", "contactNumber", "address", "comments"],
+        seen: ["name", "contactNumber", "address", "comments"],
+    },
+    "edit-customer": {
+        title: "editCustomer",
+        sent: ["customerId", "name", "contactNumber", "address", "comments"],
+        seen: ["name", "contactNumber", "address", "comments"],
+    },
+    "change-price": { title: "editPrice", sent: ["productId", "basePrice"], seen: ["basePrice"] },
+    "receive-stock": { title: "receiveStock", sent: ["branchId", "productId", "quantity"], seen: ["quantity"] },
+}
+
+/** What the app calls each field. */
+const LABELS: Readonly<Record<string, string>> = {
+    name: "fullName",
+    contactNumber: "phone",
+    address: "address",
+    comments: "note",
+    basePrice: "newPrice",
+    quantity: "quantity",
+}
+
+/** The fields that hold a number. */
+const NUMBERS: ReadonlySet<string> = new Set(["basePrice", "quantity"])
 
 /** What KiotVietForm is given. */
 type KiotVietFormProps = DeskSkinProps

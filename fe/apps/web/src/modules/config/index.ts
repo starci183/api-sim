@@ -58,3 +58,7 @@ export const simApiOrigin = (): string => read(process.env.SIM_API_ORIGIN, "http
 
 /** One extra host name the web answers to beside this computer's own, or an empty string. */
 export const simPublicHost = (): string => read(process.env.SIM_PUBLIC_HOST, "")
+export { KIOTVIET_GLYPHS } from "./kiotviet-glyphs"
+export type { KiotVietGlyphName } from "./kiotviet-glyphs"
+export { filled, kiotvietOf, moneyOf, productsFound } from "./kiotviet-text"
+export { SORTS, foundCustomers, foundInvoices, foundProducts, isFindable } from "./kiotviet-find"

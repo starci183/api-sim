@@ -1,16 +1,65 @@
-import {
-    KiotVietBar,
-    KiotVietGlyph,
-    KiotVietNav,
-    KiotVietToast,
-    filled,
-    kiotvietOf,
-} from "@/components/leaves/KiotVietGlyph"
+import { type KiotVietGlyphName, filled, kiotvietOf } from "@/modules/config"
+import type { DeskSkinActions, DeskSkinProps } from "@/modules/types"
+import { KiotVietBar } from "@/components/branches/KiotVietBar"
+import { KiotVietGlyph } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietNav } from "@/components/branches/KiotVietNav"
+import { KiotVietNotice } from "@/components/leaves/KiotVietNotice"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
-import type { DeskSkinProps } from "@/modules/types"
 import { KV } from "./classNames"
-import { GROUPS } from "./groups"
+
+/** One entry of the menu; no way there for one the simulation does not play. */
+interface Entry {
+    readonly id: string
+    readonly icon: KiotVietGlyphName
+    readonly go?: (on: DeskSkinActions) => void
+}
+
+/** One group of the menu. */
+interface Group {
+    readonly id: string
+    readonly entries: ReadonlyArray<Entry>
+}
+
+/** The groups of the menu, as the app has them. */
+const GROUPS: ReadonlyArray<Group> = [
+    {
+        id: "trade",
+        entries: [
+            { id: "sale", icon: "bag", go: (on) => on.go("sale") },
+            { id: "invoices", icon: "page", go: (on) => on.openKind("invoices") },
+            { id: "orders", icon: "page", go: (on) => on.openKind("orders") },
+            { id: "refunds", icon: "undo" },
+            { id: "cashbook", icon: "money" },
+        ],
+    },
+    {
+        id: "goods",
+        entries: [
+            { id: "goods", icon: "cube", go: (on) => on.openKind("products") },
+            { id: "stocktake", icon: "scan" },
+            { id: "receive", icon: "truck", go: (on) => on.openKind("products") },
+            { id: "supplierReturns", icon: "supplierReturn" },
+            { id: "transfers", icon: "share" },
+            { id: "writeOff", icon: "writeOff" },
+            { id: "internalUse", icon: "internalUse" },
+        ],
+    },
+    {
+        id: "online",
+        entries: [
+            { id: "onlineSale", icon: "globe" },
+            { id: "onlineShop", icon: "shop" },
+        ],
+    },
+    {
+        id: "partners",
+        entries: [
+            { id: "customers", icon: "user", go: (on) => on.openKind("customers") },
+            { id: "suppliers", icon: "supplier" },
+        ],
+    },
+]
 
 /** What KiotVietMenu is given. */
 type KiotVietMenuProps = DeskSkinProps
@@ -74,7 +123,7 @@ export const KiotVietMenu = (props: KiotVietMenuProps): ReactElement => {
                     ))}
                 </div>
                 <KiotVietNav on="menu" words={words} actions={props.on} />
-                <KiotVietToast key={taps} message={taps > 0 ? filled(words, "notHere") : ""} tone="note" />
+                <KiotVietNotice key={taps} message={taps > 0 ? filled(words, "notHere") : ""} tone="note" />
             </div>
         </Fragment>
     )

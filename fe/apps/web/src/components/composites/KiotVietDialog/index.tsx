@@ -1,4 +1,6 @@
-import { KiotVietBar, KiotVietGlyph, filled, kiotvietOf } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietBar } from "@/components/branches/KiotVietBar"
+import { KiotVietGlyph } from "@/components/leaves/KiotVietGlyph"
+import { filled, kiotvietOf } from "@/modules/config"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"

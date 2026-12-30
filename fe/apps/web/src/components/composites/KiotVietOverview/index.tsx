@@ -1,16 +1,12 @@
-import {
-    KiotVietGlyph,
-    KiotVietNav,
-    KiotVietToast,
-    KiotVietTool,
-    filled,
-    kiotvietOf,
-} from "@/components/leaves/KiotVietGlyph"
+import { KiotVietGlyph } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietNav } from "@/components/branches/KiotVietNav"
+import { KiotVietNotice } from "@/components/leaves/KiotVietNotice"
+import { filled, kiotvietOf } from "@/modules/config"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import type { DeskSkinProps } from "@/modules/types"
-import { KiotVietChart } from "./chart"
+import { KiotVietChart } from "@/components/leaves/KiotVietChart"
 import { KV } from "./classNames"
 
 /** The places of the overview that the simulation does not play. */
@@ -38,8 +34,8 @@ export const KiotVietOverview = (props: KiotVietOverviewProps): ReactElement => 
                         <VendorLogo vendor="kiotviet" size={24} />
                         {filled(words, "brand")}
                     </span>
-                    <KiotVietTool name="bell" label={filled(words, "notHere")} onPress={() => setTaps(taps + 1)} />
-                    <KiotVietTool name="mail" label={filled(words, "notHere")} onPress={() => setTaps(taps + 1)} />
+                    <KiotVietGlyph name="bell" label={filled(words, "notHere")} onPress={() => setTaps(taps + 1)} />
+                    <KiotVietGlyph name="mail" label={filled(words, "notHere")} onPress={() => setTaps(taps + 1)} />
                 </div>
                 <div className={KV.body}>
                     <div className={KV.card}>
@@ -62,7 +58,7 @@ export const KiotVietOverview = (props: KiotVietOverviewProps): ReactElement => 
                     </div>
                 </div>
                 <KiotVietNav on="overview" words={words} actions={props.on} />
-                <KiotVietToast key={taps} message={taps > 0 ? filled(words, "notHere") : ""} tone="note" />
+                <KiotVietNotice key={taps} message={taps > 0 ? filled(words, "notHere") : ""} tone="note" />
             </div>
         </Fragment>
     )

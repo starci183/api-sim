@@ -24,20 +24,26 @@ export interface DeskRead {
     readonly reload: () => void
 }
 
+/** The words of one desk, handed to its reader. */
+interface DeskVoice {
+    readonly words: DeskWords
+}
+
 const EMPTY: DeskData = { state: null, title: "", organization: "", address: "", kinds: [] }
 
 /** The records of one vendor at the chosen shop, and the jobs of their rows. */
 export const useDesk = (vendor: VendorId): DeskRead => {
     const t = useTranslations(`workbench.desk.${vendor}`)
     const isPhone = useIsPhone()
-    const words: DeskWords = (key, values) => t(key, values)
+    // a declared member: the readers that are handed these words read the desk's catalog, key by key
+    const voice: DeskVoice = { words: (key, values) => t(key, values) }
     const read = useGetSimVendorViewSwr(vendor, true)
     const post = usePostSimActionSwr()
     const write = useSimulationWrite()
     const pick = useDeskPickStore((state) => state.pick)
     const open = usePreviewPaneStore((state) => state.open)
     const [failed, setFailed] = useState<DeskFailure | null>(null)
-    const desk = DESKS[vendor]?.(read.data?.state, words) ?? EMPTY
+    const desk = DESKS[vendor]?.(read.data?.state, voice.words) ?? EMPTY
     const ids = read.data === undefined ? undefined : desk.kinds.flatMap((kind) => kind.rows.map((row) => row.id))
     const isNew = useArrivals(vendor, ids)
     const press = async (rowId: string, job: DeskJob): Promise<boolean> => {

@@ -122,7 +122,7 @@ export type {
     PhoneReply,
 } from "./meta-phone"
 export type { SimulationPush, SimulationPushType } from "./activity"
-export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords, KiotVietDeskState } from "./desk"
+export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
 export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
 export type {
     DeskFailure,
@@ -140,7 +140,12 @@ export type {
     KiotVietTag,
     KiotVietWords,
     KiotVietStore,
-    KiotVietMenuHead,
-    KiotVietProductData,
-    KiotVietRecordHead,
 } from "./desk-kiotviet"
+export type {
+    KiotVietCart,
+    KiotVietListingProps,
+    KiotVietRecordingProps,
+    KiotVietSaleMode,
+    KiotVietSaleStep,
+    KiotVietStepProps,
+} from "./desk-kiotviet-screens"

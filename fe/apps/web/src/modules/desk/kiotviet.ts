@@ -10,10 +10,9 @@ import type {
     KiotVietStateData,
     KiotVietStore,
     KiotVietTag,
-    KiotVietWords,
 } from "@/modules/types"
 import { askerOf, gives, runs } from "./jobs"
-import { APP_WORDS } from "./kiotviet-words"
+import { appWordsOf } from "./kiotviet-words"
 import { kiotvietStoreOf } from "@/modules/vendor-state"
 import type { BadgeTone } from "@starci/grammar/common"
 
@@ -60,6 +59,26 @@ const tagOf = (document: Document, kind: "invoice" | "order"): KiotVietTag => {
     return document.status === ORDER_DELIVERING && kind === "order" ? "moving" : "draft"
 }
 
+const invoiceStatuses = (words: DeskWords): Readonly<Record<number, string>> => ({
+    1: words("invoiceStatus.1"),
+    2: words("invoiceStatus.2"),
+    3: words("invoiceStatus.3"),
+    5: words("invoiceStatus.5"),
+})
+
+const orderStatuses = (words: DeskWords): Readonly<Record<number, string>> => ({
+    1: words("orderStatus.1"),
+    2: words("orderStatus.2"),
+    3: words("orderStatus.3"),
+    4: words("orderStatus.4"),
+})
+
+const methodWords = (words: DeskWords): Readonly<Record<"Cash" | "Card" | "Transfer", string>> => ({
+    Cash: words("app.cash"),
+    Card: words("app.card"),
+    Transfer: words("app.transfer"),
+})
+
 const dayHead = (words: DeskWords, date: string, today: string): string =>
     date === today ? `${words("app.today").toLocaleUpperCase("vi")} ${date}` : date
 
@@ -83,12 +102,12 @@ const documentOf = (
         phone: customer?.contactNumber ?? "",
         time,
         day: dayHead(words, time.slice(0, 10), today),
-        status: words(`${kind}Status.${document.status}`),
+        status: (kind === "invoice" ? invoiceStatuses(words) : orderStatuses(words))[document.status] ?? "",
         tag: tagOf(document, kind),
         total,
         totalText: money(total),
         paidText: money(paid),
-        method: method === undefined ? "" : words(`app.${method.toLowerCase()}`),
+        method: method === undefined ? "" : methodWords(words)[method],
         note: document.description,
         branch: store.branches.find((each) => each.id === document.branchId)?.name ?? "",
         seller: store.users.find((each) => each.id === document.soldById)?.name ?? "",
@@ -230,41 +249,37 @@ const productRows = (words: DeskWords, data: KiotVietStateData): ReadonlyArray<D
         ]),
     )
 
-const kindOf = (id: string, words: DeskWords, rows: ReadonlyArray<DeskRow>): DeskKind => ({
-    id,
-    label: words(`kinds.${id}`),
-    empty: words(`empty.${id}`),
-    rows,
-})
-
-const appWords = (words: DeskWords): KiotVietWords =>
-    Object.fromEntries(APP_WORDS.map((key): readonly [string, string] => [key, words(`app.${key}`)]))
+const kindsOf = (words: DeskWords, data: KiotVietStateData): ReadonlyArray<DeskKind> => [
+    {
+        id: "invoices",
+        label: words("kinds.invoices"),
+        empty: words("empty.invoices"),
+        rows: data.invoices.map((each) => invoiceRow(words, each)),
+    },
+    {
+        id: "orders",
+        label: words("kinds.orders"),
+        empty: words("empty.orders"),
+        rows: data.orders.map((each) => orderRow(words, each)),
+    },
+    {
+        id: "customers",
+        label: words("kinds.customers"),
+        empty: words("empty.customers"),
+        rows: customerRows(words, data),
+    },
+    { id: "products", label: words("kinds.products"), empty: words("empty.products"), rows: productRows(words, data) },
+]
 
 /** The shop of KiotViet: invoices and orders newest first, then customers and goods. */
 export const readKiotVietDesk: DeskReader = (state, words): DeskData => {
     const store = kiotvietStoreOf(state)
     const data = store === undefined ? null : dataOf(store, words, Date.now())
     return {
-        state: data === null ? null : { vendor: "kiotviet", data, words: appWords(words) },
+        state: data === null ? null : { vendor: "kiotviet", data, words: appWordsOf(words) },
         title: words("title"),
         organization: data?.branch ?? "",
         address: "",
-        kinds:
-            data === null
-                ? []
-                : [
-                      kindOf(
-                          "invoices",
-                          words,
-                          data.invoices.map((each) => invoiceRow(words, each)),
-                      ),
-                      kindOf(
-                          "orders",
-                          words,
-                          data.orders.map((each) => orderRow(words, each)),
-                      ),
-                      kindOf("customers", words, customerRows(words, data)),
-                      kindOf("products", words, productRows(words, data)),
-                  ],
+        kinds: data === null ? [] : kindsOf(words, data),
     }
 }

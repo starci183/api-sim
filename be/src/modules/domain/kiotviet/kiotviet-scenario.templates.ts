@@ -10,8 +10,7 @@ import {
     newestOrder,
 } from "./kiotviet-scenario.policy"
 
-const { takesOrder, takesInvoice, takesStock, takesCustomer, order, lowStock, cancelled, newCustomer } =
-    KIOTVIET_SCENARIO_WORDS
+const { order, lowStock, cancelled, newCustomer } = KIOTVIET_SCENARIO_WORDS
 
 // the branch, the goods and the customer of the sample store
 const BRANCH = "41001"
@@ -31,10 +30,10 @@ const ORDER: ScenarioAt<KiotVietPlace> = {
             title: order.takes,
             input: () => ({ branchId: BRANCH, productId: TEA, quantity: 2, customerId: CUSTOMER }),
         },
-        kiotvietTakes(takesOrder),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesOrder),
         { wait: 3000 },
         { do: "complete-order", title: order.collects, input: newestOrder },
-        kiotvietTakes(takesInvoice),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesInvoice),
     ],
 }
 
@@ -50,14 +49,14 @@ const LOW_STOCK: ScenarioAt<KiotVietPlace> = {
             title: lowStock.sells,
             input: () => ({ branchId: BRANCH, productId: SCARCE, quantity: 9, method: "Cash" }),
         },
-        kiotvietTakes(takesStock),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesStock),
         { wait: 3000 },
         {
             do: "receive-stock",
             title: lowStock.receives,
             input: () => ({ branchId: BRANCH, productId: SCARCE, quantity: 30 }),
         },
-        kiotvietTakes(takesStock),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesStock),
     ],
 }
 
@@ -73,10 +72,10 @@ const CANCELLED: ScenarioAt<KiotVietPlace> = {
             title: cancelled.sells,
             input: () => ({ branchId: BRANCH, productId: TEA, quantity: 1, method: "Cash" }),
         },
-        kiotvietTakes(takesInvoice),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesInvoice),
         { wait: 3000 },
         { do: "cancel-invoice", title: cancelled.cancels, input: newestInvoice },
-        kiotvietTakes(takesInvoice),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesInvoice),
     ],
 }
 
@@ -92,7 +91,7 @@ const NEW_CUSTOMER: ScenarioAt<KiotVietPlace> = {
             title: newCustomer.adds,
             input: () => ({ name: KIOTVIET_SCENARIO_WORDS.name, contactNumber: KIOTVIET_SCENARIO_WORDS.phone }),
         },
-        kiotvietTakes(takesCustomer),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesCustomer),
         { wait: 2500 },
         {
             do: "edit-customer",
@@ -102,7 +101,7 @@ const NEW_CUSTOMER: ScenarioAt<KiotVietPlace> = {
                 return customerId === null ? null : { customerId, comments: KIOTVIET_SCENARIO_WORDS.note }
             },
         },
-        kiotvietTakes(takesCustomer),
+        kiotvietTakes(KIOTVIET_SCENARIO_WORDS.takesCustomer),
     ],
 }
 
