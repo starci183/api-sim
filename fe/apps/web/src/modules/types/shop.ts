@@ -170,6 +170,7 @@ export interface SetupEditorWords {
     readonly pick: string
     readonly removePicture: string
     readonly removeAccount: string
+    readonly removeSecret: string
     readonly bank: string
     readonly number: string
     readonly holder: string
@@ -208,6 +209,6 @@ export interface AccountCardView {
 export interface SetupOwnRule {
     readonly pattern: string
     readonly message: string
-    /** True where saving nothing takes the value away. */
-    readonly isOptional: boolean
+    /** True for a secret: its box may be left empty, and a typed one has at least 8 characters. */
+    readonly isSecret: boolean
 }

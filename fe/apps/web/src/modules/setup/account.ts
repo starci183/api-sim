@@ -42,7 +42,7 @@ const shownGroup = (words: SetupWords, place: ShopPlaceAccount, view: Simulation
 
 /** What a row says of one value: the value itself, or of a secret only whether it is set. */
 const fieldValue = (words: SetupWords, place: ShopPlaceAccount, field: VendorAccountField): string => {
-    if (field.isSecret) return words.t(place.secrets[field.key] === true ? "secretSet" : "secretNone")
+    if (field.isSecret) return words.t(place.secrets[field.key] === true ? "secretSet" : "empty")
     const value = place.fields[field.key] ?? ""
     return value === "" ? words.t("empty") : value
 }

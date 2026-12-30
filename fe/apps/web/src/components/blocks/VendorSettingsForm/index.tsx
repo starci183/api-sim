@@ -38,6 +38,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
                     pick: t("pick"),
                     removePicture: t("removePicture"),
                     removeAccount: t("removeAccount"),
+                    removeSecret: t("removeSecret"),
                     bank: t("bank"),
                     number: t("number"),
                     holder: t("holder"),

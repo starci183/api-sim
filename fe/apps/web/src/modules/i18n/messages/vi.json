@@ -1921,8 +1921,9 @@
       "webhookByCall": "App tự đăng ký bằng lời gọi API. Đang đăng ký: {url}",
       "webhookByCallNone": "App tự đăng ký bằng lời gọi API. Chưa đăng ký địa chỉ nào.",
       "seeInPreview": "Xem ở Preview",
-      "secretSet": "Đã đặt",
-      "secretWriteOnly": "Đã lưu thì không xem lại được. Để trống rồi lưu để bỏ."
+      "secretSet": "Đã có",
+      "removeSecret": "Bỏ khoá này",
+      "secretAdvice": "Nên dùng khoá thử: tệp dữ liệu của trình giả lập không được mã hoá."
     }
   },
   "phones": {

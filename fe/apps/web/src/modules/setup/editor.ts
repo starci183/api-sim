@@ -138,8 +138,8 @@ export interface EditorHead {
 
 /** The editor of what the vendor calls the account by; a secret is typed hidden and says it cannot be read back. */
 const headOfField = (words: SetupWords, field: VendorAccountField): EditorHead => {
-    const note = words.noteOf(field.key)
-    const hint = note === "" && field.isSecret ? words.t("secretWriteOnly") : note
+    // a secret is advised to be a test one: the data file of the simulator is not encrypted
+    const hint = field.isSecret ? words.t("secretAdvice") : words.noteOf(field.key)
     return { title: words.labelOf(field.key), hint, kind: field.isSecret ? "secret" : "text" }
 }
 
@@ -149,7 +149,7 @@ export const ownRuleOf = (words: SetupWords, target: SetupTarget | null): SetupO
         ? {
               pattern: target.field.pattern,
               message: words.refusalOf(target.field),
-              isOptional: target.field.isSecret,
+              isSecret: target.field.isSecret,
           }
         : undefined
 
@@ -198,6 +198,9 @@ const pictureOfTarget = (shop: Shop, target: SetupTarget, vendor: string): strin
 /** True when the editor may take something away: a picture that stands, or one of several bank accounts. */
 export const isTargetRemovable = (shop: Shop | undefined, target: SetupTarget, vendor: string): boolean => {
     if (shop === undefined) return false
+    if (target.kind === "field") {
+        return target.field.isSecret && shop.places[vendor]?.secrets[target.field.key] === true
+    }
     if (target.kind === "bank") return target.id !== "" && shop.bankAccounts.length > 1
     return typeof pictureOfTarget(shop, target, vendor) === "string"
 }

@@ -151,9 +151,9 @@ const Body = (props: SetupEditorPartProps): ReactElement => {
                     <Button variant="primary" type="submit" isPending={props.isPending}>
                         {words.save}
                     </Button>
-                    {editor.kind === "bank" && editor.isRemovable ? (
+                    {(editor.kind === "bank" || editor.kind === "secret") && editor.isRemovable ? (
                         <Button variant="danger" onPress={props.on.remove}>
-                            {words.removeAccount}
+                            {editor.kind === "bank" ? words.removeAccount : words.removeSecret}
                         </Button>
                     ) : null}
                 </Cluster>

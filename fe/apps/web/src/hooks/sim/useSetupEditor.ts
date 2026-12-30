@@ -86,6 +86,8 @@ const saveField = async (
     refuse: (message: string) => void,
     taken: string,
 ): Promise<boolean> => {
+    // nothing was typed into the box of a secret: sending it would delete the one that stands
+    if (field.isSecret && value === "") return true
     if (field.isIdentity && others.some((other) => other?.fields[field.key] === value)) {
         refuse(taken)
         return false
@@ -179,6 +181,7 @@ export const useSetupEditor = (
                 void closeWhen(savePicture(write, target, null))
             }
             if (target?.kind === "bank") void closeWhen(write.removeBank(target.id))
+            if (target?.kind === "field") void closeWhen(write.declared({ fields: { [target.field.key]: "" } }))
         },
         save: () =>
             void form.handleSubmit(async (values) => {
