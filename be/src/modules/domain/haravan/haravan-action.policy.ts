@@ -22,7 +22,7 @@ import { HARAVAN_MESSAGES } from "./messages/haravan.messages"
 
 type Context = SimulationContext<HaravanStore>
 
-const refused = (message: string, code = HaravanErrorCode.InputInvalid): HaravanError =>
+const refused = (message: string, code: HaravanErrorCode = HaravanErrorCode.InputInvalid): HaravanError =>
     new HaravanError({ code, params: { message } })
 
 const inputOf = <T>(input: unknown, schema: HaravanReader<T>, shape: string): T => {

@@ -26,6 +26,7 @@ export const useVendorDeed = (vendor: VendorId, isNeeded = true): VendorDeed => 
         run: async (action, body) => {
             if (profile === undefined) return undefined
             const outcome = await write({
+                vendor,
                 run: () =>
                     post.trigger({
                         path: `/_sim/${vendor}/${action}`,

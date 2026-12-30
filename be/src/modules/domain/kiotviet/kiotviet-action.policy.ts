@@ -1,4 +1,5 @@
 /** What the person at the screen does in the store: the cashier sells, the staff looks after customers and goods. */
+import { KiotvietErrorCode } from "./errors/kiotviet.error"
 import type { SimulationAction, SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { KiotVietCustomer, KiotVietStore } from "./kiotviet.contracts"
 import { addCustomer, changeCustomer, removeCustomer } from "./kiotviet-customer-book.policy"
@@ -48,6 +49,15 @@ interface Identified {
     readonly id: string
 }
 
+/** The refusal of each thing that is looked for by its id. */
+const MISSING = {
+    branch: KiotvietErrorCode.BranchMissing,
+    customer: KiotvietErrorCode.CustomerMissing,
+    order: KiotvietErrorCode.OrderMissing,
+    invoice: KiotvietErrorCode.InvoiceMissing,
+    product: KiotvietErrorCode.ProductMissing,
+}
+
 /** What an action answers: the webhooks it queued and the thing it wrote. */
 const done = <Result>(deliveryIds: ReadonlyArray<SimulationDeliveryId>, result: Result) => ({
     deliveryIds: sent(deliveryIds),
@@ -57,9 +67,9 @@ const done = <Result>(deliveryIds: ReadonlyArray<SimulationDeliveryId>, result: 
 /** What an action answers for a sale or an order. */
 const written = <Document>({ document, deliveryIds }: KiotVietMade<Document>) => done(deliveryIds, document)
 
-const found = <T extends Identified>(list: ReadonlyArray<T>, id: string, what: string): T => {
+const found = <T extends Identified>(list: ReadonlyArray<T>, id: string, what: keyof typeof MISSING): T => {
     const thing = list.find((each) => each.id === id)
-    if (!thing) throw kiotvietRefused(`There is no such ${what}.`)
+    if (!thing) throw kiotvietRefused(`There is no such ${what}.`, MISSING[what])
     return thing
 }
 
@@ -67,7 +77,7 @@ const draftOf = ({ state }: Context, cart: Cart): KiotVietDraft => {
     found(state.branches, cart.branchId, "branch")
     if (cart.customerId) found(state.customers, cart.customerId, "customer")
     const lines = linesOf(state, [{ productId: cart.productId, quantity: cart.quantity }])
-    if (!lines) throw kiotvietRefused("There is no such product.")
+    if (!lines) throw kiotvietRefused("There is no such product.", KiotvietErrorCode.ProductMissing)
     return {
         branchId: cart.branchId,
         customerId: cart.customerId ?? null,
@@ -88,7 +98,8 @@ const sale = (input: unknown, context: Context) => {
 }
 
 const order = (input: unknown, context: Context) => {
-    if (context.settings.values.allowOrders === "false") throw kiotvietRefused(kiotvietWords("message.ordersOff"))
+    if (context.settings.values.allowOrders === "false")
+        throw kiotvietRefused(kiotvietWords("message.ordersOff"), KiotvietErrorCode.OrdersOff)
     const shape = '{"branchId": number, "productId": number, "quantity": number, "customerId"?: number}'
     const body = kiotvietInput(input, takeOrderSchema, shape)
     return written(takeOrder(context, draftOf(context, body)))
@@ -97,7 +108,7 @@ const order = (input: unknown, context: Context) => {
 const complete = (input: unknown, context: Context) => {
     const { orderId } = kiotvietInput(input, completeOrderSchema, '{"orderId": number}')
     const open = found(context.state.orders, orderId, "order")
-    if (!isOpen(open)) throw kiotvietRefused("This order is closed already.")
+    if (!isOpen(open)) throw kiotvietRefused("This order is closed already.", KiotvietErrorCode.OrderClosed)
     return written(completeOrder(context, open, { method: "Cash", accountId: null }))
 }
 

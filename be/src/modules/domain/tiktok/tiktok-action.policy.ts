@@ -21,8 +21,8 @@ const CODE_HEX = 32
 // the reason TikTok gives when the person disconnects the app
 const DISCONNECTED = 1
 
-const refused = (message: string): TiktokError =>
-    new TiktokError({ code: TiktokErrorCode.InputInvalid, params: { message } })
+const refused = (message: string, code: TiktokErrorCode = TiktokErrorCode.InputInvalid): TiktokError =>
+    new TiktokError({ code, params: { message } })
 
 const read = <T>(input: unknown, schema: TiktokReader<T>, shape: string): T => {
     const parsed = schema.safeParse(input)
@@ -34,14 +34,18 @@ const signIn = (input: unknown, context: SimulationContext<TiktokState>) => {
     const shape = '{"requestId": text, "allow": true or false, "profileId"?: text, "scopes"?: texts}'
     const { requestId, allow, profileId, scopes } = read(input, tiktokSignInSchema, shape)
     const pending = context.state.signInRequests.find((candidate) => candidate.id === requestId)
-    if (!pending) throw refused("This sign-in page is no longer open.")
+    if (!pending) throw refused("This sign-in page is no longer open.", TiktokErrorCode.PageClosed)
     const target = new URL(pending.redirectUri)
     if (allow) {
         const people = [context.state.shopProfileId, ...context.profiles.map(({ id }) => id)]
-        if (profileId === undefined || !people.includes(profileId)) throw refused("Choose a profile.")
+        if (profileId === undefined || !people.includes(profileId))
+            throw refused("Choose a profile.", TiktokErrorCode.ProfileNotChosen)
         const granted = scopes ?? pending.scopes
         if (granted.length === 0 || !granted.every((scope) => pending.scopes.includes(scope)))
-            throw refused("Allow at least one of the scopes the app asked for, and no other.")
+            throw refused(
+                "Allow at least one of the scopes the app asked for, and no other.",
+                TiktokErrorCode.ScopesRefused,
+            )
         openAccountOf(context, profileId)
         const code = context.randomHex(CODE_HEX)
         context.state.codes.push({
@@ -67,11 +71,12 @@ const publishFinish = (input: unknown, context: SimulationContext<TiktokState>) 
     const shape = '{"publishId": text, "failReason"?: text}'
     const { publishId, failReason } = read(input, tiktokFinishSchema, shape)
     const publish = context.state.publishes.find((candidate) => candidate.id === publishId)
-    if (!publish || !isOpen(publish)) throw refused("There is no publish waiting with this id.")
+    if (!publish || !isOpen(publish))
+        throw refused("There is no publish waiting with this id.", TiktokErrorCode.PublishMissing)
     if (failReason !== undefined && !TIKTOK_FAIL_REASONS.includes(failReason))
         throw refused(`failReason must be one of: ${TIKTOK_FAIL_REASONS.join(", ")}.`)
     if (failReason === undefined && publish.source === "FILE_UPLOAD" && publish.uploadedBytes < publish.videoBytes)
-        throw refused("The app has not uploaded the whole file yet.")
+        throw refused("The app has not uploaded the whole file yet.", TiktokErrorCode.UploadUnfinished)
     const deliveryId =
         failReason === undefined ? completePublish(context, publish) : failPublish(context, publish, failReason)
     return { deliveryIds: deliveryId === null ? [] : [deliveryId], result: publish }
@@ -80,7 +85,8 @@ const publishFinish = (input: unknown, context: SimulationContext<TiktokState>) 
 const revoke = (input: unknown, context: SimulationContext<TiktokState>) => {
     const { profileId } = read(input, tiktokRevokeSchema, '{"profileId": text}')
     const { state } = context
-    if (!state.grants.some((grant) => grant.profileId === profileId)) throw refused("This person has not connected.")
+    if (!state.grants.some((grant) => grant.profileId === profileId))
+        throw refused("This person has not connected.", TiktokErrorCode.NotConnected)
     state.grants = state.grants.filter((grant) => grant.profileId !== profileId)
     state.codes = state.codes.filter((code) => code.profileId !== profileId)
     for (const publish of state.publishes) {

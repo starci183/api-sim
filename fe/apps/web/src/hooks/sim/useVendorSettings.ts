@@ -23,6 +23,7 @@ export const useVendorSettings = (vendor: VendorId): VendorSettingsSave => {
     return {
         save: async (change) => {
             const done = await write({
+                vendor,
                 run: () => put.trigger({ vendor, change }).then(() => true),
                 failed: t("failed", { vendor: name }),
                 done: t("saved", { vendor: name }),

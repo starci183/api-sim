@@ -17,7 +17,11 @@ export const useWebhookReplay = (reread: () => Promise<unknown>): WebhookReplay 
     const post = usePostSimReplaySwr()
     const write = useSimulationWrite()
     const replay = async (id: string, vendor: VendorId): Promise<void> => {
-        await write({ run: () => post.trigger(id), failed: t("replayFailed", { vendor: VENDORS[vendor].name }) })
+        await write({
+            vendor,
+            run: () => post.trigger(id),
+            failed: t("replayFailed", { vendor: VENDORS[vendor].name }),
+        })
         await reread()
     }
     return { replay: (id, vendor) => void replay(id, vendor), isReplaying: post.isMutating }

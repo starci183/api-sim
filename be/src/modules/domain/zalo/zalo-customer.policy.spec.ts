@@ -76,7 +76,7 @@ describe("what travels with a picture or a file", () => {
         const sim = await build()
 
         await expect(write(sim, { kind: "image", picture: "data:image/png;base64,AAAA" })).rejects.toMatchObject({
-            code: "ZALO_INPUT_INVALID",
+            code: "ZALO_PICTURE_REFUSED",
         })
         expect(at(sim.state, "uploads")).toEqual([])
         await sim.close()

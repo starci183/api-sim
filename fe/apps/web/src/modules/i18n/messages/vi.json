@@ -3827,9 +3827,100 @@
       "stopFailed": "Chưa dừng được tình huống"
     },
     "desk": {
+      "sepay": {
+        "refusals": {
+          "SEPAY_ACCOUNT_MISSING": "Không có tài khoản ngân hàng này ở shop đang xem. Chọn tài khoản trong danh sách hoặc đổi shop.",
+          "SEPAY_MONEY_SHORT": "Tài khoản không đủ tiền. Nhập số nhỏ hơn hoặc chuyển tiền vào trước."
+        }
+      },
+      "google": {
+        "refusals": {
+          "GOOGLE_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Quay lại app và bấm đăng nhập lại.",
+          "GOOGLE_PROFILE_NOT_CHOSEN": "Chưa chọn người. Chọn một người rồi làm lại.",
+          "GOOGLE_SCOPES_REFUSED": "Phải cho phép ít nhất một quyền app đã xin, và không thêm quyền khác.",
+          "GOOGLE_EVENT_MISSING": "Lịch hẹn này không còn. Tải lại trang để xem lịch mới nhất.",
+          "GOOGLE_TIME_REFUSED": "Giờ chưa đúng. Giờ kết thúc phải sau giờ bắt đầu.",
+          "GOOGLE_SHEET_MISSING": "Không có bảng tính hoặc trang tính này. Chọn lại từ danh sách.",
+          "GOOGLE_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "GOOGLE_FILE_MISSING": "Tệp này không còn. Tải lại trang để xem danh sách mới.",
+          "GOOGLE_CALENDAR_MISSING": "Không có lịch này. Tải lại trang rồi chọn lịch khác.",
+          "GOOGLE_LOCATION_MISSING": "Không có địa điểm này. Tải lại trang rồi chọn địa điểm khác.",
+          "GOOGLE_REVIEW_MISSING": "Người này chưa đánh giá địa điểm này. Cho họ viết đánh giá trước.",
+          "GOOGLE_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình."
+        }
+      },
+      "tiktok": {
+        "refusals": {
+          "TIKTOK_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Quay lại app và bấm đăng nhập lại.",
+          "TIKTOK_PROFILE_NOT_CHOSEN": "Chưa chọn người. Chọn một người rồi làm lại.",
+          "TIKTOK_SCOPES_REFUSED": "Phải cho phép ít nhất một quyền app đã xin, và không thêm quyền khác.",
+          "TIKTOK_PUBLISH_MISSING": "Video này không còn chờ đăng. Tải lại trang để xem trạng thái mới.",
+          "TIKTOK_UPLOAD_UNFINISHED": "App chưa tải xong tệp video. Chờ app tải xong rồi bấm lại.",
+          "TIKTOK_NOT_CONNECTED": "Người này chưa kết nối với app. Cho họ đăng nhập từ app trước.",
+          "TIKTOK_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không đăng thay. Đăng video từ app, hoặc ngắt app trong Cấu hình."
+        }
+      },
+      "telegram": {
+        "refusals": {
+          "TELEGRAM_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "TELEGRAM_BUTTON_MISSING": "Nút này không còn. Tải lại trang rồi bấm nút đang hiện.",
+          "TELEGRAM_BUTTON_SILENT": "Bấm nút này không gửi gì cho bot. Chọn nút khác để thử.",
+          "TELEGRAM_BOT_AWAY": "Bot không còn trong cuộc trò chuyện này. Thêm bot lại hoặc bỏ chặn rồi làm lại.",
+          "TELEGRAM_GROUP_MISSING": "Không có nhóm này. Tải lại trang rồi chọn nhóm khác.",
+          "TELEGRAM_NOT_STARTED": "Người này chưa mở bot. Cho họ bấm Start trước.",
+          "TELEGRAM_BOT_MISSING": "Chưa có bot nào. Đặt lại dữ liệu mẫu trong Cấu hình.",
+          "TELEGRAM_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình.",
+          "TELEGRAM_CHAT_MISSING": "Không còn cuộc trò chuyện này. Tải lại trang để xem danh sách mới.",
+          "TELEGRAM_CHAT_OF_ANOTHER": "Đây là tin riêng của người khác. Đổi đúng người rồi gửi.",
+          "TELEGRAM_BOT_BLOCKED": "Người này đang chặn bot. Bỏ chặn hoặc bấm Start trước.",
+          "TELEGRAM_PICTURE_REFUSED": "Ảnh phải là JPEG hoặc PNG, tối đa 1 MB. Chọn ảnh khác.",
+          "TELEGRAM_TEXT_MISSING": "Chưa có gì để gửi. Viết tin hoặc chọn ảnh.",
+          "TELEGRAM_TEXT_TOO_LONG": "Tin dài quá mức Telegram cho phép. Rút ngắn rồi gửi lại.",
+          "TELEGRAM_REPLY_ELSEWHERE": "Tin được trả lời không còn trong cuộc trò chuyện. Chọn tin khác."
+        }
+      },
+      "meta": {
+        "refusals": {
+          "META_PAGE_MISSING": "Không có Trang này. Tải lại trang rồi chọn Trang khác.",
+          "META_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "META_CONVERSATION_MISSING": "Không còn cuộc trò chuyện này. Tải lại trang để xem danh sách mới.",
+          "META_POST_MISSING": "Bài đăng không còn. Chọn một bài đang hiện trên Trang.",
+          "META_COMMENT_MISSING": "Bình luận không còn. Tải lại trang rồi chọn bình luận khác.",
+          "META_PICTURE_REFUSED": "Ảnh phải là JPEG hoặc PNG, tối đa 1 MB. Chọn ảnh khác.",
+          "META_CUSTOMER_BLOCKED_PAGE": "Khách đang chặn Trang. Cho khách bỏ chặn trước rồi làm lại.",
+          "META_PARENT_ELSEWHERE": "Bình luận được trả lời không thuộc bài này. Chọn bình luận của đúng bài.",
+          "META_OWN_COMMENT_HIDDEN": "Trang không ẩn được bình luận của chính mình. Chỉ ẩn bình luận của khách.",
+          "META_LEAD_FORM_MISSING": "Không có mẫu đăng ký này. Tải lại trang rồi chọn mẫu khác.",
+          "META_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Quay lại app và bấm đăng nhập lại.",
+          "META_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình."
+        }
+      },
+      "zalo": {
+        "refusals": {
+          "ZALO_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Quay lại app và bấm đăng nhập lại.",
+          "ZALO_TEMPLATE_MISSING": "Không còn tin mẫu này. Tải lại trang để xem danh sách mới.",
+          "ZALO_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "ZALO_PICTURE_REFUSED": "Ảnh phải là JPEG hoặc PNG, tối đa 1 MB. Chọn ảnh khác.",
+          "ZALO_TEXT_MISSING": "Tin chưa có chữ. Viết nội dung rồi gửi.",
+          "ZALO_BUTTON_MISSING": "Khách không còn nút này. Tải lại trang rồi bấm nút đang hiện.",
+          "ZALO_BUTTON_SILENT": "Nút này chỉ mở thứ gì đó trên điện thoại, Zalo không báo về app. Bấm nút khác để thử.",
+          "ZALO_CARD_MISSING": "Khách không còn thẻ này. Tải lại trang để xem tin mới nhất.",
+          "ZALO_CARD_ANSWERED": "Thẻ này đã được trả lời. Chờ app gửi thẻ mới.",
+          "ZALO_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình."
+        }
+      },
       "kinds": "Loại bản ghi",
       "nothing": "Chưa có bản ghi nào",
       "dynamics365": {
+        "refusals": {
+          "DYNAMICS365_RECORD_MISSING": "Bản ghi này không còn. Tải lại trang để xem danh sách mới.",
+          "DYNAMICS365_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "DYNAMICS365_LEAD_CLOSED": "Khách tiềm năng này đã đóng. Chọn một khách đang mở.",
+          "DYNAMICS365_LAST_NAME_MISSING": "Liên hệ mới cần có họ. Điền họ rồi lưu.",
+          "DYNAMICS365_NAME_MISSING": "Công ty mới cần có tên. Điền tên rồi lưu.",
+          "DYNAMICS365_OPPORTUNITY_CLOSED": "Cơ hội này đã đóng nên không sửa được. Chọn cơ hội đang mở.",
+          "DYNAMICS365_NOTHING_CHANGED": "Chưa có gì thay đổi. Đổi giai đoạn, giá trị hoặc xác suất rồi lưu."
+        },
         "title": "Sales Hub",
         "failed": "Không làm được: {job}",
         "money": "{value, number} đ",
@@ -4015,6 +4106,19 @@
       "aside": "Việc khác",
       "send": "Gửi",
       "booking": {
+        "refusals": {
+          "BOOKING_RESERVATION_MISSING": "Không có đặt phòng mang số này. Tải lại trang để xem danh sách mới.",
+          "BOOKING_CONVERSATION_MISSING": "Đặt phòng này chưa có trò chuyện. Chọn đặt phòng khác.",
+          "BOOKING_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "BOOKING_RESERVATION_CANCELLED": "Đặt phòng này đã hủy. Chọn đặt phòng còn hiệu lực.",
+          "BOOKING_MESSAGE_MISSING": "Tin này không còn. Tải lại trang để xem tin mới nhất.",
+          "BOOKING_STAY_REVIEWED": "Lượt ở này đã có đánh giá. Chọn lượt ở khác.",
+          "BOOKING_REPLY_MISSING": "Đánh giá này chưa có phản hồi để duyệt. Gửi phản hồi trước.",
+          "BOOKING_CONVERSATION_CLOSED": "Trò chuyện này đã khóa, chỉ còn đọc được. Chọn đặt phòng còn mở.",
+          "BOOKING_REVIEW_MISSING": "Đánh giá này không còn. Tải lại trang để xem danh sách mới.",
+          "BOOKING_REVIEW_WORDLESS": "Đánh giá chỉ có điểm thì không trả lời được. Chọn đánh giá có nội dung.",
+          "BOOKING_REVIEW_REPLIED": "Đánh giá này đã được trả lời. Chọn đánh giá khác."
+        },
         "title": "Pulse",
         "home": "Home",
         "bookings": "Bookings",
@@ -4169,6 +4273,11 @@
         "hostAnswers": "Your host or the staff at the property can answer any questions you have about your upcoming trip"
       },
       "agoda": {
+        "refusals": {
+          "AGODA_BOOKING_MISSING": "Đặt phòng này không còn. Tải lại trang để xem danh sách mới.",
+          "AGODA_BOOKING_CANCELLED": "Đặt phòng này đã hủy. Chọn đặt phòng còn hiệu lực.",
+          "AGODA_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác."
+        },
         "title": "Agoda YCS",
         "back": "Back",
         "you": "You: {text}",
@@ -4300,6 +4409,13 @@
         }
       },
       "trip": {
+        "refusals": {
+          "TRIP_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "TRIP_BOOKING_MISSING": "Đặt phòng này không còn. Tải lại trang để xem danh sách mới.",
+          "TRIP_BOOKING_CANCELLED": "Đặt phòng này đã hủy. Chọn đặt phòng còn hiệu lực.",
+          "TRIP_BOOKING_ANSWERED": "Đặt phòng này đã được trả lời. Không cần làm lại.",
+          "TRIP_CHAT_CLOSED": "Cuộc trò chuyện này đã đóng. Chọn đặt phòng còn trò chuyện được."
+        },
         "failed": "Không làm được: {job}",
         "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
         "nights": "{nights} day(s)",
@@ -4402,6 +4518,12 @@
         "shortDate": "{weekday}, {month} {day}"
       },
       "traveloka": {
+        "refusals": {
+          "TRAVELOKA_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
+          "TRAVELOKA_BOOKING_MISSING": "Đặt phòng này không còn. Tải lại trang để xem danh sách mới.",
+          "TRAVELOKA_BOOKING_CANCELLED": "Đặt phòng này đã hủy. Chọn đặt phòng còn hiệu lực.",
+          "TRAVELOKA_STAY_UNAVAILABLE": "Không đặt được những ngày này: khách sạn đóng, hết phòng hoặc không nhận khách đến hay đi ngày đó. Chọn ngày khác."
+        },
         "failed": "Không làm được: {job}",
         "money": "VND {value, number}",
         "app": {
@@ -4472,6 +4594,12 @@
         }
       },
       "misa": {
+        "refusals": {
+          "MISA_REQUEST_MISSING": "Đề nghị này không còn. Tải lại trang để xem danh sách mới.",
+          "MISA_ENTRY_MISSING": "Mục này không còn trong sổ. Tải lại trang để xem danh sách mới.",
+          "MISA_REQUEST_BOOKED": "Đề nghị đã ghi sổ. Xóa chứng từ của nó trước.",
+          "MISA_VOUCHER_MISSING": "Đề nghị này chưa có chứng từ. Ghi sổ đề nghị trước."
+        },
         "title": "MISA AMIS Kế toán",
         "address": "ketoan.example.test",
         "reason": "Thiếu tài khoản hạch toán",
@@ -4622,6 +4750,15 @@
         "accountant": "Kế toán viên"
       },
       "kiotviet": {
+        "refusals": {
+          "KIOTVIET_BRANCH_MISSING": "Không có chi nhánh này. Tải lại trang rồi chọn chi nhánh khác.",
+          "KIOTVIET_CUSTOMER_MISSING": "Khách này không còn. Tải lại trang rồi chọn khách khác.",
+          "KIOTVIET_ORDER_MISSING": "Đơn đặt này không còn. Tải lại trang để xem danh sách mới.",
+          "KIOTVIET_INVOICE_MISSING": "Hóa đơn này không còn. Tải lại trang để xem danh sách mới.",
+          "KIOTVIET_PRODUCT_MISSING": "Hàng này không còn. Tải lại trang rồi chọn hàng khác.",
+          "KIOTVIET_ORDERS_OFF": "Cửa hàng đang tắt nhận đặt hàng. Bật lại trong Cấu hình.",
+          "KIOTVIET_ORDER_CLOSED": "Đơn này đã đóng. Chọn đơn đang mở."
+        },
         "title": "KiotViet",
         "kinds": {
           "invoices": "Hóa đơn",

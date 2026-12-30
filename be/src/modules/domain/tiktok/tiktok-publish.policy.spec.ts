@@ -98,7 +98,7 @@ describe("content posting", () => {
             })
 
         const early = sim.act("publish-finish", { publishId })
-        await expect(early).rejects.toMatchObject({ code: "TIKTOK_INPUT_INVALID" })
+        await expect(early).rejects.toMatchObject({ code: "TIKTOK_UPLOAD_UNFINISHED" })
         const skipped = await put(5 * MB, size - 1)
         const one = await put(0, 5 * MB - 1)
         const two = await put(5 * MB, size - 1)

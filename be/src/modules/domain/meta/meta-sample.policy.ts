@@ -1,3 +1,4 @@
+import { MetaErrorCode } from "./errors/meta.error"
 import type { SimulationActionResult, SimulationContext } from "@modules/platform/simulation-vendor"
 import { addComment, findComment } from "./comments.policy"
 import { actionInput } from "./errors.policy"
@@ -7,7 +8,7 @@ import { metaSampleSchema } from "./meta.schema"
 
 const underComment = (context: SimulationContext<MetaState>, commentId: string, message: string) => {
     const place = findComment(context.state, commentId)
-    if (!place) throw actionInput(`There is no comment "${commentId}".`)
+    if (!place) throw actionInput(`There is no comment "${commentId}".`, MetaErrorCode.CommentMissing)
     return addComment(context, place.post, { parentId: commentId, profileId: null, message })
 }
 
@@ -15,7 +16,7 @@ const inChat = (context: SimulationContext<MetaState>, input: MetaSampleInput): 
     const { profileId, platform = "messenger", text } = input
     const [page] = context.state.pages
     if (!page || !context.profiles.some(({ id }) => id === profileId))
-        throw actionInput(`There is no profile "${profileId}".`)
+        throw actionInput(`There is no profile "${profileId}".`, MetaErrorCode.ProfileMissing)
     const message: MetaMessage = {
         id: messageId(context, platform),
         from: "page",
@@ -39,7 +40,8 @@ export const metaSampleAnswer = (input: unknown, context: SimulationContext<Meta
     const parsed = metaSampleSchema.safeParse(input)
     if (!parsed.success)
         throw actionInput('Send {"profileId": text, "platform"?: text, "commentId"?: text, "text": text}.')
-    if (context.settings.webhookUrl !== "") throw actionInput("An app is connected here; it answers by itself.")
+    if (context.settings.webhookUrl !== "")
+        throw actionInput("An app is connected here; it answers by itself.", MetaErrorCode.AppConnected)
     const { commentId, text } = parsed.data
     const result = commentId === undefined ? inChat(context, parsed.data) : underComment(context, commentId, text)
     return { deliveryIds: [], result }

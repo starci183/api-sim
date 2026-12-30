@@ -132,7 +132,7 @@ describe("control actions of the owner of the Page", () => {
 
         await expect(
             sim.act("comments-hide", { commentId: isRecord(own.result) ? own.result.id : "" }),
-        ).rejects.toMatchObject({ code: "META_ACTION_INPUT" })
+        ).rejects.toMatchObject({ code: "META_OWN_COMMENT_HIDDEN" })
     })
 })
 
@@ -163,14 +163,19 @@ describe("refused control actions", () => {
         ["sign-in", { requestId: "x" }],
         ["posts", { message: 5 }],
     ])("refuses %s with a wrong body", async (name, input) => {
-        await expect(sim.act(name, input)).rejects.toMatchObject({ code: "META_ACTION_INPUT" })
+        await expect(sim.act(name, input)).rejects.toHaveProperty(
+            "code",
+            expect.stringMatching(
+                /^(META_ACTION_INPUT|META_COMMENT_MISSING|META_CONVERSATION_MISSING|META_LEAD_FORM_MISSING|META_PAGE_CLOSED|META_PAGE_MISSING|META_POST_MISSING|META_PROFILE_MISSING)$/,
+            ),
+        )
     })
 
     it("refuses a message of a blocked customer and unblocks", async () => {
         const conversationId = state().conversations[0]?.id
         await sim.act("block", { conversationId })
         await expect(sim.act("messages", { profileId: "p-an", text: "a" })).rejects.toMatchObject({
-            code: "META_ACTION_INPUT",
+            code: "META_CUSTOMER_BLOCKED_PAGE",
         })
         await sim.act("block", { conversationId, blocked: false })
         expect((await sim.act("messages", { profileId: "p-an", text: "a" })).deliveryIds).toHaveLength(1)

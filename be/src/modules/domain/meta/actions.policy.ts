@@ -1,3 +1,4 @@
+import { MetaErrorCode } from "./errors/meta.error"
 import { actionInput } from "./errors.policy"
 import {
     readPicture,
@@ -75,33 +76,34 @@ const platformOf = (input: Input): MetaPlatform => (input.platform === "instagra
 const pageOf = (context: SimulationContext<MetaState>, input: Input): MetaPage => {
     const id = optionalText(input, "pageId")
     const page = context.state.pages.find((one) => id === null || one.id === id)
-    if (!page) throw actionInput("There is no such Page.")
+    if (!page) throw actionInput("There is no such Page.", MetaErrorCode.PageMissing)
     return page
 }
 
 const profileOf = (context: SimulationContext<MetaState>, input: Input): string => {
     const id = text(input, "profileId")
-    if (!context.profiles.some((one) => one.id === id)) throw actionInput(`There is no profile "${id}".`)
+    if (!context.profiles.some((one) => one.id === id))
+        throw actionInput(`There is no profile "${id}".`, MetaErrorCode.ProfileMissing)
     return id
 }
 
 const conversationBy = (context: SimulationContext<MetaState>, input: Input): MetaConversation => {
     const id = text(input, "conversationId")
     const found = context.state.conversations.find((one) => one.id === id)
-    if (!found) throw actionInput(`There is no conversation "${id}".`)
+    if (!found) throw actionInput(`There is no conversation "${id}".`, MetaErrorCode.ConversationMissing)
     return found
 }
 
 const postBy = (context: SimulationContext<MetaState>, id: string): MetaPost => {
     const found = context.state.posts.find((one) => one.id === id && one.status === "published")
-    if (!found) throw actionInput(`There is no published post "${id}".`)
+    if (!found) throw actionInput(`There is no published post "${id}".`, MetaErrorCode.PostMissing)
     return found
 }
 
 const commentBy = (context: SimulationContext<MetaState>, input: Input): CommentPlace => {
     const id = text(input, "commentId")
     const found = findComment(context.state, id)
-    if (!found) throw actionInput(`There is no comment "${id}".`)
+    if (!found) throw actionInput(`There is no comment "${id}".`, MetaErrorCode.CommentMissing)
     return found
 }
 
@@ -110,7 +112,8 @@ const chosenPicture = (context: SimulationContext<MetaState>, input: Input): Met
     const { picture: chosen } = input
     if (chosen === undefined) return newAttachment(context, "image")
     const picture = typeof chosen === "string" ? readPicture(chosen) : null
-    if (picture === null) throw actionInput("A picture is a JPEG or PNG of at most 1 MB, as a data URL.")
+    if (picture === null)
+        throw actionInput("A picture is a JPEG or PNG of at most 1 MB, as a data URL.", MetaErrorCode.PictureRefused)
     return keepPicture(context, picture)
 }
 
@@ -119,7 +122,8 @@ const customerMessage = (context: SimulationContext<MetaState>, input: Input): S
     const image = input.image === true
     const body = image ? optionalText(input, "text") : text(input, "text")
     const conversation = conversationOf(context, pageOf(context, input), platform, profileOf(context, input))
-    if (conversation.blocked) throw actionInput("This customer blocked the Page; unblock first.")
+    if (conversation.blocked)
+        throw actionInput("This customer blocked the Page; unblock first.", MetaErrorCode.CustomerBlockedPage)
     const payload = optionalText(input, "quickReply")
     const message: MetaMessage = {
         ...(payload === null ? {} : { quickReplyPayload: payload }),
@@ -145,7 +149,7 @@ const customerComment = (context: SimulationContext<MetaState>, input: Input): S
     const page = pageOf(context, { pageId: post.pageId })
     const parentId = optionalText(input, "parentId")
     if (parentId !== null && !post.comments.some((one) => one.id === parentId))
-        throw actionInput("The parent comment is not on this post.")
+        throw actionInput("The parent comment is not on this post.", MetaErrorCode.ParentElsewhere)
     const comment = addComment(context, post, {
         parentId,
         profileId: profileOf(context, input),
@@ -212,7 +216,8 @@ const replyAsPage = (context: SimulationContext<MetaState>, input: Input): Simul
 const hideComment = (context: SimulationContext<MetaState>, input: Input): SimulationActionResult => {
     const place = commentBy(context, input)
     const { comment } = place
-    if (comment.profileId === null) throw actionInput("A Page cannot hide its own comment.")
+    if (comment.profileId === null)
+        throw actionInput("A Page cannot hide its own comment.", MetaErrorCode.OwnCommentHidden)
     const hidden = input.hidden !== false
     if (comment.hidden === hidden) return { deliveryIds: [], result: comment }
     comment.hidden = hidden
@@ -222,7 +227,7 @@ const hideComment = (context: SimulationContext<MetaState>, input: Input): Simul
 const lead = (context: SimulationContext<MetaState>, input: Input): SimulationActionResult => {
     const id = optionalText(input, "formId")
     const form = context.state.leadForms.find((one) => id === null || one.id === id)
-    if (!form) throw actionInput("There is no such lead form.")
+    if (!form) throw actionInput("There is no such lead form.", MetaErrorCode.LeadFormMissing)
     const made = addLead(context, form, profileOf(context, input))
     return { deliveryIds: made.deliveryIds, result: made.lead }
 }

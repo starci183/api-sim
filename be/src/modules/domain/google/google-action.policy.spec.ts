@@ -51,7 +51,7 @@ const actionOf = (subject: Subject, name: string) => {
 }
 
 /** The refusal of an action whose sentence holds these words. */
-const refusal = (words: string) => ({ code: "GOOGLE_INPUT_INVALID", params: { message: new RegExp(words) } })
+const refusal = (words: string, code = "GOOGLE_INPUT_INVALID") => ({ code, params: { message: new RegExp(words) } })
 
 describe("what the person does at Google", () => {
     it("gives the app a ten-minute code on allow, with its state, nonce and ticked scopes", async () => {
@@ -90,7 +90,7 @@ describe("what the person does at Google", () => {
         expect(context.state.codes).toEqual([])
         await expect(
             Promise.resolve().then(() => signIn.run({ requestId: "req.bi0x", allow: false }, context)),
-        ).rejects.toMatchObject(refusal("no longer open"))
+        ).rejects.toMatchObject(refusal("no longer open", "GOOGLE_PAGE_CLOSED"))
     })
 
     it("refuses an allow without a known person or with scopes the app did not ask for", async () => {
@@ -100,15 +100,15 @@ describe("what the person does at Google", () => {
         const allow = { requestId: "req.bi0x", allow: true }
 
         await expect(Promise.resolve().then(() => signIn.run(allow, context))).rejects.toMatchObject(
-            refusal("Choose a profile."),
+            refusal("Choose a profile.", "GOOGLE_PROFILE_NOT_CHOSEN"),
         )
         await expect(
             Promise.resolve().then(() => signIn.run({ ...allow, profileId: "p-no" }, context)),
-        ).rejects.toMatchObject(refusal("Choose a profile."))
+        ).rejects.toMatchObject(refusal("Choose a profile.", "GOOGLE_PROFILE_NOT_CHOSEN"))
         for (const scopes of [[], ["openid"]])
             await expect(
                 Promise.resolve().then(() => signIn.run({ ...allow, profileId: "p-an", scopes }, context)),
-            ).rejects.toMatchObject(refusal("Allow at least one"))
+            ).rejects.toMatchObject(refusal("Allow at least one", "GOOGLE_SCOPES_REFUSED"))
         await expect(Promise.resolve().then(() => signIn.run({}, context))).rejects.toMatchObject(refusal("^Send "))
     })
 })
@@ -143,17 +143,17 @@ describe("the events the person writes", () => {
         const calendarId = "an@example.test"
 
         await expect(Promise.resolve().then(() => events.run({ calendarId: "no" }, context))).rejects.toMatchObject(
-            refusal("no calendar"),
+            refusal("no calendar", "GOOGLE_CALENDAR_MISSING"),
         )
         await expect(
             Promise.resolve().then(() => events.run({ calendarId, eventId: "no" }, context)),
-        ).rejects.toMatchObject(refusal("no event"))
+        ).rejects.toMatchObject(refusal("no event", "GOOGLE_EVENT_MISSING"))
         await expect(Promise.resolve().then(() => events.run({ calendarId }, context))).rejects.toMatchObject(
-            refusal("Missing start time."),
+            refusal("Missing start time.", "GOOGLE_TIME_REFUSED"),
         )
         await expect(
             Promise.resolve().then(() => events.run({ calendarId, start: "2026-02-03", end: "2026-02-02" }, context)),
-        ).rejects.toMatchObject(refusal("time range is empty"))
+        ).rejects.toMatchObject(refusal("time range is empty", "GOOGLE_TIME_REFUSED"))
     })
 
     it("deletes an event once, keeping it as cancelled", async () => {
@@ -166,7 +166,7 @@ describe("the events the person writes", () => {
 
         expect(context.state.calendars[0]?.events[1]?.status).toBe("cancelled")
         await expect(Promise.resolve().then(() => remove.run(input, context))).rejects.toMatchObject(
-            refusal("no event"),
+            refusal("no event", "GOOGLE_EVENT_MISSING"),
         )
     })
 })
@@ -184,11 +184,11 @@ describe("the cells and files the person writes", () => {
         expect(context.state.spreadsheets[0]?.tabs[0]?.rows[2]).toEqual(["", "x"])
         expect(context.state.changes).toMatchObject([{ fileId: "1Pbookings" }])
         await expect(Promise.resolve().then(() => cells.run({ ...input, tab: "no" }, context))).rejects.toMatchObject(
-            refusal("no such spreadsheet"),
+            refusal("no such spreadsheet", "GOOGLE_SHEET_MISSING"),
         )
         await expect(
             Promise.resolve().then(() => cells.run({ ...input, spreadsheetId: "no" }, context)),
-        ).rejects.toMatchObject(refusal("no such spreadsheet"))
+        ).rejects.toMatchObject(refusal("no such spreadsheet", "GOOGLE_SHEET_MISSING"))
         await expect(Promise.resolve().then(() => cells.run({ ...input, row: -1 }, context))).rejects.toMatchObject(
             refusal("^Send "),
         )
@@ -208,9 +208,9 @@ describe("the cells and files the person writes", () => {
             Promise.resolve().then(() =>
                 actionOf(subject, "files").run({ profileId: "p-no", name: "a", text: "" }, context),
             ),
-        ).rejects.toMatchObject(refusal("no such profile"))
+        ).rejects.toMatchObject(refusal("no such profile", "GOOGLE_PROFILE_MISSING"))
         await expect(
             Promise.resolve().then(() => actionOf(subject, "files-delete").run({ fileId: "1Pf00d" }, context)),
-        ).rejects.toMatchObject(refusal("no file"))
+        ).rejects.toMatchObject(refusal("no file", "GOOGLE_FILE_MISSING"))
     })
 })

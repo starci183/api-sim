@@ -1,3 +1,4 @@
+import { ZaloErrorCode } from "./errors/zalo.error"
 import { readPicture, SAMPLE_PICTURE, type SimulationContext } from "@modules/platform/simulation-vendor"
 import type { ZaloStore } from "./zalo-store.contracts"
 import type { ZaloConversation } from "./zalo.contracts"
@@ -14,14 +15,16 @@ const words = (key: string): string => ZALO_MESSAGES.vi[key] ?? ""
 
 /** The chat of a person there is, opened the first time. */
 export const knownChat = (context: SimulationContext<ZaloStore>, profileId: string): ZaloConversation => {
-    if (!context.profiles.some((profile) => profile.id === profileId)) throw zaloRefused("There is no such profile.")
+    if (!context.profiles.some((profile) => profile.id === profileId))
+        throw zaloRefused("There is no such profile.", ZaloErrorCode.ProfileMissing)
     return conversationOf(context, profileId)
 }
 
 /** The picture the person chose, or the sample one. */
 const picture = (context: SimulationContext<ZaloStore>, chosen: string | undefined) => {
     const read = chosen === undefined ? SAMPLE_PICTURE : readPicture(chosen)
-    if (read === null) throw zaloRefused("A picture is a JPEG or PNG of at most 1 MB, as a data URL.")
+    if (read === null)
+        throw zaloRefused("A picture is a JPEG or PNG of at most 1 MB, as a data URL.", ZaloErrorCode.PictureRefused)
     const name = read.type === "image/jpeg" ? "anh.jpg" : "anh.png"
     return { url: fileUrl(context, keepUpload(context, { kind: "image", name, ...read }).id), fileName: null }
 }
@@ -46,6 +49,6 @@ export const customerDraft = (context: SimulationContext<ZaloStore>, body: ZaloM
         if (!ZALO_STICKERS.includes(id)) throw zaloRefused(`A sticker is one of: ${ZALO_STICKERS.join(", ")}.`)
         return { ...empty, url: fileUrl(context, id) }
     }
-    if (!body.text?.trim()) throw zaloRefused("A text message needs a text.")
+    if (!body.text?.trim()) throw zaloRefused("A text message needs a text.", ZaloErrorCode.TextMissing)
     return { ...empty, text: body.text }
 }

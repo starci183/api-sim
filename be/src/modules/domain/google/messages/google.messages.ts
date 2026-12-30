@@ -36,6 +36,36 @@ const SEED = {
 
 /** Display text of the Google codes and of the sample data. */
 export const GOOGLE_MESSAGES: MessageBundle = {
-    vi: { "errors.GOOGLE_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.GOOGLE_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.GOOGLE_INPUT_INVALID": "{{message}}",
+        "errors.GOOGLE_PAGE_CLOSED": "{{message}}",
+        "errors.GOOGLE_PROFILE_NOT_CHOSEN": "{{message}}",
+        "errors.GOOGLE_SCOPES_REFUSED": "{{message}}",
+        "errors.GOOGLE_EVENT_MISSING": "{{message}}",
+        "errors.GOOGLE_TIME_REFUSED": "{{message}}",
+        "errors.GOOGLE_SHEET_MISSING": "{{message}}",
+        "errors.GOOGLE_PROFILE_MISSING": "{{message}}",
+        "errors.GOOGLE_FILE_MISSING": "{{message}}",
+        "errors.GOOGLE_CALENDAR_MISSING": "{{message}}",
+        "errors.GOOGLE_LOCATION_MISSING": "{{message}}",
+        "errors.GOOGLE_REVIEW_MISSING": "{{message}}",
+        "errors.GOOGLE_APP_CONNECTED": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.GOOGLE_INPUT_INVALID": "{{message}}",
+        "errors.GOOGLE_PAGE_CLOSED": "{{message}}",
+        "errors.GOOGLE_PROFILE_NOT_CHOSEN": "{{message}}",
+        "errors.GOOGLE_SCOPES_REFUSED": "{{message}}",
+        "errors.GOOGLE_EVENT_MISSING": "{{message}}",
+        "errors.GOOGLE_TIME_REFUSED": "{{message}}",
+        "errors.GOOGLE_SHEET_MISSING": "{{message}}",
+        "errors.GOOGLE_PROFILE_MISSING": "{{message}}",
+        "errors.GOOGLE_FILE_MISSING": "{{message}}",
+        "errors.GOOGLE_CALENDAR_MISSING": "{{message}}",
+        "errors.GOOGLE_LOCATION_MISSING": "{{message}}",
+        "errors.GOOGLE_REVIEW_MISSING": "{{message}}",
+        "errors.GOOGLE_APP_CONNECTED": "{{message}}",
+        ...SEED,
+    },
 }

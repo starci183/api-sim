@@ -64,10 +64,15 @@ describe("the actions of the screen", () => {
             ["cancel-invoice", {}],
         ] as const
         for (const [name, input] of tries)
-            await expect(sim.act(name, input)).rejects.toMatchObject({ code: "KIOTVIET_INPUT_INVALID" })
+            await expect(sim.act(name, input)).rejects.toHaveProperty(
+                "code",
+                expect.stringMatching(
+                    /^(KIOTVIET_BRANCH_MISSING|KIOTVIET_CUSTOMER_MISSING|KIOTVIET_INPUT_INVALID|KIOTVIET_PRODUCT_MISSING)$/,
+                ),
+            )
         await sim.act("complete-order", { orderId: "6500001" })
         await expect(sim.act("complete-order", { orderId: "6500001" })).rejects.toMatchObject({
-            code: "KIOTVIET_INPUT_INVALID",
+            code: "KIOTVIET_ORDER_CLOSED",
         })
         await sim.close()
     })

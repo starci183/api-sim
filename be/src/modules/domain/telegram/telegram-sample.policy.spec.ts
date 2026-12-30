@@ -20,7 +20,7 @@ const build = async () => {
     return { sim, disconnect }
 }
 
-const REFUSED = { code: "TELEGRAM_INPUT_INVALID" }
+const CONNECTED = { code: "TELEGRAM_APP_CONNECTED" }
 
 afterEach(stopSimulations)
 
@@ -45,11 +45,15 @@ describe("the sample answer at Telegram", () => {
     it("is refused while an app is connected, and to a person whom the bot cannot write to", async () => {
         const { sim, disconnect } = await build()
 
-        await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject(REFUSED)
+        await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject(CONNECTED)
         await disconnect()
-        await expect(sim.act("sample-answer", { profileId: "p-em", text: "Hello" })).rejects.toMatchObject(REFUSED)
+        await expect(sim.act("sample-answer", { profileId: "p-em", text: "Hello" })).rejects.toMatchObject({
+            code: "TELEGRAM_NOT_STARTED",
+        })
         await sim.act("block", { profileId: "p-an", isBlocked: true })
-        await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject(REFUSED)
+        await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject({
+            code: "TELEGRAM_BOT_AWAY",
+        })
         await sim.close()
     })
 })

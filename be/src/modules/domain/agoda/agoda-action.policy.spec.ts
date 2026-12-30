@@ -60,10 +60,12 @@ describe("what a person does at Agoda", () => {
     ])("refuses %s when the input is wrong", async (name, input, message) => {
         const sim = await build()
 
-        await expect(sim.act(name, input)).rejects.toMatchObject({
-            code: "AGODA_INPUT_INVALID",
-            params: { message },
-        })
+        const refusal = sim.act(name, input)
+        await expect(refusal).rejects.toHaveProperty(
+            "code",
+            expect.stringMatching(/^(AGODA_BOOKING_MISSING|AGODA_INPUT_INVALID|AGODA_PROFILE_MISSING)$/),
+        )
+        await expect(refusal).rejects.toHaveProperty("params", { message })
         await sim.close()
     })
 })

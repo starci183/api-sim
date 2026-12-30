@@ -8,7 +8,7 @@ import {
 
 const SUBJECT: unique symbol = Symbol("google.sample.policy")
 const LOCATION = "10000000000000000001"
-const REFUSED = { code: "GOOGLE_INPUT_INVALID" }
+const CONNECTED = { code: "GOOGLE_APP_CONNECTED" }
 
 /** Google where An allowed an app these scopes. */
 const build = async (scopes: ReadonlyArray<string>) => {
@@ -36,9 +36,13 @@ describe("the sample reply at Google", () => {
         const free = await build([])
 
         const input = { locationId: LOCATION, profileId: "p-binh", text: "Thanks" }
-        await expect(connected.act("sample-answer", input)).rejects.toMatchObject(REFUSED)
-        await expect(free.act("sample-answer", { ...input, profileId: "p-em" })).rejects.toMatchObject(REFUSED)
-        await expect(free.act("sample-answer", { ...input, locationId: "1" })).rejects.toMatchObject(REFUSED)
+        await expect(connected.act("sample-answer", input)).rejects.toMatchObject(CONNECTED)
+        await expect(free.act("sample-answer", { ...input, profileId: "p-em" })).rejects.toMatchObject({
+            code: "GOOGLE_REVIEW_MISSING",
+        })
+        await expect(free.act("sample-answer", { ...input, locationId: "1" })).rejects.toMatchObject({
+            code: "GOOGLE_REVIEW_MISSING",
+        })
         await connected.close()
         await free.close()
     })

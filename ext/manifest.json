@@ -133,6 +133,12 @@
       "run": "ext/rules/project/desk-aside.mts",
       "why": "A guest's or an accountant's job on a row of a desk is drawn beside the vendor's app only when the preview says who does it; this finds a desk whose jobs would show nowhere.",
       "reads": ["ext/rules/project/desk-aside.mts", "fe/apps/web/src/modules/desk", "fe/apps/web/src/modules/preview"]
+    },
+    {
+      "id": "refusal-words",
+      "run": "ext/rules/project/refusal-words.mts",
+      "why": "A refused act on a desk or a phone is said by its code in the reader's language; this finds a code without words, which would show the engine's English sentence.",
+      "reads": ["ext/rules/project/refusal-words.mts", "be/src/modules/domain", "fe/apps/web/src/modules/i18n/messages"]
     }
   ]
 }

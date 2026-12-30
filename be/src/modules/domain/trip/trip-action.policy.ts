@@ -1,3 +1,4 @@
+import { TripErrorCode } from "./errors/trip.error"
 import { lodgingDay, lodgingDone } from "@modules/domain/lodging"
 import type { SimulationAction, SimulationActionResult, SimulationContext } from "@modules/platform/simulation-vendor"
 import { tripAddMessage, tripChatGone, tripChatOf } from "./trip-chat.policy"
@@ -21,14 +22,15 @@ const DAY_MS = 86_400_000
 const LEAD_DAYS = 14
 
 const known = (context: SimulationContext<TripState>, profileId: string): void => {
-    if (!context.profiles.some((profile) => profile.id === profileId)) throw tripRefused("There is no such profile.")
+    if (!context.profiles.some((profile) => profile.id === profileId))
+        throw tripRefused("There is no such profile.", TripErrorCode.ProfileMissing)
 }
 
 /** The booking an action names, which must not be cancelled already. */
 const openBooking = (context: SimulationContext<TripState>, reservationId: string): TripBooking => {
     const booking = context.state.bookings.find((each) => each.tripReservationId === reservationId)
-    if (!booking) throw tripRefused("There is no booking with this id.")
-    if (booking.status === "Cancelled") throw tripRefused("This booking was cancelled.")
+    if (!booking) throw tripRefused("There is no booking with this id.", TripErrorCode.BookingMissing)
+    if (booking.status === "Cancelled") throw tripRefused("This booking was cancelled.", TripErrorCode.BookingCancelled)
     return booking
 }
 
@@ -102,7 +104,7 @@ const repeat = (input: unknown, context: SimulationContext<TripState>): Simulati
 const waiting = (context: SimulationContext<TripState>, reservationId: string): TripBooking => {
     const booking = openBooking(context, reservationId)
     if (booking.status !== "Pending" && booking.status !== "OnHold")
-        throw tripRefused("This booking has been answered already.")
+        throw tripRefused("This booking has been answered already.", TripErrorCode.BookingAnswered)
     return booking
 }
 
@@ -135,7 +137,8 @@ const messages = (input: unknown, context: SimulationContext<TripState>): Simula
 const closeChat = (input: unknown, context: SimulationContext<TripState>): SimulationActionResult => {
     const body = tripInput(input, tripCloseSchema, '{"chatGroupId": text}')
     const chat = context.state.chats.find((each) => each.chatGroupId === body.chatGroupId)
-    if (!chat || tripChatGone(chat, context.now().getTime())) throw tripRefused("This chat is not open.")
+    if (!chat || tripChatGone(chat, context.now().getTime()))
+        throw tripRefused("This chat is not open.", TripErrorCode.ChatClosed)
     const tip = TRIP_MESSAGES.vi["seed.closeTip"] ?? ""
     const content = { operator: "TripCustomerService", tip, content: [] }
     const message = tripAddMessage(context, chat, { from: "System", type: 1003, content })

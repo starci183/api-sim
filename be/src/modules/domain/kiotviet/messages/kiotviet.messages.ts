@@ -42,6 +42,26 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the KiotViet codes and of the sample data. */
 export const KIOTVIET_MESSAGES: MessageBundle = {
-    vi: { "errors.KIOTVIET_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.KIOTVIET_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.KIOTVIET_INPUT_INVALID": "{{message}}",
+        "errors.KIOTVIET_BRANCH_MISSING": "{{message}}",
+        "errors.KIOTVIET_CUSTOMER_MISSING": "{{message}}",
+        "errors.KIOTVIET_ORDER_MISSING": "{{message}}",
+        "errors.KIOTVIET_INVOICE_MISSING": "{{message}}",
+        "errors.KIOTVIET_PRODUCT_MISSING": "{{message}}",
+        "errors.KIOTVIET_ORDERS_OFF": "{{message}}",
+        "errors.KIOTVIET_ORDER_CLOSED": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.KIOTVIET_INPUT_INVALID": "{{message}}",
+        "errors.KIOTVIET_BRANCH_MISSING": "{{message}}",
+        "errors.KIOTVIET_CUSTOMER_MISSING": "{{message}}",
+        "errors.KIOTVIET_ORDER_MISSING": "{{message}}",
+        "errors.KIOTVIET_INVOICE_MISSING": "{{message}}",
+        "errors.KIOTVIET_PRODUCT_MISSING": "{{message}}",
+        "errors.KIOTVIET_ORDERS_OFF": "{{message}}",
+        "errors.KIOTVIET_ORDER_CLOSED": "{{message}}",
+        ...SEED,
+    },
 }

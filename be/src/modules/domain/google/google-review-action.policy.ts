@@ -1,3 +1,4 @@
+import { GoogleErrorCode } from "./errors/google.error"
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleLocation, GoogleState } from "./google.contracts"
 import { heldLocation } from "./google-business.policy"
@@ -8,14 +9,14 @@ import { googleReviewActionSchema, googleReviewDeleteSchema, googleSampleSchema 
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
 
 const locationNamed = ({ state }: SimulationContext<GoogleState>, id: string): GoogleLocation =>
-    googleHeld(state.locations, id, "There is no location with this id.")
+    googleHeld(state.locations, id, "There is no location with this id.", GoogleErrorCode.LocationMissing)
 
 const reviews = (input: unknown, context: SimulationContext<GoogleState>) => {
     const shape = '{"locationId": text, "profileId": text, "stars": 1 to 5, "comment"?: text, "isNew"?: boolean}'
     const { locationId, profileId, stars, comment, isNew } = googleInput(input, googleReviewActionSchema, shape)
     const location = locationNamed(context, locationId)
     const profile = context.profiles.find((candidate) => candidate.id === profileId)
-    if (!profile) throw googleRefused("There is no such profile.")
+    if (!profile) throw googleRefused("There is no such profile.", GoogleErrorCode.ProfileMissing)
     if (isNew === true) location.reviews = location.reviews.filter((each) => each.profileId !== profile.id)
     const review = leaveReview(context, location, profile, { stars, comment: (comment ?? "").trim() })
     // Google names a review after the account that reads it; a location of the shop's app has the first that allowed it
@@ -28,7 +29,7 @@ const reviewsDelete = (input: unknown, context: SimulationContext<GoogleState>) 
     const { locationId, profileId } = googleInput(input, googleReviewDeleteSchema, shape)
     const location = locationNamed(context, locationId)
     const review = location.reviews.find((candidate) => candidate.profileId === profileId)
-    if (!review) throw googleRefused("This person has no review of this location.")
+    if (!review) throw googleRefused("This person has no review of this location.", GoogleErrorCode.ReviewMissing)
     location.reviews = location.reviews.filter((candidate) => candidate !== review)
     return { deliveryIds: [], result: { reviewId: review.id } }
 }

@@ -3827,9 +3827,100 @@
       "stopFailed": "The story could not be stopped"
     },
     "desk": {
+      "sepay": {
+        "refusals": {
+          "SEPAY_ACCOUNT_MISSING": "This shop has no such bank account. Choose one from the list or switch shop.",
+          "SEPAY_MONEY_SHORT": "The account does not hold that much. Enter less, or send money in first."
+        }
+      },
+      "google": {
+        "refusals": {
+          "GOOGLE_PAGE_CLOSED": "This permission page is closed. Go back to the app and sign in again.",
+          "GOOGLE_PROFILE_NOT_CHOSEN": "Nobody is chosen. Choose a person and try again.",
+          "GOOGLE_SCOPES_REFUSED": "Allow at least one of the permissions the app asked for, and no other.",
+          "GOOGLE_EVENT_MISSING": "This event is gone. Reload to see the calendar as it is.",
+          "GOOGLE_TIME_REFUSED": "The times do not fit. The end must be after the start.",
+          "GOOGLE_SHEET_MISSING": "There is no such spreadsheet or tab. Choose one from the list.",
+          "GOOGLE_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "GOOGLE_FILE_MISSING": "This file is gone. Reload to see the current list.",
+          "GOOGLE_CALENDAR_MISSING": "There is no such calendar. Reload and choose another one.",
+          "GOOGLE_LOCATION_MISSING": "There is no such location. Reload and choose another one.",
+          "GOOGLE_REVIEW_MISSING": "This person has not reviewed this location. Write a review as them first.",
+          "GOOGLE_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup."
+        }
+      },
+      "tiktok": {
+        "refusals": {
+          "TIKTOK_PAGE_CLOSED": "This permission page is closed. Go back to the app and sign in again.",
+          "TIKTOK_PROFILE_NOT_CHOSEN": "Nobody is chosen. Choose a person and try again.",
+          "TIKTOK_SCOPES_REFUSED": "Allow at least one of the permissions the app asked for, and no other.",
+          "TIKTOK_PUBLISH_MISSING": "This video is no longer waiting. Reload to see where it stands.",
+          "TIKTOK_UPLOAD_UNFINISHED": "The app has not finished uploading the video. Wait for it, then press again.",
+          "TIKTOK_NOT_CONNECTED": "This person has not connected. Sign in from the app first.",
+          "TIKTOK_APP_CONNECTED": "An app is connected, so the simulator does not post for it. Publish from the app, or disconnect it in Setup."
+        }
+      },
+      "telegram": {
+        "refusals": {
+          "TELEGRAM_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "TELEGRAM_BUTTON_MISSING": "This button is gone. Reload and press one that is shown.",
+          "TELEGRAM_BUTTON_SILENT": "Pressing this button tells the bot nothing. Try another one.",
+          "TELEGRAM_BOT_AWAY": "The bot is not in this chat now. Add it again or unblock it, then retry.",
+          "TELEGRAM_GROUP_MISSING": "There is no such group. Reload and choose another one.",
+          "TELEGRAM_NOT_STARTED": "This person has not opened the bot yet. Press Start as them first.",
+          "TELEGRAM_BOT_MISSING": "There is no bot. Reset the sample data in Setup.",
+          "TELEGRAM_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup.",
+          "TELEGRAM_CHAT_MISSING": "This chat is gone. Reload to see the current list.",
+          "TELEGRAM_CHAT_OF_ANOTHER": "This is somebody else's private chat. Switch to that person, then send.",
+          "TELEGRAM_BOT_BLOCKED": "This person is blocking the bot. Unblock it or press Start first.",
+          "TELEGRAM_PICTURE_REFUSED": "A picture must be a JPEG or PNG of at most 1 MB. Choose another one.",
+          "TELEGRAM_TEXT_MISSING": "There is nothing to send. Write something or choose a picture.",
+          "TELEGRAM_TEXT_TOO_LONG": "The message is longer than Telegram allows. Shorten it and send again.",
+          "TELEGRAM_REPLY_ELSEWHERE": "The message you answer is not in this chat. Choose another one."
+        }
+      },
+      "meta": {
+        "refusals": {
+          "META_PAGE_MISSING": "There is no such Page. Reload and choose another Page.",
+          "META_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "META_CONVERSATION_MISSING": "This conversation is gone. Reload to see the current list.",
+          "META_POST_MISSING": "The post is gone. Choose a post that is on the Page.",
+          "META_COMMENT_MISSING": "The comment is gone. Reload and choose another comment.",
+          "META_PICTURE_REFUSED": "A picture must be a JPEG or PNG of at most 1 MB. Choose another one.",
+          "META_CUSTOMER_BLOCKED_PAGE": "The customer is blocking the Page. Unblock first, then try again.",
+          "META_PARENT_ELSEWHERE": "That comment belongs to another post. Choose a comment of this post.",
+          "META_OWN_COMMENT_HIDDEN": "A Page cannot hide its own comment. Hide a customer comment.",
+          "META_LEAD_FORM_MISSING": "There is no such lead form. Reload and choose another one.",
+          "META_PAGE_CLOSED": "This permission page is closed. Go back to the app and sign in again.",
+          "META_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup."
+        }
+      },
+      "zalo": {
+        "refusals": {
+          "ZALO_PAGE_CLOSED": "This permission page is closed. Go back to the app and sign in again.",
+          "ZALO_TEMPLATE_MISSING": "This template message is gone. Reload the page to see the current list.",
+          "ZALO_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "ZALO_PICTURE_REFUSED": "A picture must be a JPEG or PNG of at most 1 MB. Choose another one.",
+          "ZALO_TEXT_MISSING": "The message is empty. Write something and send it.",
+          "ZALO_BUTTON_MISSING": "The customer no longer has this button. Reload and press one that is shown.",
+          "ZALO_BUTTON_SILENT": "This button only opens something on the phone; Zalo reports nothing. Press another one.",
+          "ZALO_CARD_MISSING": "The customer no longer has this card. Reload to see the latest messages.",
+          "ZALO_CARD_ANSWERED": "This card is already answered. Wait for the app to send a new one.",
+          "ZALO_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup."
+        }
+      },
       "kinds": "Kinds of record",
       "nothing": "No records yet",
       "dynamics365": {
+        "refusals": {
+          "DYNAMICS365_RECORD_MISSING": "This record is gone. Reload to see the current list.",
+          "DYNAMICS365_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "DYNAMICS365_LEAD_CLOSED": "This lead is closed. Choose an open one.",
+          "DYNAMICS365_LAST_NAME_MISSING": "A new contact needs a last name. Fill it in and save.",
+          "DYNAMICS365_NAME_MISSING": "A new account needs a name. Fill it in and save.",
+          "DYNAMICS365_OPPORTUNITY_CLOSED": "This opportunity is closed. Choose an open one.",
+          "DYNAMICS365_NOTHING_CHANGED": "Nothing changes yet. Change the stage, the value or the probability."
+        },
         "title": "Sales Hub",
         "failed": "Could not do: {job}",
         "money": "{value, number} đ",
@@ -4015,6 +4106,19 @@
       "aside": "Other actions",
       "send": "Send",
       "booking": {
+        "refusals": {
+          "BOOKING_RESERVATION_MISSING": "There is no reservation with this number. Reload to see the current list.",
+          "BOOKING_CONVERSATION_MISSING": "This reservation has no conversation. Choose another one.",
+          "BOOKING_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "BOOKING_RESERVATION_CANCELLED": "This reservation is cancelled. Choose a live one.",
+          "BOOKING_MESSAGE_MISSING": "This message is gone. Reload to see the latest.",
+          "BOOKING_STAY_REVIEWED": "This stay has a review already. Choose another stay.",
+          "BOOKING_REPLY_MISSING": "This review has no reply to approve. Send a reply first.",
+          "BOOKING_CONVERSATION_CLOSED": "This conversation is read only. Choose a reservation that is still open.",
+          "BOOKING_REVIEW_MISSING": "This review is gone. Reload to see the current list.",
+          "BOOKING_REVIEW_WORDLESS": "A review with scores only cannot be answered. Choose one with words.",
+          "BOOKING_REVIEW_REPLIED": "This review has a reply already. Choose another one."
+        },
         "title": "Pulse",
         "home": "Home",
         "bookings": "Bookings",
@@ -4169,6 +4273,11 @@
         "hostAnswers": "Your host or the staff at the property can answer any questions you have about your upcoming trip"
       },
       "agoda": {
+        "refusals": {
+          "AGODA_BOOKING_MISSING": "This booking is gone. Reload to see the current list.",
+          "AGODA_BOOKING_CANCELLED": "This booking is already cancelled. Choose a live one.",
+          "AGODA_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one."
+        },
         "title": "Agoda YCS",
         "back": "Back",
         "you": "You: {text}",
@@ -4300,6 +4409,13 @@
         }
       },
       "trip": {
+        "refusals": {
+          "TRIP_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "TRIP_BOOKING_MISSING": "This booking is gone. Reload to see the current list.",
+          "TRIP_BOOKING_CANCELLED": "This booking was cancelled. Choose a live one.",
+          "TRIP_BOOKING_ANSWERED": "This booking has been answered already.",
+          "TRIP_CHAT_CLOSED": "This chat is not open. Choose a booking whose chat still is."
+        },
         "failed": "Could not be done: {job}",
         "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
         "nights": "{nights} day(s)",
@@ -4402,6 +4518,12 @@
         "shortDate": "{weekday}, {month} {day}"
       },
       "traveloka": {
+        "refusals": {
+          "TRAVELOKA_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
+          "TRAVELOKA_BOOKING_MISSING": "This booking is gone. Reload to see the current list.",
+          "TRAVELOKA_BOOKING_CANCELLED": "This booking was cancelled. Choose a live one.",
+          "TRAVELOKA_STAY_UNAVAILABLE": "These days cannot be booked: the hotel is closed, full, or takes no arrival or departure then. Choose other days."
+        },
         "failed": "Could not be done: {job}",
         "money": "VND {value, number}",
         "app": {
@@ -4472,6 +4594,12 @@
         }
       },
       "misa": {
+        "refusals": {
+          "MISA_REQUEST_MISSING": "This request is gone. Reload to see the current list.",
+          "MISA_ENTRY_MISSING": "This entry is no longer in the books. Reload to see the current list.",
+          "MISA_REQUEST_BOOKED": "This request is booked. Delete its voucher first.",
+          "MISA_VOUCHER_MISSING": "This request has no voucher yet. Book it first."
+        },
         "title": "MISA AMIS Kế toán",
         "address": "ketoan.example.test",
         "reason": "Thiếu tài khoản hạch toán",
@@ -4622,6 +4750,15 @@
         "accountant": "The accountant"
       },
       "kiotviet": {
+        "refusals": {
+          "KIOTVIET_BRANCH_MISSING": "There is no such branch. Reload and choose another one.",
+          "KIOTVIET_CUSTOMER_MISSING": "This customer is gone. Reload and choose another one.",
+          "KIOTVIET_ORDER_MISSING": "This order is gone. Reload to see the current list.",
+          "KIOTVIET_INVOICE_MISSING": "This invoice is gone. Reload to see the current list.",
+          "KIOTVIET_PRODUCT_MISSING": "This product is gone. Reload and choose another one.",
+          "KIOTVIET_ORDERS_OFF": "The store takes no orders now. Turn them on in Setup.",
+          "KIOTVIET_ORDER_CLOSED": "This order is closed already. Choose an open one."
+        },
         "title": "KiotViet",
         "kinds": {
           "invoices": "Invoices",

@@ -1,3 +1,4 @@
+import { MisaErrorCode } from "./errors/misa.error"
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { MisaEntry, MisaRequest, MisaStore } from "./misa.contracts"
 import { MISA_MESSAGES } from "./messages/misa.messages"
@@ -30,13 +31,13 @@ const done = (result: unknown) => ({ deliveryIds: [], result })
 
 const requestOf = (state: MisaStore, id: string): MisaRequest => {
     const found = state.requests.find((request) => request.id === id)
-    if (!found) throw misaRefused("There is no request with this id.")
+    if (!found) throw misaRefused("There is no request with this id.", MisaErrorCode.RequestMissing)
     return found
 }
 
 const entryOf = (entries: ReadonlyArray<MisaEntry>, id: string): MisaEntry => {
     const found = entries.find((entry) => entry.id === id)
-    if (!found) throw misaRefused("There is no such entry in the books.")
+    if (!found) throw misaRefused("There is no such entry in the books.", MisaErrorCode.EntryMissing)
     return found
 }
 
@@ -58,7 +59,8 @@ const book = (input: unknown, context: SimulationContext<MisaStore>) => {
 const failBooking = (input: unknown, context: SimulationContext<MisaStore>) => {
     const { orgRefid, reason } = misaInput(input, misaFailSchema, '{"orgRefid": text, "reason"?: text}')
     const request = requestOf(context.state, orgRefid)
-    if (request.status === 1) throw misaRefused("This request is booked; delete its voucher first.")
+    if (request.status === 1)
+        throw misaRefused("This request is booked; delete its voucher first.", MisaErrorCode.RequestBooked)
     Object.assign(request, { status: 3, errorCode: "Exception", errorMessage: reason ?? example("example.failure") })
     return done(request)
 }
@@ -66,7 +68,7 @@ const failBooking = (input: unknown, context: SimulationContext<MisaStore>) => {
 const unbook = (input: unknown, context: SimulationContext<MisaStore>) => {
     const { orgRefid } = misaInput(input, misaBookSchema, '{"orgRefid": text}')
     const request = requestOf(context.state, orgRefid)
-    if (request.status !== 1) throw misaRefused("This request has no voucher.")
+    if (request.status !== 1) throw misaRefused("This request has no voucher.", MisaErrorCode.VoucherMissing)
     applyBooking(context, request, -1)
     // guess: the status after the accountant deletes the voucher is not documented
     Object.assign(request, { status: 0, refNoFinance: "" })
@@ -134,13 +136,15 @@ const editItem = (input: unknown, context: SimulationContext<MisaStore>) => {
 
 const removeCustomer = (input: unknown, context: SimulationContext<MisaStore>) => {
     const { customerId } = misaInput(input, misaRemoveCustomerSchema, '{"customerId": text}')
-    if (!removeEntry(context, "1", customerId)) throw misaRefused("There is no such entry in the books.")
+    if (!removeEntry(context, "1", customerId))
+        throw misaRefused("There is no such entry in the books.", MisaErrorCode.EntryMissing)
     return done({ id: customerId })
 }
 
 const removeItem = (input: unknown, context: SimulationContext<MisaStore>) => {
     const { itemId } = misaInput(input, misaRemoveItemSchema, '{"itemId": text}')
-    if (!removeEntry(context, "2", itemId)) throw misaRefused("There is no such entry in the books.")
+    if (!removeEntry(context, "2", itemId))
+        throw misaRefused("There is no such entry in the books.", MisaErrorCode.EntryMissing)
     return done({ id: itemId })
 }
 

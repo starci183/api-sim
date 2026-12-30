@@ -88,7 +88,7 @@ export const useOverview = (): OverviewRead => {
         error: vendors.error,
     })
     const restore = async (vendor: VendorId): Promise<void> => {
-        await write({ run: () => mode.trigger({ vendor, change: { mode: "normal" } }), failed: t("failed") })
+        await write({ vendor, run: () => mode.trigger({ vendor, change: { mode: "normal" } }), failed: t("failed") })
         await vendors.mutate()
     }
     return {

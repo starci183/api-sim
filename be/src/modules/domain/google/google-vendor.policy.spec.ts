@@ -181,10 +181,10 @@ describe("Google as the person at the screen", () => {
         expect(sim.received).toHaveLength(7)
         const eventId = at(made.result, "id")
         await expect(sim.act("events", { calendarId, eventId, summary: "Back" })).rejects.toMatchObject({
-            code: "GOOGLE_INPUT_INVALID",
+            code: "GOOGLE_EVENT_MISSING",
         })
         await expect(sim.act("files-delete", { fileId: "nothing" })).rejects.toMatchObject({
-            code: "GOOGLE_INPUT_INVALID",
+            code: "GOOGLE_FILE_MISSING",
         })
         await sim.close()
     })

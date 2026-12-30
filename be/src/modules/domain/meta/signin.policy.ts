@@ -1,3 +1,4 @@
+import { MetaErrorCode } from "./errors/meta.error"
 import { actionInput } from "./errors.policy"
 import type { SimulationContext, SimulationRequest, SimulationResponse } from "@modules/platform/simulation-vendor"
 import type { MetaState, MetaSignInRequest } from "./meta.contracts"
@@ -49,7 +50,8 @@ export interface SignInAnswer {
 /** Answers the sign-in page: the address the browser returns to, always the `redirect_uri` of the request. */
 export const answerSignIn = (context: SimulationContext<MetaState>, answer: SignInAnswer): string => {
     const request = context.state.signInRequests.find((candidate) => candidate.id === answer.requestId)
-    if (!request) throw actionInput("This sign-in request is gone. Start the sign-in again in the app.")
+    if (!request)
+        throw actionInput("This sign-in request is gone. Start the sign-in again in the app.", MetaErrorCode.PageClosed)
     const url = new URL(request.redirectUri)
     if (answer.allow) {
         const profile = context.profiles.find((candidate) => candidate.id === answer.profileId)

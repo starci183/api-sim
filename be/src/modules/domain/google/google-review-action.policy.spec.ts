@@ -40,7 +40,7 @@ const actionOf = (subject: Subject, name: string) => {
     return action
 }
 
-const refusal = (words: string) => ({ code: "GOOGLE_INPUT_INVALID", params: { message: new RegExp(words) } })
+const refusal = (words: string, code = "GOOGLE_INPUT_INVALID") => ({ code, params: { message: new RegExp(words) } })
 
 describe("the review a customer leaves", () => {
     it("is one per person and location: a second one replaces the first", async () => {
@@ -105,8 +105,10 @@ describe("the review a customer leaves", () => {
             Promise.resolve().then(() => leave.run({ locationId, profileId: "p-dung", stars: 3, ...change }, context))
 
         for (const stars of [0, 6, 2.5]) await expect(run({ stars })).rejects.toMatchObject(refusal("^Send "))
-        await expect(run({ locationId: "9" })).rejects.toMatchObject(refusal("no location"))
-        await expect(run({ profileId: "p-no" })).rejects.toMatchObject(refusal("no such profile"))
+        await expect(run({ locationId: "9" })).rejects.toMatchObject(refusal("no location", "GOOGLE_LOCATION_MISSING"))
+        await expect(run({ profileId: "p-no" })).rejects.toMatchObject(
+            refusal("no such profile", "GOOGLE_PROFILE_MISSING"),
+        )
         expect(context.state.locations[0]?.reviews).toHaveLength(5)
     })
 })
@@ -135,9 +137,9 @@ describe("the review a customer takes back", () => {
 
         await expect(
             Promise.resolve().then(() => remove.run({ locationId, profileId: "p-dung" }, context)),
-        ).rejects.toMatchObject(refusal("no review"))
+        ).rejects.toMatchObject(refusal("no review", "GOOGLE_REVIEW_MISSING"))
         await expect(
             Promise.resolve().then(() => remove.run({ locationId: "9", profileId: "p-dung" }, context)),
-        ).rejects.toMatchObject(refusal("no location"))
+        ).rejects.toMatchObject(refusal("no location", "GOOGLE_LOCATION_MISSING"))
     })
 })

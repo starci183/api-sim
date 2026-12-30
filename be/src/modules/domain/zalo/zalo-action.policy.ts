@@ -1,3 +1,4 @@
+import { ZaloErrorCode } from "./errors/zalo.error"
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { ZALO_MESSAGES } from "./messages/zalo.messages"
@@ -24,7 +25,7 @@ const CODE_HEX = 48
 const signIn = (input: unknown, context: SimulationContext<ZaloStore>) => {
     const { requestId, allow } = zaloInput(input, zaloSignInSchema, '{"requestId": text, "allow": true or false}')
     const pending = context.state.signInRequests.find((candidate) => candidate.id === requestId)
-    if (!pending) throw zaloRefused("This permission page is no longer open.")
+    if (!pending) throw zaloRefused("This permission page is no longer open.", ZaloErrorCode.PageClosed)
     const target = new URL(pending.redirectUri)
     if (allow) {
         const code = context.randomHex(CODE_HEX)
@@ -65,7 +66,7 @@ const follow = (input: unknown, context: SimulationContext<ZaloStore>) => {
 const templateDelivered = (input: unknown, context: SimulationContext<ZaloStore>) => {
     const { messageId } = zaloInput(input, zaloDeliveredSchema, '{"messageId": text}')
     const message = context.state.templateMessages.find((candidate) => candidate.id === messageId)
-    if (!message) throw zaloRefused("There is no template message with this id.")
+    if (!message) throw zaloRefused("There is no template message with this id.", ZaloErrorCode.TemplateMissing)
     if (message.deliveredAt !== null) return { deliveryIds: [], result: message }
     message.deliveredAt = context.now().toISOString()
     message.deliveryId = deliveredEvent(context, message)

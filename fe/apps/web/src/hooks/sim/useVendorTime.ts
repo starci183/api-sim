@@ -44,13 +44,13 @@ export const useVendorTime = (vendor: VendorId): VendorTimeRead => {
     const name = VENDORS[vendor].name
 
     const move = async (change: SimulationClockMove): Promise<void> => {
-        await write({ run: () => postClock.trigger(change), failed: t("failedClock") })
+        await write({ vendor, run: () => postClock.trigger(change), failed: t("failedClock") })
         await clock.mutate()
         reload()
     }
     const forward = (count: number): void => void move({ forwardMs: Math.round(count * HOUR) })
     const changeSpeed = async (speed: SimulationRetrySpeed): Promise<void> => {
-        await write({ run: () => putSpeed.trigger({ vendor, speed }), failed: t("failedSpeed") })
+        await write({ vendor, run: () => putSpeed.trigger({ vendor, speed }), failed: t("failedSpeed") })
         reload()
     }
     return {
@@ -65,6 +65,7 @@ export const useVendorTime = (vendor: VendorId): VendorTimeRead => {
         restore: () => void move({ reset: true }),
         reset: async () => {
             const done = await write({
+                vendor,
                 run: () => postReset.trigger(vendor).then(() => true),
                 failed: t("failedReset", { vendor: name }),
                 done: t("done", { vendor: name }),

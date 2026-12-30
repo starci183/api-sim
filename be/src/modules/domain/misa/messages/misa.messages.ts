@@ -23,6 +23,20 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the MISA AMIS codes and of the sample data. */
 export const MISA_MESSAGES: MessageBundle = {
-    vi: { "errors.MISA_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.MISA_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.MISA_INPUT_INVALID": "{{message}}",
+        "errors.MISA_REQUEST_MISSING": "{{message}}",
+        "errors.MISA_ENTRY_MISSING": "{{message}}",
+        "errors.MISA_REQUEST_BOOKED": "{{message}}",
+        "errors.MISA_VOUCHER_MISSING": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.MISA_INPUT_INVALID": "{{message}}",
+        "errors.MISA_REQUEST_MISSING": "{{message}}",
+        "errors.MISA_ENTRY_MISSING": "{{message}}",
+        "errors.MISA_REQUEST_BOOKED": "{{message}}",
+        "errors.MISA_VOUCHER_MISSING": "{{message}}",
+        ...SEED,
+    },
 }

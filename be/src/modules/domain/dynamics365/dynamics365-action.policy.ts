@@ -25,8 +25,8 @@ const WEB_SOURCE = 8
 
 const example = (key: string): string => DYNAMICS365_MESSAGES.vi[`example.${key}`] ?? ""
 
-const refused = (message: string): Dynamics365Error =>
-    new Dynamics365Error({ code: Dynamics365ErrorCode.InputInvalid, params: { message } })
+const refused = (message: string, code: Dynamics365ErrorCode = Dynamics365ErrorCode.InputInvalid): Dynamics365Error =>
+    new Dynamics365Error({ code, params: { message } })
 
 const inputOf = <T>(input: unknown, schema: DynamicsReader<T>, shape: string): T => {
     const result = schema.safeParse(input)
@@ -39,7 +39,7 @@ const sellerOf = ({ state }: Context): string => state.users.at(-1)?.id ?? state
 
 const find = (context: Context, table: DynamicsTable, id: string): DynamicsRow => {
     const found = context.state.tables[table].find((row) => row.id === id)
-    if (!found) throw refused(`There is no ${table} with this id.`)
+    if (!found) throw refused(`There is no ${table} with this id.`, Dynamics365ErrorCode.RecordMissing)
     return found
 }
 
@@ -58,7 +58,7 @@ const answered = ({ row, deliveryIds }: DynamicsWritten) => ({ deliveryIds, resu
 const webLead = (input: unknown, context: Context) => {
     const body = inputOf(input, dynamicsWebLeadSchema, '{"profileId": text, "subject"?: text}')
     const profile = context.profiles.find((candidate) => candidate.id === body.profileId)
-    if (!profile) throw refused("There is no such profile.")
+    if (!profile) throw refused("There is no such profile.", Dynamics365ErrorCode.ProfileMissing)
     // a Vietnamese name starts with the family name
     const [lastname = "", ...rest] = profile.name.split(" ")
     const columns = given({
@@ -76,7 +76,7 @@ const webLead = (input: unknown, context: Context) => {
 
 const openLead = (context: Context, id: string): DynamicsRow => {
     const row = find(context, "lead", id)
-    if (row.statecode !== 0) throw refused("This lead is closed.")
+    if (row.statecode !== 0) throw refused("This lead is closed.", Dynamics365ErrorCode.LeadClosed)
     return row
 }
 
@@ -144,7 +144,7 @@ const contact = (input: unknown, context: Context) => {
         : {}
     const write = { columns: given(fields), lookups }
     if (contactId) return answered(change(context, "contact", find(context, "contact", contactId), write))
-    if (!fields.lastname) throw refused("A new contact needs a last name.")
+    if (!fields.lastname) throw refused("A new contact needs a last name.", Dynamics365ErrorCode.LastNameMissing)
     return answered(make(context, "contact", write))
 }
 
@@ -152,20 +152,21 @@ const account = (input: unknown, context: Context) => {
     const { accountId, ...fields } = inputOf(input, dynamicsAccountSchema, '{"name": text}')
     const write = { columns: given(fields) }
     if (accountId) return answered(change(context, "account", find(context, "account", accountId), write))
-    if (!fields.name) throw refused("A new account needs a name.")
+    if (!fields.name) throw refused("A new account needs a name.", Dynamics365ErrorCode.NameMissing)
     return answered(make(context, "account", write))
 }
 
 const openDeal = (context: Context, id: string): DynamicsRow => {
     const row = find(context, "opportunity", id)
-    if (row.statecode !== 0) throw refused("This opportunity is closed.")
+    if (row.statecode !== 0) throw refused("This opportunity is closed.", Dynamics365ErrorCode.OpportunityClosed)
     return row
 }
 
 const deal = (input: unknown, context: Context) => {
     const { opportunityId, ...fields } = inputOf(input, dynamicsDealSchema, '{"opportunityId": text}')
     const columns = given(fields)
-    if (Object.keys(columns).length === 0) throw refused("Say what changes: the stage, the value or the probability.")
+    if (Object.keys(columns).length === 0)
+        throw refused("Say what changes: the stage, the value or the probability.", Dynamics365ErrorCode.NothingChanged)
     return answered(change(context, "opportunity", openDeal(context, opportunityId), { columns }))
 }
 

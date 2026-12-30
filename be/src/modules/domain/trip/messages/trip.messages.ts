@@ -13,6 +13,22 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the Trip.com codes and of the sample data. */
 export const TRIP_MESSAGES: MessageBundle = {
-    vi: { "errors.TRIP_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.TRIP_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.TRIP_INPUT_INVALID": "{{message}}",
+        "errors.TRIP_PROFILE_MISSING": "{{message}}",
+        "errors.TRIP_BOOKING_MISSING": "{{message}}",
+        "errors.TRIP_BOOKING_CANCELLED": "{{message}}",
+        "errors.TRIP_BOOKING_ANSWERED": "{{message}}",
+        "errors.TRIP_CHAT_CLOSED": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.TRIP_INPUT_INVALID": "{{message}}",
+        "errors.TRIP_PROFILE_MISSING": "{{message}}",
+        "errors.TRIP_BOOKING_MISSING": "{{message}}",
+        "errors.TRIP_BOOKING_CANCELLED": "{{message}}",
+        "errors.TRIP_BOOKING_ANSWERED": "{{message}}",
+        "errors.TRIP_CHAT_CLOSED": "{{message}}",
+        ...SEED,
+    },
 }

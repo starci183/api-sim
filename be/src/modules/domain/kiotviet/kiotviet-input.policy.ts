@@ -37,8 +37,10 @@ export const kiotvietWrite = <Body>(
 }
 
 /** The refusal of an action, with the sentence a person reads. */
-export const kiotvietRefused = (message: string): KiotvietError =>
-    new KiotvietError({ code: KiotvietErrorCode.InputInvalid, params: { message } })
+export const kiotvietRefused = (
+    message: string,
+    code: KiotvietErrorCode = KiotvietErrorCode.InputInvalid,
+): KiotvietError => new KiotvietError({ code, params: { message } })
 
 /** The body of an action; a wrong one is refused with the shape to send. */
 export const kiotvietInput = <T>(input: unknown, schema: KiotVietReader<T>, shape: string): T => {

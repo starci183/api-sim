@@ -344,7 +344,7 @@ describe("META_VENDOR at the Page a customer sees", () => {
     it("publishes a post of the Page with the picture its owner chose", async () => {
         const picture = "data:text/plain;base64,aGk="
         await expect(sim.act("posts", { message: "a", image: true, picture })).rejects.toMatchObject({
-            code: "META_ACTION_INPUT",
+            code: "META_PICTURE_REFUSED",
         })
         await sim.act("posts", { message: "a", image: true })
         expect(post()?.attachments[0]?.url).toContain("/_media/")

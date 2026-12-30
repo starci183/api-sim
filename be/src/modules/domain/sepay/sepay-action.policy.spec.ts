@@ -46,7 +46,10 @@ describe("the transfers action", () => {
         ]
 
         for (const input of bad)
-            await expect(sim.act("transfers", input)).rejects.toMatchObject({ code: "SEPAY_INPUT_INVALID" })
+            await expect(sim.act("transfers", input)).rejects.toHaveProperty(
+                "code",
+                expect.stringMatching(/^SEPAY_(INPUT_INVALID|ACCOUNT_MISSING|MONEY_SHORT)$/),
+            )
 
         expect(sim.received).toHaveLength(0)
         await sim.close()

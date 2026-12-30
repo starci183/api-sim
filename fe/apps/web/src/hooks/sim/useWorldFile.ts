@@ -55,13 +55,14 @@ export const useWorldFile = (): WorldFileCommands => {
             if (file.size > WORLD_FILE_BYTES) return setPicked({ kind: "unreadable", reason: "size" })
             const content = readJson(await file.text())
             if (content === undefined) return setPicked({ kind: "unreadable", reason: "json" })
-            const report = await write({ run: () => check.trigger(content), failed: t("checkFailed") })
+            const report = await write({ vendor: null, run: () => check.trigger(content), failed: t("checkFailed") })
             if (report !== undefined) setPicked({ kind: "checked", name: file.name, file: content, report })
         },
         drop: () => setPicked({ kind: "none" }),
         load: async () => {
             if (picked.kind !== "checked") return false
             const report = await write({
+                vendor: null,
                 run: () => send.trigger(picked.file),
                 failed: t("loadFailed"),
                 done: t("loaded"),
@@ -72,7 +73,7 @@ export const useWorldFile = (): WorldFileCommands => {
             return report !== undefined
         },
         save: async (withKeys) => {
-            const content = await write({ run: () => world.trigger(withKeys), failed: t("saveFailed") })
+            const content = await write({ vendor: null, run: () => world.trigger(withKeys), failed: t("saveFailed") })
             if (content === undefined) return false
             saveFile("api-sim-world.json", JSON.stringify(content, null, 2), "application/json")
             return true

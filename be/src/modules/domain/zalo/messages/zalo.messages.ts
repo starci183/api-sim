@@ -22,8 +22,34 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the Zalo codes and of the sample data. */
 export const ZALO_MESSAGES: MessageBundle = {
-    vi: { "errors.ZALO_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.ZALO_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.ZALO_INPUT_INVALID": "{{message}}",
+        "errors.ZALO_PAGE_CLOSED": "{{message}}",
+        "errors.ZALO_TEMPLATE_MISSING": "{{message}}",
+        "errors.ZALO_PROFILE_MISSING": "{{message}}",
+        "errors.ZALO_PICTURE_REFUSED": "{{message}}",
+        "errors.ZALO_TEXT_MISSING": "{{message}}",
+        "errors.ZALO_BUTTON_MISSING": "{{message}}",
+        "errors.ZALO_BUTTON_SILENT": "{{message}}",
+        "errors.ZALO_CARD_MISSING": "{{message}}",
+        "errors.ZALO_CARD_ANSWERED": "{{message}}",
+        "errors.ZALO_APP_CONNECTED": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.ZALO_INPUT_INVALID": "{{message}}",
+        "errors.ZALO_PAGE_CLOSED": "{{message}}",
+        "errors.ZALO_TEMPLATE_MISSING": "{{message}}",
+        "errors.ZALO_PROFILE_MISSING": "{{message}}",
+        "errors.ZALO_PICTURE_REFUSED": "{{message}}",
+        "errors.ZALO_TEXT_MISSING": "{{message}}",
+        "errors.ZALO_BUTTON_MISSING": "{{message}}",
+        "errors.ZALO_BUTTON_SILENT": "{{message}}",
+        "errors.ZALO_CARD_MISSING": "{{message}}",
+        "errors.ZALO_CARD_ANSWERED": "{{message}}",
+        "errors.ZALO_APP_CONNECTED": "{{message}}",
+        ...SEED,
+    },
 }
 
 /** The genders as Zalo writes them on the wire, whatever the language. */

@@ -1,3 +1,4 @@
+import { ZaloErrorCode } from "./errors/zalo.error"
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import { ZALO_MESSAGES } from "./messages/zalo.messages"
 import { addMessage } from "./zalo-chat.policy"
@@ -12,7 +13,8 @@ import { zaloSampleSchema } from "./zalo.schema"
  */
 const sampleAnswer = (input: unknown, context: SimulationContext<ZaloStore>) => {
     const { profileId, text } = zaloInput(input, zaloSampleSchema, '{"profileId": text, "text": text}')
-    if (context.settings.webhookUrl !== "") throw zaloRefused("An app is connected here; it answers by itself.")
+    if (context.settings.webhookUrl !== "")
+        throw zaloRefused("An app is connected here; it answers by itself.", ZaloErrorCode.AppConnected)
     const chat = knownChat(context, profileId)
     const draft = { from: "oa", kind: "text", text, url: null, fileName: null, location: null } as const
     return { deliveryIds: [], result: addMessage(context, chat, draft, () => null) }

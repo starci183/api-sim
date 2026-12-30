@@ -12,6 +12,20 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the Traveloka codes and of the sample data. */
 export const TRAVELOKA_MESSAGES: MessageBundle = {
-    vi: { "errors.TRAVELOKA_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.TRAVELOKA_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.TRAVELOKA_INPUT_INVALID": "{{message}}",
+        "errors.TRAVELOKA_PROFILE_MISSING": "{{message}}",
+        "errors.TRAVELOKA_BOOKING_MISSING": "{{message}}",
+        "errors.TRAVELOKA_BOOKING_CANCELLED": "{{message}}",
+        "errors.TRAVELOKA_STAY_UNAVAILABLE": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.TRAVELOKA_INPUT_INVALID": "{{message}}",
+        "errors.TRAVELOKA_PROFILE_MISSING": "{{message}}",
+        "errors.TRAVELOKA_BOOKING_MISSING": "{{message}}",
+        "errors.TRAVELOKA_BOOKING_CANCELLED": "{{message}}",
+        "errors.TRAVELOKA_STAY_UNAVAILABLE": "{{message}}",
+        ...SEED,
+    },
 }

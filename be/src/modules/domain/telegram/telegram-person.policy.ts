@@ -1,3 +1,4 @@
+import { TelegramErrorCode } from "./errors/telegram.error"
 import { readPicture } from "@modules/platform/simulation-vendor"
 import { addMessage, openedChat } from "./telegram-chat.policy"
 import { trimmed, withFound } from "./telegram-entity.policy"
@@ -35,11 +36,14 @@ export interface TelegramDeed {
 const writtenChat = (context: TelegramContext, { profileId, chatId }: TelegramMessageBody): TelegramChat => {
     const chat = chatId === undefined ? openedChat(context, profileId) : undefined
     const found = chat ?? context.state.chats.find((candidate) => candidate.id === chatId)
-    if (!found) throw telegramInvalid("There is no such chat.")
+    if (!found) throw telegramInvalid("There is no such chat.", TelegramErrorCode.ChatMissing)
     if (found.type === "private" && found.profileId !== profileId)
-        throw telegramInvalid("This is the private chat of somebody else.")
+        throw telegramInvalid("This is the private chat of somebody else.", TelegramErrorCode.ChatOfAnother)
     if (found.botStatus === "kicked")
-        throw telegramInvalid("This person blocks the bot. Unblock it or press Start first.")
+        throw telegramInvalid(
+            "This person blocks the bot. Unblock it or press Start first.",
+            TelegramErrorCode.BotBlocked,
+        )
     if (!found.memberIds.includes(profileId)) found.memberIds = [...found.memberIds, profileId]
     return found
 }
@@ -48,7 +52,11 @@ const pictureOf = (context: TelegramContext, body: TelegramMessageBody): Telegra
     if (body.picture === undefined && body.image !== true) return null
     if (body.picture === undefined) return photoOf(context, samplePhoto(context))
     const picture = readPicture(body.picture)
-    if (picture === null) throw telegramInvalid("Send a JPEG or PNG picture of at most 1 MB as a data URL.")
+    if (picture === null)
+        throw telegramInvalid(
+            "Send a JPEG or PNG picture of at most 1 MB as a data URL.",
+            TelegramErrorCode.PictureRefused,
+        )
     return photoOf(context, keepPhoto(context, Buffer.from(picture.content, "base64")))
 }
 
@@ -63,13 +71,15 @@ const settleInput = (chat: TelegramChat, text: string): void => {
 export const writeMessage = (context: TelegramContext, body: TelegramMessageBody): TelegramDeed => {
     const { text, entities } = withFound(trimmed({ text: body.text ?? "", entities: [] }))
     const hasPicture = body.image === true || body.picture !== undefined
-    if (text === "" && !hasPicture) throw telegramInvalid("Write something or send a picture.")
+    if (text === "" && !hasPicture)
+        throw telegramInvalid("Write something or send a picture.", TelegramErrorCode.TextMissing)
     const most = hasPicture ? TELEGRAM_CAPTION_MAX : TELEGRAM_TEXT_MAX
-    if (text.length > most) throw telegramInvalid(`The text has more than ${most} characters.`)
+    if (text.length > most)
+        throw telegramInvalid(`The text has more than ${most} characters.`, TelegramErrorCode.TextTooLong)
     const chat = writtenChat(context, body)
     const replyToId = body.replyToId ?? null
     if (replyToId !== null && !chat.messages.some(({ id }) => id === replyToId))
-        throw telegramInvalid("The message to answer is not in this chat.")
+        throw telegramInvalid("The message to answer is not in this chat.", TelegramErrorCode.ReplyElsewhere)
     const photo = pictureOf(context, body)
     const isSeen = isSeenByBot(chat, { text, entities, replyToId }, context)
     const message = addMessage(context, chat, { profileId: body.profileId, text, entities, photo, replyToId, isSeen })

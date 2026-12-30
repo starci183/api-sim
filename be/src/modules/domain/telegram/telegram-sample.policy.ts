@@ -1,3 +1,4 @@
+import { TelegramErrorCode } from "./errors/telegram.error"
 import type { SimulationActionResult } from "@modules/platform/simulation-vendor"
 import { addMessage, privateChat } from "./telegram-chat.policy"
 import { telegramInput, telegramInvalid } from "./telegram-input.policy"
@@ -14,10 +15,11 @@ export const sampleAnswer = (input: unknown, context: TelegramContext): Simulati
     const { profileId, text, buttons = [] } = telegramInput(input, telegramSampleSchema, shape)
     const { state, settings } = context
     if (settings.webhookUrl !== "" || state.pollId !== null)
-        throw telegramInvalid("An app is connected here; it answers by itself.")
+        throw telegramInvalid("An app is connected here; it answers by itself.", TelegramErrorCode.AppConnected)
     const chat = privateChat(state, profileId)
-    if (!chat) throw telegramInvalid("This person has not opened the bot yet.")
-    if (chat.botStatus !== "member") throw telegramInvalid("The bot is not in this chat now.")
+    if (!chat) throw telegramInvalid("This person has not opened the bot yet.", TelegramErrorCode.NotStarted)
+    if (chat.botStatus !== "member")
+        throw telegramInvalid("The bot is not in this chat now.", TelegramErrorCode.BotAway)
     const message = addMessage(context, chat, { profileId: null, text })
     message.buttons = placedButtons(
         message.id,

@@ -21,6 +21,7 @@ const build = async () => {
 }
 
 const REFUSED = { code: "TIKTOK_INPUT_INVALID" }
+const CONNECTED = { code: "TIKTOK_APP_CONNECTED" }
 
 afterEach(stopSimulations)
 
@@ -42,9 +43,11 @@ describe("the sample video at TikTok", () => {
     it("is refused while an app is connected, and for a person there is none of", async () => {
         const { sim, disconnect } = await build()
 
-        await expect(sim.act("sample-publish", { profileId: "p-an", title: "Hello" })).rejects.toMatchObject(REFUSED)
+        await expect(sim.act("sample-publish", { profileId: "p-an", title: "Hello" })).rejects.toMatchObject(CONNECTED)
         await disconnect()
-        await expect(sim.act("sample-publish", { profileId: "nobody", title: "Hello" })).rejects.toMatchObject(REFUSED)
+        await expect(sim.act("sample-publish", { profileId: "nobody", title: "Hello" })).rejects.toMatchObject({
+            code: "TIKTOK_PROFILE_NOT_CHOSEN",
+        })
         await expect(sim.act("sample-publish", { profileId: "p-an" })).rejects.toMatchObject(REFUSED)
         await sim.close()
     })

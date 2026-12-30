@@ -64,7 +64,11 @@ export const useDemoStories = (vendor: VendorId | undefined): DemoStoriesRead =>
 
     const play = async (id: string): Promise<void> => {
         if (shop === undefined) return
-        const begun = await write({ run: () => post.trigger({ story: id, shop, speed }), failed: t("failed") })
+        const begun = await write({
+            vendor: null,
+            run: () => post.trigger({ story: id, shop, speed }),
+            failed: t("failed"),
+        })
         if (begun !== undefined) {
             // the customer pays with the bank chosen on this page
             const bank = banks[profile?.id ?? ""]
@@ -75,7 +79,7 @@ export const useDemoStories = (vendor: VendorId | undefined): DemoStoriesRead =>
         await runs.mutate()
     }
     const stop = async (id: string): Promise<void> => {
-        await write({ run: () => remove.trigger(id), failed: t("stopFailed") })
+        await write({ vendor: null, run: () => remove.trigger(id), failed: t("stopFailed") })
         await runs.mutate()
     }
     const customer = profiles?.find(({ id }) => id === played?.run.profile)?.name ?? ""

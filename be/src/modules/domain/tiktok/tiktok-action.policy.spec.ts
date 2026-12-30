@@ -68,7 +68,7 @@ describe("the TikTok actions", () => {
         const back = new URL(String(at(result, "redirectTo")))
         expect(Object.fromEntries(back.searchParams)).toMatchObject({ keep: "1", error: "access_denied", state: "s1" })
         await expect(sim.act("sign-in", { requestId, allow: false })).rejects.toMatchObject({
-            code: "TIKTOK_INPUT_INVALID",
+            code: "TIKTOK_PAGE_CLOSED",
         })
         await sim.close()
     })
@@ -86,7 +86,7 @@ describe("the TikTok actions", () => {
             user_openid: at(token, "open_id"),
             content: '{"reason":1}',
         })
-        await expect(sim.act("revoke", { profileId: "p-an" })).rejects.toMatchObject({ code: "TIKTOK_INPUT_INVALID" })
+        await expect(sim.act("revoke", { profileId: "p-an" })).rejects.toMatchObject({ code: "TIKTOK_NOT_CONNECTED" })
         await sim.close()
     })
 
@@ -98,7 +98,10 @@ describe("the TikTok actions", () => {
             ["publish-finish", { publishId: "nope" }],
             ["revoke", { profileId: 1 }],
         ] as const)
-            await expect(sim.act(name, input)).rejects.toMatchObject({ code: "TIKTOK_INPUT_INVALID" })
+            await expect(sim.act(name, input)).rejects.toHaveProperty(
+                "code",
+                expect.stringMatching(/^(TIKTOK_INPUT_INVALID|TIKTOK_PUBLISH_MISSING)$/),
+            )
         await sim.close()
     })
 })

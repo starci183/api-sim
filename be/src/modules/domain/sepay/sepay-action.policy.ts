@@ -8,8 +8,8 @@ import { sepayTransferSchema } from "./sepay.schema"
 const REFERENCE_HEX = 10
 
 /** A refusal of the action, with the sentence the screen shows. */
-const refused = (message: string): SepayError =>
-    new SepayError({ code: SepayErrorCode.InputInvalid, params: { message } })
+const refused = (message: string, code: SepayErrorCode = SepayErrorCode.InputInvalid): SepayError =>
+    new SepayError({ code, params: { message } })
 
 /** Why the settings keep this transfer from being sent, or null. */
 const skipOf = (context: SimulationContext<SepayState>, direction: "in" | "out", code: string | null) => {
@@ -33,8 +33,10 @@ const transfer = (input: unknown, context: SimulationContext<SepayState>) => {
     if (!account)
         throw refused(
             `There is no bank account "${accountId ?? ""}" here. Name its shop with "shop", and with "account" the account of a shop that has several.`,
+            SepayErrorCode.AccountMissing,
         )
-    if (direction === "out" && amount > account.balance) throw refused("The account does not hold that much money.")
+    if (direction === "out" && amount > account.balance)
+        throw refused("The account does not hold that much money.", SepayErrorCode.MoneyShort)
     const code = paymentCode(content, context.settings.values.codePrefix ?? "")
     account.balance += direction === "in" ? amount : -amount
     const transaction: SepayTransaction = {

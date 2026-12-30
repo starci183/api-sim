@@ -10,6 +10,18 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the Agoda codes and of the sample data. */
 export const AGODA_MESSAGES: MessageBundle = {
-    vi: { "errors.AGODA_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.AGODA_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.AGODA_INPUT_INVALID": "{{message}}",
+        "errors.AGODA_BOOKING_MISSING": "{{message}}",
+        "errors.AGODA_BOOKING_CANCELLED": "{{message}}",
+        "errors.AGODA_PROFILE_MISSING": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.AGODA_INPUT_INVALID": "{{message}}",
+        "errors.AGODA_BOOKING_MISSING": "{{message}}",
+        "errors.AGODA_BOOKING_CANCELLED": "{{message}}",
+        "errors.AGODA_PROFILE_MISSING": "{{message}}",
+        ...SEED,
+    },
 }

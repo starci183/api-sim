@@ -1,3 +1,4 @@
+import { BookingErrorCode } from "./errors/booking.error"
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { BookingStore } from "./booking-store.contracts"
 import type { BookingConversation, BookingMessage, BookingReservation } from "./booking.contracts"
@@ -30,13 +31,14 @@ const sent = (ids: ReadonlyArray<string | null>): Array<string> => ids.filter((i
 
 const reservationIn = (context: Context, id: string): BookingReservation => {
     const found = context.state.reservations.find((one) => one.id === id)
-    if (!found) throw bookingRefused("There is no reservation with this number.")
+    if (!found) throw bookingRefused("There is no reservation with this number.", BookingErrorCode.ReservationMissing)
     return found
 }
 
 const conversationIn = (context: Context, reservationId: string): BookingConversation => {
     const found = context.state.conversations.find((one) => one.reservationId === reservationId)
-    if (!found) throw bookingRefused("There is no conversation for this reservation.")
+    if (!found)
+        throw bookingRefused("There is no conversation for this reservation.", BookingErrorCode.ConversationMissing)
     return found
 }
 
@@ -44,7 +46,7 @@ const book = (input: unknown, context: Context) => {
     const shape = '{"profileId": text, "daysAhead"?: number, "nights"?: number}'
     const { profileId, daysAhead = DAYS_AHEAD, nights = 1 } = bookingInput(input, bookingBookSchema, shape)
     const profile = context.profiles.find(({ id }) => id === profileId)
-    if (!profile) throw bookingRefused("There is no such profile.")
+    if (!profile) throw bookingRefused("There is no such profile.", BookingErrorCode.ProfileMissing)
     const id = String(context.nextNumber("reservation", FIRST_RESERVATION))
     const stay = {
         profileId,
@@ -69,7 +71,8 @@ const change = (input: unknown, context: Context) => {
         '{"reservationId": text, "nights": number}',
     )
     const reservation = reservationIn(context, reservationId)
-    if (reservation.status === "cancelled") throw bookingRefused("This reservation is cancelled.")
+    if (reservation.status === "cancelled")
+        throw bookingRefused("This reservation is cancelled.", BookingErrorCode.ReservationCancelled)
     const arrival = new Date(reservation.room.arrival)
     reservation.room.departure = bookingDayAfter(arrival, nights)
     reservation.status = "modified"
@@ -81,7 +84,8 @@ const change = (input: unknown, context: Context) => {
 const cancel = (input: unknown, context: Context) => {
     const { reservationId } = bookingInput(input, bookingCancelSchema, '{"reservationId": text}')
     const reservation = reservationIn(context, reservationId)
-    if (reservation.status === "cancelled") throw bookingRefused("This reservation is cancelled.")
+    if (reservation.status === "cancelled")
+        throw bookingRefused("This reservation is cancelled.", BookingErrorCode.ReservationCancelled)
     reservation.status = "cancelled"
     bookingQueueUp(context, reservation, "modify")
     return { deliveryIds: [], result: reservation }
@@ -112,7 +116,8 @@ const flag = (input: unknown, context: Context) => {
     const { messageId } = bookingInput(input, bookingFlagSchema, '{"messageId": text}')
     const conversation = context.state.conversations.find(({ messages }) => messages.some(({ id }) => id === messageId))
     const message = conversation?.messages.find(({ id }) => id === messageId)
-    if (!conversation || !message) throw bookingRefused("There is no message with this id.")
+    if (!conversation || !message)
+        throw bookingRefused("There is no message with this id.", BookingErrorCode.MessageMissing)
     if (message.isRedacted) return { deliveryIds: [], result: message }
     message.isRedacted = true
     return { deliveryIds: sent([bookingPhishingEvent(context, conversation, message)]), result: message }
@@ -123,7 +128,7 @@ const review = (input: unknown, context: Context) => {
     const body = bookingInput(input, bookingReviewSchema, shape)
     const reservation = reservationIn(context, body.reservationId)
     if (context.state.reviews.some(({ reservationId }) => reservationId === reservation.id))
-        throw bookingRefused("This stay has a review already.")
+        throw bookingRefused("This stay has a review already.", BookingErrorCode.StayReviewed)
     const { headline = "", positive = "", negative = "" } = body
     const at = context.now().toISOString()
     const made = {
@@ -144,7 +149,7 @@ const review = (input: unknown, context: Context) => {
 const approve = (input: unknown, context: Context) => {
     const { reviewId } = bookingInput(input, bookingApproveSchema, '{"reviewId": text}')
     const found = context.state.reviews.find(({ id }) => id === reviewId)
-    if (!found?.reply) throw bookingRefused("This review has no reply to approve.")
+    if (!found?.reply) throw bookingRefused("This review has no reply to approve.", BookingErrorCode.ReplyMissing)
     found.reply.isApproved = true
     found.changedAt = context.now().toISOString()
     return { deliveryIds: [], result: found }
@@ -156,7 +161,8 @@ const answerGuest = (input: unknown, context: Context) => {
     const { reservationId, text } = bookingInput(input, bookingGuestAnswerSchema, shape)
     const reservation = reservationIn(context, reservationId)
     const conversation = conversationIn(context, reservationId)
-    if (!isBookingOpen(reservation, conversation, context.now())) throw bookingRefused("The conversation is read only.")
+    if (!isBookingOpen(reservation, conversation, context.now()))
+        throw bookingRefused("The conversation is read only.", BookingErrorCode.ConversationClosed)
     const message: BookingMessage = {
         id: `c0de${context.randomHex(4)}-0000-4000-8000-${context.randomHex(12)}`,
         from: "property",
@@ -177,9 +183,10 @@ const answerGuest = (input: unknown, context: Context) => {
 const answerReview = (input: unknown, context: Context) => {
     const { reviewId, text } = bookingInput(input, bookingReviewAnswerSchema, '{"reviewId": text, "text": text}')
     const found = context.state.reviews.find(({ id }) => id === reviewId)
-    if (!found) throw bookingRefused("There is no review with this id.")
-    if (found.content === null) throw bookingRefused("A review with scores only cannot be answered.")
-    if (found.reply) throw bookingRefused("This review has a reply already.")
+    if (!found) throw bookingRefused("There is no review with this id.", BookingErrorCode.ReviewMissing)
+    if (found.content === null)
+        throw bookingRefused("A review with scores only cannot be answered.", BookingErrorCode.ReviewWordless)
+    if (found.reply) throw bookingRefused("This review has a reply already.", BookingErrorCode.ReviewReplied)
     const at = context.now().toISOString()
     found.reply = { text, at, isApproved: false }
     found.changedAt = at

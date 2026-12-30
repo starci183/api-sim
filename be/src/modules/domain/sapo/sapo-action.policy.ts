@@ -24,7 +24,7 @@ import { SAPO_MESSAGES } from "./messages/sapo.messages"
 
 type Context = SimulationContext<SapoStore>
 
-const refused = (message: string, code = SapoErrorCode.InputInvalid): SapoError =>
+const refused = (message: string, code: SapoErrorCode = SapoErrorCode.InputInvalid): SapoError =>
     new SapoError({ code, params: { message } })
 
 const inputOf = <T>(input: unknown, schema: SapoReader<T>, shape: string): T => {

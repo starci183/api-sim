@@ -1,3 +1,4 @@
+import { TravelokaErrorCode } from "./errors/traveloka.error"
 import { lodgingDay, lodgingDone, lodgingNights } from "@modules/domain/lodging"
 import type { SimulationAction, SimulationActionResult, SimulationContext } from "@modules/platform/simulation-vendor"
 import { travelokaBooked, travelokaCancelled, travelokaLooked, travelokaModified } from "./traveloka-event.policy"
@@ -21,7 +22,7 @@ const FIRST_BOOKING = 9_900_000_000
 /** The stay a traveller asks for, two weeks ahead. */
 const stayOf = (context: SimulationContext<TravelokaState>, body: TravelokaLookBody): TravelokaStay => {
     if (!context.profiles.some((profile) => profile.id === body.profileId))
-        throw travelokaRefused("There is no such profile.")
+        throw travelokaRefused("There is no such profile.", TravelokaErrorCode.ProfileMissing)
     const roomTypeCode = body.roomTypeCode ?? "501"
     const room = context.state.rooms.find((each) => each.roomTypeCode === roomTypeCode)
     const arrival = context.now().getTime() + LEAD_DAYS * DAY_MS
@@ -38,8 +39,9 @@ const stayOf = (context: SimulationContext<TravelokaState>, body: TravelokaLookB
 
 const openBooking = (context: SimulationContext<TravelokaState>, bookingId: string): TravelokaBooking => {
     const booking = context.state.bookings.find((each) => each.id === bookingId)
-    if (!booking) throw travelokaRefused("There is no booking with this id.")
-    if (booking.status === "Cancel") throw travelokaRefused("This booking was cancelled.")
+    if (!booking) throw travelokaRefused("There is no booking with this id.", TravelokaErrorCode.BookingMissing)
+    if (booking.status === "Cancel")
+        throw travelokaRefused("This booking was cancelled.", TravelokaErrorCode.BookingCancelled)
     return booking
 }
 
@@ -59,7 +61,7 @@ const book = (input: unknown, context: SimulationContext<TravelokaState>): Simul
     const body = travelokaInput(input, travelokaLookSchema, shape)
     const stay = stayOf(context, body)
     const soldOut = travelokaSoldOut(context.state, stay)
-    if (soldOut !== "") throw travelokaRefused(soldOut)
+    if (soldOut !== "") throw travelokaRefused(soldOut, TravelokaErrorCode.StayUnavailable)
     const booking: TravelokaBooking = {
         id: String(context.nextNumber("reservation", FIRST_BOOKING)),
         profileId: body.profileId,

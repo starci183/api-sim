@@ -1,3 +1,4 @@
+import { GoogleErrorCode } from "./errors/google.error"
 import type { SimulationActionResult, SimulationContext } from "@modules/platform/simulation-vendor"
 import { heldLocation } from "./google-business.policy"
 import { googleInput, googleRefused } from "./google-input.policy"
@@ -17,10 +18,12 @@ export const hasReviewsApp = ({ grants }: GoogleState): boolean =>
 export const googleSampleAnswer = (input: unknown, context: SimulationContext<GoogleState>): SimulationActionResult => {
     const shape = '{"locationId": text, "profileId": text, "text": text}'
     const { locationId, profileId, text } = googleInput(input, googleSampleSchema, shape)
-    if (hasReviewsApp(context.state)) throw googleRefused("An app is connected here; it answers by itself.")
+    if (hasReviewsApp(context.state))
+        throw googleRefused("An app is connected here; it answers by itself.", GoogleErrorCode.AppConnected)
     const location = context.state.locations.find(({ id }) => id === locationId)
     const review = location?.reviews.find((candidate) => candidate.profileId === profileId)
-    if (!location || !review) throw googleRefused("This person has no review of this location.")
+    if (!location || !review)
+        throw googleRefused("This person has no review of this location.", GoogleErrorCode.ReviewMissing)
     review.reply = { comment: text, updated: context.now().toISOString() }
     return { deliveryIds: [], result: reviewResource(heldLocation(location, ""), review, true) }
 }

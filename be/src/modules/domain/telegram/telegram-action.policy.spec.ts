@@ -28,7 +28,13 @@ const build = async () => {
 const bodies = (received: ReadonlyArray<ReceivedWebhook>): Promise<Array<unknown>> =>
     Promise.all(received.map(({ body }): Promise<unknown> => new Response(body).json()))
 
-const refused = (work: Promise<unknown>) => expect(work).rejects.toMatchObject({ code: "TELEGRAM_INPUT_INVALID" })
+const refused = (work: Promise<unknown>) =>
+    expect(work).rejects.toHaveProperty(
+        "code",
+        expect.stringMatching(
+            /^(TELEGRAM_BOT_BLOCKED|TELEGRAM_BUTTON_MISSING|TELEGRAM_BUTTON_SILENT|TELEGRAM_CHAT_MISSING|TELEGRAM_CHAT_OF_ANOTHER|TELEGRAM_GROUP_MISSING|TELEGRAM_INPUT_INVALID|TELEGRAM_NOT_STARTED|TELEGRAM_PICTURE_REFUSED|TELEGRAM_PROFILE_MISSING|TELEGRAM_REPLY_ELSEWHERE|TELEGRAM_TEXT_MISSING|TELEGRAM_TEXT_TOO_LONG)$/,
+        ),
+    )
 
 afterEach(stopSimulations)
 

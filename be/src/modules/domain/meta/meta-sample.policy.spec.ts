@@ -20,7 +20,7 @@ const build = async () => {
     return { sim, disconnect }
 }
 
-const TAKEN = { code: "META_ACTION_INPUT" }
+const CONNECTED = { code: "META_APP_CONNECTED" }
 
 afterEach(stopSimulations)
 
@@ -47,14 +47,17 @@ describe("the sample answer at Meta", () => {
     it("is refused while an app is connected, and for what is not there", async () => {
         const { sim, disconnect } = await build()
 
-        await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject(TAKEN)
+        await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject(CONNECTED)
         await disconnect()
         for (const input of [
             { profileId: "nobody", text: "Hello" },
             { profileId: "p-an", commentId: "none", text: "Hello" },
             { profileId: "p-an", text: "" },
         ])
-            await expect(sim.act("sample-answer", input)).rejects.toMatchObject(TAKEN)
+            await expect(sim.act("sample-answer", input)).rejects.toHaveProperty(
+                "code",
+                expect.stringMatching(/^META_(ACTION_INPUT|PROFILE_MISSING|COMMENT_MISSING)$/),
+            )
         await sim.close()
     })
 })

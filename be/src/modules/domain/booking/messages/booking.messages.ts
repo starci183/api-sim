@@ -14,6 +14,34 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the Booking.com codes and of the sample data. */
 export const BOOKING_MESSAGES: MessageBundle = {
-    vi: { "errors.BOOKING_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.BOOKING_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.BOOKING_INPUT_INVALID": "{{message}}",
+        "errors.BOOKING_RESERVATION_MISSING": "{{message}}",
+        "errors.BOOKING_CONVERSATION_MISSING": "{{message}}",
+        "errors.BOOKING_PROFILE_MISSING": "{{message}}",
+        "errors.BOOKING_RESERVATION_CANCELLED": "{{message}}",
+        "errors.BOOKING_MESSAGE_MISSING": "{{message}}",
+        "errors.BOOKING_STAY_REVIEWED": "{{message}}",
+        "errors.BOOKING_REPLY_MISSING": "{{message}}",
+        "errors.BOOKING_CONVERSATION_CLOSED": "{{message}}",
+        "errors.BOOKING_REVIEW_MISSING": "{{message}}",
+        "errors.BOOKING_REVIEW_WORDLESS": "{{message}}",
+        "errors.BOOKING_REVIEW_REPLIED": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.BOOKING_INPUT_INVALID": "{{message}}",
+        "errors.BOOKING_RESERVATION_MISSING": "{{message}}",
+        "errors.BOOKING_CONVERSATION_MISSING": "{{message}}",
+        "errors.BOOKING_PROFILE_MISSING": "{{message}}",
+        "errors.BOOKING_RESERVATION_CANCELLED": "{{message}}",
+        "errors.BOOKING_MESSAGE_MISSING": "{{message}}",
+        "errors.BOOKING_STAY_REVIEWED": "{{message}}",
+        "errors.BOOKING_REPLY_MISSING": "{{message}}",
+        "errors.BOOKING_CONVERSATION_CLOSED": "{{message}}",
+        "errors.BOOKING_REVIEW_MISSING": "{{message}}",
+        "errors.BOOKING_REVIEW_WORDLESS": "{{message}}",
+        "errors.BOOKING_REVIEW_REPLIED": "{{message}}",
+        ...SEED,
+    },
 }

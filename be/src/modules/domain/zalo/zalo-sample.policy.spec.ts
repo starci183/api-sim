@@ -38,12 +38,12 @@ describe("the sample answer at Zalo", () => {
         const { sim, disconnect } = await build()
 
         await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject({
-            code: "ZALO_INPUT_INVALID",
+            code: "ZALO_APP_CONNECTED",
             params: { message: "An app is connected here; it answers by itself." },
         })
         await disconnect()
         await expect(sim.act("sample-answer", { profileId: "nobody", text: "Hello" })).rejects.toMatchObject({
-            code: "ZALO_INPUT_INVALID",
+            code: "ZALO_PROFILE_MISSING",
             params: { message: "There is no such profile." },
         })
         await sim.close()

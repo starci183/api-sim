@@ -29,7 +29,12 @@ export const useShopCommands = (): ShopCommands => {
     const write = useSimulationWrite()
     return {
         create: async (name) => {
-            const made = await write({ run: () => post.trigger(name), failed: t("createFailed"), done: t("created") })
+            const made = await write({
+                vendor: null,
+                run: () => post.trigger(name),
+                failed: t("createFailed"),
+                done: t("created"),
+            })
             // the list first: a shop that it does not hold yet would give way to the first one
             await reload()
             if (made !== undefined) choose(made.id)
@@ -37,6 +42,7 @@ export const useShopCommands = (): ShopCommands => {
         },
         change: async (id, change, refused) => {
             const done = await write({
+                vendor: null,
                 // the list is read again before the word "saved": a row never shows the old value beside it
                 run: async () => {
                     const shop = await patch.trigger({ id, change }).catch((error: unknown) => {
@@ -53,6 +59,7 @@ export const useShopCommands = (): ShopCommands => {
         },
         remove: async (id) => {
             const done = await write({
+                vendor: null,
                 run: () => remove.trigger(id).then(() => true),
                 failed: t("removeFailed"),
                 done: t("removed"),

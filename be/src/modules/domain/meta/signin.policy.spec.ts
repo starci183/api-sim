@@ -50,6 +50,6 @@ describe("signin", () => {
         const { result } = await sim.act("sign-in", input)
         expect(JSON.stringify(result)).toContain('"redirectTo":"http://127.0.0.1:3000/cb?x=1&code=AQsim')
         expect(state().codes[0]?.pageIds).toEqual([PAGE])
-        await expect(sim.act("sign-in", input)).rejects.toMatchObject({ code: "META_ACTION_INPUT" })
+        await expect(sim.act("sign-in", input)).rejects.toMatchObject({ code: "META_PAGE_CLOSED" })
     })
 })

@@ -1,3 +1,4 @@
+import { TelegramErrorCode } from "./errors/telegram.error"
 import { createHash } from "node:crypto"
 import type { SimulationAction, SimulationActionResult } from "@modules/platform/simulation-vendor"
 import { TELEGRAM_MESSAGES } from "./messages/telegram.messages"
@@ -44,7 +45,8 @@ const answer = (ids: ReadonlyArray<string | null>, result: TelegramDone): Simula
 })
 
 const checkPerson = ({ profiles }: TelegramContext, profileId: string): void => {
-    if (!profiles.some(({ id }) => id === profileId)) throw telegramInvalid("There is no such profile.")
+    if (!profiles.some(({ id }) => id === profileId))
+        throw telegramInvalid("There is no such profile.", TelegramErrorCode.ProfileMissing)
 }
 
 const messages = (input: unknown, context: TelegramContext) => {
@@ -61,9 +63,11 @@ const pressedButton = ({ state }: TelegramContext, buttonId: string): Pressed =>
         .flatMap((chat) => chat.messages.map((message) => ({ chat, message })))
         .flatMap(({ chat, message }) => message.buttons.map((button) => ({ chat, message, button })))
         .find(({ button }) => button.id === buttonId)
-    if (!found) throw telegramInvalid("There is no such button.")
-    if (found.button.kind !== "callback") throw telegramInvalid("This button tells the bot nothing when it is pressed.")
-    if (found.chat.botStatus !== "member") throw telegramInvalid("The bot is not in this chat now.")
+    if (!found) throw telegramInvalid("There is no such button.", TelegramErrorCode.ButtonMissing)
+    if (found.button.kind !== "callback")
+        throw telegramInvalid("This button tells the bot nothing when it is pressed.", TelegramErrorCode.ButtonSilent)
+    if (found.chat.botStatus !== "member")
+        throw telegramInvalid("The bot is not in this chat now.", TelegramErrorCode.BotAway)
     return found
 }
 
@@ -121,7 +125,7 @@ const membership = (input: unknown, context: TelegramContext) => {
     const { groupId, profileId, isMember = true } = body
     checkPerson(context, profileId)
     const chat = context.state.chats.find(({ id, type }) => id === groupId && type === "group")
-    if (!chat) throw telegramInvalid("There is no such group.")
+    if (!chat) throw telegramInvalid("There is no such group.", TelegramErrorCode.GroupMissing)
     if ((chat.botStatus === "member") === isMember)
         return answer([], { chatId: chat.id, messageId: null, callbackId: null, skipped: "unchanged" })
     if (!chat.memberIds.includes(profileId)) chat.memberIds = [...chat.memberIds, profileId]
@@ -136,7 +140,7 @@ const block = (input: unknown, context: TelegramContext) => {
     const { profileId, isBlocked = true } = telegramInput(input, telegramBlockSchema, shape)
     checkPerson(context, profileId)
     const chat = privateChat(context.state, profileId)
-    if (!chat) throw telegramInvalid("This person has not opened the bot yet.")
+    if (!chat) throw telegramInvalid("This person has not opened the bot yet.", TelegramErrorCode.NotStarted)
     const done = { chatId: chat.id, messageId: null, callbackId: null }
     if ((chat.botStatus === "kicked") === isBlocked) return answer([], { ...done, skipped: "unchanged" })
     const told = changeStatus(context, chat, profileId, isBlocked ? "kicked" : "member")
@@ -153,7 +157,7 @@ const atBot =
     (deed: BotDeed): SimulationAction<TelegramStore>["run"] =>
     (input, context) => {
         const bot = actingBot(context)
-        if (!bot) throw telegramInvalid("There is no bot.")
+        if (!bot) throw telegramInvalid("There is no bot.", TelegramErrorCode.BotMissing)
         return deed(input, botContext(context, bot))
     }
 

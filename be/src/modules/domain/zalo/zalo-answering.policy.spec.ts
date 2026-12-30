@@ -142,7 +142,10 @@ describe("pressing a button", () => {
             { profileId: "p-binh", buttonId: shown },
             { profileId: "p-an", buttonId: "none" },
         ])
-            await expect(sim.act("press", body)).rejects.toMatchObject({ code: "ZALO_INPUT_INVALID" })
+            await expect(sim.act("press", body)).rejects.toHaveProperty(
+                "code",
+                expect.stringMatching(/^ZALO_BUTTON_(SILENT|MISSING)$/),
+            )
         expect(sim.received).toHaveLength(1)
         await sim.close()
     })
@@ -205,7 +208,7 @@ describe("sharing one's information", () => {
         const { birthday: _, gender: __, ...needed } = GIVEN
 
         await expect(sim.act("share-info", { profileId: "p-an", messageId: "x", ...needed })).rejects.toMatchObject({
-            code: "ZALO_INPUT_INVALID",
+            code: "ZALO_CARD_MISSING",
         })
         await sim.act("share-info", { profileId: "p-an", messageId: last(sim, 1, "id"), ...needed })
 

@@ -1,3 +1,4 @@
+import { AgodaErrorCode } from "./errors/agoda.error"
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { AgodaBooking, AgodaState } from "./agoda.contracts"
 import { AGODA_MESSAGES } from "./messages/agoda.messages"
@@ -12,13 +13,14 @@ type Context = SimulationContext<AgodaState>
 
 const known = (context: Context, bookingId: string): AgodaBooking => {
     const booking = context.state.bookings.find(({ id }) => id === bookingId)
-    if (!booking) throw agodaRefused("There is no booking with this id.")
+    if (!booking) throw agodaRefused("There is no booking with this id.", AgodaErrorCode.BookingMissing)
     return booking
 }
 
 const living = (context: Context, bookingId: string): AgodaBooking => {
     const booking = known(context, bookingId)
-    if (booking.status === "CancelBooking") throw agodaRefused("This booking is already cancelled.")
+    if (booking.status === "CancelBooking")
+        throw agodaRefused("This booking is already cancelled.", AgodaErrorCode.BookingCancelled)
     return booking
 }
 
@@ -31,7 +33,7 @@ const book = (input: unknown, context: Context) => {
     const shape = '{"profileId": text, "arrival"?: YYYY-MM-DD, "nights"?: number, "adults"?: number}'
     const body = agodaInput(input, agodaBookSchema, shape)
     if (!context.profiles.some((profile) => profile.id === body.profileId))
-        throw agodaRefused("There is no such profile.")
+        throw agodaRefused("There is no such profile.", AgodaErrorCode.ProfileMissing)
     const booking = bookRoom(context, body)
     conversationOf(context, booking)
     return done(booking, pushHint(context, booking))
