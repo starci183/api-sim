@@ -532,7 +532,7 @@ heavyMemoryMiB:
         7ac31b85cade: 1556
         7ebcc24feb11: 1176
         8f85e7cbde79: 1229
-        95c1a1d5ae8a: 327
+        95c1a1d5ae8a: 326
         974f8f9f4772: 1229
         9c988361f7da: 1229
         a217876454e6: 1229
@@ -570,22 +570,23 @@ heavyMemoryMiB:
         b8e308e37e88: 1229
         e961ae89ada2: 1229
         eb50f3ef4543: 1229
+        e2a7069965a3: 1229
   check:
     root:
       no-cache:
-        plain: 1809
+        plain: 1666
         12b8c5096642: 214
         906b28836e46: 341
         c3952dc793ae: 750
   eslint:
     be:
       cache: 1469
-      no-cache: 1990
+      no-cache: 2124
     fe:
       cache: 2008
-      no-cache: 2231
+      no-cache: 2790
     root:
-      no-cache: 648
+      no-cache: 516
   install:
     docs/guide:
       no-cache:
@@ -593,13 +594,13 @@ heavyMemoryMiB:
         9db3f780def6: 1266
     fe/apps/web:
       no-cache:
-        3a2dc0ae21eb: 585
+        3a2dc0ae21eb: 516
     root:
       no-cache:
-        3a2dc0ae21eb: 588
+        3a2dc0ae21eb: 634
         5437a4b3b7cd: 569
         582e0c5157b8: 1229
-        9db3f780def6: 2100
+        9db3f780def6: 2112
         bb771bacd503: 1229
         5d3003e29d76: 2434
         e6e22dbf2295: 2384
@@ -610,15 +611,15 @@ heavyMemoryMiB:
   stylelint:
     fe:
       cache: 141
-      no-cache: 267
+      no-cache: 278
   test:
     be:
       cache:
         w4.8ca56dd24b22: 1907
       no-cache:
-        w1.5f7bc09ffaf5: 915
+        w1.5f7bc09ffaf5: 597
         w1.af4505c7160b: 827
-        w4.8ca56dd24b22: 2110
+        w4.8ca56dd24b22: 2035
         w4.d724ec130613: 3231
     root:
       no-cache:
@@ -629,8 +630,8 @@ heavyMemoryMiB:
     be:
       no-cache:
         271457358d06: 1471
-        31ac7e9ffedc: 775
-        3e229be2145c: 1582
+        31ac7e9ffedc: 776
+        3e229be2145c: 1555
     docs/guide:
       no-cache:
         982c1455e5e7: 530
@@ -641,15 +642,15 @@ heavyMemoryMiB:
       cache:
         7d0b75d32114: 788
       no-cache:
-        7d0b75d32114: 1148
+        7d0b75d32114: 1140
     root:
       no-cache:
-        26750e62abcc: 462
-        52bef815da81: 1210
-        936be4bc7c5f: 452
+        26750e62abcc: 509
+        52bef815da81: 1465
+        936be4bc7c5f: 488
         982c1455e5e7: 1486
-        a496847369fe: 558
-        ab4c06b06e79: 1688
+        a496847369fe: 680
+        ab4c06b06e79: 2170
         de0573ec8a1e: 1086
   uat:
     root:

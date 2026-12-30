@@ -1,7 +1,7 @@
 import { DocumentBuilder, type OpenAPIObject } from "@nestjs/swagger"
 
 /** The version of the app, which its health call answers: the one of the root package.json, raised together with it. */
-export const VERSION = "0.2.1"
+export const VERSION = "0.3.0"
 
 /**
  * The head of the api app's OpenAPI document: its title, version and bearer security scheme. main.ts serves the document over it,
