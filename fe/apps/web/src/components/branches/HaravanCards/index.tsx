@@ -1,4 +1,6 @@
-import { haravanMoney, haravanWhen, HaravanBadge, HaravanButton, HARAVAN_UI } from "@/components/branches/HaravanScreen"
+import { haravanMoney, haravanWhen, HARAVAN_UI } from "@/modules/config"
+import { HaravanBadge } from "@/components/leaves/HaravanBadge"
+import { HaravanButton } from "@/components/leaves/HaravanButton"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import type { DeskWords, HaravanStateData, HaravanStateOrder } from "@/modules/types"
@@ -12,10 +14,10 @@ type HaravanRecordCardProps = {
 }
 
 /** How many of each form stand in the warehouse, by its code. */
-type HaravanRecordGoodsProps = HaravanRecordCardProps & { readonly state: HaravanStateData | null }
+type HaravanCardsGoodsProps = HaravanRecordCardProps & { readonly state: HaravanStateData | null }
 
 /** The goods of the order, with the act of sending them. */
-export const HaravanRecordGoods = (props: HaravanRecordGoodsProps): ReactElement => {
+export const HaravanCardsGoods = (props: HaravanCardsGoodsProps): ReactElement => {
     const { order, t } = props
     const isSent = order.fulfillment_status === "fulfilled"
     const stock = new Map(
@@ -58,7 +60,7 @@ export const HaravanRecordGoods = (props: HaravanRecordGoodsProps): ReactElement
 }
 
 /** What the money card is given. */
-type HaravanRecordMoneyProps = {
+type HaravanCardsMoneyProps = {
     readonly order: HaravanStateOrder
     readonly t: DeskWords
     /** The button that takes the money; null when the order does not allow it. */
@@ -66,7 +68,7 @@ type HaravanRecordMoneyProps = {
 }
 
 /** The money of the order, its note, and the act of taking the money. */
-export const HaravanRecordMoney = (props: HaravanRecordMoneyProps): ReactElement => {
+export const HaravanCardsMoney = (props: HaravanCardsMoneyProps): ReactElement => {
     const { order, t } = props
     const goods = order.line_items.reduce((sum, line) => sum + line.price * line.quantity, 0)
     const shipping = order.shipping_lines.reduce((sum, line) => sum + line.price, 0)
@@ -116,10 +118,10 @@ export const HaravanRecordMoney = (props: HaravanRecordMoneyProps): ReactElement
 }
 
 /** What happened to the order, newest first. */
-type HaravanRecordHistoryProps = { readonly order: HaravanStateOrder; readonly t: DeskWords; readonly now: number }
+type HaravanCardsHistoryProps = { readonly order: HaravanStateOrder; readonly t: DeskWords; readonly now: number }
 
 /** The history of an order, from the moments it keeps. */
-export const HaravanRecordHistory = (props: HaravanRecordHistoryProps): ReactElement => {
+export const HaravanCardsHistory = (props: HaravanCardsHistoryProps): ReactElement => {
     const { order, t } = props
     const events = [
         ["eventCancelled", order.cancelled_at],
@@ -144,17 +146,19 @@ export const HaravanRecordHistory = (props: HaravanRecordHistoryProps): ReactEle
 }
 
 /** An act button of a card, or nothing. */
-type HaravanRecordActProps = {
+type HaravanCardsActProps = {
     readonly label: string
     readonly isDisabled: boolean
     readonly onPress: () => void
 }
 
 /** The one filled button of a card; on a narrow frame the acts stand in the bar at the foot instead. */
-export const HaravanRecordAct = (props: HaravanRecordActProps): ReactElement => (
+export const HaravanCardsAct = (props: HaravanCardsActProps): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
         <span className={HARAVAN_UI.cardjob}>
             <HaravanButton look="primary" label={props.label} isDisabled={props.isDisabled} onPress={props.onPress} />
         </span>
     </Fragment>
 )
+
+export { HaravanCardsSide } from "./component"

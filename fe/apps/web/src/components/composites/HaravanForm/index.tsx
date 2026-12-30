@@ -1,13 +1,8 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import {
-    HaravanButton,
-    HaravanScreen,
-    HARAVAN_UI,
-    haravanSay,
-    haravanLogo,
-    haravanWaiting,
-} from "@/components/branches/HaravanScreen"
+import { HaravanButton } from "@/components/leaves/HaravanButton"
+import { HaravanScreen, haravanSay, haravanLogo, haravanWaiting } from "@/components/branches/HaravanScreen"
+import { HARAVAN_UI } from "@/modules/config"
 import { SkinForm, skinFormTitle } from "@/components/branches/SkinForm"
 import type { DeskSkinProps } from "@/modules/types"
 

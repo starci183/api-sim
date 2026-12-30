@@ -1,6 +1,7 @@
-import { Fragment } from "@starci/grammar/common"
+import { Fragment, type BadgeTone } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
-import { SAPO_UI } from "./classNames"
+import { SAPO_UI, shopPictureUrl } from "@/modules/config"
+import type { DeskData, DeskWords, SapoStateOrder } from "@/modules/types"
 
 /** One screen of the app: a bar, what scrolls, a foot. */
 interface SapoScreenProps {
@@ -28,45 +29,28 @@ export const SapoScreen = (props: SapoScreenProps): ReactElement => (
     </Fragment>
 )
 
-interface SapoButtonProps {
-    readonly label: string
-    readonly look?: "solid" | "outline" | "danger"
-    readonly isDisabled?: boolean
-    readonly onPress: () => void
+/** The words of Sapo's app as the reader made them; empty before the records stand. */
+export const sapoSay = (desk: DeskData): DeskWords => (desk.state?.vendor === "sapo" ? desk.state.say : () => "")
+
+/** Where the shop's logo at Sapo is served; empty when the account has none. */
+export const sapoLogo = (desk: DeskData): string =>
+    desk.state?.vendor === "sapo" && desk.state.data.logo !== null ? shopPictureUrl(desk.state.data.logo) : ""
+
+/** A badge of a row: its words and its colour. A `warning` one waits for somebody and carries the ring. */
+interface SapoOrderBadge {
+    readonly word: string
+    readonly tone: BadgeTone
 }
 
-/** A button as the app draws it. */
-export const SapoButton = (props: SapoButtonProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <button
-            type="button"
-            className={SAPO_UI.button}
-            data-look={props.look ?? "solid"}
-            disabled={props.isDisabled}
-            onClick={props.onPress}
-        >
-            {props.label}
-        </button>
-    </Fragment>
-)
-
-/** What a badge says and in which colour. */
-type SapoBadgeProps = { readonly tone: string; readonly label: string }
-
-/** The status of a record as the app marks it. */
-export const SapoBadge = (props: SapoBadgeProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <span className={SAPO_UI.badge} data-tone={props.tone}>
-            {props.label}
-        </span>
-    </Fragment>
-)
-
-export { SapoTabs } from "./tabs"
-export { SapoIconButton, SapoRow, SapoToast } from "./parts"
-export { SapoMoneyTake } from "./money"
-export { SapoGlyph, SapoMark } from "./picture"
-
-export { SAPO_UI }
-export { sapoSay, sapoMoney, sapoLogo, sapoMoment } from "./words"
-export { badgesOf } from "./badges"
+/** What an order's third line says. */
+export const badgesOf = (order: SapoStateOrder): ReadonlyArray<SapoOrderBadge> => {
+    if (order.cancelled_on !== null) return [{ word: "stage.cancelled", tone: "danger" }]
+    if (order.financial_status === "refunded") return [{ word: "stage.refunded", tone: "muted" }]
+    const isPaid = order.financial_status === "paid"
+    const isSent = order.fulfillment_status !== null
+    if (isPaid && isSent) return [{ word: "done", tone: "muted" }]
+    return [
+        ...(isPaid ? [] : [{ word: "unpaidBadge", tone: "warning" } as const]),
+        ...(isSent ? [] : [{ word: order.confirmed ? "unsent" : "unapproved", tone: "warning" } as const]),
+    ]
+}

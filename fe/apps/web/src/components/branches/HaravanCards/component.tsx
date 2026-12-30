@@ -1,10 +1,12 @@
-import { haravanMoney, HaravanButton, HaravanGlyph, HARAVAN_UI } from "@/components/branches/HaravanScreen"
+import { haravanMoney, HARAVAN_UI } from "@/modules/config"
+import { HaravanButton } from "@/components/leaves/HaravanButton"
+import { HaravanGlyph } from "@/components/leaves/HaravanGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import type { DeskWords, HaravanStateData, HaravanStateOrder } from "@/modules/types"
 
 /** The right column of an order: verifying, the buyer, the delivery, who made it and its tags. */
-type HaravanRecordSideProps = {
+type HaravanCardsSideProps = {
     readonly order: HaravanStateOrder
     readonly state: HaravanStateData | null
     readonly buyer: string
@@ -15,7 +17,7 @@ type HaravanRecordSideProps = {
 }
 
 /** The cards at the right of an order. */
-export const HaravanRecordSide = (props: HaravanRecordSideProps): ReactElement => {
+export const HaravanCardsSide = (props: HaravanCardsSideProps): ReactElement => {
     const { order, t } = props
     const person = props.state?.customers.find((each) => each.id === order.customer?.id)
     return (

@@ -1,6 +1,9 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SapoIconButton, SapoScreen, SAPO_UI, sapoSay, SapoGlyph } from "@/components/branches/SapoScreen"
+import { SapoPartsIconButton } from "@/components/leaves/SapoParts"
+import { SapoScreen, sapoSay } from "@/components/branches/SapoScreen"
+import { SAPO_UI } from "@/modules/config"
+import { SapoGlyph } from "@/components/leaves/SapoGlyph"
 import { SkinForm, skinFormTitle } from "@/components/branches/SkinForm"
 import type { DeskSkinProps } from "@/modules/types"
 
@@ -14,7 +17,7 @@ export const SapoForm = (props: SapoFormProps): ReactElement => {
         <SapoScreen
             title={skinFormTitle(view)}
             left={
-                <SapoIconButton
+                <SapoPartsIconButton
                     label={t("close")}
                     icon={<SapoGlyph name="close" size={24} />}
                     onPress={props.on.back}

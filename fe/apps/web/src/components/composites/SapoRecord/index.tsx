@@ -1,11 +1,11 @@
-import { sapoSay, SapoIconButton, SapoScreen, SapoToast, SAPO_UI, SapoGlyph } from "@/components/branches/SapoScreen"
+import { sapoSay, SapoScreen } from "@/components/branches/SapoScreen"
+import { SapoPartsIconButton, SapoPartsToast } from "@/components/leaves/SapoParts"
+import { SAPO_UI } from "@/modules/config"
+import { SapoGlyph } from "@/components/leaves/SapoGlyph"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"
-import { SapoOrderBody } from "./goods"
-import { SapoOrderHead } from "./head"
-import { SapoRecordFacts } from "./facts"
-import { SapoRecordJobs, splitJobs } from "./jobs"
+import { SapoOrderBody, SapoOrderHead, SapoRecordFacts, SapoRecordJobs, splitJobs } from "./component"
 
 type SapoRecordProps = DeskSkinProps
 
@@ -25,7 +25,7 @@ export const SapoRecord = (props: SapoRecordProps): ReactElement => {
             <SapoScreen
                 title={order === undefined ? props.props.kind.label : t("record")}
                 left={
-                    <SapoIconButton
+                    <SapoPartsIconButton
                         label={t("close")}
                         icon={<SapoGlyph name="close" size={24} />}
                         onPress={props.on.back}
@@ -35,7 +35,7 @@ export const SapoRecord = (props: SapoRecordProps): ReactElement => {
                     ? {}
                     : {
                           right: (
-                              <SapoIconButton
+                              <SapoPartsIconButton
                                   label={t("menu")}
                                   icon={<SapoGlyph name="menu" size={24} />}
                                   onPress={() => setIsMenuOpen(true)}
@@ -44,7 +44,7 @@ export const SapoRecord = (props: SapoRecordProps): ReactElement => {
                       })}
                 foot={
                     <>
-                        <SapoToast presses={presses} label={t("soon")} />
+                        <SapoPartsToast presses={presses} label={t("soon")} />
                         <SapoRecordJobs
                             jobs={row.jobs}
                             isMenuOpen={isMenuOpen}

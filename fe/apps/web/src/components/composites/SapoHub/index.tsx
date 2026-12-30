@@ -1,4 +1,8 @@
-import { sapoSay, SapoRow, SapoScreen, SapoTabs, SapoToast, SAPO_UI, SapoGlyph } from "@/components/branches/SapoScreen"
+import { sapoSay, SapoScreen } from "@/components/branches/SapoScreen"
+import { SapoPartsRow, SapoPartsToast } from "@/components/leaves/SapoParts"
+import { SapoTabs } from "@/components/branches/SapoTabs"
+import { SAPO_UI } from "@/modules/config"
+import { SapoGlyph } from "@/components/leaves/SapoGlyph"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"
@@ -38,7 +42,7 @@ const SapoHub = (props: SapoHubProps): ReactElement => {
                 title={t(title)}
                 foot={
                     <>
-                        <SapoToast presses={presses} label={t("soon")} />
+                        <SapoPartsToast presses={presses} label={t("soon")} />
                         <SapoTabs
                             say={t}
                             current={props.hub}
@@ -53,7 +57,7 @@ const SapoHub = (props: SapoHubProps): ReactElement => {
                     <>
                         <div className={SAPO_UI.menu}>
                             {entries.map(({ word, tone, glyph, kind }) => (
-                                <SapoRow
+                                <SapoPartsRow
                                     key={word}
                                     icon={<SapoGlyph name={glyph} tone={tone} />}
                                     label={t(word)}

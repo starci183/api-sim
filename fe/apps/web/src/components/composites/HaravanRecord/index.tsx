@@ -1,16 +1,10 @@
-import {
-    haravanLogo,
-    haravanSay,
-    haravanWaiting,
-    HaravanButton,
-    HaravanScreen,
-    HARAVAN_UI,
-} from "@/components/branches/HaravanScreen"
+import { haravanLogo, haravanSay, haravanWaiting, HaravanScreen } from "@/components/branches/HaravanScreen"
+import { HaravanButton } from "@/components/leaves/HaravanButton"
+import { HARAVAN_UI } from "@/modules/config"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskJob, DeskSkinProps } from "@/modules/types"
-import { HaravanRecordFacts } from "./facts"
-import { HaravanRecordOrder } from "./order"
+import { HaravanRecordFacts, HaravanRecordOrder } from "./component"
 
 type HaravanRecordProps = DeskSkinProps
 

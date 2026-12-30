@@ -1,17 +1,11 @@
-import {
-    haravanLogo,
-    haravanSay,
-    haravanWaiting,
-    HaravanButton,
-    HaravanGlyph,
-    HaravanScreen,
-    HARAVAN_UI,
-} from "@/components/branches/HaravanScreen"
+import { haravanLogo, haravanSay, haravanWaiting, HaravanScreen } from "@/components/branches/HaravanScreen"
+import { HaravanButton } from "@/components/leaves/HaravanButton"
+import { HaravanGlyph } from "@/components/leaves/HaravanGlyph"
+import { HARAVAN_UI } from "@/modules/config"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskRow, DeskSkinProps } from "@/modules/types"
-import { HARAVAN_TABS, HaravanListBars } from "./bars"
-import { HaravanListRows } from "./rows"
+import { HARAVAN_TABS, HaravanListBars, HaravanListRows } from "./component"
 
 const ORDERS_PAGE: HaravanPage = {
     title: "list",

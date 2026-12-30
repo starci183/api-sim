@@ -1,9 +1,9 @@
 import type { DeskWords } from "@/modules/types"
-import { SAPO_UI } from "@/components/branches/SapoScreen"
+import { SAPO_UI } from "@/modules/config"
 import { ChartBarIcon, CubeIcon, EllipsisHorizontalIcon, HomeIcon, ShoppingBagIcon } from "@heroicons/react/24/outline"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
-import { SapoToast } from "./parts"
+import { SapoPartsToast } from "@/components/leaves/SapoParts"
 
 /** Where the reader stands, and where the tabs lead; a part not simulated answers one line. */
 type SapoTabsProps = {
@@ -26,7 +26,7 @@ export const SapoTabs = (props: SapoTabsProps): ReactElement => {
     const [presses, setPresses] = useState(0)
     return (
         <Fragment reason="external: the simulated vendor's app">
-            <SapoToast presses={presses} label={t("soon")} />
+            <SapoPartsToast presses={presses} label={t("soon")} />
             <nav className={SAPO_UI.tabs}>
                 {TABS.map(({ id, Icon, word }) => (
                     <button

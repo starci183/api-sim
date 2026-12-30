@@ -1,4 +1,5 @@
-import { HaravanGlyph, HARAVAN_UI } from "@/components/branches/HaravanScreen"
+import { HaravanGlyph } from "@/components/leaves/HaravanGlyph"
+import { HARAVAN_UI } from "@/modules/config"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskJob, DeskWords } from "@/modules/types"

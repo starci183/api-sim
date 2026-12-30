@@ -1,9 +1,9 @@
 import { Avatar, Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement, type ReactNode } from "react"
-import type { DeskWords } from "@/modules/types"
-import { HARAVAN_UI } from "./classNames"
-import { HaravanGlyph } from "./picture"
-import { HaravanSide } from "./side"
+import type { DeskWords, DeskData } from "@/modules/types"
+import { HARAVAN_UI, shopPictureUrl } from "@/modules/config"
+import { HaravanGlyph } from "@/components/leaves/HaravanGlyph"
+import { HaravanSide } from "./component"
 
 const BAR_ICONS = ["help", "chat", "apps"] as const
 
@@ -86,44 +86,15 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
     )
 }
 
-interface HaravanButtonProps {
-    readonly label: string
-    readonly look?: "grey" | "primary" | "danger"
-    /** A part that is not played: it answers with a line and no more. */
-    readonly isDimmed?: boolean
-    readonly glyph?: ReactNode
-    readonly isDisabled?: boolean
-    readonly onPress: () => void
-}
+/** The words of Haravan's app as the reader made them; empty before the records stand. */
+export const haravanSay = (desk: DeskData): DeskWords => (desk.state?.vendor === "haravan" ? desk.state.say : () => "")
 
-/** A button as the admin draws it. */
-export const HaravanButton = (props: HaravanButtonProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <button
-            type="button"
-            className={HARAVAN_UI.button}
-            data-look={props.look ?? "grey"}
-            data-off={props.isDimmed === true ? "true" : undefined}
-            disabled={props.isDisabled}
-            onClick={props.onPress}
-        >
-            {props.glyph}
-            {props.label}
-        </button>
-    </Fragment>
-)
+/** Where the shop's logo at Haravan is served; empty when the account has none. */
+export const haravanLogo = (desk: DeskData): string =>
+    desk.state?.vendor === "haravan" && desk.state.data.logo !== null ? shopPictureUrl(desk.state.data.logo) : ""
 
-type HaravanBadgeProps = { readonly tone: string; readonly label: string }
-
-/** The status of a record as the admin marks it. */
-export const HaravanBadge = (props: HaravanBadgeProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <span className={HARAVAN_UI.badge} data-tone={props.tone}>
-            {props.label}
-        </span>
-    </Fragment>
-)
-
-export { HARAVAN_UI }
-export { haravanSay, haravanMoney, haravanLogo, haravanWaiting, haravanWhen } from "./words"
-export { HaravanGlyph } from "./picture"
+/** How many orders wait to be verified. */
+export const haravanWaiting = (desk: DeskData): number =>
+    desk.state?.vendor === "haravan"
+        ? desk.state.data.orders.filter((order) => order.confirmed_at === null && order.cancelled_at === null).length
+        : 0

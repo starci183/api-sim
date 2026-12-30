@@ -1,18 +1,12 @@
-import {
-    sapoSay,
-    SapoIconButton,
-    SapoScreen,
-    SapoTabs,
-    SapoToast,
-    SAPO_UI,
-    SapoGlyph,
-} from "@/components/branches/SapoScreen"
+import { sapoSay, SapoScreen } from "@/components/branches/SapoScreen"
+import { SapoPartsIconButton, SapoPartsToast } from "@/components/leaves/SapoParts"
+import { SapoTabs } from "@/components/branches/SapoTabs"
+import { SAPO_UI } from "@/modules/config"
+import { SapoGlyph } from "@/components/leaves/SapoGlyph"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement, type ReactNode } from "react"
 import type { DeskRow, DeskSkinProps, SapoStateOrder } from "@/modules/types"
-import { SapoListActs, SapoListSearch, SapoListTabs } from "./bars"
-import { SapoListOrder, SapoListPlain } from "./items"
-import { ORDER_TABS } from "./orders"
+import { SapoListActs, SapoListSearch, SapoListTabs, SapoListOrder, SapoListPlain, ORDER_TABS } from "./component"
 
 const TAB_OF: Readonly<Record<string, "orders" | "more">> = { orders: "orders", customers: "more" }
 
@@ -69,7 +63,7 @@ export const SapoList = (props: SapoListProps): ReactElement => {
             <SapoScreen
                 title={kind.label}
                 left={
-                    <SapoIconButton
+                    <SapoPartsIconButton
                         label={t("back")}
                         icon={<SapoGlyph name="back" size={24} />}
                         onPress={() => props.on.go(isOrders ? "orders" : "overview")}
@@ -78,7 +72,7 @@ export const SapoList = (props: SapoListProps): ReactElement => {
                 right={<SapoListActs t={t} onTurn={() => setIsOldestFirst(!isOldestFirst)} onSoon={soon} />}
                 foot={
                     <>
-                        <SapoToast presses={presses} label={t("soon")} />
+                        <SapoPartsToast presses={presses} label={t("soon")} />
                         <SapoTabs
                             say={t}
                             current={TAB_OF[kind.id] ?? "products"}

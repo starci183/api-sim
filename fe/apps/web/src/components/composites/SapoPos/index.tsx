@@ -1,18 +1,9 @@
-import {
-    sapoMoney,
-    sapoSay,
-    SapoButton,
-    SapoIconButton,
-    SapoScreen,
-    SapoToast,
-    SAPO_UI,
-    SapoGlyph,
-} from "@/components/branches/SapoScreen"
-import { Fragment } from "@starci/grammar/common"
+import { sapoSay, SapoScreen } from "@/components/branches/SapoScreen"
+import { SapoPartsIconButton } from "@/components/leaves/SapoParts"
+import { SapoGlyph } from "@/components/leaves/SapoGlyph"
 import { useState, type ReactElement } from "react"
 import type { DeskSkinProps, SapoStateProduct } from "@/modules/types"
-import { SapoPosPay } from "./pay"
-import { SapoPosCart, SapoPosTotals } from "./sale"
+import { SapoPosPay, SapoPosCart, SapoPosTotals, SapoPosFoot } from "./component"
 
 const variantsOf = (products: ReadonlyArray<SapoStateProduct>) =>
     products.flatMap((product) =>
@@ -41,14 +32,13 @@ export const SapoPos = (props: SapoPosProps): ReactElement => {
     const total = Number(picked?.price ?? 0) * quantity
     const handed = given === null || given < total ? total : given
     const finish = async (): Promise<void> => {
-        const body = { variantId: picked?.id ?? 0, quantity }
-        const isDone = await props.on.submit({ action: "pos-sale", body })
+        const isDone = await props.on.submit({ action: "pos-sale", body: { variantId: picked?.id ?? 0, quantity } })
         setIsFailed(!isDone)
         setIsPaying(false)
         if (isDone) props.on.openKind("orders")
     }
     const back = (
-        <SapoIconButton
+        <SapoPartsIconButton
             label={t("back")}
             icon={<SapoGlyph name="back" size={24} />}
             onPress={() => (isPaying ? setIsPaying(false) : props.on.go("overview"))}
@@ -67,28 +57,29 @@ export const SapoPos = (props: SapoPosProps): ReactElement => {
             />
         )
     }
-    const foot = (
-        <Fragment reason="external: the simulated vendor's app">
-            <SapoToast presses={presses} label={t("soon")} />
-            <div className={SAPO_UI.foot}>
-                <span className={SAPO_UI.line}>
-                    {t("mustPay")}
-                    <b>{sapoMoney(t, total)}</b>
-                </span>
-                <SapoButton label={t("hold")} look="outline" onPress={soon} />
-                <SapoButton label={t("pay")} isDisabled={picked === undefined} onPress={() => setIsPaying(true)} />
-            </div>
-        </Fragment>
-    )
     return (
         <SapoScreen
             title={`${t("counter")} · ${t("mainBranch")}`}
             isBlue
             left={back}
             right={
-                <SapoIconButton label={t("menu")} icon={<SapoGlyph name="menu" size={24} />} isDimmed onPress={soon} />
+                <SapoPartsIconButton
+                    label={t("menu")}
+                    icon={<SapoGlyph name="menu" size={24} />}
+                    isDimmed
+                    onPress={soon}
+                />
             }
-            foot={foot}
+            foot={
+                <SapoPosFoot
+                    t={t}
+                    total={total}
+                    presses={presses}
+                    canPay={picked !== undefined}
+                    onHold={soon}
+                    onPay={() => setIsPaying(true)}
+                />
+            }
             body={
                 <>
                     <SapoPosCart

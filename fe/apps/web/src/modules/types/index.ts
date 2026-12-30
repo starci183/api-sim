@@ -135,3 +135,4 @@ export type {
 } from "./desk-skin"
 export type { HaravanStateData, HaravanStateOrder } from "./desk-haravan"
 export type { SapoStateCustomer, SapoStateData, SapoStateOrder, SapoStateProduct } from "./desk-sapo"
+export type { SapoSpan, SapoPoint, SapoFigures } from "./sapo-home"

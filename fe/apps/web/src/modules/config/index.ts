@@ -15,7 +15,7 @@ export {
     type VendorId,
 } from "./vendors"
 export { amountDigits } from "./amount"
-export { shopClock, shopDate, shopShortDay, shopTime } from "./shop-time"
+export { shopDate, shopShortDay, shopTime } from "./shop-time"
 export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"
 export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
 export {
@@ -61,3 +61,7 @@ export const simApiOrigin = (): string => read(process.env.SIM_API_ORIGIN, "http
 
 /** One extra host name the web answers to beside this computer's own, or an empty string. */
 export const simPublicHost = (): string => read(process.env.SIM_PUBLIC_HOST, "")
+export { HARAVAN_UI } from "./haravan-classes"
+export { haravanMoney, haravanWhen } from "./haravan-words"
+export { SAPO_UI } from "./sapo-classes"
+export { sapoMoney, sapoMoment } from "./sapo-words"

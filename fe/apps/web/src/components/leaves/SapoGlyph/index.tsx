@@ -32,7 +32,7 @@ import {
 } from "@heroicons/react/24/outline"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SAPO_UI } from "./classNames"
+import { SAPO_UI } from "@/modules/config"
 
 /** The pictures of the app, by what they stand for. */
 type SapoGlyphName =

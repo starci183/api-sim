@@ -1,8 +1,8 @@
 import type { DeskWords } from "@/modules/types"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { HARAVAN_UI } from "./classNames"
-import { HaravanGlyph, type HaravanGlyphName } from "./picture"
+import { HARAVAN_UI } from "@/modules/config"
+import { HaravanGlyph, type HaravanGlyphName } from "@/components/leaves/HaravanGlyph"
 
 /** The entries of the side menu; `under` names those that stand below the orders. */
 const ENTRIES: ReadonlyArray<HaravanEntry> = [

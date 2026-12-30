@@ -1,13 +1,8 @@
-import {
-    sapoMoney,
-    sapoSay,
-    SapoButton,
-    SapoIconButton,
-    SapoMoneyTake,
-    SapoScreen,
-    SAPO_UI,
-    SapoGlyph,
-} from "@/components/branches/SapoScreen"
+import { sapoMoney, SAPO_UI } from "@/modules/config"
+import { sapoSay, SapoScreen } from "@/components/branches/SapoScreen"
+import { SapoPartsButton, SapoPartsIconButton } from "@/components/leaves/SapoParts"
+import { SapoMoneyTake } from "@/components/leaves/SapoMoneyTake"
+import { SapoGlyph } from "@/components/leaves/SapoGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"
@@ -28,7 +23,11 @@ export const SapoDialog = (props: SapoDialogProps): ReactElement => {
                         {t("owed")}
                         <b>{sapoMoney(t, 0)}</b>
                     </span>
-                    <SapoButton label={t("finish")} isDisabled={props.props.isPending} onPress={props.on.confirm} />
+                    <SapoPartsButton
+                        label={t("finish")}
+                        isDisabled={props.props.isPending}
+                        onPress={props.on.confirm}
+                    />
                 </div>
             </Fragment>
         )
@@ -36,7 +35,7 @@ export const SapoDialog = (props: SapoDialogProps): ReactElement => {
             <SapoScreen
                 title={t("paymentTitle")}
                 left={
-                    <SapoIconButton
+                    <SapoPartsIconButton
                         label={t("back")}
                         icon={<SapoGlyph name="back" size={24} />}
                         onPress={props.on.back}
@@ -55,13 +54,13 @@ export const SapoDialog = (props: SapoDialogProps): ReactElement => {
                     <b>{t(isCancel ? "cancelTitle" : "refundTitle")}</b>
                     <span>{isCancel ? t("restock") : t("refundAsk", { sum: sapoMoney(t, total) })}</span>
                     {isCancel ? <span className={SAPO_UI.muted}>{t("once")}</span> : null}
-                    <SapoButton
+                    <SapoPartsButton
                         label={t(isCancel ? "cancelTitle" : "refundGo")}
                         look="danger"
                         isDisabled={props.props.isPending}
                         onPress={props.on.confirm}
                     />
-                    <SapoButton label={t("no")} look="outline" onPress={props.on.back} />
+                    <SapoPartsButton label={t("no")} look="outline" onPress={props.on.back} />
                 </dialog>
             </div>
         </Fragment>

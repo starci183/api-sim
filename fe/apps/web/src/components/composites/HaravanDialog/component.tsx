@@ -1,4 +1,4 @@
-import { HARAVAN_UI } from "@/components/branches/HaravanScreen"
+import { HARAVAN_UI } from "@/modules/config"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskWords, HaravanStateOrder } from "@/modules/types"

@@ -1,7 +1,10 @@
-import { haravanWhen, HaravanBadge, HaravanButton, HaravanGlyph, HARAVAN_UI } from "@/components/branches/HaravanScreen"
+import { haravanWhen, HARAVAN_UI } from "@/modules/config"
+import { HaravanBadge } from "@/components/leaves/HaravanBadge"
+import { HaravanButton } from "@/components/leaves/HaravanButton"
+import { HaravanGlyph } from "@/components/leaves/HaravanGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { HaravanRecordMenu } from "./menu"
+import { HaravanRecordMenu } from "./component"
 import type { DeskJob, DeskWords, HaravanStateOrder } from "@/modules/types"
 
 const paymentOf = (order: HaravanStateOrder): readonly [string, string] => {

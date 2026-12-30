@@ -1,8 +1,10 @@
-import { haravanMoney, haravanSay, HaravanButton, HARAVAN_UI } from "@/components/branches/HaravanScreen"
+import { haravanMoney, HARAVAN_UI } from "@/modules/config"
+import { haravanSay } from "@/components/branches/HaravanScreen"
+import { HaravanButton } from "@/components/leaves/HaravanButton"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"
-import { HaravanDialogCancel, HaravanDialogShip } from "./forms"
+import { HaravanDialogCancel, HaravanDialogShip } from "./component"
 
 const TEXT: Readonly<Record<string, readonly [string, string, string]>> = {
     confirm: ["confirmTitle", "confirmAsk", "go"],

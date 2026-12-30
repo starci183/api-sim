@@ -1,8 +1,7 @@
 import type { DeskWords } from "@/modules/types"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SAPO_UI } from "./classNames"
-import { sapoMoney } from "./words"
+import { SAPO_UI, sapoMoney } from "@/modules/config"
 
 interface SapoMoneyTakeProps {
     readonly say: DeskWords
