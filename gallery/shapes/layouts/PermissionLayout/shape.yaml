@@ -6,15 +6,15 @@ source: fe/apps/web/src/features/layouts/PermissionLayout
 at: /google/consent
 purpose: Người đến từ app đang thử thấy đây là trang giả lập, và chỉ có một việc là trả lời app đó.
 parts:
-  warning:
-    title: Dải cảnh báo giả lập
-    component: Alert
+  card:
+    title: Thẻ xin quyền, dòng đầu ghi "Xin quyền giả lập" và tên hãng
+    component: EntryFrame
     pick: none
-    why: Không dòng nào của bảng chọn nói về câu cố định; dải này đứng trên mọi trang trừ các trang Preview, và không đóng được
+    why: Thẻ là của trang (ConsentCard); khung chỉ dành cho nó một chỗ, không thêm lối đi nào
 shapes:
   framed:
     title: Mọi màn xin quyền
-    has: [warning]
+    has: [card]
     loading: false
 considered: []
 review: null

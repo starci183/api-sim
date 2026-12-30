@@ -69,7 +69,6 @@
     "title": "API simulator",
     "shell": {
       "brand": "api-sim",
-      "warning": "SIMULATION: not the vendor's real page",
       "lost": "Connection lost, reconnecting",
       "places": "Places of the tool",
       "overview": "Overview",

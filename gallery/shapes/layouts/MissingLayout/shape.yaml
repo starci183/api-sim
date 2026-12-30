@@ -6,11 +6,6 @@ source: fe/apps/web/src/features/layouts/MissingLayout
 at: /khong-co
 purpose: Người gõ sai địa chỉ không bị đưa đi đâu, dù đã đăng nhập hay chưa.
 parts:
-  warning:
-    title: Câu cảnh báo giả lập
-    component: Badge
-    pick: none
-    why: Câu cố định, không đóng được; khi đã đăng nhập nằm trong thanh trên, khi chưa thì là dải trên cùng
   header:
     title: Đầu trang công khai, khi chưa đăng nhập
     component: TopBar
@@ -31,12 +26,12 @@ parts:
 shapes:
   guest:
     title: Chưa đăng nhập
-    has: [warning, header]
+    has: [header]
     loading: false
     covers: [chưa biết có phiên hay không]
   member:
     title: Đã đăng nhập
-    has: [warning, bar, navigation, bottom-bar]
+    has: [bar, navigation, bottom-bar]
     loading: false
 considered: []
 review: null
