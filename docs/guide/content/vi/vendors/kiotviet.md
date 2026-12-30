@@ -43,7 +43,7 @@ Danh sách phân trang bằng `currentItem` (từ 0) và `pageSize` (mặc đị
 
 ## Webhook
 
-KiotViet không có ô nhập địa chỉ webhook: app đăng ký bằng lời gọi, mỗi loại sự kiện một đăng ký.
+KiotViet không có ô nhập địa chỉ webhook: app đăng ký bằng lời gọi, mỗi loại sự kiện một đăng ký. Giả lập từ chối đăng ký lần thứ hai cho cùng một loại; đây là điều chúng tôi tự đặt ra, tài liệu của KiotViet không nói.
 
 ```json
 { "Webhook": { "Type": "invoice.update", "Url": "http://127.0.0.1:3000/webhook", "IsActive": true, "Secret": "YS1tYWRlLXVwLXNlY3JldA==" } }

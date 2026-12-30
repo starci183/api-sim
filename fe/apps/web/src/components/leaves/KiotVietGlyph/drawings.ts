@@ -1,5 +1,6 @@
 /** The line glyphs of the app by what they mean, each one path in a square of 24. */
 export const KIOTVIET_GLYPHS = {
+    check: "M5 12.5l4.5 4.5L19 7.5",
     sort: "M8 4v16M5 7l3-3 3 3M16 20V4M13 17l3 3 3-3",
     share: "M12 15V4M8 8l4-4 4 4M5 13v6h14v-6",
     undo: "M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-2",

@@ -1,4 +1,4 @@
-import { KiotVietGlyph, KiotVietTool, filled } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietListHead, KiotVietNone, KiotVietGlyph, filled } from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { KV } from "./classNames"
@@ -14,11 +14,14 @@ export const KiotVietInvoices = (props: KiotVietInvoicesProps): ReactElement => 
     const { view, data, words } = props
     return (
         <Fragment reason="external: the simulated KiotViet app">
-            <div className={KV.head}>
-                <h2 className={KV.headTitle}>{filled(words, "invoices")}</h2>
-                <KiotVietTool name="search" label={filled(words, "notHere")} onPress={props.onUnplayed} />
-                <KiotVietTool name="sort" label={filled(words, "notHere")} onPress={props.onUnplayed} />
-            </div>
+            {props.find?.isSearching === true ? null : (
+                <KiotVietListHead
+                    title={filled(words, "invoices")}
+                    words={words}
+                    onSearch={props.find?.openSearch ?? props.onUnplayed}
+                    onSort={props.find?.openSort ?? props.onUnplayed}
+                />
+            )}
             <div className={KV.chips}>
                 <button type="button" className={KV.chip} data-off="true" onClick={props.onUnplayed}>
                     <KiotVietGlyph name="filter" />
@@ -31,6 +34,7 @@ export const KiotVietInvoices = (props: KiotVietInvoicesProps): ReactElement => 
                 total={standingSum(data.invoices)}
             />
             <div className={KV.body}>
+                <KiotVietNone message={data.invoices.length === 0 ? filled(words, "noResult") : ""} />
                 <KiotVietDocuments
                     documents={data.invoices}
                     isOrder={false}

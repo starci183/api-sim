@@ -750,3 +750,37 @@
     margin: 12px;
     padding: 12px;
 }
+
+/* The search field stands where the head of a list stood. */
+.kiotviet-app__finder {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 16px 8px;
+    background: #fff;
+}
+
+.kiotviet-app label.kiotviet-app__search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: none;
+    color: #1c1c1e;
+    font: inherit;
+    outline: none;
+}
+
+.kiotviet-app__none {
+    display: block;
+    padding: 40px 24px;
+    color: #6b6e76;
+    text-align: center;
+}
+
+.kiotviet-app button.kiotviet-app__fab[data-off="true"],
+.kiotviet-app button.kiotviet-app__fab[data-off="true"] .kiotviet-app__icon {
+    background: #d0d0d6;
+    color: #fff;
+}

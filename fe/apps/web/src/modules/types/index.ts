@@ -140,5 +140,6 @@ export type {
     KiotVietWords,
     KiotVietStore,
     KiotVietMenuHead,
+    KiotVietProductData,
     KiotVietRecordHead,
 } from "./desk-kiotviet"

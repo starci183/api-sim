@@ -13,4 +13,9 @@ export const KV_GLYPH = {
     tabs: "kiotviet-app__tabs",
     tab: "kiotviet-app__tab",
     toast: "kiotviet-app__toast",
+    head: "kiotviet-app__head",
+    headTitle: "kiotviet-app__head-title",
+    finder: "kiotviet-app__finder",
+    field: "kiotviet-app__search",
+    none: "kiotviet-app__none",
 } as const

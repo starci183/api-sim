@@ -1,8 +1,8 @@
-import { KiotVietBar, KiotVietGlyph, filled } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietBar, KiotVietGlyph, KiotVietNone, filled, moneyOf } from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { KV } from "./classNames"
-import { menuHead, standingSum, type KiotVietListingProps } from "./contracts"
+import { menuHead, type KiotVietListingProps } from "./contracts"
 import { KiotVietTotals } from "./totals"
 
 /** What KiotVietCustomers is given. */
@@ -14,7 +14,9 @@ export const KiotVietCustomers = (props: KiotVietCustomersProps): ReactElement =
     const blank = { name: "", contactNumber: "", address: "", comments: "" }
     return (
         <Fragment reason="external: the simulated KiotViet app">
-            <KiotVietBar title={filled(words, "customers")} {...menuHead(props)} />
+            {props.find?.isSearching === true ? null : (
+                <KiotVietBar title={filled(words, "customers")} {...menuHead(props)} />
+            )}
             <div className={KV.chips}>
                 <button type="button" className={KV.chip} data-off="true" onClick={props.onUnplayed}>
                     {filled(words, "allTime")}
@@ -23,9 +25,12 @@ export const KiotVietCustomers = (props: KiotVietCustomersProps): ReactElement =
             <KiotVietTotals
                 head={filled(words, "totalSold")}
                 count={`${data.customers.length} ${filled(words, "customers").toLowerCase()}`}
-                total={standingSum(data.invoices.filter((each) => each.phone !== ""))}
+                total={moneyOf(
+                    data.customers.reduce((sum, each) => sum + Number(each.boughtText.replaceAll(",", "")), 0),
+                )}
             />
             <div className={KV.body}>
+                <KiotVietNone message={data.customers.length === 0 ? filled(words, "noResult") : ""} />
                 {data.customers.map((each) => (
                     <button
                         key={each.id}

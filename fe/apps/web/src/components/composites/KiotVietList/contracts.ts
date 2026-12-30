@@ -13,6 +13,15 @@ export type KiotVietListingProps = {
     readonly data: KiotVietStateData
     readonly words: KiotVietWords
     readonly onUnplayed: () => void
+    /** Left out for a list that cannot be searched or sorted. */
+    readonly find?: KiotVietFind | undefined
+}
+
+/** What a list that can be searched and sorted is told. */
+export interface KiotVietFind {
+    readonly isSearching: boolean
+    readonly openSearch: () => void
+    readonly openSort: () => void
 }
 
 /** The head of a list reached from the menu: the way back to it, and the two tools the app shows. */
@@ -22,10 +31,13 @@ export const menuHead = (props: KiotVietListingProps): KiotVietMenuHead => ({
         icon: "back" as const,
         go: () => props.view.on.go("menu"),
     },
-    actions: [
-        { label: props.words.notHere ?? "", icon: "search" as const, isOff: true, onPress: props.onUnplayed },
-        { label: props.words.notHere ?? "", icon: "sort" as const, isOff: true, onPress: props.onUnplayed },
-    ],
+    actions: (["search", "sort"] as const).map((icon) => {
+        const open = icon === "search" ? props.find?.openSearch : props.find?.openSort
+        const isOff = open === undefined
+        const word = icon === "search" ? "find" : "sortBy"
+        const label = props.words[isOff ? "notHere" : word] ?? ""
+        return { label, icon, isOff, onPress: open ?? props.onUnplayed }
+    }),
 })
 
 /** The documents that stand: a cancelled one is listed, but neither counted nor summed, as in the overview. */

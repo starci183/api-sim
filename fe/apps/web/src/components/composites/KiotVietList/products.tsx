@@ -1,4 +1,4 @@
-import { KiotVietGlyph, KiotVietTool, filled, moneyOf } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietListHead, KiotVietNone, KiotVietGlyph, filled, moneyOf } from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { KV } from "./classNames"
@@ -13,12 +13,15 @@ export const KiotVietProducts = (props: KiotVietProductsProps): ReactElement => 
     const { view, data, words, onUnplayed } = props
     return (
         <Fragment reason="external: the simulated KiotViet app">
-            <div className={KV.head}>
-                <h2 className={KV.headTitle}>{filled(words, "goods")}</h2>
-                <KiotVietTool name="search" label={filled(words, "notHere")} onPress={onUnplayed} />
-                <KiotVietTool name="sort" label={filled(words, "notHere")} onPress={onUnplayed} />
-                <KiotVietTool name="more" label={filled(words, "notHere")} onPress={onUnplayed} />
-            </div>
+            {props.find?.isSearching === true ? null : (
+                <KiotVietListHead
+                    title={filled(words, "goods")}
+                    words={words}
+                    onSearch={props.find?.openSearch ?? onUnplayed}
+                    onSort={props.find?.openSort ?? onUnplayed}
+                    onMore={onUnplayed}
+                />
+            )}
             <div className={KV.chips}>
                 <button type="button" className={KV.chip} data-off="true" onClick={onUnplayed}>
                     {filled(words, "allKinds")}
@@ -33,6 +36,7 @@ export const KiotVietProducts = (props: KiotVietProductsProps): ReactElement => 
                 total={moneyOf(data.products.reduce((sum, each) => sum + each.onHand, 0))}
             />
             <div className={KV.body}>
+                <KiotVietNone message={data.products.length === 0 ? filled(words, "noResult") : ""} />
                 {data.products.map((each) => (
                     <button key={each.id} type="button" className={KV.row} onClick={() => view.on.openRow(each.id)}>
                         <span className={KV.thumb}>

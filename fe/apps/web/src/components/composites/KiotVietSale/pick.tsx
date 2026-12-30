@@ -1,6 +1,6 @@
-import { KiotVietGlyph, KiotVietTool, filled } from "@/components/leaves/KiotVietGlyph"
+import { KiotVietGlyph, KiotVietNone, KiotVietTool, filled, productsFound } from "@/components/leaves/KiotVietGlyph"
 import { Fragment } from "@starci/grammar/common"
-import type { ReactElement } from "react"
+import { useState, type ReactElement } from "react"
 import { KV } from "./classNames"
 import { EMPTY_CART, type KiotVietStepProps } from "./contracts"
 
@@ -10,10 +10,12 @@ type KiotVietPickProps = KiotVietStepProps
 /** The products, and which way they are sold. */
 export const KiotVietPick = (props: KiotVietPickProps): ReactElement => {
     const { data, words, mode } = props
+    const [query, setQuery] = useState("")
     const take = (productId: string): void => {
         props.onChange({ ...EMPTY_CART, productId })
         props.onStep("cart")
     }
+    const shown = productsFound(data.products, query)
     return (
         <Fragment reason="external: the simulated KiotViet app">
             <div className={KV.head}>
@@ -21,10 +23,16 @@ export const KiotVietPick = (props: KiotVietPickProps): ReactElement => {
                 <KiotVietTool name="page" label={filled(words, "notHere")} onPress={props.onUnplayed} />
             </div>
             <div className={KV.chips}>
-                <span className={KV.search}>
+                <label className={KV.search}>
                     <KiotVietGlyph name="search" />
-                    {filled(words, "search")}
-                </span>
+                    <input
+                        name="search"
+                        value={query}
+                        placeholder={filled(words, "search")}
+                        aria-label={filled(words, "search")}
+                        onChange={(event) => setQuery(event.target.value)}
+                    />
+                </label>
                 <KiotVietTool name="plus" label={filled(words, "notHere")} onPress={props.onUnplayed} />
                 <KiotVietTool name="scan" label={filled(words, "notHere")} onPress={props.onUnplayed} />
             </div>
@@ -36,7 +44,8 @@ export const KiotVietPick = (props: KiotVietPickProps): ReactElement => {
                 <KiotVietTool name="sort" label={filled(words, "notHere")} onPress={props.onUnplayed} />
             </div>
             <div className={KV.body}>
-                {data.products.map((product) => (
+                <KiotVietNone message={shown.length === 0 ? filled(words, "noResult") : ""} />
+                {shown.map((product) => (
                     <button key={product.id} type="button" className={KV.row} onClick={() => take(product.id)}>
                         <span className={KV.thumb}>
                             <KiotVietGlyph name="cube" />

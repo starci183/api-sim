@@ -43,7 +43,7 @@ Lists take `currentItem` (from 0) and `pageSize` (default 20, at most 100) and a
 
 ## Webhooks
 
-KiotViet has no field for a webhook address: the app registers by call, one registration per event type.
+KiotViet has no field for a webhook address: the app registers by call, one registration per event type. api-sim refuses a second registration of the same type; this is our assumption, the documents of KiotViet do not say.
 
 ```json
 { "Webhook": { "Type": "invoice.update", "Url": "http://127.0.0.1:3000/webhook", "IsActive": true, "Secret": "YS1tYWRlLXVwLXNlY3JldA==" } }
