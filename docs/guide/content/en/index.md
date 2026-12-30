@@ -35,7 +35,7 @@ When your app opens a vendor's sign-in page, it gets a simulated permission page
 - It is not a vendor service and never calls a vendor. No real payment, message or video exists.
 - It does not replace a final check with real accounts. Some behaviour is a **guess**, because the vendor does not publish it. Each vendor page says so.
 - It only serves the endpoints listed on each vendor page.
-- Simulation data is not in a database. It lives in memory and in the `.sim/` folder. PostgreSQL only holds the accounts that sign in to api-sim itself.
+- Simulation data is not in a database. It lives in memory and in the `.sim/` folder. PostgreSQL only holds the accounts that sign in to api-sim itself. Redis holds the latest events of the [live stream](./control-api.md#live-stream) for a few minutes.
 
 ## All data is invented
 

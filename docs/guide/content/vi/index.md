@@ -35,7 +35,7 @@ Tab **Làm thử**:
 - Nó không phải dịch vụ của hãng và không gọi đến hãng. Không có giao dịch, tin nhắn hay video thật.
 - Nó không thay cho bước kiểm tra cuối với tài khoản thật. Một số hành vi là **suy đoán**, vì hãng không công bố. Mỗi trang hãng ghi rõ.
 - Nó chỉ có các endpoint ghi trong trang của từng hãng.
-- Dữ liệu giả lập không nằm trong cơ sở dữ liệu. Nó nằm trong bộ nhớ và thư mục `.sim/`. PostgreSQL chỉ giữ tài khoản đăng nhập của chính api-sim.
+- Dữ liệu giả lập không nằm trong cơ sở dữ liệu. Nó nằm trong bộ nhớ và thư mục `.sim/`. PostgreSQL chỉ giữ tài khoản đăng nhập của chính api-sim. Redis giữ các sự kiện mới nhất của [luồng trực tiếp](./control-api.md#luồng-trực-tiếp) trong ít phút.
 
 ## Dữ liệu là bịa
 

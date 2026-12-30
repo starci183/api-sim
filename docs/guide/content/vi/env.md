@@ -12,6 +12,8 @@ Biến `SIM_*` điều khiển phần giả lập. Trang này không ghi giá tr
 | `SIM_UI_ORIGIN`        | `http://127.0.0.1:4900` | Địa chỉ web. Trang đăng nhập của hãng chuyển đến đây; trình duyệt từ địa chỉ này được gọi API điều khiển.                                       |
 | `SIM_WEBHOOK_HOSTS`    | trống                   | Máy được nhận webhook ngoài loopback, cách nhau bằng dấu phẩy.                                                                                  |
 | `SIM_DATA_DIR`         | `.sim` ở gốc kho        | Nơi lưu dữ liệu giả lập (`state.json`).                                                                                                         |
+| `REALTIME_REDIS_URL`   | không có, bắt buộc      | Redis mang các sự kiện của luồng trực tiếp tới mọi bản API, ví dụ `redis://127.0.0.1:4995`. Mật khẩu đặt riêng ở `REALTIME_REDIS_PASSWORD`.      |
+| `REALTIME_HUB`         | `redis`                 | `memory` chỉ dùng khi chạy đúng một tiến trình API; khi đó không cần Redis.                                                                     |
 | `SIM_API_ORIGIN`       | `http://127.0.0.1:4901` | Của web: nơi chuyển tiếp `/_sim`.                                                                                                               |
 
 Như mọi biến của API, `<TÊN>_FILE` đọc giá trị từ tệp.
