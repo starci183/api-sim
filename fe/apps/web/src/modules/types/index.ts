@@ -62,6 +62,7 @@ export type {
 export type {
     CastPerson,
     NamedCall,
+    PreviewDesk,
     PreviewFilling,
     PreviewScreenId,
     PreviewScreens,
@@ -122,6 +123,16 @@ export type {
 } from "./meta-phone"
 export type { SimulationPush, SimulationPushType } from "./activity"
 export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
+export type {
+    BookingProperty,
+    BookingRawMessage,
+    BookingRawReservation,
+    BookingStateData,
+    BookingStateMessage,
+    BookingStateReservation,
+    BookingStateReview,
+    BookingStateStatus,
+} from "./desk-booking"
 export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
 export type { TravelokaBookingView, TravelokaDeskData, TravelokaDeskRoom, TravelokaHotelState } from "./desk-traveloka"
 export type { TripBookingView, TripChatView, TripDeskData, TripHotelState } from "./desk-trip"

@@ -21,7 +21,7 @@ const stayingOf = (
     const rows = side === "checkIn" ? data.arriving : data.leaving
     if (rows.length === 0)
         return (
-            <div className="tera-desk__empty">
+            <div className="site-tera-desk__empty">
                 <HotelGlyph name="bed" size={72} />
                 {side === "checkIn" ? words.noCheckIn : words.noCheckOut}
             </div>
@@ -29,12 +29,12 @@ const stayingOf = (
     return (
         <div>
             {rows.map((booking) => (
-                <button key={booking.id} type="button" className="tera-desk__row" onClick={() => open(booking.id)}>
+                <button key={booking.id} type="button" className="site-tera-desk__row" onClick={() => open(booking.id)}>
                     <span>
                         {booking.guest}
-                        {booking.request === "" ? null : <span className="tera-desk__chip">{words.request}</span>}
+                        {booking.request === "" ? null : <span className="site-tera-desk__chip">{words.request}</span>}
                     </span>
-                    <span className="tera-desk__grey">{booking.room}</span>
+                    <span className="site-tera-desk__grey">{booking.room}</span>
                 </button>
             ))}
         </div>
@@ -59,27 +59,32 @@ export const TravelokaDeskHome = (props: TravelokaDeskHomeProps): ReactElement =
     ] as const
     return (
         <Fragment reason="external: TERA">
-            <header className="tera-desk__header" data-status-bar="light">
-                <div className="tera-desk__hotel">
+            <header className="site-tera-desk__header" data-status-bar="light">
+                <div className="site-tera-desk__hotel">
                     {data.hotel}
-                    <span className="tera-desk__profile">
+                    <span className="site-tera-desk__profile">
                         <HotelUnplayed icon={<HotelGlyph name="avatar" size={36} />} notice={words.notPlayed ?? ""} />
                     </span>
                 </div>
-                <div className="tera-desk__switch">
+                <div className="site-tera-desk__switch">
                     <HotelUnplayed label={words.insights ?? ""} notice={words.notPlayed ?? ""} />
                     <span aria-current="true">{words.operations}</span>
                 </div>
             </header>
-            <div className="tera-desk__scroll">
-                <div className="tera-desk__card tera-desk__card--over">
-                    <div className="tera-desk__today">
-                        <span className="tera-desk__grey">{words.today}</span>
+            <div className="site-tera-desk__scroll">
+                <div className="site-tera-desk__card site-tera-desk__card--over">
+                    <div className="site-tera-desk__today">
+                        <span className="site-tera-desk__grey">{words.today}</span>
                         <b>{data.today}</b>
                     </div>
-                    <div className="tera-desk__boxes">
+                    <div className="site-tera-desk__boxes">
                         {boxes.map(([page, label, count]) => (
-                            <button key={page} type="button" className="tera-desk__box" onClick={() => on.go(page)}>
+                            <button
+                                key={page}
+                                type="button"
+                                className="site-tera-desk__box"
+                                onClick={() => on.go(page)}
+                            >
                                 <span>{label}</span>
                                 <b>
                                     {count}
@@ -88,15 +93,15 @@ export const TravelokaDeskHome = (props: TravelokaDeskHomeProps): ReactElement =
                             </button>
                         ))}
                     </div>
-                    <button type="button" className="tera-desk__counts" onClick={() => list("bookings")}>
+                    <button type="button" className="site-tera-desk__counts" onClick={() => list("bookings")}>
                         {data.counts.split(" · ").map((half) => (
                             <span key={half}>{half}</span>
                         ))}
                         <HotelGlyph name="next" size={16} />
                     </button>
                 </div>
-                <div className="tera-desk__band" />
-                <div className="tera-desk__segment">
+                <div className="site-tera-desk__band" />
+                <div className="site-tera-desk__segment">
                     <button type="button" aria-pressed={side === "checkIn"} onClick={() => on.go("home")}>
                         {words.checkIn}
                     </button>
@@ -104,12 +109,12 @@ export const TravelokaDeskHome = (props: TravelokaDeskHomeProps): ReactElement =
                         {words.checkOut}
                     </button>
                 </div>
-                <div className="tera-desk__card">
+                <div className="site-tera-desk__card">
                     {stayingOf(data, side, open)}
-                    <button type="button" className="tera-desk__outline" onClick={() => list("bookings")}>
+                    <button type="button" className="site-tera-desk__outline" onClick={() => list("bookings")}>
                         {words.manage}
                     </button>
-                    <button type="button" className="tera-desk__outline" onClick={() => list("rooms")}>
+                    <button type="button" className="site-tera-desk__outline" onClick={() => list("rooms")}>
                         {words.allotment}
                     </button>
                 </div>

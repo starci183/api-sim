@@ -7,7 +7,7 @@ import { VendorActForm } from "@/components/blocks/VendorActForm"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
-import type { PreviewFilling } from "@/modules/types"
+import type { PreviewDesk, PreviewFilling } from "@/modules/types"
 
 /** One of the two parts beside the phone, where it has no room there. */
 export interface PreviewSideDrawerView {
@@ -33,6 +33,9 @@ type SideProps = { readonly filling: PreviewFilling }
 
 const TrafficSide = ({ filling }: SideProps): ReactElement => (
     <Stack gap="section">
+        {filling.desk?.skin === "window" && filling.desk.asideJobs !== undefined ? (
+            <VendorActForm vendor={filling.vendor} only={filling.desk.asideJobs} />
+        ) : null}
         {filling.desk?.skin === "window" ? <DeskAside vendor={filling.vendor} start={filling.desk.start} /> : null}
         <WebhookNotice vendor={filling.vendor} />
         <PreviewTraffic vendor={filling.vendor} calls={filling.calls} />
@@ -41,12 +44,20 @@ const TrafficSide = ({ filling }: SideProps): ReactElement => (
     </Stack>
 )
 
+type DrawerJobsProps = { readonly vendor: PreviewFilling["vendor"]; readonly desk: PreviewDesk }
+
+/** The jobs of no record: all of them beside the shared desk, beside a skin those it has no button for. */
+const DrawerJobs = ({ vendor, desk }: DrawerJobsProps): ReactElement | null => {
+    const jobs = desk.skin === undefined ? desk.jobs : desk.asideJobs
+    return jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} />
+}
+
 const CastSide = ({ filling }: SideProps): ReactElement => (
     <Stack gap="section">
-        <PreviewCast vendor={filling.vendor} quick={filling.quick} hasOther={filling.desk === undefined} />
-        {filling.desk === undefined || filling.desk.skin !== undefined ? null : (
-            <VendorActForm vendor={filling.vendor} only={filling.desk.jobs} />
-        )}
+        {filling.desk?.skin === undefined || filling.desk.usesPlayed === true ? (
+            <PreviewCast vendor={filling.vendor} quick={filling.quick} hasOther={filling.desk === undefined} />
+        ) : null}
+        {filling.desk === undefined ? null : <DrawerJobs vendor={filling.vendor} desk={filling.desk} />}
         {filling.desk?.skin === undefined ? null : <DeskAside vendor={filling.vendor} start={filling.desk.start} />}
     </Stack>
 )

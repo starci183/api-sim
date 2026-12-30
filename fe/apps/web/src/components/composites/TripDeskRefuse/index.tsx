@@ -13,14 +13,19 @@ export const TripDeskRefuse = (props: TripDeskRefuseProps): ReactElement => {
     const { words } = props.data
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk__shade">
-                <div className="trip-desk__sheet" role="alertdialog" aria-label={words.rejectTitle}>
+            <div className="site-trip-desk__shade">
+                <div className="site-trip-desk__sheet" role="alertdialog" aria-label={words.rejectTitle}>
                     <b>{words.rejectTitle}</b>
                     <span>{words.rejectText}</span>
-                    <button type="button" className="trip-desk__button" data-fill="true" onClick={props.on.confirm}>
+                    <button
+                        type="button"
+                        className="site-trip-desk__button"
+                        data-fill="true"
+                        onClick={props.on.confirm}
+                    >
                         {words.reject}
                     </button>
-                    <button type="button" className="trip-desk__button" onClick={props.on.back}>
+                    <button type="button" className="site-trip-desk__button" onClick={props.on.back}>
                         {words.cancel}
                     </button>
                 </div>

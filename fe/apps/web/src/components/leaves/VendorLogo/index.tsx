@@ -7,9 +7,8 @@ import {
     type IconSourceProps,
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { VendorId } from "@/modules/config"
-import { TRAVELOKA_MARK } from "./traveloka"
-import { TRIP_MARK } from "./trip"
+import { TRAVELOKA_MARK, TRIP_MARK, type VendorId } from "@/modules/config"
+import { BOOKING_MARK } from "./booking"
 import { DYNAMICS_ICON_PATH } from "@/modules/routes"
 
 /** One logo as plain data. */
@@ -86,6 +85,7 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    booking: { viewBox: "0 0 24 24", mark: <image href={BOOKING_MARK} width="24" height="24" /> },
     traveloka: { viewBox: "0 0 24 24", mark: <image href={TRAVELOKA_MARK} width="24" height="24" /> },
     trip: { viewBox: "0 0 24 24", mark: <image href={TRIP_MARK} width="24" height="24" /> },
     // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
@@ -123,6 +123,7 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
+    booking: (icon) => <VendorLogo vendor="booking" size={ICON_SIZE} icon={icon} />,
     traveloka: (icon) => <VendorLogo vendor="traveloka" size={ICON_SIZE} icon={icon} />,
     trip: (icon) => <VendorLogo vendor="trip" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,

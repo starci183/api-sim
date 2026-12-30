@@ -24,24 +24,24 @@ export const TravelokaDeskRooms = (props: TravelokaDeskRoomsProps): ReactElement
                 icon={<HotelGlyph name="back" />}
                 back={() => on.go("home")}
             />
-            <div className="tera-desk__scroll">
+            <div className="site-tera-desk__scroll">
                 {data.rooms.map((room) => (
-                    <div key={room.id} className="tera-desk__card">
+                    <div key={room.id} className="site-tera-desk__card">
                         <b>{room.name}</b>
                         {room.nights.length === 0 ? (
-                            <div className="tera-desk__empty">
+                            <div className="site-tera-desk__empty">
                                 <HotelGlyph name="calendar" size={56} />
                                 {words.noAllotment}
                             </div>
                         ) : (
-                            <div className="tera-desk__night tera-desk__marks">
+                            <div className="site-tera-desk__night site-tera-desk__marks">
                                 {heads.map((head) => (
                                     <span key={head}>{head}</span>
                                 ))}
                             </div>
                         )}
                         {room.nights.map((night) => (
-                            <div key={night.date} className="tera-desk__night">
+                            <div key={night.date} className="site-tera-desk__night">
                                 <span>{night.date}</span>
                                 <b>{night.available}</b>
                                 {[night.isClosed, night.noArrival, night.noDeparture].map((isOn, index) => (
@@ -51,7 +51,7 @@ export const TravelokaDeskRooms = (props: TravelokaDeskRoomsProps): ReactElement
                         ))}
                     </div>
                 ))}
-                <div className="tera-desk__save">
+                <div className="site-tera-desk__save">
                     <HotelUnplayed label={words.save ?? ""} notice={words.notPlayed ?? ""} />
                 </div>
             </div>

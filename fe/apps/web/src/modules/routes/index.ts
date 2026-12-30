@@ -21,6 +21,7 @@ export const APP_ROUTES = {
     tiktok: "/tiktok",
     zalo: "/zalo",
     telegram: "/telegram",
+    booking: "/booking",
     traveloka: "/traveloka",
     trip: "/trip",
     dynamics365: "/dynamics365",
@@ -55,7 +56,7 @@ export const vendorTabHref = (vendor: VendorId, tab: string): string =>
     `${APP_ROUTES[vendor]}?tab=${encodeURIComponent(tab)}`
 
 /** The vendors that have a preview; the others open on their form until they have one too. */
-const WITH_PREVIEW: ReadonlySet<VendorId> = new Set(["zalo", "meta", "dynamics365", "trip", "traveloka"])
+const WITH_PREVIEW: ReadonlySet<VendorId> = new Set(["zalo", "meta", "booking", "dynamics365", "trip", "traveloka"])
 
 /** True for a vendor whose first tab is its preview. */
 export const hasPreview = (vendor: VendorId): boolean => WITH_PREVIEW.has(vendor)

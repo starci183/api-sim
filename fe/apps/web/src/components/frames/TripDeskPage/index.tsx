@@ -5,7 +5,6 @@ import { TripDeskHome } from "@/components/composites/TripDeskHome"
 import { TripDeskMessages } from "@/components/composites/TripDeskMessages"
 import { TripDeskReservations } from "@/components/composites/TripDeskReservations"
 import type { DeskSkinProps, TripDeskData } from "@/modules/types"
-import "./trip-desk.fragment.css"
 
 /** What a skin's screen is given. */
 type TripDeskPageProps = Readonly<DeskSkinProps>
@@ -29,7 +28,7 @@ export const TripDeskPage = (props: TripDeskPageProps): ReactElement | null => {
     const [at, body] = placeOf(props, state.data)
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk">
+            <div className="site-trip-desk">
                 {body}
                 <TripDeskBar data={state.data} at={at} on={props.on} />
             </div>

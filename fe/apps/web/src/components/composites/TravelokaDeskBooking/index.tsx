@@ -36,17 +36,17 @@ export const TravelokaDeskBooking = (props: TravelokaDeskBookingProps): ReactEle
                 icon={<HotelGlyph name="back" />}
                 back={props.back}
             />
-            <div className="tera-desk__scroll">
-                <div className="tera-desk__card">
+            <div className="site-tera-desk__scroll">
+                <div className="site-tera-desk__card">
                     {facts.map(([term, value]) =>
                         value === "" ? null : (
-                            <div key={term} className="tera-desk__fact">
-                                <span className="tera-desk__grey">{term}</span>
+                            <div key={term} className="site-tera-desk__fact">
+                                <span className="site-tera-desk__grey">{term}</span>
                                 <span>{value}</span>
                             </div>
                         ),
                     )}
-                    <p className="tera-desk__grey">{words.note}</p>
+                    <p className="site-tera-desk__grey">{words.note}</p>
                 </div>
             </div>
         </Fragment>

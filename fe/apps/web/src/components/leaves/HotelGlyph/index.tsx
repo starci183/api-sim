@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { HOTEL_GLYPHS, type HotelGlyphName } from "./drawing"
+import { HOTEL_GLYPHS, type HotelGlyphName } from "@/modules/config"
 
 /** Which glyph, and how many points wide it is. */
 type HotelGlyphProps = { readonly name: HotelGlyphName; readonly size?: number }

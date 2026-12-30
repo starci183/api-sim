@@ -18,16 +18,16 @@ export const TripDeskMessages = (props: TripDeskMessagesProps): ReactElement => 
     const { words } = data
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk__top">
+            <div className="site-trip-desk__top">
                 <HotelUnplayed icon={<HotelGlyph name="menu" />} notice={words.notPlayed ?? ""} />
             </div>
-            <h2 className="trip-desk__title">
+            <h2 className="site-trip-desk__title">
                 {words.messageTitle}
-                <span className="trip-desk__dot" />
+                <span className="site-trip-desk__dot" />
             </h2>
-            <div className="trip-desk__strip">{words.responseTime}</div>
-            <div className="trip-desk__band" />
-            <div className="trip-desk__pills">
+            <div className="site-trip-desk__strip">{words.responseTime}</div>
+            <div className="site-trip-desk__band" />
+            <div className="site-trip-desk__pills">
                 <button type="button" aria-pressed="true">
                     {words.messagesPill}
                 </button>
@@ -37,9 +37,9 @@ export const TripDeskMessages = (props: TripDeskMessagesProps): ReactElement => 
                     notice={words.notPlayed ?? ""}
                 />
             </div>
-            <div className="trip-desk__scroll">
+            <div className="site-trip-desk__scroll">
                 {data.chats.length === 0 ? (
-                    <div className="trip-desk__empty">
+                    <div className="site-trip-desk__empty">
                         <HotelGlyph name="chat" size={96} />
                         {props.empty}
                     </div>
@@ -48,17 +48,17 @@ export const TripDeskMessages = (props: TripDeskMessagesProps): ReactElement => 
                     <button
                         key={chat.id}
                         type="button"
-                        className="trip-desk__preview"
+                        className="site-trip-desk__preview"
                         onClick={() => on.openRow(chat.id)}
                     >
-                        <span className="trip-desk__avatar">
+                        <span className="site-trip-desk__avatar">
                             <HotelGlyph name="avatar" size={48} />
                         </span>
                         <span>
-                            <span className="trip-desk__name">{chat.guest}</span>
+                            <span className="site-trip-desk__name">{chat.guest}</span>
                             <em>{chat.preview}</em>
                         </span>
-                        <span className="trip-desk__number">{chat.isClosed ? words.closed : chat.time}</span>
+                        <span className="site-trip-desk__number">{chat.isClosed ? words.closed : chat.time}</span>
                     </button>
                 ))}
             </div>

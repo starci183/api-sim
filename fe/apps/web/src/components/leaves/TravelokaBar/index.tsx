@@ -12,7 +12,7 @@ interface TravelokaBarProps {
 /** The blue head of an inner page of TERA; the status bar above it takes light ink. */
 export const TravelokaBar = (props: TravelokaBarProps): ReactElement => (
     <Fragment reason="external: TERA">
-        <header className="tera-desk__bar" data-status-bar="light">
+        <header className="site-tera-desk__bar" data-status-bar="light">
             <button type="button" aria-label={props.backLabel} onClick={props.back}>
                 {props.icon}
             </button>

@@ -58,7 +58,7 @@ const build = async () => {
     }).compile()
     const tools = moduleRef.get(McpToolsService).tools("en")
     const run = (name: string, input: unknown) => tools.find((one) => one.name === name)?.run(input)
-    return { tools, run, view, setup, scenarios, actions }
+    return { tools, run, view, setup, actions, scenarios }
 }
 
 describe("McpToolsService.tools", () => {

@@ -5,7 +5,6 @@ import { TravelokaDeskBookings } from "@/components/composites/TravelokaDeskBook
 import { TravelokaDeskHome } from "@/components/composites/TravelokaDeskHome"
 import { TravelokaDeskRooms } from "@/components/composites/TravelokaDeskRooms"
 import type { DeskSkinProps, TravelokaDeskData } from "@/modules/types"
-import "./tera-desk.fragment.css"
 
 /** What a skin's screen is given. */
 type TravelokaDeskPageProps = Readonly<DeskSkinProps>
@@ -27,7 +26,7 @@ export const TravelokaDeskPage = (props: TravelokaDeskPageProps): ReactElement |
     if (state?.vendor !== "traveloka") return null
     return (
         <Fragment reason="external: TERA">
-            <div className="tera-desk">{screenOf(props, state.data)}</div>
+            <div className="site-tera-desk">{screenOf(props, state.data)}</div>
         </Fragment>
     )
 }

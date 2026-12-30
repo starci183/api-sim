@@ -20,28 +20,28 @@ export const TripDeskHome = (props: TripDeskHomeProps): ReactElement => {
     ] as const
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk__top" />
-            <h2 className="trip-desk__title">
+            <div className="site-trip-desk__top" />
+            <h2 className="site-trip-desk__title">
                 {words.home}
-                <span className="trip-desk__dot" />
+                <span className="site-trip-desk__dot" />
             </h2>
-            <div className="trip-desk__scroll">
-                <div className="trip-desk__select">
+            <div className="site-trip-desk__scroll">
+                <div className="site-trip-desk__select">
                     {data.hotel}
                     <HotelGlyph name="down" size={18} />
                 </div>
-                <div className="trip-desk__band" />
-                <div className="trip-desk__section">
+                <div className="site-trip-desk__band" />
+                <div className="site-trip-desk__section">
                     {words.overview}
                     <HotelUnplayed label={words.lastDays ?? ""} notice={words.notPlayed ?? ""} />
                 </div>
                 {figures.map(([term, figure]) => (
-                    <div key={term} className="trip-desk__figure">
-                        <span className="trip-desk__small">{term}</span>
+                    <div key={term} className="site-trip-desk__figure">
+                        <span className="site-trip-desk__small">{term}</span>
                         <b>{figure}</b>
                     </div>
                 ))}
-                <div className="trip-desk__figure">
+                <div className="site-trip-desk__figure">
                     <HotelUnplayed
                         icon={<HotelGlyph name="search" />}
                         label={words.searchViews ?? ""}
@@ -53,8 +53,8 @@ export const TripDeskHome = (props: TripDeskHomeProps): ReactElement => {
                         notice={words.notPlayed ?? ""}
                     />
                 </div>
-                <div className="trip-desk__figure">
-                    <span className="trip-desk__small">{words.bookingsFigure}</span>
+                <div className="site-trip-desk__figure">
+                    <span className="site-trip-desk__small">{words.bookingsFigure}</span>
                     <b>{data.confirmed}</b>
                 </div>
             </div>

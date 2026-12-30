@@ -1,4 +1,5 @@
 import type { DynamicsStateData } from "./desk-dynamics365"
+import type { BookingStateData } from "./desk-booking"
 import type { TravelokaDeskData } from "./desk-traveloka"
 import type { TripDeskData } from "./desk-trip"
 import type { BadgeTone } from "@starci/grammar/common"
@@ -60,7 +61,7 @@ export interface DeskKind {
 /** The desk of one vendor at one shop. */
 export interface DeskData {
     /** The vendor's records as its own parser read them, for a skin that needs numbers and lines; null when unread. */
-    readonly state: DynamicsDeskState | TripDeskState | TravelokaDeskState | null
+    readonly state: DynamicsDeskState | BookingDeskState | TripDeskState | TravelokaDeskState | null
     readonly title: string
     readonly organization: string
     /** The address of the shop at the vendor, for a skin that draws a browser. */
@@ -85,6 +86,13 @@ export interface DynamicsDeskState {
      * `reason`, the vendor's own word for the status.
      */
     readonly shown: Readonly<Record<string, Readonly<Record<string, string>>>>
+}
+
+/** The parsed records of Booking.com, and the words of its app. */
+export interface BookingDeskState {
+    readonly vendor: "booking"
+    readonly data: BookingStateData
+    readonly say: DeskWords
 }
 
 /** The hotel at Trip.com. */

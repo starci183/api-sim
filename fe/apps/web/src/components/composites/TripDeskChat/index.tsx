@@ -19,12 +19,12 @@ export const TripDeskChat = (props: TripDeskChatProps): ReactElement => {
     const { words } = props.data
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk__chat-head">
+            <div className="site-trip-desk__chat-head">
                 <button type="button" aria-label={words.back} onClick={props.back}>
                     <HotelGlyph name="back" />
                 </button>
                 <div>
-                    <span className="trip-desk__name">{chat.guest}</span>
+                    <span className="site-trip-desk__name">{chat.guest}</span>
                     <HotelUnplayed
                         icon={<HotelGlyph name="translate" size={14} />}
                         label={words.translation ?? ""}
@@ -32,29 +32,29 @@ export const TripDeskChat = (props: TripDeskChatProps): ReactElement => {
                     />
                 </div>
                 {chat.reservationId === "" ? null : (
-                    <button type="button" className="trip-desk__reservation" onClick={props.open}>
+                    <button type="button" className="site-trip-desk__reservation" onClick={props.open}>
                         {words.reservation}
                     </button>
                 )}
             </div>
-            <div className="trip-desk__scroll">
-                <div className="trip-desk__history">
+            <div className="site-trip-desk__scroll">
+                <div className="site-trip-desk__history">
                     <HotelUnplayed label={words.history ?? ""} notice={words.notPlayed ?? ""} />
                     <span>{chat.day}</span>
                 </div>
-                <div className="trip-desk__chat">
+                <div className="site-trip-desk__chat">
                     {chat.lines.map((line) => (
-                        <div key={line.id} className="trip-desk__bubble" data-side={line.side}>
+                        <div key={line.id} className="site-trip-desk__bubble" data-side={line.side}>
                             {line.side === "guest" ? <HotelGlyph name="avatar" size={30} /> : null}
-                            <span className="trip-desk__small">
+                            <span className="site-trip-desk__small">
                                 {line.side === "hotel" ? props.data.hotel : `${chat.guest} ${line.time}`}
                             </span>
-                            <span className="trip-desk__said">{line.text}</span>
+                            <span className="site-trip-desk__said">{line.text}</span>
                         </div>
                     ))}
                 </div>
             </div>
-            <div className="trip-desk__composer">
+            <div className="site-trip-desk__composer">
                 <HotelUnplayed icon={<HotelGlyph name="note" />} notice={words.notPlayed ?? ""} />
                 <HotelUnplayed label={words.write ?? ""} notice={words.notPlayed ?? ""} />
                 <HotelUnplayed icon={<HotelGlyph name="smile" />} notice={words.notPlayed ?? ""} />

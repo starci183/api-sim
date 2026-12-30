@@ -25,61 +25,61 @@ export const TripDeskReservations = (props: TripDeskReservationsProps): ReactEle
     const days = [...new Set(rows.map((booking) => booking.bookedOn))]
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk__top">
+            <div className="site-trip-desk__top">
                 <HotelUnplayed icon={<HotelGlyph name="search" />} notice={words.notPlayed ?? ""} />
                 <HotelUnplayed icon={<HotelGlyph name="calendar" />} notice={words.notPlayed ?? ""} />
             </div>
-            <h2 className="trip-desk__title">
+            <h2 className="site-trip-desk__title">
                 {words.reservations}
-                <span className="trip-desk__dot" />
+                <span className="site-trip-desk__dot" />
             </h2>
-            <div className="trip-desk__segment">
+            <div className="site-trip-desk__segment">
                 <button type="button" aria-pressed="true">
                     {words.bookingDate}
                 </button>
                 <HotelUnplayed label={words.checkInDate ?? ""} notice={words.notPlayed ?? ""} />
             </div>
-            <div className="trip-desk__tabs">
+            <div className="site-trip-desk__tabs">
                 {tabs.map(([id, label]) => (
                     <button key={id} type="button" aria-pressed={view.kind.id === id} onClick={() => on.openKind(id)}>
                         {label}
                         {id === "pending" && data.unprocessed > 0 ? <b>{data.unprocessed}</b> : null}
                     </button>
                 ))}
-                <div className="trip-desk__icon">
+                <div className="site-trip-desk__icon">
                     <HotelUnplayed icon={<HotelGlyph name="filter" />} notice={words.notPlayed ?? ""} />
                 </div>
             </div>
-            <div className="trip-desk__scroll">
+            <div className="site-trip-desk__scroll">
                 {rows.length === 0 ? (
-                    <div className="trip-desk__empty">
+                    <div className="site-trip-desk__empty">
                         <HotelGlyph name="bookings" size={96} />
                         {view.kind.empty}
                     </div>
                 ) : null}
                 {days.map((day) => (
                     <div key={day}>
-                        <div className="trip-desk__date">{day}</div>
+                        <div className="site-trip-desk__date">{day}</div>
                         {rows
                             .filter((booking) => booking.bookedOn === day)
                             .map((booking) => (
                                 <button
                                     key={booking.id}
                                     type="button"
-                                    className="trip-desk__item"
+                                    className="site-trip-desk__item"
                                     onClick={() => on.openRow(booking.id)}
                                 >
-                                    <span className="trip-desk__line">
+                                    <span className="site-trip-desk__line">
                                         <span
-                                            className="trip-desk__pill"
+                                            className="site-trip-desk__pill"
                                             data-open={booking.status === "Pending" || booking.status === "OnHold"}
                                         >
                                             {booking.statusText}
                                         </span>
-                                        <span className="trip-desk__number">{booking.id}</span>
+                                        <span className="site-trip-desk__number">{booking.id}</span>
                                     </span>
-                                    <span className="trip-desk__name">{booking.guest}</span>
-                                    <span className="trip-desk__small">{booking.counts}</span>
+                                    <span className="site-trip-desk__name">{booking.guest}</span>
+                                    <span className="site-trip-desk__small">{booking.counts}</span>
                                     <span>{booking.room}</span>
                                 </button>
                             ))}

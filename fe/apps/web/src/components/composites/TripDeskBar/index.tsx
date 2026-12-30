@@ -27,10 +27,10 @@ export const TripDeskBar = (props: TripDeskBarProps): ReactElement => {
     ] as const
     return (
         <Fragment reason="external: Trip eBooking">
-            <nav className="trip-desk__bar">
+            <nav className="site-trip-desk__bar">
                 {places.map((place) =>
                     place.open === null ? (
-                        <div key={place.id} className="trip-desk__tab">
+                        <div key={place.id} className="site-trip-desk__tab">
                             <HotelUnplayed
                                 icon={<HotelGlyph name={place.glyph} />}
                                 label={words[place.id] ?? ""}
@@ -41,13 +41,13 @@ export const TripDeskBar = (props: TripDeskBarProps): ReactElement => {
                         <button
                             key={place.id}
                             type="button"
-                            className="trip-desk__tab"
+                            className="site-trip-desk__tab"
                             aria-current={place.id === props.at ? "page" : undefined}
                             onClick={place.open}
                         >
                             <HotelGlyph name={place.glyph} />
                             {words[place.id]}
-                            {place.count === 0 ? null : <span className="trip-desk__badge">{place.count}</span>}
+                            {place.count === 0 ? null : <span className="site-trip-desk__badge">{place.count}</span>}
                         </button>
                     ),
                 )}

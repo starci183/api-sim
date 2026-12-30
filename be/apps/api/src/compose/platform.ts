@@ -24,6 +24,7 @@ import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modul
 import { TRAVELOKA_ERROR_KINDS, TRAVELOKA_MESSAGES, TRAVELOKA_VENDOR } from "@modules/domain/traveloka"
 import { TRIP_ERROR_KINDS, TRIP_MESSAGES, TRIP_VENDOR } from "@modules/domain/trip"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { BOOKING_ERROR_KINDS, BOOKING_MESSAGES, BOOKING_VENDOR } from "@modules/domain/booking"
 import { DYNAMICS365_ERROR_KINDS, DYNAMICS365_MESSAGES, DYNAMICS365_VENDOR } from "@modules/domain/dynamics365"
 import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
@@ -38,6 +39,7 @@ const VENDORS = [
     TIKTOK_VENDOR,
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
+    BOOKING_VENDOR,
     DYNAMICS365_VENDOR,
     TRIP_VENDOR,
     TRAVELOKA_VENDOR,
@@ -71,6 +73,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TELEGRAM_MESSAGES,
             TRIP_MESSAGES,
             TRAVELOKA_MESSAGES,
+            BOOKING_MESSAGES,
             DYNAMICS365_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
@@ -95,6 +98,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TELEGRAM_ERROR_KINDS,
             TRIP_ERROR_KINDS,
             TRAVELOKA_ERROR_KINDS,
+            BOOKING_ERROR_KINDS,
             DYNAMICS365_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,

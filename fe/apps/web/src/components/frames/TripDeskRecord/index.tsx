@@ -26,7 +26,7 @@ export const TripDeskRecord = (props: TripDeskRecordProps): ReactElement | null 
     const questioned = job?.ask === null ? <TripDeskRefuse data={data} on={props.on} /> : null
     return (
         <Fragment reason="external: Trip eBooking">
-            <div className="trip-desk">
+            <div className="site-trip-desk">
                 {chat === undefined ? null : (
                     <TripDeskChat
                         data={data}
