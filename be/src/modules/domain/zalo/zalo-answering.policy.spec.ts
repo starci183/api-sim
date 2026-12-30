@@ -137,15 +137,12 @@ describe("pressing a button", () => {
         await say(sim, withButtons)
         const shown = last(sim, 1, "buttons", 0, "id")
 
-        for (const body of [
-            { profileId: "p-an", buttonId: last(sim, 1, "buttons", 2, "id") },
-            { profileId: "p-binh", buttonId: shown },
-            { profileId: "p-an", buttonId: "none" },
-        ])
-            await expect(sim.act("press", body)).rejects.toHaveProperty(
-                "code",
-                expect.stringMatching(/^ZALO_BUTTON_(SILENT|MISSING)$/),
-            )
+        for (const [body, code] of [
+            [{ profileId: "p-an", buttonId: last(sim, 1, "buttons", 2, "id") }, "ZALO_BUTTON_SILENT"],
+            [{ profileId: "p-binh", buttonId: shown }, "ZALO_BUTTON_MISSING"],
+            [{ profileId: "p-an", buttonId: "none" }, "ZALO_BUTTON_MISSING"],
+        ] as const)
+            await expect(sim.act("press", body)).rejects.toHaveProperty("code", code)
         expect(sim.received).toHaveLength(1)
         await sim.close()
     })

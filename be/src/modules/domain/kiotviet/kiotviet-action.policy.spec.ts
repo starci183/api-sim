@@ -58,18 +58,12 @@ describe("the actions of the screen", () => {
         const sim = await build()
 
         const tries = [
-            ["sell", { branchId: "1", productId: "5200001", quantity: 1 }],
-            ["sell", { branchId: "41001", productId: "1", quantity: 1 }],
-            ["edit-customer", { customerId: "1" }],
-            ["cancel-invoice", {}],
+            ["sell", { branchId: "1", productId: "5200001", quantity: 1 }, "KIOTVIET_BRANCH_MISSING"],
+            ["sell", { branchId: "41001", productId: "1", quantity: 1 }, "KIOTVIET_PRODUCT_MISSING"],
+            ["edit-customer", { customerId: "1" }, "KIOTVIET_CUSTOMER_MISSING"],
+            ["cancel-invoice", {}, "KIOTVIET_INPUT_INVALID"],
         ] as const
-        for (const [name, input] of tries)
-            await expect(sim.act(name, input)).rejects.toHaveProperty(
-                "code",
-                expect.stringMatching(
-                    /^(KIOTVIET_BRANCH_MISSING|KIOTVIET_CUSTOMER_MISSING|KIOTVIET_INPUT_INVALID|KIOTVIET_PRODUCT_MISSING)$/,
-                ),
-            )
+        for (const [name, input, code] of tries) await expect(sim.act(name, input)).rejects.toHaveProperty("code", code)
         await sim.act("complete-order", { orderId: "6500001" })
         await expect(sim.act("complete-order", { orderId: "6500001" })).rejects.toMatchObject({
             code: "KIOTVIET_ORDER_CLOSED",

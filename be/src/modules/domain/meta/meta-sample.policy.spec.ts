@@ -49,15 +49,12 @@ describe("the sample answer at Meta", () => {
 
         await expect(sim.act("sample-answer", { profileId: "p-an", text: "Hello" })).rejects.toMatchObject(CONNECTED)
         await disconnect()
-        for (const input of [
-            { profileId: "nobody", text: "Hello" },
-            { profileId: "p-an", commentId: "none", text: "Hello" },
-            { profileId: "p-an", text: "" },
-        ])
-            await expect(sim.act("sample-answer", input)).rejects.toHaveProperty(
-                "code",
-                expect.stringMatching(/^META_(ACTION_INPUT|PROFILE_MISSING|COMMENT_MISSING)$/),
-            )
+        for (const [input, code] of [
+            [{ profileId: "nobody", text: "Hello" }, "META_PROFILE_MISSING"],
+            [{ profileId: "p-an", commentId: "none", text: "Hello" }, "META_COMMENT_MISSING"],
+            [{ profileId: "p-an", text: "" }, "META_ACTION_INPUT"],
+        ] as const)
+            await expect(sim.act("sample-answer", input)).rejects.toHaveProperty("code", code)
         await sim.close()
     })
 })

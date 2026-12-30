@@ -93,15 +93,12 @@ describe("the TikTok actions", () => {
     it("refuses wrong bodies", async () => {
         const sim = await build()
 
-        for (const [name, input] of [
-            ["sign-in", {}],
-            ["publish-finish", { publishId: "nope" }],
-            ["revoke", { profileId: 1 }],
+        for (const [name, input, code] of [
+            ["sign-in", {}, "TIKTOK_INPUT_INVALID"],
+            ["publish-finish", { publishId: "nope" }, "TIKTOK_PUBLISH_MISSING"],
+            ["revoke", { profileId: 1 }, "TIKTOK_INPUT_INVALID"],
         ] as const)
-            await expect(sim.act(name, input)).rejects.toHaveProperty(
-                "code",
-                expect.stringMatching(/^(TIKTOK_INPUT_INVALID|TIKTOK_PUBLISH_MISSING)$/),
-            )
+            await expect(sim.act(name, input)).rejects.toHaveProperty("code", code)
         await sim.close()
     })
 })

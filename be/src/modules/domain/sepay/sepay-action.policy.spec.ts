@@ -38,18 +38,14 @@ describe("the transfers action", () => {
     it("refuses a wrong body, an unknown account and more money than the account holds", async () => {
         const sim = await build()
         const bad = [
-            { amount: 0, content: "x" },
-            { amount: 1.5, content: "x" },
-            { amount: 1, content: "x", extra: true },
-            { amount: 1, content: "x", accountId: "9" },
-            { amount: 90_000_000, content: "x", direction: "out" },
-        ]
+            [{ amount: 0, content: "x" }, "SEPAY_INPUT_INVALID"],
+            [{ amount: 1.5, content: "x" }, "SEPAY_INPUT_INVALID"],
+            [{ amount: 1, content: "x", extra: true }, "SEPAY_INPUT_INVALID"],
+            [{ amount: 1, content: "x", accountId: "9" }, "SEPAY_ACCOUNT_MISSING"],
+            [{ amount: 90_000_000, content: "x", direction: "out" }, "SEPAY_MONEY_SHORT"],
+        ] as const
 
-        for (const input of bad)
-            await expect(sim.act("transfers", input)).rejects.toHaveProperty(
-                "code",
-                expect.stringMatching(/^SEPAY_(INPUT_INVALID|ACCOUNT_MISSING|MONEY_SHORT)$/),
-            )
+        for (const [input, code] of bad) await expect(sim.act("transfers", input)).rejects.toHaveProperty("code", code)
 
         expect(sim.received).toHaveLength(0)
         await sim.close()

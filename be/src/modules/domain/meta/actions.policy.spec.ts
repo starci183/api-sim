@@ -150,25 +150,20 @@ describe("refused control actions", () => {
     }
 
     it.each([
-        ["messages", { profileId: "nobody", text: "a" }],
-        ["messages", { profileId: "p-an" }],
-        ["messages", { profileId: "p-an", text: "a", pageId: "1" }],
-        ["read", { conversationId: "x" }],
-        ["comments", { profileId: "p-an", postId: "x", message: "a" }],
-        ["comments-edit", { commentId: "x", message: "a" }],
-        ["comments-reply", { commentId: "x", message: "a" }],
-        ["comments-hide", { commentId: "x" }],
-        ["leads", { profileId: "p-an", formId: "x" }],
-        ["sign-in", { requestId: "x", allow: true }],
-        ["sign-in", { requestId: "x" }],
-        ["posts", { message: 5 }],
-    ])("refuses %s with a wrong body", async (name, input) => {
-        await expect(sim.act(name, input)).rejects.toHaveProperty(
-            "code",
-            expect.stringMatching(
-                /^(META_ACTION_INPUT|META_COMMENT_MISSING|META_CONVERSATION_MISSING|META_LEAD_FORM_MISSING|META_PAGE_CLOSED|META_PAGE_MISSING|META_POST_MISSING|META_PROFILE_MISSING)$/,
-            ),
-        )
+        ["messages", { profileId: "nobody", text: "a" }, "META_PROFILE_MISSING"],
+        ["messages", { profileId: "p-an" }, "META_ACTION_INPUT"],
+        ["messages", { profileId: "p-an", text: "a", pageId: "1" }, "META_PAGE_MISSING"],
+        ["read", { conversationId: "x" }, "META_CONVERSATION_MISSING"],
+        ["comments", { profileId: "p-an", postId: "x", message: "a" }, "META_POST_MISSING"],
+        ["comments-edit", { commentId: "x", message: "a" }, "META_COMMENT_MISSING"],
+        ["comments-reply", { commentId: "x", message: "a" }, "META_COMMENT_MISSING"],
+        ["comments-hide", { commentId: "x" }, "META_COMMENT_MISSING"],
+        ["leads", { profileId: "p-an", formId: "x" }, "META_LEAD_FORM_MISSING"],
+        ["sign-in", { requestId: "x", allow: true }, "META_PAGE_CLOSED"],
+        ["sign-in", { requestId: "x" }, "META_ACTION_INPUT"],
+        ["posts", { message: 5 }, "META_ACTION_INPUT"],
+    ])("refuses %s with a wrong body", async (name, input, code) => {
+        await expect(sim.act(name, input)).rejects.toHaveProperty("code", code)
     })
 
     it("refuses a message of a blocked customer and unblocks", async () => {

@@ -50,21 +50,19 @@ describe("what a person does at Agoda", () => {
     })
 
     it.each([
-        ["book", { profileId: "nobody" }, "There is no such profile."],
-        ["cancel", { bookingId: "1" }, "There is no booking with this id."],
+        ["book", { profileId: "nobody" }, "There is no such profile.", "AGODA_PROFILE_MISSING"],
+        ["cancel", { bookingId: "1" }, "There is no booking with this id.", "AGODA_BOOKING_MISSING"],
         [
             "messages",
             { bookingId: "800900100" },
             'Send {"bookingId": text, "text": text, "sender"?: guest|agoda|property}.',
+            "AGODA_INPUT_INVALID",
         ],
-    ])("refuses %s when the input is wrong", async (name, input, message) => {
+    ])("refuses %s when the input is wrong", async (name, input, message, code) => {
         const sim = await build()
 
         const refusal = sim.act(name, input)
-        await expect(refusal).rejects.toHaveProperty(
-            "code",
-            expect.stringMatching(/^(AGODA_BOOKING_MISSING|AGODA_INPUT_INVALID|AGODA_PROFILE_MISSING)$/),
-        )
+        await expect(refusal).rejects.toHaveProperty("code", code)
         await expect(refusal).rejects.toHaveProperty("params", { message })
         await sim.close()
     })

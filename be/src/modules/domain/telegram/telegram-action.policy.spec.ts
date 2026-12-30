@@ -28,13 +28,8 @@ const build = async () => {
 const bodies = (received: ReadonlyArray<ReceivedWebhook>): Promise<Array<unknown>> =>
     Promise.all(received.map(({ body }): Promise<unknown> => new Response(body).json()))
 
-const refused = (work: Promise<unknown>) =>
-    expect(work).rejects.toHaveProperty(
-        "code",
-        expect.stringMatching(
-            /^(TELEGRAM_BOT_BLOCKED|TELEGRAM_BUTTON_MISSING|TELEGRAM_BUTTON_SILENT|TELEGRAM_CHAT_MISSING|TELEGRAM_CHAT_OF_ANOTHER|TELEGRAM_GROUP_MISSING|TELEGRAM_INPUT_INVALID|TELEGRAM_NOT_STARTED|TELEGRAM_PICTURE_REFUSED|TELEGRAM_PROFILE_MISSING|TELEGRAM_REPLY_ELSEWHERE|TELEGRAM_TEXT_MISSING|TELEGRAM_TEXT_TOO_LONG)$/,
-        ),
-    )
+const refused = (work: Promise<unknown>, code: string) =>
+    expect(work).rejects.toHaveProperty("code", `TELEGRAM_${code}`)
 
 afterEach(stopSimulations)
 
@@ -72,14 +67,20 @@ describe("a person writes", () => {
     it("refuses what no person could do", async () => {
         const { sim, chat_id } = await build()
 
-        await refused(sim.act("messages", { profileId: "p-an" }))
-        await refused(sim.act("messages", { profileId: "p-nobody", text: "a" }))
-        await refused(sim.act("messages", { profileId: "p-an", chatId: "7", text: "a" }))
-        await refused(sim.act("messages", { profileId: "p-binh", chatId: String(chat_id), text: "a" }))
-        await refused(sim.act("messages", { profileId: "p-an", text: "a", replyToId: "3" }))
-        await refused(sim.act("messages", { profileId: "p-an", text: "a".repeat(1025), image: true }))
-        await refused(sim.act("messages", { profileId: "p-an", image: true, picture: "data:image/png;base64,AAAA" }))
-        await refused(sim.act("messages", { profileId: "p-an", text: "a", colour: "red" }))
+        await refused(sim.act("messages", { profileId: "p-an" }), "TEXT_MISSING")
+        await refused(sim.act("messages", { profileId: "p-nobody", text: "a" }), "PROFILE_MISSING")
+        await refused(sim.act("messages", { profileId: "p-an", chatId: "7", text: "a" }), "CHAT_MISSING")
+        await refused(
+            sim.act("messages", { profileId: "p-binh", chatId: String(chat_id), text: "a" }),
+            "CHAT_OF_ANOTHER",
+        )
+        await refused(sim.act("messages", { profileId: "p-an", text: "a", replyToId: "3" }), "REPLY_ELSEWHERE")
+        await refused(sim.act("messages", { profileId: "p-an", text: "a".repeat(1025), image: true }), "TEXT_TOO_LONG")
+        await refused(
+            sim.act("messages", { profileId: "p-an", image: true, picture: "data:image/png;base64,AAAA" }),
+            "PICTURE_REFUSED",
+        )
+        await refused(sim.act("messages", { profileId: "p-an", text: "a", colour: "red" }), "INPUT_INVALID")
         await sim.close()
     })
 })
@@ -124,7 +125,7 @@ describe("the other actions", () => {
                 },
             },
         ])
-        await refused(sim.act("press", { buttonId: "9.0.0" }))
+        await refused(sim.act("press", { buttonId: "9.0.0" }), "BUTTON_MISSING")
         await sim.close()
     })
 
@@ -133,7 +134,7 @@ describe("the other actions", () => {
         const reply_markup = { inline_keyboard: [[{ text: "a", url: "https://example.test" }]] }
         await bot.call("sendMessage", { chat_id, text: "a", reply_markup })
 
-        await refused(sim.act("press", { buttonId: "4.0.0" }))
+        await refused(sim.act("press", { buttonId: "4.0.0" }), "BUTTON_SILENT")
         await sim.close()
     })
 })
@@ -154,8 +155,8 @@ describe("starting, blocking and membership", () => {
         const { sim } = await build()
         await sim.act("block", { profileId: "p-an" })
         expect((await sim.act("block", { profileId: "p-an" })).result).toMatchObject({ skipped: "unchanged" })
-        await refused(sim.act("messages", { profileId: "p-an", text: "a" }))
-        await refused(sim.act("block", { profileId: "p-chi" }))
+        await refused(sim.act("messages", { profileId: "p-an", text: "a" }), "BOT_BLOCKED")
+        await refused(sim.act("block", { profileId: "p-chi" }), "NOT_STARTED")
 
         const { deliveryIds } = await sim.act("start", { profileId: "p-an" })
 
@@ -190,7 +191,7 @@ describe("starting, blocking and membership", () => {
             { my_chat_member: { old_chat_member: { status: "left" }, new_chat_member: { status: "member" } } },
             { message: { new_chat_members: [{ is_bot: true, id: 7_000_000_001 }] } },
         ])
-        await refused(sim.act("membership", { groupId: "1", profileId: "p-an" }))
+        await refused(sim.act("membership", { groupId: "1", profileId: "p-an" }), "GROUP_MISSING")
         await sim.close()
     })
 })
