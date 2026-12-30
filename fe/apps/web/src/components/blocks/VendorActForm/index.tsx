@@ -15,6 +15,8 @@ type VendorActFormProps = {
      * belong to a record stand on its row.
      */
     readonly only?: ReadonlyArray<string>
+    /** Beside a staff app no people stand, so a job of the short list asks for its person in the form. */
+    readonly asksWho?: boolean
 }
 
 /** Doing one thing at a simulated vendor as an invented person. */
@@ -44,7 +46,7 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
                         ? act.slot
                         : mapSlot(act.slot, (form) => ({
                               ...form,
-                              person: null,
+                              person: props.asksWho === true ? form.person : null,
                               // a job a row asked for joins the list while it is open
                               actions: form.actions.filter(
                                   (each) => only.includes(each.id) || each.id === form.actionId,
