@@ -22,7 +22,7 @@ const CENTS = 100
 const SCORE = "8"
 
 /** The app is written in English wherever the site is read from. */
-const FORMAT = createFormatter({ locale: "en-GB", timeZone: "Asia/Ho_Chi_Minh" })
+const FORMAT = createFormatter({ locale: "en-US", timeZone: "Asia/Ho_Chi_Minh" })
 
 const TONES: Readonly<Record<BookingStateStatus, BadgeTone>> = {
     new: "success",
@@ -52,6 +52,15 @@ const reservationOf = (raw: BookingRawReservation): BookingStateReservation => {
         arrival: day(arrival),
         departure: day(departure),
         stay: `${shortDay(arrival)} - ${shortDay(departure)}`,
+        arrivalDay: arrival.slice(0, 10),
+        departureDay: departure.slice(0, 10),
+        arrivalLong: FORMAT.dateTime(new Date(arrival), {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+        }),
+        range: `${shortDay(arrival)} - ${shortDay(departure)}, ${departure.slice(0, 4)}`,
         total: FORMAT.number((nightly * nights) / CENTS, {
             style: "currency",
             currency: "VND",
@@ -65,9 +74,17 @@ const messageOf = (raw: BookingRawMessage): BookingStateMessage => ({
     id: raw.id,
     from: raw.from,
     text: raw.text,
-    time: FORMAT.dateTime(new Date(raw.at), { hour: "2-digit", minute: "2-digit" }),
+    time: FORMAT.dateTime(new Date(raw.at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+    date: shortDay(raw.at),
+    at: raw.at,
     isRedacted: raw.isRedacted,
 })
+
+/** The word the app puts on a score out of ten. */
+const wordOf = (score: number): "awesome" | "good" | "fair" => {
+    if (score >= 9) return "awesome"
+    return score >= 7 ? "good" : "fair"
+}
 
 const dataOf = (raw: BookingProperty): BookingStateData => ({
     reservations: raw.reservations.map((each) => reservationOf(each)),
@@ -81,6 +98,8 @@ const dataOf = (raw: BookingProperty): BookingStateData => ({
         createdAt: each.createdAt,
         createdDay: day(each.createdAt),
         score: each.score,
+        scoreText: FORMAT.number(each.score, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+        word: wordOf(each.score),
         words: each.content,
         reply: each.reply,
     })),

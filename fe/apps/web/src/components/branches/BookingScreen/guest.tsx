@@ -1,14 +1,53 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { PhoneFace } from "@/components/leaves/PhoneFace"
+import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import type { BookingStateData, BookingStateReservation, DeskSkinProps, DeskWords } from "@/modules/types"
 import { BookingBack, BookingOff, BookingScreen } from "./chrome"
 import { BOOKING_UI } from "./classNames"
+import { BookingComposer } from "./composer"
 import { BookingThread } from "./thread"
-import { bookingData, bookingSay } from "./words"
-import type { BookingStateData, BookingStateReservation, DeskSkinProps, DeskWords } from "@/modules/types"
+import { bookingData, bookingInitials, bookingSay } from "./words"
 
 type GuestProps = DeskSkinProps
 
 type BookingGuestSideProps = DeskSkinProps
+
+type ThreadRowProps = {
+    readonly view: GuestProps
+    readonly data: BookingStateData
+    readonly stay: BookingStateReservation
+    readonly say: DeskWords
+}
+
+/** One stay of the played guest, with the property's photo and the last thing said. */
+const ThreadRow = ({ view, data, stay, say }: ThreadRowProps): ReactElement => {
+    const last = data.conversations.find((each) => each.reservationId === stay.id)?.messages.at(-1)
+    const isCancelled = stay.status === "cancelled"
+    const open = (): void => {
+        view.on.openKind("guest")
+        view.on.openRow(stay.id)
+    }
+    return (
+        <Fragment reason="external: the simulated vendor's app">
+            <button type="button" className={BOOKING_UI.row} onClick={open}>
+                <PhoneFace initials={bookingInitials(view.props.desk.organization)} size={48} />
+                <span className={BOOKING_UI.grow}>
+                    <b>{view.props.desk.organization}</b>
+                    <span className={BOOKING_UI.muted}>
+                        {stay.stay}{" "}
+                        <span data-tone={isCancelled ? "danger" : "success"}>
+                            {say(isCancelled ? "status.cancelled" : "confirmed")}
+                        </span>
+                    </span>
+                    <span className={BOOKING_UI.muted}>{last?.text ?? say("messageProperty")}</span>
+                </span>
+                {last?.from === "property" ? <i className={BOOKING_UI.dot} /> : null}
+                <PhoneGlyph name="booking/forward" />
+            </button>
+        </Fragment>
+    )
+}
 
 type ThreadsProps = {
     readonly view: GuestProps
@@ -19,11 +58,11 @@ type ThreadsProps = {
 /** The threads of the played guest, one per stay. */
 const Threads = ({ view, data, say }: ThreadsProps): ReactElement => {
     const mine = (data?.reservations ?? []).filter((each) => each.profileId === view.props.playedId).toReversed()
-    const lastOf = (id: string) => data?.conversations.find((each) => each.reservationId === id)?.messages.at(-1)
     return (
         <Fragment reason="external: the simulated vendor's app">
             <BookingScreen
                 title={say("messages")}
+                look="guest"
                 tabs={
                     <div className={BOOKING_UI.tabs}>
                         <span className={BOOKING_UI.tab} aria-current="page">
@@ -34,67 +73,22 @@ const Threads = ({ view, data, say }: ThreadsProps): ReactElement => {
                 }
                 body={
                     <>
+                        <div className={BOOKING_UI.intro}>
+                            <b>{say("messageProperty")}</b>
+                            <span>{say("hostAnswers")}</span>
+                        </div>
                         {mine.length === 0 ? <p className={BOOKING_UI.empty}>{say("empty.messages")}</p> : null}
-                        {mine.map((each) => (
-                            <button
-                                key={each.id}
-                                type="button"
-                                className={BOOKING_UI.row}
-                                onClick={() => {
-                                    view.on.openKind("guest")
-                                    view.on.openRow(each.id)
-                                }}
-                            >
-                                <span className={BOOKING_UI.grow}>
-                                    <b>{view.props.desk.organization}</b>
-                                    <span className={BOOKING_UI.muted}>
-                                        {lastOf(each.id)?.text ?? say("messageProperty")}
-                                    </span>
-                                    <span className={BOOKING_UI.muted}>{each.stay}</span>
-                                </span>
-                            </button>
-                        ))}
+                        {data === null
+                            ? null
+                            : mine.map((each) => (
+                                  <ThreadRow key={each.id} view={view} data={data} stay={each} say={say} />
+                              ))}
                     </>
                 }
             />
         </Fragment>
     )
 }
-
-type ComposerProps = {
-    readonly view: GuestProps
-    readonly reservation: BookingStateReservation
-    readonly say: DeskWords
-}
-
-/** Where the guest writes to the property. */
-const Composer = ({ view, reservation, say }: ComposerProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <form
-            className={BOOKING_UI.composer}
-            onSubmit={(event) => {
-                event.preventDefault()
-                const form = event.currentTarget
-                const value = new FormData(form).get("text")
-                const text = typeof value === "string" ? value.trim() : ""
-                if (text === "") return
-                form.reset()
-                void view.on.submit({ action: "messages", body: { reservationId: reservation.id, text } })
-            }}
-        >
-            <input
-                className={BOOKING_UI.input}
-                name="text"
-                aria-label={say("write")}
-                placeholder={say("write")}
-                autoComplete="off"
-            />
-            <button type="submit" className={BOOKING_UI.button} disabled={view.props.isPending}>
-                {say("send")}
-            </button>
-        </form>
-    </Fragment>
-)
 
 /** The guest's side: the threads with the property, and writing in one. */
 export const BookingGuestSide = (props: BookingGuestSideProps): ReactElement => {
@@ -104,14 +98,35 @@ export const BookingGuestSide = (props: BookingGuestSideProps): ReactElement => 
     if (reservation === undefined) return <Threads view={props} data={data} say={say} />
     const state = reservation.status === "cancelled" ? say("status.cancelled") : say("confirmed")
     const talk = data?.conversations.find((each) => each.reservationId === reservation.id)
+    const send = (text: string): void => {
+        void props.on.submit({ action: "messages", body: { reservationId: reservation.id, text } })
+    }
     return (
         <Fragment reason="external: the simulated vendor's app">
             <BookingScreen
                 title={props.props.desk.organization}
                 under={`${reservation.stay} · ${state}`}
-                left={<BookingBack label={say("back")} onPress={props.on.back} />}
-                body={<BookingThread messages={talk?.messages ?? []} side="guest" say={say} />}
-                foot={<Composer view={props} reservation={reservation} say={say} />}
+                look="guest"
+                left={<BookingBack label="" onPress={props.on.back} />}
+                body={
+                    <>
+                        <p className={BOOKING_UI.stamp}>{say("today")}</p>
+                        <BookingThread
+                            messages={talk?.messages ?? []}
+                            side="guest"
+                            other={props.props.desk.organization}
+                            say={say}
+                        />
+                    </>
+                }
+                foot={
+                    <BookingComposer
+                        placeholder={say("write")}
+                        send={say("send")}
+                        isPending={props.props.isPending}
+                        onSend={send}
+                    />
+                }
             />
         </Fragment>
     )

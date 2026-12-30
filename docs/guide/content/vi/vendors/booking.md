@@ -66,7 +66,7 @@ Với `oauth`, bản giả lập gửi `grant_type=client_credentials` cùng hai
 
 ## Preview
 
-Mở **Booking.com**, tab **Preview**: app khách sạn trong khung điện thoại, và phía **Khách** ở nút chuyển. Cột bên có nút đặt phòng; đổi số đêm, huỷ, viết đánh giá và duyệt câu trả lời nằm ở mục **Việc khác** của đơn hay đánh giá đang mở. Trả lời khách và trả lời đánh giá là việc của ứng dụng bạn đang thử, qua lời gọi. Mục bị làm mờ là mục chưa có trong bản mô phỏng.
+Mở **Booking.com**, tab **Preview**: app khách sạn trong khung điện thoại, và phía **Khách** ở nút chuyển. Cột bên có nút đặt phòng; đổi số đêm, huỷ, viết đánh giá và duyệt câu trả lời nằm ở mục **Việc khác** của đơn hay đánh giá đang mở. Ứng dụng bạn đang thử trả lời qua lời gọi; người của chỗ nghỉ cũng nhắn khách hay trả lời đánh giá ngay trên điện thoại, và ứng dụng đọc lại được. Mục bị làm mờ là mục chưa có trong bản mô phỏng.
 
 ## Hành động
 
@@ -81,6 +81,8 @@ Script gọi `POST /_sim/booking/<tên>`:
 | `flag-phishing` | `{"messageId"}`                                                     | Tin bị gắn cờ lừa đảo và bị xoá nội dung   |
 | `reviews`       | `{"reservationId", "score", "headline"?, "positive"?, "negative"?}` | Khách đánh giá                        |
 | `approve-reply` | `{"reviewId"}`                                                      | Câu trả lời của chỗ nghỉ được duyệt   |
+| `answer-guest`  | `{"reservationId", "text"}`                                        | Người của chỗ nghỉ nhắn tay trong app |
+| `answer-review` | `{"reviewId", "text"}`                                              | Người của chỗ nghỉ trả lời đánh giá   |
 
 ## Nguồn của từng phần
 
@@ -98,7 +100,8 @@ Tài liệu không nói hoặc tự mâu thuẫn ở các điểm sau, api-sim c
 - Lịch gửi lại thông báo (sau 1, 5 và 30 phút) và thời gian chờ 10 giây.
 - Token không được ký thật, không có danh sách khoá để kiểm.
 - Email của khách kết thúc bằng `guest.example.test`.
-- Trên Preview, giá tính bằng VND; ô "Stay-overs" luôn là 0; hai ô "Check-ins" và "Check-outs" đếm mọi đơn chưa huỷ, không theo ngày.
+- Trên Preview, giá tính bằng VND; lịch mở ở ngày hôm nay (giờ Việt Nam), ba ô "Check-ins", "Stay-overs", "Check-outs" đếm đơn chưa huỷ của ngày đang chọn.
+- Tin nhắn và câu trả lời đánh giá gõ tay trên điện thoại: `/messages/latest` trả cả tin của chỗ nghỉ, không gửi thông báo cho tin đó.
 - Form đổi số đêm và viết đánh giá là form của api-sim đặt trong khung app, không phải màn hình của Booking.com.
 
 ## Còn thiếu

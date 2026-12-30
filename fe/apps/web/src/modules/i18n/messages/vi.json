@@ -1450,6 +1450,28 @@
               "label": "Đánh giá"
             }
           }
+        },
+        "answer-guest": {
+          "label": "Khách sạn nhắn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "text": {
+              "label": "Lời nhắn"
+            }
+          }
+        },
+        "answer-review": {
+          "label": "Khách sạn trả lời đánh giá",
+          "fields": {
+            "reviewId": {
+              "label": "Đánh giá"
+            },
+            "text": {
+              "label": "Câu trả lời"
+            }
+          }
         }
       }
     },
@@ -2601,12 +2623,75 @@
           "booking": "Booking.com"
         },
         "failed": "Không làm được: {job}",
-        "notPlayed": "Chưa có trong bản mô phỏng"
+        "notPlayed": "Chưa có trong bản mô phỏng",
+        "search": "Search",
+        "share": "Share",
+        "listView": "List view",
+        "previous": "Previous month",
+        "next": "Next month",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "ago": {
+          "now": "Just now",
+          "minutes": "{count, plural, one {# minute ago} other {# minutes ago}}",
+          "hours": "{count, plural, one {# hour ago} other {# hours ago}}",
+          "days": "{count, plural, one {# day ago} other {# days ago}}"
+        },
+        "nightCount": "{count, plural, one {# night} other {# nights}}",
+        "guestCount": "{count, plural, one {# guest} other {# guests}}",
+        "moves": {
+          "checkin": "Check-in",
+          "stayover": "Stay-over",
+          "checkout": "Check-out"
+        },
+        "months": {
+          "1": "January",
+          "2": "February",
+          "3": "March",
+          "4": "April",
+          "5": "May",
+          "6": "June",
+          "7": "July",
+          "8": "August",
+          "9": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        },
+        "week": {
+          "sun": "Sun",
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat"
+        },
+        "noArrivals": "No guests arriving on this day",
+        "viewUpcoming": "View upcoming bookings",
+        "reservation": "Reservation",
+        "guest": "Guest",
+        "price": "Price",
+        "breakdown": "Commission and price breakdown",
+        "messagesTab": "Messages",
+        "attach": "Attach",
+        "templates": "Message templates",
+        "reviewScore": "Review Score",
+        "words": {
+          "awesome": "Awesome",
+          "good": "Good",
+          "fair": "Fair"
+        },
+        "viewReservation": "View Reservation Details",
+        "replyHint": "Write your reply",
+        "replyChecked": "Replies are checked before they appear.",
+        "sendReply": "Send reply",
+        "hostAnswers": "Your host or the staff at the property can answer any questions you have about your upcoming trip"
       }
     },
     "sides": {
       "booking": {
-        "label": "Bên nào",
+        "label": "Xem phía",
         "hotel": "Khách sạn",
         "guest": "Khách",
         "book": "Khách đặt phòng"

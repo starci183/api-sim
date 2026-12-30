@@ -50,7 +50,7 @@ export const BookingForm = (props: BookingFormProps): ReactElement => {
                         }}
                     >
                         {form?.rows.flat().map((field) => (
-                            <label key={field.name} className={BOOKING_UI.field}>
+                            <label key={field.name} className={BOOKING_UI.label}>
                                 {field.label}
                                 <Control field={field} onChange={(value) => props.on.change(field.name, value)} />
                                 {field.error === "" ? null : <span className={BOOKING_UI.error}>{field.error}</span>}

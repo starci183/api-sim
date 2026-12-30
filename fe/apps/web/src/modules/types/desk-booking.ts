@@ -19,6 +19,12 @@ export interface BookingStateReservation {
     readonly departure: string
     /** The first and the last day, short. */
     readonly stay: string
+    /** The two days as `YYYY-MM-DD`, to lay them on the calendar. */
+    readonly arrivalDay: string
+    readonly departureDay: string
+    /** The arrival written in full, and both days with the year. */
+    readonly arrivalLong: string
+    readonly range: string
     readonly total: string
 }
 
@@ -27,8 +33,11 @@ export interface BookingStateMessage {
     readonly id: string
     readonly from: "guest" | "property"
     readonly text: string
-    /** The time it was written. */
+    /** The time it was written, and its day, short. */
     readonly time: string
+    readonly date: string
+    /** When, to order by and to say how long ago. */
+    readonly at: string
     readonly isRedacted: boolean
 }
 
@@ -59,6 +68,9 @@ export interface BookingStateReview {
     readonly createdAt: string
     readonly createdDay: string
     readonly score: number
+    /** The score with one decimal, and the word the app puts on it. */
+    readonly scoreText: string
+    readonly word: "awesome" | "good" | "fair"
     /** Null for a review with a score only. */
     readonly words: BookingStateWords | null
     readonly reply: BookingStateReply | null

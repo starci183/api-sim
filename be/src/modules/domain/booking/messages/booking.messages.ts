@@ -11,6 +11,7 @@ const SEED: Readonly<Record<string, string>> = {
     "seed.reviewNegative": "Vòi sen hơi yếu.",
     "seed.flagged": "Tin nhắn mẫu bị đánh dấu lừa đảo.",
     "example.message": "Khách sạn có chỗ đậu xe không?",
+    "example.answer": "Dạ được ạ, lễ tân trực suốt đêm.",
     "example.review": "Phòng sạch, vị trí thuận tiện.",
 }
 

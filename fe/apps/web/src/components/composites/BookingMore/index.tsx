@@ -1,6 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BookingFoot, BookingOff, bookingSay, BookingScreen, BOOKING_UI } from "@/components/branches/BookingScreen"
+import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
 import type { DeskSkinProps } from "@/modules/types"
 
 type BookingMoreProps = DeskSkinProps
@@ -8,6 +9,11 @@ type BookingMoreProps = DeskSkinProps
 /** The menu: the guest reviews are reached from here. */
 export const BookingMore = (props: BookingMoreProps): ReactElement => {
     const say = bookingSay(props.props.desk)
+    const rows = [
+        { id: "performance", glyph: "booking/chart" },
+        { id: "availability", glyph: "booking/availability" },
+        { id: "service", glyph: "booking/messages" },
+    ] as const
     return (
         <Fragment reason="external: the simulated vendor's app">
             <BookingScreen
@@ -16,12 +22,20 @@ export const BookingMore = (props: BookingMoreProps): ReactElement => {
                 foot={<BookingFoot view={props.props} actions={props.on} current="more" />}
                 body={
                     <>
-                        <button type="button" className={BOOKING_UI.row} onClick={() => props.on.openKind("reviews")}>
-                            <b>{say("kinds.reviews")}</b>
+                        <button type="button" className={BOOKING_UI.menu} onClick={() => props.on.openKind("reviews")}>
+                            <PhoneGlyph name="booking/reviews" />
+                            <span>{say("kinds.reviews")}</span>
+                            <PhoneGlyph name="booking/forward" />
                         </button>
-                        <BookingOff label={say("performance")} notice={say("notPlayed")} look="row" />
-                        <BookingOff label={say("availability")} notice={say("notPlayed")} look="row" />
-                        <BookingOff label={say("service")} notice={say("notPlayed")} look="row" />
+                        {rows.map((row) => (
+                            <BookingOff
+                                key={row.id}
+                                label={say(row.id)}
+                                notice={say("notPlayed")}
+                                look="row"
+                                glyph={row.glyph}
+                            />
+                        ))}
                     </>
                 }
             />

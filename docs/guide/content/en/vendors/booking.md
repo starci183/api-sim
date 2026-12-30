@@ -66,7 +66,7 @@ With `oauth`, the simulator posts `grant_type=client_credentials` with the two n
 
 ## Preview
 
-Open **Booking.com**, tab **Preview**: the hotel app in a phone, and the **Guest** side on the switch. The side column books a room; changing the nights, cancelling, reviewing and approving a reply stand under **Other jobs** for the open booking or review. Answering a guest or a review is the work of the app you are testing, through its calls. A greyed entry is not in the simulation.
+Open **Booking.com**, tab **Preview**: the hotel app in a phone, and the **Guest** side on the switch. The side column books a room; changing the nights, cancelling, reviewing and approving a reply stand under **Other jobs** for the open booking or review. The app you are testing answers through its calls; a person of the property can also write to a guest or reply to a review on the phone, and your app reads that back. A greyed entry is not in the simulation.
 
 ## Actions
 
@@ -81,6 +81,8 @@ Scripts use `POST /_sim/booking/<name>`:
 | `flag-phishing` | `{"messageId"}`                                             | A message is flagged and loses its words |
 | `reviews`       | `{"reservationId", "score", "headline"?, "positive"?, "negative"?}` | A guest reviews               |
 | `approve-reply` | `{"reviewId"}`                                              | The property's reply is approved      |
+| `answer-guest`  | `{"reservationId", "text"}`                                 | The property writes by hand in the app |
+| `answer-review` | `{"reviewId", "text"}`                                      | The property replies to a review      |
 
 ## Where each part comes from
 
@@ -98,7 +100,8 @@ The documentation is silent or disagrees with itself here, and api-sim picks one
 - The retries of a notification (after 1, 5 and 30 minutes) and its time limit of 10 seconds.
 - The token is not really signed, and there is no key list for it.
 - A guest's e-mail address ends in `guest.example.test`.
-- On Preview prices are in VND; "Stay-overs" is always 0; "Check-ins" and "Check-outs" count every booking that is not cancelled, whatever its day.
+- On Preview prices are in VND; the calendar opens on today (Vietnam time) and "Check-ins", "Stay-overs" and "Check-outs" count the bookings of the chosen day that are not cancelled.
+- A message or a review reply typed on the phone: `/messages/latest` holds what the property wrote too, and no notification is sent for it.
 - The forms for changing the nights and for reviewing are api-sim\'s own inside the frame of the app, not screens of Booking.com.
 
 ## Missing

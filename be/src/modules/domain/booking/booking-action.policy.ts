@@ -4,6 +4,7 @@ import type { BookingConversation, BookingMessage, BookingReservation } from "./
 import { BOOKING_MESSAGES } from "./messages/booking.messages"
 import { bookingDayAfter } from "./booking-date.policy"
 import { bookingMessageEvent, bookingPhishingEvent } from "./booking-event.policy"
+import { isBookingOpen } from "./booking-window.policy"
 import { bookingInput, bookingRefused } from "./booking-input.policy"
 import { bookingQueueUp, bookingStay } from "./booking-stay.policy"
 import {
@@ -12,6 +13,8 @@ import {
     bookingCancelSchema,
     bookingChangeSchema,
     bookingFlagSchema,
+    bookingGuestAnswerSchema,
+    bookingReviewAnswerSchema,
     bookingMessageSchema,
     bookingReviewSchema,
 } from "./booking.schema"
@@ -147,6 +150,42 @@ const approve = (input: unknown, context: Context) => {
     return { deliveryIds: [], result: found }
 }
 
+/** A person of the property writes by hand, in the hotel app; the app under test reads it as any other message. */
+const answerGuest = (input: unknown, context: Context) => {
+    const shape = '{"reservationId": text, "text": text}'
+    const { reservationId, text } = bookingInput(input, bookingGuestAnswerSchema, shape)
+    const reservation = reservationIn(context, reservationId)
+    const conversation = conversationIn(context, reservationId)
+    if (!isBookingOpen(reservation, conversation, context.now())) throw bookingRefused("The conversation is read only.")
+    const message: BookingMessage = {
+        id: `c0de${context.randomHex(4)}-0000-4000-8000-${context.randomHex(12)}`,
+        from: "property",
+        type: "free_text",
+        text,
+        at: context.now().toISOString(),
+        isRedacted: false,
+        topic: null,
+        // guess: whether `/messages/latest` holds what the property wrote in its own app is not documented
+        isQueued: true,
+        deliveryId: null,
+    }
+    conversation.messages.push(message)
+    return { deliveryIds: [], result: message }
+}
+
+/** A person of the property replies to a review by hand; the reply waits for Booking.com's check. */
+const answerReview = (input: unknown, context: Context) => {
+    const { reviewId, text } = bookingInput(input, bookingReviewAnswerSchema, '{"reviewId": text, "text": text}')
+    const found = context.state.reviews.find(({ id }) => id === reviewId)
+    if (!found) throw bookingRefused("There is no review with this id.")
+    if (found.content === null) throw bookingRefused("A review with scores only cannot be answered.")
+    if (found.reply) throw bookingRefused("This review has a reply already.")
+    const at = context.now().toISOString()
+    found.reply = { text, at, isApproved: false }
+    found.changedAt = at
+    return { deliveryIds: [], result: found }
+}
+
 /** What the person at the screen does at Booking.com. */
 export const BOOKING_ACTIONS: ReadonlyArray<SimulationAction<BookingStore>> = [
     {
@@ -197,5 +236,19 @@ export const BOOKING_ACTIONS: ReadonlyArray<SimulationAction<BookingStore>> = [
         input: bookingApproveSchema,
         example: { reviewId: "the id of a review with a reply" },
         run: approve,
+    },
+    {
+        name: "answer-guest",
+        summary: "A person of the property writes to the guest in the hotel app.",
+        input: bookingGuestAnswerSchema,
+        example: { reservationId: "4100200300", text: BOOKING_MESSAGES.vi["example.answer"] ?? "" },
+        run: answerGuest,
+    },
+    {
+        name: "answer-review",
+        summary: "A person of the property replies to a review in the hotel app.",
+        input: bookingReviewAnswerSchema,
+        example: { reviewId: "the id of a review with words", text: BOOKING_MESSAGES.vi["example.answer"] ?? "" },
+        run: answerReview,
     },
 ]

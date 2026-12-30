@@ -122,3 +122,34 @@ export interface BookingApproveBody {
 export const bookingApproveSchema: BookingReader<BookingApproveBody> = z.strictObject({
     reviewId: id.meta({ description: "The review whose reply is approved.", "x-sim-source": "reviews" }),
 })
+
+/** The read body of `answer-guest`. */
+export interface BookingGuestAnswerBody {
+    /** In which conversation. */
+    readonly reservationId: string
+    /** The words. */
+    readonly text: string
+}
+
+/** The body of `answer-guest`. */
+export const bookingGuestAnswerSchema: BookingReader<BookingGuestAnswerBody> = z.strictObject({
+    reservationId: id.meta({
+        description: "The reservation the property writes about.",
+        "x-sim-source": "reservations",
+    }),
+    text: words.min(1).meta({ description: "The words." }),
+})
+
+/** The read body of `answer-review`. */
+export interface BookingReviewAnswerBody {
+    /** Which review. */
+    readonly reviewId: string
+    /** The reply. */
+    readonly text: string
+}
+
+/** The body of `answer-review`. */
+export const bookingReviewAnswerSchema: BookingReader<BookingReviewAnswerBody> = z.strictObject({
+    reviewId: id.meta({ description: "The review the property replies to.", "x-sim-source": "reviews" }),
+    text: words.min(1).meta({ description: "The reply." }),
+})

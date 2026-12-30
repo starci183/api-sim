@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useCurrentProfile, usePhoneWorld, useVendorAct } from "@/hooks/sim"
+import { useCurrentProfile, usePhoneWorld, useSimulatedNow, useVendorAct } from "@/hooks/sim"
 import { useDeskPickStore } from "@/hooks/zustand/desk-pick"
 import { useDeskPlaceStore } from "@/hooks/zustand/desk-place"
 import type { VendorId } from "@/modules/config"
@@ -29,9 +29,12 @@ export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined, start
     const world = usePhoneWorld(vendor, true)
     const pick = useDeskPickStore((state) => state.pick)
     const { profile } = useCurrentProfile()
+    const moment = useSimulatedNow()
     const key = `${vendor}:${start ?? ""}`
     const kept = useDeskPlaceStore((state) => state.places[key])
     const keep = useDeskPlaceStore((state) => state.keep)
+    const held = useDeskPlaceStore((state) => state.kept[key])
+    const hold = useDeskPlaceStore((state) => state.hold)
     const place = kept ?? startPlace(start ?? skin?.start)
     const setPlace = (move: (was: DeskPlace) => DeskPlace): void =>
         keep(key, move(useDeskPlaceStore.getState().places[key] ?? place))
@@ -59,8 +62,11 @@ export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined, start
                       newRowIds: desk.newRowIds,
                       isPending: desk.isPending || act.isPending,
                       failed: desk.failed,
+                      moment,
+                      kept: held ?? {},
                   },
         on: {
+            keep: (name, value) => hold(key, name, value),
             go: (pageId) => setPlace((was) => goToPage(was, pageId)),
             openKind: (kindId) => setPlace((was) => openKind(was, kindId)),
             openRow: (rowId) => setPlace((was) => openRow(was, rowId)),

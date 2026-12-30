@@ -71,3 +71,48 @@ describe("what a guest does at Booking.com", () => {
         await sim.close()
     })
 })
+
+describe("what a person of the property does by hand in the hotel app", () => {
+    it("writes to the guest, and the app under test finds the message in the queue", async () => {
+        const sim = await bookingSim()
+        await sim.act("book", { profileId: "p-dung" })
+
+        await sim.act("answer-guest", { reservationId: "4100200301", text: "Good evening." })
+
+        expect(memberOf(sim.state, "conversations", -1, "messages", 0)).toMatchObject({
+            from: "property",
+            text: "Good evening.",
+            isQueued: true,
+        })
+        await sim.close()
+    })
+
+    it("replies to a review once, and the reply waits for the check", async () => {
+        const sim = await bookingSim()
+        await sim.act("book", { profileId: "p-dung" })
+        await sim.act("reviews", { reservationId: "4100200301", score: 9, headline: "Good stay" })
+        const reviewId = String(memberOf(sim.state, "reviews", -1, "id"))
+
+        await sim.act("answer-review", { reviewId, text: "Thank you." })
+
+        expect(memberOf(sim.state, "reviews", -1, "reply")).toMatchObject({ text: "Thank you.", isApproved: false })
+        await expect(sim.act("answer-review", { reviewId, text: "Once more." })).rejects.toThrow()
+        await sim.close()
+    })
+
+    it("cannot answer what is not there or a score without words", async () => {
+        const sim = await bookingSim()
+        await sim.act("book", { profileId: "p-dung" })
+        await sim.act("reviews", { reservationId: "4100200301", score: 7 })
+        const reviewId = String(memberOf(sim.state, "reviews", -1, "id"))
+
+        const refused = await Promise.allSettled([
+            sim.act("answer-review", { reviewId, text: "Thank you." }),
+            sim.act("answer-review", { reviewId: "nothing", text: "Thank you." }),
+            sim.act("answer-guest", { reservationId: "1", text: "Hello." }),
+        ])
+
+        expect(refused.map(({ status }) => status)).toEqual(["rejected", "rejected", "rejected"])
+        await sim.close()
+    })
+})

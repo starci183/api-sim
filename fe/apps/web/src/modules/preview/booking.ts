@@ -12,7 +12,7 @@ const readSide = async (side: "hotel" | "guest"): Promise<PreviewFilling> => {
     return {
         vendor: "booking",
         screens: {
-            title: sides(side),
+            title: sides("label"),
             label: sides("label"),
             current: side,
             items: [

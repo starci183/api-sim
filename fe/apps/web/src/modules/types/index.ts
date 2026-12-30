@@ -128,6 +128,7 @@ export type {
     BookingStateData,
     BookingStateMessage,
     BookingStateReservation,
+    BookingStateReview,
     BookingStateStatus,
 } from "./desk-booking"
 export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
