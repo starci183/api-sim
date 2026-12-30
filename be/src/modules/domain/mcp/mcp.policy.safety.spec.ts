@@ -1,6 +1,7 @@
 import { Test } from "@nestjs/testing"
 import { startModule, stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
-import { MCP_VENDORS, mcpProviders } from "@tests/fixtures/builders/mcp.builder"
+import { MCP_VENDORS, mcpClient, mcpProviders } from "@tests/fixtures/builders/mcp.builder"
+import { SECRET_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import {
     ControlActionService,
@@ -119,5 +120,31 @@ describe("the answers behind the pages of one shop", () => {
             expect([first.includes(`ALPHA ${said}`), second.includes(`BETA ${said}`)]).toEqual([true, true])
         expect(["BETA", SECOND, "Quan Thu Hai"].filter((word) => first.includes(word))).toEqual([])
         expect(["ALPHA", FIRST, "Tiem Mau"].filter((word) => second.includes(word))).toEqual([])
+    })
+})
+
+describe("a secret somebody typed in for a shop", () => {
+    it("is told by no tool, only whether it is set", async () => {
+        const secret = "typed-in-secret-WXYZ"
+        const vendor = simulationVendor({ account: SECRET_ACCOUNT })
+        const moduleRef = await Test.createTestingModule({ providers: mcpProviders([vendor]) }).compile()
+        const { call } = await mcpClient(moduleRef)
+        const places = { sample: { fields: { apiKeySecret: secret } } }
+
+        const set = await call("update_shop", { shop: FIRST, places })
+        const refused = await call("update_shop", {
+            shop: FIRST,
+            places: { sample: { fields: { propertyId: secret } } },
+        })
+        const read = await Promise.all([
+            call("list_shops", {}),
+            call("list_vendors", {}),
+            call("get_vendor", { vendor: "sample" }),
+            call("read_log", {}),
+        ])
+
+        expect([set.isError, refused.isError]).toEqual([false, true])
+        expect(set.text).toContain('"apiKeySecret":true')
+        expect([set, refused, ...read].filter(({ text }) => text.includes("WXYZ"))).toEqual([])
     })
 })

@@ -44,6 +44,8 @@ Các nơi gồm `facebook` (kèm Instagram), `zalo`, `tiktok`, `google`, `telegr
 
 Hãng được thêm về sau giữ tài khoản của cửa hàng trong `places.<mã hãng>`: tên, những gì hãng đó cho khách thấy, và trong `fields` là cách hãng gọi tài khoản, như mã khách sạn hay tên miền của cửa hàng. `accountForm` trong `GET /_sim/vendors` cho biết mỗi hãng có những mục nào; hãng không có thì là `null`. Giá trị ban đầu được tạo từ `id` của cửa hàng, đặt lại dữ liệu vẫn giữ những gì bạn đã sửa, và tệp dữ liệu cũng có `places` như vậy trong từng cửa hàng.
 
+Có mục là bí mật (`isSecret` trong `accountForm`), ví dụ API Key Secret của một phần mềm đặt phòng. Bạn đặt nó như mọi mục khác, gửi chuỗi rỗng thì xóa, nhưng không nơi nào cho xem lại: cửa hàng chỉ cho biết trong `secrets` là đã đặt hay chưa, nhật ký và tệp tải về đều không có nó. Giá trị nằm trong thư mục dữ liệu của api-sim và không được mã hóa, giống mọi khóa khác ở đây, nên hãy ưu tiên khóa thử hơn khóa thật.
+
 Ảnh là một `data:` URL của tệp PNG, JPEG hoặc WebP: tối đa 1 MB, mỗi cạnh từ 16 đến 4096 điểm ảnh. api-sim xem nội dung tệp chứ không xem tên. SVG và địa chỉ ảnh trên mạng bị từ chối.
 
 ## Tệp dữ liệu

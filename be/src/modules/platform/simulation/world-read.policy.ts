@@ -12,10 +12,11 @@ import type {
 } from "@modules/platform/simulation-vendor"
 import { readShopPicture, type ShopPicture } from "./shop-picture.policy"
 import { shopPhone } from "./shop-input.policy"
-import { accountVendors, plainPlace, shownOf } from "./shop-places.policy"
+import { accountVendors, openValues, plainPlace, shownOf } from "./shop-places.policy"
+import { givenSecrets } from "./shop-secrets.policy"
 import { accountsOf, holderOf, madeBankAccount, plainAccount, plainProfile } from "./shop.policy"
 import type { GivenConnection, GivenSettings } from "./simulation-store.service"
-import type { LoadedWorld, WorldShop } from "./simulation-runtime.contracts"
+import type { LoadedWorld, StoredSecrets, WorldShop } from "./simulation-runtime.contracts"
 import { fileProblems } from "./world-check.policy"
 import { schemaProblems, type WorldProblem } from "./world-problem.policy"
 import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileProfile, WorldFileShop } from "./world.contracts"
@@ -37,6 +38,8 @@ export interface ReadWorld {
     readonly pictures: ReadonlyArray<NamedPicture>
     /** The keys the file brings, by vendor and connection. */
     readonly given: GivenSettings
+    /** The secrets of accounts the file brings, by shop. */
+    readonly secrets: StoredSecrets
 }
 
 /** The world of a file, or every mistake it has. */
@@ -93,7 +96,10 @@ const placesOf = (
             const { fields } = plainPlace(vendor, shop.id, shop.name)
             return [
                 vendor.id,
-                { ...shownOf(vendor.form, profileAt(shop, own, ids)), fields: { ...fields, ...own.fields } },
+                {
+                    ...shownOf(vendor.form, profileAt(shop, own, ids)),
+                    fields: { ...fields, ...openValues(vendor.form, own.fields ?? {}) },
+                },
             ]
         }),
     )
@@ -242,6 +248,7 @@ export const readWorld = (
             },
             pictures: pictures.map(({ id, picture }) => ({ id, picture })),
             given: givenOf(file, shops, vendors),
+            secrets: Object.fromEntries(file.shops.map(({ id, places }) => [id, givenSecrets(vendors, places)])),
         },
     }
 }

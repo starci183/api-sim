@@ -9,11 +9,12 @@ export const traitsOf = ({ portOffset, webhook, account }: SimulationVendor): Ve
     accountForm: account
         ? {
               shows: account.shows,
-              fields: account.fields.map(({ key, pattern, refusal, identity }) => ({
-                  key,
-                  pattern: pattern.source,
-                  refusal,
-                  isIdentity: identity === true,
+              fields: account.fields.map((field) => ({
+                  key: field.key,
+                  pattern: field.pattern.source,
+                  refusal: field.refusal,
+                  isIdentity: field.secret !== true && field.identity === true,
+                  isSecret: field.secret === true,
               })),
           }
         : null,

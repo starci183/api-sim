@@ -10,7 +10,6 @@ import { matchRoute, type RouteMatch } from "./route-match.policy"
 import type { SimulationRequest, SimulationResponse, SimulationVendor } from "@modules/platform/simulation-vendor"
 import { PICTURE_PATH, pictureHeaders } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
-import { placeOf } from "./shop-places.policy"
 import { SimulationContextsService } from "./simulation-context.service"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogService } from "./simulation-log.service"
@@ -107,7 +106,7 @@ export class VendorRequestsService {
     private ownerOf(vendor: SimulationVendor, request: SimulationRequest): CallOwner {
         const isOwner = (key: string): boolean => {
             const { state, settings } = this.store.vendor(vendor.id, key)
-            const place = placeOf(this.store.shop(shopOfConnection(key)), vendor.id)
+            const place = this.store.place(vendor.id, shopOfConnection(key))
             return vendor.owns(request, { state, settings, place })
         }
         try {

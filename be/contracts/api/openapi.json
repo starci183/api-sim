@@ -1291,6 +1291,12 @@
           "phone": {
             "type": "string"
           },
+          "secrets": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object"
+          },
           "verified": {
             "type": "boolean"
           }
@@ -1306,7 +1312,8 @@
           "address",
           "followers",
           "verified",
-          "fields"
+          "fields",
+          "secrets"
         ],
         "type": "object"
       },
@@ -1359,6 +1366,9 @@
           "isIdentity": {
             "type": "boolean"
           },
+          "isSecret": {
+            "type": "boolean"
+          },
           "key": {
             "type": "string"
           },
@@ -1373,7 +1383,8 @@
           "key",
           "pattern",
           "refusal",
-          "isIdentity"
+          "isIdentity",
+          "isSecret"
         ],
         "type": "object"
       },

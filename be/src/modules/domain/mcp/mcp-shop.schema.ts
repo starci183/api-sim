@@ -42,7 +42,10 @@ const vendorAccount = z.strictObject({
         .record(z.string().max(ID_MAX), z.string().max(TEXT_MAX))
         .refine((entries) => Object.keys(entries).length <= ENTRIES_MAX)
         .exactOptional()
-        .meta({ description: "What the vendor calls the account, by the keys of accountForm.fields." }),
+        .meta({
+            description:
+                "What the vendor calls the account, by the keys of accountForm.fields. One with isSecret can be set but never read again; an empty text takes it away.",
+        }),
 })
 
 const bankAccount: z.ZodType<BankAccountInput> = z.strictObject({

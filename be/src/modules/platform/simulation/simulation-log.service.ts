@@ -4,7 +4,7 @@ import { InjectIds, type Ids } from "@modules/platform/ids"
 import { InjectSimActivity, type SimActivityService } from "@modules/platform/sim-activity"
 import { lineFrames } from "./activity-frame.policy"
 import { isFailedLine, targetSearchOf } from "./log-filter.policy"
-import { findSecrets, maskHeaders, maskText } from "./masking.policy"
+import { findSecrets, hideHeaders, hideText, maskHeaders, maskText } from "./masking.policy"
 import type { SimulationHeaders } from "@modules/platform/simulation-vendor"
 import type { SimulationLogEntry } from "./simulation-view.contracts"
 import type { ResetChoice } from "./simulation-runtime.contracts"
@@ -76,6 +76,8 @@ export class SimulationLogService {
     /** How many lines each shop has had. */
     private readonly counts = new Map<string, number>()
     private readonly seen = new Set<string>()
+    /** The secrets people typed in, those of before among them: an app may still send an old one. */
+    private readonly hidden = new Set<string>()
     private sequence = 0
 
     constructor(
@@ -90,11 +92,16 @@ export class SimulationLogService {
 
     /** Adds one line and tells those who follow the simulator. */
     add(draft: LogDraft): void {
-        const requestBody = textOf(draft.requestBody, draft.requestHeaders)
-        const responseBody = textOf(draft.responseBody, draft.responseHeaders)
+        const hidden = this.hiddenNow()
+        const requestBody = hideText(textOf(draft.requestBody, draft.requestHeaders), hidden)
+        const responseBody = hideText(textOf(draft.responseBody, draft.responseHeaders), hidden)
+        const requestHeaders = hideHeaders(draft.requestHeaders, hidden)
+        const responseHeaders = hideHeaders(draft.responseHeaders, hidden)
+        const target = hideText(draft.target, hidden)
+        const signedText = draft.signedText === null ? null : hideText(draft.signedText, hidden)
         const secrets = this.secretsOf(
-            [draft.requestHeaders, draft.responseHeaders],
-            [draft.target, requestBody, responseBody, draft.signedText ?? ""],
+            [requestHeaders, responseHeaders],
+            [target, requestBody, responseBody, signedText ?? ""],
         )
         const clean = (text: string): string => maskText(text, secrets).slice(0, BODY_LIMIT)
         this.sequence += 1
@@ -105,13 +112,13 @@ export class SimulationLogService {
             id: this.ids.next(),
             sequence: this.sequence,
             at: this.clock.now().toISOString(),
-            target: clean(draft.target),
-            requestHeaders: maskHeaders(draft.requestHeaders, secrets),
+            target: clean(target),
+            requestHeaders: maskHeaders(requestHeaders, secrets),
             requestBody: clean(requestBody),
-            responseHeaders: maskHeaders(draft.responseHeaders, secrets),
+            responseHeaders: maskHeaders(responseHeaders, secrets),
             responseBody: clean(responseBody),
-            signedText: draft.signedText === null ? null : clean(draft.signedText),
-            ...(draft.note === undefined ? {} : { note: clean(draft.note) }),
+            signedText: signedText === null ? null : clean(signedText),
+            ...(draft.note === undefined ? {} : { note: clean(hideText(draft.note, hidden)) }),
         }
         this.lines.push({ line, inShop })
         if (this.lines.length > CAPACITY) this.lines.shift()
@@ -149,7 +156,8 @@ export class SimulationLogService {
 
     /** A text with every known secret masked, for what is shown outside the log. */
     mask(text: string): string {
-        return maskText(text, this.secretsOf([], [text]))
+        const bare = hideText(text, this.hiddenNow())
+        return maskText(bare, this.secretsOf([], [bare]))
     }
 
     /** The lines a reader asks for. One who asks for a shop gets the numbers of that shop's lines alone, without gaps that tell of others. */
@@ -175,6 +183,12 @@ export class SimulationLogService {
         const entries = query.after === undefined ? matching.slice(-limit) : matching.slice(0, limit)
         const cut = query.after !== undefined && matching.length > entries.length
         return { run: this.run, entries, last: cut ? (entries.at(-1)?.sequence ?? end) : end }
+    }
+
+    /** The secrets of the accounts of every shop, now and before. */
+    private hiddenNow(): Array<string> {
+        for (const secret of this.store.secretValues()) this.hidden.add(secret)
+        return [...this.hidden]
     }
 
     /** The secrets of the settings of every shop at every vendor, those of this exchange, and those seen before. */

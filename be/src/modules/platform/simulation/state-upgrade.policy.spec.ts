@@ -27,6 +27,7 @@ describe("the saved state", () => {
 
         expect(subject.readDocument(old)).toEqual({
             version: 2,
+            secrets: {},
             profiles: [{ id: "p" }],
             shops: [SAMPLE_SHOP],
             world: null,
@@ -42,6 +43,7 @@ describe("the saved state", () => {
             shops: [SAMPLE_SHOP],
             world: null,
             vendors: { sample: { "tiem-mau": vendorRecord() } },
+            secrets: { "tiem-mau": { sample: { apiKeySecret: "typed-in-secret" } } },
         }
 
         expect(subject.readDocument(document)).toEqual(document)
@@ -61,6 +63,7 @@ describe("the saved state", () => {
 
         expect(subject.readDocument(document)).toMatchObject({
             shops: [{ places: {} }],
+            secrets: {},
             world: { shops: [{ shop: { places: {} }, content }] },
         })
     })

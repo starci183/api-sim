@@ -82,9 +82,9 @@ const localeOfSpecs = (): RequestLocale => {
     return locale
 }
 
-/** The providers of the engine with every vendor, and of the MCP server over it. */
-export const mcpProviders = (): Array<Provider> => [
-    ...simulationProviders(SEPAY_VENDOR, { vendors: MCP_VENDORS }),
+/** The providers of the engine with every vendor, or those given, and of the MCP server over it. */
+export const mcpProviders = (vendors: ReadonlyArray<SimulationVendor> = MCP_VENDORS): Array<Provider> => [
+    ...simulationProviders(SEPAY_VENDOR, { vendors }),
     ...(McpServerModule.register({}).providers ?? []),
     ...(McpModule.register({}).providers ?? []),
     ...(ScenariosModule.register({ books: MCP_BOOKS }).providers ?? []),
