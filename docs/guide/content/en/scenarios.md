@@ -8,6 +8,8 @@ A story is something that really happens at a vendor, played step by step: a cus
 2. Choose the speed. 3x shortens the pauses between two people; the time your app is given stays the same.
 3. Press the play button. The phone turns to the customer of that story.
 
+A story across vendors plays on the page you have open: the phone goes from Zalo to the customer's bank app, back to Zalo and on to Google, and **What your app got and sent** shows the webhooks of every vendor in it. The customer pays with the bank chosen in SePay's Preview, or Vietcombank when none is chosen. When it is over, press **Back to the list** to return to the phone of the vendor.
+
 A shop plays one story at a time. Press **Stop** to end it early: what has happened stays in the data.
 
 ## Read the steps
@@ -55,7 +57,7 @@ A story plays to its end even when your app fails. A sample answer carries the b
 ## Good to know
 
 - Once your app is connected it has to answer by itself: the simulator does not write for it. The two stories across vendors read the order code and the amount from what your app wrote, and pay exactly that.
-- Google sends no webhook. Your app reads the reviews by itself, and the story waits up to 2 minutes. A person has one review per location, so playing again changes the earlier one.
+- Google sends no webhook. Your app reads the reviews by itself, and the story waits up to 2 minutes. A person has one review per location, so when the story plays again the customer deletes the earlier one and writes a new one.
 - Facebook and Instagram send webhooks only after your app has subscribed to the Page.
 - A Telegram bot without a webhook that asks `getUpdates` again and again with a short wait may be taken for not connected. Give it a longer `timeout`.
 - TikTok: the stories use direct posting. A video sent to the inbox as a draft brings no webhook that says it is published.
