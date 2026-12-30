@@ -6,8 +6,7 @@ import { useDeskReader, useDeskStage } from "@/hooks/desk"
 import { useIsPhone, useIsVendorDown } from "@/hooks/sim"
 import { useDeskShapeStore } from "@/hooks/zustand/desk-shape"
 import type { VendorId } from "@/modules/config"
-import { DeskStageBase } from "./component"
-import { DESK_SKINS } from "./skins"
+import { DESK_SKINS, DeskStageBase } from "./component"
 
 /** How full the played phone's battery is. */
 const BATTERY = 82

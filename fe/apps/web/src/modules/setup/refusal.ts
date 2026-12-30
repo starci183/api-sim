@@ -1,5 +1,8 @@
+/** The words of `workbench.setup.errors` for a refused picture. */
+type PictureWord = "pictureType" | "pictureSize" | "pictureSmall" | "pictureLarge"
+
 /** The server's refusals of a picture, each by the words that mark it, and the sentence said for it here. */
-const PICTURE_REFUSALS: ReadonlyArray<readonly [string, string]> = [
+const PICTURE_REFUSALS: ReadonlyArray<readonly [string, PictureWord]> = [
     ["PNG, JPEG or WebP", "pictureType"],
     ["at most 1 MB", "pictureSize"],
     ["at least", "pictureSmall"],

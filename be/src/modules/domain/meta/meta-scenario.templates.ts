@@ -3,7 +3,7 @@ import type { MetaPlace } from "./meta-scenario.contracts"
 import { META_SCENARIO_WORDS } from "./messages/meta-scenario.messages"
 import { metaAnswersComment, metaComments, metaEdits, metaReplies, metaSays, metaTakes } from "./meta-scenario.policy"
 
-const { takes, comment, instagram, complaint } = META_SCENARIO_WORDS
+const { comment, instagram, complaint } = META_SCENARIO_WORDS
 
 // The phone turns to the screen the story begins on before anything is written there.
 const TURN = { wait: 1500 }
@@ -21,7 +21,7 @@ const COMMENT: ScenarioAt<MetaPlace> = {
         metaReplies(comment.writes, "messenger", comment.private),
         { wait: 3000 },
         metaSays(comment.asks, "messenger", comment.delivery),
-        metaTakes(takes),
+        metaTakes(META_SCENARIO_WORDS.takes),
         metaReplies(comment.replies, "messenger", comment.days),
     ],
 }
@@ -35,11 +35,11 @@ const INSTAGRAM: ScenarioAt<MetaPlace> = {
     steps: [
         TURN,
         metaSays(instagram.asks, "instagram", instagram.question),
-        metaTakes(takes),
+        metaTakes(META_SCENARIO_WORDS.takes),
         metaReplies(instagram.quotes, "instagram", instagram.price),
         { wait: 2500 },
         metaSays(instagram.keeps, "instagram", instagram.keep),
-        metaTakes(takes),
+        metaTakes(META_SCENARIO_WORDS.takes),
         metaReplies(instagram.confirms, "instagram", instagram.kept),
     ],
 }

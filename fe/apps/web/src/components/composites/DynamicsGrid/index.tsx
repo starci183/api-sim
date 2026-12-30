@@ -1,12 +1,11 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { DeskRow, DynamicsStateRow } from "@/modules/types"
+import type { DeskRow, DeskWords, DynamicsStateRow, DynamicsTable } from "@/modules/types"
 
 /** The view of one table: its records and the words of its headings. */
 interface DynamicsGridProps {
-    readonly words: Readonly<Record<string, string>>
-    /** The table: `lead`, `contact`, `account`, `opportunity`. */
-    readonly table: string
+    readonly say: DeskWords
+    readonly table: DynamicsTable
     readonly rows: ReadonlyArray<DeskRow>
     readonly records: ReadonlyArray<DynamicsStateRow>
     /** What the screens write, by record id and column. */
@@ -19,7 +18,7 @@ interface DynamicsGridProps {
 type Column = readonly [string, string]
 
 /** The columns after the name, by table. */
-const COLUMNS: Readonly<Record<string, ReadonlyArray<Column>>> = {
+const COLUMNS: Readonly<Record<DynamicsTable, ReadonlyArray<Column>>> = {
     lead: [
         ["topic", "subject"],
         ["company", "companyname"],
@@ -36,7 +35,7 @@ const COLUMNS: Readonly<Record<string, ReadonlyArray<Column>>> = {
 }
 
 /** What the name column holds: a lead is listed by its person, the rest by their title. */
-const nameOf = (table: string, row: DeskRow, record: DynamicsStateRow | undefined): string => {
+const nameOf = (table: DynamicsTable, row: DeskRow, record: DynamicsStateRow | undefined): string => {
     if (table !== "lead") return row.title
     const person = [record?.columns.firstname, record?.columns.lastname].filter(Boolean).join(" ")
     return person === "" ? row.title : person
@@ -44,23 +43,23 @@ const nameOf = (table: string, row: DeskRow, record: DynamicsStateRow | undefine
 
 /** The grid of a view; a record that just arrived comes in. */
 export const DynamicsGrid = (props: DynamicsGridProps): ReactElement => {
-    const { words, table, rows } = props
-    const columns = COLUMNS[table] ?? []
+    const { say, table, rows } = props
+    const columns = COLUMNS[table]
     const recordOf = (row: DeskRow) => props.records.find((each) => each.id === row.id)
     return (
         <Fragment reason="external: Microsoft Dynamics 365 Sales Hub, simulated">
             <section className="dynamics-card dynamics-grid">
-                <h2>{words[`view_${table}`]}</h2>
+                <h2>{say(`app.view_${table}`)}</h2>
                 {rows.length === 0 ? (
-                    <p className="dynamics-empty">{words.nothing}</p>
+                    <p className="dynamics-empty">{say("app.nothing")}</p>
                 ) : (
                     <ul>
                         <li data-head="true">
-                            <span>{words.name}</span>
+                            <span>{say("app.name")}</span>
                             {columns.map(([word]) => (
-                                <span key={word}>{words[word]}</span>
+                                <span key={word}>{say(`app.${word}`)}</span>
                             ))}
-                            <span>{words.reason}</span>
+                            <span>{say("app.reason")}</span>
                         </li>
                         {rows.map((row) => (
                             <li key={row.id} data-enter={props.newRowIds.includes(row.id)}>
@@ -78,7 +77,7 @@ export const DynamicsGrid = (props: DynamicsGridProps): ReactElement => {
                         ))}
                     </ul>
                 )}
-                <p className="dynamics-foot">{`${words.rows ?? ""}: ${String(rows.length)}`}</p>
+                <p className="dynamics-foot">{`${say("app.rows")}: ${String(rows.length)}`}</p>
             </section>
         </Fragment>
     )

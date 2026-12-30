@@ -1,12 +1,12 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { DeskSkinProps, WorkbenchField } from "@/modules/types"
+import type { DeskSkinProps, DeskWords, DynamicsTable, WorkbenchField } from "@/modules/types"
 
 /** A field of the form, and where a change of it goes. */
 interface EntryProps {
     readonly field: WorkbenchField
     readonly on: DeskSkinProps["on"]
-    readonly words: Readonly<Record<string, string>>
+    readonly say: DeskWords
 }
 
 /** What a skin's screen is given. */
@@ -34,8 +34,11 @@ const FIELD_WORDS: Readonly<Record<string, string>> = {
 
 /** One field of the form as Sales Hub draws it. */
 const Entry = (props: EntryProps): ReactElement => {
-    const { field, on, words } = props
-    const named = (key: string, own: string): string => words[FIELD_WORDS[key] ?? ""] ?? own
+    const { field, on, say } = props
+    const named = (key: string, own: string): string => {
+        const word = FIELD_WORDS[key]
+        return word === undefined ? own : say(`app.${word}`)
+    }
     const value = String(field.value)
     return (
         <label className="dynamics-entry">
@@ -59,11 +62,18 @@ const Entry = (props: EntryProps): ReactElement => {
 /** The fields a pane does not ask: the record is already the one on screen. */
 const GIVEN: ReadonlySet<string> = new Set(["opportunityId", "leadId", "contactId", "accountId"])
 
+/** The table a form writes a record of, by its action. */
+const MADE: Readonly<Record<string, DynamicsTable>> = {
+    "dynamics365.web-lead": "lead",
+    "dynamics365.contact": "contact",
+    "dynamics365.account": "account",
+}
+
 /** The side pane of "Qualify": what will be made, and after it the records that were linked. */
 const Qualify = (props: DeskSkinProps): ReactElement | null => {
-    const { desk, row, form, isPending } = props.props
+    const { desk, say, row, form, isPending } = props.props
     if (desk.state?.vendor !== "dynamics365") return null
-    const { words, data } = desk.state
+    const { data } = desk.state
     const lead = data.tables.lead.find((each) => each.id === row?.id)
     const isDone = lead !== undefined && lead.statecode !== 0
     const opened = data.tables.opportunity.find((each) => each.lookups.originatingleadid?.id === lead?.id)
@@ -76,23 +86,25 @@ const Qualify = (props: DeskSkinProps): ReactElement | null => {
         props.on.back()
         props.on.openKind("opportunity")
     }
-    const title = (isDone ? words.qualified : words.qualifyTitle) ?? ""
+    const title = isDone ? say("app.qualified") : say("app.qualifyTitle")
     return (
         <Fragment reason="external: Microsoft Dynamics 365 Sales Hub, simulated">
             <div className="dynamics-scrim" data-kind="pane" data-status-bar="dark">
                 <dialog open className="dynamics-pane" aria-label={title}>
                     <h2>{title}</h2>
-                    <p>{isDone ? words.linked : words.qualifyIntro}</p>
+                    <p>{isDone ? say("app.linked") : say("app.qualifyIntro")}</p>
                     {linked.map(([word, name]) => (
                         <div key={word} className="dynamics-entry">
-                            <span>{words[word]}</span>
-                            <output>{isDone ? (name ?? "---") : `${words[word] ?? ""} ${words.auto ?? ""}`}</output>
+                            <span>{say(`app.${word}`)}</span>
+                            <output>
+                                {isDone ? (name ?? "---") : [say(`app.${word}`), say("app.auto")].join(" ")}
+                            </output>
                         </div>
                     ))}
                     <footer>
                         {isDone ? (
                             <button type="button" data-primary="true" onClick={finish}>
-                                {words.finish}
+                                {say("app.finish")}
                             </button>
                         ) : (
                             <button
@@ -101,11 +113,11 @@ const Qualify = (props: DeskSkinProps): ReactElement | null => {
                                 disabled={form?.actionId !== "dynamics365.qualify" || isPending}
                                 onClick={() => void props.on.submit()}
                             >
-                                {words.qualify}
+                                {say("app.qualify")}
                             </button>
                         )}
                         <button type="button" onClick={props.on.back}>
-                            {words.cancel}
+                            {say("app.cancel")}
                         </button>
                     </footer>
                 </dialog>
@@ -116,16 +128,16 @@ const Qualify = (props: DeskSkinProps): ReactElement | null => {
 
 /** What `+ New`, "Edit" and "Close opportunity" ask: a pane at the side, or a dialog in the middle for a closing. */
 export const DynamicsPane = (props: DynamicsPaneProps): ReactElement | null => {
-    const { desk, job, form, kind, isPending } = props.props
+    const { desk, say, job, form, isPending } = props.props
     if (job?.ask?.actionId === "dynamics365.qualify") return <Qualify {...props} />
     if (desk.state?.vendor !== "dynamics365" || !job?.ask) return null
-    const { words } = desk.state
     const isClosing = job.ask.actionId === "dynamics365.close"
     const isReady = form?.actionId === job.ask.actionId
     const isEdit = job.id === "edit"
-    const oneOf = words[`one_${kind.id}`] ?? ""
-    const lead = (isEdit ? words.editTitle : words.quick) ?? ""
-    const title = isClosing ? words.closeTitle : `${lead}: ${oneOf}`
+    const table = MADE[job.ask.actionId]
+    const oneOf = table === undefined ? "" : say(`app.one_${table}`)
+    const lead = isEdit ? say("app.editTitle") : say("app.quick")
+    const title = isClosing ? say("app.closeTitle") : `${lead}: ${oneOf}`
     const submit = async (): Promise<void> => {
         if (await props.on.submit()) props.on.back()
     }
@@ -145,21 +157,21 @@ export const DynamicsPane = (props: DynamicsPaneProps): ReactElement | null => {
                     }}
                 >
                     <h2>{title}</h2>
-                    {isClosing ? <p>{words.closeIntro}</p> : null}
+                    {isClosing ? <p>{say("app.closeIntro")}</p> : null}
                     {isReady ? (
                         form.rows
                             .flat()
                             .filter((field) => !GIVEN.has(field.name))
-                            .map((field) => <Entry key={field.name} field={field} on={props.on} words={words} />)
+                            .map((field) => <Entry key={field.name} field={field} on={props.on} say={say} />)
                     ) : (
-                        <p>{words.loading}</p>
+                        <p>{say("app.loading")}</p>
                     )}
                     <footer>
                         <button type="submit" data-primary="true" disabled={!isReady || isPending}>
-                            {isClosing ? words.ok : words.save}
+                            {isClosing ? say("app.ok") : say("app.save")}
                         </button>
                         <button type="button" onClick={props.on.back}>
-                            {words.cancel}
+                            {say("app.cancel")}
                         </button>
                     </footer>
                 </form>

@@ -10,7 +10,7 @@ import {
 } from "./tiktok-scenario.policy"
 import type { TiktokState } from "./tiktok.contracts"
 
-const { sends, caption, published, rejected, revoked } = TIKTOK_SCENARIO_WORDS
+const { published, rejected, revoked } = TIKTOK_SCENARIO_WORDS
 
 // the story says when TikTok is done, so it must not be done by itself meanwhile
 const BY_HAND = { values: { autoFinish: "false" } }
@@ -23,7 +23,7 @@ const PUBLISHED: ScenarioAt<TiktokPlace> = {
     customer: "p-an",
     conditions: BY_HAND,
     steps: [
-        tiktokPublishes(sends, caption),
+        tiktokPublishes(TIKTOK_SCENARIO_WORDS.sends, TIKTOK_SCENARIO_WORDS.caption),
         { wait: 3000 },
         tiktokFinishes(published.finishes),
         tiktokTakes(published.learns),
@@ -38,7 +38,7 @@ const REJECTED: ScenarioAt<TiktokPlace> = {
     customer: "p-an",
     conditions: BY_HAND,
     steps: [
-        tiktokPublishes(sends, caption),
+        tiktokPublishes(TIKTOK_SCENARIO_WORDS.sends, TIKTOK_SCENARIO_WORDS.caption),
         { wait: 3000 },
         tiktokFinishes(rejected.fails, "file_format_check_failed"),
         tiktokTakes(rejected.learns),

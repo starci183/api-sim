@@ -3,7 +3,7 @@ import type { ZaloPlace } from "./zalo-scenario.contracts"
 import { ZALO_SCENARIO_WORDS } from "./messages/zalo-scenario.messages"
 import { zaloFollows, zaloReplies, zaloSays, zaloSendsPicture, zaloTakes } from "./zalo-scenario.policy"
 
-const { takes, replies, order, photo, follow, afterHours } = ZALO_SCENARIO_WORDS
+const { order, photo, follow, afterHours } = ZALO_SCENARIO_WORDS
 
 const ORDER: ScenarioAt<ZaloPlace> = {
     id: "zalo-order",
@@ -13,15 +13,15 @@ const ORDER: ScenarioAt<ZaloPlace> = {
     customer: "p-an",
     steps: [
         zaloSays(order.asks, order.question),
-        zaloTakes(takes),
-        zaloReplies(replies, order.offer),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
+        zaloReplies(ZALO_SCENARIO_WORDS.replies, order.offer),
         { wait: 2500 },
         zaloSays(order.orders, order.one),
-        zaloTakes(takes),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
         zaloReplies(order.details, order.order),
         { wait: 2500 },
         zaloSays(order.promises, order.promise),
-        zaloTakes(takes),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
     ],
 }
 
@@ -33,14 +33,14 @@ const PHOTO: ScenarioAt<ZaloPlace> = {
     customer: "p-chi",
     steps: [
         zaloSays(photo.looks, photo.request),
-        zaloTakes(takes),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
         { wait: 1500 },
         zaloSendsPicture(photo.sends),
         zaloTakes(photo.arrives),
-        zaloReplies(replies, photo.askSize),
+        zaloReplies(ZALO_SCENARIO_WORDS.replies, photo.askSize),
         { wait: 3000 },
         zaloSays(photo.measures, photo.size),
-        zaloTakes(takes),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
         zaloReplies(photo.suggests, photo.suggestion),
     ],
 }
@@ -59,8 +59,8 @@ const FOLLOW: ScenarioAt<ZaloPlace> = {
         zaloReplies(follow.greets, follow.greeting),
         { wait: 2500 },
         zaloSays(follow.asks, follow.question),
-        zaloTakes(takes),
-        zaloReplies(replies, follow.news),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
+        zaloReplies(ZALO_SCENARIO_WORDS.replies, follow.news),
     ],
 }
 
@@ -72,11 +72,11 @@ const AFTER_HOURS: ScenarioAt<ZaloPlace> = {
     customer: "p-dung",
     steps: [
         zaloSays(afterHours.writes, afterHours.message),
-        zaloTakes(takes),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
         zaloReplies(afterHours.closes, afterHours.closed),
         { wait: 3000 },
         zaloSays(afterHours.leaves, afterHours.code),
-        zaloTakes(takes),
+        zaloTakes(ZALO_SCENARIO_WORDS.takes),
     ],
 }
 

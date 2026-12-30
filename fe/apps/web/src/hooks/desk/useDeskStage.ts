@@ -54,6 +54,7 @@ export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined, start
                 : {
                       playedId: profile?.id ?? "",
                       desk: data,
+                      say: desk.say,
                       page: place.page,
                       kind,
                       row,

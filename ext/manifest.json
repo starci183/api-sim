@@ -84,6 +84,19 @@
         "fe/apps/web/next.config.ts",
         "fe/apps/web/src"
       ]
+    },
+    {
+      "id": "desk-skin",
+      "run": "ext/rules/project/desk-skin.mts",
+      "why": "A skin of a desk stands on the places the reader can be in, on the records its own reader parsed and on the motion of the site's style sheet; this walks the places and compares all three.",
+      "reads": [
+        "ext/rules/project/desk-skin.mts",
+        "fe/apps/web/src/modules/desk",
+        "fe/apps/web/src/modules/vendor-state",
+        "fe/apps/web/src/modules/types",
+        "fe/apps/web/src/app/site.fragment.css",
+        "fe/apps/web/src/components/blocks/DeskAside"
+      ]
     }
   ]
 }

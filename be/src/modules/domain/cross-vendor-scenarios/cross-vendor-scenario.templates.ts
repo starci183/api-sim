@@ -8,7 +8,7 @@ import { paysAsTold } from "./cross-vendor-scenario.policy"
 
 type Place = GooglePlace | MetaPlace | SepayPlace | ZaloPlace
 
-const { zalo, meta, takes, pays, learnsPaid, confirms, praises, reads } = CROSS_VENDOR_SCENARIO_WORDS
+const { zalo, meta } = CROSS_VENDOR_SCENARIO_WORDS
 
 const ZALO_TO_GOOGLE: ScenarioAcross<Place> = {
     id: "across-zalo-order",
@@ -18,20 +18,20 @@ const ZALO_TO_GOOGLE: ScenarioAcross<Place> = {
     customer: "p-em",
     steps: [
         { ...zaloSays(zalo.asks, zalo.question), at: "zalo" },
-        { ...zaloTakes(takes), at: "zalo" },
+        { ...zaloTakes(CROSS_VENDOR_SCENARIO_WORDS.takes), at: "zalo" },
         { ...zaloReplies(zalo.quotes, zalo.price), at: "zalo" },
         { wait: 2500, at: "zalo" },
         { ...zaloSays(zalo.orders, zalo.order), at: "zalo" },
-        { ...zaloTakes(takes), at: "zalo" },
+        { ...zaloTakes(CROSS_VENDOR_SCENARIO_WORDS.takes), at: "zalo" },
         { ...zaloReplies(zalo.details, zalo.transfer), at: "zalo" },
         { wait: 3500, at: "zalo" },
-        paysAsTold(pays, { amount: 350_000, content: "DH1046" }),
-        { ...sepayTakes(learnsPaid), at: "sepay" },
-        { ...zaloReplies(confirms, zalo.paid), at: "zalo" },
+        paysAsTold(CROSS_VENDOR_SCENARIO_WORDS.pays, { amount: 350_000, content: "DH1046" }),
+        { ...sepayTakes(CROSS_VENDOR_SCENARIO_WORDS.learnsPaid), at: "sepay" },
+        { ...zaloReplies(CROSS_VENDOR_SCENARIO_WORDS.confirms, zalo.paid), at: "zalo" },
         { wait: 3500, at: "zalo" },
         { wait: 1500, at: "google" },
-        { ...googleReviews(praises, 5, zalo.praise), at: "google" },
-        { ...googleReplies(reads, zalo.thanks), at: "google" },
+        { ...googleReviews(CROSS_VENDOR_SCENARIO_WORDS.praises, 5, zalo.praise), at: "google" },
+        { ...googleReplies(CROSS_VENDOR_SCENARIO_WORDS.reads, zalo.thanks), at: "google" },
     ],
 }
 
@@ -48,16 +48,16 @@ const META_TO_GOOGLE: ScenarioAcross<Place> = {
         { ...metaReplies(meta.writes, "messenger", meta.price), at: "meta" },
         { wait: 2500, at: "meta" },
         { ...metaSays(meta.orders, "messenger", meta.order), at: "meta" },
-        { ...metaTakes(takes), at: "meta" },
+        { ...metaTakes(CROSS_VENDOR_SCENARIO_WORDS.takes), at: "meta" },
         { ...metaReplies(meta.details, "messenger", meta.transfer), at: "meta" },
         { wait: 3500, at: "meta" },
-        paysAsTold(pays, { amount: 480_000, content: "DH1047" }),
-        { ...sepayTakes(learnsPaid), at: "sepay" },
-        { ...metaReplies(confirms, "messenger", meta.paid), at: "meta" },
+        paysAsTold(CROSS_VENDOR_SCENARIO_WORDS.pays, { amount: 480_000, content: "DH1047" }),
+        { ...sepayTakes(CROSS_VENDOR_SCENARIO_WORDS.learnsPaid), at: "sepay" },
+        { ...metaReplies(CROSS_VENDOR_SCENARIO_WORDS.confirms, "messenger", meta.paid), at: "meta" },
         { wait: 3500, at: "meta" },
         { wait: 1500, at: "google" },
-        { ...googleReviews(praises, 5, meta.praise), at: "google" },
-        { ...googleReplies(reads, meta.thanks), at: "google" },
+        { ...googleReviews(CROSS_VENDOR_SCENARIO_WORDS.praises, 5, meta.praise), at: "google" },
+        { ...googleReplies(CROSS_VENDOR_SCENARIO_WORDS.reads, meta.thanks), at: "google" },
     ],
 }
 

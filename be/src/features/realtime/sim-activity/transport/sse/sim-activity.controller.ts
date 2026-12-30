@@ -1,13 +1,37 @@
 import { Controller, Headers, Query, Sse, type MessageEvent } from "@nestjs/common"
-import { ApiBearerAuth, ApiDefaultResponse, ApiHeader, ApiOkResponse, ApiOperation, ApiProduces } from "@nestjs/swagger"
+import {
+    ApiBearerAuth,
+    ApiDefaultResponse,
+    ApiHeader,
+    ApiOkResponse,
+    ApiOperation,
+    ApiProduces,
+    ApiProperty,
+    ApiPropertyOptional,
+} from "@nestjs/swagger"
+import { IsOptional, IsString, MaxLength } from "class-validator"
 import type { Observable } from "rxjs"
 import { CurrentPrincipal } from "@modules/domain/identity"
 import type { Principal } from "@modules/platform/cqrs"
 import { InjectRealtimeHub, type RealtimeHub } from "@modules/platform/realtime"
 import { simActivityTopic } from "@modules/platform/sim-activity"
 import { ControlApi } from "@modules/platform/simulation"
-import { ActivityStreamRequest } from "./dto/activity-stream.request"
-import { ErrorResponse } from "./dto/error.response"
+
+const ID_MAX = 60
+
+/** Which shops to tell of. */
+class ActivityStreamRequest {
+    /** Only this shop and what concerns every shop, so that the stream tells nothing of another; all when absent. */
+    @ApiPropertyOptional({ maxLength: ID_MAX }) @IsOptional() @IsString() @MaxLength(ID_MAX) readonly only?: string
+}
+
+/** The one error body every operation answers as `default`: its machine code and its message. */
+class ErrorResponse {
+    /** The machine code of the failure, stable across releases. */
+    @ApiProperty() readonly code!: string
+    /** The failure in words, from the messages catalog. */
+    @ApiProperty() readonly message!: string
+}
 
 @Controller("_sim")
 @ApiDefaultResponse({ type: ErrorResponse })

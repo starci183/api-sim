@@ -1,17 +1,14 @@
 import type { SimulationAction, SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleLocation, GoogleState } from "./google.contracts"
 import { heldLocation } from "./google-business.policy"
-import { googleInput, googleRefused } from "./google-input.policy"
+import { googleHeld, googleInput, googleRefused } from "./google-input.policy"
 import { leaveReview, reviewResource } from "./google-review.policy"
 import { googleSampleAnswer } from "./google-sample.policy"
 import { googleReviewActionSchema, googleReviewDeleteSchema, googleSampleSchema } from "./google-review.schema"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
 
-const locationNamed = (context: SimulationContext<GoogleState>, id: string): GoogleLocation => {
-    const location = context.state.locations.find((candidate) => candidate.id === id)
-    if (!location) throw googleRefused("There is no location with this id.")
-    return location
-}
+const locationNamed = ({ state }: SimulationContext<GoogleState>, id: string): GoogleLocation =>
+    googleHeld(state.locations, id, "There is no location with this id.")
 
 const reviews = (input: unknown, context: SimulationContext<GoogleState>) => {
     const shape = '{"locationId": text, "profileId": text, "stars": 1 to 5, "comment"?: text, "isNew"?: boolean}'

@@ -1,0 +1,20 @@
+schema: 2
+kind: block
+title: Cửa hàng không có ở đây
+area: frame
+source: fe/apps/web/src/components/blocks/ShopGate
+at: /overview
+purpose: Người mở một địa chỉ chỉ dành cho một cửa hàng biết vì sao không có gì để xem.
+parts:
+  notice:
+    title: Lời báo không tìm thấy cửa hàng
+    component: Dialog
+    pick: none
+    why: Cả trang không có gì để làm nên lời báo chắn trang và không đóng được
+shapes:
+  notice:
+    title: Địa chỉ trỏ tới cửa hàng không có
+    has: [notice]
+    loading: false
+considered: []
+review: null

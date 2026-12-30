@@ -13,14 +13,17 @@ parts:
     pick: "fragment.choose.region:fragment"
     why: Đây là màn hình của Telegram, cỡ đo từ ảnh chụp; nút hãng có mà api-sim không làm thì đứng yên và báo là không dùng được
 shapes:
-  not-started:
-    title: Khách chưa mở bot hoặc đã chặn bot
-    has: [chat]
-    loading: false
   talking:
     title: Khách đang nhắn với bot
     has: [chat]
     loading: false
-    covers: [bot đang gõ, bàn phím của bot thay bàn phím máy, dòng báo và hộp thoại khi app trả lời một lần bấm]
+    covers:
+      [
+        khách chưa mở bot,
+        khách đã chặn bot,
+        bot đang gõ,
+        bàn phím của bot thay bàn phím máy,
+        dòng báo và hộp thoại khi app trả lời một lần bấm,
+      ]
 considered: []
 review: null

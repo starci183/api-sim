@@ -1,7 +1,8 @@
-import { Avatar, Button, Cluster, ListBox, Section, Stack } from "@starci/grammar/common"
+import { Avatar, Button, Cluster, Fragment, ListBox, Section, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankPicker } from "@/components/composites/BankPicker"
 import type { BankChoice, BankId, CastPerson, QuickAct } from "@/modules/types"
+import "./bank-picker.fragment.css"
 
 /** The names of the two lists, and of the way to everything else. */
 export interface PreviewCastWords {
@@ -84,7 +85,9 @@ export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => (
     <Stack gap="section" align="stretch">
         {props.props.hasPeople ? <People {...props} /> : null}
         {props.props.choice === undefined ? null : (
-            <BankPicker view={props.props.choice} on={{ choose: props.on.chooseBank }} />
+            <Fragment reason="external: the logos of the banks">
+                <BankPicker view={props.props.choice} on={{ choose: props.on.chooseBank }} />
+            </Fragment>
         )}
         {props.props.quick.length === 0 ? null : <Quick {...props} />}
         {props.props.hasOther ? (

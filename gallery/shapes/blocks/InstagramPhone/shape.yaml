@@ -1,0 +1,22 @@
+schema: 2
+kind: block
+title: Tin nhắn Instagram
+area: preview
+source: fe/apps/web/src/components/blocks/InstagramPhone
+at: /meta/preview/instagram
+purpose: Khách nhắn cho tài khoản Instagram của cửa hàng và thấy app trả lời.
+parts:
+  screen:
+    title: Màn hình trên điện thoại
+    actions: [Gõ và gửi, Gửi ảnh, Bấm nút trong tin]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: Đây là màn hình của Instagram, vẽ theo ảnh của app thật
+shapes:
+  screen:
+    title: Màn hình
+    has: [screen]
+    loading: false
+    covers: [chưa nhắn, đang nhắn, có ảnh và nút của app]
+considered: []
+review: null

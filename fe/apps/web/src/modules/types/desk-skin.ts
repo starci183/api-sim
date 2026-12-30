@@ -1,5 +1,5 @@
 import type { ReactElement } from "react"
-import type { DeskData, DeskJob, DeskKind, DeskRow, DeskRun } from "./desk"
+import type { DeskData, DeskJob, DeskKind, DeskRow, DeskRun, DeskWords } from "./desk"
 import type { WorkbenchForm } from "./workbench"
 
 /** The job that could not be done, on the row it was pressed on. */
@@ -34,6 +34,8 @@ export interface DeskSkinView {
     /** The played profile; empty until it is read. */
     readonly playedId: string
     readonly desk: DeskData
+    /** The words of the vendor, from `workbench.desk.<vendor>`. */
+    readonly say: DeskWords
     /** The page of the skin that is open, or null on the records. */
     readonly page: string | null
     /** The kind of record on show. */

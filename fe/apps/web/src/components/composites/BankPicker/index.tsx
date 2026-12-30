@@ -3,7 +3,6 @@ import type { ReactElement } from "react"
 import { BankLogo } from "@/components/leaves/BankLogo"
 import type { BankChoice, BankId } from "@/modules/types"
 import { BANK_PICKER } from "./classNames"
-import "./bank-picker.fragment.css"
 
 /** The question, the banks, and the way to choose one. */
 type BankPickerProps = { readonly view: BankChoice; readonly on: BankPickerActions }

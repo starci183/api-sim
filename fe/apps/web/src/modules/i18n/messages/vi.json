@@ -2199,15 +2199,7 @@
       "failedSpeed": "Chưa đổi được tốc độ gửi lại"
     },
     "settings": {
-      "webhook": "Webhook gửi về app",
-      "api": "App gọi API của {vendor}",
-      "form": "Cấu hình {vendor}",
-      "address": "Địa chỉ webhook",
-      "addressHint": "Để trống thì {vendor} không gửi gì.",
-      "addressHintGoogle": "Google gửi tới địa chỉ app đưa khi bắt đầu theo dõi, không dùng ô này.",
-      "addressHintTelegram": "App gọi setWebhook để đặt địa chỉ này. Để trống thì app lấy update bằng getUpdates.",
       "badUrl": "Địa chỉ phải bắt đầu bằng http:// hoặc https://",
-      "save": "Lưu cấu hình",
       "saved": "Đã lưu cấu hình {vendor}",
       "failed": "Chưa lưu được cấu hình {vendor}",
       "toggle": "Bật hoặc tắt.",
@@ -2552,7 +2544,6 @@
         }
       },
       "change": "Đổi",
-      "edit": "Sửa",
       "see": "Xem",
       "copy": "Chép",
       "add": "Thêm",
@@ -2918,7 +2909,6 @@
         "keep": "Keep booking",
         "cancelGo": "Cancel booking",
         "close": "Close",
-        "nightsShort": "{count} nights",
         "jobs": {
           "change": "Đổi số đêm",
           "cancel": "Huỷ đơn",
@@ -3801,7 +3791,6 @@
       "label": "Địa điểm trên app bản đồ",
       "back": "Quay lại",
       "reviews": "Bài đánh giá",
-      "rate": "Xếp hạng và đánh giá",
       "write": "Viết bài đánh giá",
       "owner": "Phản hồi từ chủ sở hữu",
       "edit": "Sửa",
@@ -3837,7 +3826,6 @@
     "title": "Preview",
     "open": "Mở Preview",
     "setup": "Cấu hình",
-    "shop": "Tiệm Mẫu",
     "telegram": {
       "title": "Telegram",
       "lines": {

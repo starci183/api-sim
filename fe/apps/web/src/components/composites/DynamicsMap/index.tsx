@@ -1,16 +1,17 @@
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
+import type { DeskWords, DynamicsTable } from "@/modules/types"
 
 /** The table on show, and the way to another. */
 interface DynamicsMapProps {
-    readonly words: Readonly<Record<string, string>>
+    readonly say: DeskWords
     /** The table on show: its entry of the site map is marked. */
-    readonly section: string
-    readonly onSection: (section: string) => void
+    readonly section: DynamicsTable
+    readonly onSection: (section: DynamicsTable) => void
 }
 
 /** The entries of the site map this simulator plays, and the ones it only shows. */
-const PLAYED: ReadonlyArray<string> = ["account", "contact", "lead", "opportunity"]
+const PLAYED: ReadonlyArray<DynamicsTable> = ["account", "contact", "lead", "opportunity"]
 const SHOWN: ReadonlyArray<string> = [
     "activities",
     "dashboards",
@@ -59,7 +60,7 @@ const Glyph = (props: GlyphProps): ReactElement => (
 export const DynamicsMap = (props: DynamicsMapProps): ReactElement => {
     // narrow, the map is a menu behind a button; wide, the button is not there and the map always is
     const [isOpen, setIsOpen] = useState(false)
-    const choose = (section: string): void => {
+    const choose = (section: DynamicsTable): void => {
         setIsOpen(false)
         props.onSection(section)
     }
@@ -67,36 +68,36 @@ export const DynamicsMap = (props: DynamicsMapProps): ReactElement => {
         <Fragment reason="external: Microsoft Dynamics 365 Sales Hub, simulated">
             <button type="button" className="dynamics-menu" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
                 <Glyph id="menu" />
-                <span>{props.words[props.section]}</span>
+                <span>{props.say(`app.${props.section}`)}</span>
             </button>
             {isOpen ? (
                 <button
                     type="button"
                     className="dynamics-shade"
-                    aria-label={props.words.hub}
+                    aria-label={props.say("app.hub")}
                     onClick={() => setIsOpen(false)}
                 />
             ) : null}
-            <nav className="dynamics-map" aria-label={props.words.hub} data-open={isOpen}>
+            <nav className="dynamics-map" aria-label={props.say("app.hub")} data-open={isOpen}>
                 {PLAYED.map((id) => (
                     <button
                         key={id}
                         type="button"
-                        title={props.words[id]}
+                        title={props.say(`app.${id}`)}
                         data-on={props.section === id}
                         onClick={() => choose(id)}
                     >
                         <Glyph id={id} />
-                        <span>{props.words[id]}</span>
+                        <span>{props.say(`app.${id}`)}</span>
                     </button>
                 ))}
                 {SHOWN.map((id) => (
-                    <details key={id} title={props.words[id]}>
+                    <details key={id} title={props.say(`app.${id}`)}>
                         <summary>
                             <Glyph id={id} />
-                            <span>{props.words[id]}</span>
+                            <span>{props.say(`app.${id}`)}</span>
                         </summary>
-                        <p>{props.words.notPlayed}</p>
+                        <p>{props.say("app.notPlayed")}</p>
                     </details>
                 ))}
             </nav>

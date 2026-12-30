@@ -16,6 +16,7 @@ parts:
   scene:
     title: Các bước, điện thoại và App nhận và gửi của tình huống đang chạy
     place: open
+    why: Ba phần của tình huống đang chạy phải thấy cùng lúc, bước nào thì điện thoại và app đổi theo bước đó
     actions: [Dừng, Chạy lại, Về danh sách]
     component: Grid
     pick: "state.choose.progress:process"

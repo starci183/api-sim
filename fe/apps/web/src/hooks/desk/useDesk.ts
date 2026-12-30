@@ -16,6 +16,8 @@ import { useIsPhone, useSimulationWrite } from "@/hooks/sim"
 /** The desk of a vendor as a screen reads it. */
 export interface DeskRead {
     readonly slot: DataSlot<DeskData>
+    /** The vendor's words, for the screens of its own skin. */
+    readonly say: DeskWords
     /** The rows that arrived while the reader was looking. */
     readonly newRowIds: ReadonlyArray<string>
     readonly isPending: boolean
@@ -62,6 +64,7 @@ export const useDesk = (vendor: VendorId): DeskRead => {
     }
     return {
         slot: mapSlot(slotOfSwr(read), () => desk),
+        say: words,
         newRowIds: (ids ?? []).filter((id) => isNew(id)),
         isPending: post.isMutating,
         failed,

@@ -1,0 +1,50 @@
+schema: 2
+kind: block
+title: Màn làm việc của hãng
+area: preview
+source: fe/apps/web/src/components/blocks/DeskStage
+with:
+  - fe/apps/web/src/components/blocks/DeskAside
+  - fe/apps/web/src/components/blocks/DeskPeople
+  - fe/apps/web/src/components/blocks/DeskShapeSwitch
+at: /dynamics365/preview
+purpose: Người tích hợp làm việc của nhân viên hay của khách ngay trên màn hình của hãng, và app của mình nhận webhook.
+parts:
+  screen:
+    title: Màn hình của hãng, trong cửa sổ hoặc trong điện thoại
+    actions: [Mở một bản ghi, Làm việc bản ghi cho phép, Điền biểu mẫu]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: Đây là màn hình của hãng, vẽ theo ảnh của app thật
+  shape:
+    title: Máy tính hay điện thoại
+    actions: [Đổi cách xem]
+    component: Tabs
+    pick: "tabs.choose.role:switch"
+  people:
+    title: Khách đang đóng vai, khi cửa sổ chiếm cả cột
+    actions: [Đổi vai]
+    component: Tabs
+    pick: "tabs.choose.role:switch"
+  aside:
+    title: Việc của người khác trên bản ghi đang mở
+    actions: [Làm việc đó]
+    component: Section
+    pick: "button.choose.role:text"
+shapes:
+  window:
+    title: Màn hình của nhân viên trong cửa sổ trình duyệt
+    has: [shape, screen]
+    loading: false
+    covers: [chưa có bản ghi, đang điền biểu mẫu, đang hỏi lại trước khi xoá]
+  guest:
+    title: Cửa sổ có khách để đóng vai
+    has: [shape, people, screen]
+    loading: false
+  phone:
+    title: Trong điện thoại
+    has: [screen, aside]
+    loading: false
+    covers: [bản ghi không có việc của người khác]
+considered: []
+review: null

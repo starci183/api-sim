@@ -3,7 +3,7 @@ import type { SepayPlace } from "./sepay-scenario.contracts"
 import { SEPAY_SCENARIO_WORDS } from "./messages/sepay-scenario.messages"
 import { sepayPays, sepayTakes } from "./sepay-scenario.policy"
 
-const { takes, paid, short, twice, noCode, resent } = SEPAY_SCENARIO_WORDS
+const { paid, short, twice, noCode, resent } = SEPAY_SCENARIO_WORDS
 
 const APP_FAILS_MS = 32_000
 // the whole schedule of SePay, 33 minutes, passes in 33 seconds
@@ -16,7 +16,7 @@ const PAID: ScenarioAt<SepayPlace> = {
     title: paid.title,
     summary: paid.summary,
     customer: "p-an",
-    steps: [sepayPays(paid.pays, PRICE, "DH1042"), sepayTakes(takes)],
+    steps: [sepayPays(paid.pays, PRICE, "DH1042"), sepayTakes(SEPAY_SCENARIO_WORDS.takes)],
 }
 
 const SHORT: ScenarioAt<SepayPlace> = {
@@ -27,10 +27,10 @@ const SHORT: ScenarioAt<SepayPlace> = {
     customer: "p-binh",
     steps: [
         sepayPays(short.paysLess, 300_000, "DH1043"),
-        sepayTakes(takes),
+        sepayTakes(SEPAY_SCENARIO_WORDS.takes),
         { wait: 4000 },
         sepayPays(short.paysRest, 50_000, "DH1043 chuyen them"),
-        sepayTakes(takes),
+        sepayTakes(SEPAY_SCENARIO_WORDS.takes),
     ],
 }
 
@@ -42,10 +42,10 @@ const TWICE: ScenarioAt<SepayPlace> = {
     customer: "p-chi",
     steps: [
         sepayPays(twice.pays, PRICE, "DH1044"),
-        sepayTakes(takes),
+        sepayTakes(SEPAY_SCENARIO_WORDS.takes),
         { wait: 3000 },
         sepayPays(twice.paysAgain, PRICE, "DH1044"),
-        sepayTakes(takes),
+        sepayTakes(SEPAY_SCENARIO_WORDS.takes),
     ],
 }
 
@@ -55,7 +55,7 @@ const NO_CODE: ScenarioAt<SepayPlace> = {
     title: noCode.title,
     summary: noCode.summary,
     customer: "p-dung",
-    steps: [sepayPays(noCode.pays, PRICE, "chuyen tien ao thun"), sepayTakes(takes)],
+    steps: [sepayPays(noCode.pays, PRICE, "chuyen tien ao thun"), sepayTakes(SEPAY_SCENARIO_WORDS.takes)],
 }
 
 const RESENT: ScenarioAt<SepayPlace> = {

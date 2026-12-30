@@ -1,0 +1,21 @@
+schema: 2
+kind: overlay
+title: Xoá cửa hàng
+area: frame
+source: fe/apps/web/src/features/overlays/ShopRemoveDialog
+at: /overview
+purpose: Người dùng xoá một cửa hàng cùng mọi dữ liệu của nó, sau khi đọc mình mất gì.
+parts:
+  question:
+    title: Câu hỏi trước khi xoá
+    actions: [Xoá, Giữ lại]
+    component: AlertDialog
+    pick: "dialog-drawer.choose.role:confirm"
+shapes:
+  question:
+    title: Đang mở
+    has: [question]
+    loading: false
+    covers: [cửa hàng cuối cùng thì không xoá được]
+considered: []
+review: null

@@ -7,9 +7,7 @@ import {
     type IconSourceProps,
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { VendorId } from "@/modules/config"
-import { BOOKING_MARK } from "./booking"
-import { DYNAMICS_ICON_PATH } from "@/modules/routes"
+import { staticsUrl, type VendorId } from "@/modules/config"
 
 /** One logo as plain data. */
 interface SepayLogo {
@@ -60,6 +58,12 @@ const TIKTOK_SHIFT = {
     note: "translate(1.2 1.2) scale(.9)",
 } as const
 
+/** A logo that is its owner's own file, kept unchanged in `statics/vendors`: the file and the side of its square. */
+const fileLogo = (file: string, side: number): LogoDrawing => ({
+    viewBox: `0 0 ${side} ${side}`,
+    mark: <image href={`${staticsUrl()}/vendors/${file}`} width={side} height={side} />,
+})
+
 /** The grid and the shapes of each logo: the Grammar's own data, SePay from its owner, Zalo on the plate its owner puts it on. */
 const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     sepay: { viewBox: SEPAY_LOGO.viewBox, mark: <path d={SEPAY_LOGO.path} fill={`#${SEPAY_LOGO.hex}`} /> },
@@ -85,10 +89,11 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
-    booking: { viewBox: "0 0 24 24", mark: <image href={BOOKING_MARK} width="24" height="24" /> },
+    // The mark belongs to Booking.com. Source: https://developers.booking.com/content-assets/favicon-67b012e63946c0c7.png
+    booking: fileLogo("booking.png", 24),
     // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
     // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
-    dynamics365: { viewBox: "0 0 96 96", mark: <image href={DYNAMICS_ICON_PATH} width="96" height="96" /> },
+    dynamics365: fileLogo("dynamics365.svg", 96),
 }
 
 /**

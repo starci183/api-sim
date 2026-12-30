@@ -11,3 +11,15 @@ export const googleInput = <T>(input: unknown, schema: GoogleReader<T>, shape: s
     if (error !== undefined || data === undefined) throw googleRefused(`Send ${shape}.`)
     return data
 }
+
+/** What is found by its id. */
+interface Identified {
+    readonly id: string
+}
+
+/** The one of a list with this id; without it the action is refused with the sentence. */
+export const googleHeld = <T extends Identified>(list: ReadonlyArray<T>, id: string, missing: string): T => {
+    const held = list.find((candidate) => candidate.id === id)
+    if (!held) throw googleRefused(missing)
+    return held
+}

@@ -22,10 +22,7 @@ shapes:
     title: Có lần nhận hoặc gửi
     has: [lines, chosen]
     loading: true
-  story:
-    title: Tình huống qua nhiều hãng, mỗi dòng có logo của hãng
-    has: [lines, chosen]
-    loading: true
+    covers: ["tình huống qua nhiều hãng, mỗi dòng có logo của hãng"]
   empty:
     title: Chưa nhận hay gửi gì
     has: [lines]

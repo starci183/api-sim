@@ -13,7 +13,7 @@ import {
 } from "./telegram-scenario.policy"
 import type { TelegramStore } from "./telegram.contracts"
 
-const { takes, booking, buttons, block } = TELEGRAM_SCENARIO_WORDS
+const { booking, buttons, block } = TELEGRAM_SCENARIO_WORDS
 
 const BOOKING: ScenarioAt<TelegramPlace> = {
     id: "telegram-booking",
@@ -27,11 +27,11 @@ const BOOKING: ScenarioAt<TelegramPlace> = {
         telegramReplies(booking.greets, booking.hello),
         { wait: 2500 },
         telegramSays(booking.books, booking.request),
-        telegramTakes(takes),
+        telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
         telegramReplies(booking.asks, booking.howMany),
         { wait: 2000 },
         telegramSays(booking.answers, booking.two),
-        telegramTakes(takes),
+        telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
         telegramReplies(booking.confirms, booking.done),
     ],
 }
@@ -44,7 +44,7 @@ const BUTTONS: ScenarioAt<TelegramPlace> = {
     customer: "p-an",
     steps: [
         telegramSays(buttons.asks, buttons.question),
-        telegramTakes(takes),
+        telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
         telegramReplies(buttons.offers, buttons.choose, [buttons.track, buttons.change]),
         { wait: 2500 },
         telegramPresses(buttons.presses),
@@ -69,7 +69,7 @@ const BLOCK: ScenarioAt<TelegramPlace> = {
         telegramTakes(block.learnsBack),
         { wait: 1500 },
         telegramSays(block.writes, block.back),
-        telegramTakes(takes),
+        telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
         telegramReplies(block.replies, block.sale),
     ],
 }

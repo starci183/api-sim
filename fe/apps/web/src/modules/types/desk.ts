@@ -77,8 +77,6 @@ export type DeskReader = (state: unknown, words: DeskWords) => DeskData
 export interface DynamicsDeskState {
     readonly vendor: "dynamics365"
     readonly data: DynamicsStateData
-    /** The words of the vendor's own screens, by key; the same in every language of the site. */
-    readonly words: Readonly<Record<string, string>>
     /**
      * What the screens write for a record, by id and column, where it is not the stored value: moments, money, and
      * `reason`, the vendor's own word for the status.

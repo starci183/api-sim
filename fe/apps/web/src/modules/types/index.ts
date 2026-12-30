@@ -203,7 +203,7 @@ export type {
     BookingStateReview,
     BookingStateStatus,
 } from "./desk-booking"
-export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
+export type { DynamicsStateData, DynamicsTable, DynamicsStateRow } from "./desk-dynamics365"
 export type {
     DeskFailure,
     DeskPlace,

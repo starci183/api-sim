@@ -1,4 +1,4 @@
-/** The parts of the picker of a bank, painted by `bank-picker.fragment.css`. */
+/** The parts of the list of banks, painted by `bank-picker.fragment.css` of the cast. */
 export const BANK_PICKER = {
     root: "bank-picker",
     title: "bank-picker__title",

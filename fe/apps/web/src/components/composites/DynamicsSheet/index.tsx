@@ -1,12 +1,12 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { DeskRow, DynamicsStateData, DynamicsStateRow } from "@/modules/types"
+import type { DeskRow, DeskWords, DynamicsStateData, DynamicsStateRow, DynamicsTable } from "@/modules/types"
 
 /** One record, as the middle of Sales Hub shows it. */
 interface DynamicsSheetProps {
     readonly data: DynamicsStateData
-    readonly words: Readonly<Record<string, string>>
-    readonly table: string
+    readonly say: DeskWords
+    readonly table: DynamicsTable
     readonly row: DeskRow
     readonly record: DynamicsStateRow
     /** What the screens write for this record, by column. */
@@ -20,7 +20,7 @@ const STAGES: ReadonlyArray<string> = ["qualify", "develop", "propose", "close"]
 type Column = readonly [string, string]
 
 /** The fields of the main card, by table: the word of the label and the column. */
-const FIELDS: Readonly<Record<string, ReadonlyArray<Column>>> = {
+const FIELDS: Readonly<Record<DynamicsTable, ReadonlyArray<Column>>> = {
     lead: [
         ["topic", "subject"],
         ["firstname", "firstname"],
@@ -87,7 +87,7 @@ const Field = (props: FieldProps): ReactElement => (
 
 /** The words, and the stage the record stands on. */
 interface ProcessProps {
-    readonly words: Readonly<Record<string, string>>
+    readonly say: DeskWords
     readonly at: number
 }
 
@@ -99,11 +99,11 @@ const stateOfStage = (index: number, at: number): string => {
 /** The process bar: the stages done, the one on show, and the ones to come. */
 const Process = (props: ProcessProps): ReactElement => (
     <div className="dynamics-process">
-        <b>{props.words.process}</b>
+        <b>{props.say("app.process")}</b>
         <ol>
             {STAGES.map((stage, index) => (
                 <li key={stage} data-state={stateOfStage(index, props.at)}>
-                    {props.words[stage]}
+                    {props.say(`app.${stage}`)}
                 </li>
             ))}
         </ol>
@@ -111,14 +111,14 @@ const Process = (props: ProcessProps): ReactElement => (
 )
 
 /** Where the process stands: a lead on its first stage until it is qualified, an opportunity where its stage says. */
-const stageOf = (table: string, row: DynamicsStateRow): number => {
+const stageOf = (table: DynamicsTable, row: DynamicsStateRow): number => {
     if (table === "lead") return row.statecode === 1 ? 1 : 0
     return row.statecode === 1 ? STAGES.length : Math.max(1, Number(row.columns.salesstage ?? 0))
 }
 
 /** The header card, the process, the fields and the timeline of one record. */
 export const DynamicsSheet = (props: DynamicsSheetProps): ReactElement => {
-    const { data, words, table, row, record } = props
+    const { data, say, table, row, record } = props
     // the seller is the last user of the environment; the first is the app that calls the API
     const owner = data.users.at(-1)?.fullname ?? ""
     const person = [record.columns.firstname, record.columns.lastname].filter(Boolean).join(" ")
@@ -129,37 +129,35 @@ export const DynamicsSheet = (props: DynamicsSheetProps): ReactElement => {
                 <header className="dynamics-card dynamics-head">
                     <span className="dynamics-face">{initials(name)}</span>
                     <div>
-                        <b>{`${name} ${words.saved ?? ""}`}</b>
-                        <small>{words[`one_${table}`]}</small>
+                        <b>{`${name} ${say("app.saved")}`}</b>
+                        <small>{say(`app.one_${table}`)}</small>
                     </div>
-                    <Field label={words.status ?? ""} value={props.shown.reason ?? ""} />
-                    <Field label={words.owner ?? ""} value={owner} />
+                    <Field label={say("app.status")} value={props.shown.reason ?? ""} />
+                    <Field label={say("app.owner")} value={owner} />
                 </header>
-                {table === "lead" || table === "opportunity" ? (
-                    <Process words={words} at={stageOf(table, record)} />
-                ) : null}
+                {table === "lead" || table === "opportunity" ? <Process say={say} at={stageOf(table, record)} /> : null}
                 <div className="dynamics-columns">
                     <section className="dynamics-card">
-                        <h3>{words.summary}</h3>
-                        {(FIELDS[table] ?? []).map(([word, column]) => (
+                        <h3>{say("app.summary")}</h3>
+                        {FIELDS[table].map(([word, column]) => (
                             <Field
                                 key={column}
-                                label={words[word] ?? ""}
+                                label={say(`app.${word}`)}
                                 value={props.shown[column] ?? String(record.columns[column] ?? "---")}
                             />
                         ))}
                         {lookedUp(data, record).map(([word, name]) => (
-                            <Field key={`${word}${name}`} label={words[word] ?? ""} value={name} />
+                            <Field key={`${word}${name}`} label={say(`app.${word}`)} value={name} />
                         ))}
                     </section>
                     <section className="dynamics-card dynamics-time">
-                        <h3>{words.timeline}</h3>
+                        <h3>{say("app.timeline")}</h3>
                         <ul>
                             {record.modifiedon === record.createdon ? null : (
                                 <li>
                                     <span className="dynamics-face">{initials(owner)}</span>
                                     <span>
-                                        <small>{`${words.modifiedOn ?? ""}: ${props.shown.modifiedon}`}</small>
+                                        <small>{`${say("app.modifiedOn")}: ${props.shown.modifiedon}`}</small>
                                         {props.shown.reason ?? ""}
                                     </span>
                                 </li>
@@ -167,7 +165,7 @@ export const DynamicsSheet = (props: DynamicsSheetProps): ReactElement => {
                             <li>
                                 <span className="dynamics-face">{initials(owner)}</span>
                                 <span>
-                                    <small>{`${words.createdOn ?? ""}: ${props.shown.createdon}`}</small>
+                                    <small>{`${say("app.createdOn")}: ${props.shown.createdon}`}</small>
                                     {String(record.columns.description ?? row.title)}
                                 </span>
                             </li>

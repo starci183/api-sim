@@ -14,7 +14,7 @@ import {
     googleFileDeleteSchema,
     googleSignInSchema,
 } from "./google.schema"
-import { googleInput, googleRefused } from "./google-input.policy"
+import { googleHeld, googleInput, googleRefused } from "./google-input.policy"
 import { GOOGLE_REVIEW_ACTIONS } from "./google-review-action.policy"
 
 // guess: Google does not publish how long a code lives; the contract says ten minutes
@@ -54,11 +54,8 @@ const signIn = (input: unknown, context: SimulationContext<GoogleState>) => {
     return { deliveryIds: [], result: { redirectTo: target.toString() } }
 }
 
-const calendarNamed = (context: SimulationContext<GoogleState>, id: string) => {
-    const calendar = context.state.calendars.find((candidate) => candidate.id === id)
-    if (!calendar) throw googleRefused("There is no calendar with this id.")
-    return calendar
-}
+const calendarNamed = ({ state }: SimulationContext<GoogleState>, id: string) =>
+    googleHeld(state.calendars, id, "There is no calendar with this id.")
 
 const events = (input: unknown, context: SimulationContext<GoogleState>) => {
     const shape = '{"calendarId": text, "eventId"?: text, "summary"?: text, "start"?: time, "end"?: time}'

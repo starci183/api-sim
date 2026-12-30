@@ -14,7 +14,7 @@ import {
     dynamicsTakes,
 } from "./dynamics365-scenario.policy"
 
-const { takes, asks, qualifies, won, lost, contact } = DYNAMICS_SCENARIO_WORDS
+const { won, lost, contact } = DYNAMICS_SCENARIO_WORDS
 
 const OFFER = 70_000_000
 
@@ -25,18 +25,18 @@ const WON: ScenarioAt<DynamicsPlace> = {
     summary: won.summary,
     customer: "p-an",
     steps: [
-        dynamicsAsks(asks, won.subject, won.company),
-        dynamicsTakes(takes),
+        dynamicsAsks(DYNAMICS_SCENARIO_WORDS.asks, won.subject, won.company),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
         dynamicsAppMarks(won.marks, won.subject),
         { wait: 2500 },
-        dynamicsQualifies(qualifies, won.subject),
-        dynamicsTakes(takes),
+        dynamicsQualifies(DYNAMICS_SCENARIO_WORDS.qualifies, won.subject),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
         { wait: 2500 },
         dynamicsProposes(won.proposes, won.subject, OFFER),
-        dynamicsTakes(takes),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
         { wait: 3000 },
         dynamicsCloses(won.wins, won.subject, "won"),
-        dynamicsTakes(takes),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
     ],
 }
 
@@ -47,17 +47,17 @@ const LOST: ScenarioAt<DynamicsPlace> = {
     summary: lost.summary,
     customer: "p-binh",
     steps: [
-        dynamicsAsks(asks, lost.subject, lost.company),
-        dynamicsTakes(takes),
+        dynamicsAsks(DYNAMICS_SCENARIO_WORDS.asks, lost.subject, lost.company),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
         { wait: 2500 },
         dynamicsContacts(lost.calls, lost.subject),
-        dynamicsTakes(takes),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
         { wait: 2500 },
-        dynamicsQualifies(qualifies, lost.subject),
-        dynamicsTakes(takes),
+        dynamicsQualifies(DYNAMICS_SCENARIO_WORDS.qualifies, lost.subject),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
         { wait: 3000 },
         dynamicsCloses(lost.loses, lost.subject, "out-sold"),
-        dynamicsTakes(takes),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
     ],
 }
 
@@ -69,7 +69,7 @@ const CONTACT: ScenarioAt<DynamicsPlace> = {
     customer: "p-chi",
     steps: [
         dynamicsRenumbers(contact.renumbers, contact.phone),
-        dynamicsTakes(takes),
+        dynamicsTakes(DYNAMICS_SCENARIO_WORDS.takes),
         dynamicsAppUpdates(contact.updates),
         dynamicsAppReads(contact.reads),
     ],

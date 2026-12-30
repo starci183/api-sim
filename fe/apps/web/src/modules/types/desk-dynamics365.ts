@@ -27,13 +27,10 @@ export interface DynamicsStateRow {
 }
 
 /** The four tables a sales desk shows. */
-interface DynamicsStateTables {
-    readonly [table: string]: ReadonlyArray<DynamicsStateRow>
-    readonly lead: ReadonlyArray<DynamicsStateRow>
-    readonly contact: ReadonlyArray<DynamicsStateRow>
-    readonly account: ReadonlyArray<DynamicsStateRow>
-    readonly opportunity: ReadonlyArray<DynamicsStateRow>
-}
+export type DynamicsTable = "lead" | "contact" | "account" | "opportunity"
+
+/** The records of each table. */
+type DynamicsStateTables = Readonly<Record<DynamicsTable, ReadonlyArray<DynamicsStateRow>>>
 
 /** The environment of one shop. */
 export interface DynamicsStateData {

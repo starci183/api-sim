@@ -4,7 +4,7 @@ import { googleReplies, googleReviewChanges, googleReviews, isGoogleConnected } 
 import type { GoogleState } from "./google.contracts"
 import { GOOGLE_SCENARIO_WORDS } from "./messages/google-scenario.messages"
 
-const { reads, praise, complaint, stars } = GOOGLE_SCENARIO_WORDS
+const { praise, complaint, stars } = GOOGLE_SCENARIO_WORDS
 
 const PRAISE: ScenarioAt<GooglePlace> = {
     id: "google-praise",
@@ -12,7 +12,7 @@ const PRAISE: ScenarioAt<GooglePlace> = {
     title: praise.title,
     summary: praise.summary,
     customer: "p-em",
-    steps: [googleReviews(praise.writes, 5, praise.words), googleReplies(reads, praise.thanks)],
+    steps: [googleReviews(praise.writes, 5, praise.words), googleReplies(GOOGLE_SCENARIO_WORDS.reads, praise.thanks)],
 }
 
 const COMPLAINT: ScenarioAt<GooglePlace> = {
@@ -23,7 +23,7 @@ const COMPLAINT: ScenarioAt<GooglePlace> = {
     customer: "p-dung",
     steps: [
         googleReviews(complaint.writes, 1, complaint.words),
-        googleReplies(reads, complaint.sorry),
+        googleReplies(GOOGLE_SCENARIO_WORDS.reads, complaint.sorry),
         { wait: 4000 },
         googleReviewChanges(complaint.edits, 4, complaint.better),
     ],
@@ -35,7 +35,7 @@ const STARS: ScenarioAt<GooglePlace> = {
     title: stars.title,
     summary: stars.summary,
     customer: "p-em",
-    steps: [googleReviews(stars.gives, 3, ""), googleReplies(reads, stars.asks)],
+    steps: [googleReviews(stars.gives, 3, ""), googleReplies(GOOGLE_SCENARIO_WORDS.reads, stars.asks)],
 }
 
 /** The stories at Google. */

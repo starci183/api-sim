@@ -15,7 +15,7 @@ import {
     bookingTakes,
 } from "./booking-scenario.policy"
 
-const { books, acknowledges, takes, arrival, dates, cancel, stay } = BOOKING_SCENARIO_WORDS
+const { arrival, dates, cancel, stay } = BOOKING_SCENARIO_WORDS
 
 const ARRIVAL: ScenarioAt<BookingPlace> = {
     id: "booking-new",
@@ -23,7 +23,7 @@ const ARRIVAL: ScenarioAt<BookingPlace> = {
     title: arrival.title,
     summary: arrival.summary,
     customer: "p-dung",
-    steps: [bookingBooks(books), bookingAcknowledges(acknowledges)],
+    steps: [bookingBooks(BOOKING_SCENARIO_WORDS.books), bookingAcknowledges(BOOKING_SCENARIO_WORDS.acknowledges)],
 }
 
 const DATES: ScenarioAt<BookingPlace> = {
@@ -33,8 +33,8 @@ const DATES: ScenarioAt<BookingPlace> = {
     summary: dates.summary,
     customer: "p-chi",
     steps: [
-        bookingBooks(books),
-        bookingAcknowledges(acknowledges),
+        bookingBooks(BOOKING_SCENARIO_WORDS.books),
+        bookingAcknowledges(BOOKING_SCENARIO_WORDS.acknowledges),
         { wait: 2500 },
         bookingChanges(dates.changes),
         bookingAcknowledges(dates.again),
@@ -48,8 +48,8 @@ const CANCEL: ScenarioAt<BookingPlace> = {
     summary: cancel.summary,
     customer: "p-binh",
     steps: [
-        bookingBooks(books),
-        bookingAcknowledges(acknowledges),
+        bookingBooks(BOOKING_SCENARIO_WORDS.books),
+        bookingAcknowledges(BOOKING_SCENARIO_WORDS.acknowledges),
         { wait: 2500 },
         bookingCancels(cancel.cancels),
         bookingAcknowledges(cancel.again),
@@ -63,11 +63,11 @@ const STAY: ScenarioAt<BookingPlace> = {
     summary: stay.summary,
     customer: "p-em",
     steps: [
-        bookingBooks(books),
-        bookingAcknowledges(acknowledges),
+        bookingBooks(BOOKING_SCENARIO_WORDS.books),
+        bookingAcknowledges(BOOKING_SCENARIO_WORDS.acknowledges),
         { wait: 2000 },
         bookingSays(stay.asks, stay.question),
-        bookingTakes(takes),
+        bookingTakes(BOOKING_SCENARIO_WORDS.takes),
         bookingReplies(stay.replies),
         { wait: 3000 },
         bookingReviews(stay.reviews, stay.liked),

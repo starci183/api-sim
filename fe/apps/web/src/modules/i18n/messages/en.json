@@ -2199,15 +2199,7 @@
       "failedSpeed": "The retry speed was not changed"
     },
     "settings": {
-      "webhook": "Webhooks to the app",
-      "api": "The app calls {vendor}'s API",
-      "form": "{vendor} settings",
-      "address": "Webhook address",
-      "addressHint": "Left empty, {vendor} sends nothing.",
-      "addressHintGoogle": "Google sends to the address the app gives when it starts watching, not to this one.",
-      "addressHintTelegram": "The app sets this address with setWebhook. Leave it empty and the app gets updates with getUpdates.",
       "badUrl": "The address must start with http:// or https://",
-      "save": "Save settings",
       "saved": "{vendor}'s settings are saved",
       "failed": "{vendor}'s settings were not saved",
       "toggle": "On or off.",
@@ -2552,7 +2544,6 @@
         }
       },
       "change": "Change",
-      "edit": "Edit",
       "see": "View",
       "copy": "Copy",
       "add": "Add",
@@ -2918,7 +2909,6 @@
         "keep": "Keep booking",
         "cancelGo": "Cancel booking",
         "close": "Close",
-        "nightsShort": "{count} nights",
         "jobs": {
           "change": "Change the nights",
           "cancel": "Cancel the stay",
@@ -3801,7 +3791,6 @@
       "label": "A place on the map app",
       "back": "Back",
       "reviews": "Reviews",
-      "rate": "Rate and review",
       "write": "Write a review",
       "owner": "Response from the owner",
       "edit": "Edit",
@@ -3837,7 +3826,6 @@
     "title": "Preview",
     "open": "Open the preview",
     "setup": "Settings",
-    "shop": "Tiệm Mẫu",
     "telegram": {
       "title": "Telegram",
       "lines": {
