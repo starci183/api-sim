@@ -670,3 +670,8 @@
 .trip-desk__scroll:has(> .trip-desk__select) > .trip-desk__section {
     padding: 28px 21px 10px;
 }
+
+/* The list ends above the home bar of the phone, so no line is read under it. */
+.trip-desk__scroll:last-child {
+    margin-bottom: 28px;
+}

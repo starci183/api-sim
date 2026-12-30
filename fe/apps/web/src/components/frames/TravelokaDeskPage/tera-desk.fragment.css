@@ -377,3 +377,8 @@
     padding-top: 18px;
     border-radius: 0;
 }
+
+/* The list ends above the home bar of the phone, so no line is read under it. */
+.tera-desk__scroll {
+    margin-bottom: 28px;
+}
