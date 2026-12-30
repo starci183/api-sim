@@ -1,3 +1,3 @@
 {"data":{"digestOf":"sonar-project.properties"},"findings":[],"hash":"880e53f584bd2b5d07ecbe5e2056a24f2cefe5225ed29e55da63d9d1891a0f48","path":"analysis-scope","step":"reference"}
-{"data":{"baseContent":"c022df643b115aac1fa589ff64c0ee70c53f88508d969742a86d88aa075efb53"},"findings":[],"hash":"c022df643b115aac1fa589ff64c0ee70c53f88508d969742a86d88aa075efb53","path":"new-code-base","step":"reference"}
+{"data":{"baseContent":"bca939dbc9373c5eeacedad56fce5731372f6964161da916e0dab53ff9372548"},"findings":[],"hash":"bca939dbc9373c5eeacedad56fce5731372f6964161da916e0dab53ff9372548","path":"new-code-base","step":"reference"}
 {"data":{"coverageMinPercent":80,"duplicationMaxPercent":3,"owner":"runtime/knowledge/sonar-gate.yaml"},"findings":[],"hash":"db129aa8ea5d6473c1894a9262288e0e4623165d980952b13aa87b586b7a6738","path":"quality-gate","step":"reference"}

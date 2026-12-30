@@ -1,4 +1,4 @@
-{"data":{"settings":"b7c1afd345498cccc5adf823"},"findings":[],"hash":"9f31f78c2658cdc97c3ccb3ee1ae18ad892dac7f2b0ef29893136e2a9c6f7b33","path":"fe/eslint.config.mjs","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"8f0266261cb6d954f70ca5b8044b82a098cb9cf7a9d763b524d1f41adc732d88","path":"fe/i18n-dynamic-keys.yaml","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"b7c1afd345498cccc5adf823"},"findings":[],"hash":"492a27a38a841d1c7b556ba9599bcdb24a395ae86e2472028977173f8f63fcd7","path":"fe/stylelint.config.mjs","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"b8e1cb6f05a72d5e193b5a55718f11a148e7e39eb0015a759aa9d525492579d3","path":"fe/tsconfig.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"5072e6e684f2bbee352eaa96"},"findings":[],"hash":"9f31f78c2658cdc97c3ccb3ee1ae18ad892dac7f2b0ef29893136e2a9c6f7b33","path":"fe/eslint.config.mjs","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"2c39b1900ab7039e73cd740e"},"findings":[],"hash":"8f0266261cb6d954f70ca5b8044b82a098cb9cf7a9d763b524d1f41adc732d88","path":"fe/i18n-dynamic-keys.yaml","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"5072e6e684f2bbee352eaa96"},"findings":[],"hash":"492a27a38a841d1c7b556ba9599bcdb24a395ae86e2472028977173f8f63fcd7","path":"fe/stylelint.config.mjs","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"2c39b1900ab7039e73cd740e"},"findings":[],"hash":"b8e1cb6f05a72d5e193b5a55718f11a148e7e39eb0015a759aa9d525492579d3","path":"fe/tsconfig.json","step":"prettier","under":"d923457eb2da74f0"}
