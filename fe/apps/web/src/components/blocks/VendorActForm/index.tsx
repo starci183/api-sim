@@ -26,8 +26,9 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
     const isPhone = useIsPhone()
-    const act = useVendorAct(props.vendor)
-    if (isDown) return null
+    const act = useVendorAct(props.vendor, only)
+    // a short list with nothing to offer is not there at all
+    if (isDown || (only !== undefined && act.slot.isEmpty === true)) return null
     return (
         <VendorActFormBase
             props={{
@@ -47,10 +48,6 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
                         : mapSlot(act.slot, (form) => ({
                               ...form,
                               person: props.asksWho === true ? form.person : null,
-                              // a job a row asked for joins the list while it is open
-                              actions: form.actions.filter(
-                                  (each) => only.includes(each.id) || each.id === form.actionId,
-                              ),
                           })),
                 isList: only !== undefined,
                 labels: { ...labelsOf(t("workspace.empty")), error: t("workspace.actionsError") },

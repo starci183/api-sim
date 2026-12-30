@@ -85,9 +85,9 @@ const hasPicture = (draft: ActionDraft | undefined): boolean =>
     draft?.fields.some((each) => each.field.kind === "picture" && each.value !== "") === true
 
 /** One thing done at a vendor by an invented person: its form in the reader's words and its one send. */
-export const useVendorAct = (vendor: VendorId): VendorActRead => {
+export const useVendorAct = (vendor: VendorId, only?: ReadonlyArray<string>): VendorActRead => {
     const t = useTranslations("workbench.act")
-    const form = useActionForm(vendor)
+    const form = useActionForm(vendor, only)
     const words = useActionWords(vendor, form.profiles)
     const outcomeOf = useActionOutcome()
     const { view, reload, refresh } = useVendorView(vendor)

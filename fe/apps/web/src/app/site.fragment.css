@@ -198,6 +198,18 @@
     fill: #fff;
 }
 
+/*
+ * The home bar over a desk skin follows the screen's ground the same way: `data-home-bar="light"` on a dark foot, and
+ * `"dark"` on a light sheet that covers it.
+ */
+.site-desk-shape .site-ios:has([data-home-bar="light"]) .site-ios__home {
+    background: #fff;
+}
+
+.site-desk-shape .site-ios:has([data-home-bar="dark"]) .site-ios__home {
+    background: #000;
+}
+
 /* "Phone" on a computer: the same screens in the case every phone skin stands in; `--site-desk-top` is the status bar's room. */
 .site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="phone"]) {
     --site-phone-width: 426px;
@@ -404,6 +416,8 @@
     background: currentcolor;
     transform: translateX(-50%);
     pointer-events: none;
+    /* the phone's own, above any sheet or dim a skin lays over the screen */
+    z-index: 20;
 }
 
 .site-ios[data-tone="light"] .site-ios__home {
