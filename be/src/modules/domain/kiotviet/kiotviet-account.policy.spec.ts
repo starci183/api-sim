@@ -24,7 +24,46 @@ describe("KIOTVIET_ACCOUNT", () => {
     })
 })
 
+describe("KIOTVIET_ACCOUNT branch and other shops", () => {
+    it("takes a branch name of 2 to 80 characters and refuses a single one", async () => {
+        await build()
+        const [, branch] = KIOTVIET_ACCOUNT?.fields ?? []
+
+        expect(["Q1", "a", "a".repeat(81)].map((name) => branch?.pattern.test(name))).toEqual([true, false, false])
+    })
+
+    it("starts another shop with a numbered store name and the main branch", async () => {
+        await build()
+        const [retailer, branch] = (KIOTVIET_ACCOUNT?.fields ?? []).filter((field) => "initialElsewhere" in field)
+        const elsewhere = typeof branch?.initialElsewhere === "function" ? branch.initialElsewhere("shop-2") : ""
+
+        expect(retailer?.initialElsewhere).toEqual({ prefix: "cuahang", digits: 6 })
+        expect(elsewhere).toBe(branch?.initial)
+    })
+})
+
 describe("kiotvietDress", () => {
+    it("keeps the seeded branch and takes the shop's name when it has no account here", async () => {
+        const { dress } = await build()
+        const state = store()
+        const [seeded] = state.branches
+
+        dress?.(state, opening.shop, null)
+
+        expect(state.front).toEqual({ name: opening.shop.name, logo: null, retailer: "", branch: "" })
+        expect(state.branches[0]).toEqual(seeded)
+    })
+
+    it("sets the front alone when the store has no branch", async () => {
+        const { dress } = await build()
+        const state = store()
+        state.branches = []
+
+        dress?.(state, opening.shop, null)
+
+        expect([state.front?.name, state.branches]).toEqual([opening.shop.name, []])
+    })
+
     it("names the first branch and the front from the shop's account", async () => {
         const { dress } = await build()
         const state = store()
