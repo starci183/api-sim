@@ -1,4 +1,14 @@
-import { CodeBlock, CopyField, DescriptionList, Grid, Stack, SurfaceCard, Tabs, Text } from "@starci/grammar/common"
+import {
+    CodeBlock,
+    CopyField,
+    DescriptionList,
+    Grid,
+    Section,
+    Stack,
+    SurfaceCard,
+    Tabs,
+    Text,
+} from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import type { VendorId } from "@/modules/config"
@@ -13,6 +23,8 @@ export interface VendorTab {
 export interface VendorSamplesView {
     readonly label: string
     readonly tabsLabel: string
+    readonly moreLabel: string
+    readonly remainingLabels: ReadonlyArray<string>
     readonly previousLabel: string
     readonly nextLabel: string
     readonly tabs: ReadonlyArray<VendorTab>
@@ -42,52 +54,60 @@ export type VendorSamplesBaseProps = {
 const PANEL_ID = "vendor-sample"
 
 const VendorSamplesView = ({ props, on }: VendorSamplesBaseProps): ReactElement => (
-    <SurfaceCard label={props.label}>
-        <Stack gap="section">
+    <div id="webhook-samples">
+        <Section title={props.label}>
             <Tabs
                 label={props.tabsLabel}
                 items={props.tabs.map((tab) => ({ ...tab, leading: <VendorLogo vendor={tab.id} /> }))}
                 selectedKey={props.selected}
                 onSelect={on.select}
                 panelId={PANEL_ID}
-                kind="filter"
-                shape="pill"
+                kind="views"
+                overflowLabel={props.moreLabel}
+                moreLabel={(count) => props.remainingLabels[count] ?? props.moreLabel}
                 labelVisibility="always"
                 scrollPreviousLabel={props.previousLabel}
                 scrollNextLabel={props.nextLabel}
             />
             <div id={PANEL_ID} role="tabpanel" aria-label={props.tabs.find((tab) => tab.id === props.selected)?.label}>
-                <Grid
-                    kind="pair"
-                    relation="equal"
-                    leading={
-                        <Stack gap="section">
-                            <DescriptionList
-                                layout="stacked"
-                                items={[{ id: "can", term: props.canTerm, description: props.can }]}
-                            />
-                            <CopyField
-                                label={props.addressTerm}
-                                value={props.address}
-                                copyLabel={props.copyLabel}
-                                copiedLabel={props.copiedLabel}
-                                copyErrorLabel={props.copyErrorLabel}
-                            />
-                        </Stack>
-                    }
-                    trailing={
-                        <Stack gap="row">
-                            <Text role="caption" tone="muted">
-                                {props.received}
-                            </Text>
-                            <CodeBlock code={props.code} label={props.received} copyable={false} lineNumbers={false} />
-                        </Stack>
-                    }
-                />
+                <SurfaceCard ariaLabel={props.label}>
+                    <Grid
+                        kind="pair"
+                        relation="equal"
+                        leading={
+                            <Stack gap="section">
+                                <DescriptionList
+                                    layout="stacked"
+                                    items={[{ id: "can", term: props.canTerm, description: props.can }]}
+                                />
+                                <CopyField
+                                    label={props.addressTerm}
+                                    value={props.address}
+                                    copyLabel={props.copyLabel}
+                                    copiedLabel={props.copiedLabel}
+                                    copyErrorLabel={props.copyErrorLabel}
+                                />
+                            </Stack>
+                        }
+                        trailing={
+                            <Stack gap="row">
+                                <Text role="caption" tone="muted">
+                                    {props.received}
+                                </Text>
+                                <CodeBlock
+                                    code={props.code}
+                                    label={props.received}
+                                    copyable={false}
+                                    lineNumbers={false}
+                                />
+                            </Stack>
+                        }
+                    />
+                </SurfaceCard>
             </div>
-        </Stack>
-    </SurfaceCard>
+        </Section>
+    </div>
 )
 
-/** The six vendors as tabs: what can be tested, the address to call and one webhook the app would receive. */
+/** The vendors as tabs: what can be tested, the address to call and one webhook the app would receive. */
 export const VendorSamplesBase = (props: VendorSamplesBaseProps): ReactElement => <VendorSamplesView {...props} />

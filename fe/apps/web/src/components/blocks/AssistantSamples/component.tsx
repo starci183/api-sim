@@ -37,7 +37,6 @@ const AssistantSamplesFace = ({ props, on }: AssistantSamplesBaseProps): ReactEl
                 <Text>{props.how}</Text>
                 <CopyField
                     label={props.addressLabel}
-                    isLabelHidden
                     value={props.address}
                     copyLabel={props.copyAddressLabel}
                     copiedLabel={props.sentences.copiedLabel}

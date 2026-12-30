@@ -7,4 +7,4 @@ tab Preview stands round it. Every phone is drawn from the shop's Facebook profi
 - Instagram (light): the same talk as direct messages.
 - Page (light): cover, logo, name, tick, followers, posts, likes, and the comments on a sheet.
 
-A delivery that failed is told outside the phone. The words "GIẢ LẬP" do not stand here.
+A delivery that failed is told outside the phone. Omit the simulation label in Preview.

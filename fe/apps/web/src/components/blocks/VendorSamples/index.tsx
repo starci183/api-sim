@@ -27,6 +27,8 @@ export const VendorSamples = (): ReactElement => {
             props={{
                 label: t("label", { count: SAMPLE_IDS.length }),
                 tabsLabel: t("tabs"),
+                moreLabel: t("more"),
+                remainingLabels: Array.from({ length: SAMPLE_IDS.length + 1 }, (_, count) => t("remaining", { count })),
                 previousLabel: t("previous"),
                 nextLabel: t("next"),
                 tabs: SAMPLE_IDS.map((id) => ({ id, label: SAMPLE_TAB_NAMES[id] })),

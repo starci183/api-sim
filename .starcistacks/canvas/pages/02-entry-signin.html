@@ -26,48 +26,48 @@ section[id^="entry-"] .links .link{color:var(--accent)}
 section[id^="entry-"] .note2{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:20px;font-weight:500}
 section[id^="entry-"] .note2 .ico{display:block}
 </style>
-<section class="page" id="entry-signin" data-pid="entry/signin" data-route="/auth/signin" data-title="Đăng nhập"><h2>Đăng nhập</h2><div class="pid">gallery: entry/signin</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-    <div class="frame"><div class="lbl">Đăng nhập, bằng email · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
+<section class="page" id="entry-signin" data-pid="entry/signin" data-route="/auth/signin" data-title="Sign in"><h2>Sign in</h2><div class="pid">gallery: entry/signin</div><div class="status">Đã code</div><div class="row">
+    <div class="frame"><div class="lbl">Sign in, email only · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
     <div class="side2">
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="sim-field"><span class="lab"><span>Email</span></span><div class="input ph"><span>ten@example.test</span></div></div>
     <div class="sim-field"><span class="lab"><span>Mật khẩu</span></span><div class="input"><span></span><svg class="ico" viewBox="0 0 24 24"><path d="M2.25 12S5.75 5.75 12 5.75 21.75 12 21.75 12 18.25 18.25 12 18.25 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="hint">Dùng mật khẩu riêng cho api-sim.</span></div>
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div></div>
-    <div class="frame"><div class="lbl">Đăng nhập, bằng email · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
+    <div class="frame"><div class="lbl">Sign in, email only · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="sim-field"><span class="lab"><span>Email</span></span><div class="input ph"><span>ten@example.test</span></div></div>
     <div class="sim-field"><span class="lab"><span>Mật khẩu</span></span><div class="input"><span></span><svg class="ico" viewBox="0 0 24 24"><path d="M2.25 12S5.75 5.75 12 5.75 21.75 12 21.75 12 18.25 18.25 12 18.25 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="hint">Dùng mật khẩu riêng cho api-sim.</span></div>
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div>
   <div class="note">
-<div class="fm">title: Đăng nhập · route: /auth/signin · area: entry</div>
-    <p class="intro">Mục tiêu: Đăng nhập bằng email và mật khẩu riêng cho api-sim. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login). Bố cục: một thẻ cho một việc. Tranh và tên công cụ ở bên trái, điện thoại chỉ có logo và tên ngay trên thẻ. Nút chính: Đăng nhập. Lọc: không có. Khác bản hiện tại: đặt lời nhắc dùng mật khẩu riêng ngay dưới ô mật khẩu. Lưu ý xung đột: máy chủ tắt Google nên bỏ cả nút Google và dòng “hoặc”.</p>
-    <h4>Nhận diện api-sim</h4>
-    <p>Vì sao: Khách cần biết mình đang vào đâu trước khi nhập mật khẩu. Tên dưới tranh hoặc trên thẻ dẫn về trang chủ.</p>
+<div class="fm">title: Sign in · route: /auth/signin · area: entry</div>
+    <p class="intro">Mục tiêu: Sign in with an email address and a password used only for api-sim. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login). Bố cục: Each card serves one task. The illustration and product name appear on the left. Phones show only the logo and name above the card. Nút chính: Sign in. Lọc: None. Khác bản hiện tại: The reminder to use a unique password now appears below the password field. Lưu ý xung đột: The server has Google sign-in turned off, so the form omits the Google button and divider.</p>
+    <h4>api-sim identity</h4>
+    <p>Vì sao: Visitors need to know which site they are signing in to before entering a password. The name below the illustration or above the card links to the home page.</p>
     <p>Luật: entry-frame.choose.role:entry, illustration.choose.place:hero, text.choose.role:copy</p>
-    <p>Grammar: EntryFrame split, Illustration ratio="fill" trong artwork, SiteBrand và Text trong intro, SiteBrand trong identity của components/frames/EntryShell.</p>
-    <h4>Thẻ đăng nhập</h4>
-    <p>Vì sao: Tiêu đề cho biết đây là biểu mẫu đăng nhập. Các ô xếp một cột theo thứ tự điền.</p>
+    <p>Grammar: EntryFrame uses the split layout with Illustration ratio="fill" in artwork, SiteBrand and Text in intro, and SiteBrand in identity. See components/frames/EntryShell.</p>
+    <h4>Sign-in card</h4>
+    <p>Vì sao: The heading identifies the sign-in form. Each field follows the previous one in a single column.</p>
     <p>Luật: card.choose.role:sign-in, text.choose.role:group-title</p>
-    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" trong components/frames/EntryCard.</p>
-    <h4>Thông tin tài khoản</h4>
-    <p>Vì sao: Người đăng nhập thấy lời nhắc dùng mật khẩu riêng ngay khi nhập. Biểu tượng mắt giúp kiểm tra lại mật khẩu.</p>
+    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" in components/frames/EntryCard.</p>
+    <h4>Account details</h4>
+    <p>Vì sao: The reminder to use a unique password appears at the point of entry. The eye icon lets users check what they typed.</p>
     <p>Luật: entry-frame.choose.role:ordinary, text-field.choose.role:line</p>
-    <p>Grammar: Form với Input kind="email", "password". Ô mật khẩu giữ description, revealLabel và hideLabel trong components/blocks/SignInForm.</p>
-    <h4>Gửi biểu mẫu</h4>
-    <p>Vì sao: Nút Đăng nhập là thao tác chính duy nhất. Khi gửi, chính nút này báo đang chờ.</p>
+    <p>Grammar: Form with Input kind="email", "password". The password field uses description, revealLabel and hideLabel in components/blocks/SignInForm.</p>
+    <h4>Submit the form</h4>
+    <p>Vì sao: Sign in is the only primary action. Its button shows when the request is pending.</p>
     <p>Luật: button.choose.role:text, loading.choose.situation:press</p>
-    <p>Grammar: Button variant="primary" type="submit" width="fill" với isPending trong components/blocks/SignInForm.</p>
-    <h4>Liên kết tạo tài khoản</h4>
-    <p>Vì sao: Khách chỉ thấy lối tạo tài khoản khi máy chủ cho phép đăng ký.</p>
+    <p>Grammar: Button variant="primary" type="submit" width="fill" with isPending in components/blocks/SignInForm.</p>
+    <h4>Sign-up link</h4>
+    <p>Vì sao: Visitors see the sign-up link only when the server allows registration.</p>
     <p>Luật: text.choose.role:copy, button.choose.role:link</p>
-    <p>Grammar: Text và Link cùng cỡ trong Cluster gap="inline" của components/frames/EntryCard, dẫn tới /auth/signup.</p>
+    <p>Grammar: Text and Link share a font size in Cluster gap="inline" in components/frames/EntryCard. The link leads to /auth/signup.</p>
   </div>
 </div>
 </section>
-<section class="page" id="entry-signin-refused" data-pid="entry/signin-refused" data-route="/auth/signin" data-title="Đăng nhập, sai thông tin"><h2>Đăng nhập, sai thông tin</h2><div class="pid">gallery: entry/signin-refused</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-    <div class="frame"><div class="lbl">Đăng nhập, sai thông tin · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
+<section class="page" id="entry-signin-refused" data-pid="entry/signin-refused" data-route="/auth/signin" data-title="Sign in, incorrect email or password"><h2>Sign in, incorrect email or password</h2><div class="pid">gallery: entry/signin-refused</div><div class="status">Đã code</div><div class="row">
+    <div class="frame"><div class="lbl">Sign in, incorrect email or password · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
     <div class="side2">
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="provider"><span class="sim-action wide"><span class="vl v-google"></span>Tiếp tục với Google</span><div class="or">hoặc</div></div>
@@ -76,7 +76,7 @@ section[id^="entry-"] .note2 .ico{display:block}
     <div class="sim-field"><span class="lab"><span>Mật khẩu</span></span><div class="input"><span>••••••••••</span><svg class="ico" viewBox="0 0 24 24"><path d="M2.25 12S5.75 5.75 12 5.75 21.75 12 21.75 12 18.25 18.25 12 18.25 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="hint">Dùng mật khẩu riêng cho api-sim.</span></div>
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div></div>
-    <div class="frame"><div class="lbl">Đăng nhập, sai thông tin · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
+    <div class="frame"><div class="lbl">Sign in, incorrect email or password · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="provider"><span class="sim-action wide"><span class="vl v-google"></span>Tiếp tục với Google</span><div class="or">hoặc</div></div>
     <div class="note2"><span class="errt"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.75v5M12 16.25h.01"/></svg></span><span>Email hoặc mật khẩu không đúng.</span></div>
@@ -85,41 +85,41 @@ section[id^="entry-"] .note2 .ico{display:block}
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div>
   <div class="note">
-<div class="fm">title: Đăng nhập, sai thông tin · route: /auth/signin · area: entry</div>
-    <p class="intro">Mục tiêu: Kiểm tra lại email và mật khẩu để đăng nhập. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login), auth.google (GET /auth/google). Bố cục: một thẻ cho một việc. Tranh và tên công cụ ở bên trái, điện thoại chỉ có logo và tên ngay trên thẻ. Nút chính: Đăng nhập. Lọc: không có. Khác bản hiện tại: đặt lời nhắc dùng mật khẩu riêng ngay dưới ô mật khẩu. Lưu ý xung đột: mẫu này dành cho máy chủ bật Google.</p>
-    <h4>Nhận diện api-sim</h4>
-    <p>Vì sao: Khách cần biết mình đang vào đâu trước khi nhập mật khẩu. Tên dưới tranh hoặc trên thẻ dẫn về trang chủ.</p>
+<div class="fm">title: Sign in, incorrect email or password · route: /auth/signin · area: entry</div>
+    <p class="intro">Mục tiêu: Check the email address and password, then try signing in again. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login), auth.google (GET /auth/google). Bố cục: Each card serves one task. The illustration and product name appear on the left. Phones show only the logo and name above the card. Nút chính: Sign in. Lọc: None. Khác bản hiện tại: The reminder to use a unique password now appears below the password field. Lưu ý xung đột: This example assumes the server allows Google sign-in.</p>
+    <h4>api-sim identity</h4>
+    <p>Vì sao: Visitors need to know which site they are signing in to before entering a password. The name below the illustration or above the card links to the home page.</p>
     <p>Luật: entry-frame.choose.role:entry, illustration.choose.place:hero, text.choose.role:copy</p>
-    <p>Grammar: EntryFrame split, Illustration ratio="fill" trong artwork, SiteBrand và Text trong intro, SiteBrand trong identity của components/frames/EntryShell.</p>
-    <h4>Thẻ đăng nhập</h4>
-    <p>Vì sao: Tiêu đề cho biết đây là biểu mẫu đăng nhập. Các ô xếp một cột theo thứ tự điền.</p>
+    <p>Grammar: EntryFrame uses the split layout with Illustration ratio="fill" in artwork, SiteBrand and Text in intro, and SiteBrand in identity. See components/frames/EntryShell.</p>
+    <h4>Sign-in card</h4>
+    <p>Vì sao: The heading identifies the sign-in form. Each field follows the previous one in a single column.</p>
     <p>Luật: card.choose.role:sign-in, text.choose.role:group-title</p>
-    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" trong components/frames/EntryCard.</p>
+    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" in components/frames/EntryCard.</p>
     <h4>Google</h4>
-    <p>Vì sao: Người dùng có thể chọn Google trước khi điền email. Khi máy chủ tắt Google, bỏ cả nút và dòng “hoặc”.</p>
+    <p>Vì sao: Users can choose Google before entering an email address. When Google is off, the form omits the button and the divider.</p>
     <p>Luật: button.choose.role:provider, identity-mark.choose.logo:sign-in</p>
-    <p>Grammar: SocialSignIn với providers gồm google, dividerLabel và pendingId trong components/frames/EntryCard.</p>
-    <h4>Lỗi đăng nhập</h4>
-    <p>Vì sao: Người dùng cần kiểm tra cả hai ô. Giữ nguyên thông báo chung của trang vì chưa biết ô nào cần sửa.</p>
+    <p>Grammar: SocialSignIn with google in providers, dividerLabel and pendingId in components/frames/EntryCard.</p>
+    <h4>Sign-in error</h4>
+    <p>Vì sao: Users need to check both fields. The message covers both because the response does not identify which one needs correction.</p>
     <p>Luật: toast-alert.choose.owner:wrong, briefs/02-entry-signin.md</p>
-    <p>Grammar: Alert tone="negative" ở problem trong components/frames/EntryCard.</p>
-    <h4>Thông tin tài khoản</h4>
-    <p>Vì sao: Người đăng nhập thấy lời nhắc dùng mật khẩu riêng ngay khi nhập. Biểu tượng mắt giúp kiểm tra lại mật khẩu.</p>
+    <p>Grammar: Alert tone="negative" for problem in components/frames/EntryCard.</p>
+    <h4>Account details</h4>
+    <p>Vì sao: The reminder to use a unique password appears at the point of entry. The eye icon lets users check what they typed.</p>
     <p>Luật: entry-frame.choose.role:ordinary, text-field.choose.role:line</p>
-    <p>Grammar: Form với Input kind="email", "password". Ô mật khẩu giữ description, revealLabel và hideLabel trong components/blocks/SignInForm.</p>
-    <h4>Gửi biểu mẫu</h4>
-    <p>Vì sao: Nút Đăng nhập là thao tác chính duy nhất. Khi gửi, chính nút này báo đang chờ.</p>
+    <p>Grammar: Form with Input kind="email", "password". The password field uses description, revealLabel and hideLabel in components/blocks/SignInForm.</p>
+    <h4>Submit the form</h4>
+    <p>Vì sao: Sign in is the only primary action. Its button shows when the request is pending.</p>
     <p>Luật: button.choose.role:text, loading.choose.situation:press</p>
-    <p>Grammar: Button variant="primary" type="submit" width="fill" với isPending trong components/blocks/SignInForm.</p>
-    <h4>Liên kết tạo tài khoản</h4>
-    <p>Vì sao: Khách chỉ thấy lối tạo tài khoản khi máy chủ cho phép đăng ký.</p>
+    <p>Grammar: Button variant="primary" type="submit" width="fill" with isPending in components/blocks/SignInForm.</p>
+    <h4>Sign-up link</h4>
+    <p>Vì sao: Visitors see the sign-up link only when the server allows registration.</p>
     <p>Luật: text.choose.role:copy, button.choose.role:link</p>
-    <p>Grammar: Text và Link cùng cỡ trong Cluster gap="inline" của components/frames/EntryCard, dẫn tới /auth/signup.</p>
+    <p>Grammar: Text and Link share a font size in Cluster gap="inline" in components/frames/EntryCard. The link leads to /auth/signup.</p>
   </div>
 </div>
 </section>
-<section class="page" id="entry-signin-google-failed" data-pid="entry/signin-google-failed" data-route="/auth/signin" data-title="Đăng nhập, Google không vào được"><h2>Đăng nhập, Google không vào được</h2><div class="pid">gallery: entry/signin-google-failed</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-    <div class="frame"><div class="lbl">Đăng nhập, Google không vào được · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
+<section class="page" id="entry-signin-google-failed" data-pid="entry/signin-google-failed" data-route="/auth/signin" data-title="Sign in, Google sign-in failed"><h2>Sign in, Google sign-in failed</h2><div class="pid">gallery: entry/signin-google-failed</div><div class="status">Đã code</div><div class="row">
+    <div class="frame"><div class="lbl">Sign in, Google sign-in failed · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
     <div class="side2">
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="note2"><span class="errt"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.75v5M12 16.25h.01"/></svg></span><span>Chưa đăng nhập được bằng Google. Thử lại, hoặc dùng email và mật khẩu.</span></div>
@@ -128,7 +128,7 @@ section[id^="entry-"] .note2 .ico{display:block}
     <div class="sim-field"><span class="lab"><span>Mật khẩu</span></span><div class="input"><span></span><svg class="ico" viewBox="0 0 24 24"><path d="M2.25 12S5.75 5.75 12 5.75 21.75 12 21.75 12 18.25 18.25 12 18.25 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="hint">Dùng mật khẩu riêng cho api-sim.</span></div>
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div></div>
-    <div class="frame"><div class="lbl">Đăng nhập, Google không vào được · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
+    <div class="frame"><div class="lbl">Sign in, Google sign-in failed · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="note2"><span class="errt"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.75v5M12 16.25h.01"/></svg></span><span>Chưa đăng nhập được bằng Google. Thử lại, hoặc dùng email và mật khẩu.</span></div>
     <div class="provider"><span class="sim-action wide"><span class="vl v-google"></span>Tiếp tục với Google</span><div class="or">hoặc</div></div>
@@ -137,41 +137,41 @@ section[id^="entry-"] .note2 .ico{display:block}
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div>
   <div class="note">
-<div class="fm">title: Đăng nhập, Google không vào được · route: /auth/signin · area: entry</div>
-    <p class="intro">Mục tiêu: Thử lại với Google hoặc dùng email sau khi Google báo lỗi. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login), auth.google (GET /auth/google). Bố cục: một thẻ cho một việc. Tranh và tên công cụ ở bên trái, điện thoại chỉ có logo và tên ngay trên thẻ. Nút chính: Đăng nhập. Lọc: không có. Khác bản hiện tại: đặt lời nhắc dùng mật khẩu riêng ngay dưới ô mật khẩu. Lưu ý xung đột: mẫu này dành cho máy chủ bật Google.</p>
-    <h4>Nhận diện api-sim</h4>
-    <p>Vì sao: Khách cần biết mình đang vào đâu trước khi nhập mật khẩu. Tên dưới tranh hoặc trên thẻ dẫn về trang chủ.</p>
+<div class="fm">title: Sign in, Google sign-in failed · route: /auth/signin · area: entry</div>
+    <p class="intro">Mục tiêu: Retry Google sign-in or use an email address after Google sign-in fails. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login), auth.google (GET /auth/google). Bố cục: Each card serves one task. The illustration and product name appear on the left. Phones show only the logo and name above the card. Nút chính: Sign in. Lọc: None. Khác bản hiện tại: The reminder to use a unique password now appears below the password field. Lưu ý xung đột: This example assumes the server allows Google sign-in.</p>
+    <h4>api-sim identity</h4>
+    <p>Vì sao: Visitors need to know which site they are signing in to before entering a password. The name below the illustration or above the card links to the home page.</p>
     <p>Luật: entry-frame.choose.role:entry, illustration.choose.place:hero, text.choose.role:copy</p>
-    <p>Grammar: EntryFrame split, Illustration ratio="fill" trong artwork, SiteBrand và Text trong intro, SiteBrand trong identity của components/frames/EntryShell.</p>
-    <h4>Thẻ đăng nhập</h4>
-    <p>Vì sao: Tiêu đề cho biết đây là biểu mẫu đăng nhập. Các ô xếp một cột theo thứ tự điền.</p>
+    <p>Grammar: EntryFrame uses the split layout with Illustration ratio="fill" in artwork, SiteBrand and Text in intro, and SiteBrand in identity. See components/frames/EntryShell.</p>
+    <h4>Sign-in card</h4>
+    <p>Vì sao: The heading identifies the sign-in form. Each field follows the previous one in a single column.</p>
     <p>Luật: card.choose.role:sign-in, text.choose.role:group-title</p>
-    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" trong components/frames/EntryCard.</p>
-    <h4>Lỗi Google</h4>
-    <p>Vì sao: Thông báo ngay trên nút Google chỉ cách thử lại và cách dùng email.</p>
+    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" in components/frames/EntryCard.</p>
+    <h4>Google sign-in error</h4>
+    <p>Vì sao: The message above the Google button explains how to try again or use email instead.</p>
     <p>Luật: toast-alert.choose.owner:wrong</p>
-    <p>Grammar: Alert tone="negative" ở googleProblem trong components/frames/EntryCard.</p>
+    <p>Grammar: Alert tone="negative" for googleProblem in components/frames/EntryCard.</p>
     <h4>Google</h4>
-    <p>Vì sao: Người dùng có thể chọn Google trước khi điền email. Khi máy chủ tắt Google, bỏ cả nút và dòng “hoặc”.</p>
+    <p>Vì sao: Users can choose Google before entering an email address. When Google is off, the form omits the button and the divider.</p>
     <p>Luật: button.choose.role:provider, identity-mark.choose.logo:sign-in</p>
-    <p>Grammar: SocialSignIn với providers gồm google, dividerLabel và pendingId trong components/frames/EntryCard.</p>
-    <h4>Thông tin tài khoản</h4>
-    <p>Vì sao: Người đăng nhập thấy lời nhắc dùng mật khẩu riêng ngay khi nhập. Biểu tượng mắt giúp kiểm tra lại mật khẩu.</p>
+    <p>Grammar: SocialSignIn with google in providers, dividerLabel and pendingId in components/frames/EntryCard.</p>
+    <h4>Account details</h4>
+    <p>Vì sao: The reminder to use a unique password appears at the point of entry. The eye icon lets users check what they typed.</p>
     <p>Luật: entry-frame.choose.role:ordinary, text-field.choose.role:line</p>
-    <p>Grammar: Form với Input kind="email", "password". Ô mật khẩu giữ description, revealLabel và hideLabel trong components/blocks/SignInForm.</p>
-    <h4>Gửi biểu mẫu</h4>
-    <p>Vì sao: Nút Đăng nhập là thao tác chính duy nhất. Khi gửi, chính nút này báo đang chờ.</p>
+    <p>Grammar: Form with Input kind="email", "password". The password field uses description, revealLabel and hideLabel in components/blocks/SignInForm.</p>
+    <h4>Submit the form</h4>
+    <p>Vì sao: Sign in is the only primary action. Its button shows when the request is pending.</p>
     <p>Luật: button.choose.role:text, loading.choose.situation:press</p>
-    <p>Grammar: Button variant="primary" type="submit" width="fill" với isPending trong components/blocks/SignInForm.</p>
-    <h4>Liên kết tạo tài khoản</h4>
-    <p>Vì sao: Khách chỉ thấy lối tạo tài khoản khi máy chủ cho phép đăng ký.</p>
+    <p>Grammar: Button variant="primary" type="submit" width="fill" with isPending in components/blocks/SignInForm.</p>
+    <h4>Sign-up link</h4>
+    <p>Vì sao: Visitors see the sign-up link only when the server allows registration.</p>
     <p>Luật: text.choose.role:copy, button.choose.role:link</p>
-    <p>Grammar: Text và Link cùng cỡ trong Cluster gap="inline" của components/frames/EntryCard, dẫn tới /auth/signup.</p>
+    <p>Grammar: Text and Link share a font size in Cluster gap="inline" in components/frames/EntryCard. The link leads to /auth/signup.</p>
   </div>
 </div>
 </section>
-<section class="page" id="entry-signin-pending" data-pid="entry/signin-pending" data-route="/auth/signin" data-title="Đăng nhập, đang chuyển sang Google"><h2>Đăng nhập, đang chuyển sang Google</h2><div class="pid">gallery: entry/signin-pending</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-    <div class="frame"><div class="lbl">Đăng nhập, đang chuyển sang Google · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
+<section class="page" id="entry-signin-pending" data-pid="entry/signin-pending" data-route="/auth/signin" data-title="Sign in, redirecting to Google"><h2>Sign in, redirecting to Google</h2><div class="pid">gallery: entry/signin-pending</div><div class="status">Đã code</div><div class="row">
+    <div class="frame"><div class="lbl">Sign in, redirecting to Google · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
     <div class="side2">
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="provider"><span class="sim-action wide"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.75a8.25 8.25 0 1 1-8.25 8.25"/></svg>Đang chuyển sang Google</span><div class="or">hoặc</div></div>
@@ -179,7 +179,7 @@ section[id^="entry-"] .note2 .ico{display:block}
     <div class="sim-field"><span class="lab"><span>Mật khẩu</span></span><div class="input"><span></span><svg class="ico" viewBox="0 0 24 24"><path d="M2.25 12S5.75 5.75 12 5.75 21.75 12 21.75 12 18.25 18.25 12 18.25 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="hint">Dùng mật khẩu riêng cho api-sim.</span></div>
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div></div>
-    <div class="frame"><div class="lbl">Đăng nhập, đang chuyển sang Google · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
+    <div class="frame"><div class="lbl">Sign in, redirecting to Google · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
     <div class="card box"><h1>Đăng nhập</h1>
     <div class="provider"><span class="sim-action wide"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.75a8.25 8.25 0 1 1-8.25 8.25"/></svg>Đang chuyển sang Google</span><div class="or">hoặc</div></div>
     <div class="sim-field"><span class="lab"><span>Email</span></span><div class="input ph"><span>ten@example.test</span></div></div>
@@ -187,37 +187,37 @@ section[id^="entry-"] .note2 .ico{display:block}
     <span class="sim-action primary wide">Đăng nhập</span>
     <div class="links"><span class="ask">Chưa có tài khoản?</span><span class="link">Tạo tài khoản</span></div></div></div></div></div>
   <div class="note">
-<div class="fm">title: Đăng nhập, đang chuyển sang Google · route: /auth/signin · area: entry</div>
-    <p class="intro">Mục tiêu: Biết trình duyệt đang chuyển sang Google. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login), auth.google (GET /auth/google). Bố cục: một thẻ cho một việc. Tranh và tên công cụ ở bên trái, điện thoại chỉ có logo và tên ngay trên thẻ. Nút chính: Đăng nhập. Lọc: không có. Khác bản hiện tại: đặt lời nhắc dùng mật khẩu riêng ngay dưới ô mật khẩu. Lưu ý xung đột: mẫu này dành cho máy chủ bật Google.</p>
-    <h4>Nhận diện api-sim</h4>
-    <p>Vì sao: Khách cần biết mình đang vào đâu trước khi nhập mật khẩu. Tên dưới tranh hoặc trên thẻ dẫn về trang chủ.</p>
+<div class="fm">title: Sign in, redirecting to Google · route: /auth/signin · area: entry</div>
+    <p class="intro">Mục tiêu: Show that the browser is redirecting to Google. Thao tác: getSignInOptions (GET /auth/options), auth.login (POST /auth/login), auth.google (GET /auth/google). Bố cục: Each card serves one task. The illustration and product name appear on the left. Phones show only the logo and name above the card. Nút chính: Sign in. Lọc: None. Khác bản hiện tại: The reminder to use a unique password now appears below the password field. Lưu ý xung đột: This example assumes the server allows Google sign-in.</p>
+    <h4>api-sim identity</h4>
+    <p>Vì sao: Visitors need to know which site they are signing in to before entering a password. The name below the illustration or above the card links to the home page.</p>
     <p>Luật: entry-frame.choose.role:entry, illustration.choose.place:hero, text.choose.role:copy</p>
-    <p>Grammar: EntryFrame split, Illustration ratio="fill" trong artwork, SiteBrand và Text trong intro, SiteBrand trong identity của components/frames/EntryShell.</p>
-    <h4>Thẻ đăng nhập</h4>
-    <p>Vì sao: Tiêu đề cho biết đây là biểu mẫu đăng nhập. Các ô xếp một cột theo thứ tự điền.</p>
+    <p>Grammar: EntryFrame uses the split layout with Illustration ratio="fill" in artwork, SiteBrand and Text in intro, and SiteBrand in identity. See components/frames/EntryShell.</p>
+    <h4>Sign-in card</h4>
+    <p>Vì sao: The heading identifies the sign-in form. Each field follows the previous one in a single column.</p>
     <p>Luật: card.choose.role:sign-in, text.choose.role:group-title</p>
-    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" trong components/frames/EntryCard.</p>
+    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" in components/frames/EntryCard.</p>
     <h4>Google</h4>
-    <p>Vì sao: Chỉ nút Google báo đang chuyển trang. Các ô bên dưới vẫn ở nguyên chỗ.</p>
+    <p>Vì sao: Only the Google button shows that a redirect is pending. The fields below stay in place.</p>
     <p>Luật: button.choose.role:provider, identity-mark.choose.logo:sign-in</p>
-    <p>Grammar: SocialSignIn với providers gồm google, dividerLabel và pendingId trong components/frames/EntryCard.</p>
-    <h4>Thông tin tài khoản</h4>
-    <p>Vì sao: Người đăng nhập thấy lời nhắc dùng mật khẩu riêng ngay khi nhập. Biểu tượng mắt giúp kiểm tra lại mật khẩu.</p>
+    <p>Grammar: SocialSignIn with google in providers, dividerLabel and pendingId in components/frames/EntryCard.</p>
+    <h4>Account details</h4>
+    <p>Vì sao: The reminder to use a unique password appears at the point of entry. The eye icon lets users check what they typed.</p>
     <p>Luật: entry-frame.choose.role:ordinary, text-field.choose.role:line</p>
-    <p>Grammar: Form với Input kind="email", "password". Ô mật khẩu giữ description, revealLabel và hideLabel trong components/blocks/SignInForm.</p>
-    <h4>Gửi biểu mẫu</h4>
-    <p>Vì sao: Nút Đăng nhập là thao tác chính duy nhất. Khi gửi, chính nút này báo đang chờ.</p>
+    <p>Grammar: Form with Input kind="email", "password". The password field uses description, revealLabel and hideLabel in components/blocks/SignInForm.</p>
+    <h4>Submit the form</h4>
+    <p>Vì sao: Sign in is the only primary action. Its button shows when the request is pending.</p>
     <p>Luật: button.choose.role:text, loading.choose.situation:press</p>
-    <p>Grammar: Button variant="primary" type="submit" width="fill" với isPending trong components/blocks/SignInForm.</p>
-    <h4>Liên kết tạo tài khoản</h4>
-    <p>Vì sao: Khách chỉ thấy lối tạo tài khoản khi máy chủ cho phép đăng ký.</p>
+    <p>Grammar: Button variant="primary" type="submit" width="fill" with isPending in components/blocks/SignInForm.</p>
+    <h4>Sign-up link</h4>
+    <p>Vì sao: Visitors see the sign-up link only when the server allows registration.</p>
     <p>Luật: text.choose.role:copy, button.choose.role:link</p>
-    <p>Grammar: Text và Link cùng cỡ trong Cluster gap="inline" của components/frames/EntryCard, dẫn tới /auth/signup.</p>
+    <p>Grammar: Text and Link share a font size in Cluster gap="inline" in components/frames/EntryCard. The link leads to /auth/signup.</p>
   </div>
 </div>
 </section>
-<section class="page" id="entry-signup" data-pid="entry/signup" data-route="/auth/signup" data-title="Tạo tài khoản"><h2>Tạo tài khoản</h2><div class="pid">gallery: entry/signup</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-    <div class="frame"><div class="lbl">Tạo tài khoản, đã điền · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
+<section class="page" id="entry-signup" data-pid="entry/signup" data-route="/auth/signup" data-title="Create account"><h2>Create account</h2><div class="pid">gallery: entry/signup</div><div class="status">Đã code</div><div class="row">
+    <div class="frame"><div class="lbl">Create account, completed form · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
     <div class="side2">
     <div class="card box"><h1>Tạo tài khoản</h1>
     <div class="sim-field"><span class="lab"><span>Họ và tên (không bắt buộc)</span></span><div class="input"><span>Nguyễn Thị An</span></div></div>
@@ -225,7 +225,7 @@ section[id^="entry-"] .note2 .ico{display:block}
     <div class="sim-field"><span class="lab"><span>Mật khẩu</span></span><div class="input"><span>••••••••••</span><svg class="ico" viewBox="0 0 24 24"><path d="M2.25 12S5.75 5.75 12 5.75 21.75 12 21.75 12 18.25 18.25 12 18.25 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="hint">Ít nhất 8 ký tự. Dùng mật khẩu riêng cho api-sim.</span></div>
     <span class="sim-action primary wide">Tạo tài khoản</span>
     <div class="links"><span class="ask">Đã có tài khoản?</span><span class="link">Đăng nhập</span></div></div></div></div></div></div>
-    <div class="frame"><div class="lbl">Tạo tài khoản, đã điền · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
+    <div class="frame"><div class="lbl">Create account, completed form · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
     <div class="card box"><h1>Tạo tài khoản</h1>
     <div class="sim-field"><span class="lab"><span>Họ và tên (không bắt buộc)</span></span><div class="input"><span>Nguyễn Thị An</span></div></div>
     <div class="sim-field"><span class="lab"><span>Email</span></span><div class="input"><span>an.nguyen@example.test</span></div></div>
@@ -233,33 +233,33 @@ section[id^="entry-"] .note2 .ico{display:block}
     <span class="sim-action primary wide">Tạo tài khoản</span>
     <div class="links"><span class="ask">Đã có tài khoản?</span><span class="link">Đăng nhập</span></div></div></div></div></div>
   <div class="note">
-<div class="fm">title: Tạo tài khoản · route: /auth/signup · area: entry</div>
-    <p class="intro">Mục tiêu: Tạo tài khoản và đăng nhập ngay. Thao tác: getSignInOptions (GET /auth/options), auth.signup (POST /auth/signup). Bố cục: một thẻ cho một việc. Tranh và tên công cụ ở bên trái, điện thoại chỉ có logo và tên ngay trên thẻ. Nút chính: Tạo tài khoản. Lọc: không có. Khác bản hiện tại: đặt lời nhắc dùng mật khẩu riêng ngay dưới ô mật khẩu. Lưu ý xung đột: máy chủ tắt Google nên bỏ cả nút Google và dòng “hoặc”.</p>
-    <h4>Nhận diện api-sim</h4>
-    <p>Vì sao: Khách cần biết mình đang vào đâu trước khi nhập mật khẩu. Tên dưới tranh hoặc trên thẻ dẫn về trang chủ.</p>
+<div class="fm">title: Create account · route: /auth/signup · area: entry</div>
+    <p class="intro">Mục tiêu: Create an account and sign in immediately. Thao tác: getSignInOptions (GET /auth/options), auth.signup (POST /auth/signup). Bố cục: Each card serves one task. The illustration and product name appear on the left. Phones show only the logo and name above the card. Nút chính: Create account. Lọc: None. Khác bản hiện tại: The reminder to use a unique password now appears below the password field. Lưu ý xung đột: The server has Google sign-in turned off, so the form omits the Google button and divider.</p>
+    <h4>api-sim identity</h4>
+    <p>Vì sao: Visitors need to know which site they are signing in to before entering a password. The name below the illustration or above the card links to the home page.</p>
     <p>Luật: entry-frame.choose.role:entry, illustration.choose.place:hero, text.choose.role:copy</p>
-    <p>Grammar: EntryFrame split, Illustration ratio="fill" trong artwork, SiteBrand và Text trong intro, SiteBrand trong identity của components/frames/EntryShell.</p>
-    <h4>Thẻ tạo tài khoản</h4>
-    <p>Vì sao: Tiêu đề cho biết đây là biểu mẫu tạo tài khoản. Các ô xếp một cột theo thứ tự điền.</p>
+    <p>Grammar: EntryFrame uses the split layout with Illustration ratio="fill" in artwork, SiteBrand and Text in intro, and SiteBrand in identity. See components/frames/EntryShell.</p>
+    <h4>Sign-up card</h4>
+    <p>Vì sao: The heading identifies the sign-up form. Each field follows the previous one in a single column.</p>
     <p>Luật: card.choose.role:sign-in, text.choose.role:group-title</p>
-    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" trong components/frames/EntryCard.</p>
-    <h4>Thông tin tài khoản</h4>
-    <p>Vì sao: Tên là tùy chọn. Khi chọn mật khẩu, người đăng ký cần thấy độ dài tối thiểu và lời nhắc dùng mật khẩu riêng.</p>
+    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" in components/frames/EntryCard.</p>
+    <h4>Account details</h4>
+    <p>Vì sao: The name is optional. The password field shows the minimum length and reminds users to choose a unique password.</p>
     <p>Luật: entry-frame.choose.role:ordinary, text-field.choose.role:line</p>
-    <p>Grammar: Form với Input kind="text", "email", "newPassword". Ô mật khẩu giữ description, revealLabel và hideLabel trong components/blocks/SignUpForm.</p>
-    <h4>Gửi biểu mẫu</h4>
-    <p>Vì sao: Nút Tạo tài khoản là thao tác chính duy nhất. Khi gửi, chính nút này báo đang chờ.</p>
+    <p>Grammar: Form with Input kind="text", "email", "newPassword". The password field uses description, revealLabel and hideLabel in components/blocks/SignUpForm.</p>
+    <h4>Submit the form</h4>
+    <p>Vì sao: Create account is the only primary action. Its button shows when the request is pending.</p>
     <p>Luật: button.choose.role:text, loading.choose.situation:press</p>
-    <p>Grammar: Button variant="primary" type="submit" width="fill" với isPending trong components/blocks/SignUpForm.</p>
-    <h4>Liên kết đăng nhập</h4>
-    <p>Vì sao: Người đã có tài khoản có thể quay lại đăng nhập.</p>
+    <p>Grammar: Button variant="primary" type="submit" width="fill" with isPending in components/blocks/SignUpForm.</p>
+    <h4>Sign-in link</h4>
+    <p>Vì sao: Visitors who already have an account can return to sign in.</p>
     <p>Luật: text.choose.role:copy, button.choose.role:link</p>
-    <p>Grammar: Text và Link cùng cỡ trong Cluster gap="inline" của components/frames/EntryCard, dẫn tới /auth/signin.</p>
+    <p>Grammar: Text and Link share a font size in Cluster gap="inline" in components/frames/EntryCard. The link leads to /auth/signin.</p>
   </div>
 </div>
 </section>
-<section class="page" id="entry-signup-taken" data-pid="entry/signup-taken" data-route="/auth/signup" data-title="Tạo tài khoản, email đã dùng"><h2>Tạo tài khoản, email đã dùng</h2><div class="pid">gallery: entry/signup-taken</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-    <div class="frame"><div class="lbl">Tạo tài khoản, email đã dùng · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
+<section class="page" id="entry-signup-taken" data-pid="entry/signup-taken" data-route="/auth/signup" data-title="Create account, email already in use"><h2>Create account, email already in use</h2><div class="pid">gallery: entry/signup-taken</div><div class="status">Đã code</div><div class="row">
+    <div class="frame"><div class="lbl">Create account, email already in use · 1440</div><div class="scr w1440 zoom"><div class="door"><div class="art"><img src="../../statics/illustrations/entry-blocks.webp" alt=""><div class="intro-brand"><div class="id">api-sim</div><div>Công cụ test API và webhook</div></div></div>
     <div class="side2">
     <div class="card box"><h1>Tạo tài khoản</h1>
     <div class="provider"><span class="sim-action wide"><span class="vl v-google"></span>Tiếp tục với Google</span><div class="or">hoặc</div></div>
@@ -268,7 +268,7 @@ section[id^="entry-"] .note2 .ico{display:block}
     <div class="sim-field"><span class="lab"><span>Mật khẩu</span></span><div class="input"><span>••••••••••</span><svg class="ico" viewBox="0 0 24 24"><path d="M2.25 12S5.75 5.75 12 5.75 21.75 12 21.75 12 18.25 18.25 12 18.25 2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="hint">Ít nhất 8 ký tự. Dùng mật khẩu riêng cho api-sim.</span></div>
     <span class="sim-action primary wide">Tạo tài khoản</span>
     <div class="links"><span class="ask">Đã có tài khoản?</span><span class="link">Đăng nhập</span></div></div></div></div></div></div>
-    <div class="frame"><div class="lbl">Tạo tài khoản, email đã dùng · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
+    <div class="frame"><div class="lbl">Create account, email already in use · 390</div><div class="scr w390"><div class="phone"><div class="id">api-sim</div>
     <div class="card box"><h1>Tạo tài khoản</h1>
     <div class="provider"><span class="sim-action wide"><span class="vl v-google"></span>Tiếp tục với Google</span><div class="or">hoặc</div></div>
     <div class="sim-field"><span class="lab"><span>Họ và tên (không bắt buộc)</span></span><div class="input"><span>Nguyễn Thị An</span></div></div>
@@ -277,36 +277,36 @@ section[id^="entry-"] .note2 .ico{display:block}
     <span class="sim-action primary wide">Tạo tài khoản</span>
     <div class="links"><span class="ask">Đã có tài khoản?</span><span class="link">Đăng nhập</span></div></div></div></div></div>
   <div class="note">
-<div class="fm">title: Tạo tài khoản, email đã dùng · route: /auth/signup · area: entry</div>
-    <p class="intro">Mục tiêu: Sửa email hoặc đăng nhập bằng tài khoản đã có. Thao tác: getSignInOptions (GET /auth/options), auth.signup (POST /auth/signup), auth.google (GET /auth/google). Bố cục: một thẻ cho một việc. Tranh và tên công cụ ở bên trái, điện thoại chỉ có logo và tên ngay trên thẻ. Nút chính: Tạo tài khoản. Lọc: không có. Khác bản hiện tại: đặt lời nhắc dùng mật khẩu riêng ngay dưới ô mật khẩu. Lưu ý xung đột: mẫu này dành cho máy chủ bật Google.</p>
-    <h4>Nhận diện api-sim</h4>
-    <p>Vì sao: Khách cần biết mình đang vào đâu trước khi nhập mật khẩu. Tên dưới tranh hoặc trên thẻ dẫn về trang chủ.</p>
+<div class="fm">title: Create account, email already in use · route: /auth/signup · area: entry</div>
+    <p class="intro">Mục tiêu: Change the email address or sign in to the existing account. Thao tác: getSignInOptions (GET /auth/options), auth.signup (POST /auth/signup), auth.google (GET /auth/google). Bố cục: Each card serves one task. The illustration and product name appear on the left. Phones show only the logo and name above the card. Nút chính: Create account. Lọc: None. Khác bản hiện tại: The reminder to use a unique password now appears below the password field. Lưu ý xung đột: This example assumes the server allows Google sign-in.</p>
+    <h4>api-sim identity</h4>
+    <p>Vì sao: Visitors need to know which site they are signing in to before entering a password. The name below the illustration or above the card links to the home page.</p>
     <p>Luật: entry-frame.choose.role:entry, illustration.choose.place:hero, text.choose.role:copy</p>
-    <p>Grammar: EntryFrame split, Illustration ratio="fill" trong artwork, SiteBrand và Text trong intro, SiteBrand trong identity của components/frames/EntryShell.</p>
-    <h4>Thẻ tạo tài khoản</h4>
-    <p>Vì sao: Tiêu đề cho biết đây là biểu mẫu tạo tài khoản. Các ô xếp một cột theo thứ tự điền.</p>
+    <p>Grammar: EntryFrame uses the split layout with Illustration ratio="fill" in artwork, SiteBrand and Text in intro, and SiteBrand in identity. See components/frames/EntryShell.</p>
+    <h4>Sign-up card</h4>
+    <p>Vì sao: The heading identifies the sign-up form. Each field follows the previous one in a single column.</p>
     <p>Luật: card.choose.role:sign-in, text.choose.role:group-title</p>
-    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" trong components/frames/EntryCard.</p>
+    <p>Grammar: SurfaceCard measure="formCompact", Heading level={1} scale="title" in components/frames/EntryCard.</p>
     <h4>Google</h4>
-    <p>Vì sao: Người dùng có thể chọn Google trước khi điền email. Khi máy chủ tắt Google, bỏ cả nút và dòng “hoặc”.</p>
+    <p>Vì sao: Users can choose Google before entering an email address. When Google is off, the form omits the button and the divider.</p>
     <p>Luật: button.choose.role:provider, identity-mark.choose.logo:sign-in</p>
-    <p>Grammar: SocialSignIn với providers gồm google, dividerLabel và pendingId trong components/frames/EntryCard.</p>
-    <h4>Thông tin tài khoản</h4>
-    <p>Vì sao: Tên là tùy chọn. Khi chọn mật khẩu, người đăng ký cần thấy độ dài tối thiểu và lời nhắc dùng mật khẩu riêng.</p>
+    <p>Grammar: SocialSignIn with google in providers, dividerLabel and pendingId in components/frames/EntryCard.</p>
+    <h4>Account details</h4>
+    <p>Vì sao: The name is optional. The password field shows the minimum length and reminds users to choose a unique password.</p>
     <p>Luật: entry-frame.choose.role:ordinary, text-field.choose.role:line</p>
-    <p>Grammar: Form với Input kind="text", "email", "newPassword". Ô mật khẩu giữ description, revealLabel và hideLabel trong components/blocks/SignUpForm.</p>
-    <h4>Email đã dùng</h4>
-    <p>Vì sao: Giữ nội dung đã nhập và chỉ rõ ô cần sửa. Khi đổi email, thông báo cũ biến mất.</p>
+    <p>Grammar: Form with Input kind="text", "email", "newPassword". The password field uses description, revealLabel and hideLabel in components/blocks/SignUpForm.</p>
+    <h4>Email already in use</h4>
+    <p>Vì sao: The form keeps the entered values and identifies the field to correct. The message disappears when the email address changes.</p>
     <p>Luật: toast-alert.choose.owner:field</p>
-    <p>Grammar: Input kind="email" với errorMessage trong components/blocks/SignUpForm.</p>
-    <h4>Gửi biểu mẫu</h4>
-    <p>Vì sao: Nút Tạo tài khoản là thao tác chính duy nhất. Khi gửi, chính nút này báo đang chờ.</p>
+    <p>Grammar: Input kind="email" with errorMessage in components/blocks/SignUpForm.</p>
+    <h4>Submit the form</h4>
+    <p>Vì sao: Create account is the only primary action. Its button shows when the request is pending.</p>
     <p>Luật: button.choose.role:text, loading.choose.situation:press</p>
-    <p>Grammar: Button variant="primary" type="submit" width="fill" với isPending trong components/blocks/SignUpForm.</p>
-    <h4>Liên kết đăng nhập</h4>
-    <p>Vì sao: Người đã có tài khoản có thể quay lại đăng nhập.</p>
+    <p>Grammar: Button variant="primary" type="submit" width="fill" with isPending in components/blocks/SignUpForm.</p>
+    <h4>Sign-in link</h4>
+    <p>Vì sao: Visitors who already have an account can return to sign in.</p>
     <p>Luật: text.choose.role:copy, button.choose.role:link</p>
-    <p>Grammar: Text và Link cùng cỡ trong Cluster gap="inline" của components/frames/EntryCard, dẫn tới /auth/signin.</p>
+    <p>Grammar: Text and Link share a font size in Cluster gap="inline" in components/frames/EntryCard. The link leads to /auth/signin.</p>
   </div>
 </div>
 </section>

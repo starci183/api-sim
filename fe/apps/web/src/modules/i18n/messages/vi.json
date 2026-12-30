@@ -3,11 +3,11 @@
     "landing": {
       "brand": "api-sim",
       "title": "Công cụ test API và webhook",
-      "headline": "Công cụ test\nAPI và webhook",
+      "headline": "Thử API và webhook",
       "description": "Giả lập {vendors} bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
-      "lead": "Giả lập {count} hãng nhắn tin, bán hàng, đặt phòng và kế toán bằng dữ liệu mẫu.",
+      "lead": "Dùng dữ liệu mẫu của {count} hãng để thử thanh toán, tin nhắn và đặt phòng ngay trong ứng dụng của bạn.",
       "open": "Mở công cụ",
-      "readDocs": "Đọc tài liệu",
+      "viewSamples": "Xem mẫu webhook",
       "header": {
         "label": "Đầu trang",
         "docs": "Tài liệu",
@@ -21,13 +21,15 @@
         "license": "Giấy phép MIT"
       },
       "samples": {
-        "label": "{count} hãng",
+        "label": "Mẫu webhook của {count} hãng",
         "tabs": "Chọn hãng",
+        "more": "Hãng khác",
+        "remaining": "Xem thêm {count} hãng",
         "previous": "Hãng trước",
         "next": "Hãng sau",
-        "can": "Test được",
-        "address": "Địa chỉ gọi",
-        "received": "Webhook app nhận được",
+        "can": "Bạn có thể thử",
+        "address": "Địa chỉ API",
+        "received": "Webhook ứng dụng nhận được",
         "noBody": "Không có thân, giống Google thật.",
         "capabilities": {
           "sepay": "Báo tiền vào, tiền ra; tra danh sách giao dịch và tài khoản",
@@ -52,7 +54,7 @@
         "greeting": "Xin chào"
       },
       "assistant": {
-        "title": "Để AI bấm giúp",
+        "title": "Thử với AI qua MCP",
         "first": "Giả lập khách chuyển 250.000 đ, nội dung DH1042",
         "second": "Cho SePay gửi trùng webhook một lần",
         "third": "Vì sao webhook vừa rồi không tới app của tôi?",
@@ -191,7 +193,6 @@
       "domains": "{count} tên miền",
       "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
       "empty": "Chưa có hãng nào",
-      "open": "Mở",
       "side": "Nối app và AI",
       "webhookRegistered": "App tự đăng ký"
     },
@@ -360,7 +361,7 @@
     },
     "entry": {
       "label": "Tài khoản api-sim",
-      "footnote": "Đừng dùng mật khẩu bạn đang dùng nơi khác.",
+      "footnote": "Dùng mật khẩu riêng cho api-sim.",
       "google": "Tiếp tục với Google",
       "googlePending": "Đang chuyển sang Google",
       "or": "hoặc",
@@ -386,7 +387,7 @@
     "signUp": {
       "title": "Tạo tài khoản",
       "name": "Họ và tên (không bắt buộc)",
-      "passwordHint": "Ít nhất 8 ký tự.",
+      "passwordHint": "Ít nhất 8 ký tự. Dùng mật khẩu riêng cho api-sim.",
       "submit": "Tạo tài khoản",
       "taken": "Email này đã có tài khoản. Hãy đăng nhập, hoặc dùng email khác.",
       "password": "Mật khẩu cần ít nhất 8 ký tự và tối đa 72 byte.",

@@ -63,8 +63,8 @@ section[id^="landing-"] .w390 .say2 .copy{margin-right:-10px}
 section[id^="landing-"] .w390 .say2 li{font-size:15px;gap:4px}
 section[id^="landing-"] .w390 .foot .wrap{flex-direction:column;gap:12px;padding-top:24px;padding-bottom:32px}
 </style>
-<section class="page" id="landing-home" data-pid="landing/home" data-route="/" data-title="Trang giới thiệu"><h2>Trang giới thiệu</h2><div class="pid">gallery: landing/home</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-<div class="frame"><div class="lbl">Trang giới thiệu, chọn SePay · 1440</div><div class="scr w1440 zoom">
+<section class="page" id="landing-home" data-pid="landing/home" data-route="/" data-title="Landing page"><h2>Landing page</h2><div class="pid">gallery: landing/home</div><div class="status">Đã code</div><div class="row">
+<div class="frame"><div class="lbl">Landing page, SePay selected · 1440</div><div class="scr w1440 zoom">
 
 <div class="wrap top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span><span class="sim-action">Đăng nhập</span></div>
 <div class="wrap hero"><div class="say"><h1>Thử API và webhook</h1><p class="lead">Dùng dữ liệu mẫu của 15 hãng để thử thanh toán, tin nhắn và đặt phòng ngay trong ứng dụng của bạn.</p><div class="acts"><span class="sim-action primary">Mở công cụ<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><a class="sim-action" href="#webhook-samples">Xem mẫu webhook</a></div></div>
@@ -83,7 +83,7 @@ section[id^="landing-"] .w390 .foot .wrap{flex-direction:column;gap:12px;padding
 <div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div><p class="ex">Địa chỉ MCP</p><div class="cf mono"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
 <div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
 </div></div>
-<div class="frame"><div class="lbl">Trang giới thiệu, chọn SePay · 390</div><div class="scr w390">
+<div class="frame"><div class="lbl">Landing page, SePay selected · 390</div><div class="scr w390">
 
 <div class="wrap top"><span class="brand">api-sim</span><span class="sim-action">Đăng nhập</span><span class="menu" role="button" aria-label="Mở menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
 <div class="wrap hero"><div class="say"><h1>Thử API và webhook</h1><p class="lead">Dùng dữ liệu mẫu của 15 hãng để thử thanh toán, tin nhắn và đặt phòng ngay trong ứng dụng của bạn.</p><div class="acts"><span class="sim-action primary">Mở công cụ<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><a class="sim-action" href="#webhook-samples-2">Xem mẫu webhook</a></div></div>
@@ -102,36 +102,36 @@ section[id^="landing-"] .w390 .foot .wrap{flex-direction:column;gap:12px;padding
 <div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div><p class="ex">Địa chỉ MCP</p><div class="cf mono"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
 <div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
 </div></div>
-<div class="note"><div class="fm">title: Trang giới thiệu · route: / · area: landing</div>
-<p class="intro">Mục tiêu: người tích hợp xem được mẫu webhook trước khi đăng nhập. Thao tác: VendorSamples đọc SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES và vendorPublicUrl. AssistantSamples dùng mcpUrl và useCopy. Các mẫu có sẵn, chọn hãng không gửi yêu cầu. Bố cục: sau lời mở, người đọc chọn hãng để xem địa chỉ bên cạnh dữ liệu nhận được, rồi xem cách thử qua AI. Ở 390, địa chỉ đứng trên dữ liệu. Nút chính: Mở công cụ, tới /overview khi đã đăng nhập và /auth/signin khi chưa đăng nhập. Lọc: không có. Khác bản hiện tại: đi thẳng đến mẫu từ đầu trang, chọn cả các hãng ngoài hàng tab và thấy nhãn địa chỉ MCP. Lưu ý xung đột: bản vẽ cũ chỉ có năm hãng. Danh sách trong samples.ts hiện có 15 hãng cung cấp API.</p>
-<h4>Đầu trang</h4>
-<p>Vì sao: ai cần hướng dẫn hoặc mã nguồn có thể mở ngay. Trên điện thoại, Tài liệu và GitHub nằm trong menu cạnh Đăng nhập.</p>
+<div class="note"><div class="fm">title: Landing page · route: / · area: landing</div>
+<p class="intro">Mục tiêu: Developers can inspect a sample webhook before signing in. Thao tác: VendorSamples reads SAMPLE_TAB_NAMES and WEBHOOK_SAMPLES and calls vendorPublicUrl. AssistantSamples uses mcpUrl and useCopy. Switching vendors uses local samples and sends no request. Bố cục: The selected vendor’s API address sits beside the example webhook so developers can compare them at a glance. At 390 px the address comes first. AI examples follow. Nút chính: Open the tool leads to /overview for signed-in users and /auth/signin for visitors. Lọc: None. Khác bản hiện tại: Visitors can jump to the samples, choose vendors from the overflow menu and see a label for the MCP address. Lưu ý xung đột: The earlier design showed five vendors. The current list in samples.ts includes 15 vendors with APIs.</p>
+<h4>Header</h4>
+<p>Vì sao: Visitors can open the documentation or source code directly. On phones, Docs and GitHub move into the menu beside Sign in.</p>
 <p>Luật: sidebar.choose.places:site-links, button.choose.variant:border</p>
-<p>Grammar: @starci/grammar/common, TopBar measure="page", fit.navigationItems, fit.overflowLabel và actions.</p>
-<h4>Lời mở và tranh</h4>
-<p>Vì sao: người tích hợp có thể vào công cụ hoặc xem trước dữ liệu mà ứng dụng sẽ nhận. Dây nối khối xanh với một khối trắng minh hoạ việc nối ứng dụng với một hãng.</p>
+<p>Grammar: @starci/grammar/common, TopBar measure="page" with fit.navigationItems, fit.overflowLabel and actions.</p>
+<h4>Hero and illustration</h4>
+<p>Vì sao: Developers can open the tool or preview the data their app will receive. The cable connecting the blue block to a white one illustrates how an app connects to a vendor.</p>
 <p>Luật: page-header.choose.head:hero, illustration.choose.place:hero, button.choose.role:text</p>
-<p>Grammar: @starci/grammar/common, Hero primaryAction với endArrow, secondaryAction tới #webhook-samples, media là Illustration 4:3, assetSlot illustrations/landing-hero. Hai nút xếp dọc ở 390.</p>
-<h4>Chọn hãng</h4>
-<p>Vì sao: người đọc chỉ cần mẫu của một hãng. Chọn trong Hãng khác đưa tên và biểu tượng của hãng ấy lên hàng tab, đồng thời đổi cả địa chỉ và mẫu.</p>
+<p>Grammar: @starci/grammar/common, Hero primaryAction with endArrow and secondaryAction linking to #webhook-samples. The media slot holds a 4:3 Illustration with assetSlot="illustrations/landing-hero". The buttons stack at 390 px.</p>
+<h4>Vendor selection</h4>
+<p>Vì sao: Developers inspect one vendor at a time. Choosing a vendor from More vendors brings its name and logo into view and updates both the address and the webhook.</p>
 <p>Luật: page-header.choose.head:region, tabs.choose.role:panels, tabs.choose.placement:section</p>
-<p>Grammar: @starci/grammar/common, Section id="webhook-samples", filter là Tabs kind="views" appearance="secondary" với leading, selectedKey, panelId và overflowLabel="Hãng khác".</p>
-<h4>Mẫu của SePay</h4>
-<p>Vì sao: Khoản tiền vào 250.000 đ và nội dung DH1042 cho biết hai trường có thể dùng để đối chiếu đơn hàng.</p>
+<p>Grammar: @starci/grammar/common, Section under #webhook-samples with Tabs kind="views" appearance="secondary", leading, selectedKey, panelId and overflowLabel="More vendors".</p>
+<h4>SePay sample</h4>
+<p>Vì sao: The incoming payment of 250,000 VND and the reference DH1042 show how to match a payment to an order.</p>
 <p>Luật: card.choose.role:object, grid.choose.content:pair, section.choose.body:object, text-field.choose.role:copy, lesson.choose.code:titled</p>
-<p>Grammar: @starci/grammar/common, SurfaceCard chứa Grid kind="pair" relation="equal". Cột đầu dùng DescriptionList layout="stacked" và CopyField. Cột sau dùng CodeBlock, lineNumbers và copyable đều tắt.</p>
-<h4>Thử với AI qua MCP</h4>
-<p>Vì sao: ba câu mẫu cho thấy có thể nhờ AI làm gì. Người đọc chép được câu và địa chỉ, rồi tới /connect để tạo khoá riêng sau khi đăng nhập.</p>
+<p>Grammar: @starci/grammar/common, SurfaceCard with Grid kind="pair" relation="equal". The leading slot contains a DescriptionList layout="stacked" and CopyField. The trailing slot contains a CodeBlock with lineNumbers and copyable disabled.</p>
+<h4>Test with AI via MCP</h4>
+<p>Vì sao: Three examples show what developers can ask an AI to do. They can copy a prompt and the MCP address, then sign in and open /connect to create a separate key.</p>
 <p>Luật: grid.choose.content:pair, list-table.choose.surface:act, button.choose.role:icon, text-field.choose.role:copy, button.choose.role:link</p>
-<p>Grammar: @starci/grammar/common, Grid kind="pair", Section kind="list" với IconButton ở control, CopyField hiện label và Link.</p>
-<h4>Chân trang</h4>
-<p>Vì sao: nhắc người đọc đây là công cụ độc lập, chỉ dùng thông tin thử. Giấy phép dành cho người muốn dùng mã nguồn.</p>
+<p>Grammar: @starci/grammar/common, Grid kind="pair", Section kind="list" with an IconButton in each control slot, a labeled CopyField and a Link.</p>
+<h4>Footer</h4>
+<p>Vì sao: The notice identifies the tool as independent and reminds visitors to use test credentials. The license tells developers which terms apply to the source code.</p>
 <p>Luật: ui/structure/shell/footer, text.choose.role:copy</p>
-<p>Grammar: @starci/grammar/common, Footer legal dùng Text role="caption".</p>
-<p>Trạng thái không vẽ: tải, trống và lỗi đọc vì các mẫu nằm sẵn trong trang. Các hãng còn lại dùng chung bố cục của mẫu có thân.</p></div>
+<p>Grammar: @starci/grammar/common, Footer with Text role="caption" in the legal slot.</p>
+<p>The page includes its own samples, so it needs no loading, empty or read error states. The remaining vendors share the layout for webhooks with a body.</p></div>
 </div></section>
-<section class="page" id="landing-home-google" data-pid="landing/home-google" data-route="/" data-title="Trang giới thiệu, Google"><h2>Trang giới thiệu, Google</h2><div class="pid">gallery: landing/home-google</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row">
-<div class="frame"><div class="lbl">Trang giới thiệu, chọn Google · 1440</div><div class="scr w1440 zoom">
+<section class="page" id="landing-home-google" data-pid="landing/home-google" data-route="/" data-title="Landing page, Google"><h2>Landing page, Google</h2><div class="pid">gallery: landing/home-google</div><div class="status">Đã code</div><div class="row">
+<div class="frame"><div class="lbl">Landing page, Google selected · 1440</div><div class="scr w1440 zoom">
 
 <div class="wrap top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span><span class="sim-action">Đăng nhập</span></div>
 <div class="wrap hero"><div class="say"><h1>Thử API và webhook</h1><p class="lead">Dùng dữ liệu mẫu của 15 hãng để thử thanh toán, tin nhắn và đặt phòng ngay trong ứng dụng của bạn.</p><div class="acts"><span class="sim-action primary">Mở công cụ<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><a class="sim-action" href="#webhook-samples-3">Xem mẫu webhook</a></div></div>
@@ -150,7 +150,7 @@ section[id^="landing-"] .w390 .foot .wrap{flex-direction:column;gap:12px;padding
 <div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div><p class="ex">Địa chỉ MCP</p><div class="cf mono"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
 <div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
 </div></div>
-<div class="frame"><div class="lbl">Trang giới thiệu, chọn Google · 390</div><div class="scr w390">
+<div class="frame"><div class="lbl">Landing page, Google selected · 390</div><div class="scr w390">
 
 <div class="wrap top"><span class="brand">api-sim</span><span class="sim-action">Đăng nhập</span><span class="menu" role="button" aria-label="Mở menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
 <div class="wrap hero"><div class="say"><h1>Thử API và webhook</h1><p class="lead">Dùng dữ liệu mẫu của 15 hãng để thử thanh toán, tin nhắn và đặt phòng ngay trong ứng dụng của bạn.</p><div class="acts"><span class="sim-action primary">Mở công cụ<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><a class="sim-action" href="#webhook-samples-4">Xem mẫu webhook</a></div></div>
@@ -169,31 +169,31 @@ section[id^="landing-"] .w390 .foot .wrap{flex-direction:column;gap:12px;padding
 <div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div><p class="ex">Địa chỉ MCP</p><div class="cf mono"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
 <div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
 </div></div>
-<div class="note"><div class="fm">title: Trang giới thiệu, Google · route: / · area: landing</div>
-<p class="intro">Mục tiêu: người tích hợp xem được mẫu webhook trước khi đăng nhập. Thao tác: VendorSamples đọc SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES và vendorPublicUrl. AssistantSamples dùng mcpUrl và useCopy. Các mẫu có sẵn, chọn hãng không gửi yêu cầu. Bố cục: sau lời mở, người đọc chọn hãng để xem địa chỉ bên cạnh dữ liệu nhận được, rồi xem cách thử qua AI. Ở 390, địa chỉ đứng trên dữ liệu. Nút chính: Mở công cụ, tới /overview khi đã đăng nhập và /auth/signin khi chưa đăng nhập. Lọc: không có. Khác bản hiện tại: đi thẳng đến mẫu từ đầu trang, chọn cả các hãng ngoài hàng tab và thấy nhãn địa chỉ MCP. Lưu ý xung đột: bản vẽ cũ chỉ có năm hãng. Danh sách trong samples.ts hiện có 15 hãng cung cấp API.</p>
-<h4>Đầu trang</h4>
-<p>Vì sao: ai cần hướng dẫn hoặc mã nguồn có thể mở ngay. Trên điện thoại, Tài liệu và GitHub nằm trong menu cạnh Đăng nhập.</p>
+<div class="note"><div class="fm">title: Landing page, Google · route: / · area: landing</div>
+<p class="intro">Mục tiêu: Developers can inspect a sample webhook before signing in. Thao tác: VendorSamples reads SAMPLE_TAB_NAMES and WEBHOOK_SAMPLES and calls vendorPublicUrl. AssistantSamples uses mcpUrl and useCopy. Switching vendors uses local samples and sends no request. Bố cục: The selected vendor’s API address sits beside the example webhook so developers can compare them at a glance. At 390 px the address comes first. AI examples follow. Nút chính: Open the tool leads to /overview for signed-in users and /auth/signin for visitors. Lọc: None. Khác bản hiện tại: Visitors can jump to the samples, choose vendors from the overflow menu and see a label for the MCP address. Lưu ý xung đột: The earlier design showed five vendors. The current list in samples.ts includes 15 vendors with APIs.</p>
+<h4>Header</h4>
+<p>Vì sao: Visitors can open the documentation or source code directly. On phones, Docs and GitHub move into the menu beside Sign in.</p>
 <p>Luật: sidebar.choose.places:site-links, button.choose.variant:border</p>
-<p>Grammar: @starci/grammar/common, TopBar measure="page", fit.navigationItems, fit.overflowLabel và actions.</p>
-<h4>Lời mở và tranh</h4>
-<p>Vì sao: người tích hợp có thể vào công cụ hoặc xem trước dữ liệu mà ứng dụng sẽ nhận. Dây nối khối xanh với một khối trắng minh hoạ việc nối ứng dụng với một hãng.</p>
+<p>Grammar: @starci/grammar/common, TopBar measure="page" with fit.navigationItems, fit.overflowLabel and actions.</p>
+<h4>Hero and illustration</h4>
+<p>Vì sao: Developers can open the tool or preview the data their app will receive. The cable connecting the blue block to a white one illustrates how an app connects to a vendor.</p>
 <p>Luật: page-header.choose.head:hero, illustration.choose.place:hero, button.choose.role:text</p>
-<p>Grammar: @starci/grammar/common, Hero primaryAction với endArrow, secondaryAction tới #webhook-samples, media là Illustration 4:3, assetSlot illustrations/landing-hero. Hai nút xếp dọc ở 390.</p>
-<h4>Chọn hãng</h4>
-<p>Vì sao: người đọc chỉ cần mẫu của một hãng. Chọn trong Hãng khác đưa tên và biểu tượng của hãng ấy lên hàng tab, đồng thời đổi cả địa chỉ và mẫu.</p>
+<p>Grammar: @starci/grammar/common, Hero primaryAction with endArrow and secondaryAction linking to #webhook-samples. The media slot holds a 4:3 Illustration with assetSlot="illustrations/landing-hero". The buttons stack at 390 px.</p>
+<h4>Vendor selection</h4>
+<p>Vì sao: Developers inspect one vendor at a time. Choosing a vendor from More vendors brings its name and logo into view and updates both the address and the webhook.</p>
 <p>Luật: page-header.choose.head:region, tabs.choose.role:panels, tabs.choose.placement:section</p>
-<p>Grammar: @starci/grammar/common, Section id="webhook-samples", filter là Tabs kind="views" appearance="secondary" với leading, selectedKey, panelId và overflowLabel="Hãng khác".</p>
-<h4>Mẫu của Google</h4>
-<p>Vì sao: Thông báo đổi lịch chỉ có header. Lời nhắc cuối mẫu giải thích vì sao ứng dụng không nhận được phần thân.</p>
+<p>Grammar: @starci/grammar/common, Section under #webhook-samples with Tabs kind="views" appearance="secondary", leading, selectedKey, panelId and overflowLabel="More vendors".</p>
+<h4>Google sample</h4>
+<p>Vì sao: Google sends calendar changes in the headers alone. The last line explains why the app receives no body.</p>
 <p>Luật: card.choose.role:object, grid.choose.content:pair, section.choose.body:object, text-field.choose.role:copy, lesson.choose.code:titled</p>
-<p>Grammar: @starci/grammar/common, SurfaceCard chứa Grid kind="pair" relation="equal". Cột đầu dùng DescriptionList layout="stacked" và CopyField. Cột sau dùng CodeBlock, lineNumbers và copyable đều tắt.</p>
-<h4>Thử với AI qua MCP</h4>
-<p>Vì sao: ba câu mẫu cho thấy có thể nhờ AI làm gì. Người đọc chép được câu và địa chỉ, rồi tới /connect để tạo khoá riêng sau khi đăng nhập.</p>
+<p>Grammar: @starci/grammar/common, SurfaceCard with Grid kind="pair" relation="equal". The leading slot contains a DescriptionList layout="stacked" and CopyField. The trailing slot contains a CodeBlock with lineNumbers and copyable disabled.</p>
+<h4>Test with AI via MCP</h4>
+<p>Vì sao: Three examples show what developers can ask an AI to do. They can copy a prompt and the MCP address, then sign in and open /connect to create a separate key.</p>
 <p>Luật: grid.choose.content:pair, list-table.choose.surface:act, button.choose.role:icon, text-field.choose.role:copy, button.choose.role:link</p>
-<p>Grammar: @starci/grammar/common, Grid kind="pair", Section kind="list" với IconButton ở control, CopyField hiện label và Link.</p>
-<h4>Chân trang</h4>
-<p>Vì sao: nhắc người đọc đây là công cụ độc lập, chỉ dùng thông tin thử. Giấy phép dành cho người muốn dùng mã nguồn.</p>
+<p>Grammar: @starci/grammar/common, Grid kind="pair", Section kind="list" with an IconButton in each control slot, a labeled CopyField and a Link.</p>
+<h4>Footer</h4>
+<p>Vì sao: The notice identifies the tool as independent and reminds visitors to use test credentials. The license tells developers which terms apply to the source code.</p>
 <p>Luật: ui/structure/shell/footer, text.choose.role:copy</p>
-<p>Grammar: @starci/grammar/common, Footer legal dùng Text role="caption".</p>
-<p>Trạng thái không vẽ: tải, trống và lỗi đọc vì các mẫu nằm sẵn trong trang. Các hãng còn lại dùng chung bố cục của mẫu có thân.</p></div>
+<p>Grammar: @starci/grammar/common, Footer with Text role="caption" in the legal slot.</p>
+<p>The page includes its own samples, so it needs no loading, empty or read error states. The remaining vendors share the layout for webhooks with a body.</p></div>
 </div></section>

@@ -1,13 +1,19 @@
-# Trang giới thiệu (gallery: landing/home, route /)
+# Landing page (gallery: landing/home, route /)
 
-Mục tiêu: người tích hợp biết cách thử một webhook trước khi đăng nhập.
-Thao tác: đọc SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES và vendorPublicUrl. Đổi hãng tại chỗ, chép địa chỉ, mở công cụ hoặc tài liệu. Không gửi yêu cầu thử từ trang này.
-Dữ liệu: 15 hãng theo samples.ts. SePay báo tiền vào, Google báo lịch đổi, Facebook báo tin nhắn, Zalo nhận tin, Telegram báo update, Haravan báo đơn đổi. Dùng đúng tên và biểu tượng từng hãng.
-Trạng thái: landing/home (SePay) và landing/home-google (chỉ có header). Nội dung tĩnh, không có tải hoặc lỗi đọc.
-Quyền: công khai. Mở công cụ đến đăng nhập hoặc Tổng quan theo phiên.
-Bố cục: Hero có tranh khối xanh hiện có. Tiêu đề “Thử API và webhook” và mô tả “Dùng dữ liệu mẫu của 15 hãng để thử thanh toán, tin nhắn và đặt phòng ngay trong ứng dụng của bạn.” Hai nút “Mở công cụ” và “Xem mẫu webhook”. Tài liệu trên thanh đầu. Phần “Mẫu webhook của 15 hãng” có tab logo và tên, menu “Hãng khác” cho phần không vừa, hãng đang chọn luôn hiện. Trong thẻ của mẫu, bên trái “Bạn có thể thử” và “Địa chỉ API”, bên phải “Webhook ứng dụng nhận được”. 390 xếp dọc. Cuối trang “Thử với AI qua MCP” với ba câu mẫu và địa chỉ MCP có nhãn.
-Grammar: Hero primaryAction có mũi tên cuối, secondaryAction tới #webhook-samples, Illustration, Section, Tabs views secondary ngoài SurfaceCard của một mẫu, Grid pair, DescriptionList, CopyField, CodeBlock.
-Hành động chính: Mở công cụ.
-Lọc: không có. Chọn hãng đổi toàn bộ mẫu.
-Việc đổi: xem mẫu ngay từ đầu trang và chọn cả các hãng cuối danh sách qua menu.
-Xung đột: số hãng trong bản vẽ cũ đã lỗi thời, dùng danh sách hiện hành trong mã.
+## Goal and access
+
+Developers can inspect a webhook before signing in. Anyone can read this page. Open the tool leads to sign-in or the overview, depending on the session.
+
+## Data and interaction
+
+Use SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES and vendorPublicUrl. Selecting a vendor updates the example locally. Visitors can copy the address, open the tool or read the docs. The page sends no test requests.
+
+Use the 15 vendors in samples.ts, replacing the shorter list in the previous design. Examples include incoming payments for SePay, calendar changes for Google, Facebook messages, incoming Zalo messages, Telegram updates and Haravan order changes. Keep each vendor's name and logo.
+
+## States and layout
+
+Draw landing/home with SePay and landing/home-google with headers only. This static content has no loading or read failure state.
+
+Use the existing blue block Illustration in Hero with the headline “Test APIs and webhooks” and a lead about testing payments, messages and bookings with data from 15 vendors. Use Open the tool as primaryAction with an end arrow and View sample webhooks as secondaryAction linking to #webhook-samples. Keep docs in the header.
+
+In Section, put secondary views Tabs with logos and names outside the SurfaceCard. More vendors holds the overflow and the active tab stays visible. The selected sample pairs capabilities and an API address in CopyField on the left with the incoming webhook in CodeBlock on the right. Stack the columns at 390. End with three prompts and a labeled MCP address under Test with AI via MCP. The vendor tabs switch examples without filtering the list.

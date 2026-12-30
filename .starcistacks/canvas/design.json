@@ -138,51 +138,51 @@
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "landing/home": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "landing/home-google": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "entry/signin": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "entry/signin-refused": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "entry/signin-google-failed": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "entry/signin-pending": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "entry/signup": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "entry/signup-taken": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "overview/home": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "overview/home-first-visit": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "overview/home-loading": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "overview/home-error": {
-      "status": "drafted",
+      "status": "built",
       "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC"
     },
     "vendor/workbench": {

@@ -1,13 +1,13 @@
-# Preview của Telegram  (gallery: vendor/preview-telegram, route /telegram/preview)
-Mục tiêu: người thử app nhắn với bot như khách thật, và thấy liền mọi điều bot làm được trong khung chat.
-Khung: đúng khung chung của brief 09. Chỉ thay điện thoại, câu gửi nhanh và tên các lần app gọi.
-Điện thoại: 390 x 780, Telegram nền sáng. Đầu trang nổi: nút quay lại, tên bot, ảnh; x 128 đến 262 và y 8 đến 50 để trống cho iPhone.
-Làm được: Bắt đầu; nhắn chữ; gửi ảnh từ máy; bấm nút dưới tin; bấm bàn phím của bot; bấm một lệnh trong tin; trả lời khi bot yêu cầu.
-Thấy được: tin hai chiều, ảnh, tệp, chữ đậm nghiêng, tin đã sửa, bot đang gõ, dòng báo và hộp thoại khi app trả lời một lần bấm, bot chưa đọc được tin.
-Trạng thái: lần đầu mở bot (hoặc đã chặn bot); đang gõ; bàn phím của bot; vừa bấm nút; hộp thoại. Đang tải và máy chủ không trả lời như mọi hãng.
-Chuyển động: tin mới vào một lần, 200 ms; tin sửa thay tại chỗ; mở lại trang không diễn lại; người tắt chuyển động thì không có gì chạy.
-Dữ liệu: `state.bots[0]` của GET /_sim/state/telegram; `start`, `messages`, `press` của POST /_sim/telegram; tên, ảnh, lời giới thiệu bot lấy từ cửa hàng.
-Để ngoài: nhóm chat, chặn bot (ở Việc khác), danh sách lệnh, ghi âm.
-Cỡ đo từ ảnh chụp Telegram trên một điện thoại rộng 390. Chưa có ảnh Telegram sáng trên iPhone, nên đầu trang, bàn phím, dòng báo và hộp thoại chưa đo.
-Grammar: như brief 09; điện thoại nằm trong Fragment.
-Xung đột: không.
+# Telegram preview (gallery: vendor/preview-telegram, route /telegram/preview)
+
+Developers chat with a bot as customers and see its responses in the conversation. Use the shared frame and Grammar choices in brief 09. Only the phone, quick replies and operation names change.
+
+Render light Telegram at 390 × 780 in Fragment. Place Back, bot name and picture in the floating header. Reserve x 128 to 262 and y 8 to 50 for the iPhone cutout.
+
+Support Start, text, local images, buttons below messages, bot keyboards, commands inside messages and requested replies. Show both sides of the conversation, images, files, bold and italic text, edits, typing, callback notices and dialogs, and messages the bot cannot read yet.
+
+Draw first visit or blocked bot, typing, bot keyboard, button press and dialog states. Follow shared loading and server failure behavior. Animate new messages once for 200 ms. Update edited messages in place, suppress replay after reopening and respect reduced motion.
+
+Read state.bots[0] from GET /_sim/state/telegram and use start, messages and press on POST /_sim/telegram. The store supplies the bot name, photo and introduction. Exclude groups, command lists and recording. Blocking stays under Other actions.
+
+Measurements come from Telegram screenshots at width 390. The light iPhone header, keyboard, notice and dialog remain unmeasured. No conflicts.

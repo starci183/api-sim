@@ -10,6 +10,7 @@ export interface SignInFormView {
     readonly emailLabel: string
     readonly emailPlaceholder: string
     readonly passwordLabel: string
+    readonly passwordHint: string
     readonly revealLabel: string
     readonly hideLabel: string
     readonly submitLabel: string
@@ -45,6 +46,7 @@ const SignInFormFace = ({ props, on }: SignInFormBaseProps): ReactElement => (
                 name="password"
                 kind="password"
                 label={props.passwordLabel}
+                description={props.passwordHint}
                 revealLabel={props.revealLabel}
                 hideLabel={props.hideLabel}
                 isRequired

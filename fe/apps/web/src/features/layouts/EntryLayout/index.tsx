@@ -14,7 +14,7 @@ export const EntryLayout = async (props: EntryLayoutProps): Promise<ReactElement
             label={t("entry.label")}
             brand={t("landing.brand")}
             homeHref={APP_ROUTES.home}
-            footnote={t("entry.footnote")}
+            description={t("landing.title")}
         >
             <AccessGate />
             {props.content}

@@ -1,6 +1,7 @@
-# TikTok, Preview  (gallery: preview/tiktok-*, route /tiktok, tab Preview)
-Mục tiêu: khách xem trang của cửa hàng và một video đã đăng; video app vừa đăng hiện ngay vào lưới.
-Thao tác: GET /_sim/shops (hồ sơ tại TikTok), GET /_sim/state/tiktok. Trang chỉ mở video, chuyển video và quay lại.
-Trạng thái: profile, video, empty, loading. Lỗi do khung trang báo.
-Vendor chưa có thao tác thích, bình luận hay follow nên nút Follow đứng mờ, các số chỉ để đọc. Chỉ video công khai hiện cho khách.
-Không có chữ giả lập trên Preview.
+# TikTok preview (gallery: preview/tiktok-*, route /tiktok, Preview tab)
+
+Customers can open the store profile and view published videos. Newly published public videos appear immediately in the grid.
+
+Read the TikTok profile from GET /_sim/shops and GET /_sim/state/tiktok. Support opening a video, switching videos and going back. Draw profile, video, empty and loading. The frame reports errors.
+
+Likes, comments and follows are unavailable. Dim Follow and keep counts read-only. Omit the simulation label in Preview.
