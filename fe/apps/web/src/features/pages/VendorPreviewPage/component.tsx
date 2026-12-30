@@ -19,6 +19,7 @@ import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
 import { ZaloPhone } from "@/components/blocks/ZaloPhone"
 import { PhoneStage } from "@/components/frames/PhoneStage"
+import { StageBar } from "@/components/frames/StageBar"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import { PreviewSideDrawer } from "@/features/overlays/PreviewSideDrawer"
 import { VendorOtherDrawer } from "@/features/overlays/VendorOtherDrawer"
@@ -74,17 +75,19 @@ const headOf = (header: VendorHeader) => ({
     tabs: { label: header.tabsLabel, items: header.tabs, selectedKey: header.tabs[0]?.id ?? null },
 })
 
-type ScreensProps = { readonly screens: PreviewScreens }
+type ScreensProps = { readonly screens: PreviewScreens; readonly isOverPhone: boolean }
 
 /** The choice of a screen, for a vendor that has several. */
-const Screens = ({ screens }: ScreensProps): ReactElement => (
-    <Section
-        title={screens.title}
-        filter={<Tabs kind="filter" label={screens.label} items={screens.items} selectedKey={screens.current} />}
-    >
-        {null}
-    </Section>
-)
+const Screens = ({ screens, isOverPhone }: ScreensProps): ReactElement => {
+    const choice = <Tabs kind="filter" label={screens.label} items={screens.items} selectedKey={screens.current} />
+    // over a vendor's own app the choice has no caption: it would push the phone down
+    if (isOverPhone) return <StageBar>{choice}</StageBar>
+    return (
+        <Section title={screens.title} filter={choice}>
+            {null}
+        </Section>
+    )
+}
 
 /** What stands in the middle: the vendor's phone, its own look of a desk, or the shared desk. */
 const Middle = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
@@ -154,7 +157,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 </Pane>
                 <Pane area="main" content="full" label={props.header.title}>
                     <PaneSection grow>
-                        {screens === null ? null : <Screens screens={screens} />}
+                        {screens === null ? null : <Screens screens={screens} isOverPhone={desk?.skin === "phone"} />}
                         <VendorAnswer vendor={vendor} />
                         {isWindow ? <DeskPeople /> : null}
                         {isWindow ? <DeskShapeSwitch vendor={vendor} /> : null}

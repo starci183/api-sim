@@ -55,6 +55,7 @@ export const BOOKING_UI = {
     switch: "booking-screen__switch",
     segment: "booking-screen__segment",
     stamp: "booking-screen__stamp",
+    talk: "booking-screen__talk",
     bubbles: "booking-screen__bubbles",
     turn: "booking-screen__turn",
     said: "booking-screen__said",

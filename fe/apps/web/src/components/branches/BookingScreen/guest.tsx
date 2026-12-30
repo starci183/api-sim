@@ -109,7 +109,7 @@ export const BookingGuestSide = (props: BookingGuestSideProps): ReactElement => 
                 look="guest"
                 left={<BookingBack label="" onPress={props.on.back} />}
                 body={
-                    <>
+                    <div className={BOOKING_UI.talk}>
                         <p className={BOOKING_UI.stamp}>{say("today")}</p>
                         <BookingThread
                             messages={talk?.messages ?? []}
@@ -118,7 +118,7 @@ export const BookingGuestSide = (props: BookingGuestSideProps): ReactElement => 
                             other={props.props.desk.organization}
                             say={say}
                         />
-                    </>
+                    </div>
                 }
                 foot={
                     <BookingComposer

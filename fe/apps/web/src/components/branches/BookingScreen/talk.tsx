@@ -41,7 +41,7 @@ export const BookingTalk = (props: BookingTalkProps): ReactElement => {
                     </div>
                 }
                 body={
-                    <>
+                    <div className={BOOKING_UI.talk}>
                         {messages[0] === undefined ? null : (
                             <p className={BOOKING_UI.stamp}>{`${messages[0].date} · ${messages[0].time}`}</p>
                         )}
@@ -52,7 +52,7 @@ export const BookingTalk = (props: BookingTalkProps): ReactElement => {
                             other={reservation.guestName}
                             say={say}
                         />
-                    </>
+                    </div>
                 }
                 foot={
                     <>
