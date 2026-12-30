@@ -23,6 +23,12 @@ const Lines = ({ order, t }: LinesProps): ReactElement => {
                         <b>{sapoMoney(t, Number(line.price) * line.quantity)}</b>
                     </span>
                 ))}
+                {order.shipping_lines.map((shipping) => (
+                    <span key={shipping.price} className={SAPO_UI.line}>
+                        {t("shipping")}
+                        <b>{sapoMoney(t, shipping.price)}</b>
+                    </span>
+                ))}
                 <span className={SAPO_UI.line}>
                     {t("paid")}
                     <b>{sapoMoney(t, order.financial_status === "paid" ? order.total_price : 0)}</b>

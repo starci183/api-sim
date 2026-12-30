@@ -22,10 +22,15 @@ const TABS = [
 /** The tab bar at the foot of the app. */
 export const SapoTabs = (props: SapoTabsProps): ReactElement => {
     const t = props.say
-    const [isSoon, setIsSoon] = useState(false)
+    // counted, so pressing again shows the line again: it leaves by itself, in the sheet
+    const [presses, setPresses] = useState(0)
     return (
         <Fragment reason="external: the simulated vendor's app">
-            {isSoon ? <p className={SAPO_UI.toast}>{t("soon")}</p> : null}
+            {presses === 0 ? null : (
+                <p key={presses} className={SAPO_UI.toast}>
+                    {t("soon")}
+                </p>
+            )}
             <nav className={SAPO_UI.tabs}>
                 {TABS.map(({ id, Icon, word }) => (
                     <button
@@ -33,7 +38,9 @@ export const SapoTabs = (props: SapoTabsProps): ReactElement => {
                         type="button"
                         className={SAPO_UI.tab}
                         aria-current={props.current === id ? "page" : undefined}
-                        onClick={() => (id === "report" || id === "more" ? setIsSoon(true) : props.onOpen(id))}
+                        onClick={() =>
+                            id === "report" || id === "more" ? setPresses((count) => count + 1) : props.onOpen(id)
+                        }
                     >
                         <Icon width={22} height={22} />
                         {t(word)}

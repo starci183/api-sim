@@ -24,6 +24,7 @@ const ORDER = z.object({
     note: z.string().nullable(),
     customer: PERSON.nullable(),
     line_items: z.array(LINE),
+    shipping_lines: z.array(z.object({ price: z.coerce.number() })),
 })
 
 const CUSTOMER = PERSON.extend({

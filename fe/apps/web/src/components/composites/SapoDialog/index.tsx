@@ -57,17 +57,5 @@ export const SapoDialog = (props: SapoDialogProps): ReactElement => {
             </div>
         </Fragment>
     )
-    return (
-        <SapoScreen
-            title={order?.name ?? t("record")}
-            over={sheet}
-            body={
-                <Fragment reason="external: the simulated vendor's app">
-                    <div className={SAPO_UI.head}>
-                        <b className={SAPO_UI.big}>{sum}</b>
-                    </div>
-                </Fragment>
-            }
-        />
-    )
+    return sheet
 }

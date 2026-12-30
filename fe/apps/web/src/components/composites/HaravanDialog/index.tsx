@@ -1,11 +1,4 @@
-import {
-    haravanMoney,
-    haravanSay,
-    HaravanButton,
-    HaravanScreen,
-    HARAVAN_UI,
-    haravanLogo,
-} from "@/components/branches/HaravanScreen"
+import { haravanMoney, haravanSay, HaravanButton, HARAVAN_UI } from "@/components/branches/HaravanScreen"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"
@@ -52,21 +45,5 @@ export const HaravanDialog = (props: HaravanDialogProps): ReactElement => {
             </div>
         </Fragment>
     )
-    return (
-        <HaravanScreen
-            say={t}
-            shop={props.props.desk.organization}
-            logo={haravanLogo(props.props.desk)}
-            current="orders"
-            onOpen={props.on.openKind}
-            over={modal}
-            body={
-                <Fragment reason="external: the simulated vendor's app">
-                    <div className={HARAVAN_UI.head}>
-                        <h3>{order?.name ?? ""}</h3>
-                    </div>
-                </Fragment>
-            }
-        />
-    )
+    return modal
 }

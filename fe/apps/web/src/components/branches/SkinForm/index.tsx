@@ -39,6 +39,11 @@ const Control = ({ field, onChange }: FieldProps): ReactElement => {
     )
 }
 
+/** Sends the form and, once the simulator has taken it, goes back to the screen it was opened on. */
+const sendThenLeave = async (actions: DeskSkinActions): Promise<void> => {
+    if (await actions.submit()) actions.back()
+}
+
 /** The open form of an action, in the app's own look. */
 export const SkinForm = (props: SkinFormProps): ReactElement => {
     const { form, isPending } = props.view
@@ -49,7 +54,7 @@ export const SkinForm = (props: SkinFormProps): ReactElement => {
                 data-app={props.app}
                 onSubmit={(event) => {
                     event.preventDefault()
-                    void props.actions.submit()
+                    void sendThenLeave(props.actions)
                 }}
             >
                 {form?.rows.flat().map((field) => (

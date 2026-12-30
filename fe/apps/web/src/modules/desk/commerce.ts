@@ -1,3 +1,4 @@
+import { amountDigits } from "@/modules/config"
 import type { DeskData, DeskJob, DeskKind, DeskRow, DeskWords, SimulationActionBody } from "@/modules/types"
 import type { BadgeTone } from "@starci/grammar/common"
 
@@ -13,8 +14,7 @@ const runs = (id: string, words: DeskWords, action: string, body: SimulationActi
     run: { action, body },
     ask: null,
 })
-
-const money = (words: DeskWords, value: number): string => words("money", { value })
+const money = (words: DeskWords, value: number): string => words("money", { sum: amountDigits(value) })
 
 /** What a vendor's records have in common once its own names are read. */
 export interface CommerceOrder {

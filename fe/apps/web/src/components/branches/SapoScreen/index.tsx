@@ -2,14 +2,13 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import { SAPO_UI } from "./classNames"
 
-/** One screen of the app: a bar, what scrolls, a foot and what lies over it. */
+/** One screen of the app: a bar, what scrolls, a foot. */
 interface SapoScreenProps {
     readonly title: string
     readonly left?: ReactNode
     readonly right?: ReactNode
     readonly body: ReactNode
     readonly foot?: ReactNode
-    readonly over?: ReactNode
 }
 
 /** A screen of the app, with its bar. */
@@ -23,13 +22,14 @@ export const SapoScreen = (props: SapoScreenProps): ReactElement => (
             </header>
             <div className={SAPO_UI.scroll}>{props.body}</div>
             {props.foot}
-            {props.over}
         </div>
     </Fragment>
 )
 
 interface SapoButtonProps {
     readonly label: string
+    /** Drawn in place of the label, which then only names the button. */
+    readonly icon?: ReactNode
     readonly look?: "solid" | "outline" | "danger"
     readonly isDisabled?: boolean
     readonly onPress: () => void
@@ -43,9 +43,10 @@ export const SapoButton = (props: SapoButtonProps): ReactElement => (
             className={SAPO_UI.button}
             data-look={props.look ?? "solid"}
             disabled={props.isDisabled}
+            aria-label={props.icon === undefined ? undefined : props.label}
             onClick={props.onPress}
         >
-            {props.label}
+            {props.icon ?? props.label}
         </button>
     </Fragment>
 )

@@ -15,6 +15,11 @@ export interface SapoStatePerson {
     readonly email: string
 }
 
+/** What a shop charges to send an order. */
+export interface SapoStateShipping {
+    readonly price: number
+}
+
 /** One order as the Sapo screens read it. */
 export interface SapoStateOrder {
     readonly id: number
@@ -29,6 +34,8 @@ export interface SapoStateOrder {
     readonly note: string | null
     readonly customer: SapoStatePerson | null
     readonly line_items: ReadonlyArray<SapoStateLine>
+    /** What the shop charges to send it; none for a counter sale. */
+    readonly shipping_lines: ReadonlyArray<SapoStateShipping>
 }
 
 /** One customer with what the shop counted. */

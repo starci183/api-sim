@@ -2615,7 +2615,7 @@
       "haravan": {
         "title": "Haravan",
         "walkIn": "Walk-in",
-        "money": "{value, number}",
+        "money": "{sum} ₫",
         "onHand": "In stock: {count}",
         "orderCount": "{count} orders",
         "closed": "Nothing more to do with this order.",
@@ -2734,13 +2734,14 @@
           },
           "time": "Ngày tạo",
           "money": "{sum} ₫",
-          "brand": "haravan"
+          "brand": "haravan",
+          "shipping": "Shipping fee"
         }
       },
       "sapo": {
         "title": "Sapo",
         "walkIn": "Walk-in",
-        "money": "{value, number}",
+        "money": "{sum}đ",
         "onHand": "In stock: {count}",
         "orderCount": "{count} orders",
         "closed": "Nothing more to do with this order.",
@@ -2803,7 +2804,7 @@
           "total": "Tổng tiền hàng",
           "paid": "Khách đã trả",
           "noOrders": "Chưa có đơn hàng nào",
-          "more": "Thêm",
+          "more": "More",
           "greeting": "Chủ cửa hàng",
           "today": "Hôm nay",
           "week": "Tuần này",
@@ -2862,7 +2863,10 @@
             "cancelled": "Đã hủy",
             "refunded": "Đã hoàn tiền"
           },
-          "money": "{sum}đ"
+          "money": "{sum}đ",
+          "shipping": "Shipping fee",
+          "oneLess": "One less",
+          "oneMore": "One more"
         }
       },
       "aside": "Other actions"

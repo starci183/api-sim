@@ -2615,7 +2615,7 @@
       "haravan": {
         "title": "Haravan",
         "walkIn": "Khách lẻ",
-        "money": "{value, number}",
+        "money": "{sum} ₫",
         "onHand": "Tồn: {count}",
         "orderCount": "{count} đơn hàng",
         "closed": "Đơn không còn việc gì để làm.",
@@ -2734,13 +2734,14 @@
           },
           "time": "Ngày tạo",
           "money": "{sum} ₫",
-          "brand": "haravan"
+          "brand": "haravan",
+          "shipping": "Phí giao hàng"
         }
       },
       "sapo": {
         "title": "Sapo",
         "walkIn": "Khách lẻ",
-        "money": "{value, number}",
+        "money": "{sum}đ",
         "onHand": "Tồn: {count}",
         "orderCount": "{count} đơn hàng",
         "closed": "Đơn không còn việc gì để làm.",
@@ -2862,7 +2863,10 @@
             "cancelled": "Đã hủy",
             "refunded": "Đã hoàn tiền"
           },
-          "money": "{sum}đ"
+          "money": "{sum}đ",
+          "shipping": "Phí giao hàng",
+          "oneLess": "Bớt một",
+          "oneMore": "Thêm một"
         }
       },
       "aside": "Việc khác"

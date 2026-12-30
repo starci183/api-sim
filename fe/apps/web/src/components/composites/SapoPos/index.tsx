@@ -1,4 +1,5 @@
 import { sapoMoney, sapoSay, SapoButton, SapoScreen, SAPO_UI } from "@/components/branches/SapoScreen"
+import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskSkinProps, SapoStateProduct } from "@/modules/types"
@@ -10,15 +11,28 @@ const variantsOf = (products: ReadonlyArray<SapoStateProduct>) =>
 
 interface StepperProps {
     readonly quantity: number
+    /** What the two buttons are called. */
+    readonly less: string
+    readonly more: string
     readonly onSet: (quantity: number) => void
 }
 
-const Stepper = ({ quantity, onSet }: StepperProps): ReactElement => (
+const Stepper = ({ quantity, less, more, onSet }: StepperProps): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
         <span className={SAPO_UI.pills}>
-            <SapoButton label="-" look="outline" onPress={() => onSet(Math.max(1, quantity - 1))} />
+            <SapoButton
+                label={less}
+                icon={<MinusIcon width={16} height={16} />}
+                look="outline"
+                onPress={() => onSet(Math.max(1, quantity - 1))}
+            />
             <b>{quantity}</b>
-            <SapoButton label="+" look="outline" onPress={() => onSet(quantity + 1)} />
+            <SapoButton
+                label={more}
+                icon={<PlusIcon width={16} height={16} />}
+                look="outline"
+                onPress={() => onSet(quantity + 1)}
+            />
         </span>
     </Fragment>
 )
@@ -33,7 +47,9 @@ export const SapoPos = (props: SapoPosProps): ReactElement => {
     const [variantId, setVariantId] = useState<number | undefined>(undefined)
     const [quantity, setQuantity] = useState(1)
     const [isFailed, setIsFailed] = useState(false)
-    const picked = variants.find((each) => each.id === variantId) ?? variants.at(-1)
+    const picked =
+        variants.find((each) => each.id === variantId) ??
+        variants.findLast((each) => each.inventory_quantity > quantity)
     const total = Number(picked?.price ?? 0) * quantity
     const pay = async (): Promise<void> => {
         const body = { variantId: picked?.id ?? 0, quantity }
@@ -78,7 +94,7 @@ export const SapoPos = (props: SapoPosProps): ReactElement => {
                         </select>
                         <span className={SAPO_UI.line}>
                             {t("quantity")}
-                            <Stepper quantity={quantity} onSet={setQuantity} />
+                            <Stepper quantity={quantity} less={t("oneLess")} more={t("oneMore")} onSet={setQuantity} />
                         </span>
                         <span className={SAPO_UI.line}>
                             {t("customer")}

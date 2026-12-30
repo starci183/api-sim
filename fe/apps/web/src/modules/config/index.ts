@@ -14,6 +14,7 @@ export {
     type VendorGroupId,
     type VendorId,
 } from "./vendors"
+export { amountDigits } from "./amount"
 export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"
 export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
 export {

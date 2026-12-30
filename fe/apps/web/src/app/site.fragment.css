@@ -574,6 +574,10 @@
     font-size: 14px;
     line-height: 1.35;
 }
+/* the app's ground is white, so the system's clock and signals are drawn dark on it */
+.site-ios:has(.site-sk-sp) .site-ios__status {
+    color: #111827;
+}
 .site-sk-sp__nav {
     display: flex;
     flex: none;
@@ -609,6 +613,7 @@
     background: #fff;
 }
 .site-sk-sp__head {
+    align-items: flex-start;
     background: #f1f4f6;
 }
 .site-sk-sp__line {
@@ -751,6 +756,15 @@
     border-top-color: #0088ff;
     color: #0088ff;
 }
+/* a line that says something is not played stands for a moment and leaves */
+@keyframes site-sk-leave {
+    to {
+        visibility: hidden;
+    }
+}
+.site-sk-hr__toast {
+    animation: site-sk-leave 0s 2.5s forwards;
+}
 .site-sk-sp__toast,
 .site-sk-hr__toast {
     margin: 8px 16px;
@@ -759,6 +773,9 @@
     background: #1f2937;
     color: #fff;
     text-align: center;
+}
+.site-sk-sp__toast:has(~ .site-sk-sp__tabs) {
+    animation: site-sk-leave 0s 2.5s forwards;
 }
 .site-sk-sp__dim {
     position: absolute;

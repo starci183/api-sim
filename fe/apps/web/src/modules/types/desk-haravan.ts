@@ -16,6 +16,11 @@ export interface HaravanStatePerson {
     readonly email: string
 }
 
+/** What a shop charges to send an order. */
+export interface HaravanStateShipping {
+    readonly price: number
+}
+
 /** One order as the Haravan screens read it. */
 export interface HaravanStateOrder {
     readonly id: number
@@ -30,6 +35,8 @@ export interface HaravanStateOrder {
     readonly note: string | null
     readonly customer: HaravanStatePerson | null
     readonly line_items: ReadonlyArray<HaravanStateLine>
+    /** What the shop charges to send it; none for a counter sale. */
+    readonly shipping_lines: ReadonlyArray<HaravanStateShipping>
 }
 
 /** One customer with what the shop counted. */

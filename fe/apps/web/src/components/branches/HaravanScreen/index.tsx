@@ -37,13 +37,13 @@ interface HaravanScreenProps {
     readonly current: string
     readonly onOpen: (kindId: string) => void
     readonly body: ReactNode
-    readonly over?: ReactNode
 }
 
 /** A page of the admin, with its bar and side menu. */
 export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
     const t = props.say
-    const [isSoon, setIsSoon] = useState(false)
+    // counted, so pressing again shows the line again: it leaves by itself, in the sheet
+    const [presses, setPresses] = useState(0)
     return (
         <Fragment reason="external: the simulated vendor's app">
             <div className={HARAVAN_UI.screen}>
@@ -63,7 +63,7 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
                                 aria-label={LIVE.has(id) ? id : t("soon")}
                                 aria-current={props.current === id ? "page" : undefined}
                                 data-off={!LIVE.has(id)}
-                                onClick={() => (LIVE.has(id) ? props.onOpen(id) : setIsSoon(true))}
+                                onClick={() => (LIVE.has(id) ? props.onOpen(id) : setPresses((count) => count + 1))}
                             >
                                 <Icon width={20} height={20} />
                             </button>
@@ -71,8 +71,11 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
                     </nav>
                     <div className={HARAVAN_UI.main}>{props.body}</div>
                 </div>
-                {isSoon ? <p className={HARAVAN_UI.toast}>{t("soon")}</p> : null}
-                {props.over}
+                {presses === 0 ? null : (
+                    <p key={presses} className={HARAVAN_UI.toast}>
+                        {t("soon")}
+                    </p>
+                )}
             </div>
         </Fragment>
     )

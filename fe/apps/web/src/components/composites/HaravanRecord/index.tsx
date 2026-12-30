@@ -27,6 +27,12 @@ const Lines = ({ order, t }: LinesProps): ReactElement => {
                         <span>{haravanMoney(t, line.price * line.quantity)}</span>
                     </span>
                 ))}
+                {order.shipping_lines.map((shipping) => (
+                    <span key={shipping.price} className={HARAVAN_UI.line}>
+                        <span className={HARAVAN_UI.grow}>{t("shipping")}</span>
+                        <span>{haravanMoney(t, shipping.price)}</span>
+                    </span>
+                ))}
                 <span className={HARAVAN_UI.line}>
                     <b className={HARAVAN_UI.grow}>{t("total")}</b>
                     <b>{haravanMoney(t, order.total_price)}</b>
