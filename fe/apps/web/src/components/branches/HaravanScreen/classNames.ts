@@ -27,4 +27,7 @@ export const HARAVAN_UI = {
     modal: "site-sk-hr__modal",
     actions: "site-sk-hr__actions",
     empty: "site-sk-hr__empty",
+    menu: "site-sk-hr__menu",
+    label: "site-sk-hr__label",
+    jobs: "site-sk-hr__jobs",
 } as const

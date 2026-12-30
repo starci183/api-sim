@@ -1,5 +1,6 @@
 import {
     ArchiveBoxIcon,
+    Bars3Icon,
     ChartBarIcon,
     Cog6ToothIcon,
     CubeIcon,
@@ -8,6 +9,7 @@ import {
     TagIcon,
     TruckIcon,
     UserIcon,
+    XMarkIcon,
 } from "@heroicons/react/24/outline"
 import { Avatar, Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement, type ReactNode } from "react"
@@ -44,28 +46,50 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
     const t = props.say
     // counted, so pressing again shows the line again: it leaves by itself, in the sheet
     const [presses, setPresses] = useState(0)
+    // in a narrow frame the side menu waits behind a button
+    const [isMenu, setIsMenu] = useState(false)
+    const menu = (
+        <Fragment reason="external: the simulated vendor's app">
+            <button
+                type="button"
+                className={HARAVAN_UI.menu}
+                aria-label={t("menu")}
+                aria-expanded={isMenu}
+                onClick={() => setIsMenu((was) => !was)}
+            >
+                {isMenu ? <XMarkIcon width={20} height={20} /> : <Bars3Icon width={22} height={22} />}
+            </button>
+        </Fragment>
+    )
     return (
         <Fragment reason="external: the simulated vendor's app">
             <div className={HARAVAN_UI.screen}>
                 <header className={HARAVAN_UI.top}>
+                    {menu}
                     <span className={HARAVAN_UI.word}>{t("brand")}</span>
                     <span className={HARAVAN_UI.grow} />
                     {props.logo === "" ? null : <Avatar name={props.shop} isDecorative src={props.logo} />}
                     <span>{props.shop}</span>
                 </header>
                 <div className={HARAVAN_UI.body}>
-                    <nav className={HARAVAN_UI.rail}>
+                    <nav className={HARAVAN_UI.rail} data-open={isMenu}>
+                        {menu}
                         {RAIL.map(({ id, Icon }) => (
                             <button
                                 key={id}
                                 type="button"
                                 className={HARAVAN_UI.railItem}
-                                aria-label={LIVE.has(id) ? id : t("soon")}
+                                aria-label={t(`rail.${id}`)}
                                 aria-current={props.current === id ? "page" : undefined}
                                 data-off={!LIVE.has(id)}
-                                onClick={() => (LIVE.has(id) ? props.onOpen(id) : setPresses((count) => count + 1))}
+                                onClick={() => {
+                                    setIsMenu(false)
+                                    if (LIVE.has(id)) props.onOpen(id)
+                                    else setPresses((count) => count + 1)
+                                }}
                             >
                                 <Icon width={20} height={20} />
+                                <span className={HARAVAN_UI.label}>{t(`rail.${id}`)}</span>
                             </button>
                         ))}
                     </nav>

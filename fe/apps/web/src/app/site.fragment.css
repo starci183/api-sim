@@ -1046,6 +1046,8 @@
     background: rgb(0 0 0 / 40%);
 }
 .site-sk-hr__modal {
+    position: static;
+    margin: 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -1105,4 +1107,164 @@
 .site-sk-form[data-app="haravan"] .site-sk-form__send {
     border-radius: 5px;
     background: #2864ff;
+}
+
+/* Haravan's admin in a narrow frame: the same parts in one column. */
+.site-sk-hr__menu,
+.site-sk-hr__label {
+    display: none;
+}
+
+.site-sk-hr__jobs {
+    display: contents;
+}
+
+@container desk-frame (max-width: 599px) {
+    .site-sk-hr {
+        font-size: 14px;
+    }
+
+    .site-sk-hr__top {
+        height: auto;
+        min-height: 52px;
+        padding: var(--site-desk-top, 0) 12px 0 8px;
+    }
+
+    .site-sk-hr__menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .site-sk-hr__rail {
+        display: none;
+    }
+
+    .site-sk-hr__rail[data-open="true"] {
+        position: absolute;
+        z-index: 2;
+        inset: 0 auto 0 0;
+        display: flex;
+        align-items: stretch;
+        width: 280px;
+        padding: calc(var(--site-desk-top, 0px) + 12px) 12px 12px;
+        box-shadow: 0 0 0 100vmax rgb(0 0 0 / 40%);
+    }
+
+    .site-sk-hr__rail[data-open="true"] .site-sk-hr__menu {
+        align-self: flex-end;
+    }
+
+    .site-sk-hr__rail-item {
+        justify-content: flex-start;
+        gap: 12px;
+        width: 100%;
+        height: 40px;
+        padding: 0 10px;
+        font: inherit;
+    }
+
+    .site-sk-hr__label {
+        display: inline;
+    }
+
+    .site-sk-hr__main {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .site-sk-hr__button {
+        min-height: 40px;
+    }
+
+    .site-sk-hr__badge {
+        font-size: 14px;
+    }
+
+    /* tables as cards */
+    .site-sk-hr__card:has(> .site-sk-hr__grid) {
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .site-sk-hr__grid {
+        gap: 10px;
+    }
+
+    .site-sk-hr__heads {
+        display: none;
+    }
+
+    .site-sk-hr__grid .site-sk-hr__row,
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        padding: 12px;
+        border: 0;
+        border-radius: 8px;
+        background: #fff;
+        white-space: normal;
+    }
+
+    .site-sk-hr__grid .site-sk-hr__row > :first-child {
+        flex: 1 1 100%;
+    }
+
+    .site-sk-hr__columns {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .site-sk-hr__side {
+        width: auto;
+    }
+
+    /* the record's jobs stay at the bottom */
+    .site-sk-hr__jobs {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        border-top: 1px solid #e5e7eb;
+        background: #fff;
+    }
+
+    .site-sk-hr__jobs > * {
+        flex: 1 1 45%;
+    }
+
+    .site-sk-hr__main:has(.site-sk-hr__jobs) {
+        padding-bottom: 120px;
+    }
+
+    .site-sk-hr__dim {
+        align-items: flex-end;
+        padding-top: 0;
+    }
+
+    .site-sk-hr__modal {
+        width: 100%;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .site-sk-hr__actions > * {
+        flex: 1;
+    }
+
+    .site-sk-hr input,
+    .site-sk-hr select {
+        width: 100%;
+        min-height: 40px;
+        font-size: 16px;
+    }
 }

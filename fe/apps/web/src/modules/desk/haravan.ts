@@ -51,7 +51,8 @@ export const readHaravanDesk: DeskReader = (state, words): DeskData => {
             say: (...[key, values]: Parameters<DeskWords>) => words(`app.${key}`, values),
         },
         organization: data.name,
-        address: `${data.domain}/admin`,
+        // the bar shows a made-up name: nothing on screen looks like an address that can be reached
+        address: `${data.domain.replace(/\.com$/, ".example.test")}/admin`,
         shop: shopOf(data),
     }
     return commerceDesk(desk ?? null, RULES, words)

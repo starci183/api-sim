@@ -2735,7 +2735,19 @@
           "time": "Ngày tạo",
           "money": "{sum} ₫",
           "brand": "haravan",
-          "shipping": "Phí giao hàng"
+          "shipping": "Phí giao hàng",
+          "rail": {
+            "home": "Tổng quan",
+            "orders": "Đơn hàng",
+            "ship": "Vận chuyển",
+            "products": "Sản phẩm",
+            "customers": "Khách hàng",
+            "stock": "Kho",
+            "promo": "Khuyến mãi",
+            "report": "Báo cáo",
+            "config": "Cấu hình"
+          },
+          "menu": "Menu"
         }
       },
       "sapo": {

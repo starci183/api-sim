@@ -66,15 +66,19 @@ export const HaravanRecord = (props: HaravanRecordProps): ReactElement => {
                         <h3>{order === undefined ? row.title : order.name}</h3>
                         <HaravanBadge tone={row.tone} label={row.status} />
                         <span className={HARAVAN_UI.grow} />
-                        {row.jobs.map((job) => (
-                            <HaravanButton
-                                key={job.id}
-                                label={job.label}
-                                look={job.isDanger ? "danger" : "primary"}
-                                isDisabled={props.props.isPending}
-                                onPress={() => props.on.press(row.id, job)}
-                            />
-                        ))}
+                        {row.jobs.length === 0 ? null : (
+                            <span className={HARAVAN_UI.jobs}>
+                                {row.jobs.map((job) => (
+                                    <HaravanButton
+                                        key={job.id}
+                                        label={job.label}
+                                        look={job.isDanger ? "danger" : "primary"}
+                                        isDisabled={props.props.isPending}
+                                        onPress={() => props.on.press(row.id, job)}
+                                    />
+                                ))}
+                            </span>
+                        )}
                     </div>
                     {props.props.failed === null ? null : (
                         <p className={HARAVAN_UI.toast}>{props.props.failed.label}</p>

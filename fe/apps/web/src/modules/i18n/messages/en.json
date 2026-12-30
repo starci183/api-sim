@@ -2735,7 +2735,19 @@
           "time": "Ngày tạo",
           "money": "{sum} ₫",
           "brand": "haravan",
-          "shipping": "Shipping fee"
+          "shipping": "Shipping fee",
+          "rail": {
+            "home": "Overview",
+            "orders": "Orders",
+            "ship": "Shipping",
+            "products": "Products",
+            "customers": "Customers",
+            "stock": "Inventory",
+            "promo": "Promotions",
+            "report": "Reports",
+            "config": "Settings"
+          },
+          "menu": "Menu"
         }
       },
       "sapo": {
