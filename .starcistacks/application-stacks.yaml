@@ -466,21 +466,21 @@ heavyMemoryMiB:
         159d79a2d081: 1229
         1923ea38ed64: 3676
         1f3c5faecf7c: 1229
-        3412b7ac9f2f: 996
+        3412b7ac9f2f: 982
         445475d766e7: 1229
-        476b68ae6c4e: 352
-        65d8591b53bd: 1135
-        7ac31b85cade: 1482
+        476b68ae6c4e: 351
+        65d8591b53bd: 1229
+        7ac31b85cade: 1556
         7ebcc24feb11: 1229
         8f85e7cbde79: 1229
-        95c1a1d5ae8a: 314
+        95c1a1d5ae8a: 301
         974f8f9f4772: 1229
         9c988361f7da: 1229
         a217876454e6: 1229
         a34348f6bc50: 1229
         c837aca1eec9: 758
-        cef1734c4e41: 778
-        d25936ce373b: 786
+        cef1734c4e41: 1090
+        d25936ce373b: 903
         fc28113320c6: 1229
   build:
     docs/guide:
@@ -494,22 +494,28 @@ heavyMemoryMiB:
         4ab28d721d47: 897
         b81c2f0adc58: 1229
         c837aca1eec9: 1042
+        224515de13aa: 1229
+        5b8b010c7dbe: 1229
+        605e7e5c4514: 1229
+        6ab51edc0132: 1229
+        b5dd75a8fb0f: 1229
+        ddd4d990574e: 1229
   check:
     root:
       no-cache:
-        plain: 1507
+        plain: 1625
         12b8c5096642: 214
         906b28836e46: 341
         c3952dc793ae: 750
   eslint:
     be:
-      cache: 525
-      no-cache: 2284
+      cache: 408
+      no-cache: 2248
     fe:
-      cache: 1035
-      no-cache: 2608
+      cache: 1145
+      no-cache: 2099
     root:
-      no-cache: 2488
+      no-cache: 460
   install:
     docs/guide:
       no-cache:
@@ -521,34 +527,36 @@ heavyMemoryMiB:
     root:
       no-cache:
         3a2dc0ae21eb: 276
-        5437a4b3b7cd: 300
+        5437a4b3b7cd: 302
         582e0c5157b8: 1229
-        9db3f780def6: 1998
+        9db3f780def6: 2050
         bb771bacd503: 1229
+        5d3003e29d76: 2434
+        e6e22dbf2295: 2384
   stylelint:
     fe:
       cache: 120
-      no-cache: 224
+      no-cache: 273
   test:
     be:
       cache:
         w4.8ca56dd24b22: 1481
       no-cache:
-        w1.5f7bc09ffaf5: 112
+        w1.5f7bc09ffaf5: 192
         w1.af4505c7160b: 827
-        w4.8ca56dd24b22: 1890
+        w4.8ca56dd24b22: 1989
         w4.d724ec130613: 3618
     root:
       no-cache:
-        w4.0b9e165a214a: 1178
-        w4.0c7ec4aac044: 6496
+        w4.0b9e165a214a: 1184
+        w4.0c7ec4aac044: 3659
         w4.cd53f3a38ccc: 1020
   tsc:
     be:
       no-cache:
         271457358d06: 1471
-        31ac7e9ffedc: 620
-        3e229be2145c: 1154
+        31ac7e9ffedc: 703
+        3e229be2145c: 1415
     docs/guide:
       no-cache:
         982c1455e5e7: 530
@@ -559,13 +567,17 @@ heavyMemoryMiB:
       cache:
         7d0b75d32114: 628
       no-cache:
-        7d0b75d32114: 965
+        7d0b75d32114: 1069
     root:
       no-cache:
-        26750e62abcc: 453
-        52bef815da81: 1489
-        936be4bc7c5f: 479
-        982c1455e5e7: 918
-        a496847369fe: 633
-        ab4c06b06e79: 2072
-        de0573ec8a1e: 1068
+        26750e62abcc: 484
+        52bef815da81: 1503
+        936be4bc7c5f: 454
+        982c1455e5e7: 1158
+        a496847369fe: 431
+        ab4c06b06e79: 2105
+        de0573ec8a1e: 1015
+  uat:
+    root:
+      no-cache:
+        a5e784bad109: 950
