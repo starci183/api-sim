@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
 import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
 import type { DeskWords } from "@/modules/types"
 import { BOOKING_UI } from "./classNames"
 

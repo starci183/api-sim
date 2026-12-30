@@ -1,10 +1,10 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BookingGlyphs, type BookingGlyphName } from "@/components/leaves/BookingGlyphs"
 import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs, type BookingGlyphName } from "@/components/leaves/BookingGlyphs"
+import { bookingData, bookingDayOf } from "@/modules/i18n"
 import type { BookingStateData, BookingStateReservation, DeskSkinProps, DeskWords } from "@/modules/types"
 import { BOOKING_UI } from "./classNames"
-import { bookingData, bookingDayOf } from "./words"
 
 /** One thing that happened at the property, the newest first. */
 interface Notice {

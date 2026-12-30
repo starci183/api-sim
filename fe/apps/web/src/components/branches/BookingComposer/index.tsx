@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
-import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
 import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
 import { BOOKING_UI } from "./classNames"
 
 /** The input row of a conversation: what stands beside the field, and what happens with the words. */

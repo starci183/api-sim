@@ -1,14 +1,19 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { BookingStateData } from "@/modules/types"
-import { BookingOff } from "./chrome"
+import { BookingComposer } from "@/components/branches/BookingComposer"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { BookingThread } from "@/components/branches/BookingThread"
+import { BookingOff } from "@/components/leaves/BookingOff"
+import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import type { BookingStateData, BookingStateReservation, DeskSkinProps, DeskWords } from "@/modules/types"
 import { BOOKING_UI } from "./classNames"
-import { BookingStayScreen, type BookingStayParts } from "./parts"
-import { BookingComposer } from "./composer"
-import { BookingThread } from "./thread"
 
 /** The conversation of a stay, out of the property's records. */
-interface BookingTalkProps extends BookingStayParts {
+interface BookingTalkProps {
+    readonly view: DeskSkinProps
+    readonly reservation: BookingStateReservation
+    readonly say: DeskWords
     readonly data: BookingStateData
 }
 
@@ -25,13 +30,18 @@ export const BookingTalk = (props: BookingTalkProps): ReactElement => {
         void view.on.submit({ action: "answer-guest", body: { reservationId: reservation.id, text } })
     }
     const off = (label: string, glyph: "booking/plus" | "booking/template"): ReactElement => (
-        <BookingOff label={label} notice={say("notPlayed")} look="icon" glyph={glyph} />
+        <BookingOff
+            label={label}
+            notice={say("notPlayed")}
+            look="icon"
+            icon={<GlyphSvg drawing={BookingGlyphs[glyph]} label={label} />}
+        />
     )
     return (
         <Fragment reason="external: the simulated vendor's app">
-            <BookingStayScreen
-                of={props}
-                right={<BookingOff label={say("call")} notice={say("notPlayed")} look="icon" glyph="booking/call" />}
+            <BookingScreen
+                stay={props}
+                action={{ label: say("call"), notice: say("notPlayed"), glyph: "booking/call" }}
                 tabs={
                     <div className={BOOKING_UI.segment}>
                         <button type="button" onClick={details}>

@@ -1,11 +1,14 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import { BookingCalendar } from "@/components/branches/BookingCalendar"
+import { BookingFoot } from "@/components/branches/BookingFoot"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { BookingOff } from "@/components/leaves/BookingOff"
 import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import { bookingData, bookingDayOf, bookingSay } from "@/modules/i18n"
 import type { BookingStateData, BookingStateReservation, DeskSkinProps, DeskWords } from "@/modules/types"
-import { BookingCalendar } from "./calendar"
 import { BOOKING_UI } from "./classNames"
-import { bookingDayOf } from "./words"
 
 /** What a stay does on the chosen day. */
 type Move = "checkin" | "stayover" | "checkout"
@@ -60,16 +63,14 @@ const Stay = ({ view, stay, move, say }: StayProps): ReactElement => {
     )
 }
 
-/** The Bookings screen under its bar. */
-interface BookingDayProps {
+type DayProps = {
     readonly view: DeskSkinProps
     readonly data: BookingStateData
     readonly say: DeskWords
 }
 
 /** The calendar, the three figures of the chosen day, and its stays. */
-export const BookingDay = (props: BookingDayProps): ReactElement => {
-    const { view, data, say } = props
+const Day = ({ view, data, say }: DayProps): ReactElement => {
     const day = view.props.kept.day ?? bookingDayOf(view.props.moment)
     const pickDay = (picked: string): void => {
         view.on.keep("day", picked)
@@ -126,6 +127,40 @@ export const BookingDay = (props: BookingDayProps): ReactElement => {
                     )}
                 </div>
             ) : null}
+        </Fragment>
+    )
+}
+
+type BookingDayListProps = DeskSkinProps
+
+/** The Bookings screen of the property. */
+export const BookingDayList = (props: BookingDayListProps): ReactElement => {
+    const say = bookingSay(props.props.desk)
+    const data = bookingData(props.props.desk)
+    return (
+        <Fragment reason="external: the simulated vendor's app">
+            <BookingScreen
+                title={props.props.kind.label}
+                look="title"
+                right={
+                    <>
+                        <BookingOff
+                            label={say("listView")}
+                            notice={say("notPlayed")}
+                            look="icon"
+                            icon={<GlyphSvg drawing={BookingGlyphs["booking/list"]} label={say("listView")} />}
+                        />
+                        <BookingOff
+                            label={say("search")}
+                            notice={say("notPlayed")}
+                            look="icon"
+                            icon={<GlyphSvg drawing={BookingGlyphs["booking/search"]} label={say("search")} />}
+                        />
+                    </>
+                }
+                foot={<BookingFoot view={props.props} actions={props.on} current="bookings" />}
+                body={data === null ? null : <Day view={props} data={data} say={say} />}
+            />
         </Fragment>
     )
 }

@@ -1,9 +1,13 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BookingFoot, BookingOff, bookingSay, BookingScreen, BOOKING_UI } from "@/components/branches/BookingScreen"
-import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import { BookingFoot } from "@/components/branches/BookingFoot"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { BookingOff } from "@/components/leaves/BookingOff"
 import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import { bookingSay } from "@/modules/i18n"
 import type { DeskSkinProps } from "@/modules/types"
+import { BOOKING_UI } from "./classNames"
 
 type BookingMoreProps = DeskSkinProps
 
@@ -34,7 +38,7 @@ export const BookingMore = (props: BookingMoreProps): ReactElement => {
                                 label={say(row.id)}
                                 notice={say("notPlayed")}
                                 look="row"
-                                glyph={row.glyph}
+                                icon={<GlyphSvg drawing={BookingGlyphs[row.glyph]} />}
                             />
                         ))}
                     </>

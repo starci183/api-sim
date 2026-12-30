@@ -1,9 +1,9 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
+import { bookingInitials } from "@/modules/i18n"
 import type { BookingStateMessage, DeskWords } from "@/modules/types"
 import { BOOKING_UI } from "./classNames"
-import { bookingInitials } from "./words"
 
 /** The messages of one conversation, seen from one side of it. */
 interface BookingThreadProps {

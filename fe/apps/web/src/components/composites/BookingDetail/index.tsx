@@ -1,11 +1,19 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BookingOff } from "./chrome"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { BookingOff } from "@/components/leaves/BookingOff"
+import { BookingPair } from "@/components/leaves/BookingPair"
+import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import type { BookingStateReservation, DeskSkinProps, DeskWords } from "@/modules/types"
 import { BOOKING_UI } from "./classNames"
-import { BookingStayScreen, type BookingStayParts } from "./parts"
-import { BookingPair } from "./pair"
 
-type BookingDetailProps = BookingStayParts
+/** One reservation on a screen of its own, with the screen it is on and the words. */
+interface BookingDetailProps {
+    readonly view: DeskSkinProps
+    readonly reservation: BookingStateReservation
+    readonly say: DeskWords
+}
 
 /** One booking: the stay, the guest and the price in white sections. */
 export const BookingDetail = (props: BookingDetailProps): ReactElement => {
@@ -16,9 +24,9 @@ export const BookingDetail = (props: BookingDetailProps): ReactElement => {
     }
     return (
         <Fragment reason="external: the simulated vendor's app">
-            <BookingStayScreen
-                of={props}
-                right={<BookingOff label={say("share")} notice={say("notPlayed")} look="icon" glyph="booking/share" />}
+            <BookingScreen
+                stay={props}
+                action={{ label: say("share"), notice: say("notPlayed"), glyph: "booking/share" }}
                 body={
                     <>
                         <div className={BOOKING_UI.section}>
@@ -40,7 +48,11 @@ export const BookingDetail = (props: BookingDetailProps): ReactElement => {
                             <button type="button" className={BOOKING_UI.button} onClick={talk}>
                                 {say("message")}
                             </button>
-                            <BookingOff label={say("call")} notice={say("notPlayed")} glyph="booking/call" />
+                            <BookingOff
+                                label={say("call")}
+                                notice={say("notPlayed")}
+                                icon={<GlyphSvg drawing={BookingGlyphs["booking/call"]} />}
+                            />
                         </div>
                         <div className={BOOKING_UI.section}>
                             <b className={BOOKING_UI.heading}>{say("price")}</b>

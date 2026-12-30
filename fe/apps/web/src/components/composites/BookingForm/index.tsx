@@ -1,7 +1,9 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BookingBack, bookingSay, BookingScreen, BOOKING_UI } from "@/components/branches/BookingScreen"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { bookingSay } from "@/modules/i18n"
 import type { DeskSkinProps, WorkbenchField } from "@/modules/types"
+import { BOOKING_UI } from "./classNames"
 
 type ControlProps = { readonly field: WorkbenchField; readonly onChange: (value: string) => void }
 
@@ -41,7 +43,7 @@ export const BookingForm = (props: BookingFormProps): ReactElement => {
             <BookingScreen
                 isSheet
                 title={title}
-                left={<BookingBack label={say("close")} onPress={props.on.back} />}
+                back={{ label: say("close"), onPress: props.on.back }}
                 body={
                     <form
                         className={BOOKING_UI.section}

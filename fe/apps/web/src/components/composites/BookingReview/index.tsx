@@ -1,11 +1,12 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { BookingOff } from "@/components/leaves/BookingOff"
+import { BookingPair } from "@/components/leaves/BookingPair"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
+import { bookingInitials } from "@/modules/i18n"
 import type { BookingStateReservation, BookingStateReview, DeskSkinProps, DeskWords } from "@/modules/types"
-import { BookingBack, BookingOff, BookingScreen } from "./chrome"
 import { BOOKING_UI } from "./classNames"
-import { BookingPair } from "./pair"
-import { bookingInitials } from "./words"
 
 type ReviewPartProps = {
     readonly view: DeskSkinProps
@@ -30,7 +31,7 @@ const Reply = ({ view, review, reservation, say, onReply }: ReviewPartProps): Re
             <BookingScreen
                 title={say("reply")}
                 under={reservation.guestName}
-                left={<BookingBack label={say("back")} onPress={() => onReply("")} />}
+                back={{ label: say("back"), onPress: () => onReply("") }}
                 body={
                     <form
                         className={BOOKING_UI.section}
@@ -98,7 +99,7 @@ export const BookingReview = (props: BookingReviewProps): ReactElement => {
             <BookingScreen
                 title={view.props.kind.label}
                 under={view.props.desk.organization}
-                left={<BookingBack label={say("back")} onPress={view.on.back} />}
+                back={{ label: say("back"), onPress: view.on.back }}
                 body={
                     <>
                         <ScoreCard review={review} say={say} />
