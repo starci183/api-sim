@@ -7,6 +7,10 @@ export interface PreviewOpenersView {
     readonly cast: string
     readonly traffic: string
     readonly enlarge: string
+    /** Only a phone is opened over the whole window. */
+    readonly hasZoom: boolean
+    /** False where the people stand over the middle. */
+    readonly hasCast: boolean
 }
 
 /** What the buttons open. */
@@ -22,12 +26,16 @@ export type PreviewOpenersBaseProps = { readonly props: PreviewOpenersView; read
 /** The buttons over the phone where what stands beside it has no room. */
 export const PreviewOpenersBase = (props: PreviewOpenersBaseProps): ReactElement => (
     <Cluster gap="identity">
-        <Button variant="border" onPress={props.on.openCast}>
-            {props.props.cast}
-        </Button>
+        {props.props.hasCast ? (
+            <Button variant="border" onPress={props.on.openCast}>
+                {props.props.cast}
+            </Button>
+        ) : null}
         <Button variant="border" onPress={props.on.openTraffic}>
             {props.props.traffic}
         </Button>
-        <IconButton source={ICON_SOURCES.enlarge} label={props.props.enlarge} onPress={props.on.enlarge} />
+        {props.props.hasZoom ? (
+            <IconButton source={ICON_SOURCES.enlarge} label={props.props.enlarge} onPress={props.on.enlarge} />
+        ) : null}
     </Cluster>
 )

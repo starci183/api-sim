@@ -21,6 +21,7 @@ export const APP_ROUTES = {
     tiktok: "/tiktok",
     zalo: "/zalo",
     telegram: "/telegram",
+    dynamics365: "/dynamics365",
 } as const
 
 /** The sign-in screens a vendor shows a person testing another app: the profile is chosen on the screen itself. */
@@ -52,7 +53,15 @@ export const vendorTabHref = (vendor: VendorId, tab: string): string =>
     `${APP_ROUTES[vendor]}?tab=${encodeURIComponent(tab)}`
 
 /** The vendors that have a preview; the others open on their form until they have one too. */
-const WITH_PREVIEW: ReadonlySet<VendorId> = new Set(["zalo", "meta", "sepay", "google", "tiktok", "telegram"])
+const WITH_PREVIEW: ReadonlySet<VendorId> = new Set([
+    "zalo",
+    "meta",
+    "sepay",
+    "google",
+    "tiktok",
+    "telegram",
+    "dynamics365",
+])
 
 /** True for a vendor whose first tab is its preview. */
 export const hasPreview = (vendor: VendorId): boolean => WITH_PREVIEW.has(vendor)
@@ -99,3 +108,6 @@ export const signInHref = (next: string | undefined): string => entryHref(APP_RO
 
 /** The sign-up page, remembering where the reader was going. */
 export const signUpHref = (next: string | undefined): string => entryHref(APP_ROUTES.signup, next)
+
+/** Microsoft's own icon of Dynamics 365, kept unchanged in `public`. */
+export const DYNAMICS_ICON_PATH = "/vendors/dynamics365.svg"

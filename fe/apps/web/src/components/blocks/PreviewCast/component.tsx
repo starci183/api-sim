@@ -22,6 +22,8 @@ export interface PreviewCastView {
     /** The bank the played person pays with, where the vendor asks for one. */
     readonly choice: BankChoice | undefined
     readonly hasPeople: boolean
+    /** Whether there is a form of everything else behind a button; beside a desk the form stands open. */
+    readonly hasOther: boolean
 }
 
 /** What it reports. */
@@ -85,8 +87,10 @@ export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => (
             <BankPicker view={props.props.choice} on={{ choose: props.on.chooseBank }} />
         )}
         {props.props.quick.length === 0 ? null : <Quick {...props} />}
-        <Cluster gap="inline">
-            <Button onPress={props.on.openOther}>{props.props.words.other}</Button>
-        </Cluster>
+        {props.props.hasOther ? (
+            <Cluster gap="inline">
+                <Button onPress={props.on.openOther}>{props.props.words.other}</Button>
+            </Cluster>
+        ) : null}
     </Stack>
 )

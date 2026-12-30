@@ -176,10 +176,6 @@
         margin: 56px 0 0;
     }
 
-    .site-stage[data-zoomed] .site-stage__place {
-        --site-scale: max(min(1, var(--site-by-width)), min(var(--site-by-width), var(--site-by-height)));
-    }
-
     .site-stage[data-zoomed] .site-stage__tools {
         top: 8px;
         right: 12px;
@@ -188,6 +184,173 @@
     .site-stage[data-zoomed] :is(.site-stage__stories, .site-stage__beside) {
         display: none;
     }
+}
+
+.site-stage[data-frame="window"] {
+    --site-phone-width: 1024px;
+    --site-phone-height: 720px;
+    --site-phone-side: 0px;
+    --site-phone-top: 0px;
+}
+
+.site-stage[data-frame="window"] .site-stage__phone {
+    width: var(--site-phone-width);
+    height: var(--site-phone-height);
+}
+
+.site-stage[data-frame="window"][data-zoomed] {
+    --site-phone-width: 1280px;
+    --site-phone-height: 800px;
+}
+
+.site-stage[data-frame="window"][data-zoomed] .site-stage__place {
+    --site-scale: min(1, var(--site-by-width), var(--site-by-height));
+}
+
+/*
+ * A window skin is laid out by the width of the frame it stands in, never by the viewport: its own style sheet asks
+ * `@container desk-frame (max-width: 599px)` for the narrow layout.
+ */
+.site-desk-shape {
+    width: 100%;
+    height: 100%;
+}
+
+.site-desk-shape .site-window__page,
+.site-desk-shape .site-ios,
+.site-desk-shape[data-shape="bare"] {
+    position: relative;
+    container: desk-frame / inline-size;
+}
+
+/*
+ * The status bar over a desk skin is dark, as over a white screen. A screen whose top is dark says so with
+ * `data-status-bar="light"`, and a light sheet that covers it says `data-status-bar="dark"`.
+ */
+.site-desk-shape .site-ios .site-ios__status {
+    color: #000;
+}
+
+.site-desk-shape .site-ios .site-ios__battery {
+    fill: #fff;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="light"]) .site-ios__status {
+    color: #fff;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="light"]) .site-ios__battery {
+    fill: #000;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="dark"]) .site-ios__status {
+    color: #000;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="dark"]) .site-ios__battery {
+    fill: #fff;
+}
+
+/*
+ * The home bar over a desk skin follows the screen's ground the same way: `data-home-bar="light"` on a dark foot, and
+ * `"dark"` on a light sheet that covers it.
+ */
+.site-desk-shape .site-ios:has([data-home-bar="light"]) .site-ios__home {
+    background: #fff;
+}
+
+.site-desk-shape .site-ios:has([data-home-bar="dark"]) .site-ios__home {
+    background: #000;
+}
+
+/* "Phone" on a computer: the same screens in the case every phone skin stands in; `--site-desk-top` is the status bar's room. */
+.site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="phone"]) {
+    --site-phone-width: 426px;
+    --site-phone-height: 810px;
+    --site-phone-side: 18px;
+    --site-phone-top: 15px;
+    --site-desk-top: 48px;
+    --site-desk-foot: 28px;
+}
+
+.site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="phone"]) .site-stage__phone {
+    width: 390px;
+    height: 780px;
+}
+
+.site-stage[data-frame="window"][data-zoomed]:has(.site-desk-shape[data-shape="phone"]) .site-stage__place {
+    --site-scale: min(var(--site-by-width), var(--site-by-height));
+}
+
+/*
+ * On a real phone a phone takes the room between the page's head and the bar at the foot, so the app's own tabs and
+ * composer stay in view: no case, no browser, laid out in the room and not scaled.
+ */
+@media (max-width: 47.9375rem) {
+    .site-stage[data-fit="pane"] .site-stage__room {
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        place-items: stretch;
+        overflow: hidden;
+    }
+
+    .site-stage[data-fit="pane"] .site-stage__place {
+        width: 100%;
+        height: 100%;
+    }
+
+    .site-stage[data-fit="pane"] .site-stage__phone {
+        position: static;
+        width: 100%;
+        height: 100%;
+        transform: none;
+    }
+}
+
+/* A browser window in the place of the phone: wider, without a case, scaled as a whole the same way. */
+.site-window {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #d0d0d0;
+}
+
+.site-window__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    background: #e9e9ec;
+}
+
+.site-window__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #bdbdc2;
+}
+
+.site-window__address {
+    flex: 1;
+    margin-left: 12px;
+    padding: 2px 12px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+    color: #424242;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-window__page {
+    position: relative;
+    flex: 1;
+    min-height: 0;
 }
 
 /* The case of an iPhone: a dark metal rim with a light edge, and the keys on its sides. It stands round the screen, never on it. */
@@ -306,6 +469,8 @@
     background: currentcolor;
     transform: translateX(-50%);
     pointer-events: none;
+    /* the phone's own, above any sheet or dim a skin lays over the screen */
+    z-index: 20;
 }
 
 .site-ios[data-tone="light"] .site-ios__home {
@@ -405,4 +570,128 @@
 }
 .site-ios[data-ink="dark"] .site-ios__battery {
     fill: #fff;
+}
+
+/* The desk of a vendor without a phone: the vendor's colour on its head alone. */
+.site-desk {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-height: 0;
+}
+
+.site-desk__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    color: #fff;
+}
+
+/* The one line of a vendor with a desk: the colour of its head. */
+.site-desk[data-vendor="dynamics365"] .site-desk__head {
+    background: #002050;
+}
+
+.site-desk__mark {
+    flex: none;
+    padding: 8px 8px 4px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.site-desk__names,
+.site-desk__row {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.site-desk__title {
+    font-weight: 600;
+}
+
+.site-desk__organization {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    opacity: 0.85;
+}
+
+.site-desk__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.site-desk__row {
+    text-align: start;
+}
+
+.site-desk__detail {
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.65;
+}
+
+/* A row that has just come in, on the shared desk and on every vendor's look of it: a ground that fades. */
+.site-desk__row[data-enter="true"],
+.site-desk-shape [data-enter="true"] {
+    animation: site-desk-enter 1.5s ease-in;
+}
+
+@keyframes site-desk-enter {
+    0%,
+    40% {
+        background-color: #ffefc2;
+    }
+}
+
+/* With reduced motion the ground stands still for as long as the row counts as new. */
+@media (prefers-reduced-motion: reduce) {
+    .site-desk__row[data-enter="true"],
+    .site-desk-shape [data-enter="true"] {
+        background-color: #ffefc2;
+        animation: none;
+    }
+}
+
+/* A screen of a vendor's skin coming in. */
+.site-desk-motion {
+    width: 100%;
+    height: 100%;
+}
+
+.site-desk-motion[data-over="true"] {
+    position: absolute;
+    inset: 0;
+}
+
+.site-desk-motion[data-motion="push"] {
+    animation: site-desk-push 250ms ease-out;
+}
+
+.site-desk-motion[data-motion="sheet"] {
+    animation: site-desk-sheet 250ms ease-out;
+}
+
+@keyframes site-desk-push {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes site-desk-sheet {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-desk-motion[data-motion] {
+        animation: none;
+    }
 }

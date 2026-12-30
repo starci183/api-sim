@@ -1,5 +1,6 @@
 import "server-only"
 import type { PreviewFilling, PreviewScreenId, VendorCalls } from "@/modules/types"
+import { readDynamicsPreview } from "./dynamics365"
 import { readTelegramPreview } from "./telegram"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readSepayPreview, readSepayShopPreview } from "./sepay"
@@ -17,6 +18,7 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     "sepay-shop": readSepayShopPreview,
     google: () => readWatchedPreview("google"),
     tiktok: () => readWatchedPreview("tiktok"),
+    dynamics365: readDynamicsPreview,
 }
 
 /** What one screen of a preview is filled with, in the reader's language. */
@@ -30,4 +32,5 @@ export const readVendorCalls = async (): Promise<VendorCalls> => ({
     sepay: (await readPreview("sepay")).calls,
     google: (await readPreview("google")).calls,
     tiktok: (await readPreview("tiktok")).calls,
+    dynamics365: (await readPreview("dynamics365")).calls,
 })

@@ -5,6 +5,7 @@ import {
     Divider,
     DropdownMenu,
     Form,
+    ListBox,
     RadioGroup,
     Select,
     Stack,
@@ -41,6 +42,8 @@ export interface VendorActFormView {
     readonly labels: SlotLabels
     readonly isPending: boolean
     readonly isPhone: boolean
+    /** The actions as a list of lines, beside a desk. */
+    readonly isList: boolean
 }
 
 /** What the form reports. */
@@ -96,6 +99,19 @@ type ActionsProps = VendorActFormBaseProps & { readonly form: WorkbenchForm }
 /** What there is to do at this vendor; a vendor with one thing asks nothing. */
 const Actions = ({ form, props, on }: ActionsProps): ReactElement | null => {
     if (form.actions.length < 2) return null
+    if (props.isList) {
+        return (
+            <ListBox
+                label={props.words.action}
+                inset="panel"
+                selectionMode="single"
+                selectionIndicator="none"
+                items={form.actions.map((each) => ({ id: each.id, label: each.label }))}
+                selectedIds={[form.actionId]}
+                onSelectionChange={([id]) => (id === undefined ? undefined : on.choose(id))}
+            />
+        )
+    }
     if (props.isPhone && form.actions.length > MOST_TILES_ON_PHONE) {
         return (
             <Select

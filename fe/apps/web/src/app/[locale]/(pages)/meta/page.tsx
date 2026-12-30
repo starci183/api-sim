@@ -1,7 +1,8 @@
-import { VendorSetupPage } from "@/features/pages/VendorSetupPage"
+import type { Metadata } from "next"
+import { setupMetadata, VendorSetupPage } from "@/features/pages/VendorSetupPage"
 
 /** The document title of this page. */
-export { metaSetupMetadata as generateMetadata } from "@/features/pages/VendorSetupPage"
+export const generateMetadata = (): Metadata => setupMetadata("meta")
 
 /** What the address carries. */
 type PageProps = { readonly searchParams: Promise<Record<string, string | ReadonlyArray<string> | undefined>> }

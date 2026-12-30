@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server"
 import type { ReactElement } from "react"
 import { BankPhone } from "@/components/blocks/BankPhone"
 import { DemoStories } from "@/components/blocks/DemoStories"
+import { DeskStage } from "@/components/blocks/DeskStage"
 import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
 import { GooglePlacePhone } from "@/components/blocks/GooglePlacePhone"
 import { InstagramPhone } from "@/components/blocks/InstagramPhone"
@@ -53,6 +54,7 @@ const STORY_PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     "sepay-shop": <SepayListPhone />,
     google: <GooglePlacePhone />,
     tiktok: <TikTokPhone />,
+    dynamics365: <DeskStage vendor="dynamics365" isInPhone />,
 }
 
 /** Every vendor's phone with invented talk in it, and the way to play it. It is open to everyone and stands in no menu; a reader with a session also finds every demo story over the phones, and the one that plays beside its phone and what the app received. */

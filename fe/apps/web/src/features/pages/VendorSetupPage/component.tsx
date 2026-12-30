@@ -11,7 +11,7 @@ import { VendorSettings } from "@/components/frames/VendorSettings"
 import type { VendorId } from "@/modules/config"
 import type { VendorHeader } from "@/modules/types"
 
-/** The head of the page of one vendor. */
+/** The head of the page, of one of those vendors. */
 export type SetupHeader = VendorHeader & Readonly<Record<"vendor", VendorId>>
 
 /** Props for {@link VendorSetupPageBase}. */

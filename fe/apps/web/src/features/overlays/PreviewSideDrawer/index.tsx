@@ -13,6 +13,9 @@ type PreviewSideDrawerProps = {
     readonly calls: VendorCalls
 }
 
+/** The word over each side; beside a desk the people stand with the jobs. */
+const TITLES = { cast: "openCast", desk: "openDesk", traffic: "openTraffic" } as const
+
 /** One part of a preview over its phone, on a screen without room beside it. */
 export const PreviewSideDrawer = (props: PreviewSideDrawerProps): ReactElement => {
     const t = useTranslations("workbench.stage")
@@ -25,7 +28,7 @@ export const PreviewSideDrawer = (props: PreviewSideDrawerProps): ReactElement =
                 filling: props.filling,
                 calls: props.calls,
                 isOpen,
-                title: props.side === "cast" ? t("openCast") : t("openTraffic"),
+                title: t(TITLES[props.side === "cast" && props.filling.desk !== undefined ? "desk" : props.side]),
                 closeLabel: t("close"),
             }}
             on={{ close }}

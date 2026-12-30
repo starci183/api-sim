@@ -1,4 +1,5 @@
 /** The shared types of the web app. */
+export type { DeskShape } from "./desk-shape"
 export type {
     SimulationMode,
     SimulationErrorKind,
@@ -85,6 +86,7 @@ export type {
 export type {
     CastPerson,
     NamedCall,
+    PreviewDesk,
     PreviewFilling,
     PreviewScreenId,
     PreviewScreens,
@@ -189,3 +191,14 @@ export type {
     ZaloTrayItem,
     ZaloTrayView,
 } from "./zalo-phone"
+export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
+export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
+export type {
+    DeskFailure,
+    DeskPlace,
+    DeskSkin,
+    DeskSkinActions,
+    DeskSkinProps,
+    DeskSkinScreen,
+    DeskSkinView,
+} from "./desk-skin"

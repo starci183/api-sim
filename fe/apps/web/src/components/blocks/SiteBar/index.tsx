@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useState, type ReactElement } from "react"
 import { useLanguage } from "@/hooks/i18n"
 import { useAccount, usePlaceName, useShopSwitch } from "@/hooks/sim"
+import { useDeskReaderStore } from "@/hooks/zustand/desk-reader"
 import { useLiveLinkStore } from "@/hooks/zustand/live-link"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { docsHref, personToneOf } from "@/modules/config"
@@ -21,7 +22,20 @@ export const SiteBar = (): ReactElement => {
     const shops = useShopSwitch()
     const [shopBar, setShopBar] = useState<ShopBar>("wide")
     const isLost = useLiveLinkStore((link) => link.isLost)
+    const isStaff = useDeskReaderStore((state) => state.staff > 0)
     const isPreview = isPreviewRoute(navigation.usePathname())
+    // the owner of a Page has no email: what they are stands there
+    const customer = {
+        role: played?.role ?? "",
+        name: played?.name ?? t("noPerson"),
+        detail: played?.email === "" ? played.role : (played?.email ?? ""),
+        tone: played?.tone ?? personToneOf(undefined),
+        picture: played?.picture ?? null,
+    }
+    // a staff app is read by the shop itself: the bar names the account, not a played customer
+    const person = isStaff
+        ? { role: "", name: email, detail: "", tone: personToneOf(undefined), picture: null }
+        : customer
     return (
         <SiteBarBase
             props={{
@@ -38,12 +52,7 @@ export const SiteBar = (): ReactElement => {
                 isSignedIn,
                 isAccountOpen,
                 accountMenu: t("accountMenu"),
-                role: played?.role ?? "",
-                name: played?.name ?? t("noPerson"),
-                // the owner of a Page has no email: what they are stands there
-                detail: played?.email === "" ? played.role : (played?.email ?? ""),
-                tone: played?.tone ?? personToneOf(undefined),
-                picture: played?.picture ?? null,
+                ...person,
                 account: {
                     playingLabel: t("playingFake"),
                     switchPerson: t("switchPerson"),

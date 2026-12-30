@@ -25,8 +25,7 @@ export interface NamedCall {
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId =
-    "telegram" | "zalo" | "messenger" | "instagram" | "facebook" | "sepay" | "sepay-shop" | "google" | "tiktok"
+export type PreviewScreenId = Exclude<VendorId, "meta"> | "messenger" | "instagram" | "facebook" | "sepay-shop"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {
@@ -44,6 +43,25 @@ export interface PreviewScreens {
     readonly current: string
 }
 
+/** The jobs of a desk that belong to no row, as action ids without the vendor. */
+export interface PreviewDesk {
+    readonly jobs: ReadonlyArray<string>
+    /** For a vendor with a skin: the frame it draws in. The jobs of no row are then the skin's own buttons. */
+    readonly skin?: "phone" | "window"
+    /** The page of the skin this screen of the preview opens on, where the skin has several. */
+    readonly start?: string
+    /**
+     * True where the screen follows the customer the reader plays: the people stand beside it. Without it the app is
+     * the staff's and nobody is played.
+     */
+    readonly usesPlayed?: boolean
+    /**
+     * For a skin of a staff app: it has jobs the vendor's app has no button for, so a column stands for them. Holds
+     * those of no record; the open record's are the ones with `aside`, and an empty list says there are only those.
+     */
+    readonly asideJobs?: ReadonlyArray<string>
+}
+
 /** What one screen of a preview is filled with; everything else is the same for every vendor. */
 export interface PreviewFilling {
     readonly vendor: VendorId
@@ -51,6 +69,8 @@ export interface PreviewFilling {
     readonly screens: PreviewScreens | null
     /** Set where playing somebody changes nothing on the screen, so no person is offered. */
     readonly isPersonless?: boolean
+    /** For a vendor without a phone: the middle is its desk, and these are the jobs that belong to no row. */
+    readonly desk?: PreviewDesk
     /** What the played person sends with one press. */
     readonly quick: ReadonlyArray<QuickAct>
     /** What the calls of the app are named in the list beside the phone. */

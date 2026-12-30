@@ -1,5 +1,5 @@
 /** The groups the vendors stand in, in the order every list of vendors shows them. */
-export const VENDOR_GROUP_IDS = ["social", "sales"] as const
+export const VENDOR_GROUP_IDS = ["social", "sales", "crm"] as const
 
 /** One group of vendors: its words are `app.shell.groups.<id>`. */
 export type VendorGroupId = (typeof VENDOR_GROUP_IDS)[number]
@@ -14,7 +14,7 @@ interface VendorEntry {
 }
 
 /** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
-export const VENDOR_IDS = ["zalo", "meta", "telegram", "tiktok", "google", "sepay"] as const
+export const VENDOR_IDS = ["zalo", "meta", "telegram", "tiktok", "google", "sepay", "dynamics365"] as const
 
 /** One simulated vendor's id. */
 export type VendorId = (typeof VENDOR_IDS)[number]
@@ -27,6 +27,7 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     tiktok: { name: "TikTok", company: "TikTok", group: "social" },
     google: { name: "Google", company: "Google", group: "social" },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
+    dynamics365: { name: "Dynamics 365", company: "Microsoft", group: "crm" },
 }
 
 /** True for the id of a vendor the simulator has. */

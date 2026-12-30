@@ -5,6 +5,7 @@ import {
     AccessKeysModule,
 } from "@modules/domain/access-keys"
 import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
+import { DYNAMICS365_SCENARIOS } from "@modules/domain/dynamics365"
 import { GOOGLE_SCENARIOS } from "@modules/domain/google"
 import { IdentityModule } from "@modules/domain/identity"
 import { McpModule } from "@modules/domain/mcp"
@@ -42,6 +43,7 @@ export const domainModules = (
             TELEGRAM_SCENARIOS,
             GOOGLE_SCENARIOS,
             TIKTOK_SCENARIOS,
+            DYNAMICS365_SCENARIOS,
             CROSS_VENDOR_SCENARIOS,
         ],
     }),

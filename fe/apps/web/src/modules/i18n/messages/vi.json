@@ -35,7 +35,8 @@
           "google": "Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi",
           "tiktok": "Đăng nhập, danh sách video, đăng video; báo khi đăng xong, đăng lỗi hoặc bị thu quyền",
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
-          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates"
+          "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
+          "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -90,7 +91,8 @@
       "needSignIn": "Cần đăng nhập, đang chuyển tới trang Đăng nhập",
       "groups": {
         "social": "Nhắn tin và mạng xã hội",
-        "sales": "Bán hàng và thanh toán"
+        "sales": "Bán hàng và thanh toán",
+        "crm": "Kế toán và CRM"
       },
       "collapse": "Thu nhỏ menu",
       "expand": "Mở rộng menu",
@@ -655,6 +657,27 @@
         "botToken": "Token của bot",
         "privacyMode": "Chế độ riêng tư trong nhóm",
         "webhookSecretToken": "Secret token của webhook"
+      }
+    },
+    "dynamics365": {
+      "fields": {
+        "tenantId": "Tenant ID",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "webhookAuth": "Cách gửi khoá webhook",
+        "webhookAuthName": "Tên header hoặc tham số",
+        "webhookKey": "Khoá webhook",
+        "onCreate": "Báo khi có bản ghi mới",
+        "onUpdate": "Báo khi bản ghi được sửa",
+        "onDelete": "Báo khi bản ghi bị xoá",
+        "organization": "Tên tổ chức"
+      },
+      "choices": {
+        "webhookAuth": {
+          "WebhookKey": "Khoá trong địa chỉ",
+          "HttpHeader": "Header riêng",
+          "HttpQueryString": "Tham số riêng"
+        }
       }
     }
   },
@@ -1289,6 +1312,157 @@
             }
           }
         }
+      },
+      "dynamics365": {
+        "web-lead": {
+          "label": "Khách điền form",
+          "role": "Khách điền form liên hệ trên web",
+          "fields": {
+            "profileId": {
+              "label": "Người điền"
+            },
+            "subject": {
+              "label": "Khách hỏi gì",
+              "hint": "Để trống thì dùng câu hỏi mẫu."
+            },
+            "company": {
+              "label": "Công ty"
+            },
+            "description": {
+              "label": "Lời nhắn"
+            }
+          }
+        },
+        "lead-status": {
+          "label": "Cập nhật khách tiềm năng",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Khách tiềm năng"
+            },
+            "status": {
+              "label": "Tình trạng",
+              "choices": {
+                "contacted": "Đã liên hệ",
+                "lost": "Mất khách",
+                "cannot-contact": "Không liên lạc được",
+                "no-longer-interested": "Không còn quan tâm",
+                "canceled": "Huỷ"
+              }
+            }
+          }
+        },
+        "qualify": {
+          "label": "Chuyển thành cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "leadId": {
+              "label": "Khách tiềm năng"
+            },
+            "opportunity": {
+              "label": "Mở luôn cơ hội bán hàng"
+            }
+          }
+        },
+        "contact": {
+          "label": "Thêm người liên hệ",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "contactId": {
+              "label": "Sửa người nào",
+              "none": "Thêm người mới"
+            },
+            "firstname": {
+              "label": "Tên"
+            },
+            "lastname": {
+              "label": "Họ"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "jobtitle": {
+              "label": "Chức danh"
+            },
+            "accountId": {
+              "label": "Công ty",
+              "none": "Không chọn"
+            }
+          }
+        },
+        "account": {
+          "label": "Thêm công ty",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "accountId": {
+              "label": "Sửa công ty nào",
+              "none": "Thêm công ty mới"
+            },
+            "name": {
+              "label": "Tên công ty"
+            },
+            "emailaddress1": {
+              "label": "Email"
+            },
+            "telephone1": {
+              "label": "Điện thoại"
+            },
+            "address1_city": {
+              "label": "Thành phố"
+            }
+          }
+        },
+        "deal": {
+          "label": "Cập nhật cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội bán hàng"
+            },
+            "salesstage": {
+              "label": "Giai đoạn",
+              "hint": "Nhập số: 0 đánh giá, 1 phát triển, 2 đề xuất, 3 chốt."
+            },
+            "estimatedvalue": {
+              "label": "Giá trị dự kiến"
+            },
+            "closeprobability": {
+              "label": "Khả năng thành công (%)"
+            }
+          }
+        },
+        "close": {
+          "label": "Chốt cơ hội",
+          "role": "Bạn là nhân viên bán hàng",
+          "fields": {
+            "opportunityId": {
+              "label": "Cơ hội bán hàng"
+            },
+            "outcome": {
+              "label": "Kết quả",
+              "choices": {
+                "won": "Bán được",
+                "canceled": "Khách huỷ",
+                "out-sold": "Mất vào tay đối thủ"
+              }
+            },
+            "actualvalue": {
+              "label": "Giá trị thực bán"
+            }
+          }
+        },
+        "delete": {
+          "label": "Xoá người liên hệ",
+          "role": "Bạn là quản trị viên",
+          "fields": {
+            "contactId": {
+              "label": "Người liên hệ"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1439,6 +1613,12 @@
         "bots_chats": "Bot chưa ở nhóm nào.",
         "bots_chats_messages": "Cuộc trò chuyện này chưa có tin nào.",
         "bots_chats_messages_buttons": "Bot chưa gửi tin nào có nút bấm."
+      },
+      "dynamics365": {
+        "tables_lead": "Chưa có khách tiềm năng nào.",
+        "tables_contact": "Chưa có người liên hệ nào.",
+        "tables_account": "Chưa có công ty nào.",
+        "tables_opportunity": "Chưa có cơ hội bán hàng nào."
       }
     },
     "problems": {
@@ -1778,6 +1958,50 @@
         "message_joined": {
           "title": "Bot được thêm vào nhóm"
         }
+      },
+      "dynamics365": {
+        "Create_lead": {
+          "title": "Có khách tiềm năng mới"
+        },
+        "Update_lead": {
+          "title": "Khách tiềm năng vừa được sửa"
+        },
+        "Delete_lead": {
+          "title": "Khách tiềm năng vừa bị xoá"
+        },
+        "Create_contact": {
+          "title": "Có người liên hệ mới"
+        },
+        "Update_contact": {
+          "title": "Người liên hệ vừa được sửa"
+        },
+        "Delete_contact": {
+          "title": "Người liên hệ vừa bị xoá"
+        },
+        "Create_account": {
+          "title": "Có công ty mới"
+        },
+        "Update_account": {
+          "title": "Công ty vừa được sửa"
+        },
+        "Delete_account": {
+          "title": "Công ty vừa bị xoá"
+        },
+        "Create_opportunity": {
+          "title": "Có cơ hội bán hàng mới"
+        },
+        "Update_opportunity": {
+          "title": "Cơ hội bán hàng vừa được sửa"
+        },
+        "Delete_opportunity": {
+          "title": "Cơ hội bán hàng vừa bị xoá"
+        },
+        "Win_opportunity": {
+          "title": "Chốt được cơ hội bán hàng"
+        },
+        "Lose_opportunity": {
+          "title": "Mất cơ hội bán hàng"
+        }
       }
     },
     "notice": {
@@ -1863,6 +2087,15 @@
           "botToken": "App gọi /bot<token>/<phương thức> ở địa chỉ đầu trang.",
           "privacyMode": "Trong nhóm, bot chỉ thấy lệnh, tin nhắc tên bot và tin trả lời bot.",
           "webhookSecretToken": "Gửi kèm trong header X-Telegram-Bot-Api-Secret-Token. App gọi setWebhook thì giá trị này đổi theo."
+        },
+        "dynamics365": {
+          "onCreate": "Gửi webhook khi có bản ghi mới.",
+          "onUpdate": "Gửi webhook khi bản ghi được sửa.",
+          "onDelete": "Gửi webhook khi bản ghi bị xoá.",
+          "webhookKey": "Dataverse không ký số: khoá này được gửi nguyên văn kèm mỗi webhook.",
+          "webhookAuthName": "Chỉ dùng khi chọn gửi khoá qua header hoặc tham số.",
+          "webhookAuth": "Cách Dynamics gửi khoá để app của bạn nhận ra.",
+          "clientSecret": "App dùng để lấy token."
         }
       }
     },
@@ -1890,7 +2123,12 @@
       "owner": "Chủ trang",
       "seen": "Báo đã xem khi khách mở cuộc trò chuyện",
       "seenHint": "Tắt để thử lúc khách chưa xem. Khách nhắn lại thì Zalo vẫn báo đã xem.",
-      "castAll": "Vào vai"
+      "castAll": "Vào vai",
+      "openDesk": "Vai và việc",
+      "shape": "Kiểu màn hình",
+      "desktop": "Máy tính",
+      "phone": "Điện thoại",
+      "openJobs": "Việc khác"
     },
     "quick": {
       "telegram": {
@@ -1980,6 +2218,14 @@
         "user": "App đọc hồ sơ",
         "token": "App xin token",
         "read": "App đọc dữ liệu TikTok"
+      },
+      "dynamics365": {
+        "token": "App xin token",
+        "changes": "App đọc phần dữ liệu vừa đổi",
+        "read": "App đọc dữ liệu",
+        "create": "App tạo bản ghi",
+        "update": "App sửa bản ghi",
+        "delete": "App xoá bản ghi"
       }
     },
     "screens": {
@@ -2118,6 +2364,12 @@
             "title": "Tên người dùng",
             "hint": "Kết thúc bằng bot"
           }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Tên tổ chức",
+            "refusal": "Tên tổ chức dài 3 đến 40 chữ thường và chữ số, ký tự đầu là chữ."
+          }
         }
       },
       "change": "Đổi",
@@ -2220,6 +2472,195 @@
       },
       "failed": "Chưa chạy được tình huống này",
       "stopFailed": "Chưa dừng được tình huống"
+    },
+    "desk": {
+      "kinds": "Loại bản ghi",
+      "nothing": "Chưa có bản ghi nào",
+      "dynamics365": {
+        "title": "Sales Hub",
+        "failed": "Không làm được: {job}",
+        "money": "{value, number} đ",
+        "active": "Đang dùng",
+        "inactive": "Ngừng dùng",
+        "kinds": {
+          "lead": "Khách tiềm năng",
+          "opportunity": "Cơ hội",
+          "contact": "Liên hệ",
+          "account": "Công ty"
+        },
+        "empty": {
+          "lead": "Chưa có khách tiềm năng nào",
+          "opportunity": "Chưa có cơ hội bán hàng nào",
+          "contact": "Chưa có người liên hệ nào",
+          "account": "Chưa có công ty nào"
+        },
+        "fields": {
+          "telephone1": "Điện thoại",
+          "emailaddress1": "Email",
+          "description": "Lời nhắn",
+          "jobtitle": "Chức danh",
+          "address1_city": "Thành phố",
+          "closeprobability": "Khả năng thành công (%)",
+          "actualclosedate": "Ngày chốt"
+        },
+        "leadStatus": {
+          "1": "Mới",
+          "2": "Đã liên hệ",
+          "3": "Đã thành cơ hội",
+          "4": "Mất khách",
+          "5": "Không liên lạc được",
+          "6": "Không còn quan tâm",
+          "7": "Đã huỷ"
+        },
+        "dealStatus": {
+          "1": "Đang theo",
+          "2": "Tạm hoãn",
+          "3": "Bán được",
+          "4": "Khách huỷ",
+          "5": "Mất vào tay đối thủ"
+        },
+        "stage": {
+          "0": "Đánh giá",
+          "1": "Phát triển",
+          "2": "Đề xuất",
+          "3": "Chốt"
+        },
+        "jobs": {
+          "qualify": "Chuyển thành cơ hội",
+          "contacted": "Đã liên hệ",
+          "lost": "Mất khách",
+          "won": "Bán được",
+          "sold": "Mất khách",
+          "stage": "Sang bước {stage}",
+          "edit": "Sửa",
+          "delete": "Xoá"
+        },
+        "closed": {
+          "lead": "Khách này đã đóng nên không còn việc nào.",
+          "opportunity": "Cơ hội này đã đóng nên không còn việc nào."
+        },
+        "app": {
+          "app": "Dynamics 365",
+          "hub": "Sales Hub",
+          "new": "New",
+          "rows": "Rows",
+          "nothing": "We didn't find anything to show here",
+          "saved": "- Saved",
+          "owner": "Owner",
+          "status": "Status",
+          "summary": "Summary",
+          "details": "Details",
+          "related": "Related",
+          "timeline": "Timeline",
+          "createdOn": "Created On",
+          "modifiedOn": "Modified on",
+          "active": "Active",
+          "process": "Lead to Opportunity Sales Process",
+          "lostStage": "Disqualified",
+          "qualify": "Qualify",
+          "develop": "Develop",
+          "propose": "Propose",
+          "close": "Close",
+          "contacted": "Contacted",
+          "disqualify": "Disqualify",
+          "closeWon": "Close as won",
+          "closeLost": "Close as lost",
+          "nextStage": "Next Stage",
+          "edit": "Edit",
+          "delete": "Delete",
+          "back": "Back",
+          "readOnly": "Read-only This record's status",
+          "won": "Won",
+          "lost": "Lost",
+          "lead": "Leads",
+          "contact": "Contacts",
+          "account": "Accounts",
+          "opportunity": "Opportunities",
+          "one_lead": "Lead",
+          "one_contact": "Contact",
+          "one_account": "Account",
+          "one_opportunity": "Opportunity",
+          "view_lead": "My Open Leads",
+          "view_contact": "My Active Contacts",
+          "view_account": "My Active Accounts",
+          "view_opportunity": "My Open Opportunities",
+          "name": "Name",
+          "topic": "Topic",
+          "reason": "Status Reason",
+          "phone": "Business Phone",
+          "email": "Email",
+          "company": "Company Name",
+          "jobtitle": "Job Title",
+          "firstname": "First Name",
+          "lastname": "Last Name",
+          "city": "Address 1: City",
+          "accountName": "Account Name",
+          "contactName": "Contact",
+          "estimated": "Est. revenue",
+          "estimatedDate": "Est. close date",
+          "actual": "Actual revenue",
+          "closedDate": "Actual Close Date",
+          "website": "Website",
+          "home": "Home",
+          "activities": "Activities",
+          "dashboards": "Dashboards",
+          "competitors": "Competitors",
+          "quotes": "Quotes",
+          "orders": "Orders",
+          "invoices": "Invoices",
+          "products": "Products",
+          "qualifyTitle": "Qualify lead",
+          "qualifyIntro": "Create or link related records for this lead.",
+          "qualified": "Lead qualified",
+          "linked": "The following records have been linked.",
+          "finish": "Finish",
+          "auto": "will be automatically created as per org settings.",
+          "closeTitle": "Close opportunity",
+          "closeIntro": "Provide the following information about why this opportunity is being closed.",
+          "ok": "OK",
+          "cancel": "Cancel",
+          "save": "Save and Close",
+          "quick": "Quick Create",
+          "editTitle": "Edit",
+          "loading": "Loading...",
+          "notPlayed": "Chưa có trong bản mô phỏng",
+          "statuses": {
+            "lead": {
+              "1": "New",
+              "2": "Contacted",
+              "3": "Qualified",
+              "4": "Lost",
+              "5": "Cannot Contact",
+              "6": "No Longer Interested",
+              "7": "Canceled"
+            },
+            "opportunity": {
+              "1": "In Progress",
+              "2": "On Hold",
+              "3": "Won",
+              "4": "Canceled",
+              "5": "Out-Sold"
+            },
+            "contact": {
+              "1": "Active",
+              "2": "Inactive"
+            },
+            "account": {
+              "1": "Active",
+              "2": "Inactive"
+            }
+          },
+          "description": "Description",
+          "outcome": "Status Reason",
+          "won_choice": "Won",
+          "canceled": "Canceled",
+          "outsold": "Out-Sold"
+        },
+        "moment": "{at, date, short} {at, time, short}",
+        "day": "{at, date, short}"
+      },
+      "aside": "Việc khác",
+      "send": "Gửi"
     }
   },
   "phones": {

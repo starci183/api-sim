@@ -13,6 +13,7 @@ import {
     shownFields,
     type ActionStart,
 } from "@/modules/action-form"
+import { useDeskPickStore } from "@/hooks/zustand/desk-pick"
 import type { VendorId } from "@/modules/config"
 import type {
     SchemaField,
@@ -76,9 +77,23 @@ interface Typed {
 
 const UNTOUCHED: Typed = { values: {}, changed: [] }
 
-const draftOf = (action: SimulationAction, typed: Typed, start: ActionStart): ActionDraft => {
+/** What the form opens with: its first values, with what a row of a desk filled in over them. */
+const openingValues = (action: SimulationAction, start: ActionStart, filled: Readonly<Record<string, string>>) => {
     const fields = fieldsOf(action)
-    const values = settledValues(fields, typed.values[action.id] ?? firstValues(action, fields, start), start)
+    return Object.entries(filled).reduce(
+        (values, [name, value]) => changedValues(fields, values, { name, value }, start),
+        firstValues(action, fields, start),
+    )
+}
+
+const draftOf = (
+    action: SimulationAction,
+    typed: Typed,
+    start: ActionStart,
+    filled: Readonly<Record<string, string>>,
+): ActionDraft => {
+    const fields = fieldsOf(action)
+    const values = settledValues(fields, typed.values[action.id] ?? openingValues(action, start, filled), start)
     const isTried = typed.changed.includes(action.id)
     const shown = shownFields(fields, values).map((field) => {
         const options = optionsOf(field, fields, values, start)
@@ -100,7 +115,7 @@ const draftOf = (action: SimulationAction, typed: Typed, start: ActionStart): Ac
 }
 
 /** The form of what a person does at one vendor, made from the action's schema and the vendor's data of this moment. */
-export const useActionForm = (vendor: VendorId): ActionFormState => {
+export const useActionForm = (vendor: VendorId, only?: ReadonlyArray<string>): ActionFormState => {
     const list = useGetSimActionsSwr()
     const clock = useGetSimClockSwr()
     const moment = useSimulatedNow()
@@ -110,7 +125,22 @@ export const useActionForm = (vendor: VendorId): ActionFormState => {
     const [chosenId, setChosenId] = useState("")
     const [typed, setTyped] = useState<Typed>(UNTOUCHED)
 
-    const actions = list.data?.filter((each) => each.vendor === vendor)
+    const picked = useDeskPickStore((state) => (state.picked?.vendor === vendor ? state.picked : null))
+    const [seenPick, setSeenPick] = useState(0)
+    // a row of a desk asked for a job: the form turns to it and starts from the row, not from what was typed before
+    if (picked !== null && picked.seq !== seenPick) {
+        setSeenPick(picked.seq)
+        setChosenId(picked.actionId)
+        setTyped({
+            values: Object.fromEntries(Object.entries(typed.values).filter(([id]) => id !== picked.actionId)),
+            changed: typed.changed,
+        })
+    }
+
+    // a short list offers its own actions and the one a row asked for, so it never opens on another of the vendor's
+    const actions = list.data?.filter(
+        (each) => each.vendor === vendor && (only === undefined || only.includes(each.id) || each.id === chosenId),
+    )
     const action =
         actions?.find((each) => each.id === chosenId) ?? actions?.find((each) => !isAnswer(each)) ?? actions?.[0]
     const now = moment ?? (clock.error === undefined ? undefined : "")
@@ -118,7 +148,8 @@ export const useActionForm = (vendor: VendorId): ActionFormState => {
         view === undefined || people.profiles === undefined || now === undefined || !current.isReady
             ? undefined
             : { state: view.state, profiles: people.profiles, profileId: current.profile?.id ?? "", now }
-    const draft = action === undefined || start === undefined ? undefined : draftOf(action, typed, start)
+    const filled = picked !== null && picked.actionId === action?.id ? picked.values : {}
+    const draft = action === undefined || start === undefined ? undefined : draftOf(action, typed, start, filled)
     const change = (name: string, value: ActionValue): void => {
         if (draft === undefined || start === undefined) return
         const { id } = draft.action

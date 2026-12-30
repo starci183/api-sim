@@ -35,7 +35,8 @@
           "google": "Sign-in, Calendar, Drive, Sheets; notices when a calendar or a file changes",
           "tiktok": "Sign-in, video list, video publishing; notices when a post finishes, fails or access is revoked",
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
-          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates"
+          "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
+          "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -90,7 +91,8 @@
       "needSignIn": "Sign in first, going to the sign-in page",
       "groups": {
         "social": "Messaging and social",
-        "sales": "Sales and payments"
+        "sales": "Sales and payments",
+        "crm": "Accounting and CRM"
       },
       "collapse": "Shrink the menu",
       "expand": "Widen the menu",
@@ -655,6 +657,27 @@
         "botToken": "Bot token",
         "privacyMode": "Privacy mode in groups",
         "webhookSecretToken": "Webhook secret token"
+      }
+    },
+    "dynamics365": {
+      "fields": {
+        "tenantId": "Tenant ID",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "webhookAuth": "How the webhook proves itself",
+        "webhookAuthName": "Header or parameter name",
+        "webhookKey": "Webhook key",
+        "onCreate": "Send on create",
+        "onUpdate": "Send on update",
+        "onDelete": "Send on delete",
+        "organization": "Organization name"
+      },
+      "choices": {
+        "webhookAuth": {
+          "WebhookKey": "WebhookKey",
+          "HttpHeader": "HttpHeader",
+          "HttpQueryString": "HttpQueryString"
+        }
       }
     }
   },
@@ -1289,6 +1312,157 @@
             }
           }
         }
+      },
+      "dynamics365": {
+        "web-lead": {
+          "label": "Web form filled in",
+          "role": "A customer filling in a contact form",
+          "fields": {
+            "profileId": {
+              "label": "Who fills it in"
+            },
+            "subject": {
+              "label": "What they ask",
+              "hint": "Left empty, a sample sentence."
+            },
+            "company": {
+              "label": "Company"
+            },
+            "description": {
+              "label": "Message"
+            }
+          }
+        },
+        "lead-status": {
+          "label": "Update a lead",
+          "role": "The seller",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "status": {
+              "label": "Status",
+              "choices": {
+                "contacted": "Contacted",
+                "lost": "Lost",
+                "cannot-contact": "Cannot contact",
+                "no-longer-interested": "No longer interested",
+                "canceled": "Canceled"
+              }
+            }
+          }
+        },
+        "qualify": {
+          "label": "Qualify a lead",
+          "role": "The seller",
+          "fields": {
+            "leadId": {
+              "label": "Lead"
+            },
+            "opportunity": {
+              "label": "Also open an opportunity"
+            }
+          }
+        },
+        "contact": {
+          "label": "Contact",
+          "role": "The seller",
+          "fields": {
+            "contactId": {
+              "label": "Which contact to change",
+              "none": "A new contact"
+            },
+            "firstname": {
+              "label": "First name"
+            },
+            "lastname": {
+              "label": "Last name"
+            },
+            "emailaddress1": {
+              "label": "E-mail"
+            },
+            "telephone1": {
+              "label": "Phone"
+            },
+            "jobtitle": {
+              "label": "Job title"
+            },
+            "accountId": {
+              "label": "Company",
+              "none": "None"
+            }
+          }
+        },
+        "account": {
+          "label": "Company",
+          "role": "The seller",
+          "fields": {
+            "accountId": {
+              "label": "Which company to change",
+              "none": "A new company"
+            },
+            "name": {
+              "label": "Company name"
+            },
+            "emailaddress1": {
+              "label": "E-mail"
+            },
+            "telephone1": {
+              "label": "Phone"
+            },
+            "address1_city": {
+              "label": "City"
+            }
+          }
+        },
+        "deal": {
+          "label": "Move the stage",
+          "role": "The seller",
+          "fields": {
+            "opportunityId": {
+              "label": "Opportunity"
+            },
+            "salesstage": {
+              "label": "Stage",
+              "hint": "0 Qualify, 1 Develop, 2 Propose, 3 Close."
+            },
+            "estimatedvalue": {
+              "label": "Estimated value"
+            },
+            "closeprobability": {
+              "label": "Probability (%)"
+            }
+          }
+        },
+        "close": {
+          "label": "Close an opportunity",
+          "role": "The seller",
+          "fields": {
+            "opportunityId": {
+              "label": "Opportunity"
+            },
+            "outcome": {
+              "label": "Outcome",
+              "choices": {
+                "won": "Won",
+                "canceled": "Canceled",
+                "out-sold": "Out-sold"
+              }
+            },
+            "actualvalue": {
+              "label": "Closing value"
+            }
+          }
+        },
+        "delete": {
+          "label": "Delete a contact",
+          "role": "The administrator",
+          "fields": {
+            "contactId": {
+              "label": "Contact"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1439,6 +1613,12 @@
         "bots_chats": "The bot is in no group yet.",
         "bots_chats_messages": "This chat has no messages yet.",
         "bots_chats_messages_buttons": "The bot has not sent a message with buttons yet."
+      },
+      "dynamics365": {
+        "tables_lead": "There is no lead left.",
+        "tables_contact": "There is no contact left.",
+        "tables_account": "There is no company left.",
+        "tables_opportunity": "There is no opportunity left."
       }
     },
     "problems": {
@@ -1778,6 +1958,50 @@
         "message_joined": {
           "title": "Bot added to a group"
         }
+      },
+      "dynamics365": {
+        "Create_lead": {
+          "title": "New Lead"
+        },
+        "Update_lead": {
+          "title": "Lead updated"
+        },
+        "Delete_lead": {
+          "title": "Lead deleted"
+        },
+        "Create_contact": {
+          "title": "New Contact"
+        },
+        "Update_contact": {
+          "title": "Contact updated"
+        },
+        "Delete_contact": {
+          "title": "Contact deleted"
+        },
+        "Create_account": {
+          "title": "New Company"
+        },
+        "Update_account": {
+          "title": "Company updated"
+        },
+        "Delete_account": {
+          "title": "Company deleted"
+        },
+        "Create_opportunity": {
+          "title": "New Opportunity"
+        },
+        "Update_opportunity": {
+          "title": "Opportunity updated"
+        },
+        "Delete_opportunity": {
+          "title": "Opportunity deleted"
+        },
+        "Win_opportunity": {
+          "title": "Opportunity won"
+        },
+        "Lose_opportunity": {
+          "title": "Opportunity lost"
+        }
       }
     },
     "notice": {
@@ -1863,6 +2087,15 @@
           "botToken": "The app calls /bot<token>/<method> at the address on top of the page.",
           "privacyMode": "In a group the bot sees only commands, mentions of it and replies to it.",
           "webhookSecretToken": "Sent in the header X-Telegram-Bot-Api-Secret-Token. A setWebhook call of the app changes it."
+        },
+        "dynamics365": {
+          "onCreate": "Send a webhook for a new record.",
+          "onUpdate": "Send a webhook when a record changes.",
+          "onDelete": "Send a webhook when a record is deleted.",
+          "webhookKey": "Dataverse signs nothing: this key travels as it is with every webhook.",
+          "webhookAuthName": "Only for a header or a query parameter.",
+          "webhookAuth": "How Dynamics sends the key your app checks.",
+          "clientSecret": "Your app gets its token with it."
         }
       }
     },
@@ -1890,7 +2123,12 @@
       "owner": "Page owner",
       "seen": "Report seen when the customer opens the chat",
       "seenHint": "Turn it off to try a customer who has not looked yet. A reply still reports seen.",
-      "castAll": "Play as"
+      "castAll": "Play as",
+      "openDesk": "People and jobs",
+      "shape": "Screen size",
+      "desktop": "Desktop",
+      "phone": "Phone",
+      "openJobs": "Other jobs"
     },
     "quick": {
       "telegram": {
@@ -1980,6 +2218,14 @@
         "user": "The app reads the profile",
         "token": "The app asks for a token",
         "read": "The app reads TikTok data"
+      },
+      "dynamics365": {
+        "token": "The app asks for a token",
+        "changes": "The app reads what has changed",
+        "read": "The app reads data",
+        "create": "The app makes a record",
+        "update": "The app changes a record",
+        "delete": "The app deletes a record"
       }
     },
     "screens": {
@@ -2118,6 +2364,12 @@
             "title": "Username",
             "hint": "Ends in bot"
           }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Organization name",
+            "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter."
+          }
         }
       },
       "change": "Change",
@@ -2220,6 +2472,195 @@
       },
       "failed": "This story could not be played",
       "stopFailed": "The story could not be stopped"
+    },
+    "desk": {
+      "kinds": "Kinds of record",
+      "nothing": "No records yet",
+      "dynamics365": {
+        "title": "Sales Hub",
+        "failed": "Could not do: {job}",
+        "money": "{value, number} đ",
+        "active": "Active",
+        "inactive": "Inactive",
+        "kinds": {
+          "lead": "Leads",
+          "opportunity": "Opportunities",
+          "contact": "Contacts",
+          "account": "Accounts"
+        },
+        "empty": {
+          "lead": "No leads yet",
+          "opportunity": "No opportunities yet",
+          "contact": "No contacts yet",
+          "account": "No accounts yet"
+        },
+        "fields": {
+          "telephone1": "Phone",
+          "emailaddress1": "Email",
+          "description": "Message",
+          "jobtitle": "Job title",
+          "address1_city": "City",
+          "closeprobability": "Probability (%)",
+          "actualclosedate": "Closed on"
+        },
+        "leadStatus": {
+          "1": "New",
+          "2": "Contacted",
+          "3": "Qualified",
+          "4": "Lost",
+          "5": "Cannot contact",
+          "6": "No longer interested",
+          "7": "Canceled"
+        },
+        "dealStatus": {
+          "1": "In progress",
+          "2": "On hold",
+          "3": "Won",
+          "4": "Canceled",
+          "5": "Out-sold"
+        },
+        "stage": {
+          "0": "Qualify",
+          "1": "Develop",
+          "2": "Propose",
+          "3": "Close"
+        },
+        "jobs": {
+          "qualify": "Qualify",
+          "contacted": "Mark contacted",
+          "lost": "Lost",
+          "won": "Won",
+          "sold": "Lost",
+          "stage": "Move to {stage}",
+          "edit": "Edit",
+          "delete": "Delete"
+        },
+        "closed": {
+          "lead": "This lead is closed, so there is nothing left to do.",
+          "opportunity": "This opportunity is closed, so there is nothing left to do."
+        },
+        "app": {
+          "app": "Dynamics 365",
+          "hub": "Sales Hub",
+          "new": "New",
+          "rows": "Rows",
+          "nothing": "We didn't find anything to show here",
+          "saved": "- Saved",
+          "owner": "Owner",
+          "status": "Status",
+          "summary": "Summary",
+          "details": "Details",
+          "related": "Related",
+          "timeline": "Timeline",
+          "createdOn": "Created On",
+          "modifiedOn": "Modified on",
+          "active": "Active",
+          "process": "Lead to Opportunity Sales Process",
+          "lostStage": "Disqualified",
+          "qualify": "Qualify",
+          "develop": "Develop",
+          "propose": "Propose",
+          "close": "Close",
+          "contacted": "Contacted",
+          "disqualify": "Disqualify",
+          "closeWon": "Close as won",
+          "closeLost": "Close as lost",
+          "nextStage": "Next Stage",
+          "edit": "Edit",
+          "delete": "Delete",
+          "back": "Back",
+          "readOnly": "Read-only This record's status",
+          "won": "Won",
+          "lost": "Lost",
+          "lead": "Leads",
+          "contact": "Contacts",
+          "account": "Accounts",
+          "opportunity": "Opportunities",
+          "one_lead": "Lead",
+          "one_contact": "Contact",
+          "one_account": "Account",
+          "one_opportunity": "Opportunity",
+          "view_lead": "My Open Leads",
+          "view_contact": "My Active Contacts",
+          "view_account": "My Active Accounts",
+          "view_opportunity": "My Open Opportunities",
+          "name": "Name",
+          "topic": "Topic",
+          "reason": "Status Reason",
+          "phone": "Business Phone",
+          "email": "Email",
+          "company": "Company Name",
+          "jobtitle": "Job Title",
+          "firstname": "First Name",
+          "lastname": "Last Name",
+          "city": "Address 1: City",
+          "accountName": "Account Name",
+          "contactName": "Contact",
+          "estimated": "Est. revenue",
+          "estimatedDate": "Est. close date",
+          "actual": "Actual revenue",
+          "closedDate": "Actual Close Date",
+          "website": "Website",
+          "home": "Home",
+          "activities": "Activities",
+          "dashboards": "Dashboards",
+          "competitors": "Competitors",
+          "quotes": "Quotes",
+          "orders": "Orders",
+          "invoices": "Invoices",
+          "products": "Products",
+          "qualifyTitle": "Qualify lead",
+          "qualifyIntro": "Create or link related records for this lead.",
+          "qualified": "Lead qualified",
+          "linked": "The following records have been linked.",
+          "finish": "Finish",
+          "auto": "will be automatically created as per org settings.",
+          "closeTitle": "Close opportunity",
+          "closeIntro": "Provide the following information about why this opportunity is being closed.",
+          "ok": "OK",
+          "cancel": "Cancel",
+          "save": "Save and Close",
+          "quick": "Quick Create",
+          "editTitle": "Edit",
+          "loading": "Loading...",
+          "notPlayed": "Not in the simulator yet",
+          "statuses": {
+            "lead": {
+              "1": "New",
+              "2": "Contacted",
+              "3": "Qualified",
+              "4": "Lost",
+              "5": "Cannot Contact",
+              "6": "No Longer Interested",
+              "7": "Canceled"
+            },
+            "opportunity": {
+              "1": "In Progress",
+              "2": "On Hold",
+              "3": "Won",
+              "4": "Canceled",
+              "5": "Out-Sold"
+            },
+            "contact": {
+              "1": "Active",
+              "2": "Inactive"
+            },
+            "account": {
+              "1": "Active",
+              "2": "Inactive"
+            }
+          },
+          "description": "Description",
+          "outcome": "Status Reason",
+          "won_choice": "Won",
+          "canceled": "Canceled",
+          "outsold": "Out-Sold"
+        },
+        "moment": "{at, date, short} {at, time, short}",
+        "day": "{at, date, short}"
+      },
+      "aside": "Other actions",
+      "send": "Send"
     }
   },
   "phones": {

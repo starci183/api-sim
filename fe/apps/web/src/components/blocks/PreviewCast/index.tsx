@@ -18,6 +18,8 @@ type PreviewCastProps = {
     readonly hasOwner?: boolean
     /** Nobody is offered to be played: it would change nothing on the screen. */
     readonly isPersonless: boolean
+    /** False beside a desk, where the form of everything else stands open. */
+    readonly hasOther?: boolean
 }
 
 /** Names the owner in the list; no person has this id. */
@@ -57,6 +59,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
                 isPending,
                 choice: props.isPersonless ? undefined : bank?.view,
                 hasPeople: !props.isPersonless,
+                hasOther: props.hasOther ?? true,
             }}
             on={{
                 play: (id) => {

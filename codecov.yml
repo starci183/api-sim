@@ -39,6 +39,7 @@ component_management:
       paths:
         - "be/src/modules/domain/access-keys/**"
         - "be/src/modules/domain/cross-vendor-scenarios/**"
+        - "be/src/modules/domain/dynamics365/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
@@ -64,6 +65,7 @@ component_management:
       paths:
         - "be/src/modules/domain/access-keys/**"
         - "be/src/modules/domain/cross-vendor-scenarios/**"
+        - "be/src/modules/domain/dynamics365/**"
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"

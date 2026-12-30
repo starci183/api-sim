@@ -18,6 +18,7 @@ const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId>> = {
     sepay: "sepay",
     google: "google",
     tiktok: "tiktok",
+    dynamics365: "dynamics365",
 }
 
 /** The screens a story names by itself. */
