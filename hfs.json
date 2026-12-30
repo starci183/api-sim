@@ -33,7 +33,8 @@
           "kind": "next"
         }
       ],
-      "reads": ["be/contracts/"]
+      "reads": ["be/contracts/"],
+      "optionalSlots": ["repo.i18n-dynamic-keys"]
     }
   },
   "docs": {

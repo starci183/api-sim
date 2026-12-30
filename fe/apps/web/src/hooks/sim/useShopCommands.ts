@@ -37,15 +37,18 @@ export const useShopCommands = (): ShopCommands => {
         },
         change: async (id, change, refused) => {
             const done = await write({
-                run: () =>
-                    patch.trigger({ id, change }).catch((error: unknown) => {
+                // the list is read again before the word "saved": a row never shows the old value beside it
+                run: async () => {
+                    const shop = await patch.trigger({ id, change }).catch((error: unknown) => {
                         refused?.(toProblem(error)?.message ?? "")
                         throw error
-                    }),
+                    })
+                    await reload()
+                    return shop
+                },
                 failed: t("changeFailed"),
                 done: t("changed"),
             })
-            void reload()
             return done !== undefined
         },
         remove: async (id) => {

@@ -30,6 +30,8 @@ import { DYNAMICS365_ERROR_KINDS, DYNAMICS365_MESSAGES, DYNAMICS365_VENDOR } fro
 import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
+import { MISA_ERROR_KINDS, MISA_MESSAGES, MISA_VENDOR } from "@modules/domain/misa"
+import { EZCLOUD_VENDOR, IPOS_VENDOR } from "@modules/domain/key-vendors"
 import type { ApiOptions } from "../api.options"
 
 /** Every vendor of the simulator, in the order of its port; each brings its kinds and messages below. */
@@ -41,6 +43,9 @@ const VENDORS = [
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
     AGODA_VENDOR,
+    MISA_VENDOR,
+    EZCLOUD_VENDOR,
+    IPOS_VENDOR,
     BOOKING_VENDOR,
     DYNAMICS365_VENDOR,
     TRIP_VENDOR,
@@ -77,6 +82,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TRIP_MESSAGES,
             TRAVELOKA_MESSAGES,
             BOOKING_MESSAGES,
+            MISA_MESSAGES,
             DYNAMICS365_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
@@ -103,6 +109,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             TRIP_ERROR_KINDS,
             TRAVELOKA_ERROR_KINDS,
             BOOKING_ERROR_KINDS,
+            MISA_ERROR_KINDS,
             DYNAMICS365_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,

@@ -97,7 +97,8 @@
         "social": "Messaging and social",
         "sales": "Sales and payments",
         "crm": "Accounting and CRM",
-        "travel": "Hotels"
+        "travel": "Hotels",
+        "hotel": "Hotels"
       },
       "collapse": "Shrink the menu",
       "expand": "Widen the menu",
@@ -741,6 +742,24 @@
           "basic": "Basic",
           "none": "Nothing"
         }
+      }
+    },
+    "misa": {
+      "fields": {
+        "clientId": "ClientID",
+        "accessCode": "Access code"
+      }
+    },
+    "ezcloud": {
+      "fields": {
+        "apiKeyId": "API Key ID",
+        "apiKeySecret": "API Key Secret"
+      }
+    },
+    "ipos": {
+      "fields": {
+        "apiKeyId": "API Key ID",
+        "apiKeySecret": "API Key Secret"
       }
     }
   },
@@ -1917,6 +1936,168 @@
             }
           }
         }
+      },
+      "misa": {
+        "book": {
+          "label": "Book a request",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "orgRefid": {
+              "label": "Request the app sent"
+            }
+          }
+        },
+        "fail-booking": {
+          "label": "Fail a booking",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "orgRefid": {
+              "label": "Request the app sent"
+            },
+            "reason": {
+              "label": "Reason"
+            }
+          }
+        },
+        "unbook": {
+          "label": "Delete a booked voucher",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "orgRefid": {
+              "label": "Request the app sent"
+            }
+          }
+        },
+        "add-customer": {
+          "label": "Add a customer",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "name": {
+              "label": "Name"
+            },
+            "phone": {
+              "label": "Phone"
+            }
+          }
+        },
+        "edit-customer": {
+          "label": "Change a customer",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "customerId": {
+              "label": "Customer or supplier"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "phone": {
+              "label": "Phone"
+            }
+          }
+        },
+        "remove-customer": {
+          "label": "Remove a customer",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "customerId": {
+              "label": "Customer or supplier"
+            }
+          }
+        },
+        "add-item": {
+          "label": "Add an item",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "name": {
+              "label": "Name"
+            },
+            "price": {
+              "label": "Sale price, VND"
+            }
+          }
+        },
+        "edit-item": {
+          "label": "Change an item",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "itemId": {
+              "label": "Item"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "price": {
+              "label": "Sale price, VND"
+            }
+          }
+        },
+        "remove-item": {
+          "label": "Remove an item",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "itemId": {
+              "label": "Item"
+            }
+          }
+        },
+        "debt": {
+          "label": "Record a debt",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "customerId": {
+              "label": "Customer or supplier"
+            },
+            "amount": {
+              "label": "Amount, VND"
+            },
+            "side": {
+              "label": "Side",
+              "choices": {
+                "receivable": "Receivable",
+                "payable": "Payable"
+              }
+            }
+          }
+        },
+        "stock-move": {
+          "label": "Move stock",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "itemId": {
+              "label": "Item"
+            },
+            "quantity": {
+              "label": "Quantity"
+            }
+          }
+        },
+        "connection": {
+          "label": "Cut or restore the app",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "connected": {
+              "label": "Connection",
+              "choices": {
+                "true": "Connected",
+                "false": "Cut off"
+              }
+            }
+          }
+        },
+        "next-processing": {
+          "label": "Choose what happens next",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "outcome": {
+              "label": "The next request",
+              "choices": {
+                "normal": "Normal",
+                "fail": "Processing fails",
+                "lose-callback": "Callback is lost"
+              }
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -2088,6 +2269,11 @@
       "trip": {
         "bookings_tripReservationId": "There is no booking yet.",
         "chats_chatGroupId": "There is no chat yet."
+      },
+      "misa": {
+        "requests": "The app has sent no voucher request.",
+        "objects": "The books hold no customer.",
+        "items": "The books hold no item."
       }
     },
     "problems": {
@@ -2525,6 +2711,17 @@
         "sendGuestInstantMessage": {
           "title": "Chat message"
         }
+      },
+      "misa": {
+        "callback_1": {
+          "title": "Result of saving requests"
+        },
+        "callback_2": {
+          "title": "Result of deleting requests"
+        },
+        "callback_7": {
+          "title": "Result of saving a catalogue"
+        }
       }
     },
     "notice": {
@@ -2637,8 +2834,13 @@
           "modifyUrl": "Left empty, the webhook address is used.",
           "cancelUrl": "Left empty, the webhook address is used.",
           "messageUrl": "Left empty, the webhook address is used."
+        },
+        "misa": {
+          "clientId": "The app sends it in the clientid header.",
+          "accessCode": "The app trades it for an access token."
         }
-      }
+      },
+      "keys": "Settings"
     },
     "stage": {
       "tab": "Preview",
@@ -2811,6 +3013,16 @@
         "ping": "Tries the connection",
         "mapping": "Asks for the rooms",
         "push": "Pushes availability"
+      },
+      "misa": {
+        "token": "The app took an access token",
+        "voucher": "The app asked for a voucher",
+        "remove": "The app withdrew a request",
+        "status": "The app asked about a voucher",
+        "catalogue": "The app read a catalogue",
+        "saveCatalogue": "The app wrote a catalogue",
+        "debt": "The app read debts",
+        "stock": "The app read stock"
       }
     },
     "screens": {
@@ -2997,6 +3209,35 @@
           "hotelId": {
             "title": "Hotel id",
             "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes."
+          }
+        },
+        "misa": {
+          "name": {
+            "title": "Company name"
+          },
+          "companyCode": {
+            "title": "Company code",
+            "refusal": "A company code has 2 to 30 letters, digits, dashes or underscores."
+          }
+        },
+        "ezcloud": {
+          "apiKeyId": {
+            "title": "API Key ID",
+            "refusal": "An API Key ID has at most 64 letters, digits, dots, dashes or underscores."
+          },
+          "apiKeySecret": {
+            "title": "API Key Secret",
+            "refusal": "An API Key Secret has 8 to 64 characters and no space."
+          }
+        },
+        "ipos": {
+          "apiKeyId": {
+            "title": "API Key ID",
+            "refusal": "An API Key ID has at most 64 letters, digits, dots, dashes or underscores."
+          },
+          "apiKeySecret": {
+            "title": "API Key Secret",
+            "refusal": "An API Key Secret has 8 to 64 characters and no space."
           }
         }
       },
@@ -3748,6 +3989,156 @@
           "change": "Guest changes the nights",
           "cancel": "Guest cancels"
         }
+      },
+      "misa": {
+        "title": "MISA AMIS Kế toán",
+        "address": "ketoan.example.test",
+        "reason": "Thiếu tài khoản hạch toán",
+        "failed": "That could not be done: {job}",
+        "kinds": {
+          "requests": "Requests",
+          "vouchers": "Vouchers",
+          "customers": "Customers",
+          "items": "Items"
+        },
+        "jobs": {
+          "book": "Lập CT kế toán",
+          "fail": "Không lập được",
+          "delete": "Xóa",
+          "edit": "Sửa"
+        },
+        "statuses": {
+          "waiting": "Chưa lập",
+          "booked": "Đã lập",
+          "booking": "Đang lập",
+          "failed": "Không thành công"
+        },
+        "ui": {
+          "empty": "Không có dữ liệu",
+          "greyed": "Chưa có trong bản mô phỏng",
+          "search": "Tìm kiếm thông minh",
+          "database": "KETOAN_2026",
+          "user": "KT",
+          "menu_quickAdd": "Thêm nhanh",
+          "menu_ava": "AVA Kế toán",
+          "menu_overview": "Tổng quan",
+          "menu_cash": "Tiền mặt",
+          "menu_bank": "Tiền gửi",
+          "menu_buy": "Mua hàng",
+          "menu_sell": "Bán hàng",
+          "menu_invoice": "Quản lý hóa đơn",
+          "menu_stock": "Kho",
+          "menu_tools": "Công cụ dụng cụ",
+          "menu_assets": "Tài sản cố định",
+          "menu_payroll": "Tiền lương",
+          "menu_tax": "Thuế",
+          "menu_costing": "Giá thành",
+          "menu_connect": "Kết nối ứng dụng",
+          "tab_process": "Quy trình",
+          "tab_quote": "Báo giá",
+          "tab_order": "Đơn đặt hàng",
+          "tab_contract": "Hợp đồng bán",
+          "tab_vouchers": "Bán hàng",
+          "tab_debt": "Thu nợ",
+          "tab_customers": "Khách hàng",
+          "tab_items": "Hàng hóa, dịch vụ",
+          "tab_report": "Báo cáo",
+          "sales": "Giao dịch bán hàng",
+          "utilities": "Tiện ích",
+          "fromRequests": "Sinh chứng từ từ đề nghị lập CT kế toán",
+          "guide": "Hướng dẫn",
+          "add": "Thêm",
+          "yearRevenue": "Doanh thu trong năm",
+          "totalDue": "Tổng nợ phải thu",
+          "all": "Tất cả",
+          "thisYear": "Đầu năm tới hiện tại",
+          "requests": "Đề nghị lập chứng từ kế toán",
+          "app": "App của bạn",
+          "type": "Loại chứng từ",
+          "state": "TT lập CT",
+          "fetch": "Lấy dữ liệu",
+          "connectData": "Thiết lập dữ liệu kết nối",
+          "batch": "Thực hiện hàng loạt",
+          "c_date": "NGÀY",
+          "c_origin": "SỐ CT GỐC",
+          "c_type": "LOẠI CHỨNG TỪ",
+          "c_code": "MÃ KH",
+          "c_customer": "TÊN KHÁCH HÀNG",
+          "c_tax": "MÃ SỐ THUẾ",
+          "c_currency": "LOẠI TIỀN",
+          "c_state": "TT LẬP CT",
+          "c_action": "CHỨC NĂNG",
+          "c_posted": "NGÀY HẠCH TOÁN",
+          "c_number": "SỐ CHỨNG TỪ",
+          "c_total": "TỔNG TIỀN",
+          "c_itemCode": "MÃ HÀNG",
+          "c_itemName": "TÊN HÀNG",
+          "c_unit": "ĐVT",
+          "c_quantity": "SỐ LƯỢNG",
+          "c_price": "ĐƠN GIÁ",
+          "c_name": "TÊN",
+          "c_phone": "ĐIỆN THOẠI",
+          "c_ref": "MÃ",
+          "make": "Lập CT kế toán",
+          "view": "Xem",
+          "delete": "Xóa",
+          "count": "Tổng số: {count} bản ghi",
+          "type_13": "Phiếu bán hàng",
+          "type_20": "Đơn đặt hàng",
+          "type_11": "Hóa đơn",
+          "type_5": "Phiếu thu",
+          "type_1": "Thu ngân hàng",
+          "bookingTitle": "Đang thực hiện lập chứng từ kế toán",
+          "bookingText": "Hệ thống đang tự động lập chứng từ kế toán. Bạn sẽ nhận được thông báo ngay sau khi hoàn thành.",
+          "close": "Đóng",
+          "notices": "Thông báo",
+          "noticeText": "Đã hoàn thành quá trình lập chứng từ kế toán từ dữ liệu kết nối phần mềm App của bạn.",
+          "voucher": "Chứng từ bán hàng {number}",
+          "saleKind": "1. Bán hàng hóa trong nước",
+          "f_customerCode": "Mã khách hàng",
+          "f_customer": "Tên khách hàng",
+          "f_tax": "Mã số thuế",
+          "f_address": "Địa chỉ",
+          "f_memo": "Diễn giải",
+          "f_posted": "Ngày hạch toán",
+          "f_date": "Ngày chứng từ",
+          "f_number": "Số chứng từ",
+          "f_name": "Tên",
+          "f_ref": "Mã",
+          "noInvoice": "Chưa lập hóa đơn",
+          "payable": "Tổng tiền thanh toán",
+          "goods": "Hàng tiền",
+          "goodsSum": "Tiền hàng",
+          "vat": "Thuế GTGT",
+          "deleteTitle_vouchers": "Xóa chứng từ",
+          "deleteTitle_customers": "Xóa khách hàng",
+          "deleteTitle_items": "Xóa vật tư, hàng hóa",
+          "deleteText": "Bạn có chắc chắn muốn xóa {name} không?",
+          "cancel": "Hủy",
+          "save": "Cất",
+          "customerForm": "Thông tin khách hàng",
+          "itemForm": "Thông tin vật tư, hàng hóa, dịch vụ",
+          "reasonForm": "Lý do không lập được",
+          "edit": "Sửa",
+          "connect": "Kết nối",
+          "apiList": "API Kết nối",
+          "apiCard": "Cho phép phần mềm khác đẩy dữ liệu lên AMIS Kế toán qua API.",
+          "configured": "Đã cấu hình",
+          "allow": "Cho phép đẩy dữ liệu từ phần mềm khác qua kết nối API lên AMIS Kế toán",
+          "code": "Mã kết nối của công ty",
+          "linked": "ỨNG DỤNG ĐANG KẾT NỐI ({count})",
+          "unlinked": "Chưa có ứng dụng nào kết nối qua API với AMIS Kế toán",
+          "connected": "Đang kết nối",
+          "state_waiting": "Chưa lập",
+          "state_booked": "Đã lập",
+          "state_failed": "Không thành công",
+          "openApi": "Open API",
+          "companyCode": "Mã công ty",
+          "menu": "Trình đơn",
+          "filters": "Bộ lọc",
+          "appName": "AMIS Kế toán"
+        },
+        "accountant": "The accountant"
       }
     },
     "sides": {

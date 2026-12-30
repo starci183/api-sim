@@ -83,6 +83,9 @@ export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSectio
     sepay: [],
     // Booking.com has no profile of a shop yet: the engine keeps none for it
     booking: [],
+    misa: [],
+    ezcloud: [],
+    ipos: [],
     // a CRM shows its customers nothing: only what connects the app
     dynamics365: [],
     telegram: [{ id: "bot", place: "telegram", fields: ["logo", "name", "handle"] }],

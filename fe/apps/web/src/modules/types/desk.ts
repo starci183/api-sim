@@ -3,6 +3,7 @@ import type { DynamicsStateData } from "./desk-dynamics365"
 import type { BookingStateData } from "./desk-booking"
 import type { TravelokaDeskData } from "./desk-traveloka"
 import type { TripDeskData } from "./desk-trip"
+import type { MisaStateData } from "./desk-misa"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -62,7 +63,14 @@ export interface DeskKind {
 /** The desk of one vendor at one shop. */
 export interface DeskData {
     /** The vendor's records as its own parser read them, for a skin that needs numbers and lines; null when unread. */
-    readonly state: DynamicsDeskState | AgodaDeskState | BookingDeskState | TripDeskState | TravelokaDeskState | null
+    readonly state:
+        | DynamicsDeskState
+        | AgodaDeskState
+        | BookingDeskState
+        | TripDeskState
+        | TravelokaDeskState
+        | MisaDeskState
+        | null
     readonly title: string
     readonly organization: string
     /** The address of the shop at the vendor, for a skin that draws a browser. */
@@ -110,4 +118,11 @@ export interface TripDeskState {
 export interface TravelokaDeskState {
     readonly vendor: "traveloka"
     readonly data: TravelokaDeskData
+}
+
+/** The parsed books of MISA AMIS, and the words its own app shows, the same in every language. */
+export interface MisaDeskState {
+    readonly vendor: "misa"
+    readonly data: MisaStateData
+    readonly ui: DeskWords
 }

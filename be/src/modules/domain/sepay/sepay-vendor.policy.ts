@@ -3,6 +3,9 @@ import type { SepayState } from "./sepay.contracts"
 import { SEPAY_ACTIONS } from "./sepay-action.policy"
 import { sepayNotFound, sepayServerError, sepayUnauthorized } from "./sepay-answer.policy"
 import { SEPAY_ROUTES } from "./sepay-api.policy"
+import { SEPAY_V2_ROUTES } from "./sepay-v2-api.policy"
+import { sepayV2ServerError, sepayV2Unauthorized } from "./sepay-v2-answer.policy"
+import { sepayHeard } from "./sepay-v2-webhook.policy"
 import { sepayDress, sepaySeed } from "./sepay-seed.policy"
 import { sepayOwns, sepayParts, sepayTell } from "./sepay-shop.policy"
 import { SEPAY_CODE_PREFIX } from "./sepay.templates"
@@ -25,15 +28,16 @@ export const SEPAY_VENDOR: SimulationVendor<SepayState> = {
         { key: "retryOnServerError", kind: "toggle", initial: "false" },
     ],
     webhook: SEPAY_WEBHOOK,
-    routes: SEPAY_ROUTES,
+    routes: [...SEPAY_ROUTES, ...SEPAY_V2_ROUTES],
+    webhookTried: sepayHeard,
     actions: SEPAY_ACTIONS,
     seed: sepaySeed,
     owns: sepayOwns,
     parts: sepayParts,
     dress: sepayDress,
     tell: sepayTell,
-    serverError: sepayServerError,
-    expiredToken: sepayUnauthorized,
+    serverError: (request) => (request.path.startsWith("/v2/") ? sepayV2ServerError() : sepayServerError()),
+    expiredToken: (request) => (request.path.startsWith("/v2/") ? sepayV2Unauthorized() : sepayUnauthorized()),
     notFound: sepayNotFound,
     // SePay has no token refresh: every token route stays refused while the mode lasts
     expireTokens: () => false,

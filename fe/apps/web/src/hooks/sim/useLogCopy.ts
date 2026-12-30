@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { VENDOR_IDS, VENDORS } from "@/modules/config"
+import { API_VENDOR_IDS, VENDORS } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
 import { LOG_KINDS } from "@/modules/simulation"
 
@@ -61,7 +61,10 @@ export const useLogCopy = (): LogCopy => {
     return {
         all: ALL,
         kinds: [{ id: ALL, label: t("allKinds") }, ...LOG_KINDS.map((id) => ({ id, label: t(`kinds.${id}`) }))],
-        vendors: [{ id: ALL, label: t("allVendors") }, ...VENDOR_IDS.map((id) => ({ id, label: VENDORS[id].name }))],
+        vendors: [
+            { id: ALL, label: t("allVendors") },
+            ...API_VENDOR_IDS.map((id) => ({ id, label: VENDORS[id].name })),
+        ],
         errorTitle: t("errorTitle"),
         captionOf: (count: number): string => t("caption", { count }),
         words: {

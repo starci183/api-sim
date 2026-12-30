@@ -607,6 +607,10 @@
     background: #002050;
 }
 
+.site-desk[data-vendor="misa"] .site-desk__head {
+    background: #0f573f;
+}
+
 .site-desk__mark {
     flex: none;
     padding: 8px 8px 4px;

@@ -3,7 +3,7 @@ import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { VendorRows, type AddressCopy, type VendorRowWords } from "@/components/composites/VendorRows"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
-import { VENDOR_GROUPS, VENDOR_IDS, type VendorGroupId } from "@/modules/config"
+import { API_VENDOR_IDS, VENDOR_GROUPS, type VendorGroupId } from "@/modules/config"
 import type { DataSlot, OverviewAttention, OverviewRow, OverviewStep, SlotLabels } from "@/modules/types"
 
 /** The words of the overview. */
@@ -61,7 +61,7 @@ type VendorsProps = {
 }
 
 /** The rows drawn as bones while the first read waits. */
-const PLACEHOLDER: ReadonlyArray<OverviewRow> = VENDOR_IDS.map((id) => ({
+const PLACEHOLDER: ReadonlyArray<OverviewRow> = API_VENDOR_IDS.map((id) => ({
     id,
     name: id,
     path: "/",
@@ -139,7 +139,7 @@ const Steps = (props: StepsProps): ReactElement | null => {
 
 /** The vendors, one list for each group; the line under the first name says that their data is shared. */
 const Vendors = (props: VendorsProps): ReadonlyArray<ReactElement> =>
-    VENDOR_GROUPS.map((group, index) => (
+    VENDOR_GROUPS.filter((group) => group.vendors.some((id) => API_VENDOR_IDS.includes(id))).map((group, index) => (
         <VendorRows
             key={group.id}
             title={props.words.groups[group.id]}

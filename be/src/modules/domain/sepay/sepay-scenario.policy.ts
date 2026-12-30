@@ -21,3 +21,17 @@ export const sepayTakes = (title: ScenarioWords): Step => ({
     withinMs: APP_TAKES_MS,
     title,
 })
+
+/** The state with the times, in simulated ms, of the latest API v2 calls. */
+type RereadState = SepayPlace["state"] & { readonly recentV2Calls?: ReadonlyArray<number> }
+
+/** The app reads from API v2, which the story of a missed notice waits for. */
+export const sepayReadsV2 = (title: ScenarioWords, withinMs: number): Step => ({
+    expect: "call",
+    withinMs,
+    title,
+    what: ({ state, since }) => {
+        const { recentV2Calls = [] }: RereadState = state
+        return recentV2Calls.some((at) => at >= Date.parse(since))
+    },
+})

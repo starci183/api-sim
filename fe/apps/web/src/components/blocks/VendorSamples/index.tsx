@@ -12,7 +12,7 @@ const SAMPLE_IDS: ReadonlyArray<VendorId> = Object.keys(SAMPLE_TAB_NAMES).filter
 export const VendorSamples = (): ReactElement => {
     const t = useTranslations("app.landing.samples")
     const [vendor, setVendor] = useState<VendorId>("sepay")
-    const lines = WEBHOOK_SAMPLES[vendor]
+    const lines = WEBHOOK_SAMPLES[vendor] ?? []
     const code = (vendor === "google" ? [...lines, t("noBody")] : lines).join("\n")
     return (
         <VendorSamplesBase
@@ -21,7 +21,7 @@ export const VendorSamples = (): ReactElement => {
                 tabsLabel: t("tabs"),
                 previousLabel: t("previous"),
                 nextLabel: t("next"),
-                tabs: SAMPLE_IDS.map((id) => ({ id, label: SAMPLE_TAB_NAMES[id] })),
+                tabs: SAMPLE_IDS.map((id) => ({ id, label: SAMPLE_TAB_NAMES[id] ?? id })),
                 selected: vendor,
                 canTerm: t("can"),
                 can: t(`capabilities.${vendor}`),

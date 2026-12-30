@@ -518,6 +518,48 @@
     },
     "vendor/workbench-trip": {
       "status": "drafted"
+    },
+    "vendor/workbench-misa": {
+      "status": "drafted"
+    },
+    "vendor/keys-only": {
+      "status": "drafted"
+    },
+    "vendor/workbench-misa-390": {
+      "status": "drafted"
+    },
+    "vendor/setup-misa": {
+      "status": "drafted"
+    },
+    "vendor/keys-only-390": {
+      "status": "drafted"
+    },
+    "vendor/misa-connect": {
+      "status": "drafted"
+    },
+    "vendor/misa-requests": {
+      "status": "drafted"
+    },
+    "vendor/misa-booking": {
+      "status": "drafted"
+    },
+    "vendor/misa-notice": {
+      "status": "drafted"
+    },
+    "vendor/misa-refused": {
+      "status": "drafted"
+    },
+    "vendor/misa-vouchers": {
+      "status": "drafted"
+    },
+    "vendor/misa-voucher": {
+      "status": "drafted"
+    },
+    "vendor/misa-item": {
+      "status": "drafted"
+    },
+    "vendor/misa-empty": {
+      "status": "drafted"
     }
   }
 }

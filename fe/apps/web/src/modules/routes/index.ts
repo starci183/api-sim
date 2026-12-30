@@ -25,6 +25,9 @@ export const APP_ROUTES = {
     booking: "/booking",
     traveloka: "/traveloka",
     trip: "/trip",
+    misa: "/misa",
+    ezcloud: "/ezcloud",
+    ipos: "/ipos",
     dynamics365: "/dynamics365",
 } as const
 
@@ -67,6 +70,7 @@ const WITH_PREVIEW: ReadonlySet<VendorId> = new Set([
     "dynamics365",
     "booking",
     "agoda",
+    "misa",
     "trip",
     "traveloka",
 ])

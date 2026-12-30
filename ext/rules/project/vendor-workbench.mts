@@ -265,6 +265,14 @@ const VENDORS = [
         count: 5,
     },
     {
+        id: "misa",
+        actions: "misa-action.policy.ts",
+        list: "MISA_ACTIONS",
+        seedFile: "misa-seed.policy.ts",
+        seed: "misaSeed",
+        count: 13,
+    },
+    {
         id: "dynamics365",
         actions: "dynamics365-action.policy.ts",
         list: "DYNAMICS_ACTIONS",
@@ -298,9 +306,12 @@ const VENDORS = [
     },
 ]
 
-await test("every vendor of the back end stands in the list above", () => {
-    const folders = readdirSync(path.join(ROOT, DOMAIN)).filter((folder) =>
-        readdirSync(path.join(ROOT, DOMAIN, folder)).some((file) => /(^|-)vendor\.policy\.ts$/.test(file)),
+await test("every vendor of the back end a person can act at stands in the list above", () => {
+    // the vendors that publish no API only keep a pair of keys: nothing can be done there
+    const folders = readdirSync(path.join(ROOT, DOMAIN)).filter(
+        (folder) =>
+            folder !== "key-vendors" &&
+            readdirSync(path.join(ROOT, DOMAIN, folder)).some((file) => /(^|-)vendor\.policy\.ts$/.test(file)),
     )
     assert.deepEqual(folders.toSorted(), VENDORS.map((vendor) => vendor.id).toSorted())
 })
@@ -408,7 +419,7 @@ const signInRequest = (id: string, scopes: ReadonlyArray<string>) => ({
 })
 
 /** Nothing the app made yet, whatever a fresh simulator already holds. */
-const EMPTY_LISTS = { signInRequests: [], publishes: [], grants: [], templateMessages: [] }
+const EMPTY_LISTS = { signInRequests: [], publishes: [], grants: [], templateMessages: [], requests: [] }
 
 const NEEDS_THE_APP = new Set([
     "meta.sign-in",
@@ -421,6 +432,9 @@ const NEEDS_THE_APP = new Set([
     "zalo.press",
     "zalo.share-info",
     "booking.flag-phishing",
+    "misa.book",
+    "misa.fail-booking",
+    "misa.unbook",
 ])
 
 /** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it, and only a

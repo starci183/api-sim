@@ -3,6 +3,12 @@
   "api": 1,
   "checks": [
     {
+      "id": "misa-desk",
+      "run": "ext/rules/project/misa-desk.mts",
+      "why": "The MISA AMIS window shows the books of the app; this holds that a voucher's sums agree, that a booked one stands on the voucher list and that the newest stands first.",
+      "reads": ["ext/rules/project/misa-desk.mts", "fe/apps/web/src/modules", "be/src/modules/domain/misa"]
+    },
+    {
       "id": "vendor-workbench",
       "run": "ext/rules/project/vendor-workbench.mts",
       "why": "The web app builds the form of every vendor action from its schema and shows each webhook as it was sent; this gives the requests to the vendors' real actions and compares the bytes.",

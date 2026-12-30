@@ -1,4 +1,4 @@
-import type { VendorId } from "@/modules/config"
+import type { KeyVendorId, VendorId } from "@/modules/config"
 import type { SimulationActionBody } from "./action"
 import type { WorkbenchTone } from "./workbench"
 
@@ -26,7 +26,7 @@ export interface NamedCall {
 
 /** Every screen a preview can show; a vendor with several has one for each. */
 export type PreviewScreenId =
-    Exclude<VendorId, "meta"> | "messenger" | "instagram" | "facebook" | "sepay-shop" | "booking-guest"
+    Exclude<VendorId, "meta" | KeyVendorId> | "messenger" | "instagram" | "facebook" | "sepay-shop" | "booking-guest"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {

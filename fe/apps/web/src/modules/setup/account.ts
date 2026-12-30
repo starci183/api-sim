@@ -92,5 +92,7 @@ export const declaredGroups = (
     const connection = connectionRows(words, shop, place, view)
     const connect =
         connection.length === 0 ? [] : [{ id: "connect", title: words.t("sections.connect"), rows: connection }]
-    return [shownGroup(words, place, view), ...connect]
+    const shown = shownGroup(words, place, view)
+    // a vendor that shows nothing of the account (keys only) gets no empty heading
+    return shown.rows.length === 0 ? connect : [shown, ...connect]
 }

@@ -4,6 +4,7 @@ import { readAgodaPreview } from "./agoda"
 import { readBookingGuestPreview, readBookingPreview } from "./booking"
 import { readDynamicsPreview } from "./dynamics365"
 import { readTelegramPreview } from "./telegram"
+import { readMisaPreview } from "./misa"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readSepayPreview, readSepayShopPreview } from "./sepay"
 import { readWatchedPreview } from "./watched"
@@ -28,6 +29,7 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     "booking-guest": readBookingGuestPreview,
     trip: readTripPreview,
     traveloka: readTravelokaPreview,
+    misa: readMisaPreview,
 }
 
 /** What one screen of a preview is filled with, in the reader's language. */
@@ -44,6 +46,10 @@ export const readVendorCalls = async (): Promise<VendorCalls> => ({
     dynamics365: (await readPreview("dynamics365")).calls,
     booking: (await readPreview("booking")).calls,
     agoda: (await readPreview("agoda")).calls,
+    misa: (await readPreview("misa")).calls,
     trip: (await readPreview("trip")).calls,
     traveloka: (await readPreview("traveloka")).calls,
+    // they simulate no API, so no app calls them
+    ezcloud: [],
+    ipos: [],
 })

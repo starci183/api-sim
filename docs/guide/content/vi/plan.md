@@ -1,6 +1,6 @@
 # Kế hoạch api-sim
 
-Cập nhật: 30/12/2026. Trạng thái: API, webhook, đăng nhập và API điều khiển của cả sáu hãng đã có code; trang tài liệu đã viết. Màn hình bấm tay của các hãng phần lớn **chưa làm**. Quay lại [Giới thiệu](./index.md).
+Cập nhật: 30/12/2026. Trạng thái: API, webhook, đăng nhập và API điều khiển của mọi hãng đã có code; trang tài liệu đã viết. Màn hình bấm tay của các hãng phần lớn **chưa làm**. Quay lại [Giới thiệu](./index.md).
 
 Những chỗ ghi **Chưa làm** là kế hoạch còn lại.
 
@@ -32,7 +32,7 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 
 **Làm:**
 
-- API, webhook, đăng nhập OAuth và màn hình của sáu hãng.
+- API, webhook, đăng nhập OAuth và màn hình của mọi hãng.
 - Tạo lại các tình huống khó gặp với hãng thật: gửi trùng, chậm, lỗi máy chủ, hết hạn token.
 - Chạy độc lập. Ứng dụng viết bằng ngôn ngữ nào cũng dùng được, vì chỉ giao tiếp qua HTTP.
 

@@ -12,6 +12,7 @@ import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_SCENARIOS, META_VENDOR } from "@modules/domain/meta"
 import { ScenariosModule, type ScenarioBook } from "@modules/domain/scenarios"
 import { AGODA_SCENARIOS, AGODA_VENDOR } from "@modules/domain/agoda"
+import { MISA_SCENARIOS, MISA_VENDOR } from "@modules/domain/misa"
 import { SEPAY_SCENARIOS, SEPAY_VENDOR } from "@modules/domain/sepay"
 import { TELEGRAM_SCENARIOS, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { TIKTOK_SCENARIOS, TIKTOK_VENDOR } from "@modules/domain/tiktok"
@@ -32,6 +33,7 @@ export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
     AGODA_VENDOR,
+    MISA_VENDOR,
     TRIP_VENDOR,
     TRAVELOKA_VENDOR,
     BOOKING_VENDOR,
@@ -46,6 +48,7 @@ const MCP_BOOKS: ReadonlyArray<ScenarioBook> = [
     ZALO_SCENARIOS,
     TELEGRAM_SCENARIOS,
     AGODA_SCENARIOS,
+    MISA_SCENARIOS,
     BOOKING_SCENARIOS,
     TRIP_SCENARIOS,
     TRAVELOKA_SCENARIOS,

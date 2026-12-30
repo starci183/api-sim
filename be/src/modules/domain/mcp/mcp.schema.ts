@@ -44,7 +44,7 @@ const actionValue = z.union([
 
 const vendor = z.string().max(ID_MAX).meta({
     description:
-        "The vendor id: sepay, meta, google, tiktok, zalo, telegram, dynamics365, booking, agoda, trip or traveloka.",
+        "The vendor id: sepay, meta, google, tiktok, zalo, telegram, dynamics365, booking, agoda, trip, traveloka or misa.",
 })
 
 /** Which shop a call is about. */

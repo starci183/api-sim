@@ -1,3 +1,5 @@
+// the types of an imported picture, which a fresh clone has no next-env.d.ts to bring
+/// <reference types="next/image-types/global" />
 import {
     BrandMark,
     CHANNEL_LOGOS,
@@ -97,6 +99,12 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     traveloka: fileLogo("traveloka.png", 24),
     // The mark belongs to Trip.com. Source: https://vn.trip.com/favicon64.png
     trip: fileLogo("trip.png", 24),
+    // https://amis.misa.vn/wp-content/uploads/2020/12/favicon.ico
+    misa: fileLogo("misa-amis.png", 16),
+    // https://ezcloud.vn/wp-content/uploads/2020/08/cropped-ezcloud-thay-doi-logo-2-192x192.jpg
+    ezcloud: fileLogo("ezcloud.jpg", 16),
+    // https://ipos.vn/wp-content/uploads/2025/08/cropped-cropped-ipos-favicon-192x192.png
+    ipos: fileLogo("ipos.png", 16),
     // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
     // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
     dynamics365: fileLogo("dynamics365.svg", 96),
@@ -137,5 +145,8 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     traveloka: (icon) => <VendorLogo vendor="traveloka" size={ICON_SIZE} icon={icon} />,
     trip: (icon) => <VendorLogo vendor="trip" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
+    misa: (icon) => <VendorLogo vendor="misa" size={ICON_SIZE} icon={icon} />,
+    ezcloud: (icon) => <VendorLogo vendor="ezcloud" size={ICON_SIZE} icon={icon} />,
+    ipos: (icon) => <VendorLogo vendor="ipos" size={ICON_SIZE} icon={icon} />,
     dynamics365: (icon) => <VendorLogo vendor="dynamics365" size={ICON_SIZE} icon={icon} />,
 }

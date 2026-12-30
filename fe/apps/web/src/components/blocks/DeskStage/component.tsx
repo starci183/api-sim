@@ -7,6 +7,10 @@ import { AgodaRecord } from "@/components/composites/AgodaRecord"
 import { TravelokaDeskPage } from "@/components/frames/TravelokaDeskPage"
 import { TripDeskPage } from "@/components/frames/TripDeskPage"
 import { TripDeskRecord } from "@/components/frames/TripDeskRecord"
+import { MisaConnect } from "@/components/composites/MisaConnect"
+import { MisaDialog } from "@/components/composites/MisaDialog"
+import { MisaForm } from "@/components/composites/MisaForm"
+import { MisaPage } from "@/components/frames/MisaPage"
 import { BookingDialog } from "@/components/composites/BookingDialog"
 import { BookingForm } from "@/components/composites/BookingForm"
 import { BookingGuest } from "@/components/composites/BookingGuest"
@@ -23,11 +27,17 @@ import { DeskMotion } from "@/components/frames/DeskMotion"
 import { IosPhone } from "@/components/frames/IosPhone"
 import type { VendorId } from "@/modules/config"
 import type { DeskShape, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView, PhoneScreen } from "@/modules/types"
+import "./misa-window.fragment.css"
 import "./agoda-app.fragment.css"
 import "./dynamics.fragment.css"
 
 /** The vendor's own look of each desk that has one; without one the shared desk is drawn. */
 export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
+    misa: {
+        frame: "window",
+        screens: { list: MisaPage, empty: MisaPage, record: MisaPage, form: MisaForm, dialog: MisaDialog },
+        pages: { connect: MisaConnect },
+    },
     trip: {
         frame: "phone",
         start: "home",

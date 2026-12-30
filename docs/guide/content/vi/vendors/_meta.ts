@@ -9,5 +9,9 @@ export default {
     trip: "Trip.com",
     traveloka: "Traveloka",
     booking: "Booking.com",
+    "sepay-v2": "SePay API v2",
+    misa: "MISA AMIS",
+    ezcloud: "ezCloud",
+    ipos: "iPOS.vn",
     dynamics365: "Dynamics 365",
 }

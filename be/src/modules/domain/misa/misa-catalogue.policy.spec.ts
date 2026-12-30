@@ -1,0 +1,77 @@
+import { Test } from "@nestjs/testing"
+import { MISA_VENDOR } from "./misa-vendor.policy"
+import {
+    MISA_SUBJECT,
+    at,
+    MISA_WAIT_MS,
+    misaApp,
+    misaProviders,
+    misaSimulation,
+    readJson,
+} from "@tests/fixtures/builders/misa.builder"
+
+/** MISA AMIS as Nest builds it. */
+const build = async () => {
+    const moduleRef = await Test.createTestingModule({ providers: misaProviders() }).compile()
+    return misaSimulation(moduleRef, moduleRef.get<typeof MISA_VENDOR>(MISA_SUBJECT))
+}
+
+const listOf = (data_type: number, extra: object = {}) => ({ data_type, skip: 0, take: 100, ...extra })
+
+describe("MISA catalogues", () => {
+    it("lists customers, and only what changed after the last sync", async () => {
+        const sim = await build()
+        const app = await misaApp(sim)
+
+        const all = await app.post("get_dictionary", listOf(1))
+        await sim.act("add-customer", { name: "New customer" })
+        const fresh = await app.post("get_dictionary", listOf(1, { last_sync_time: "2026-01-15 09:00:00" }))
+        const unknown = await app.post("get_dictionary", listOf(99))
+
+        expect(at(all.json, "Data")).toHaveLength(3)
+        expect(at(fresh.json, "Data")).toEqual([
+            expect.objectContaining({ account_object_name: "New customer", account_object_code: "KH0004" }),
+        ])
+        expect(unknown.json).toMatchObject({ ErrorCode: "InvalidParam" })
+        await sim.close()
+    })
+
+    it("lists a removed entry", async () => {
+        const sim = await build()
+        const app = await misaApp(sim)
+        const listed = await app.post("get_dictionary", listOf(2))
+        const itemId = at(listed.json, "Data", 0, "inventory_item_id")
+
+        await sim.act("remove-item", { itemId })
+        const removed = await app.post("get_dictionary_delete", listOf(2))
+
+        expect(at((await app.post("get_dictionary", listOf(2))).json, "Data")).toHaveLength(2)
+        expect(at(removed.json, "Data", 0)).toMatchObject({ id: itemId, type: 2 })
+        await sim.close()
+    })
+
+    it("saves a written entry after the processing, and calls back with type 7", async () => {
+        const sim = await build()
+        const app = await misaApp(sim)
+        const written = {
+            dictionary_type: 3,
+            inventory_item_id: "i-1",
+            inventory_item_code: "BH01",
+            inventory_item_name: "Vase",
+        }
+
+        const queued = await app.post("save_dictionary", { org_company_code: "demoshop", dictionary: [written] })
+        await sim.forward(MISA_WAIT_MS)
+        const listed = await app.post("get_dictionary", listOf(2))
+        const refused = await app.post("save_dictionary", {
+            org_company_code: "demoshop",
+            dictionary: [{ dictionary_type: 99 }],
+        })
+
+        expect(queued.json).toMatchObject({ Success: true })
+        expect(at(listed.json, "Data")).toHaveLength(4)
+        expect(readJson(sim.received[0]?.body)).toMatchObject({ data_type: 7 })
+        expect(refused.json).toMatchObject({ ErrorCode: "InvalidParam" })
+        await sim.close()
+    })
+})

@@ -1,14 +1,15 @@
 import type { ScenarioAt, ScenarioBook } from "@modules/domain/scenarios"
 import type { SepayPlace } from "./sepay-scenario.contracts"
 import { SEPAY_SCENARIO_WORDS } from "./messages/sepay-scenario.messages"
-import { sepayPays, sepayTakes } from "./sepay-scenario.policy"
+import { sepayPays, sepayReadsV2, sepayTakes } from "./sepay-scenario.policy"
 
-const { paid, short, twice, noCode, resent } = SEPAY_SCENARIO_WORDS
+const { paid, short, twice, noCode, resent, reread } = SEPAY_SCENARIO_WORDS
 
 const APP_FAILS_MS = 32_000
 // the whole schedule of SePay, 33 minutes, passes in 33 seconds
 const RESENT_MS = 40_000
 const PRICE = 350_000
+const APP_READS_MS = 60_000
 
 const PAID: ScenarioAt<SepayPlace> = {
     id: "sepay-paid",
@@ -58,6 +59,21 @@ const NO_CODE: ScenarioAt<SepayPlace> = {
     steps: [sepayPays(noCode.pays, PRICE, "chuyen tien ao thun"), sepayTakes(SEPAY_SCENARIO_WORDS.takes)],
 }
 
+const REREAD: ScenarioAt<SepayPlace> = {
+    id: "sepay-reread",
+    vendor: "sepay",
+    title: reread.title,
+    summary: reread.summary,
+    customer: "p-an",
+    steps: [
+        { wait: 5000, title: resent.break },
+        sepayPays(reread.pays, PRICE, "DH1046"),
+        { expect: "delivery", what: "failed", withinMs: APP_FAILS_MS, title: resent.fails },
+        { wait: 3000, title: resent.mend },
+        sepayReadsV2(reread.reads, APP_READS_MS),
+    ],
+}
+
 const RESENT: ScenarioAt<SepayPlace> = {
     id: "sepay-resent",
     vendor: "sepay",
@@ -90,5 +106,5 @@ const RESENT: ScenarioAt<SepayPlace> = {
 /** The stories at SePay. */
 export const SEPAY_SCENARIOS: ScenarioBook = {
     vendor: "sepay",
-    scenarios: [PAID, SHORT, TWICE, NO_CODE, RESENT],
+    scenarios: [PAID, SHORT, TWICE, NO_CODE, RESENT, REREAD],
 }

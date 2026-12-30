@@ -1,7 +1,7 @@
 import type { VendorId } from "./vendors"
 
 /** The name on each tab: short, so they all stand on one strip. A name is never a translation. */
-export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
+export const SAMPLE_TAB_NAMES: Readonly<Partial<Record<VendorId, string>>> = {
     sepay: "SePay",
     meta: "Facebook",
     google: "Google",
@@ -20,7 +20,7 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
  * `be/src/modules/domain/<vendor>`, the ids and signatures are invented. All have the same number of lines, so the panel
  * keeps its height when the tab changes; Google's ends with the sentence that it has no body, in the reader's language.
  */
-export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> = {
+export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<string>>>> = {
     sepay: [
         "authorization: Apikey sim_…",
         "{",

@@ -11,6 +11,8 @@ interface VendorEntry {
     /** Who sends the webhooks and answers the calls: the company, where the page is named after its products. */
     readonly company: string
     readonly group: VendorGroupId
+    /** True where only a pair of keys is kept: no address to call, no webhook and nothing to try. */
+    readonly keysOnly?: boolean
 }
 
 /** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
@@ -24,12 +26,21 @@ export const VENDOR_IDS = [
     "booking",
     "traveloka",
     "trip",
+    "ezcloud",
     "sepay",
+    "ipos",
+    "misa",
     "dynamics365",
 ] as const
 
 /** One simulated vendor's id. */
 export type VendorId = (typeof VENDOR_IDS)[number]
+
+/** A vendor that publishes no API: a shop only keeps a pair of keys there. */
+export type KeyVendorId = "ezcloud" | "ipos"
+
+/** The product's own name, the same in every language. */
+const MISA_NAME = "MISA AMIS"
 
 /** What the tool knows of each vendor: its group decides under which heading it stands in every list. */
 export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
@@ -43,11 +54,17 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     traveloka: { name: "Traveloka", company: "Traveloka", group: "travel" },
     trip: { name: "Trip.com", company: "Trip.com", group: "travel" },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
+    ipos: { name: "iPOS.vn", company: "iPOS.vn", group: "sales", keysOnly: true },
+    ezcloud: { name: "ezCloud", company: "ezCloud", group: "travel", keysOnly: true },
+    misa: { name: MISA_NAME, company: "MISA", group: "crm" },
     dynamics365: { name: "Dynamics 365", company: "Microsoft", group: "crm" },
 }
 
 /** True for the id of a vendor the simulator has. */
 export const isVendorId = (id: string): id is VendorId => Object.hasOwn(VENDORS, id)
+
+/** The vendors the simulator answers for: every one but those that only keep a pair of keys. */
+export const API_VENDOR_IDS: ReadonlyArray<VendorId> = VENDOR_IDS.filter((id) => VENDORS[id].keysOnly !== true)
 
 /** The vendors of one group. */
 interface VendorGroup {

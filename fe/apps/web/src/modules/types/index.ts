@@ -192,7 +192,7 @@ export type {
     ZaloTrayItem,
     ZaloTrayView,
 } from "./zalo-phone"
-export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
+export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords, MisaDeskState } from "./desk"
 export type {
     BookingProperty,
     BookingRawMessage,
@@ -206,6 +206,7 @@ export type {
 export type { DynamicsStateData, DynamicsTable, DynamicsStateRow } from "./desk-dynamics365"
 export type { TravelokaBookingView, TravelokaDeskData, TravelokaDeskRoom, TravelokaHotelState } from "./desk-traveloka"
 export type { TripBookingView, TripChatView, TripDeskData, TripHotelState } from "./desk-trip"
+export type { MisaEntryRecord, MisaLine, MisaRequestRecord, MisaStateData } from "./desk-misa"
 export type {
     DeskFailure,
     DeskPlace,

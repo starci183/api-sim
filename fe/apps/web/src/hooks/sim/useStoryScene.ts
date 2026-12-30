@@ -10,8 +10,8 @@ import { useStoryRun, type StoryOnScreen } from "./useStoryRun"
 /** How long the receipt of a transfer is looked at, at speed 1, though the app may answer at once. */
 const RECEIPT_MS = 2800
 
-/** The screen a vendor shows where a story names none. */
-const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId>> = {
+/** The screen a vendor shows where a story names none; one that only keeps keys has none. */
+const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId | null>> = {
     zalo: "zalo",
     meta: "messenger",
     telegram: "telegram",
@@ -21,8 +21,11 @@ const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId>> = {
     dynamics365: "dynamics365",
     booking: "booking",
     agoda: "agoda",
+    misa: "misa",
     trip: "trip",
     traveloka: "traveloka",
+    ezcloud: null,
+    ipos: null,
 }
 
 /** The screens a story names by itself. */
@@ -47,7 +50,8 @@ export const useStoryScene = (): StoryScene | null => {
     const vendor = place === undefined ? undefined : vendorIdOf(place.vendor)
     if (vendor === undefined) return null
     const named = NAMED_SCREENS.find((id) => id === place?.screen)
-    return { vendor, screen: named ?? MAIN_SCREENS[vendor], isNamed: named !== undefined }
+    const screen = named ?? MAIN_SCREENS[vendor]
+    return screen === null ? null : { vendor, screen, isNamed: named !== undefined }
 }
 
 /** The transfer a playing story has just made, and how fast the story plays. */
