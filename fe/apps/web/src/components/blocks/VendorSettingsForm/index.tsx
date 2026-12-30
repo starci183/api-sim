@@ -9,7 +9,11 @@ import type { VendorId } from "@/modules/config"
 import { VendorSettingsFormBase } from "./component"
 
 /** The vendor that is set up. */
-type VendorSettingsFormProps = { readonly vendor: VendorId }
+type VendorSettingsFormProps = {
+    readonly vendor: VendorId
+    /** True where the vendor's phone stands beside the lists, which already shows the shop. */
+    readonly hasPhone?: boolean
+}
 
 /** The settings lists of one vendor for the shop on screen, and the small form that changes one value. */
 export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement | null => {
@@ -28,7 +32,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
         <VendorSettingsFormBase
             props={{
                 groups: rows.groups,
-                aside,
+                aside: props.hasPhone === true ? null : aside,
                 isLoading: shop === undefined || view === undefined,
                 editor: setup.editor,
                 isPending: setup.isPending,

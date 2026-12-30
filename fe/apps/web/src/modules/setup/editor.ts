@@ -140,7 +140,7 @@ export interface EditorHead {
 const headOfField = (words: SetupWords, field: VendorAccountField): EditorHead => {
     // a secret is advised to be a test one: the data file of the simulator is not encrypted
     const hint = field.isSecret ? words.t("secretAdvice") : words.noteOf(field.key)
-    return { title: words.labelOf(field.key), hint, kind: field.isSecret ? "secret" : "text" }
+    return { title: words.labelOf(field.key), hint, kind: field.isSecret ? "writeonly" : "text" }
 }
 
 /** The form a vendor declares for the value being edited, or nothing where the web's own rule holds. */
