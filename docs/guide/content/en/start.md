@@ -45,6 +45,7 @@ Everything listens on `127.0.0.1`.
 | 4914       | TikTok                                                     |
 | 4915       | Zalo                                                       |
 | 4916       | Telegram                                                   |
+| 4917 | KiotViet |
 | 4920       | Dynamics 365                                               |
 | 4990       | PostgreSQL                                                 |
 | 4993, 4994 | Storage and its console                                    |

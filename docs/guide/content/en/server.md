@@ -16,6 +16,7 @@ A public installation the development team shares. It runs on Docker Swarm and i
 | Traveloka | `https://traveloka.api-sim.starci.org` |
 | Trip.com | `https://trip.api-sim.starci.org` |
 | MISA AMIS     | `https://misa.api-sim.starci.org`     |
+| KiotViet | `https://kiotviet.api-sim.starci.org` |
 | Dynamics 365       | `https://dynamics365.api-sim.starci.org` |
 
 The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.

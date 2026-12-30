@@ -36,7 +36,7 @@ export const useOverviewRows = (): ((vendors: ReadonlyArray<OverviewVendorRead>)
             path: vendorHref(id),
             origin: summary.origin,
             copyLabel: t("copyAddress", { vendor: VENDORS[id].name }),
-            webhook: summary.webhookUrl,
+            webhook: VENDORS[id].registersWebhooksByCall ? t("webhookRegistered") : summary.webhookUrl,
             latest: latestOf(latest),
             mode: modes(summary.mode.mode),
             isFaulty: summary.mode.mode !== "normal",

@@ -20,6 +20,7 @@ const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId | null>> = {
     tiktok: "tiktok",
     dynamics365: "dynamics365",
     booking: "booking",
+    kiotviet: "kiotviet",
     agoda: "agoda",
     misa: "misa",
     trip: "trip",

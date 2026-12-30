@@ -56,6 +56,8 @@ Kết quả là một object: khoá là địa chỉ thật, giá trị là đ�
 | `https://supply.agoda.com`                             | `http://127.0.0.1:4923` | `https://agoda.api-sim.starci.org`    |
 | `https://userapi.sepay.vn/v2`                          | `http://127.0.0.1:4911` | `https://sepay.api-sim.starci.org`    |
 | `https://developer.misa.vn`                            | `http://127.0.0.1:4921` | `https://misa.api-sim.starci.org`     |
+| `https://public.kiotapi.com` | `http://127.0.0.1:4917` | `https://kiotviet.api-sim.starci.org` |
+| `https://id.kiotviet.vn` | `http://127.0.0.1:4917` | `https://kiotviet.api-sim.starci.org` |
 | `https://login.microsoftonline.com`                    | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
 | `https://<org>.crm.dynamics.com`                       | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
 

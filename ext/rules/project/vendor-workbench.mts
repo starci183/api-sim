@@ -273,6 +273,14 @@ const VENDORS = [
         count: 13,
     },
     {
+        id: "kiotviet",
+        actions: "kiotviet-action.policy.ts",
+        list: "KIOTVIET_ACTIONS",
+        seedFile: "kiotviet-seed.policy.ts",
+        seed: "kiotvietSeed",
+        count: 9,
+    },
+    {
         id: "dynamics365",
         actions: "dynamics365-action.policy.ts",
         list: "DYNAMICS_ACTIONS",

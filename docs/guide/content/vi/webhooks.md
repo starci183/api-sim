@@ -45,6 +45,7 @@ Chữ ký tính trên **đúng các byte** của thân request. Hãy kiểm tra 
 | Agoda    | không có chữ ký; `authorization: Bearer <token>` khi có `hookTokenUrl` | Xem [Agoda](./vendors/agoda.md). |
 | Traveloka | `authorization: Basic ...` nếu có đặt | Xem [Traveloka](./vendors/traveloka.md). Thân không được ký. |
 | Trip.com | `code: <partnerCode>`, `Basic` hoặc không gửi | Xem [Trip.com](./vendors/trip.md). Thân không được ký. |
+| KiotViet | `x-hub-signature: sha256=<hex>` | HMAC-SHA256 của thân với `Secret` của đăng ký. Khoá, cách viết và tiền tố là giả định, đổi được ở Cấu hình. |
 | Dynamics 365 | header hoặc tham số bạn đặt (`webhookAuth`) | Không phải chữ ký: Dataverse không ký, chỉ gửi khoá hoặc header đã đăng ký |
 | Google   | Không ký                                                 | Không có thân. Nhận biết bằng `x-goog-channel-token`.                                                      |
 
@@ -77,6 +78,7 @@ const ok = request.headers["x-hub-signature-256"] === `sha256=${mac}`
 | Agoda    | Mã 2xx, không có `<errors`               | 5 giây     | 15s, 30s, 45s |
 | Traveloka | 200 kèm XML `Success` hoặc `Errors` | 10 giây | 1, 5 phút (suy đoán) |
 | Trip.com | 200 kèm JSON có `status` | 10 giây | 1, 5, 15 phút (suy đoán) |
+| KiotViet | 200 | 5 giây | 1 phút, 10 phút (phỏng đoán); 400, 401, 403, 404, 405 thì ngừng |
 | Dynamics 365 | Mã 2xx | 60 giây | một lần, sau 60s, chỉ khi 502, 503 hoặc 504 |
 
 Ghi chú:

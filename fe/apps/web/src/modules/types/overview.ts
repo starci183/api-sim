@@ -9,6 +9,7 @@ type OverviewVendorId =
     | "ezcloud"
     | "ipos"
     | "agoda"
+    | "kiotviet"
     | "booking"
     | "traveloka"
     | "trip"

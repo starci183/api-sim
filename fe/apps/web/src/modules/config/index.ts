@@ -62,3 +62,7 @@ export const simApiOrigin = (): string => read(process.env.SIM_API_ORIGIN, "http
 export const simPublicHost = (): string => read(process.env.SIM_PUBLIC_HOST, "")
 export { AGODA_ICONS } from "./agoda-icons"
 export { HOTEL_GLYPHS, type HotelGlyphName } from "./hotel-glyphs"
+export { KIOTVIET_GLYPHS } from "./kiotviet-glyphs"
+export type { KiotVietGlyphName } from "./kiotviet-glyphs"
+export { filled, kiotvietOf, moneyOf, productsFound } from "./kiotviet-text"
+export { SORTS, foundCustomers, foundInvoices, foundProducts, isFindable } from "./kiotviet-find"

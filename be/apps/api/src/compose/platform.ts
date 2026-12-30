@@ -23,6 +23,7 @@ import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/dom
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { TRAVELOKA_ERROR_KINDS, TRAVELOKA_MESSAGES, TRAVELOKA_VENDOR } from "@modules/domain/traveloka"
 import { TRIP_ERROR_KINDS, TRIP_MESSAGES, TRIP_VENDOR } from "@modules/domain/trip"
+import { KIOTVIET_ERROR_KINDS, KIOTVIET_MESSAGES, KIOTVIET_VENDOR } from "@modules/domain/kiotviet"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { AGODA_ERROR_KINDS, AGODA_MESSAGES, AGODA_VENDOR } from "@modules/domain/agoda"
 import { BOOKING_ERROR_KINDS, BOOKING_MESSAGES, BOOKING_VENDOR } from "@modules/domain/booking"
@@ -42,6 +43,7 @@ const VENDORS = [
     TIKTOK_VENDOR,
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
+    KIOTVIET_VENDOR,
     AGODA_VENDOR,
     MISA_VENDOR,
     EZCLOUD_VENDOR,
@@ -78,6 +80,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             GOOGLE_MESSAGES,
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
+            KIOTVIET_MESSAGES,
             AGODA_MESSAGES,
             TRIP_MESSAGES,
             TRAVELOKA_MESSAGES,
@@ -105,6 +108,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             GOOGLE_ERROR_KINDS,
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
+            KIOTVIET_ERROR_KINDS,
             AGODA_ERROR_KINDS,
             TRIP_ERROR_KINDS,
             TRAVELOKA_ERROR_KINDS,

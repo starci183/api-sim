@@ -16,6 +16,7 @@ Một bản chạy công khai cho nhóm phát triển dùng chung. Bản này ch
 | Traveloka | `https://traveloka.api-sim.starci.org` |
 | Trip.com | `https://trip.api-sim.starci.org` |
 | MISA AMIS     | `https://misa.api-sim.starci.org`     |
+| KiotViet | `https://kiotviet.api-sim.starci.org` |
 | Dynamics 365       | `https://dynamics365.api-sim.starci.org` |
 
 Các địa chỉ hãng được tạo từ `SIM_VENDOR_DOMAIN=api-sim.starci.org`.

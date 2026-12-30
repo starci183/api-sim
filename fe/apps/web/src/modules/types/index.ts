@@ -2,6 +2,7 @@
 export type { PreviewPane } from "./preview-pane"
 export type { DeskShape } from "./desk-shape"
 export type {
+    RegisteredHook,
     SimulationMode,
     SimulationErrorKind,
     SimulationRetrySpeed,
@@ -231,3 +232,19 @@ export type {
     AgodaViewThread,
     AgodaViewThreadRow,
 } from "./desk-agoda"
+export type {
+    KiotVietDayBar,
+    KiotVietDocumentData,
+    KiotVietStateData,
+    KiotVietTag,
+    KiotVietWords,
+    KiotVietStore,
+} from "./desk-kiotviet"
+export type {
+    KiotVietCart,
+    KiotVietListingProps,
+    KiotVietRecordingProps,
+    KiotVietSaleMode,
+    KiotVietSaleStep,
+    KiotVietStepProps,
+} from "./desk-kiotviet-screens"

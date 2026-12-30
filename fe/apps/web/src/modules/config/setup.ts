@@ -86,6 +86,8 @@ export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSectio
     misa: [],
     ezcloud: [],
     ipos: [],
+    // the store's name is a setting of what connects the app
+    kiotviet: [],
     // a CRM shows its customers nothing: only what connects the app
     dynamics365: [],
     telegram: [{ id: "bot", place: "telegram", fields: ["logo", "name", "handle"] }],

@@ -5,6 +5,7 @@ import { readBookingGuestPreview, readBookingPreview } from "./booking"
 import { readDynamicsPreview } from "./dynamics365"
 import { readTelegramPreview } from "./telegram"
 import { readMisaPreview } from "./misa"
+import { readKiotVietPreview } from "./kiotviet"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readSepayPreview, readSepayShopPreview } from "./sepay"
 import { readWatchedPreview } from "./watched"
@@ -30,6 +31,7 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     trip: readTripPreview,
     traveloka: readTravelokaPreview,
     misa: readMisaPreview,
+    kiotviet: readKiotVietPreview,
 }
 
 /** What one screen of a preview is filled with, in the reader's language. */
@@ -45,6 +47,7 @@ export const readVendorCalls = async (): Promise<VendorCalls> => ({
     tiktok: (await readPreview("tiktok")).calls,
     dynamics365: (await readPreview("dynamics365")).calls,
     booking: (await readPreview("booking")).calls,
+    kiotviet: (await readPreview("kiotviet")).calls,
     agoda: (await readPreview("agoda")).calls,
     misa: (await readPreview("misa")).calls,
     trip: (await readPreview("trip")).calls,

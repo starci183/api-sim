@@ -1,9 +1,9 @@
 import {
     PROFILE_FIELD_KINDS,
     shopPictureUrl,
+    VENDORS,
     type ProfileFieldName,
     type SetupSection,
-    VENDORS,
     type VendorId,
     type ShopPlace,
 } from "@/modules/config"
@@ -135,15 +135,17 @@ export const accountRows = (words: SetupWords, shop: Shop, view: SimulationVendo
     return [{ id: setupRowId.account, title: words.t("account"), value: view.account, options }]
 }
 
+/** The address the webhooks go to; none where the app registers its addresses by call. */
+const webhookRows = (words: SetupWords, view: SimulationVendorView): ReadonlyArray<SetupRow> => {
+    if (VENDORS[words.vendor].registersWebhooksByCall) return []
+    const value = view.settings.webhookUrl === "" ? words.t("empty") : view.settings.webhookUrl
+    return [{ id: setupRowId.webhook, title: words.t("webhook"), value, command: words.t("change") }]
+}
+
 /** Where the app calls the vendor and where the vendor calls the app; a vendor of which only keys are kept has neither. */
 const reachRows = (words: SetupWords, view: SimulationVendorView): ReadonlyArray<SetupRow> => [
     { id: setupRowId.address, title: words.t("address"), value: view.origin, command: words.t("copy") },
-    {
-        id: setupRowId.webhook,
-        title: words.t("webhook"),
-        value: view.settings.webhookUrl === "" ? words.t("empty") : view.settings.webhookUrl,
-        command: words.t("change"),
-    },
+    ...webhookRows(words, view),
 ]
 
 /** What connects the app to this shop at this vendor. */

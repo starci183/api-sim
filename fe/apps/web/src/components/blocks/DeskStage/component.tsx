@@ -11,6 +11,14 @@ import { MisaConnect } from "@/components/composites/MisaConnect"
 import { MisaDialog } from "@/components/composites/MisaDialog"
 import { MisaForm } from "@/components/composites/MisaForm"
 import { MisaPage } from "@/components/frames/MisaPage"
+import { KiotVietDialog } from "@/components/composites/KiotVietDialog"
+import { KiotVietEmpty } from "@/components/composites/KiotVietEmpty"
+import { KiotVietForm } from "@/components/composites/KiotVietForm"
+import { KiotVietList } from "@/components/frames/KiotVietList"
+import { KiotVietMenu } from "@/components/composites/KiotVietMenu"
+import { KiotVietOverview } from "@/components/composites/KiotVietOverview"
+import { KiotVietRecord } from "@/components/frames/KiotVietRecord"
+import { KiotVietSale } from "@/components/frames/KiotVietSale"
 import { BookingDialog } from "@/components/composites/BookingDialog"
 import { BookingForm } from "@/components/composites/BookingForm"
 import { BookingGuest } from "@/components/composites/BookingGuest"
@@ -29,10 +37,24 @@ import type { VendorId } from "@/modules/config"
 import type { DeskShape, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView, PhoneScreen } from "@/modules/types"
 import "./misa-window.fragment.css"
 import "./agoda-app.fragment.css"
+import "./kiotviet-app.fragment.css"
 import "./dynamics.fragment.css"
 
 /** The vendor's own look of each desk that has one; without one the shared desk is drawn. */
 export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
+    kiotviet: {
+        frame: "phone",
+        screens: {
+            list: KiotVietList,
+            record: KiotVietRecord,
+            form: KiotVietForm,
+            dialog: KiotVietDialog,
+            empty: KiotVietEmpty,
+        },
+        pages: { overview: KiotVietOverview, menu: KiotVietMenu, sale: KiotVietSale },
+        start: "overview",
+        motion: "push",
+    },
     misa: {
         frame: "window",
         screens: { list: MisaPage, empty: MisaPage, record: MisaPage, form: MisaForm, dialog: MisaDialog },

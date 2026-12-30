@@ -5,12 +5,12 @@ import type {
     DeskReader,
     DeskRow,
     DeskWords,
-    SimulationActionBody,
     DynamicsStateRow,
     DynamicsStateData,
 } from "@/modules/types"
 import { dynamicsStateOf } from "@/modules/vendor-state"
 import type { BadgeTone } from "@starci/grammar/common"
+import { askerOf, gives, runs } from "./jobs"
 
 const LAST_STAGE = 3
 const CONTACTED = 2
@@ -57,23 +57,7 @@ const factsOf = (row: DynamicsStateRow, words: DeskWords, columns: ReadonlyArray
         return value === "" ? [] : [{ id: column, term: words(`fields.${column}`), description: value }]
     })
 
-const runs = (id: string, label: string, action: string, body: SimulationActionBody): DeskJob => ({
-    id,
-    label,
-    isDanger: false,
-    run: { action, body },
-    ask: null,
-})
-
-const gives = (job: DeskJob): DeskJob => ({ ...job, isDanger: true })
-
-const asks = (id: string, label: string, actionId: string, values: Readonly<Record<string, string>>): DeskJob => ({
-    id,
-    label,
-    isDanger: false,
-    run: null,
-    ask: { actionId: `dynamics365.${actionId}`, values },
-})
+const asks = askerOf("dynamics365")
 
 const leadRow = (row: DynamicsStateRow, words: DeskWords): DeskRow => {
     const isOpen = row.statecode === 0

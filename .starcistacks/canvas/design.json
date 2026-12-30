@@ -560,6 +560,42 @@
     },
     "vendor/misa-empty": {
       "status": "drafted"
+    },
+    "vendor/workbench-kiotviet": {
+      "status": "drafted"
+    },
+    "vendor/workbench-kiotviet-settings": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-home": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-sell": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-order-new": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-invoices": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-cancel": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-orders": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-customers": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-customer-change": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-goods": {
+      "status": "drafted"
+    },
+    "vendor/kiotviet-app-empty": {
+      "status": "drafted"
     }
   }
 }

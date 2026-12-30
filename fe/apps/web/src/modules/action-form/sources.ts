@@ -47,6 +47,9 @@ const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item, above: Found["above"], val
                 message.kind === "request" && textIn(message, "answeredAt") === "" && isOwnChat(above, values),
             "conversations.messages.buttons": (button: Item, above: Found["above"], values: ActionValues) =>
                 textIn(button, "type").startsWith("oa.query.") && isOwnChat(above, values),
+            // KiotViet: a cancelled invoice stays cancelled, and only a draft or a travelling order can be completed
+            invoices: (invoice: Item) => invoice.status !== 2,
+            orders: (order: Item) => order.status === 1 || order.status === 2,
             // the private chat of a person is what an open choice means
             "bots.chats": (chat: Item) => chat.type === "group",
             "bots.chats.messages": (message: Item) => message.service === null,

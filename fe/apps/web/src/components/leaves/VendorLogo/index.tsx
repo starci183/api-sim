@@ -91,6 +91,9 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    // KiotViet's own square mark, copied unchanged from the company's CDN
+    // (cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2022/11/favicon-128.png); it belongs to its owner.
+    kiotviet: fileLogo("kiotviet.png", 128),
     // The mark belongs to Agoda. Source: https://www.agoda.com/favicon.ico
     agoda: fileLogo("agoda.png", 24),
     // The mark belongs to Booking.com. Source: https://developers.booking.com/content-assets/favicon-67b012e63946c0c7.png
@@ -140,6 +143,7 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
+    kiotviet: (icon) => <VendorLogo vendor="kiotviet" size={ICON_SIZE} icon={icon} />,
     agoda: (icon) => <VendorLogo vendor="agoda" size={ICON_SIZE} icon={icon} />,
     booking: (icon) => <VendorLogo vendor="booking" size={ICON_SIZE} icon={icon} />,
     traveloka: (icon) => <VendorLogo vendor="traveloka" size={ICON_SIZE} icon={icon} />,

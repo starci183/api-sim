@@ -1,6 +1,7 @@
 /** How a webhook, a log line and a search are read: pure functions the screens of the simulator share. */
 import type {
     LogBlock,
+    RegisteredHook,
     SimulationDelivery,
     SimulationHeaders,
     SimulationLogEntry,
@@ -118,3 +119,18 @@ export const joinedPage = (
 
 /** The kinds a log line can be of, in the order the filter offers them. */
 export const LOG_KINDS: ReadonlyArray<SimulationLogKind> = ["api", "webhook", "control"]
+
+const isRecordValue = (value: unknown): value is Readonly<Record<string, unknown>> =>
+    typeof value === "object" && value !== null
+
+/** The registrations in a vendor's own data, its secrets left behind. */
+export const registeredHooksOf = (state: unknown): ReadonlyArray<RegisteredHook> => {
+    const listed: unknown = isRecordValue(state) ? state.webhooks : undefined
+    if (!Array.isArray(listed)) return []
+    return listed.flatMap((each: unknown) => {
+        if (!isRecordValue(each)) return []
+        const { id, type, url, isActive } = each
+        const isComplete = typeof id === "string" && typeof type === "string" && typeof url === "string"
+        return isComplete ? [{ id, type, url, isActive: isActive === true }] : []
+    })
+}

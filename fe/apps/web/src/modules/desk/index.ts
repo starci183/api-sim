@@ -5,6 +5,7 @@ import { readBookingDesk } from "./booking"
 import { readDynamicsDesk } from "./dynamics365"
 import { readTravelokaDesk } from "./traveloka"
 import { readTripDesk } from "./trip"
+import { readKiotVietDesk } from "./kiotviet"
 import { readMisaDesk } from "./misa"
 
 /** How the records of each vendor without a phone of its own are read. A vendor with an entry here has a desk. */
@@ -14,6 +15,7 @@ export const DESKS: Readonly<Partial<Record<VendorId, DeskReader>>> = {
     trip: readTripDesk,
     traveloka: readTravelokaDesk,
     booking: readBookingDesk,
+    kiotviet: readKiotVietDesk,
     misa: readMisaDesk,
 }
 export { paneAfterJob } from "./pane"

@@ -40,7 +40,8 @@
           "booking": "Reservations, guest messages and reviews; a notice when a guest writes",
           "agoda": "Bookings and guest messages; a notice when a guest writes or a booking changes",
           "traveloka": "Availability pushes; bookings, changes and cancels sent to the app",
-          "trip": "Guest chat, bookings with changes and cancels, hotel reports and check-ins"
+          "trip": "Guest chat, bookings with changes and cancels, hotel reports and check-ins",
+          "kiotviet": "Products, customers, invoices and orders of a store; webhooks on every change"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -97,8 +98,7 @@
         "social": "Messaging and social",
         "sales": "Sales and payments",
         "crm": "Accounting and CRM",
-        "travel": "Hotels",
-        "hotel": "Hotels"
+        "travel": "Hotels"
       },
       "collapse": "Shrink the menu",
       "expand": "Widen the menu",
@@ -189,7 +189,8 @@
       "error": "Could not read from the api-sim server.",
       "empty": "No vendors yet",
       "open": "Open",
-      "side": "Connect your app and your AI"
+      "side": "Connect your app and your AI",
+      "webhookRegistered": "Registered by the app"
     },
     "log": {
       "title": "Log",
@@ -760,6 +761,27 @@
       "fields": {
         "apiKeyId": "API Key ID",
         "apiKeySecret": "API Key Secret"
+      }
+    },
+    "kiotviet": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "apiOn": "Allow API calls",
+        "allowOrders": "Allow orders",
+        "signatureKey": "Signing key",
+        "signatureEncoding": "Signature encoding",
+        "signaturePrefix": "sha256= prefix"
+      },
+      "choices": {
+        "signatureKey": {
+          "decoded": "Base64 decoded",
+          "text": "Text as sent"
+        },
+        "signatureEncoding": {
+          "hex": "Hex",
+          "base64": "Base64"
+        }
       }
     }
   },
@@ -2098,6 +2120,148 @@
             }
           }
         }
+      },
+      "kiotviet": {
+        "sell": {
+          "label": "Sell",
+          "role": "Cashier of Tiệm Mẫu",
+          "fields": {
+            "branchId": {
+              "label": "Branch"
+            },
+            "productId": {
+              "label": "Product"
+            },
+            "quantity": {
+              "label": "Quantity"
+            },
+            "customerId": {
+              "label": "Customer",
+              "none": "Walk-in customer"
+            },
+            "method": {
+              "label": "Paid by",
+              "choices": {
+                "Cash": "Cash",
+                "Card": "Card",
+                "Transfer": "Transfer"
+              }
+            }
+          }
+        },
+        "cancel-invoice": {
+          "label": "Cancel invoice",
+          "role": "Cashier of Tiệm Mẫu",
+          "fields": {
+            "invoiceId": {
+              "label": "Invoice"
+            }
+          }
+        },
+        "take-order": {
+          "label": "Take an order",
+          "role": "Staff of the store",
+          "fields": {
+            "branchId": {
+              "label": "Branch"
+            },
+            "productId": {
+              "label": "Product"
+            },
+            "quantity": {
+              "label": "Quantity"
+            },
+            "customerId": {
+              "label": "Customer",
+              "none": "Walk-in customer"
+            }
+          }
+        },
+        "complete-order": {
+          "label": "Hand over",
+          "role": "Staff of the store",
+          "fields": {
+            "orderId": {
+              "label": "Order"
+            }
+          }
+        },
+        "add-customer": {
+          "label": "Add customer",
+          "role": "Staff of the store",
+          "fields": {
+            "name": {
+              "label": "Name"
+            },
+            "contactNumber": {
+              "label": "Phone number"
+            },
+            "address": {
+              "label": "Address"
+            },
+            "comments": {
+              "label": "Note"
+            }
+          }
+        },
+        "edit-customer": {
+          "label": "Edit customer",
+          "role": "Staff of the store",
+          "fields": {
+            "customerId": {
+              "label": "Customer"
+            },
+            "name": {
+              "label": "New name"
+            },
+            "contactNumber": {
+              "label": "Phone number"
+            },
+            "address": {
+              "label": "Address"
+            },
+            "comments": {
+              "label": "Note"
+            }
+          }
+        },
+        "delete-customer": {
+          "label": "Delete customer",
+          "role": "Staff of the store",
+          "fields": {
+            "customerId": {
+              "label": "Customer"
+            }
+          }
+        },
+        "change-price": {
+          "label": "Change price",
+          "role": "Staff of the store",
+          "fields": {
+            "productId": {
+              "label": "Product"
+            },
+            "basePrice": {
+              "label": "New price",
+              "hint": "In VND."
+            }
+          }
+        },
+        "receive-stock": {
+          "label": "Receive goods",
+          "role": "Staff of the store",
+          "fields": {
+            "branchId": {
+              "label": "Branch"
+            },
+            "productId": {
+              "label": "Product"
+            },
+            "quantity": {
+              "label": "Quantity"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -2274,6 +2438,13 @@
         "requests": "The app has sent no voucher request.",
         "objects": "The books hold no customer.",
         "items": "The books hold no item."
+      },
+      "kiotviet": {
+        "branches": "There is no branch yet.",
+        "products": "There is no product yet.",
+        "customers": "There is no customer yet.",
+        "invoices": "There is no invoice to cancel.",
+        "orders": "There is no open order."
       }
     },
     "problems": {
@@ -2334,7 +2505,8 @@
           "follow": "The customer was already in this state, so Zalo sends nothing.",
           "read": "The customer has no new message from the OA, so Zalo sends nothing."
         },
-        "sample": "This is a sample answer, on the screen only. The app hears nothing."
+        "sample": "This is a sample answer, on the screen only. The app hears nothing.",
+        "unregistered": "The app has not registered a webhook for this kind of event, or the registration has stopped. The app registers it through the vendor's API, then do this again."
       }
     },
     "scenario": {
@@ -2424,7 +2596,9 @@
       "moneyIn": "Money in {amount, number} đ",
       "moneyOut": "Money out {amount, number} đ",
       "notSent": "Not sent",
-      "replayFailed": "{vendor} did not send it again"
+      "replayFailed": "{vendor} did not send it again",
+      "firstRegister": "The app has received no webhook yet",
+      "firstRegisterHint": "The vendor sends only after the app registers its address with an API call."
     },
     "events": {
       "channel": "Channel {channel}",
@@ -2722,6 +2896,26 @@
         "callback_7": {
           "title": "Result of saving a catalogue"
         }
+      },
+      "kiotviet": {
+        "invoice_update": {
+          "title": "Invoice changed"
+        },
+        "order_update": {
+          "title": "Order changed"
+        },
+        "customer_update": {
+          "title": "Customer changed"
+        },
+        "customer_delete": {
+          "title": "Customer deleted"
+        },
+        "product_update": {
+          "title": "Product changed"
+        },
+        "stock_update": {
+          "title": "Stock changed"
+        }
       }
     },
     "notice": {
@@ -2838,6 +3032,14 @@
         "misa": {
           "clientId": "The app sends it in the clientid header.",
           "accessCode": "The app trades it for an access token."
+        },
+        "kiotviet": {
+          "clientSecret": "The app gets its token with it.",
+          "apiOn": "When off, every call gets 401.",
+          "allowOrders": "When off, the order calls are refused.",
+          "signatureKey": "KiotViet does not document how the Secret is used; choose what your app checks.",
+          "signatureEncoding": "KiotViet does not document the encoding.",
+          "signaturePrefix": "KiotViet does not document whether there is a prefix."
         }
       },
       "keys": "Settings"
@@ -3023,6 +3225,25 @@
         "saveCatalogue": "The app wrote a catalogue",
         "debt": "The app read debts",
         "stock": "The app read stock"
+      },
+      "kiotviet": {
+        "token": "App asks for a token",
+        "register": "App registers a webhook",
+        "unregister": "App removes a webhook",
+        "hooks": "App lists its webhooks",
+        "addOrder": "App adds an order",
+        "changeOrder": "App changes an order",
+        "addInvoice": "App adds an invoice",
+        "changeInvoice": "App changes an invoice",
+        "cancelInvoice": "App cancels an invoice",
+        "addCustomer": "App adds a customer",
+        "changeCustomer": "App changes a customer",
+        "removeCustomer": "App deletes a customer",
+        "products": "App reads the products",
+        "customers": "App reads the customers",
+        "orders": "App reads the orders",
+        "invoices": "App reads the invoices",
+        "read": "App reads the store"
       }
     },
     "screens": {
@@ -3238,6 +3459,18 @@
           "apiKeySecret": {
             "title": "API Key Secret",
             "refusal": "An API Key Secret has 8 to 64 characters and no space."
+          }
+        },
+        "kiotviet": {
+          "retailer": {
+            "title": "Store name (Retailer)",
+            "hint": "The app sends it in the Retailer header.",
+            "refusal": "A store name is 3 to 30 lower-case letters, digits or hyphens."
+          },
+          "branch": {
+            "title": "Branch",
+            "hint": "The name of the main branch",
+            "refusal": "A branch name is 2 to 80 characters."
           }
         }
       },
@@ -4139,6 +4372,169 @@
           "appName": "AMIS Kế toán"
         },
         "accountant": "The accountant"
+      },
+      "kiotviet": {
+        "title": "KiotViet",
+        "kinds": {
+          "invoices": "Invoices",
+          "orders": "Orders",
+          "customers": "Customers",
+          "products": "Goods"
+        },
+        "empty": {
+          "invoices": "No invoices yet",
+          "orders": "No orders yet",
+          "customers": "No customers yet",
+          "products": "No goods yet"
+        },
+        "jobs": {
+          "cancel": "Cancel invoice",
+          "complete": "Process order",
+          "edit": "Edit",
+          "delete": "Delete customer",
+          "price": "Change price",
+          "receive": "Receive stock"
+        },
+        "invoiceStatus": {
+          "1": "Hoàn thành",
+          "2": "Đã hủy",
+          "3": "Đang xử lý",
+          "5": "Không giao được"
+        },
+        "orderStatus": {
+          "1": "Phiếu tạm",
+          "2": "Đang giao hàng",
+          "3": "Hoàn thành",
+          "4": "Đã hủy"
+        },
+        "app": {
+          "find": "Tìm kiếm",
+          "sortBy": "Sắp xếp",
+          "noResult": "Không tìm thấy kết quả phù hợp",
+          "invoicesHint": "Mã hóa đơn, khách hàng, điện thoại",
+          "customersHint": "Tên, mã, số điện thoại",
+          "productsHint": "Tên, mã hàng, mã vạch",
+          "sortNewest": "Mới nhất",
+          "sortOldest": "Cũ nhất",
+          "sortHighest": "Giá trị cao nhất",
+          "sortName": "Tên A-Z",
+          "sortBought": "Tổng bán cao nhất",
+          "sortPriceUp": "Giá bán tăng dần",
+          "sortPriceDown": "Giá bán giảm dần",
+          "sortStockMost": "Tồn nhiều nhất",
+          "sortStockLeast": "Tồn ít nhất",
+          "brand": "KiotViet",
+          "tabOverview": "Tổng quan",
+          "tabGoods": "Hàng hoá",
+          "tabSale": "Bán hàng",
+          "tabInvoices": "Hóa đơn",
+          "tabMore": "Nhiều hơn",
+          "notHere": "Chưa có trong bản mô phỏng",
+          "today": "Hôm nay",
+          "bills": "hóa đơn",
+          "returns": "0 phiếu trả hàng",
+          "revenue": "Doanh thu",
+          "loan": "Vay vốn",
+          "delivery": "Giao hàng",
+          "payment": "Thanh toán",
+          "staff": "Nhân viên",
+          "more": "Thêm",
+          "storeInfo": "Thông tin cửa hàng",
+          "trade": "Giao dịch",
+          "sale": "Bán hàng",
+          "invoices": "Hóa đơn",
+          "orders": "Đặt hàng",
+          "refunds": "Trả hàng",
+          "cashbook": "Sổ quỹ",
+          "goods": "Hàng hoá",
+          "stocktake": "Kiểm kho",
+          "receive": "Nhập hàng",
+          "supplierReturns": "Trả hàng nhập",
+          "transfers": "Chuyển hàng",
+          "writeOff": "Xuất hủy",
+          "internalUse": "Xuất dùng nội bộ",
+          "online": "Bán online",
+          "onlineSale": "Bán Online",
+          "onlineShop": "Web bán hàng",
+          "partners": "Đối tác",
+          "customers": "Khách hàng",
+          "suppliers": "Nhà cung cấp",
+          "search": "Tên, mã hàng, mã vạch",
+          "walkIn": "Khách lẻ",
+          "priceBook": "Bảng giá chung",
+          "newOrder": "Đặt hàng",
+          "saveDraft": "Lưu tạm",
+          "checkout": "Thanh toán",
+          "complete": "Hoàn thành",
+          "totalGoods": "Tổng tiền hàng",
+          "discount": "Giảm giá",
+          "due": "Khách cần trả",
+          "paid": "Khách đã trả",
+          "cash": "Tiền mặt",
+          "transfer": "Chuyển khoản",
+          "card": "Thẻ",
+          "addNote": "Thêm ghi chú",
+          "close": "Đóng",
+          "print": "In",
+          "receiptTitle": "HÓA ĐƠN BÁN HÀNG",
+          "invoiceMade": "Đã tạo hóa đơn",
+          "thisMonth": "Tháng này",
+          "allTime": "Toàn thời gian",
+          "allKinds": "Tất cả loại hàng",
+          "sellPrice": "Giá bán",
+          "totalStock": "Tổng tồn",
+          "totalSold": "Tổng bán",
+          "pieces": "hàng hoá",
+          "edit": "Sửa",
+          "note": "Ghi chú",
+          "noNote": "Chưa có ghi chú...",
+          "priceBookLabel": "Bảng giá",
+          "channel": "Kênh bán",
+          "direct": "Bán trực tiếp",
+          "seller": "Người bán",
+          "branch": "Chi nhánh",
+          "update": "Cập nhật",
+          "returnGoods": "Trả hàng",
+          "share": "Chia sẻ",
+          "cancelInvoice": "Hủy hóa đơn",
+          "back": "Quay lại",
+          "delete": "Xóa",
+          "cancelQuestionTitle": "Hủy hóa đơn",
+          "cancelQuestion": "Bạn có chắc chắn muốn hủy hóa đơn [name] ?",
+          "cancelReceipt": "Đồng thời hủy phiếu thanh toán",
+          "deleteQuestionTitle": "Xóa khách hàng",
+          "deleteQuestion": "Bạn có chắc chắn muốn xóa khách hàng [name] ?",
+          "process": "Xử lý đặt hàng",
+          "basicInfo": "THÔNG TIN CƠ BẢN",
+          "name": "Tên",
+          "phone": "Số điện thoại",
+          "code": "Mã",
+          "history": "Lịch sử giao dịch",
+          "debt": "Công nợ",
+          "address": "Địa chỉ",
+          "groups": "Nhóm khách hàng",
+          "email": "Email",
+          "taxInfo": "Thông tin xuất hóa đơn",
+          "newCustomer": "Thêm khách hàng",
+          "editCustomer": "Sửa khách hàng",
+          "save": "Lưu",
+          "fullName": "Họ và tên",
+          "editPrice": "Sửa giá bán",
+          "receiveStock": "Nhập hàng",
+          "quantity": "Số lượng",
+          "newPrice": "Giá bán",
+          "emptyInvoices": "Chưa có hóa đơn",
+          "emptyInvoicesHint": "Bạn có thể đổi bộ lọc khác hoặc tạo hóa đơn mới trên màn hình bán hàng",
+          "emptyOrders": "Chưa có đơn đặt hàng",
+          "emptyOrdersHint": "Đơn mới từ màn hình bán hàng hiện ở đây",
+          "emptyCustomers": "Chưa có khách hàng",
+          "emptyCustomersHint": "Bấm + để thêm khách mới",
+          "emptyGoods": "Chưa có hàng hoá",
+          "emptyGoodsHint": "Hàng của cửa hàng hiện ở đây",
+          "failed": "Không làm được, thử lại",
+          "stock": "Tồn"
+        },
+        "failed": "Could not do: {job}"
       }
     },
     "sides": {
@@ -4148,6 +4544,13 @@
         "guest": "Guest",
         "book": "The guest books a room"
       }
+    },
+    "hooks": {
+      "title": "Webhooks the app registered",
+      "none": "The app has registered no webhook",
+      "noneHint": "The app registers with POST /webhooks, one address for each kind of event.",
+      "active": "Sending",
+      "stopped": "Stopped"
     }
   },
   "phones": {
@@ -4736,7 +5139,6 @@
             "moneyIn": "MONEY IN",
             "moneyOut": "MONEY OUT",
             "noHistory": "No transaction in this period.",
-            "scanHelp": "",
             "scanAim": "Point the camera at the QR code",
             "scanAccept": "Accepted QR codes:",
             "scanPick": "Upload a picture",
@@ -4806,10 +5208,7 @@
         },
         "techcombank": {
           "words": {
-            "title_scan": "",
             "title_receivers": "Send by",
-            "title_form": "",
-            "title_confirm": "",
             "title_history": "Payment account",
             "title_detail": "Transaction details",
             "rank": "Inspire",

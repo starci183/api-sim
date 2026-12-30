@@ -4,6 +4,7 @@ import type { BookingStateData } from "./desk-booking"
 import type { TravelokaDeskData } from "./desk-traveloka"
 import type { TripDeskData } from "./desk-trip"
 import type { MisaStateData } from "./desk-misa"
+import type { KiotVietStateData, KiotVietWords } from "./desk-kiotviet"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -70,6 +71,7 @@ export interface DeskData {
         | TripDeskState
         | TravelokaDeskState
         | MisaDeskState
+        | KiotVietDeskState
         | null
     readonly title: string
     readonly organization: string
@@ -125,4 +127,11 @@ export interface MisaDeskState {
     readonly vendor: "misa"
     readonly data: MisaStateData
     readonly ui: DeskWords
+}
+
+/** The parsed store of KiotViet, with the words of the vendor's own app. */
+export interface KiotVietDeskState {
+    readonly vendor: "kiotviet"
+    readonly data: KiotVietStateData
+    readonly words: KiotVietWords
 }

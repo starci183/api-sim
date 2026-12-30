@@ -13,6 +13,8 @@ interface VendorEntry {
     readonly group: VendorGroupId
     /** True where only a pair of keys is kept: no address to call, no webhook and nothing to try. */
     readonly keysOnly?: boolean
+    /** True where an app registers its webhooks by call: the settings have no webhook address. */
+    readonly registersWebhooksByCall?: true
 }
 
 /** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
@@ -27,6 +29,7 @@ export const VENDOR_IDS = [
     "traveloka",
     "trip",
     "ezcloud",
+    "kiotviet",
     "sepay",
     "ipos",
     "misa",
@@ -53,6 +56,7 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     booking: { name: "Booking.com", company: "Booking.com", group: "travel" },
     traveloka: { name: "Traveloka", company: "Traveloka", group: "travel" },
     trip: { name: "Trip.com", company: "Trip.com", group: "travel" },
+    kiotviet: { name: "KiotViet", company: "KiotViet", group: "sales", registersWebhooksByCall: true },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
     ipos: { name: "iPOS.vn", company: "iPOS.vn", group: "sales", keysOnly: true },
     ezcloud: { name: "ezCloud", company: "ezCloud", group: "travel", keysOnly: true },

@@ -13,5 +13,6 @@ export default {
     misa: "MISA AMIS",
     ezcloud: "ezCloud",
     ipos: "iPOS.vn",
+    kiotviet: "KiotViet",
     dynamics365: "Dynamics 365",
 }
