@@ -69,6 +69,12 @@
       "reads": ["ext/rules/project/stopped-simulations.mts", "be/src"]
     },
     {
+      "id": "bank-words",
+      "run": "ext/rules/project/bank-words.mts",
+      "why": "A bank's screen reads a word of its bank by name, and a name the bank's hook does not return draws nothing without a word of complaint; this follows every such read to the hooks.",
+      "reads": ["ext/rules/project/bank-words.mts", "fe/apps/web/src/components", "fe/apps/web/src/hooks/phone"]
+    },
+    {
       "id": "web-words",
       "run": "ext/rules/project/web-words.mts",
       "why": "A key that stands twice in a words file is no error to JSON, the second one wins and the page shows raw keys; this finds it.",
