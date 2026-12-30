@@ -15,6 +15,8 @@ type VendorActFormProps = {
      * belong to a record stand on its row.
      */
     readonly only?: ReadonlyArray<string>
+    /** Beside a staff app no people stand, so a job of the short list asks for its person in the form. */
+    readonly asksWho?: boolean
 }
 
 /** Doing one thing at a simulated vendor as an invented person. */
@@ -24,8 +26,9 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
     const labelsOf = useSlotLabels()
     const isDown = useIsVendorDown(props.vendor)
     const isPhone = useIsPhone()
-    const act = useVendorAct(props.vendor)
-    if (isDown) return null
+    const act = useVendorAct(props.vendor, only)
+    // a short list with nothing to offer is not there at all
+    if (isDown || (only !== undefined && act.slot.isEmpty === true)) return null
     return (
         <VendorActFormBase
             props={{
@@ -44,11 +47,7 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
                         ? act.slot
                         : mapSlot(act.slot, (form) => ({
                               ...form,
-                              person: null,
-                              // a job a row asked for joins the list while it is open
-                              actions: form.actions.filter(
-                                  (each) => only.includes(each.id) || each.id === form.actionId,
-                              ),
+                              person: props.asksWho === true ? form.person : null,
                           })),
                 isList: only !== undefined,
                 labels: { ...labelsOf(t("workspace.empty")), error: t("workspace.actionsError") },

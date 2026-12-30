@@ -115,7 +115,7 @@ const draftOf = (
 }
 
 /** The form of what a person does at one vendor, made from the action's schema and the vendor's data of this moment. */
-export const useActionForm = (vendor: VendorId): ActionFormState => {
+export const useActionForm = (vendor: VendorId, only?: ReadonlyArray<string>): ActionFormState => {
     const list = useGetSimActionsSwr()
     const clock = useGetSimClockSwr()
     const moment = useSimulatedNow()
@@ -137,7 +137,10 @@ export const useActionForm = (vendor: VendorId): ActionFormState => {
         })
     }
 
-    const actions = list.data?.filter((each) => each.vendor === vendor)
+    // a short list offers its own actions and the one a row asked for, so it never opens on another of the vendor's
+    const actions = list.data?.filter(
+        (each) => each.vendor === vendor && (only === undefined || only.includes(each.id) || each.id === chosenId),
+    )
     const action =
         actions?.find((each) => each.id === chosenId) ?? actions?.find((each) => !isAnswer(each)) ?? actions?.[0]
     const now = moment ?? (clock.error === undefined ? undefined : "")
