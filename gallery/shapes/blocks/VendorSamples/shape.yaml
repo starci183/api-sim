@@ -1,30 +1,49 @@
 schema: 2
 kind: block
-title: Mẫu của sáu hãng
+title: Mẫu webhook theo hãng
 area: landing
 source: fe/apps/web/src/components/blocks/VendorSamples
 at: /
 purpose: Người lạ chọn hãng của mình và xem test được gì, gọi địa chỉ nào và app nhận webhook ra sao.
+questions: ["Hãng của tôi gửi gì?"]
 parts:
   vendors:
     title: Chọn hãng, mỗi hãng có logo cạnh tên
-    actions: [SePay, Facebook, Google, TikTok, Zalo, Telegram, Haravan, Sapo, Dynamics 365]
+    actions:
+      [
+        SePay,
+        Facebook,
+        Google,
+        TikTok,
+        Zalo,
+        Telegram,
+        Agoda,
+        Booking,
+        Traveloka,
+        Trip.com,
+        KiotViet,
+        Haravan,
+        Sapo,
+        MISA AMIS,
+        Dynamics 365,
+        Hãng khác,
+      ]
     component: Tabs
     pick: "tabs.choose.role:panels"
     why: Mỗi hãng có một khung riêng, chỉ xem một khung một lúc
   facts:
-    title: Test được gì
+    title: Bạn có thể thử
     component: DescriptionList
-    pick: none
+    pick: "section.choose.body:object"
     why: Một cặp tên và giá trị, chỉ để đọc
   address:
-    title: Địa chỉ gọi
+    title: Địa chỉ API
     actions: [Chép địa chỉ]
     component: CopyField
-    pick: none
+    pick: "text-field.choose.role:copy"
     why: Địa chỉ được chép nguyên văn sang app đang test
   sample:
-    title: Webhook app nhận được
+    title: Webhook ứng dụng nhận được
     component: CodeBlock
     pick: none
     why: Webhook là văn bản máy, đọc nguyên văn
@@ -32,7 +51,30 @@ shapes:
   body:
     title: Hãng đang chọn
     has: [vendors, facts, address, sample]
-    covers: [SePay, Facebook, TikTok, Zalo, Telegram, Dynamics 365, Google chỉ gửi header]
+    covers:
+      [
+        SePay,
+        Facebook,
+        TikTok,
+        Zalo,
+        Telegram,
+        Agoda,
+        Booking,
+        Traveloka,
+        Trip.com,
+        KiotViet,
+        Haravan,
+        Sapo,
+        MISA AMIS,
+        Dynamics 365,
+        Google chỉ gửi header,
+      ]
     loading: false
-considered: []
+considered:
+  - option: Đưa các hãng còn lại vào menu của thanh tab
+    chosen: true
+    why: Hãng đang chọn luôn hiện cùng nội dung tương ứng
+  - option: Chỉ cuộn ngang
+    chosen: false
+    why: Khó tìm hãng ở cuối trên màn hình hẹp
 review: null

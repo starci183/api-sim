@@ -5,23 +5,30 @@ area: overview
 source: fe/apps/web/src/components/blocks/OverviewSide
 at: /overview
 purpose: Người nối ứng dụng tìm lối nối AI và bảng đổi tên miền mà không lẫn với tình trạng của các hãng.
+questions: ["Tôi đổi tên miền nào?"]
 parts:
   connect:
     title: Nối AI của bạn
     actions: [Mở Kết nối AI]
     component: Section
-    pick: none
+    pick: "card.choose.role:line"
     why: Một dòng dẫn sang trang khác
   origins:
     title: Bảng đổi tên miền
     actions: [Mở, Chép]
     component: Accordion
-    pick: none
+    pick: "section.choose.body:support"
     why: Dùng một lần khi nối app nên gập, hàng đóng nói có bao nhiêu tên miền
 shapes:
   side:
     title: Cột bên
-    has: [connect, origins]
+    has: [origins, connect]
     loading: true
-considered: []
+considered:
+  - option: Đặt bảng đổi tên miền trước kết nối AI
+    chosen: true
+    why: Người dùng cần tên miền ngay ở bước đầu
+  - option: Giới thiệu AI trước
+    chosen: false
+    why: Bước đầu không cần AI
 review: null

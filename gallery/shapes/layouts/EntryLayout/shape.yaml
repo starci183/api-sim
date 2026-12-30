@@ -5,11 +5,13 @@ area: frame
 source: fe/apps/web/src/features/layouts/EntryLayout
 at: /auth/signin
 purpose: Người chưa đăng nhập không thấy lối đi nào họ chưa mở được.
+questions: ["Tôi đang vào đâu?"]
 parts:
   frame:
     title: Tranh một bên, việc cần làm một bên
     component: EntryFrame
     pick: "entry-frame.choose.role:entry"
+    why: Khách chỉ có một việc là vào công cụ nên khung không chứa điều hướng nội bộ
   warning:
     title: Câu "GIẢ LẬP, không phải trang thật của hãng"
     place: omitted
@@ -19,5 +21,11 @@ shapes:
     title: Mọi trang vào cửa
     has: [frame]
     loading: false
-considered: []
+considered:
+  - option: Logo bên tranh hoặc ngay trên thẻ khi không có tranh
+    chosen: true
+    why: Tên công cụ đi cùng phần nhận diện ở cả hai chiều rộng
+  - option: Tên ở góc dành cho công cụ
+    chosen: false
+    why: Người dùng điện thoại phải nhìn lên đầu màn hình để biết nơi đăng nhập
 review: null

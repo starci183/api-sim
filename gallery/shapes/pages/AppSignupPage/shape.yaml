@@ -5,6 +5,7 @@ area: entry
 source: fe/apps/web/src/features/pages/AppSignupPage
 at: /auth/signup
 purpose: Người mới mở trang này một lần để tạo tài khoản và vào thẳng công cụ.
+questions: ["Tôi cần điền gì để tạo tài khoản?"]
 parts:
   sign-up:
     title: Thẻ tạo tài khoản
@@ -20,5 +21,11 @@ shapes:
     has: [sign-up]
     leads: sign-up
     loading: false
-considered: []
+considered:
+  - option: Thẻ ở giữa với hướng dẫn ngay dưới mật khẩu
+    chosen: true
+    why: Người dùng thấy lời nhắc trước khi gửi
+  - option: Để lời nhắc ở cuối màn hình
+    chosen: false
+    why: Trên điện thoại bàn phím có thể che lời nhắc
 review: null

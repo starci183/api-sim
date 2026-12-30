@@ -5,18 +5,20 @@ area: entry
 source: fe/apps/web/src/components/blocks/SignInForm
 at: /auth/signin
 purpose: Người có tài khoản vào công cụ bằng Google hoặc bằng email và mật khẩu.
+questions: ["Tôi dùng mật khẩu nào?"]
 parts:
   google:
     title: Tiếp tục với Google
     actions: [Tiếp tục với Google]
     component: SocialSignIn
-    pick: none
+    pick: "button.choose.role:provider"
     why: Nút của nhà cung cấp có sẵn logo và chữ hoặc; chỉ hiện khi máy chủ nói Google đang bật
   form:
     title: Email, mật khẩu và nút đăng nhập
     actions: [Đăng nhập, Hiện mật khẩu]
     component: Form
-    pick: "entry-frame.choose.role:ordinary"
+    pick: ["entry-frame.choose.role:ordinary", "text-field.choose.role:line"]
+    why: Người dùng cần thấy yêu cầu về mật khẩu ngay khi điền
   problem:
     title: Vì sao chưa vào được
     actions: [Thử lại]
@@ -47,5 +49,11 @@ shapes:
     has: [problem, google, form, door]
     loading: false
     covers: [sai thông tin, Google không vào được, thử quá nhiều lần, không tới được máy chủ]
-considered: []
+considered:
+  - option: Thẻ ở giữa với hướng dẫn ngay dưới mật khẩu
+    chosen: true
+    why: Người dùng thấy lời nhắc trước khi gửi
+  - option: Để lời nhắc ở cuối màn hình
+    chosen: false
+    why: Trên điện thoại bàn phím có thể che lời nhắc
 review: null

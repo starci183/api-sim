@@ -5,10 +5,11 @@ area: landing
 source: fe/apps/web/src/components/blocks/LandingHero
 at: /
 purpose: Người lạ đọc một câu là biết đây là công cụ gì, rồi mở nó hoặc đọc tài liệu.
+questions: ["Tôi xem được mẫu trước khi đăng nhập không?"]
 parts:
   opening:
     title: Tên, một câu, hai lối vào và bức tranh
-    actions: [Mở công cụ, Đọc tài liệu]
+    actions: [Mở công cụ, Xem mẫu webhook]
     component: Hero
     pick: none
     why: Tên và bức tranh đứng cạnh nhau, Mở công cụ là nút chính duy nhất
@@ -18,5 +19,11 @@ shapes:
     has: [opening]
     loading: false
     covers: [chưa đăng nhập, đã đăng nhập thì Mở công cụ vào thẳng Tổng quan]
-considered: []
+considered:
+  - option: Đưa người đọc tới ví dụ ngay từ lời mở
+    chosen: true
+    why: Tài liệu đã có trên thanh đầu và mẫu không yêu cầu tài khoản
+  - option: Lặp liên kết tài liệu trong lời mở
+    chosen: false
+    why: Người dùng phải cuộn tìm ví dụ của hãng
 review: null

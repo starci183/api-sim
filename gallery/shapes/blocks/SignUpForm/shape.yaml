@@ -5,18 +5,20 @@ area: entry
 source: fe/apps/web/src/components/blocks/SignUpForm
 at: /auth/signup
 purpose: Người mới tạo tài khoản và vào thẳng công cụ, không phải xác nhận qua thư.
+questions: ["Mật khẩu phải dài bao nhiêu?"]
 parts:
   google:
     title: Tiếp tục với Google
     actions: [Tiếp tục với Google]
     component: SocialSignIn
-    pick: none
+    pick: "button.choose.role:provider"
     why: Cùng nút với trang đăng nhập; chỉ hiện khi máy chủ nói Google đang bật
   form:
     title: Họ tên, email, mật khẩu và nút tạo tài khoản
     actions: [Tạo tài khoản, Hiện mật khẩu]
     component: Form
-    pick: "entry-frame.choose.role:ordinary"
+    pick: ["entry-frame.choose.role:ordinary", "text-field.choose.role:line"]
+    why: Người dùng cần thấy yêu cầu về mật khẩu ngay khi điền
   problem:
     title: Vì sao chưa tạo được
     component: Alert
@@ -46,5 +48,11 @@ shapes:
     has: [problem, google, form, door]
     loading: false
     covers: [địa chỉ chưa được phép, thử quá nhiều lần, không tới được máy chủ]
-considered: []
+considered:
+  - option: Thẻ ở giữa với hướng dẫn ngay dưới mật khẩu
+    chosen: true
+    why: Người dùng thấy lời nhắc trước khi gửi
+  - option: Để lời nhắc ở cuối màn hình
+    chosen: false
+    why: Trên điện thoại bàn phím có thể che lời nhắc
 review: null

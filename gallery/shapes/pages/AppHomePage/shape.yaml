@@ -5,6 +5,7 @@ area: entry
 source: fe/apps/web/src/features/pages/AppHomePage
 at: /auth/signin
 purpose: Cửa vào công cụ; người đọc đăng nhập rồi đi tiếp tới nơi họ định đến.
+questions: ["Đăng nhập bằng cách nào?"]
 parts:
   sign-in:
     title: Thẻ đăng nhập
@@ -25,6 +26,12 @@ shapes:
     leads: sign-in
     loading: false
 considered:
+  - option: Thẻ ở giữa với hướng dẫn ngay dưới mật khẩu
+    chosen: true
+    why: Người dùng thấy lời nhắc trước khi gửi
+  - option: Để lời nhắc ở cuối màn hình
+    chosen: false
+    why: Trên điện thoại bàn phím có thể che lời nhắc
   - {
       option: Trang đặt lại mật khẩu,
       chosen: false,

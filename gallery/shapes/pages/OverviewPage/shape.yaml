@@ -5,6 +5,7 @@ area: overview
 source: fe/apps/web/src/features/pages/OverviewPage
 at: /overview
 purpose: Người nối ứng dụng mở ra để biết app đã nối được chưa và cái gì đang hỏng.
+questions: ["Tôi mở hãng ở đâu?"]
 parts:
   overview:
     title: Việc cần xem và các hãng
@@ -14,7 +15,7 @@ parts:
     pick: none
     why: Cả thân trang là khối Tổng quan, mỗi phần của nó được chọn trong bản ghi của khối
   side:
-    title: Nối AI và bảng đổi tên miền
+    title: Bảng đổi tên miền và nối AI
     place: open
     answer: Nối thêm gì
     component: Section
@@ -25,5 +26,11 @@ shapes:
     title: Trang
     has: [overview, side]
     loading: true
-considered: []
+considered:
+  - option: Mở bằng cả hàng và chép bằng nút riêng
+    chosen: true
+    why: Thao tác như nhau trên điện thoại và máy tính
+  - option: Nút Mở ở cuối mỗi hàng
+    chosen: false
+    why: Mười lăm nút giống nhau lấn chỗ của địa chỉ
 review: null
