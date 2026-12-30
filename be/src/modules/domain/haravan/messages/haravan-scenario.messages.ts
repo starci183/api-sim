@@ -1,5 +1,6 @@
 /** The words of the stories at Haravan, in both languages. */
 export const HARAVAN_SCENARIO_WORDS = {
+    takes: { vi: "App nhận webhook", en: "The app receives the webhook" },
     order: {
         title: { vi: "Có đơn mới", en: "A new order" },
         summary: {

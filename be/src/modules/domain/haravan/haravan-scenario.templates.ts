@@ -9,7 +9,8 @@ import {
     haravanTakes,
 } from "./haravan-scenario.policy"
 
-const { takes, order, soldOut, cancelled, refunded } = HARAVAN_SCENARIO_WORDS
+const takes = HARAVAN_SCENARIO_WORDS.takes
+const { order, soldOut, cancelled, refunded } = HARAVAN_SCENARIO_WORDS
 
 const ORDER: ScenarioAt<HaravanPlace> = {
     id: "haravan-order",
