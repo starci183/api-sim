@@ -1,6 +1,6 @@
 "use client"
 
-import { type VendorId, type ShopPlace } from "@/modules/config"
+import type { VendorId } from "@/modules/config"
 import type { Shop, ShopPlaceChange } from "@/modules/types"
 import { banksWith, profileValueToSend, type SetupTarget, type SetupValues } from "@/modules/setup"
 import { useShopCommands } from "./useShopCommands"
@@ -10,15 +10,8 @@ import { useVendorSettings } from "./useVendorSettings"
 export interface SetupWrite {
     readonly isPending: boolean
     readonly save: (target: SetupTarget, values: SetupValues) => Promise<boolean>
-    /** One value of the shop's profile at one place, as it stands. */
-    readonly profile: (
-        place: ShopPlace,
-        field: string,
-        value: unknown,
-        refused?: (message: string) => void,
-    ) => Promise<boolean>
     readonly setting: (key: string, value: string) => Promise<boolean>
-    /** One value of the account the vendor declares. */
+    /** One value of the shop's account at the vendor. */
     readonly declared: (change: ShopPlaceChange, refused?: (message: string) => void) => Promise<boolean>
     readonly removeBank: (id: string) => Promise<boolean>
 }
@@ -27,8 +20,6 @@ export interface SetupWrite {
 export const useSetupWrite = (vendor: VendorId, shop: Shop | undefined): SetupWrite => {
     const commands = useShopCommands()
     const settings = useVendorSettings(vendor)
-    const profile: SetupWrite["profile"] = (place, field, value, refused) =>
-        shop === undefined ? Promise.resolve(false) : commands.change(shop.id, { [place]: { [field]: value } }, refused)
     const setting: SetupWrite["setting"] = (key, value) => settings.save({ values: { [key]: value } })
     const declared: SetupWrite["declared"] = (change, refused) =>
         shop === undefined
@@ -37,7 +28,6 @@ export const useSetupWrite = (vendor: VendorId, shop: Shop | undefined): SetupWr
     return {
         declared,
         isPending: commands.isPending || settings.isPending,
-        profile,
         setting,
         removeBank: (id) =>
             shop === undefined
@@ -49,9 +39,6 @@ export const useSetupWrite = (vendor: VendorId, shop: Shop | undefined): SetupWr
             if (target.kind === "field") return declared({ fields: { [target.field.key]: values.value.trim() } })
             if (target.kind === "webhook") return settings.save({ webhookUrl: values.value.trim() })
             if (target.kind === "setting") return setting(target.field.key, values.value)
-            if (target.kind === "profile") {
-                return profile(target.place, target.field, profileValueToSend(target.field, values.value))
-            }
             if (shop === undefined) return Promise.resolve(false)
             const holder = values.holder.trim()
             const entry = { bank: values.value, number: values.number, ...(holder === "" ? {} : { holder }) }

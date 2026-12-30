@@ -63,7 +63,7 @@ afterEach(stopSimulations)
 describe("two shops at Zalo", () => {
     it("answers each app with the account its token belongs to, at the same time", async () => {
         const { sim } = await build()
-        const other = await sim.openShop({ name: "Second", zalo: { description: "BETA", verified: false } })
+        const other = await sim.openShop({ name: "Second", places: { zalo: { description: "BETA", verified: false } } })
         const [one, two] = [await connect(sim), await connect(other)]
 
         const [first, second] = await Promise.all([read(sim, "/v2.0/oa/getoa", one), read(sim, "/v2.0/oa/getoa", two)])

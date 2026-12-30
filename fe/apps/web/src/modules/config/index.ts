@@ -22,7 +22,6 @@ export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./con
 export { GREETING_SLOT, SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES, type SampledVendorId } from "./samples"
 export {
     shopPictureUrl,
-    type ShopPlace,
     SHOP_BANKS,
     SHOP_LIMITS,
     SHOP_PICTURE_BYTES,

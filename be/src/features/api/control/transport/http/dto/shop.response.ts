@@ -24,32 +24,12 @@ export class ShopProfileResponse {
     @ApiProperty() readonly verified!: boolean
 }
 
-/** What one place shows of a shop. */
-export class ShopAccountResponse extends ShopProfileResponse {
-    /** The name in links; empty at a place that has none. */
-    @ApiProperty() readonly handle!: string
-}
-
-/** The account of a shop at a vendor that declares the form of one. */
+/** The account of a shop at a vendor. */
 export class ShopVendorAccountResponse extends ShopProfileResponse {
     /** What the vendor calls the account, by key; a secret is not among them. */
     @ApiProperty({ type: "object", additionalProperties: { type: "string" } }) readonly fields!: object
     /** Whether each secret of the account is set, by key; its value is never answered. */
     @ApiProperty({ type: "object", additionalProperties: { type: "boolean" } }) readonly secrets!: object
-}
-
-/** The profile of a shop at every place. */
-export class ShopAccountsResponse {
-    /** The Page and its Instagram. */
-    @ApiProperty({ type: ShopAccountResponse }) readonly facebook!: ShopAccountResponse
-    /** The OA. */
-    @ApiProperty({ type: ShopAccountResponse }) readonly zalo!: ShopAccountResponse
-    /** The TikTok account. */
-    @ApiProperty({ type: ShopAccountResponse }) readonly tiktok!: ShopAccountResponse
-    /** The Google business location. */
-    @ApiProperty({ type: ShopAccountResponse }) readonly google!: ShopAccountResponse
-    /** The Telegram bot. */
-    @ApiProperty({ type: ShopAccountResponse }) readonly telegram!: ShopAccountResponse
 }
 
 /** One bank account of a shop. */
@@ -75,9 +55,7 @@ export class ShopResponse {
     @ApiProperty() readonly id!: string
     /** What the simulator calls it. */
     @ApiProperty() readonly name!: string
-    /** What each place shows of it. */
-    @ApiProperty({ type: ShopAccountsResponse }) readonly accounts!: ShopAccountsResponse
-    /** Its accounts at the vendors that declare the form of one, by vendor id. */
+    /** Its accounts at the vendors, by vendor id. */
     @ApiProperty({
         type: "object",
         additionalProperties: { $ref: "#/components/schemas/ShopVendorAccountResponse" },

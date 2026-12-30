@@ -51,6 +51,6 @@ describe("who is who", () => {
         expect(ids.every((id) => Number(id) < 2 ** 31)).toBe(true)
         expect(subject.personUser("p-an", profiles)).toMatchObject({ is_bot: false, username: "an_sim" })
         expect(subject.personUser("p-gone", profiles).first_name).toBe("Deleted")
-        expect(subject.botUser({ shop, settings: { webhookUrl: "", values: {} } }).id).toBe(7_000_000_001)
+        expect(subject.botUser({ shop, place: null, settings: { webhookUrl: "", values: {} } }).id).toBe(7_000_000_001)
     })
 })

@@ -9,7 +9,7 @@ export type TelegramWords = Pick<TelegramMessage, "text" | "entities" | "replyTo
 export const isSeenByBot = (
     chat: TelegramChat,
     words: TelegramWords,
-    { shop, settings }: Pick<TelegramContext, "shop" | "settings">,
+    { place, settings }: Pick<TelegramContext, "place" | "settings">,
 ): boolean => {
     if (chat.botStatus !== "member") return false
     if (chat.type === "private" || settings.values.privacyMode !== "true") return true
@@ -17,7 +17,7 @@ export const isSeenByBot = (
     if (answered?.profileId === null) return true
     // the documentation: a general command only reaches the bot that wrote last in the group, and here there is one bot
     const hasWritten = chat.messages.some(({ profileId, service }) => profileId === null && service === null)
-    const name = `@${shop.accounts.telegram.handle}`.toLowerCase()
+    const name = `@${place?.fields.handle ?? ""}`.toLowerCase()
     return words.entities.some((entity) => {
         const text = entityText(words.text, entity).toLowerCase()
         if (entity.type === "bot_command") return text.includes("@") ? text.endsWith(name) : hasWritten

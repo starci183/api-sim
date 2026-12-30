@@ -13,9 +13,9 @@ type VendorRecord = ReturnType<SimulationStoreService["vendor"]>
 
 type SimulationShop = ReturnType<SimulationStoreService["shop"]>
 
-type ShopAccount = SimulationShop["accounts"]["zalo"]
+type ShopVendorAccount = SimulationShop["places"][string]
 
-const account: ShopAccount = {
+const account: ShopVendorAccount = {
     name: "Sample shop",
     logo: null,
     cover: null,
@@ -26,16 +26,21 @@ const account: ShopAccount = {
     address: "",
     followers: 0,
     verified: false,
-    handle: "",
+    fields: {},
 }
 
 const BUILT_IN_SHOP: SimulationShop = {
     id: "tiem-mau",
     name: "Sample shop",
-    accounts: { facebook: account, zalo: account, tiktok: account, google: account, telegram: account },
     places: {},
     bankAccounts: [{ id: "1", bank: "ACB", number: "0000111122", holder: "SAMPLE", connection: "", balance: 0 }],
 }
+
+/** What a shop shows at one vendor when nobody has set it up there, with what is given instead. */
+export const samplePlace = (overrides: Partial<ShopVendorAccount> = {}): ShopVendorAccount => ({
+    ...account,
+    ...overrides,
+})
 
 /** What a vendor is seeded with for the built-in shop, with other bank accounts if they are given. */
 export const sampleOpening = (

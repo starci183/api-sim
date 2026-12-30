@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { SAMPLE_SHOP_COPY, type SimulationVendor } from "@modules/platform/simulation-vendor"
 import { appCredentialSettings } from "@modules/platform/simulation"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { ZALO_ACTIONS } from "./zalo-action.policy"
@@ -25,6 +25,16 @@ export const ZALO_VENDOR: SimulationVendor<ZaloStore> = {
         { key: "signaturePrefix", kind: "toggle", initial: "true" },
     ],
     webhook: ZALO_WEBHOOK,
+    account: {
+        shows: ["logo", "cover", "greeting", "verified", "kind", "description", "followers"],
+        fields: [],
+        sample: {
+            description: SAMPLE_SHOP_COPY.description,
+            greeting: SAMPLE_SHOP_COPY.greeting,
+            followers: 1,
+            verified: true,
+        },
+    },
     routes: [
         ZALO_AUTHORIZE_ROUTE,
         ZALO_TOKEN_ROUTE,

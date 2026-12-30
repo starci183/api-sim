@@ -1,9 +1,8 @@
-export { setupRowId, type SetupWords, appGroup, bankGroup, profileGroups } from "./rows"
+export { setupRowId, type SetupWords, appGroup, bankGroup } from "./rows"
 export {
     choicesOfTarget,
     isTargetRemovable,
     NO_SETUP_VALUES,
-    profileOfRow,
     targetOfRow,
     titleOfTarget,
     type SetupTarget,
@@ -13,5 +12,5 @@ export {
     ownRuleOf,
 } from "./editor"
 export { connectionOf } from "./connection"
-export { declaredGroups } from "./account"
+export { declaredGroups, profileGroups } from "./account"
 export { pictureSentence } from "./refusal"

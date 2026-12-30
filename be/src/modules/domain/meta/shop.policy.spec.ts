@@ -73,7 +73,10 @@ afterEach(stopSimulations)
 describe("two shops at Meta", () => {
     it("answers each token with its own Page, whichever calls first", async () => {
         const { sim } = await build()
-        const other = await sim.openShop({ name: "Second", facebook: { followers: 5, handle: "second.shop" } })
+        const other = await sim.openShop({
+            name: "Second",
+            places: { meta: { followers: 5, fields: { handle: "second.shop" } } },
+        })
 
         const [two, one] = await Promise.all([
             read(other, "/me", { fields: "id,name,followers_count,instagram_business_account" }),

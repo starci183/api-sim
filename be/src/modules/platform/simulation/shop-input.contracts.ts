@@ -1,10 +1,8 @@
-import type { ShopPlace } from "@modules/platform/simulation-vendor"
-
 /** Values by key, as a plain object or as the map a request body is read into. */
 export type ShopKeyed<Value> = Readonly<Record<string, Value>> | ReadonlyMap<string, Value>
 
-/** What a caller gives of the profile at one place; a missing field stays as it is. */
-export interface ShopAccountInput {
+/** What a caller gives of a profile; a missing field stays as it is. */
+export interface ShopProfileInput {
     /** The shown name. */
     readonly name?: string
     /** A picture as a `data:` URL; null takes it away. */
@@ -25,12 +23,10 @@ export interface ShopAccountInput {
     readonly followers?: number
     /** The mark of a verified account. */
     readonly verified?: boolean
-    /** The name in links there. */
-    readonly handle?: string
 }
 
 /** What a caller gives of the account at a vendor that declares the form of one. */
-export interface ShopVendorAccountInput extends Omit<ShopAccountInput, "handle"> {
+export interface ShopVendorAccountInput extends ShopProfileInput {
     /** What the vendor calls the account, by key. */
     readonly fields?: ShopKeyed<string>
 }
@@ -51,10 +47,10 @@ export interface ShopBankAccountInput {
 }
 
 /** What a caller gives of a shop; a missing field stays as it is. */
-export interface ShopInput extends Partial<Record<ShopPlace, ShopAccountInput>> {
-    /** What the simulator calls it; a new shop starts with it as its name at every place. */
+export interface ShopInput {
+    /** What the simulator calls it; a new shop starts with it as its name at every vendor. */
     readonly name?: string
-    /** The accounts at the vendors that declare the form of one; a vendor left out keeps its own. */
+    /** The accounts at the vendors; one left out keeps its own. */
     readonly places?: ShopVendorAccountInputs
     /** The whole list; absent keeps it. */
     readonly bankAccounts?: ReadonlyArray<ShopBankAccountInput>

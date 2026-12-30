@@ -34,12 +34,10 @@ export type {
     SimulationPlace,
 } from "./simulation.contracts"
 export type {
-    ShopPlace,
     ShopProfile,
     ShopVendorAccount,
     ShopVendorFields,
     ShopBankAccount,
-    ShopAccount,
     SimulationShop,
     ShopComment,
     ShopPost,
@@ -54,3 +52,4 @@ export type {
 export { noActionInput } from "./action-input.schema"
 export { type SimulationPicture, PICTURE_MAX_URL_LENGTH, SAMPLE_PICTURE, readPicture } from "./picture.policy"
 export { SEED_NAMES } from "./messages/people.messages"
+export { SAMPLE_SHOP_COPY } from "./messages/shop.messages"

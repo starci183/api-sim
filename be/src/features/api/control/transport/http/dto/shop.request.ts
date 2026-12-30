@@ -67,17 +67,7 @@ export class ShopProfileRequest {
     @ApiPropertyOptional() @IsOptional() @IsBoolean() readonly verified?: boolean
 }
 
-/** What one place shows of the shop. */
-export class ShopAccountRequest extends ShopProfileRequest {
-    /** The name in links, without the `@`. */
-    @ApiPropertyOptional({ maxLength: TEXT_MAX })
-    @IsOptional()
-    @IsString()
-    @MaxLength(TEXT_MAX)
-    readonly handle?: string
-}
-
-/** The account of the shop at a vendor that declares the form of one; `accountForm` of the vendor says what it shows. */
+/** The account of the shop at a vendor; `accountForm` of the vendor says what it shows. */
 export class ShopVendorAccountRequest extends ShopProfileRequest {
     /** What the vendor calls the account, by key. */
     @ApiPropertyOptional({ type: "object", additionalProperties: { type: "string", maxLength: TEXT_MAX } })
@@ -107,39 +97,9 @@ export class ShopBankAccountRequest {
 @ApiExtraModels(ShopVendorAccountRequest)
 /** What to set of a shop; a missing field stays as it is. */
 export class ShopRequest {
-    /** What the simulator calls it; a new shop starts with it as its name at every place. */
+    /** What the simulator calls it; a new shop starts with it as its name at every vendor. */
     @ApiPropertyOptional({ maxLength: TEXT_MAX }) @IsOptional() @IsString() @MaxLength(TEXT_MAX) readonly name?: string
-    /** What the Page and its Instagram shows. */
-    @ApiPropertyOptional({ type: () => ShopAccountRequest })
-    @IsOptional()
-    @ValidateNested()
-    @Type(() => ShopAccountRequest)
-    readonly facebook?: ShopAccountRequest
-    /** What the OA shows. */
-    @ApiPropertyOptional({ type: () => ShopAccountRequest })
-    @IsOptional()
-    @ValidateNested()
-    @Type(() => ShopAccountRequest)
-    readonly zalo?: ShopAccountRequest
-    /** What the TikTok account shows. */
-    @ApiPropertyOptional({ type: () => ShopAccountRequest })
-    @IsOptional()
-    @ValidateNested()
-    @Type(() => ShopAccountRequest)
-    readonly tiktok?: ShopAccountRequest
-    /** What the Google business location shows. */
-    @ApiPropertyOptional({ type: () => ShopAccountRequest })
-    @IsOptional()
-    @ValidateNested()
-    @Type(() => ShopAccountRequest)
-    readonly google?: ShopAccountRequest
-    /** What the Telegram bot shows. */
-    @ApiPropertyOptional({ type: () => ShopAccountRequest })
-    @IsOptional()
-    @ValidateNested()
-    @Type(() => ShopAccountRequest)
-    readonly telegram?: ShopAccountRequest
-    /** The accounts at the vendors that declare the form of one, by vendor id; a vendor left out keeps its own. */
+    /** The accounts at the vendors, by vendor id; a vendor left out keeps its own. */
     @ApiPropertyOptional({
         type: "object",
         additionalProperties: { $ref: "#/components/schemas/ShopVendorAccountRequest" },

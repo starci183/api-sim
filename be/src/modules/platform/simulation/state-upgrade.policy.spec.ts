@@ -1,6 +1,5 @@
 import { Test } from "@nestjs/testing"
 import { storedDelivery, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
-import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { readDocument } from "./state-upgrade.policy"
 
@@ -47,38 +46,6 @@ describe("the saved state", () => {
         }
 
         expect(subject.readDocument(document)).toEqual(document)
-    })
-
-    it("without accounts at the vendors gets an empty list of them, in a loaded world too", async () => {
-        const subject = await build()
-        const { places: _none, ...older } = SAMPLE_SHOP
-        const content = { posts: [], conversations: [], transactions: [] }
-        const document = {
-            version: 2,
-            profiles: [{ id: "p" }],
-            shops: [older],
-            world: { name: "", people: [], shops: [{ shop: older, content }] },
-            vendors: {},
-        }
-
-        expect(subject.readDocument(document)).toMatchObject({
-            shops: [{ places: {} }],
-            secrets: {},
-            world: { shops: [{ shop: { places: {} }, content }] },
-        })
-    })
-
-    it.each([
-        [SEED_NAMES["p-an"], SAMPLE_SHOP.name],
-        ["A name of its own", "A name of its own"],
-    ])("shows the shop at TikTok where %j was kept: %j", async (name, wanted) => {
-        const subject = await build()
-        const { places: _none, ...older } = SAMPLE_SHOP
-        const accounts = { ...older.accounts, tiktok: { ...older.accounts.tiktok, name } }
-        const shops = [{ ...older, accounts }]
-        const document = { version: 2, profiles: [{ id: "p" }], shops, world: null, vendors: {} }
-
-        expect(subject.readDocument(document)?.shops[0]?.accounts.tiktok.name).toBe(wanted)
     })
 
     it.each([

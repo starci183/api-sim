@@ -1,19 +1,8 @@
-import type { ShopPlace } from "./shops"
 import type { VendorId } from "./vendors"
 
 /** A field of a shop's profile that a tab offers. */
 export type ProfileFieldName =
-    | "logo"
-    | "cover"
-    | "name"
-    | "kind"
-    | "description"
-    | "greeting"
-    | "phone"
-    | "address"
-    | "followers"
-    | "verified"
-    | "handle"
+    "logo" | "cover" | "name" | "kind" | "description" | "greeting" | "phone" | "address" | "followers" | "verified"
 
 /** How a field is edited. */
 export type SetupFieldKind = "picture" | "text" | "long" | "number" | "switch"
@@ -30,14 +19,13 @@ export const PROFILE_FIELD_KINDS: Readonly<Record<ProfileFieldName, SetupFieldKi
     address: "text",
     followers: "number",
     verified: "switch",
-    handle: "text",
 }
 
 /** One group of what customers see at a vendor: its heading is `workbench.setup.sections.<id>`. */
 export interface SetupSection {
     readonly id: string
-    readonly place: ShopPlace
-    readonly fields: ReadonlyArray<ProfileFieldName>
+    /** Parts of the profile, and `handle`: the name in links, a value the vendor calls the account by. */
+    readonly fields: ReadonlyArray<ProfileFieldName | "handle">
 }
 
 /**
@@ -49,14 +37,12 @@ export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSectio
     zalo: [
         {
             id: "oa",
-            place: "zalo",
             fields: ["logo", "cover", "name", "greeting", "verified", "kind", "description", "followers"],
         },
     ],
     meta: [
         {
             id: "page",
-            place: "facebook",
             fields: [
                 "logo",
                 "cover",
@@ -70,16 +56,15 @@ export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSectio
                 "greeting",
             ],
         },
-        { id: "instagram", place: "facebook", fields: ["handle"] },
+        { id: "instagram", fields: ["handle"] },
     ],
     tiktok: [
         {
             id: "account",
-            place: "tiktok",
             fields: ["logo", "name", "handle", "description", "followers", "verified"],
         },
     ],
-    google: [{ id: "place", place: "google", fields: ["name", "phone", "address"] }],
+    google: [{ id: "place", fields: ["name", "phone", "address"] }],
     sepay: [],
     // Booking.com has no profile of a shop yet: the engine keeps none for it
     booking: [],
@@ -93,7 +78,7 @@ export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSectio
     sapo: [],
     // a CRM shows its customers nothing: only what connects the app
     dynamics365: [],
-    telegram: [{ id: "bot", place: "telegram", fields: ["logo", "name", "handle"] }],
+    telegram: [{ id: "bot", fields: ["logo", "name", "handle"] }],
     // a hotel shows only the shop's own name at these two
     traveloka: [],
     trip: [],

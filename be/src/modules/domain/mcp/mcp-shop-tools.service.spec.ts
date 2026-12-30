@@ -45,9 +45,9 @@ describe("McpShopToolsService.tools", () => {
     it("changes only what update_shop names, at the shop it names", async () => {
         const { run, shops } = await build()
 
-        await run("update_shop", { shop: "second", zalo: { description: "BETA" } })
+        await run("update_shop", { shop: "second", places: { zalo: { description: "BETA" } } })
 
-        expect(shops.update).toHaveBeenCalledWith("second", { zalo: { description: "BETA" } })
+        expect(shops.update).toHaveBeenCalledWith("second", { places: { zalo: { description: "BETA" } } })
     })
 
     it("only reads a world when asked to check it", async () => {

@@ -93,7 +93,9 @@ describe("two shops at TikTok", () => {
         const { sim } = await build()
         const other = await sim.openShop({
             name: "Second",
-            tiktok: { description: "BETA", verified: true, followers: 7, handle: "second.shop" },
+            places: {
+                tiktok: { description: "BETA", verified: true, followers: 7, fields: { handle: "second.shop" } },
+            },
         })
         const [one, two] = [await connect(sim), await connect(other)]
 

@@ -29,7 +29,14 @@ export const pageById = (state: MetaState, id: string): MetaPage => {
 
 /** What the shop wrote about itself on the Page; a field nobody filled in is absent. */
 const aboutPage = ({ context }: GraphCall): GraphNode["fields"] => {
-    const { logo, cover, description, phone, address, verified } = context.shop.accounts.facebook
+    const {
+        logo = null,
+        cover = null,
+        description = "",
+        phone = "",
+        address = "",
+        verified = false,
+    } = context.place ?? {}
     const url = logo === null ? mediaUrl(context, "avatar-teal") : context.pictureUrl(logo)
     return {
         picture: { data: { is_silhouette: logo === null, url } },

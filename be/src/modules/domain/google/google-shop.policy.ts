@@ -24,7 +24,7 @@ export const googleOwns: Vendor["owns"] = (request, { state, settings }) => {
 }
 
 /** The sample accounts at the built-in shop; anywhere else a person's calendar and Drive start empty at the first sign-in. */
-export const googleOpening: Vendor["seed"] = (now, { shop, content }) =>
+export const googleOpening: Vendor["seed"] = (now, { shop, place, content }) =>
     content === "sample"
         ? googleSeed(now)
         : {
@@ -37,7 +37,7 @@ export const googleOpening: Vendor["seed"] = (now, { shop, content }) =>
               codes: [],
               grants: [],
               tokens: [],
-              locations: [googleShopLocation(shop, content.reviews ?? [])],
+              locations: [googleShopLocation(shop, place, content.reviews ?? [])],
               quotas: [],
           }
 
@@ -46,13 +46,14 @@ const shownPhone = (phone: string): string =>
     phone === "" ? "" : `+${phone.slice(0, 2)} ${phone.slice(2).replaceAll(/\d{3}(?=\d)/g, "$& ")}`
 
 /** Shows the shop as it is now: the title, phone and address of its location. What follows the last comma is the city. */
-export const googleDress: Vendor["dress"] = (state, { accounts: { google } }) => {
-    const comma = google.address.lastIndexOf(",")
+export const googleDress: Vendor["dress"] = (state, shop, place) => {
+    const { name = shop.name, phone = "", address = "" } = place ?? {}
+    const comma = address.lastIndexOf(",")
     const shown = {
-        title: google.name,
-        phone: shownPhone(google.phone),
-        street: (comma === -1 ? google.address : google.address.slice(0, comma)).trim(),
-        city: comma === -1 ? "" : google.address.slice(comma + 1).trim(),
+        title: name,
+        phone: shownPhone(phone),
+        street: (comma === -1 ? address : address.slice(0, comma)).trim(),
+        city: comma === -1 ? "" : address.slice(comma + 1).trim(),
     }
     state.locations.splice(0, state.locations.length, ...state.locations.map((location) => ({ ...location, ...shown })))
 }

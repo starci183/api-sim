@@ -156,8 +156,8 @@ const contentOf = (
           }
 
 /** The data a shop starts with: one Page with Instagram. No webhook field is subscribed yet, as at a new app. */
-export const metaSeed = (now: Date, { shop, content }: Opening): MetaState => {
-    const page = pageOfShop(shop)
+export const metaSeed = (now: Date, { shop, place, content }: Opening): MetaState => {
+    const page = pageOfShop(shop, place)
     return {
         pages: [page],
         ...contentOf(now, page, content),

@@ -20,7 +20,7 @@ const mediaOf = (state: MetaState, page: MetaPage): Array<MetaPost> =>
 export const readAccount = (call: GraphCall, page: MetaPage): object => {
     requirePage(call, page, "instagram_basic")
     const media = () => ({ nodes: mediaOf(call.context.state, page).map((post) => postNode(call, post)) })
-    const { logo, description } = call.context.shop.accounts.facebook
+    const { logo = null, description = "" } = call.context.place ?? {}
     const node: GraphNode = {
         id: page.instagramId,
         fields: {

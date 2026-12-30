@@ -1,7 +1,4 @@
-/** The places a customer meets a shop, each with a profile of its own. */
-export type ShopPlace = "facebook" | "zalo" | "tiktok" | "google" | "telegram"
-
-/** What a customer sees of a shop at one place. */
+/** What a customer sees of a shop at one vendor. */
 export interface ShopProfile {
     /** 1 to 60 characters. */
     readonly name: string
@@ -41,12 +38,6 @@ export interface ShopBankAccount {
     readonly balance: number
 }
 
-/** The profile of a shop at one place, set up there by itself. */
-export interface ShopAccount extends ShopProfile {
-    /** The Instagram, TikTok or Telegram bot name in links, without `@`; empty at a place that has none. */
-    readonly handle: string
-}
-
 /** What a vendor calls the account of a shop, by the key the vendor gives it: a property id, a shop domain, a company code. */
 export interface ShopVendorFields {
     readonly [key: string]: string
@@ -63,14 +54,12 @@ export interface ShopVendorAccounts {
     readonly [vendor: string]: ShopVendorAccount
 }
 
-/** One invented shop: what each place shows of it, and where it is paid. No place takes a value from another. */
+/** One invented shop: what each vendor shows of it, and where it is paid. No vendor takes a value from another. */
 export interface SimulationShop {
     /** Its key, which the vendors' ids are made from. */
     readonly id: string
     /** What the simulator calls it in its own lists; no customer sees it. */
     readonly name: string
-    /** The profile at each place. */
-    readonly accounts: Readonly<Record<ShopPlace, ShopAccount>>
     /** Its account at every vendor that declares the form of one. */
     readonly places: ShopVendorAccounts
     /** Where it is paid, at least one. */

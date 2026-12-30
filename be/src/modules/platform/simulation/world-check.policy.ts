@@ -8,7 +8,6 @@ import {
     unshownFields,
     type AccountVendor,
 } from "./shop-places.policy"
-import { SHOP_PLACES } from "./shop.policy"
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { problem, type WorldProblem } from "./world-problem.policy"
 import { worldTime } from "./world-time.policy"
@@ -74,7 +73,6 @@ const pictureProblems = (file: WorldFile): Problems =>
 const profileProblems = (at: string, shop: WorldFileShop, known: Known): Problems =>
     [
         { path: at, own: shop },
-        ...SHOP_PLACES.map((place) => ({ path: `${at}.${place}`, own: shop[place] ?? {} })),
         ...Object.entries(shop.places ?? {}).map(([id, own]) => ({ path: `${at}.places.${id}`, own })),
     ].flatMap(({ path, own }) => [
         ...pictureProblem(`${path}.logo`, own.logo, known),

@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import { sampleOpening } from "@tests/fixtures/builders/simulation.builder"
+import { sampleOpening, samplePlace } from "@tests/fixtures/builders/simulation.builder"
 import { zaloSeed } from "./zalo-seed.policy"
 
 const SUBJECT: unique symbol = Symbol("zalo.seed.policy")
@@ -55,12 +55,11 @@ describe("the Zalo sample data", () => {
     it("names the shop in the account and in each template, and gives another shop an account id of its own", async () => {
         const subject = await build()
         const { shop, part } = sampleOpening()
-        const accounts = { ...shop.accounts, zalo: { ...shop.accounts.zalo, name: "Second" } }
         const content = { posts: [], conversations: [], transactions: [] }
 
         const state = subject.zaloSeed(new Date("2026-01-15T03:00:00.000Z"), {
-            shop: { ...shop, id: "second", accounts },
-            place: null,
+            shop: { ...shop, id: "second" },
+            place: samplePlace({ name: "Second" }),
             part,
             content,
         })

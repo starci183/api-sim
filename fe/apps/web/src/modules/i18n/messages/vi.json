@@ -3592,7 +3592,8 @@
             "hint": "Chỉ hiện ở Preview"
           },
           "handle": {
-            "title": "Tên người dùng"
+            "title": "Tên người dùng",
+            "refusal": "Tên người dùng gồm 2 đến 30 ký tự: chữ cái, chữ số, dấu chấm hoặc dấu gạch dưới."
           }
         },
         "tiktok": {
@@ -3604,7 +3605,8 @@
             "title": "Tên"
           },
           "handle": {
-            "title": "TikTok ID"
+            "title": "TikTok ID",
+            "refusal": "TikTok ID gồm 2 đến 30 ký tự: chữ cái, chữ số, dấu chấm hoặc dấu gạch dưới."
           },
           "description": {
             "title": "Tiểu sử"
@@ -3638,7 +3640,8 @@
           },
           "handle": {
             "title": "Tên người dùng",
-            "hint": "Kết thúc bằng bot"
+            "hint": "Kết thúc bằng bot",
+            "refusal": "Tên người dùng gồm 2 đến 30 ký tự: chữ cái, chữ số, dấu chấm hoặc dấu gạch dưới."
           }
         },
         "booking": {

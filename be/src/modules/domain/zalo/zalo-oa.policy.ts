@@ -19,12 +19,12 @@ const dayOf = (at: string): string =>
 const queryOf = (request: SimulationRequest) => parsedText(request.query.get("data") ?? "{}", zaloUserQuerySchema)
 
 /** The followers the shop says it has, moved by those who came and went since. */
-const followerCount = ({ shop, state }: SimulationContext<ZaloStore>): number =>
-    Math.max(0, shop.accounts.zalo.followers - state.followersAtStart) + followers(state).length
+const followerCount = ({ place, state }: SimulationContext<ZaloStore>): number =>
+    Math.max(0, (place?.followers ?? 0) - state.followersAtStart) + followers(state).length
 
 const account = zaloRoute("GET", "/v2.0/oa/getoa", (_, context) => {
-    const { shop, state } = context
-    const { kind, logo, cover, verified } = shop.accounts.zalo
+    const { shop, place, state } = context
+    const { kind = "", logo = null, cover = null, verified = false } = place ?? {}
     return zaloOk({
         oa_id: state.account.id,
         name: state.account.name,

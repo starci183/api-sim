@@ -18,7 +18,11 @@ const build = async () => {
 }
 
 const NOW = new Date("2026-01-15T03:00:00.000Z")
-const VENDOR = simulationVendor({ chatPlaces: ["zalo"], postPlaces: ["facebook", "instagram"] })
+const VENDOR = simulationVendor({
+    chatPlaces: ["zalo"],
+    postPlaces: ["facebook", "instagram"],
+    account: { shows: ["logo"], fields: [] },
+})
 
 const problemsOf = async (change: object, ofSecond: object = {}): Promise<Array<string>> => {
     const { fileProblems: check } = await build()
@@ -56,7 +60,7 @@ describe("what one part of a world file says of another", () => {
 
     it.each([
         [{ cover: "red" }, "shops[1].cover no-picture"],
-        [{ zalo: { logo: "red" } }, "shops[1].zalo.logo no-picture"],
+        [{ places: { sample: { logo: "red" } } }, "shops[1].places.sample.logo no-picture"],
         [{ phone: "12" }, "shops[1].phone phone"],
         [{ bankAccounts: [{ bank: "ACB", number: "0000555501" }] }, "shops[1].bankAccounts[0].number double"],
         [{ posts: [{ on: "facebook", text: " ", at: "-1d" }] }, "shops[1].posts[0] empty"],

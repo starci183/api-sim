@@ -36,9 +36,10 @@ export const openAccountOf = (context: SimulationContext<TiktokState>, profileId
 }
 
 /** Shows the shop as it is now on its own account; the accounts of people stay. */
-export const tiktokDress = (state: TiktokState, shop: Shop): void => {
+export const tiktokDress = (state: TiktokState, shop: Shop, place: SimulationContext<TiktokState>["place"]): void => {
     const profileId = shop.id === SAMPLE_SHOP.id ? SAMPLE_SHOP.profileId : `shop:${shop.id}`
-    const { name, logo, verified, handle, description, followers } = shop.accounts.tiktok
+    const { name = shop.name, logo = null, verified = false, description = "", followers = 0 } = place ?? {}
+    const handle = place?.fields.handle ?? ""
     const old = state.accounts.find((account) => account.profileId === profileId)
     const account: TiktokAccount = {
         ...(old ?? emptyAccount(profileId, shop.id)),

@@ -1,4 +1,4 @@
-import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { SAMPLE_SHOP_COPY, type SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { GOOGLE_ACTIONS } from "./google-action.policy"
 import { googleNotFound, googleServerError, googleStatus, googleUnauthorized } from "./google-answer.policy"
@@ -35,6 +35,11 @@ export const GOOGLE_VENDOR: SimulationVendor<GoogleState> = {
         { key: "clientSecret", kind: "secret", initial: { prefix: "sim_gs_", hex: 32 } },
     ],
     webhook: GOOGLE_WEBHOOK,
+    account: {
+        shows: ["logo", "cover", "kind", "description", "phone", "address"],
+        fields: [],
+        sample: { kind: SAMPLE_SHOP_COPY.kind, phone: "84900000001", address: SAMPLE_SHOP_COPY.address },
+    },
     routes: [
         GOOGLE_AUTHORIZE_ROUTE,
         ...GOOGLE_TOKEN_ROUTES,

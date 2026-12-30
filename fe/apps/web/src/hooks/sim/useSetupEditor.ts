@@ -20,7 +20,6 @@ import {
     NO_SETUP_VALUES,
     ownRuleOf,
     pictureSentence,
-    profileOfRow,
     targetOfRow,
     titleOfTarget,
     type SetupTarget,
@@ -97,20 +96,6 @@ const saveField = async (
     )
 }
 
-/** A target that may hold a picture. */
-type PictureTarget = Extract<SetupTarget, Record<"kind", "profile" | "shown">>
-
-/** Saves a picture, or takes it away, where the open target says it stands. */
-const savePicture = (
-    write: SetupWrite,
-    target: PictureTarget,
-    picture: string | null,
-    refused?: (message: string) => void,
-): Promise<boolean> =>
-    target.kind === "profile"
-        ? write.profile(target.place, target.field, picture, refused)
-        : write.declared({ [target.field]: picture }, refused)
-
 /** Opens, checks and saves the one value a row names. */
 export const useSetupEditor = (
     vendor: VendorId,
@@ -124,7 +109,7 @@ export const useSetupEditor = (
     const [target, setTarget] = useState<SetupTarget | null>(null)
     const [start, setStart] = useState<SetupValues>(NO_SETUP_VALUES)
     const [fault, setFault] = useState("")
-    const field = target?.kind === "profile" || target?.kind === "shown" ? target.field : (target?.kind ?? "")
+    const field = target?.kind === "shown" ? target.field : (target?.kind ?? "")
     const form = useSetupFieldForm(field, start, ownRuleOf(words, target))
     const typed = useWatch({ control: form.control })
     const { errors } = form.formState
@@ -146,11 +131,11 @@ export const useSetupEditor = (
         return true
     }
     const sendPicture = async (file: File): Promise<void> => {
-        if (target?.kind !== "profile" && target?.kind !== "shown") return
+        if (target?.kind !== "shown") return
         const wrong = pictureFault(file)
         if (wrong !== null) return setFault(t(wrong === "type" ? "pictureType" : "pictureSize"))
         const refuse = (message: string): void => setFault(pictureSentence(message, t))
-        await closeWhen(savePicture(write, target, await readAsDataUrl(file), refuse))
+        await closeWhen(write.declared({ [target.field]: await readAsDataUrl(file) }, refuse))
     }
     const editorOf = (held: SetupTarget): OpenEditor => ({
         ...titleOfTarget(words, held),
@@ -167,9 +152,7 @@ export const useSetupEditor = (
         toggle: (id, isOn) => {
             const [kind, name = ""] = id.split(":")
             if (kind === "shown") return void write.declared({ [name]: isOn })
-            const profile = profileOfRow(id)
-            if (profile !== null) void write.profile(profile.place, profile.field, isOn)
-            else void write.setting(id.split(":")[1] ?? "", String(isOn))
+            void write.setting(name, String(isOn))
         },
         change: (key, value) => {
             setFault("")
@@ -177,9 +160,7 @@ export const useSetupEditor = (
         },
         file: (file) => void sendPicture(file),
         remove: () => {
-            if (target?.kind === "profile" || target?.kind === "shown") {
-                void closeWhen(savePicture(write, target, null))
-            }
+            if (target?.kind === "shown") void closeWhen(write.declared({ [target.field]: null }))
             if (target?.kind === "bank") void closeWhen(write.removeBank(target.id))
             if (target?.kind === "field") void closeWhen(write.declared({ fields: { [target.field.key]: "" } }))
         },

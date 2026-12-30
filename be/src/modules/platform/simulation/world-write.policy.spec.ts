@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { SAMPLE_ACCOUNT, samplePlace } from "@tests/fixtures/builders/simulation.builder"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { joinedReport, writeWorld } from "./world-write.policy"
 
@@ -22,7 +23,7 @@ const NOW = new Date("2026-01-15T03:00:00.000Z")
 const PERSON = { id: "p-an", name: "An", email: "an@example.test", phone: "84900000001", color: "teal" }
 
 describe("a world written as a file", () => {
-    it("holds what each place shows beyond the plain name, and the balance before the first transfer", async () => {
+    it("holds what each vendor shows beyond the plain name, and the balance before the first transfer", async () => {
         const { writeWorld: write, joinedReport: join } = await build()
         const transfer = {
             accountId: "1",
@@ -31,21 +32,23 @@ describe("a world written as a file", () => {
             content: "a",
             at: "2026-01-14T00:00:00Z",
         }
+        const fields = { propertyId: "100001", code: "sample-code" }
+        const place = samplePlace({ name: SAMPLE_SHOP.name, address: "1 Road", fields })
         const report = join([{ transactions: [transfer], balances: { "1": 5_000_200 } }, { posts: [] }])
 
         const file = write({
             name: "",
             people: [PERSON],
-            shops: [{ shop: SAMPLE_SHOP, report }],
-            vendors: [],
+            shops: [{ shop: { ...SAMPLE_SHOP, places: { sample: place } }, report }],
+            vendors: [{ id: "sample", title: "Sample", form: SAMPLE_ACCOUNT }],
             pictures: {},
             nameOf: () => undefined,
             now: NOW,
         })
 
         const [shop] = file.shops
-        expect(shop?.zalo).toMatchObject({ followers: 1, verified: true })
-        expect(shop?.zalo?.name).toBeUndefined()
+        expect(shop?.places?.sample).toMatchObject({ address: "1 Road" })
+        expect(shop?.places?.sample?.name).toBeUndefined()
         expect(shop?.bankAccounts?.map(({ id, balance }) => [id, balance])).toEqual([
             ["1", 5_000_000],
             ["2", 1_200_000],

@@ -97,15 +97,15 @@ const oldChat = ({ personId, messages }: OldConversation, shopId: string): ZaloC
 })
 
 /** Shows the shop as it is now: the account and the templates that name it. */
-export const zaloDress = (state: ZaloStore, { id, accounts }: Shop): void => {
-    const { name, description } = accounts.zalo
+export const zaloDress = (state: ZaloStore, { id, name: shopName }: Shop, place: Opening["place"]): void => {
+    const { name = shopName, description = "" } = place ?? {}
     const oaId = id === ZALO_SAMPLE_SHOP ? ZALO_OA_ID : `4${numberFrom(OA_DIGITS, "zalo-oa", id)}`
     state.account = { id: oaId, name, description }
     state.templates = templatesOf(name)
 }
 
 /** The data a shop starts with: its conversations and three templates. No app is connected. */
-export const zaloSeed = (now: Date, { shop, content }: Opening): ZaloStore => {
+export const zaloSeed = (now: Date, { shop, place, content }: Opening): ZaloStore => {
     const conversations =
         content === "sample"
             ? [sampleChat(now, shop.id)]
@@ -122,6 +122,6 @@ export const zaloSeed = (now: Date, { shop, content }: Opening): ZaloStore => {
         uploads: [],
         followersAtStart: conversations.length,
     }
-    zaloDress(state, shop)
+    zaloDress(state, shop, place)
     return state
 }

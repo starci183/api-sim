@@ -20,6 +20,7 @@ describe("the door of a shop's accounts at vendors", () => {
         const unknown = await make({ nobody: { name: "Hotel", fields: { propertyId: "222222" } } })
         const shapeless = await make({ nobody: { name: 3 } })
         const foreign = await make({ nobody: { handle: "x" } })
+        const old = await api.post("/_sim/shops", { name: "Second", accounts: {}, zalo: { name: "Old" } })
         const list = await api.get("/_sim/shops")
         const sessions = await world.db.core.count("IdentitySessionEntity")
 
@@ -30,7 +31,8 @@ describe("the door of a shop's accounts at vendors", () => {
         })
         expect([shapeless.status, foreign.status]).toEqual([400, 400])
         expect(shapeless.body).not.toMatchObject({ code: "SIMULATION_INPUT_INVALID" })
-        expect(list.body).toHaveLength(1)
+        expect([old.status, list.body]).toEqual([400, expect.objectContaining({ length: 1 })])
+        expect(JSON.stringify(old.body)).toMatch(/(?=.*accounts)(?=.*zalo)/)
         expect(sessions).toBe(1)
     })
 })

@@ -28,10 +28,6 @@ export const useSetupRows = (
     const words: SetupWords = {
         vendor,
         t,
-        profileHint: (field) => {
-            const key = `fields.${vendor}.${field}.hint`
-            return t.has(key) ? t(key) : ""
-        },
         followers: (count) => format.number(count),
         labelOf: (name) => {
             const own = `fields.${vendor}.${name}.title`
@@ -57,8 +53,10 @@ export const useSetupRows = (
             (field.choices ?? []).map((id) => ({ id, label: nameIn(`choices.${field.key}.${id}`, id) })),
     }
     if (shop === undefined || view === undefined) return { groups: [], words }
-    if (view.accountForm !== null) return { groups: declaredGroups(words, shop, view), words }
+    const sections = SETUP_SECTIONS[vendor]
+    // a vendor the web sets out no groups for has its tab drawn from the form it declares
+    if (sections.length === 0 && view.accountForm !== null) return { groups: declaredGroups(words, shop, view), words }
     const banks = vendor === "sepay" ? [bankGroup(words, shop)] : []
-    const groups = [...profileGroups(words, SETUP_SECTIONS[vendor], shop), ...banks, appGroup(words, shop, view)]
+    const groups = [...profileGroups(words, sections, shop, view), ...banks, appGroup(words, shop, view)]
     return { groups, words }
 }

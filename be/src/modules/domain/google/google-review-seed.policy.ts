@@ -92,13 +92,17 @@ const oldReviews = (shopId: string, told: OldReviews): Array<GoogleReview> => {
 }
 
 /** The location of a shop that is not the sample; it belongs to whoever signs in at the shop's app. */
-export const googleShopLocation = (shop: Opening["shop"], reviews: OldReviews): GoogleLocation => ({
+export const googleShopLocation = (
+    shop: Opening["shop"],
+    place: Opening["place"],
+    reviews: OldReviews,
+): GoogleLocation => ({
     id:
         shop.id === GOOGLE_SAMPLE_SHOP
             ? GOOGLE_LOCATION_ID
             : `1${numberFrom(LOCATION_DIGITS, "google-location", shop.id)}`,
     profileId: null,
-    title: shop.accounts.google.name,
+    title: place?.name ?? shop.name,
     phone: "",
     street: "",
     city: "",

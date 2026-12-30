@@ -190,7 +190,8 @@ describe("the business location of a shop", () => {
 
     it("shows what the shop is called at Google, its phone and its address", async () => {
         const { sim, shops } = await build()
-        await shops.update(sim.shop, { google: { name: "New name", phone: "0900000009", address: "1 Road, Town" } })
+        const google = { name: "New name", phone: "0900000009", address: "1 Road, Town" }
+        await shops.update(sim.shop, { places: { google } })
 
         const { locations, reviews } = await business(sim)
 

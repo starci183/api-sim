@@ -1,36 +1,18 @@
 import { isRecord } from "@modules/platform/primitives"
 import { SAMPLE_SHOP } from "./shop.policy"
-import { SEED_NAMES, type SimulationShop } from "@modules/platform/simulation-vendor"
 import type {
-    LoadedWorld,
     StoredDelivery,
     StoredSecrets,
     StoreDocument,
     VendorConnections,
     VendorRecord,
-    WorldShop,
 } from "./simulation-runtime.contracts"
 
 /** A document, or null when the value is none this release can read. */
 export type StateDocument = StoreDocument | null
 
-/** A saved shop; the accounts at vendors are missing in one saved before there were any. */
-type SavedShop = Omit<SimulationShop, "places"> & Partial<Pick<SimulationShop, "places">>
-
-/** What a file told of such a shop. */
-interface SavedWorldShop extends Omit<WorldShop, "shop"> {
-    readonly shop: SavedShop
-}
-
-/** A loaded world with such shops. */
-interface SavedWorld extends Omit<LoadedWorld, "shops"> {
-    readonly shops: ReadonlyArray<SavedWorldShop>
-}
-
 /** The saved form with shops. */
-interface SavedDocument extends Omit<StoreDocument, "shops" | "world" | "secrets"> {
-    readonly shops: ReadonlyArray<SavedShop>
-    readonly world: SavedWorld | null
+interface SavedDocument extends Omit<StoreDocument, "secrets"> {
     /** Missing in one saved before an account could hold a secret. */
     readonly secrets?: StoredSecrets
 }
@@ -96,30 +78,7 @@ const withShops = (old: OneShopDocument): StoreDocument => ({
     ),
 })
 
-/** The name the built-in shop had at TikTok before it carried its own: that of a played customer. */
-const OLD_TIKTOK_NAME: string = SEED_NAMES["p-an"]
-
-/**
- * The saved shop as this release holds it. One from before the vendors declared accounts has none; it may still have the
- * customer's name at TikTok too, which a name somebody chose since is not taken for.
- */
-const withoutGap = (shop: SavedShop): SimulationShop => {
-    const { accounts, places } = shop
-    if (places) return { ...shop, places }
-    const isOld = shop.id === SAMPLE_SHOP.id && accounts.tiktok.name === OLD_TIKTOK_NAME
-    const tiktok = isOld ? { ...accounts.tiktok, name: SAMPLE_SHOP.accounts.tiktok.name } : accounts.tiktok
-    return { ...shop, accounts: { ...accounts, tiktok }, places: {} }
-}
-
-const filled = (document: SavedDocument): StoreDocument => ({
-    ...document,
-    secrets: document.secrets ?? {},
-    shops: document.shops.map((shop) => withoutGap(shop)),
-    world: document.world && {
-        ...document.world,
-        shops: document.world.shops.map((told) => ({ ...told, shop: withoutGap(told.shop) })),
-    },
-})
+const filled = (document: SavedDocument): StoreDocument => ({ ...document, secrets: document.secrets ?? {} })
 
 /** The saved value as this release holds it; the form before shops is turned into the present one. */
 export const readDocument = (value: unknown): StateDocument => {

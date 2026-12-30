@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import { SAMPLE_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
+import { SAMPLE_ACCOUNT, samplePlace, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 import { SimulationError } from "./errors/simulation.error"
 import type { ShopVendorAccountInputs } from "./shop-input.contracts"
 import { newShop } from "./shop-input.policy"
@@ -19,7 +19,7 @@ const NO_PICTURES = new Map<string, string>()
 
 const VENDORS = [simulationVendor({ account: SAMPLE_ACCOUNT }), simulationVendor({ id: "plain" })]
 
-const SECOND = newShop("second", { name: "Second" }, NO_PICTURES)
+const SECOND = newShop("second", { name: "Second" })
 
 const build = async () => {
     const moduleRef = await Test.createTestingModule({
@@ -54,7 +54,7 @@ describe("the account of a shop at a vendor that declares one", () => {
 
     it("keeps what it has and adds a field the vendor asks for since", async () => {
         const subject = await build()
-        const place = { ...SECOND.accounts.zalo, name: "Own name", fields: { propertyId: "777777" } }
+        const place = samplePlace({ name: "Own name", fields: { propertyId: "777777" } })
 
         const { places } = subject.withPlaces(VENDORS, { ...SECOND, places: { sample: place } })
 
@@ -76,7 +76,6 @@ describe("what somebody gives of a shop's account", () => {
             name: "Hotel name",
             fields: { propertyId: "333333", code: "code-second" },
         })
-        expect(changed.accounts).toEqual(SECOND.accounts)
         expect(changed.name).toBe("Second")
     })
 

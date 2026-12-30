@@ -1,17 +1,13 @@
 import { phoneOf } from "./profile.policy"
-import type { ShopAccount, ShopBankAccount, ShopProfile, SimulationShop } from "@modules/platform/simulation-vendor"
-import type { ShopAccountInput, ShopBankAccountInput, ShopInput, ShopKeyed } from "./shop-input.contracts"
+import type { ShopBankAccount, ShopProfile, SimulationShop } from "@modules/platform/simulation-vendor"
+import type { ShopBankAccountInput, ShopInput, ShopKeyed, ShopProfileInput } from "./shop-input.contracts"
 import {
-    accountsOf,
     holderOf,
     madeBankAccount,
-    plainAccount,
     SHOP_BANK_ACCOUNTS_MAX,
     SHOP_BANK_NUMBER,
     SHOP_BANKS,
     SHOP_FOLLOWERS_MAX,
-    SHOP_HANDLE,
-    SHOP_PLACES,
     SHOP_TEXT_MAX,
     type ShopTextField,
 } from "./shop.policy"
@@ -34,12 +30,6 @@ const followersOf = (value: number): number => {
     return value
 }
 
-const handleOf = (value: string): string => {
-    if (!SHOP_HANDLE.test(value))
-        throw simulationInputError("The name in links must have 2 to 30 letters, digits, dots or underscores.")
-    return value
-}
-
 /** The phone of a shop: empty, or a Vietnamese number. */
 export const shopPhone = (value: string): string => (value.trim() === "" ? "" : phoneOf(value))
 
@@ -50,7 +40,7 @@ const pictureOf = (value: string | null | undefined, current: string | null, kep
 }
 
 /** The profile after an input: what is given is checked and replaced, the rest stays. */
-export const withProfile = (current: ShopProfile, input: ShopAccountInput, kept: KeptPictures): ShopProfile => ({
+export const withProfile = (current: ShopProfile, input: ShopProfileInput, kept: KeptPictures): ShopProfile => ({
     name: input.name === undefined ? current.name : textOf("name", input.name),
     logo: pictureOf(input.logo, current.logo, kept),
     cover: pictureOf(input.cover, current.cover, kept),
@@ -61,11 +51,6 @@ export const withProfile = (current: ShopProfile, input: ShopAccountInput, kept:
     address: input.address === undefined ? current.address : textOf("address", input.address),
     followers: input.followers === undefined ? current.followers : followersOf(input.followers),
     verified: input.verified ?? current.verified,
-})
-
-const withAccount = (current: ShopAccount, input: ShopAccountInput, kept: KeptPictures): ShopAccount => ({
-    ...withProfile(current, input, kept),
-    handle: input.handle === undefined ? current.handle : handleOf(input.handle),
 })
 
 /** One account of the list; a new one has a connection of its own, unless it takes the place of the shop's first. */
@@ -110,30 +95,28 @@ export const entriesOf = <Value>(given: ShopKeyed<Value>): ReadonlyArray<[string
 
 /** Every picture an input brings, as its `data:` URL. */
 export const inputPictures = (input: ShopInput): Array<string> =>
-    [...SHOP_PLACES.map((place) => input[place]), ...entriesOf(input.places ?? {}).map(([, account]) => account)]
-        .flatMap((account) => [account?.logo, account?.cover])
+    entriesOf(input.places ?? {})
+        .flatMap(([, account]) => [account.logo, account.cover])
         .filter((picture): picture is string => typeof picture === "string")
 
-/** The shop after `input`: what is given is checked and replaced at that place alone, the rest stays. */
-export const withShopInput = (current: SimulationShop, input: ShopInput, kept: KeptPictures): SimulationShop => {
+/** The shop after `input`: what is given is checked and replaced, the rest stays; its accounts are changed by their vendors' forms. */
+export const withShopInput = (current: SimulationShop, input: ShopInput): SimulationShop => {
     const named = { ...current, name: input.name === undefined ? current.name : textOf("name", input.name) }
     return {
         ...named,
-        accounts: accountsOf((place) => withAccount(current.accounts[place], input[place] ?? {}, kept)),
         bankAccounts:
             input.bankAccounts === undefined ? current.bankAccounts : bankAccountsOf(named, input.bankAccounts),
     }
 }
 
-/** A new shop: the name is required and stands at every place, the rest is empty until somebody sets it. */
-export const newShop = (id: string, input: ShopInput, kept: KeptPictures): SimulationShop => {
+/** A new shop: the name is required and stands at every vendor, the rest is empty until somebody sets it. */
+export const newShop = (id: string, input: ShopInput): SimulationShop => {
     const name = textOf("name", input.name ?? "")
     const start: SimulationShop = {
         id,
         name,
-        accounts: accountsOf((place) => plainAccount(id, place, name)),
         places: {},
         bankAccounts: [madeBankAccount(id, name)],
     }
-    return withShopInput(start, input, kept)
+    return withShopInput(start, input)
 }

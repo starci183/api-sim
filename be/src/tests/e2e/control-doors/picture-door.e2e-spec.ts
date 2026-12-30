@@ -13,14 +13,14 @@ interface ShownAccount {
     readonly logo: string
 }
 
-/** The places of a new shop. */
+/** The accounts of a new shop. */
 interface ShownAccounts {
     readonly zalo: ShownAccount
 }
 
 /** A new shop. */
 interface MadeShop {
-    readonly accounts: ShownAccounts
+    readonly places: ShownAccounts
 }
 
 describe("the door of the pictures", () => {
@@ -38,8 +38,8 @@ describe("the door of the pictures", () => {
 
     it("shows a kept picture to anybody who has its address, as a picture and nothing else", async () => {
         const { api, token } = await signedIn()
-        const made = await api.post<MadeShop>("/_sim/shops", { name: "Second", zalo: { logo: pngUrl() } })
-        const { logo } = made.body.accounts.zalo
+        const made = await api.post<MadeShop>("/_sim/shops", { name: "Second", places: { zalo: { logo: pngUrl() } } })
+        const { logo } = made.body.places.zalo
 
         const open = await world.apps.api.api.get(`/_sim/pictures/${logo}`)
         const sessions = await world.db.core.count("IdentitySessionEntity")
@@ -73,7 +73,7 @@ describe("the door of the pictures", () => {
         const id = "0".repeat(32)
 
         const answers = await Promise.all([
-            api.post("/_sim/shops", { name: "Second", zalo: { logo: pngUrl() } }, FROM_SCREENS),
+            api.post("/_sim/shops", { name: "Second", places: { zalo: { logo: pngUrl() } } }, FROM_SCREENS),
             api.post("/_sim/reset", {}, FROM_SCREENS),
             api.delete("/_sim/shops/tiem-mau", FROM_SCREENS),
             api.post("/_sim/world", {}, FROM_SCREENS),

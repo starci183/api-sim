@@ -45,7 +45,7 @@ export class ControlShopService {
         // Read after the pictures are kept: another call may have changed the shops meanwhile.
         const shops = this.store.shops()
         if (shops.length >= SHOPS_MAX) throw simulationInputError(`There can be at most ${SHOPS_MAX} shops.`)
-        const shop = this.distinct(this.placed(newShop(`s-${this.hex.of(ID_HEX)}`, input, kept), input, kept))
+        const shop = this.distinct(this.placed(newShop(`s-${this.hex.of(ID_HEX)}`, input), input, kept))
         shops.push(shop)
         this.store.keepSecrets(shop.id, givenSecrets(this.registry.all(), input.places))
         const settled = this.settled("POST", "/_sim/shops", shop)
@@ -53,12 +53,12 @@ export class ControlShopService {
         return settled
     }
 
-    /** Changes the given fields of one; what one place shows changes at no other. */
+    /** Changes the given fields of one; what one vendor shows changes at no other. */
     async update(id: string, input: ShopInput): Promise<ShownShop> {
         this.store.shop(id)
         const kept = await this.kept(input)
         const shops = this.store.shops()
-        const changed = this.distinct(this.placed(withShopInput(this.store.shop(id), input, kept), input, kept))
+        const changed = this.distinct(this.placed(withShopInput(this.store.shop(id), input), input, kept))
         shops.splice(
             shops.findIndex((shop) => shop.id === id),
             1,
@@ -107,7 +107,7 @@ export class ControlShopService {
         return new Map(read.map(({ url }, index) => [url, ids[index] ?? ""]))
     }
 
-    /** The shop with its accounts at the vendors that declare the form of one. */
+    /** The shop with its accounts at the vendors. */
     private placed(shop: SimulationShop, input: ShopInput, kept: KeptPictures): SimulationShop {
         return withPlacesInput(this.registry.all(), shop, input.places, kept)
     }

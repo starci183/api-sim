@@ -1,10 +1,11 @@
 import { META_COPY } from "./messages/meta.messages"
-import type {
-    SimulationContext,
-    SimulationRequest,
-    SimulationResponse,
-    SimulationRoute,
-    SimulationVendor,
+import {
+    SAMPLE_SHOP_COPY,
+    type SimulationContext,
+    type SimulationRequest,
+    type SimulationResponse,
+    type SimulationRoute,
+    type SimulationVendor,
 } from "@modules/platform/simulation-vendor"
 import { isDomainError } from "@modules/platform/errors"
 import { META_ACTIONS } from "./actions.policy"
@@ -119,6 +120,9 @@ const ROUTES: ReadonlyArray<SimulationRoute<MetaState>> = [
     })),
 ]
 
+const HANDLE: RegExp = /^[A-Za-z0-9][A-Za-z0-9._]{1,29}$/
+const HANDLE_REFUSAL = "The name in links must have 2 to 30 letters, digits, dots or underscores."
+
 /** Facebook, Messenger and Instagram: the Graph API, its webhooks and what a person does at its screens. */
 export const META_VENDOR: SimulationVendor<MetaState> = {
     id: "meta",
@@ -139,6 +143,20 @@ export const META_VENDOR: SimulationVendor<MetaState> = {
         { key: "instagramCommentId", kind: "choice", choices: ["id", "comment_id"], initial: "id" },
     ],
     webhook: META_WEBHOOK,
+    // one account stands for the Page and its Instagram; `handle` is the Instagram name
+    account: {
+        shows: ["logo", "cover", "kind", "description", "greeting", "phone", "address", "followers", "verified"],
+        fields: [
+            {
+                key: "handle",
+                pattern: HANDLE,
+                refusal: HANDLE_REFUSAL,
+                initial: "tiem.mau",
+                initialElsewhere: (shopId) => shopId.replaceAll("-", "."),
+            },
+        ],
+        sample: { kind: SAMPLE_SHOP_COPY.kind, greeting: SAMPLE_SHOP_COPY.greeting, followers: 128 },
+    },
     routes: ROUTES,
     actions: META_ACTIONS,
     seed: metaSeed,

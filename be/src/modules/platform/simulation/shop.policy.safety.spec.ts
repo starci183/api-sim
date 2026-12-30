@@ -1,5 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 import { pngUrl } from "@tests/fixtures/builders/world.builder"
 import { ControlSetupService } from "./control-setup.service"
@@ -14,10 +15,18 @@ const SUBJECT: unique symbol = Symbol("simulation.shop.safety")
 const invalid = { code: SimulationErrorCode.InputInvalid }
 const missing = { code: SimulationErrorCode.NotFound }
 
+/** What both vendors show of a shop, and what the built-in one shows at first. */
+const ACCOUNT: NonNullable<SimulationVendor["account"]> = {
+    shows: ["logo", "greeting", "phone", "followers", "verified"],
+    fields: [],
+    sample: { verified: true },
+}
+
 const build = async () => {
-    const served = simulationVendor()
+    const served = simulationVendor({ account: ACCOUNT })
+    const vendors = [served, simulationVendor({ id: "other", title: "Other", portOffset: 1, account: ACCOUNT })]
     const moduleRef = await Test.createTestingModule({
-        providers: [{ provide: SUBJECT, useFactory: () => served }, ...simulationProviders(served)],
+        providers: [{ provide: SUBJECT, useFactory: () => served }, ...simulationProviders(served, { vendors })],
     }).compile()
     return {
         shops: moduleRef.get(ControlShopService),
@@ -30,29 +39,29 @@ describe("the shops", () => {
     it("starts with the built-in shop", async () => {
         const { shops } = await build()
 
-        await expect(shops.list()).resolves.toMatchObject([{ id: "tiem-mau", accounts: { zalo: { verified: true } } }])
+        await expect(shops.list()).resolves.toMatchObject([{ id: "tiem-mau", places: { sample: { verified: true } } }])
     })
 
     it("adds a shop with keys of its own and nothing in it", async () => {
         const { shops, view } = await build()
 
-        const shop = await shops.create({ name: "Second", zalo: { greeting: "Hello" } })
+        const shop = await shops.create({ name: "Second", places: { sample: { greeting: "Hello" } } })
 
-        expect(shop.accounts.zalo).toMatchObject({ name: "Second", greeting: "Hello", verified: false })
-        expect(shop.accounts.facebook).toMatchObject({ name: "Second", greeting: "" })
+        expect(shop.places.sample).toMatchObject({ name: "Second", greeting: "Hello", verified: false })
+        expect(shop.places.other).toMatchObject({ name: "Second", greeting: "" })
         const [first, second] = await Promise.all([view.vendor("sample"), view.vendor("sample", { shop: shop.id })])
         expect(second.shop).toBe(shop.id)
         expect(second.settings.values.apiKey).not.toBe(first.settings.values.apiKey)
     })
 
-    it("changes one place and no other", async () => {
+    it("changes one vendor's account and no other", async () => {
         const { shops } = await build()
         const [before] = await shops.list()
 
-        const after = await shops.update("tiem-mau", { facebook: { name: "Page name", followers: 9 } })
+        const after = await shops.update("tiem-mau", { places: { other: { name: "Page name", followers: 9 } } })
 
-        expect(after.accounts.facebook).toEqual({ ...before?.accounts.facebook, name: "Page name", followers: 9 })
-        expect(after.accounts.zalo).toEqual(before?.accounts.zalo)
+        expect(after.places.other).toEqual({ ...before?.places.other, name: "Page name", followers: 9 })
+        expect(after.places.sample).toEqual(before?.places.sample)
         expect(after.name).toBe(before?.name)
     })
 
@@ -69,18 +78,18 @@ describe("pictures, refusals and the last shop", () => {
     it("keeps a logo, serves it by its id and drops it when it is taken away", async () => {
         const { shops } = await build()
 
-        const { accounts } = await shops.update("tiem-mau", { zalo: { logo: pngUrl() } })
-        const id = accounts.zalo.logo ?? ""
+        const { places } = await shops.update("tiem-mau", { places: { sample: { logo: pngUrl() } } })
+        const id = places.sample?.logo ?? ""
 
         await expect(shops.picture(id)).resolves.toMatchObject({ type: "image/png" })
-        await shops.update("tiem-mau", { zalo: { logo: null } })
+        await shops.update("tiem-mau", { places: { sample: { logo: null } } })
         await expect(shops.picture(id)).rejects.toMatchObject(missing)
     })
 
     it.each([
         { name: " " },
-        { name: "Second", zalo: { logo: "data:image/svg+xml;base64,PHN2Zy8+" } },
-        { name: "Second", facebook: { phone: "12" } },
+        { name: "Second", places: { sample: { logo: "data:image/svg+xml;base64,PHN2Zy8+" } } },
+        { name: "Second", places: { sample: { phone: "12" } } },
         { name: "Second", bankAccounts: [] },
         { name: "Second", bankAccounts: [{ bank: "Nobody", number: "0000999901" }] },
         { name: "Second", bankAccounts: [{ bank: "ACB", number: "0000111122" }] },

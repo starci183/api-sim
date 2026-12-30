@@ -3592,7 +3592,8 @@
             "hint": "Shown in previews only"
           },
           "handle": {
-            "title": "Username"
+            "title": "Username",
+            "refusal": "A username is 2 to 30 letters, digits, dots or underscores."
           }
         },
         "tiktok": {
@@ -3604,7 +3605,8 @@
             "title": "Name"
           },
           "handle": {
-            "title": "TikTok ID"
+            "title": "TikTok ID",
+            "refusal": "A TikTok ID is 2 to 30 letters, digits, dots or underscores."
           },
           "description": {
             "title": "Bio"
@@ -3638,7 +3640,8 @@
           },
           "handle": {
             "title": "Username",
-            "hint": "Ends in bot"
+            "hint": "Ends in bot",
+            "refusal": "A username is 2 to 30 letters, digits, dots or underscores."
           }
         },
         "booking": {

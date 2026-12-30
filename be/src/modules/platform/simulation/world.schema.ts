@@ -6,7 +6,6 @@ import {
     SHOP_BANK_NUMBER,
     SHOP_BANKS,
     SHOP_FOLLOWERS_MAX,
-    SHOP_HANDLE,
     SHOP_ID,
     SHOP_TEXT_MAX,
     SHOPS_MAX,
@@ -27,7 +26,7 @@ const at = z.string().max(TIME_MAX)
 const amount = z.number().int().min(1).max(AMOUNT_MAX)
 const pictureName = z.string().min(1).max(PICTURE_NAME_MAX)
 
-/** The fields of a profile; a shop gives them for every place at once, a place for itself. */
+/** The fields of a profile; a shop gives them for every vendor at once, a vendor's account for itself. */
 const profile = z.strictObject({
     name: z.string().trim().min(1).max(SHOP_TEXT_MAX.name).optional(),
     kind: z.string().trim().max(SHOP_TEXT_MAX.kind).optional(),
@@ -40,8 +39,6 @@ const profile = z.strictObject({
     logo: pictureName.optional(),
     cover: pictureName.optional(),
 })
-
-const place = z.strictObject({ ...profile.shape, handle: z.string().max(FIELD_MAX).regex(SHOP_HANDLE).optional() })
 
 const vendorPlace = z.strictObject({
     ...profile.shape,
@@ -129,11 +126,6 @@ const shop = z.strictObject({
     ...profile.shape,
     id,
     name: z.string().trim().min(1).max(SHOP_TEXT_MAX.name),
-    facebook: place.optional(),
-    zalo: place.optional(),
-    tiktok: place.optional(),
-    google: place.optional(),
-    telegram: place.optional(),
     places: z
         .record(short, vendorPlace)
         .refine((entries) => Object.keys(entries).length <= MAX.keys)

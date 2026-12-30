@@ -28,7 +28,7 @@ const sampleVideos = (now: Date): TiktokState["videos"] =>
     }))
 
 /** The account of the shop, and in the sample a second person and the videos of both; nobody has connected the app yet. */
-export const tiktokSeed = (now: Date, { shop, content }: Opening): TiktokState => {
+export const tiktokSeed = (now: Date, { shop, place, content }: Opening): TiktokState => {
     const state: TiktokState = {
         shopProfileId: "",
         accounts: content === "sample" ? sampleAccounts(shop.id) : [],
@@ -38,6 +38,6 @@ export const tiktokSeed = (now: Date, { shop, content }: Opening): TiktokState =
         codes: [],
         grants: [],
     }
-    tiktokDress(state, shop)
+    tiktokDress(state, shop, place)
     return state
 }

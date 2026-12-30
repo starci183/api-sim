@@ -1,6 +1,3 @@
-/** The places a customer meets a shop, each with a profile of its own. */
-export type ShopPlace = "facebook" | "zalo" | "tiktok" | "google" | "telegram"
-
 /** The limits the control API holds a shop to; the web checks them before it sends. */
 export const SHOP_LIMITS = {
     shops: 10,
@@ -10,7 +7,6 @@ export const SHOP_LIMITS = {
     greeting: 300,
     address: 200,
     followers: 100_000_000,
-    handle: 60,
     bankAccounts: 5,
     holder: 60,
 } as const

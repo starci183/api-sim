@@ -1,10 +1,8 @@
 import { partsOf, connectionId } from "./connection.policy"
 import { newProfile } from "./profile.policy"
 import type {
-    ShopAccount,
     ShopBankAccount,
     ShopContent,
-    ShopPlace,
     ShopProfile,
     SimulationShop,
     SimulationProfile,
@@ -14,12 +12,12 @@ import { readShopPicture, type ShopPicture } from "./shop-picture.policy"
 import { shopPhone } from "./shop-input.policy"
 import { accountVendors, openValues, plainPlace, shownOf } from "./shop-places.policy"
 import { givenSecrets } from "./shop-secrets.policy"
-import { accountsOf, holderOf, madeBankAccount, plainAccount, plainProfile } from "./shop.policy"
+import { holderOf, madeBankAccount, plainProfile } from "./shop.policy"
 import type { GivenConnection, GivenSettings } from "./simulation-store.service"
 import type { LoadedWorld, StoredSecrets, WorldShop } from "./simulation-runtime.contracts"
 import { fileProblems } from "./world-check.policy"
 import { schemaProblems, type WorldProblem } from "./world-problem.policy"
-import type { WorldFile, WorldFileComment, WorldFilePlace, WorldFileProfile, WorldFileShop } from "./world.contracts"
+import type { WorldFile, WorldFileComment, WorldFileProfile, WorldFileShop } from "./world.contracts"
 import { worldFileSchema } from "./world.schema"
 
 /** A picture of a file and the id it gets. */
@@ -58,7 +56,7 @@ const personOf = (person: WorldFile["people"][number], index: number): Simulatio
         ...(person.color === undefined ? {} : { color: person.color }),
     })
 
-/** What a place shows: its own word, else the shop's common one, else nothing. */
+/** What a vendor shows: its own word, else the shop's common one, else nothing. */
 const profileAt = (shop: WorldFileShop, own: WorldFileProfile, ids: PictureIds): ShopProfile => {
     const plain = plainProfile(shop.name)
     const logo = own.logo ?? shop.logo
@@ -74,14 +72,6 @@ const profileAt = (shop: WorldFileShop, own: WorldFileProfile, ids: PictureIds):
         address: own.address ?? shop.address ?? plain.address,
         followers: own.followers ?? shop.followers ?? plain.followers,
         verified: own.verified ?? shop.verified ?? plain.verified,
-    }
-}
-
-const accountAt = (shop: WorldFileShop, place: ShopPlace, ids: PictureIds): ShopAccount => {
-    const own: WorldFilePlace = shop[place] ?? {}
-    return {
-        ...profileAt(shop, own, ids),
-        handle: own.handle ?? plainAccount(shop.id, place, shop.name).handle,
     }
 }
 
@@ -179,9 +169,8 @@ const shopOf = (
     vendors: ReadonlyArray<SimulationVendor>,
 ): WorldShop => {
     const bankAccounts = bankAccountsOf(file)
-    const accounts = accountsOf((place) => accountAt(file, place, ids))
     return {
-        shop: { id: file.id, name: file.name, accounts, places: placesOf(file, ids, vendors), bankAccounts },
+        shop: { id: file.id, name: file.name, places: placesOf(file, ids, vendors), bankAccounts },
         content: { ...contentOf(file, bankAccounts, ids), reviews: reviewsOf(file, names) },
     }
 }

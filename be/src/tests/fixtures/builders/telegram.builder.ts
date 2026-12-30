@@ -1,6 +1,6 @@
 import { TELEGRAM_VENDOR, type TelegramContext } from "@modules/domain/telegram"
 import { isRecord } from "@modules/platform/primitives"
-import { sampleOpening } from "./simulation.builder"
+import { sampleOpening, samplePlace } from "./simulation.builder"
 import type { HarnessAnswer, SimulationHarness } from "./simulation-harness.builder"
 
 /** The sample group of the Telegram simulator. */
@@ -78,11 +78,10 @@ export const telegramContext = (overrides: Partial<TelegramContext> = {}): Teleg
     const state = firstOf(TELEGRAM_VENDOR.seed(new Date(NOW), opening).bots)
     const numbers = new Map<string, number>()
     const { shop } = opening
-    const telegram = { ...shop.accounts.telegram, name: "Sample", handle: "sample_bot" }
     return {
         connection: shop.id,
-        shop: { ...shop, accounts: { ...shop.accounts, telegram } },
-        place: null,
+        shop,
+        place: samplePlace({ name: "Sample", fields: { handle: "sample_bot" } }),
         state,
         settings: {
             webhookUrl: "",

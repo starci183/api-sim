@@ -8,15 +8,18 @@ describe("the MCP tool inputs about shops", () => {
         const places = { kiosk: { name: "Shop", followers: 12, fields: { code: "a1" } } }
 
         expect(takesNew({ name: "Shop" })).toBe(true)
-        expect(takesNew({ name: "Shop", zalo: { greeting: "Hello", logo: null }, places })).toBe(true)
-        expect(takesNew({ zalo: { greeting: "Hello" } })).toBe(false)
+        expect(takesNew({ name: "Shop", places })).toBe(true)
+        expect(takesNew({ places })).toBe(false)
     })
 
-    it("refuse a field no vendor has, a handle among the declared accounts and too many entries", () => {
+    it("refuse a field no vendor has, the old keys of a shop and too many entries", () => {
         const fields = Object.fromEntries(Array.from({ length: 41 }, (_, index) => [`k${index}`, "v"]))
         const bankAccounts = Array.from({ length: 6 }, () => ({ bank: "MBBank", number: "190000001" }))
 
-        expect(takesChange({ shop: "second", zalo: { colour: "red" } })).toBe(false)
+        const old = mcpUpdateShopInput.safeParse({ shop: "second", zalo: { greeting: "Hello" } })
+
+        expect(old.error?.issues).toMatchObject([{ code: "unrecognized_keys", keys: ["zalo"] }])
+        expect(takesChange({ shop: "second", places: { kiosk: { colour: "red" } } })).toBe(false)
         expect(takesChange({ shop: "second", places: { kiosk: { handle: "shop" } } })).toBe(false)
         expect(takesChange({ shop: "second", places: { kiosk: { fields } } })).toBe(false)
         expect(takesChange({ shop: "second", bankAccounts })).toBe(false)

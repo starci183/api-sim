@@ -1,18 +1,8 @@
-import {
-    callAddressOf,
-    PROFILE_FIELD_KINDS,
-    VENDORS,
-    shopPictureUrl,
-    type ProfileFieldName,
-    type SetupSection,
-    type VendorId,
-    type ShopPlace,
-} from "@/modules/config"
+import { callAddressOf, VENDORS, type ProfileFieldName, type VendorId } from "@/modules/config"
 import type {
     SetupGroup,
     SetupRow,
     Shop,
-    ShopAccount,
     SimulationSettingField,
     SimulationVendorView,
     VendorAccountField,
@@ -21,7 +11,6 @@ import type {
 
 /** The id of a row of the profile, of the app part, of a bank account and of the commands. */
 export const setupRowId = {
-    profile: (place: ShopPlace, field: ProfileFieldName): string => `profile:${place}:${field}`,
     setting: (key: string): string => `setting:${key}`,
     bank: (id: string): string => `bank:${id}`,
     webhook: "webhook",
@@ -46,8 +35,6 @@ export const shownSettingFields = (view: SimulationVendorView): ReadonlyArray<Si
 export interface SetupWords {
     readonly vendor: VendorId
     readonly t: (key: string, values?: Readonly<Record<string, string>>) => string
-    /** The sentence under a profile field, empty where there is nothing to say. */
-    readonly profileHint: (field: ProfileFieldName) => string
     readonly followers: (count: number) => string
     /** The label of a value of an account a vendor declares: its own word, a common one, or the key itself. */
     readonly labelOf: (name: string) => string
@@ -59,39 +46,6 @@ export interface SetupWords {
     readonly hintOf: (field: SimulationSettingField) => string
     readonly choicesOf: (field: SimulationSettingField) => ReadonlyArray<WorkbenchChoice>
 }
-
-const profileValue = (words: SetupWords, account: ShopAccount, field: ProfileFieldName): string => {
-    const kind = PROFILE_FIELD_KINDS[field]
-    if (kind === "picture" || kind === "switch") return words.profileHint(field)
-    if (field === "followers") return words.followers(account.followers)
-    const value = String(account[field])
-    return value === "" ? words.t("empty") : value
-}
-
-const profileRow = (words: SetupWords, place: ShopPlace, account: ShopAccount, field: ProfileFieldName): SetupRow => {
-    const kind = PROFILE_FIELD_KINDS[field]
-    const row = {
-        id: setupRowId.profile(place, field),
-        title: words.t(`fields.${words.vendor}.${field}.title`),
-        value: profileValue(words, account, field),
-    }
-    if (kind === "switch") return { ...row, isOn: account.verified }
-    if (kind !== "picture") return { ...row, command: words.t("change") }
-    const id = field === "cover" ? account.cover : account.logo
-    return { ...row, command: words.t("change"), picture: id === null ? "" : shopPictureUrl(id) }
-}
-
-/** What customers see of the shop at the vendor. */
-export const profileGroups = (
-    words: SetupWords,
-    sections: ReadonlyArray<SetupSection>,
-    shop: Shop,
-): ReadonlyArray<SetupGroup> =>
-    sections.map((section) => ({
-        id: section.id,
-        title: words.t(`sections.${section.id}`),
-        rows: section.fields.map((field) => profileRow(words, section.place, shop.accounts[section.place], field)),
-    }))
 
 /** The bank accounts of the shop, then the row that adds one. */
 export const bankGroup = (words: SetupWords, shop: Shop): SetupGroup => ({

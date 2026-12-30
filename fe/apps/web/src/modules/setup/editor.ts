@@ -1,4 +1,4 @@
-import { PROFILE_FIELD_KINDS, SHOP_BANKS, toStoredPhone, type ProfileFieldName, type ShopPlace } from "@/modules/config"
+import { PROFILE_FIELD_KINDS, SHOP_BANKS, toStoredPhone, type ProfileFieldName } from "@/modules/config"
 import type {
     SetupEditorKind,
     SetupOwnRule,
@@ -14,10 +14,9 @@ import { setupRowId, shownSettingFields, type SetupWords } from "./rows"
 
 /** What the open editor changes. */
 export type SetupTarget =
-    | { readonly kind: "profile"; readonly place: ShopPlace; readonly field: ProfileFieldName }
     | { readonly kind: "setting"; readonly field: SimulationSettingField }
     | { readonly kind: "webhook" }
-    /** A part of the profile of the account the vendor declares. */
+    /** A part of the profile of the shop's account at the vendor. */
     | { readonly kind: "shown"; readonly field: ProfileFieldName }
     /** What the vendor calls that account by. */
     | { readonly kind: "field"; readonly field: VendorAccountField }
@@ -33,29 +32,14 @@ export interface SetupValues {
 /** Nothing typed. */
 export const NO_SETUP_VALUES: SetupValues = { value: "", number: "", holder: "" }
 
-const PLACES: ReadonlyArray<ShopPlace> = ["facebook", "zalo", "tiktok", "google", "telegram"]
-
-/** The place and field a profile row names. */
-export interface ProfileRow {
-    readonly place: ShopPlace
-    readonly field: ProfileFieldName
-}
-
-/** The place and field a profile row's id names, or nothing. */
-export const profileOfRow = (id: string): ProfileRow | null => {
-    const [kind, first = "", second = ""] = id.split(":")
-    const place = PLACES.find((each) => each === first)
-    return kind === "profile" && place !== undefined && isProfileFieldName(second) ? { place, field: second } : null
-}
-
 /** What a row's command edits, and what stands there now. */
 export interface OpenedRow {
     readonly target: SetupTarget
     readonly values: SetupValues
 }
 
-/** What a row of a declared account edits, or nothing for another row. */
-const declaredTargetOfRow = (
+/** What a row of the shop's account at the vendor edits, or nothing for another row. */
+const accountTargetOfRow = (
     id: string,
     shop: Shop | undefined,
     view: SimulationVendorView | undefined,
@@ -83,15 +67,8 @@ export const targetOfRow = (
     if (id === setupRowId.webhook) {
         return { target: { kind: "webhook" }, values: { ...NO_SETUP_VALUES, value: view?.settings.webhookUrl ?? "" } }
     }
-    const declared = declaredTargetOfRow(id, shop, view)
-    if (declared !== null) return declared
-    const profile = profileOfRow(id)
-    if (profile !== null) {
-        const account = shop?.accounts[profile.place]
-        const isPicture = PROFILE_FIELD_KINDS[profile.field] === "picture"
-        const value = account === undefined || isPicture ? "" : String(account[profile.field])
-        return { target: { kind: "profile", ...profile }, values: { ...NO_SETUP_VALUES, value } }
-    }
+    const account = accountTargetOfRow(id, shop, view)
+    if (account !== null) return account
     const [kind, key = ""] = id.split(":")
     if (kind === "bank") {
         const account = shop?.bankAccounts.find((each) => each.id === key)
@@ -168,17 +145,9 @@ export const titleOfTarget = (words: SetupWords, target: SetupTarget): EditorHea
             kind: kind === "switch" ? "text" : kind,
         }
     }
-    if (target.kind === "setting") {
-        const { field } = target
-        const kind = field.kind === "secret" || field.kind === "choice" ? field.kind : "text"
-        return { title: words.nameOf(field.key), hint: words.hintOf(field), kind }
-    }
-    const kind = PROFILE_FIELD_KINDS[target.field]
-    return {
-        title: words.t(`fields.${words.vendor}.${target.field}.title`),
-        hint: words.profileHint(target.field),
-        kind: kind === "switch" ? "text" : kind,
-    }
+    const { field } = target
+    const kind = field.kind === "secret" || field.kind === "choice" ? field.kind : "text"
+    return { title: words.nameOf(field.key), hint: words.hintOf(field), kind }
 }
 
 /** What one of the editor's lists offers. */
@@ -189,9 +158,8 @@ export const choicesOfTarget = (words: SetupWords, target: SetupTarget): Readonl
 
 /** The picture the open target holds now: null for none, undefined where the target is no picture. */
 const pictureOfTarget = (shop: Shop, target: SetupTarget, vendor: string): string | null | undefined => {
-    if (target.kind !== "profile" && target.kind !== "shown") return undefined
-    if (PROFILE_FIELD_KINDS[target.field] !== "picture") return undefined
-    const account = target.kind === "profile" ? shop.accounts[target.place] : shop.places[vendor]
+    if (target.kind !== "shown" || PROFILE_FIELD_KINDS[target.field] !== "picture") return undefined
+    const account = shop.places[vendor]
     return target.field === "cover" ? account?.cover : account?.logo
 }
 

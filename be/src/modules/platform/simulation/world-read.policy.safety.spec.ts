@@ -31,6 +31,7 @@ const vendor: SimulationVendor = simulationVendor({
     },
     chatPlaces: ["zalo"],
     postPlaces: ["facebook"],
+    account: { shows: ["logo", "followers", "verified"], fields: [], sample: { followers: 1 } },
 })
 
 const build = async () => {
@@ -83,17 +84,18 @@ describe("a world file", () => {
         expect(JSON.stringify(two)).not.toContain("ALPHA")
     })
 
-    it("spreads what the shop says to every place, and takes the place's own word first", async () => {
+    it("spreads what the shop says to every vendor, and takes the vendor's own word first", async () => {
         const { worlds, shops } = await build()
         const file = twoShops()
-        const [first] = file.shops
+        const [first, second] = file.shops
+        const own = { ...first, places: { sample: { name: "Only there", followers: 3 } } }
 
-        await worlds.load({ ...file, shops: [{ ...first, zalo: { name: "Only there", followers: 3 } }] })
+        await worlds.load({ ...file, shops: [own, second] })
 
-        const [shop] = await shops.list()
-        expect(shop?.accounts.zalo).toMatchObject({ name: "Only there", followers: 3, verified: true })
-        expect(shop?.accounts.facebook).toMatchObject({ name: "Tiem Mau", followers: 40, verified: true })
-        expect(shop?.accounts.zalo.logo).toBe(shop?.accounts.facebook.logo)
+        const [one, two] = await shops.list()
+        expect(one?.places.sample).toMatchObject({ name: "Only there", followers: 3, verified: true })
+        expect(two?.places.sample).toMatchObject({ name: "Quan Thu Hai", followers: 0, verified: false })
+        expect(one?.places.sample?.logo).not.toBeNull()
     })
 })
 
@@ -173,7 +175,7 @@ describe("after a load", () => {
 
         await worlds.sample()
         await setup.reset()
-        await expect(shops.list()).resolves.toMatchObject([{ id: "tiem-mau", accounts: { zalo: { followers: 1 } } }])
+        await expect(shops.list()).resolves.toMatchObject([{ id: "tiem-mau", places: { sample: { followers: 1 } } }])
         await expect(people.list()).resolves.toHaveLength(5)
     })
 

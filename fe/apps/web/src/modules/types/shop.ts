@@ -1,9 +1,8 @@
 /** The web app's mirror of the control API's shops (`ShopResponse`, `ShopRequest`, `WorldCheckResponse`). */
 
-import type { ShopPlace } from "@/modules/config"
 import type { WorkbenchChoice } from "./workbench"
 
-/** What customers see of a shop at one place. */
+/** What customers see of a shop at one vendor. */
 export interface ShopAccount {
     readonly name: string
     /** The id of a kept picture, or null. */
@@ -18,8 +17,6 @@ export interface ShopAccount {
     readonly address: string
     readonly followers: number
     readonly verified: boolean
-    /** The name in links at Instagram, TikTok or Telegram; empty elsewhere. */
-    readonly handle: string
 }
 
 /** One bank account a shop is paid on. */
@@ -32,7 +29,7 @@ export interface ShopBankAccount {
     readonly balance: number
 }
 
-/** A shop's account at a vendor that declares the form of one: what it shows, and what the vendor calls it by. */
+/** A shop's account at a vendor: what it shows, and what the vendor calls it by. */
 export interface ShopPlaceAccount extends ShopAccount {
     readonly fields: Readonly<Record<string, string>>
     /** Whether each secret of the account is set, by key. */
@@ -43,13 +40,12 @@ export interface ShopPlaceAccount extends ShopAccount {
 export interface Shop {
     readonly id: string
     readonly name: string
-    readonly accounts: Readonly<Record<ShopPlace, ShopAccount>>
-    /** Its accounts at the vendors that declare the form of one, by vendor id. */
+    /** Its accounts at the vendors, by vendor id. */
     readonly places: Readonly<Record<string, ShopPlaceAccount>>
     readonly bankAccounts: ReadonlyArray<ShopBankAccount>
 }
 
-/** What a change of one place gives: a left out field stays, a picture is a `data:` URL, null takes it away. */
+/** What a change of a profile gives: a left out field stays, a picture is a `data:` URL, null takes it away. */
 export interface ShopAccountChange {
     readonly name?: string
     readonly logo?: string | null
@@ -61,7 +57,6 @@ export interface ShopAccountChange {
     readonly address?: string
     readonly followers?: number
     readonly verified?: boolean
-    readonly handle?: string
 }
 
 /** One entry of the whole list of bank accounts: with an `id` it keeps that account, without one it is new. */
@@ -73,7 +68,7 @@ export interface ShopBankAccountChange {
 }
 
 /** A change of one shop. */
-export interface ShopChange extends Partial<Record<ShopPlace, ShopAccountChange>> {
+export interface ShopChange {
     readonly name?: string
     readonly bankAccounts?: ReadonlyArray<ShopBankAccountChange>
     readonly places?: Readonly<Record<string, ShopPlaceChange>>

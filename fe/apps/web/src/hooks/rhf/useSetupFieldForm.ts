@@ -23,7 +23,6 @@ const ruleOf = (field: string, message: (key: string) => string) => {
     if (field === "description") return text(SHOP_LIMITS.description)
     if (field === "greeting") return text(SHOP_LIMITS.greeting)
     if (field === "address") return text(SHOP_LIMITS.address)
-    if (field === "handle") return text(SHOP_LIMITS.handle)
     if (field === "phone")
         return z
             .string()

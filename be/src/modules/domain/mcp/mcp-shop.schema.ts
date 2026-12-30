@@ -20,7 +20,7 @@ const words = z.string().max(TEXT_MAX).exactOptional()
 
 const picture = z.string().max(PICTURE_MAX).nullable().exactOptional()
 
-const place = z.strictObject({
+const shown = z.strictObject({
     name: words.meta({ description: "The name customers see there, 1 to 60 characters." }),
     logo: picture.meta({ description: "The logo as a data: URL of a PNG, JPEG or WebP; null takes it away." }),
     cover: picture.meta({ description: "The cover as a data: URL of a PNG, JPEG or WebP; null takes it away." }),
@@ -33,11 +33,10 @@ const place = z.strictObject({
         description: "How many people follow it.",
     }),
     verified: z.boolean().exactOptional().meta({ description: "The vendor's mark of a verified account." }),
-    handle: words.meta({ description: "The name in links, where the vendor has one." }),
 })
 
 const vendorAccount = z.strictObject({
-    ...place.omit({ handle: true }).shape,
+    ...shown.shape,
     fields: z
         .record(z.string().max(ID_MAX), z.string().max(TEXT_MAX))
         .refine((entries) => Object.keys(entries).length <= ENTRIES_MAX)
@@ -60,22 +59,13 @@ const bankAccount: z.ZodType<BankAccountInput> = z.strictObject({
 })
 
 const profile = z.strictObject({
-    facebook: place
-        .exactOptional()
-        .meta({ description: "What it shows at Facebook and Instagram; fields left out stay as they are." }),
-    zalo: place.exactOptional().meta({ description: "What it shows at Zalo; fields left out stay as they are." }),
-    tiktok: place.exactOptional().meta({ description: "What it shows at TikTok; fields left out stay as they are." }),
-    google: place.exactOptional().meta({ description: "What it shows at Google; fields left out stay as they are." }),
-    telegram: place
-        .exactOptional()
-        .meta({ description: "What it shows at Telegram; fields left out stay as they are." }),
     places: z
         .record(z.string().max(ID_MAX), vendorAccount)
         .refine((entries) => Object.keys(entries).length <= ENTRIES_MAX)
         .exactOptional()
         .meta({
             description:
-                "What it has at the other vendors, by vendor id; list_vendors says in accountForm which vendors take one and which fields.",
+                "What it shows at each vendor, by vendor id (the Page and its Instagram are meta); fields left out stay as they are. list_vendors says in accountForm which vendors take one and which fields.",
         }),
     bankAccounts: z.array(bankAccount).max(ACCOUNTS_MAX).exactOptional().meta({
         description:

@@ -21,7 +21,7 @@ const build = async (shops: Array<SimulationShop> = [SAMPLE_SHOP]) => {
     const log = mock<SimulationLogService>()
     const hex = mock<RandomHexService>()
     withOneShop(store)
-    registry.all.mockReturnValue([simulationVendor()])
+    registry.all.mockReturnValue([simulationVendor({ account: { shows: ["logo", "cover"], fields: [] } })])
     store.shops.mockReturnValue(shops)
     store.shop.mockReturnValue(shops[0] ?? SAMPLE_SHOP)
     pictures.keep.mockResolvedValue("kept-1")
@@ -44,10 +44,10 @@ describe("ControlShopService", () => {
     it("adds a shop, opens its connections and writes one line without a picture in it", async () => {
         const { subject, shops, store, log } = await build()
 
-        const made = await subject.create({ name: "Second", zalo: { logo: pngUrl() } })
+        const made = await subject.create({ name: "Second", places: { sample: { logo: pngUrl() } } })
 
-        expect(made).toMatchObject({ id: "s-abc123", accounts: { zalo: { logo: "kept-1" } } })
-        expect(shops).toEqual([SAMPLE_SHOP, made])
+        expect(made).toMatchObject({ id: "s-abc123", places: { sample: { logo: "kept-1" } } })
+        expect(shops).toMatchObject([SAMPLE_SHOP, { id: "s-abc123" }])
         expect(store.settleAll).toHaveBeenCalledTimes(1)
         const said = { id: "s-abc123", name: "Second" }
         expect(log.control.mock.calls).toEqual([["", "POST", "/_sim/shops", said, "s-abc123"]])
@@ -65,7 +65,9 @@ describe("ControlShopService", () => {
         const { subject, pictures } = await build()
 
         await expect(
-            subject.update("tiem-mau", { zalo: { logo: pngUrl(), cover: "data:text/html;base64,AAAA" } }),
+            subject.update("tiem-mau", {
+                places: { sample: { logo: pngUrl(), cover: "data:text/html;base64,AAAA" } },
+            }),
         ).rejects.toMatchObject({ code: SimulationErrorCode.InputInvalid })
         expect(pictures.keep).not.toHaveBeenCalled()
     })

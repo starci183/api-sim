@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import { sampleOpening } from "@tests/fixtures/builders/simulation.builder"
+import { sampleOpening, samplePlace } from "@tests/fixtures/builders/simulation.builder"
 import { dynamicsSeed, dynamicsDress, fixedGuid } from "./dynamics365-seed.policy"
 
 const SUBJECT: unique symbol = Symbol("dynamics365.seed.policy")
@@ -43,12 +43,7 @@ describe("the Dynamics 365 sample data", () => {
 
         expect(state.organizationName).toBe("Cloud Shop")
 
-        const place = {
-            ...opening.shop.accounts.google,
-            name: "Cloud Co",
-            logo: "p1",
-            fields: { organization: "cloudco" },
-        }
+        const place = samplePlace({ name: "Cloud Co", logo: "p1", fields: { organization: "cloudco" } })
         subject.dynamicsDress(state, opening.shop, place)
 
         expect([state.organizationName, state.environment, state.logo]).toEqual(["Cloud Co", "cloudco", "p1"])

@@ -1,4 +1,4 @@
-import { PROFILE_FIELD_KINDS, shopPictureUrl, type ProfileFieldName } from "@/modules/config"
+import { PROFILE_FIELD_KINDS, shopPictureUrl, type ProfileFieldName, type SetupSection } from "@/modules/config"
 import type {
     SetupGroup,
     SetupRow,
@@ -48,13 +48,42 @@ const fieldValue = (words: SetupWords, place: ShopPlaceAccount, field: VendorAcc
 }
 
 /** The codes and keys the vendor calls the account by. */
-const fieldRows = (words: SetupWords, place: ShopPlaceAccount, view: SimulationVendorView): ReadonlyArray<SetupRow> =>
-    (view.accountForm?.fields ?? []).map((field) => ({
+const fieldRows = (
+    words: SetupWords,
+    place: ShopPlaceAccount,
+    fields: ReadonlyArray<VendorAccountField>,
+): ReadonlyArray<SetupRow> =>
+    fields.map((field) => ({
         id: setupRowId.field(field.key),
         title: words.labelOf(field.key),
         value: fieldValue(words, place, field),
         command: words.t("change"),
     }))
+
+/** What customers see of the shop, where the web sets out the groups of a vendor's tab itself. */
+export const profileGroups = (
+    words: SetupWords,
+    sections: ReadonlyArray<SetupSection>,
+    shop: Shop,
+    view: SimulationVendorView,
+): ReadonlyArray<SetupGroup> => {
+    const place = shop.places[view.id]
+    if (place === undefined) return []
+    const fields = view.accountForm?.fields ?? []
+    const rowsOf = (name: string): ReadonlyArray<SetupRow> => {
+        if (isProfileFieldName(name)) return [shownRow(words, place, name)]
+        return fieldRows(
+            words,
+            place,
+            fields.filter((field) => field.key === name),
+        )
+    }
+    return sections.map((section) => ({
+        id: section.id,
+        title: words.t(`sections.${section.id}`),
+        rows: section.fields.flatMap((name) => rowsOf(name)),
+    }))
+}
 
 /** Where the webhooks go: a setting the person changes, or what the app has registered by a call of its own. */
 const webhookRow = (words: SetupWords, view: SimulationVendorView): SetupRow => {
@@ -72,7 +101,7 @@ const connectionRows = (
     place: ShopPlaceAccount,
     view: SimulationVendorView,
 ): ReadonlyArray<SetupRow> => [
-    ...fieldRows(words, place, view),
+    ...fieldRows(words, place, view.accountForm?.fields ?? []),
     ...accountRows(words, shop, view),
     ...(view.hasApi
         ? [{ id: setupRowId.address, title: words.t("address"), value: view.origin, command: words.t("copy") }]

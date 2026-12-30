@@ -226,10 +226,7 @@ export class ControlWorldService {
     /** Every picture the shops show or tell of, as a `data:` URL; one the file cannot hold is the sample picture. */
     private async urlsOf(shops: ReadonlyArray<WrittenShop>): Promise<ReadonlyMap<string, string>> {
         const shown = shops.flatMap(({ shop, report }) => [
-            ...[...Object.values(shop.accounts), ...Object.values(shop.places)].flatMap(({ logo, cover }) => [
-                logo,
-                cover,
-            ]),
+            ...Object.values(shop.places).flatMap(({ logo, cover }) => [logo, cover]),
             ...(report.posts ?? []).map(({ picture }) => picture),
             ...(report.conversations ?? []).flatMap(({ messages }) => messages.map(({ picture }) => picture)),
         ])

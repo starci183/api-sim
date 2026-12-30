@@ -21,10 +21,12 @@ export interface ShopSwitchRead {
     readonly command: (id: string) => void
 }
 
-/** The first picture any place of a shop has: the switch is the simulator's own, so no place is its own. */
+/** The vendors whose logo the switch may wear, in the order it looks. */
+const PICTURED: ReadonlyArray<string> = ["zalo", "meta", "tiktok", "google", "telegram"]
+
+/** The first logo the shop has at one of them: the switch is the simulator's own, so no vendor is its own. */
 const pictureOf = (shop: Shop): string | undefined => {
-    const { zalo, facebook, tiktok, google, telegram } = shop.accounts
-    const logo = [zalo, facebook, tiktok, google, telegram].find((account) => account.logo !== null)?.logo
+    const logo = PICTURED.map((vendor) => shop.places[vendor]?.logo).find((picture) => typeof picture === "string")
     return typeof logo === "string" ? shopPictureUrl(logo) : undefined
 }
 

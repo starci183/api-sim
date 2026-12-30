@@ -1,5 +1,6 @@
 import { Test } from "@nestjs/testing"
-import { IsString, MinLength } from "class-validator"
+import { Type } from "class-transformer"
+import { IsString, MinLength, ValidateNested } from "class-validator"
 import { HttpSecurityErrorCode } from "./errors/http-security.error"
 import { RequestValidationService } from "./request-validation.service"
 
@@ -27,6 +28,19 @@ describe("RequestValidationService", () => {
         await expect((await build()).transform({ name: "An Nguyen", admin: true }, metadata)).rejects.toMatchObject({
             code: HttpSecurityErrorCode.RequestInvalid,
             params: { fields: "admin" },
+        })
+    })
+
+    it("names a key inside an object by its path", async () => {
+        class Outer {
+            @ValidateNested()
+            @Type(() => SignUpBody)
+            inner!: SignUpBody
+        }
+        const body = { inner: { name: "An Nguyen", admin: true } }
+
+        await expect((await build()).transform(body, { type: "body", metatype: Outer })).rejects.toMatchObject({
+            params: { fields: "inner.admin" },
         })
     })
 

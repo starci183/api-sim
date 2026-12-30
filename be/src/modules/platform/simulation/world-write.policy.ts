@@ -3,7 +3,6 @@ import type {
     ShopComment,
     ShopContent,
     ShopConversation,
-    ShopPlace,
     ShopPost,
     ShopProfile,
     ShopReport,
@@ -13,12 +12,10 @@ import type {
     SimulationProfile,
 } from "@modules/platform/simulation-vendor"
 import { plainPlace, type AccountVendor } from "./shop-places.policy"
-import { plainAccount, SHOP_PLACES } from "./shop.policy"
 import { WORLD_LIMITS } from "./world-limits.policy"
 import type {
     WorldFile,
     WorldFileComment,
-    WorldFilePlace,
     WorldFileProfile,
     WorldFileShop,
     WorldFileVendorPlace,
@@ -76,14 +73,7 @@ const profileOf = (profile: ShopProfile, plain: ShopProfile, nameOf: PictureName
 
 const isEmpty = (written: object): boolean => Object.values(written).every((value) => value === undefined)
 
-const accountOf = (shop: SimulationShop, place: ShopPlace, nameOf: PictureName): WorldFilePlace | undefined => {
-    const account = shop.accounts[place]
-    const plain = plainAccount(shop.id, place, shop.name)
-    const written = { ...profileOf(account, plain, nameOf), handle: said(account.handle, plain.handle) }
-    return isEmpty(written) ? undefined : written
-}
-
-/** The accounts at the vendors that declare one, as far as somebody set them up. */
+/** The accounts at the vendors, as far as somebody set them up. */
 const placesOf = (
     shop: SimulationShop,
     vendors: ReadonlyArray<AccountVendor>,
@@ -172,16 +162,9 @@ const fileOf = (world: WrittenWorld, { shop, report, keys }: WrittenShop): World
             : []
     }
     const transactions = newest(report.transactions ?? [], WORLD_LIMITS.transactions)
-    const accounts = Object.fromEntries(
-        SHOP_PLACES.flatMap((place) => {
-            const written = accountOf(shop, place, nameOf)
-            return written === undefined ? [] : [[place, written]]
-        }),
-    )
     return {
         id: shop.id,
         name: shop.name,
-        ...accounts,
         ...placesOf(shop, world.vendors, nameOf),
         bankAccounts: shop.bankAccounts.map((account) => ({
             id: account.id,

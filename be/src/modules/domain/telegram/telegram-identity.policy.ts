@@ -39,14 +39,14 @@ export const telegramUserId = (profileId: string): string => {
 }
 
 /** Whose bot it is, with the token. */
-export type TelegramOwner = Pick<SimulationContext<unknown>, "shop" | "settings">
+export type TelegramOwner = Pick<SimulationContext<unknown>, "shop" | "place" | "settings">
 
 /** The bot as the Bot API describes a user: named as its shop is at Telegram, with the digits before the colon of its token as id. */
-export const botUser = ({ shop, settings }: TelegramOwner): TelegramUser => ({
+export const botUser = ({ shop, place, settings }: TelegramOwner): TelegramUser => ({
     id: Number(/^\d{1,15}(?=:)/.exec(settings.values.botToken ?? "")?.[0] ?? TELEGRAM_BOT_ID),
     is_bot: true,
-    first_name: shop.accounts.telegram.name,
-    username: shop.accounts.telegram.handle,
+    first_name: place?.name ?? shop.name,
+    username: place?.fields.handle ?? "",
 })
 
 /** A person as the Bot API describes a user; the user name is made of the invented address. */
