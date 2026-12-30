@@ -6,18 +6,34 @@ export type KeyStore = Record<string, never>
 const nothing = (): SimulationResponse => ({ status: 404, json: { error: "api-sim simulates no call of this vendor" } })
 
 /**
- * A vendor that publishes no API: each shop keeps an API key id and secret for it, both typed by the person. There is no
- * route, no webhook, no action and no sample; the two fields are the simulator's assumption.
+ * A vendor that publishes no API: each shop's account there has an API key id and an API key secret, both typed by the
+ * person; the secret is never shown again. There is no route, no webhook, no action and no sample; the two fields are the
+ * simulator's assumption.
  */
 export const keyVendor = (id: string, title: string): SimulationVendor<KeyStore> => ({
     id,
     title,
     portOffset: null,
     realHosts: [],
-    settings: [
-        { key: "apiKeyId", kind: "text", initial: "" },
-        { key: "apiKeySecret", kind: "secret", initial: "" },
-    ],
+    settings: [],
+    account: {
+        shows: [],
+        fields: [
+            {
+                key: "apiKeyId",
+                pattern: /^[A-Za-z0-9._-]{0,64}$/,
+                refusal: "An API key id has at most 64 letters, digits, dots, dashes or underscores.",
+                initial: "",
+                initialElsewhere: () => "",
+            },
+            {
+                key: "apiKeySecret",
+                pattern: /^[\x21-\x7e]{8,64}$/,
+                refusal: "An API key secret has 8 to 64 characters and no space.",
+                secret: true,
+            },
+        ],
+    },
     webhook: null,
     routes: [],
     actions: [],
