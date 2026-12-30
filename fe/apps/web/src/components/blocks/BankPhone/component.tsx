@@ -1,15 +1,19 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankPad } from "@/components/composites/BankPad"
+import { BankDone } from "@/components/composites/BankDone"
 import { BankBar } from "@/components/composites/BankBar"
 import { BankHeader } from "@/components/composites/BankHeader"
 import { BankNotice } from "@/components/composites/BankNotice"
 import { BankTopBar } from "@/components/composites/BankTopBar"
 import { BankPush } from "@/components/composites/BankPush"
+import { BankHomeScreen } from "@/components/frames/BankHomeScreen"
+import { BankOrderScreen } from "@/components/frames/BankOrderScreen"
+import { BankRecordScreen } from "@/components/frames/BankRecordScreen"
+import { BankSheetScreen } from "@/components/frames/BankSheetScreen"
 import { IosPhone } from "@/components/frames/IosPhone"
 import type { BankActions, BankPhoneView } from "@/modules/types"
 import { BANK_PHONE } from "./classNames"
-import { Screen, Sheet } from "./screens"
 import "./bank-phone.fragment.css"
 import "./bank-own.fragment.css"
 import "./bank-vietcombank.fragment.css"
@@ -25,6 +29,28 @@ import "./bank-bidv.fragment.css"
 
 /** Props for {@link BankPhoneBase}. */
 export type BankPhoneBaseProps = { readonly props: BankPhoneView; readonly on: BankActions }
+
+/* The stages that are not on the way of a transfer; a receipt with nothing on it falls back to the home. */
+const PAGES = {
+    home: BankHomeScreen,
+    receipt: BankHomeScreen,
+    history: BankRecordScreen,
+    detail: BankRecordScreen,
+    scan: BankOrderScreen,
+    receivers: BankOrderScreen,
+    receiver: BankOrderScreen,
+    form: BankOrderScreen,
+    confirm: BankOrderScreen,
+}
+
+/** The screen the person stands on, each drawn by the part the bank's flow names. */
+const Screen = ({ props, on }: BankPhoneBaseProps): ReactElement => {
+    if (props.stage === "loading") return <output className={BANK_PHONE.muted}>{props.words.loading}</output>
+    if (props.stage === "receipt" && props.receipt !== undefined)
+        return <BankDone view={props} on={on} receipt={props.receipt} />
+    const Page = PAGES[props.stage]
+    return <Page view={props} on={on} />
+}
 
 const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
     <Fragment reason="external: a bank app">
@@ -59,7 +85,7 @@ const BankPhoneFace = ({ props, on }: BankPhoneBaseProps): ReactElement => (
                 ) : null}
                 {props.stage === "form" && props.isPadUp ? <BankPad view={props} on={on} /> : null}
                 {(props.stage === "form" || props.stage === "receiver") && props.sheet !== undefined ? (
-                    <Sheet props={props} on={on} />
+                    <BankSheetScreen view={props} on={on} />
                 ) : null}
                 {props.isNoticeShown ? <BankNotice view={props} on={on} /> : null}
             </div>

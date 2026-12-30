@@ -1,0 +1,68 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+import type { BankOwnWords } from "@/modules/types"
+
+/** The words VPBank writes its own way and the ones only it has. */
+export const useBankVpOwnWords = (): BankOwnWords => {
+    const t = useTranslations("phones.bank.own.vpbank")
+    return {
+        words: {
+            title_scan: t("words.title_scan"),
+            title_form: t("words.title_form"),
+            title_confirm: t("words.title_confirm"),
+            title_history: t("words.title_history"),
+            title_detail: t("words.title_detail"),
+            rank: t("words.rank"),
+            mainAccount: t("words.mainAccount"),
+            hidden: t("words.hidden"),
+            search: t("words.search"),
+            main_send: t("words.main_send"),
+            main_deposit: t("words.main_deposit"),
+            main_card: t("words.main_card"),
+            main_loan: t("words.main_loan"),
+            main_gift: t("words.main_gift"),
+            grid_bill: t("words.grid_bill"),
+            grid_cert: t("words.grid_cert"),
+            grid_yield: t("words.grid_yield"),
+            grid_flight: t("words.grid_flight"),
+            grid_overdraft: t("words.grid_overdraft"),
+            grid_phone: t("words.grid_phone"),
+            grid_invite: t("words.grid_invite"),
+            grid_data: t("words.grid_data"),
+            bar_home: t("words.bar_home"),
+            bar_account: t("words.bar_account"),
+            bar_news: t("words.bar_news"),
+            bar_more: t("words.bar_more"),
+            accountKind: t("words.accountKind"),
+            toTitle: t("words.toTitle"),
+            chooseBank: t("words.chooseBank"),
+            numberName: t("words.numberName"),
+            save: t("words.save"),
+            content: t("words.content"),
+            giftCard: t("words.giftCard"),
+            promo: t("words.promo"),
+            schedule: t("words.schedule"),
+            next: t("words.next"),
+            keyNext: t("words.keyNext"),
+            cancel: t("words.cancel"),
+            filter: t("words.filter"),
+            from: t("words.from"),
+            to: t("words.to"),
+            target: t("words.target"),
+            fee: t("words.fee"),
+            feeValue: t("words.feeValue"),
+            method: t("words.method"),
+            methodValue: t("words.methodValue"),
+            confirm: t("words.confirm"),
+            banksTitle: t("words.banksTitle"),
+            searchBank: t("words.searchBank"),
+            status: t("words.status"),
+            contact: t("words.contact"),
+            query: t("words.query"),
+            scanHelp: t("words.scanHelp"),
+            scanPick: t("words.scanPick"),
+            scanMine: t("words.scanMine"),
+        },
+    }
+}
