@@ -1,4 +1,4 @@
-# MISA AMIS Kế toán
+# MISA AMIS Accounting
 
 A simulation of the AMIS accounting open API (`/amiskt/v1`). Writing is a **request**: api-sim answers `Request queued` at once and calls the app back about two seconds later. No call reads booked vouchers or invoices, because MISA publishes none.
 
@@ -36,7 +36,7 @@ MISA sends nothing when the accountant books, refuses or deletes a voucher (its 
 
 The **Preview** tab is the accountant's desk: the vouchers the app asked for, each with its state, and what the app sent and received. It also plays the accountant and the AMIS administrator: book, fail to book, delete a voucher, add, change and remove customers and items, book a debt, move stock, cut the connection, and make the next request fail or lose its callback. Scripts use `POST /_sim/misa/<name>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. No action sends a callback: MISA answers only the app's own calls.
 
-To fail a booking on the screen, press the origin number of the request, then **Không lập được** under **Other jobs** beside the window.
+To fail a booking on the screen, press the origin number of the request, then choose the option to report a failed booking under **Other jobs** beside the window.
 
 ## Assumptions
 

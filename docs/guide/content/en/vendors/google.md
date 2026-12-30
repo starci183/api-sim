@@ -30,7 +30,7 @@ Open **Google** in the menu, choose the **Settings** tab, change the values and 
 | `GET, PATCH, PUT, DELETE .../events/:eventId`                                                                                   | One event                      |
 | `POST .../events/watch`, `POST /calendar/v3/channels/stop`                                                                      | Start and stop a watch channel |
 | `POST /calendar/v3/freeBusy`                                                                                                    | Busy times                     |
-| `GET /drive/v3/about` (`fields` bắt buộc / required)                                                                            | Drive info                     |
+| `GET /drive/v3/about` (`fields` required          )                                                                            | Drive info                     |
 | `GET, POST /drive/v3/files`, `POST /upload/drive/v3/files`                                                                      | List, create, upload           |
 | `GET, PATCH, DELETE /drive/v3/files/:fileId`, `GET .../export`, `PATCH /upload/drive/v3/files/:fileId`                          | One file                       |
 | `GET /drive/v3/changes`, `/changes/startPageToken`, `POST /drive/v3/changes/watch`, `/drive/v3/channels/stop`                   | Changes and watching           |
