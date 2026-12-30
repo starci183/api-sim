@@ -1,7 +1,7 @@
 {"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"276db6dc8e782a99f5142c62fad84ca0173061fae276de2725514c1502bf4907","path":".dockerignore","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"0c28ba4412ac1dca784b4b0b7f78c2643beb52f0e6cdcc050d07a15b4e6cac6c","path":".editorconfig","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"29b92104038d65750e0c2da5cf0cfe5f711032a6feeea49fe97f5cd6cfa0c340","path":".gitattributes","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"0c9918afe2ac55ee2036e43056d2c65c4dd8907f96e800c76283e2a5745e1f80","path":".gitignore","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"de1870039990c463f561989a4b045c1d23912da7d7edf4c210392b3d95f67454","path":".gitignore","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56","path":".nvmrc","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"f6512d0008a6b507ab37f2fbd5ee285a3e8246050dc8a0fe8e6e63f38ebeb8d3","path":".prettierignore","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"7940273320387409c9d24de8ad5f964a8fa889424fa4ce47a67efa698c1f2c25","path":".prettierrc","step":"prettier","under":"d923457eb2da74f0"}
@@ -11,6 +11,6 @@
 {"data":{"settings":"8871855f32ac1bed4ca3a91b"},"findings":[],"hash":"8bb14fbd9bd2e3ef8e582ce6b9ff36819aa8535b9ee1533ddb94659ac6d20829","path":"README.md","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"8871855f32ac1bed4ca3a91b"},"findings":[],"hash":"fb2baa72691d3e81f5100546a8e011c350dd18d646fedb533016d05cd9e84c40","path":"codecov.yml","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"8871855f32ac1bed4ca3a91b"},"findings":[],"hash":"89ca2f31529ab3b5aec335fd476d797d0d23aecc873bf501e77402ef4ce516bd","path":"hfs.json","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"8871855f32ac1bed4ca3a91b"},"findings":[],"hash":"ce81c132c1e56c9f1844abb142fdb2d79e8035b4676244969d2b632d2ade471a","path":"package.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"8871855f32ac1bed4ca3a91b"},"findings":[],"hash":"e71497ef9084971b11597347425df550eaf880fb67324dcf9808cf656e194d1e","path":"package.json","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"81dee577105c6238568097950a9795d56d63b5509147723b065a651813615a84","path":"sonar-project.properties","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"8871855f32ac1bed4ca3a91b"},"findings":[],"hash":"b249ad2cdb8664438d3833a9e7e856d55adfdc56115486bd441d5ce03ed3810a","path":"turbo.json","step":"prettier","under":"d923457eb2da74f0"}
