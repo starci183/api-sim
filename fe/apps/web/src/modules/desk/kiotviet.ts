@@ -11,8 +11,8 @@ import type {
     KiotVietStore,
     KiotVietTag,
     KiotVietWords,
-    SimulationActionBody,
 } from "@/modules/types"
+import { askerOf, gives, runs } from "./jobs"
 import { APP_WORDS } from "./kiotviet-words"
 import { kiotvietStoreOf } from "@/modules/vendor-state"
 import type { BadgeTone } from "@starci/grammar/common"
@@ -166,23 +166,7 @@ const dataOf = (store: KiotVietStore, words: DeskWords, now: number): KiotVietSt
     }
 }
 
-const runs = (id: string, label: string, action: string, body: SimulationActionBody): DeskJob => ({
-    id,
-    label,
-    isDanger: false,
-    run: { action, body },
-    ask: null,
-})
-
-const gives = (job: DeskJob): DeskJob => ({ ...job, isDanger: true })
-
-const asks = (id: string, label: string, action: string, values: Readonly<Record<string, string>>): DeskJob => ({
-    id,
-    label,
-    isDanger: false,
-    run: null,
-    ask: { actionId: `kiotviet.${action}`, values },
-})
+const asks = askerOf("kiotviet")
 
 const row = (id: string, title: string, status: string, tone: BadgeTone, jobs: ReadonlyArray<DeskJob>): DeskRow => ({
     id,

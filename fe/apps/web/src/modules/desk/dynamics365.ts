@@ -5,12 +5,12 @@ import type {
     DeskReader,
     DeskRow,
     DeskWords,
-    SimulationActionBody,
     DynamicsStateRow,
     DynamicsStateData,
 } from "@/modules/types"
 import { dynamicsStateOf } from "@/modules/vendor-state"
 import type { BadgeTone } from "@starci/grammar/common"
+import { askerOf, gives, runs } from "./jobs"
 
 const LAST_STAGE = 3
 const CONTACTED = 2
@@ -38,7 +38,7 @@ const text = (row: DynamicsStateRow, column: string): string => String(row.colum
 const joined = (...parts: ReadonlyArray<string>): string => parts.filter((part) => part !== "").join(" · ")
 
 const nameOf = (row: DynamicsStateRow): string =>
-    [text(row, "lastname"), text(row, "firstname")].filter((part) => part !== "").join(" ")
+    [text(row, "firstname"), text(row, "lastname")].filter((part) => part !== "").join(" ")
 
 /** What the form that changes a record starts with: the record's own values, so none is replaced by a sample. */
 const filledWith = (
@@ -57,23 +57,7 @@ const factsOf = (row: DynamicsStateRow, words: DeskWords, columns: ReadonlyArray
         return value === "" ? [] : [{ id: column, term: words(`fields.${column}`), description: value }]
     })
 
-const runs = (id: string, label: string, action: string, body: SimulationActionBody): DeskJob => ({
-    id,
-    label,
-    isDanger: false,
-    run: { action, body },
-    ask: null,
-})
-
-const gives = (job: DeskJob): DeskJob => ({ ...job, isDanger: true })
-
-const asks = (id: string, label: string, actionId: string, values: Readonly<Record<string, string>>): DeskJob => ({
-    id,
-    label,
-    isDanger: false,
-    run: null,
-    ask: { actionId: `dynamics365.${actionId}`, values },
-})
+const asks = askerOf("dynamics365")
 
 const leadRow = (row: DynamicsStateRow, words: DeskWords): DeskRow => {
     const isOpen = row.statecode === 0
@@ -317,8 +301,8 @@ export const readDynamicsDesk: DeskReader = (state, words): DeskData => {
             ? { vendor: "dynamics365", data, words: appWords(words), shown: shownByRow(data.tables, words) }
             : null,
         title: words("title"),
-        organization: data ? joined(data.organizationName, `${data.environment}.crm.dynamics.com`) : "",
-        address: data ? `${data.environment}.crm.dynamics.com` : "",
+        organization: data ? joined(data.organizationName, `${data.environment}.crm.example.test`) : "",
+        address: data ? `${data.environment}.crm.example.test` : "",
         kinds: [
             kindOf("lead", words, tables.lead, leadRow),
             kindOf("opportunity", words, tables.opportunity, dealRow),

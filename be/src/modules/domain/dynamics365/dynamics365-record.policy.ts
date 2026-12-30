@@ -21,6 +21,9 @@ const NAVIGATION = "Microsoft.Dynamics.CRM.associatednavigationproperty"
 // the display zone of the made-up environment
 const ZONE_MS = 7 * 3_600_000
 
+/** The calendar day where the simulated shop is: what a date column holds for a thing done at that moment. */
+export const shopDayOf = (at: Date): string => new Date(at.getTime() + ZONE_MS).toISOString().slice(0, 10)
+
 /** The name a lookup shows: the primary name of the record it points at. */
 export const referenceName = (state: DynamicsState, table: string, id: string): string | null => {
     if (table === "systemuser") return state.users.find((user) => user.id === id)?.fullname ?? null
