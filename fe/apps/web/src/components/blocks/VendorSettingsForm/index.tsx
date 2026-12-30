@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useCopy } from "@/hooks/reuseables"
-import { useIsVendorDown, useSetupEditor, useSetupRows, useShops, useVendorView } from "@/hooks/sim"
+import { useAccountCard, useIsVendorDown, useSetupEditor, useSetupRows, useShops, useVendorView } from "@/hooks/sim"
 import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
 import type { VendorId } from "@/modules/config"
 import { VendorSettingsFormBase } from "./component"
@@ -18,6 +18,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
     const isDown = useIsVendorDown(props.vendor)
     const { shop } = useShops()
     const { view } = useVendorView(props.vendor)
+    const aside = useAccountCard(props.vendor, shop, view)
     const rows = useSetupRows(props.vendor, shop, view)
     const setup = useSetupEditor(props.vendor, shop, view, rows.words)
     const chooseAccount = useShopScopeStore((state) => state.chooseAccount)
@@ -27,6 +28,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
         <VendorSettingsFormBase
             props={{
                 groups: rows.groups,
+                aside,
                 isLoading: shop === undefined || view === undefined,
                 editor: setup.editor,
                 isPending: setup.isPending,
@@ -36,6 +38,7 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
                     pick: t("pick"),
                     removePicture: t("removePicture"),
                     removeAccount: t("removeAccount"),
+                    removeSecret: t("removeSecret"),
                     bank: t("bank"),
                     number: t("number"),
                     holder: t("holder"),

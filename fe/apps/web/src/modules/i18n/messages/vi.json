@@ -2159,12 +2159,12 @@
     },
     "quick": {
       "zalo": {
-        "size": "Áo thun còn size M không?",
+        "size": "Mẫu này còn không ạ?",
         "hours": "Tiệm mở cửa mấy giờ?",
         "picture": "Gửi một ảnh"
       },
       "meta": {
-        "size": "Áo thun còn size M không?",
+        "size": "Mẫu này còn không ạ?",
         "hours": "Mấy giờ tiệm mở cửa?"
       }
     },
@@ -2221,7 +2221,9 @@
         "place": "Địa điểm",
         "bank": "Tài khoản ngân hàng",
         "app": "Nối với app",
-        "bot": "Bot"
+        "bot": "Bot",
+        "shown": "Thông tin hiển thị",
+        "connect": "Kết nối"
       },
       "fields": {
         "zalo": {
@@ -2344,12 +2346,32 @@
             "title": "Tên công ty"
           },
           "companyCode": {
-            "title": "Mã công ty"
+            "title": "Mã công ty",
+            "refusal": "Mã công ty gồm 2 đến 30 chữ cái, chữ số, gạch ngang hoặc gạch dưới."
+          }
+        },
+        "ezcloud": {
+          "apiKeyId": {
+            "title": "API Key ID",
+            "refusal": "API Key ID dài tối đa 64 ký tự: chữ cái, chữ số, dấu chấm, gạch ngang hoặc gạch dưới."
+          },
+          "apiKeySecret": {
+            "title": "API Key Secret",
+            "refusal": "API Key Secret gồm 8 đến 64 ký tự, không có khoảng trắng."
+          }
+        },
+        "ipos": {
+          "apiKeyId": {
+            "title": "API Key ID",
+            "refusal": "API Key ID dài tối đa 64 ký tự: chữ cái, chữ số, dấu chấm, gạch ngang hoặc gạch dưới."
+          },
+          "apiKeySecret": {
+            "title": "API Key Secret",
+            "refusal": "API Key Secret gồm 8 đến 64 ký tự, không có khoảng trắng."
           }
         }
       },
       "change": "Đổi",
-      "edit": "Sửa",
       "see": "Xem",
       "copy": "Chép",
       "add": "Thêm",
@@ -2381,8 +2403,30 @@
         "number": "Nhập số nguyên, tối đa 100.000.000.",
         "account": "Số tài khoản gồm 6 đến 19 chữ số.",
         "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
-        "pictureSize": "Ảnh nặng quá 1 MB."
-      }
+        "pictureSize": "Ảnh nặng quá 1 MB.",
+        "identityTaken": "Cửa hàng khác đã dùng giá trị này. Mỗi cửa hàng cần một giá trị riêng.",
+        "pictureSmall": "Ảnh nhỏ quá: mỗi cạnh cần ít nhất 16 điểm ảnh.",
+        "pictureLarge": "Ảnh lớn quá: mỗi cạnh tối đa 4096 điểm ảnh.",
+        "secretShort": "Cần ít nhất 8 ký tự."
+      },
+      "shows": {
+        "name": "Tên",
+        "logo": "Logo",
+        "cover": "Ảnh bìa",
+        "kind": "Loại hình",
+        "description": "Mô tả",
+        "greeting": "Lời chào",
+        "phone": "Số điện thoại",
+        "address": "Địa chỉ",
+        "followers": "Số người theo dõi",
+        "verified": "Đã xác minh"
+      },
+      "webhookByCall": "App tự đăng ký bằng lời gọi API. Đang đăng ký: {url}",
+      "webhookByCallNone": "App tự đăng ký bằng lời gọi API. Chưa đăng ký địa chỉ nào.",
+      "seeInPreview": "Xem ở Preview",
+      "secretSet": "Đã có",
+      "removeSecret": "Bỏ khoá này",
+      "secretAdvice": "Nên dùng khoá thử: tệp dữ liệu của trình giả lập không được mã hoá."
     },
     "desk": {
       "misa": {
@@ -2841,20 +2885,20 @@
       "title": "Zalo OA",
       "lines": {
         "received": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
-        "ask": "Áo thun còn size M không?",
+        "ask": "Shop ơi, mẫu này còn không ạ?",
         "again": "Tiệm đã nhận tin của bạn, chờ tiệm một chút nhé.",
-        "greeting": "Dạ {shop} chào bạn. Áo thun cotton còn đủ màu trắng, đen và xanh ạ.",
-        "offer": "Dạ áo giá 150.000đ một chiếc, mua hai chiếc tiệm miễn phí giao hàng. Bạn lấy màu nào ạ?"
+        "greeting": "Dạ {shop} chào bạn. Mẫu này còn ạ.",
+        "offer": "150.000đ, giao trong ngày."
       }
     },
     "messenger": {
       "title": "Messenger",
       "category": "Cửa hàng",
       "lines": {
-        "hello": "Shop ơi, áo thun trắng còn size M không ạ?",
+        "hello": "Shop ơi, mẫu này còn không ạ?",
         "answer": "Dạ còn ạ.",
-        "price": "Áo giá 150.000đ, giao trong ngày.",
-        "order": "Mình lấy một chiếc"
+        "price": "150.000đ, giao trong ngày.",
+        "order": "Mình đặt nhé"
       }
     },
     "account": {

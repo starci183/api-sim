@@ -2159,12 +2159,12 @@
     },
     "quick": {
       "zalo": {
-        "size": "Do you still have the T-shirt in M?",
+        "size": "Is this one still available?",
         "hours": "What time do you open?",
         "picture": "Send a picture"
       },
       "meta": {
-        "size": "Do you still have the T-shirt in M?",
+        "size": "Is this one still available?",
         "hours": "What time do you open?"
       }
     },
@@ -2221,7 +2221,9 @@
         "place": "Business profile",
         "bank": "Bank accounts",
         "app": "Connect to the app",
-        "bot": "Bot"
+        "bot": "Bot",
+        "shown": "Display details",
+        "connect": "Connection"
       },
       "fields": {
         "zalo": {
@@ -2344,12 +2346,32 @@
             "title": "Company name"
           },
           "companyCode": {
-            "title": "Company code"
+            "title": "Company code",
+            "refusal": "A company code has 2 to 30 letters, digits, dashes or underscores."
+          }
+        },
+        "ezcloud": {
+          "apiKeyId": {
+            "title": "API Key ID",
+            "refusal": "An API Key ID has at most 64 letters, digits, dots, dashes or underscores."
+          },
+          "apiKeySecret": {
+            "title": "API Key Secret",
+            "refusal": "An API Key Secret has 8 to 64 characters and no space."
+          }
+        },
+        "ipos": {
+          "apiKeyId": {
+            "title": "API Key ID",
+            "refusal": "An API Key ID has at most 64 letters, digits, dots, dashes or underscores."
+          },
+          "apiKeySecret": {
+            "title": "API Key Secret",
+            "refusal": "An API Key Secret has 8 to 64 characters and no space."
           }
         }
       },
       "change": "Change",
-      "edit": "Edit",
       "see": "View",
       "copy": "Copy",
       "add": "Add",
@@ -2381,8 +2403,30 @@
         "number": "Enter a whole number up to 100,000,000.",
         "account": "An account number is 6 to 19 digits.",
         "pictureType": "Only PNG, JPEG or WebP.",
-        "pictureSize": "The picture is heavier than 1 MB."
-      }
+        "pictureSize": "The picture is heavier than 1 MB.",
+        "identityTaken": "Another shop already has this value. Each shop needs its own.",
+        "pictureSmall": "The picture is too small: each side needs at least 16 pixels.",
+        "pictureLarge": "The picture is too large: each side may be at most 4096 pixels.",
+        "secretShort": "At least 8 characters."
+      },
+      "shows": {
+        "name": "Name",
+        "logo": "Logo",
+        "cover": "Cover picture",
+        "kind": "Kind of business",
+        "description": "Description",
+        "greeting": "Greeting",
+        "phone": "Phone number",
+        "address": "Address",
+        "followers": "Followers",
+        "verified": "Verified"
+      },
+      "webhookByCall": "The app registers it with an API call. Registered now: {url}",
+      "webhookByCallNone": "The app registers it with an API call. No address is registered yet.",
+      "seeInPreview": "View in Preview",
+      "secretSet": "Added",
+      "removeSecret": "Remove this key",
+      "secretAdvice": "Use a test key: the simulator's data file is not encrypted."
     },
     "desk": {
       "misa": {
@@ -2841,20 +2885,20 @@
       "title": "Zalo OA",
       "lines": {
         "received": "We have your message, one moment please.",
-        "ask": "Is the T-shirt left in M?",
+        "ask": "Hi, is this one still available?",
         "again": "We have your message, one moment please.",
-        "greeting": "Hello from {shop}. The cotton T-shirt is in stock in white, black and blue.",
-        "offer": "One shirt is 150,000đ, and two ship for free. Which colour would you like?"
+        "greeting": "Hello from {shop}. Yes, this one is in stock.",
+        "offer": "It is 150,000đ and ships today."
       }
     },
     "messenger": {
       "title": "Messenger",
       "category": "Shop",
       "lines": {
-        "hello": "Hi, is the white T-shirt left in M?",
+        "hello": "Hi, is this one still available?",
         "answer": "Yes, it is.",
         "price": "It is 150,000đ and ships today.",
-        "order": "I will take one"
+        "order": "I will order it"
       }
     },
     "account": {

@@ -32,11 +32,20 @@ export interface ShopBankAccount {
     readonly balance: number
 }
 
+/** A shop's account at a vendor that declares the form of one: what it shows, and what the vendor calls it by. */
+export interface ShopPlaceAccount extends ShopAccount {
+    readonly fields: Readonly<Record<string, string>>
+    /** Whether each secret of the account is set, by key. */
+    readonly secrets: Readonly<Record<string, boolean>>
+}
+
 /** One invented shop. `name` is what the simulator calls it; no customer sees it. */
 export interface Shop {
     readonly id: string
     readonly name: string
     readonly accounts: Readonly<Record<ShopPlace, ShopAccount>>
+    /** Its accounts at the vendors that declare the form of one, by vendor id. */
+    readonly places: Readonly<Record<string, ShopPlaceAccount>>
     readonly bankAccounts: ReadonlyArray<ShopBankAccount>
 }
 
@@ -67,6 +76,12 @@ export interface ShopBankAccountChange {
 export interface ShopChange extends Partial<Record<ShopPlace, ShopAccountChange>> {
     readonly name?: string
     readonly bankAccounts?: ReadonlyArray<ShopBankAccountChange>
+    readonly places?: Readonly<Record<string, ShopPlaceChange>>
+}
+
+/** What a change of one vendor's account gives; a left out value stays. */
+export interface ShopPlaceChange extends ShopAccountChange {
+    readonly fields?: Readonly<Record<string, string>>
 }
 
 /** One mistake of a world file. */
@@ -155,6 +170,7 @@ export interface SetupEditorWords {
     readonly pick: string
     readonly removePicture: string
     readonly removeAccount: string
+    readonly removeSecret: string
     readonly bank: string
     readonly number: string
     readonly holder: string
@@ -178,4 +194,21 @@ export interface SetupEditorView {
     readonly holderError: string
     /** True when a picture stands now, or an account may be deleted. */
     readonly isRemovable: boolean
+}
+
+/** The small card beside the settings of a vendor that declares an account. */
+export interface AccountCardView {
+    readonly name: string
+    /** The address of the logo, or an empty string where there is none. */
+    readonly logo: string
+    readonly previewLabel: string
+    readonly previewHref: string
+}
+
+/** A form a vendor declares for one of its values. */
+export interface SetupOwnRule {
+    readonly pattern: string
+    readonly message: string
+    /** True for a secret: its box may be left empty, and a typed one has at least 8 characters. */
+    readonly isSecret: boolean
 }

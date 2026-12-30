@@ -192,6 +192,17 @@ describe("SimulationLog.clear", () => {
         expect(sequencesOf(log.read({}))).toEqual([2, 5, 8])
     })
 
+    it("finds a line by its id, for the shop that asks only when the line is its own", async () => {
+        const { log } = await build()
+        log.add(logDraft({ shop: "a" }))
+        log.add(logDraft({ shop: "b" }))
+        const [, other] = log.read({}).entries
+
+        expect(log.read({ id: String(other?.id) }).entries).toEqual([other])
+        expect(log.read({ id: String(other?.id), shop: "b" }).entries).toMatchObject([{ shop: "b", sequence: 1 }])
+        expect(log.read({ id: String(other?.id), shop: "a" }).entries).toEqual([])
+    })
+
     it("drops every line without a vendor", async () => {
         const { log } = await build()
         addMixed(log)

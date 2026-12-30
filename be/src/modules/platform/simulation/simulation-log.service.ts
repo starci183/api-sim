@@ -18,7 +18,7 @@ const DEFAULT_LIMIT = 100
 const TEXT_TYPE = /json|text|urlencoded|xml|javascript|multipart|^$/i
 
 /** A line before it is numbered and masked; bodies are still bytes. */
-export interface LogDraft extends Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "responseBody"> {
+export interface LogDraft extends Omit<SimulationLogEntry, "id" | "sequence" | "at" | "requestBody" | "responseBody"> {
     /** The request body as received, not yet masked. */
     readonly requestBody: string | Buffer
     /** The answer body as sent or received, not yet masked. */
@@ -27,6 +27,8 @@ export interface LogDraft extends Omit<SimulationLogEntry, "sequence" | "at" | "
 
 /** Which lines to read. */
 export interface LogQuery {
+    /** Only the line of this id. */
+    readonly id?: string
     /** Only lines of this vendor. */
     readonly vendor?: string
     /** Only lines of this shop; `after`, `before` and the answer then count the lines of that shop. */
@@ -82,7 +84,7 @@ export class SimulationLogService {
         @InjectClock() private readonly clock: Clock,
         private readonly store: SimulationStoreService,
         private readonly registry: VendorRegistryService,
-        @InjectIds() ids: Ids,
+        @InjectIds() private readonly ids: Ids,
         @InjectSimActivity() private readonly activity: SimActivityService,
     ) {
         this.run = ids.next()
@@ -107,6 +109,7 @@ export class SimulationLogService {
         this.counts.set(draft.shop, inShop)
         const line: SimulationLogEntry = {
             ...draft,
+            id: this.ids.next(),
             sequence: this.sequence,
             at: this.clock.now().toISOString(),
             target: clean(target),
@@ -168,6 +171,7 @@ export class SimulationLogService {
         const end = Math.min(newest, (query.before ?? Number.MAX_SAFE_INTEGER) - 1)
         const matching = lines.filter(
             (line) =>
+                (query.id === undefined || line.id === query.id) &&
                 (query.vendor === undefined || line.vendor === query.vendor) &&
                 (query.kind === undefined || line.kind === query.kind) &&
                 (query.failed !== true || isFailedLine(line)) &&

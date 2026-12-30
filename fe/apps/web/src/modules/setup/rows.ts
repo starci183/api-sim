@@ -14,6 +14,7 @@ import type {
     ShopAccount,
     SimulationSettingField,
     SimulationVendorView,
+    VendorAccountField,
     WorkbenchChoice,
 } from "@/modules/types"
 
@@ -25,6 +26,8 @@ export const setupRowId = {
     webhook: "webhook",
     address: "address",
     newBank: "bank:",
+    shown: (field: ProfileFieldName): string => `shown:${field}`,
+    field: (key: string): string => `field:${key}`,
     account: "account",
 }
 
@@ -45,6 +48,12 @@ export interface SetupWords {
     /** The sentence under a profile field, empty where there is nothing to say. */
     readonly profileHint: (field: ProfileFieldName) => string
     readonly followers: (count: number) => string
+    /** The label of a value of an account a vendor declares: its own word, a common one, or the key itself. */
+    readonly labelOf: (name: string) => string
+    /** The sentence under such a value, empty where there is nothing to say. */
+    readonly noteOf: (name: string) => string
+    /** What is said of a value of another form. */
+    readonly refusalOf: (field: VendorAccountField) => string
     readonly nameOf: (key: string) => string
     readonly hintOf: (field: SimulationSettingField) => string
     readonly choicesOf: (field: SimulationSettingField) => ReadonlyArray<WorkbenchChoice>
@@ -66,7 +75,7 @@ const profileRow = (words: SetupWords, place: ShopPlace, account: ShopAccount, f
         value: profileValue(words, account, field),
     }
     if (kind === "switch") return { ...row, isOn: account.verified }
-    if (kind !== "picture") return { ...row, command: words.t(kind === "long" ? "edit" : "change") }
+    if (kind !== "picture") return { ...row, command: words.t("change") }
     const id = field === "cover" ? account.cover : account.logo
     return { ...row, command: words.t("change"), picture: id === null ? "" : shopPictureUrl(id) }
 }
@@ -92,7 +101,7 @@ export const bankGroup = (words: SetupWords, shop: Shop): SetupGroup => ({
             id: setupRowId.bank(account.id),
             title: account.bank,
             value: words.t("bankLine", { number: account.number, holder: account.holder }),
-            command: words.t("edit"),
+            command: words.t("change"),
         })),
         {
             id: setupRowId.newBank,
@@ -103,7 +112,8 @@ export const bankGroup = (words: SetupWords, shop: Shop): SetupGroup => ({
     ],
 })
 
-const settingRow = (words: SetupWords, field: SimulationSettingField, value: string): SetupRow => {
+/** The row of one setting the vendor declares. */
+export const settingRow = (words: SetupWords, field: SimulationSettingField, value: string): SetupRow => {
     const row = { id: setupRowId.setting(field.key), title: words.nameOf(field.key) }
     if (field.kind === "toggle") return { ...row, value: words.hintOf(field), isOn: value === "true" }
     if (field.kind === "secret") {
@@ -115,7 +125,7 @@ const settingRow = (words: SetupWords, field: SimulationSettingField, value: str
 }
 
 /** Where the vendor keeps several connections a shop (SePay's bank accounts), the row that picks one. */
-const accountRows = (words: SetupWords, shop: Shop, view: SimulationVendorView): ReadonlyArray<SetupRow> => {
+export const accountRows = (words: SetupWords, shop: Shop, view: SimulationVendorView): ReadonlyArray<SetupRow> => {
     if (view.accounts.length <= 1) return []
     const options = view.accounts.map((id) => {
         const account = shop.bankAccounts.find((each) => each.id === id)

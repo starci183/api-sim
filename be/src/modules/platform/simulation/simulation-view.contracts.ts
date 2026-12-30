@@ -100,6 +100,8 @@ export interface SimulationDelivery {
 
 /** One line of the log. Secrets keep their last four characters only. */
 export interface SimulationLogEntry {
+    /** Names the line whatever a reader narrows by: what an address carries, for a sequence counts by the question asked. */
+    readonly id: string
     /** Rises by one a line, or by one a line of the shop where one is asked for; a reader asks for the lines after the last one it has. */
     readonly sequence: number
     /** The real ISO instant the line was added. */

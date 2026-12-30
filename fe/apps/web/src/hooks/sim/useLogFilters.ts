@@ -12,7 +12,7 @@ export interface LogFilterState {
     /** The words looked for in the target of a line. */
     readonly query: string
     readonly isFailedOnly: boolean
-    /** The sequence number of the open line, or an empty string. */
+    /** The id of the open line, or an empty string. */
     readonly line: string
 }
 

@@ -6,6 +6,7 @@ import { useMemo } from "react"
 import { useForm, type UseFormReturn } from "react-hook-form"
 import { z } from "zod"
 import { SHOP_LIMITS } from "@/modules/config"
+import type { SetupOwnRule } from "@/modules/types"
 
 /** What a person types to change one value. */
 export interface SetupFieldValues {
@@ -38,14 +39,29 @@ const ruleOf = (field: string, message: (key: string) => string) => {
     return z.string()
 }
 
+/** The least length the server takes for a secret of an account. */
+const SECRET_MIN = 8
+
+/** The rule a vendor declares. The box of a secret may be left as it is: empty. */
+const ownValue = (own: SetupOwnRule, short: string) =>
+    z
+        .string()
+        .trim()
+        .refine((typed) => !own.isSecret || typed === "" || typed.length >= SECRET_MIN, short)
+        .refine((typed) => (own.isSecret && typed === "") || new RegExp(own.pattern).test(typed), own.message)
+
 /** The form of the small dialog that changes one value of a tab. */
-export const useSetupFieldForm = (field: string, values: SetupFieldValues): UseFormReturn<SetupFieldValues> => {
+export const useSetupFieldForm = (
+    field: string,
+    values: SetupFieldValues,
+    own?: SetupOwnRule,
+): UseFormReturn<SetupFieldValues> => {
     const t = useTranslations("workbench.setup.errors")
     const schema = useMemo(
         () =>
             z
                 .object({
-                    value: ruleOf(field, t),
+                    value: own === undefined ? ruleOf(field, t) : ownValue(own, t("secretShort")),
                     number: z.string(),
                     holder: z.string().max(SHOP_LIMITS.holder, t("long")),
                 })
@@ -53,7 +69,7 @@ export const useSetupFieldForm = (field: string, values: SetupFieldValues): UseF
                     if (field !== "bank" || /^\d{6,19}$/.test(read.number)) return
                     context.addIssue({ code: "custom", path: ["number"], message: t("account") })
                 }),
-        [field, t],
+        [field, t, own],
     )
     return useForm<SetupFieldValues>({ resolver: zodResolver(schema), values, mode: "onSubmit" })
 }

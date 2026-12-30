@@ -7,17 +7,21 @@ import type { SimulationLogEntry } from "@/modules/types"
 export const GET_SIM_LOG_LINE_SWR_KEY = "GET_SIM_LOG_LINE_SWR_KEY"
 
 /**
- * One line of the log by its number, whatever the filters say: what a shared link names. Nothing is read while the
- * number is 0, and the answer is null when the server no longer has the line.
+ * One line of the log by its id, whatever the filters and the chosen shop say: what a shared link names. A tab opened
+ * for one shop asks for a line of that shop only. Nothing is read while the id is empty, and the answer is null when the
+ * server has no such line to show.
  */
-export const useGetSimLogLineSwr = (sequence: number): SWRResponse<SimulationLogEntry | null, Error> => {
+export const useGetSimLogLineSwr = (id: string): SWRResponse<SimulationLogEntry | null, Error> => {
     const { shop, isOnly, isReady } = useShopScope()
-    const narrow = isOnly && shop !== undefined ? { shop } : {}
     return useSWR<SimulationLogEntry | null, Error>(
-        sequence === 0 || !isReady ? null : ([GET_SIM_LOG_LINE_SWR_KEY, sequence, shop ?? "", isOnly] as const),
+        id === "" || !isReady ? null : ([GET_SIM_LOG_LINE_SWR_KEY, id, isOnly, shop] as const),
         async () => {
-            const page = await getLog({ after: sequence - 1, limit: 1, ...narrow })
-            return page.entries.find((entry) => entry.sequence === sequence) ?? null
+            const page = await getLog({
+                id,
+                limit: 1,
+                ...(isOnly && shop !== undefined ? { shop } : {}),
+            })
+            return page.entries.find((entry) => entry.id === id) ?? null
         },
     )
 }

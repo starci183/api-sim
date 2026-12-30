@@ -64,6 +64,8 @@ export type SimulationLogKind = "api" | "webhook" | "control"
 
 /** One line of the log. */
 export interface SimulationLogEntry {
+    /** Names the line whatever the question narrows by; an address carries it. */
+    readonly id: string
     readonly sequence: number
     readonly at: string
     readonly vendor: string
@@ -94,6 +96,8 @@ export interface SimulationLogPage {
 
 /** What narrows one read of the log. */
 export interface SimulationLogQuery {
+    /** Only the line of this id. */
+    readonly id?: string
     readonly shop?: string
     readonly vendor?: string
     readonly kind?: SimulationLogKind
@@ -106,8 +110,36 @@ export interface SimulationLogQuery {
     readonly limit?: number
 }
 
+/** One thing a vendor calls the account of a shop by. */
+export interface VendorAccountField {
+    readonly key: string
+    /** The form of a value, as the source of a regular expression. */
+    readonly pattern: string
+    /** What the server says of a value of another form, in English. */
+    readonly refusal: string
+    /** True when no two shops may hold the same value. */
+    readonly isIdentity: boolean
+    /** True for a value nobody can read again; the shop only says whether it is set. */
+    readonly isSecret: boolean
+}
+
+/** The account a shop has at a vendor: what it shows of the shop, and what it calls the account by. */
+export interface VendorAccountForm {
+    readonly shows: ReadonlyArray<string>
+    readonly fields: ReadonlyArray<VendorAccountField>
+}
+
+/** What a vendor has at all, so that no screen needs a list of vendor names. */
+export interface VendorTraits {
+    readonly hasApi: boolean
+    readonly hasWebhook: boolean
+    /** Where the webhooks go is said in the settings, or only by a call of the vendor's API. */
+    readonly webhookBy: "setting" | "call" | null
+    readonly accountForm: VendorAccountForm | null
+}
+
 /** One row of the vendor list. */
-export interface SimulationVendorSummary {
+export interface SimulationVendorSummary extends VendorTraits {
     readonly id: string
     readonly title: string
     readonly origin: string
@@ -117,7 +149,7 @@ export interface SimulationVendorSummary {
 }
 
 /** What a screen reads about one vendor. */
-export interface SimulationVendorView {
+export interface SimulationVendorView extends VendorTraits {
     /** The shop this is about. */
     readonly shop: string
     /** The bank account each connection of the shop is reached by; one empty entry where the vendor keeps one. */
