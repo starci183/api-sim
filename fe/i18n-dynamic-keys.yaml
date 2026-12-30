@@ -1,0 +1,31 @@
+# Catalog keys the unused-symbol detector cannot follow: a key named here counts as read.
+schema: starci/i18n-dynamic-keys
+namespaces:
+  workbench.desk.misa:
+    - key: accountant
+      reason: the desk reader is handed the translator of workbench.desk.<vendor>, a namespace put together at run time
+    - key: reason
+      reason: the same reader, the reason the accountant's refusal sends
+  workbench.desk.misa.jobs:
+    - key: book
+      reason: the same reader, a job of a request's row
+    - key: fail
+      reason: the same reader, a job of a request's row
+  workbench.desk.misa.kinds:
+    - key: requests
+      reason: the reader reads kinds.<id>, put together at run time
+    - key: vouchers
+      reason: the reader reads kinds.<id>, put together at run time
+    - key: customers
+      reason: the reader reads kinds.<id>, put together at run time
+    - key: items
+      reason: the reader reads kinds.<id>, put together at run time
+  workbench.desk.misa.statuses:
+    - key: waiting
+      reason: the reader reads statuses.<word of the request's status>, put together at run time
+    - key: booked
+      reason: the reader reads statuses.<word of the request's status>, put together at run time
+    - key: booking
+      reason: the reader reads statuses.<word of the request's status>, put together at run time
+    - key: failed
+      reason: the reader reads statuses.<word of the request's status>, put together at run time

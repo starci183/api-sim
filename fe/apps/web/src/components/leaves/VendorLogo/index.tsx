@@ -9,14 +9,8 @@ import {
     type IconSourceProps,
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import type { VendorId } from "@/modules/config"
+import { staticsUrl, type VendorId } from "@/modules/config"
 // The marks belong to their owners and are copied unchanged from their sites; each only says which vendor is meant.
-// https://ezcloud.vn/wp-content/uploads/2020/08/cropped-ezcloud-thay-doi-logo-2-192x192.jpg
-import ezcloudMark from "./marks/ezcloud.jpg"
-// https://ipos.vn/wp-content/uploads/2025/08/cropped-cropped-ipos-favicon-192x192.png
-import iposMark from "./marks/ipos.png"
-// https://amis.misa.vn/wp-content/uploads/2020/12/favicon.ico
-import misaMark from "./marks/misa-amis.png"
 import { DYNAMICS_ICON_PATH } from "@/modules/routes"
 
 /** One logo as plain data. */
@@ -68,6 +62,12 @@ const TIKTOK_SHIFT = {
     note: "translate(1.2 1.2) scale(.9)",
 } as const
 
+/** A logo that is its owner's own file, kept unchanged in `statics/vendors`: the file and the side of its square. */
+const fileLogo = (file: string, side: number): LogoDrawing => ({
+    viewBox: `0 0 ${side} ${side}`,
+    mark: <image href={`${staticsUrl()}/vendors/${file}`} width={side} height={side} />,
+})
+
 /** The grid and the shapes of each logo: the Grammar's own data, SePay from its owner, Zalo on the plate its owner puts it on. */
 const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     sepay: { viewBox: SEPAY_LOGO.viewBox, mark: <path d={SEPAY_LOGO.path} fill={`#${SEPAY_LOGO.hex}`} /> },
@@ -93,9 +93,12 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
-    misa: { viewBox: GRAMMAR_GRID, mark: <image href={misaMark.src} width="16" height="16" /> },
-    ezcloud: { viewBox: GRAMMAR_GRID, mark: <image href={ezcloudMark.src} width="16" height="16" /> },
-    ipos: { viewBox: GRAMMAR_GRID, mark: <image href={iposMark.src} width="16" height="16" /> },
+    // https://amis.misa.vn/wp-content/uploads/2020/12/favicon.ico
+    misa: fileLogo("misa-amis.png", 16),
+    // https://ezcloud.vn/wp-content/uploads/2020/08/cropped-ezcloud-thay-doi-logo-2-192x192.jpg
+    ezcloud: fileLogo("ezcloud.jpg", 16),
+    // https://ipos.vn/wp-content/uploads/2025/08/cropped-cropped-ipos-favicon-192x192.png
+    ipos: fileLogo("ipos.png", 16),
     // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
     // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
     dynamics365: { viewBox: "0 0 96 96", mark: <image href={DYNAMICS_ICON_PATH} width="96" height="96" /> },

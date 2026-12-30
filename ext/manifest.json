@@ -3,6 +3,12 @@
   "api": 1,
   "checks": [
     {
+      "id": "misa-desk",
+      "run": "ext/rules/project/misa-desk.mts",
+      "why": "The MISA AMIS window shows the books of the app; this holds that a voucher's sums agree, that a booked one stands on the voucher list and that the newest stands first.",
+      "reads": ["ext/rules/project/misa-desk.mts", "fe/apps/web/src/modules", "be/src/modules/domain/misa"]
+    },
+    {
       "id": "vendor-ports",
       "run": "ext/rules/project/vendor-ports.mts",
       "why": "The guides and the compose file send a program to one written port per vendor; this holds the port every vendor declares to README's table.",
