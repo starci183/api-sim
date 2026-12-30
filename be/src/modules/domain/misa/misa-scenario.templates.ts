@@ -3,7 +3,7 @@ import type { MisaPlace } from "./misa-scenario.contracts"
 import { MISA_SCENARIO_WORDS } from "./messages/misa-scenario.messages"
 import { misaAppSends, misaBooks, misaBreaksNext, misaCallsBack, misaRefuses } from "./misa-scenario.policy"
 
-const { sends, booked, refused, declined } = MISA_SCENARIO_WORDS
+const { booked, refused, declined } = MISA_SCENARIO_WORDS
 
 const BOOKED: ScenarioAt<MisaPlace> = {
     id: "misa-booked",
@@ -11,7 +11,12 @@ const BOOKED: ScenarioAt<MisaPlace> = {
     title: booked.title,
     summary: booked.summary,
     customer: "p-an",
-    steps: [misaAppSends(sends), misaCallsBack(booked.callback), { wait: 3000 }, misaBooks(booked.books)],
+    steps: [
+        misaAppSends(MISA_SCENARIO_WORDS.sends),
+        misaCallsBack(booked.callback),
+        { wait: 3000 },
+        misaBooks(booked.books),
+    ],
 }
 
 const REFUSED: ScenarioAt<MisaPlace> = {
@@ -20,7 +25,7 @@ const REFUSED: ScenarioAt<MisaPlace> = {
     title: refused.title,
     summary: refused.summary,
     customer: "p-binh",
-    steps: [misaBreaksNext(refused.breaks), misaAppSends(sends), misaCallsBack(refused.callback)],
+    steps: [misaBreaksNext(refused.breaks), misaAppSends(MISA_SCENARIO_WORDS.sends), misaCallsBack(refused.callback)],
 }
 
 const DECLINED: ScenarioAt<MisaPlace> = {
@@ -30,7 +35,7 @@ const DECLINED: ScenarioAt<MisaPlace> = {
     summary: declined.summary,
     customer: "p-chi",
     steps: [
-        misaAppSends(sends),
+        misaAppSends(MISA_SCENARIO_WORDS.sends),
         misaCallsBack(booked.callback),
         { wait: 3000 },
         misaRefuses(declined.refuses, declined.reason),

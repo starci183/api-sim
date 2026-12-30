@@ -36,7 +36,13 @@ const REQUIRED: Readonly<Record<number, ReadonlyArray<string>>> = {
     ],
 }
 
-const statusName = (status: number): string => MISA_MESSAGES.vi[`status.${status}`] ?? ""
+const STATUS_NAMES: Readonly<Record<number, string | undefined>> = {
+    0: MISA_MESSAGES.vi["status.0"],
+    1: MISA_MESSAGES.vi["status.1"],
+    3: MISA_MESSAGES.vi["status.3"],
+}
+
+const statusName = (status: number): string => STATUS_NAMES[status] ?? ""
 
 /** What the switches of the screen do to one request. */
 interface Fate {
