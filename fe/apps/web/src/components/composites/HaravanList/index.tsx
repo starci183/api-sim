@@ -1,107 +1,115 @@
 import {
+    haravanLogo,
     haravanSay,
-    HaravanBadge,
+    haravanWaiting,
     HaravanButton,
+    HaravanGlyph,
     HaravanScreen,
     HARAVAN_UI,
-    haravanLogo,
 } from "@/components/branches/HaravanScreen"
 import { Fragment } from "@starci/grammar/common"
-import type { ReactElement } from "react"
-import type { DeskSkinProps } from "@/modules/types"
-import { OrderRow } from "./table"
+import { useState, type ReactElement } from "react"
+import type { DeskRow, DeskSkinProps } from "@/modules/types"
+import { HARAVAN_TABS, HaravanListBars } from "./bars"
+import { HaravanListRows } from "./rows"
 
-const ORDER_HEADS = ["code", "date", "buyer", "payment", "delivery", "amount", "channel"] as const
+const ORDERS_PAGE: HaravanPage = {
+    title: "list",
+    make: "newOrder",
+    action: "haravan.pos-sale",
+    tabs: HARAVAN_TABS.map((tab) => tab.id),
+}
 
-const Rows = ({ props, on }: DeskSkinProps): ReactElement => {
-    const t = haravanSay(props.desk)
-    const state = props.desk.state?.vendor === "haravan" ? props.desk.state.data : null
-    const isOrders = props.kind.id === "orders"
-    return (
-        <Fragment reason="external: the simulated vendor's app">
-            <div className={HARAVAN_UI.grid} data-kind={props.kind.id}>
-                {isOrders ? (
-                    <div className={HARAVAN_UI.heads}>
-                        {ORDER_HEADS.map((head) => (
-                            <span key={head}>{head === "date" ? t("time") : t(head)}</span>
-                        ))}
-                    </div>
-                ) : null}
+const PAGES: Readonly<Record<string, HaravanPage>> = {
+    customers: { title: "customers", make: "newCustomer", action: "haravan.customer", tabs: ["allCustomers"] },
+    products: { title: "productList", make: "", action: "", tabs: ["allProducts"] },
+}
 
-                {props.kind.rows.map((row) => {
-                    const order = isOrders ? state?.orders.find((each) => String(each.id) === row.id) : undefined
-                    const isNew = props.newRowIds.includes(row.id)
-                    if (order !== undefined) {
-                        return (
-                            <OrderRow
-                                key={row.id}
-                                row={row}
-                                order={order}
-                                isNew={isNew}
-                                onOpen={() => on.openRow(row.id)}
-                                t={t}
-                            />
-                        )
-                    }
-                    return (
-                        <button
-                            type="button"
-                            key={row.id}
-                            className={HARAVAN_UI.row}
-                            data-enter={isNew}
-                            onClick={() => on.openRow(row.id)}
-                        >
-                            <span>
-                                <b className={HARAVAN_UI.link}>{row.title}</b>
-                            </span>
-                            <span>{row.detail}</span>
-                            <span>
-                                <HaravanBadge tone={row.tone} label={row.status} />
-                            </span>
-                        </button>
-                    )
-                })}
-            </div>
-        </Fragment>
-    )
+/** How the list page of one kind is headed. */
+interface HaravanPage {
+    readonly title: string
+    /** The words of the button that makes one; empty for none. */
+    readonly make: string
+    readonly action: string
+    readonly tabs: ReadonlyArray<string>
+}
+
+/** The rows the tab and the search leave. */
+const shownOf = (list: DeskSkinProps, tabId: string, typed: string): ReadonlyArray<DeskRow> => {
+    const state = list.props.desk.state?.vendor === "haravan" ? list.props.desk.state.data : null
+    const tab = HARAVAN_TABS.find((each) => each.id === tabId)
+    const wanted = typed.trim().toLocaleLowerCase("vi")
+    return list.props.kind.rows.filter((row) => {
+        const order = list.props.kind.id === "orders" ? state?.orders.find((each) => String(each.id) === row.id) : null
+        const isKept = !order || tab === undefined || tab.keeps(order)
+        return isKept && `${order?.name ?? ""} ${row.title} ${row.detail}`.toLocaleLowerCase("vi").includes(wanted)
+    })
 }
 
 type HaravanListProps = DeskSkinProps
 
-/** The list page of one kind: its title, how to make one, and the table or the words for none. */
+/** The list page of one kind: its title and buttons, the tabs and the search, and the table or the words for none. */
 export const HaravanList = (props: HaravanListProps): ReactElement => {
     const t = haravanSay(props.props.desk)
     const { kind } = props.props
-    const sell = (): void => props.on.ask("haravan.pos-sale", {})
-    const title = { orders: t("list"), customers: t("customers") }[kind.id] ?? kind.label
+    const [tabId, setTabId] = useState("")
+    const [typed, setTyped] = useState("")
+    const [presses, setPresses] = useState(0)
+    // the clock is read once for the page, so "today" does not move under the reader
+    const [now, setNow] = useState(() => Date.now())
+    const soon = (): void => setPresses((count) => count + 1)
+    const page = PAGES[kind.id] ?? ORDERS_PAGE
+    const current = page.tabs.includes(tabId) ? tabId : (page.tabs[0] ?? "")
+    const rows = shownOf(props, current, typed)
+    const emptyWords = kind.rows.length === 0 ? kind.empty : t("noMatch")
     return (
         <HaravanScreen
             say={t}
             shop={props.props.desk.organization}
             logo={haravanLogo(props.props.desk)}
             current={kind.id}
+            waiting={haravanWaiting(props.props.desk)}
             onOpen={props.on.openKind}
             body={
                 <Fragment reason="external: the simulated vendor's app">
                     <div className={HARAVAN_UI.head}>
-                        <h3>{title}</h3>
+                        <h3>{t(page.title)}</h3>
                         <span className={HARAVAN_UI.grow} />
-                        {kind.id === "orders" ? (
-                            <HaravanButton label={t("newOrder")} look="primary" onPress={sell} />
-                        ) : null}
-                        {kind.id === "customers" ? (
+                        <HaravanButton label={t("export")} isDimmed onPress={soon} />
+                        {page.make === "" ? null : (
                             <HaravanButton
-                                label={t("newCustomer")}
+                                label={t(page.make)}
                                 look="primary"
-                                onPress={() => props.on.ask("haravan.customer", {})}
+                                glyph={<HaravanGlyph name="plus" size={16} />}
+                                onPress={() => props.on.ask(page.action, {})}
                             />
-                        ) : null}
+                        )}
                     </div>
                     <div className={HARAVAN_UI.card}>
-                        {kind.rows.length === 0 ? (
-                            <p className={HARAVAN_UI.empty}>{kind.empty}</p>
+                        <HaravanListBars
+                            t={t}
+                            tabs={page.tabs}
+                            current={current}
+                            typed={typed}
+                            onTab={(id) => {
+                                setNow(Date.now())
+                                setTabId(id)
+                            }}
+                            onType={setTyped}
+                            onSoon={soon}
+                        />
+                        {kind.id === "customers" ? (
+                            <span className={HARAVAN_UI.count}>{t("customerCount", { count: rows.length })}</span>
+                        ) : null}
+                        {rows.length === 0 ? (
+                            <p className={HARAVAN_UI.empty}>{emptyWords}</p>
                         ) : (
-                            <Rows {...props} />
+                            <HaravanListRows list={props} rows={rows} t={t} now={now} />
+                        )}
+                        {presses === 0 ? null : (
+                            <p key={presses} className={HARAVAN_UI.toast}>
+                                {t("soon")}
+                            </p>
                         )}
                     </div>
                 </Fragment>

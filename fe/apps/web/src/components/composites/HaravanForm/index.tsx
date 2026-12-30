@@ -1,6 +1,13 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { HaravanButton, HaravanScreen, HARAVAN_UI, haravanSay, haravanLogo } from "@/components/branches/HaravanScreen"
+import {
+    HaravanButton,
+    HaravanScreen,
+    HARAVAN_UI,
+    haravanSay,
+    haravanLogo,
+    haravanWaiting,
+} from "@/components/branches/HaravanScreen"
 import { SkinForm, skinFormTitle } from "@/components/branches/SkinForm"
 import type { DeskSkinProps } from "@/modules/types"
 
@@ -16,6 +23,7 @@ export const HaravanForm = (props: HaravanFormProps): ReactElement => {
             shop={view.desk.organization}
             logo={haravanLogo(view.desk)}
             current={view.kind.id}
+            waiting={haravanWaiting(view.desk)}
             onOpen={props.on.openKind}
             body={
                 <Fragment reason="external: the simulated vendor's app">

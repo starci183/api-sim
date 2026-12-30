@@ -1,4 +1,4 @@
-import { sapoDate, sapoShopTime, sapoShortDay } from "@/components/branches/SapoScreen"
+import { shopDate, shopShortDay, shopTime } from "@/modules/config"
 import type { SapoStateData, SapoStateOrder } from "@/modules/types"
 
 /** The spans the overview can read. */
@@ -40,7 +40,7 @@ const sumOf = (orders: ReadonlyArray<SapoStateOrder>): number =>
 
 /** One point an hour of today, or one a day of a longer span, up to now: the line ends where the clock stands. */
 const pointsOf = (span: SapoSpan, today: Date, orders: ReadonlyArray<SapoStateOrder>): ReadonlyArray<SapoPoint> => {
-    const made = orders.map((order) => ({ order, at: sapoShopTime(order.created_on) }))
+    const made = orders.map((order) => ({ order, at: shopTime(order.created_on) }))
     if (span === "today") {
         return Array.from({ length: today.getUTCHours() + 1 }, (_, hour) => ({
             label: `${hour}h`,
@@ -49,20 +49,20 @@ const pointsOf = (span: SapoSpan, today: Date, orders: ReadonlyArray<SapoStateOr
     }
     const first = firstDay(span, today)
     return Array.from({ length: dayOf(today) - first + 1 }, (_, index) => ({
-        label: sapoShortDay(new Date((first + index) * DAY)),
+        label: shopShortDay(new Date((first + index) * DAY)),
         value: sumOf(made.filter((each) => dayOf(each.at) === first + index).map((each) => each.order)),
     }))
 }
 
 /** The figures of a span for the home screen. */
 export const sapoFigures = (data: SapoStateData | null, span: SapoSpan, now: number): SapoFigures => {
-    const today = sapoShopTime(now)
+    const today = shopTime(now)
     const first = firstDay(span, today)
     const live = (data?.orders ?? []).filter((order) => order.cancelled_on === null)
-    const orders = live.filter((order) => dayOf(sapoShopTime(order.created_on)) >= first)
+    const orders = live.filter((order) => dayOf(shopTime(order.created_on)) >= first)
     const revenue = sumOf(orders)
     return {
-        when: span === "today" ? sapoDate(today) : `${sapoShortDay(new Date(first * DAY))} - ${sapoDate(today)}`,
+        when: span === "today" ? shopDate(today) : `${shopShortDay(new Date(first * DAY))} - ${shopDate(today)}`,
         orders: orders.length,
         revenue,
         average: orders.length === 0 ? 0 : revenue / orders.length,

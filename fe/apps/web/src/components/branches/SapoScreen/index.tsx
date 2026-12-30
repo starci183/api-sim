@@ -68,5 +68,5 @@ export { SapoMoneyTake } from "./money"
 export { SapoGlyph, SapoMark } from "./picture"
 
 export { SAPO_UI }
-export { sapoSay, sapoMoney, sapoLogo, sapoShopTime, sapoShortDay, sapoDate, sapoMoment } from "./words"
+export { sapoSay, sapoMoney, sapoLogo, sapoMoment } from "./words"
 export { badgesOf } from "./badges"

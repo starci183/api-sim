@@ -1,101 +1,75 @@
 import {
     haravanLogo,
-    haravanMoney,
     haravanSay,
-    HaravanBadge,
+    haravanWaiting,
     HaravanButton,
     HaravanScreen,
     HARAVAN_UI,
 } from "@/components/branches/HaravanScreen"
 import { Fragment } from "@starci/grammar/common"
-import type { ReactElement } from "react"
-import type { DeskSkinProps, DeskWords, HaravanStateOrder } from "@/modules/types"
-
-type LinesProps = { readonly order: HaravanStateOrder; readonly t: DeskWords }
-
-const Lines = ({ order, t }: LinesProps): ReactElement => {
-    return (
-        <Fragment reason="external: the simulated vendor's app">
-            <div className={HARAVAN_UI.card}>
-                {order.line_items.map((line) => (
-                    <span key={line.sku} className={HARAVAN_UI.line}>
-                        <span className={HARAVAN_UI.grow}>
-                            <span className={HARAVAN_UI.link}>{line.title}</span>
-                            <span className={HARAVAN_UI.muted}>{`${line.variant_title} · ${line.sku}`}</span>
-                        </span>
-                        <span>{`${line.quantity} x ${haravanMoney(t, line.price)}`}</span>
-                        <span>{haravanMoney(t, line.price * line.quantity)}</span>
-                    </span>
-                ))}
-                {order.shipping_lines.map((shipping) => (
-                    <span key={shipping.price} className={HARAVAN_UI.line}>
-                        <span className={HARAVAN_UI.grow}>{t("shipping")}</span>
-                        <span>{haravanMoney(t, shipping.price)}</span>
-                    </span>
-                ))}
-                <span className={HARAVAN_UI.line}>
-                    <b className={HARAVAN_UI.grow}>{t("total")}</b>
-                    <b>{haravanMoney(t, order.total_price)}</b>
-                </span>
-            </div>
-        </Fragment>
-    )
-}
+import { useState, type ReactElement } from "react"
+import type { DeskJob, DeskSkinProps } from "@/modules/types"
+import { HaravanRecordFacts } from "./facts"
+import { HaravanRecordOrder } from "./order"
 
 type HaravanRecordProps = DeskSkinProps
 
-/** One record with what can be done with it now. */
+/** One record with what can be done with it now; in a narrow frame the acts stand in a bar at the foot. */
 export const HaravanRecord = (props: HaravanRecordProps): ReactElement => {
     const t = haravanSay(props.props.desk)
     const { row } = props.props
-    if (row === null) return <HaravanScreen say={t} shop="" logo="" current="" onOpen={props.on.openKind} body={null} />
+    const [presses, setPresses] = useState(0)
+    const soon = (): void => setPresses((count) => count + 1)
     const state = props.props.desk.state?.vendor === "haravan" ? props.props.desk.state.data : null
     const order =
-        props.props.kind.id === "orders" ? state?.orders.find((each) => String(each.id) === row.id) : undefined
+        props.props.kind.id === "orders" ? state?.orders.find((each) => String(each.id) === row?.id) : undefined
+    const [now, setNow] = useState(() => Date.now())
+    const button = (job: DeskJob, rowId: string): ReactElement => (
+        <HaravanButton
+            key={job.id}
+            label={job.label}
+            look={job.isDanger ? "danger" : "primary"}
+            isDisabled={props.props.isPending}
+            onPress={() => {
+                setNow(Date.now())
+                props.on.press(rowId, job)
+            }}
+        />
+    )
+    const body =
+        row === null ? null : (
+            <Fragment reason="external: the simulated vendor's app">
+                {order === undefined ? (
+                    <HaravanRecordFacts
+                        row={row}
+                        t={t}
+                        jobs={row.jobs.map((job) => button(job, row.id))}
+                        onBack={props.on.back}
+                    />
+                ) : (
+                    <HaravanRecordOrder record={props} order={order} now={now} onSoon={soon} />
+                )}
+                {props.props.failed === null ? null : <p className={HARAVAN_UI.toast}>{props.props.failed.label}</p>}
+                {presses === 0 ? null : (
+                    <p key={presses} className={HARAVAN_UI.toast}>
+                        {t("soon")}
+                    </p>
+                )}
+                {row.jobs.length === 0 ? null : (
+                    <span className={HARAVAN_UI.jobs}>{row.jobs.map((job) => button(job, row.id))}</span>
+                )}
+            </Fragment>
+        )
     return (
         <HaravanScreen
             say={t}
             shop={props.props.desk.organization}
             logo={haravanLogo(props.props.desk)}
             current={props.props.kind.id}
+            waiting={haravanWaiting(props.props.desk)}
+            {...(order === undefined ? {} : { crumb: `${t("rail.orders")} / ${order.name}` })}
             onOpen={props.on.openKind}
-            body={
-                <Fragment reason="external: the simulated vendor's app">
-                    <div className={HARAVAN_UI.head}>
-                        <HaravanButton label={t("back")} onPress={props.on.back} />
-                        <h3>{order === undefined ? row.title : order.name}</h3>
-                        <HaravanBadge tone={row.tone} label={row.status} />
-                        <span className={HARAVAN_UI.grow} />
-                        {row.jobs.length === 0 ? null : (
-                            <span className={HARAVAN_UI.jobs}>
-                                {row.jobs.map((job) => (
-                                    <HaravanButton
-                                        key={job.id}
-                                        label={job.label}
-                                        look={job.isDanger ? "danger" : "primary"}
-                                        isDisabled={props.props.isPending}
-                                        onPress={() => props.on.press(row.id, job)}
-                                    />
-                                ))}
-                            </span>
-                        )}
-                    </div>
-                    {props.props.failed === null ? null : (
-                        <p className={HARAVAN_UI.toast}>{props.props.failed.label}</p>
-                    )}
-                    <div className={HARAVAN_UI.columns}>
-                        {order === undefined ? <span /> : <Lines order={order} t={t} />}
-                        <div className={HARAVAN_UI.side}>
-                            <b>{order === undefined ? row.title : t("buyerInfo")}</b>
-                            {order === undefined ? null : <span className={HARAVAN_UI.link}>{row.title}</span>}
-                            {row.facts.map((fact) => (
-                                <span key={fact.id}>{`${fact.term}: ${fact.description}`}</span>
-                            ))}
-                            {row.note === "" ? null : <span className={HARAVAN_UI.muted}>{row.note}</span>}
-                        </div>
-                    </div>
-                </Fragment>
-            }
+            body={body}
         />
     )
 }

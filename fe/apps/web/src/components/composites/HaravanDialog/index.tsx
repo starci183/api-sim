@@ -2,6 +2,7 @@ import { haravanMoney, haravanSay, HaravanButton, HARAVAN_UI } from "@/component
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskSkinProps } from "@/modules/types"
+import { HaravanDialogCancel, HaravanDialogShip } from "./forms"
 
 const TEXT: Readonly<Record<string, readonly [string, string, string]>> = {
     confirm: ["confirmTitle", "confirmAsk", "go"],
@@ -18,20 +19,17 @@ export const HaravanDialog = (props: HaravanDialogProps): ReactElement => {
     const t = haravanSay(props.props.desk)
     const state = props.props.desk.state?.vendor === "haravan" ? props.props.desk.state.data : null
     const order = state?.orders.find((each) => String(each.id) === props.props.row?.id)
-    const [title, ask, go] = TEXT[props.props.job?.id ?? ""] ?? ["confirmTitle", "confirmAsk", "go"]
+    const id = props.props.job?.id ?? ""
+    const [title, ask, go] = TEXT[id] ?? ["confirmTitle", "confirmAsk", "go"]
     const words = { code: order?.name ?? "", sum: haravanMoney(t, order?.total_price ?? 0) }
     const modal = (
         <Fragment reason="external: the simulated vendor's app">
             <div className={HARAVAN_UI.dim}>
-                <dialog open className={HARAVAN_UI.modal}>
+                <dialog open className={HARAVAN_UI.modal} data-wide={id === "cancel" || id === "ship"}>
                     <b>{t(title, words)}</b>
                     <span>{t(ask, words)}</span>
-                    {props.props.job?.id === "ship" ? (
-                        <>
-                            <span className={HARAVAN_UI.muted}>{`${t("warehouse")}: ${t("place")}`}</span>
-                            <span className={HARAVAN_UI.muted}>{`${t("carrier")}: ${t("pickCarrier")}`}</span>
-                        </>
-                    ) : null}
+                    {id === "ship" ? <HaravanDialogShip order={order} t={t} /> : null}
+                    {id === "cancel" ? <HaravanDialogCancel order={order} t={t} /> : null}
                     <span className={HARAVAN_UI.actions}>
                         <HaravanButton label={t("no")} onPress={props.on.back} />
                         <HaravanButton

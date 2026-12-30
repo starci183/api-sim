@@ -1,42 +1,23 @@
-import {
-    ArchiveBoxIcon,
-    Bars3Icon,
-    ChartBarIcon,
-    Cog6ToothIcon,
-    CubeIcon,
-    HomeIcon,
-    ShoppingBagIcon,
-    TagIcon,
-    TruckIcon,
-    UserIcon,
-    XMarkIcon,
-} from "@heroicons/react/24/outline"
 import { Avatar, Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement, type ReactNode } from "react"
 import type { DeskWords } from "@/modules/types"
 import { HARAVAN_UI } from "./classNames"
+import { HaravanGlyph } from "./picture"
+import { HaravanSide } from "./side"
 
-const RAIL = [
-    { id: "home", Icon: HomeIcon },
-    { id: "orders", Icon: ShoppingBagIcon },
-    { id: "ship", Icon: TruckIcon },
-    { id: "products", Icon: CubeIcon },
-    { id: "customers", Icon: UserIcon },
-    { id: "stock", Icon: ArchiveBoxIcon },
-    { id: "promo", Icon: TagIcon },
-    { id: "report", Icon: ChartBarIcon },
-    { id: "config", Icon: Cog6ToothIcon },
-] as const
+const BAR_ICONS = ["help", "chat", "apps"] as const
 
-const LIVE: ReadonlySet<string> = new Set(["orders", "products", "customers"])
-
-/** One page of the admin: the bar, the folded side menu and the content. */
+/** One page of the admin: the bar, the side menu and the content. */
 interface HaravanScreenProps {
     readonly say: DeskWords
     readonly shop: string
     /** Where the shop's logo is served; empty for none. */
     readonly logo: string
     readonly current: string
+    /** Where the reader is, after the logo; empty on a list. */
+    readonly crumb?: string
+    /** How many orders wait to be verified: the bell and the menu count them. */
+    readonly waiting: number
     readonly onOpen: (kindId: string) => void
     readonly body: ReactNode
 }
@@ -48,51 +29,49 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
     const [presses, setPresses] = useState(0)
     // in a narrow frame the side menu waits behind a button
     const [isMenu, setIsMenu] = useState(false)
-    const menu = (
-        <Fragment reason="external: the simulated vendor's app">
-            <button
-                type="button"
-                className={HARAVAN_UI.menu}
-                aria-label={t("menu")}
-                aria-expanded={isMenu}
-                onClick={() => setIsMenu((was) => !was)}
-            >
-                {isMenu ? <XMarkIcon width={20} height={20} /> : <Bars3Icon width={22} height={22} />}
-            </button>
-        </Fragment>
-    )
+    const soon = (): void => setPresses((count) => count + 1)
     return (
         <Fragment reason="external: the simulated vendor's app">
             <div className={HARAVAN_UI.screen}>
                 <header className={HARAVAN_UI.top}>
-                    {menu}
+                    <button
+                        type="button"
+                        className={HARAVAN_UI.menu}
+                        aria-label={t("menu")}
+                        aria-expanded={isMenu}
+                        onClick={() => setIsMenu(true)}
+                    >
+                        <HaravanGlyph name="menu" size={22} />
+                    </button>
                     <span className={HARAVAN_UI.word}>{t("brand")}</span>
-                    <span className={HARAVAN_UI.grow} />
-                    {props.logo === "" ? null : <Avatar name={props.shop} isDecorative src={props.logo} />}
-                    <span>{props.shop}</span>
+                    <span className={HARAVAN_UI.grow}>{props.crumb}</span>
+                    {BAR_ICONS.map((id) => (
+                        <button key={id} type="button" className={HARAVAN_UI.tool} aria-label={t(id)} onClick={soon}>
+                            <HaravanGlyph name={id} />
+                        </button>
+                    ))}
+                    <button
+                        type="button"
+                        className={HARAVAN_UI.tool}
+                        aria-label={t("bell")}
+                        onClick={() => props.onOpen("orders")}
+                    >
+                        <HaravanGlyph name="bell" />
+                        {props.waiting === 0 ? null : <b>{props.waiting}</b>}
+                    </button>
+                    <span className={HARAVAN_UI.shop}>{props.shop}</span>
+                    <Avatar name={props.shop} isDecorative {...(props.logo === "" ? {} : { src: props.logo })} />
                 </header>
                 <div className={HARAVAN_UI.body}>
-                    <nav className={HARAVAN_UI.rail} data-open={isMenu}>
-                        {menu}
-                        {RAIL.map(({ id, Icon }) => (
-                            <button
-                                key={id}
-                                type="button"
-                                className={HARAVAN_UI.railItem}
-                                aria-label={t(`rail.${id}`)}
-                                aria-current={props.current === id ? "page" : undefined}
-                                data-off={!LIVE.has(id)}
-                                onClick={() => {
-                                    setIsMenu(false)
-                                    if (LIVE.has(id)) props.onOpen(id)
-                                    else setPresses((count) => count + 1)
-                                }}
-                            >
-                                <Icon width={20} height={20} />
-                                <span className={HARAVAN_UI.label}>{t(`rail.${id}`)}</span>
-                            </button>
-                        ))}
-                    </nav>
+                    <HaravanSide
+                        say={t}
+                        current={props.current}
+                        isOpen={isMenu}
+                        waiting={props.waiting}
+                        onClose={() => setIsMenu(false)}
+                        onOpen={props.onOpen}
+                        onSoon={soon}
+                    />
                     <div className={HARAVAN_UI.main}>{props.body}</div>
                 </div>
                 {presses === 0 ? null : (
@@ -108,6 +87,9 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
 interface HaravanButtonProps {
     readonly label: string
     readonly look?: "grey" | "primary" | "danger"
+    /** A part that is not played: it answers with a line and no more. */
+    readonly isDimmed?: boolean
+    readonly glyph?: ReactNode
     readonly isDisabled?: boolean
     readonly onPress: () => void
 }
@@ -119,9 +101,11 @@ export const HaravanButton = (props: HaravanButtonProps): ReactElement => (
             type="button"
             className={HARAVAN_UI.button}
             data-look={props.look ?? "grey"}
+            data-off={props.isDimmed === true ? "true" : undefined}
             disabled={props.isDisabled}
             onClick={props.onPress}
         >
+            {props.glyph}
             {props.label}
         </button>
     </Fragment>
@@ -139,4 +123,5 @@ export const HaravanBadge = (props: HaravanBadgeProps): ReactElement => (
 )
 
 export { HARAVAN_UI }
-export { haravanSay, haravanMoney, haravanLogo } from "./words"
+export { haravanSay, haravanMoney, haravanLogo, haravanWaiting, haravanWhen } from "./words"
+export { HaravanGlyph } from "./picture"
