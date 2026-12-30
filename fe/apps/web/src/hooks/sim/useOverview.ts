@@ -85,7 +85,7 @@ export const useOverview = (): OverviewRead => {
     // The table waits for the webhooks too, so a row never says "none sent" before they are read.
     const joined = slotOfSwr({
         data: views.data === undefined ? undefined : vendors.data?.flatMap((summary) => readOf(summary)),
-        error: vendors.error ?? views.error,
+        error: vendors.error,
     })
     const restore = async (vendor: VendorId): Promise<void> => {
         await write({ run: () => mode.trigger({ vendor, change: { mode: "normal" } }), failed: t("failed") })
