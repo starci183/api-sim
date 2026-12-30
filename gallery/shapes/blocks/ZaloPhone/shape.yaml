@@ -1,44 +1,44 @@
 schema: 2
 kind: block
-title: Điện thoại Zalo OA
+title: Zalo OA phone
 area: preview
 source: fe/apps/web/src/components/blocks/ZaloPhone
 at: /preview
-purpose: Nhìn là biết khách thấy gì khi nhắn với Official Account, và gõ thử được ngay.
+purpose: View a conversation with an Official Account as a customer and send a message.
 parts:
   chat:
-    title: Màn chat với OA trên điện thoại
+    title: Mobile chat with the OA
     actions:
       [
-        Quan tâm,
-        Bấm lời mời trong thẻ chào,
-        Gõ và gửi,
-        Gửi ảnh,
-        Gửi nhãn dán,
-        "Gửi vị trí hay tài liệu",
-        Mở tệp app gửi,
-        Bấm nút dưới tin của OA,
-        Điền và gửi thông tin OA xin,
+        Follow,
+        Press the invitation in the welcome card,
+        Type and send,
+        Send photo,
+        Send sticker,
+        "Send location or document",
+        Open a file from the app,
+        Press a button below an OA message,
+        Enter and send the information requested by the OA,
       ]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của Zalo, vẽ theo số đo của ảnh chụp; nút hãng có mà api-sim không làm thì đứng yên và báo là không dùng được
+    why: Measurements follow Zalo screenshots. Unsupported controls stay in place and indicate they are unavailable.
 shapes:
   chat:
-    title: Màn chat
+    title: Chat screen
     has: [chat]
     loading: false
     covers:
       [
-        khách chưa quan tâm,
-        "khách đã quan tâm, hàng Quan tâm biến mất",
-        đang gõ thì ba nút cuối thành nút gửi,
-        "có ảnh, nhãn dán, tệp, vị trí, tin theo mẫu",
-        đang mở khay nhãn dán,
-        đang mở khay gửi thêm,
-        "tin có nút, nút gọi điện đứng yên",
-        "tin xin thông tin: chưa gửi, đang điền, đã gửi",
-        tin vừa đến trượt vào một lần,
+        customer has not followed the OA,
+        "customer follows the OA, Follow row disappears",
+        typing replaces the last three buttons with Send,
+        "photos, stickers, files, locations and template messages",
+        sticker tray open,
+        attachment tray open,
+        "message with buttons, call button inactive",
+        "information request pending, being edited or submitted",
+        new message slides in once,
       ]
 considered: []
 review: null

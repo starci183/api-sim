@@ -1,19 +1,19 @@
 schema: 2
 kind: block
-title: Cửa vào
+title: Access gate
 area: auth
 source: fe/apps/web/src/components/blocks/AccessGate
 at: /overview
-purpose: Người chưa đăng nhập hay chưa chọn hồ sơ biết vì sao mình được đưa sang trang khác.
+purpose: Visitors learn why they are redirected if they have not signed in or selected a profile.
 parts:
   notice:
-    title: Câu báo đang chuyển trang
+    title: Redirect notice
     component: Alert
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    why: Component selection has not been checked yet
 shapes:
   leaving:
-    title: Đang chuyển
+    title: Redirecting
     has: [notice]
     loading: false
 considered: []

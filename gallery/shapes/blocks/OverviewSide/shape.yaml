@@ -1,34 +1,34 @@
 schema: 2
 kind: block
-title: Bên cạnh Tổng quan
+title: Overview sidebar
 area: overview
 source: fe/apps/web/src/components/blocks/OverviewSide
 at: /overview
-purpose: Người nối ứng dụng tìm lối nối AI và bảng đổi tên miền mà không lẫn với tình trạng của các hãng.
-questions: ["Tôi đổi tên miền nào?"]
+purpose: Developers can find AI setup and domain mapping separately from vendor status.
+questions: ["Which domains do I replace?"]
 parts:
   connect:
-    title: Nối AI của bạn
-    actions: [Mở Kết nối AI]
+    title: Connect your AI
+    actions: [Open AI setup]
     component: Section
     pick: "card.choose.role:line"
-    why: Một dòng dẫn sang trang khác
+    why: One row links to another page
   origins:
-    title: Bảng đổi tên miền
-    actions: [Mở, Chép]
+    title: Domain mapping table
+    actions: [Expand, Copy]
     component: Accordion
     pick: "section.choose.body:support"
-    why: Dùng một lần khi nối app nên gập, hàng đóng nói có bao nhiêu tên miền
+    why: Collapse the table after setup and show the domain count in the closed row
 shapes:
   side:
-    title: Cột bên
+    title: Sidebar
     has: [origins, connect]
     loading: true
 considered:
-  - option: Đặt bảng đổi tên miền trước kết nối AI
+  - option: Show domain mapping before AI setup
     chosen: true
-    why: Người dùng cần tên miền ngay ở bước đầu
-  - option: Giới thiệu AI trước
+    why: Users need the domains in the first step
+  - option: Introduce AI first
     chosen: false
-    why: Bước đầu không cần AI
+    why: The first step requires no AI
 review: null

@@ -1,41 +1,41 @@
 schema: 2
 kind: block
-title: Nhật ký
+title: Logs
 area: logs
 source: fe/apps/web/src/components/blocks/SimulationLog
 at: /logs
-purpose: Người tích hợp lọc nhật ký, mở một dòng để đọc kết luận, yêu cầu, chữ ký, trả lời và gửi lại webhook.
+purpose: Developers filter logs, inspect the outcome, request, signature and response, and resend webhooks.
 parts:
   filters:
-    title: Thanh lọc
-    actions: [Chọn loại, Tìm theo đích, Chọn hãng, Chỉ lỗi]
+    title: Filter bar
+    actions: [Select type, Search destination, Choose vendor, Errors only]
     component: Tabs
     pick: tabs.choose.role:filter
   lines:
-    title: Bảng nhật ký
-    actions: [Mở một dòng, Xoá bộ lọc]
+    title: Log table
+    actions: [Open row, Clear filters]
     component: DataTable
     pick: list-table.choose.role:table
   empty:
-    title: Chưa có dòng nào
-    actions: [Chọn một hãng]
+    title: No entries yet
+    actions: [Choose vendor]
     component: EmptyNotice
     pick: empty-state.choose.cause:first-run
   detail:
-    title: Chi tiết một dòng
-    actions: [Gửi lại ngay, Đóng, Chép]
+    title: Entry details
+    actions: [Resend now, Close, Copy]
     component: Drawer
     pick: dialog-drawer.choose.role:long
 shapes:
   all:
-    title: Mọi hãng
+    title: All vendors
     has: [filters, lines]
     loading: true
   open:
-    title: Một dòng mở
+    title: One entry open
     has: [filters, lines, detail]
   empty:
-    title: Chưa có dòng
+    title: No entries
     has: [empty]
 considered: []
 review: null

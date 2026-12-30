@@ -1,26 +1,26 @@
 schema: 2
 kind: page
-title: Cấu hình của Telegram
+title: Telegram settings
 area: vendor
 source: fe/apps/web/src/features/pages/VendorSetupPage
 at: /telegram
-purpose: Người tích hợp đặt tài khoản, địa chỉ webhook và các khoá Telegram của một cửa hàng; việc của khách và của nhân viên làm ở tab Preview.
+purpose: Developers configure a store's Telegram account, webhook address and keys. Customer and staff actions live in Preview.
 parts:
   tabs:
-    title: Tên hãng, Preview và Cấu hình
+    title: Vendor name, Preview and Settings
     place: frame
     component: Page
     pick: "tabs.choose.role:panels"
-    why: Tên hãng và hai tab phải thấy ngay
+    why: The vendor and both tabs must be immediately visible
   settings:
-    title: Cấu hình
+    title: Settings
     place: open
     component: Form
     pick: "entry-frame.choose.role:ordinary"
-    why: Đây là việc người đọc đến để làm
+    why: This is the main reason to visit the page
 shapes:
   settings:
-    title: Cấu hình
+    title: Settings
     has: [tabs, settings]
     loading: false
 considered: []

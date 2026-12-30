@@ -1,73 +1,73 @@
 schema: 2
 kind: block
-title: Thẻ xin quyền giả lập
+title: Simulated consent card
 area: vendors
 source: fe/apps/web/src/components/blocks/ConsentCard
 at: /google/consent
-purpose: Người đang thử một app thấy app nào đang hỏi, đóng vai ai, rồi cho phép hoặc từ chối.
+purpose: Testers see which app is asking and who they represent before granting or denying access.
 parts:
   head:
-    title: Dòng xin quyền giả lập của hãng và câu hỏi
+    title: Vendor consent notice and question
     component: Heading
     pick: none
-    why: Một khuôn thẻ cho cả bốn hãng; hãng nào là dữ liệu
+    why: All four vendors use one card with vendor details supplied as data
   app:
-    title: App đang hỏi và nơi nhận câu trả lời
+    title: Requesting app and callback address
     component: Text
     pick: none
-    why: Chỉ để đọc
+    why: Read only
   person:
-    title: Người đang đóng vai, hoặc Official Account được cấp
-    actions: [Đổi người]
+    title: Current identity or authorized Official Account
+    actions: [Switch identity]
     component: Section
     pick: none
-    why: Một dòng có mặt chữ và một nút
+    why: One row with initials and a button
   people:
-    title: Danh sách người để chọn
-    actions: [Chọn, Tạo người mới]
+    title: Available identities
+    actions: [Select, Create identity]
     component: Section
     pick: none
-    why: Chạm một dòng là chọn người đó
+    why: Tap a row to choose that identity
   grants:
-    title: Trang và quyền app xin
+    title: Pages and permissions requested
     actions: [Tick]
     component: CheckboxGroup
     pick: none
-    why: Bỏ tick để thử app khi bị cấp thiếu
+    why: Clear a checkbox to test partial access
   answer:
-    title: Hai nút trả lời và lời báo gửi lỗi
-    actions: [Cho phép, Từ chối]
+    title: Decision buttons and submission error
+    actions: [Allow, Deny]
     component: Button
     pick: none
-    why: Một nút chính, từ chối là nút thường
+    why: Allow is the primary action and Deny is secondary
   note:
-    title: Câu nói trang không hỏi mật khẩu
+    title: Notice that the page never asks for a password
     component: Text
     pick: none
-    why: Câu cố định
+    why: Fixed message
   repair:
-    title: Việc cần sửa trong app
-    actions: [Xem nhật ký]
+    title: What to fix in the app
+    actions: [View logs]
     component: Text
     pick: none
-    why: Người viết app biết ngay phải sửa gì
+    why: Developers can tell what to fix immediately
   editor:
-    title: Hộp tạo người mới
-    actions: [Tạo người]
+    title: New identity dialog
+    actions: [Create identity]
     component: Dialog
     pick: none
-    why: Tạo người ngay tại đây như trang người đóng vai
+    why: Create an identity here just as on the identities page
 shapes:
   request:
-    title: App đang xin quyền
+    title: App requesting access
     has: [head, app, person, grants, answer, note]
     loading: true
   picking:
-    title: Chọn người đóng vai
+    title: Choose an identity
     has: [head, app, people, note, editor]
     loading: false
   unusable:
-    title: Yêu cầu không dùng được
+    title: Invalid request
     has: [head, repair]
     loading: false
 considered: []

@@ -1,29 +1,29 @@
 schema: 2
 kind: block
-title: Lời mở của trang giới thiệu
+title: Landing page introduction
 area: landing
 source: fe/apps/web/src/components/blocks/LandingHero
 at: /
-purpose: Người lạ đọc một câu là biết đây là công cụ gì, rồi mở nó hoặc đọc tài liệu.
-questions: ["Tôi xem được mẫu trước khi đăng nhập không?"]
+purpose: Visitors learn what the tool does in one sentence, then open it or browse sample webhooks.
+questions: ["Can I see samples before signing in?"]
 parts:
   opening:
-    title: Tên, một câu, hai lối vào và bức tranh
-    actions: [Mở công cụ, Xem mẫu webhook]
+    title: Name, short description, two actions and illustration
+    actions: [Open the tool, View sample webhooks]
     component: Hero
     pick: none
-    why: Tên và bức tranh đứng cạnh nhau, Mở công cụ là nút chính duy nhất
+    why: The name sits beside the illustration with one primary action to open the tool
 shapes:
   opening:
-    title: Lời mở
+    title: Introduction
     has: [opening]
     loading: false
-    covers: [chưa đăng nhập, đã đăng nhập thì Mở công cụ vào thẳng Tổng quan]
+    covers: [signed out, signed-in visitors go straight to the overview]
 considered:
-  - option: Đưa người đọc tới ví dụ ngay từ lời mở
+  - option: Link directly to examples in the introduction
     chosen: true
-    why: Tài liệu đã có trên thanh đầu và mẫu không yêu cầu tài khoản
-  - option: Lặp liên kết tài liệu trong lời mở
+    why: The header already links to the docs and samples need no account
+  - option: Repeat the docs link in the introduction
     chosen: false
-    why: Người dùng phải cuộn tìm ví dụ của hãng
+    why: Visitors have to scroll to find vendor examples
 review: null

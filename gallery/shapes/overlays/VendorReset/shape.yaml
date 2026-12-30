@@ -1,23 +1,23 @@
 schema: 2
 kind: overlay
-title: Hỏi trước khi xoá dữ liệu
+title: Confirm data deletion
 area: vendor
 source: fe/apps/web/src/components/blocks/VendorControls
 at: /sepay
-purpose: Người tích hợp biết mất gì trước khi xoá dữ liệu thử của một hãng.
+purpose: Developers see what will be lost before clearing test data for one vendor.
 parts:
   consequence:
-    title: Điều sẽ mất
+    title: Data to be lost
     component: AlertDialog
     pick: "dialog-drawer.choose.role:confirm"
   choice:
-    title: Xoá hoặc thôi
-    actions: [Xoá dữ liệu, Thôi]
+    title: Delete or cancel
+    actions: [Clear data, Cancel]
     component: AlertDialog
     pick: "dialog-drawer.choose.role:confirm"
 shapes:
   question:
-    title: Đang hỏi
+    title: Awaiting confirmation
     has: [consequence, choice]
 considered: []
 review: null

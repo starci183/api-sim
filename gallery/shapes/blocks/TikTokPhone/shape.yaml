@@ -1,22 +1,22 @@
 schema: 2
 kind: block
-title: Hồ sơ và video trên TikTok
+title: TikTok profile and videos
 area: preview
 source: fe/apps/web/src/components/blocks/TikTokPhone
 at: /tiktok/preview
-purpose: Người xem thấy video app vừa đăng đứng trên hồ sơ, đúng như trên TikTok.
+purpose: Viewers see a video published by the app on the profile as on TikTok.
 parts:
   screen:
-    title: Màn hình trên điện thoại
-    actions: [Mở một video, Xem video tiếp theo, Theo dõi]
+    title: Phone screen
+    actions: [Open video, Watch next video, Follow]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của TikTok, vẽ theo ảnh của app thật
+    why: The view follows screenshots of TikTok
 shapes:
   screen:
-    title: Màn hình
+    title: Screen
     has: [screen]
     loading: false
-    covers: [chưa có video, đang xử lý, "đã đăng, riêng tư hoặc công khai"]
+    covers: [no videos, processing, "published, private or public"]
 considered: []
 review: null

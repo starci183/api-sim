@@ -1,31 +1,31 @@
 schema: 2
 kind: layout
-title: Khung ứng dụng
+title: Application frame
 area: frame
 source: fe/apps/web/src/features/layouts/WorkspaceLayout
 at: /overview
-purpose: Khung của mọi trang trong công cụ, luôn nói đây không phải trang thật của hãng.
+purpose: Shared frame for the tool with a reminder that vendor interactions are simulated.
 parts:
   warning:
-    title: Câu cảnh báo giả lập, trong thanh trên
+    title: Simulation warning in the top bar
     component: Badge
     pick: none
-    why: Không dòng nào của bảng chọn nói về câu cố định; câu này có trên mọi trang trừ các trang Preview, và không đóng được
+    why: No selection rule covers a permanent notice. It cannot be dismissed and appears outside Preview pages.
   bar:
-    title: Thanh trên
+    title: Top bar
     component: TopBar
     pick: "identity-mark.choose.role:brand"
   navigation:
-    title: Thanh bên, từ khổ rộng
+    title: Sidebar on wide screens
     component: Sidebar
     pick: "sidebar.choose.places:sidebar"
   bottom-bar:
-    title: Thanh dưới, ở điện thoại
+    title: Bottom bar on phones
     component: BottomNav
     pick: "bottom-nav.choose.compact:more"
 shapes:
   framed:
-    title: Mọi trang
+    title: All pages
     has: [warning, bar, navigation, bottom-bar]
     loading: false
 considered: []

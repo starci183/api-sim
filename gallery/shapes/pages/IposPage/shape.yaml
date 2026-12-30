@@ -1,26 +1,26 @@
 schema: 2
 kind: page
-title: Khoá iPOS.vn
+title: iPOS.vn keys
 area: vendor
 source: fe/apps/web/src/features/pages/KeyVendorPage
 at: /ipos
-purpose: Người tích hợp giữ cặp khoá iPOS.vn của từng cửa hàng; hãng không công bố API nên trang chỉ có vậy.
+purpose: Developers manage each store's iPOS.vn key pair. This is the only task because the vendor has no public API.
 parts:
   title:
-    title: Tên hãng
+    title: Vendor name
     place: frame
     component: Page
     pick: none
-    why: Trang có một việc, tên hãng đủ nói đang ở đâu
+    why: The vendor name identifies this single-purpose page
   keys:
-    title: Mã và khoá API
+    title: API ID and key
     place: open
     component: Form
     pick: "entry-frame.choose.role:ordinary"
-    why: Đây là việc duy nhất của trang
+    why: The only task on this page
 shapes:
   keys:
-    title: Khoá
+    title: Keys
     has: [title, keys]
     loading: true
 considered: []

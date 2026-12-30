@@ -1,22 +1,22 @@
 schema: 2
 kind: block
-title: Điện thoại Messenger
+title: Messenger phone
 area: preview
 source: fe/apps/web/src/components/blocks/MessengerPhone
 at: /preview
-purpose: Nhìn là biết khách thấy gì khi nhắn với một Trang, và gõ thử được ngay.
+purpose: See the conversation with a Page from the customer perspective and send a message.
 parts:
   chat:
-    title: Màn chat với Trang trên điện thoại
-    actions: [Gõ và gửi]
+    title: Mobile Page conversation
+    actions: [Type and send]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của Messenger, vẽ theo số đo của ảnh chụp nền tối
+    why: The Messenger view uses measurements from a dark theme screenshot
 shapes:
   talking:
-    title: Đang nói chuyện
+    title: Conversation in progress
     has: [chat]
     loading: false
-    covers: [đang gõ thì nút thích thành nút gửi, tin cuối là của khách thì có dòng đã gửi]
+    covers: [typing replaces Like with Send, sent receipt after the latest customer message]
 considered: []
 review: null

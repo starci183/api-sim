@@ -1,22 +1,22 @@
 schema: 2
 kind: block
-title: Trang Facebook của cửa hàng
+title: Store Facebook Page
 area: preview
 source: fe/apps/web/src/components/blocks/FacebookPagePhone
 at: /meta/preview/facebook
-purpose: Khách xem bài của Trang, bình luận và nhắn tin như trên Facebook.
+purpose: Customers browse posts, comment and send messages as on Facebook.
 parts:
   screen:
-    title: Màn hình trên điện thoại
-    actions: [Mở một bài, Bình luận, Trả lời bình luận, Ẩn bình luận, Thích bài, Mở Messenger]
+    title: Phone screen
+    actions: [Open post, Comment, Reply to comment, Hide comment, Like post, Open Messenger]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của Facebook, vẽ theo ảnh của app thật
+    why: The view follows screenshots of Facebook
 shapes:
   screen:
-    title: Màn hình
+    title: Screen
     has: [screen]
     loading: false
-    covers: [chưa có bài, có bài và bình luận]
+    covers: [no posts, posts with comments]
 considered: []
 review: null

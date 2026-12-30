@@ -1,24 +1,24 @@
 schema: 2
 kind: block
-title: Chưa có địa chỉ webhook
+title: Missing webhook address
 area: vendor
 source: fe/apps/web/src/components/blocks/WebhookNotice
 at: /sepay
-purpose: Người tích hợp biết hãng chưa có nơi nào để gửi, và điền địa chỉ ngay tại chỗ.
+purpose: Developers see that the vendor has no destination and enter one in place.
 parts:
   notice:
-    title: Điều đang thiếu
+    title: Missing information
     component: Section
     pick: none
-    why: Đứng thẳng trong khối trắng của trang, tiêu đề tách nó ra, không đóng khung
+    why: The title separates this section within the white panel without an extra border
   address:
-    title: Địa chỉ webhook
-    actions: [Lưu địa chỉ]
+    title: Webhook address
+    actions: [Save address]
     component: Form
     pick: "text-field.choose.role:line"
 shapes:
   missing:
-    title: Chưa đặt
+    title: Not configured
     has: [notice, address]
     loading: false
 considered: []

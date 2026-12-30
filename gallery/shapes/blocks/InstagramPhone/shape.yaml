@@ -1,22 +1,22 @@
 schema: 2
 kind: block
-title: Tin nhắn Instagram
+title: Instagram messages
 area: preview
 source: fe/apps/web/src/components/blocks/InstagramPhone
 at: /meta/preview/instagram
-purpose: Khách nhắn cho tài khoản Instagram của cửa hàng và thấy app trả lời.
+purpose: Customers message the store on Instagram and see replies from the app.
 parts:
   screen:
-    title: Màn hình trên điện thoại
-    actions: [Gõ và gửi, Gửi ảnh, Bấm nút trong tin]
+    title: Phone screen
+    actions: [Type and send, Send photo, Press a message button]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của Instagram, vẽ theo ảnh của app thật
+    why: The view follows screenshots of Instagram
 shapes:
   screen:
-    title: Màn hình
+    title: Screen
     has: [screen]
     loading: false
-    covers: [chưa nhắn, đang nhắn, có ảnh và nút của app]
+    covers: [no messages, conversation in progress, photos and app buttons]
 considered: []
 review: null

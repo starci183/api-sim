@@ -1,38 +1,38 @@
 schema: 2
 kind: page
-title: Cấu hình của Facebook và Instagram
+title: Facebook and Instagram settings
 area: vendor
 source: fe/apps/web/src/features/pages/VendorSetupPage
 at: /meta
-purpose: Người tích hợp đặt tài khoản, địa chỉ webhook và các khoá Facebook và Instagram của một cửa hàng; việc của khách và của nhân viên làm ở tab Preview.
+purpose: Developers configure a store's Facebook and Instagram account, webhook address and keys. Customer and staff actions live in Preview.
 parts:
   tabs:
-    title: Tên hãng, Preview và Cấu hình
+    title: Vendor name, Preview and Settings
     place: frame
     component: Page
     pick: "tabs.choose.role:panels"
-    why: Tên hãng và hai tab phải thấy ngay
+    why: The vendor and both tabs must be immediately visible
   settings:
-    title: Cấu hình
+    title: Settings
     place: open
     component: Form
     pick: "entry-frame.choose.role:ordinary"
-    why: Đây là việc người đọc đến để làm
+    why: This is the main reason to visit the page
   window:
-    title: Việc của khách và của Trang
+    title: Customer and Page actions
     place: omitted
-    why: Làm ở tab Preview, trên điện thoại Messenger, Facebook và Instagram
+    why: Available on the Messenger, Facebook and Instagram phones in Preview
   controls:
-    title: Tình huống
+    title: Scenario
     place: omitted
-    why: Đứng cạnh điện thoại ở tab Preview, nơi thấy ngay kết quả
+    why: Beside the phone in Preview for immediate feedback
   log:
-    title: App nhận và gửi
+    title: Incoming and outgoing app activity
     place: omitted
-    why: Đứng cạnh điện thoại ở tab Preview và ở trang Nhật ký
+    why: Beside the phone in Preview and on the Logs page
 shapes:
   settings:
-    title: Cấu hình
+    title: Settings
     has: [tabs, settings]
     loading: false
 considered: []

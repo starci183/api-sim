@@ -1,20 +1,20 @@
 schema: 2
 kind: block
-title: Nút phóng to điện thoại
+title: Phone zoom control
 area: vendor
 source: fe/apps/web/src/components/blocks/PhoneZoom
 at: /zalo/preview
-purpose: Xem chuyển động thật ở cỡ lớn, vẫn đúng cuộc trò chuyện đang mở.
+purpose: Enlarge the animations without losing the current conversation.
 parts:
   zoom:
-    title: Phóng to, Thu nhỏ
-    actions: [Phóng to điện thoại ra cả cửa sổ, Đưa điện thoại về chỗ cũ]
+    title: Enlarge and restore
+    actions: [Expand phone to fill window, Restore phone size]
     component: IconButton
     pick: none
-    why: Một việc cạnh điện thoại, tên nằm trong tooltip
+    why: One control next to the phone with a tooltip label
 shapes:
   zoom:
-    title: Một nút
+    title: One button
     has: [zoom]
     loading: false
 considered: []

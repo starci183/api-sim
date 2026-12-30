@@ -1,33 +1,33 @@
 schema: 2
 kind: overlay
-title: Phần bên cạnh điện thoại, khi hẹp
+title: Phone side panel on narrow screens
 area: vendor
 source: fe/apps/web/src/features/overlays/PreviewSideDrawer
 at: /zalo/preview
-purpose: Đổi vai, gửi nhanh hoặc xem app nhận gì ngay trên điện thoại đang mở.
+purpose: Switch roles, send a quick reply or inspect app activity alongside the current phone.
 parts:
   cast:
-    title: Vai và gửi nhanh
-    actions: [Đóng vai một người, Gửi một câu có sẵn, Mở việc khác]
+    title: Identity and quick replies
+    actions: [Choose an identity, Send a preset message, Open other actions]
     component: ListBox
     pick: "list-table.choose.role:list"
   traffic:
-    title: Phía app
-    actions: [Chọn một dòng, Gửi lại]
+    title: App activity
+    actions: [Select row, Resend]
     component: ListBox
     pick: "list-table.choose.role:list"
   stories:
-    title: Tình huống mẫu
-    actions: [Chạy, Dừng]
+    title: Sample scenarios
+    actions: [Run, Stop]
     component: Section
     pick: "list-table.choose.role:list"
 shapes:
   cast:
-    title: Vai và gửi nhanh
+    title: Identity and quick replies
     has: [cast]
     widths: [390]
   traffic:
-    title: Phía app
+    title: App activity
     has: [traffic, stories]
     widths: [390]
 considered: []

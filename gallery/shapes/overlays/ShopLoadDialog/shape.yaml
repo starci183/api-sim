@@ -1,40 +1,40 @@
 schema: 2
 kind: overlay
-title: Nạp từ tệp
+title: Import from file
 area: frame
 source: fe/apps/web/src/features/overlays/ShopLoadDialog
 at: /overview
-purpose: Người dùng thay mọi cửa hàng bằng một tệp đã lưu, và biết tệp sai ở đâu trước khi thay.
+purpose: Users replace all stores from a saved file after reviewing any errors.
 parts:
   file:
-    title: Chọn tệp
-    actions: [Chọn tệp]
+    title: Choose file
+    actions: [Choose file]
     component: FileButton
     pick: "upload.choose.role:command"
   result:
-    title: Tệp có dùng được không
+    title: File validity
     component: Alert
     pick: "toast-alert.choose.owner:wrong"
   problems:
-    title: Các chỗ sai trong tệp
+    title: File errors
     component: Section
     pick: "list-table.choose.role:list"
   load:
-    title: Thay mọi cửa hàng
-    actions: [Nạp]
+    title: Replace all stores
+    actions: [Import]
     component: Button
     pick: "button.choose.role:text"
 shapes:
   pick:
-    title: Chưa chọn tệp
+    title: No file selected
     has: [file]
     loading: false
   good:
-    title: Tệp dùng được
+    title: Valid file
     has: [file, result, load]
     loading: false
   wrong:
-    title: Tệp có chỗ sai
+    title: Invalid file
     has: [file, result, problems]
     loading: false
 considered: []

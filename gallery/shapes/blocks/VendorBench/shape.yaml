@@ -1,27 +1,27 @@
 schema: 2
 kind: block
-title: Trang của một hãng
+title: Vendor page
 area: vendor
 source: fe/apps/web/src/components/blocks/VendorBench
 at: /sepay
-purpose: Người tích hợp biết đang ở hãng nào, chép địa chỉ để dán vào app của mình rồi chọn Làm thử hay Cấu hình.
+purpose: Developers identify the vendor, copy its address into their app and choose between testing and configuration.
 parts:
   name:
-    title: Tên hãng và logo
+    title: Vendor name and logo
     component: Page
     pick: "page-header.choose.head:page"
   address:
-    title: Địa chỉ gọi, ở đầu khối trắng
-    actions: [Chép địa chỉ]
+    title: API address at the top of the white panel
+    actions: [Copy address]
     component: CopyField
     pick: "text-field.choose.role:copy"
   tabs:
-    title: Làm thử và Cấu hình
+    title: Try it and Settings
     component: Page
     pick: "tabs.choose.role:panels"
 shapes:
   page:
-    title: Đọc được
+    title: Loaded
     has: [name, address, tabs]
     loading: true
 considered: []

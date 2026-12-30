@@ -1,6 +1,6 @@
 schema: 2
 kind: block
-title: Màn làm việc của hãng
+title: Vendor workspace
 area: preview
 source: fe/apps/web/src/components/blocks/DeskStage
 with:
@@ -8,43 +8,43 @@ with:
   - fe/apps/web/src/components/blocks/DeskPeople
   - fe/apps/web/src/components/blocks/DeskShapeSwitch
 at: /dynamics365/preview
-purpose: Người tích hợp làm việc của nhân viên hay của khách ngay trên màn hình của hãng, và app của mình nhận webhook.
+purpose: Developers act as staff or customers in the vendor interface and receive webhooks in their app.
 parts:
   screen:
-    title: Màn hình của hãng, trong cửa sổ hoặc trong điện thoại
-    actions: [Mở một bản ghi, Làm việc bản ghi cho phép, Điền biểu mẫu]
+    title: Vendor screen in a window or phone
+    actions: [Open a record, Perform an available action, Fill out a form]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của hãng, vẽ theo ảnh của app thật
+    why: The view follows screenshots of the vendor app
   shape:
-    title: Máy tính hay điện thoại
-    actions: [Đổi cách xem]
+    title: Desktop or phone
+    actions: [Switch view]
     component: Tabs
     pick: "tabs.choose.role:switch"
   people:
-    title: Khách đang đóng vai, khi cửa sổ chiếm cả cột
-    actions: [Đổi vai]
+    title: Customer identity when the window fills the column
+    actions: [Switch role]
     component: Tabs
     pick: "tabs.choose.role:switch"
   aside:
-    title: Việc của người khác trên bản ghi đang mở
-    actions: [Làm việc đó]
+    title: Another person's action on the open record
+    actions: [Perform action]
     component: Section
     pick: "button.choose.role:text"
 shapes:
   window:
-    title: Màn hình của nhân viên trong cửa sổ trình duyệt
+    title: Staff view in a browser window
     has: [shape, screen]
     loading: false
-    covers: [chưa có bản ghi, đang điền biểu mẫu, đang hỏi lại trước khi xoá]
+    covers: [no records, filling out a form, confirming deletion]
   guest:
-    title: Cửa sổ có khách để đóng vai
+    title: Window with a customer identity
     has: [shape, people, screen]
     loading: false
   phone:
-    title: Trong điện thoại
+    title: Phone view
     has: [screen, aside]
     loading: false
-    covers: [bản ghi không có việc của người khác]
+    covers: [no actions for another person]
 considered: []
 review: null

@@ -1,33 +1,33 @@
 schema: 2
 kind: overlay
-title: Tấm Thêm trên điện thoại
+title: Mobile More sheet
 area: frame
 source: fe/apps/web/src/features/overlays/SiteMoreDrawer
 at: /overview
-purpose: Người dùng điện thoại tới các nơi còn lại, đổi ngôn ngữ, và đăng xuất khỏi tài khoản của mình.
+purpose: Phone users reach additional destinations, change language and sign out.
 parts:
   places:
-    title: Kết nối AI, Người đóng vai, Tài liệu
-    actions: [Mở một nơi]
+    title: AI setup, identities and docs
+    actions: [Open destination]
     component: ListBox
     pick: "sidebar.choose.places:sidebar"
   language:
-    title: Ngôn ngữ
-    actions: [Đổi ngôn ngữ]
+    title: Language
+    actions: [Change language]
     component: Tabs
     pick: "menu.choose.placement:account"
   account:
-    title: Email của tài khoản thật và nút Đăng xuất
-    actions: [Đăng xuất]
+    title: Account email and Sign out button
+    actions: [Sign out]
     component: Button
     pick: "menu.choose.placement:account"
 shapes:
   signed-in:
-    title: Đã đăng nhập
+    title: Signed in
     has: [places, language, account]
     widths: [390]
   signed-out:
-    title: Chưa đăng nhập
+    title: Signed out
     has: [places, language]
     widths: [390]
 considered: []

@@ -4,56 +4,56 @@ title: Preview
 area: preview
 source: fe/apps/web/src/features/pages/PreviewPage
 at: /preview
-purpose: Xem cạnh nhau màn hình của từng hãng như khách thấy trên điện thoại, không cần đăng nhập.
+purpose: Compare vendor screens as customers see them on phones without signing in.
 parts:
   stories:
-    title: Tình huống mẫu
+    title: Sample scenarios
     place: open
-    why: Người đã đăng nhập chọn một tình huống rồi xem nó chạy; đứng trước các điện thoại mẫu
-    actions: [Chạy, Dừng]
+    why: Signed-in users choose and run a scenario above the sample phones
+    actions: [Run, Stop]
     component: Section
     pick: "list-table.choose.role:list"
   scene:
-    title: Các bước, điện thoại và App nhận và gửi của tình huống đang chạy
+    title: Steps, phone and app activity for the active scenario
     place: open
-    why: Ba phần của tình huống đang chạy phải thấy cùng lúc, bước nào thì điện thoại và app đổi theo bước đó
-    actions: [Dừng, Chạy lại, Về danh sách]
+    why: All three sections stay visible as the phone and app follow each step
+    actions: [Stop, Run again, Back to list]
     component: Grid
     pick: "state.choose.progress:process"
   zalo:
     title: Zalo OA
     place: open
-    actions: [Gõ và gửi thử]
+    actions: [Type and send a test message]
     component: Section
     pick: none
-    why: Điện thoại của hãng dưới tên hãng, mở sẵn vì cả trang chỉ để nhìn chúng cạnh nhau
+    why: Each phone opens below its vendor name so visitors can compare them immediately
   messenger:
     title: Messenger
     place: open
-    actions: [Gõ và gửi thử]
+    actions: [Type and send a test message]
     component: Section
     pick: none
-    why: Điện thoại của hãng dưới tên hãng, mở sẵn vì cả trang chỉ để nhìn chúng cạnh nhau
+    why: Each phone opens below its vendor name so visitors can compare them immediately
 shapes:
   phones:
-    title: Các điện thoại
+    title: Phones
     has: [zalo, messenger]
     leads: zalo
     loading: false
-    covers: [cạnh nhau khi rộng, xuống hàng khi hẹp, chồng dọc trên điện thoại]
+    covers: [side by side on wide screens, wrapping on narrow screens, stacked on phones]
   stories:
-    title: Người đã đăng nhập, có tình huống mẫu
+    title: Signed in with sample scenarios
     has: [stories, zalo, messenger]
     leads: stories
     loading: true
   playing:
-    title: Một tình huống đang chạy
+    title: Scenario running
     has: [scene, stories, zalo, messenger]
     leads: scene
     loading: false
-    covers: [ba phần cạnh nhau khi rộng, xếp dọc khi hẹp, đã chạy xong]
+    covers: [three sections side by side on wide screens, stacked on narrow screens, completed]
 considered:
-  - option: Nút dẫn sang trang của hãng đang tới lượt
+  - option: Button linking to the current vendor page
     chosen: false
-    why: Người xem phải tự đổi trang giữa chừng và mất các bước đang theo dõi
+    why: Viewers would have to change pages mid-run and lose sight of the steps
 review: null

@@ -1,77 +1,77 @@
 schema: 2
 kind: block
-title: App của bạn nhận được
+title: What your app received
 area: vendor
 source: fe/apps/web/src/components/blocks/VendorReceived
 at: /sepay
-purpose: Người tích hợp thấy đúng webhook app của mình vừa nhận và câu app trả lời.
+purpose: Developers see the exact webhook their app received and how it responded.
 parts:
   verdict:
-    title: Webhook mới nhất, app trả gì và mất bao lâu
+    title: Latest webhook, app response and latency
     component: Badge
     pick: "toast-alert.choose.owner:durable"
   failure:
-    title: Vì sao hỏng và bao giờ gửi lại
-    actions: [Gửi lại ngay]
+    title: Failure reason and next retry
+    actions: [Resend now]
     component: Alert
     pick: "toast-alert.choose.owner:wrong"
   tries:
-    title: Từng lần gửi
+    title: Delivery attempts
     component: Section
     pick: "list-table.choose.role:list"
   request:
-    title: Header và thân hãng đã gửi
+    title: Request headers and body sent by the vendor
     component: CodeBlock
     pick: none
-    why: Bảng chọn chưa có dòng nào cho một khối mã thô của máy
+    why: No selection rule covers a raw code block
   answer:
-    title: App trả về
+    title: App response
     component: CodeBlock
     pick: none
-    why: Bảng chọn chưa có dòng nào cho một khối mã thô của máy
+    why: No selection rule covers a raw code block
   signed:
-    title: Chuỗi đã ký
+    title: Signed string
     component: Disclosure
     pick: none
-    why: Bảng chọn chưa có dòng nào cho một phần gập đứng một mình
+    why: No selection rule covers a standalone disclosure
   earlier:
-    title: Những webhook trước đó
-    actions: [Xem cả nhật ký]
+    title: Earlier webhooks
+    actions: [View full log]
     component: Section
     pick: "list-table.choose.role:list"
   unsent:
-    title: Giao dịch gần đây không được gửi
-    actions: [Xem cả nhật ký]
+    title: Recent transaction without delivery
+    actions: [View full log]
     component: Section
     pick: "list-table.choose.role:list"
   nothing:
-    title: Chưa có webhook nào
+    title: No webhooks yet
     component: EmptyNotice
     pick: "empty-state.choose.cause:empty"
 shapes:
   accepted:
-    title: App nhận
+    title: Delivered to app
     has: [verdict, request, answer, signed, earlier]
     loading: true
   repeated:
-    title: Gửi nhiều lần
+    title: Multiple attempts
     has: [verdict, tries, request, answer, signed, earlier]
     loading: false
   refused:
-    title: App không nhận
+    title: Delivery failed
     has: [verdict, failure, tries, request, answer, signed, earlier]
     leads: failure
     loading: false
   no-address:
-    title: Chưa có địa chỉ
+    title: No address
     has: [unsent]
     loading: false
   silent:
-    title: Việc vừa làm không có webhook
+    title: Action without a webhook
     has: [nothing, earlier]
     loading: false
   first:
-    title: Chưa gửi lần nào
+    title: No delivery attempts yet
     has: [nothing]
     loading: false
 considered: []

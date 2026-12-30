@@ -1,22 +1,22 @@
 schema: 2
 kind: block
-title: Cửa hàng trên Google Maps
+title: Store on Google Maps
 area: preview
 source: fe/apps/web/src/components/blocks/GooglePlacePhone
 at: /google/preview
-purpose: Khách xem cửa hàng trên bản đồ và để lại đánh giá, để app nhận đánh giá mới.
+purpose: Customers find the store on the map and leave a review for the app to receive.
 parts:
   screen:
-    title: Màn hình trên điện thoại
-    actions: [Chấm sao, Viết đánh giá, Sửa hoặc xoá đánh giá]
+    title: Phone screen
+    actions: [Rate, Write review, Edit or delete review]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của Google Maps, vẽ theo ảnh của app thật
+    why: The view follows screenshots of Google Maps
 shapes:
   screen:
-    title: Màn hình
+    title: Screen
     has: [screen]
     loading: false
-    covers: [chưa đánh giá, "đã đánh giá, cửa hàng đã trả lời"]
+    covers: [no review, "review submitted, store replied"]
 considered: []
 review: null

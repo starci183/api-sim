@@ -1,35 +1,35 @@
 schema: 2
 kind: page
-title: Preview sao kê của cửa hàng
+title: Store statement preview
 area: vendor
 source: fe/apps/web/src/features/pages/VendorPreviewPage
 at: /sepay/preview/shop
-purpose: Làm như chủ cửa hàng trên màn hình sao kê của cửa hàng, và thấy app của mình nhận gì, trả lời gì.
+purpose: Act as a store owner reviewing a statement and inspect what the app receives and returns.
 parts:
   phone:
-    title: Điện thoại của hãng
+    title: Vendor phone
     place: open
-    actions: [Gõ và gửi]
+    actions: [Type and send]
     component: Pane
     pick: none
-    why: Là việc chính của trang nên đứng giữa, trong khối trắng; phóng ra cả cửa sổ được
+    why: The primary task occupies the center of the white panel and can expand to fill the window
   cast:
-    title: Vai và gửi nhanh
+    title: Identity and quick replies
     place: open
-    why: Đổi vai và gửi thử lặp lại nhiều lần nên đứng ngay cạnh điện thoại
+    why: Keep frequently used role and message controls beside the phone
     component: ListBox
     pick: "list-table.choose.role:list"
   traffic:
-    title: App nhận và gửi
+    title: Incoming and outgoing app activity
     place: open
-    why: Kết quả của việc vừa làm phải thấy cùng lúc với điện thoại
+    why: Show the outcome alongside the phone
     component: ListBox
     pick: "list-table.choose.role:list"
   stories:
-    title: Tình huống mẫu
+    title: Sample scenarios
     place: open
-    why: Bấm một lần là có việc để xem; đứng cạnh phần app nhận và gửi, bên trái điện thoại khi phóng to
-    actions: [Chạy, Dừng]
+    why: One click starts a scenario beside app activity or to the left of the expanded phone
+    actions: [Run, Stop]
     component: Section
     pick: "list-table.choose.role:list"
 shapes:
@@ -40,13 +40,13 @@ shapes:
     loading: true
     covers:
       [
-        "tình huống qua nhiều hãng đang chạy, điện thoại đi theo từng bước",
-        app ngân hàng của khách,
-        điện thoại của hãng khác,
-        đã chạy xong,
+        "cross-vendor scenario running, phone follows each step",
+        customer banking app,
+        another vendor's phone,
+        completed,
       ]
 considered:
-  - option: Đổi cả trang sang hãng đang tới lượt
+  - option: Switch the whole page to the active vendor
     chosen: false
-    why: Tiêu đề, vai và danh sách nhảy theo giữa chừng, và người xem lạc khỏi trang mình mở
+    why: The title, role and list would change mid-run and disorient the viewer
 review: null

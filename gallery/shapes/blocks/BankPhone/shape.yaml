@@ -1,23 +1,22 @@
 schema: 2
 kind: block
-title: App ngân hàng của khách
+title: Customer banking app
 area: preview
 source: fe/apps/web/src/components/blocks/BankPhone
 at: /sepay/preview
-purpose: Khách chuyển khoản cho cửa hàng ngay trong app ngân hàng mình chọn, để SePay báo cho app.
+purpose: Customers transfer money to the store in their chosen banking app so SePay can notify the app.
 parts:
   screen:
-    title: Màn hình trên điện thoại
-    actions: [Đăng nhập, Chọn người nhận, Gõ số tiền và nội dung, Xác nhận chuyển, Đọc biến động số dư]
+    title: Phone screen
+    actions: [Sign in, Choose recipient, Enter amount and memo, Confirm transfer, Check balance changes]
     component: Fragment
     pick: "fragment.choose.region:fragment"
-    why: Đây là màn hình của từng ngân hàng, vẽ theo ảnh của app thật; nút ngân hàng có mà api-sim không làm thì đứng yên
+    why: Each bank follows its own app screenshots. Unsupported controls remain visible and inactive.
 shapes:
   screen:
-    title: Màn hình
+    title: Screen
     has: [screen]
     loading: false
-    covers:
-      ["mười ngân hàng, mỗi ngân hàng một bộ màu và bố cục", "trang chủ, nhập tiền, xác nhận, xong", chuyển không được]
+    covers: ["ten banks with distinct colors and layouts", "home, amount, confirmation, completion", failed transfer]
 considered: []
 review: null

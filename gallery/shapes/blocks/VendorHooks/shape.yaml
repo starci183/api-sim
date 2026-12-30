@@ -1,26 +1,26 @@
 schema: 2
 kind: block
-title: Địa chỉ app đã đăng ký
+title: Addresses registered by the app
 area: vendor
 source: fe/apps/web/src/components/blocks/VendorHooks
 at: /kiotviet
-purpose: Người tích hợp thấy app đã đăng ký những địa chỉ webhook nào bằng lời gọi API, và hãng còn gửi tới đó không.
+purpose: Developers check which webhook addresses their app registered via API and whether delivery is still active.
 parts:
   hooks:
-    title: Loại báo, địa chỉ và còn gửi hay đã dừng
+    title: Event type, address and delivery status
     component: Section
     pick: "list-table.choose.role:list"
   none:
-    title: App chưa đăng ký địa chỉ nào
+    title: The app has registered no addresses
     component: EmptyNotice
     pick: "empty-state.choose.cause:empty"
 shapes:
   registered:
-    title: Có đăng ký
+    title: Registered
     has: [hooks]
     loading: true
   none:
-    title: Chưa đăng ký
+    title: Unregistered
     has: [none]
     loading: false
 considered: []

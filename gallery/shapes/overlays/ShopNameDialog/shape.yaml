@@ -1,21 +1,21 @@
 schema: 2
 kind: overlay
-title: Đặt tên cửa hàng
+title: Name store
 area: frame
 source: fe/apps/web/src/features/overlays/ShopNameDialog
 at: /overview
-purpose: Người dùng thêm một cửa hàng mới, hoặc đổi tên cửa hàng đang chọn.
+purpose: Users add a store or rename the current one.
 parts:
   name:
-    title: Tên cửa hàng
-    actions: [Lưu]
+    title: Store name
+    actions: [Save]
     component: Form
     pick: "dialog-drawer.choose.role:short"
 shapes:
   name:
-    title: Đang mở
+    title: Expanded
     has: [name]
     loading: false
-    covers: [cửa hàng mới, đổi tên, tên bị từ chối]
+    covers: [new store, rename, name rejected]
 considered: []
 review: null
