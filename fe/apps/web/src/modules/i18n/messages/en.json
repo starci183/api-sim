@@ -3846,7 +3846,7 @@
           "GOOGLE_CALENDAR_MISSING": "There is no such calendar. Reload and choose another one.",
           "GOOGLE_LOCATION_MISSING": "There is no such location. Reload and choose another one.",
           "GOOGLE_REVIEW_MISSING": "This person has not reviewed this location. Write a review as them first.",
-          "GOOGLE_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup."
+          "GOOGLE_APP_CONNECTED": "An app is connected. To try this, clear the webhook address."
         }
       },
       "tiktok": {
@@ -3857,7 +3857,7 @@
           "TIKTOK_PUBLISH_MISSING": "This video is no longer waiting. Reload to see where it stands.",
           "TIKTOK_UPLOAD_UNFINISHED": "The app has not finished uploading the video. Wait for it, then press again.",
           "TIKTOK_NOT_CONNECTED": "This person has not connected. Sign in from the app first.",
-          "TIKTOK_APP_CONNECTED": "An app is connected, so the simulator does not post for it. Publish from the app, or disconnect it in Setup."
+          "TIKTOK_APP_CONNECTED": "An app is connected. Publish the video from your app."
         }
       },
       "telegram": {
@@ -3869,7 +3869,7 @@
           "TELEGRAM_GROUP_MISSING": "There is no such group. Reload and choose another one.",
           "TELEGRAM_NOT_STARTED": "This person has not opened the bot yet. Press Start as them first.",
           "TELEGRAM_BOT_MISSING": "There is no bot. Reset the sample data in Setup.",
-          "TELEGRAM_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup.",
+          "TELEGRAM_APP_CONNECTED": "An app is connected. To try this, clear the webhook address.",
           "TELEGRAM_CHAT_MISSING": "This chat is gone. Reload to see the current list.",
           "TELEGRAM_CHAT_OF_ANOTHER": "This is somebody else's private chat. Switch to that person, then send.",
           "TELEGRAM_BOT_BLOCKED": "This person is blocking the bot. Unblock it or press Start first.",
@@ -3892,7 +3892,7 @@
           "META_OWN_COMMENT_HIDDEN": "A Page cannot hide its own comment. Hide a customer comment.",
           "META_LEAD_FORM_MISSING": "There is no such lead form. Reload and choose another one.",
           "META_PAGE_CLOSED": "This permission page is closed. Go back to the app and sign in again.",
-          "META_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup."
+          "META_APP_CONNECTED": "An app is connected. To try this, clear the webhook address."
         }
       },
       "zalo": {
@@ -3903,10 +3903,10 @@
           "ZALO_PICTURE_REFUSED": "A picture must be a JPEG or PNG of at most 1 MB. Choose another one.",
           "ZALO_TEXT_MISSING": "The message is empty. Write something and send it.",
           "ZALO_BUTTON_MISSING": "The customer no longer has this button. Reload and press one that is shown.",
-          "ZALO_BUTTON_SILENT": "This button only opens something on the phone; Zalo reports nothing. Press another one.",
+          "ZALO_BUTTON_SILENT": "This button only opens on the phone. Press another one.",
           "ZALO_CARD_MISSING": "The customer no longer has this card. Reload to see the latest messages.",
           "ZALO_CARD_ANSWERED": "This card is already answered. Wait for the app to send a new one.",
-          "ZALO_APP_CONNECTED": "An app is connected, so the simulator does not answer for it. Let the app answer, or clear the webhook address in Setup."
+          "ZALO_APP_CONNECTED": "An app is connected. To try this, clear the webhook address."
         }
       },
       "kinds": "Kinds of record",
@@ -4522,7 +4522,7 @@
           "TRAVELOKA_PROFILE_MISSING": "That person is no longer in the list. Reload the page and choose another one.",
           "TRAVELOKA_BOOKING_MISSING": "This booking is gone. Reload to see the current list.",
           "TRAVELOKA_BOOKING_CANCELLED": "This booking was cancelled. Choose a live one.",
-          "TRAVELOKA_STAY_UNAVAILABLE": "These days cannot be booked: the hotel is closed, full, or takes no arrival or departure then. Choose other days."
+          "TRAVELOKA_STAY_UNAVAILABLE": "The hotel cannot take these days. Choose other days."
         },
         "failed": "Could not be done: {job}",
         "money": "VND {value, number}",

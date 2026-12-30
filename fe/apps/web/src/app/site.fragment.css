@@ -3223,6 +3223,6 @@
 }
 
 .site-picture:is(.dark *) img {
-    filter: brightness(0.82);
-    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    filter: brightness(0.62);
+    mask-image: radial-gradient(closest-side, #000 25%, transparent);
 }

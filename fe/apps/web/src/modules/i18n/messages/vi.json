@@ -3829,7 +3829,7 @@
     "desk": {
       "sepay": {
         "refusals": {
-          "SEPAY_ACCOUNT_MISSING": "Không có tài khoản ngân hàng này ở shop đang xem. Chọn tài khoản trong danh sách hoặc đổi shop.",
+          "SEPAY_ACCOUNT_MISSING": "Shop này không có tài khoản đó. Chọn tài khoản khác hoặc đổi shop.",
           "SEPAY_MONEY_SHORT": "Tài khoản không đủ tiền. Nhập số nhỏ hơn hoặc chuyển tiền vào trước."
         }
       },
@@ -3846,7 +3846,7 @@
           "GOOGLE_CALENDAR_MISSING": "Không có lịch này. Tải lại trang rồi chọn lịch khác.",
           "GOOGLE_LOCATION_MISSING": "Không có địa điểm này. Tải lại trang rồi chọn địa điểm khác.",
           "GOOGLE_REVIEW_MISSING": "Người này chưa đánh giá địa điểm này. Cho họ viết đánh giá trước.",
-          "GOOGLE_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình."
+          "GOOGLE_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook."
         }
       },
       "tiktok": {
@@ -3857,7 +3857,7 @@
           "TIKTOK_PUBLISH_MISSING": "Video này không còn chờ đăng. Tải lại trang để xem trạng thái mới.",
           "TIKTOK_UPLOAD_UNFINISHED": "App chưa tải xong tệp video. Chờ app tải xong rồi bấm lại.",
           "TIKTOK_NOT_CONNECTED": "Người này chưa kết nối với app. Cho họ đăng nhập từ app trước.",
-          "TIKTOK_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không đăng thay. Đăng video từ app, hoặc ngắt app trong Cấu hình."
+          "TIKTOK_APP_CONNECTED": "Đã nối app nên không đăng thay. Hãy đăng video từ app của bạn."
         }
       },
       "telegram": {
@@ -3869,7 +3869,7 @@
           "TELEGRAM_GROUP_MISSING": "Không có nhóm này. Tải lại trang rồi chọn nhóm khác.",
           "TELEGRAM_NOT_STARTED": "Người này chưa mở bot. Cho họ bấm Start trước.",
           "TELEGRAM_BOT_MISSING": "Chưa có bot nào. Đặt lại dữ liệu mẫu trong Cấu hình.",
-          "TELEGRAM_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình.",
+          "TELEGRAM_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook.",
           "TELEGRAM_CHAT_MISSING": "Không còn cuộc trò chuyện này. Tải lại trang để xem danh sách mới.",
           "TELEGRAM_CHAT_OF_ANOTHER": "Đây là tin riêng của người khác. Đổi đúng người rồi gửi.",
           "TELEGRAM_BOT_BLOCKED": "Người này đang chặn bot. Bỏ chặn hoặc bấm Start trước.",
@@ -3892,7 +3892,7 @@
           "META_OWN_COMMENT_HIDDEN": "Trang không ẩn được bình luận của chính mình. Chỉ ẩn bình luận của khách.",
           "META_LEAD_FORM_MISSING": "Không có mẫu đăng ký này. Tải lại trang rồi chọn mẫu khác.",
           "META_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Quay lại app và bấm đăng nhập lại.",
-          "META_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình."
+          "META_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook."
         }
       },
       "zalo": {
@@ -3903,10 +3903,10 @@
           "ZALO_PICTURE_REFUSED": "Ảnh phải là JPEG hoặc PNG, tối đa 1 MB. Chọn ảnh khác.",
           "ZALO_TEXT_MISSING": "Tin chưa có chữ. Viết nội dung rồi gửi.",
           "ZALO_BUTTON_MISSING": "Khách không còn nút này. Tải lại trang rồi bấm nút đang hiện.",
-          "ZALO_BUTTON_SILENT": "Nút này chỉ mở thứ gì đó trên điện thoại, Zalo không báo về app. Bấm nút khác để thử.",
+          "ZALO_BUTTON_SILENT": "Nút này chỉ mở trên điện thoại, app không nhận gì. Bấm nút khác.",
           "ZALO_CARD_MISSING": "Khách không còn thẻ này. Tải lại trang để xem tin mới nhất.",
           "ZALO_CARD_ANSWERED": "Thẻ này đã được trả lời. Chờ app gửi thẻ mới.",
-          "ZALO_APP_CONNECTED": "Đang có app nối vào nên bản giả lập không trả lời thay. Để app tự trả lời, hoặc xoá địa chỉ webhook trong Cấu hình."
+          "ZALO_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook."
         }
       },
       "kinds": "Loại bản ghi",
@@ -4522,7 +4522,7 @@
           "TRAVELOKA_PROFILE_MISSING": "Người này không còn trong danh sách. Tải lại trang rồi chọn người khác.",
           "TRAVELOKA_BOOKING_MISSING": "Đặt phòng này không còn. Tải lại trang để xem danh sách mới.",
           "TRAVELOKA_BOOKING_CANCELLED": "Đặt phòng này đã hủy. Chọn đặt phòng còn hiệu lực.",
-          "TRAVELOKA_STAY_UNAVAILABLE": "Không đặt được những ngày này: khách sạn đóng, hết phòng hoặc không nhận khách đến hay đi ngày đó. Chọn ngày khác."
+          "TRAVELOKA_STAY_UNAVAILABLE": "Khách sạn không nhận đặt những ngày này. Chọn ngày khác."
         },
         "failed": "Không làm được: {job}",
         "money": "VND {value, number}",
