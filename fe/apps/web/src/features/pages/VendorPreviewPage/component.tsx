@@ -117,6 +117,7 @@ const besideOf = (desk: PreviewDesk | undefined) => {
     return {
         jobs: desk?.skin === undefined ? desk?.jobs : desk.asideJobs,
         hasPeople,
+        asksWho: desk?.skin !== undefined && desk.usesPlayed !== true,
         hasNoCast: desk?.skin === "window" || (!hasPeople && desk?.asideJobs === undefined),
     }
 }
@@ -125,7 +126,7 @@ const besideOf = (desk: PreviewDesk | undefined) => {
 export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     const { vendor, screens, quick, calls, desk } = props.filling
     const isWindow = desk?.skin === "window"
-    const { jobs, hasPeople, hasNoCast } = besideOf(desk)
+    const { jobs, hasPeople, hasNoCast, asksWho } = besideOf(desk)
     return (
         <Page chrome="panes" header={headOf(props.header)}>
             <PaneGrid label={props.header.title} {...(hasNoCast ? WINDOW_PANES : PANES)}>
@@ -135,7 +136,9 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                             {hasPeople ? (
                                 <PreviewCast vendor={vendor} quick={quick} hasOther={desk === undefined} />
                             ) : null}
-                            {jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} />}
+                            {jobs === undefined ? null : (
+                                <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} />
+                            )}
                             {desk?.skin === undefined ? null : <DeskAside vendor={vendor} start={desk.start} />}
                         </PaneSection>
                     </Pane>
@@ -163,7 +166,9 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 </Pane>
                 <Pane area="traffic" content="full" scroll label={props.words.traffic}>
                     <PaneSection gap="section">
-                        {isWindow && jobs !== undefined ? <VendorActForm vendor={vendor} only={jobs} /> : null}
+                        {isWindow && jobs !== undefined ? (
+                            <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} />
+                        ) : null}
                         {isWindow ? <DeskAside vendor={vendor} start={desk.start} /> : null}
                         <WebhookNotice vendor={vendor} />
                         <PreviewTraffic vendor={vendor} calls={calls} />

@@ -34,7 +34,11 @@ type SideProps = { readonly filling: PreviewFilling }
 const TrafficSide = ({ filling }: SideProps): ReactElement => (
     <Stack gap="section">
         {filling.desk?.skin === "window" && filling.desk.asideJobs !== undefined ? (
-            <VendorActForm vendor={filling.vendor} only={filling.desk.asideJobs} />
+            <VendorActForm
+                vendor={filling.vendor}
+                only={filling.desk.asideJobs}
+                asksWho={filling.desk.usesPlayed !== true}
+            />
         ) : null}
         {filling.desk?.skin === "window" ? <DeskAside vendor={filling.vendor} start={filling.desk.start} /> : null}
         <WebhookNotice vendor={filling.vendor} />
@@ -49,7 +53,8 @@ type DrawerJobsProps = { readonly vendor: PreviewFilling["vendor"]; readonly des
 /** The jobs of no record: all of them beside the shared desk, beside a skin those it has no button for. */
 const DrawerJobs = ({ vendor, desk }: DrawerJobsProps): ReactElement | null => {
     const jobs = desk.skin === undefined ? desk.jobs : desk.asideJobs
-    return jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} />
+    const asksWho = desk.skin !== undefined && desk.usesPlayed !== true
+    return jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} />
 }
 
 const CastSide = ({ filling }: SideProps): ReactElement => (
