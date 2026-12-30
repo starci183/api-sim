@@ -83,7 +83,8 @@ data: {"type":"delivery","id":"dlv_1","vendor":"zalo","shop":"tiem-mau","stage":
 
 - Sự kiện nào cũng có `vendor` và `shop`; để trống nghĩa là tất cả. Riêng với `call`, `shop` trống nghĩa là khoá không thuộc cửa hàng nào.
 - `only` là id của một cửa hàng: khi đó luồng chỉ có sự kiện của cửa hàng ấy và sự kiện chung, không có gì của cửa hàng khác.
-- Mất kết nối thì gửi `id` cuối cùng trong header `Last-Event-ID` để nhận phần bị lỡ. API giữ 500 sự kiện gần nhất, trong năm phút sau khi bạn rời đi, và không giữ gì qua lần khởi động lại, nên hãy đọc lại trạng thái mỗi khi nối lại.
+- Mất kết nối thì gửi `id` cuối cùng trong header `Last-Event-ID` để nhận phần bị lỡ. Redis giữ 500 sự kiện gần nhất, trong năm phút sau khi bạn rời đi, kể cả khi API khởi động lại hoặc bạn nối vào bản API khác. Vẫn hãy đọc lại trạng thái mỗi khi nối lại.
+- Khi Redis tạm mất, API vẫn trả lời như thường và luồng đang mở vẫn mở; có Redis lại thì luồng nhận tiếp. Nếu có sự kiện không gửi được, máy chủ đóng luồng để bạn nối lại và đọc trạng thái.
 - Cứ 15 giây có một sự kiện tên `heartbeat`. Hãy bỏ qua nó.
 - Mỗi tài khoản mở được 50 luồng; mở thêm thì luồng cũ nhất bị đóng.
 - Proxy đặt trước máy giả lập không được nén hay đệm câu trả lời này.

@@ -8,6 +8,8 @@ Names only. Dev values are generated once by the owner-armed `starci app secret 
 | --- | --- |
 | `PORT`, `HTTP_SECURITY_ALLOWED_ORIGINS`, `CORE_DB_SCHEMA`, `CORE_DB_POOL_MAX`, `CORE_DB_ACQUIRE_TIMEOUT` | API listener, origin allowlist, the core database's schema, pool size and acquire timeout (manifest `local.processes.api.env`) |
 | `CORE_DB_URL` | API least-privilege connection as `core_app` (DML only) with this environment's own password; composed by the stack verb, read through `CORE_DB_URL_FILE` |
+| `REALTIME_REDIS_URL` | API: the dev `redis` service, the hub of the pushes (manifest `local.processes.api.env`) |
+| `REALTIME_REDIS_PASSWORD` | The password of that service (member `redis`, granted to it through `STACK_GRANT_REDIS`); the API reads `REALTIME_REDIS_PASSWORD_FILE` |
 | `POSTGRES_PASSWORD` | The db service's superuser password (member `db`) |
 | `DB_OWNER_PASSWORD` | The root the dev passwords of the logins `core_migrator` (runs the migrations under `SET ROLE core_owner`, the NOLOGIN owner of every object) and `core_readonly` derive from, and of `core_app` unless `DB_APP_PASSWORD` is declared (member `db`). No login but `postgres` (the db service's superuser, bootstrap and backup only) is a superuser |
 | `DB_APP_PASSWORD` | The password of the `core_app` role in this environment's database (member `db`) |

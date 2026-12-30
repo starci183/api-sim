@@ -146,7 +146,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
         isGlobal: true,
         connections: [{ ...options.database, entities: CORE_ENTITIES }],
     }),
-    RealtimeModule.register({ isGlobal: true }),
+    RealtimeModule.register({ isGlobal: true, ...options.realtime }),
     SimActivityModule.register({ isGlobal: true }),
     SimulationModule.register({
         isGlobal: true,

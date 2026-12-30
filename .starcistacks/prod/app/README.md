@@ -8,6 +8,7 @@ The simulator runs on Docker Swarm behind the shared Traefik of the server; this
 | `api` | Sign-in, the control API, and one port for each simulated vendor (4911 to 4925). | `api.api-sim.starci.org`, and `<vendor>.api-sim.starci.org` for each of `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `kiotviet`, `haravan`, `sapo`, `dynamics365`, `misa`, `booking`, `agoda`, `trip`, `traveloka` |
 | `docs` | The documentation site `docs/guide`, built from this repository. | `doc.api-sim.starci.org` |
 | `db` | PostgreSQL with the accounts, on the volume `db-data`. | none |
+| `redis` | The pushes of the screens: a capped stream for each reader's topic, on the volume `redis-data`; reached by the `api` alone. | none |
 | `storage` | The object store, S3 port only, on the volume `storage-data`. | `storage.api-sim.starci.org` |
 
 - The simulation lives in the one `api` process and its volume `sim-data`, so `api` has one replica and an update stops the old one first. A short pause at each deploy is expected.
@@ -27,6 +28,18 @@ The all-zero image digests are placeholders; the deploy replaces them with the d
 | logs | Run `docker service logs api-sim-prod-app_api` on the manager; never include secret values in a receipt. |
 | down | After the owner's removal decision, run `docker stack rm api-sim-prod-app`; persistent external volumes remain in owner custody. |
 | verification | Run `starci app stack verify --env prod/app` (the journeys declared in `deploy.verify`); also confirm public TLS and a signed-in REST request before moving the release pointer. |
+
+## Redis away
+
+The `api` stays ready and answers as before; only the pushes wait. Open screens stay open and catch up when Redis is back; a screen opened meanwhile is sent to connect again. A webhook or a simulated act never fails because of it.
+
+## Cutover to Redis (pending)
+
+Until this is done the unit declares `cutover: pending`, and no release deploys it.
+
+1. Seal the password, a long random value of hex digits: `starci app secret set --env prod/app redis-password REALTIME_REDIS_PASSWORD`.
+2. Delete the `cutover` block of `prod/app` in `.starcistacks/application-stacks.yaml` and commit.
+3. Make the volume `api-sim-prod-app-redis-data` with `starci app stack prepare --env prod/app --execute`, then deploy by a release tag.
 
 ## Owner actions before the first release
 

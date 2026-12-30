@@ -1,4 +1,4 @@
-import type { RealtimeTopic } from "@modules/platform/realtime"
+import type { FramePart, RealtimeTopic } from "@modules/platform/realtime"
 import type { SimActivityFrame } from "./sim-activity.contracts"
 
 /** The channel every change of the simulator goes out on. */
@@ -8,9 +8,11 @@ export const SIM_ACTIVITY_CHANNEL = "sim-activity"
 const isNobodys = (frame: SimActivityFrame): boolean =>
     frame.shop === "" && (frame.type === "call" || (frame.type === "state" && frame.what === "call"))
 
-/** True for a frame that a reader of one shop may get: its own, and what concerns every shop. */
-const isSeenAt = (frame: SimActivityFrame, shop: string): boolean =>
-    frame.shop === shop || (frame.shop === "" && !isNobodys(frame))
+/** Which readers of one shop may get a frame: those of its shop; all of them for what concerns every shop. */
+export const simActivityPart = (frame: SimActivityFrame): FramePart => {
+    if (frame.shop !== "") return { reach: "only", only: frame.shop }
+    return { reach: isNobodys(frame) ? "none" : "every" }
+}
 
 /**
  * The stream of one account. Every account of the simulator sees the same shops, so each gets every frame; with `only`
@@ -19,5 +21,5 @@ const isSeenAt = (frame: SimActivityFrame, shop: string): boolean =>
 export const simActivityTopic = (principalId: string, only?: string): RealtimeTopic<SimActivityFrame> => ({
     channel: SIM_ACTIVITY_CHANNEL,
     owner: principalId,
-    ...(only === undefined ? {} : { part: { id: only, takes: (frame) => isSeenAt(frame, only) } }),
+    ...(only === undefined ? {} : { part: only }),
 })

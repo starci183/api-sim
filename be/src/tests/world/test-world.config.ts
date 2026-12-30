@@ -13,7 +13,7 @@ import { CORE_ENTITIES } from "@modules/platform/database/entities"
 import { AppModule } from "../../../apps/api/src/app.module"
 import type { ApiOptions } from "../../../apps/api/src/api.options"
 import { migrateCore } from "./migrate.sql"
-import { apiOptions, capabilitiesOfApi, invitedOptions } from "./test-apps.options"
+import { apiOptions, capabilitiesOfApi, invitedOptions, replicaOptions } from "./test-apps.options"
 
 /** What `main.ts` adds to the app between its creation and its listen. */
 const configure = (app: INestApplication, options: ApiOptions): void => {
@@ -36,10 +36,11 @@ interface ApiSimStacks extends StacksDeclaration {
     readonly postgresql: CorePostgres
 }
 
-/** The one app, open and with its sign-up kept to a list. */
+/** The one app, open, with its sign-up kept to a list, and a second copy of the open one. */
 interface ApiSimApps extends Readonly<Record<string, RegisterableModule<never>>> {
     readonly api: typeof AppModule
     readonly invited: typeof AppModule
+    readonly replica: typeof AppModule
 }
 
 /** No fake and no sibling service: the simulator stands in for its providers itself. */
@@ -50,6 +51,7 @@ const world: ApiSimWorld = defineTestWorld({
     stacks: {
         postgresql: { connections: [{ name: "core", entities: CORE_ENTITIES }] },
         minio: { buckets: ["app"] },
+        redis: {},
     },
     apps: {
         api: {
@@ -63,6 +65,12 @@ const world: ApiSimWorld = defineTestWorld({
             rawBody: true,
             configure,
             options: invitedOptions,
+        },
+        replica: {
+            module: AppModule,
+            rawBody: true,
+            configure,
+            options: replicaOptions,
         },
     },
     modules: { base: capabilitiesOfApi },

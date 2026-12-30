@@ -83,7 +83,8 @@ data: {"type":"delivery","id":"dlv_1","vendor":"zalo","shop":"tiem-mau","stage":
 
 - Every frame has `vendor` and `shop`; an empty one means all of them. On a `call`, an empty `shop` means the credentials fit no shop.
 - `only` is the id of one shop: the stream then carries its frames and those for every shop, and nothing of another.
-- After a lost connection, send the last `id` as the `Last-Event-ID` header to get what you missed. The API keeps the last 500 frames, for five minutes after you leave, and none over a restart, so read the state again when you reconnect.
+- After a lost connection, send the last `id` as the `Last-Event-ID` header to get what you missed. Redis keeps the last 500 frames, for five minutes after you leave, also across a restart of the API and when you land on another copy of it. Still read the state again when you reconnect.
+- While Redis is away the API answers as before and an open stream stays open; it goes on when Redis is back. If a frame could not be sent, the server closes the stream so that you reconnect and read the state.
 - An event named `heartbeat` comes every 15 seconds. Ignore it.
 - One account may hold 50 streams; one more ends the oldest.
 - A proxy in front of the simulator must neither compress nor buffer this answer.

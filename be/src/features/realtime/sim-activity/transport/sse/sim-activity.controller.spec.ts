@@ -25,7 +25,7 @@ describe("SimActivityController", () => {
 
         controller.stream(principal, { only: "tiem-mau" })
 
-        expect(hub.stream.mock.calls[0]?.[0].part?.id).toBe("tiem-mau")
+        expect(hub.stream.mock.calls[0]?.[0].part).toBe("tiem-mau")
     })
 
     it("follows the topic of the caller alone, from the id the client got last", async () => {

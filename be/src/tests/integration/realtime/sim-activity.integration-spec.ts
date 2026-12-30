@@ -21,7 +21,7 @@ interface ShopAnswer {
     readonly id: string
 }
 
-const world = useTestWorld({ modules: [], apps: ["api"] })
+const world = useTestWorld({ modules: [], apps: ["api", "replica"] })
 const opened: Array<OpenStream> = []
 
 const account = async (name: string): Promise<string> => {
@@ -33,9 +33,12 @@ const account = async (name: string): Promise<string> => {
     return body.accessToken
 }
 
-/** A new session of an account that is there already. */
-const signIn = async (name: string): Promise<string> => {
-    const { body } = await world.apps.api.api.post<SignedIn>(
+/** The two copies of the api on the one Redis and database. */
+type Copy = "api" | "replica"
+
+/** A new session of an account that is there already, at one copy of the api. */
+const signIn = async (name: string, at: Copy = "api"): Promise<string> => {
+    const { body } = await world.apps[at].api.post<SignedIn>(
         "/auth/login",
         { email: `${name}@e2e.test`, password: PASSWORD },
         FROM_SCREENS,
@@ -43,8 +46,8 @@ const signIn = async (name: string): Promise<string> => {
     return body.accessToken
 }
 
-const follow = async (call: StreamCall): Promise<OpenStream> => {
-    const stream = await openEventStream(`${world.apps.api.url ?? ""}/_sim/stream`, call)
+const follow = async (call: StreamCall, at: Copy = "api"): Promise<OpenStream> => {
+    const stream = await openEventStream(`${world.apps[at].url ?? ""}/_sim/stream`, call)
     opened.push(stream)
     return stream
 }
@@ -53,15 +56,16 @@ const until = (label: string, check: () => boolean): Promise<true> =>
     world.waitFor(label, () => Promise.resolve(check() || null), { intervalMs: 10 })
 
 /** Opens the stream and waits for the heartbeat that says it stands. */
-const open = async (call: StreamCall): Promise<OpenStream> => {
-    const stream = await follow(call)
+const open = async (call: StreamCall, at: Copy = "api"): Promise<OpenStream> => {
+    const stream = await follow(call, at)
     await until("the first heartbeat", () => stream.heartbeats().length > 0)
     return stream
 }
 
-const transfer = async (token: string, shop?: string): Promise<void> => {
+const transfer = async (token: string, shop?: string, copy: Copy = "api"): Promise<number> => {
     const at = shop === undefined ? "" : `?shop=${shop}`
-    await world.apps.api.api.as(token).post(`/_sim/sepay/transfers${at}`, TRANSFER)
+    const { status } = await world.apps[copy].api.as(token).post(`/_sim/sepay/transfers${at}`, TRANSFER)
+    return status
 }
 
 /** What the frames of a stream say, without the ids, which each stream counts for itself. */
@@ -153,6 +157,62 @@ describe("the activity stream of the simulator", () => {
         expect(new Set(ids).size).toBe(ids.length)
         expect(transfersOf(back)).toBe(1)
         expect(transfersOf(afterRestart)).toBe(1)
+    })
+})
+
+describe("the activity stream across two copies of the api", () => {
+    afterEach(() => {
+        for (const stream of opened.splice(0)) stream.close()
+    })
+
+    it("realtime/push-crosses-replicas: a transfer made at one copy reaches a reader held by the other, both ways", async () => {
+        const here = await account("lan")
+        const there = await signIn("lan", "replica")
+        const atHere = await open({ token: here })
+        const atThere = await open({ token: there }, "replica")
+
+        await transfer(here)
+        await Promise.all([seen(atHere, 1), seen(atThere, 1)])
+        await transfer(there, undefined, "replica")
+        await Promise.all([seen(atHere, 2), seen(atThere, 2)])
+
+        expect(told(atThere)).toEqual(told(atHere))
+        expect(placesOf(atThere)).toEqual(atThere.frames().map((_, index) => index + 1))
+    })
+
+    it("realtime/resume-after-reconnect: a reader that lands on the other copy gets what it missed, once", async () => {
+        const here = await account("minh")
+        const first = await open({ token: here })
+        await transfer(here)
+        await seen(first, 1)
+        first.close()
+        await transfer(here)
+
+        const there = await signIn("minh", "replica")
+        const back = await open({ token: there, after: first.frames().at(-1)?.id ?? "" }, "replica")
+        await seen(back, 1)
+        await transfer(here)
+        await seen(back, 2)
+
+        expect(transfersOf(back)).toBe(2)
+        expect(placesOf(back)).toEqual(
+            back.frames().map((_, index) => Number(first.frames().at(-1)?.id.split(".").at(-1)) + index + 1),
+        )
+    })
+
+    it("goes on while Redis is away, and the open stream catches up when it is back", async () => {
+        const token = await account("nga")
+        const stream = await open({ token: await signIn("nga", "replica") }, "replica")
+        let status = 0
+
+        await world.infra.redis.during(async () => {
+            status = await transfer(token)
+        })
+        await seen(stream, 1)
+
+        expect(status).toBe(200)
+        expect(stream.isOver()).toBe(false)
+        expect(transfersOf(stream)).toBe(1)
     })
 })
 

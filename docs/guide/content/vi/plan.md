@@ -98,7 +98,7 @@ Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. A
 
 ### Docker
 
-`docker compose up` chạy `api`, `web`, Postgres và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
+`docker compose up` chạy `api`, `web`, Postgres, Redis và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
 
 ### Lựa chọn kỹ thuật
 

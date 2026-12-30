@@ -12,6 +12,8 @@
 | `SIM_UI_ORIGIN`        | `http://127.0.0.1:4900` | Address of the web app. Vendor sign-in pages redirect there; a browser on this origin may call the control API.                                 |
 | `SIM_WEBHOOK_HOSTS`    | empty                   | Hosts besides loopback that may receive webhooks, comma separated.                                                                              |
 | `SIM_DATA_DIR`         | `.sim` at the repo root | Where simulation data is saved (`state.json`).                                                                                                  |
+| `REALTIME_REDIS_URL`   | none, required          | The Redis that carries the events of the live stream to every copy of the API, such as `redis://127.0.0.1:4995`. The password goes apart, in `REALTIME_REDIS_PASSWORD`. |
+| `REALTIME_HUB`         | `redis`                 | `memory` is for a single API process only; it then needs no Redis.                                                                              |
 | `SIM_API_ORIGIN`       | `http://127.0.0.1:4901` | Web app only: where `/_sim` is forwarded.                                                                                                       |
 
 Like every API key, `<NAME>_FILE` reads the value from a file.

@@ -10,6 +10,8 @@ This inventory declares names, consumers and mounted file paths. Scaffolding gen
 | `CORE_DB_SCHEMA` | API core database schema |
 | `CORE_DB_POOL_MAX` | API core database pool size (default 20) |
 | `CORE_DB_ACQUIRE_TIMEOUT` | API core database connection acquire timeout (default 10s) |
+| `REALTIME_REDIS_URL` | API: the app's own Redis, the hub of the pushes (`redis://api-sim-prod-app-redis:6379`) |
+| `REALTIME_REDIS_PASSWORD` | The password of that Redis: member `redis-password`, granted to `api` and `redis`; the API reads `REALTIME_REDIS_PASSWORD_FILE` at `/run/secrets/REALTIME_REDIS_PASSWORD` |
 | `DB_APP_PASSWORD` | The deploy gives it to the login `core_app`; member `db-app`, granted to no service. `CORE_DB_URL` holds the same password |
 | `POSTGRES_PASSWORD` | The db service's superuser password; reads `POSTGRES_PASSWORD_FILE` at `/run/secrets/POSTGRES_PASSWORD` |
 | `AUTH_JWT_ISSUER` | API access-token issuer |
