@@ -5,10 +5,11 @@ import type {
     SimulationResponse,
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { ZaloTokenPair } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloOauthError } from "./zalo-answer.policy"
-import { challengeOf, matchesSecret } from "./zalo-secret.policy"
+import { challengeOf } from "./zalo-secret.policy"
 
 const ACCESS_SECONDS = 90_000
 // three months

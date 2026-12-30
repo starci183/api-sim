@@ -1,13 +1,9 @@
-import { createHash, timingSafeEqual } from "node:crypto"
+import { createHash } from "node:crypto"
 
 const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000
 const DATE_TIME_LENGTH = 19
 
 const digest = (text: string): Buffer => createHash("sha256").update(text).digest()
-
-/** Equality of a given secret and the real one, in a time that does not depend on where they differ; empty never matches. */
-export const matchesSecret = (given: string, expected: string): boolean =>
-    expected !== "" && timingSafeEqual(digest(given), digest(expected))
 
 /** A moment as the answers write it, `2026-12-30T10:02:00` in Vietnam time. Guess: MISA names no time zone. */
 export const misaTime = (iso: string): string =>

@@ -1,6 +1,6 @@
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { bearerToken, matchesSecret } from "@modules/platform/primitives"
 import type { KiotVietStore } from "./kiotviet.contracts"
-import { bearerOf, matchesSecret } from "./kiotviet-secret.policy"
 
 type Vendor = Required<SimulationVendor<KiotVietStore>>
 
@@ -10,7 +10,7 @@ export const kiotvietOwns: Vendor["owns"] = ({ path, headers, rawBody }, { state
         const given = new URLSearchParams(rawBody.toString("utf8")).get("client_id")
         return matchesSecret(given ?? "", settings.values.clientId ?? "")
     }
-    const given = bearerOf(headers.authorization)
+    const given = bearerToken(headers.authorization)
     return state.tokens.some((token) => matchesSecret(given, token.value))
 }
 

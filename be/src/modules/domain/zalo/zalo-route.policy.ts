@@ -4,9 +4,9 @@ import type {
     SimulationResponse,
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloError, zaloExpired } from "./zalo-answer.policy"
-import { matchesSecret } from "./zalo-secret.policy"
 
 /** The work of one call with a living access token. */
 export type ZaloWork = (

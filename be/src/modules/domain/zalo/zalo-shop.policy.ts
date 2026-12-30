@@ -1,7 +1,7 @@
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { ZaloMessage } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
-import { matchesSecret } from "./zalo-secret.policy"
 
 type Vendor = Required<SimulationVendor<ZaloStore>>
 

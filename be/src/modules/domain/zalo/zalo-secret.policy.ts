@@ -1,11 +1,7 @@
-import { createHash, timingSafeEqual } from "node:crypto"
+import { createHash } from "node:crypto"
 import { ZALO_SAMPLE_SHOP } from "./zalo.templates"
 
 const digest = (text: string): Buffer => createHash("sha256").update(text).digest()
-
-/** Equality of a given secret and the real one, in a time that does not depend on where they differ; empty never matches. */
-export const matchesSecret = (given: string, expected: string): boolean =>
-    expected !== "" && timingSafeEqual(digest(given), digest(expected))
 
 /** The base64url SHA-256 of a PKCE verifier. */
 export const challengeOf = (verifier: string): string => digest(verifier).toString("base64url")

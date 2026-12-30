@@ -3,7 +3,7 @@ import type { AgodaPlace } from "./agoda-scenario.contracts"
 import { AGODA_SCENARIO_WORDS } from "./messages/agoda-scenario.messages"
 import { agodaBooks, agodaCancels, agodaReplies, agodaSays, agodaTakes } from "./agoda-scenario.policy"
 
-const { takes, hinted, replies, late, booking, cancel } = AGODA_SCENARIO_WORDS
+const { late, booking, cancel } = AGODA_SCENARIO_WORDS
 
 const LATE: ScenarioAt<AgodaPlace> = {
     id: "agoda-late-arrival",
@@ -13,11 +13,11 @@ const LATE: ScenarioAt<AgodaPlace> = {
     customer: "p-an",
     steps: [
         agodaSays(late.writes, late.message),
-        agodaTakes(takes),
-        agodaReplies(replies),
+        agodaTakes(AGODA_SCENARIO_WORDS.takes),
+        agodaReplies(AGODA_SCENARIO_WORDS.replies),
         { wait: 2500 },
         agodaSays(late.thanks, late.thank),
-        agodaTakes(takes),
+        agodaTakes(AGODA_SCENARIO_WORDS.takes),
     ],
 }
 
@@ -29,11 +29,11 @@ const BOOKING: ScenarioAt<AgodaPlace> = {
     customer: "p-binh",
     steps: [
         agodaBooks(booking.books),
-        agodaTakes(hinted),
+        agodaTakes(AGODA_SCENARIO_WORDS.hinted),
         { wait: 2500 },
         agodaSays(booking.asks, booking.question),
-        agodaTakes(takes),
-        agodaReplies(replies),
+        agodaTakes(AGODA_SCENARIO_WORDS.takes),
+        agodaReplies(AGODA_SCENARIO_WORDS.replies),
     ],
 }
 
@@ -45,14 +45,14 @@ const CANCEL: ScenarioAt<AgodaPlace> = {
     customer: "p-chi",
     steps: [
         agodaBooks(cancel.books),
-        agodaTakes(hinted),
+        agodaTakes(AGODA_SCENARIO_WORDS.hinted),
         { wait: 2000 },
         agodaCancels(cancel.cancels),
-        agodaTakes(hinted),
+        agodaTakes(AGODA_SCENARIO_WORDS.hinted),
         { wait: 2500 },
         agodaSays(cancel.asks, cancel.question),
-        agodaTakes(takes),
-        agodaReplies(replies),
+        agodaTakes(AGODA_SCENARIO_WORDS.takes),
+        agodaReplies(AGODA_SCENARIO_WORDS.replies),
     ],
 }
 

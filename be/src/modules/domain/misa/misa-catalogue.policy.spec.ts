@@ -7,7 +7,7 @@ import {
     misaApp,
     misaProviders,
     misaSimulation,
-    readJson,
+    sentJson,
 } from "@tests/fixtures/builders/misa.builder"
 
 /** MISA AMIS as Nest builds it. */
@@ -70,7 +70,7 @@ describe("MISA catalogues", () => {
 
         expect(queued.json).toMatchObject({ Success: true })
         expect(at(listed.json, "Data")).toHaveLength(4)
-        expect(readJson(sim.received[0]?.body)).toMatchObject({ data_type: 7 })
+        expect(sentJson(sim.received[0]?.body)).toMatchObject({ data_type: 7 })
         expect(refused.json).toMatchObject({ ErrorCode: "InvalidParam" })
         await sim.close()
     })

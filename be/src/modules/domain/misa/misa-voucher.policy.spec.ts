@@ -10,7 +10,7 @@ import {
     misaSale,
     misaProviders,
     misaSimulation,
-    readJson,
+    sentJson,
 } from "@tests/fixtures/builders/misa.builder"
 
 /** MISA AMIS as Nest builds it. */
@@ -79,7 +79,7 @@ describe("MISA voucher requests", () => {
         expect(unknown.json).toMatchObject({ ErrorCode: "VoucherNotFound" })
         expect(removed.json).toMatchObject({ Success: true })
         expect(await statusOf(app, "r-1")).toBeUndefined()
-        expect(readJson(sim.received.at(-1)?.body)).toMatchObject({ data_type: 2 })
+        expect(sentJson(sim.received.at(-1)?.body)).toMatchObject({ data_type: 2 })
         await sim.close()
     })
 

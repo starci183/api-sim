@@ -7,4 +7,4 @@ export const matchesSecret = (given: string, expected: string): boolean =>
     expected !== "" && timingSafeEqual(digest(given), digest(expected))
 
 /** The token of an `Authorization: Bearer` header, or an empty text. */
-export const bearerOf = (header: string | undefined): string => /^Bearer +(\S+)$/i.exec(header ?? "")?.[1] ?? ""
+export const bearerToken = (header?: string): string => /^Bearer\s+(\S+)$/i.exec(header ?? "")?.[1] ?? ""

@@ -8,14 +8,14 @@ const LINE = z.object({ productId: z.string(), quantity: z.number(), price: z.nu
 const DOCUMENT = z.object({
     id: z.string(),
     code: z.string(),
+    purchaseDate: z.string(),
     branchId: z.string(),
-    customerId: z.string().nullable(),
     soldById: z.string(),
-    status: z.number(),
+    customerId: z.string().nullable(),
     lines: z.array(LINE),
     discount: z.number(),
+    status: z.number(),
     description: z.string(),
-    purchaseDate: z.string(),
 })
 
 const INVOICE = DOCUMENT.extend({

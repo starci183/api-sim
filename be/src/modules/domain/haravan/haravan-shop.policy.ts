@@ -1,6 +1,6 @@
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { bearerToken, matchesSecret } from "@modules/platform/primitives"
 import type { HaravanStore } from "./haravan.contracts"
-import { bearerOf, matchesSecret } from "./haravan-secret.policy"
 
 type Vendor = Required<SimulationVendor<HaravanStore>>
 
@@ -14,7 +14,7 @@ export const haravanOwns: Vendor["owns"] = ({ path, query, headers, rawBody }, {
     if (path === "/connect/authorize") return isOwnClient(query.get("client_id"))
     if (path === "/connect/token" || path === "/connect/revocation")
         return isOwnClient(new URLSearchParams(rawBody.toString("utf8")).get("client_id"))
-    const token = bearerOf(headers.authorization)
+    const token = bearerToken(headers.authorization)
     return matchesSecret(token, accessToken) || state.grants.some((grant) => matchesSecret(token, grant.token))
 }
 

@@ -1,8 +1,9 @@
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { SapoStore } from "./sapo.contracts"
 import { tokenFormOf } from "./sapo-oauth.policy"
 import { storeInPath } from "./sapo-path.policy"
-import { accessTokenOf, basicOf, matchesSecret } from "./sapo-secret.policy"
+import { accessTokenOf, basicOf } from "./sapo-secret.policy"
 
 type Vendor = Required<SimulationVendor<SapoStore>>
 

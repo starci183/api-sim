@@ -1,3 +1,4 @@
+import { bearerToken, matchesSecret } from "@modules/platform/primitives"
 import type {
     SimulationContext,
     SimulationRequest,
@@ -6,7 +7,6 @@ import type {
 } from "@modules/platform/simulation-vendor"
 import type { KiotVietStore } from "./kiotviet.contracts"
 import { kiotvietError, kiotvietLimited, kiotvietUnauthorized } from "./kiotviet-answer.policy"
-import { bearerOf, matchesSecret } from "./kiotviet-secret.policy"
 import { kiotvietWords } from "./kiotviet-words.policy"
 
 /** The GET calls one store takes in an hour, as documented; assumed to be counted per store. */
@@ -28,7 +28,7 @@ export type KiotVietWork = (
 ) => SimulationResponse | Promise<SimulationResponse>
 
 const isLiving = (request: SimulationRequest, context: SimulationContext<KiotVietStore>): boolean => {
-    const given = bearerOf(request.headers.authorization)
+    const given = bearerToken(request.headers.authorization)
     const now = context.now().getTime()
     return context.state.tokens.some((token) => matchesSecret(given, token.value) && Date.parse(token.expiresAt) > now)
 }

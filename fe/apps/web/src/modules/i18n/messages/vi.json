@@ -3277,8 +3277,7 @@
           "clientSecret": "Ký hmac của đường quay về OAuth.",
           "signWebhooks": "Sapo không công bố chữ ký webhook, nên mặc định tắt."
         }
-      },
-      "keys": "Cấu hình"
+      }
     },
     "stage": {
       "tab": "Preview",
@@ -3496,11 +3495,6 @@
         "messenger": "Messenger",
         "instagram": "Instagram",
         "facebook": "Trang"
-      },
-      "trip": {
-        "label": "Màn hình",
-        "hotel": "Khách sạn: Trip eBooking",
-        "guest": "Khách: Trip.com"
       }
     },
     "setup": {
@@ -4307,8 +4301,6 @@
       },
       "trip": {
         "failed": "Không làm được: {job}",
-        "nothing": "Chưa đọc được dữ liệu của khách sạn",
-        "kinds": "Trip eBooking",
         "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
         "nights": "{nights} day(s)",
         "money": "VND {value, number}",
@@ -4411,8 +4403,6 @@
       },
       "traveloka": {
         "failed": "Không làm được: {job}",
-        "nothing": "Chưa đọc được dữ liệu của khách sạn",
-        "kinds": "TERA",
         "money": "VND {value, number}",
         "app": {
           "insights": "Insights",
@@ -5804,7 +5794,8 @@
             "scanAccept": "Chấp nhận mã QR:",
             "scanPick": "Tải ảnh lên",
             "scanMine": "QR của tôi",
-            "fromDate": "Từ ngày"
+            "fromDate": "Từ ngày",
+            "scanHelp": ""
           },
           "acts": {}
         },
@@ -5929,7 +5920,10 @@
             "scanPick": "Chọn từ Thư viện ảnh",
             "scanAccept": "TECHCOMBANK",
             "scanMine": "Chia sẻ mã QR cá nhân",
-            "napas": "napas247"
+            "napas": "napas247",
+            "title_scan": "",
+            "title_form": "",
+            "title_confirm": ""
           },
           "acts": {}
         },

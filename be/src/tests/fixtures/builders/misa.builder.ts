@@ -32,7 +32,7 @@ export const at = (value: unknown, ...names: ReadonlyArray<string | number>): un
     }, value)
 
 /** The JSON a text holds, or an empty object when it is none. */
-export const readJson = (text: string | undefined): unknown => {
+export const sentJson = (text: string | undefined): unknown => {
     try {
         const value: unknown = JSON.parse(text ?? "{}")
         return value

@@ -1,11 +1,10 @@
 import { Test } from "@nestjs/testing"
-import { matchesSecret, misaGuid, misaTime } from "./misa-format.policy"
+import { misaGuid, misaTime } from "./misa-format.policy"
 
 const SUBJECT: unique symbol = Symbol("misa.format.policy")
 
 /** The functions under test. */
 interface Subject {
-    readonly matchesSecret: typeof matchesSecret
     readonly misaGuid: typeof misaGuid
     readonly misaTime: typeof misaTime
 }
@@ -13,7 +12,7 @@ interface Subject {
 /** The functions of the policy, resolved through a testing module. */
 const build = async () => {
     const moduleRef = await Test.createTestingModule({
-        providers: [{ provide: SUBJECT, useValue: { matchesSecret, misaGuid, misaTime } }],
+        providers: [{ provide: SUBJECT, useValue: { misaGuid, misaTime } }],
     }).compile()
     return moduleRef.get<Subject>(SUBJECT)
 }
@@ -29,12 +28,5 @@ describe("MISA values", () => {
         expect(subject.misaGuid("a", "b")).toBe(subject.misaGuid("a", "b"))
         expect(subject.misaGuid("a", "b")).not.toBe(subject.misaGuid("a", "c"))
         expect(subject.misaGuid("a")).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/)
-    })
-
-    it("never matches an empty secret", async () => {
-        const subject = await build()
-        expect(subject.matchesSecret("", "")).toBe(false)
-        expect(subject.matchesSecret("key", "key")).toBe(true)
-        expect(subject.matchesSecret("key ", "key")).toBe(false)
     })
 })

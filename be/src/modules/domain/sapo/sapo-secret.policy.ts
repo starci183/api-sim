@@ -1,11 +1,4 @@
-import { createHash, timingSafeEqual } from "node:crypto"
 import type { SimulationRequest } from "@modules/platform/simulation-vendor"
-
-const digest = (text: string): Buffer => createHash("sha256").update(text).digest()
-
-/** Equality of a given secret and the real one, in a time that does not depend on where they differ; empty never matches. */
-export const matchesSecret = (given: string, expected: string): boolean =>
-    expected !== "" && timingSafeEqual(digest(given), digest(expected))
 
 /** The key and secret of an `Authorization: Basic` header, or two empty texts. */
 export const basicOf = (header: string | undefined): readonly [string, string] => {

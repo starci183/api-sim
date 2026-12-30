@@ -1,3 +1,4 @@
+import { matchesSecret } from "@modules/platform/primitives"
 import type {
     SimulationContext,
     SimulationRequest,
@@ -5,7 +6,6 @@ import type {
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
 import type { KiotVietStore } from "./kiotviet.contracts"
-import { matchesSecret } from "./kiotviet-secret.policy"
 
 /** The documented life of a token: one day. */
 export const TOKEN_SECONDS = 86_400

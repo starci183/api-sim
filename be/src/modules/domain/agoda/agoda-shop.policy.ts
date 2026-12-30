@@ -1,6 +1,6 @@
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { AgodaState } from "./agoda.contracts"
-import { matchesSecret } from "./agoda-secret.policy"
 import { AGODA_TOKEN_PATH } from "./agoda-token.policy"
 
 type Vendor = Required<SimulationVendor<AgodaState>>

@@ -4,8 +4,8 @@ import type {
     SimulationResponse,
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { ZaloStore } from "./zalo-store.contracts"
-import { matchesSecret } from "./zalo-secret.policy"
 
 const ID_HEX = 24
 

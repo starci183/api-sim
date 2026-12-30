@@ -18,6 +18,18 @@ parts:
     component: Form
     pick: "entry-frame.choose.role:ordinary"
     why: Đây là việc người đọc đến để làm
+  window:
+    title: Việc của khách và của Trang
+    place: omitted
+    why: Làm ở tab Preview, trên điện thoại Messenger, Facebook và Instagram
+  controls:
+    title: Tình huống
+    place: omitted
+    why: Đứng cạnh điện thoại ở tab Preview, nơi thấy ngay kết quả
+  log:
+    title: App nhận và gửi
+    place: omitted
+    why: Đứng cạnh điện thoại ở tab Preview và ở trang Nhật ký
 shapes:
   settings:
     title: Cấu hình

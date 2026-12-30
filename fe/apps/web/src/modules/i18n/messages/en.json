@@ -3277,8 +3277,7 @@
           "clientSecret": "Signs the hmac of the OAuth redirect.",
           "signWebhooks": "Sapo publishes no webhook signature, so it is off."
         }
-      },
-      "keys": "Settings"
+      }
     },
     "stage": {
       "tab": "Preview",
@@ -3496,11 +3495,6 @@
         "messenger": "Messenger",
         "instagram": "Instagram",
         "facebook": "Page"
-      },
-      "trip": {
-        "label": "Screen",
-        "hotel": "Hotel: Trip eBooking",
-        "guest": "Guest: Trip.com"
       }
     },
     "setup": {
@@ -4307,8 +4301,6 @@
       },
       "trip": {
         "failed": "Could not be done: {job}",
-        "nothing": "The hotel's data is not read yet",
-        "kinds": "Trip eBooking",
         "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
         "nights": "{nights} day(s)",
         "money": "VND {value, number}",
@@ -4411,8 +4403,6 @@
       },
       "traveloka": {
         "failed": "Could not be done: {job}",
-        "nothing": "The hotel's data is not read yet",
-        "kinds": "TERA",
         "money": "VND {value, number}",
         "app": {
           "insights": "Insights",
@@ -5804,7 +5794,8 @@
             "scanAim": "Point the camera at the QR code",
             "scanAccept": "Accepted QR codes:",
             "scanPick": "Upload a picture",
-            "scanMine": "My QR"
+            "scanMine": "My QR",
+            "scanHelp": ""
           },
           "acts": {}
         },
@@ -5929,7 +5920,10 @@
             "scanPick": "Choose from the photo library",
             "scanAccept": "TECHCOMBANK",
             "scanMine": "Share my QR",
-            "napas": "napas247"
+            "napas": "napas247",
+            "title_scan": "",
+            "title_form": "",
+            "title_confirm": ""
           },
           "acts": {}
         },

@@ -5,9 +5,10 @@ import type {
     SimulationResponse,
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { SapoStore } from "./sapo.contracts"
 import { sapoError, sapoNotFound, sapoUnauthorized } from "./sapo-answer.policy"
-import { accessTokenOf, basicOf, matchesSecret } from "./sapo-secret.policy"
+import { accessTokenOf, basicOf } from "./sapo-secret.policy"
 
 /** Who makes a call: the store's private app, or an app that was given a token. */
 export interface SapoCaller {

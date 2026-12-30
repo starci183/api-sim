@@ -6,10 +6,9 @@ import type {
     SimulationResponse,
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
-import { isRecord, readJson } from "@modules/platform/primitives"
+import { isRecord, matchesSecret, readJson } from "@modules/platform/primitives"
 import type { SapoSignInRequest, SapoStore } from "./sapo.contracts"
 import { sapoError, sapoNotFound } from "./sapo-answer.policy"
-import { matchesSecret } from "./sapo-secret.policy"
 
 const CODE_LIFETIME_MS = 10 * 60 * 1000
 const TOKEN_HEX = 32

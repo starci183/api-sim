@@ -1,3 +1,4 @@
+import { bearerToken, matchesSecret } from "@modules/platform/primitives"
 import type {
     SimulationContext,
     SimulationRequest,
@@ -8,7 +9,6 @@ import type { HaravanStore } from "./haravan.contracts"
 import { haravanError, haravanNotFound, haravanUnauthorized } from "./haravan-answer.policy"
 import { takeCall } from "./haravan-bucket.policy"
 import { listed, matching, picked, type HaravanRecord } from "./haravan-list.policy"
-import { bearerOf, matchesSecret } from "./haravan-secret.policy"
 
 /** The work of one call whose token was accepted. */
 export type HaravanWork = (
@@ -56,7 +56,7 @@ export const haravanRoute = (
     pattern,
     access: "token",
     handle: (request, context) => {
-        const permit = permitOf(bearerOf(request.headers.authorization), context)
+        const permit = permitOf(bearerToken(request.headers.authorization), context)
         if (permit === null) return haravanUnauthorized()
         if (!permit(scope)) return haravanError(403, `This token lacks the scope ${scope}`)
         return limited(request, context, work)

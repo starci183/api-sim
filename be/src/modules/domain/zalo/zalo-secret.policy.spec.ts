@@ -1,11 +1,10 @@
 import { Test } from "@nestjs/testing"
-import { challengeOf, matchesSecret, zaloUserId } from "./zalo-secret.policy"
+import { challengeOf, zaloUserId } from "./zalo-secret.policy"
 
 const SUBJECT: unique symbol = Symbol("zalo.secret.policy")
 
 /** The functions under test. */
 interface Subject {
-    readonly matchesSecret: typeof matchesSecret
     readonly challengeOf: typeof challengeOf
     readonly zaloUserId: typeof zaloUserId
 }
@@ -13,22 +12,12 @@ interface Subject {
 /** The functions of the policy, resolved through a testing module. */
 const build = async () => {
     const moduleRef = await Test.createTestingModule({
-        providers: [{ provide: SUBJECT, useValue: { matchesSecret, challengeOf, zaloUserId } }],
+        providers: [{ provide: SUBJECT, useValue: { challengeOf, zaloUserId } }],
     }).compile()
     return moduleRef.get<Subject>(SUBJECT)
 }
 
 describe("the Zalo secrets", () => {
-    it("matches the same text only, never an empty one", async () => {
-        const subject = await build()
-
-        expect(subject.matchesSecret("abc", "abc")).toBe(true)
-        expect(subject.matchesSecret("abd", "abc")).toBe(false)
-        expect(subject.matchesSecret("ab", "abc")).toBe(false)
-        expect(subject.matchesSecret("", "abc")).toBe(false)
-        expect(subject.matchesSecret("", "")).toBe(false)
-    })
-
     it("makes the base64url SHA-256 of a PKCE verifier", async () => {
         const subject = await build()
 

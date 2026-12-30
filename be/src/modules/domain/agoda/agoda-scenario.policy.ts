@@ -50,9 +50,11 @@ export const agodaTakes = (title: ScenarioWords): Step => ({
 /** Whether the hotel has written about the customer's booking since something was last done. */
 export const agodaHasReplied = (moment: Moment): boolean => {
     const bookingId = agodaBookingFor(moment)
-    return moment.state.conversations
-        .filter((conversation) => conversation.bookingId === bookingId)
-        .some(({ messages }) => messages.some((message) => message.sender === "property" && message.at >= moment.since))
+    return moment.state.conversations.some(
+        (conversation) =>
+            conversation.bookingId === bookingId &&
+            conversation.messages.some(({ sender, at }) => sender === "property" && at >= moment.since),
+    )
 }
 
 /** The app writes to the guest. */

@@ -1,3 +1,4 @@
+import { matchesSecret } from "@modules/platform/primitives"
 import type {
     SimulationContext,
     SimulationRequest,
@@ -5,7 +6,6 @@ import type {
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
 import type { AgodaState } from "./agoda.contracts"
-import { matchesSecret } from "./agoda-secret.policy"
 
 /** The path of the OAuth 2.0 token call. */
 export const AGODA_TOKEN_PATH = "/token-based-authentication/v2/exchange"

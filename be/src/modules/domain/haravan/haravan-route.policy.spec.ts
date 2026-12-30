@@ -31,4 +31,12 @@ describe("haravanRoute", () => {
         await sim.close()
         expect([none.status, unknown.status]).toEqual([401, 404])
     })
+    it("takes the token only as a bearer", async () => {
+        const sim = await build()
+        const bare = await sim.call("GET", "/com/shop.json", {
+            headers: { authorization: sim.settings.values.accessToken ?? "" },
+        })
+        await sim.close()
+        expect(bare.status).toBe(401)
+    })
 })

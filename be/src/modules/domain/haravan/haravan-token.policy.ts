@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto"
 import { Expose, instanceToPlain } from "class-transformer"
+import { bearerToken, matchesSecret } from "@modules/platform/primitives"
 import type {
     SimulationContext,
     SimulationRequest,
@@ -8,7 +9,6 @@ import type {
 } from "@modules/platform/simulation-vendor"
 import type { HaravanGrant, HaravanStore } from "./haravan.contracts"
 import { haravanUnauthorized } from "./haravan-answer.policy"
-import { bearerOf, matchesSecret } from "./haravan-secret.policy"
 
 const ACCESS_SECONDS = 86_400
 // with `grant_service` the vendor's own example shows about fifteen years
@@ -124,7 +124,7 @@ const revoke = (request: SimulationRequest, context: SimulationContext<HaravanSt
 }
 
 const userinfo = (request: SimulationRequest, context: SimulationContext<HaravanStore>): SimulationResponse => {
-    const given = bearerOf(request.headers.authorization)
+    const given = bearerToken(request.headers.authorization)
     const grant = context.state.grants.find((candidate) => matchesSecret(given, candidate.token))
     const living = grant && Date.parse(grant.expiresAt) > context.now().getTime()
     return living ? { status: 200, json: claims(context) } : haravanUnauthorized()

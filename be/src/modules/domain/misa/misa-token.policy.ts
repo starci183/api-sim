@@ -4,9 +4,10 @@ import type {
     SimulationResponse,
     SimulationRoute,
 } from "@modules/platform/simulation-vendor"
+import { matchesSecret } from "@modules/platform/primitives"
 import type { MisaStore, MisaToken } from "./misa.contracts"
 import { misaBadParam, misaError, misaExpired, misaOk } from "./misa-answer.policy"
-import { matchesSecret, misaTime } from "./misa-format.policy"
+import { misaTime } from "./misa-format.policy"
 import { misaTokenSchema, type MisaReader } from "./misa.schema"
 
 const LIFETIME_MS = 24 * 60 * 60 * 1000

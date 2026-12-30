@@ -9,7 +9,7 @@ import {
     misaSale,
     misaProviders,
     misaSimulation,
-    readJson,
+    sentJson,
 } from "@tests/fixtures/builders/misa.builder"
 import { misaSignature } from "./misa-callback.policy"
 
@@ -38,11 +38,11 @@ describe("the MISA callback", () => {
 
         await app.post("save", SAVE)
         await sim.forward(MISA_WAIT_MS)
-        const body: unknown = readJson(sim.received[0]?.body)
+        const body: unknown = sentJson(sim.received[0]?.body)
 
         expect(body).toMatchObject({ success: true, app_id: app.clientId, data_type: 1, org_company_code: "demoshop" })
         expect(at(body, "signature")).toBe(misaSignature(String(at(body, "data")), app.clientId))
-        expect(readJson(String(at(body, "data")))).toEqual([
+        expect(sentJson(String(at(body, "data")))).toEqual([
             expect.objectContaining({ org_refid: "r-1", success: true, voucher_type: 13 }),
         ])
         expect((await sim.view()).deliveries[0]?.state).toBe("delivered")
@@ -81,7 +81,7 @@ describe("the MISA callback", () => {
         })
 
         expect(sim.received).toHaveLength(1)
-        expect(readJson(sim.received[0]?.body)).toMatchObject({ success: false, error_code: "Exception" })
+        expect(sentJson(sim.received[0]?.body)).toMatchObject({ success: false, error_code: "Exception" })
         expect(at(history.json, "Data")).toHaveLength(1)
         expect(String(at(history.json, "Data", 0, "data"))).toContain("r-2")
         await sim.close()
