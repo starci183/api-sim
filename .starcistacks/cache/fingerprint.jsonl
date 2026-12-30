@@ -21,8 +21,8 @@
 {"name":"file:fe/tsconfig.json","sha256":"b8e1cb6f05a72d5e193b5a55718f11a148e7e39eb0015a759aa9d525492579d3"}
 {"name":"file:hfs.json","sha256":"89ca2f31529ab3b5aec335fd476d797d0d23aecc873bf501e77402ef4ce516bd"}
 {"name":"file:sonar-project.properties","sha256":"81dee577105c6238568097950a9795d56d63b5509147723b065a651813615a84"}
-{"name":"hfs","sha256":"857516ad302c2d0104f159cca0e1071aeab05531a96ecc3222112937c1616b41"}
-{"name":"hfs:canon-pins","sha256":"8d2463dab8bffa07d3f01c4ad752778f71b5a748b72c246ace711103e16d181f"}
+{"name":"hfs","sha256":"d7b49cb0ebf1bc5e6232e704292d780944270144f847b9f92d1e80485bcb736d"}
+{"name":"hfs:canon-pins","sha256":"bf394bf0ae07bb31106c596fab9ee9850aef9a4626d7663fc2c599e36e76e8df"}
 {"name":"judge:lint","sha256":"14bad685f1c512a0a3f5cf9020fafee5b57ddc4ccf596311cee01a8e7da44228"}
 {"name":"lock:format","sha256":"275d51588fe77bd48bc71d50a0fee3ba59de74b5b462fb49d464a1569040b0ba"}
 {"name":"lock:lint","sha256":"0a001fb635f89ef962a8b4f44b55c19e45932dc50318b4e60b061f118041264d"}
@@ -36,9 +36,9 @@
 {"name":"pkg:@starci/event-stream","sha256":"3f1c4850afa771eaf620761a9994d3fa109e7b7dfeece1174348e14603d4b483"}
 {"name":"pkg:@starci/grammar","sha256":"77b57e93b943281bda308f8cb3a06b6600f0153c83f69e24ec50224341268f78"}
 {"name":"pkg:@starci/heroicons","sha256":"2666f8258516c7905b9893690aed3c9c886ea4334382124c3d4d7ba01f020e92"}
-{"name":"pkg:@starci/hfs","sha256":"557eeeec638f313450dea5ed52f768b67e010330cd6a182d7af738ad0994782a"}
-{"name":"pkg:@starci/hfs:canon-pins","sha256":"8d2463dab8bffa07d3f01c4ad752778f71b5a748b72c246ace711103e16d181f"}
-{"name":"pkg:@starci/jest-preset","sha256":"5969fe17126109b3d437ea7f03cb55f912eec42435ee5e9a19fcc84ce2cedf89"}
+{"name":"pkg:@starci/hfs","sha256":"bd9437ef07317f9ac9aef7baec9162327729280b90c7bb00c7a0e02b359b99a2"}
+{"name":"pkg:@starci/hfs:canon-pins","sha256":"bf394bf0ae07bb31106c596fab9ee9850aef9a4626d7663fc2c599e36e76e8df"}
+{"name":"pkg:@starci/jest-preset","sha256":"63af3c597da9f19c684e6bc159f7c12cd153afc4e06110675d22762afee1dcab"}
 {"name":"pkg:@starci/nest-kit","sha256":"ba1c1252bc7a35a1ceca1bbccb02a17d4795d30a73a01089f920660de5b1794d"}
 {"name":"pkg:@starci/next-data","sha256":"bc166acf322fbd35e5fb6887874c978c0a6545f78f2b291d4016992252f87498"}
 {"name":"pkg:@starci/next-i18n","sha256":"4f7cd3044b27dbf59d0abbb7d83698abe47b9f33c0a15f4f80b00ee8014d3404"}

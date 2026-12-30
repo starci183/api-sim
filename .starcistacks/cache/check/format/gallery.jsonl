@@ -1,4 +1,4 @@
-{"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"f9eb551d9c2f4aed2c052ad711223516facad03121618e866940b481e94036e4","path":"gallery/README.md","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"b7c1afd345498cccc5adf823"},"findings":[],"hash":"a70c2105785953d43edff9cac2e21d300f10053fc9a80540511bd3d7dcf7a726","path":"gallery/index.html","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"e656b2811abe54595e9f3fbba504fcf4b355803d4dea585fd8e210a96250cfaa","path":"gallery/package.json","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"b7c1afd345498cccc5adf823"},"findings":[],"hash":"24faa614fe98a36aede78dfd1e427b24487478cee7e653a2d7807ef89034cb19","path":"gallery/vite.config.js","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"2c39b1900ab7039e73cd740e"},"findings":[],"hash":"f9eb551d9c2f4aed2c052ad711223516facad03121618e866940b481e94036e4","path":"gallery/README.md","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"5072e6e684f2bbee352eaa96"},"findings":[],"hash":"a70c2105785953d43edff9cac2e21d300f10053fc9a80540511bd3d7dcf7a726","path":"gallery/index.html","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"2c39b1900ab7039e73cd740e"},"findings":[],"hash":"e656b2811abe54595e9f3fbba504fcf4b355803d4dea585fd8e210a96250cfaa","path":"gallery/package.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"5072e6e684f2bbee352eaa96"},"findings":[],"hash":"24faa614fe98a36aede78dfd1e427b24487478cee7e653a2d7807ef89034cb19","path":"gallery/vite.config.js","step":"prettier","under":"d923457eb2da74f0"}
