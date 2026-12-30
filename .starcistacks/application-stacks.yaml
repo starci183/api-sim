@@ -11,6 +11,8 @@ sources:
 # Gates the owner switched off; every other gate runs.
 gates:
   sonar: {run: off, reason: "owner 2026-12-29: a test tool; lint, types, tests and coverage still judge it"}
+# The owner allowed this app to land on dev before the full check.
+land: {unchecked: true}
 backing:
   db:
     provider: postgres
