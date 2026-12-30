@@ -6,6 +6,7 @@ export type ConsentVendorId = Exclude<
     | "sepay"
     | "telegram"
     | "agoda"
+    | "expedia"
     | "kiotviet"
     | "misa"
     | "ezcloud"

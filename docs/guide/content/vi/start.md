@@ -54,6 +54,7 @@ Tất cả nghe trên `127.0.0.1`.
 | 4923 | Agoda |
 | 4924 | Trip.com |
 | 4925 | Traveloka |
+| 4926 | Expedia |
 | 4990       | PostgreSQL                                          |
 | 4993, 4994 | Kho tệp và bảng điều khiển của kho tệp              |
 

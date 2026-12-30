@@ -24,6 +24,7 @@ const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId | null>> = {
     haravan: "haravan",
     sapo: "sapo",
     agoda: "agoda",
+    expedia: "expedia",
     misa: "misa",
     trip: "trip",
     traveloka: "traveloka",

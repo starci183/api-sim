@@ -25,6 +25,7 @@ export const VENDOR_IDS = [
     "tiktok",
     "google",
     "agoda",
+    "expedia",
     "booking",
     "traveloka",
     "trip",
@@ -47,6 +48,9 @@ export type KeyVendorId = "ezcloud" | "ipos"
 /** The product's own name, the same in every language. */
 const MISA_NAME = "MISA AMIS"
 
+/** The company behind Expedia, the same in every language. */
+const EXPEDIA_GROUP = "Expedia Group"
+
 /** What the tool knows of each vendor: its group decides under which heading it stands in every list. */
 export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     zalo: { name: "Zalo", company: "Zalo", group: "social" },
@@ -55,6 +59,7 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     tiktok: { name: "TikTok", company: "TikTok", group: "social" },
     google: { name: "Google", company: "Google", group: "social" },
     agoda: { name: "Agoda", company: "Agoda", group: "travel" },
+    expedia: { name: "Expedia", company: EXPEDIA_GROUP, group: "travel" },
     booking: { name: "Booking.com", company: "Booking.com", group: "travel" },
     traveloka: { name: "Traveloka", company: "Traveloka", group: "travel" },
     trip: { name: "Trip.com", company: "Trip.com", group: "travel" },

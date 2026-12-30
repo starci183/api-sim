@@ -607,6 +607,10 @@
     background: #002050;
 }
 
+.site-desk[data-vendor="expedia"] .site-desk__head {
+    background: #1f2a44;
+}
+
 .site-desk[data-vendor="misa"] .site-desk__head {
     background: #0f573f;
 }
@@ -616,6 +620,11 @@
     padding: 8px 8px 4px;
     border-radius: 8px;
     background: #fff;
+}
+
+/* The ground of the mark is white in the dark theme too, and a glyph names the text colour of the page. */
+.site-desk__mark svg {
+    color: #1a1a1a;
 }
 
 .site-desk__names,

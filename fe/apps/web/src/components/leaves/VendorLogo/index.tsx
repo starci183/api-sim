@@ -100,6 +100,11 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     sapo: fileLogo("sapo.svg", 36),
     // The mark belongs to Agoda. Source: https://www.agoda.com/favicon.ico
     agoda: fileLogo("agoda.png", 24),
+    // Expedia's own file is not in the repository yet: a plain building stands for the property and imitates no mark.
+    expedia: {
+        viewBox: "0 0 24 24",
+        mark: <path d="M4 21V3h12v7h4v11h-6v-4h-4v4zM7 6v2h2V6zm4 0v2h2V6zm-4 5v2h2v-2zm4 0v2h2v-2z" />,
+    },
     // The mark belongs to Booking.com. Source: https://developers.booking.com/content-assets/favicon-67b012e63946c0c7.png
     booking: fileLogo("booking.png", 24),
     // The mark belongs to Traveloka. Source: https://www.traveloka.com/favicon.ico
@@ -151,6 +156,7 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
     kiotviet: (icon) => <VendorLogo vendor="kiotviet" size={ICON_SIZE} icon={icon} />,
     agoda: (icon) => <VendorLogo vendor="agoda" size={ICON_SIZE} icon={icon} />,
+    expedia: (icon) => <VendorLogo vendor="expedia" size={ICON_SIZE} icon={icon} />,
     booking: (icon) => <VendorLogo vendor="booking" size={ICON_SIZE} icon={icon} />,
     traveloka: (icon) => <VendorLogo vendor="traveloka" size={ICON_SIZE} icon={icon} />,
     trip: (icon) => <VendorLogo vendor="trip" size={ICON_SIZE} icon={icon} />,

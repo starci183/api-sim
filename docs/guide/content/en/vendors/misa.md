@@ -21,10 +21,15 @@ Here the keys are generated: open **MISA AMIS**, tab **Settings**, copy the **Cl
 | `POST get_list_acc_obj_debt`                                           | Debts (`data_type` 0 receivable, 1 payable)                                 |
 | `POST get_list_inventory_balance`, `get_list_inventory_balance_delete` | Stock                                                                       |
 | `POST get_call_back_detail_error`                                      | Undelivered callbacks                                                       |
+| `POST get_company_info`                                                | Who the books belong to                                                     |
 
 `save` checks the required fields of voucher types 20, 13, 11, 5 and 1; other types need only `voucher_type`, `org_refid` and `reftype`. A booked request can be neither changed nor deleted (`IsCreatedVoucher`).
 
 Answers are `{"Success", "ErrorCode", "ErrorMessage", "Data"}`. Calls a token may make in 60 seconds: token 10, `delete` and the removed lists 100, the rest 200; beyond that `TooManyRequests` with `RetryAt`.
+
+## Company information
+
+`POST /apis/amiskt/v1/get_company_info`, headers `ClientID` and `X-MISA-AccessToken`, body `{"branch_id"}`: a unit of the organisation list (`get_dictionary`, `data_type` 6), or null for the company itself. `Data` is a **string**, here the JSON text of `{"company_name", "company_address", "company_tax_code"}`, so read it a second time. 200 calls in 60 seconds. Source: [MISA AMIS Accounting, open API](https://developer.misa.vn/products-openapi/AMISKT), read on 31 December 2026.
 
 ## Callback
 
@@ -45,8 +50,9 @@ MISA does not publish these; api-sim chose them:
 - HTTP 200 for business errors, 401 for token errors, 429 over the limit; a wrong `access_code` answers `InvalidParam`.
 - Processing takes about two seconds; times are Vietnam time without a zone; status 2 has an empty name.
 - Sending an `org_refid` that is not booked again overwrites it; deleting a voucher puts the status back to 0.
+- `get_company_info`: MISA says `Data` is a string and names no field in it. The three fields, and `InvalidParam` for an unknown `branch_id`, are api-sim's choice; check them against a real answer.
 - The shape of `data` for catalogue callbacks, the id field names of catalogues other than customers and items, and the answer of `get_call_back_detail_error` (it lists the callbacks lost by the switch or for want of an address, and those the app refused).
 
 ## Not there
 
-`get_company_info` (its answer fields are not published), blocking a ClientID after repeated failures, field checks of purchase, warehouse and payment vouchers.
+Of the token and connection flow: blocking a ClientID after repeated failures (`KeyBlocked`, `KeyPermanentlyBlocked`). Also field checks of purchase, warehouse and payment vouchers, and `get_list_acc_obj_debt_delete`, which MISA names in its rate limits and documents nowhere else.

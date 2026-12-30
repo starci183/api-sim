@@ -1,6 +1,6 @@
 # api-sim
 
-api-sim simulates the APIs, webhooks and screens of SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Trip.com and Traveloka. Use it to test an integration without real accounts.
+api-sim simulates the APIs, webhooks and screens of SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Expedia, Trip.com and Traveloka. Use it to test an integration without real accounts.
 
 ## What you get
 
@@ -41,7 +41,7 @@ When your app opens a vendor's sign-in page, it gets a simulated permission page
 
 Every name, phone number, email (`@example.test`), account number and transaction is invented. Never enter a real key or customer data here.
 
-SePay, Meta, Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Trip.com, Traveloka, ezCloud and iPOS.vn are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
+SePay, Meta, Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Expedia, Trip.com, Traveloka, ezCloud and iPOS.vn are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
 
 Traveloka, Trip.com and their logos belong to their owners: each logo is the icon its owner publishes (`traveloka.com/favicon.ico`, `vn.trip.com/favicon64.png`), unchanged, shown only to tell which vendor is simulated.
 
@@ -54,5 +54,5 @@ Traveloka, Trip.com and their logos belong to their owners: each logo is the ico
 1. [Run it locally](./start.md)
 2. [Point your app at it](./connect.md)
 3. [Webhooks](./webhooks.md) and [modes](./modes.md)
-4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Agoda](./vendors/agoda.md), [Booking.com](./vendors/booking.md), [Dynamics 365](./vendors/dynamics365.md)
+4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Agoda](./vendors/agoda.md), [Expedia](./vendors/expedia.md), [Booking.com](./vendors/booking.md), [Dynamics 365](./vendors/dynamics365.md)
 5. [Plan](./plan.md)

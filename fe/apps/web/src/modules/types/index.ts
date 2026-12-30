@@ -235,6 +235,7 @@ export type {
     AgodaViewThread,
     AgodaViewThreadRow,
 } from "./desk-agoda"
+export type { ExpediaStateData, ExpediaStateReservation, ExpediaStateReview } from "./desk-expedia"
 export type {
     KiotVietDayBar,
     KiotVietDocumentData,

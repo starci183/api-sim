@@ -5,6 +5,7 @@ import { MISA_ACTIONS } from "./misa-action.policy"
 import { misaExpired, misaNotFound, misaServerError } from "./misa-answer.policy"
 import { MISA_WEBHOOK, misaHeard } from "./misa-callback.policy"
 import { MISA_CATALOGUE_ROUTES } from "./misa-catalogue.policy"
+import { MISA_COMPANY_ROUTE } from "./misa-company.policy"
 import { MISA_REPORT_ROUTES } from "./misa-report.policy"
 import { misaSeed } from "./misa-seed.policy"
 import { MISA_TOKEN_ROUTE } from "./misa-token.policy"
@@ -22,7 +23,13 @@ export const MISA_VENDOR: SimulationVendor<MisaStore> = {
     ],
     webhook: MISA_WEBHOOK,
     webhookTried: misaHeard,
-    routes: [MISA_TOKEN_ROUTE, ...MISA_CATALOGUE_ROUTES, ...MISA_VOUCHER_ROUTES, ...MISA_REPORT_ROUTES],
+    routes: [
+        MISA_TOKEN_ROUTE,
+        MISA_COMPANY_ROUTE,
+        ...MISA_CATALOGUE_ROUTES,
+        ...MISA_VOUCHER_ROUTES,
+        ...MISA_REPORT_ROUTES,
+    ],
     actions: MISA_ACTIONS,
     seed: misaSeed,
     // the company of the books: its name is the shop's account at MISA, its code says which company an app speaks of

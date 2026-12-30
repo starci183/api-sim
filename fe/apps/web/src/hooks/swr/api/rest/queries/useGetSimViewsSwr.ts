@@ -36,7 +36,36 @@ export const useGetSimViewsSwr = (vendors: ReadonlyArray<string>): SimViewsRead 
     const tiktok = useViewAt("tiktok", shop, isWanted("tiktok"))
     const google = useViewAt("google", shop, isWanted("google"))
     const sepay = useViewAt("sepay", shop, isWanted("sepay"))
-    const byVendor = new Map(Object.entries({ zalo, meta, telegram, tiktok, google, sepay }))
+    const agoda = useViewAt("agoda", shop, isWanted("agoda"))
+    const expedia = useViewAt("expedia", shop, isWanted("expedia"))
+    const booking = useViewAt("booking", shop, isWanted("booking"))
+    const traveloka = useViewAt("traveloka", shop, isWanted("traveloka"))
+    const trip = useViewAt("trip", shop, isWanted("trip"))
+    const kiotviet = useViewAt("kiotviet", shop, isWanted("kiotviet"))
+    const haravan = useViewAt("haravan", shop, isWanted("haravan"))
+    const sapo = useViewAt("sapo", shop, isWanted("sapo"))
+    const misa = useViewAt("misa", shop, isWanted("misa"))
+    const dynamics365 = useViewAt("dynamics365", shop, isWanted("dynamics365"))
+    const byVendor = new Map(
+        Object.entries({
+            zalo,
+            meta,
+            telegram,
+            tiktok,
+            google,
+            sepay,
+            agoda,
+            expedia,
+            booking,
+            traveloka,
+            trip,
+            kiotviet,
+            haravan,
+            sapo,
+            misa,
+            dynamics365,
+        }),
+    )
     const reads = vendors.flatMap((vendor) => byVendor.get(vendor) ?? [])
     const isRead = reads.every((read) => read.data !== undefined || read.error !== undefined)
     return {

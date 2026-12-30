@@ -28,6 +28,15 @@ export interface MisaTokenBody {
 /** The body of `token`. */
 export const misaTokenSchema: MisaReader<MisaTokenBody> = z.object({ access_code: id, org_company_code: id })
 
+/** What `misaCompanySchema` reads. */
+export interface MisaCompanyBody {
+    /** One branch of the company; none for the company itself. */
+    readonly branch_id?: string | null | undefined
+}
+
+/** The body of `get_company_info`. */
+export const misaCompanySchema: MisaReader<MisaCompanyBody> = z.object({ branch_id: id.nullish() })
+
 /** What `misaDictionarySchema` reads. */
 export interface MisaDictionaryBody {
     /** Which catalogue. */

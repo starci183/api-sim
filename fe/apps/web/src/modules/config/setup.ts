@@ -34,6 +34,7 @@ export interface SetupSection {
  */
 export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSection>>> = {
     agoda: [],
+    expedia: [],
     zalo: [
         {
             id: "oa",

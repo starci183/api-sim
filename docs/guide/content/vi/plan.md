@@ -66,6 +66,7 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 | 4923 | Agoda |
 | 4924 | Trip.com |
 | 4925 | Traveloka |
+| 4926 | Expedia |
 
 Docker Compose (`.starcistacks/dev/app/infra/compose/local.yaml`) hoặc `npx starci app stack up --env dev/app --execute` bật cả hai tiến trình. Các cổng của hãng do tiến trình back end mở.
 

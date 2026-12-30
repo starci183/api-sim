@@ -41,6 +41,7 @@
           "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change",
           "booking": "Reservations, guest messages and reviews; a notice when a guest writes",
           "agoda": "Bookings and guest messages; a notice when a guest writes or a booking changes",
+          "expedia": "Reservations, guest messages and reviews; a notification for each",
           "traveloka": "Availability pushes; bookings, changes and cancels sent to the app",
           "trip": "Guest chat, bookings with changes and cancels, hotel reports and check-ins",
           "kiotviet": "Products, customers, invoices and orders of a store; webhooks on every change",
@@ -731,6 +732,14 @@
         "hookClientId": "Client ID of your app",
         "hookClientSecret": "Client secret of your app",
         "bookingHintUrl": "Address for booking hints"
+      }
+    },
+    "expedia": {
+      "fields": {
+        "clientId": "API key",
+        "clientSecret": "API secret",
+        "apiKey": "Key sent back with notifications",
+        "signingSecret": "Signing secret of notifications"
       }
     },
     "traveloka": {
@@ -1793,6 +1802,160 @@
           }
         }
       },
+      "expedia": {
+        "book": {
+          "label": "Guest books",
+          "role": "A guest of the hotel",
+          "fields": {
+            "arrival": {
+              "label": "Arrival day",
+              "hint": "As 2026-12-30. Empty means a week from now."
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "adults": {
+              "label": "Adults"
+            },
+            "businessModel": {
+              "label": "Who collects the money",
+              "choices": {
+                "EXPEDIA_COLLECT": "Expedia",
+                "HOTEL_COLLECT": "The hotel"
+              }
+            }
+          }
+        },
+        "modify": {
+          "label": "Guest changes the booking",
+          "role": "A guest of the hotel",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "arrival": {
+              "label": "New arrival day",
+              "hint": "Empty keeps the present day."
+            },
+            "nights": {
+              "label": "New number of nights"
+            },
+            "adults": {
+              "label": "Adults"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "role": "A guest of the hotel",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            }
+          }
+        },
+        "request-waiver": {
+          "label": "Guest asks to waive the fee",
+          "role": "A guest of the hotel",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            }
+          }
+        },
+        "confirm": {
+          "label": "Confirm",
+          "role": "A person of the hotel",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            }
+          }
+        },
+        "check-in": {
+          "label": "Mark checked in",
+          "role": "A person of the hotel",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            }
+          }
+        },
+        "message": {
+          "label": "Write a message",
+          "role": "The guest or the hotel writes",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "text": {
+              "label": "Words"
+            },
+            "sender": {
+              "label": "From",
+              "choices": {
+                "traveler": "Guest",
+                "property": "A person of the hotel"
+              }
+            }
+          }
+        },
+        "review": {
+          "label": "Guest reviews",
+          "role": "A guest of the hotel",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "rating": {
+              "label": "Stars"
+            },
+            "title": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Words"
+            }
+          }
+        },
+        "approve-review": {
+          "label": "Approve the review",
+          "role": "Expedia",
+          "fields": {
+            "reviewId": {
+              "label": "Review"
+            }
+          }
+        },
+        "respond": {
+          "label": "Answer the review",
+          "role": "A person of the hotel",
+          "fields": {
+            "reviewId": {
+              "label": "Review"
+            },
+            "text": {
+              "label": "Words"
+            }
+          }
+        },
+        "moderate-response": {
+          "label": "Moderate the answer",
+          "role": "Expedia",
+          "fields": {
+            "reviewId": {
+              "label": "Review"
+            },
+            "decision": {
+              "label": "Decision",
+              "choices": {
+                "approve": "Approve",
+                "reject": "Reject"
+              }
+            }
+          }
+        }
+      },
       "traveloka": {
         "book": {
           "label": "Guest books",
@@ -2597,6 +2760,10 @@
       "agoda": {
         "bookings": "There is no booking yet."
       },
+      "expedia": {
+        "reservations": "There is no reservation yet.",
+        "reviews": "There is no review yet."
+      },
       "traveloka": {
         "bookings": "There is no booking yet."
       },
@@ -3038,6 +3205,38 @@
           "title": "A booking changed"
         }
       },
+      "expedia": {
+        "ReservationNotificationEvent": {
+          "title": "A reservation changed"
+        },
+        "ReservationCancelWaiverRequested": {
+          "title": "A fee waiver was asked"
+        },
+        "ReservationCancelWaiverResolved": {
+          "title": "A fee waiver was decided"
+        },
+        "MessageThreadCreated": {
+          "title": "A new message thread"
+        },
+        "MessageReceived": {
+          "title": "A new message"
+        },
+        "MessageAttributesUpdated": {
+          "title": "A message was moderated"
+        },
+        "GuestReviewSubmitted": {
+          "title": "A guest reviewed"
+        },
+        "ReviewsApproved": {
+          "title": "A review was approved"
+        },
+        "ReviewsManagementResponseApproved": {
+          "title": "The answer was approved"
+        },
+        "ReviewsManagementResponseRejected": {
+          "title": "The answer was rejected"
+        }
+      },
       "traveloka": {
         "Commit": {
           "title": "New booking"
@@ -3255,6 +3454,11 @@
           "hookTokenUrl": "The simulator asks a token here before a message. Empty sends without a token.",
           "bookingHintUrl": "Gets an XML note when a booking changes. Empty means your app asks on its own."
         },
+        "expedia": {
+          "clientId": "Your app trades the API key and secret for a token.",
+          "apiKey": "Sent in the api-key header when your app has registered no callback.",
+          "signingSecret": "Signs what goes to the webhook address when your app has registered no callback."
+        },
         "traveloka": {
           "username": "Your app sends it with the password as Basic.",
           "providerId": "It stands in the path of every call.",
@@ -3347,6 +3551,9 @@
         "plainContent": "Money transfer"
       },
       "agoda": {
+        "book": "A guest books a room"
+      },
+      "expedia": {
         "book": "A guest books a room"
       },
       "trip": {
@@ -3453,6 +3660,10 @@
         "send": "App writes to the guest",
         "markRead": "App marks a thread read",
         "bookings": "App reads bookings"
+      },
+      "expedia": {
+        "token": "App takes a token",
+        "graphql": "App calls GraphQL"
       },
       "trip": {
         "send": "Answers the guest",
@@ -3674,6 +3885,25 @@
             "title": "Property ID",
             "hint": "4 to 10 digits, one per shop",
             "refusal": "A property ID is 4 to 10 digits."
+          }
+        },
+        "expedia": {
+          "logo": {
+            "title": "Property photo",
+            "hint": "A square picture"
+          },
+          "name": {
+            "title": "Property name",
+            "hint": "The hotel's name on Expedia"
+          },
+          "address": {
+            "title": "Address",
+            "hint": "One line"
+          },
+          "propertyId": {
+            "title": "Property ID",
+            "hint": "3 to 10 digits, one per shop",
+            "refusal": "A property ID is 3 to 10 digits."
           }
         },
         "trip": {
@@ -4427,6 +4657,72 @@
             "late": "Mình đến muộn, khoảng 1 giờ sáng được không?"
           },
           "late": "Says the arrival is late"
+        }
+      },
+      "expedia": {
+        "refusals": {
+          "EXPEDIA_MISSING": "This record is gone. Reload to see the current list.",
+          "EXPEDIA_NOT_ALLOWED": "This record does not allow that now.",
+          "EXPEDIA_INPUT_INVALID": "The values are not accepted. Check them and try again."
+        },
+        "title": "Expedia property records",
+        "reviewLine": "{rating} of 5 - {title}",
+        "review": {
+          "pending": "Waiting for Expedia",
+          "open": "Not answered",
+          "submitted": "Answer in review",
+          "answered": "Answered",
+          "rejected": "Answer rejected"
+        },
+        "silent": "No words yet",
+        "replyDraft": "Thank you for writing. We will have it ready for you.",
+        "failed": "{job}: not done",
+        "kinds": {
+          "reservations": "Reservations",
+          "messages": "Messages",
+          "reviews": "Reviews"
+        },
+        "empty": {
+          "reservations": "No reservations yet",
+          "messages": "No messages yet",
+          "reviews": "No reviews yet"
+        },
+        "status": {
+          "booked": "Booked",
+          "confirmed": "Confirmed",
+          "cancelled": "Cancelled",
+          "waiting": "Waiting for a reply",
+          "replied": "Replied",
+          "new": "New"
+        },
+        "jobs": {
+          "confirm": "Confirm",
+          "checkIn": "Mark checked in",
+          "message": "Guest writes",
+          "answer": "Reply",
+          "modify": "Guest changes",
+          "waiver": "Guest asks to waive the fee",
+          "review": "Guest reviews",
+          "cancel": "Guest cancels",
+          "approve": "Expedia approves",
+          "respond": "Answer",
+          "accept": "Expedia accepts the answer",
+          "reject": "Expedia rejects the answer"
+        },
+        "date": "{day} {month}",
+        "month": {
+          "1": "Jan",
+          "2": "Feb",
+          "3": "Mar",
+          "4": "Apr",
+          "5": "May",
+          "6": "Jun",
+          "7": "Jul",
+          "8": "Aug",
+          "9": "Sep",
+          "10": "Oct",
+          "11": "Nov",
+          "12": "Dec"
         }
       },
       "trip": {

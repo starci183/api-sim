@@ -1,6 +1,7 @@
 import "server-only"
 import type { PreviewFilling, PreviewScreenId, VendorCalls } from "@/modules/types"
 import { readAgodaPreview } from "./agoda"
+import { readExpediaPreview } from "./expedia"
 import { readBookingGuestPreview, readBookingPreview } from "./booking"
 import { readHaravanPreview } from "./haravan"
 import { readSapoPreview } from "./sapo"
@@ -30,6 +31,7 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     sapo: readSapoPreview,
     dynamics365: readDynamicsPreview,
     agoda: readAgodaPreview,
+    expedia: readExpediaPreview,
     booking: readBookingPreview,
     "booking-guest": readBookingGuestPreview,
     trip: readTripPreview,
@@ -55,6 +57,7 @@ export const readVendorCalls = async (): Promise<VendorCalls> => ({
     haravan: (await readPreview("haravan")).calls,
     sapo: (await readPreview("sapo")).calls,
     agoda: (await readPreview("agoda")).calls,
+    expedia: (await readPreview("expedia")).calls,
     misa: (await readPreview("misa")).calls,
     trip: (await readPreview("trip")).calls,
     traveloka: (await readPreview("traveloka")).calls,

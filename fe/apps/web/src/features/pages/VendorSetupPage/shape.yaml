@@ -103,6 +103,29 @@ views:
         has: [tabs, settings]
         loading: false
     considered: []
+  expedia-page:
+    title: Expedia settings
+    at: /expedia
+    purpose: Developers configure a store's Expedia account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
   booking-page:
     title: Booking.com settings
     at: /booking

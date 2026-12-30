@@ -4,7 +4,7 @@ Updated 30/12/2026. A shorter English version of the [Vietnamese plan](https://g
 
 ## Scope
 
-The simulator serves the APIs, webhooks, OAuth sign-in and screens of SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Trip.com and Traveloka. It also reproduces situations that are hard to get from a real vendor: duplicates, delays, server errors and expired tokens. An app in any language can use it, because it only speaks HTTP.
+The simulator serves the APIs, webhooks, OAuth sign-in and screens of SePay, Meta (Facebook and Instagram), Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Expedia, Trip.com and Traveloka. It also reproduces situations that are hard to get from a real vendor: duplicates, delays, server errors and expired tokens. An app in any language can use it, because it only speaks HTTP.
 
 It does not replace a final test with the real vendor, never forwards a request to a vendor, does not simulate app review, advertising or ranking, and is not a load testing tool.
 

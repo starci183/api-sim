@@ -67,6 +67,8 @@ export interface ReceivedWebhook {
     readonly headers: Readonly<Record<string, string>>
     readonly rawBody: Buffer
     readonly body: string
+    /** How long the sender was to wait for the answer. */
+    readonly timeoutMs: number
 }
 
 /** What a call to the vendor port carries; give one of `body`, `json` and `form`. */
@@ -189,6 +191,7 @@ export class ReceivingSender implements RawSender {
             ),
             rawBody,
             body: rawBody.toString("utf8"),
+            timeoutMs: request.timeoutMs,
         })
         return Promise.resolve({
             status: this.answer.status,

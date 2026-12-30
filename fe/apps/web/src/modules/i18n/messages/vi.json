@@ -41,6 +41,7 @@
           "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi",
           "booking": "Đặt phòng, tin nhắn và đánh giá của khách; thông báo khi khách nhắn",
           "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn",
+          "expedia": "Đặt phòng, tin nhắn và đánh giá của khách; mỗi việc đều có thông báo",
           "traveloka": "Đẩy tồn phòng; đặt, đổi, huỷ phòng gửi sang app",
           "trip": "Tin nhắn của khách; đặt, đổi, huỷ phòng gửi sang app; báo nhận phòng",
           "kiotviet": "Hàng, khách, hóa đơn và đơn đặt của cửa hàng; webhook khi có thay đổi",
@@ -731,6 +732,14 @@
         "hookClientId": "Client ID của app",
         "hookClientSecret": "Client secret của app",
         "bookingHintUrl": "Địa chỉ nhận báo đơn đặt phòng"
+      }
+    },
+    "expedia": {
+      "fields": {
+        "clientId": "API key",
+        "clientSecret": "API secret",
+        "apiKey": "Khoá gửi kèm thông báo",
+        "signingSecret": "Khoá ký thông báo"
       }
     },
     "traveloka": {
@@ -1793,6 +1802,160 @@
           }
         }
       },
+      "expedia": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách của khách sạn",
+          "fields": {
+            "arrival": {
+              "label": "Ngày đến",
+              "hint": "Dạng 2026-12-30. Để trống là một tuần nữa."
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "adults": {
+              "label": "Người lớn"
+            },
+            "businessModel": {
+              "label": "Ai thu tiền",
+              "choices": {
+                "EXPEDIA_COLLECT": "Expedia",
+                "HOTEL_COLLECT": "Khách sạn"
+              }
+            }
+          }
+        },
+        "modify": {
+          "label": "Khách đổi đơn",
+          "role": "Khách của khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "arrival": {
+              "label": "Ngày đến mới",
+              "hint": "Để trống là giữ nguyên."
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            },
+            "adults": {
+              "label": "Người lớn"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ đơn",
+          "role": "Khách của khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "request-waiver": {
+          "label": "Khách xin miễn phí huỷ",
+          "role": "Khách của khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "confirm": {
+          "label": "Xác nhận",
+          "role": "Người của khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "check-in": {
+          "label": "Đánh dấu đã nhận phòng",
+          "role": "Người của khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "message": {
+          "label": "Gửi tin nhắn",
+          "role": "Khách hoặc khách sạn viết",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "text": {
+              "label": "Nội dung"
+            },
+            "sender": {
+              "label": "Người gửi",
+              "choices": {
+                "traveler": "Khách",
+                "property": "Người của khách sạn"
+              }
+            }
+          }
+        },
+        "review": {
+          "label": "Khách đánh giá",
+          "role": "Khách của khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "rating": {
+              "label": "Số sao"
+            },
+            "title": {
+              "label": "Tiêu đề"
+            },
+            "text": {
+              "label": "Nội dung"
+            }
+          }
+        },
+        "approve-review": {
+          "label": "Duyệt đánh giá",
+          "role": "Expedia",
+          "fields": {
+            "reviewId": {
+              "label": "Đánh giá"
+            }
+          }
+        },
+        "respond": {
+          "label": "Trả lời đánh giá",
+          "role": "Người của khách sạn",
+          "fields": {
+            "reviewId": {
+              "label": "Đánh giá"
+            },
+            "text": {
+              "label": "Nội dung"
+            }
+          }
+        },
+        "moderate-response": {
+          "label": "Duyệt câu trả lời",
+          "role": "Expedia",
+          "fields": {
+            "reviewId": {
+              "label": "Đánh giá"
+            },
+            "decision": {
+              "label": "Quyết định",
+              "choices": {
+                "approve": "Duyệt",
+                "reject": "Từ chối"
+              }
+            }
+          }
+        }
+      },
       "traveloka": {
         "book": {
           "label": "Khách đặt phòng",
@@ -2597,6 +2760,10 @@
       "agoda": {
         "bookings": "Chưa có đơn đặt phòng nào."
       },
+      "expedia": {
+        "reservations": "Chưa có đơn đặt phòng nào.",
+        "reviews": "Chưa có đánh giá nào."
+      },
       "traveloka": {
         "bookings": "Chưa có đơn đặt phòng nào."
       },
@@ -3038,6 +3205,38 @@
           "title": "Báo có thay đổi đơn đặt phòng"
         }
       },
+      "expedia": {
+        "ReservationNotificationEvent": {
+          "title": "Đơn đặt phòng thay đổi"
+        },
+        "ReservationCancelWaiverRequested": {
+          "title": "Khách xin miễn phí huỷ"
+        },
+        "ReservationCancelWaiverResolved": {
+          "title": "Đã quyết định việc miễn phí huỷ"
+        },
+        "MessageThreadCreated": {
+          "title": "Cuộc trò chuyện mới"
+        },
+        "MessageReceived": {
+          "title": "Tin nhắn mới"
+        },
+        "MessageAttributesUpdated": {
+          "title": "Tin nhắn đã được duyệt"
+        },
+        "GuestReviewSubmitted": {
+          "title": "Khách vừa đánh giá"
+        },
+        "ReviewsApproved": {
+          "title": "Đánh giá đã được duyệt"
+        },
+        "ReviewsManagementResponseApproved": {
+          "title": "Câu trả lời đã được duyệt"
+        },
+        "ReviewsManagementResponseRejected": {
+          "title": "Câu trả lời bị từ chối"
+        }
+      },
       "traveloka": {
         "Commit": {
           "title": "Đặt phòng mới"
@@ -3255,6 +3454,11 @@
           "hookTokenUrl": "Simulator xin token ở đây rồi mới gửi tin. Để trống thì gửi không kèm token.",
           "bookingHintUrl": "Nhận XML báo đơn đặt phòng thay đổi. Để trống thì app tự hỏi theo giờ."
         },
+        "expedia": {
+          "clientId": "App đổi API key và secret lấy token.",
+          "apiKey": "Gửi trong header api-key khi app chưa đăng ký callback.",
+          "signingSecret": "Dùng ký thông báo gửi tới địa chỉ webhook khi app chưa đăng ký callback."
+        },
         "traveloka": {
           "username": "App gửi cùng mật khẩu theo Basic.",
           "providerId": "Đứng trong đường dẫn của mọi lời gọi.",
@@ -3347,6 +3551,9 @@
         "plainContent": "Chuyển tiền"
       },
       "agoda": {
+        "book": "Khách đặt phòng"
+      },
+      "expedia": {
         "book": "Khách đặt phòng"
       },
       "trip": {
@@ -3453,6 +3660,10 @@
         "send": "App trả lời khách",
         "markRead": "App đánh dấu đã đọc",
         "bookings": "App lấy đơn đặt phòng"
+      },
+      "expedia": {
+        "token": "App lấy token",
+        "graphql": "App gọi GraphQL"
       },
       "trip": {
         "send": "Trả lời khách",
@@ -3674,6 +3885,25 @@
             "title": "Mã chỗ nghỉ",
             "hint": "4 đến 10 chữ số, không trùng giữa hai tiệm",
             "refusal": "Mã chỗ nghỉ gồm 4 đến 10 chữ số."
+          }
+        },
+        "expedia": {
+          "logo": {
+            "title": "Ảnh chỗ nghỉ",
+            "hint": "Ảnh vuông"
+          },
+          "name": {
+            "title": "Tên chỗ nghỉ",
+            "hint": "Tên khách sạn trên Expedia"
+          },
+          "address": {
+            "title": "Địa chỉ",
+            "hint": "Một dòng"
+          },
+          "propertyId": {
+            "title": "Mã chỗ nghỉ",
+            "hint": "3 đến 10 chữ số, mỗi cửa hàng một mã",
+            "refusal": "Mã chỗ nghỉ gồm 3 đến 10 chữ số."
           }
         },
         "trip": {
@@ -4427,6 +4657,72 @@
             "late": "Mình đến muộn, khoảng 1 giờ sáng được không?"
           },
           "late": "Báo đến muộn"
+        }
+      },
+      "expedia": {
+        "refusals": {
+          "EXPEDIA_MISSING": "Bản ghi không còn. Tải lại để xem danh sách mới.",
+          "EXPEDIA_NOT_ALLOWED": "Bản ghi này hiện không làm được việc đó.",
+          "EXPEDIA_INPUT_INVALID": "Giá trị chưa hợp lệ. Kiểm tra rồi thử lại."
+        },
+        "title": "Dữ liệu chỗ nghỉ trên Expedia",
+        "reviewLine": "{rating}/5 - {title}",
+        "review": {
+          "pending": "Chờ Expedia duyệt",
+          "open": "Chưa trả lời",
+          "submitted": "Câu trả lời chờ duyệt",
+          "answered": "Đã trả lời",
+          "rejected": "Câu trả lời bị từ chối"
+        },
+        "silent": "Chưa có tin nhắn nào",
+        "replyDraft": "Cảm ơn bạn đã nhắn. Khách sạn sẽ chuẩn bị sẵn cho bạn.",
+        "failed": "{job}: chưa làm được",
+        "kinds": {
+          "reservations": "Đặt phòng",
+          "messages": "Tin nhắn",
+          "reviews": "Đánh giá"
+        },
+        "empty": {
+          "reservations": "Chưa có đơn đặt phòng",
+          "messages": "Chưa có tin nhắn",
+          "reviews": "Chưa có đánh giá"
+        },
+        "status": {
+          "booked": "Đã đặt",
+          "confirmed": "Đã xác nhận",
+          "cancelled": "Đã huỷ",
+          "waiting": "Chờ trả lời",
+          "replied": "Đã trả lời",
+          "new": "Mới"
+        },
+        "jobs": {
+          "confirm": "Xác nhận",
+          "checkIn": "Đã nhận phòng",
+          "message": "Khách nhắn",
+          "answer": "Trả lời",
+          "modify": "Khách đổi đơn",
+          "waiver": "Khách xin miễn phí huỷ",
+          "review": "Khách đánh giá",
+          "cancel": "Khách huỷ",
+          "approve": "Expedia duyệt",
+          "respond": "Trả lời",
+          "accept": "Expedia duyệt câu trả lời",
+          "reject": "Expedia từ chối câu trả lời"
+        },
+        "date": "{day} {month}",
+        "month": {
+          "1": "Th1",
+          "2": "Th2",
+          "3": "Th3",
+          "4": "Th4",
+          "5": "Th5",
+          "6": "Th6",
+          "7": "Th7",
+          "8": "Th8",
+          "9": "Th9",
+          "10": "Th10",
+          "11": "Th11",
+          "12": "Th12"
         }
       },
       "trip": {

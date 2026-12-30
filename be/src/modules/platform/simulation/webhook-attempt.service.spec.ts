@@ -117,6 +117,19 @@ describe("WebhookAttempt", () => {
     })
 })
 
+describe("WebhookAttempt and how long it waits", () => {
+    it("waits as long as the vendor says for this event", async () => {
+        const vendor = simulationVendor()
+        const { webhook } = vendor
+        const { subject, sender, registry } = await build()
+        registry.get.mockReturnValue({ ...vendor, webhook: webhook && { ...webhook, timeoutOf: () => 4000 } })
+
+        await subject.send(storedDelivery())
+
+        expect(sender.send.mock.calls[0]?.[0].timeoutMs).toBe(4000)
+    })
+})
+
 describe("WebhookAttempt with a broken vendor", () => {
     it("logs a signer that throws and gives the delivery up", async () => {
         const { subject, sender, logger } = await build()

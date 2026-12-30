@@ -21,10 +21,15 @@ Giả lập open API của AMIS Kế toán (`/amiskt/v1`). Ghi dữ liệu là g
 | `POST get_list_acc_obj_debt`                                           | Công nợ (`data_type` 0 phải thu, 1 phải trả)                              |
 | `POST get_list_inventory_balance`, `get_list_inventory_balance_delete` | Tồn kho                                                                   |
 | `POST get_call_back_detail_error`                                      | Callback không tới được app                                               |
+| `POST get_company_info`                                                | Thông tin công ty của sổ sách                                             |
 
 `save` kiểm tra trường bắt buộc của chứng từ loại 20, 13, 11, 5, 1; loại khác chỉ cần `voucher_type`, `org_refid`, `reftype`. Đề nghị đã lập chứng từ không sửa, không xóa được (`IsCreatedVoucher`).
 
 Câu trả lời có dạng `{"Success", "ErrorCode", "ErrorMessage", "Data"}`. Giới hạn mỗi token trong 60 giây: token 10, `delete` và các lệnh đọc mục đã xóa 100, còn lại 200; quá thì `TooManyRequests` kèm `RetryAt`.
+
+## Thông tin công ty
+
+`POST /apis/amiskt/v1/get_company_info`, header `ClientID` và `X-MISA-AccessToken`, thân `{"branch_id"}`: id một đơn vị trong danh mục cơ cấu tổ chức (`get_dictionary`, `data_type` 6), hoặc null để lấy thông tin tổng công ty. `Data` là một **chuỗi**, ở đây là chuỗi JSON của `{"company_name", "company_address", "company_tax_code"}`, nên app phải đọc thêm một lần. Tối đa 200 lần gọi trong 60 giây. Nguồn: [Open API của MISA AMIS Kế toán](https://developer.misa.vn/products-openapi/AMISKT), đọc ngày 31/12/2026.
 
 ## Callback
 
@@ -45,8 +50,9 @@ MISA không công bố các điểm sau, api-sim tự chọn:
 - HTTP 200 cho lỗi nghiệp vụ, 401 cho lỗi token, 429 khi quá giới hạn; mã trả về khi `access_code` sai là `InvalidParam`.
 - Thời gian xử lý khoảng hai giây; thời gian viết theo giờ Việt Nam, không kèm múi giờ; tên của trạng thái 2 để trống.
 - Gửi lại một `org_refid` chưa lập thì ghi đè; xóa chứng từ thì trạng thái về 0.
+- `get_company_info`: MISA chỉ ghi `Data` là chuỗi, không nêu trường nào bên trong. Ba trường trên và mã `InvalidParam` khi `branch_id` lạ là do api-sim chọn; hãy đối chiếu với một câu trả lời thật.
 - Dạng `data` của callback danh mục, tên trường id của danh mục ngoài khách và hàng, dạng kết quả của `get_call_back_detail_error` (liệt kê callback bị mất vì công tắc, vì chưa có địa chỉ, hoặc bị app từ chối).
 
 ## Chưa có
 
-`get_company_info` (MISA không công bố các trường trả về), khóa ClientID khi gọi sai liên tục, kiểm tra trường của chứng từ mua, kho, chi tiền.
+Trong luồng lấy token và kết nối: khóa ClientID khi gọi lỗi liên tục (`KeyBlocked`, `KeyPermanentlyBlocked`). Ngoài ra: kiểm tra trường của chứng từ mua, kho, chi tiền, và `get_list_acc_obj_debt_delete`, lệnh MISA có nhắc trong phần giới hạn lượt gọi nhưng không có tài liệu nào khác.

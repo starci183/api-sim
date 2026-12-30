@@ -43,6 +43,7 @@ Chữ ký tính trên **đúng các byte** của thân request. Hãy kiểm tra 
 | Booking.com | `authorization: Bearer <token>` hoặc `authorization: Basic ...` | Xem [Booking.com](./vendors/booking.md). Thân không được ký. |
 | Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`  | Không phải chữ ký: là giá trị app đưa ở `secret_token` khi gọi `setWebhook`. Để trống thì không có header. |
 | Agoda    | không có chữ ký; `authorization: Bearer <token>` khi có `hookTokenUrl` | Xem [Agoda](./vendors/agoda.md). |
+| Expedia  | HMAC-SHA256: `x-eg-notification-signature-v2` | Xem [Expedia](./vendors/expedia.md). |
 | Traveloka | `authorization: Basic ...` nếu có đặt | Xem [Traveloka](./vendors/traveloka.md). Thân không được ký. |
 | Trip.com | `code: <partnerCode>`, `Basic` hoặc không gửi | Xem [Trip.com](./vendors/trip.md). Thân không được ký. |
 | KiotViet | `x-hub-signature: sha256=<hex>` | HMAC-SHA256 của thân với `Secret` của đăng ký. Khoá, cách viết và tiền tố là giả định, đổi được ở Cấu hình. |
@@ -78,6 +79,7 @@ const ok = request.headers["x-hub-signature-256"] === `sha256=${mac}`
 | Booking.com | 200 | 10 giây | 1, 5, 30 phút |
 | Telegram | Mã 2xx                                    | 60 giây    | 10s, 30s, 1 phút, 2 phút, 5 phút, 10 phút, 30 phút, 1h |
 | Agoda    | Mã 2xx, không có `<errors`               | 5 giây     | 15s, 30s, 45s |
+| Expedia  | `200`                                    | 10 giây    | 60 giây, rồi gấp đôi đến 3840 giây |
 | Traveloka | 200 kèm XML `Success` hoặc `Errors` | 10 giây | 1, 5 phút (suy đoán) |
 | Trip.com | 200 kèm JSON có `status` | 10 giây | 1, 5, 15 phút (suy đoán) |
 | KiotViet | 200 | 5 giây | 1 phút, 10 phút (phỏng đoán); 400, 401, 403, 404, 405 thì ngừng |

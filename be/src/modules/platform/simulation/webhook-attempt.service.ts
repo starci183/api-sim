@@ -136,7 +136,7 @@ export class WebhookAttemptService {
                 method: "POST",
                 headers,
                 body,
-                timeoutMs: webhook.timeoutMs,
+                timeoutMs: webhook.timeoutOf?.(delivery.event) ?? webhook.timeoutMs,
                 address: allowed.address,
             })
             sent = { ...sent, status: answer.status, responseHeaders: answer.headers, responseBody: answer.body }

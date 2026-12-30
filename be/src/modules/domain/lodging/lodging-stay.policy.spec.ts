@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing"
-import { lodgingDay, lodgingName, lodgingNights } from "./lodging-stay.policy"
+import { lodgingDay, lodgingName, lodgingNewestOf, lodgingNights } from "./lodging-stay.policy"
 
 const SUBJECT: unique symbol = Symbol("lodging.stay.policy")
 
@@ -36,5 +36,17 @@ describe("a stay at a hotel", () => {
         const subject = await build()
 
         expect(subject.lodgingName("Tran Thi An")).toEqual({ given: "An", family: "Tran Thi" })
+    })
+})
+
+describe("the newest stay of a person", () => {
+    it("is the first of theirs in a list kept newest first, or none", () => {
+        const stays = [
+            { id: "3", profileId: "a" },
+            { id: "2", profileId: "b" },
+            { id: "1", profileId: "b" },
+        ]
+
+        expect([lodgingNewestOf(stays, "b"), lodgingNewestOf(stays, "c")]).toEqual(["2", null])
     })
 })

@@ -1,6 +1,6 @@
 # api-sim
 
-api-sim giả lập API, webhook và màn hình của SePay, Meta (Facebook và Instagram), Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Trip.com và Traveloka. Bạn dùng nó để thử tích hợp mà không cần tài khoản thật.
+api-sim giả lập API, webhook và màn hình của SePay, Meta (Facebook và Instagram), Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Expedia, Trip.com và Traveloka. Bạn dùng nó để thử tích hợp mà không cần tài khoản thật.
 
 ## Bạn nhận được gì
 
@@ -41,7 +41,7 @@ Tab **Làm thử**:
 
 Mọi tên, số điện thoại, email (`@example.test`), số tài khoản và giao dịch đều bịa. Đừng bao giờ nhập khoá thật hay dữ liệu khách hàng vào đây.
 
-Các tên SePay, Meta, Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Trip.com, Traveloka, ezCloud và iPOS.vn thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
+Các tên SePay, Meta, Google, TikTok, Zalo, Telegram, KiotViet, Haravan, Sapo, MISA AMIS, Dynamics 365, Booking.com, Agoda, Expedia, Trip.com, Traveloka, ezCloud và iPOS.vn thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
 
 Traveloka, Trip.com và logo của họ thuộc về chủ của chúng: logo là biểu tượng hãng công bố (`traveloka.com/favicon.ico`, `vn.trip.com/favicon64.png`), giữ nguyên, chỉ để nhận ra hãng nào đang được giả lập.
 
@@ -54,5 +54,5 @@ Traveloka, Trip.com và logo của họ thuộc về chủ của chúng: logo l�
 1. [Chạy trên máy](./start.md)
 2. [Trỏ ứng dụng vào giả lập](./connect.md)
 3. [Webhook](./webhooks.md) và [các chế độ](./modes.md)
-4. Trang của hãng: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Agoda](./vendors/agoda.md), [Booking.com](./vendors/booking.md), [Dynamics 365](./vendors/dynamics365.md)
+4. Trang của hãng: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Agoda](./vendors/agoda.md), [Expedia](./vendors/expedia.md), [Booking.com](./vendors/booking.md), [Dynamics 365](./vendors/dynamics365.md)
 5. [Kế hoạch](./plan.md)

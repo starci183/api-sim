@@ -9,6 +9,7 @@ import { DYNAMICS365_SCENARIOS } from "@modules/domain/dynamics365"
 import { GOOGLE_SCENARIOS } from "@modules/domain/google"
 import { IdentityModule } from "@modules/domain/identity"
 import { AGODA_SCENARIOS } from "@modules/domain/agoda"
+import { EXPEDIA_SCENARIOS } from "@modules/domain/expedia"
 import { MISA_SCENARIOS } from "@modules/domain/misa"
 import { McpModule } from "@modules/domain/mcp"
 import { META_SCENARIOS } from "@modules/domain/meta"
@@ -53,6 +54,7 @@ export const domainModules = (
             TIKTOK_SCENARIOS,
             MISA_SCENARIOS,
             AGODA_SCENARIOS,
+            EXPEDIA_SCENARIOS,
             BOOKING_SCENARIOS,
             DYNAMICS365_SCENARIOS,
             TRIP_SCENARIOS,

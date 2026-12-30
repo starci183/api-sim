@@ -10,6 +10,6 @@
 {"data":{},"findings":[],"hash":"39570b14fd83d63edf6944793d5dd2770bd570b10d61afed8e08f6db3e39daad","path":"ext/rules/project/return-path.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"3c43f596d1d8bb05e7202ef3998e0da5b696936c5a44b70ac472b611f81eb2c5","path":"ext/rules/project/stopped-simulations.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"6a5e36269795f8b1943dc14d2e0f6d0766ac66c4d5109e2eabd681be713c7872","path":"ext/rules/project/vendor-ports.mts","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"2d39021ef7fe018ebb364b6ea0dd0a64405f914053ada956ba61d8b448e04fe8","path":"ext/rules/project/vendor-workbench.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"421013cb60a665fa52777a6c318bce50f51632340589a9394bccd7c5d0b6e230","path":"ext/rules/project/vendor-workbench.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"84f083bafbe008327ebf5f5683ec976ae391c6eb34cc44b104fb2d8542ad18ac","path":"ext/rules/project/web-image.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"3a973eda6368916ea60282f5b71f904621d218010d49308afb8ed1e2b80dcef7","path":"ext/rules/project/web-words.mts","step":"file-rules","under":"268530574616a3da"}

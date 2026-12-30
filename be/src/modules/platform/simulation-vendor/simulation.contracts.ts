@@ -224,6 +224,8 @@ export type SimulationRefusal = Promise<string | null>
 export interface SimulationWebhookPolicy {
     /** How long one try waits for the app, in milliseconds. */
     readonly timeoutMs: number
+    /** How long a try of this very event waits, for a vendor whose app sets it itself; absent means `timeoutMs`. */
+    timeoutOf?(event: SimulationEvent): number
     /** The wait before each retry, in simulated time; an empty list never retries. */
     readonly retryDelaysMs: ReadonlyArray<number>
     /** Whether the vendor publishes this schedule; false when the simulator chose it. */

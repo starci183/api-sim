@@ -28,6 +28,7 @@ import { HARAVAN_ERROR_KINDS, HARAVAN_MESSAGES, HARAVAN_VENDOR } from "@modules/
 import { SAPO_ERROR_KINDS, SAPO_MESSAGES, SAPO_VENDOR } from "@modules/domain/sapo"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { AGODA_ERROR_KINDS, AGODA_MESSAGES, AGODA_VENDOR } from "@modules/domain/agoda"
+import { EXPEDIA_ERROR_KINDS, EXPEDIA_MESSAGES, EXPEDIA_VENDOR } from "@modules/domain/expedia"
 import { BOOKING_ERROR_KINDS, BOOKING_MESSAGES, BOOKING_VENDOR } from "@modules/domain/booking"
 import { DYNAMICS365_ERROR_KINDS, DYNAMICS365_MESSAGES, DYNAMICS365_VENDOR } from "@modules/domain/dynamics365"
 import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
@@ -49,6 +50,7 @@ const VENDORS = [
     HARAVAN_VENDOR,
     SAPO_VENDOR,
     AGODA_VENDOR,
+    EXPEDIA_VENDOR,
     MISA_VENDOR,
     EZCLOUD_VENDOR,
     IPOS_VENDOR,
@@ -70,6 +72,7 @@ const VENDOR_MESSAGES = [
     HARAVAN_MESSAGES,
     SAPO_MESSAGES,
     AGODA_MESSAGES,
+    EXPEDIA_MESSAGES,
     TRIP_MESSAGES,
     TRAVELOKA_MESSAGES,
     BOOKING_MESSAGES,
@@ -89,6 +92,7 @@ const VENDOR_ERROR_KINDS = [
     HARAVAN_ERROR_KINDS,
     SAPO_ERROR_KINDS,
     AGODA_ERROR_KINDS,
+    EXPEDIA_ERROR_KINDS,
     TRIP_ERROR_KINDS,
     TRAVELOKA_ERROR_KINDS,
     BOOKING_ERROR_KINDS,
@@ -138,10 +142,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
         ],
     }),
     CqrsModule.register({ isGlobal: true }),
-    HttpSecurityModule.register({
-        isGlobal: true,
-        ...options.httpSecurity,
-    }),
+    HttpSecurityModule.register({ isGlobal: true, ...options.httpSecurity }),
     DatabaseModule.register({
         isGlobal: true,
         connections: [{ ...options.database, entities: CORE_ENTITIES }],

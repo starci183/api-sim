@@ -5,7 +5,7 @@ The simulator runs on Docker Swarm behind the shared Traefik of the server; this
 | Service | What it does | Public name |
 | --- | --- | --- |
 | `web` | The screens. It forwards `/_sim` to the api. | `api-sim.starci.org` |
-| `api` | Sign-in, the control API, and one port for each simulated vendor (4911 to 4925). | `api.api-sim.starci.org`, and `<vendor>.api-sim.starci.org` for each of `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `kiotviet`, `haravan`, `sapo`, `dynamics365`, `misa`, `booking`, `agoda`, `trip`, `traveloka` |
+| `api` | Sign-in, the control API, and one port for each simulated vendor (4911 to 4926). | `api.api-sim.starci.org`, and `<vendor>.api-sim.starci.org` for each of `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `kiotviet`, `haravan`, `sapo`, `dynamics365`, `misa`, `booking`, `agoda`, `trip`, `traveloka`, `expedia` |
 | `docs` | The documentation site `docs/guide`, built from this repository. | `doc.api-sim.starci.org` |
 | `db` | PostgreSQL with the accounts, on the volume `db-data`. | none |
 | `redis` | The pushes of the screens: a capped stream for each reader's topic, on the volume `redis-data`; reached by the `api` alone. | none |

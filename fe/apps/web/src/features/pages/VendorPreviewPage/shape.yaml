@@ -287,6 +287,56 @@ views:
       - option: Switch the whole page to the active vendor
         chosen: false
         why: The title, role and list would change mid-run and disorient the viewer
+  expedia-preview-page:
+    title: Preview Expedia
+    at: /expedia/preview
+    purpose: Act as hotel staff in the Expedia property records and inspect what the app receives and returns.
+    parts:
+      records:
+        title: Property records
+        place: open
+        actions: [Switch type, Open record, Perform available action]
+        component: Accordion
+        pick: "list-table.choose.role:list"
+        why: api-sim has no pictures of the Expedia partner tools, so the property's reservations, messages and reviews stand in one list, each with its state and what can be done to it
+      cast:
+        title: Identity, quick phrases and the form of an action
+        place: open
+        actions: [Choose a guest, Send a quick phrase, Fill in the action]
+        why: Keep frequently used role and message controls beside the records; below the wide width they open from a drawer
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        actions: [Choose a line, Send again, See the content]
+        why: Show the outcome alongside the records; on a narrow screen it opens from a drawer
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside the app activity
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [records, cast, traffic, stories]
+        leads: records
+        loading: true
+        covers:
+          [
+            no records of this type,
+            the vendor rejected an action,
+            "scenario running, records follow each step",
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
   sepay-preview-page:
     title: Banking app preview
     at: /sepay/preview

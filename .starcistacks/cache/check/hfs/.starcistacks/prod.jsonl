@@ -1,6 +1,6 @@
-{"data":{},"findings":[],"hash":"a362b6cdbb2d5977e157b6392b7dceb31a342519696d31871347cf048d4fb3b1","path":".starcistacks/prod/app/README.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"034b34baa887794b0c12d9ffc7528f4f05e7a330cb1b11d78348953cdc859f72","path":".starcistacks/prod/app/README.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"0fd38ae5489ae49a5727174548e7851ec2edad0386aa72e456d2bd4d7dfe131c","path":".starcistacks/prod/app/environment.json","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"c54067e0054b17fc958e5c346991cf62dc4807815cf9b4f1fd343aeb999b892b","path":".starcistacks/prod/app/infra/swarm/owner-actions.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"2de121114a4e5b3d64e8b83a52fd96e53f4a8cb7e6c86599dfc7657d75a1786d","path":".starcistacks/prod/app/infra/swarm/owner-actions.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"db9ad0cfc736e09918e302e70b8fb668e4cacbb65677358b6e4821c188048116","path":".starcistacks/prod/app/infra/swarm/recovery/restore-proof.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"a5f84901af75b2a73774d207f1fec3b083ca589382aa6adb0fd294c6fb040cd1","path":".starcistacks/prod/app/infra/swarm/releases/current.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"8157b84d162fa27f55d6f0c7c3073fcb2b10bd456a41ef8789b069ffda3be854","path":".starcistacks/prod/app/infra/swarm/releases/images.lock.yaml","step":"file-rules","under":"268530574616a3da"}

@@ -12,7 +12,7 @@
 {"name":"file:be/src/tests/tsconfig.json","sha256":"051c09d2e086e6b75e867e9ee0e7a7afb745527529adea21204701fea3305291"}
 {"name":"file:be/tsconfig.build.json","sha256":"543063d065660243055aecc9ba660ec2194c2ffa8aefa9472579db2c1a0100ca"}
 {"name":"file:be/tsconfig.json","sha256":"8c5c1ef6864461d6669857fb111d121b8e75f9ff0525683132573c8352feb941"}
-{"name":"file:codecov.yml","sha256":"fb2baa72691d3e81f5100546a8e011c350dd18d646fedb533016d05cd9e84c40"}
+{"name":"file:codecov.yml","sha256":"7aa7e36411ba39b5655f78d542504e3a04d9778c4c0e583e8b7036168e662151"}
 {"name":"file:docs/guide/tsconfig.json","sha256":"0877325946558d01d1ca5ce9d52f078fb8af750c6e70d9b96d8a7022cc2c9705"}
 {"name":"file:ext/manifest.json","sha256":"6386d10edaeffa37b9bcdc5391b6689e2490f2c007b23a9a23b5018ccc300610"}
 {"name":"file:fe/apps/web/tsconfig.json","sha256":"6c97e59edafbb1451ffdac941931ec9b319b3b184f1a7f252941dec3c9ae637c"}
@@ -56,4 +56,4 @@
 {"name":"shape:docs/guide/package.json","sha256":"fc75faf6c06a165e01d6b79fb529af6333987cf7e7094d08db7a6aa7467dd4fb"}
 {"name":"shape:fe/apps/web/package.json","sha256":"800471f4f151bcaf51e3d76d395156b0696d0a2fbe8cba6f4a4cc0d48d94bd16"}
 {"name":"shape:fe/gallery/package.json","sha256":"b10e8d8f99d85b78160ea13c61b36f9ea6aa24200b3669585ce3e93d4497989a"}
-{"name":"shape:package.json","sha256":"885c66ab54b40a0acbd7bc4ae249d199b6213ce6d3741becaf67cd94107420fd"}
+{"name":"shape:package.json","sha256":"3c04315424c5d460eda36d06d68b491f3a4919fc41f588f2111faa3ac545c34b"}

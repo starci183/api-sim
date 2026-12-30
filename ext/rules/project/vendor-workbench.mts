@@ -313,6 +313,14 @@ const VENDORS = [
         count: 8,
     },
     {
+        id: "expedia",
+        actions: "expedia-action.policy.ts",
+        list: "EXPEDIA_ACTIONS",
+        seedFile: "expedia-seed.policy.ts",
+        seed: "expediaSeed",
+        count: 11,
+    },
+    {
         id: "traveloka",
         actions: "traveloka-action.policy.ts",
         list: "TRAVELOKA_ACTIONS",

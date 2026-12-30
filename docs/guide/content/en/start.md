@@ -54,6 +54,7 @@ Everything listens on `127.0.0.1`.
 | 4923 | Agoda |
 | 4924 | Trip.com |
 | 4925 | Traveloka |
+| 4926 | Expedia |
 | 4990       | PostgreSQL                                                 |
 | 4993, 4994 | Storage and its console                                    |
 

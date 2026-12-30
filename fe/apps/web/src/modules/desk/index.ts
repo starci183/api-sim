@@ -1,6 +1,7 @@
 import type { VendorId } from "@/modules/config"
 import type { DeskReader } from "@/modules/types"
 import { readAgodaDesk } from "./agoda"
+import { readExpediaDesk } from "./expedia"
 import { readBookingDesk } from "./booking"
 import { readDynamicsDesk } from "./dynamics365"
 import { readTravelokaDesk } from "./traveloka"
@@ -14,6 +15,7 @@ import { readMisaDesk } from "./misa"
 export const DESKS: Readonly<Partial<Record<VendorId, DeskReader>>> = {
     dynamics365: readDynamicsDesk,
     agoda: readAgodaDesk,
+    expedia: readExpediaDesk,
     trip: readTripDesk,
     traveloka: readTravelokaDesk,
     booking: readBookingDesk,

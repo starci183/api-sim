@@ -26,3 +26,18 @@ export const lodgingName = (name: string): LodgingName => {
     const words = name.split(" ")
     return { given: words.at(-1) ?? "", family: words.slice(0, -1).join(" ") }
 }
+
+/** A booked stay, with who booked it. */
+export interface LodgingBooked {
+    /** The vendor's id of it. */
+    readonly id: string
+    /** The person who booked. */
+    readonly profileId: string
+}
+
+/** The id of a stay, or null for none. */
+export type OptionalStayId = string | null
+
+/** The id of the newest stay of a person, in a list kept newest first; null when the person booked none. */
+export const lodgingNewestOf = (stays: ReadonlyArray<LodgingBooked>, profileId: string): OptionalStayId =>
+    stays.find((stay) => stay.profileId === profileId)?.id ?? null
