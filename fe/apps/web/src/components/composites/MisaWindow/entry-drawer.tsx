@@ -22,11 +22,11 @@ export const EntryDrawer = (props: EntryDrawerProps): ReactElement => (
                     <Close label={props.ui("close")} close={props.on.back} />
                 </div>
                 <span className="misa-field">
-                    <span>{props.ui("c_name")}</span>
+                    <span>{props.ui("f_name")}</span>
                     <span className="misa-input">{props.entry?.name}</span>
                 </span>
                 <span className="misa-field">
-                    <span>{props.ui("c_ref")}</span>
+                    <span>{props.ui("f_ref")}</span>
                     <span className="misa-input">{props.entry?.code}</span>
                 </span>
                 <span className="misa-grow" />

@@ -469,6 +469,12 @@
     font: inherit;
 }
 
+/* a value only read stands in the middle of its box, as one being typed does */
+.misa-window span.misa-input {
+    display: flex;
+    align-items: center;
+}
+
 .misa-window .misa-input--app {
     min-width: 180px;
 }
@@ -788,18 +794,17 @@
     }
 
     .misa-window .misa-tabs {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 4px;
+        justify-content: space-between;
+        gap: 12px;
         height: auto;
-        padding: 0 8px;
-        white-space: normal;
+        padding: 0 12px;
+        overflow: auto hidden;
     }
 
     .misa-window .misa-tab {
+        flex: none;
         justify-content: center;
         min-height: 44px;
-        text-align: center;
     }
 
     .misa-window .misa-module {

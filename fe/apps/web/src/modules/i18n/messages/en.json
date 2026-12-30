@@ -2549,6 +2549,8 @@
           "f_posted": "Ngày hạch toán",
           "f_date": "Ngày chứng từ",
           "f_number": "Số chứng từ",
+          "f_name": "Tên",
+          "f_ref": "Mã",
           "noInvoice": "Chưa lập hóa đơn",
           "payable": "Tổng tiền thanh toán",
           "goods": "Hàng tiền",
