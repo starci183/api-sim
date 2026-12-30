@@ -17,6 +17,26 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the Haravan codes and of the sample data. */
 export const HARAVAN_MESSAGES: MessageBundle = {
-    vi: { "errors.HARAVAN_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.HARAVAN_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.HARAVAN_INPUT_INVALID": "{{message}}",
+        "errors.HARAVAN_PROFILE_MISSING": "{{message}}",
+        "errors.HARAVAN_VARIANT_MISSING": "{{message}}",
+        "errors.HARAVAN_ORDER_MISSING": "{{message}}",
+        "errors.HARAVAN_ORDER_CANCELLED": "{{message}}",
+        "errors.HARAVAN_STOCK_SHORT": "{{message}}",
+        "errors.HARAVAN_PAID_ORDER_MISSING": "{{message}}",
+        "errors.HARAVAN_PAGE_CLOSED": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.HARAVAN_INPUT_INVALID": "{{message}}",
+        "errors.HARAVAN_PROFILE_MISSING": "{{message}}",
+        "errors.HARAVAN_VARIANT_MISSING": "{{message}}",
+        "errors.HARAVAN_ORDER_MISSING": "{{message}}",
+        "errors.HARAVAN_ORDER_CANCELLED": "{{message}}",
+        "errors.HARAVAN_STOCK_SHORT": "{{message}}",
+        "errors.HARAVAN_PAID_ORDER_MISSING": "{{message}}",
+        "errors.HARAVAN_PAGE_CLOSED": "{{message}}",
+        ...SEED,
+    },
 }

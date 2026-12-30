@@ -22,8 +22,8 @@ import { HARAVAN_MESSAGES } from "./messages/haravan.messages"
 
 type Context = SimulationContext<HaravanStore>
 
-const refused = (message: string): HaravanError =>
-    new HaravanError({ code: HaravanErrorCode.InputInvalid, params: { message } })
+const refused = (message: string, code = HaravanErrorCode.InputInvalid): HaravanError =>
+    new HaravanError({ code, params: { message } })
 
 const inputOf = <T>(input: unknown, schema: HaravanReader<T>, shape: string): T => {
     const result = schema.safeParse(input)
@@ -37,7 +37,7 @@ const nextId = (context: Context, kind: keyof typeof HARAVAN_IDS): number =>
 /** The customer record of a person, made when the shop does not know them yet. */
 const customerFor = (context: Context, profileId: string) => {
     const person = context.profiles.find((profile) => profile.id === profileId)
-    if (!person) throw refused("There is no such profile.")
+    if (!person) throw refused("There is no such profile.", HaravanErrorCode.ProfileMissing)
     const known = context.state.customers.find((customer) => customer.email === person.email)
     if (known) return { customer: known, isNew: false }
     const customer = customerOf(nextId(context, "customer"), person, context.now().toISOString())
@@ -49,13 +49,13 @@ const variantFor = (context: Context, variantId: number | undefined): [HaravanPr
     for (const product of context.state.products)
         for (const variant of product.variants)
             if (variantId === undefined || variant.id === variantId) return [product, variant]
-    throw refused("There is no variant with this id.")
+    throw refused("There is no variant with this id.", HaravanErrorCode.VariantMissing)
 }
 
 const orderOfInput = (context: Context, id: number): HaravanOrder => {
     const order = context.state.orders.find((candidate) => candidate.id === id)
-    if (!order) throw refused("There is no order with this id.")
-    if (order.cancelled_at !== null) throw refused("This order is cancelled.")
+    if (!order) throw refused("There is no order with this id.", HaravanErrorCode.OrderMissing)
+    if (order.cancelled_at !== null) throw refused("This order is cancelled.", HaravanErrorCode.OrderCancelled)
     return order
 }
 
@@ -73,7 +73,7 @@ const sell = (
     { variantId, quantity = 1 }: Basket,
 ): HaravanOrder => {
     const [product, variant] = variantFor(context, variantId)
-    if (variant.inventory_quantity < quantity) throw refused("Not enough of it is left.")
+    if (variant.inventory_quantity < quantity) throw refused("Not enough of it is left.", HaravanErrorCode.StockShort)
     variant.inventory_quantity -= quantity
     const order = orderOf({
         id: nextId(context, "order"),
@@ -106,6 +106,18 @@ const pay = (context: Context, order: HaravanOrder): void => {
     if (order.customer) recount(context.state, order.customer.id)
 }
 
+/** The goods leave the shop. */
+const fulfil = (context: Context, order: HaravanOrder): void => {
+    const at = context.now().toISOString()
+    Object.assign(order, { fulfillment_status: "fulfilled", updated_at: at })
+    order.fulfillments.push({
+        id: nextId(context, "fulfillment"),
+        order_id: order.id,
+        status: "success",
+        created_at: at,
+    })
+}
+
 const webOrder = (input: unknown, context: Context) => {
     const body = inputOf(input, haravanWebOrderSchema, '{"profileId": text, "variantId"?: number, "quantity"?: number}')
     const { customer, isNew } = customerFor(context, body.profileId)
@@ -114,15 +126,23 @@ const webOrder = (input: unknown, context: Context) => {
     return { deliveryIds: [...created, ...emitNotices(context, ["orders/create"], order)], result: order }
 }
 
+/**
+ * A counter sale is paid and taken along at once. The pages do not say what such an order carries: verified and
+ * fulfilled, with the topics of both, is assumed.
+ */
 const posSale = (input: unknown, context: Context) => {
     const shape = '{"profileId"?: text, "variantId"?: number, "quantity"?: number}'
     const body = inputOf(input, haravanPosSaleSchema, shape)
     const found = body.profileId === undefined ? null : customerFor(context, body.profileId)
     const order = sell(context, "pos", found?.customer ?? null, body)
-    const created = found?.isNew ? emitNotices(context, ["customers/create"], found.customer) : []
-    const made = emitNotices(context, ["orders/create"], order)
     pay(context, order)
-    return { deliveryIds: [...created, ...made, ...emitNotices(context, ["orders/paid"], order)], result: order }
+    fulfil(context, order)
+    Object.assign(order, { confirmed_at: order.updated_at, confirmed_status: "confirmed" })
+    const created = found?.isNew ? emitNotices(context, ["customers/create"], found.customer) : []
+    const made = ["orders/create", "orders/paid", "orders/fulfilled"].flatMap((topic) =>
+        emitNotices(context, [topic], order),
+    )
+    return { deliveryIds: [...created, ...made], result: order }
 }
 
 const payment = (input: unknown, context: Context) => {
@@ -142,16 +162,9 @@ const confirm = (input: unknown, context: Context) => {
 const ship = (input: unknown, context: Context) => {
     const { orderId } = inputOf(input, haravanOrderSchema, '{"orderId": number}')
     const order = orderOfInput(context, orderId)
-    if (order.fulfillment_status === "fulfilled") return { deliveryIds: [], result: order }
-    order.fulfillment_status = "fulfilled"
-    order.updated_at = context.now().toISOString()
-    order.fulfillments.push({
-        id: nextId(context, "fulfillment"),
-        order_id: order.id,
-        status: "success",
-        created_at: order.updated_at,
-    })
-    return { deliveryIds: emitNotices(context, ["orders/fulfilled"], order), result: order }
+    const isSent = order.fulfillment_status === "fulfilled"
+    if (!isSent) fulfil(context, order)
+    return { deliveryIds: isSent ? [] : emitNotices(context, ["orders/fulfilled"], order), result: order }
 }
 
 const cancel = (input: unknown, context: Context) => {
@@ -164,7 +177,7 @@ const cancel = (input: unknown, context: Context) => {
 const refund = (input: unknown, context: Context) => {
     const { orderId } = inputOf(input, haravanOrderSchema, '{"orderId": number}')
     const order = context.state.orders.find(({ id, financial_status }) => id === orderId && financial_status === "paid")
-    if (!order) throw refused("There is no paid order with this id.")
+    if (!order) throw refused("There is no paid order with this id.", HaravanErrorCode.PaidOrderMissing)
     order.financial_status = "refunded"
     order.updated_at = context.now().toISOString()
     const id = nextId(context, "transaction")
@@ -197,7 +210,7 @@ const signIn = (input: unknown, context: Context) => {
         '{"requestId": text, "allow": true or false}',
     )
     const redirectTo = answerSignIn(context, requestId, allow, scopes)
-    if (redirectTo === null) throw refused("This permission page is no longer open.")
+    if (redirectTo === null) throw refused("This permission page is no longer open.", HaravanErrorCode.PageClosed)
     return { deliveryIds: [], result: { redirectTo } }
 }
 

@@ -45,6 +45,16 @@ describe("SAPO_ACTIONS", () => {
         expect([noOne, bad, noOrder, noVariant]).toEqual(["refused", "refused", "refused", "refused"])
     })
 
+    it("hands a counter sale over at once, and gives a refusal its own code", async () => {
+        const sim = await build()
+        const sale = JSON.stringify(await sim.act("pos-sale", {}))
+        const short = await sim.act("pos-sale", { quantity: 100 }).catch((error: unknown) => error)
+        await sim.close()
+        expect(sale).toContain('"financial_status":"paid"')
+        expect(sale).toContain('"fulfillment_status":"fulfilled"')
+        expect(short).toMatchObject({ code: "SAPO_STOCK_SHORT" })
+    })
+
     it("approves an order once, and refuses a cancelled one", async () => {
         const sim = await build()
         const approved = () =>

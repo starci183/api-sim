@@ -115,7 +115,11 @@ describe("HARAVAN_VENDOR orders and notices", () => {
             "paid",
             null,
         ])
-        expect(sim.received.map(({ headers }) => headers["x-haravan-topic"])).toEqual(["orders/create", "orders/paid"])
+        expect(sim.received.map(({ headers }) => headers["x-haravan-topic"])).toEqual([
+            "orders/create",
+            "orders/paid",
+            "orders/fulfilled",
+        ])
     })
 
     it("confirms, pays and cancels an order, and refuses a second cancel", async () => {

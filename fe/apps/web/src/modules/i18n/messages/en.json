@@ -2839,6 +2839,16 @@
           "restockItems": "Nhập kho {count} sản phẩm",
           "unpaidWarning": "Đơn hàng chưa xác nhận thanh toán",
           "menuClose": "Đóng menu"
+        },
+        "refusals": {
+          "HARAVAN_INPUT_INVALID": "Something filled in is not right. Check the fields.",
+          "HARAVAN_PROFILE_MISSING": "There is no such person.",
+          "HARAVAN_VARIANT_MISSING": "This variant is no longer there.",
+          "HARAVAN_ORDER_MISSING": "This order cannot be found.",
+          "HARAVAN_ORDER_CANCELLED": "This order is cancelled.",
+          "HARAVAN_STOCK_SHORT": "Not enough is left in stock.",
+          "HARAVAN_PAID_ORDER_MISSING": "This order is not paid, so nothing can be refunded.",
+          "HARAVAN_PAGE_CLOSED": "This permission page is closed. Open it again from the app."
         }
       },
       "sapo": {
@@ -3008,6 +3018,16 @@
           "discount": "Giảm giá",
           "hold": "Lưu tạm",
           "contact": "Thông tin liên hệ"
+        },
+        "refusals": {
+          "SAPO_INPUT_INVALID": "Something filled in is not right. Check the fields.",
+          "SAPO_PROFILE_MISSING": "There is no such person.",
+          "SAPO_VARIANT_MISSING": "This variant is no longer there.",
+          "SAPO_ORDER_MISSING": "This order cannot be found.",
+          "SAPO_ORDER_CANCELLED": "This order is cancelled.",
+          "SAPO_STOCK_SHORT": "Not enough is left in stock.",
+          "SAPO_PAID_ORDER_MISSING": "This order is not paid, so nothing can be refunded.",
+          "SAPO_PAGE_CLOSED": "This permission page is closed. Open it again from the app."
         }
       },
       "aside": "Other actions",

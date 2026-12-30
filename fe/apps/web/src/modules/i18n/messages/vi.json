@@ -2839,6 +2839,16 @@
           "restockItems": "Nhập kho {count} sản phẩm",
           "unpaidWarning": "Đơn hàng chưa xác nhận thanh toán",
           "menuClose": "Đóng menu"
+        },
+        "refusals": {
+          "HARAVAN_INPUT_INVALID": "Thông tin nhập chưa đúng. Hãy kiểm tra lại các ô.",
+          "HARAVAN_PROFILE_MISSING": "Không có người này.",
+          "HARAVAN_VARIANT_MISSING": "Không còn mẫu hàng này.",
+          "HARAVAN_ORDER_MISSING": "Không tìm thấy đơn hàng này.",
+          "HARAVAN_ORDER_CANCELLED": "Đơn hàng này đã bị hủy.",
+          "HARAVAN_STOCK_SHORT": "Không còn đủ hàng trong kho.",
+          "HARAVAN_PAID_ORDER_MISSING": "Đơn hàng này chưa được thanh toán nên không hoàn tiền được.",
+          "HARAVAN_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Hãy mở lại từ ứng dụng."
         }
       },
       "sapo": {
@@ -3008,6 +3018,16 @@
           "discount": "Giảm giá",
           "hold": "Lưu tạm",
           "contact": "Thông tin liên hệ"
+        },
+        "refusals": {
+          "SAPO_INPUT_INVALID": "Thông tin nhập chưa đúng. Hãy kiểm tra lại các ô.",
+          "SAPO_PROFILE_MISSING": "Không có người này.",
+          "SAPO_VARIANT_MISSING": "Không còn mẫu hàng này.",
+          "SAPO_ORDER_MISSING": "Không tìm thấy đơn hàng này.",
+          "SAPO_ORDER_CANCELLED": "Đơn hàng này đã bị hủy.",
+          "SAPO_STOCK_SHORT": "Không còn đủ hàng trong kho.",
+          "SAPO_PAID_ORDER_MISSING": "Đơn hàng này chưa được thanh toán nên không hoàn tiền được.",
+          "SAPO_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Hãy mở lại từ ứng dụng."
         }
       },
       "aside": "Việc khác",

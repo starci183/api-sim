@@ -24,15 +24,16 @@ import { SAPO_MESSAGES } from "./messages/sapo.messages"
 
 type Context = SimulationContext<SapoStore>
 
-const refused = (message: string): SapoError => new SapoError({ code: SapoErrorCode.InputInvalid, params: { message } })
+const refused = (message: string, code = SapoErrorCode.InputInvalid): SapoError =>
+    new SapoError({ code, params: { message } })
 
 const inputOf = <T>(input: unknown, schema: SapoReader<T>, shape: string): T => {
     const { data } = schema.safeParse(input)
     return data ?? raise(`Send ${shape}.`)
 }
 
-const raise = (message: string): never => {
-    throw refused(message)
+const raise = (message: string, code?: SapoErrorCode): never => {
+    throw refused(message, code)
 }
 
 const nextId = (context: Context, kind: keyof typeof SAPO_IDS): number => {
@@ -49,7 +50,8 @@ interface Buyer {
 /** The customer record of a person, made when the shop does not know them yet. */
 const customerFor = (context: Context, profileId: string): Buyer => {
     const { name, email, phone } =
-        context.profiles.find(({ id }) => id === profileId) ?? raise("There is no such profile.")
+        context.profiles.find(({ id }) => id === profileId) ??
+        raise("There is no such profile.", SapoErrorCode.ProfileMissing)
     const known = context.state.customers.find((each) => each.email === email)
     const fields = { ...namesOf(name), email, phone: `+${phone}` }
     const customer = known ?? customerOf(nextCustomerId(context), fields, instantOf(context.now()))
@@ -62,13 +64,14 @@ const variantFor = (context: Context, variantId: number | undefined): [SapoProdu
         product.variants.map((variant): [SapoProduct, SapoVariant] => [product, variant]),
     )
     const found = pairs.find(([, variant]) => variantId === undefined || variant.id === variantId)
-    return found ?? raise("There is no variant with this id.")
+    return found ?? raise("There is no variant with this id.", SapoErrorCode.VariantMissing)
 }
 
 const orderOfInput = (context: Context, id: number): SapoOrder => {
     const order =
-        context.state.orders.find((candidate) => candidate.id === id) ?? raise("There is no order with this id.")
-    return order.cancelled_on === null ? order : raise("This order is cancelled.")
+        context.state.orders.find((candidate) => candidate.id === id) ??
+        raise("There is no order with this id.", SapoErrorCode.OrderMissing)
+    return order.cancelled_on === null ? order : raise("This order is cancelled.", SapoErrorCode.OrderCancelled)
 }
 
 /** What a sale takes: which variant and how many. */
@@ -88,7 +91,7 @@ interface SaleRequest {
 const sell = (context: Context, { source, customer, basket }: SaleRequest): SapoOrder => {
     const { variantId, quantity = 1 } = basket
     const [product, variant] = variantFor(context, variantId)
-    if (variant.inventory_quantity < quantity) throw refused("Not enough of it is left.")
+    if (variant.inventory_quantity < quantity) throw refused("Not enough of it is left.", SapoErrorCode.StockShort)
     variant.inventory_quantity -= quantity
     const order = orderOf({
         id: nextId(context, "order"),
@@ -193,7 +196,10 @@ const cancel = (input: unknown, context: Context) => {
 const refund = (input: unknown, context: Context) => {
     const { orderId } = inputOf(input, sapoOrderSchema, '{"orderId": number}')
     const paid = context.state.orders.find(({ id }) => id === orderId)
-    const order = paid?.financial_status === "paid" ? paid : raise("There is no paid order with this id.")
+    const order =
+        paid?.financial_status === "paid"
+            ? paid
+            : raise("There is no paid order with this id.", SapoErrorCode.PaidOrderMissing)
     giveBack(context, order)
     const made = emitTopics(context, ["order_transactions/create"], context.state.transactions.at(-1))
     return { deliveryIds: [...made, ...emitTopics(context, ["orders/updated"], order)], result: order }
@@ -219,7 +225,8 @@ const product = (input: unknown, context: Context) => {
 const signIn = (input: unknown, context: Context) => {
     const { requestId, allow, scopes } = inputOf(input, sapoSignInSchema, '{"requestId": text, "allow": true or false}')
     const redirectTo =
-        answerSignIn(context, requestId, allow, scopes) ?? raise("This permission page is no longer open.")
+        answerSignIn(context, requestId, allow, scopes) ??
+        raise("This permission page is no longer open.", SapoErrorCode.PageClosed)
     return { deliveryIds: [], result: { redirectTo } }
 }
 

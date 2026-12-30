@@ -2,13 +2,15 @@
 
 import { useTranslations } from "next-intl"
 import { useRef } from "react"
-import { NO_ANSWER } from "@/modules/config"
+import { NO_ANSWER, type VendorId } from "@/modules/config"
 import { useGraphQLWithToast } from "@/modules/toast"
 import { toProblem } from "./sim.shared"
 
 /** One write: what it does, and what is said when it did or did not work. */
 export interface SimulationWrite<Answer> {
     readonly run: () => Promise<Answer>
+    /** The vendor written to: its refusals are said in the reader's words where the messages name the code. */
+    readonly vendor?: VendorId
     /** What did not happen. */
     readonly failed: string
     /** What was done; left out when the page shows it. */
@@ -22,6 +24,7 @@ export interface SimulationWrite<Answer> {
  */
 export const useSimulationWrite = (): (<Answer>(write: SimulationWrite<Answer>) => Promise<Answer | undefined>) => {
     const t = useTranslations("app.toast")
+    const words = useTranslations("workbench.desk")
     const withToast = useGraphQLWithToast()
     const isRunning = useRef(false)
     return async <Answer>(write: SimulationWrite<Answer>): Promise<Answer | undefined> => {
@@ -36,7 +39,9 @@ export const useSimulationWrite = (): (<Answer>(write: SimulationWrite<Answer>) 
                             const problem = toProblem(error)
                             const code = problem?.code ?? "unknown"
                             const kind = code === NO_ANSWER ? "unavailable" : code
-                            return { success: false as const, error: code, kind, message: problem?.message ?? "" }
+                            const key = `${write.vendor}.refusals.${code}`
+                            const message = words.has(key) ? words(key) : (problem?.message ?? "")
+                            return { success: false as const, error: code, kind, message }
                         },
                     ),
                 {

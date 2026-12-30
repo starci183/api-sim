@@ -17,6 +17,26 @@ const SEED: Readonly<Record<string, string>> = {
 
 /** Display text of the Sapo codes and of the sample data. */
 export const SAPO_MESSAGES: MessageBundle = {
-    vi: { "errors.SAPO_INPUT_INVALID": "{{message}}", ...SEED },
-    en: { "errors.SAPO_INPUT_INVALID": "{{message}}", ...SEED },
+    vi: {
+        "errors.SAPO_INPUT_INVALID": "{{message}}",
+        "errors.SAPO_PROFILE_MISSING": "{{message}}",
+        "errors.SAPO_VARIANT_MISSING": "{{message}}",
+        "errors.SAPO_ORDER_MISSING": "{{message}}",
+        "errors.SAPO_ORDER_CANCELLED": "{{message}}",
+        "errors.SAPO_STOCK_SHORT": "{{message}}",
+        "errors.SAPO_PAID_ORDER_MISSING": "{{message}}",
+        "errors.SAPO_PAGE_CLOSED": "{{message}}",
+        ...SEED,
+    },
+    en: {
+        "errors.SAPO_INPUT_INVALID": "{{message}}",
+        "errors.SAPO_PROFILE_MISSING": "{{message}}",
+        "errors.SAPO_VARIANT_MISSING": "{{message}}",
+        "errors.SAPO_ORDER_MISSING": "{{message}}",
+        "errors.SAPO_ORDER_CANCELLED": "{{message}}",
+        "errors.SAPO_STOCK_SHORT": "{{message}}",
+        "errors.SAPO_PAID_ORDER_MISSING": "{{message}}",
+        "errors.SAPO_PAGE_CLOSED": "{{message}}",
+        ...SEED,
+    },
 }

@@ -76,6 +76,7 @@ Haravan does not document these; do not build an app that depends on them:
 - The default `status` of the order list is `any`; the largest `limit` of customers and products is 50; the default order is newest first.
 - The `id_token` is signed HS256 with `appSecret`; the real one is signed with a key pair.
 - The shop bears the name it has in the simulator's shop menu.
+- [assumed] A counter sale (`pos-sale`) is paid, `fulfilled` and verified at once, and sends `orders/create`, `orders/paid` and `orders/fulfilled`.
 - A refund (`refund`) turns a paid order to `refunded` and sends `orders/updated`.
 
 Missing: creating and deleting orders, writing customers and products by API, inventory, refunds by API, transactions as resources, themes, app billing.

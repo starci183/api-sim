@@ -73,6 +73,7 @@ Haravan không ghi những điều sau, giả lập chọn như dưới; đừng
 - Tên chủ đề về đơn hàng và khách hàng (`orders/create`, `orders/paid`, ...) lấy theo mã của bên thứ ba; tài liệu chỉ nêu `app/uninstalled`, `products/update`, `shop/update`.
 - Thân webhook và việc mọi chủ đề đều có `X-Haravan-Topic`, `X-Haravan-Org-Id`.
 - Khoảng cách giữa các lần gửi lại.
+- [assumed] Đơn bán tại quầy (`pos-sale`) được trả tiền, `fulfilled` và xác thực ngay, rồi gửi `orders/create`, `orders/paid`, `orders/fulfilled`.
 - `status` mặc định của danh sách đơn là `any`; `limit` tối đa của khách và sản phẩm là 50; thứ tự mặc định là mới nhất trước.
 - `id_token` được ký HS256 bằng `appSecret`; bản thật ký bằng cặp khoá.
 - Tiệm trong giả lập lấy tên đang đặt trong menu cửa hàng.

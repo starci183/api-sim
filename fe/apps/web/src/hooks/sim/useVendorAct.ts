@@ -84,7 +84,10 @@ const personOf = (form: ActionFormState, draft: ActionDraft, role: string): Work
 const hasPicture = (draft: ActionDraft | undefined): boolean =>
     draft?.fields.some((each) => each.field.kind === "picture" && each.value !== "") === true
 
-/** One thing done at a vendor by an invented person: its form in the reader's words and its one send. */
+/**
+ * One thing done at a vendor by an invented person: its form in the reader's words and its one send. A server that names
+ * no action of the vendor leaves the form empty: there is nothing to fill in.
+ */
 export const useVendorAct = (vendor: VendorId): VendorActRead => {
     const t = useTranslations("workbench.act")
     const form = useActionForm(vendor)
@@ -121,13 +124,13 @@ export const useVendorAct = (vendor: VendorId): VendorActRead => {
     const slotOf = (): DataSlot<WorkbenchForm> => {
         if (draft !== undefined && form.actions !== undefined) return { items: formOf(draft, form.actions) }
         if (form.isFailed) return { isError: true }
-        // a server that names no action of this vendor has nothing to fill in
         return form.actions?.length === 0 ? { isEmpty: true } : { isLoading: true }
     }
     const send = async (open: ActionDraft): Promise<boolean> => {
         const { action, body } = open
         const label = words.labelOf(action)
         const outcome = await write({
+            vendor,
             run: () => {
                 setSaid(null)
                 return post.trigger({ path: action.path, body })

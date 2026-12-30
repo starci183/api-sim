@@ -51,7 +51,18 @@ const sample = (state: HaravanStore, shopId: string, now: Date): void => {
         quantity: 1,
         at: before(2),
     })
-    counter.financial_status = "paid"
+    Object.assign(counter, {
+        financial_status: "paid",
+        fulfillment_status: "fulfilled",
+        confirmed_at: counter.created_at,
+        confirmed_status: "confirmed",
+    })
+    counter.fulfillments.push({
+        id: offset + HARAVAN_IDS.fulfillment + 1,
+        order_id: counter.id,
+        status: "success",
+        created_at: counter.created_at,
+    })
     counter.transactions.push({
         id: offset + HARAVAN_IDS.transaction + 1,
         order_id: counter.id,

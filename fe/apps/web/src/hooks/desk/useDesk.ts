@@ -51,6 +51,7 @@ export const useDesk = (vendor: VendorId): DeskRead => {
         if (job.run === null) return false
         const { action, body } = job.run
         const outcome = await write({
+            vendor,
             run: () => post.trigger({ path: `/_sim/${vendor}/${action}`, body }),
             failed: t("failed", { job: job.label }),
         })

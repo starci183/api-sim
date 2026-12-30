@@ -30,6 +30,27 @@ describe("HARAVAN_ACTIONS", () => {
         expect([noOne, bad, noOrder]).toEqual(["refused", "refused", "refused"])
     })
 
+    it("hands a counter sale over at once: paid, fulfilled, verified, and said so", async () => {
+        const sim = await build()
+        const sale = JSON.stringify(await sim.act("pos-sale", {}))
+        await sim.close()
+        expect(sale).toContain('"financial_status":"paid"')
+        expect(sale).toContain('"fulfillment_status":"fulfilled"')
+        expect(sale).toContain('"confirmed_status":"confirmed"')
+        expect(sim.received.map((each) => each.headers["x-haravan-topic"])).toEqual([
+            "orders/create",
+            "orders/paid",
+            "orders/fulfilled",
+        ])
+    })
+
+    it("gives each refusal of the screen its own code", async () => {
+        const sim = await build()
+        const short = await sim.act("pos-sale", { quantity: 100 }).catch((error: unknown) => error)
+        await sim.close()
+        expect(short).toMatchObject({ code: "HARAVAN_STOCK_SHORT" })
+    })
+
     it("removes the app, after telling it", async () => {
         const sim = await build()
         await sim.act("uninstall", {})
