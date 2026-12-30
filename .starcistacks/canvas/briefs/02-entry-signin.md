@@ -1,14 +1,13 @@
-# Đăng nhập  (gallery: entry/signin, route /auth/signin)
-Mục tiêu: vào công cụ nhanh nhất có thể, bằng Google hoặc email. Lời thầy: "có gg auth".
-Thao tác: GET /auth/google?returnTo=... (có sẵn ở be, auth.controller.ts), POST /auth/login, POST /auth/signup (có sẵn).
-Dữ liệu: email mẫu an.nguyen@example.test. Câu chữ hiện có ở fe/apps/web/src/modules/i18n/messages/vi.json (app.home, app.signIn, app.emailAuth); viết lại chỗ nào dài.
-Trạng thái, mỗi cái một section ở 1440 và 390: entry/signin; entry/signin-refused (sai thông tin); entry/signin-google-failed (Google trả về nhưng không vào được; bản cài chưa bật Google thì không có nút); entry/signin-pending (đang chuyển sang Google); entry/signup (bấm là vào thẳng Tổng quan); entry/signup-taken (email đã có tài khoản).
-Lời thầy (2026-12-29): "bỏ cái xác thực mailpit đi". Không còn thư xác nhận, không còn trang gửi lại thư, xác nhận, quên và đặt lại mật khẩu. Về quên mật khẩu, thầy chốt cùng ngày: "Bỏ luôn".
-Quyền: khách. Bản cài hạn chế người đăng ký (AUTH_SIGNUP_ALLOWED) thì Google bị tắt.
-Bố cục: EntryFrame split: tranh illustrations/entry-blocks phủ nửa trái, thẻ một cột bên phải rộng vừa đọc. Trong thẻ: tiêu đề, nút Google (viền, có dấu của Google theo SocialSignIn của Grammar), chữ "hoặc", email, mật khẩu, nút chính "Đăng nhập" rộng hết cột, dưới cùng một liên kết chữ "Tạo tài khoản". Thêm một dòng nhỏ ở chân: "Đừng dùng mật khẩu bạn đang dùng nơi khác."
-Ở 390: không có tranh lớn; identity là chữ api-sim, thẻ sát lề.
-Grammar: EntryFrame (artwork, identity, footer), SocialSignIn (chỉ một provider google), Form, Input, Button, TextLink, Alert.
-Hành động chính: "Đăng nhập".
+# Đăng nhập và tạo tài khoản (gallery: entry/signin, route /auth/signin)
+
+Mục tiêu: người dùng biết mình đang vào api-sim và dùng đúng mật khẩu dành riêng cho công cụ.
+Thao tác: getSignInOptions, đăng nhập và đăng ký trực tiếp, tiếp tục với Google khi máy chủ cho phép. Giữ nguyên các đường dẫn và cách báo lỗi.
+Dữ liệu: tên tùy chọn, email, mật khẩu, trạng thái chờ, lỗi tại ô hoặc lỗi chung. Không có danh sách.
+Trạng thái: giữ cả sáu trạng thái cũ, ở hai chiều rộng. Đăng nhập và đăng ký thường không có Google khi tắt. Giữ các mẫu Google khi có nhà cung cấp.
+Quyền: khách, theo lựa chọn đăng ký của máy chủ.
+Bố cục: EntryFrame split, tranh khối xanh trái, ngay dưới là logo kèm api-sim và dòng “Công cụ test API và webhook” trong intro. Điện thoại chỉ có logo kèm tên trong identity ngay trên thẻ. Không đặt logo trong tools. Thẻ trắng formCompact với tiêu đề, Google nếu bật, lỗi, Form một cột. Nền ô dùng --fill, không bóng. Đặt “Dùng mật khẩu riêng cho api-sim.” dưới ô mật khẩu. Khi đăng ký dùng “Ít nhất 8 ký tự. Dùng mật khẩu riêng cho api-sim.”. Không lặp ở chân trang. Nút chính toàn chiều rộng, câu đổi trang và liên kết bên dưới, cùng cỡ chữ. Không thêm đường dẫn khôi phục.
+Grammar: EntryFrame, Illustration, SurfaceCard, Heading, SocialSignIn, Alert, Form, Input description, Button, Text, Link.
+Hành động chính: Đăng nhập hoặc Tạo tài khoản theo trang.
 Lọc: không có.
-Việc đổi: thêm Google; bỏ ba liên kết xếp dọc.
-Xung đột: không. Không trang nào có dải cảnh báo; thẻ xin quyền tự nói nó là giả lập, theo luật 1, mục 7 của docs/guide/content/vi/plan.md.
+Việc đổi: đưa hướng dẫn về đúng ô và giữ nhận diện cạnh phần người đọc thấy trên từng thiết bị.
+Xung đột: khi máy chủ tắt Google, chỉ có biểu mẫu email.
