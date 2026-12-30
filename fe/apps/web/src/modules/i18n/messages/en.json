@@ -1953,7 +1953,8 @@
       "openDesk": "People and jobs",
       "shape": "Screen size",
       "desktop": "Desktop",
-      "phone": "Phone"
+      "phone": "Phone",
+      "openJobs": "Other jobs"
     },
     "quick": {
       "zalo": {
@@ -2133,6 +2134,12 @@
           "handle": {
             "title": "Username",
             "hint": "Ends in bot"
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Organization name",
+            "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter."
           }
         }
       },

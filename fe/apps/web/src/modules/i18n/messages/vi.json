@@ -1953,7 +1953,8 @@
       "openDesk": "Vai và việc",
       "shape": "Kiểu màn hình",
       "desktop": "Máy tính",
-      "phone": "Điện thoại"
+      "phone": "Điện thoại",
+      "openJobs": "Việc khác"
     },
     "quick": {
       "zalo": {
@@ -2133,6 +2134,12 @@
           "handle": {
             "title": "Tên người dùng",
             "hint": "Kết thúc bằng bot"
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Tên tổ chức",
+            "refusal": "Tên tổ chức dài 3 đến 40 chữ thường và chữ số, ký tự đầu là chữ."
           }
         }
       },
