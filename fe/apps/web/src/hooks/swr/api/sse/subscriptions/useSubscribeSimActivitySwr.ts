@@ -16,7 +16,6 @@ import { GET_SIM_SHOPS_SWR_KEY } from "../../rest/queries/useGetSimShopsSwr"
 import { GET_SIM_STORY_RUNS_SWR_KEY } from "../../rest/queries/useGetSimStoryRunsSwr"
 import { GET_SIM_VENDOR_VIEW_SWR_KEY } from "../../rest/queries/useGetSimVendorViewSwr"
 import { GET_SIM_VENDORS_SWR_KEY } from "../../rest/queries/useGetSimVendorsSwr"
-import { GET_SIM_VIEWS_SWR_KEY } from "../../rest/queries/useGetSimViewsSwr"
 
 /** The cache key of this subscription. */
 export const SUBSCRIBE_SIM_ACTIVITY_SWR_KEY = "SUBSCRIBE_SIM_ACTIVITY_SWR_KEY"
@@ -34,19 +33,16 @@ const ALL_READS: ReadonlySet<string> = new Set([
     GET_SIM_STORY_RUNS_SWR_KEY,
     GET_SIM_VENDOR_VIEW_SWR_KEY,
     GET_SIM_VENDORS_SWR_KEY,
-    GET_SIM_VIEWS_SWR_KEY,
 ])
-
-const VIEWS = [GET_SIM_VENDOR_VIEW_SWR_KEY, GET_SIM_VIEWS_SWR_KEY]
 
 /** The reads each push makes old. */
 const STALE_READS: Readonly<Record<SimulationPushType, ReadonlySet<string>>> = {
     call: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_CONSENT_SWR_KEY]),
-    delivery: new Set([GET_SIM_LOG_SWR_KEY, ...VIEWS]),
-    state: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_CONSENT_SWR_KEY, ...VIEWS]),
+    delivery: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_VENDOR_VIEW_SWR_KEY]),
+    state: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_CONSENT_SWR_KEY, GET_SIM_VENDOR_VIEW_SWR_KEY]),
     scenario: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_STORY_RUNS_SWR_KEY]),
-    clock: new Set([GET_SIM_CLOCK_SWR_KEY, GET_SIM_LOG_SWR_KEY, ...VIEWS]),
-    settings: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_VENDORS_SWR_KEY, ...VIEWS]),
+    clock: new Set([GET_SIM_CLOCK_SWR_KEY, GET_SIM_LOG_SWR_KEY, GET_SIM_VENDOR_VIEW_SWR_KEY]),
+    settings: new Set([GET_SIM_LOG_SWR_KEY, GET_SIM_VENDORS_SWR_KEY, GET_SIM_VENDOR_VIEW_SWR_KEY]),
     shops: ALL_READS,
 }
 
@@ -60,7 +56,6 @@ interface KeyPlace {
 const PLACES: Readonly<Record<string, KeyPlace>> = {
     [GET_SIM_LOG_SWR_KEY]: { vendor: 1, shop: 5 },
     [GET_SIM_VENDOR_VIEW_SWR_KEY]: { vendor: 1, shop: 2 },
-    [GET_SIM_VIEWS_SWR_KEY]: { vendor: 1, shop: 2 },
     [GET_SIM_CONSENT_SWR_KEY]: { vendor: 1, shop: 2 },
     [GET_SIM_VENDORS_SWR_KEY]: { shop: 1 },
     [GET_SIM_STORY_RUNS_SWR_KEY]: { shop: 1 },
@@ -71,7 +66,7 @@ const partsOf = (key: unknown): ReadonlyArray<string> => (Array.isArray(key) ? k
 
 /** True unless both name one and it is another: a part left empty, or `all`, means every one. */
 const isSame = (part: string | undefined, named: string): boolean =>
-    named === "" || part === undefined || part === "" || part === "all" || part.split(",").includes(named)
+    named === "" || part === undefined || part === "" || part === "all" || part === named
 
 /** True for a read that the push has made old. */
 const isStale = (key: Arguments, push: SimulationPush): boolean => {
