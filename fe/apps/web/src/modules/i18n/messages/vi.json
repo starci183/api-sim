@@ -2436,6 +2436,18 @@
                         "title": "Tên người dùng",
                         "hint": "Kết thúc bằng bot"
                     }
+                },
+                "trip": {
+                    "hotelId": {
+                        "title": "Mã khách sạn",
+                        "refusal": "Mã khách sạn gồm 3 đến 20 chữ in hoa, chữ số hoặc dấu gạch ngang."
+                    }
+                },
+                "traveloka": {
+                    "hotelId": {
+                        "title": "Mã khách sạn",
+                        "refusal": "Mã khách sạn gồm 3 đến 20 chữ in hoa, chữ số hoặc dấu gạch ngang."
+                    }
                 }
             },
             "change": "Đổi",
