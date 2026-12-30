@@ -3,6 +3,11 @@
 {"data":{},"findings":[],"hash":"5cfc89893c9edba711ea8752c98d4177a43c42c65460d46a3729b0b2f05a2501","path":".starcistacks/dev/app/infra/compose/compose.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"18aa088198160a445ae62d105149cee7ad88e78a8a8543f849e804cab96e54a8","path":".starcistacks/dev/app/infra/compose/local.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"dbfe8768900ed81c1d004dad49d95c6ae9353e038e4dd7862b1c2b594c272f28","path":".starcistacks/dev/app/runtime/env/KEYS.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"d297333ee1ddd7cc4ceda9ff8cb9a9366473d2ffd3cea0cb3bb23786bb80a217","path":".starcistacks/dev/app/README.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"0db2e55165addd6888e101b080823776e3ea42b0af6b227bf6b68821c8565fa4","path":".starcistacks/dev/app/environment.json","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"5cfc89893c9edba711ea8752c98d4177a43c42c65460d46a3729b0b2f05a2501","path":".starcistacks/dev/app/infra/compose/compose.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"18aa088198160a445ae62d105149cee7ad88e78a8a8543f849e804cab96e54a8","path":".starcistacks/dev/app/infra/compose/local.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e1494f68d3f4a8a6bb6196e7c0c8cc3986a3bf8a732baab0ca2a3e6395860de9","path":".starcistacks/dev/app/runtime/env/KEYS.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"eb65b144b57c4a3c76c2082f6871f2dd4085262d696d4b4d461e57d84054dbff","path":".starcistacks/dev/app/secrets/.gitkeep","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"fa1f66aced388ba0136226d2f5bf5392b2e0b27f1e8e1107148b537229ecc784","path":".starcistacks/dev/app/seeds/data/.gitkeep","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"fa1f66aced388ba0136226d2f5bf5392b2e0b27f1e8e1107148b537229ecc784","path":".starcistacks/dev/app/seeds/files/.gitkeep","step":"file-rules","under":"268530574616a3da"}

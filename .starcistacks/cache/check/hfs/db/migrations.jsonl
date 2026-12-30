@@ -6,3 +6,10 @@
 {"findings":[],"hash":"9ea9837a4b778f10fe235a19c3aa2ebaca5a9680653be1027ea28aeabe1a8acc","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"5f8027eb2905c386fa9d84eec34fd70746d85a0da0e82275e9555af83ce18262","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"file-rules","under":"268530574616a3da"}
 {"findings":[],"hash":"cd0b45a006c3e30cb6a6e751699a09ee8e3aae903cc2879dbf7cc091b3e03758","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"findings":[],"hash":"ca9b53e12a797574ce24a68e2a613b5c25b43519dac3bbd4e8dba49ae104f558","path":"db/migrations/core/20261229024038_baseline.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"047ea24ef1b744f8b1e290660f5816ee97d63735a34f5be9dec23c6cd578d249","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"4b4f6a6b610f288ef1454d02c07b1cd3e961b12cfd3a232b6b4800442510c528","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"b7accc228283122ca57aed0313db27110aaac2b8dce818aca77e96cf71dfc222","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"1547c0d9e384038a31e2ca0bd37374ce456a05c45cffc9b6aea217864f781485","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"5f8027eb2905c386fa9d84eec34fd70746d85a0da0e82275e9555af83ce18262","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"d770e8f29c4d2c9c4984d336a1168721cac1fac562085ff40e03781ece959bb6","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
