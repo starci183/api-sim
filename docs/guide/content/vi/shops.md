@@ -31,7 +31,7 @@ curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/shops 
   -H 'content-type: application/json' -d '{"name":"Tiệm Mây Trắng"}'
 # những gì cửa hàng hiện ở Zalo; id nằm trong câu trả lời ở trên
 curl -H "Authorization: Bearer $TOKEN" -X PATCH http://127.0.0.1:4901/_sim/shops/<id> \
-  -H 'content-type: application/json' -d '{"zalo":{"description":"Bánh nướng mỗi sáng.","verified":true}}'
+  -H 'content-type: application/json' -d '{"places":{"zalo":{"description":"Bánh nướng mỗi sáng.","verified":true}}}'
 # khoá và địa chỉ webhook của cửa hàng
 curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/state/zalo?shop=<id>"
 curl -H "Authorization: Bearer $TOKEN" -X PUT "http://127.0.0.1:4901/_sim/app/zalo?shop=<id>" \
@@ -40,9 +40,15 @@ curl -H "Authorization: Bearer $TOKEN" -X PUT "http://127.0.0.1:4901/_sim/app/za
 
 Lệnh điều khiển không ghi `shop` thì hiểu là cửa hàng đầu tiên trong `GET /_sim/shops`. Ở SePay, `&account=<id tài khoản>` chỉ một tài khoản ngân hàng. Danh sách đủ nằm ở [API điều khiển](./control-api.md#cửa-hàng).
 
-Các nơi gồm `facebook` (kèm Instagram), `zalo`, `tiktok`, `google`, `telegram`; mỗi nơi nhận `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified` và `handle`. API của hãng chỉ trả những trường mà API thật có.
+Cửa hàng giữ tài khoản ở mỗi hãng trong `places.<mã hãng>`: tên, những gì hãng đó cho khách thấy, và trong `fields` là cách hãng gọi tài khoản, như tên trong đường dẫn, mã khách sạn hay tên miền của cửa hàng. Trang Facebook cùng tài khoản Instagram của nó là `meta`. `accountForm` trong `GET /_sim/vendors` cho biết mỗi hãng có những mục nào; hãng không có thì là `null`. Giá trị ban đầu được tạo từ `id` của cửa hàng, đặt lại dữ liệu vẫn giữ những gì bạn đã sửa, và tệp dữ liệu cũng có `places` như vậy trong từng cửa hàng. Khoá mà hãng không có sẽ bị từ chối.
 
-Hãng được thêm về sau giữ tài khoản của cửa hàng trong `places.<mã hãng>`: tên, những gì hãng đó cho khách thấy, và trong `fields` là cách hãng gọi tài khoản, như mã khách sạn hay tên miền của cửa hàng. `accountForm` trong `GET /_sim/vendors` cho biết mỗi hãng có những mục nào; hãng không có thì là `null`. Giá trị ban đầu được tạo từ `id` của cửa hàng, đặt lại dữ liệu vẫn giữ những gì bạn đã sửa, và tệp dữ liệu cũng có `places` như vậy trong từng cửa hàng.
+| Hãng       | Những gì khách thấy                                                                                            | Trong `fields` |
+| ---------- | -------------------------------------------------------------------------------------------------------------- | -------------- |
+| `meta`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified`        | `handle`       |
+| `zalo`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `followers`, `verified`                            |                |
+| `tiktok`   | `name`, `logo`, `description`, `followers`, `verified`                                                         | `handle`       |
+| `google`   | `name`, `logo`, `cover`, `kind`, `description`, `phone`, `address`                                             |                |
+| `telegram` | `name`, `logo`, `description`, `greeting`                                                                      | `handle`       |
 
 Có mục là bí mật (`isSecret` trong `accountForm`), ví dụ API Key Secret của một phần mềm đặt phòng. Bạn đặt nó như mọi mục khác, gửi chuỗi rỗng thì xóa, nhưng không nơi nào cho xem lại: cửa hàng chỉ cho biết trong `secrets` là đã đặt hay chưa, nhật ký và tệp tải về đều không có nó. Giá trị nằm trong thư mục dữ liệu của api-sim và không được mã hóa, giống mọi khóa khác ở đây, nên hãy ưu tiên khóa thử hơn khóa thật.
 
@@ -65,7 +71,9 @@ Một tệp JSON mô tả trọn dữ liệu: cửa hàng, hồ sơ, bài viết
       "name": "Tiệm Mẫu",
       "kind": "Đồ thủ công",
       "followers": 1280,
-      "facebook": { "handle": "tiem.mau", "greeting": "Tiệm Mẫu chào bạn, bạn cần gì ạ?" },
+      "places": {
+        "meta": { "greeting": "Tiệm Mẫu chào bạn, bạn cần gì ạ?", "fields": { "handle": "tiem.mau" } }
+      },
       "bankAccounts": [{ "bank": "Vietcombank", "number": "0000111122", "balance": 5000000 }],
       "posts": [
         {

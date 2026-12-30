@@ -32,7 +32,7 @@ Lời gọi về một hãng nhận thêm `?shop=<id>`, và ở SePay thêm `&ac
 | Phương thức và đường dẫn  | Thân hoặc tham số                                                                    | Tác dụng                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
 | `GET /_sim/shops`         | `only`                                                                               | Các cửa hàng, cửa hàng đầu tiên đứng trước; có `only` thì chỉ cửa hàng đó         |
-| `POST /_sim/shops`        | `{"name", "facebook"?, "zalo"?, "tiktok"?, "google"?, "telegram"?, "places"?, "bankAccounts"?}` | Thêm cửa hàng, tối đa 10                                                          |
+| `POST /_sim/shops`        | `{"name", "places"?, "bankAccounts"?}` | Thêm cửa hàng, tối đa 10                                                          |
 | `PATCH /_sim/shops/<id>`  | như trên, trường nào cũng không bắt buộc                                             | Chỉ đổi trường được gửi. `bankAccounts` là cả danh sách                           |
 | `DELETE /_sim/shops/<id>` |                                                                                      | Xoá cửa hàng cùng dữ liệu và khoá (phải còn ít nhất một)                          |
 | `GET /_sim/pictures/<id>` |                                                                                      | Ảnh có id nằm ở `logo` hoặc `cover` (không cần token: ai có địa chỉ đều xem được; id là ngẫu nhiên)                                               |

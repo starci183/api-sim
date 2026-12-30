@@ -31,7 +31,7 @@ curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/shops 
   -H 'content-type: application/json' -d '{"name":"Tiệm Mây Trắng"}'
 # what it shows at Zalo; the answer above gave the id
 curl -H "Authorization: Bearer $TOKEN" -X PATCH http://127.0.0.1:4901/_sim/shops/<id> \
-  -H 'content-type: application/json' -d '{"zalo":{"description":"Bánh nướng mỗi sáng.","verified":true}}'
+  -H 'content-type: application/json' -d '{"places":{"zalo":{"description":"Bánh nướng mỗi sáng.","verified":true}}}'
 # its keys and its webhook address
 curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:4901/_sim/state/zalo?shop=<id>"
 curl -H "Authorization: Bearer $TOKEN" -X PUT "http://127.0.0.1:4901/_sim/app/zalo?shop=<id>" \
@@ -40,9 +40,15 @@ curl -H "Authorization: Bearer $TOKEN" -X PUT "http://127.0.0.1:4901/_sim/app/za
 
 A control call without `shop` means the first shop of `GET /_sim/shops`. At SePay `&account=<bank account id>` names a bank account. All calls are in the [control API](./control-api.md#shops).
 
-The places are `facebook` (with Instagram), `zalo`, `tiktok`, `google`, `telegram`; each takes `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified` and `handle`. Only what the vendor's real API has appears in its answers.
+A shop keeps its account at a vendor under `places.<vendor id>`: a name, what that vendor shows of a shop, and in `fields` what it calls the account, such as a name in links, a property id or a shop domain. The Facebook Page and its Instagram account are `meta`. `accountForm` in `GET /_sim/vendors` says which of these a vendor has; it is `null` for a vendor without one. The first values are made from the shop's id, a reset keeps what you set, and the world file has the same `places` in each shop. A key a vendor does not have is refused.
 
-A vendor added later keeps the shop's account under `places.<vendor id>` instead: a name, what that vendor shows of a shop, and in `fields` what it calls the account, such as a property id or a shop domain. `accountForm` in `GET /_sim/vendors` says which of these a vendor has; it is `null` for a vendor without one. The first values are made from the shop's id, a reset keeps what you set, and the world file has the same `places` in each shop.
+| Vendor     | What it shows                                                                                                  | In `fields` |
+| ---------- | -------------------------------------------------------------------------------------------------------------- | ----------- |
+| `meta`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified`        | `handle`    |
+| `zalo`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `followers`, `verified`                            |             |
+| `tiktok`   | `name`, `logo`, `description`, `followers`, `verified`                                                         | `handle`    |
+| `google`   | `name`, `logo`, `cover`, `kind`, `description`, `phone`, `address`                                             |             |
+| `telegram` | `name`, `logo`, `description`, `greeting`                                                                      | `handle`    |
 
 Some of these fields are secrets (`isSecret` in `accountForm`), such as the API key secret of a booking system. You set one like any other field and an empty text takes it away, but nothing shows it again: the shop only says under `secrets` whether it is set, and neither the log nor a saved file holds it. It stands unencrypted in api-sim's data folder, as every key here does, so prefer a test key to a real one.
 
@@ -65,7 +71,9 @@ One JSON file describes a whole world: shops, people, old posts, comments, conve
       "name": "Tiệm Mẫu",
       "kind": "Đồ thủ công",
       "followers": 1280,
-      "facebook": { "handle": "tiem.mau", "greeting": "Tiệm Mẫu chào bạn, bạn cần gì ạ?" },
+      "places": {
+        "meta": { "greeting": "Tiệm Mẫu chào bạn, bạn cần gì ạ?", "fields": { "handle": "tiem.mau" } }
+      },
       "bankAccounts": [{ "bank": "Vietcombank", "number": "0000111122", "balance": 5000000 }],
       "posts": [
         {
