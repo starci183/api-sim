@@ -1,3 +1,5 @@
+import { mkdtempSync } from "node:fs"
+import { join } from "node:path"
 import type { DynamicModule } from "@nestjs/common"
 import { generateTestKeyPair } from "@starci/auth/testing"
 import type { WorldWiring } from "@starci/test-world"
@@ -18,6 +20,10 @@ export const INVITED = "invited@e2e.test"
 /** The addresses that may come in where a spec resolves the capabilities without an app: enough to hold the list against both kinds of sign-in. */
 export const LISTED: ReadonlyArray<string> = ["victim@e2e.test", "half@e2e.test", "keys@e2e.test"]
 
+/** An empty folder for the simulator's data at each boot: the run's folder outlives a spec file, and the next one would read its shops. */
+const freshDataDir = (w: WorldWiring, app: string): string =>
+    mkdtempSync(join(w.directory(`simulator-${app}`), "boot-"))
+
 /** The settings of one api over the services of the run; a spec that boots no app gives the place its address would have. */
 const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptions => {
     const { url, port } = w.apps[app] ?? { url: `http://${app}.e2e.test`, port: 0 }
@@ -37,7 +43,7 @@ const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptio
             STORAGE_ACCESS_KEY_ID: w.minio.accessKey,
             STORAGE_SECRET_ACCESS_KEY: w.minio.secretKey,
             SIM_VENDOR_BASE_PORT: "0",
-            SIM_DATA_DIR: w.directory(`simulator-${app}`),
+            SIM_DATA_DIR: freshDataDir(w, app),
         }),
     )
 }
