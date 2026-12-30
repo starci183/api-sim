@@ -205,6 +205,7 @@
     --site-phone-side: 18px;
     --site-phone-top: 15px;
     --site-desk-top: 48px;
+    --site-desk-foot: 28px;
 }
 
 .site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="phone"]) .site-stage__phone {
