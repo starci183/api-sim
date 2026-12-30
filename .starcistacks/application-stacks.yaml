@@ -354,9 +354,16 @@ environments:
     # Swarm secret by its content and grants it (deploy.secrets.grants), so none is declared by hand here.
     secrets: []
     # What `starci app stack` deploys (verbs: prepare, deploy, verify, rollback); names and shapes only, never a value.
-    # Add a backup block (digest-pinned tar helper image) once the stateful volumes are provisioned.
+    # `backup` names where the server keeps its encrypted archives: the database dump a deploy with a migration takes first (`db/` below `dir`), and the
+    # volume archives `starci app stack backup` makes when somebody runs it (a deploy makes none). The folder lies under releasesBase, which the deploy user owns.
     deploy:
       stack: api-sim-prod-app
+      backup:
+        # The helper `tar` runs in: the database's own pinned image.
+        image: ghcr.io/starci183/postgresql:17.11-starci.2@sha256:237841989904e76ef9bf6929696d7a08563646ba28ec4948d544ac148e086f1e
+        dir: /srv/api-sim-prod-app/backups
+        volumes:
+          - {name: storage, volume: api-sim-prod-app-storage-data}
       remote:
         host: vps
         releasesBase: /srv/api-sim-prod-app
