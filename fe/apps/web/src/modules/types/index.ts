@@ -129,7 +129,6 @@ export type {
     SetupGroup,
     SetupRow,
     Shop,
-    ShopAccount,
     ShopBankAccount,
     ShopBankAccountChange,
     ShopChange,
