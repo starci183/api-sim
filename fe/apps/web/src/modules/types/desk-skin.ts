@@ -47,6 +47,10 @@ export interface DeskSkinView {
     readonly newRowIds: ReadonlyArray<string>
     readonly isPending: boolean
     readonly failed: DeskFailure | null
+    /** The simulated moment; undefined before it is read. */
+    readonly moment: string | undefined
+    /** What the skin keeps from one screen to the next, by name. */
+    readonly kept: Readonly<Record<string, string>>
 }
 
 /** What a screen of a skin reports. */
@@ -69,6 +73,8 @@ export interface DeskSkinActions {
     /** Opens a page of the skin, or `list`. */
     readonly go: (pageId: string) => void
     readonly back: () => void
+    /** Keeps a value under a name for the other screens of the skin. */
+    readonly keep: (name: string, value: string) => void
 }
 
 /** Props for one screen of a skin. */

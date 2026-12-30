@@ -192,6 +192,16 @@ export type {
     ZaloTrayView,
 } from "./zalo-phone"
 export type { DeskData, DeskJob, DeskKind, DeskReader, DeskRow, DeskWords } from "./desk"
+export type {
+    BookingProperty,
+    BookingRawMessage,
+    BookingRawReservation,
+    BookingStateData,
+    BookingStateMessage,
+    BookingStateReservation,
+    BookingStateReview,
+    BookingStateStatus,
+} from "./desk-booking"
 export type { DynamicsStateData, DynamicsStateRow } from "./desk-dynamics365"
 export type {
     DeskFailure,

@@ -41,7 +41,7 @@ When your app opens a vendor's sign-in page, it gets a simulated permission page
 
 Every name, phone number, email (`@example.test`), account number and transaction is invented. Never enter a real key or customer data here.
 
-SePay, Meta, Google, TikTok, Zalo and Telegram are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
+SePay, Meta, Google, TikTok, Zalo, Telegram and Booking.com are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
 
 ## Licence
 
@@ -52,5 +52,5 @@ SePay, Meta, Google, TikTok, Zalo and Telegram are names of their owners. So are
 1. [Run it locally](./start.md)
 2. [Point your app at it](./connect.md)
 3. [Webhooks](./webhooks.md) and [modes](./modes.md)
-4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Dynamics 365](./vendors/dynamics365.md)
+4. Vendor pages: [SePay](./vendors/sepay.md), [Meta](./vendors/facebook.md), [Google](./vendors/google.md), [TikTok](./vendors/tiktok.md), [Zalo](./vendors/zalo.md), [Booking.com](./vendors/booking.md), [Dynamics 365](./vendors/dynamics365.md)
 5. [Plan](./plan.md)

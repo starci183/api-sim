@@ -68,6 +68,7 @@ export const factsOf = (body: string, headers: SimulationHeaders): WebhookFacts 
     return {
         text: first(read, [
             ["content"],
+            ["payload", "content"],
             ["message", "text"],
             ["message", "caption"],
             ["callback_query", "data"],

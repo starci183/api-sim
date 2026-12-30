@@ -12,6 +12,7 @@ import { McpModule } from "@modules/domain/mcp"
 import { META_SCENARIOS } from "@modules/domain/meta"
 import { LivenessModule } from "@modules/domain/liveness"
 import { ScenariosModule } from "@modules/domain/scenarios"
+import { BOOKING_SCENARIOS } from "@modules/domain/booking"
 import { SEPAY_SCENARIOS } from "@modules/domain/sepay"
 import { SignupAccessModule, SignupAdmissionService, type SignupAccessOptions } from "@modules/domain/signup-access"
 import { TELEGRAM_SCENARIOS } from "@modules/domain/telegram"
@@ -43,6 +44,7 @@ export const domainModules = (
             TELEGRAM_SCENARIOS,
             GOOGLE_SCENARIOS,
             TIKTOK_SCENARIOS,
+            BOOKING_SCENARIOS,
             DYNAMICS365_SCENARIOS,
             CROSS_VENDOR_SCENARIOS,
         ],

@@ -55,6 +55,8 @@ const STORY_PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     google: <GooglePlacePhone />,
     tiktok: <TikTokPhone />,
     dynamics365: <DeskStage vendor="dynamics365" isInPhone />,
+    booking: <DeskStage vendor="booking" usesPlayed isInPhone />,
+    "booking-guest": <DeskStage vendor="booking" start="guest" usesPlayed isInPhone />,
 }
 
 /** Every vendor's phone with invented talk in it, and the way to play it. It is open to everyone and stands in no menu; a reader with a session also finds every demo story over the phones, and the one that plays beside its phone and what the app received. */

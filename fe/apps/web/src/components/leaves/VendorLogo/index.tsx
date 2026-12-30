@@ -8,6 +8,7 @@ import {
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { VendorId } from "@/modules/config"
+import { BOOKING_MARK } from "./booking"
 import { DYNAMICS_ICON_PATH } from "@/modules/routes"
 
 /** One logo as plain data. */
@@ -84,6 +85,7 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    booking: { viewBox: "0 0 24 24", mark: <image href={BOOKING_MARK} width="24" height="24" /> },
     // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
     // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
     dynamics365: { viewBox: "0 0 96 96", mark: <image href={DYNAMICS_ICON_PATH} width="96" height="96" /> },
@@ -119,6 +121,7 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
+    booking: (icon) => <VendorLogo vendor="booking" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
     dynamics365: (icon) => <VendorLogo vendor="dynamics365" size={ICON_SIZE} icon={icon} />,
 }

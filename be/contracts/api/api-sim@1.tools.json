@@ -42,7 +42,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or dynamics365."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram, dynamics365 or booking."
                     },
                     "shop": {
                         "description": "A shop id from list_shops; the first shop when absent.",
@@ -220,7 +220,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or dynamics365."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram, dynamics365 or booking."
                     },
                     "shop": {
                         "description": "A shop id from list_shops; the first shop when absent.",
@@ -276,7 +276,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or dynamics365."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram, dynamics365 or booking."
                     },
                     "shop": {
                         "description": "A shop id from list_shops; the first shop when absent.",
@@ -351,7 +351,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or dynamics365."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram, dynamics365 or booking."
                     },
                     "shop": {
                         "description": "A shop id from list_shops; the first shop when absent.",
@@ -416,7 +416,7 @@
                     "vendor": {
                         "type": "string",
                         "maxLength": 60,
-                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram or dynamics365."
+                        "description": "The vendor id: sepay, meta, google, tiktok, zalo, telegram, dynamics365 or booking."
                     },
                     "shop": {
                         "description": "A shop id from list_shops; the first shop when absent.",

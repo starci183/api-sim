@@ -1,6 +1,6 @@
 import type { VendorId } from "./vendors"
 
-/** The name on each tab: short, so the six stand on one strip. A name is never a translation. */
+/** The name on each tab: short, so they all stand on one strip. A name is never a translation. */
 export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     sepay: "SePay",
     meta: "Facebook",
@@ -8,6 +8,7 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    booking: "Booking",
     dynamics365: "Dynamics 365",
 }
 
@@ -68,6 +69,15 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '  "message": {',
         '    "from": { "id": 2410…, "is_bot": false },',
         '    "text": "Xin chao"',
+        "  } }",
+    ],
+    booking: [
+        "authorization: Bearer eyJ…",
+        "{",
+        '  "metadata": { "type": "MESSAGING_API_NEW_MESSAGE" },',
+        '  "payload": {',
+        '    "content": "Xin chao",',
+        '    "conversation": { "conversation_reference": "4100…" }',
         "  } }",
     ],
     dynamics365: [

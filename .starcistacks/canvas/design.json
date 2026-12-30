@@ -38,6 +38,8 @@
         "vendor/workbench": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "vendor/workbench-zalo": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "vendor/workbench-meta": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
+"vendor/workbench-booking": { "status": "drafted" },
+"vendor/preview-booking": { "status": "drafted" },
         "vendor/workbench-no-webhook": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "vendor/workbench-failed": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "vendor/workbench-editing": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },

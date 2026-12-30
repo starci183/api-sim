@@ -7,6 +7,7 @@ import { mock } from "@starci/jest-preset"
 import { simulationProviders, startModule } from "./simulation-harness.builder"
 import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
 import { GOOGLE_SCENARIOS, GOOGLE_VENDOR } from "@modules/domain/google"
+import { BOOKING_SCENARIOS, BOOKING_VENDOR } from "@modules/domain/booking"
 import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_SCENARIOS, META_VENDOR } from "@modules/domain/meta"
 import { ScenariosModule, type ScenarioBook } from "@modules/domain/scenarios"
@@ -27,6 +28,7 @@ export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
     TIKTOK_VENDOR,
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
+    BOOKING_VENDOR,
 ]
 
 /** The demo stories of each. */
@@ -37,6 +39,7 @@ const MCP_BOOKS: ReadonlyArray<ScenarioBook> = [
     TIKTOK_SCENARIOS,
     ZALO_SCENARIOS,
     TELEGRAM_SCENARIOS,
+    BOOKING_SCENARIOS,
     CROSS_VENDOR_SCENARIOS,
 ]
 

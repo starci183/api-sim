@@ -38,6 +38,7 @@ component_management:
       name: api
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/booking/**"
         - "be/src/modules/domain/cross-vendor-scenarios/**"
         - "be/src/modules/domain/dynamics365/**"
         - "be/src/modules/domain/google/**"
@@ -64,6 +65,7 @@ component_management:
       name: tier-b
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/booking/**"
         - "be/src/modules/domain/cross-vendor-scenarios/**"
         - "be/src/modules/domain/dynamics365/**"
         - "be/src/modules/domain/google/**"
@@ -98,6 +100,7 @@ component_management:
         - "be/src/modules/platform/sim-activity/**"
         - "be/src/modules/platform/simulation/**"
         - "be/src/modules/platform/simulation-vendor/**"
+        - "be/src/modules/platform/xml/**"
       statuses:
         - type: project
           target: 75%
