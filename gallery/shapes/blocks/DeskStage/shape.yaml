@@ -31,6 +31,7 @@ parts:
     actions: [Perform action]
     component: Section
     pick: "button.choose.role:text"
+    why: A titled section groups the available action buttons for the open record.
 shapes:
   window:
     title: Staff view in a browser window

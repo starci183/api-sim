@@ -11,6 +11,7 @@ parts:
     actions: [Select row]
     component: ListBox
     pick: "list-table.choose.role:list"
+    why: A single-select listbox lets readers choose which event details to show.
   chosen:
     title: Selected row
     actions: [Resend, View contents]

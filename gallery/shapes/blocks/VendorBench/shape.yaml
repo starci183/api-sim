@@ -19,6 +19,7 @@ parts:
     title: Try it and Settings
     component: Page
     pick: "tabs.choose.role:panels"
+    why: The Page header keeps the Try it and Settings tabs with the vendor name above the selected panel.
 shapes:
   page:
     title: Loaded

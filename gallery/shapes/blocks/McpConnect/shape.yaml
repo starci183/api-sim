@@ -46,6 +46,7 @@ parts:
       actions: [Expand],
       component: Disclosure,
       pick: "section.choose.body:support",
+      why: A single disclosure shows the tool count when collapsed and all tool descriptions when expanded.,
     }
   first-run:
     {

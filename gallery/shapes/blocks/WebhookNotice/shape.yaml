@@ -16,6 +16,7 @@ parts:
     actions: [Save address]
     component: Form
     pick: "text-field.choose.role:line"
+    why: The Form groups the address Input with the Save action so the reader can submit the address in place.
 shapes:
   missing:
     title: Not configured

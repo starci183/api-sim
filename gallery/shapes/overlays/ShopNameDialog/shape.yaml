@@ -11,6 +11,7 @@ parts:
     actions: [Save]
     component: Form
     pick: "dialog-drawer.choose.role:short"
+    why: The dialog contains a form that submits the store name and displays field validation.
 shapes:
   name:
     title: Expanded

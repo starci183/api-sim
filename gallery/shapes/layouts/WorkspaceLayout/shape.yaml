@@ -15,6 +15,7 @@ parts:
     title: Top bar
     component: TopBar
     pick: "identity-mark.choose.role:brand"
+    why: The TopBar groups the wide brand link with shop and account controls and can show the current page title on phones.
   navigation:
     title: Sidebar on wide screens
     component: Sidebar

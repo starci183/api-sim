@@ -15,6 +15,7 @@ parts:
     title: Application top bar
     component: TopBar
     pick: "identity-mark.choose.role:brand"
+    why: The signed-in TopBar keeps the wide brand link alongside the usual shop and account controls on a missing page.
   navigation:
     title: Wide sidebar without an active item
     component: Sidebar

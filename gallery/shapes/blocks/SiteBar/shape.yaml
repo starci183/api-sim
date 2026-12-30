@@ -27,10 +27,12 @@ parts:
     actions: [Open current user menu]
     component: Popover
     pick: "menu.choose.placement:account"
+    why: The popover anchors the account panel to the identity control and hosts the language selector and account actions.
   page-name:
     title: Page title on phones
     component: Heading
     pick: "page-header.choose.head:page"
+    why: A level-one heading presents the current page title in the phone top bar.
   nav:
     title: Page navigation
     place: omitted

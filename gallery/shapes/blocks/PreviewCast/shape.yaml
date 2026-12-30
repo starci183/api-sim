@@ -11,6 +11,7 @@ parts:
     actions: [Choose an identity, Act as Page owner]
     component: ListBox
     pick: "list-table.choose.role:list"
+    why: A single-select listbox lets readers switch the active identity.
   quick:
     title: Quick replies
     actions: [Send preset message]

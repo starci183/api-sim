@@ -11,6 +11,7 @@ parts:
     actions: [Toggle, Save]
     component: Switch
     pick: "dialog-drawer.choose.role:short"
+    why: A switch inside the dialog lets the reader include or exclude keys before saving.
 shapes:
   keys:
     title: Expanded

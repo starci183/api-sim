@@ -11,6 +11,7 @@ parts:
     actions: [Switch type, Open record, Perform available action]
     component: Accordion
     pick: "list-table.choose.role:list"
+    why: The Accordion shows each record's status at a glance and expands its details and actions in place.
   refused:
     title: Vendor rejected the action
     component: Alert

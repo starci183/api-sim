@@ -11,16 +11,19 @@ parts:
     actions: [Switch identity]
     component: ListBox
     pick: "menu.choose.placement:account"
+    why: The popover shows the current test identity alongside a list of links for switching identities and opening docs.
   tools:
     title: Documentation and language
     actions: [Open docs, Change language]
     component: Tabs
     pick: "menu.choose.placement:account"
+    why: Tabs show the active language and let the reader select another.
   account:
     title: Account email and sign-out link
     actions: [Sign out]
     component: ListBox
     pick: "menu.choose.placement:account"
+    why: The popover shows the signed-in email alongside a separate sign-out row.
 shapes:
   menu:
     title: Expanded
