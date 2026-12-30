@@ -1,0 +1,33 @@
+title: Phone side panel on narrow screens
+area: vendor
+at: /zalo/preview
+purpose: Switch roles, send a quick reply or inspect app activity alongside the current phone.
+parts:
+  cast:
+    title: Identity and quick replies
+    actions: [Choose an identity, Send a preset message, Open other actions]
+    component: ListBox
+    pick: "list-table.choose.role:list"
+    why: The identity list tracks the single person being played.
+  traffic:
+    title: App activity
+    actions: [Select row, Resend]
+    component: ListBox
+    pick: "list-table.choose.role:list"
+    why: Selecting a traffic row opens its details and makes its resend action available when supported.
+  stories:
+    title: Sample scenarios
+    actions: [Run, Stop]
+    component: Section
+    pick: "list-table.choose.role:list"
+shapes:
+  cast:
+    title: Identity and quick replies
+    has: [cast]
+    widths: [390]
+  traffic:
+    title: App activity
+    has: [traffic, stories]
+    widths: [390]
+considered: []
+review: null

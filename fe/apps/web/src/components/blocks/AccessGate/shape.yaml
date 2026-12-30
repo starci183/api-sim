@@ -1,0 +1,17 @@
+title: Access gate
+area: auth
+at: /overview
+purpose: Visitors learn why they are redirected if they have not signed in or selected a profile.
+parts:
+  notice:
+    title: Redirect notice
+    component: Alert
+    pick: none
+    why: Component selection has not been checked yet
+shapes:
+  leaving:
+    title: Redirecting
+    has: [notice]
+    loading: false
+considered: []
+review: null

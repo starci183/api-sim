@@ -1,0 +1,18 @@
+title: Delete store
+area: frame
+at: /overview
+purpose: Users review what they will lose before deleting a store and its data.
+parts:
+  question:
+    title: Deletion confirmation
+    actions: [Delete, Keep]
+    component: AlertDialog
+    pick: "dialog-drawer.choose.role:confirm"
+shapes:
+  question:
+    title: Expanded
+    has: [question]
+    loading: false
+    covers: [last store cannot be deleted]
+considered: []
+review: null

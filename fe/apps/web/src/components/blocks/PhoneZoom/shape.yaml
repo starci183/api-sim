@@ -1,0 +1,18 @@
+title: Phone zoom control
+area: vendor
+at: /zalo/preview
+purpose: Enlarge the animations without losing the current conversation.
+parts:
+  zoom:
+    title: Enlarge and restore
+    actions: [Expand phone to fill window, Restore phone size]
+    component: IconButton
+    pick: none
+    why: One control next to the phone with a tooltip label
+shapes:
+  zoom:
+    title: One button
+    has: [zoom]
+    loading: false
+considered: []
+review: null

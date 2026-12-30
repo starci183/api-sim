@@ -1,0 +1,28 @@
+title: Public page frame
+area: landing
+at: /
+purpose: Public pages show the brand, two destinations and a reminder that this is an independent tool.
+parts:
+  header:
+    title: Header
+    actions: [Docs, GitHub, Sign in]
+    component: TopBar
+    pick: none
+    why: All three are links. On phones two move into the menu while Sign in stays visible.
+  footer:
+    title: Footer
+    component: Footer
+    pick: none
+    why: Readers must know the site is independent of the vendor
+  warning:
+    title: The "SIMULATION, not the actual vendor site" notice
+    place: omitted
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
+shapes:
+  framed:
+    title: Public page
+    has: [header, footer]
+    loading: false
+    covers: [Preview page]
+considered: []
+review: null

@@ -1,0 +1,2 @@
+{"data":{"settings":"285c8d962cab2b8315bf72cf"},"findings":[],"hash":"b14a7fe93f2fbae4b322fc6f5e897cdfecdd125c84ff44d00e96843c8a005128","path":"fe/gallery/gallery.config.ts","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"8871855f32ac1bed4ca3a91b"},"findings":[],"hash":"4d0fbb28ee8b2c0bd0c7544cf4170305b16ef9d99d3524c2402e525d37491177","path":"fe/gallery/package.json","step":"prettier","under":"d923457eb2da74f0"}

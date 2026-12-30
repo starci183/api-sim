@@ -1,0 +1,200 @@
+title: Zalo, Facebook & Instagram and Telegram settings
+area: vendor
+at: /zalo
+purpose: Developers configure the store profile, webhook address and keys for a vendor with a dedicated Preview page.
+parts:
+  tabs:
+    title: Vendor name, Preview and Settings
+    place: frame
+    component: Page
+    pick: "tabs.choose.role:panels"
+    why: The vendor and both tabs must be immediately visible
+  settings:
+    title: Settings
+    place: open
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+    why: This is the main reason to visit the page
+shapes:
+  settings:
+    title: Settings
+    has: [tabs, settings]
+    loading: false
+  haravan:
+    title: Haravan settings
+    has: [tabs, settings]
+    loading: false
+    at: /haravan
+  kiotviet:
+    title: KiotViet settings
+    has: [tabs, settings]
+    loading: false
+    at: /kiotviet
+  sapo:
+    title: Sapo settings
+    has: [tabs, settings]
+    loading: false
+    at: /sapo
+  traveloka:
+    title: Traveloka settings
+    has: [tabs, settings]
+    loading: false
+    at: /traveloka
+  trip:
+    title: Trip.com settings
+    has: [tabs, settings]
+    loading: false
+    at: /trip
+considered: []
+views:
+  meta-page:
+    title: Facebook and Instagram settings
+    at: /meta
+    purpose: Developers configure a store's Facebook and Instagram account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+      window:
+        title: Customer and Page actions
+        place: omitted
+        why: Available on the Messenger, Facebook and Instagram phones in Preview
+      controls:
+        title: Scenario
+        place: omitted
+        why: Beside the phone in Preview for immediate feedback
+      log:
+        title: Incoming and outgoing app activity
+        place: omitted
+        why: Beside the phone in Preview and on the Logs page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  misa-page:
+    title: MISA AMIS settings
+    at: /misa
+    purpose: Developers configure a store's MISA AMIS account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  agoda-page:
+    title: Agoda settings
+    at: /agoda
+    purpose: Developers configure a store's Agoda account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  booking-page:
+    title: Booking.com settings
+    at: /booking
+    purpose: Developers configure a store's Booking.com account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  telegram-page:
+    title: Telegram settings
+    at: /telegram
+    purpose: Developers configure a store's Telegram account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  dynamics365-page:
+    title: Dynamics 365 settings
+    at: /dynamics365
+    purpose: Developers configure a store's Dynamics 365 account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+review: null

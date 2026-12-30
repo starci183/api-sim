@@ -1,0 +1,19 @@
+title: SePay transactions
+area: preview
+at: /sepay/preview/shop
+purpose: Store owners check incoming payments in SePay and whether each webhook reached the app.
+parts:
+  screen:
+    title: Phone screen
+    actions: [Open transaction]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: The view follows screenshots of the SePay site
+shapes:
+  screen:
+    title: Screen
+    has: [screen]
+    loading: false
+    covers: [no transactions, new transaction slides in once]
+considered: []
+review: null

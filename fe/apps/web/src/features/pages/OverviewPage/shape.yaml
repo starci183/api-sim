@@ -1,0 +1,33 @@
+title: Overview
+area: overview
+at: /overview
+purpose: Developers check whether their app is connected and identify problems.
+questions: ["Where do I open a vendor?"]
+parts:
+  overview:
+    title: Issues and vendors
+    place: open
+    answer: What is failing
+    component: Section
+    pick: none
+    why: The Overview block fills the page. Its record defines the individual sections.
+  side:
+    title: Domain mapping and AI setup
+    place: open
+    answer: What else to connect
+    component: Section
+    pick: none
+    why: Both setup tools sit in the sidebar and move below the content on narrow screens
+shapes:
+  ready:
+    title: Page
+    has: [overview, side]
+    loading: true
+considered:
+  - option: Use a row link and a separate copy button
+    chosen: true
+    why: The interaction is consistent on phones and desktops
+  - option: An Open button at the end of each row
+    chosen: false
+    why: Fifteen repeated buttons leave less space for addresses
+review: null

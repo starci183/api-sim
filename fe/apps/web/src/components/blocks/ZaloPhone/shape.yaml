@@ -1,0 +1,41 @@
+title: Zalo OA phone
+area: preview
+at: /preview
+purpose: View a conversation with an Official Account as a customer and send a message.
+parts:
+  chat:
+    title: Mobile chat with the OA
+    actions:
+      [
+        Follow,
+        Press the invitation in the welcome card,
+        Type and send,
+        Send photo,
+        Send sticker,
+        "Send location or document",
+        Open a file from the app,
+        Press a button below an OA message,
+        Enter and send the information requested by the OA,
+      ]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: Measurements follow Zalo screenshots. Unsupported controls stay in place and indicate they are unavailable.
+shapes:
+  chat:
+    title: Chat screen
+    has: [chat]
+    loading: false
+    covers:
+      [
+        customer has not followed the OA,
+        "customer follows the OA, Follow row disappears",
+        typing replaces the last three buttons with Send,
+        "photos, stickers, files, locations and template messages",
+        sticker tray open,
+        attachment tray open,
+        "message with buttons, call button inactive",
+        "information request pending, being edited or submitted",
+        new message slides in once,
+      ]
+considered: []
+review: null

@@ -1,0 +1,92 @@
+title: Top bar
+area: frame
+at: /overview
+purpose: Users always know which store and identity are active.
+parts:
+  brand:
+    title: api-sim logo and name linking to the overview
+    actions: [Back to overview]
+    component: Link
+    pick: "identity-mark.choose.role:brand"
+  lost:
+    title: Disconnected notice visible only when the update stream breaks
+    component: Badge
+    pick: none
+    why: The page reconnects automatically. Phones show a short line below the page title.
+  shop:
+    title: Current store
+    component: Avatar
+    pick: none
+    why: Only one sample store is available so this control is inactive
+  person:
+    title: Current identity or Facebook Page owner when acting as the Page
+    actions: [Open current user menu]
+    component: Popover
+    pick: "menu.choose.placement:account"
+    why: The popover anchors the account panel to the identity control and hosts the language selector and account actions.
+  page-name:
+    title: Page title on phones
+    component: Heading
+    pick: "page-header.choose.head:page"
+    why: A level-one heading presents the current page title in the phone top bar.
+  nav:
+    title: Page navigation
+    place: omitted
+    why: SiteNavigation holds destinations on desktop and SiteBottomBar holds them on phones
+  warning:
+    title: The "SIMULATION, not the actual vendor site" notice
+    place: omitted
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
+shapes:
+  wide:
+    title: Wide screen
+    has: [brand, shop, person]
+    loading: false
+    widths: [1440]
+  phone:
+    title: Phone
+    has: [page-name, shop, person]
+    loading: false
+    widths: [390]
+  lost:
+    title: Disconnected
+    has: [brand, lost, shop, person]
+    loading: false
+considered:
+  - option: All destinations in the top bar
+    chosen: false
+    why: At widths from 1280 to 1440 the bar clips everything after Zalo
+views:
+  site-account-menu:
+    kind: overlay
+    title: User menu
+    purpose: Users switch identities, change language or sign out of their real account.
+    parts:
+      person:
+        title: Current test identity
+        actions: [Switch identity]
+        component: ListBox
+        pick: "menu.choose.placement:account"
+        why: The popover shows the current test identity alongside a list of links for switching identities and opening docs.
+      tools:
+        title: Documentation and language
+        actions: [Open docs, Change language]
+        component: Tabs
+        pick: "menu.choose.placement:account"
+        why: Tabs show the active language and let the reader select another.
+      account:
+        title: Account email and sign-out link
+        actions: [Sign out]
+        component: ListBox
+        pick: "menu.choose.placement:account"
+        why: The popover shows the signed-in email alongside a separate sign-out row.
+    shapes:
+      menu:
+        title: Expanded
+        has: [person, tools, account]
+        widths: [1440]
+    considered:
+      - option: Grammar DropdownMenu
+        chosen: false
+        why: The menu supports commands only. The sheet also shows an identity, email and language selector.
+review: null

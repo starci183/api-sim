@@ -1,0 +1,18 @@
+title: Connect AI
+area: connect
+at: /connect
+purpose: Developers connect their AI client to operate the tool on their behalf.
+parts:
+  band:
+    title: Page title
+    place: frame
+    component: Page
+    pick: "page-header.choose.head:page"
+    why: Orient the reader
+shapes:
+  ready:
+    title: Page
+    has: [band]
+    loading: false
+considered: []
+review: null

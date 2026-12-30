@@ -1,0 +1,18 @@
+title: Frame by audience
+area: frame
+at: /khong-co
+purpose: A public page uses the public frame for guests and the app frame for signed-in users.
+parts:
+  frame:
+    title: Frame for the current visitor
+    component: WorkspaceShell
+    pick: none
+    why: Choose one of two existing frames without rendering additional content
+shapes:
+  chosen:
+    title: One frame
+    has: [frame]
+    loading: false
+    covers: [signed out, signed in, session unknown]
+considered: []
+review: null

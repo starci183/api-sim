@@ -1,0 +1,19 @@
+title: Name store
+area: frame
+at: /overview
+purpose: Users add a store or rename the current one.
+parts:
+  name:
+    title: Store name
+    actions: [Save]
+    component: Form
+    pick: "dialog-drawer.choose.role:short"
+    why: The dialog contains a form that submits the store name and displays field validation.
+shapes:
+  name:
+    title: Expanded
+    has: [name]
+    loading: false
+    covers: [new store, rename, name rejected]
+considered: []
+review: null

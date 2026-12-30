@@ -1,0 +1,18 @@
+title: Phone side panel controls
+area: vendor
+at: /zalo/preview
+purpose: On narrow screens both phone panels remain one tap away.
+parts:
+  openers:
+    title: Identity and quick replies, app activity and zoom
+    actions: [Open identity and quick replies, Open app activity, Enlarge phone]
+    component: Button
+    pick: none
+    why: Visible only when there is no room for a side column
+shapes:
+  openers:
+    title: Three buttons
+    has: [openers]
+    loading: false
+considered: []
+review: null

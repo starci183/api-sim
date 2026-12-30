@@ -1,0 +1,27 @@
+title: Vendor settings
+area: vendor
+at: /sepay?tab=webhook
+purpose: Developers set a webhook destination and copy test keys into their app.
+parts:
+  webhook:
+    title: Webhooks sent to the app
+    actions: [Show key, Copy key]
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+  api:
+    title: App calls the vendor API
+    actions: [Show key, Copy key]
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+  save:
+    title: Save settings
+    actions: [Save settings]
+    component: Button
+    pick: "button.choose.role:text"
+shapes:
+  ready:
+    title: Loaded
+    has: [webhook, api, save]
+    loading: true
+considered: []
+review: null

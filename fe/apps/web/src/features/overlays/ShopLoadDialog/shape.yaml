@@ -1,0 +1,38 @@
+title: Import from file
+area: frame
+at: /overview
+purpose: Users replace all stores from a saved file after reviewing any errors.
+parts:
+  file:
+    title: Choose file
+    actions: [Choose file]
+    component: FileButton
+    pick: "upload.choose.role:command"
+  result:
+    title: File validity
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+  problems:
+    title: File errors
+    component: Section
+    pick: "list-table.choose.role:list"
+  load:
+    title: Replace all stores
+    actions: [Import]
+    component: Button
+    pick: "button.choose.role:text"
+shapes:
+  pick:
+    title: No file selected
+    has: [file]
+    loading: false
+  good:
+    title: Valid file
+    has: [file, result, load]
+    loading: false
+  wrong:
+    title: Invalid file
+    has: [file, result, problems]
+    loading: false
+considered: []
+review: null

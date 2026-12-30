@@ -1,0 +1,26 @@
+title: Other vendor actions
+area: vendor
+at: /zalo/preview
+purpose: Perform actions that do not fit on the phone while keeping it in view behind the panel.
+parts:
+  act:
+    title: Forms for all actions
+    actions: [Choose action, Send]
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+  seen:
+    title: Read receipts
+    actions: [Toggle]
+    component: Switch
+    pick: none
+    why: A single toggle takes effect immediately and persists in the browser
+shapes:
+  act:
+    title: One action
+    has: [act]
+    covers: [vendors other than Zalo]
+  zalo:
+    title: Zalo
+    has: [act, seen]
+considered: []
+review: null

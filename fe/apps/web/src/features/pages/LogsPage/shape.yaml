@@ -1,0 +1,19 @@
+title: Logs
+area: logs
+at: /logs
+purpose: Developers locate a call or webhook and diagnose why it failed.
+parts:
+  log:
+    title: Log table
+    place: open
+    answer: Recent calls
+    component: DataTable
+    pick: list-table.choose.role:table
+    why: Reviewing calls is the main reason to visit this page
+shapes:
+  ready:
+    title: Page
+    has: [log]
+    loading: true
+considered: []
+review: null

@@ -1,0 +1,16 @@
+{
+  "name": "api-sim-gallery",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The gallery of api-sim: every shape of its blocks, pages, layouts and overlays, drawn live from the code by @starci/gallery.",
+  "scripts": {
+    "dev": "starci test gallery dev --port 4950",
+    "live": "starci test gallery live --port 4950",
+    "build": "starci test gallery build"
+  },
+  "devDependencies": {
+    "@starci/gallery": "0.1.89-dev.1",
+    "vite": "6.3.5"
+  }
+}

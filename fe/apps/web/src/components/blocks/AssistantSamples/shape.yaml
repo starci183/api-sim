@@ -1,0 +1,30 @@
+title: Test with AI via MCP
+area: landing
+at: /
+purpose: Visitors can ask their AI to run a test and find the address to connect it.
+questions: ["Which address do I copy to connect my AI?"]
+parts:
+  sentences:
+    title: Three example prompts
+    actions: [Copy prompt]
+    component: Section
+    pick: "list-table.choose.role:list"
+  address:
+    title: MCP address and setup instructions
+    actions: [Copy address, See how to connect AI]
+    component: CopyField
+    pick: "text-field.choose.role:copy"
+    why: The address is copied as is into another app
+shapes:
+  body:
+    title: Prompts and address
+    has: [sentences, address]
+    loading: false
+considered:
+  - option: Show the MCP address label
+    chosen: true
+    why: The address stands alone when the columns stack
+  - option: Hide the label
+    chosen: false
+    why: The address is easy to confuse with a vendor API address
+review: null

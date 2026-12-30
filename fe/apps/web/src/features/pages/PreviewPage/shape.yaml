@@ -1,0 +1,56 @@
+title: Preview
+area: preview
+at: /preview
+purpose: Compare vendor screens as customers see them on phones without signing in.
+parts:
+  stories:
+    title: Sample scenarios
+    place: open
+    why: Signed-in users choose and run a scenario above the sample phones
+    actions: [Run, Stop]
+    component: Section
+    pick: "list-table.choose.role:list"
+  scene:
+    title: Steps, phone and app activity for the active scenario
+    place: open
+    why: All three sections stay visible as the phone and app follow each step
+    actions: [Stop, Run again, Back to list]
+    component: Grid
+    pick: "state.choose.progress:process"
+  zalo:
+    title: Zalo OA
+    place: open
+    actions: [Type and send a test message]
+    component: Section
+    pick: none
+    why: Each phone opens below its vendor name so visitors can compare them immediately
+  messenger:
+    title: Messenger
+    place: open
+    actions: [Type and send a test message]
+    component: Section
+    pick: none
+    why: Each phone opens below its vendor name so visitors can compare them immediately
+shapes:
+  phones:
+    title: Phones
+    has: [zalo, messenger]
+    leads: zalo
+    loading: false
+    covers: [side by side on wide screens, wrapping on narrow screens, stacked on phones]
+  stories:
+    title: Signed in with sample scenarios
+    has: [stories, zalo, messenger]
+    leads: stories
+    loading: true
+  playing:
+    title: Scenario running
+    has: [scene, stories, zalo, messenger]
+    leads: scene
+    loading: false
+    covers: [three sections side by side on wide screens, stacked on narrow screens, completed]
+considered:
+  - option: Button linking to the current vendor page
+    chosen: false
+    why: Viewers would have to change pages mid-run and lose sight of the steps
+review: null

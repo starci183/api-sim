@@ -1,0 +1,55 @@
+title: Create account
+area: entry
+at: /auth/signup
+purpose: New users create an account and enter the tool without email confirmation.
+questions: ["How long must the password be?"]
+parts:
+  google:
+    title: Continue with Google
+    actions: [Continue with Google]
+    component: SocialSignIn
+    pick: "button.choose.role:provider"
+    why: Use the same button as on sign-in when the server enables Google
+  form:
+    title: Name, email, password and account creation button
+    actions: [Create account, Show password]
+    component: Form
+    pick: ["entry-frame.choose.role:ordinary", "text-field.choose.role:line"]
+    why: Show password guidance while users type
+  problem:
+    title: Why registration failed
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+    why: General errors appear here. Email conflicts and password errors appear by their fields.
+  door:
+    title: Link to sign-in
+    actions: [Sign in]
+    component: Link
+    pick: "button.choose.role:link"
+    why: A link keeps Create account as the sole primary action
+shapes:
+  asking:
+    title: Awaiting input
+    has: [google, form, door]
+    loading: false
+    covers:
+      [
+        reserve space while Google availability is unknown,
+        Google disabled,
+        email already registered,
+        invalid password,
+        creating account,
+      ]
+  refused:
+    title: Registration denied
+    has: [problem, google, form, door]
+    loading: false
+    covers: [address not allowed, too many attempts, server unreachable]
+considered:
+  - option: Centered card with guidance below the password field
+    chosen: true
+    why: Users see the guidance before submitting
+  - option: Put the guidance at the bottom of the screen
+    chosen: false
+    why: The phone keyboard may cover the guidance
+review: null

@@ -1,0 +1,19 @@
+title: Customer banking app
+area: preview
+at: /sepay/preview
+purpose: Customers transfer money to the store in their chosen banking app so SePay can notify the app.
+parts:
+  screen:
+    title: Phone screen
+    actions: [Sign in, Choose recipient, Enter amount and memo, Confirm transfer, Check balance changes]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: Each bank follows its own app screenshots. Unsupported controls remain visible and inactive.
+shapes:
+  screen:
+    title: Screen
+    has: [screen]
+    loading: false
+    covers: ["ten banks with distinct colors and layouts", "home, amount, confirmation, completion", failed transfer]
+considered: []
+review: null

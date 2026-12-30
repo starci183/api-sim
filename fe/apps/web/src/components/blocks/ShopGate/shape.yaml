@@ -1,0 +1,17 @@
+title: Store not found
+area: frame
+at: /overview
+purpose: Visitors opening a store-specific address learn why there is nothing to display.
+parts:
+  notice:
+    title: Missing store notice
+    component: Dialog
+    pick: none
+    why: The page has no available actions so the notice blocks it and cannot be dismissed
+shapes:
+  notice:
+    title: Address points to a missing store
+    has: [notice]
+    loading: false
+considered: []
+review: null
