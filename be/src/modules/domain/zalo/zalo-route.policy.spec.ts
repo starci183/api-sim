@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -43,6 +44,8 @@ const read = (sim: SimulationHarness, token?: string) =>
 
 const business = (sim: SimulationHarness, token: string) =>
     sim.call("GET", "/message/quota", { headers: { access_token: token } })
+
+afterEach(stopSimulations)
 
 describe("the Zalo token check", () => {
     it("refuses every token before the first consent", async () => {

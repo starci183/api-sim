@@ -4,7 +4,7 @@
  */
 import type { INestApplicationContext, Provider } from "@nestjs/common"
 import { mock } from "@starci/jest-preset"
-import { simulationProviders } from "./simulation-harness.builder"
+import { simulationProviders, startModule } from "./simulation-harness.builder"
 import { GOOGLE_VENDOR } from "@modules/domain/google"
 import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_VENDOR } from "@modules/domain/meta"
@@ -72,9 +72,9 @@ const localeOfSpecs = (): RequestLocale => {
     return locale
 }
 
-/** The providers of the engine with every vendor, and of the MCP server over it. */
-export const mcpProviders = (): Array<Provider> => [
-    ...simulationProviders(SEPAY_VENDOR, { vendors: MCP_VENDORS }),
+/** The providers of the engine with every vendor, or those given, and of the MCP server over it. */
+export const mcpProviders = (vendors: ReadonlyArray<SimulationVendor> = MCP_VENDORS): Array<Provider> => [
+    ...simulationProviders(SEPAY_VENDOR, { vendors }),
     ...(McpServerModule.register({}).providers ?? []),
     ...(McpModule.register({}).providers ?? []),
     ...(ScenariosModule.register({ books: [ZALO_SCENARIOS, SEPAY_SCENARIOS] }).providers ?? []),
@@ -120,7 +120,7 @@ const keeping = () => {
 
 /** A client of the server of a module compiled over `mcpProviders`, after its ports started. */
 export const mcpClient = async (moduleRef: INestApplicationContext): Promise<McpClient> => {
-    await moduleRef.init()
+    await startModule(moduleRef)
     const service = moduleRef.get(McpService)
     const post = async (method: string, params: object): Promise<McpRpcAnswer> => {
         const { written, response } = keeping()

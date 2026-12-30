@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_MESSAGES } from "./messages/zalo.messages"
 import { zaloUserId } from "./zalo-secret.policy"
@@ -45,6 +46,8 @@ const USER = zaloUserId("oa", "p-an", "tiem-mau")
 
 const get = (sim: SimulationHarness, path: string, data?: string) =>
     sim.call("GET", path, { headers: signedIn(sim), ...(data === undefined ? {} : { query: { data } }) })
+
+afterEach(stopSimulations)
 
 describe("the Zalo account", () => {
     it("counts only the customers who follow", async () => {

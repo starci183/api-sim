@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { zaloUserId } from "./zalo-secret.policy"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
@@ -62,6 +63,8 @@ const uploaded = (sim: SimulationHarness) => {
         ],
     })
 }
+
+afterEach(stopSimulations)
 
 describe("a Zalo consultation message", () => {
     it("adds the text to the chat and counts the free replies down", async () => {

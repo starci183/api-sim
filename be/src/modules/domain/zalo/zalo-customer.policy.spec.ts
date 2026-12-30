@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_MESSAGES } from "./messages/zalo.messages"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
@@ -29,6 +30,8 @@ const write = (sim: SimulationHarness, message: object) => sim.act("messages", {
 
 /** A JPEG by its first bytes, as a data URL. */
 const JPEG = `data:image/jpeg;base64,${Buffer.from([0xff, 0xd8, 0xff, 0x00]).toString("base64")}`
+
+afterEach(stopSimulations)
 
 describe("what the customer's message holds", () => {
     it("is a text when no kind is given", async () => {

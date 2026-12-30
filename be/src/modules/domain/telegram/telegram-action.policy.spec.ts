@@ -3,6 +3,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type ReceivedWebhook,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import {
     sampleBot,
@@ -28,6 +29,8 @@ const bodies = (received: ReadonlyArray<ReceivedWebhook>): Promise<Array<unknown
     Promise.all(received.map(({ body }): Promise<unknown> => new Response(body).json()))
 
 const refused = (work: Promise<unknown>) => expect(work).rejects.toMatchObject({ code: "TELEGRAM_INPUT_INVALID" })
+
+afterEach(stopSimulations)
 
 describe("a person writes", () => {
     it("reaches the bot with a text, a reply and a picture", async () => {

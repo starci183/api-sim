@@ -1076,7 +1076,7 @@
                                     "type": "boolean"
                                 },
                                 "fields": {
-                                    "description": "What the vendor calls the account, by the keys of accountForm.fields.",
+                                    "description": "What the vendor calls the account, by the keys of accountForm.fields. One with isSecret can be set but never read again; an empty text takes it away.",
                                     "type": "object",
                                     "propertyNames": {
                                         "type": "string",
@@ -1615,7 +1615,7 @@
                                     "type": "boolean"
                                 },
                                 "fields": {
-                                    "description": "What the vendor calls the account, by the keys of accountForm.fields.",
+                                    "description": "What the vendor calls the account, by the keys of accountForm.fields. One with isSecret can be set but never read again; an empty text takes it away.",
                                     "type": "object",
                                     "propertyNames": {
                                         "type": "string",

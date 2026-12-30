@@ -7,6 +7,7 @@ import {
     simulationProviders,
     type HarnessAnswer,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { businessAccountOf } from "./google-business.policy"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
@@ -56,6 +57,8 @@ const leave = (sim: SimulationHarness, profileId: string, stars: number, comment
     sim.act("reviews", { locationId: LOCATION_ID, profileId, stars, ...(comment === undefined ? {} : { comment }) })
 
 const refused = (answer: HarnessAnswer) => [answer.status, at(answer.json, "error", "status")]
+
+afterEach(stopSimulations)
 
 describe("the list of reviews an app polls", () => {
     it("gives them newest first with the mean and the count, in Google's fields", async () => {

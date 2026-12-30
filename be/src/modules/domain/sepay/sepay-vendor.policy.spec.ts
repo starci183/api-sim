@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { SEPAY_VENDOR } from "./sepay-vendor.policy"
 
@@ -23,6 +24,8 @@ const build = async () => {
     }).compile()
     return createSimulationHarness(moduleRef, moduleRef.get<typeof SEPAY_VENDOR>(SUBJECT))
 }
+
+afterEach(stopSimulations)
 
 describe("SePay as an app uses it", () => {
     it("transfers, signs the webhook over timestamp and raw body, and shows the same transfer in the API", async () => {

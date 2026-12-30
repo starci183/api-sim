@@ -32,8 +32,10 @@ export class ShopAccountResponse extends ShopProfileResponse {
 
 /** The account of a shop at a vendor that declares the form of one. */
 export class ShopVendorAccountResponse extends ShopProfileResponse {
-    /** What the vendor calls the account, by key. */
+    /** What the vendor calls the account, by key; a secret is not among them. */
     @ApiProperty({ type: "object", additionalProperties: { type: "string" } }) readonly fields!: object
+    /** Whether each secret of the account is set, by key; its value is never answered. */
+    @ApiProperty({ type: "object", additionalProperties: { type: "boolean" } }) readonly secrets!: object
 }
 
 /** The profile of a shop at every place. */

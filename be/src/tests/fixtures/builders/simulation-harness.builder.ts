@@ -4,13 +4,15 @@
  * over `simulationProviders` and hands it to `createSimulationHarness`.
  *
  * ```ts
+ * afterEach(stopSimulations)
  * const moduleRef = await Test.createTestingModule({ providers: simulationProviders(MY_VENDOR) }).compile()
  * const sim = await createSimulationHarness(moduleRef, MY_VENDOR)
  * const answer = await sim.call("GET", "/things", { headers: { authorization: `Bearer ${sim.settings.values.token}` } })
  * const { deliveryIds } = await sim.act("transfers", { amount: 1000 })
  * sim.received[0] // { method, path, headers, rawBody, body } of the webhook
- * await sim.close()
  * ```
+ *
+ * The spec says `afterEach(stopSimulations)`, which closes the ports also when a test threw; `sim.close()` closes them earlier.
  *
  * const other = await sim.openShop({ name: "Second" }) // the same harness, for another shop with keys of its own
  *
@@ -123,7 +125,7 @@ export interface SimulationHarness {
     openShop(input: ShopInput): Promise<SimulationHarness>
     /** The harness of another connection of this shop, reached by a bank account. */
     openAccount(account: string): Promise<SimulationHarness>
-    /** Stops the ports and drops queued work. */
+    /** Stops the ports and drops queued work, before the end of the test does. */
     close(): Promise<void>
 }
 
@@ -212,6 +214,29 @@ export const simulationProviders = (vendor: SimulationVendor, options: HarnessOp
     ...SIMULATION_SERVICES,
 ]
 
+/** The modules of this spec file whose ports are open. */
+const running = new Set<INestApplicationContext>()
+
+const stopModule = async (moduleRef: INestApplicationContext): Promise<void> => {
+    if (!running.delete(moduleRef)) return
+    await moduleRef.get(WebhookSenderService).settled()
+    await moduleRef.close()
+}
+
+/** Starts a module compiled over `simulationProviders`, ports included. `stopSimulations` stops it. */
+export const startModule = async (moduleRef: INestApplicationContext): Promise<void> => {
+    running.add(moduleRef)
+    await moduleRef.init()
+}
+
+/**
+ * Stops whatever the test left running. Every spec with a harness says `afterEach(stopSimulations)`: an open port keeps jest
+ * alive for ever, and a failed expectation skips a `sim.close()` that stands after it.
+ */
+export const stopSimulations = async (): Promise<void> => {
+    await Promise.all([...running].map((moduleRef) => stopModule(moduleRef)))
+}
+
 /** The harness of one connection of a running vendor. */
 const harnessOf = async (
     moduleRef: INestApplicationContext,
@@ -286,18 +311,15 @@ const harnessOf = async (
             return harnessOf(moduleRef, vendor, { shop: made.id })
         },
         openAccount: (account) => harnessOf(moduleRef, vendor, { shop, account }),
-        async close() {
-            await webhooks.settled()
-            await moduleRef.close()
-        },
+        close: () => stopModule(moduleRef),
     }
 }
 
-/** Starts the vendor of a module compiled over `simulationProviders`; `close` it in the same test. */
+/** Starts the vendor of a module compiled over `simulationProviders`. */
 export const createSimulationHarness = async (
     moduleRef: INestApplicationContext,
     vendor: SimulationVendor,
 ): Promise<SimulationHarness> => {
-    await moduleRef.init()
+    await startModule(moduleRef)
     return harnessOf(moduleRef, vendor)
 }

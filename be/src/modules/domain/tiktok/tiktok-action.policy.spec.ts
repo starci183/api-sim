@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
 
@@ -45,6 +46,8 @@ const connect = async (sim: SimulationHarness, scope: string, profileId = "p-an"
 
 /** The headers of a signed-in call. */
 const bearer = (token: unknown) => ({ authorization: `Bearer ${String(at(token, "access_token"))}` })
+
+afterEach(stopSimulations)
 
 describe("the TikTok actions", () => {
     it("redirects a refusal to the app with the error and the state", async () => {

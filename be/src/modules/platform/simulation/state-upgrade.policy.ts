@@ -4,6 +4,7 @@ import { SEED_NAMES, type SimulationShop } from "@modules/platform/simulation-ve
 import type {
     LoadedWorld,
     StoredDelivery,
+    StoredSecrets,
     StoreDocument,
     VendorConnections,
     VendorRecord,
@@ -27,9 +28,11 @@ interface SavedWorld extends Omit<LoadedWorld, "shops"> {
 }
 
 /** The saved form with shops. */
-interface SavedDocument extends Omit<StoreDocument, "shops" | "world"> {
+interface SavedDocument extends Omit<StoreDocument, "shops" | "world" | "secrets"> {
     readonly shops: ReadonlyArray<SavedShop>
     readonly world: SavedWorld | null
+    /** Missing in one saved before an account could hold a secret. */
+    readonly secrets?: StoredSecrets
 }
 
 /** The saved form before there were shops: one record for each vendor. */
@@ -76,6 +79,7 @@ const withShops = (old: OneShopDocument): StoreDocument => ({
     profiles: old.profiles,
     shops: [SAMPLE_SHOP],
     world: null,
+    secrets: {},
     vendors: Object.fromEntries(
         Object.entries(old.vendors).map(([id, record]) => [
             id,
@@ -109,6 +113,7 @@ const withoutGap = (shop: SavedShop): SimulationShop => {
 
 const filled = (document: SavedDocument): StoreDocument => ({
     ...document,
+    secrets: document.secrets ?? {},
     shops: document.shops.map((shop) => withoutGap(shop)),
     world: document.world && {
         ...document.world,

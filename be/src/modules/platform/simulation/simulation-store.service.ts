@@ -7,11 +7,13 @@ import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { SEED_PROFILES } from "./profile.policy"
 import type {
     SimulationOpening,
+    SimulationPlace,
     SimulationShop,
     SimulationProfile,
     SimulationVendor,
 } from "@modules/platform/simulation-vendor"
 import { placeOf, withPlaces } from "./shop-places.policy"
+import { keptSecrets, secretValues, withSecrets } from "./shop-secrets.policy"
 import { SAMPLE_SHOP, SAMPLE_SHOP_ID } from "./shop.policy"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { SimulationLogEvent } from "./simulation.log-events"
@@ -19,6 +21,8 @@ import type {
     ConnectionChoice,
     LoadedWorld,
     ResetChoice,
+    ShopSecrets,
+    StoredSecrets,
     StoreDocument,
     VendorConnections,
     VendorRecord,
@@ -130,6 +134,28 @@ export class SimulationStoreService implements OnApplicationShutdown {
         return shop
     }
 
+    /** The account of a shop at a vendor with its secrets among the fields: for that vendor's own code, never for an answer. */
+    place(vendorId: string, shopId: string): SimulationPlace {
+        const place = placeOf(this.shop(shopId), vendorId)
+        return place && withSecrets(this.registry.get(vendorId), place, this.document.secrets[shopId]?.[vendorId])
+    }
+
+    /** The secrets of one shop by vendor, to tell which are set. */
+    secretsOf(shopId: string): ShopSecrets {
+        return this.document.secrets[shopId] ?? {}
+    }
+
+    /** Every secret of every shop, for the log to hide. */
+    secretValues(): Array<string> {
+        return secretValues(this.document.secrets)
+    }
+
+    /** Keeps the secrets given for one shop; an empty one is taken away. */
+    keepSecrets(shopId: string, given: ShopSecrets): void {
+        this.document.secrets = keptSecrets(this.document.shops, this.document.secrets, { [shopId]: given })
+        this.touch()
+    }
+
     /** The people, changed in place. */
     profiles(): StoreDocument["profiles"] {
         return this.document.profiles
@@ -147,6 +173,7 @@ export class SimulationStoreService implements OnApplicationShutdown {
 
     /** After a change of the shops: opens the connections that are new, closes those that are gone, shows the new names. */
     settleAll(): void {
+        this.document.secrets = keptSecrets(this.document.shops, this.document.secrets)
         for (const vendor of this.registry.all()) this.settle(vendor)
         this.touch()
     }
@@ -165,8 +192,8 @@ export class SimulationStoreService implements OnApplicationShutdown {
         this.touch()
     }
 
-    /** Puts another world in place of this one, whole. A shop that keeps its id keeps its keys and tokens. */
-    replace(world: StoredWorld, given: GivenSettings = {}): void {
+    /** Puts another world in place of this one, whole. A shop that keeps its id keeps its keys, tokens and secrets. */
+    replace(world: StoredWorld, given: GivenSettings = {}, givenSecrets: StoredSecrets = {}): void {
         const shops = world.shops.map((shop) => withPlaces(this.registry.all(), shop))
         // Everything is made before anything is put in place, so a vendor that cannot open a shop changes nothing.
         const vendors = Object.fromEntries(
@@ -186,7 +213,8 @@ export class SimulationStoreService implements OnApplicationShutdown {
                 return [vendor.id, Object.fromEntries(fresh)]
             }),
         )
-        Object.assign(this.document, { ...world, shops, vendors })
+        const secrets = keptSecrets(shops, this.document.secrets, givenSecrets)
+        Object.assign(this.document, { ...world, shops, vendors, secrets })
         this.touch()
     }
 
@@ -284,7 +312,7 @@ export class SimulationStoreService implements OnApplicationShutdown {
         if (document) return this.settled(document)
         if (found.kind !== "missing")
             this.logger.warn(SimulationLogEvent.StateCorrupted, { folder: this.options.dataDir })
-        return { version: 2, profiles: [...SEED_PROFILES], shops: [SAMPLE_SHOP], world: null, vendors: {} }
+        return { version: 2, profiles: [...SEED_PROFILES], shops: [SAMPLE_SHOP], world: null, vendors: {}, secrets: {} }
     }
 
     /** Queued work is not saved, so a delivery that was waiting when the process stopped has failed. */

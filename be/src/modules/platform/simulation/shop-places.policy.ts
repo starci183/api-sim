@@ -4,6 +4,7 @@ import type {
     ShopVendorFields,
     SimulationAccountField,
     SimulationAccountForm,
+    SimulationAccountOpenField,
     SimulationPlace,
     SimulationShop,
     SimulationVendor,
@@ -16,6 +17,9 @@ import { simulationInputError } from "./simulation-input.mapper"
 
 /** The longest value of what a vendor calls an account by. */
 export const SHOP_FIELD_MAX = 200
+
+/** A secret is at least this long: the log cannot hide a shorter one without eating plain text. */
+const SECRET_MIN = 8
 
 /** A vendor and the form of the account a shop has there. */
 export interface AccountVendor {
@@ -37,21 +41,35 @@ export const accountVendors = (vendors: Vendors): ReadonlyArray<AccountVendor> =
     vendors.flatMap(({ id, title, account }) => (account ? [{ id, title, form: account }] : []))
 
 /** The first value of a field at a shop: always the same for the same shop, so a reset or a second load gives no other. */
-export const firstFieldValue = (vendorId: string, field: SimulationAccountField, shopId: string): string => {
+export const firstFieldValue = (vendorId: string, field: SimulationAccountOpenField, shopId: string): string => {
     const { key, initial, initialElsewhere: make } = field
     if (shopId === SAMPLE_SHOP_ID) return initial
     if (typeof make === "function") return make(shopId)
     return `${make.prefix}${numberFrom(make.digits, vendorId, key, shopId)}`
 }
 
-/** Whether a value has the form its field asks for. */
-export const isFieldValue = (field: SimulationAccountField, value: string): boolean =>
-    value.length <= SHOP_FIELD_MAX && field.pattern.test(value)
+/** Whether a value has the form its field asks for; an empty text takes a secret away. */
+export const isFieldValue = (field: SimulationAccountField, value: string): boolean => {
+    if (field.secret && value === "") return true
+    return (
+        value.length >= (field.secret ? SECRET_MIN : 0) && value.length <= SHOP_FIELD_MAX && field.pattern.test(value)
+    )
+}
+
+/** The fields whose values stand in the shop; a secret never does. */
+export const openFields = (form: SimulationAccountForm): ReadonlyArray<SimulationAccountOpenField> =>
+    form.fields.filter((field) => field.secret !== true)
+
+/** Of the values given, those that may stand in the shop. */
+export const openValues = (form: SimulationAccountForm, given: ShopVendorFields): ShopVendorFields => {
+    const keys = new Set(openFields(form).map(({ key }) => key))
+    return Object.fromEntries(Object.entries(given).filter(([key]) => keys.has(key)))
+}
 
 /** What a vendor holds of a shop nobody has set up there: the name, and the first value of each field. */
 export const plainPlace = ({ id, form }: AccountVendor, shopId: string, name: string): ShopVendorAccount => ({
     ...plainProfile(name),
-    fields: Object.fromEntries(form.fields.map((field) => [field.key, firstFieldValue(id, field, shopId)])),
+    fields: Object.fromEntries(openFields(form).map((field) => [field.key, firstFieldValue(id, field, shopId)])),
 })
 
 /** The shop with an account at every vendor there is now: one it has stays, a missing one or a missing field gets its first value. */
@@ -96,7 +114,7 @@ const withFields = (
         if (!isFieldValue(field, value)) throw simulationInputError(`${at}: ${field.refusal}`)
         return [key, value] as const
     })
-    return { ...current, ...Object.fromEntries(read) }
+    return { ...current, ...openValues(form, Object.fromEntries(read)) }
 }
 
 const withPlace = (
@@ -114,7 +132,10 @@ const withPlace = (
     }
 }
 
-/** The shop after what somebody gave of its accounts: each is changed at its vendor alone, a vendor left out keeps its own. */
+/**
+ * The shop after what somebody gave of its accounts: each is changed at its vendor alone, a vendor left out keeps its own. A secret
+ * is checked like the rest and does not come into the shop.
+ */
 export const withPlacesInput = (
     vendors: Vendors,
     shop: SimulationShop,
@@ -139,7 +160,7 @@ export const sharedPlaceSentence = (
     others: ReadonlyArray<SimulationShop>,
 ): string | null => {
     const taken = accountVendors(vendors).flatMap(({ id, title, form }) =>
-        form.fields
+        openFields(form)
             .filter(({ key, identity }) => {
                 const value = shop.places[id]?.fields[key]
                 return identity === true && others.some((other) => other.places[id]?.fields[key] === value)

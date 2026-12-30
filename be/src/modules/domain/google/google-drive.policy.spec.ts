@@ -1,7 +1,11 @@
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { isRecord } from "@modules/platform/primitives"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_DRIVE_ROUTES } from "./google-drive.policy"
 import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -56,6 +60,8 @@ const multipart = (metadata: object, text: string) => ({
         "--edge--",
     ].join("\r\n"),
 })
+
+afterEach(stopSimulations)
 
 describe("the Drive files", () => {
     it("asks `about` for its fields and counts the bytes of the person", async () => {

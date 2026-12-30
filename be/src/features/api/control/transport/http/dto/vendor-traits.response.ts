@@ -10,6 +10,8 @@ export class VendorAccountFieldResponse {
     @ApiProperty() readonly refusal!: string
     /** True when no two shops may hold the same value. */
     @ApiProperty() readonly isIdentity!: boolean
+    /** True for a value nobody can read again; the shop says under `secrets` whether it is set. */
+    @ApiProperty() readonly isSecret!: boolean
 }
 
 /** The account a shop has at a vendor; its values stand in the shop under `places.<vendor id>`. */
