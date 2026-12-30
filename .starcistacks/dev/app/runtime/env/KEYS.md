@@ -15,6 +15,7 @@ Names only. Dev values are generated once by the owner-armed `starci app secret 
 | `DB_APP_PASSWORD` | The password of the `core_app` role in this environment's database (member `db`) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CALLBACK_URL` | API Google OAuth client and callback (local placeholders in the manifest) |
 | `GOOGLE_CLIENT_SECRET` | API Google OAuth client secret (member `google`) |
+| `LOOK_PASSWORD` | Dev browser checks only (member `look`). The CLI signs in with the account in `fe/gallery/look.json`. |
 | `AUTH_JWT_ISSUER`, `AUTH_JWT_AUDIENCE`, `AUTH_JWT_KEY_ID` | API access-token claims and key id (the key id is published in the JWKS) |
 | `AUTH_WEB_ORIGIN` | API origin of the web app: where the Google callback lands and the only origin a return address may name |
 | `AUTH_JWT_PRIVATE_KEY` | API Ed25519 (EdDSA) signing key (member `auth`) |

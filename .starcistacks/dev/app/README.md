@@ -5,6 +5,11 @@ commands, starts the dependencies in Docker Linux containers (the `db` service: 
 processes natively and waits for readiness. What it runs is the `local` block of `environments.dev/app` in `.starcistacks/application-stacks.yaml`
 (`contexts/project/dev-stack/dev-verbs.yaml`); this runbook never carries a docker command, an agent never runs docker by hand.
 
+**Browser checks.** The dev account in `fe/gallery/look.json` needs to be registered once on each fresh database with the password sealed in the
+`look` member. Generating the password alone does not register the account. Use `starci test look --env dev/app --paths /en/profiles,/vi/profiles`
+to check sign-in. A new browser has no selected person. For vendor pages, walk the `look` journey with `starci test uat` and choose a person in
+each browser context. Check the final address before judging a screenshot.
+
 **A new machine.** Install what `starci app stack doctor --env dev/app` reports missing (it prints the exact winget, brew or apt step per tool; Node
 from `.nvmrc`, npm, git, Docker with Compose v2 running Linux containers, WSL2 on Windows, sops and age), then run `up`. A fresh clone needs
 nothing else: `up` runs `npm ci` and the codegen itself.
