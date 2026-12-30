@@ -955,19 +955,6 @@
     color: #9a9a9a;
 }
 
-.booking-screen__row[data-enter="true"],
-.booking-screen__stay[data-enter="true"],
-.booking-screen__turn[data-enter="true"] {
-    animation: booking-screen-enter 0.3s ease-out;
-}
-
-@keyframes booking-screen-enter {
-    from {
-        transform: translateX(24px);
-        opacity: 0;
-    }
-}
-
 .booking-screen__label {
     display: flex;
     flex-direction: column;
@@ -999,12 +986,4 @@
     border-radius: 12px 12px 0 0;
     background: #fff;
     color: inherit;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .booking-screen__row[data-enter="true"],
-    .booking-screen__stay[data-enter="true"],
-    .booking-screen__turn[data-enter="true"] {
-        animation: none;
-    }
 }

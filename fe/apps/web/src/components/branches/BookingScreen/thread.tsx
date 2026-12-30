@@ -13,7 +13,12 @@ interface BookingThreadProps {
     /** Whose face stands by the messages of the other side. */
     readonly other: string
     readonly say: DeskWords
+    /** The simulated moment: a message just written is painted as new. */
+    readonly moment: string | undefined
 }
+
+/** How long after its writing a message counts as new. */
+const NEW_FOR_MS = 3000
 
 /** The bubbles of a conversation. */
 export const BookingThread = (props: BookingThreadProps): ReactElement => (
@@ -21,8 +26,14 @@ export const BookingThread = (props: BookingThreadProps): ReactElement => (
         <ol className={BOOKING_UI.bubbles} data-side={props.side}>
             {props.messages.map((message) => {
                 const isMine = message.from === props.side
+                const isNew = Date.parse(props.moment ?? message.at) - Date.parse(message.at) < NEW_FOR_MS
                 return (
-                    <li key={message.id} className={BOOKING_UI.turn} data-mine={isMine} data-enter="true">
+                    <li
+                        key={message.id}
+                        className={BOOKING_UI.turn}
+                        data-mine={isMine}
+                        data-enter={isNew && props.moment !== undefined}
+                    >
                         {isMine ? null : <PhoneFace initials={bookingInitials(props.other)} size={32} />}
                         <span className={BOOKING_UI.said}>
                             <span className={BOOKING_UI.bubble}>

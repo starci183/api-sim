@@ -2114,7 +2114,8 @@
       "openDesk": "People and jobs",
       "shape": "Screen size",
       "desktop": "Desktop",
-      "phone": "Phone"
+      "phone": "Phone",
+      "openJobs": "Other jobs"
     },
     "quick": {
       "zalo": {
@@ -2310,7 +2311,14 @@
         "booking": {
           "propertyId": {
             "title": "Property id",
-            "hint": "The hotel's id at Booking.com; the app names it in every call"
+            "hint": "The hotel's id at Booking.com; the app names it in every call",
+            "refusal": "The property id is 5 to 10 digits."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Organization name",
+            "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter."
           }
         }
       },

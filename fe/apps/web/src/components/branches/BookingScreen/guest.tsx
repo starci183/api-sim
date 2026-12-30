@@ -114,6 +114,7 @@ export const BookingGuestSide = (props: BookingGuestSideProps): ReactElement => 
                         <BookingThread
                             messages={talk?.messages ?? []}
                             side="guest"
+                            moment={props.props.moment}
                             other={props.props.desk.organization}
                             say={say}
                         />

@@ -2114,7 +2114,8 @@
       "openDesk": "Vai và việc",
       "shape": "Kiểu màn hình",
       "desktop": "Máy tính",
-      "phone": "Điện thoại"
+      "phone": "Điện thoại",
+      "openJobs": "Việc khác"
     },
     "quick": {
       "zalo": {
@@ -2310,7 +2311,14 @@
         "booking": {
           "propertyId": {
             "title": "Mã chỗ nghỉ",
-            "hint": "Mã Booking.com của khách sạn, app gửi trong mỗi lời gọi"
+            "hint": "Mã Booking.com của khách sạn, app gửi trong mỗi lời gọi",
+            "refusal": "Mã chỗ nghỉ gồm 5 đến 10 chữ số."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Tên tổ chức",
+            "refusal": "Tên tổ chức dài 3 đến 40 chữ thường và chữ số, ký tự đầu là chữ."
           }
         }
       },

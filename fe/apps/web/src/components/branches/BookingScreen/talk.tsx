@@ -45,7 +45,13 @@ export const BookingTalk = (props: BookingTalkProps): ReactElement => {
                         {messages[0] === undefined ? null : (
                             <p className={BOOKING_UI.stamp}>{`${messages[0].date} · ${messages[0].time}`}</p>
                         )}
-                        <BookingThread messages={messages} side="property" other={reservation.guestName} say={say} />
+                        <BookingThread
+                            messages={messages}
+                            side="property"
+                            moment={view.props.moment}
+                            other={reservation.guestName}
+                            say={say}
+                        />
                     </>
                 }
                 foot={
