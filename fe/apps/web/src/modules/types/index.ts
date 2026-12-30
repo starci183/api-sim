@@ -1,4 +1,5 @@
 /** The shared types of the web app. */
+export type { PreviewPane } from "./preview-pane"
 export type { DeskShape } from "./desk-shape"
 export type {
     SimulationMode,
