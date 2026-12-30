@@ -1,2 +1,2 @@
-{"data":{"settings":"1afdb54196b0413d90ab82f3"},"findings":[],"hash":"2a1c772c71e22ee8e829e40ad0fb6abc612b3c95602b49da566a77b9448eed43","path":".husky/pre-commit","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"1afdb54196b0413d90ab82f3"},"findings":[],"hash":"d32c6f98ada3f1e48aeec4973b2309b5ffa9999cc8c7611f7d522477b7502d66","path":".husky/pre-push","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"b7c1afd345498cccc5adf823"},"findings":[],"hash":"2a1c772c71e22ee8e829e40ad0fb6abc612b3c95602b49da566a77b9448eed43","path":".husky/pre-commit","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"b7c1afd345498cccc5adf823"},"findings":[],"hash":"d32c6f98ada3f1e48aeec4973b2309b5ffa9999cc8c7611f7d522477b7502d66","path":".husky/pre-push","step":"prettier","under":"d923457eb2da74f0"}
