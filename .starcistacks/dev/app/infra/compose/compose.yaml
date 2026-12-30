@@ -2,7 +2,7 @@
 # Host ports come from the local.ports of the dev/app environment through STACK_PORT_<NAME>, which derive from the project base port (R389, contexts/project/dev-stack/port-table.yaml);
 # every credential is read from a file through the least grant of its service (STACK_GRANT_<NAME>, a directory holding only that service's
 # keys), never from the environment. Every port publishes on loopback only.
-# `db` and `storage` run the digest-pinned StarCi PostgreSQL and MinIO images directly (contexts/package/stack/pins.yaml). Once `storage` is healthy,
+# `db` and `storage` run the digest-pinned StarCi PostgreSQL and MinIO images directly, `redis` the upstream Redis pinned by digest (contexts/package/stack/pins.yaml). Once `storage` is healthy,
 # `starci app stack up` runs the one-shot `storage-init`, which mirrors the repo-owned `statics/` into the bucket through S3 (contexts/media/statics/init-load.yaml): its root
 # credentials are the dev `storage` member's keys, the same keys the api signs with. The api and web run natively against these containers.
 name: api-sim-dev-app
@@ -96,6 +96,29 @@ services:
           printf '%s\n' "$$digest" | mc pipe "$$marker" >/dev/null
         fi
         mc anonymous set "$$STATICS_PUBLIC" "$$target" >/dev/null
+  # The hub of the pushes: a capped stream for each topic, so that a push reaches a reader held by another copy of the api.
+  redis:
+    image: redis:7.4.11@sha256:c6eabf748fc7a61dbb5a705c78bcf3d6377b1127a97d0ce965c11c44ba46896f
+    # The password goes from its file into the configuration on standard input, so it stands in no argument or environment.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        exec docker-entrypoint.sh redis-server - --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction <<CONF
+        requirepass "$$(cat /run/secrets/REALTIME_REDIS_PASSWORD)"
+        CONF
+    ports:
+      - "127.0.0.1:${STACK_PORT_REDIS}:6379"
+    volumes:
+      - redis-data:/data
+      - ${STACK_GRANT_REDIS}:/run/secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$(cat /run/secrets/REALTIME_REDIS_PASSWORD)\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
 volumes:
   db-data: {}
   storage-data: {}
+  redis-data: {}

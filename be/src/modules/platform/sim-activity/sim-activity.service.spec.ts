@@ -14,7 +14,9 @@ describe("SimActivityService", () => {
         moduleRef.get(SimActivityService).publish({ type: "clock", vendor: "", shop: "" })
 
         const { channel, owner } = simActivityTopic("u-1")
-        expect(hub.publishToAll.mock.calls).toEqual([[channel, { type: "clock", vendor: "", shop: "" }]])
+        expect(hub.publishToAll.mock.calls).toEqual([
+            [channel, { type: "clock", vendor: "", shop: "" }, { reach: "every" }],
+        ])
         expect(owner).toBe("u-1")
     })
 })

@@ -1,7 +1,7 @@
 # Development stack
 
 The dev environment is one command: `starci app stack up --env dev/app --execute`. It checks the machine, opens the dev custody, runs the setup
-commands, starts the dependencies in Docker Linux containers (the `db` service: the digest-pinned StarCi PostgreSQL with pgvector and pgmq; the `storage` service: MinIO, the dev object store), gives the environment its own database role, migrates, applies the seed levels `.starcistacks/seeds/` then `.starcistacks/dev/app/seeds/`, starts the api and web
+commands, starts the dependencies in Docker Linux containers (the `db` service: the digest-pinned StarCi PostgreSQL with pgvector and pgmq; the `storage` service: MinIO, the dev object store; the `redis` service: the Redis of the pushes, its password the `redis` member), gives the environment its own database role, migrates, applies the seed levels `.starcistacks/seeds/` then `.starcistacks/dev/app/seeds/`, starts the api and web
 processes natively and waits for readiness. What it runs is the `local` block of `environments.dev/app` in `.starcistacks/application-stacks.yaml`
 (`contexts/project/dev-stack/dev-verbs.yaml`); this runbook never carries a docker command, an agent never runs docker by hand.
 
@@ -17,7 +17,7 @@ another environment. The `storage` service takes the `storage` member's `STORAGE
 credentials, the keys the api signs with.
 
 **Ports.** Every host port derives from `local.basePort` (R389, contexts/project/dev-stack/base-port.yaml): web on the base, the api on base + 1, the compose services
-from base + 80 (`db` base + 90, the `storage` S3 API and console base + 93 and base + 94), so
+from base + 80 (`db` base + 90, `redis` base + 95, the `storage` S3 API and console base + 93 and base + 94), so
 two apps run side by side on one machine.
 
 | Command | Operation |

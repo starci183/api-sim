@@ -38,6 +38,14 @@ components:
     compose: infra/swarm/stack.yaml
     purpose: The app's own PostgreSQL, the digest-pinned StarCi PostgreSQL with pgvector and pgmq, migrated by starci app db migrate.
     required: true
+  redis:
+    role: service
+    stateful: true
+    volumes: [redis-data]
+    image: "redis:7.4.11@sha256:c6eabf748fc7a61dbb5a705c78bcf3d6377b1127a97d0ce965c11c44ba46896f"
+    compose: infra/swarm/stack.yaml
+    purpose: The app's own Redis, the hub that carries a push to the reader whichever copy of the api holds it; append-only file on its volume, no eviction.
+    required: true
   storage:
     role: service
     stateful: true
@@ -78,6 +86,7 @@ environments:
     composeFiles: [infra/compose/compose.yaml]
     components:
       db: {port: 4990}
+      redis: {port: 4995}
       api: {port: 4901}
       web: {port: 4900}
     runbook: README.md
@@ -92,12 +101,14 @@ environments:
       basePort: 4900
       ports:
         db: 4990
+        redis: 4995
         api: 4901
         web: 4900
         storage: 4993
         storage-console: 4994
       services:
         - {name: db, wait: healthy}
+        - {name: redis, wait: healthy}
         - {name: storage, wait: healthy}
       database:
         service: db
@@ -109,10 +120,12 @@ environments:
       grants:
         - {name: db, keys: [POSTGRES_PASSWORD]}
         - {name: storage, keys: [STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY]}
+        - {name: redis, keys: [REALTIME_REDIS_PASSWORD]}
       custody:
         - {member: db, key: POSTGRES_PASSWORD, kind: password}
         - {member: db, key: DB_OWNER_PASSWORD, kind: password}
         - {member: db, key: DB_APP_PASSWORD, kind: password}
+        - {member: redis, key: REALTIME_REDIS_PASSWORD, kind: hex}
         - {member: auth, key: AUTH_JWT_PRIVATE_KEY, kind: ed25519-pem}
         - {member: google, key: GOOGLE_CLIENT_SECRET, kind: hex}
         - {member: storage, key: STORAGE_ACCESS_KEY_ID, kind: hex, bytes: 12}
@@ -127,13 +140,14 @@ environments:
           cwd: be
           serve: {build: {argv: [npm, run, build:be], cwd: .}, argv: [node, dist/apps/api/src/main.js]}
           port: api
-          files: [GOOGLE_CLIENT_SECRET, AUTH_JWT_PRIVATE_KEY, STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY]
+          files: [GOOGLE_CLIENT_SECRET, AUTH_JWT_PRIVATE_KEY, STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY, REALTIME_REDIS_PASSWORD]
           env:
             PORT: "${port.api}"
             HTTP_SECURITY_ALLOWED_ORIGINS: "http://localhost:${port.web}"
             CORE_DB_SCHEMA: public
             CORE_DB_POOL_MAX: "20"
             CORE_DB_ACQUIRE_TIMEOUT: 10s
+            REALTIME_REDIS_URL: "redis://127.0.0.1:${port.redis}"
             GOOGLE_CLIENT_ID: dev-local-client-id
             GOOGLE_CALLBACK_URL: "http://localhost:${port.api}/auth/google/callback"
             AUTH_JWT_ISSUER: "http://localhost:${port.api}"
@@ -173,11 +187,17 @@ environments:
   prod/app:
     status: supported
     runtime: docker-swarm
+    # No release deploys this unit until the owner has sealed the Redis password; then this block goes (runbook README.md).
+    cutover:
+      state: pending
+      reason: "The pushes moved to the app's own Redis: its password (member redis-password) is not sealed yet."
+      until: "2027-01-13"
     composeFiles: [infra/swarm/stack.yaml]
     components:
       api: {replicas: 1, port: 3001}
       web: {replicas: 1, port: 3000}
       db: {replicas: 1, port: 5432}
+      redis: {replicas: 1, port: 6379}
       storage: {replicas: 1, port: 9000}
       docs: {replicas: 1, port: 3000}
     runbook: README.md
@@ -241,6 +261,11 @@ environments:
         retention: None
         owner: Production operator
         restoreProof: .starcistacks/prod/app/infra/swarm/recovery/restore-proof.md
+      - component: redis
+        target: None needed; it holds only the latest frames of the pushes, and a page reads its state again whenever its stream opens
+        retention: None
+        owner: Production operator
+        restoreProof: .starcistacks/prod/app/infra/swarm/recovery/restore-proof.md
       - component: storage
         target: Owner-provisioned encrypted off-host storage for the storage-data volume (objects the app uploaded and the mirrored statics)
         retention: Thirty daily snapshots
@@ -288,6 +313,7 @@ environments:
         - api-sim-prod-app-db-data
         - api-sim-prod-app-storage-data
         - api-sim-prod-app-sim-data
+        - api-sim-prod-app-redis-data
       secrets:
         grants:
           - service: api
@@ -298,6 +324,11 @@ environments:
               - member: storage-access-key-id
               - member: storage-secret-access-key
               - member: sim-webhook-hosts
+              - member: redis-password
+          - service: redis
+            filePointers: true
+            from:
+              - member: redis-password
           - service: db
             filePointers: true
             from:
@@ -338,6 +369,7 @@ data:
     - {id: database, kind: database, level: logical, component: db, adapter: {module: be/src/modules/integrations/seed/database.adapter.ts}}
   derived:
     - {component: api, rebuild: a reset of the simulator makes its invented data anew}
+    - {component: redis, rebuild: it fills again with the next pushes; a page reads its state again whenever its stream opens}
     - {component: storage, rebuild: the storage entrypoint reloads the repo-owned statics/ into the bucket (contexts/media/statics/init-load.yaml)}
 k8s:
   status: deferred
@@ -407,3 +439,118 @@ services:
     projects: [{repository: "api-sim", key: "api-sim"}]
     ci: {wiring: required}
     ownerAction: none
+heavyMemoryMiB:
+  appBuild:
+    docs/guide:
+      no-cache:
+        16c0e4305ac2: 11168
+    root:
+      no-cache:
+        01e9a6d10156: 276
+        0cea95962c14: 1229
+        159d79a2d081: 1229
+        1923ea38ed64: 3676
+        1f3c5faecf7c: 1229
+        3412b7ac9f2f: 996
+        445475d766e7: 1229
+        476b68ae6c4e: 352
+        65d8591b53bd: 1135
+        7ac31b85cade: 1482
+        7ebcc24feb11: 1229
+        8f85e7cbde79: 1229
+        95c1a1d5ae8a: 314
+        974f8f9f4772: 1229
+        9c988361f7da: 1229
+        a217876454e6: 1229
+        a34348f6bc50: 1229
+        c837aca1eec9: 758
+        cef1734c4e41: 778
+        d25936ce373b: 786
+        fc28113320c6: 1229
+  build:
+    docs/guide:
+      no-cache:
+        16c0e4305ac2: 8141
+    root:
+      no-cache:
+        1923ea38ed64: 3690
+        1c5ebe364c19: 1229
+        3c427c0f9f42: 1229
+        4ab28d721d47: 897
+        b81c2f0adc58: 1229
+        c837aca1eec9: 1042
+  check:
+    root:
+      no-cache:
+        plain: 1507
+        12b8c5096642: 214
+        906b28836e46: 341
+        c3952dc793ae: 750
+  eslint:
+    be:
+      cache: 525
+      no-cache: 2284
+    fe:
+      cache: 1035
+      no-cache: 2608
+    root:
+      no-cache: 2488
+  install:
+    docs/guide:
+      no-cache:
+        3a2dc0ae21eb: 1314
+        9db3f780def6: 1247
+    fe/apps/web:
+      no-cache:
+        3a2dc0ae21eb: 585
+    root:
+      no-cache:
+        3a2dc0ae21eb: 276
+        5437a4b3b7cd: 300
+        582e0c5157b8: 1229
+        9db3f780def6: 1998
+        bb771bacd503: 1229
+  stylelint:
+    fe:
+      cache: 120
+      no-cache: 224
+  test:
+    be:
+      cache:
+        w4.8ca56dd24b22: 1481
+      no-cache:
+        w1.5f7bc09ffaf5: 112
+        w1.af4505c7160b: 827
+        w4.8ca56dd24b22: 1890
+        w4.d724ec130613: 3618
+    root:
+      no-cache:
+        w4.0b9e165a214a: 1178
+        w4.0c7ec4aac044: 6496
+        w4.cd53f3a38ccc: 1020
+  tsc:
+    be:
+      no-cache:
+        271457358d06: 1471
+        31ac7e9ffedc: 620
+        3e229be2145c: 1154
+    docs/guide:
+      no-cache:
+        982c1455e5e7: 530
+    fe:
+      no-cache:
+        271457358d06: 1139
+    fe/apps/web:
+      cache:
+        7d0b75d32114: 628
+      no-cache:
+        7d0b75d32114: 965
+    root:
+      no-cache:
+        26750e62abcc: 453
+        52bef815da81: 1489
+        936be4bc7c5f: 479
+        982c1455e5e7: 918
+        a496847369fe: 633
+        ab4c06b06e79: 2072
+        de0573ec8a1e: 1068

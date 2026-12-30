@@ -13,6 +13,7 @@
       ],
       "kinds": ["api", "realtime"],
       "patterns": ["realtime"],
+      "backing": ["redis"],
       "signUp": "direct",
       "connections": [
         {

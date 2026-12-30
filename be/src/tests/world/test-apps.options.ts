@@ -37,6 +37,8 @@ const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptio
             AUTH_JWT_PRIVATE_KEY: generateTestKeyPair().privateKey,
             AUTH_WEB_ORIGIN: WEB_ORIGIN,
             AUTH_SIGNUP_ALLOWED: signupAllowed,
+            REALTIME_REDIS_URL: `redis://${w.redis.host}:${w.redis.port}`,
+            REALTIME_REDIS_DB: String(w.redis.db),
             STORAGE_ENDPOINT: w.minio.endpoint,
             STORAGE_REGION: "us-east-1",
             STORAGE_BUCKET: w.minio.bucket("app"),
@@ -50,6 +52,8 @@ const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptio
 
 /** The api as it runs by default: anybody may sign up. */
 export const apiOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "api", "")
+/** A second copy of the api on the same Redis and database, as a second replica runs. */
+export const replicaOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "replica", "")
 /** The api whose sign-up is kept to a list. */
 export const invitedOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "invited", INVITED)
 

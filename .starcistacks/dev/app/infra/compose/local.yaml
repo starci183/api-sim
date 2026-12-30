@@ -14,6 +14,7 @@ services:
       - keys-db:/keys/db
       - keys-api:/keys/api
       - keys-storage:/keys/storage
+      - keys-redis:/keys/redis
     command:
       - node
       - -e
@@ -21,9 +22,15 @@ services:
         const fs = require("node:fs")
         const { randomBytes, generateKeyPairSync } = require("node:crypto")
         const done = "/keys/api/.done"
-        if (fs.existsSync(done)) process.exit(0)
         const put = (file, value) => fs.writeFileSync(file, value, { mode: 0o444 })
         const fresh = () => randomBytes(24).toString("hex")
+        // The password of Redis is made on its own, so that volumes made before Redis came get one too.
+        if (!fs.existsSync("/keys/api/REALTIME_REDIS_PASSWORD")) {
+          const redis = fresh()
+          put("/keys/redis/REALTIME_REDIS_PASSWORD", redis)
+          put("/keys/api/REALTIME_REDIS_PASSWORD", redis)
+        }
+        if (fs.existsSync(done)) process.exit(0)
         const app = fresh()
         put("/keys/db/POSTGRES_PASSWORD", fresh())
         put("/keys/db/DB_APP_PASSWORD", app)
@@ -120,6 +127,29 @@ services:
       retries: 30
       start_period: 10s
     restart: unless-stopped
+  # The hub of the pushes, reached by the api alone: no port is published.
+  redis:
+    image: redis:7.4.11@sha256:c6eabf748fc7a61dbb5a705c78bcf3d6377b1127a97d0ce965c11c44ba46896f
+    depends_on:
+      keys:
+        condition: service_completed_successfully
+    # The password goes from its file into the configuration on standard input, so it stands in no argument or environment.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        exec docker-entrypoint.sh redis-server - --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction <<CONF
+        requirepass "$$(cat /run/secrets/REALTIME_REDIS_PASSWORD)"
+        CONF
+    volumes:
+      - redis-data:/data
+      - keys-redis:/run/secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$(cat /run/secrets/REALTIME_REDIS_PASSWORD)\" redis-cli ping | grep -q PONG"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 5s
+    restart: unless-stopped
   # The pictures of statics/ into the bucket, once per change of them, as `compose.yaml` beside this file does.
   storage-init:
     image: ghcr.io/starci183/mc:RELEASE.2025-08-13T08-35-41Z-starci.2@sha256:b5973039c37158ff8157fae942f4a5854ca34558c3eed91bac9ca3b66a8d14bd
@@ -184,6 +214,8 @@ services:
         condition: service_completed_successfully
       storage-init:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
@@ -193,6 +225,8 @@ services:
       HTTP_SECURITY_ALLOWED_ORIGINS: "http://127.0.0.1:4900,http://localhost:4900"
       CORE_DB_SCHEMA: public
       CORE_DB_URL_FILE: /run/secrets/CORE_DB_URL
+      REALTIME_REDIS_URL: "redis://redis:6379"
+      REALTIME_REDIS_PASSWORD_FILE: /run/secrets/REALTIME_REDIS_PASSWORD
       AUTH_JWT_ISSUER: "http://127.0.0.1:4901"
       AUTH_WEB_ORIGIN: "http://127.0.0.1:4900"
       AUTH_JWT_AUDIENCE: api-sim
@@ -248,6 +282,8 @@ volumes:
   keys-db: {}
   keys-api: {}
   keys-storage: {}
+  keys-redis: {}
+  redis-data: {}
   db-data: {}
   storage-data: {}
   sim-data: {}

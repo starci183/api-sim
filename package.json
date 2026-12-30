@@ -32,6 +32,7 @@
     "@starci/vendor-crypto": "0.1.0",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
+    "ioredis": "5.11.1",
     "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
@@ -90,6 +91,9 @@
   },
   "scripts": {
     "prepare": "husky",
+    "redis:create": "docker create --name api-sim-dev-redis -p 127.0.0.1:6379:6379 -v api-sim-dev-redis-data:/data redis:7.4.11@sha256:c6eabf748fc7a61dbb5a705c78bcf3d6377b1127a97d0ce965c11c44ba46896f redis-server --appendonly yes",
+    "redis:start": "docker start api-sim-dev-redis",
+    "redis:stop": "docker stop api-sim-dev-redis",
     "dev:be": "cd be && ts-node-dev --respawn --transpile-only --debounce 1000 --watch src,apps -r tsconfig-paths/register apps/api/src/main.ts",
     "dev:fe": "npm run codegen --silent && turbo run dev --filter=@api-sim/web",
     "start:api": "node be/dist/apps/api/src/main.js",
