@@ -15,6 +15,8 @@ import { AGODA_SCENARIOS, AGODA_VENDOR } from "@modules/domain/agoda"
 import { SEPAY_SCENARIOS, SEPAY_VENDOR } from "@modules/domain/sepay"
 import { TELEGRAM_SCENARIOS, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { TIKTOK_SCENARIOS, TIKTOK_VENDOR } from "@modules/domain/tiktok"
+import { TRAVELOKA_SCENARIOS, TRAVELOKA_VENDOR } from "@modules/domain/traveloka"
+import { TRIP_SCENARIOS, TRIP_VENDOR } from "@modules/domain/trip"
 import { ZALO_SCENARIOS, ZALO_VENDOR } from "@modules/domain/zalo"
 import { McpServerModule, type McpResponseSink } from "@modules/integrations/mcp"
 import { ERRORS_SERVICE, type ErrorsService } from "@modules/platform/errors"
@@ -30,6 +32,8 @@ export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
     AGODA_VENDOR,
+    TRIP_VENDOR,
+    TRAVELOKA_VENDOR,
     BOOKING_VENDOR,
 ]
 
@@ -43,6 +47,8 @@ const MCP_BOOKS: ReadonlyArray<ScenarioBook> = [
     TELEGRAM_SCENARIOS,
     AGODA_SCENARIOS,
     BOOKING_SCENARIOS,
+    TRIP_SCENARIOS,
+    TRAVELOKA_SCENARIOS,
     CROSS_VENDOR_SCENARIOS,
 ]
 

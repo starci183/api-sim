@@ -1,6 +1,16 @@
 /** The id of a vendor, spelled here because the types stand below the configuration. */
 type OverviewVendorId =
-    "zalo" | "meta" | "telegram" | "tiktok" | "google" | "agoda" | "booking" | "sepay" | "dynamics365"
+    | "zalo"
+    | "meta"
+    | "telegram"
+    | "tiktok"
+    | "google"
+    | "agoda"
+    | "booking"
+    | "traveloka"
+    | "trip"
+    | "sepay"
+    | "dynamics365"
 
 /** Send a webhook again. */
 interface ReplayCommand {

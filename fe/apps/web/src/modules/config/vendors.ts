@@ -22,6 +22,8 @@ export const VENDOR_IDS = [
     "google",
     "agoda",
     "booking",
+    "traveloka",
+    "trip",
     "sepay",
     "dynamics365",
 ] as const
@@ -38,6 +40,8 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     google: { name: "Google", company: "Google", group: "social" },
     agoda: { name: "Agoda", company: "Agoda", group: "travel" },
     booking: { name: "Booking.com", company: "Booking.com", group: "travel" },
+    traveloka: { name: "Traveloka", company: "Traveloka", group: "travel" },
+    trip: { name: "Trip.com", company: "Trip.com", group: "travel" },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
     dynamics365: { name: "Dynamics 365", company: "Microsoft", group: "crm" },
 }

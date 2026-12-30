@@ -7,6 +7,8 @@ import { readTelegramPreview } from "./telegram"
 import { readFacebookPreview, readInstagramPreview, readMessengerPreview } from "./meta"
 import { readSepayPreview, readSepayShopPreview } from "./sepay"
 import { readWatchedPreview } from "./watched"
+import { readTravelokaPreview } from "./traveloka"
+import { readTripPreview } from "./trip"
 import { readZaloPreview } from "./zalo"
 
 /** Who fills which screen; a vendor adds a line here and its phone on the page. */
@@ -24,6 +26,8 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     agoda: readAgodaPreview,
     booking: readBookingPreview,
     "booking-guest": readBookingGuestPreview,
+    trip: readTripPreview,
+    traveloka: readTravelokaPreview,
 }
 
 /** What one screen of a preview is filled with, in the reader's language. */
@@ -40,4 +44,6 @@ export const readVendorCalls = async (): Promise<VendorCalls> => ({
     dynamics365: (await readPreview("dynamics365")).calls,
     booking: (await readPreview("booking")).calls,
     agoda: (await readPreview("agoda")).calls,
+    trip: (await readPreview("trip")).calls,
+    traveloka: (await readPreview("traveloka")).calls,
 })

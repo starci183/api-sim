@@ -10,6 +10,8 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     telegram: "Telegram",
     agoda: "Agoda",
     booking: "Booking",
+    traveloka: "Traveloka",
+    trip: "Trip.com",
     dynamics365: "Dynamics 365",
 }
 
@@ -89,6 +91,24 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '    "content": "Xin chao",',
         '    "conversation": { "conversation_reference": "4100…" }',
         "  } }",
+    ],
+    traveloka: [
+        "content-type: application/xml",
+        '<OTA_HotelResNotifRQ EchoToken="t-9a…">',
+        "  <POS>…</POS>",
+        "  <HotelReservations>",
+        '    <HotelReservation ResStatus="Commit">…</HotelReservation>',
+        "  </HotelReservations>",
+        "</OTA_HotelResNotifRQ>",
+    ],
+    trip: [
+        "code: 8801…",
+        "{",
+        '  "tripReservationId": "88000…",',
+        '  "reservationType": "new",',
+        '  "hotelCode": "SIM-H1",',
+        '  "numberOfUnits": 1',
+        "}",
     ],
     dynamics365: [
         "x-ms-dynamics-request-name: Create",

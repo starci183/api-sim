@@ -93,6 +93,10 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
     agoda: fileLogo("agoda.png", 24),
     // The mark belongs to Booking.com. Source: https://developers.booking.com/content-assets/favicon-67b012e63946c0c7.png
     booking: fileLogo("booking.png", 24),
+    // The mark belongs to Traveloka. Source: https://www.traveloka.com/favicon.ico
+    traveloka: fileLogo("traveloka.png", 24),
+    // The mark belongs to Trip.com. Source: https://vn.trip.com/favicon64.png
+    trip: fileLogo("trip.png", 24),
     // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
     // Source: https://learn.microsoft.com/en-us/dynamics365/get-started/icons
     dynamics365: fileLogo("dynamics365.svg", 96),
@@ -130,6 +134,8 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
     agoda: (icon) => <VendorLogo vendor="agoda" size={ICON_SIZE} icon={icon} />,
     booking: (icon) => <VendorLogo vendor="booking" size={ICON_SIZE} icon={icon} />,
+    traveloka: (icon) => <VendorLogo vendor="traveloka" size={ICON_SIZE} icon={icon} />,
+    trip: (icon) => <VendorLogo vendor="trip" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
     dynamics365: (icon) => <VendorLogo vendor="dynamics365" size={ICON_SIZE} icon={icon} />,
 }

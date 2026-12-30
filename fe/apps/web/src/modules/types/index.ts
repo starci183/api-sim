@@ -204,6 +204,8 @@ export type {
     BookingStateStatus,
 } from "./desk-booking"
 export type { DynamicsStateData, DynamicsTable, DynamicsStateRow } from "./desk-dynamics365"
+export type { TravelokaBookingView, TravelokaDeskData, TravelokaDeskRoom, TravelokaHotelState } from "./desk-traveloka"
+export type { TripBookingView, TripChatView, TripDeskData, TripHotelState } from "./desk-trip"
 export type {
     DeskFailure,
     DeskPlace,

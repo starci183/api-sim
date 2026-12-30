@@ -43,6 +43,8 @@ Every name, phone number, email (`@example.test`), account number and transactio
 
 SePay, Meta, Google, TikTok, Zalo, Telegram and Booking.com are names of their owners. So are their logos, which are shown only so you can tell which vendor is simulated. This project is unofficial: api-sim is not affiliated with them.
 
+Traveloka, Trip.com and their logos belong to their owners: each logo is the icon its owner publishes (`traveloka.com/favicon.ico`, `vn.trip.com/favicon64.png`), unchanged, shown only to tell which vendor is simulated.
+
 ## Licence
 
 [MIT](https://github.com/starci183/api-sim/blob/main/LICENSE).

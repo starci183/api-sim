@@ -109,6 +109,12 @@
         "be/src/modules/platform/simulation/simulation.config.ts",
         "be/src/modules/domain"
       ]
+    },
+    {
+      "id": "account-words",
+      "run": "ext/rules/project/account-words.mts",
+      "why": "The setup page reads the title and the refusal of an account's value by a key put together at run time; this finds a value that has none in a language before a person meets the server's English sentence.",
+      "reads": ["ext/rules/project/account-words.mts", "be/src/modules/domain", "fe/apps/web/src/modules/i18n/messages"]
     }
   ]
 }

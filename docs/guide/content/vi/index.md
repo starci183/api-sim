@@ -43,6 +43,8 @@ Mọi tên, số điện thoại, email (`@example.test`), số tài khoản và
 
 Các tên SePay, Meta, Google, TikTok, Zalo, Telegram và Booking.com thuộc về chủ của chúng. Logo của các hãng cũng vậy, và chỉ được dùng để bạn nhận ra hãng nào đang được giả lập. Dự án này không chính thức: api-sim không liên kết với họ.
 
+Traveloka, Trip.com và logo của họ thuộc về chủ của chúng: logo là biểu tượng hãng công bố (`traveloka.com/favicon.ico`, `vn.trip.com/favicon64.png`), giữ nguyên, chỉ để nhận ra hãng nào đang được giả lập.
+
 ## Giấy phép
 
 [MIT](https://github.com/starci183/api-sim/blob/main/LICENSE).

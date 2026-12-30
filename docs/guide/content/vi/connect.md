@@ -49,6 +49,9 @@ Kết quả là một object: khoá là địa chỉ thật, giá trị là đ�
 | `https://openapi.zalo.me`                              | `http://127.0.0.1:4915` | `https://zalo.api-sim.starci.org`     |
 | `https://oauth.zaloapp.com`                            | `http://127.0.0.1:4915` | `https://zalo.api-sim.starci.org`     |
 | `https://business.openapi.zalo.me`                     | `http://127.0.0.1:4915` | `https://zalo.api-sim.starci.org`     |
+| `https://api.connect.traveloka.com` | `http://127.0.0.1:4925` | `https://traveloka.api-sim.starci.org` |
+| `https://receive-vendor-hotel.ctrip.com` | `http://127.0.0.1:4924` | `https://trip.api-sim.starci.org` |
+| `https://gateway.fat.ctripqa.com` | `http://127.0.0.1:4924` | `https://trip.api-sim.starci.org` |
 | `https://api.telegram.org`                             | `http://127.0.0.1:4916` | `https://telegram.api-sim.starci.org` |
 | `https://supply.agoda.com`                             | `http://127.0.0.1:4923` | `https://agoda.api-sim.starci.org`    |
 | `https://login.microsoftonline.com`                    | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |

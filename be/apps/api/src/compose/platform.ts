@@ -21,6 +21,8 @@ import { META_ERROR_KINDS, META_MESSAGES, META_VENDOR } from "@modules/domain/me
 import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/domain/tiktok"
 import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
+import { TRAVELOKA_ERROR_KINDS, TRAVELOKA_MESSAGES, TRAVELOKA_VENDOR } from "@modules/domain/traveloka"
+import { TRIP_ERROR_KINDS, TRIP_MESSAGES, TRIP_VENDOR } from "@modules/domain/trip"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { AGODA_ERROR_KINDS, AGODA_MESSAGES, AGODA_VENDOR } from "@modules/domain/agoda"
 import { BOOKING_ERROR_KINDS, BOOKING_MESSAGES, BOOKING_VENDOR } from "@modules/domain/booking"
@@ -41,6 +43,8 @@ const VENDORS = [
     AGODA_VENDOR,
     BOOKING_VENDOR,
     DYNAMICS365_VENDOR,
+    TRIP_VENDOR,
+    TRAVELOKA_VENDOR,
 ]
 
 /**
@@ -70,6 +74,8 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
             AGODA_MESSAGES,
+            TRIP_MESSAGES,
+            TRAVELOKA_MESSAGES,
             BOOKING_MESSAGES,
             DYNAMICS365_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
@@ -94,6 +100,8 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
             AGODA_ERROR_KINDS,
+            TRIP_ERROR_KINDS,
+            TRAVELOKA_ERROR_KINDS,
             BOOKING_ERROR_KINDS,
             DYNAMICS365_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,

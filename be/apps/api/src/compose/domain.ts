@@ -18,6 +18,8 @@ import { SEPAY_SCENARIOS } from "@modules/domain/sepay"
 import { SignupAccessModule, SignupAdmissionService, type SignupAccessOptions } from "@modules/domain/signup-access"
 import { TELEGRAM_SCENARIOS } from "@modules/domain/telegram"
 import { TIKTOK_SCENARIOS } from "@modules/domain/tiktok"
+import { TRAVELOKA_SCENARIOS } from "@modules/domain/traveloka"
+import { TRIP_SCENARIOS } from "@modules/domain/trip"
 import { ZALO_SCENARIOS } from "@modules/domain/zalo"
 import type { VerifyAccessToken } from "@modules/integrations/passport"
 
@@ -48,6 +50,8 @@ export const domainModules = (
             AGODA_SCENARIOS,
             BOOKING_SCENARIOS,
             DYNAMICS365_SCENARIOS,
+            TRIP_SCENARIOS,
+            TRAVELOKA_SCENARIOS,
             CROSS_VENDOR_SCENARIOS,
         ],
     }),

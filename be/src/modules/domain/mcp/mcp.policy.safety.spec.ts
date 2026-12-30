@@ -89,8 +89,8 @@ const wordsIn = (value: unknown): Array<string> => {
     return typeof value === "object" && value !== null ? Object.values(value).flatMap((part) => wordsIn(part)) : []
 }
 
-/** What every shop has from the start, since no app can make it: the lead form with the kind of its Page, and the approved templates. */
-const EQUIPMENT: Readonly<Record<string, number>> = { meta: 2, zalo: 3 }
+/** What every shop has from the start, since no app can make it: the lead form with the kind of its Page, the approved templates, the rooms of a hotel. */
+const EQUIPMENT: Readonly<Record<string, number>> = { meta: 2, zalo: 3, trip: 2, traveloka: 4 }
 
 afterEach(stopSimulations)
 

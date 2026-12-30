@@ -21,6 +21,8 @@ const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId>> = {
     dynamics365: "dynamics365",
     booking: "booking",
     agoda: "agoda",
+    trip: "trip",
+    traveloka: "traveloka",
 }
 
 /** The screens a story names by itself. */

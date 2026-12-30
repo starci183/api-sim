@@ -59,3 +59,4 @@ export const simApiOrigin = (): string => read(process.env.SIM_API_ORIGIN, "http
 /** One extra host name the web answers to beside this computer's own, or an empty string. */
 export const simPublicHost = (): string => read(process.env.SIM_PUBLIC_HOST, "")
 export { AGODA_ICONS } from "./agoda-icons"
+export { HOTEL_GLYPHS, type HotelGlyphName } from "./hotel-glyphs"

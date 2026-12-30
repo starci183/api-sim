@@ -273,6 +273,22 @@ const VENDORS = [
         count: 8,
     },
     {
+        id: "trip",
+        actions: "trip-action.policy.ts",
+        list: "TRIP_ACTIONS",
+        seedFile: "trip-seed.policy.ts",
+        seed: "tripSeed",
+        count: 8,
+    },
+    {
+        id: "traveloka",
+        actions: "traveloka-action.policy.ts",
+        list: "TRAVELOKA_ACTIONS",
+        seedFile: "traveloka-seed.policy.ts",
+        seed: "travelokaSeed",
+        count: 5,
+    },
+    {
         id: "booking",
         actions: "booking-action.policy.ts",
         list: "BOOKING_ACTIONS",
@@ -414,12 +430,32 @@ const DONE_BY: ReadonlyMap<string, string> = new Map([
     ["google.sample-answer", "p-binh"],
 ])
 /** What the property has done before an action can be: a reply is let through once it is written. */
-const repliedReviews = (state: unknown): object => {
-    const { reviews } = state as { readonly reviews: ReadonlyArray<object> }
+const repliedReviews = (state: Record<string, unknown>): Record<string, unknown> => {
+    const reviews = state.reviews as ReadonlyArray<object>
     const reply = { text: "Thank you", at: NOW, isApproved: false }
-    return { ...(state as object), reviews: reviews.map((review) => ({ ...review, reply })) }
+    return { ...state, reviews: reviews.map((review) => ({ ...review, reply })) }
 }
-const BEFORE: ReadonlyMap<string, (state: unknown) => object> = new Map([["booking.approve-reply", repliedReviews]])
+/** What is there once a guest did one thing at the vendor: the action's own run, on the state it is given. */
+const afterwards =
+    (id: string, keep: (state: Record<string, unknown>) => object = (state) => state) =>
+    async (state: Record<string, unknown>): Promise<Record<string, unknown>> => {
+        await real.get(id)?.action.run(fill(id, state).body, contextOf(state, id.split(".")[0] ?? ""))
+        return { ...state, ...keep(state) }
+    }
+/** Only the bookings nobody at the hotel has answered. */
+const unanswered = ({ bookings }: Record<string, unknown>): object => ({
+    bookings: (bookings as ReadonlyArray<{ readonly status: string }>).filter(({ status }) => status === "Pending"),
+})
+type Before = (state: Record<string, unknown>) => Record<string, unknown> | Promise<Record<string, unknown>>
+const BEFORE: ReadonlyMap<string, Before> = new Map<string, Before>([
+    ["booking.approve-reply", repliedReviews],
+    ["trip.confirm", afterwards("trip.book", unanswered)],
+    ["trip.reject", afterwards("trip.book", unanswered)],
+    ["trip.close-chat", afterwards("trip.messages")],
+    ["traveloka.change", afterwards("traveloka.book")],
+    ["traveloka.cancel", afterwards("traveloka.book")],
+    ["traveloka.repeat", afterwards("traveloka.book")],
+])
 for (const [id, entry] of real) {
     await test(`${id}: every id field offers what the vendor holds, and no example sentence is ever filled in`, () => {
         const fields = fieldsOf(entry.form)
@@ -442,7 +478,7 @@ for (const [id, entry] of real) {
                 assert.ok(
                     Object.values(fill(id, { ...entry.seed(), ...EMPTY_LISTS }).problems).includes("nothingToChoose"),
                 )
-            else await accept(id, BEFORE.get(id)?.(entry.seed()) ?? entry.seed(), {}, DONE_BY.get(id))
+            else await accept(id, (await BEFORE.get(id)?.(entry.seed())) ?? entry.seed(), {}, DONE_BY.get(id))
         },
     )
 }

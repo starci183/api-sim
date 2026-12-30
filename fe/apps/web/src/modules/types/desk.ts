@@ -1,6 +1,8 @@
 import type { AgodaView } from "./desk-agoda"
 import type { DynamicsStateData } from "./desk-dynamics365"
 import type { BookingStateData } from "./desk-booking"
+import type { TravelokaDeskData } from "./desk-traveloka"
+import type { TripDeskData } from "./desk-trip"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -60,7 +62,7 @@ export interface DeskKind {
 /** The desk of one vendor at one shop. */
 export interface DeskData {
     /** The vendor's records as its own parser read them, for a skin that needs numbers and lines; null when unread. */
-    readonly state: DynamicsDeskState | AgodaDeskState | BookingDeskState | null
+    readonly state: DynamicsDeskState | AgodaDeskState | BookingDeskState | TripDeskState | TravelokaDeskState | null
     readonly title: string
     readonly organization: string
     /** The address of the shop at the vendor, for a skin that draws a browser. */
@@ -96,4 +98,16 @@ export interface BookingDeskState {
     readonly vendor: "booking"
     readonly data: BookingStateData
     readonly say: DeskWords
+}
+
+/** The hotel at Trip.com. */
+export interface TripDeskState {
+    readonly vendor: "trip"
+    readonly data: TripDeskData
+}
+
+/** The hotel at Traveloka. */
+export interface TravelokaDeskState {
+    readonly vendor: "traveloka"
+    readonly data: TravelokaDeskData
 }

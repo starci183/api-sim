@@ -38,7 +38,9 @@
           "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
           "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi",
           "booking": "Đặt phòng, tin nhắn và đánh giá của khách; thông báo khi khách nhắn",
-          "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn"
+          "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn",
+          "traveloka": "Đẩy tồn phòng; đặt, đổi, huỷ phòng gửi sang app",
+          "trip": "Tin nhắn của khách; đặt, đổi, huỷ phòng gửi sang app; báo nhận phòng"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -708,6 +710,37 @@
         "hookClientId": "Client ID của app",
         "hookClientSecret": "Client secret của app",
         "bookingHintUrl": "Địa chỉ nhận báo đơn đặt phòng"
+      }
+    },
+    "traveloka": {
+      "fields": {
+        "username": "Tên đăng nhập",
+        "password": "Mật khẩu",
+        "providerId": "Mã nhà cung cấp (Provider ID)",
+        "appUsername": "Tên đăng nhập vào app",
+        "appPassword": "Mật khẩu vào app",
+        "availabilityUrl": "Địa chỉ hỏi còn phòng"
+      }
+    },
+    "trip": {
+      "fields": {
+        "partnerCode": "Mã đối tác",
+        "accountName": "Tên tài khoản",
+        "accountPassword": "Mật khẩu tài khoản",
+        "callbackAuth": "Cách Trip.com xác thực với app",
+        "appUsername": "Tên đăng nhập vào app",
+        "appPassword": "Mật khẩu vào app",
+        "bookingUrl": "Địa chỉ nhận đặt phòng",
+        "modifyUrl": "Địa chỉ nhận đổi phòng",
+        "cancelUrl": "Địa chỉ nhận huỷ phòng",
+        "messageUrl": "Địa chỉ nhận tin nhắn"
+      },
+      "choices": {
+        "callbackAuth": {
+          "code": "Header code",
+          "basic": "Basic",
+          "none": "Không gửi"
+        }
       }
     }
   },
@@ -1681,6 +1714,209 @@
             }
           }
         }
+      },
+      "traveloka": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách trên Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Loại phòng",
+              "choices": {
+                "501": "2 giường",
+                "502": "Giường đôi"
+              }
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "rooms": {
+              "label": "Số phòng"
+            },
+            "adults": {
+              "label": "Người lớn mỗi phòng"
+            },
+            "request": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "change": {
+          "label": "Đổi số đêm",
+          "role": "Khách trên Traveloka",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            },
+            "profileId": {
+              "label": "Khách đặt"
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            },
+            "request": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            },
+            "profileId": {
+              "label": "Khách đặt"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Gửi lại đơn",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "check-availability": {
+          "label": "Khách xem phòng",
+          "role": "Khách trên Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Loại phòng",
+              "choices": {
+                "501": "2 giường",
+                "502": "Giường đôi"
+              }
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "rooms": {
+              "label": "Số phòng"
+            },
+            "adults": {
+              "label": "Người lớn mỗi phòng"
+            },
+            "request": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        }
+      },
+      "trip": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách trên Trip.com",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Loại phòng",
+              "choices": {
+                "DLX": "Deluxe",
+                "TWN": "2 giường đơn"
+              }
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "rooms": {
+              "label": "Số phòng"
+            },
+            "adults": {
+              "label": "Người lớn mỗi phòng"
+            },
+            "remark": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "change": {
+          "label": "Đổi đặt phòng",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "profileId": {
+              "label": "Khách đặt"
+            },
+            "hard": {
+              "label": "Đổi số đêm, tính lại giá"
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            },
+            "remark": {
+              "label": "Yêu cầu gửi khách sạn"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "profileId": {
+              "label": "Khách đặt"
+            },
+            "penalty": {
+              "label": "Phí phạt (đồng)"
+            },
+            "outsidePolicy": {
+              "label": "Huỷ ngoài chính sách"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Gửi lại đơn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "confirm": {
+          "label": "Khách sạn xác nhận",
+          "role": "Bạn là lễ tân khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "confirmationNo": {
+              "label": "Số xác nhận của khách sạn"
+            }
+          }
+        },
+        "reject": {
+          "label": "Khách sạn từ chối",
+          "role": "Bạn là lễ tân khách sạn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "messages": {
+          "label": "Khách nhắn tin",
+          "role": "Khách nhắn cho khách sạn",
+          "fields": {
+            "text": {
+              "label": "Nội dung"
+            },
+            "reservationId": {
+              "label": "Về đơn đặt phòng",
+              "none": "Không gắn đơn"
+            }
+          }
+        },
+        "close-chat": {
+          "label": "Đóng trò chuyện",
+          "fields": {
+            "chatGroupId": {
+              "label": "Cuộc trò chuyện"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1845,6 +2081,13 @@
       },
       "agoda": {
         "bookings": "Chưa có đơn đặt phòng nào."
+      },
+      "traveloka": {
+        "bookings": "Chưa có đơn đặt phòng nào."
+      },
+      "trip": {
+        "bookings_tripReservationId": "Chưa có đơn đặt phòng nào.",
+        "chats_chatGroupId": "Chưa có cuộc trò chuyện nào."
       }
     },
     "problems": {
@@ -2254,6 +2497,34 @@
         "booking_hint": {
           "title": "Báo có thay đổi đơn đặt phòng"
         }
+      },
+      "traveloka": {
+        "Commit": {
+          "title": "Đặt phòng mới"
+        },
+        "Modify": {
+          "title": "Đổi đặt phòng"
+        },
+        "Cancel": {
+          "title": "Huỷ đặt phòng"
+        },
+        "AvailabilityCheck": {
+          "title": "Hỏi còn phòng"
+        }
+      },
+      "trip": {
+        "bookingCreateRQ": {
+          "title": "Đặt phòng mới"
+        },
+        "bookingModifyRQ": {
+          "title": "Đổi đặt phòng"
+        },
+        "bookingCancelRQ": {
+          "title": "Huỷ đặt phòng"
+        },
+        "sendGuestInstantMessage": {
+          "title": "Tin nhắn trong trò chuyện"
+        }
       }
     },
     "notice": {
@@ -2351,6 +2622,21 @@
           "clientId": "App đổi client ID và client secret lấy token.",
           "hookTokenUrl": "Simulator xin token ở đây rồi mới gửi tin. Để trống thì gửi không kèm token.",
           "bookingHintUrl": "Nhận XML báo đơn đặt phòng thay đổi. Để trống thì app tự hỏi theo giờ."
+        },
+        "traveloka": {
+          "username": "App gửi cùng mật khẩu theo Basic.",
+          "providerId": "Đứng trong đường dẫn của mọi lời gọi.",
+          "appUsername": "Để trống thì Traveloka không gửi header Basic.",
+          "availabilityUrl": "Để trống thì dùng địa chỉ webhook."
+        },
+        "trip": {
+          "partnerCode": "App gửi trong header code.",
+          "accountPassword": "Cùng tên tài khoản làm ra Authorization của app.",
+          "callbackAuth": "Thứ Trip.com gửi kèm mỗi lời gọi sang app.",
+          "bookingUrl": "Để trống thì dùng địa chỉ webhook.",
+          "modifyUrl": "Để trống thì dùng địa chỉ webhook.",
+          "cancelUrl": "Để trống thì dùng địa chỉ webhook.",
+          "messageUrl": "Để trống thì dùng địa chỉ webhook."
         }
       }
     },
@@ -2408,6 +2694,17 @@
       },
       "agoda": {
         "book": "Khách đặt phòng"
+      },
+      "trip": {
+        "book": "Khách đặt phòng",
+        "message": "Khách nhắn giờ nhận phòng",
+        "text": "Mấy giờ mình nhận phòng được ạ?",
+        "breakfast": "Khách hỏi bữa sáng",
+        "breakfastText": "Giá phòng đã gồm bữa sáng chưa ạ?"
+      },
+      "traveloka": {
+        "book": "Khách đặt phòng",
+        "look": "Khách xem phòng"
       }
     },
     "calls": {
@@ -2502,6 +2799,18 @@
         "send": "App trả lời khách",
         "markRead": "App đánh dấu đã đọc",
         "bookings": "App lấy đơn đặt phòng"
+      },
+      "trip": {
+        "send": "Trả lời khách",
+        "group": "Mở cuộc trò chuyện",
+        "accounts": "Gắn tài khoản trả lời",
+        "report": "Báo tình trạng đơn",
+        "audit": "Báo khách đến hay không"
+      },
+      "traveloka": {
+        "ping": "Thử kết nối",
+        "mapping": "Hỏi loại phòng",
+        "push": "Đẩy phòng trống"
       }
     },
     "screens": {
@@ -2510,6 +2819,11 @@
         "messenger": "Messenger",
         "instagram": "Instagram",
         "facebook": "Trang"
+      },
+      "trip": {
+        "label": "Màn hình",
+        "hotel": "Khách sạn: Trip eBooking",
+        "guest": "Khách: Trip.com"
       }
     },
     "setup": {
@@ -2669,7 +2983,20 @@
           },
           "propertyId": {
             "title": "Mã chỗ nghỉ",
-            "hint": "4 đến 10 chữ số, không trùng giữa hai tiệm"
+            "hint": "4 đến 10 chữ số, không trùng giữa hai tiệm",
+            "refusal": "Mã chỗ nghỉ gồm 4 đến 10 chữ số."
+          }
+        },
+        "trip": {
+          "hotelId": {
+            "title": "Mã khách sạn",
+            "refusal": "Mã khách sạn gồm 3 đến 20 chữ in hoa, chữ số hoặc dấu gạch ngang."
+          }
+        },
+        "traveloka": {
+          "hotelId": {
+            "title": "Mã khách sạn",
+            "refusal": "Mã khách sạn gồm 3 đến 20 chữ in hoa, chữ số hoặc dấu gạch ngang."
           }
         }
       },
@@ -3244,6 +3571,182 @@
             "late": "Mình đến muộn, khoảng 1 giờ sáng được không?"
           },
           "late": "Báo đến muộn"
+        }
+      },
+      "trip": {
+        "failed": "Không làm được: {job}",
+        "nothing": "Chưa đọc được dữ liệu của khách sạn",
+        "kinds": "Trip eBooking",
+        "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
+        "nights": "{nights} day(s)",
+        "money": "VND {value, number}",
+        "status": {
+          "Pending": "Unprocessed",
+          "OnHold": "On hold",
+          "Reserved": "Confirmed",
+          "Failed": "Rejected",
+          "Cancelled": "Cancelled"
+        },
+        "app": {
+          "home": "Home",
+          "reservations": "Reservations",
+          "calendar": "Calendar",
+          "messages": "Messages",
+          "more": "More",
+          "bookingDate": "Booking date",
+          "checkInDate": "Check-in date",
+          "all": "All",
+          "unprocessed": "Unprocessed",
+          "confirmed": "Confirmed",
+          "rejected": "Rejected",
+          "noReservations": "No reservations",
+          "checkIn": "Check-in Date",
+          "checkOut": "Check-out Date",
+          "bookingNo": "Booking No.",
+          "room": "Room",
+          "guests": "Guests",
+          "specialRequests": "Special requests",
+          "confirmationNo": "Confirmation number",
+          "paymentDetail": "Payment Detail",
+          "total": "Total",
+          "other": "Other",
+          "bookedOn": "Booked on",
+          "reject": "Reject",
+          "confirm": "Confirm",
+          "submit": "Submit",
+          "cancel": "Cancel",
+          "rejectTitle": "Reject this booking?",
+          "rejectText": "The booking goes to Rejected.",
+          "loading": "Loading...",
+          "noMessages": "No messages",
+          "responseTime": "Typical response time: - | Response rate: -",
+          "messagesPill": "Messages",
+          "support": "Support",
+          "closed": "Closed",
+          "translation": "Translation on",
+          "reservationPill": "Reservation",
+          "history": "View history message",
+          "write": "Write a message ...",
+          "back": "Back",
+          "chat": "Chat",
+          "picture": "[Picture]",
+          "notPlayed": "Chưa có trong bản mô phỏng",
+          "overview": "Overview",
+          "lastDays": "Last 7 Days",
+          "revenue": "Revenue",
+          "roomNights": "Net room nights",
+          "dailyRate": "Average Daily Rate",
+          "searchViews": "Search views",
+          "pageViews": "Page views",
+          "bookingsFigure": "Bookings",
+          "cancelAsked": "Cancellation requested",
+          "messageTitle": "Message",
+          "reservation": "Reservation"
+        },
+        "title": "Trip eBooking",
+        "date": "{month} {day}",
+        "month": {
+          "1": "Jan",
+          "2": "Feb",
+          "3": "Mar",
+          "4": "Apr",
+          "5": "May",
+          "6": "Jun",
+          "7": "Jul",
+          "8": "Aug",
+          "9": "Sep",
+          "10": "Oct",
+          "11": "Nov",
+          "12": "Dec"
+        },
+        "aside": "Khách trên Trip.com",
+        "jobs": {
+          "change": "Khách đổi số đêm",
+          "cancel": "Khách huỷ phòng"
+        },
+        "rooms": "{rooms} room(s) · {guests} guest(s)",
+        "weekday": {
+          "0": "Sun",
+          "1": "Mon",
+          "2": "Tue",
+          "3": "Wed",
+          "4": "Thu",
+          "5": "Fri",
+          "6": "Sat"
+        },
+        "longDate": "{weekday}, {month} {day}, {year}",
+        "shortDate": "{weekday}, {month} {day}"
+      },
+      "traveloka": {
+        "failed": "Không làm được: {job}",
+        "nothing": "Chưa đọc được dữ liệu của khách sạn",
+        "kinds": "TERA",
+        "money": "VND {value, number}",
+        "app": {
+          "insights": "Insights",
+          "operations": "Operations",
+          "today": "Today",
+          "checkIn": "Check-In",
+          "checkOut": "Check-Out",
+          "manage": "Manage Bookings",
+          "noCheckIn": "No check-in today",
+          "noCheckOut": "No check-out today",
+          "bookings": "Bookings",
+          "noBookings": "No bookings",
+          "bookingId": "Reservation ID",
+          "guest": "Guest",
+          "room": "Room",
+          "plan": "Rate plan",
+          "total": "Total",
+          "request": "Special Request",
+          "bookedOn": "Booking time",
+          "status": "Status",
+          "acknowledgement": "Acknowledgement",
+          "partnerRef": "Partner reference",
+          "note": "Your property system answers Traveloka.",
+          "allotment": "Room Allotment",
+          "roomType": "Room type",
+          "dates": "Date range",
+          "day": "Day & Date",
+          "available": "Available",
+          "notForSale": "Not for sale",
+          "noCheckInShort": "No check-in",
+          "noCheckOutShort": "No check-out",
+          "noAllotment": "No allotment yet",
+          "save": "Save changes",
+          "cancelChanges": "Cancel changes",
+          "back": "Back",
+          "home": "Home",
+          "rooms": "Allotment",
+          "canceled": "Canceled",
+          "confirmed": "Confirmed",
+          "accepted": "Accepted",
+          "refused": "Not accepted",
+          "none": "No information",
+          "notPlayed": "Chưa có trong bản mô phỏng"
+        },
+        "title": "TERA",
+        "date": "{day} {month}",
+        "month": {
+          "1": "Jan",
+          "2": "Feb",
+          "3": "Mar",
+          "4": "Apr",
+          "5": "May",
+          "6": "Jun",
+          "7": "Jul",
+          "8": "Aug",
+          "9": "Sep",
+          "10": "Oct",
+          "11": "Nov",
+          "12": "Dec"
+        },
+        "reference": "ID {id}",
+        "counts": "New Booking {fresh} · Canceled {canceled}",
+        "aside": "Khách trên Traveloka",
+        "jobs": {
+          "change": "Khách đổi số đêm",
+          "cancel": "Khách huỷ phòng"
         }
       }
     },

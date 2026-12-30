@@ -38,7 +38,9 @@
           "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
           "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change",
           "booking": "Reservations, guest messages and reviews; a notice when a guest writes",
-          "agoda": "Bookings and guest messages; a notice when a guest writes or a booking changes"
+          "agoda": "Bookings and guest messages; a notice when a guest writes or a booking changes",
+          "traveloka": "Availability pushes; bookings, changes and cancels sent to the app",
+          "trip": "Guest chat, bookings with changes and cancels, hotel reports and check-ins"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -708,6 +710,37 @@
         "hookClientId": "Client ID of your app",
         "hookClientSecret": "Client secret of your app",
         "bookingHintUrl": "Address for booking hints"
+      }
+    },
+    "traveloka": {
+      "fields": {
+        "username": "User name",
+        "password": "Password",
+        "providerId": "Provider ID",
+        "appUsername": "User name for your app",
+        "appPassword": "Password for your app",
+        "availabilityUrl": "Availability check address"
+      }
+    },
+    "trip": {
+      "fields": {
+        "partnerCode": "Partner code",
+        "accountName": "Account name",
+        "accountPassword": "Account password",
+        "callbackAuth": "How Trip.com proves itself",
+        "appUsername": "User name for your app",
+        "appPassword": "Password for your app",
+        "bookingUrl": "Booking address",
+        "modifyUrl": "Change address",
+        "cancelUrl": "Cancel address",
+        "messageUrl": "Guest message address"
+      },
+      "choices": {
+        "callbackAuth": {
+          "code": "Code header",
+          "basic": "Basic",
+          "none": "Nothing"
+        }
       }
     }
   },
@@ -1681,6 +1714,209 @@
             }
           }
         }
+      },
+      "traveloka": {
+        "book": {
+          "label": "Guest books",
+          "role": "Traveller on Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Room",
+              "choices": {
+                "501": "Twin",
+                "502": "Double"
+              }
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "rooms": {
+              "label": "Rooms"
+            },
+            "adults": {
+              "label": "Adults per room"
+            },
+            "request": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "change": {
+          "label": "Guest changes nights",
+          "role": "Traveller on Traveloka",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            },
+            "profileId": {
+              "label": "Guest"
+            },
+            "nights": {
+              "label": "New number of nights"
+            },
+            "request": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            },
+            "profileId": {
+              "label": "Guest"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Send the booking again",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "check-availability": {
+          "label": "Guest looks for a room",
+          "role": "Traveller on Traveloka",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Room",
+              "choices": {
+                "501": "Twin",
+                "502": "Double"
+              }
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "rooms": {
+              "label": "Rooms"
+            },
+            "adults": {
+              "label": "Adults per room"
+            },
+            "request": {
+              "label": "Request to the hotel"
+            }
+          }
+        }
+      },
+      "trip": {
+        "book": {
+          "label": "Guest books",
+          "role": "Traveller on Trip.com",
+          "fields": {
+            "roomTypeCode": {
+              "label": "Room",
+              "choices": {
+                "DLX": "Deluxe",
+                "TWN": "Twin"
+              }
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "rooms": {
+              "label": "Rooms"
+            },
+            "adults": {
+              "label": "Adults per room"
+            },
+            "remark": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "change": {
+          "label": "Guest changes a booking",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            },
+            "profileId": {
+              "label": "Guest"
+            },
+            "hard": {
+              "label": "Change the price too"
+            },
+            "nights": {
+              "label": "New number of nights"
+            },
+            "remark": {
+              "label": "Request to the hotel"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            },
+            "profileId": {
+              "label": "Guest"
+            },
+            "penalty": {
+              "label": "Penalty (VND)"
+            },
+            "outsidePolicy": {
+              "label": "Outside the policy"
+            }
+          }
+        },
+        "repeat": {
+          "label": "Send the booking again",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "confirm": {
+          "label": "Hotel confirms",
+          "role": "You are the hotel front desk",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            },
+            "confirmationNo": {
+              "label": "Hotel confirmation number"
+            }
+          }
+        },
+        "reject": {
+          "label": "Hotel rejects",
+          "role": "You are the hotel front desk",
+          "fields": {
+            "reservationId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "messages": {
+          "label": "Guest writes",
+          "role": "Guest writing to the hotel",
+          "fields": {
+            "text": {
+              "label": "Message"
+            },
+            "reservationId": {
+              "label": "About the booking",
+              "none": "No booking"
+            }
+          }
+        },
+        "close-chat": {
+          "label": "Trip.com closes a chat",
+          "fields": {
+            "chatGroupId": {
+              "label": "Chat"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1845,6 +2081,13 @@
       },
       "agoda": {
         "bookings": "There is no booking yet."
+      },
+      "traveloka": {
+        "bookings": "There is no booking yet."
+      },
+      "trip": {
+        "bookings_tripReservationId": "There is no booking yet.",
+        "chats_chatGroupId": "There is no chat yet."
       }
     },
     "problems": {
@@ -2254,6 +2497,34 @@
         "booking_hint": {
           "title": "A booking changed"
         }
+      },
+      "traveloka": {
+        "Commit": {
+          "title": "New booking"
+        },
+        "Modify": {
+          "title": "Booking changed"
+        },
+        "Cancel": {
+          "title": "Booking cancelled"
+        },
+        "AvailabilityCheck": {
+          "title": "Availability check"
+        }
+      },
+      "trip": {
+        "bookingCreateRQ": {
+          "title": "New booking"
+        },
+        "bookingModifyRQ": {
+          "title": "Booking changed"
+        },
+        "bookingCancelRQ": {
+          "title": "Booking cancelled"
+        },
+        "sendGuestInstantMessage": {
+          "title": "Chat message"
+        }
       }
     },
     "notice": {
@@ -2351,6 +2622,21 @@
           "clientId": "Your app trades the client ID and secret for a token.",
           "hookTokenUrl": "The simulator asks a token here before a message. Empty sends without a token.",
           "bookingHintUrl": "Gets an XML note when a booking changes. Empty means your app asks on its own."
+        },
+        "traveloka": {
+          "username": "Your app sends it with the password as Basic.",
+          "providerId": "It stands in the path of every call.",
+          "appUsername": "Left empty, Traveloka sends no Basic header.",
+          "availabilityUrl": "Left empty, the webhook address is used."
+        },
+        "trip": {
+          "partnerCode": "Your app sends it in the code header.",
+          "accountPassword": "With the account name it makes the Authorization of your app.",
+          "callbackAuth": "What Trip.com sends your app with each call.",
+          "bookingUrl": "Left empty, the webhook address is used.",
+          "modifyUrl": "Left empty, the webhook address is used.",
+          "cancelUrl": "Left empty, the webhook address is used.",
+          "messageUrl": "Left empty, the webhook address is used."
         }
       }
     },
@@ -2408,6 +2694,17 @@
       },
       "agoda": {
         "book": "A guest books a room"
+      },
+      "trip": {
+        "book": "Guest books a room",
+        "message": "Guest asks about check-in",
+        "text": "What time can I check in?",
+        "breakfast": "Guest asks about breakfast",
+        "breakfastText": "Is breakfast included?"
+      },
+      "traveloka": {
+        "book": "Guest books a room",
+        "look": "Guest looks at a room"
       }
     },
     "calls": {
@@ -2502,6 +2799,18 @@
         "send": "App writes to the guest",
         "markRead": "App marks a thread read",
         "bookings": "App reads bookings"
+      },
+      "trip": {
+        "send": "Answers the guest",
+        "group": "Opens a chat",
+        "accounts": "Binds the answering account",
+        "report": "Reports on a booking",
+        "audit": "Reports arrival"
+      },
+      "traveloka": {
+        "ping": "Tries the connection",
+        "mapping": "Asks for the rooms",
+        "push": "Pushes availability"
       }
     },
     "screens": {
@@ -2510,6 +2819,11 @@
         "messenger": "Messenger",
         "instagram": "Instagram",
         "facebook": "Page"
+      },
+      "trip": {
+        "label": "Screen",
+        "hotel": "Hotel: Trip eBooking",
+        "guest": "Guest: Trip.com"
       }
     },
     "setup": {
@@ -2669,7 +2983,20 @@
           },
           "propertyId": {
             "title": "Property ID",
-            "hint": "4 to 10 digits, one per shop"
+            "hint": "4 to 10 digits, one per shop",
+            "refusal": "A property ID is 4 to 10 digits."
+          }
+        },
+        "trip": {
+          "hotelId": {
+            "title": "Hotel id",
+            "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes."
+          }
+        },
+        "traveloka": {
+          "hotelId": {
+            "title": "Hotel id",
+            "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes."
           }
         }
       },
@@ -3244,6 +3571,182 @@
             "late": "Mình đến muộn, khoảng 1 giờ sáng được không?"
           },
           "late": "Says the arrival is late"
+        }
+      },
+      "trip": {
+        "failed": "Could not be done: {job}",
+        "nothing": "The hotel's data is not read yet",
+        "kinds": "Trip eBooking",
+        "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
+        "nights": "{nights} day(s)",
+        "money": "VND {value, number}",
+        "status": {
+          "Pending": "Unprocessed",
+          "OnHold": "On hold",
+          "Reserved": "Confirmed",
+          "Failed": "Rejected",
+          "Cancelled": "Cancelled"
+        },
+        "app": {
+          "home": "Home",
+          "reservations": "Reservations",
+          "calendar": "Calendar",
+          "messages": "Messages",
+          "more": "More",
+          "bookingDate": "Booking date",
+          "checkInDate": "Check-in date",
+          "all": "All",
+          "unprocessed": "Unprocessed",
+          "confirmed": "Confirmed",
+          "rejected": "Rejected",
+          "noReservations": "No reservations",
+          "checkIn": "Check-in Date",
+          "checkOut": "Check-out Date",
+          "bookingNo": "Booking No.",
+          "room": "Room",
+          "guests": "Guests",
+          "specialRequests": "Special requests",
+          "confirmationNo": "Confirmation number",
+          "paymentDetail": "Payment Detail",
+          "total": "Total",
+          "other": "Other",
+          "bookedOn": "Booked on",
+          "reject": "Reject",
+          "confirm": "Confirm",
+          "submit": "Submit",
+          "cancel": "Cancel",
+          "rejectTitle": "Reject this booking?",
+          "rejectText": "The booking goes to Rejected.",
+          "loading": "Loading...",
+          "noMessages": "No messages",
+          "responseTime": "Typical response time: - | Response rate: -",
+          "messagesPill": "Messages",
+          "support": "Support",
+          "closed": "Closed",
+          "translation": "Translation on",
+          "reservationPill": "Reservation",
+          "history": "View history message",
+          "write": "Write a message ...",
+          "back": "Back",
+          "chat": "Chat",
+          "picture": "[Picture]",
+          "notPlayed": "Not in this simulator yet",
+          "overview": "Overview",
+          "lastDays": "Last 7 Days",
+          "revenue": "Revenue",
+          "roomNights": "Net room nights",
+          "dailyRate": "Average Daily Rate",
+          "searchViews": "Search views",
+          "pageViews": "Page views",
+          "bookingsFigure": "Bookings",
+          "cancelAsked": "Cancellation requested",
+          "messageTitle": "Message",
+          "reservation": "Reservation"
+        },
+        "title": "Trip eBooking",
+        "date": "{month} {day}",
+        "month": {
+          "1": "Jan",
+          "2": "Feb",
+          "3": "Mar",
+          "4": "Apr",
+          "5": "May",
+          "6": "Jun",
+          "7": "Jul",
+          "8": "Aug",
+          "9": "Sep",
+          "10": "Oct",
+          "11": "Nov",
+          "12": "Dec"
+        },
+        "aside": "The guest, on Trip.com",
+        "jobs": {
+          "change": "Guest changes the nights",
+          "cancel": "Guest cancels"
+        },
+        "rooms": "{rooms} room(s) · {guests} guest(s)",
+        "weekday": {
+          "0": "Sun",
+          "1": "Mon",
+          "2": "Tue",
+          "3": "Wed",
+          "4": "Thu",
+          "5": "Fri",
+          "6": "Sat"
+        },
+        "longDate": "{weekday}, {month} {day}, {year}",
+        "shortDate": "{weekday}, {month} {day}"
+      },
+      "traveloka": {
+        "failed": "Could not be done: {job}",
+        "nothing": "The hotel's data is not read yet",
+        "kinds": "TERA",
+        "money": "VND {value, number}",
+        "app": {
+          "insights": "Insights",
+          "operations": "Operations",
+          "today": "Today",
+          "checkIn": "Check-In",
+          "checkOut": "Check-Out",
+          "manage": "Manage Bookings",
+          "noCheckIn": "No check-in today",
+          "noCheckOut": "No check-out today",
+          "bookings": "Bookings",
+          "noBookings": "No bookings",
+          "bookingId": "Reservation ID",
+          "guest": "Guest",
+          "room": "Room",
+          "plan": "Rate plan",
+          "total": "Total",
+          "request": "Special Request",
+          "bookedOn": "Booking time",
+          "status": "Status",
+          "acknowledgement": "Acknowledgement",
+          "partnerRef": "Partner reference",
+          "note": "Your property system answers Traveloka.",
+          "allotment": "Room Allotment",
+          "roomType": "Room type",
+          "dates": "Date range",
+          "day": "Day & Date",
+          "available": "Available",
+          "notForSale": "Not for sale",
+          "noCheckInShort": "No check-in",
+          "noCheckOutShort": "No check-out",
+          "noAllotment": "No allotment yet",
+          "save": "Save changes",
+          "cancelChanges": "Cancel changes",
+          "back": "Back",
+          "home": "Home",
+          "rooms": "Allotment",
+          "canceled": "Canceled",
+          "confirmed": "Confirmed",
+          "accepted": "Accepted",
+          "refused": "Not accepted",
+          "none": "No information",
+          "notPlayed": "Not in this simulator yet"
+        },
+        "title": "TERA",
+        "date": "{day} {month}",
+        "month": {
+          "1": "Jan",
+          "2": "Feb",
+          "3": "Mar",
+          "4": "Apr",
+          "5": "May",
+          "6": "Jun",
+          "7": "Jul",
+          "8": "Aug",
+          "9": "Sep",
+          "10": "Oct",
+          "11": "Nov",
+          "12": "Dec"
+        },
+        "reference": "ID {id}",
+        "counts": "New Booking {fresh} · Canceled {canceled}",
+        "aside": "The guest, on Traveloka",
+        "jobs": {
+          "change": "Guest changes the nights",
+          "cancel": "Guest cancels"
         }
       }
     },

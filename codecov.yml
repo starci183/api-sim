@@ -52,6 +52,8 @@ component_management:
         - "be/src/modules/domain/signup-access/**"
         - "be/src/modules/domain/telegram/**"
         - "be/src/modules/domain/tiktok/**"
+        - "be/src/modules/domain/traveloka/**"
+        - "be/src/modules/domain/trip/**"
         - "be/src/modules/domain/zalo/**"
         - "be/src/modules/integrations/mcp/**"
         - "be/src/modules/integrations/object-storage/**"
@@ -60,6 +62,7 @@ component_management:
     - component_id: platform
       name: platform
       paths:
+        - "be/src/modules/domain/lodging/**"
         - "be/src/modules/platform/*/**"
         - "be/src/modules/projections/*/**"
     - component_id: tier-b
@@ -73,6 +76,7 @@ component_management:
         - "be/src/modules/domain/google/**"
         - "be/src/modules/domain/identity/**"
         - "be/src/modules/domain/liveness/**"
+        - "be/src/modules/domain/lodging/**"
         - "be/src/modules/domain/mcp/**"
         - "be/src/modules/domain/meta/**"
         - "be/src/modules/domain/scenarios/**"
@@ -80,6 +84,8 @@ component_management:
         - "be/src/modules/domain/signup-access/**"
         - "be/src/modules/domain/telegram/**"
         - "be/src/modules/domain/tiktok/**"
+        - "be/src/modules/domain/traveloka/**"
+        - "be/src/modules/domain/trip/**"
         - "be/src/modules/domain/zalo/**"
         - "be/src/modules/integrations/mcp/**"
         - "be/src/modules/integrations/object-storage/**"

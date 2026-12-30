@@ -43,6 +43,8 @@ The signature covers the **exact bytes** of the request body. Verify it on the r
 | Booking.com | `authorization: Bearer <token>` or `authorization: Basic ...` | See [Booking.com](./vendors/booking.md). The body is not signed. |
 | Telegram | `x-telegram-bot-api-secret-token: <webhookSecretToken>`   | Not a signature: the value your app gave as `secret_token` in `setWebhook`. No header when it is empty. |
 | Agoda    | no signature; `authorization: Bearer <token>` with `hookTokenUrl` | See [Agoda](./vendors/agoda.md). |
+| Traveloka | `authorization: Basic ...` when set | See [Traveloka](./vendors/traveloka.md). The body is not signed. |
+| Trip.com | `code: <partnerCode>`, `Basic` or nothing | See [Trip.com](./vendors/trip.md). The body is not signed. |
 | Dynamics 365 | the header or query pair you set (`webhookAuth`) | Not a signature: Dataverse signs nothing; it sends the key or header you registered |
 | Google   | Not signed                                                | There is no body. Recognise the notice by `x-goog-channel-token`.                                       |
 
@@ -73,6 +75,8 @@ When your app answers wrongly, the simulator retries on the vendor's schedule. T
 | Booking.com | 200 | 10 seconds | 1, 5, 30 minutes |
 | Telegram | Any 2xx                                  | 60 seconds | 10s, 30s, 1 min, 2 min, 5 min, 10 min, 30 min, 1h |
 | Agoda    | 2xx without `<errors`                    | 5 seconds  | 15s, 30s, 45s                                      |
+| Traveloka | 200 with XML `Success` or `Errors` | 10 seconds | 1, 5 min (guess) |
+| Trip.com | 200 with a JSON `status` | 10 seconds | 1, 5, 15 min (guess) |
 | Dynamics 365 | Any 2xx | 60 seconds | one, 60s later, only after 502, 503 or 504 |
 
 Notes:

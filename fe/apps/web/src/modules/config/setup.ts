@@ -86,4 +86,7 @@ export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSectio
     // a CRM shows its customers nothing: only what connects the app
     dynamics365: [],
     telegram: [{ id: "bot", place: "telegram", fields: ["logo", "name", "handle"] }],
+    // a hotel shows only the shop's own name at these two
+    traveloka: [],
+    trip: [],
 }
