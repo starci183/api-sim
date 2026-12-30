@@ -10,6 +10,10 @@ parts:
     title: Tranh một bên, việc cần làm một bên
     component: EntryFrame
     pick: "entry-frame.choose.role:entry"
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   framed:
     title: Mọi trang vào cửa

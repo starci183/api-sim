@@ -23,6 +23,10 @@ parts:
     title: Thanh dưới, ở điện thoại, không mục nào sáng
     component: BottomNav
     pick: "bottom-nav.choose.compact:more"
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   guest:
     title: Chưa đăng nhập

@@ -11,6 +11,10 @@ parts:
     component: EntryFrame
     pick: none
     why: Thẻ là của trang (ConsentCard); khung chỉ dành cho nó một chỗ, không thêm lối đi nào
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   framed:
     title: Mọi màn xin quyền

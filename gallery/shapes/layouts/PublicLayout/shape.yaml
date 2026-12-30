@@ -17,14 +17,15 @@ parts:
     component: Footer
     pick: none
     why: Người đọc phải biết đây không phải trang của hãng
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   framed:
     title: Trang công khai
     has: [header, footer]
     loading: false
-  preview:
-    title: Trang Preview
-    has: [header, footer]
-    loading: false
+    covers: [trang Preview]
 considered: []
 review: null

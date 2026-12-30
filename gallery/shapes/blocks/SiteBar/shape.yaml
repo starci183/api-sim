@@ -35,6 +35,10 @@ parts:
     title: Lối đi các trang
     place: omitted
     why: Các nơi của công cụ nằm ở thanh bên (SiteNavigation), trên điện thoại ở thanh dưới (SiteBottomBar)
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   wide:
     title: Màn rộng
