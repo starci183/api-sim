@@ -3,12 +3,13 @@ import { SAPO_UI } from "@/components/branches/SapoScreen"
 import { ChartBarIcon, CubeIcon, EllipsisHorizontalIcon, HomeIcon, ShoppingBagIcon } from "@heroicons/react/24/outline"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
+import { SapoToast } from "./parts"
 
 /** Where the reader stands, and where the tabs lead; a part not simulated answers one line. */
 type SapoTabsProps = {
-    readonly current: "home" | "orders" | "products"
+    readonly current: "home" | "orders" | "products" | "more"
     readonly say: DeskWords
-    readonly onOpen: (id: "home" | "orders" | "products") => void
+    readonly onOpen: (id: "home" | "orders" | "products" | "more") => void
 }
 
 const TABS = [
@@ -22,15 +23,10 @@ const TABS = [
 /** The tab bar at the foot of the app. */
 export const SapoTabs = (props: SapoTabsProps): ReactElement => {
     const t = props.say
-    // counted, so pressing again shows the line again: it leaves by itself, in the sheet
     const [presses, setPresses] = useState(0)
     return (
         <Fragment reason="external: the simulated vendor's app">
-            {presses === 0 ? null : (
-                <p key={presses} className={SAPO_UI.toast}>
-                    {t("soon")}
-                </p>
-            )}
+            <SapoToast presses={presses} label={t("soon")} />
             <nav className={SAPO_UI.tabs}>
                 {TABS.map(({ id, Icon, word }) => (
                     <button
@@ -38,9 +34,8 @@ export const SapoTabs = (props: SapoTabsProps): ReactElement => {
                         type="button"
                         className={SAPO_UI.tab}
                         aria-current={props.current === id ? "page" : undefined}
-                        onClick={() =>
-                            id === "report" || id === "more" ? setPresses((count) => count + 1) : props.onOpen(id)
-                        }
+                        data-dim={id === "report" ? "true" : undefined}
+                        onClick={() => (id === "report" ? setPresses((count) => count + 1) : props.onOpen(id))}
                     >
                         <Icon width={22} height={22} />
                         {t(word)}

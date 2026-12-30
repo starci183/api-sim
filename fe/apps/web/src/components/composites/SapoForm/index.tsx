@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SapoButton, SapoScreen, SAPO_UI, sapoSay } from "@/components/branches/SapoScreen"
+import { SapoIconButton, SapoScreen, SAPO_UI, sapoSay, SapoGlyph } from "@/components/branches/SapoScreen"
 import { SkinForm, skinFormTitle } from "@/components/branches/SkinForm"
 import type { DeskSkinProps } from "@/modules/types"
 
@@ -13,7 +13,13 @@ export const SapoForm = (props: SapoFormProps): ReactElement => {
     return (
         <SapoScreen
             title={skinFormTitle(view)}
-            left={<SapoButton label={t("close")} look="outline" onPress={props.on.back} />}
+            left={
+                <SapoIconButton
+                    label={t("close")}
+                    icon={<SapoGlyph name="close" size={24} />}
+                    onPress={props.on.back}
+                />
+            }
             body={
                 <Fragment reason="external: the simulated vendor's app">
                     <div className={SAPO_UI.section}>

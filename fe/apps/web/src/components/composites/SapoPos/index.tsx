@@ -1,41 +1,27 @@
-import { sapoMoney, sapoSay, SapoButton, SapoScreen, SAPO_UI } from "@/components/branches/SapoScreen"
-import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline"
+import {
+    sapoMoney,
+    sapoSay,
+    SapoButton,
+    SapoIconButton,
+    SapoScreen,
+    SapoToast,
+    SAPO_UI,
+    SapoGlyph,
+} from "@/components/branches/SapoScreen"
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
 import type { DeskSkinProps, SapoStateProduct } from "@/modules/types"
+import { SapoPosPay } from "./pay"
+import { SapoPosCart, SapoPosTotals } from "./sale"
 
 const variantsOf = (products: ReadonlyArray<SapoStateProduct>) =>
     products.flatMap((product) =>
         product.variants.map((variant) => ({ ...variant, name: `${product.name} - ${variant.title}` })),
     )
 
-interface StepperProps {
-    readonly quantity: number
-    /** What the two buttons are called. */
-    readonly less: string
-    readonly more: string
-    readonly onSet: (quantity: number) => void
-}
-
-const Stepper = ({ quantity, less, more, onSet }: StepperProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <span className={SAPO_UI.pills}>
-            <SapoButton
-                label={less}
-                icon={<MinusIcon width={16} height={16} />}
-                look="outline"
-                onPress={() => onSet(Math.max(1, quantity - 1))}
-            />
-            <b>{quantity}</b>
-            <SapoButton
-                label={more}
-                icon={<PlusIcon width={16} height={16} />}
-                look="outline"
-                onPress={() => onSet(quantity + 1)}
-            />
-        </span>
-    </Fragment>
-)
+/** The form asked for, or the last one with enough on hand. */
+const pickedOf = (variants: ReturnType<typeof variantsOf>, variantId: number | undefined, quantity: number) =>
+    variants.find((each) => each.id === variantId) ?? variants.findLast((each) => each.inventory_quantity > quantity)
 
 type SapoPosProps = DeskSkinProps
 
@@ -46,63 +32,76 @@ export const SapoPos = (props: SapoPosProps): ReactElement => {
     const variants = variantsOf(state?.products ?? [])
     const [variantId, setVariantId] = useState<number | undefined>(undefined)
     const [quantity, setQuantity] = useState(1)
+    const [isPaying, setIsPaying] = useState(false)
+    const [given, setGiven] = useState<number | null>(null)
     const [isFailed, setIsFailed] = useState(false)
-    const picked =
-        variants.find((each) => each.id === variantId) ??
-        variants.findLast((each) => each.inventory_quantity > quantity)
+    const [presses, setPresses] = useState(0)
+    const soon = (): void => setPresses((count) => count + 1)
+    const picked = pickedOf(variants, variantId, quantity)
     const total = Number(picked?.price ?? 0) * quantity
-    const pay = async (): Promise<void> => {
+    const handed = given === null || given < total ? total : given
+    const finish = async (): Promise<void> => {
         const body = { variantId: picked?.id ?? 0, quantity }
         const isDone = await props.on.submit({ action: "pos-sale", body })
         setIsFailed(!isDone)
+        setIsPaying(false)
         if (isDone) props.on.openKind("orders")
+    }
+    const back = (
+        <SapoIconButton
+            label={t("back")}
+            icon={<SapoGlyph name="back" size={24} />}
+            onPress={() => (isPaying ? setIsPaying(false) : props.on.go("overview"))}
+        />
+    )
+    if (isPaying) {
+        return (
+            <SapoPosPay
+                t={t}
+                back={back}
+                total={total}
+                given={handed}
+                isPending={props.props.isPending}
+                onGive={setGiven}
+                onFinish={() => void finish()}
+            />
+        )
     }
     const foot = (
         <Fragment reason="external: the simulated vendor's app">
+            <SapoToast presses={presses} label={t("soon")} />
             <div className={SAPO_UI.foot}>
                 <span className={SAPO_UI.line}>
                     {t("mustPay")}
                     <b>{sapoMoney(t, total)}</b>
                 </span>
-                <SapoButton
-                    label={t("pay")}
-                    isDisabled={props.props.isPending || picked === undefined}
-                    onPress={() => void pay()}
-                />
+                <SapoButton label={t("hold")} look="outline" onPress={soon} />
+                <SapoButton label={t("pay")} isDisabled={picked === undefined} onPress={() => setIsPaying(true)} />
             </div>
         </Fragment>
     )
     return (
         <SapoScreen
-            title={t("counter")}
-            left={<SapoButton label={t("back")} look="outline" onPress={() => props.on.go("overview")} />}
+            title={`${t("counter")} · ${t("mainBranch")}`}
+            isBlue
+            left={back}
+            right={
+                <SapoIconButton label={t("menu")} icon={<SapoGlyph name="menu" size={24} />} isDimmed onPress={soon} />
+            }
             foot={foot}
             body={
-                <Fragment reason="external: the simulated vendor's app">
-                    <div className={SAPO_UI.section}>
-                        <span className={SAPO_UI.muted}>{t("pos")}</span>
-                        <select
-                            className={SAPO_UI.item}
-                            value={picked?.id ?? ""}
-                            onChange={(event) => setVariantId(Number(event.target.value))}
-                        >
-                            {variants.map((each) => (
-                                <option key={each.id} value={each.id}>
-                                    {each.name} {sapoMoney(t, Number(each.price))}
-                                </option>
-                            ))}
-                        </select>
-                        <span className={SAPO_UI.line}>
-                            {t("quantity")}
-                            <Stepper quantity={quantity} less={t("oneLess")} more={t("oneMore")} onSet={setQuantity} />
-                        </span>
-                        <span className={SAPO_UI.line}>
-                            {t("customer")}
-                            <span>{t("walkIn")}</span>
-                        </span>
-                        {isFailed ? <p className={SAPO_UI.toast}>{props.props.failed?.label}</p> : null}
-                    </div>
-                </Fragment>
+                <>
+                    <SapoPosCart
+                        t={t}
+                        variants={variants}
+                        picked={picked}
+                        quantity={quantity}
+                        failed={isFailed ? (props.props.failed?.label ?? "") : ""}
+                        onPick={setVariantId}
+                        onQuantity={setQuantity}
+                    />
+                    <SapoPosTotals t={t} total={total} quantity={quantity} />
+                </>
             }
         />
     )

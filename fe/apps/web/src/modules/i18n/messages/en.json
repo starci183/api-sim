@@ -2376,13 +2376,15 @@
         "haravan": {
           "shopDomain": {
             "title": "Shop domain",
-            "hint": "The address Haravan calls this shop by. No two shops share one."
+            "hint": "The address Haravan calls this shop by. No two shops share one.",
+            "refusal": "A domain holds lower-case letters, digits, dots and hyphens, and no other shop may use it."
           }
         },
         "sapo": {
           "shopDomain": {
             "title": "Shop domain",
-            "hint": "The address Sapo calls this shop by. No two shops share one."
+            "hint": "The address Sapo calls this shop by. No two shops share one.",
+            "refusal": "A domain holds lower-case letters, digits, dots and hyphens, and no other shop may use it."
           }
         }
       },
@@ -2757,7 +2759,7 @@
       "sapo": {
         "title": "Sapo",
         "walkIn": "Walk-in",
-        "money": "{sum}đ",
+        "money": "{sum}₫",
         "onHand": "In stock: {count}",
         "orderCount": "{count} orders",
         "closed": "Nothing more to do with this order.",
@@ -2851,13 +2853,12 @@
           "method": "Phương thức thanh toán",
           "cash": "Tiền mặt",
           "given": "Tiền khách đưa",
-          "left": "Khách còn phải trả 0₫",
           "finish": "Hoàn tất",
           "cancelTitle": "Hủy đơn hàng",
           "restock": "Nhập lại kho tất cả sản phẩm",
           "once": "Đơn đã hủy thì không mở lại được.",
           "refundTitle": "Hoàn tiền",
-          "refundAsk": "Hoàn {sum}₫ cho khách",
+          "refundAsk": "Hoàn {sum} cho khách",
           "refundGo": "Hoàn tiền",
           "pos": "Cửa hàng chính",
           "addCustomer": "Thêm khách hàng",
@@ -2879,10 +2880,49 @@
             "cancelled": "Đã hủy",
             "refunded": "Đã hoàn tiền"
           },
-          "money": "{sum}đ",
+          "money": "{sum}₫",
           "shipping": "Shipping fee",
           "oneLess": "One less",
-          "oneMore": "One more"
+          "oneMore": "One more",
+          "hello": "Xin chào,",
+          "bell": "Thông báo",
+          "seeMore": "Xem chi tiết",
+          "hideSum": "Ẩn số tiền",
+          "showSum": "Hiện số tiền",
+          "toProcess": "Chờ xử lý",
+          "listOrders": "Danh sách đơn hàng",
+          "drafts": "Danh sách đơn nháp",
+          "returns": "Trả hàng",
+          "shipments": "Quản lý vận đơn",
+          "scan": "Quét đóng gói",
+          "promo": "Khuyến mại",
+          "settings": "Cấu hình",
+          "searchHint": "Nhập tên, số điện thoại, mã đơn",
+          "searchRecords": "Tìm kiếm",
+          "tabUnsent": "Chưa xử lý giao hàng",
+          "sort": "Đổi thứ tự",
+          "filter": "Bộ lọc",
+          "barcode": "Quét mã vạch",
+          "noMatch": "Không tìm thấy",
+          "done": "Đã hoàn thành",
+          "unsent": "Chưa xử lý",
+          "unpaidBadge": "Chưa thanh toán",
+          "unapproved": "Chờ duyệt",
+          "menu": "Thao tác khác",
+          "copy": "Sao chép mã",
+          "message": "Nhắn tin",
+          "call": "Gọi điện",
+          "goodsOpen": "Chưa giao hàng ({count})",
+          "goodsGiven": "Đã giao hàng ({count})",
+          "goodsTotal": "Tổng tiền hàng ({count})",
+          "grand": "Thành tiền",
+          "owed": "Khách còn phải trả",
+          "change": "Tiền thừa trả khách",
+          "sku": "SKU: {sku}",
+          "chooseProduct": "Chọn sản phẩm",
+          "discount": "Giảm giá",
+          "hold": "Lưu tạm",
+          "contact": "Thông tin liên hệ"
         }
       },
       "aside": "Other actions",

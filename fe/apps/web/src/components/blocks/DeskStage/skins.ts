@@ -5,6 +5,7 @@ import { HaravanRecord } from "@/components/composites/HaravanRecord"
 import { SapoDialog } from "@/components/composites/SapoDialog"
 import { SapoForm } from "@/components/composites/SapoForm"
 import { SapoHome } from "@/components/composites/SapoHome"
+import { SapoHubMore, SapoHubOrders } from "@/components/composites/SapoHub"
 import { SapoList } from "@/components/composites/SapoList"
 import { SapoPos } from "@/components/composites/SapoPos"
 import { SapoRecord } from "@/components/composites/SapoRecord"
@@ -30,7 +31,7 @@ export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
     sapo: {
         frame: "phone",
         screens: { list: SapoList, record: SapoRecord, form: SapoForm, dialog: SapoDialog, empty: SapoList },
-        pages: { overview: SapoHome, pos: SapoPos },
+        pages: { overview: SapoHome, orders: SapoHubOrders, more: SapoHubMore, pos: SapoPos },
         start: "overview",
         motion: "push",
         asksFirst: (job) => ["payment", "cancel", "refund"].includes(job.id),

@@ -1,108 +1,74 @@
-import {
-    sapoMoney,
-    sapoSay,
-    SapoButton,
-    SapoScreen,
-    SAPO_UI,
-    SapoTabs,
-    sapoLogo,
-} from "@/components/branches/SapoScreen"
-import { Avatar, Fragment } from "@starci/grammar/common"
-import type { ReactElement } from "react"
-import { sapoDay, type SapoDay as Day } from "./day"
-import type { DeskSkinProps, DeskWords } from "@/modules/types"
-import { SapoChart } from "./chart"
+import { sapoLogo, sapoSay, SapoScreen, SapoTabs, SapoToast, SAPO_UI } from "@/components/branches/SapoScreen"
+import { Fragment } from "@starci/grammar/common"
+import { useState, type ReactElement } from "react"
+import type { DeskSkinProps } from "@/modules/types"
+import { sapoFigures, type SapoSpan } from "./day"
+import { SapoHomeFigures, SapoHomeHeader, SapoHomeQuick, SapoHomeWaiting } from "./sections"
 
-type FiguresProps = { readonly day: Day; readonly t: DeskWords }
-
-const Figures = ({ day, t }: FiguresProps): ReactElement => {
-    const cards = [
-        ["orders", String(day.orders)],
-        ["average", sapoMoney(t, day.average)],
-        ["items", String(day.items)],
-    ] as const
-    return (
-        <Fragment reason="external: the simulated vendor's app">
-            <div className={SAPO_UI.blue}>
-                <span>{t("revenue")}</span>
-                <b className={SAPO_UI.big}>{sapoMoney(t, day.revenue)}</b>
-            </div>
-            <div className={SAPO_UI.cards}>
-                {cards.map(([word, value]) => (
-                    <span key={word} className={SAPO_UI.card}>
-                        <span className={SAPO_UI.muted}>{t(word)}</span>
-                        <b>{value}</b>
-                    </span>
-                ))}
-            </div>
-            <SapoChart points={day.points} />
-        </Fragment>
-    )
-}
-
-type WaitingProps = FiguresProps & { readonly onOpen: () => void }
-
-const Waiting = ({ day, onOpen, t }: WaitingProps): ReactElement => {
-    const rows = [
-        ["toPay", day.unpaid],
-        ["toApprove", day.unapproved],
-        ["toShip", day.waiting],
-    ] as const
-    return (
-        <Fragment reason="external: the simulated vendor's app">
-            <div className={SAPO_UI.section}>
-                <b>{t("waiting")}</b>
-                {rows.map(([word, count]) => (
-                    <button key={word} type="button" className={SAPO_UI.item} onClick={onOpen}>
-                        <span className={SAPO_UI.grow}>{t(word)}</span>
-                        <b>{count}</b>
-                    </button>
-                ))}
-            </div>
-        </Fragment>
-    )
-}
+const SPANS = ["today", "week", "month"] as const
 
 type SapoHomeProps = DeskSkinProps
 
-/** Sapo's overview: the figures of the shop's day, two quick actions and what waits. */
+/** Sapo's overview: who and which shop, the figures of a span, the quick actions and what waits. */
 export const SapoHome = (props: SapoHomeProps): ReactElement => {
     const t = sapoSay(props.props.desk)
     const state = props.props.desk.state?.vendor === "sapo" ? props.props.desk.state.data : null
-    const day = sapoDay(state, new Date())
+    const [span, setSpan] = useState<SapoSpan>("today")
+    const [presses, setPresses] = useState(0)
+    // the clock is read once for the screen, so the figures do not move under the reader
+    const [now, setNow] = useState(() => Date.now())
+    const figures = sapoFigures(state, span, now)
     const orders = (): void => props.on.openKind("orders")
+    const soon = (): void => setPresses((count) => count + 1)
     return (
         <Fragment reason="external: the simulated vendor's app">
             <SapoScreen
-                title={props.props.desk.organization}
-                left={
-                    <Avatar
-                        name={props.props.desk.organization}
-                        isDecorative
-                        {...(sapoLogo(props.props.desk) === "" ? {} : { src: sapoLogo(props.props.desk) })}
-                    />
-                }
+                title=""
                 foot={
-                    <SapoTabs
-                        say={t}
-                        current="home"
-                        onOpen={(id) => (id === "home" ? undefined : props.on.openKind(id))}
-                    />
+                    <>
+                        <SapoToast presses={presses} label={t("soon")} />
+                        <SapoTabs
+                            say={t}
+                            current="home"
+                            onOpen={(id) => {
+                                if (id === "products") props.on.openKind("products")
+                                else if (id !== "home") props.on.go(id)
+                            }}
+                        />
+                    </>
                 }
                 body={
                     <>
+                        <SapoHomeHeader
+                            t={t}
+                            organization={props.props.desk.organization}
+                            logo={sapoLogo(props.props.desk)}
+                            waiting={figures.unapproved}
+                            onBell={orders}
+                        />
                         <div className={SAPO_UI.section}>
-                            <span className={SAPO_UI.muted}>{t("greeting")}</span>
-                            <Figures day={day} t={t} />
+                            <span className={SAPO_UI.segments}>
+                                {SPANS.map((each) => (
+                                    <button
+                                        key={each}
+                                        type="button"
+                                        aria-pressed={each === span}
+                                        onClick={() => {
+                                            setNow(Date.now())
+                                            setSpan(each)
+                                        }}
+                                    >
+                                        {t(each)}
+                                    </button>
+                                ))}
+                            </span>
+                            <SapoHomeFigures figures={figures} t={t} onDetail={orders} />
                         </div>
                         <div className={SAPO_UI.section}>
                             <b>{t("quick")}</b>
-                            <div className={SAPO_UI.quick}>
-                                <SapoButton label={t("newOrder")} onPress={() => props.on.ask("sapo.web-order", {})} />
-                                <SapoButton label={t("counter")} look="outline" onPress={() => props.on.go("pos")} />
-                            </div>
+                            <SapoHomeQuick t={t} onSell={() => props.on.go("pos")} onSoon={soon} />
                         </div>
-                        <Waiting day={day} onOpen={orders} t={t} />
+                        <SapoHomeWaiting t={t} figures={figures} onOpen={orders} />
                     </>
                 }
             />

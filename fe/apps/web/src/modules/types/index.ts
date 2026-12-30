@@ -133,4 +133,4 @@ export type {
     DeskSkinView,
 } from "./desk-skin"
 export type { HaravanStateData, HaravanStateOrder } from "./desk-haravan"
-export type { SapoStateData, SapoStateOrder, SapoStateProduct } from "./desk-sapo"
+export type { SapoStateCustomer, SapoStateData, SapoStateOrder, SapoStateProduct } from "./desk-sapo"

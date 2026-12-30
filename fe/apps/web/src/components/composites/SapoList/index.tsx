@@ -1,76 +1,110 @@
-import { sapoSay, SapoBadge, SapoButton, SapoScreen, SAPO_UI, SapoTabs } from "@/components/branches/SapoScreen"
+import {
+    sapoSay,
+    SapoIconButton,
+    SapoScreen,
+    SapoTabs,
+    SapoToast,
+    SAPO_UI,
+    SapoGlyph,
+} from "@/components/branches/SapoScreen"
 import { Fragment } from "@starci/grammar/common"
-import type { ReactElement } from "react"
-import type { DeskRow, DeskSkinProps } from "@/modules/types"
+import { useState, type ReactElement, type ReactNode } from "react"
+import type { DeskRow, DeskSkinProps, SapoStateOrder } from "@/modules/types"
+import { SapoListActs, SapoListSearch, SapoListTabs } from "./bars"
+import { SapoListOrder, SapoListPlain } from "./items"
+import { ORDER_TABS } from "./orders"
 
-type ItemProps = { readonly row: DeskRow; readonly isNew: boolean; readonly onOpen: () => void }
+const TAB_OF: Readonly<Record<string, "orders" | "more">> = { orders: "orders", customers: "more" }
 
-const Item = ({ row, isNew, onOpen }: ItemProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <button type="button" className={SAPO_UI.item} data-enter={isNew} onClick={onOpen}>
-            <span className={SAPO_UI.grow}>
-                <b>{row.title}</b>
-                <span className={SAPO_UI.muted}>{row.detail}</span>
-            </span>
-            <SapoBadge tone={row.tone} label={row.status} />
-        </button>
-    </Fragment>
-)
+const matches = (typed: string, ...texts: ReadonlyArray<string>): boolean =>
+    texts.join(" ").toLocaleLowerCase("vi").includes(typed.trim().toLocaleLowerCase("vi"))
+
+/** The rows the search and the tab leave, each in the shape of its kind. */
+const itemsOf = (
+    list: DeskSkinProps,
+    rows: ReadonlyArray<DeskRow>,
+    typed: string,
+    keeps: (order: SapoStateOrder) => boolean,
+): ReadonlyArray<ReactNode> => {
+    const t = sapoSay(list.props.desk)
+    const state = list.props.desk.state?.vendor === "sapo" ? list.props.desk.state.data : null
+    return rows.flatMap((row) => {
+        const order =
+            list.props.kind.id === "orders" ? state?.orders.find((each) => String(each.id) === row.id) : undefined
+        const common = { isNew: list.props.newRowIds.includes(row.id), onOpen: () => list.on.openRow(row.id) }
+        if (order === undefined) {
+            return matches(typed, row.title, row.detail) ? [<SapoListPlain key={row.id} row={row} {...common} />] : []
+        }
+        const isShown = keeps(order) && matches(typed, order.name, row.title, order.customer?.email ?? "")
+        return isShown ? [<SapoListOrder key={row.id} order={order} t={t} {...common} />] : []
+    })
+}
+
+/** What the round plus makes: a sale for orders, a customer's form for customers; goods have none. */
+const addOf = (list: DeskSkinProps): (() => void) | undefined => {
+    if (list.props.kind.id === "orders") return () => list.on.go("pos")
+    if (list.props.kind.id === "customers") return () => list.on.ask("sapo.customer", {})
+    return undefined
+}
 
 type SapoListProps = DeskSkinProps
 
-/** The records of one kind, or the words for none, with the way to make one. */
+/** The records of one kind: a search, for orders the tabs and their count, the rows and the round plus. */
 export const SapoList = (props: SapoListProps): ReactElement => {
     const t = sapoSay(props.props.desk)
     const { kind } = props.props
-    const make = { orders: "sapo.web-order", customers: "sapo.customer" }[kind.id]
+    const [typed, setTyped] = useState("")
+    const [tabId, setTabId] = useState<string>("all")
+    const [isOldestFirst, setIsOldestFirst] = useState(false)
+    const [presses, setPresses] = useState(0)
+    const soon = (): void => setPresses((count) => count + 1)
+    const isOrders = kind.id === "orders"
+    const rows = isOldestFirst ? kind.rows.toReversed() : kind.rows
+    const tab = ORDER_TABS.find((each) => each.id === tabId) ?? ORDER_TABS[0]
+    const items = itemsOf(props, rows, typed, tab.keeps)
+    const emptyWords = kind.rows.length === 0 ? kind.empty : t("noMatch")
+    const add = addOf(props)
     return (
         <Fragment reason="external: the simulated vendor's app">
             <SapoScreen
                 title={kind.label}
-                left={<SapoButton label={t("back")} look="outline" onPress={() => props.on.go("overview")} />}
-                foot={
-                    <SapoTabs
-                        say={t}
-                        current={kind.id === "products" ? "products" : "orders"}
-                        onOpen={(id) => (id === "home" ? props.on.go("overview") : props.on.openKind(id))}
+                left={
+                    <SapoIconButton
+                        label={t("back")}
+                        icon={<SapoGlyph name="back" size={24} />}
+                        onPress={() => props.on.go(isOrders ? "orders" : "overview")}
                     />
+                }
+                right={<SapoListActs t={t} onTurn={() => setIsOldestFirst(!isOldestFirst)} onSoon={soon} />}
+                foot={
+                    <>
+                        <SapoToast presses={presses} label={t("soon")} />
+                        <SapoTabs
+                            say={t}
+                            current={TAB_OF[kind.id] ?? "products"}
+                            onOpen={(id) => {
+                                if (id === "products") props.on.openKind("products")
+                                else props.on.go(id === "home" ? "overview" : id)
+                            }}
+                        />
+                    </>
                 }
                 body={
                     <>
-                        <div className={SAPO_UI.pills}>
-                            <SapoButton
-                                label={t("ordersTab")}
-                                look={kind.id === "orders" ? "solid" : "outline"}
-                                onPress={() => props.on.openKind("orders")}
-                            />
-                            <SapoButton
-                                label={t("customer")}
-                                look={kind.id === "customers" ? "solid" : "outline"}
-                                onPress={() => props.on.openKind("customers")}
-                            />
-                            <SapoButton
-                                label={t("products")}
-                                look={kind.id === "products" ? "solid" : "outline"}
-                                onPress={() => props.on.openKind("products")}
-                            />
-                        </div>
-                        {kind.rows.length === 0 ? <p className={SAPO_UI.section}>{kind.empty}</p> : null}
-                        {kind.rows.map((row) => (
-                            <Item
-                                key={row.id}
-                                row={row}
-                                isNew={props.props.newRowIds.includes(row.id)}
-                                onOpen={() => props.on.openRow(row.id)}
-                            />
-                        ))}
-                        {make === undefined ? null : (
-                            <div className={SAPO_UI.section}>
-                                <SapoButton
-                                    label={t(kind.id === "orders" ? "newOrder" : "newCustomer")}
-                                    onPress={() => props.on.ask(make, {})}
-                                />
-                            </div>
+                        <SapoListSearch t={t} typed={typed} isOrders={isOrders} onType={setTyped} onSoon={soon} />
+                        {isOrders ? (
+                            <SapoListTabs t={t} current={tab.id} count={items.length} onTab={setTabId} />
+                        ) : null}
+                        {items.length === 0 ? <p className={SAPO_UI.section}>{emptyWords}</p> : items}
+                        {add === undefined ? null : (
+                            <button
+                                type="button"
+                                className={SAPO_UI.fab}
+                                aria-label={t(isOrders ? "newOrder" : "newCustomer")}
+                                onClick={add}
+                            >
+                                <SapoGlyph name="plus" size={28} tile={56} isRound />
+                            </button>
                         )}
                     </>
                 }

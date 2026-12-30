@@ -9,16 +9,18 @@ interface SapoScreenProps {
     readonly right?: ReactNode
     readonly body: ReactNode
     readonly foot?: ReactNode
+    /** The counter's bar is blue. */
+    readonly isBlue?: boolean
 }
 
 /** A screen of the app, with its bar. */
 export const SapoScreen = (props: SapoScreenProps): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
         <div className={SAPO_UI.screen}>
-            <header className={SAPO_UI.nav}>
-                {props.left ?? <span className={SAPO_UI.iconButton} />}
+            <header className={SAPO_UI.nav} data-look={props.isBlue === true ? "blue" : undefined}>
+                {props.left ?? <span className={SAPO_UI.side} />}
                 <span className={SAPO_UI.navTitle}>{props.title}</span>
-                {props.right ?? <span className={SAPO_UI.iconButton} />}
+                {props.right ?? <span className={SAPO_UI.side} />}
             </header>
             <div className={SAPO_UI.scroll}>{props.body}</div>
             {props.foot}
@@ -28,8 +30,6 @@ export const SapoScreen = (props: SapoScreenProps): ReactElement => (
 
 interface SapoButtonProps {
     readonly label: string
-    /** Drawn in place of the label, which then only names the button. */
-    readonly icon?: ReactNode
     readonly look?: "solid" | "outline" | "danger"
     readonly isDisabled?: boolean
     readonly onPress: () => void
@@ -43,14 +43,14 @@ export const SapoButton = (props: SapoButtonProps): ReactElement => (
             className={SAPO_UI.button}
             data-look={props.look ?? "solid"}
             disabled={props.isDisabled}
-            aria-label={props.icon === undefined ? undefined : props.label}
             onClick={props.onPress}
         >
-            {props.icon ?? props.label}
+            {props.label}
         </button>
     </Fragment>
 )
 
+/** What a badge says and in which colour. */
 type SapoBadgeProps = { readonly tone: string; readonly label: string }
 
 /** The status of a record as the app marks it. */
@@ -63,6 +63,10 @@ export const SapoBadge = (props: SapoBadgeProps): ReactElement => (
 )
 
 export { SapoTabs } from "./tabs"
+export { SapoIconButton, SapoRow, SapoToast } from "./parts"
+export { SapoMoneyTake } from "./money"
+export { SapoGlyph, SapoMark } from "./picture"
 
 export { SAPO_UI }
-export { sapoSay, sapoMoney, sapoLogo } from "./words"
+export { sapoSay, sapoMoney, sapoLogo, sapoShopTime, sapoShortDay, sapoDate, sapoMoment } from "./words"
+export { badgesOf } from "./badges"
