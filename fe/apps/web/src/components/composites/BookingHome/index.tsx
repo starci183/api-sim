@@ -1,16 +1,14 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import {
-    BookingFoot,
-    BookingNotices,
-    BookingOff,
-    bookingSay,
-    BookingScreen,
-    BOOKING_UI,
-} from "@/components/branches/BookingScreen"
-import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import { BookingFoot } from "@/components/branches/BookingFoot"
+import { BookingNotices } from "@/components/branches/BookingNotices"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { BookingOff } from "@/components/leaves/BookingOff"
 import { GlyphSvg } from "@/components/leaves/GlyphSvg"
+import { BookingGlyphs } from "@/components/leaves/BookingGlyphs"
+import { bookingSay } from "@/modules/i18n"
 import type { DeskSkinProps } from "@/modules/types"
+import { BOOKING_UI } from "./classNames"
 
 const CHIPS = ["bookings", "cancellations", "modifications", "reviews"] as const
 
@@ -27,7 +25,12 @@ export const BookingHome = (props: BookingHomeProps): ReactElement => {
                 title={say("home")}
                 look="title"
                 right={
-                    <BookingOff label={say("search")} notice={say("notPlayed")} look="icon" glyph="booking/search" />
+                    <BookingOff
+                        label={say("search")}
+                        notice={say("notPlayed")}
+                        look="icon"
+                        icon={<GlyphSvg drawing={BookingGlyphs["booking/search"]} label={say("search")} />}
+                    />
                 }
                 tabs={
                     <div className={BOOKING_UI.tabs}>
@@ -39,7 +42,7 @@ export const BookingHome = (props: BookingHomeProps): ReactElement => {
                             label={say("performance")}
                             notice={say("notPlayed")}
                             look="tab"
-                            glyph="booking/chart"
+                            icon={<GlyphSvg drawing={BookingGlyphs["booking/chart"]} />}
                         />
                     </div>
                 }

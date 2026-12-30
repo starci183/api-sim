@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useSession } from "@/hooks/auth"
-import { docsHref } from "@/modules/config"
+import { API_VENDOR_IDS, docsHref } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
 import { LandingHeroBase } from "./component"
 
@@ -16,7 +16,7 @@ export const LandingHero = (): ReactElement => {
         <LandingHeroBase
             props={{
                 title: t("headline"),
-                lead: t("lead"),
+                lead: t("lead", { count: API_VENDOR_IDS.length }),
                 openLabel: t("open"),
                 openHref: status === "signed-in" ? APP_ROUTES.overview : APP_ROUTES.signin,
                 docsLabel: t("readDocs"),

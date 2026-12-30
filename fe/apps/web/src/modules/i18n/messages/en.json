@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
       "headline": "A tool to test\nAPIs and webhooks",
-      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and Agoda with sample data, to test the APIs and webhooks of your app.",
-      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and Agoda with sample data.",
+      "description": "Simulates {vendors} with sample data, to test the APIs and webhooks of your app.",
+      "lead": "Simulates {count} messaging, sales, hotel and accounting vendors with sample data.",
       "open": "Open the tool",
       "readDocs": "Read the docs",
       "header": {
@@ -21,7 +21,7 @@
         "license": "MIT license"
       },
       "samples": {
-        "label": "Seven vendors",
+        "label": "{count} vendors",
         "tabs": "Choose a vendor",
         "previous": "Previous vendors",
         "next": "Next vendors",
@@ -43,11 +43,13 @@
           "trip": "Guest chat, bookings with changes and cancels, hotel reports and check-ins",
           "kiotviet": "Products, customers, invoices and orders of a store; webhooks on every change",
           "haravan": "Orders, customers, products; HMAC signed webhooks when an order changes",
-          "sapo": "Orders, customers, products; webhooks made by calls"
+          "sapo": "Orders, customers, products; webhooks made by calls",
+          "misa": "Catalogues, vouchers and debts of the books; tells the app what became of a voucher"
         },
         "copy": "Copy the address",
         "copied": "Copied",
-        "copyError": "Could not copy. Select the text and copy it."
+        "copyError": "Could not copy. Select the text and copy it.",
+        "greeting": "Hello"
       },
       "assistant": {
         "title": "Let an AI press the buttons",
@@ -3164,7 +3166,7 @@
       "real": "As real",
       "fast": "60 times faster",
       "time": "The time in api-sim: {time}",
-      "timeHint": "Moving the time sends the retries that come due. All seven vendors share this clock.",
+      "timeHint": "Moving the time sends the retries that come due. All vendors share this clock.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
       "hours": "Hours ahead",

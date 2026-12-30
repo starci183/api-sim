@@ -7,19 +7,21 @@ A public installation the development team shares. It runs on Docker Swarm and i
 | Screens            | `https://api-sim.starci.org`          |
 | Sign-in API        | `https://api.api-sim.starci.org`      |
 | This documentation | `https://doc.api-sim.starci.org`      |
-| SePay              | `https://sepay.api-sim.starci.org`    |
-| Meta               | `https://meta.api-sim.starci.org`     |
-| Google             | `https://google.api-sim.starci.org`   |
-| TikTok             | `https://tiktok.api-sim.starci.org`   |
-| Zalo               | `https://zalo.api-sim.starci.org`     |
-| Telegram           | `https://telegram.api-sim.starci.org` |
-| Traveloka | `https://traveloka.api-sim.starci.org` |
-| Trip.com | `https://trip.api-sim.starci.org` |
-| MISA AMIS     | `https://misa.api-sim.starci.org`     |
+| SePay | `https://sepay.api-sim.starci.org` |
+| Meta | `https://meta.api-sim.starci.org` |
+| Google | `https://google.api-sim.starci.org` |
+| TikTok | `https://tiktok.api-sim.starci.org` |
+| Zalo | `https://zalo.api-sim.starci.org` |
+| Telegram | `https://telegram.api-sim.starci.org` |
 | KiotViet | `https://kiotviet.api-sim.starci.org` |
 | Haravan | `https://haravan.api-sim.starci.org` |
 | Sapo | `https://sapo.api-sim.starci.org` |
-| Dynamics 365       | `https://dynamics365.api-sim.starci.org` |
+| Dynamics 365 | `https://dynamics365.api-sim.starci.org` |
+| MISA AMIS | `https://misa.api-sim.starci.org` |
+| Booking.com | `https://booking.api-sim.starci.org` |
+| Agoda | `https://agoda.api-sim.starci.org` |
+| Trip.com | `https://trip.api-sim.starci.org` |
+| Traveloka | `https://traveloka.api-sim.starci.org` |
 
 The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 
@@ -36,7 +38,7 @@ The vendor addresses come from `SIM_VENDOR_DOMAIN=api-sim.starci.org`.
 ## Set up your own domain
 
 1. Set `SIM_VENDOR_DOMAIN=<your-domain>`. Each vendor is then at `https://<vendor>.<your-domain>`.
-2. Point DNS for `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `misa`, `dynamics365` and for the web app at your server.
+2. Point DNS for `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `kiotviet`, `haravan`, `sapo`, `dynamics365`, `misa`, `booking`, `agoda`, `trip`, `traveloka` and for the web app at your server.
 3. Put an HTTPS proxy in front of ports 4911 to 4925 that keeps the `Host` header.
 4. Set `SIM_PUBLIC_HOST` to the host name of the web app, `SIM_UI_ORIGIN` to its address, and `SIM_LISTEN=0.0.0.0` inside a container.
 5. List the hosts that may receive webhooks in `SIM_WEBHOOK_HOSTS`.

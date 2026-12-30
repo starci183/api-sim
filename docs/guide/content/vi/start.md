@@ -39,16 +39,21 @@ Tất cả nghe trên `127.0.0.1`.
 | ---------- | --------------------------------------------------- |
 | 4900       | Màn hình web                                        |
 | 4901       | API, gồm [API điều khiển](./control-api.md) `/_sim` |
-| 4911       | SePay                                               |
-| 4912       | Meta                                                |
-| 4913       | Google                                              |
-| 4914       | TikTok                                              |
-| 4915       | Zalo                                                |
-| 4916       | Telegram                                            |
+| 4911 | SePay |
+| 4912 | Meta |
+| 4913 | Google |
+| 4914 | TikTok |
+| 4915 | Zalo |
+| 4916 | Telegram |
 | 4917 | KiotViet |
 | 4918 | Haravan |
 | 4919 | Sapo |
-| 4920       | Dynamics 365                                               |
+| 4920 | Dynamics 365 |
+| 4921 | MISA AMIS |
+| 4922 | Booking.com |
+| 4923 | Agoda |
+| 4924 | Trip.com |
+| 4925 | Traveloka |
 | 4990       | PostgreSQL                                          |
 | 4993, 4994 | Kho tệp và bảng điều khiển của kho tệp              |
 

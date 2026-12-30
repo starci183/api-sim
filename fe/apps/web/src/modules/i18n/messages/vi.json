@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "Công cụ test API và webhook",
       "headline": "Công cụ test\nAPI và webhook",
-      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và Agoda bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
-      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và Agoda bằng dữ liệu mẫu.",
+      "description": "Giả lập {vendors} bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
+      "lead": "Giả lập {count} hãng nhắn tin, bán hàng, đặt phòng và kế toán bằng dữ liệu mẫu.",
       "open": "Mở công cụ",
       "readDocs": "Đọc tài liệu",
       "header": {
@@ -21,7 +21,7 @@
         "license": "Giấy phép MIT"
       },
       "samples": {
-        "label": "Bảy hãng",
+        "label": "{count} hãng",
         "tabs": "Chọn hãng",
         "previous": "Hãng trước",
         "next": "Hãng sau",
@@ -43,11 +43,13 @@
           "trip": "Tin nhắn của khách; đặt, đổi, huỷ phòng gửi sang app; báo nhận phòng",
           "kiotviet": "Hàng, khách, hóa đơn và đơn đặt của cửa hàng; webhook khi có thay đổi",
           "haravan": "Đơn hàng, khách, sản phẩm; webhook ký HMAC khi đơn thay đổi",
-          "sapo": "Đơn hàng, khách, sản phẩm; webhook tạo bằng lời gọi"
+          "sapo": "Đơn hàng, khách, sản phẩm; webhook tạo bằng lời gọi",
+          "misa": "Danh mục, chứng từ và công nợ của kế toán; báo kết quả ghi sổ về app"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
-        "copyError": "Chưa chép được. Hãy bôi đen rồi chép."
+        "copyError": "Chưa chép được. Hãy bôi đen rồi chép.",
+        "greeting": "Xin chào"
       },
       "assistant": {
         "title": "Để AI bấm giúp",
@@ -3164,7 +3166,7 @@
       "real": "Như thật",
       "fast": "Nhanh gấp 60",
       "time": "Giờ của api-sim: {time}",
-      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả bảy hãng.",
+      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho mọi hãng.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
       "hours": "Số giờ muốn tua",

@@ -1,7 +1,9 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { bookingSay, BookingScreen, BOOKING_UI } from "@/components/branches/BookingScreen"
+import { BookingScreen } from "@/components/branches/BookingScreen"
+import { bookingSay } from "@/modules/i18n"
 import type { DeskSkinProps } from "@/modules/types"
+import { BOOKING_UI } from "./classNames"
 
 type BookingDialogProps = DeskSkinProps
 

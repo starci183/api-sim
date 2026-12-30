@@ -1,0 +1,27 @@
+schema: 2
+kind: page
+title: Khoá iPOS.vn
+area: vendor
+source: fe/apps/web/src/features/pages/KeyVendorPage
+at: /ipos
+purpose: Người tích hợp giữ cặp khoá iPOS.vn của từng cửa hàng; hãng không công bố API nên trang chỉ có vậy.
+parts:
+  title:
+    title: Tên hãng
+    place: frame
+    component: Page
+    pick: none
+    why: Trang có một việc, tên hãng đủ nói đang ở đâu
+  keys:
+    title: Mã và khoá API
+    place: open
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+    why: Đây là việc duy nhất của trang
+shapes:
+  keys:
+    title: Khoá
+    has: [title, keys]
+    loading: true
+considered: []
+review: null

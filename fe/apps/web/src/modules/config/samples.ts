@@ -1,7 +1,13 @@
-import type { VendorId } from "./vendors"
+import { VENDORS, type KeyVendorId, type VendorId } from "./vendors"
+
+/** A vendor with an API of its own, so with something to show; the others only keep keys. */
+export type SampledVendorId = Exclude<VendorId, KeyVendorId>
+
+/** Where a sample holds what a customer writes: the page puts the greeting of the reader's language there. */
+export const GREETING_SLOT = "{greeting}"
 
 /** The name on each tab: short, so they all stand on one strip. A name is never a translation. */
-export const SAMPLE_TAB_NAMES: Readonly<Partial<Record<VendorId, string>>> = {
+export const SAMPLE_TAB_NAMES: Readonly<Record<SampledVendorId, string>> = {
     sepay: "SePay",
     meta: "Facebook",
     google: "Google",
@@ -12,6 +18,10 @@ export const SAMPLE_TAB_NAMES: Readonly<Partial<Record<VendorId, string>>> = {
     booking: "Booking",
     traveloka: "Traveloka",
     trip: "Trip.com",
+    kiotviet: "KiotViet",
+    haravan: "Haravan",
+    sapo: "Sapo",
+    misa: VENDORS.misa.name,
     dynamics365: "Dynamics 365",
 }
 
@@ -20,7 +30,7 @@ export const SAMPLE_TAB_NAMES: Readonly<Partial<Record<VendorId, string>>> = {
  * `be/src/modules/domain/<vendor>`, the ids and signatures are invented. All have the same number of lines, so the panel
  * keeps its height when the tab changes; Google's ends with the sentence that it has no body, in the reader's language.
  */
-export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<string>>>> = {
+export const WEBHOOK_SAMPLES: Readonly<Record<SampledVendorId, ReadonlyArray<string>>> = {
     sepay: [
         "authorization: Apikey sim_…",
         "{",
@@ -36,7 +46,7 @@ export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<st
         '  "object": "page",',
         '  "entry": [{ "messaging": [{',
         '    "sender": { "id": "2410…" },',
-        '    "message": { "text": "Xin chao" }',
+        '    "message": { "text": "{greeting}" }',
         "  }] }] }",
     ],
     google: [
@@ -61,7 +71,7 @@ export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<st
         "{",
         '  "app_id": "sim_za_…",',
         '  "sender": { "id": "5102…" },',
-        '  "message": { "text": "Xin chao" },',
+        '  "message": { "text": "{greeting}" },',
         '  "event_name": "user_send_text"',
         "}",
     ],
@@ -71,7 +81,7 @@ export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<st
         '  "update_id": 1768446000,',
         '  "message": {',
         '    "from": { "id": 2410…, "is_bot": false },',
-        '    "text": "Xin chao"',
+        '    "text": "{greeting}"',
         "  } }",
     ],
     agoda: [
@@ -79,7 +89,7 @@ export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<st
         "{",
         '  "metadata": { "type": "MESSAGING_API_NEW_MESSAGE" },',
         '  "payload": {',
-        '    "content": "Xin chao",',
+        '    "content": "{greeting}",',
         '    "conversation": { "conversation_reference": "8009…" }',
         "  } }",
     ],
@@ -88,7 +98,7 @@ export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<st
         "{",
         '  "metadata": { "type": "MESSAGING_API_NEW_MESSAGE" },',
         '  "payload": {',
-        '    "content": "Xin chao",',
+        '    "content": "{greeting}",',
         '    "conversation": { "conversation_reference": "4100…" }',
         "  } }",
     ],
@@ -117,6 +127,42 @@ export const WEBHOOK_SAMPLES: Readonly<Partial<Record<VendorId, ReadonlyArray<st
         '  "MessageName": "Create",',
         '  "PrimaryEntityName": "lead",',
         '  "PrimaryEntityId": "7f1e…"',
+        "}",
+    ],
+    kiotviet: [
+        "x-hub-signature: sha256=4be1…",
+        "{",
+        '  "Id": "b7d2…",',
+        '  "Attempt": 1,',
+        '  "Notifications": [{ "Action": "invoice.update.5002…",',
+        '    "Data": [{ "Code": "HD000012" }] }]',
+        "}",
+    ],
+    haravan: [
+        "x-haravan-topic: orders/create",
+        "x-haravan-org-id: 2000…",
+        "x-haravan-hmacsha256: q8Zk…",
+        "{",
+        '  "id": 1200…,',
+        '  "financial_status": "pending"',
+        "}",
+    ],
+    sapo: [
+        "content-type: application/json",
+        "{",
+        '  "id": 7300…,',
+        '  "order_number": 1012,',
+        '  "financial_status": "pending",',
+        '  "currency": "VND"',
+        "}",
+    ],
+    misa: [
+        "{",
+        '  "success": true,',
+        '  "app_id": "sim_…",',
+        '  "signature": "c41d…",',
+        '  "data_type": 1,',
+        String.raw`  "data": "[{\"success\":true}]"`,
         "}",
     ],
 }

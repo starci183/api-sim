@@ -19,7 +19,7 @@ export {
 export { amountDigits } from "./amount"
 export { shopDate, shopShortDay, shopTime } from "./shop-time"
 export { CONSENT_VENDORS, META_DEFAULT_SCOPES, scopeKey, scopeName } from "./consent"
-export { SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES } from "./samples"
+export { GREETING_SLOT, SAMPLE_TAB_NAMES, WEBHOOK_SAMPLES, type SampledVendorId } from "./samples"
 export {
     shopPictureUrl,
     type ShopPlace,

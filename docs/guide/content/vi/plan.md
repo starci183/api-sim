@@ -51,13 +51,21 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 | ---- | ------------------------------------------------------------------ |
 | 4900 | Màn hình (Next). `/_sim/...` ở cổng này được chuyển tiếp sang 4901 |
 | 4901 | API điều khiển (NestJS)                                            |
-| 4911 | SePay                                                              |
-| 4912 | Meta (Facebook, Instagram)                                         |
-| 4913 | Google                                                             |
-| 4914 | TikTok                                                             |
-| 4915 | Zalo                                                               |
-| 4916 | Telegram                                                           |
+| 4911 | SePay |
+| 4912 | Meta (Facebook, Instagram) |
+| 4913 | Google |
+| 4914 | TikTok |
+| 4915 | Zalo |
+| 4916 | Telegram |
 | 4917 | KiotViet |
+| 4918 | Haravan |
+| 4919 | Sapo |
+| 4920 | Dynamics 365 |
+| 4921 | MISA AMIS |
+| 4922 | Booking.com |
+| 4923 | Agoda |
+| 4924 | Trip.com |
+| 4925 | Traveloka |
 
 Docker Compose (`.starcistacks/dev/app/infra/compose/local.yaml`) hoặc `npx starci app stack up --env dev/app --execute` bật cả hai tiến trình. Các cổng của hãng do tiến trình back end mở.
 
