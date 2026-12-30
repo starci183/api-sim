@@ -500,6 +500,7 @@
     font-weight: 600;
 }
 
+.kiotviet-app button.kiotviet-app__veil,
 .kiotviet-app__veil {
     position: absolute;
     inset: 0;
