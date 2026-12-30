@@ -908,7 +908,7 @@
 
 .bank-mbbank .own-lens__frame {
     order: -1;
-    width: 342px;
+    width: 346px;
     height: 390px;
     border: 1.5px solid #6fb6ff;
     border-radius: 15px;
@@ -937,9 +937,9 @@
 
 .bank-mbbank .own-lens__pick,
 .bank-mbbank .own-lens__side {
-    height: 44px;
+    height: 48px;
     padding: 0 16px;
-    border-radius: 22px;
+    border-radius: 24px;
     background: #fff;
     color: #16194b;
     font-size: 12px;
