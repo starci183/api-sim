@@ -1,50 +1,58 @@
 schema: 2
 kind: block
-title: Tạo tài khoản
+title: Create account
 area: entry
 source: fe/apps/web/src/components/blocks/SignUpForm
 at: /auth/signup
-purpose: Người mới tạo tài khoản và vào thẳng công cụ, không phải xác nhận qua thư.
+purpose: New users create an account and enter the tool without email confirmation.
+questions: ["How long must the password be?"]
 parts:
   google:
-    title: Tiếp tục với Google
-    actions: [Tiếp tục với Google]
+    title: Continue with Google
+    actions: [Continue with Google]
     component: SocialSignIn
-    pick: none
-    why: Cùng nút với trang đăng nhập; chỉ hiện khi máy chủ nói Google đang bật
+    pick: "button.choose.role:provider"
+    why: Use the same button as on sign-in when the server enables Google
   form:
-    title: Họ tên, email, mật khẩu và nút tạo tài khoản
-    actions: [Tạo tài khoản, Hiện mật khẩu]
+    title: Name, email, password and account creation button
+    actions: [Create account, Show password]
     component: Form
-    pick: "entry-frame.choose.role:ordinary"
+    pick: ["entry-frame.choose.role:ordinary", "text-field.choose.role:line"]
+    why: Show password guidance while users type
   problem:
-    title: Vì sao chưa tạo được
+    title: Why registration failed
     component: Alert
     pick: "toast-alert.choose.owner:wrong"
-    why: Lời từ chối không thuộc một ô nào; email đã dùng và mật khẩu không hợp lệ thì nói ngay tại ô
+    why: General errors appear here. Email conflicts and password errors appear by their fields.
   door:
-    title: Lối sang đăng nhập
-    actions: [Đăng nhập]
+    title: Link to sign-in
+    actions: [Sign in]
     component: Link
     pick: "button.choose.role:link"
-    why: Lối sang trang khác là liên kết, để nút tạo tài khoản là nút chính duy nhất
+    why: A link keeps Create account as the sole primary action
 shapes:
   asking:
-    title: Chờ người đọc điền
+    title: Awaiting input
     has: [google, form, door]
     loading: false
     covers:
       [
-        chưa biết Google có bật không nên giữ sẵn chỗ của nút,
-        Google tắt,
-        email đã có tài khoản,
-        mật khẩu không hợp lệ,
-        đang tạo,
+        reserve space while Google availability is unknown,
+        Google disabled,
+        email already registered,
+        invalid password,
+        creating account,
       ]
   refused:
-    title: Không được đăng ký
+    title: Registration denied
     has: [problem, google, form, door]
     loading: false
-    covers: [địa chỉ chưa được phép, thử quá nhiều lần, không tới được máy chủ]
-considered: []
+    covers: [address not allowed, too many attempts, server unreachable]
+considered:
+  - option: Centered card with guidance below the password field
+    chosen: true
+    why: Users see the guidance before submitting
+  - option: Put the guidance at the bottom of the screen
+    chosen: false
+    why: The phone keyboard may cover the guidance
 review: null

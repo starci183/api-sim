@@ -1,22 +1,22 @@
 schema: 2
 kind: page
-title: Xin quyền TikTok
+title: TikTok consent
 area: vendors
 source: fe/apps/web/src/features/pages/TikTokAuthorizePage
 at: /tiktok/authorize
 with: [ConsentCard]
-purpose: Người đang thử một app trả lời yêu cầu xin quyền của TikTok giả lập để app nhận mã hoặc lời từ chối.
+purpose: Testers respond to a simulated TikTok consent request so their app receives a code or denial.
 parts:
   card:
-    title: Thẻ xin quyền
+    title: Consent card
     was: [frame]
     place: open
     component: SurfaceCard
     pick: none
-    why: Một thẻ hẹp giữa trang, không thanh bên; khuôn thẻ là khối ConsentCard
+    why: One narrow centered ConsentCard without a sidebar
 shapes:
   ready:
-    title: Trang
+    title: Page
     has: [card]
     loading: false
 considered: []

@@ -1,61 +1,63 @@
 schema: 2
 kind: block
-title: Thanh trên
+title: Top bar
 area: frame
 source: fe/apps/web/src/components/blocks/SiteBar
 at: /overview
-purpose: Người dùng luôn thấy đang xem cửa hàng nào và đang đóng vai ai.
+purpose: Users always know which store and identity are active.
 parts:
   brand:
-    title: Dấu và tên api-sim, dẫn về Tổng quan
-    actions: [Về Tổng quan]
+    title: api-sim logo and name linking to the overview
+    actions: [Back to overview]
     component: Link
     pick: "identity-mark.choose.role:brand"
   lost:
-    title: Câu mất kết nối, chỉ hiện khi luồng thay đổi bị đứt
+    title: Disconnected notice visible only when the update stream breaks
     component: Badge
     pick: none
-    why: Trang tự nối lại nên không có nút; ở điện thoại nó là dòng nhỏ dưới tên trang
+    why: The page reconnects automatically. Phones show a short line below the page title.
   shop:
-    title: Cửa hàng đang xem
+    title: Current store
     component: Avatar
     pick: none
-    why: Hiện chỉ có một cửa hàng mẫu nên chưa bấm được
+    why: Only one sample store is available so this control is inactive
   person:
-    title: Người đang đóng vai, hoặc chủ Trang khi đang đóng vai Trang Facebook
+    title: Current identity or Facebook Page owner when acting as the Page
     was: [account, docs]
-    actions: [Mở menu của người đang dùng]
+    actions: [Open current user menu]
     component: Popover
     pick: "menu.choose.placement:account"
+    why: The popover anchors the account panel to the identity control and hosts the language selector and account actions.
   page-name:
-    title: Tên trang, ở điện thoại
+    title: Page title on phones
     component: Heading
     pick: "page-header.choose.head:page"
+    why: A level-one heading presents the current page title in the phone top bar.
   nav:
-    title: Lối đi các trang
+    title: Page navigation
     place: omitted
-    why: Các nơi của công cụ nằm ở thanh bên (SiteNavigation), trên điện thoại ở thanh dưới (SiteBottomBar)
+    why: SiteNavigation holds destinations on desktop and SiteBottomBar holds them on phones
   warning:
-    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
-    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
 shapes:
   wide:
-    title: Màn rộng
+    title: Wide screen
     has: [brand, shop, person]
     loading: false
     widths: [1440]
   phone:
-    title: Điện thoại
+    title: Phone
     has: [page-name, shop, person]
     loading: false
     widths: [390]
   lost:
-    title: Mất kết nối
+    title: Disconnected
     has: [brand, lost, shop, person]
     loading: false
 considered:
-  - option: Mọi nơi của công cụ nằm trên thanh trên
+  - option: All destinations in the top bar
     chosen: false
-    why: Ở 1280 đến 1440 thanh cắt mất mọi mục sau Zalo
+    why: At widths from 1280 to 1440 the bar clips everything after Zalo
 review: null

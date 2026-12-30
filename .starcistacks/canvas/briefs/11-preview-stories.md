@@ -1,18 +1,21 @@
-# Tình huống  (gallery: vendor/preview-stories, route /<hãng>/preview; gallery: preview/stories, route /preview)
-Mục tiêu: bấm một lần là thấy một việc có thật chạy ở hãng, từng bước: khách nhắn rồi đặt hàng trên Zalo, tiền vào ở SePay, một đánh giá trên Google. Điện thoại và webhook chuyển động theo.
-Thao tác: GET /_sim/scenarios (danh sách), POST /_sim/scenarios/:id/runs (chạy, trả mã lần chạy ngay), GET /_sim/scenarios/runs?shop= (lần chạy của cửa hàng), DELETE /_sim/scenarios/runs/:run (dừng). Luồng GET /_sim/stream báo khung `scenario`, trang đọc lại lần chạy.
-Dữ liệu: 23 tình huống đang có, tên và bước lấy nguyên từ máy chủ, vi và en.
-Trạng thái của một lần chạy: đang chạy, đã chạy xong, đã dừng, dừng giữa chừng vì hãng từ chối. Của một bước: chưa tới, đang tới, xong, app chưa làm, chưa nối app. Màn vẽ: danh sách, đang chạy (thường và phóng to), chạy xong khi chưa nối app, chạy xong mà app trả lỗi, tình huống qua nhiều hãng lúc khách chuyển tiền và lúc chuyển xong, mọi tình huống, mọi tình huống lúc đang chạy. Không vẽ: đang tải và máy chủ không trả lời, dùng đúng cách của các khối bên cạnh; đã dừng, chỉ khác một câu trên đầu.
-Quyền: người đã đăng nhập. Ở /preview người chưa đăng nhập không thấy phần này.
-Grammar: Section kind="list" với IconButton Chạy ở mỗi dòng, Tabs appearance="primary" cho tốc độ, Stepper dọc cỡ dense cho các bước, Button. Không thiếu gì.
-Hành động chính: Chạy; khi đang chạy là Dừng.
-Lọc: không. Trang của một hãng chỉ có tình huống đi qua hãng đó; /preview có tất cả, chia theo hãng.
-Việc đổi: thêm danh sách tình huống. Chỗ chỉnh lỗi đã tên là Cách <hãng> trả lời. Câu trả lời do máy giả lập gửi thay app hiện trong App nhận và gửi với nhãn Trả lời mẫu.
-Người khách: mỗi tình huống có khách của nó; bấm Chạy thì điện thoại chuyển sang đúng người đó.
-Chỗ đứng: danh sách ở trên Cách <hãng> trả lời; lần đang chạy lên đầu cột, trên App nhận và gửi, để webhook tới nhiều vẫn thấy các bước.
-Phóng to: từ 1200 trở lên tình huống đứng bên trái, điện thoại ở giữa, App nhận và gửi bên phải; hẹp hơn thì tình huống đứng trên App nhận và gửi.
-Xung đột: bản vẽ 09 để tình huống trên App nhận và gửi khi phóng to; ở đây theo lời dặn sau, chia hai bên điện thoại.
-Đi theo tình huống: mỗi bước mang tên hãng và màn hình của nó, điện thoại trên trang là của nơi bước đó xảy ra: chat Zalo, app ngân hàng của khách, lại Zalo, rồi Google. Trang của hãng không đổi, chỉ đổi điện thoại. Xong thì đứng ở nơi cuối; Về danh sách thì điện thoại của trang trở lại.
-Chuyển tiền: thấy được khách chuyển trong app ngân hàng, mỗi trang khoảng một giây ở 1x: trang chính, điền lệnh, kiểm tra lại, xong kèm tin biến động số dư. Số tiền và mã đơn là của app vừa báo. Ngân hàng là của người đang chọn ở trang, chưa chọn thì Vietcombank. Máy chủ chỉ chuyển một lần; lúc tự chuyển thì các nút trong app ngân hàng chờ.
-App nhận và gửi: của mọi hãng trong tình huống đang chạy, mỗi dòng có logo của hãng. Ngoài lúc đó danh sách chỉ của một hãng nên không có logo.
-/preview: đang chạy thì các bước, điện thoại và App nhận và gửi đứng cạnh nhau trên danh sách; hẹp thì xếp dọc. Vì vậy không còn nút dẫn sang điện thoại của hãng khác.
+# Scenarios (gallery: vendor/preview-stories, route /<vendor>/preview and gallery: preview/stories, route /preview)
+
+Signed-in users can run a vendor workflow in one click and watch the phone and webhook activity step by step. Examples include placing a Zalo order, receiving a SePay payment and posting a Google review. Hide this area for guests on /preview.
+
+## Operations and states
+
+GET /_sim/scenarios lists scenarios. POST /_sim/scenarios/:id/runs returns a run ID immediately. GET /_sim/scenarios/runs?shop= reads the store run. DELETE /_sim/scenarios/runs/:run stops it. A scenario frame on GET /_sim/stream triggers a refresh. The server supplies names and steps for 23 scenarios in vi and en.
+
+A run can be active, complete, stopped or interrupted by vendor rejection. Steps can be upcoming, current, complete, unhandled by the app or disconnected. Draw the list, normal and expanded runs, completion with a disconnected app or app error, cross-vendor payment and completion, all scenarios and all scenarios during a run. Reuse neighboring loading and server failure states. Stopping changes only the heading.
+
+## Interaction
+
+Use Section kind="list" with a Run IconButton per row, Tabs appearance="primary" for speed, a dense vertical Stepper and Button. Run changes to Stop during playback. Each scenario supplies its customer and selects that identity on the phone. A vendor page lists only relevant scenarios. The unfiltered /preview groups all scenarios by vendor.
+
+Place the list above vendor response controls. Move the active run above app activity so steps stay visible as webhooks arrive. Mark simulated app replies as sample replies. In expanded mode at 1200 and above, place steps left, phone center and activity right. Below that, place steps above activity. This later direction supersedes brief 09 for expanded scenarios.
+
+Each step names a vendor and screen. Switch the phone in place from Zalo to the banking app, back to Zalo and then to Google. Keep the vendor page stable. Stay on the final phone until Back to list restores the original.
+
+At 1x show the banking home, transfer form, confirmation and completion with balance notification for about one second each. Use the amount and order ID supplied by the app and the selected bank, defaulting to Vietcombank. The server transfers once and the phone controls wait during playback.
+
+During a cross-vendor run include every participating vendor in app activity with a logo per row. Otherwise omit logos in the single-vendor list. On /preview show steps, phone and activity side by side above the list and stack them on narrow screens. Remove the former link to a separate vendor phone.

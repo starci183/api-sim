@@ -1,32 +1,32 @@
 schema: 2
 kind: block
-title: Thanh dưới của điện thoại
+title: Mobile bottom bar
 area: frame
 source: fe/apps/web/src/components/blocks/SiteBottomBar
 at: /overview
-purpose: Người tích hợp đi giữa các nơi của công cụ bằng ngón cái, trên điện thoại.
+purpose: Developers navigate the tool with their thumb on phones.
 parts:
   places:
-    title: Tổng quan và Nhật ký
-    actions: [Mở một nơi]
+    title: Overview and logs
+    actions: [Open destination]
     component: BottomNav
     pick: "bottom-nav.choose.compact:more"
   sheets:
-    title: Hãng và Thêm, mỗi chỗ mở một tấm
-    actions: [Mở tấm Hãng, Mở tấm Thêm]
+    title: Vendors and More each open a sheet
+    actions: [Open Vendors sheet, Open More sheet]
     component: BottomNav
     pick: "bottom-nav.choose.compact:more"
 shapes:
   places:
-    title: Bốn chỗ
+    title: Four destinations
     has: [places, sheets]
     loading: false
     widths: [390]
 considered:
-  - option: Hãng dẫn thẳng tới SePay
+  - option: Vendors opens SePay directly
     chosen: false
-    why: Bốn hãng còn lại không có lối đi từ thanh dưới
-  - option: Tấm Thêm có sẵn của BottomNav
+    why: The remaining four vendors become unreachable from the bottom bar
+  - option: Built-in BottomNav More sheet
     chosen: false
-    why: Tấm đó chỉ chứa các nơi; tấm được vẽ còn có ngôn ngữ, email và nút Đăng xuất
+    why: The default sheet only lists destinations. This design also shows language, email and Sign out.
 review: null

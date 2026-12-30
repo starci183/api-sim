@@ -1,6 +1,7 @@
-# Google, Preview  (gallery: preview/google-*, route /google, tab Preview)
-Mục tiêu: khách xem một địa điểm trên app bản đồ: tên, sao, số bài, các bài và trả lời của chủ; viết, sửa, xóa bài của mình.
-Thao tác (có sẵn): GET /_sim/shops (hồ sơ tại Google), GET /_sim/state/google?shop= , POST /_sim/google/reviews, POST /_sim/google/reviews-delete.
-Trạng thái, mỗi cái một section: place, write, mine, delete, empty, loading, error. Lỗi và từ chối do khung trang báo.
-Vẻ ngoài: theo trang địa điểm của app bản đồ trên điện thoại; phần sau đăng nhập không đo được nên là đoán. Không gọi bản đồ thật, không có ảnh bản đồ.
-Không có chữ giả lập trên Preview.
+# Google preview (gallery: preview/google-*, route /google, Preview tab)
+
+Customers inspect a place, its name, rating, review count, reviews and owner replies in a maps app. They can write, edit and delete their own review.
+
+Read the Google profile from GET /_sim/shops and GET /_sim/state/google?shop=. Use POST /_sim/google/reviews and POST /_sim/google/reviews-delete.
+
+Draw place, write, mine, delete, empty, loading and error separately. The frame reports errors and rejected actions. Follow the mobile place view. Signed-in details are estimates. Use no live map, map image or simulation label in Preview.

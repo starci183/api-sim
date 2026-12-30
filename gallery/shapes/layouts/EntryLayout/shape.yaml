@@ -1,23 +1,31 @@
 schema: 2
 kind: layout
-title: Khung các trang vào cửa
+title: Account access frame
 area: frame
 source: fe/apps/web/src/features/layouts/EntryLayout
 at: /auth/signin
-purpose: Người chưa đăng nhập không thấy lối đi nào họ chưa mở được.
+purpose: Guests see only destinations they can open.
+questions: ["What am I signing in to?"]
 parts:
   frame:
-    title: Tranh một bên, việc cần làm một bên
+    title: Illustration on one side and task on the other
     component: EntryFrame
     pick: "entry-frame.choose.role:entry"
+    why: Guests have one task so the frame omits internal navigation
   warning:
-    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
-    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
 shapes:
   framed:
-    title: Mọi trang vào cửa
+    title: All account access pages
     has: [frame]
     loading: false
-considered: []
+considered:
+  - option: Logo beside the artwork or above the card when artwork is hidden
+    chosen: true
+    why: The product name stays with the brand at both widths
+  - option: Product name in the tools corner
+    chosen: false
+    why: Phone users must look at the top of the screen to identify the service
 review: null

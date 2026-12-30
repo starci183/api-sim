@@ -1,36 +1,62 @@
-# Preview của một hãng  (gallery: vendor/preview, route /<hãng>/preview)
-Mục tiêu: người thử app đóng vai khách ngay trên màn hình quen của hãng, và thấy liền app của mình nhận gì, gửi gì.
-Trang: /zalo/preview, /meta/preview, /sepay/preview, /google/preview, /tiktok/preview, /telegram/preview. Mỗi hãng hai tab trên đầu trang: Preview (mở trước) và Cấu hình. Preview thay tab "Làm thử".
-Khung chung, mọi hãng như nhau: trái là vào vai ai và gửi nhanh; giữa là điện thoại của khách trong khối trắng; phải là "App nhận và gửi", "Tình huống", "Cách <hãng> trả lời", giờ và xoá dữ liệu. Một hãng chỉ thay: điện thoại, câu gửi nhanh, tên các lần app gọi, và hàng chọn màn khi hãng có nhiều màn (Trang Facebook, Messenger, Instagram).
-"Việc khác": việc mà điện thoại không làm được thì mở biểu mẫu cũ trong một ngăn kéo, vẫn thấy điện thoại phía sau. Không có trang thử thứ hai.
-Bề rộng: đủ rộng thì ba cột; trang rộng từ 768 thì điện thoại bên trái, còn lại xếp thành một cột bên phải (960 khi thanh bên đã thu nhỏ); hẹp hơn, gồm 390, thì chỉ còn điện thoại, hai phần kia mở từ hai nút trên đầu.
-Cửa sổ thấp (1366 x 650): cả điện thoại vẫn nằm trong khung nhìn, chỉ nhỏ lại; hai cột bên tự cuộn, trang không cuộn. Hãng có nhiều màn (Meta, SePay): nút chọn màn ở đầu cột đóng vai, không lấy chiều cao của điện thoại, không viết lại tên màn.
-Điện thoại: màn hình luôn được dàn ở đúng 390 x 780 (9:18) rồi thu phóng nguyên khối cho vừa khối trắng, không dàn lại bên trong. Quanh màn hình là khung điện thoại vẽ bằng CSS: viền kim loại tối, nút cạnh, đảo đen trên thanh trạng thái, vạch dưới cùng; cả khung 426 x 810. Không có logo hay tên hãng máy. Ở 390 không vẽ khung, chỉ có màn hình.
-Phóng to: nút cạnh điện thoại, tên "Phóng to" / "Thu nhỏ". Điện thoại lớn lên bằng chiều cao cửa sổ, được vượt cỡ 1; "Tình huống" ở bên trái, "App nhận và gửi" ở bên phải, điện thoại đứng giữa; dưới 1280 hai danh sách chồng nhau ở bên phải, "Tình huống" ở trên; ở 390 chỉ còn điện thoại, sát hai mép nên góc vuông. Vẫn là cuộc trò chuyện đang mở, không nạp lại; lớn lên trong khoảng 250 ms, máy đặt giảm chuyển động thì đổi ngay. Esc hoặc bấm lại nút thì trở về, con trỏ vẫn ở chỗ cũ.
-Zalo, các loại tin (vendor/preview-zalo-kinds; đo từ video màn hình thật, quy về bề rộng 390): ảnh OA gửi trải gần hết bề ngang, chữ đi kèm nằm dưới ảnh trong cùng khối, không có hình đại diện bên cạnh; ảnh khách gửi rộng 189 nếu là ảnh đứng; nhãn dán rộng 94, không có nền; tệp là thẻ rộng 280 có biểu tượng, tên đậm và loại tệp; vị trí là thẻ rộng 246, hình đại diện của khách đứng trên bản đồ minh hoạ, dưới là "Vị trí của bạn"; tin theo mẫu là thẻ rộng, đầu thẻ là hình của tài khoản, chữ 13. Giờ của các loại này nằm trong viên nhỏ dưới thẻ, không nằm trong thẻ.
-Zalo, tin có nút và xin thông tin (vendor/preview-zalo-asks): dưới chữ là các thanh nút, rộng bằng bong bóng, cao 28, cách nhau 4, chữ viết hoa. Bấm nút hỏi thì khách gửi câu của nút (oa.query.show hiện trong cuộc trò chuyện, oa.query.hide thì không hiện); nút trang web mở tab mới; nút gọi điện và SMS đứng yên. Tin xin thông tin có ảnh, tiêu đề, một câu và nút "Chia sẻ thông tin"; bấm thì mở trang điền họ tên, số điện thoại, địa chỉ, phường, tỉnh; ngày sinh và giới tính có thể bỏ trống. Gửi xong thẻ ghi "Đã chia sẻ thông tin" và app nhận user_submit_info. Hình thẻ và trang điền là suy ra, chưa thấy bản chụp nào.
-Zalo, đã xem: tin của OA hiện trên điện thoại của người đang đóng vai, tab đang mở, thì user_seen_message đi một lần cho mỗi tin; tải lại trang không gửi lại. Trong "Việc khác" có công tắc "Báo đã xem khi khách mở cuộc trò chuyện", bật sẵn, tắt để thử lúc khách chưa xem.
-Trang Facebook, chủ trang (vendor/preview-page-owner): đầu danh sách "Vào vai" có chính Trang, ghi "Chủ trang", chỉ ở màn Trang Facebook. Vào vai này thì mỗi bình luận của khách có "Trả lời" và "Ẩn" hoặc "Bỏ ẩn"; bình luận đã ẩn mờ đi và ghi "Đã ẩn"; chưa trả lời ai thì chỗ ô nhập là một câu chỉ cách. Trả lời của app và của chủ trang đều hiện là Trang với nhãn "Tác giả". Không thích, không nhắn tin khi là chủ trang.
-Khách gửi được gì từ điện thoại Zalo: chữ; ảnh chọn từ máy (JPEG hoặc PNG, tối đa 1 MB); một trong ba nhãn dán máy chủ có; vị trí mẫu; tệp mẫu. Hai việc cuối ở nút ba chấm. Nút ghi âm, gọi, thông tin, danh mục, thả tim đứng yên: API không mang gì cho chúng. Không vẽ "đang gõ", và không ghi "đã xem" cho khách, vì Zalo không báo hai điều đó cho khách.
-Khả năng của máy chủ, từng hãng (đọc từ GET /_sim/actions ngày 2026-12-30). "Có" là làm được với API hôm nay; "nhỏ" là thêm một hành động của api-sim; "hãng" là phải dựng thêm lệnh API của hãng.
-- Zalo. Có: messages (text, image, sticker, file, location), read (khách xem mà không nhắn lại), press (bấm nút), share-info (gửi thông tin được xin), follow, template-delivered; app gửi được tin có nút và request_user_info. Nhỏ: chọn tệp hoặc toạ độ của mình.
-- Messenger, Instagram. Có: messages (chữ, ảnh tự chọn, quickReply), read, block; app gửi được trả lời riêng, trả lời nhanh, đang gõ, đã xem. Chưa cần thêm gì cho màn đang có.
-- Trang Facebook. Có: comments (cả trả lời một bình luận), comments-edit, comments-delete, comments-reply và comments-hide của chủ trang, likes, posts, leads. Nhỏ: nhãn cho biết bài nào do app đăng.
-- SePay. Có: transfers (số tiền, nội dung, tài khoản, chiều tiền); đủ, thiếu, sai nội dung đều là một transfers. Nhỏ: ghi ai là người chuyển.
-- Google. Có: reviews, reviews-delete, events, events-delete, cells, files, files-delete. Chưa cần thêm gì cho màn đánh giá.
-- TikTok. Có: publish-finish (cả lý do hỏng), revoke. Chưa cần thêm gì.
-- Telegram: xem bản vẽ và nhánh riêng của Telegram.
-- Hãng nào cũng có: chế độ trả lời (PUT /_sim/mode), đồng hồ, gửi lại webhook, làm lại từ đầu.
-Nhiều Trang, nhiều OA: mỗi cửa hàng có tài khoản riêng ở từng hãng (/_sim/shops, ?shop=); đổi cửa hàng ở đầu trang. Dữ liệu mẫu của người thử: POST /_sim/world nạp tệp, GET /_sim/world lưu ra, GET /_sim/world/sample lấy tệp mẫu; làm lại từ đầu thì trở về tệp đã nạp.
-Ảnh mà trang tự tải để vẽ điện thoại không thành dòng "App ..." và không tiêu lần lỗi đã đặt cho app; app tự tải tệp thì vẫn được ghi.
-/preview: mở không cần đăng nhập, chỉ có các điện thoại mang chuyện mẫu của riêng nó (Zalo, Messenger, Instagram, Trang Facebook), mỗi cái có đường tới Preview và Cấu hình của hãng. SePay, Google, TikTok và Telegram vào đây khi có chuyện mẫu.
-Việc mới tới (SSE của nhánh sim-live): bong bóng hoặc dòng mới vào một lần, 150 tới 250 ms; không chạy lại khi tải trang, đổi tab hay nối lại. Tin đang gửi mang nhãn "Đang gửi" rồi đổi thành kết quả ngay tại dòng đó.
-"Tình huống" là các câu chuyện mẫu của nhánh sim-scenarios, đứng trên chỗ chỉnh lỗi; chưa có dữ liệu thì không vẽ phần này. Chỗ chỉnh lỗi gọi là "Cách <hãng> trả lời".
-Trạng thái, mỗi cái một section: vendor/preview; vendor/preview-zoom; vendor/preview-zalo-kinds; vendor/preview-zalo-asks; vendor/preview-page-owner; vendor/preview-no-webhook; vendor/preview-fault. Đang tải và máy chủ không trả lời dùng đúng cách của các trang hãng hiện nay.
-Dữ liệu, có sẵn: GET /_sim/state/:vendor, GET /_sim/log, GET /_sim/profiles, GET /_sim/clock, POST /_sim/:vendor/:action, PUT /_sim/mode/:vendor, POST /_sim/deliveries/:id/replay. Cửa hàng lấy từ hợp đồng của nhánh sim-shops; tới lúc đó là cửa hàng mẫu.
-Quyền: người đã đăng nhập và đã chọn người đóng vai; chưa chọn thì khung hiện nay đưa tới trang Người đóng vai.
-Chữ: trang Preview không có chữ "giả lập" cạnh điện thoại (thầy quyết); thanh api-sim với logo và tên vẫn đứng trên cùng. Đồng hồ ở đây gọi là "Giờ và dữ liệu".
-Chỉ vẽ điều API công bố của hãng thật sự có: không có nút hay trạng thái mà không webhook nào mang.
-Grammar: Page chrome="panes" có tabs ở đầu trang, PaneGrid, Pane collapse="drawer", PaneSection, ListBox, Section kind="list", Select, Alert, Button, Drawer, DescriptionList; điện thoại nằm trong Fragment.
-Hành động chính: gõ và gửi trong điện thoại. Chưa có webhook thì là "Điền webhook".
-Xung đột: không.
+# Vendor preview (gallery: vendor/preview, route /<vendor>/preview)
+
+Developers act as customers in a familiar vendor interface and inspect what their app receives and sends. This covers /zalo/preview, /meta/preview, /sepay/preview, /google/preview, /tiktok/preview and /telegram/preview. The two top tabs are Preview, initially selected in place of Try it, and Settings.
+
+## Shared frame
+
+The left column holds identities and quick replies. The center holds the customer phone on white. The right shows app activity, scenarios, vendor response mode, clock and reset. Vendors supply their phone, quick replies, call names and optional screen selector for Facebook Page, Messenger or Instagram. Other actions opens the existing form in a drawer over the phone.
+
+Use three columns when space allows. From 768 wide, place the phone on the left and remaining sections in one right column, using the 960 threshold with a collapsed sidebar. Below that, including 390, show only the phone with two header buttons for the other panels. At 1366 × 650, scale down the entire phone to fit, scroll side columns independently and keep the page fixed. Meta and SePay put their screen selector above the identity column to save phone height and avoid duplicate titles.
+
+Lay out the screen once at 390 × 780 (9:18) and scale it as a unit. The CSS device frame measures 426 × 810 with a dark metallic edge, side buttons, a black status-bar island and a bottom indicator. Omit manufacturer branding. Hide the frame at 390.
+
+Expand and Restore sit beside the phone. Expanded mode fills the window height, even beyond native scale. Keep scenarios on the left, phone centered and activity on the right. Below 1280, stack scenarios above activity on the right. At 390 the phone fills the width with square corners. Preserve conversation and focus. Animate for about 250 ms or switch immediately with reduced motion. Escape or another press restores the previous view.
+
+## Zalo
+
+For vendor/preview-zalo-kinds, use dimensions from screen recordings normalized to 390. OA images occupy almost the full width with captions beneath in the same block and no adjacent avatar. Customer portrait images are 189 wide. Stickers are 94 wide with no background. File cards are 280 wide with icon, bold name and type. Location cards are 246 wide with the customer avatar above an illustrated map and a location label below. Wide template cards start with the account image and use 13-point text. Place time in a separate small pill beneath each card.
+
+For vendor/preview-zalo-asks, uppercase button strips span the bubble under the text, each 28 high with a gap of 4. Query buttons send their text. oa.query.show appears in chat and oa.query.hide stays hidden. Website buttons open a new tab. Call and SMS buttons are inactive.
+
+An information request has an image, title, sentence and Share information button. Collect full name, phone, address, ward and province. Birth date and gender are optional. After submission the card confirms sharing and the app receives user_submit_info. Both layouts are estimates without screenshots.
+
+Send user_seen_message once per OA message visible in the current identity's phone in the active tab. Reloading must not repeat delivery. Other actions includes a default-on read receipts switch so developers can simulate unread messages.
+
+Customers can send text, a local JPEG or PNG up to 1 MB, one of three server stickers, a sample location or a sample file. Put the last two under More. Recording, calling, info, catalog and heart controls remain inactive because the API carries no such events. Omit customer typing and read indicators.
+
+## Facebook Page owner
+
+For vendor/preview-page-owner, list the Page first as Page owner only on the Page screen. Offer Reply and Hide or Unhide for each customer comment. Dim hidden comments and mark them hidden. Until the owner chooses a reply target, show guidance in the composer. App and owner replies use the Page identity with an Author label. The owner cannot like posts or send messages.
+
+## Server capabilities
+
+The GET /_sim/actions snapshot from 2026-12-30 distinguishes existing support from small api-sim additions and work requiring new vendor operations.
+
+- Zalo supports messages (text, image, sticker, file and location), read without reply, press, share-info, follow and template-delivered. Apps can send button messages and request_user_info. Custom files and coordinates need a small addition.
+- Messenger and Instagram support messages (text, local image and quickReply), read and block. Apps can send private replies, quick replies, typing and read signals. The current view needs no additions.
+- Facebook Page supports comments including replies, comments-edit, comments-delete, owner comments-reply and comments-hide, likes, posts and leads. Identifying app posts needs a small addition.
+- SePay transfers include amount, memo, account and direction. Exact payments, short payments and incorrect memos all use transfers. Recording the sender needs a small addition.
+- Google supports reviews, reviews-delete, events, events-delete, cells, files and files-delete. Reviews need no additions.
+- TikTok supports publish-finish including failure reasons and revoke. No additions are needed.
+- See the separate Telegram drawing and branch for that vendor.
+- All vendors support response mode via PUT /_sim/mode, the clock, webhook replay and reset.
+
+Each store has separate accounts per vendor through /_sim/shops and ?shop=. Switch stores in the header. POST /_sim/world imports a file, GET /_sim/world exports it and GET /_sim/world/sample supplies the sample file. Reset restores the imported file.
+
+Images fetched for the phone preview neither create app activity nor consume a configured failure. App-initiated downloads still appear in the log.
+
+## Public preview and live activity
+
+The public /preview shows independent sample stories for Zalo, Messenger, Instagram and Facebook Page. Each phone links to vendor Preview and Settings. Add SePay, Google, TikTok and Telegram when their samples exist.
+
+For sim-live SSE, animate each new bubble or row once for 150 to 250 ms. Suppress replay on reload, tab change and reconnection. Replace Sending with the result in place. Place sim-scenarios stories above the vendor response controls and omit the section when empty.
+
+## States and implementation
+
+Draw vendor/preview, vendor/preview-zoom, vendor/preview-zalo-kinds, vendor/preview-zalo-asks, vendor/preview-page-owner, vendor/preview-no-webhook and vendor/preview-fault separately. Follow existing vendor loading and unavailable states.
+
+Use GET /_sim/state/:vendor, GET /_sim/log, GET /_sim/profiles, GET /_sim/clock, POST /_sim/:vendor/:action, PUT /_sim/mode/:vendor and POST /_sim/deliveries/:id/replay. Use the sample store until the sim-shops contract is available. Signed-in users need a selected identity. The current frame directs everyone else to identity selection.
+
+Keep the api-sim brand in the header and omit simulation text beside the phone. Call the clock section Time and data. Draw only interactions supported by the vendor's public API and webhook events.
+
+Use Page chrome="panes" with header tabs, PaneGrid, Pane collapse="drawer", PaneSection, ListBox, Section kind="list", Select, Alert, Button, Drawer and DescriptionList. The phone lives in Fragment. The primary action sends a message or sets the webhook when absent. No conflicts.

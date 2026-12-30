@@ -68,6 +68,7 @@ export const SignInForm = (props: SignInFormProps): ReactElement => {
                 emailLabel: entry("email"),
                 emailPlaceholder: entry("emailPlaceholder"),
                 passwordLabel: entry("password"),
+                passwordHint: entry("footnote"),
                 revealLabel: entry("reveal"),
                 hideLabel: entry("hide"),
                 submitLabel: t("submit"),

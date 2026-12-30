@@ -31,7 +31,6 @@ export const Overview = (): ReactElement => {
                         sales: groups("sales"),
                         crm: groups("crm"),
                     },
-                    open: t("open"),
                     webhookMissing: t("webhookMissing"),
                     neverSent: t("neverSent"),
                     copied: code("copied"),

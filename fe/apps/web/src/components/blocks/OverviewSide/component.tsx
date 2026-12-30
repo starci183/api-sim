@@ -20,20 +20,6 @@ export type OverviewSideBaseProps = { readonly props: OverviewSideView }
 
 const OverviewSideFace = ({ props }: OverviewSideBaseProps): ReactElement => (
     <Stack gap="section">
-        <Section
-            kind="list"
-            layout="settings"
-            ariaLabel={props.connect}
-            items={[
-                {
-                    id: "connect",
-                    title: props.connectTitle,
-                    description: props.connectDescription,
-                    href: props.connectHref,
-                },
-            ]}
-            empty={null}
-        />
         <Accordion
             label={props.origins}
             items={[
@@ -48,6 +34,20 @@ const OverviewSideFace = ({ props }: OverviewSideBaseProps): ReactElement => (
                     content: <CodeBlock code={props.originsCode} language="json" labels={props.codeLabels} />,
                 },
             ]}
+        />
+        <Section
+            kind="list"
+            layout="settings"
+            ariaLabel={props.connect}
+            items={[
+                {
+                    id: "connect",
+                    title: props.connectTitle,
+                    description: props.connectDescription,
+                    href: props.connectHref,
+                },
+            ]}
+            empty={null}
         />
     </Stack>
 )

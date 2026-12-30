@@ -9,7 +9,7 @@ A developer meets these pictures before the first sign-in or when a page is miss
 stand-in that fits where the real one fits. So every picture is made of a few solid blocks: a blue one is the reader's own app or the real thing, a white one with a
 hole is a vendor, and an open frame of the same size is a stand-in. A cable that is plugged in is a call that goes through.
 
-The owner asked for blue and for solid 3D blocks (2026-12-29: "màu accent là xanh dương đi, vẽ khối 3d đi"). It must never be mistaken for the page of a vendor, for a
+The owner asked for blue and for solid 3D blocks on 2026-12-29. It must never be mistaken for the page of a vendor, for a
 bank, or for the soft purple cloud pictures of cloud software.
 
 ## The characters

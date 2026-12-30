@@ -1,22 +1,22 @@
 schema: 2
 kind: block
-title: Địa chỉ không có
+title: Unknown address
 area: errors
 source: fe/apps/web/src/components/blocks/MissingNotice
 at: /khong-co
-purpose: Người gõ sai địa chỉ biết ngay là không có trang này và có một lối về nơi mình mở được.
+purpose: Visitors who mistype an address can find their way back to a page they can open.
 parts:
   notice:
-    title: Bức tranh, một câu và một nút
-    actions: [Về Tổng quan, Về trang chủ]
+    title: Illustration, message and button
+    actions: [Back to overview, Back to homepage]
     component: EmptyNotice
     pick: "empty-state.choose.cause:system-page"
-    why: Người đã đăng nhập về Tổng quan, khách về trang giới thiệu vì chưa mở được Tổng quan
+    why: Signed-in users return to the overview. Guests can access the landing page.
 shapes:
   missing:
-    title: Không có trang này
+    title: Page not found
     has: [notice]
     loading: false
-    covers: [chưa đăng nhập, đã đăng nhập]
+    covers: [signed out, signed in]
 considered: []
 review: null

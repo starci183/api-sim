@@ -1,29 +1,36 @@
 schema: 2
 kind: page
-title: Tổng quan
+title: Overview
 area: overview
 source: fe/apps/web/src/features/pages/OverviewPage
 at: /overview
-purpose: Người nối ứng dụng mở ra để biết app đã nối được chưa và cái gì đang hỏng.
+purpose: Developers check whether their app is connected and identify problems.
+questions: ["Where do I open a vendor?"]
 parts:
   overview:
-    title: Việc cần xem và các hãng
+    title: Issues and vendors
     place: open
-    answer: Cái gì đang hỏng
+    answer: What is failing
     component: Section
     pick: none
-    why: Cả thân trang là khối Tổng quan, mỗi phần của nó được chọn trong bản ghi của khối
+    why: The Overview block fills the page. Its record defines the individual sections.
   side:
-    title: Nối AI và bảng đổi tên miền
+    title: Domain mapping and AI setup
     place: open
-    answer: Nối thêm gì
+    answer: What else to connect
     component: Section
     pick: none
-    why: Hai thứ dùng khi nối app, đứng ở cột bên cạnh; màn hẹp thì nằm dưới
+    why: Both setup tools sit in the sidebar and move below the content on narrow screens
 shapes:
   ready:
-    title: Trang
+    title: Page
     has: [overview, side]
     loading: true
-considered: []
+considered:
+  - option: Use a row link and a separate copy button
+    chosen: true
+    why: The interaction is consistent on phones and desktops
+  - option: An Open button at the end of each row
+    chosen: false
+    why: Fifteen repeated buttons leave less space for addresses
 review: null

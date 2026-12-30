@@ -1,7 +1,7 @@
-import { EntryFrame, Illustration, Text } from "@starci/grammar/common"
+import { EntryFrame, Illustration, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import { SiteBrand } from "@/components/composites/SiteBrand"
-import { BRAND_CLASS_NAME, DARK_PICTURE_CLASS_NAME, LIGHT_PICTURE_CLASS_NAME } from "./classNames"
+import { DARK_PICTURE_CLASS_NAME, LIGHT_PICTURE_CLASS_NAME } from "./classNames"
 
 /** What an entry page hands its frame. */
 type EntryShellProps = {
@@ -9,21 +9,17 @@ type EntryShellProps = {
     readonly label: string
     readonly brand: string
     readonly homeHref: string
-    /** The advice under the card. */
-    readonly footnote: string
+    /** What the tool does, beside its artwork. */
+    readonly description: string
     readonly children: ReactNode
 }
 
-/** An entry page: the picture on one half, the name of the tool and the card on the other. A phone has no picture. */
+/** An entry page: the picture on one half, the card on the other. On phones the brand moves above the card. */
 export const EntryShell = (props: EntryShellProps): ReactElement => (
     <EntryFrame
         label={props.label}
-        identity={null}
-        tools={
-            <div className={BRAND_CLASS_NAME}>
-                <SiteBrand name={props.brand} href={props.homeHref} />
-            </div>
-        }
+        identity={<SiteBrand name={props.brand} href={props.homeHref} />}
+        tools={null}
         artwork={
             <>
                 <div className={LIGHT_PICTURE_CLASS_NAME}>
@@ -43,12 +39,13 @@ export const EntryShell = (props: EntryShellProps): ReactElement => (
                 </div>
             </>
         }
-        intro={null}
-        footer={
-            <Text role="caption" tone="muted">
-                {props.footnote}
-            </Text>
+        intro={
+            <Stack gap="identity" align="start">
+                <SiteBrand name={props.brand} href={props.homeHref} />
+                <Text tone="muted">{props.description}</Text>
+            </Stack>
         }
+        footer={null}
     >
         {props.children}
     </EntryFrame>

@@ -1,40 +1,40 @@
 schema: 2
 kind: block
-title: Giờ giả lập và dữ liệu
+title: Simulated clock and data
 area: vendor
 source: fe/apps/web/src/components/blocks/VendorControls
 at: /sepay
-purpose: Người tích hợp tua giờ, đổi tốc độ gửi lại và xoá dữ liệu thử của một hãng.
+purpose: Developers advance time, adjust retry speed and clear test data for one vendor.
 parts:
   summary:
-    title: Giờ đang chạy và tốc độ gửi lại, trên dòng đóng
-    actions: [Mở]
+    title: Current time and retry speed in the collapsed row
+    actions: [Expand]
     component: Disclosure
     pick: none
-    why: Bảng chọn chưa có dòng nào cho một phần gập đứng một mình
+    why: No selection rule covers a standalone disclosure
   speed:
-    title: Tốc độ gửi lại
+    title: Retry speed
     was: [modes]
-    actions: [Như thật, Nhanh gấp 60]
+    actions: [Real time, 60 times faster]
     component: RadioGroup
     pick: "select.choose.role:words"
   clock:
-    title: Đồng hồ giả lập
-    actions: [Tua 1 giờ, Tua 24 giờ, Tua, Về giờ thật]
+    title: Simulated clock
+    actions: [Advance 1 hour, Advance 24 hours, Advance, Return to real time]
     component: Button
     pick: "button.choose.role:text"
   reset:
-    title: Xoá dữ liệu của hãng
-    actions: [Xoá dữ liệu]
+    title: Clear vendor data
+    actions: [Clear data]
     component: AlertDialog
     pick: "dialog-drawer.choose.role:confirm"
 shapes:
   closed:
-    title: Đang gập
+    title: Collapsed
     has: [summary]
     loading: true
   open:
-    title: Đang mở
+    title: Expanded
     has: [summary, speed, clock, reset]
     loading: false
 considered: []

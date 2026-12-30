@@ -1,33 +1,36 @@
 schema: 2
 kind: page
-title: Đăng nhập
+title: Sign in
 area: entry
 source: fe/apps/web/src/features/pages/AppHomePage
 at: /auth/signin
-purpose: Cửa vào công cụ; người đọc đăng nhập rồi đi tiếp tới nơi họ định đến.
+purpose: Visitors sign in and continue to their intended destination.
+questions: ["How do I sign in?"]
 parts:
   sign-in:
-    title: Thẻ đăng nhập
+    title: Sign-in card
     was: [band, doors]
     place: open
-    actions: [Tiếp tục với Google, Đăng nhập, Tạo tài khoản]
+    actions: [Continue with Google, Sign in, Create account]
     component: SurfaceCard
     pick: "card.choose.role:sign-in"
-    why: Đăng nhập là việc duy nhất của người chưa vào công cụ
+    why: Signing in is the only task for a returning guest
   session:
-    title: Người đang đăng nhập và nút đăng xuất
+    title: Signed-in user and sign-out button
     place: omitted
-    why: Người đã đăng nhập được đưa thẳng vào công cụ; Đăng xuất nằm ở menu của người đang dùng, chân thanh bên
+    why: Signed-in users enter the app directly. Sign out is in the user menu at the bottom of the sidebar.
 shapes:
   signed-out:
-    title: Đăng nhập
+    title: Sign in
     has: [sign-in]
     leads: sign-in
     loading: false
 considered:
-  - {
-      option: Trang đặt lại mật khẩu,
-      chosen: false,
-      why: "Công cụ không gửi thư nào, nên không có cách đặt lại mật khẩu đã mất",
-    }
+  - option: Centered card with guidance below the password field
+    chosen: true
+    why: Users see the guidance before submitting
+  - option: Put the guidance at the bottom of the screen
+    chosen: false
+    why: The phone keyboard may cover the guidance
+  - { option: Password reset page, chosen: false, why: "The tool sends no email so a lost password cannot be reset" }
 review: null

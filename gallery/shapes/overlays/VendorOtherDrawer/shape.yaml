@@ -1,27 +1,27 @@
 schema: 2
 kind: overlay
-title: Việc khác ở một hãng
+title: Other vendor actions
 area: vendor
 source: fe/apps/web/src/features/overlays/VendorOtherDrawer
 at: /zalo/preview
-purpose: Làm việc mà điện thoại không có chỗ, vẫn thấy điện thoại phía sau.
+purpose: Perform actions that do not fit on the phone while keeping it in view behind the panel.
 parts:
   act:
-    title: Biểu mẫu của mọi việc
-    actions: [Chọn việc, Gửi]
+    title: Forms for all actions
+    actions: [Choose action, Send]
     component: Form
     pick: "entry-frame.choose.role:ordinary"
   seen:
-    title: Báo đã xem
-    actions: [Bật hoặc tắt]
+    title: Read receipts
+    actions: [Toggle]
     component: Switch
     pick: none
-    why: Một lựa chọn bật tắt, có tác dụng ngay và trình duyệt nhớ
+    why: A single toggle takes effect immediately and persists in the browser
 shapes:
   act:
-    title: Một việc
+    title: One action
     has: [act]
-    covers: [hãng khác Zalo]
+    covers: [vendors other than Zalo]
   zalo:
     title: Zalo
     has: [act, seen]

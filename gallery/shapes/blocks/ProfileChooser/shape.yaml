@@ -1,66 +1,66 @@
 schema: 2
 kind: block
-title: Người đóng vai
+title: Test identities
 area: profiles
 source: fe/apps/web/src/components/blocks/ProfileChooser
 at: /profiles
-purpose: Người dùng chọn mình đang là ai, và tự làm, sửa hay xoá người giả mà không cần mật khẩu.
+purpose: Users choose who to act as and create, edit or delete test identities without passwords.
 parts:
   head:
-    title: Đầu trang và nút tạo người mới
+    title: Page header and new identity button
     was: [create]
-    actions: [Tạo người mới]
+    actions: [Create identity]
     component: Page
     pick: none
-    why: Đầu trang chuẩn của một trang đọc; không dòng chọn nào nói về nó
+    why: Standard reading page header without a matching selection rule
   callout:
-    title: Câu nói cần chọn một người
+    title: Prompt to select an identity
     component: Alert
     pick: none
-    why: Câu dẫn đứng tại chỗ cho người mới đăng nhập
+    why: Inline guidance for newly signed-in users
   list:
-    title: Người đã có
-    actions: [Đóng vai, Sửa, Xoá]
+    title: Existing identities
+    actions: [Act as, Edit, Delete]
     component: Section
     pick: none
-    why: Mỗi người một dòng có mặt chữ, một nút và một menu
+    why: Each row has initials, a button and a menu
   nobody:
-    title: Chưa có ai
-    actions: [Tạo người mới]
+    title: No identities
+    actions: [Create identity]
     component: EmptyNotice
     pick: none
-    why: Chỉ còn một việc làm được
+    why: Only one action is available
   editor:
-    title: Hộp tạo hoặc sửa một người
-    actions: [Tạo người, Lưu thay đổi, Bỏ thay đổi]
+    title: Create or edit identity dialog
+    actions: [Create identity, Save changes, Discard changes]
     component: Dialog
     pick: none
-    why: Bốn ô ngắn, sửa mà không rời danh sách
+    why: Edit four short fields without leaving the list
   confirm:
-    title: Hỏi trước khi xoá
-    actions: [Giữ người này, Xoá người]
+    title: Confirm deletion
+    actions: [Keep identity, Delete identity]
     component: AlertDialog
     pick: none
-    why: Việc không hoàn tác được nên nói hậu quả trước
+    why: Explain the consequences before an irreversible action
 shapes:
   ready:
-    title: Có người đang đóng vai
+    title: Active identity
     has: [head, list]
     loading: true
   first-visit:
-    title: Chưa chọn ai
+    title: No identity selected
     has: [head, callout, list]
     loading: false
   empty:
-    title: Chưa có ai
+    title: No identities
     has: [head, nobody]
     loading: false
   editing:
-    title: Đang nhập
+    title: Editing
     has: [head, list, editor]
     loading: false
   removing:
-    title: Đang hỏi xoá
+    title: Confirming deletion
     has: [head, list, confirm]
     loading: false
 considered: []

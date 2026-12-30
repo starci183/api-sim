@@ -1,28 +1,29 @@
 schema: 2
 kind: block
-title: Bàn làm việc chung
+title: Shared workspace
 area: preview
 source: fe/apps/web/src/components/blocks/VendorDesk
 at: /dynamics365/preview
-purpose: Người tích hợp xem bản ghi của một hãng chưa có màn hình riêng và làm các việc bản ghi cho phép.
+purpose: Developers inspect records and perform available actions for vendors without a dedicated screen.
 parts:
   records:
-    title: Các bản ghi, theo loại
-    actions: [Đổi loại, Mở một bản ghi, Làm việc bản ghi cho phép]
+    title: Records by type
+    actions: [Switch type, Open record, Perform available action]
     component: Accordion
     pick: "list-table.choose.role:list"
+    why: The Accordion shows each record's status at a glance and expands its details and actions in place.
   refused:
-    title: Việc vừa bấm bị hãng từ chối
+    title: Vendor rejected the action
     component: Alert
     pick: "toast-alert.choose.owner:wrong"
 shapes:
   records:
-    title: Có bản ghi
+    title: Records available
     has: [records]
     loading: true
-    covers: [loại chưa có bản ghi nào]
+    covers: [no records of this type]
   refused:
-    title: Việc vừa bấm bị hãng từ chối
+    title: Vendor rejected the action
     has: [refused, records]
     loading: false
 considered: []

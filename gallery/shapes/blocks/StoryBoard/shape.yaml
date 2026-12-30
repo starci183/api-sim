@@ -1,21 +1,21 @@
 schema: 2
 kind: block
-title: Chỗ của tình huống đang chạy
+title: Active scenario area
 area: preview
 source: fe/apps/web/src/components/blocks/StoryBoard
 at: /preview
-purpose: Ở trang không của riêng hãng nào, các bước, điện thoại và App nhận và gửi chỉ có mặt khi có tình huống trên màn hình.
+purpose: On shared pages the steps, phone and app activity appear only when a scenario is on screen.
 parts:
   board:
-    title: Ba phần của tình huống
+    title: Three scenario sections
     component: Grid
     pick: none
-    why: Chỉ quyết định có hay không, ba phần bên trong là của các khối khác
+    why: This block controls visibility. Other blocks render the three sections.
 shapes:
   board:
-    title: Có tình huống
+    title: Scenario present
     has: [board]
     loading: false
-    covers: [đang chạy, đã chạy xong]
+    covers: [running, completed]
 considered: []
 review: null

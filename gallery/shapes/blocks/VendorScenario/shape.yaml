@@ -1,32 +1,32 @@
 schema: 2
 kind: block
-title: Tình huống
+title: Scenario
 area: vendor
 source: fe/apps/web/src/components/blocks/VendorScenario
 at: /zalo
-purpose: Người tích hợp thử app của mình khi hãng gửi trùng, chậm, lỗi hoặc token hết hạn.
+purpose: Developers test duplicate or delayed deliveries, errors and expired tokens.
 parts:
   scenario:
-    title: Tình huống đang bật
-    actions: [Chọn tình huống]
+    title: Active scenario
+    actions: [Choose scenario]
     component: Tabs
     pick: "tabs.choose.role:switch"
   warning:
-    title: Điều đang xảy ra, và nó kéo dài bao lâu
-    actions: [Chỉ lần tới, Đến khi đổi lại, Về bình thường]
+    title: Current behavior and duration
+    actions: [Next time only, Until changed, Reset to normal]
     component: Alert
     pick: "toast-alert.choose.owner:wrong"
 shapes:
   normal:
-    title: Bình thường
+    title: Normal
     has: [scenario]
     loading: true
   disturbed:
-    title: Khác bình thường
+    title: Nonstandard behavior
     has: [scenario, warning]
     loading: false
 considered:
-  - option: Alert có sẵn lựa chọn hai nút cạnh nút chính
+  - option: Alert with a two-button choice beside the primary action
     chosen: false
-    why: Alert của Grammar chưa có chỗ đó; lựa chọn nằm trong ô form của nó
+    why: Grammar Alert lacks this slot so the choice appears in a form field
 review: null

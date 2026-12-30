@@ -1,31 +1,31 @@
 schema: 2
 kind: layout
-title: Khung trang công khai
+title: Public page frame
 area: landing
 source: fe/apps/web/src/features/layouts/PublicLayout
 at: /
-purpose: Khung của trang ai cũng xem được, chỉ có tên, hai chỗ để đi và lời nhắc đây không phải trang của hãng.
+purpose: Public pages show the brand, two destinations and a reminder that this is an independent tool.
 parts:
   header:
-    title: Đầu trang
-    actions: [Tài liệu, GitHub, Đăng nhập]
+    title: Header
+    actions: [Docs, GitHub, Sign in]
     component: TopBar
     pick: none
-    why: Ba lối đều là liên kết thường; trên điện thoại hai liên kết vào menu, Đăng nhập luôn đứng ngoài
+    why: All three are links. On phones two move into the menu while Sign in stays visible.
   footer:
-    title: Chân trang
+    title: Footer
     component: Footer
     pick: none
-    why: Người đọc phải biết đây không phải trang của hãng
+    why: Readers must know the site is independent of the vendor
   warning:
-    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
-    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
 shapes:
   framed:
-    title: Trang công khai
+    title: Public page
     has: [header, footer]
     loading: false
-    covers: [trang Preview]
+    covers: [Preview page]
 considered: []
 review: null

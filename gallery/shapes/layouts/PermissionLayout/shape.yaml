@@ -1,23 +1,23 @@
 schema: 2
 kind: layout
-title: Khung các màn xin quyền của hãng
+title: Vendor consent frame
 area: frame
 source: fe/apps/web/src/features/layouts/PermissionLayout
 at: /google/consent
-purpose: Người đến từ app đang thử thấy đây là trang giả lập, và chỉ có một việc là trả lời app đó.
+purpose: Visitors arriving from the app see that consent is simulated and their only task is to respond.
 parts:
   card:
-    title: Thẻ xin quyền, dòng đầu ghi "Xin quyền giả lập" và tên hãng
+    title: Consent card with a simulated consent notice and vendor name
     component: EntryFrame
     pick: none
-    why: Thẻ là của trang (ConsentCard); khung chỉ dành cho nó một chỗ, không thêm lối đi nào
+    why: The page owns ConsentCard. The frame provides space without extra navigation.
   warning:
-    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
-    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
 shapes:
   framed:
-    title: Mọi màn xin quyền
+    title: All consent screens
     has: [card]
     loading: false
 considered: []

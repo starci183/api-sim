@@ -36,7 +36,7 @@ Permissions: `pages_show_list`, `pages_messaging`, `pages_read_engagement`, `pag
 | `GET /dialog/oauth`                                                                               | Start sign-in                                                                  |
 | `GET /oauth/access_token`, `GET /debug_token`                                                     | Exchange, extend, inspect tokens                                               |
 | `GET /me`, `GET /me/accounts`                                                                     | User and Pages                                                                 |
-| `POST /` (`batch`, tối đa 50)                                                                     | Batch calls                                                                    |
+| `POST /` (`batch`, up to 50)                                                                     | Batch calls                                                                    |
 | `GET /{page}`, `POST /{page}/messages`                                                            | Page; send a message (private reply to a comment, `HUMAN_AGENT` within 7 days) |
 | `GET /{page}/conversations`                                                                       | Conversations (`platform=instagram`, `user_id`)                                |
 | `GET /{page}/feed`, `published_posts`, `scheduled_posts`; `POST /{page}/feed`, `photos`, `videos` | Read and publish posts                                                         |

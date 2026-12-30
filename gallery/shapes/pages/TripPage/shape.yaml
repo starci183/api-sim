@@ -4,55 +4,55 @@ title: Trip.com
 area: vendor
 source: fe/apps/web/src/features/pages/TripPage
 at: /trip
-purpose: Người tích hợp làm một việc ở Trip.com giả lập và thấy ngay app của mình nhận gì, trả gì.
+purpose: Developers perform a simulated Trip.com action and inspect the request and response.
 parts:
   tabs:
-    title: Tên hãng, địa chỉ gọi, Làm thử và Cấu hình
+    title: Vendor, API address, Try it and Settings
     place: frame
     component: Page
     pick: "tabs.choose.role:panels"
-    why: Tên hãng và địa chỉ để dán vào app phải thấy ngay ở cả hai tab
+    why: Keep the vendor name and address visible on both tabs for easy copying
   act:
-    title: Việc và biểu mẫu
+    title: Actions and forms
     was: [window]
     place: open
     component: SurfaceCard
     pick: "card.choose.role:object"
-    why: Đây là việc người đọc đến để làm, nên đứng trước mọi thứ khác
+    why: The primary task comes first
   scenario:
-    title: Tình huống
+    title: Scenario
     was: [controls]
     place: open
     component: Tabs
     pick: "tabs.choose.role:switch"
-    why: Ít dùng, nhưng phải thấy ngay hãng đang cư xử khác thường hay không
+    why: Rarely used but unusual vendor behavior must be obvious
   received:
-    title: App của bạn nhận được
+    title: What your app received
     was: [log]
     place: open
     component: Section
     pick: "list-table.choose.role:list"
-    why: Đây là điều người đọc muốn xem sau khi bấm nút, nên không bao giờ gập
+    why: Keep results expanded so they are visible immediately after an action
   clock:
-    title: Giờ giả lập và dữ liệu
+    title: Simulated clock and data
     place: accordion
-    answer: Giờ đang chạy và tốc độ gửi lại
+    answer: Current time and retry speed
     component: Disclosure
     pick: none
-    why: Bảng chọn chưa có dòng nào cho một phần gập đứng một mình
+    why: No selection rule covers a standalone disclosure
   settings:
-    title: Cấu hình
+    title: Settings
     place: open
     component: Form
     pick: "entry-frame.choose.role:ordinary"
-    why: Cả tab chỉ có biểu mẫu này
+    why: This form fills the tab
 shapes:
   workbench:
-    title: Làm thử
+    title: Try it
     has: [tabs, act, scenario, received, clock]
     loading: true
   settings:
-    title: Cấu hình
+    title: Settings
     has: [tabs, settings]
     loading: false
 considered: []

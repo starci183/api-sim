@@ -73,7 +73,7 @@ Every `/_sim` call except `/_sim/health` needs the token of an account (see the 
 
 ## Choose a profile
 
-A profile is a sample person who plays the customer in the simulation. After sign-in, if you have no profile chosen, you land on the profiles page. Press **Chọn** (choose) on a sample profile, or **Tạo hồ sơ** (create a profile).
+A profile is a sample person who plays the customer in the simulation. After sign-in, if you have no profile chosen, you land on the profiles page. Select **Play** on a sample profile or **New person** to create one.
 
 The five sample profiles have the ids `p-an`, `p-binh`, `p-chi`, `p-dung` and `p-em`.
 

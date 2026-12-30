@@ -1,20 +1,20 @@
 schema: 2
 kind: block
-title: Đầu trang công khai
+title: Public header
 area: frame
 source: fe/apps/web/src/components/blocks/PublicHeader
 at: /
-purpose: Người chưa đăng nhập biết đang ở công cụ nào, và đi được tới tài liệu, mã nguồn hoặc trang Đăng nhập.
+purpose: Guests identify the tool and can open the documentation, source code or sign-in page.
 parts:
   bar:
-    title: Tên, hai liên kết và lối đăng nhập
-    actions: [Tài liệu, GitHub, Đăng nhập]
+    title: Name, two links and sign-in action
+    actions: [Docs, GitHub, Sign in]
     component: TopBar
     pick: none
-    why: Ba lối đều là liên kết thường; trên điện thoại hai liên kết vào menu, Đăng nhập luôn đứng ngoài
+    why: All three are links. On phones two move into the menu while Sign in stays visible.
 shapes:
   header:
-    title: Đầu trang
+    title: Header
     has: [bar]
     loading: false
 considered: []

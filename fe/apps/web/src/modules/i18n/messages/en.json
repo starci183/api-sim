@@ -3,11 +3,11 @@
     "landing": {
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
-      "headline": "A tool to test\nAPIs and webhooks",
+      "headline": "Test APIs and webhooks",
       "description": "Simulates {vendors} with sample data, to test the APIs and webhooks of your app.",
-      "lead": "Simulates {count} messaging, sales, hotel and accounting vendors with sample data.",
+      "lead": "Test payments, messages and bookings in your app with sample data from {count} vendors.",
       "open": "Open the tool",
-      "readDocs": "Read the docs",
+      "viewSamples": "View sample webhooks",
       "header": {
         "label": "Header",
         "docs": "Docs",
@@ -21,12 +21,14 @@
         "license": "MIT license"
       },
       "samples": {
-        "label": "{count} vendors",
+        "label": "Sample webhooks from {count} vendors",
         "tabs": "Choose a vendor",
+        "more": "More vendors",
+        "remaining": "Show {count, plural, one {# more vendor} other {# more vendors}}",
         "previous": "Previous vendors",
         "next": "Next vendors",
         "can": "You can test",
-        "address": "Address to call",
+        "address": "API address",
         "received": "Webhook your app receives",
         "noBody": "No body, as with real Google.",
         "capabilities": {
@@ -52,7 +54,7 @@
         "greeting": "Hello"
       },
       "assistant": {
-        "title": "Let an AI press the buttons",
+        "title": "Test with AI via MCP",
         "first": "Simulate a customer paying 250,000 VND with the note DH1042",
         "second": "Make SePay send one webhook twice",
         "third": "Why did the last webhook not reach my app?",
@@ -191,7 +193,6 @@
       "domains": "Domains: {count}",
       "error": "Could not read from the api-sim server.",
       "empty": "No vendors yet",
-      "open": "Open",
       "side": "Connect your app and your AI",
       "webhookRegistered": "Registered by the app"
     },
@@ -360,7 +361,7 @@
     },
     "entry": {
       "label": "api-sim account",
-      "footnote": "Do not use a password you use elsewhere.",
+      "footnote": "Use a unique password for api-sim.",
       "google": "Continue with Google",
       "googlePending": "Going to Google",
       "or": "or",
@@ -386,7 +387,7 @@
     "signUp": {
       "title": "Create an account",
       "name": "Full name (optional)",
-      "passwordHint": "At least 8 characters.",
+      "passwordHint": "Use at least 8 characters and a unique password for api-sim.",
       "submit": "Create account",
       "taken": "This email already has an account. Sign in, or use another email.",
       "password": "The password needs at least 8 characters and at most 72 bytes.",

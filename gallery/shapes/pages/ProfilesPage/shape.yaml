@@ -1,21 +1,21 @@
 schema: 2
 kind: page
-title: Người đóng vai
+title: Test identities
 area: profiles
 source: fe/apps/web/src/features/pages/ProfilesPage
 at: /profiles
 with: [ProfileChooser]
-purpose: Người dùng chọn mình đang là ai trước khi dùng công cụ.
+purpose: Users select an identity before using the tool.
 parts:
   chooser:
-    title: Danh sách người
+    title: Identity list
     place: open
     component: Section
     pick: none
-    why: Danh sách là cả trang
+    why: The list fills the page
 shapes:
   ready:
-    title: Trang
+    title: Page
     has: [chooser]
     loading: false
 considered: []

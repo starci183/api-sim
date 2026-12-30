@@ -1,24 +1,31 @@
 schema: 2
 kind: page
-title: Tạo tài khoản
+title: Create account
 area: entry
 source: fe/apps/web/src/features/pages/AppSignupPage
 at: /auth/signup
-purpose: Người mới mở trang này một lần để tạo tài khoản và vào thẳng công cụ.
+purpose: New visitors create an account once and enter the tool directly.
+questions: ["What do I need to enter to create an account?"]
 parts:
   sign-up:
-    title: Thẻ tạo tài khoản
+    title: Registration card
     was: [band, form]
     place: open
-    actions: [Tiếp tục với Google, Tạo tài khoản, Đăng nhập]
+    actions: [Continue with Google, Create account, Sign in]
     component: SurfaceCard
     pick: "card.choose.role:sign-in"
-    why: Tạo tài khoản chỉ cần email và mật khẩu, nên cả trang là một thẻ
+    why: Only email and password are required so one card holds the whole page
 shapes:
   signed-out:
-    title: Tạo tài khoản
+    title: Create account
     has: [sign-up]
     leads: sign-up
     loading: false
-considered: []
+considered:
+  - option: Centered card with guidance below the password field
+    chosen: true
+    why: Users see the guidance before submitting
+  - option: Put the guidance at the bottom of the screen
+    chosen: false
+    why: The phone keyboard may cover the guidance
 review: null

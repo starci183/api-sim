@@ -1,33 +1,36 @@
 schema: 2
 kind: overlay
-title: Menu của người đang dùng
+title: User menu
 area: frame
 source: fe/apps/web/src/components/blocks/SiteBar
 at: /overview
-purpose: Người dùng đổi người đang đóng vai, đổi ngôn ngữ, hoặc đăng xuất khỏi tài khoản thật của mình.
+purpose: Users switch identities, change language or sign out of their real account.
 parts:
   person:
-    title: Người giả đang đóng vai
-    actions: [Đổi người đóng vai]
+    title: Current test identity
+    actions: [Switch identity]
     component: ListBox
     pick: "menu.choose.placement:account"
+    why: The popover shows the current test identity alongside a list of links for switching identities and opening docs.
   tools:
-    title: Tài liệu và ngôn ngữ
-    actions: [Mở tài liệu, Đổi ngôn ngữ]
+    title: Documentation and language
+    actions: [Open docs, Change language]
     component: Tabs
     pick: "menu.choose.placement:account"
+    why: Tabs show the active language and let the reader select another.
   account:
-    title: Email của tài khoản thật và lối ra
-    actions: [Đăng xuất]
+    title: Account email and sign-out link
+    actions: [Sign out]
     component: ListBox
     pick: "menu.choose.placement:account"
+    why: The popover shows the signed-in email alongside a separate sign-out row.
 shapes:
   menu:
-    title: Đang mở
+    title: Expanded
     has: [person, tools, account]
     widths: [1440]
 considered:
-  - option: DropdownMenu của Grammar
+  - option: Grammar DropdownMenu
     chosen: false
-    why: Menu đó chỉ chứa các lệnh; tấm được vẽ có một người, một email và nút chọn ngôn ngữ
+    why: The menu supports commands only. The sheet also shows an identity, email and language selector.
 review: null

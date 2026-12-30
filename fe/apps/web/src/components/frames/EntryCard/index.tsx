@@ -66,9 +66,7 @@ export const EntryCard = (props: EntryCardProps): ReactElement => (
             {props.children}
             {props.door === undefined ? null : (
                 <Cluster gap="inline" justify="center">
-                    <Text role="caption" tone="muted">
-                        {props.door.question}
-                    </Text>
+                    <Text tone="muted">{props.door.question}</Text>
                     <Link href={props.door.href}>{props.door.label}</Link>
                 </Cluster>
             )}

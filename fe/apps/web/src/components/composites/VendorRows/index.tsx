@@ -6,7 +6,6 @@ import type { OverviewRow } from "@/modules/types"
 
 /** The words of a vendor's row. */
 export interface VendorRowWords {
-    readonly open: string
     readonly webhookMissing: string
     readonly neverSent: string
     readonly copied: string
@@ -92,22 +91,17 @@ const addressOf = (row: OverviewRow, props: VendorRowsProps): ReactElement => (
     </Cluster>
 )
 
-/** One vendor; a phone presses the whole row and has the address on a line of its own. */
+/** The row opens the vendor. Its copy button stays separate, on its own line on phones. */
 const rowOf = (row: OverviewRow, props: VendorRowsProps): SectionRow => {
     const base = {
         id: row.id,
+        href: row.path,
         title: row.name,
         description: stateOf(row, props),
         leading: { icon: vendorLogoSources[row.id] },
         ...(row.isFaulty && !props.isPhone ? { badges: [{ label: row.mode, tone: "warning" }] as const } : {}),
     }
-    if (props.isPhone) return { ...base, href: row.path, detail: addressOf(row, props) }
-    return {
-        ...base,
-        value: addressOf(row, props),
-        action: { label: props.words.open, href: row.path },
-        actionPlacement: "end",
-    }
+    return props.isPhone ? { ...base, detail: addressOf(row, props) } : { ...base, value: addressOf(row, props) }
 }
 
 /** The vendors of one group: what each is doing, the address to call and the way in. */

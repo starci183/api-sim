@@ -1,19 +1,20 @@
 schema: 2
 kind: overlay
-title: Tấm Hãng trên điện thoại
+title: Mobile Vendors sheet
 area: frame
 source: fe/apps/web/src/features/overlays/SiteVendorsDrawer
 at: /overview
-purpose: Người dùng điện thoại chọn một hãng, và thấy hãng nào chưa điền webhook hay đang bật lỗi.
+purpose: Phone users choose a vendor and spot missing webhooks or active failure modes.
 parts:
   vendors:
-    title: Các hãng theo nhóm, có logo, tình trạng webhook và chế độ lỗi
-    actions: [Mở một hãng]
-    component: ListBox
+    title: Grouped vendors with logos, webhook status and failure mode
+    actions: [Open vendor]
+    component: Section
     pick: "sidebar.choose.places:sidebar"
+    why: The bottom drawer uses one list section per vendor group, with room for status on each row.
 shapes:
   vendors:
-    title: Các hãng
+    title: Vendors
     has: [vendors]
     widths: [390]
 considered: []

@@ -18,7 +18,7 @@
 {"data":{},"findings":[],"hash":"1972763b308f5446c60b487ec60f204fee3a0a10e6e1b23e42fdfeb8a6bd0dd6","path":"docs/guide/content/en/scenarios.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"3e070a259ad96a836086072b029e476834584e4701c97102654dbfe7084bbb53","path":"docs/guide/content/en/server.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"0e72c1e947b243ffe4ab854f32f2e72caa9f5ea065ac759eb03dec69faa265b9","path":"docs/guide/content/en/shops.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"7222c4810eaccddd7df6d3b17db9bb06714346d1c9292f003c40dc7d664b86d0","path":"docs/guide/content/en/start.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"5d0f08f206bd5c2a3cfb985a147a4ca2ebdf29975e9c01d9f5e86427aaf23f7a","path":"docs/guide/content/en/start.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"897ae8373481843f0fd3e6b35802f2f75779dc0dc81ae87e54927db5b1c99c96","path":"docs/guide/content/en/trouble.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"50f4113f563a260fb283677d4c7f0e9cf416c8b5ddcb396b7893585c919505e1","path":"docs/guide/content/en/vendors/_meta.ts","step":"file-rules","under":"268530574616a3da"}
 {"findings":[],"hash":"c7c54e5bed0374094e595972396063d984c46c17da96dc2369a5e6f548593fa8","path":"docs/guide/content/en/vendors/_meta.ts","step":"unit:image-inputs-imports","under":"268530574616a3da"}
@@ -26,12 +26,12 @@
 {"data":{},"findings":[],"hash":"b9e2072e7d04621a98e6b619b642c1d82fb3a7bd17aff4480f4ca0b5fda48b7f","path":"docs/guide/content/en/vendors/booking.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"61d8ad83a28d9fd34dff595a848320d50f27c4b458d0a477e87890bb9009dbc6","path":"docs/guide/content/en/vendors/dynamics365.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"0ff589b3571710080c6c6ea66055c5f43bbe3a9d7b9f8f31efed1630e7d88354","path":"docs/guide/content/en/vendors/ezcloud.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"89f0123080fbb0dbd410c8b41e8ee106d0801568254d02c4ec478db11d3e2c67","path":"docs/guide/content/en/vendors/facebook.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"d38c7dea41900d2e775f77af6b6e2af4424fc80a730837041b5f43ec199fe7ea","path":"docs/guide/content/en/vendors/google.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"1a5056ef4e4b8594c4fbf96569ccd12d2bb70333fec9920821dde188c17b333e","path":"docs/guide/content/en/vendors/facebook.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e752ac037d4103fc6d5df9fb97516225bcd3336e97ef9ab7b36c5312bb4dee56","path":"docs/guide/content/en/vendors/google.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"6bd76b9d0e0f23a03fe6f7991bf61ca913fa48af59c62ac62062c750e2488065","path":"docs/guide/content/en/vendors/haravan.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"b330ea19fa20f413e0a85555a4045f44b686a08921c258498e4ed83c727f0567","path":"docs/guide/content/en/vendors/ipos.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"77419c8fc8f4697fe5ca841044746d03cefd1d9f00a9d9a34f3b9c3572cb0291","path":"docs/guide/content/en/vendors/kiotviet.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"b90d4464a14006b6f0d6f6a1632038f005ba40d0dc06c88d916539ffccd1e4ae","path":"docs/guide/content/en/vendors/misa.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"3c8078d09bc378d5a6ff98384ebd3dc8aa72feae3ba06f00b55580383db76f7f","path":"docs/guide/content/en/vendors/misa.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"318458ebdaf550b7ee87c8f980d23a81c94c0677f0208662dc236775c52cb93e","path":"docs/guide/content/en/vendors/sapo.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"56dc122deb1fc53fe93f181d594dd74fbad9a605f233b5dad789f44622cd2946","path":"docs/guide/content/en/vendors/sepay-v2.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"dca1a23ebb8c229ddf041f1f79ccaccedca113faa1cc0f83d08d9497eaaf14e7","path":"docs/guide/content/en/vendors/sepay.md","step":"file-rules","under":"268530574616a3da"}

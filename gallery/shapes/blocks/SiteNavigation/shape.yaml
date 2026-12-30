@@ -1,31 +1,31 @@
 schema: 2
 kind: block
-title: Thanh bên
+title: Sidebar
 area: frame
 source: fe/apps/web/src/components/blocks/SiteNavigation
 at: /overview
-purpose: Người tích hợp đi giữa các nơi của công cụ trên màn hình rộng, và thu thanh lại khi cần chỗ.
+purpose: On wide screens developers navigate the tool and collapse the sidebar to free space.
 parts:
   places:
-    title: Tổng quan và Nhật ký, rồi các hãng theo nhóm
-    actions: [Mở một nơi, Thu nhỏ menu, Mở rộng menu]
+    title: Overview and logs followed by grouped vendors
+    actions: [Open destination, Collapse menu, Expand menu]
     component: Sidebar
     pick: "sidebar.choose.places:sidebar"
   connect:
-    title: Kết nối AI, nơi cuối của thanh
+    title: AI setup at the end of the sidebar
     was: [person]
-    actions: [Mở Kết nối AI]
+    actions: [Open AI setup]
     component: Sidebar
     pick: "sidebar.choose.places:sidebar"
 shapes:
   open:
-    title: Thanh bên
+    title: Sidebar
     has: [places, connect]
     loading: false
     widths: [1440]
-    covers: [mở rộng, "thu nhỏ, chỉ còn biểu tượng"]
+    covers: [expanded, "collapsed, icons only"]
 considered:
-  - option: Năm hãng trong một danh sách không chia nhóm
+  - option: Five vendors in one ungrouped list
     chosen: false
-    why: Số hãng còn tăng, một danh sách dài thì khó tìm
+    why: As the number of vendors grows a long list becomes harder to scan
 review: null
