@@ -1776,7 +1776,7 @@
 
     .site-sk-hr__main {
         gap: 10px;
-        padding: 12px;
+        padding: 12px 12px calc(var(--site-desk-foot, 0px) + 12px);
     }
 
     .site-sk-hr__button {
