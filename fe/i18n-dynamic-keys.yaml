@@ -1,0 +1,295 @@
+schema: starci/i18n-dynamic-keys
+# Keys whose path is put together while the app runs, which the unused-key check cannot follow.
+namespaces:
+  workbench.desk.haravan:
+    - {
+        key: closed,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: onHand,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: orderCount,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: walkIn,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.haravan.channels:
+    - {
+        key: pos,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: web,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.haravan.empty:
+    - {
+        key: customers,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: orders,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: products,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.haravan.fields:
+    - {
+        key: channel,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: email,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: goods,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: note,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: payment,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: phone,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: price,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: total,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.haravan.jobs:
+    - {
+        key: cancel,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: confirm,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: payment,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: price,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: refund,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: ship,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.haravan.kinds:
+    - {
+        key: customers,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: orders,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: products,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.haravan.payments:
+    - {
+        key: paid,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: pending,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: refunded,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.haravan.stages:
+    - {
+        key: approved,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: cancelled,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: new,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: refunded,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: sent,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo:
+    - {
+        key: closed,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: onHand,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: orderCount,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: walkIn,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo.channels:
+    - {
+        key: pos,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: web,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo.empty:
+    - {
+        key: customers,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: orders,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: products,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo.fields:
+    - {
+        key: channel,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: email,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: goods,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: note,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: payment,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: phone,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: price,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: total,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo.jobs:
+    - {
+        key: approve,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: cancel,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: payment,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: price,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: refund,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: ship,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo.kinds:
+    - {
+        key: customers,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: orders,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: products,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo.payments:
+    - {
+        key: paid,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: pending,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: refunded,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.desk.sapo.stages:
+    - {
+        key: approved,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: cancelled,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: new,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: refunded,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+    - {
+        key: sent,
+        reason: "the desk readers get one translator for workbench.desk.<vendor>, chosen by the vendor of the shop on screen",
+      }
+  workbench.setup.fields.haravan.shopDomain:
+    - { key: refusal, reason: "the setup rows put the path together from the vendor and the field" }
+  workbench.setup.fields.sapo.shopDomain:
+    - { key: refusal, reason: "the setup rows put the path together from the vendor and the field" }
