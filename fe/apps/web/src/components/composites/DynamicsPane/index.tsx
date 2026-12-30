@@ -79,7 +79,7 @@ const Qualify = (props: DeskSkinProps): ReactElement | null => {
     const title = (isDone ? words.qualified : words.qualifyTitle) ?? ""
     return (
         <Fragment reason="external: Microsoft Dynamics 365 Sales Hub, simulated">
-            <div className="dynamics-scrim" data-kind="pane">
+            <div className="dynamics-scrim" data-kind="pane" data-status-bar="dark">
                 <dialog open className="dynamics-pane" aria-label={title}>
                     <h2>{title}</h2>
                     <p>{isDone ? words.linked : words.qualifyIntro}</p>
@@ -131,7 +131,11 @@ export const DynamicsPane = (props: DynamicsPaneProps): ReactElement | null => {
     }
     return (
         <Fragment reason="external: Microsoft Dynamics 365 Sales Hub, simulated">
-            <div className="dynamics-scrim" data-kind={isClosing ? "dialog" : "pane"}>
+            <div
+                className="dynamics-scrim"
+                data-kind={isClosing ? "dialog" : "pane"}
+                data-status-bar={isClosing ? undefined : "dark"}
+            >
                 <form
                     className="dynamics-pane"
                     aria-label={title}

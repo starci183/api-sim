@@ -2152,7 +2152,10 @@
       "awaiting": "Chờ app trả lời",
       "enlarge": "Phóng to",
       "reduce": "Thu nhỏ",
-      "openDesk": "Vai và việc"
+      "openDesk": "Vai và việc",
+      "shape": "Kiểu màn hình",
+      "desktop": "Máy tính",
+      "phone": "Điện thoại"
     },
     "quick": {
       "zalo": {
@@ -2598,7 +2601,7 @@
         "app": {
           "app": "Dynamics 365",
           "hub": "Sales Hub",
-          "new": "+ New",
+          "new": "New",
           "rows": "Rows",
           "nothing": "We didn't find anything to show here",
           "saved": "- Saved",
@@ -2715,7 +2718,8 @@
         "moment": "{at, date, short} {at, time, short}",
         "day": "{at, date, short}"
       },
-      "aside": "Việc khác"
+      "aside": "Việc khác",
+      "send": "Gửi"
     },
     "screens": {
       "meta": {

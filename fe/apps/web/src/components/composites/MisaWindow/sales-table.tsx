@@ -31,7 +31,7 @@ export const SalesTable = (props: SalesTableProps): ReactElement => {
                     const request = requestOf(books, row.id)
                     if (request === undefined) return null
                     return (
-                        <tr key={row.id} data-enter={props.props.newRowIds.includes(row.id)}>
+                        <tr key={row.id} data-enter={props.props.newRowIds.includes(row.id) || undefined}>
                             <td data-cell="date">{day(request.date)}</td>
                             <td data-cell="number">
                                 <button

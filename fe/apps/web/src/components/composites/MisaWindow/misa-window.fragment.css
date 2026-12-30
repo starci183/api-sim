@@ -334,17 +334,6 @@
     text-align: end;
 }
 
-.misa-window .misa-table tr[data-enter="true"] td {
-    animation: misa-window-enter 600ms ease-out;
-}
-
-@keyframes misa-window-enter {
-    from {
-        background: #fdf0b8;
-        opacity: 0;
-    }
-}
-
 .misa-window .misa-action {
     position: relative;
     white-space: nowrap;
@@ -702,7 +691,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .misa-window .misa-table tr[data-enter="true"] td,
     .misa-window .misa-drawer,
     .misa-window .misa-notices {
         animation: none;
@@ -717,10 +705,6 @@
 }
 
 /* The same screens in a window as narrow as a phone: tables become cards, panels fill the screen. */
-.misa-window {
-    container: misa / inline-size;
-}
-
 .misa-window .misa-narrow {
     display: none;
 }
@@ -738,7 +722,7 @@
     color: #1e6fd0;
 }
 
-@container misa (max-width: 560px) {
+@container desk-frame (max-width: 599px) {
     .misa-window .misa-wide,
     .misa-window .misa-rail,
     .misa-window .misa-search,
@@ -1157,5 +1141,28 @@
     .misa-window .misa-modules nav > [aria-current="page"] {
         background: #109864;
         color: #fff;
+    }
+
+    /* the phone's status bar lies over the head of each screen, its home bar over the foot; after every shorthand */
+    .misa-window .misa-top,
+    .misa-window .misa-full > .misa-head,
+    .misa-window .misa-drawer__head {
+        padding-top: calc(4px + var(--site-desk-top, 0px));
+    }
+
+    .misa-window .misa-foot,
+    .misa-window .misa-drawer,
+    .misa-window .misa-notices,
+    .misa-window .misa-connect > div,
+    .misa-window .misa-modules nav {
+        padding-bottom: calc(12px + var(--site-desk-foot, 0px));
+    }
+
+    .misa-window .misa-bottom {
+        padding-bottom: calc(10px + var(--site-desk-foot, 0px));
+    }
+
+    .misa-window .misa-na {
+        bottom: calc(16px + var(--site-desk-foot, 0px));
     }
 }

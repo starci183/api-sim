@@ -47,7 +47,7 @@ const Actions = (props: ActionsProps): ReactElement => {
 const Line = (props: LineProps): ReactElement => {
     const { ui, row, request } = props
     return (
-        <tr data-enter={props.isNew}>
+        <tr data-enter={props.isNew || undefined}>
             <td data-cell="date">{day(request.date)}</td>
             <td data-cell="number">
                 <button type="button" className="misa-link" onClick={props.open}>

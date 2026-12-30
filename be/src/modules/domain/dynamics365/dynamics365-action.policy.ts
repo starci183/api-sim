@@ -13,6 +13,7 @@ import {
     dynamicsWebLeadSchema,
     type DynamicsReader,
 } from "./dynamics365.schema"
+import { shopDayOf } from "./dynamics365-record.policy"
 import { guidOf } from "./dynamics365-value.policy"
 import { createRow, deleteRow, updateRow, type DynamicsWrite, type DynamicsWritten } from "./dynamics365-write.policy"
 
@@ -176,7 +177,7 @@ const close = (input: unknown, context: Context) => {
         statecode: won ? 1 : 2,
         statuscode: OUTCOME[body.outcome],
         actualvalue: body.actualvalue ?? (won ? (row.columns.estimatedvalue ?? undefined) : undefined),
-        actualclosedate: context.now().toISOString().slice(0, 10),
+        actualclosedate: shopDayOf(context.now()),
     })
     return answered(change(context, "opportunity", row, { columns }))
 }

@@ -115,26 +115,12 @@
         --site-phone-top: 0px;
     }
 
-    .site-stage[data-fit="pane"] .site-stage__room {
-        place-items: start center;
-        overflow-y: auto;
-        scrollbar-width: none;
-    }
-
-    .site-stage[data-fit="pane"] .site-stage__place {
-        --site-scale: min(1, var(--site-by-width));
-    }
-
     .site-stage[data-zoomed] {
         grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     }
 
     .site-stage[data-zoomed] .site-stage__room {
         margin: 56px 0 0;
-    }
-
-    .site-stage[data-zoomed] .site-stage__place {
-        --site-scale: max(min(1, var(--site-by-width)), min(var(--site-by-width), var(--site-by-height)));
     }
 
     .site-stage[data-zoomed] .site-stage__tools {
@@ -147,7 +133,6 @@
     }
 }
 
-/* A browser window in the place of the phone: wider, without a case, scaled as a whole the same way. */
 .site-stage[data-frame="window"] {
     --site-phone-width: 1024px;
     --site-phone-height: 720px;
@@ -169,25 +154,93 @@
     --site-scale: min(1, var(--site-by-width), var(--site-by-height));
 }
 
-/* On a phone the window keeps a size that can be read, in the page and in the zoom alike, and is scrolled sideways. */
+/*
+ * A window skin is laid out by the width of the frame it stands in, never by the viewport: its own style sheet asks
+ * `@container desk-frame (max-width: 599px)` for the narrow layout.
+ */
+.site-desk-shape {
+    width: 100%;
+    height: 100%;
+}
+
+.site-desk-shape .site-window__page,
+.site-desk-shape .site-ios,
+.site-desk-shape[data-shape="bare"] {
+    position: relative;
+    container: desk-frame / inline-size;
+}
+
+/*
+ * The status bar over a desk skin is dark, as over a white screen. A screen whose top is dark says so with
+ * `data-status-bar="light"`, and a light sheet that covers it says `data-status-bar="dark"`.
+ */
+.site-desk-shape .site-ios .site-ios__status {
+    color: #000;
+}
+
+.site-desk-shape .site-ios .site-ios__battery {
+    fill: #fff;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="light"]) .site-ios__status {
+    color: #fff;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="light"]) .site-ios__battery {
+    fill: #000;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="dark"]) .site-ios__status {
+    color: #000;
+}
+
+.site-desk-shape .site-ios:has([data-status-bar="dark"]) .site-ios__battery {
+    fill: #fff;
+}
+
+/* "Phone" on a computer: the same screens in the case every phone skin stands in; `--site-desk-top` is the status bar's room. */
+.site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="phone"]) {
+    --site-phone-width: 426px;
+    --site-phone-height: 810px;
+    --site-phone-side: 18px;
+    --site-phone-top: 15px;
+    --site-desk-top: 48px;
+}
+
+.site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="phone"]) .site-stage__phone {
+    width: 390px;
+    height: 780px;
+}
+
+.site-stage[data-frame="window"][data-zoomed]:has(.site-desk-shape[data-shape="phone"]) .site-stage__place {
+    --site-scale: min(var(--site-by-width), var(--site-by-height));
+}
+
+/*
+ * On a real phone a phone takes the room between the page's head and the bar at the foot, so the app's own tabs and
+ * composer stay in view: no case, no browser, laid out in the room and not scaled.
+ */
 @media (max-width: 47.9375rem) {
-    .site-stage[data-frame="window"][data-zoomed] {
-        --site-phone-width: 1024px;
-        --site-phone-height: 720px;
+    .site-stage[data-fit="pane"] .site-stage__room {
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        place-items: stretch;
+        overflow: hidden;
     }
 
-    .site-stage[data-frame="window"][data-fit="pane"] .site-stage__room,
-    .site-stage[data-frame="window"][data-zoomed] .site-stage__room {
-        place-items: start;
-        overflow: auto;
+    .site-stage[data-fit="pane"] .site-stage__place {
+        width: 100%;
+        height: 100%;
     }
 
-    .site-stage[data-frame="window"][data-fit="pane"] .site-stage__place,
-    .site-stage[data-frame="window"][data-zoomed] .site-stage__place {
-        --site-scale: 0.8;
+    .site-stage[data-fit="pane"] .site-stage__phone {
+        position: static;
+        width: 100%;
+        height: 100%;
+        transform: none;
     }
 }
 
+/* A browser window in the place of the phone: wider, without a case, scaled as a whole the same way. */
 .site-window {
     display: flex;
     flex-direction: column;
@@ -512,19 +565,24 @@
     opacity: 0.65;
 }
 
-.site-desk__row[data-enter="true"] {
-    animation: site-desk-enter 200ms ease-out;
+/* A row that has just come in, on the shared desk and on every vendor's look of it: a ground that fades. */
+.site-desk__row[data-enter="true"],
+.site-desk-shape [data-enter="true"] {
+    animation: site-desk-enter 1.5s ease-in;
 }
 
 @keyframes site-desk-enter {
-    from {
-        opacity: 0;
-        transform: translateY(-6px);
+    0%,
+    40% {
+        background-color: #ffefc2;
     }
 }
 
+/* With reduced motion the ground stands still for as long as the row counts as new. */
 @media (prefers-reduced-motion: reduce) {
-    .site-desk__row[data-enter="true"] {
+    .site-desk__row[data-enter="true"],
+    .site-desk-shape [data-enter="true"] {
+        background-color: #ffefc2;
         animation: none;
     }
 }

@@ -46,7 +46,7 @@ export const Parties = (props: PartiesProps): ReactElement => {
                                 const entry = entries.find((each) => each.id === row.id)
                                 if (entry === undefined) return null
                                 return (
-                                    <tr key={row.id} data-enter={props.props.newRowIds.includes(row.id)}>
+                                    <tr key={row.id} data-enter={props.props.newRowIds.includes(row.id) || undefined}>
                                         <td data-cell="code">{entry.code}</td>
                                         <td data-cell="name">
                                             <button
