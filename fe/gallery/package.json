@@ -10,7 +10,7 @@
     "build": "starci test gallery build"
   },
   "devDependencies": {
-    "@starci/gallery": "0.1.89-dev.1",
+    "@starci/gallery": "0.1.90",
     "vite": "6.3.5"
   }
 }
