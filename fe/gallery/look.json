@@ -1,0 +1,17 @@
+{
+  "schema": "starci/app-look",
+  "envs": {
+    "dev/app": {
+      "web": "http://localhost:4900",
+      "api": "http://localhost:4901",
+      "signIn": {
+        "path": "/auth/login",
+        "email": "look@api-sim.example.test",
+        "password": {
+          "member": "look",
+          "key": "LOOK_PASSWORD"
+        }
+      }
+    }
+  }
+}

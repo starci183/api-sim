@@ -1,0 +1,18 @@
+name: Check the simulator as a visitor and as a player
+who: A developer using the shared dev simulator with a test account
+account: [LOOK_PASSWORD]
+before:
+  - Use a fresh browser and the dev account listed in the gallery.
+steps:
+  - do: Open the home page and visit the sign-in and registration forms.
+    see: Each form offers a way back to the other.
+  - do: Sign in with the test account.
+    see: The list of people to play appears.
+  - do: Choose a test person to play.
+    see: The overview opens and the selected person stays active.
+  - do: Open each vendor and its available previews.
+    see: The selected vendor opens without asking for a person again.
+  - do: Visit the connection settings and activity log.
+    see: Each screen shows its own data or explains why it is empty.
+never:
+  - Authorize an external account or send anything to a real vendor.
