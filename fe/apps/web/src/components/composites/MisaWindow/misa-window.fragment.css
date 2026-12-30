@@ -1078,6 +1078,11 @@
         justify-content: center;
     }
 
+    /* a drawer fills the screen here, so the question over it dims it itself */
+    .misa-window:has(.misa-veil) ~ div .misa-window--over > .misa-veil {
+        background: #0006;
+    }
+
     .misa-window .misa-dialog {
         width: calc(100% - 32px);
     }

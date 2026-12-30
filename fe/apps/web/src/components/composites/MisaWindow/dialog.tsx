@@ -21,7 +21,7 @@ export const MisaDialog = (props: MisaDialogProps): ReactElement => {
                     <dialog open className="misa-dialog">
                         <div className="misa-dialog__title">
                             <MisaGlyph name="warning" />
-                            <b>{ui("deleteTitle")}</b>
+                            <b>{ui(`deleteTitle_${props.props.kind.id}`)}</b>
                         </div>
                         <p>{ui("deleteText", { name: row?.title ?? "" })}</p>
                         <div className="misa-dialog__foot">
