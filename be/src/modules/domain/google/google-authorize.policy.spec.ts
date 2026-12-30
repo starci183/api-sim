@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_AUTHORIZE_ROUTE } from "./google-authorize.policy"
 import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -26,6 +30,8 @@ const queryOf = (clientId = "", over: Record<string, string> = {}) => ({
     scope: "openid email",
     ...over,
 })
+
+afterEach(stopSimulations)
 
 describe("the Google sign-in page", () => {
     it("keeps the request and sends the browser to the consent screen", async () => {

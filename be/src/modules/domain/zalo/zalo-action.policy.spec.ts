@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -41,6 +42,8 @@ const opened = (sim: SimulationHarness, state: string | null = "s1") => {
 }
 
 const back = (result: unknown) => new URL(String(at(result, "redirectTo")))
+
+afterEach(stopSimulations)
 
 describe("answering the permission page", () => {
     it("hands out a code good for ten minutes and closes the page", async () => {

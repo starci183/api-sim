@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { SEPAY_VENDOR } from "./sepay-vendor.policy"
 
 const SUBJECT: unique symbol = Symbol("sepay.vendor.policy")
@@ -11,6 +15,8 @@ const build = async () => {
     }).compile()
     return createSimulationHarness(moduleRef, moduleRef.get<typeof SEPAY_VENDOR>(SUBJECT))
 }
+
+afterEach(stopSimulations)
 
 describe("the transfers action", () => {
     it("says why no webhook was sent and sends code null when there is none", async () => {

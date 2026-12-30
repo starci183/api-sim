@@ -25,6 +25,7 @@ export type {
     SimulationJsonSchema,
     SimulationActionExample,
     SimulationAccountField,
+    SimulationAccountOpenField,
     SimulationAccountForm,
     SimulationAccountShown,
     SimulationAction,

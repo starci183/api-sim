@@ -3,12 +3,15 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { META_VENDOR } from "./vendor.policy"
 
 const SUBJECT: unique symbol = Symbol("meta.media.policy")
 const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.from("the photo of An")])
 const dataUrl = (type: string, bytes: Buffer) => `data:${type};base64,${bytes.toString("base64")}`
+
+afterEach(stopSimulations)
 
 describe("media", () => {
     let sim: SimulationHarness

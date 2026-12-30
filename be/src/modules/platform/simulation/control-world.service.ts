@@ -8,7 +8,7 @@ import { accountVendors } from "./shop-places.policy"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationLogService } from "./simulation-log.service"
-import { SimulationStoreService, type GivenSettings, type StoredWorld } from "./simulation-store.service"
+import { SimulationStoreService } from "./simulation-store.service"
 import { simulationInputError } from "./simulation-input.mapper"
 import type { Done } from "./simulation-runtime.contracts"
 import { VendorRegistryService } from "./vendor-registry.service"
@@ -99,17 +99,19 @@ export class ControlWorldService {
         if (isCheck) return this.check(value)
         const read = this.read(value)
         if (!read.ok) throw simulationInputError(sentenceOf(read.problems))
-        const { world, given, pictures } = read.read
+        const { world, given, secrets, pictures } = read.read
         const summary = this.summary(read.read)
         await Promise.all(pictures.map(({ id, picture }) => this.pictures.keep(picture, id)))
-        await this.replace(this.store.storedWorld(world), given, "/_sim/world", { name: world.name })
+        await this.replace(() => this.store.replace(this.store.storedWorld(world), given, secrets), "/_sim/world", {
+            name: world.name,
+        })
         return summary
     }
 
     /** Forgets the loaded world and every shop but the built-in one, which keeps its keys. */
     async sample(): Promise<Done> {
         const world = { profiles: [...SEED_PROFILES], shops: [SAMPLE_SHOP], world: null }
-        await this.replace(world, {}, "/_sim/world/sample", {})
+        await this.replace(() => this.store.replace(world), "/_sim/world/sample", {})
         return { status: "ok" }
     }
 
@@ -164,16 +166,16 @@ export class ControlWorldService {
         })
     }
 
-    private async replace(world: StoredWorld, given: GivenSettings, target: string, said: object): Promise<void> {
+    private async replace(putInPlace: () => void, target: string, said: object): Promise<void> {
         this.clock.drop()
         this.clock.reset()
-        this.store.replace(world, given)
+        putInPlace()
         this.log.clear()
         this.log.control("", "POST", target, said)
         await this.pictures.prune((id) => this.store.mentions(id))
     }
 
-    private summary({ world, given }: ReadWorld): WorldCheck {
+    private summary({ world, given, secrets }: ReadWorld): WorldCheck {
         const known = new Set(this.store.shops().map(({ id }) => id))
         const count = (list: "posts" | "conversations" | "reviews" | "transactions"): number =>
             world.shops.reduce((sum, { content }) => sum + (content[list] ?? []).length, 0)
@@ -187,7 +189,7 @@ export class ControlWorldService {
             conversations: count("conversations"),
             reviews: count("reviews"),
             transactions: count("transactions"),
-            hasKeys: Object.values(given).some((connections) => Object.keys(connections).length > 0),
+            hasKeys: [...Object.values(given), ...Object.values(secrets)].some((held) => Object.keys(held).length > 0),
         }
     }
 

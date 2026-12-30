@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { zaloUserId } from "./zalo-secret.policy"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
@@ -54,6 +55,8 @@ const envelope = (sim: SimulationHarness, name: string) => ({
 })
 
 const write = (sim: SimulationHarness, message: object) => sim.act("messages", { profileId: "p-an", ...message })
+
+afterEach(stopSimulations)
 
 describe("the event of a message", () => {
     it("names the customer as sender and the account as recipient", async () => {

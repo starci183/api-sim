@@ -6,7 +6,6 @@ import { clockOwner, shopOfConnection } from "./connection.policy"
 import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { InjectSimulationOptions } from "./simulation.decorators"
 import { pictureUrl } from "./shop-picture.policy"
-import { placeOf } from "./shop-places.policy"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { SimulationOptions } from "./simulation.options"
 import { VendorOriginsService } from "./vendor-origin.service"
@@ -40,7 +39,7 @@ export class SimulationContextsService {
                 return store.shop(shopId)
             },
             get place() {
-                return placeOf(store.shop(shopId), vendorId)
+                return store.place(vendorId, shopId)
             },
             state: record.state,
             get settings() {

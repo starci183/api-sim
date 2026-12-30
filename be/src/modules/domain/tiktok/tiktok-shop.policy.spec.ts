@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
@@ -84,6 +85,8 @@ const publish = async (sim: SimulationHarness, headers: Record<string, string>, 
     })
     return text(json, "data", "publish_id")
 }
+
+afterEach(stopSimulations)
 
 describe("two shops at TikTok", () => {
     it("answers each token with the account of its shop, the built-in one as before", async () => {

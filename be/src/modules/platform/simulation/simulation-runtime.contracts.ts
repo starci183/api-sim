@@ -67,6 +67,21 @@ export interface LoadedWorld {
 /** The records of one vendor by connection. */
 export type VendorConnections = Record<string, VendorRecord>
 
+/** The secret values of one account by key; one that is not set is absent. */
+export interface AccountSecrets {
+    readonly [key: string]: string
+}
+
+/** The secrets of one shop by vendor. */
+export interface ShopSecrets {
+    readonly [vendor: string]: AccountSecrets
+}
+
+/** The secrets people typed in, by shop: kept apart from the shops, so nothing that shows a shop can show them. */
+export interface StoredSecrets {
+    readonly [shop: string]: ShopSecrets
+}
+
 /** The saved file. */
 export interface StoreDocument {
     /** The format of the saved file; version 1, which knew one shop, is turned into this one when it is read. */
@@ -79,6 +94,8 @@ export interface StoreDocument {
     world: LoadedWorld | null
     /** The connections of each vendor, by the vendor's id. */
     vendors: Record<string, VendorConnections>
+    /** The secrets of the accounts at vendors; a reset or a load leaves those of a shop that stays, like its keys. */
+    secrets: StoredSecrets
 }
 
 /** Which connection a control call means; the first shop, and its first part, when absent. */

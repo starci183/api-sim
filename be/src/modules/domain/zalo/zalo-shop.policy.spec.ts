@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
@@ -56,6 +57,8 @@ const connect = async (sim: SimulationHarness) => {
 
 const read = (sim: SimulationHarness, path: string, headers: Record<string, string>) =>
     sim.call("GET", path, { headers })
+
+afterEach(stopSimulations)
 
 describe("two shops at Zalo", () => {
     it("answers each app with the account its token belongs to, at the same time", async () => {

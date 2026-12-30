@@ -44,6 +44,8 @@ The places are `facebook` (with Instagram), `zalo`, `tiktok`, `google`, `telegra
 
 A vendor added later keeps the shop's account under `places.<vendor id>` instead: a name, what that vendor shows of a shop, and in `fields` what it calls the account, such as a property id or a shop domain. `accountForm` in `GET /_sim/vendors` says which of these a vendor has; it is `null` for a vendor without one. The first values are made from the shop's id, a reset keeps what you set, and the world file has the same `places` in each shop.
 
+Some of these fields are secrets (`isSecret` in `accountForm`), such as the API key secret of a booking system. You set one like any other field and an empty text takes it away, but nothing shows it again: the shop only says under `secrets` whether it is set, and neither the log nor a saved file holds it. It stands unencrypted in api-sim's data folder, as every key here does, so prefer a test key to a real one.
+
 A picture is a `data:` URL of a PNG, JPEG or WebP: at most 1 MB, 16 to 4096 pixels a side. api-sim looks at the content, not at the name. SVG and picture addresses are refused.
 
 ## The world file

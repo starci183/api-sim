@@ -1,5 +1,9 @@
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
 
 const SUBJECT: unique symbol = Symbol("tiktok.vendor.policy")
@@ -11,6 +15,8 @@ const build = async () => {
     }).compile()
     return createSimulationHarness(moduleRef, moduleRef.get<typeof TIKTOK_VENDOR>(SUBJECT))
 }
+
+afterEach(stopSimulations)
 
 describe("the sign-in address", () => {
     it("shows an error and never redirects a call it cannot check", async () => {

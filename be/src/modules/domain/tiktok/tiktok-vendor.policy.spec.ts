@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
 
@@ -75,6 +76,8 @@ const post = (sim: SimulationHarness, token: unknown) =>
             source_info: { source: "PULL_FROM_URL", video_url: "https://media.example.test/a.mp4" },
         },
     })
+
+afterEach(stopSimulations)
 
 describe("TikTok as an app uses it", () => {
     it("signs in with PKCE, posts, and receives a webhook it can verify", async () => {

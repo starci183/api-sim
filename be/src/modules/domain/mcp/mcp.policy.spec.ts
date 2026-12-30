@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { MCP_VENDORS, mcpClient, mcpProviders, reachedBy, simSourcesOf } from "@tests/fixtures/builders/mcp.builder"
 import { ControlViewService, WebhookSenderService } from "@modules/platform/simulation"
 import catalog from "../../../../contracts/api/api-sim@1.tools.json"
@@ -12,9 +13,11 @@ const build = async () => {
     return { moduleRef, ...client, view: moduleRef.get(ControlViewService) }
 }
 
+afterEach(stopSimulations)
+
 describe("the MCP server over the whole simulator", () => {
     it("lists the tools of the committed catalog", async () => {
-        const { moduleRef, post } = await build()
+        const { post } = await build()
 
         const { result } = await post("tools/list", {})
 
@@ -23,11 +26,10 @@ describe("the MCP server over the whole simulator", () => {
             server: { name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION },
             tools: result.tools,
         }).toEqual(catalog)
-        await moduleRef.close()
     })
 
     it("describes itself as the server api-sim with its instructions", async () => {
-        const { moduleRef, post } = await build()
+        const { post } = await build()
 
         const { result } = await post("initialize", {
             protocolVersion: "2025-06-18",
@@ -37,24 +39,21 @@ describe("the MCP server over the whole simulator", () => {
 
         expect(result.serverInfo).toEqual({ name: "api-sim", version: MCP_SERVER_VERSION })
         expect(result.instructions).toContain("list_vendors, set_webhook, run_action, read_log")
-        await moduleRef.close()
     })
 
     it.each(["GET", "DELETE"])("refuses %s with 405", async (method) => {
-        const { moduleRef, send } = await build()
+        const { send } = await build()
 
         await expect(send(method)).resolves.toBe(405)
-        await moduleRef.close()
     })
 
     it("answers a domain refusal as a tool error in the words a person reads", async () => {
-        const { moduleRef, call } = await build()
+        const { call } = await build()
 
         const answer = await call("get_vendor", { vendor: "nobody" })
 
         expect(answer.isError).toBe(true)
         expect(answer.json).toEqual({ code: NOT_FOUND, message: `words of ${NOT_FOUND}` })
-        await moduleRef.close()
     })
 
     it("runs a transfer and reads it back in the log", async () => {
@@ -71,20 +70,18 @@ describe("the MCP server over the whole simulator", () => {
 
         expect(made.isError).toBe(false)
         expect(log.text).toContain("DH1")
-        await moduleRef.close()
     })
 })
 
 describe("the action catalog of the MCP server and the control door", () => {
     it("lists for list_actions what the control door answers, with the words added", async () => {
-        const { moduleRef, call, view } = await build()
+        const { call, view } = await build()
 
         const listed = await call("list_actions", {})
         const forms = await view.forms()
 
         expect(listed.json).toMatchObject(forms)
         expect(forms).toHaveLength(MCP_VENDORS.flatMap((vendor) => vendor.actions).length)
-        await moduleRef.close()
     })
 
     it("has for every action an example its own schema accepts", () => {
@@ -98,7 +95,7 @@ describe("the action catalog of the MCP server and the control door", () => {
     })
 
     it("has for every action an example the action takes; one naming a thing made at run time is refused", async () => {
-        const { moduleRef, call } = await build()
+        const { call } = await build()
         const wrong: Array<string> = []
 
         for (const vendor of MCP_VENDORS)
@@ -114,11 +111,10 @@ describe("the action catalog of the MCP server and the control door", () => {
             }
 
         expect(wrong).toEqual([])
-        await moduleRef.close()
     })
 
     it("points every x-sim-source at a list the state view or the profiles hold", async () => {
-        const { moduleRef, view } = await build()
+        const { view } = await build()
         const lost: Array<string> = []
 
         for (const form of await view.forms())
@@ -128,6 +124,5 @@ describe("the action catalog of the MCP server and the control door", () => {
             }
 
         expect(lost).toEqual([])
-        await moduleRef.close()
     })
 })
