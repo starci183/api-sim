@@ -84,7 +84,11 @@ const Controls = (props: ControlsProps): ReactElement => (
 /** The bar at the top of a screen of Agoda's hotel app. */
 export const AgodaBar = (props: AgodaBarProps): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
-        <header className={AGODA_BAR.bar} data-kind={props.kind === "inbox" ? "plain" : props.kind}>
+        <header
+            className={AGODA_BAR.bar}
+            data-kind={props.kind === "inbox" ? "plain" : props.kind}
+            data-status-bar={props.kind === "home" || props.kind === "back" ? "light" : undefined}
+        >
             <button type="button" className={AGODA_BAR.lead} onClick={props.onPress} aria-label={props.label}>
                 {props.kind === "home" ? (
                     <Property photo={props.photo ?? null} initials={props.initials ?? ""} />

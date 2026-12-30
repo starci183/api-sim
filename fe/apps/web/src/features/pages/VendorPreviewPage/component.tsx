@@ -1,5 +1,6 @@
 import { Page, Pane, PaneGrid, PaneSection, Section, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { DeskShapeSwitch } from "@/components/blocks/DeskShapeSwitch"
 import { DeskStage } from "@/components/blocks/DeskStage"
 import { DeskAside } from "@/components/blocks/DeskAside"
 import { DeskPeople } from "@/components/blocks/DeskPeople"
@@ -126,7 +127,11 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 )}
                 <Pane area="openers" content="full">
                     <PaneSection>
-                        <PreviewOpeners hasZoom={desk === undefined} hasCast={!isWindow} />
+                        <PreviewOpeners
+                            hasZoom={desk === undefined || desk.skin !== undefined}
+                            hasCast={!isWindow}
+                            isDesk={desk !== undefined}
+                        />
                         {isWindow ? null : <PreviewSideDrawer side="cast" filling={props.filling} />}
                         <PreviewSideDrawer side="traffic" filling={props.filling} />
                     </PaneSection>
@@ -136,6 +141,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                         {screens === null ? null : <Screens screens={screens} />}
                         <VendorAnswer vendor={vendor} />
                         {isWindow ? <DeskPeople /> : null}
+                        {isWindow ? <DeskShapeSwitch vendor={vendor} /> : null}
                         <Middle props={props} />
                     </PaneSection>
                 </Pane>
