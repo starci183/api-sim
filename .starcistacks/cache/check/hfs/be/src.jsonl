@@ -2628,8 +2628,8 @@
 {"data":["@starci/common"],"findings":[],"hash":"a218b12338e96f7d741710d825607496555967179ea656f269b70177674b708c","path":"be/src/modules/domain/mcp/mcp.options.ts","step":"unit:image-inputs-imports","under":"268530574616a3da"}
 {"data":[{"line":1,"registrations":[],"runtime":false,"specifier":"@starci/common"}],"findings":[],"hash":"c3b9250a836a14b0a2ba5da008d02b68b689c49e78557b06f187c27530b11fd7","path":"be/src/modules/domain/mcp/mcp.options.ts","step":"unit:package-imports","under":"268530574616a3da"}
 {"findings":[],"hash":"737d977b1ae236d4a1d4486f1a45a72e7be08415ec7f0f7a2019c2656888fd3d","path":"be/src/modules/domain/mcp/mcp.options.ts","step":"unit:recurring-observations","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"dad2dd0a379667b57d40ecb99146e31ef575c5a04c0dbe411c83a8d812501426","path":"be/src/modules/domain/mcp/mcp.policy.safety.spec.ts","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"3a3b79264bb8b72d2a3d9138b221031dcbc9b37506007c31c985b9727f74b7cd","path":"be/src/modules/domain/mcp/mcp.policy.safety.spec.ts","step":"unit:package-imports","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"89696e5be4211813b40696eb71e46879720a1e2f86e29e335aadc8ddb8e2eab6","path":"be/src/modules/domain/mcp/mcp.policy.safety.spec.ts","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"d7788018fe8f22fc138dd48249810195f5efbf7f754836601ca6fb457c086ce8","path":"be/src/modules/domain/mcp/mcp.policy.safety.spec.ts","step":"unit:package-imports","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"fc144f8e2663c62aea424c5ae572b96baee52680b20075ce877f3cf944a2498d","path":"be/src/modules/domain/mcp/mcp.policy.spec.ts","step":"file-rules","under":"268530574616a3da"}
 {"findings":[],"hash":"4a47e70174d1ecadcbbc5b60e876e7b45f70cf9ad2522390ffa4dde062698e38","path":"be/src/modules/domain/mcp/mcp.policy.spec.ts","step":"unit:package-imports","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"5865285078bb81dcbec343cdbd2cc0b77d36d36dd2d6ac4f3ba3400140895bab","path":"be/src/modules/domain/mcp/mcp.policy.ts","step":"file-rules","under":"268530574616a3da"}
