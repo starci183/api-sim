@@ -11,7 +11,12 @@ export interface SetupWrite {
     readonly isPending: boolean
     readonly save: (target: SetupTarget, values: SetupValues) => Promise<boolean>
     /** One value of the shop's profile at one place, as it stands. */
-    readonly profile: (place: ShopPlace, field: string, value: unknown) => Promise<boolean>
+    readonly profile: (
+        place: ShopPlace,
+        field: string,
+        value: unknown,
+        refused?: (message: string) => void,
+    ) => Promise<boolean>
     readonly setting: (key: string, value: string) => Promise<boolean>
     /** One value of the account the vendor declares. */
     readonly declared: (change: ShopPlaceChange, refused?: (message: string) => void) => Promise<boolean>
@@ -22,8 +27,8 @@ export interface SetupWrite {
 export const useSetupWrite = (vendor: VendorId, shop: Shop | undefined): SetupWrite => {
     const commands = useShopCommands()
     const settings = useVendorSettings(vendor)
-    const profile: SetupWrite["profile"] = (place, field, value) =>
-        shop === undefined ? Promise.resolve(false) : commands.change(shop.id, { [place]: { [field]: value } })
+    const profile: SetupWrite["profile"] = (place, field, value, refused) =>
+        shop === undefined ? Promise.resolve(false) : commands.change(shop.id, { [place]: { [field]: value } }, refused)
     const setting: SetupWrite["setting"] = (key, value) => settings.save({ values: { [key]: value } })
     const declared: SetupWrite["declared"] = (change, refused) =>
         shop === undefined

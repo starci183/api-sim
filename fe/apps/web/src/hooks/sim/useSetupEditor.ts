@@ -18,6 +18,8 @@ import {
     choicesOfTarget,
     isTargetRemovable,
     NO_SETUP_VALUES,
+    ownRuleOf,
+    pictureSentence,
     profileOfRow,
     targetOfRow,
     titleOfTarget,
@@ -84,6 +86,8 @@ const saveField = async (
     refuse: (message: string) => void,
     taken: string,
 ): Promise<boolean> => {
+    // nothing was typed into the box of a secret: sending it would delete the one that stands
+    if (field.isSecret && value === "") return true
     if (field.isIdentity && others.some((other) => other?.fields[field.key] === value)) {
         refuse(taken)
         return false
@@ -97,10 +101,15 @@ const saveField = async (
 type PictureTarget = Extract<SetupTarget, Record<"kind", "profile" | "shown">>
 
 /** Saves a picture, or takes it away, where the open target says it stands. */
-const savePicture = (write: SetupWrite, target: PictureTarget, picture: string | null): Promise<boolean> =>
+const savePicture = (
+    write: SetupWrite,
+    target: PictureTarget,
+    picture: string | null,
+    refused?: (message: string) => void,
+): Promise<boolean> =>
     target.kind === "profile"
-        ? write.profile(target.place, target.field, picture)
-        : write.declared({ [target.field]: picture })
+        ? write.profile(target.place, target.field, picture, refused)
+        : write.declared({ [target.field]: picture }, refused)
 
 /** Opens, checks and saves the one value a row names. */
 export const useSetupEditor = (
@@ -116,9 +125,7 @@ export const useSetupEditor = (
     const [start, setStart] = useState<SetupValues>(NO_SETUP_VALUES)
     const [fault, setFault] = useState("")
     const field = target?.kind === "profile" || target?.kind === "shown" ? target.field : (target?.kind ?? "")
-    const own =
-        target?.kind === "field" ? { pattern: target.field.pattern, message: words.refusalOf(target.field) } : undefined
-    const form = useSetupFieldForm(field, start, own)
+    const form = useSetupFieldForm(field, start, ownRuleOf(words, target))
     const typed = useWatch({ control: form.control })
     const { errors } = form.formState
 
@@ -142,7 +149,8 @@ export const useSetupEditor = (
         if (target?.kind !== "profile" && target?.kind !== "shown") return
         const wrong = pictureFault(file)
         if (wrong !== null) return setFault(t(wrong === "type" ? "pictureType" : "pictureSize"))
-        await closeWhen(savePicture(write, target, await readAsDataUrl(file)))
+        const refuse = (message: string): void => setFault(pictureSentence(message, t))
+        await closeWhen(savePicture(write, target, await readAsDataUrl(file), refuse))
     }
     const editorOf = (held: SetupTarget): OpenEditor => ({
         ...titleOfTarget(words, held),
@@ -173,6 +181,7 @@ export const useSetupEditor = (
                 void closeWhen(savePicture(write, target, null))
             }
             if (target?.kind === "bank") void closeWhen(write.removeBank(target.id))
+            if (target?.kind === "field") void closeWhen(write.declared({ fields: { [target.field.key]: "" } }))
         },
         save: () =>
             void form.handleSubmit(async (values) => {

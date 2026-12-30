@@ -74,7 +74,7 @@ const profileRow = (words: SetupWords, place: ShopPlace, account: ShopAccount, f
         value: profileValue(words, account, field),
     }
     if (kind === "switch") return { ...row, isOn: account.verified }
-    if (kind !== "picture") return { ...row, command: words.t(kind === "long" ? "edit" : "change") }
+    if (kind !== "picture") return { ...row, command: words.t("change") }
     const id = field === "cover" ? account.cover : account.logo
     return { ...row, command: words.t("change"), picture: id === null ? "" : shopPictureUrl(id) }
 }
@@ -100,7 +100,7 @@ export const bankGroup = (words: SetupWords, shop: Shop): SetupGroup => ({
             id: setupRowId.bank(account.id),
             title: account.bank,
             value: words.t("bankLine", { number: account.number, holder: account.holder }),
-            command: words.t("edit"),
+            command: words.t("change"),
         })),
         {
             id: setupRowId.newBank,

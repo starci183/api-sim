@@ -64,7 +64,7 @@ const Field = ({ editor, words, on }: Omit<SetupEditorPartProps, "isPending">): 
             />
         )
     }
-    if (editor.kind === "secret") {
+    if (editor.kind === "secret" || editor.kind === "writeonly") {
         return (
             <Input
                 {...shared}
@@ -73,9 +73,10 @@ const Field = ({ editor, words, on }: Omit<SetupEditorPartProps, "isPending">): 
                 description={editor.hint}
                 revealLabel={words.show}
                 hideLabel={words.hide}
-                isCopyable
-                copyLabel={words.copy}
-                copiedLabel={words.copied}
+                // a value that cannot be read back has nothing to copy but what was just typed
+                {...(editor.kind === "secret"
+                    ? { isCopyable: true, copyLabel: words.copy, copiedLabel: words.copied }
+                    : {})}
                 onValueChange={change}
             />
         )
@@ -151,9 +152,9 @@ const Body = (props: SetupEditorPartProps): ReactElement => {
                     <Button variant="primary" type="submit" isPending={props.isPending}>
                         {words.save}
                     </Button>
-                    {editor.kind === "bank" && editor.isRemovable ? (
+                    {(editor.kind === "bank" || editor.kind === "writeonly") && editor.isRemovable ? (
                         <Button variant="danger" onPress={props.on.remove}>
-                            {words.removeAccount}
+                            {editor.kind === "bank" ? words.removeAccount : words.removeSecret}
                         </Button>
                     ) : null}
                 </Cluster>

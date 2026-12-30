@@ -35,6 +35,8 @@ export interface ShopBankAccount {
 /** A shop's account at a vendor that declares the form of one: what it shows, and what the vendor calls it by. */
 export interface ShopPlaceAccount extends ShopAccount {
     readonly fields: Readonly<Record<string, string>>
+    /** Whether each secret of the account is set, by key. */
+    readonly secrets: Readonly<Record<string, boolean>>
 }
 
 /** One invented shop. `name` is what the simulator calls it; no customer sees it. */
@@ -137,7 +139,7 @@ export interface ShopMenuWords {
 }
 
 /** How a value of a tab is edited. */
-export type SetupEditorKind = "text" | "long" | "number" | "picture" | "secret" | "choice" | "bank"
+export type SetupEditorKind = "text" | "long" | "number" | "picture" | "secret" | "writeonly" | "choice" | "bank"
 
 /** One row of a tab: the value, and the one command at its end. */
 export interface SetupRow {
@@ -168,6 +170,7 @@ export interface SetupEditorWords {
     readonly pick: string
     readonly removePicture: string
     readonly removeAccount: string
+    readonly removeSecret: string
     readonly bank: string
     readonly number: string
     readonly holder: string
@@ -191,4 +194,21 @@ export interface SetupEditorView {
     readonly holderError: string
     /** True when a picture stands now, or an account may be deleted. */
     readonly isRemovable: boolean
+}
+
+/** The small card beside the settings of a vendor that declares an account. */
+export interface AccountCardView {
+    readonly name: string
+    /** The address of the logo, or an empty string where there is none. */
+    readonly logo: string
+    readonly previewLabel: string
+    readonly previewHref: string
+}
+
+/** A form a vendor declares for one of its values. */
+export interface SetupOwnRule {
+    readonly pattern: string
+    readonly message: string
+    /** True for a secret: its box may be left empty, and a typed one has at least 8 characters. */
+    readonly isSecret: boolean
 }

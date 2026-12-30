@@ -118,6 +118,8 @@ export type {
     ShopBankAccountChange,
     ShopChange,
     ShopChoice,
+    AccountCardView,
+    SetupOwnRule,
     ShopMenuWords,
     ShopPlaceAccount,
     ShopPlaceChange,

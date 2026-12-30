@@ -1,4 +1,4 @@
-import { Alert, RadioGroup, Select, Stack, Tabs } from "@starci/grammar/common"
+import { Alert, RadioGroup, Select, Stack, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import type { DataSlot, SlotLabels, WorkbenchChoice } from "@/modules/types"
@@ -116,17 +116,21 @@ const Chooser = ({ mode, isLoading, props, on }: ChooserProps): ReactElement =>
             onValueChange={(next) => (next === null ? undefined : on.mode(next))}
         />
     ) : (
-        <Tabs
-            kind="filter"
-            shape="pill"
-            label={props.words.label}
-            labelVisibility="always"
-            scrollPreviousLabel={props.words.previous}
-            scrollNextLabel={props.words.next}
-            items={props.modes}
-            selectedKey={mode}
-            onSelect={on.mode}
-        />
+        // a strip of tabs draws no name of its own: the title says what they choose, as the closed field does
+        <Stack gap="row">
+            <Text role="title.section">{props.words.label}</Text>
+            <Tabs
+                kind="filter"
+                shape="pill"
+                label={props.words.label}
+                labelVisibility="always"
+                scrollPreviousLabel={props.words.previous}
+                scrollNextLabel={props.words.next}
+                items={props.modes}
+                selectedKey={mode}
+                onSelect={on.mode}
+            />
+        </Stack>
     )
 
 const VendorScenarioView = ({ props, on }: VendorScenarioBaseProps): ReactElement => (

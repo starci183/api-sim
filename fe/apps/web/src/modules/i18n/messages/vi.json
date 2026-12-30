@@ -2150,7 +2150,10 @@
         "account": "Số tài khoản gồm 6 đến 19 chữ số.",
         "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
         "pictureSize": "Ảnh nặng quá 1 MB.",
-        "identityTaken": "Cửa hàng khác đã dùng giá trị này. Mỗi cửa hàng cần một giá trị riêng."
+        "identityTaken": "Cửa hàng khác đã dùng giá trị này. Mỗi cửa hàng cần một giá trị riêng.",
+        "pictureSmall": "Ảnh nhỏ quá: mỗi cạnh cần ít nhất 16 điểm ảnh.",
+        "pictureLarge": "Ảnh lớn quá: mỗi cạnh tối đa 4096 điểm ảnh.",
+        "secretShort": "Cần ít nhất 8 ký tự."
       },
       "shows": {
         "name": "Tên",
@@ -2166,7 +2169,10 @@
       },
       "webhookByCall": "App tự đăng ký bằng lời gọi API. Đang đăng ký: {url}",
       "webhookByCallNone": "App tự đăng ký bằng lời gọi API. Chưa đăng ký địa chỉ nào.",
-      "seeInPreview": "Xem ở Preview"
+      "seeInPreview": "Xem ở Preview",
+      "secretSet": "Đã có",
+      "removeSecret": "Bỏ khoá này",
+      "secretAdvice": "Nên dùng khoá thử: tệp dữ liệu của trình giả lập không được mã hoá."
     },
     "stories": {
       "title": "Tình huống",
