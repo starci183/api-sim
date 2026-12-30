@@ -1950,7 +1950,10 @@
       "openTraffic": "App side",
       "enlarge": "Enlarge",
       "reduce": "Reduce",
-      "openDesk": "People and jobs"
+      "openDesk": "People and jobs",
+      "shape": "Screen size",
+      "desktop": "Desktop",
+      "phone": "Phone"
     },
     "quick": {
       "zalo": {
@@ -2238,7 +2241,7 @@
         "app": {
           "app": "Dynamics 365",
           "hub": "Sales Hub",
-          "new": "+ New",
+          "new": "New",
           "rows": "Rows",
           "nothing": "We didn't find anything to show here",
           "saved": "- Saved",
@@ -2355,7 +2358,8 @@
         "moment": "{at, date, short} {at, time, short}",
         "day": "{at, date, short}"
       },
-      "aside": "Other actions"
+      "aside": "Other actions",
+      "send": "Send"
     }
   },
   "phones": {

@@ -360,6 +360,17 @@ describe("what the webhooks carry", () => {
         )
     })
 
+    it("dates a deal closed before seven in the morning on the shop's day, not on the day of UTC", async () => {
+        const sim = await started()
+        // the clock starts at 03:00 UTC on the 15th: fifteen hours on it is 01:00 on the 16th where the shop is
+        await sim.forward(15 * 3_600_000)
+        const deal = String(at(await actOn(sim, "opportunities", word("dealCups")), "opportunityid"))
+
+        await sim.act("close", { opportunityId: deal, outcome: "won" })
+
+        expect(at(await actOn(sim, "opportunities", word("dealCups")), "actualclosedate")).toBe("2026-01-16")
+    })
+
     it("proves itself by a header or a query pair when the step is set so", async () => {
         const sim = await started()
         await sim.configure({ webhookAuth: "HttpHeader", webhookAuthName: "X-Hook-Key" })

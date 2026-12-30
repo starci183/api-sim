@@ -1,6 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { DynamicsGrid } from "@/components/composites/DynamicsGrid"
+import { Icon } from "@/components/leaves/Icon"
 import { DynamicsMap } from "@/components/composites/DynamicsMap"
 import { DynamicsSheet } from "@/components/composites/DynamicsSheet"
 import { shopPictureUrl } from "@/modules/config"
@@ -25,7 +26,7 @@ export const DynamicsPage = (props: DynamicsPageProps): ReactElement | null => {
     return (
         <Fragment reason="external: Microsoft Dynamics 365 Sales Hub, simulated">
             <div className="dynamics">
-                <div className="dynamics-top">
+                <div className="dynamics-top" data-status-bar="light">
                     {data.logo === null ? null : (
                         <img className="dynamics-logo" src={shopPictureUrl(data.logo)} alt={data.organizationName} />
                     )}
@@ -47,6 +48,7 @@ export const DynamicsPage = (props: DynamicsPageProps): ReactElement | null => {
                                     disabled={command.onPress === undefined}
                                     onClick={command.onPress}
                                 >
+                                    {command.id === "new" ? <Icon name="add" /> : null}
                                     {command.label}
                                 </button>
                             ))}

@@ -317,8 +317,8 @@ export const readDynamicsDesk: DeskReader = (state, words): DeskData => {
             ? { vendor: "dynamics365", data, words: appWords(words), shown: shownByRow(data.tables, words) }
             : null,
         title: words("title"),
-        organization: data ? joined(data.organizationName, `${data.environment}.crm.dynamics.com`) : "",
-        address: data ? `${data.environment}.crm.dynamics.com` : "",
+        organization: data ? joined(data.organizationName, `${data.environment}.crm.example.test`) : "",
+        address: data ? `${data.environment}.crm.example.test` : "",
         kinds: [
             kindOf("lead", words, tables.lead, leadRow),
             kindOf("opportunity", words, tables.opportunity, dealRow),

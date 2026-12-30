@@ -82,7 +82,7 @@ export const useDeskStage = (vendor: VendorId, skin: DeskSkin | undefined, start
             change: act.change,
             submit: async (run) => {
                 if (run !== undefined) {
-                    const job = { id: run.action, label: t("kinds"), isDanger: false, run, ask: null }
+                    const job = { id: run.action, label: t("send"), isDanger: false, run, ask: null }
                     return desk.press("", job)
                 }
                 return act.sendAndTell()
