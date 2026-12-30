@@ -36,6 +36,15 @@
     color: #fff;
 }
 
+.dynamics-menu {
+    display: none;
+}
+
+.dynamics-logo {
+    width: auto;
+    height: 24px;
+}
+
 .dynamics-hub {
     padding-left: 16px;
     border-left: 1px solid #ffffff66;
@@ -147,10 +156,18 @@
 }
 
 .dynamics-commands button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 10px;
     border: 0;
     border-radius: 4px;
     background: none;
+}
+
+.dynamics-commands button svg {
+    width: 16px;
+    height: 16px;
 }
 
 .dynamics-commands button[data-primary="true"] {
@@ -203,17 +220,6 @@
     background: none;
     color: #0f6cbd;
     text-align: start;
-}
-
-.dynamics-grid li[data-enter="true"] {
-    animation: dynamics-enter 250ms ease-out;
-}
-
-@keyframes dynamics-enter {
-    from {
-        background: #ebf3fc;
-        opacity: 0;
-    }
 }
 
 .dynamics-empty,
@@ -296,8 +302,11 @@
 
 .dynamics .dynamics-face {
     flex: none;
+    box-sizing: border-box;
+    align-self: flex-start;
     min-width: 32px;
     padding: 6px 4px;
+    line-height: 20px;
     border-radius: 16px;
     background: #e0e0e0;
     text-align: center;
@@ -428,6 +437,12 @@
     text-align: start;
 }
 
+.dynamics-scrim[data-kind="pane"] .dynamics-pane {
+    box-sizing: border-box;
+    height: 100%;
+    max-height: 100%;
+}
+
 .dynamics-scrim[data-kind="dialog"] {
     justify-content: center;
     align-items: center;
@@ -528,8 +543,129 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .dynamics-pane,
-    .dynamics-grid li[data-enter="true"] {
+    .dynamics-pane {
         animation: none;
+    }
+}
+
+/* The narrow layout: the site map behind a button, a table as cards, one column, panes and dialogs from below. */
+@container desk-frame (max-width: 599px) {
+    .dynamics button,
+    .dynamics summary,
+    .dynamics-scrim button,
+    .dynamics-scrim input,
+    .dynamics-scrim select {
+        min-height: 40px;
+    }
+
+    .dynamics-top {
+        box-sizing: content-box;
+        padding-top: var(--site-desk-top, 0px);
+    }
+
+    .dynamics-body {
+        flex-direction: column;
+    }
+
+    .dynamics .dynamics-menu {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        border: 0;
+        background: #f0f0f0;
+        font-weight: 600;
+        text-align: start;
+    }
+
+    .dynamics-map {
+        display: none;
+        width: 100%;
+        max-height: 50%;
+    }
+
+    .dynamics-map[data-open="true"] {
+        display: flex;
+    }
+
+    .dynamics-map[data-open="true"] span {
+        display: inline;
+    }
+
+    .dynamics-map button,
+    .dynamics-map summary {
+        flex: none;
+        padding: 0 16px;
+    }
+
+    .dynamics-main {
+        padding: 8px;
+    }
+
+    .dynamics-grid {
+        padding: 12px;
+    }
+
+    .dynamics-grid li[data-head="true"] {
+        display: none;
+    }
+
+    .dynamics-grid li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 8px 0;
+    }
+
+    .dynamics-list {
+        display: none;
+    }
+
+    .dynamics-sheet {
+        flex: 1;
+    }
+
+    .dynamics-head {
+        gap: 12px;
+    }
+
+    .dynamics-process {
+        flex: none;
+        flex-direction: column;
+        padding-bottom: 8px;
+    }
+
+    .dynamics-process b {
+        width: auto;
+        margin-bottom: 8px;
+    }
+
+    .dynamics-scrim[data-kind="pane"],
+    .dynamics-scrim[data-kind="dialog"] {
+        align-items: flex-end;
+    }
+
+    .dynamics-scrim[data-kind="pane"] .dynamics-pane,
+    .dynamics-scrim[data-kind="dialog"] .dynamics-pane {
+        box-sizing: border-box;
+        width: 100%;
+        border-radius: 8px 8px 0 0;
+        animation-name: dynamics-rise;
+    }
+
+    .dynamics-scrim[data-kind="pane"] .dynamics-pane {
+        padding-top: calc(20px + var(--site-desk-top, 0px));
+        border-radius: 0;
+    }
+
+    .dynamics-pane footer button {
+        flex: 1;
+    }
+}
+
+@keyframes dynamics-rise {
+    from {
+        transform: translateY(100%);
     }
 }

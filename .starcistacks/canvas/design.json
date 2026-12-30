@@ -39,6 +39,7 @@
         "vendor/workbench-error": { "status": "drafted", "board": "https://claude.ai/artifact/4kgwGeZnD9ksRMR2dXCkwC" },
         "vendor/workbench-dynamics365": { "status": "drafted" },
         "vendor/desk-dynamics365": { "status": "drafted" },
+        "vendor/desk-dynamics365-narrow": { "status": "drafted" },
         "vendor/desk-misa": { "status": "drafted" },
         "vendor/desk-booking": { "status": "drafted" },
         "vendor/desk-states": { "status": "drafted" },

@@ -59,6 +59,7 @@ const initials = (name: string): string =>
         .slice(-2)
         .map((part) => part.charAt(0))
         .join("")
+        .toUpperCase()
 
 /** The names of the records a record looks up. */
 const lookedUp = (data: DynamicsStateData, row: DynamicsStateRow): ReadonlyArray<Column> =>
