@@ -120,6 +120,60 @@ services:
       retries: 30
       start_period: 10s
     restart: unless-stopped
+  # The pictures of statics/ into the bucket, once per change of them, as `compose.yaml` beside this file does.
+  storage-init:
+    image: ghcr.io/starci183/mc:RELEASE.2025-08-13T08-35-41Z-starci.2@sha256:b5973039c37158ff8157fae942f4a5854ca34558c3eed91bac9ca3b66a8d14bd
+    depends_on:
+      storage:
+        condition: service_healthy
+    restart: "no"
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:mode=1777,size=288m"]
+    volumes:
+      - keys-storage:/run/secrets:ro
+      - ../../../../../statics:/statics:ro
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/STORAGE_ACCESS_KEY_ID
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/STORAGE_SECRET_ACCESS_KEY
+      STATICS_BUCKET: api-sim-local
+      STATICS_PREFIX: statics
+      STATICS_PUBLIC: download
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        set -eu -o pipefail
+        umask 077
+        export MC_CONFIG_DIR=/tmp/.mc
+        : "$${STATICS_BUCKET:?}" "$${STATICS_PREFIX:?}" "$${STATICS_PUBLIC:?}"
+        case "$$STATICS_PREFIX" in *[!a-z0-9-/]*) exit 1 ;; esac
+        case "$$STATICS_PUBLIC" in download|none) ;; *) exit 1 ;; esac
+        mkdir -p /tmp/media
+        cd /statics
+        find . -name '.?*' -prune -o -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' -o -name '*.avif' -o -name '*.gif' -o -name '*.svg' -o -name '*.mp4' -o -name '*.webm' -o -name '*.vtt' \) -print0 |
+          while IFS= read -r -d '' file; do
+            mkdir -p "/tmp/media/$${file%/*}"
+            cp "$$file" "/tmp/media/$$file"
+          done
+        cd /tmp/media
+        find . -type f -exec sha256sum {} + > /tmp/statics.entries
+        digest=$$(LC_ALL=C sort /tmp/statics.entries | sha256sum | cut -d' ' -f1)
+        mc alias set store http://storage:9000 "$$(cat "$$MINIO_ROOT_USER_FILE")" "$$(cat "$$MINIO_ROOT_PASSWORD_FILE")" >/dev/null
+        bucket="store/$$STATICS_BUCKET"
+        marker="$$bucket/.starci/statics.sha256"
+        target="$$bucket/$$STATICS_PREFIX/"
+        mc mb --ignore-existing "$$bucket" >/dev/null
+        current=
+        if mc stat "$$marker" >/dev/null 2>&1; then current=$$(mc cat "$$marker"); fi
+        if [ "$$current" != "$$digest" ]; then
+          if [ -s /tmp/statics.entries ]; then
+            mc mirror --overwrite --quiet /tmp/media "$$target"
+          fi
+          printf '%s\n' "$$digest" | mc pipe "$$marker" >/dev/null
+        fi
+        mc anonymous set "$$STATICS_PUBLIC" "$$target" >/dev/null
   api:
     build:
       context: ../../../../..
@@ -128,8 +182,8 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
-      storage:
-        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
