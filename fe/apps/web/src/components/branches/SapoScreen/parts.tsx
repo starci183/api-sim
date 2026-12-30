@@ -42,6 +42,8 @@ interface SapoRowProps {
     readonly label: string
     readonly value?: ReactNode
     readonly isDimmed?: boolean
+    /** An act that takes something away: red in its words. */
+    readonly isDanger?: boolean
     readonly onPress: () => void
 }
 
@@ -52,6 +54,7 @@ export const SapoRow = (props: SapoRowProps): ReactElement => (
             type="button"
             className={SAPO_UI.item}
             data-dim={props.isDimmed === true ? "true" : undefined}
+            data-danger={props.isDanger === true ? "true" : undefined}
             onClick={props.onPress}
         >
             {props.icon}

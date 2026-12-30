@@ -755,6 +755,12 @@
 .site-sk-sp__section > .site-sk-sp__item {
     padding: 8px 0;
 }
+.site-sk-sp__item[data-danger="true"] {
+    color: #e00011;
+}
+.site-sk-sp__sheet:has(> .site-sk-sp__item) {
+    gap: 0;
+}
 .site-sk-sp__item[data-look="order"] {
     flex-direction: column;
     align-items: stretch;

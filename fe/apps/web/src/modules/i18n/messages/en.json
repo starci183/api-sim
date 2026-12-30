@@ -2191,7 +2191,8 @@
       "openDesk": "People and jobs",
       "shape": "Screen size",
       "desktop": "Desktop",
-      "phone": "Phone"
+      "phone": "Phone",
+      "openJobs": "Other jobs"
     },
     "quick": {
       "zalo": {
@@ -2385,6 +2386,12 @@
             "title": "Shop domain",
             "hint": "The address Sapo calls this shop by. No two shops share one.",
             "refusal": "A domain holds lower-case letters, digits, dots and hyphens, and no other shop may use it."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Organization name",
+            "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter."
           }
         }
       },

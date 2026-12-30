@@ -2191,7 +2191,8 @@
       "openDesk": "Vai và việc",
       "shape": "Kiểu màn hình",
       "desktop": "Máy tính",
-      "phone": "Điện thoại"
+      "phone": "Điện thoại",
+      "openJobs": "Việc khác"
     },
     "quick": {
       "zalo": {
@@ -2385,6 +2386,12 @@
             "title": "Tên miền cửa hàng",
             "hint": "Địa chỉ Sapo gọi cửa hàng này. Hai cửa hàng không trùng nhau.",
             "refusal": "Tên miền chỉ gồm chữ thường, số, dấu chấm và gạch nối, và chưa cửa hàng nào dùng."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Tên tổ chức",
+            "refusal": "Tên tổ chức dài 3 đến 40 chữ thường và chữ số, ký tự đầu là chữ."
           }
         }
       },

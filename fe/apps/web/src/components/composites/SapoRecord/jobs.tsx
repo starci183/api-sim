@@ -1,4 +1,4 @@
-import { SapoButton, SAPO_UI } from "@/components/branches/SapoScreen"
+import { SapoButton, SapoGlyph, SapoRow, SAPO_UI } from "@/components/branches/SapoScreen"
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { DeskJob } from "@/modules/types"
@@ -16,6 +16,15 @@ export const splitJobs = (jobs: ReadonlyArray<DeskJob>): SapoJobSplit => {
     const main = first(["approve", "ship", "price", "payment"])
     const second = main?.id === "payment" ? undefined : first(["payment"])
     return { main, second, rest: jobs.filter((job) => job !== main && job !== second) }
+}
+
+/** The picture of each act in the list under the dots. */
+const GLYPHS: Readonly<Record<string, "close" | "returns" | "truck" | "tag" | "done">> = {
+    cancel: "close",
+    refund: "returns",
+    ship: "truck",
+    payment: "tag",
+    price: "tag",
 }
 
 type SapoRecordJobsProps = {
@@ -50,8 +59,20 @@ export const SapoRecordJobs = (props: SapoRecordJobsProps): ReactElement => {
             {!props.isMenuOpen || rest.length === 0 ? null : (
                 <div className={SAPO_UI.dim}>
                     <dialog open className={SAPO_UI.sheet}>
-                        {rest.map((job) => button(job, job.isDanger ? "danger" : "outline"))}
-                        <SapoButton label={props.closeLabel} look="outline" onPress={props.onClose} />
+                        {rest.map((job) => (
+                            <SapoRow
+                                key={job.id}
+                                icon={<SapoGlyph name={GLYPHS[job.id] ?? "done"} size={20} />}
+                                label={job.label}
+                                isDanger={job.isDanger}
+                                onPress={() => props.onPress(job)}
+                            />
+                        ))}
+                        <SapoRow
+                            icon={<SapoGlyph name="close" size={20} />}
+                            label={props.closeLabel}
+                            onPress={props.onClose}
+                        />
                     </dialog>
                 </div>
             )}

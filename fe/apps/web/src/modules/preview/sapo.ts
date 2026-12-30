@@ -10,7 +10,7 @@ export const readSapoPreview = async (): Promise<PreviewFilling> => {
     return {
         vendor: "sapo",
         screens: null,
-        desk: { jobs: ["web-order", "pos-sale", "customer"], skin: "phone" },
+        desk: { jobs: ["web-order", "pos-sale", "customer"], asideJobs: ["web-order"], skin: "phone" },
         quick: [],
         calls: [
             { method: "GET", path: orders, label: calls("orders") },

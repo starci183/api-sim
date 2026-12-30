@@ -72,6 +72,7 @@ type HaravanListProps = DeskSkinProps
 export const HaravanList = (props: HaravanListProps): ReactElement => {
     const t = haravanSay(props.props.desk)
     const { kind } = props.props
+    const sell = (): void => props.on.ask("haravan.pos-sale", {})
     const title = { orders: t("list"), customers: t("customers") }[kind.id] ?? kind.label
     return (
         <HaravanScreen
@@ -86,17 +87,7 @@ export const HaravanList = (props: HaravanListProps): ReactElement => {
                         <h3>{title}</h3>
                         <span className={HARAVAN_UI.grow} />
                         {kind.id === "orders" ? (
-                            <>
-                                <HaravanButton
-                                    label={t("counter")}
-                                    onPress={() => props.on.ask("haravan.pos-sale", {})}
-                                />
-                                <HaravanButton
-                                    label={t("newOrder")}
-                                    look="primary"
-                                    onPress={() => props.on.ask("haravan.web-order", {})}
-                                />
-                            </>
+                            <HaravanButton label={t("newOrder")} look="primary" onPress={sell} />
                         ) : null}
                         {kind.id === "customers" ? (
                             <HaravanButton
