@@ -37,7 +37,8 @@
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
           "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
           "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn",
-          "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi"
+          "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi",
+          "booking": "Đặt phòng, tin nhắn và đánh giá của khách; thông báo khi khách nhắn"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -688,6 +689,23 @@
           "WebhookKey": "Khoá trong địa chỉ",
           "HttpHeader": "Header riêng",
           "HttpQueryString": "Tham số riêng"
+        }
+      }
+    },
+    "booking": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "notificationAuth": "Cách xác thực thông báo",
+        "tokenUrl": "Token URL",
+        "notificationClientId": "Client ID cho thông báo",
+        "notificationClientSecret": "Client secret cho thông báo",
+        "strictAck": "Bắt buộc mã phản hồi"
+      },
+      "choices": {
+        "notificationAuth": {
+          "oauth": "OAuth",
+          "basic": "Basic"
         }
       }
     }
@@ -1419,6 +1437,124 @@
             }
           }
         }
+      },
+      "booking": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách của chỗ nghỉ",
+          "fields": {
+            "daysAhead": {
+              "label": "Nhận phòng sau (ngày)"
+            },
+            "nights": {
+              "label": "Số đêm"
+            }
+          }
+        },
+        "change": {
+          "label": "Đổi số đêm",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "messages": {
+          "label": "Khách nhắn tin",
+          "role": "Khách nhắn cho chỗ nghỉ",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "text": {
+              "label": "Nội dung"
+            },
+            "topic": {
+              "label": "Yêu cầu đặc biệt",
+              "none": "Không, chỉ nhắn tin",
+              "choices": {
+                "checkin": "Giờ nhận phòng",
+                "checkout": "Giờ trả phòng",
+                "parking": "Chỗ đậu xe",
+                "bed_type": "Loại giường",
+                "extra_crib": "Thêm nôi",
+                "extra_bed": "Thêm giường",
+                "free_text_parking": "Chỗ đậu xe, có ghi chú"
+              }
+            }
+          }
+        },
+        "flag-phishing": {
+          "label": "Gắn cờ lừa đảo",
+          "fields": {
+            "messageId": {
+              "label": "Tin nhắn"
+            }
+          }
+        },
+        "reviews": {
+          "label": "Khách đánh giá",
+          "role": "Khách đã lưu trú viết đánh giá",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "score": {
+              "label": "Điểm (1 đến 10)"
+            },
+            "headline": {
+              "label": "Tiêu đề"
+            },
+            "positive": {
+              "label": "Khen",
+              "hint": "Để trống cả ba ô thì đánh giá chỉ có điểm."
+            },
+            "negative": {
+              "label": "Chê"
+            }
+          }
+        },
+        "approve-reply": {
+          "label": "Duyệt câu trả lời",
+          "fields": {
+            "reviewId": {
+              "label": "Đánh giá"
+            }
+          }
+        },
+        "answer-guest": {
+          "label": "Khách sạn nhắn",
+          "fields": {
+            "reservationId": {
+              "label": "Đơn đặt phòng"
+            },
+            "text": {
+              "label": "Lời nhắn"
+            }
+          }
+        },
+        "answer-review": {
+          "label": "Khách sạn trả lời đánh giá",
+          "fields": {
+            "reviewId": {
+              "label": "Đánh giá"
+            },
+            "text": {
+              "label": "Câu trả lời"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1575,6 +1711,11 @@
         "tables_contact": "Chưa có người liên hệ nào.",
         "tables_account": "Chưa có công ty nào.",
         "tables_opportunity": "Chưa có cơ hội bán hàng nào."
+      },
+      "booking": {
+        "reservations": "Chưa có đơn đặt phòng nào.",
+        "conversations_messages": "Chưa có tin nhắn nào.",
+        "reviews": "Chưa có đánh giá nào."
       }
     },
     "problems": {
@@ -1932,6 +2073,19 @@
         "Lose_opportunity": {
           "title": "Mất cơ hội bán hàng"
         }
+      },
+      "booking": {
+        "MESSAGING_API_NEW_MESSAGE": {
+          "title": "Khách nhắn tin",
+          "text": "Khách nhắn: {text}",
+          "from": "Tin từ {person}: {text}"
+        },
+        "ACCSEC_PARTNER_PHISHING": {
+          "title": "Cảnh báo tin lừa đảo"
+        },
+        "OAUTH_TOKEN": {
+          "title": "Xin token trước khi gửi thông báo"
+        }
       }
     },
     "notice": {
@@ -2031,6 +2185,12 @@
           "webhookAuthName": "Chỉ dùng khi chọn gửi khoá qua header hoặc tham số.",
           "webhookAuth": "Cách Dynamics gửi khoá để app của bạn nhận ra.",
           "clientSecret": "App dùng để lấy token."
+        },
+        "booking": {
+          "clientId": "App đổi client ID và client secret lấy token.",
+          "notificationAuth": "OAuth: xin token ở token URL trước. Basic: gửi kèm header Basic.",
+          "tokenUrl": "Địa chỉ cấp token của app, dùng khi chọn OAuth.",
+          "strictAck": "Bật thì xác nhận đã nhận phải kèm mã phản hồi của đơn."
         }
       }
     },
@@ -2056,7 +2216,8 @@
       "openDesk": "Vai và việc",
       "shape": "Kiểu màn hình",
       "desktop": "Máy tính",
-      "phone": "Điện thoại"
+      "phone": "Điện thoại",
+      "openJobs": "Việc khác"
     },
     "quick": {
       "zalo": {
@@ -2111,6 +2272,17 @@
         "create": "App tạo bản ghi",
         "update": "App sửa bản ghi",
         "delete": "App xoá bản ghi"
+      },
+      "booking": {
+        "token": "Xin token",
+        "newBookings": "Lấy đơn mới",
+        "changedBookings": "Lấy đơn đổi và huỷ",
+        "acknowledge": "Xác nhận đã nhận đơn",
+        "latest": "Lấy tin nhắn mới",
+        "conversations": "Đọc hội thoại",
+        "send": "Trả lời khách",
+        "reviews": "Đọc đánh giá",
+        "reply": "Trả lời đánh giá"
       }
     },
     "screens": {
@@ -2264,6 +2436,19 @@
           "propertyId": {
             "title": "Mã chỗ nghỉ",
             "hint": "4 đến 10 chữ số, không trùng giữa hai tiệm"
+          }
+        },
+        "booking": {
+          "propertyId": {
+            "title": "Mã chỗ nghỉ",
+            "hint": "Mã Booking.com của khách sạn, app gửi trong mỗi lời gọi",
+            "refusal": "Mã chỗ nghỉ gồm 5 đến 10 chữ số."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Tên tổ chức",
+            "refusal": "Tên tổ chức dài 3 đến 40 chữ thường và chữ số, ký tự đầu là chữ."
           }
         }
       },
@@ -2621,7 +2806,170 @@
         }
       },
       "aside": "Việc khác",
-      "send": "Gửi"
+      "send": "Gửi",
+      "booking": {
+        "title": "Pulse",
+        "home": "Home",
+        "bookings": "Bookings",
+        "availability": "Availability",
+        "messages": "Messages",
+        "more": "More",
+        "notifications": "Notifications",
+        "performance": "Performance",
+        "filters": "Filters",
+        "chips": {
+          "bookings": "Bookings",
+          "cancellations": "Cancellations",
+          "modifications": "Modifications",
+          "reviews": "Reviews"
+        },
+        "made": "{name} made a reservation",
+        "cancelled": "{name}'s reservation has been canceled",
+        "modified": "{name} changed a reservation",
+        "reviewed": "You have a new review from a guest",
+        "score": "Score: {score}",
+        "arrival": "Arrival date",
+        "nights": "Nights",
+        "room": "Room",
+        "total": "Total price",
+        "departure": "Departure date",
+        "guests": "Guests",
+        "country": "Country",
+        "number": "Booking number",
+        "status": {
+          "new": "New",
+          "modified": "Modified",
+          "cancelled": "Canceled"
+        },
+        "checkins": "Check-ins",
+        "stayovers": "Stay-overs",
+        "checkouts": "Check-outs",
+        "kinds": {
+          "messages": "Messages",
+          "bookings": "Bookings",
+          "reviews": "Guest reviews",
+          "guest": "Messages"
+        },
+        "empty": {
+          "messages": "No messages",
+          "bookings": "You don't have any upcoming bookings",
+          "reviews": "No reviews yet",
+          "home": "You don't currently have any activity",
+          "guest": "No messages"
+        },
+        "back": "Back",
+        "message": "Message guest",
+        "guestDetails": "Guest Details",
+        "guestComments": "Guest Comments",
+        "yourReply": "Your reply",
+        "reply": "Reply",
+        "checking": "Being checked",
+        "published": "Published",
+        "noWords": "The guest left a score only",
+        "guestTab": "Guest",
+        "service": "Customer Service",
+        "unanswered": "Show unanswered messages only",
+        "details": "Details",
+        "delivered": "Delivered",
+        "done": "Mark as done",
+        "typeHere": "Type your message",
+        "removed": "Message removed",
+        "propertyTab": "Property",
+        "messageProperty": "Message the property",
+        "write": "Write a message...",
+        "send": "Send",
+        "confirmed": "Confirmed",
+        "scores": "Scores per category",
+        "call": "Call",
+        "cancelTitle": "Cancel this booking?",
+        "keep": "Keep booking",
+        "cancelGo": "Cancel booking",
+        "close": "Close",
+        "nightsShort": "{count} nights",
+        "jobs": {
+          "change": "Đổi số đêm",
+          "cancel": "Huỷ đơn",
+          "review": "Chấm điểm và viết đánh giá",
+          "approve": "Duyệt câu trả lời"
+        },
+        "who": {
+          "guest": "Khách",
+          "booking": "Booking.com"
+        },
+        "failed": "Không làm được: {job}",
+        "notPlayed": "Chưa có trong bản mô phỏng",
+        "search": "Search",
+        "share": "Share",
+        "listView": "List view",
+        "previous": "Previous month",
+        "next": "Next month",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "ago": {
+          "now": "Just now",
+          "minutes": "{count, plural, =1 {# minute ago} other {# minutes ago}}",
+          "hours": "{count, plural, =1 {# hour ago} other {# hours ago}}",
+          "days": "{count, plural, =1 {# day ago} other {# days ago}}"
+        },
+        "nightCount": "{count, plural, =1 {# night} other {# nights}}",
+        "guestCount": "{count, plural, =1 {# guest} other {# guests}}",
+        "moves": {
+          "checkin": "Check-in",
+          "stayover": "Stay-over",
+          "checkout": "Check-out"
+        },
+        "months": {
+          "1": "January",
+          "2": "February",
+          "3": "March",
+          "4": "April",
+          "5": "May",
+          "6": "June",
+          "7": "July",
+          "8": "August",
+          "9": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        },
+        "week": {
+          "sun": "Sun",
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat"
+        },
+        "noArrivals": "No guests arriving on this day",
+        "viewUpcoming": "View upcoming bookings",
+        "reservation": "Reservation",
+        "guest": "Guest",
+        "price": "Price",
+        "breakdown": "Commission and price breakdown",
+        "messagesTab": "Messages",
+        "attach": "Attach",
+        "templates": "Message templates",
+        "reviewScore": "Review Score",
+        "words": {
+          "awesome": "Awesome",
+          "good": "Good",
+          "fair": "Fair"
+        },
+        "viewReservation": "View Reservation Details",
+        "replyHint": "Write your reply",
+        "replyChecked": "Replies are checked before they appear.",
+        "sendReply": "Send reply",
+        "hostAnswers": "Your host or the staff at the property can answer any questions you have about your upcoming trip"
+      }
+    },
+    "sides": {
+      "booking": {
+        "label": "Xem phía",
+        "hotel": "Khách sạn",
+        "guest": "Khách",
+        "book": "Khách đặt phòng"
+      }
     }
   },
   "phones": {

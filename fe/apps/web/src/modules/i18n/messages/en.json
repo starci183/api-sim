@@ -37,7 +37,8 @@
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
           "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
           "agoda": "Bookings and guest messages; a notice when a guest writes or a booking changes",
-          "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change"
+          "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change",
+          "booking": "Reservations, guest messages and reviews; a notice when a guest writes"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -688,6 +689,23 @@
           "WebhookKey": "WebhookKey",
           "HttpHeader": "HttpHeader",
           "HttpQueryString": "HttpQueryString"
+        }
+      }
+    },
+    "booking": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "notificationAuth": "How notifications prove themselves",
+        "tokenUrl": "Token URL",
+        "notificationClientId": "Client ID for notifications",
+        "notificationClientSecret": "Client secret for notifications",
+        "strictAck": "Require the response token"
+      },
+      "choices": {
+        "notificationAuth": {
+          "oauth": "OAuth",
+          "basic": "Basic"
         }
       }
     }
@@ -1419,6 +1437,124 @@
             }
           }
         }
+      },
+      "booking": {
+        "book": {
+          "label": "Guest books",
+          "role": "A guest of the property",
+          "fields": {
+            "daysAhead": {
+              "label": "Arrives in (days)"
+            },
+            "nights": {
+              "label": "Nights"
+            }
+          }
+        },
+        "change": {
+          "label": "Change the nights",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "nights": {
+              "label": "New number of nights"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            }
+          }
+        },
+        "messages": {
+          "label": "Guest writes",
+          "role": "A guest writes to the property",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "text": {
+              "label": "Words"
+            },
+            "topic": {
+              "label": "Special request",
+              "none": "None, a plain message",
+              "choices": {
+                "checkin": "Check-in time",
+                "checkout": "Check-out time",
+                "parking": "Parking",
+                "bed_type": "Bed type",
+                "extra_crib": "Extra cot",
+                "extra_bed": "Extra bed",
+                "free_text_parking": "Parking, with a note"
+              }
+            }
+          }
+        },
+        "flag-phishing": {
+          "label": "Flag as phishing",
+          "fields": {
+            "messageId": {
+              "label": "Message"
+            }
+          }
+        },
+        "reviews": {
+          "label": "Guest reviews",
+          "role": "A guest reviews the stay",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "score": {
+              "label": "Score (1 to 10)"
+            },
+            "headline": {
+              "label": "Headline"
+            },
+            "positive": {
+              "label": "Liked",
+              "hint": "With all three empty the review has a score only."
+            },
+            "negative": {
+              "label": "Did not like"
+            }
+          }
+        },
+        "approve-reply": {
+          "label": "Approve the reply",
+          "fields": {
+            "reviewId": {
+              "label": "Review"
+            }
+          }
+        },
+        "answer-guest": {
+          "label": "Property writes",
+          "fields": {
+            "reservationId": {
+              "label": "Reservation"
+            },
+            "text": {
+              "label": "Words"
+            }
+          }
+        },
+        "answer-review": {
+          "label": "Property replies to a review",
+          "fields": {
+            "reviewId": {
+              "label": "Review"
+            },
+            "text": {
+              "label": "Reply"
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1575,6 +1711,11 @@
         "tables_contact": "There is no contact left.",
         "tables_account": "There is no company left.",
         "tables_opportunity": "There is no opportunity left."
+      },
+      "booking": {
+        "reservations": "There is no reservation yet.",
+        "conversations_messages": "There is no message yet.",
+        "reviews": "There is no review yet."
       }
     },
     "problems": {
@@ -1932,6 +2073,19 @@
         "Lose_opportunity": {
           "title": "Opportunity lost"
         }
+      },
+      "booking": {
+        "MESSAGING_API_NEW_MESSAGE": {
+          "title": "A guest wrote",
+          "text": "Guest: {text}",
+          "from": "From {person}: {text}"
+        },
+        "ACCSEC_PARTNER_PHISHING": {
+          "title": "Phishing warning"
+        },
+        "OAUTH_TOKEN": {
+          "title": "Token asked before a notification"
+        }
       }
     },
     "notice": {
@@ -2031,6 +2185,12 @@
           "webhookAuthName": "Only for a header or a query parameter.",
           "webhookAuth": "How Dynamics sends the key your app checks.",
           "clientSecret": "Your app gets its token with it."
+        },
+        "booking": {
+          "clientId": "The app trades the client ID and secret for a token.",
+          "notificationAuth": "OAuth: a token is asked at the token URL first. Basic: a Basic header goes along.",
+          "tokenUrl": "Where the app gives a token, used with OAuth.",
+          "strictAck": "When on, an acknowledgement must carry the response token."
         }
       }
     },
@@ -2056,7 +2216,8 @@
       "openDesk": "People and jobs",
       "shape": "Screen size",
       "desktop": "Desktop",
-      "phone": "Phone"
+      "phone": "Phone",
+      "openJobs": "Other jobs"
     },
     "quick": {
       "zalo": {
@@ -2111,6 +2272,17 @@
         "create": "The app makes a record",
         "update": "The app changes a record",
         "delete": "The app deletes a record"
+      },
+      "booking": {
+        "token": "Asks for a token",
+        "newBookings": "Pulls new reservations",
+        "changedBookings": "Pulls changes and cancellations",
+        "acknowledge": "Acknowledges a reservation",
+        "latest": "Pulls new messages",
+        "conversations": "Reads conversations",
+        "send": "Answers the guest",
+        "reviews": "Reads reviews",
+        "reply": "Replies to a review"
       }
     },
     "screens": {
@@ -2264,6 +2436,19 @@
           "propertyId": {
             "title": "Property ID",
             "hint": "4 to 10 digits, one per shop"
+          }
+        },
+        "booking": {
+          "propertyId": {
+            "title": "Property id",
+            "hint": "The hotel's id at Booking.com; the app names it in every call",
+            "refusal": "The property id is 5 to 10 digits."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Organization name",
+            "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter."
           }
         }
       },
@@ -2621,7 +2806,170 @@
         }
       },
       "aside": "Other actions",
-      "send": "Send"
+      "send": "Send",
+      "booking": {
+        "title": "Pulse",
+        "home": "Home",
+        "bookings": "Bookings",
+        "availability": "Availability",
+        "messages": "Messages",
+        "more": "More",
+        "notifications": "Notifications",
+        "performance": "Performance",
+        "filters": "Filters",
+        "chips": {
+          "bookings": "Bookings",
+          "cancellations": "Cancellations",
+          "modifications": "Modifications",
+          "reviews": "Reviews"
+        },
+        "made": "{name} made a reservation",
+        "cancelled": "{name}'s reservation has been canceled",
+        "modified": "{name} changed a reservation",
+        "reviewed": "You have a new review from a guest",
+        "score": "Score: {score}",
+        "arrival": "Arrival date",
+        "nights": "Nights",
+        "room": "Room",
+        "total": "Total price",
+        "departure": "Departure date",
+        "guests": "Guests",
+        "country": "Country",
+        "number": "Booking number",
+        "status": {
+          "new": "New",
+          "modified": "Modified",
+          "cancelled": "Canceled"
+        },
+        "checkins": "Check-ins",
+        "stayovers": "Stay-overs",
+        "checkouts": "Check-outs",
+        "kinds": {
+          "messages": "Messages",
+          "bookings": "Bookings",
+          "reviews": "Guest reviews",
+          "guest": "Messages"
+        },
+        "empty": {
+          "messages": "No messages",
+          "bookings": "You don't have any upcoming bookings",
+          "reviews": "No reviews yet",
+          "home": "You don't currently have any activity",
+          "guest": "No messages"
+        },
+        "back": "Back",
+        "message": "Message guest",
+        "guestDetails": "Guest Details",
+        "guestComments": "Guest Comments",
+        "yourReply": "Your reply",
+        "reply": "Reply",
+        "checking": "Being checked",
+        "published": "Published",
+        "noWords": "The guest left a score only",
+        "guestTab": "Guest",
+        "service": "Customer Service",
+        "unanswered": "Show unanswered messages only",
+        "details": "Details",
+        "delivered": "Delivered",
+        "done": "Mark as done",
+        "typeHere": "Type your message",
+        "removed": "Message removed",
+        "propertyTab": "Property",
+        "messageProperty": "Message the property",
+        "write": "Write a message...",
+        "send": "Send",
+        "confirmed": "Confirmed",
+        "scores": "Scores per category",
+        "call": "Call",
+        "cancelTitle": "Cancel this booking?",
+        "keep": "Keep booking",
+        "cancelGo": "Cancel booking",
+        "close": "Close",
+        "nightsShort": "{count} nights",
+        "jobs": {
+          "change": "Change the nights",
+          "cancel": "Cancel the stay",
+          "review": "Score and review the stay",
+          "approve": "Approve the reply"
+        },
+        "who": {
+          "guest": "Guest",
+          "booking": "Booking.com"
+        },
+        "failed": "Could not do: {job}",
+        "notPlayed": "Not in this simulation yet",
+        "search": "Search",
+        "share": "Share",
+        "listView": "List view",
+        "previous": "Previous month",
+        "next": "Next month",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "ago": {
+          "now": "Just now",
+          "minutes": "{count, plural, =1 {# minute ago} other {# minutes ago}}",
+          "hours": "{count, plural, =1 {# hour ago} other {# hours ago}}",
+          "days": "{count, plural, =1 {# day ago} other {# days ago}}"
+        },
+        "nightCount": "{count, plural, =1 {# night} other {# nights}}",
+        "guestCount": "{count, plural, =1 {# guest} other {# guests}}",
+        "moves": {
+          "checkin": "Check-in",
+          "stayover": "Stay-over",
+          "checkout": "Check-out"
+        },
+        "months": {
+          "1": "January",
+          "2": "February",
+          "3": "March",
+          "4": "April",
+          "5": "May",
+          "6": "June",
+          "7": "July",
+          "8": "August",
+          "9": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        },
+        "week": {
+          "sun": "Sun",
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat"
+        },
+        "noArrivals": "No guests arriving on this day",
+        "viewUpcoming": "View upcoming bookings",
+        "reservation": "Reservation",
+        "guest": "Guest",
+        "price": "Price",
+        "breakdown": "Commission and price breakdown",
+        "messagesTab": "Messages",
+        "attach": "Attach",
+        "templates": "Message templates",
+        "reviewScore": "Review Score",
+        "words": {
+          "awesome": "Awesome",
+          "good": "Good",
+          "fair": "Fair"
+        },
+        "viewReservation": "View Reservation Details",
+        "replyHint": "Write your reply",
+        "replyChecked": "Replies are checked before they appear.",
+        "sendReply": "Send reply",
+        "hostAnswers": "Your host or the staff at the property can answer any questions you have about your upcoming trip"
+      }
+    },
+    "sides": {
+      "booking": {
+        "label": "Which side",
+        "hotel": "Hotel",
+        "guest": "Guest",
+        "book": "The guest books a room"
+      }
     }
   },
   "phones": {

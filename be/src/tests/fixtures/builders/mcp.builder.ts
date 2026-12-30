@@ -5,6 +5,7 @@
 import type { INestApplicationContext, Provider } from "@nestjs/common"
 import { mock } from "@starci/jest-preset"
 import { simulationProviders } from "./simulation-harness.builder"
+import { BOOKING_VENDOR } from "@modules/domain/booking"
 import { GOOGLE_VENDOR } from "@modules/domain/google"
 import { McpModule, McpService } from "@modules/domain/mcp"
 import { META_VENDOR } from "@modules/domain/meta"
@@ -28,6 +29,7 @@ export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
     AGODA_VENDOR,
+    BOOKING_VENDOR,
 ]
 
 /** A refusal as a tool answers it. */

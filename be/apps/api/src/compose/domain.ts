@@ -10,6 +10,7 @@ import { AGODA_SCENARIOS } from "@modules/domain/agoda"
 import { McpModule } from "@modules/domain/mcp"
 import { LivenessModule } from "@modules/domain/liveness"
 import { ScenariosModule } from "@modules/domain/scenarios"
+import { BOOKING_SCENARIOS } from "@modules/domain/booking"
 import { SEPAY_SCENARIOS } from "@modules/domain/sepay"
 import { SignupAccessModule, SignupAdmissionService, type SignupAccessOptions } from "@modules/domain/signup-access"
 import { ZALO_SCENARIOS } from "@modules/domain/zalo"
@@ -32,7 +33,7 @@ export const domainModules = (
     // The demo stories: one book for each vendor.
     ScenariosModule.register({
         isGlobal: true,
-        books: [ZALO_SCENARIOS, SEPAY_SCENARIOS, AGODA_SCENARIOS, DYNAMICS365_SCENARIOS],
+        books: [ZALO_SCENARIOS, SEPAY_SCENARIOS, AGODA_SCENARIOS, BOOKING_SCENARIOS, DYNAMICS365_SCENARIOS],
     }),
     McpModule.register({ isGlobal: true }),
     LivenessModule.register({ isGlobal: true }),

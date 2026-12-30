@@ -47,6 +47,10 @@ export interface DeskSkinView {
     readonly newRowIds: ReadonlyArray<string>
     readonly isPending: boolean
     readonly failed: DeskFailure | null
+    /** The simulated moment; undefined before it is read. */
+    readonly moment: string | undefined
+    /** What the skin keeps from one screen to the next, by name. */
+    readonly kept: Readonly<Record<string, string>>
 }
 
 /** What a screen of a skin reports. */
@@ -69,6 +73,8 @@ export interface DeskSkinActions {
     /** Opens a page of the skin, or `list`. */
     readonly go: (pageId: string) => void
     readonly back: () => void
+    /** Keeps a value under a name for the other screens of the skin. */
+    readonly keep: (name: string, value: string) => void
 }
 
 /** Props for one screen of a skin. */
@@ -79,11 +85,6 @@ export interface DeskSkinProps {
 
 /** How a vendor's own app draws its desk. */
 export interface DeskSkin {
-    /**
-     * True when the screens are a customer's and read `playedId`. Without it the reader is the shop's own staff: no row
-     * of customers stands over the window and the top bar names no played person.
-     */
-    readonly usesPlayed?: boolean
     /** `phone`: the iPhone, 390 by 780. `window`: a browser window, 1024 by 720 in the page and 1280 by 800 opened. */
     readonly frame: "phone" | "window"
     readonly screens: Readonly<Record<DeskSkinScreen, (props: DeskSkinProps) => ReactElement | null>>

@@ -1,10 +1,10 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { AgodaComposer } from "@/components/branches/AgodaComposer"
 import { AgodaBar } from "@/components/leaves/AgodaBar"
 import { AgodaOff } from "@/components/leaves/AgodaOff"
 import type { AgodaView, AgodaViewRecord, AgodaViewThread, DeskSkinProps } from "@/modules/types"
 import { AGODA_RECORD } from "./classNames"
-import { write } from "./write"
 
 /** What the screen is given. */
 type AgodaRecordProps = DeskSkinProps
@@ -124,27 +124,6 @@ const Booking = (props: BookingProps): ReactElement => {
 /** One conversation. */
 type ThreadProps = AgodaRecordProps & { readonly view: AgodaView; readonly thread: AgodaViewThread }
 
-/** Where a person of the hotel writes to the guest. */
-const Composer = (props: ThreadProps): ReactElement => {
-    const { composer } = props.view
-    return (
-        <Fragment reason="external: the simulated vendor's app">
-            <form
-                className={AGODA_RECORD.composer}
-                onSubmit={(event) => {
-                    event.preventDefault()
-                    void write(event.currentTarget, props.thread.bookingId, props.on.submit)
-                }}
-            >
-                <input className={AGODA_RECORD.write} name="text" maxLength={2800} placeholder={composer.field} />
-                <button type="submit" className={AGODA_RECORD.send} disabled={props.props.isPending}>
-                    {composer.send}
-                </button>
-            </form>
-        </Fragment>
-    )
-}
-
 /** The conversation of one booking. A message that arrives while it is open slides in. */
 const Thread = (props: ThreadProps): ReactElement => {
     const { thread, view } = props
@@ -173,7 +152,12 @@ const Thread = (props: ThreadProps): ReactElement => {
                     ))}
                 </div>
             </div>
-            <Composer {...props} />
+            <AgodaComposer
+                view={view}
+                bookingId={thread.bookingId}
+                isPending={props.props.isPending}
+                submit={props.on.submit}
+            />
         </Fragment>
     )
 }

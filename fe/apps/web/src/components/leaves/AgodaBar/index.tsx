@@ -2,7 +2,6 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { AGODA_ICONS } from "@/modules/config"
 import { AGODA_BAR } from "./classNames"
-import "./agoda-app.fragment.css"
 
 /** What the bar over a screen says. */
 interface AgodaBarProps {

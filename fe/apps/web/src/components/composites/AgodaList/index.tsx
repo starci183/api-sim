@@ -1,69 +1,18 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { AgodaSearch } from "@/components/branches/AgodaSearch"
 import { AgodaBar } from "@/components/leaves/AgodaBar"
-import { AgodaChoice } from "@/components/leaves/AgodaChoice"
 import { AgodaIcon } from "@/components/leaves/AgodaIcon"
-import { AgodaOff } from "@/components/leaves/AgodaOff"
 import { AgodaTabs } from "@/components/leaves/AgodaTabs"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
-import type { AgodaView, DeskSkinProps } from "@/modules/types"
+import type { AgodaBookingsProps, AgodaRowsProps, AgodaView, DeskSkinProps } from "@/modules/types"
 import { AGODA_LIST } from "./classNames"
-import { sift } from "./sift"
-import type { BookingsProps, RowsProps } from "./types"
 
 /** What the screen is given. */
 type AgodaListProps = DeskSkinProps
 
-type SearchProps = { readonly view: AgodaView }
-
-/** The search over the reservations: by guest or number, day of arrival and status. Its pills are not played. */
-const Search = (props: SearchProps): ReactElement => {
-    const { search, bar } = props.view
-    return (
-        <Fragment reason="external: the simulated vendor's app">
-            <form
-                className={AGODA_LIST.tint}
-                onChange={(event) => sift(event.currentTarget)}
-                onSubmit={(event) => {
-                    event.preventDefault()
-                    sift(event.currentTarget)
-                }}
-            >
-                <h3>{search.title}</h3>
-                <label className={AGODA_LIST.field}>
-                    <AgodaIcon name="search" />
-                    <input type="search" name="text" placeholder={search.field} aria-label={search.field} />
-                </label>
-                <label className={AGODA_LIST.field}>
-                    <AgodaIcon name="calendar" />
-                    <span>{search.dates}</span>
-                    <AgodaChoice name="arrival" label={search.dates} options={search.days} />
-                </label>
-                <button type="submit" className={AGODA_LIST.search}>
-                    {search.button}
-                </button>
-                <span className={AGODA_LIST.pills}>
-                    <AgodaChoice
-                        name="status"
-                        label={search.statuses[0]?.label ?? ""}
-                        options={search.statuses}
-                        isPill
-                    />
-                    {search.filters.map((filter) => (
-                        <Fragment key={filter.id} reason="external: the simulated vendor's app">
-                            <AgodaOff kind="pill" icon={filter.value} notHere={bar.notHere}>
-                                {filter.label}
-                            </AgodaOff>
-                        </Fragment>
-                    ))}
-                </span>
-            </form>
-        </Fragment>
-    )
-}
-
 /** The reservations, each a card. */
-const Bookings = (props: BookingsProps): ReactElement => (
+const Bookings = (props: AgodaBookingsProps): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
         <div className={AGODA_LIST.cards}>
             {props.view.bookings.map((booking) => (
@@ -108,7 +57,7 @@ const Bookings = (props: BookingsProps): ReactElement => (
 )
 
 /** The guest messages, one row a conversation. */
-const Threads = (props: RowsProps): ReactElement => (
+const Threads = (props: AgodaRowsProps): ReactElement => (
     <Fragment reason="external: the simulated vendor's app">
         {props.view.threadRows.map((row) => (
             <Fragment key={row.id} reason="external: the simulated vendor's app">
@@ -149,7 +98,7 @@ const Content = (props: ContentProps): ReactElement => {
     return (
         <Fragment reason="external: the simulated vendor's app">
             <div className={AGODA_LIST.body}>
-                {kind.id === "messages" ? null : <Search view={props.view} />}
+                {kind.id === "messages" ? null : <AgodaSearch view={props.view} />}
                 <div
                     className={AGODA_LIST.empty}
                     data-none

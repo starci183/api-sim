@@ -18,7 +18,4 @@ export const AGODA_RECORD = {
     turns: "agoda-app__turns",
     turn: "agoda-app__turn",
     bubble: "agoda-app__bubble",
-    composer: "agoda-app__composer",
-    write: "agoda-app__field agoda-app__grow",
-    send: "agoda-app__main",
 } as const

@@ -1,5 +1,6 @@
 import type { AgodaView } from "./desk-agoda"
 import type { DynamicsStateData } from "./desk-dynamics365"
+import type { BookingStateData } from "./desk-booking"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -59,7 +60,7 @@ export interface DeskKind {
 /** The desk of one vendor at one shop. */
 export interface DeskData {
     /** The vendor's records as its own parser read them, for a skin that needs numbers and lines; null when unread. */
-    readonly state: DynamicsDeskState | AgodaDeskState | null
+    readonly state: DynamicsDeskState | AgodaDeskState | BookingDeskState | null
     readonly title: string
     readonly organization: string
     /** The address of the shop at the vendor, for a skin that draws a browser. */
@@ -90,4 +91,11 @@ export interface DynamicsDeskState {
 export interface AgodaDeskState {
     readonly vendor: "agoda"
     readonly data: AgodaView
+}
+
+/** The parsed records of Booking.com, and the words of its app. */
+export interface BookingDeskState {
+    readonly vendor: "booking"
+    readonly data: BookingStateData
+    readonly say: DeskWords
 }

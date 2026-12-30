@@ -25,7 +25,7 @@ export interface NamedCall {
 }
 
 /** Every screen a preview can show; a vendor with several has one for each. */
-export type PreviewScreenId = VendorId | "messenger" | "instagram" | "facebook"
+export type PreviewScreenId = VendorId | "messenger" | "instagram" | "facebook" | "booking-guest"
 
 /** One of several screens a vendor has: a Page, Messenger. */
 interface PreviewScreen {
@@ -50,6 +50,16 @@ export interface PreviewDesk {
     readonly skin?: "phone" | "window"
     /** The page of the skin this screen of the preview opens on, where the skin has several. */
     readonly start?: string
+    /**
+     * True where the screen follows the customer the reader plays: the people stand beside it. Without it the app is
+     * the staff's and nobody is played.
+     */
+    readonly usesPlayed?: boolean
+    /**
+     * For a skin of a staff app: it has jobs the vendor's app has no button for, so a column stands for them. Holds
+     * those of no record; the open record's are the ones with `aside`, and an empty list says there are only those.
+     */
+    readonly asideJobs?: ReadonlyArray<string>
 }
 
 /** What one screen of a preview is filled with; everything else is the same for every vendor. */

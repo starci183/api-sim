@@ -2,6 +2,13 @@ import { AgodaHome } from "@/components/composites/AgodaHome"
 import { AgodaList } from "@/components/composites/AgodaList"
 import { AgodaMenu } from "@/components/composites/AgodaMenu"
 import { AgodaRecord } from "@/components/composites/AgodaRecord"
+import { BookingDialog } from "@/components/composites/BookingDialog"
+import { BookingForm } from "@/components/composites/BookingForm"
+import { BookingGuest } from "@/components/composites/BookingGuest"
+import { BookingHome } from "@/components/composites/BookingHome"
+import { BookingList } from "@/components/composites/BookingList"
+import { BookingMore } from "@/components/composites/BookingMore"
+import { BookingRecord } from "@/components/composites/BookingRecord"
 import { DynamicsConfirm } from "@/components/composites/DynamicsConfirm"
 import { DynamicsPane } from "@/components/composites/DynamicsPane"
 import { DynamicsPage } from "@/components/frames/DynamicsPage"
@@ -17,6 +24,19 @@ export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
         start: "home",
         motion: "push",
         asksFirst: (job) => job.id === "acknowledge",
+    },
+    booking: {
+        frame: "phone",
+        screens: {
+            list: BookingList,
+            record: BookingRecord,
+            form: BookingForm,
+            dialog: BookingDialog,
+            empty: BookingList,
+        },
+        pages: { home: BookingHome, more: BookingMore, guest: BookingGuest },
+        start: "home",
+        motion: "push",
     },
     dynamics365: {
         frame: "window",

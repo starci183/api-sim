@@ -10,7 +10,7 @@ export const readAgodaPreview = async (): Promise<PreviewFilling> => {
         vendor: "agoda",
         screens: null,
         // the hotel's app has no button for what a guest does: a new booking stands with the played person
-        desk: { jobs: [], skin: "phone" },
+        desk: { jobs: [], skin: "phone", usesPlayed: true },
         quick: [{ id: "book", label: quick("book"), action: "book", body: {} }],
         calls: [
             { method: "POST", path: "/token-based-authentication/", label: calls("token") },

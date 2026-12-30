@@ -69,6 +69,14 @@ export const DynamicsMap = (props: DynamicsMapProps): ReactElement => {
                 <Glyph id="menu" />
                 <span>{props.words[props.section]}</span>
             </button>
+            {isOpen ? (
+                <button
+                    type="button"
+                    className="dynamics-shade"
+                    aria-label={props.words.hub}
+                    onClick={() => setIsOpen(false)}
+                />
+            ) : null}
             <nav className="dynamics-map" aria-label={props.words.hub} data-open={isOpen}>
                 {PLAYED.map((id) => (
                     <button

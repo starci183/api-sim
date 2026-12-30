@@ -234,3 +234,13 @@ export interface AgodaView {
     readonly composer: AgodaViewComposer
     readonly menu: AgodaViewMenu
 }
+
+/** What a list is drawn from. */
+export type AgodaRowsProps = {
+    readonly view: AgodaView
+    readonly fresh: ReadonlyArray<string>
+    readonly open: (id: string) => void
+}
+
+/** The reservations also lead to their threads. */
+export type AgodaBookingsProps = AgodaRowsProps & { readonly openThread: (id: string) => void }

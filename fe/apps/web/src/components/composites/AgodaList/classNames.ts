@@ -2,9 +2,6 @@
 export const AGODA_LIST = {
     app: "agoda-app",
     body: "agoda-app__body",
-    tint: "agoda-app__tint",
-    pills: "agoda-app__pills",
-    hint: "agoda-app__hint",
     empty: "agoda-app__empty",
     cards: "agoda-app__cards",
     card: "agoda-app__card",
@@ -20,6 +17,4 @@ export const AGODA_LIST = {
     rest: "agoda-app__rest",
     top: "agoda-app__top",
     line: "agoda-app__line",
-    search: "agoda-app__main",
-    field: "agoda-app__field",
 } as const
