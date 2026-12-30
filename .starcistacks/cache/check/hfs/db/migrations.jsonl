@@ -1,8 +1,8 @@
 {"data":{},"findings":[],"hash":"4b2c33abc9ba4391cc101de31a1820f60463e64cdca891859bcd6f85f2b98b9b","path":"db/migrations/core/20261229024038_baseline.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"f74acc9740c181aaac8e1124448b2d41841fc9e017735c7acc1cd0cd39a36eb7","path":"db/migrations/core/20261229024038_baseline.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"findings":[],"hash":"970ada860113fc75b17177ee47e19b80033f5caa72f209c76972062b280c4ac6","path":"db/migrations/core/20261229024038_baseline.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"c1a2aa4573156a65b8a17c9545643f7d0a7279b57c9d30575eeadac0cfcf595b","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"4432c45be33a30689f7c2ca3787ab1b3b58a7a23a88aa249b32a5a713e33f613","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"findings":[],"hash":"10f48b251d2719329665058af3ee0d0724c36b8ad4449cd758936781c50f9331","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"a2507026906b0a70338422cd70fa355c37ab8a89b009bb80f6cefc7bf2592507","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"5d824c4495739e4559d13c2dede7dc1c85f8b1a2be48dfb53038dbc6851edf16","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"findings":[],"hash":"6a8122da1710f43a66d912779d20f44c2ac7138b2af3565d70d1ef2d2753555a","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"ea23ccfb75b5d7c68bd67c45cb157ac42b8478d88f8c2510909a4a995cb68da0","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"8478890b7ac3c44439f8176778e82cf209e376d56eaf9e53f3df7541e0edc546","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"findings":[],"hash":"49cc2d820e400d048b1038069af2b0e3d7ad8b32fd9fb3c03ade87e05f980248","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"unit:recurring-observations","under":"268530574616a3da"}

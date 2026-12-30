@@ -10,4 +10,4 @@
 {"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"9f44a9503d8304006ff579dddf6c12f232aa5905f347a30bd37b4e379cee962c","path":"be/apps/api/src/compose/system.ts","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"102d10f3fea308958a2a2d07f1acf426ba3006a44964ed4b509b1298653e4793","path":"be/apps/api/src/compose/webhooks.ts","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"f927dad0036d2ecd8300f8064434081c343a70da5c3c1526f792182972f21ab8","path":"be/apps/api/src/main.ts","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"db07143af17a6d1d6437bbb6b686bc8d7e44e3dfd73d21022e89682393c4a006","path":"be/apps/api/src/openapi.ts","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"70fb3e2d11b5652c7357d4d99e0b3967417e48636255231a1c57fcb32287216b","path":"be/apps/api/src/openapi.ts","step":"prettier","under":"d923457eb2da74f0"}
