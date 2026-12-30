@@ -2611,12 +2611,14 @@
                 },
                 "trip": {
                     "hotelId": {
-                        "title": "Hotel id"
+                        "title": "Hotel id",
+                        "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes."
                     }
                 },
                 "traveloka": {
                     "hotelId": {
-                        "title": "Hotel id"
+                        "title": "Hotel id",
+                        "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes."
                     }
                 },
                 "booking": {
