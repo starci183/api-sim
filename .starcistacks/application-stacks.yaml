@@ -187,11 +187,6 @@ environments:
   prod/app:
     status: supported
     runtime: docker-swarm
-    # No release deploys this unit until the owner has sealed the Redis password; then this block goes (runbook README.md).
-    cutover:
-      state: pending
-      reason: "The pushes moved to the app's own Redis: its password (member redis-password) is not sealed yet."
-      until: "2027-01-13"
     composeFiles: [infra/swarm/stack.yaml]
     components:
       api: {replicas: 1, port: 3001}

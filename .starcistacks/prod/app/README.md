@@ -33,13 +33,9 @@ The all-zero image digests are placeholders; the deploy replaces them with the d
 
 The `api` stays ready and answers as before; only the pushes wait. Open screens stay open and catch up when Redis is back; a screen opened meanwhile is sent to connect again. A webhook or a simulated act never fails because of it.
 
-## Cutover to Redis (pending)
+## Redis, its password and volume
 
-Until this is done the unit declares `cutover: pending`, and no release deploys it.
-
-1. Seal the password, a long random value of hex digits: `starci app secret set --env prod/app redis-password REALTIME_REDIS_PASSWORD`.
-2. Delete the `cutover` block of `prod/app` in `.starcistacks/application-stacks.yaml` and commit.
-3. Make the volume `api-sim-prod-app-redis-data` with `starci app stack prepare --env prod/app --execute`, then deploy by a release tag.
+The password is the sealed member `redis-password`, made on 2026-12-30 with `starci app secret set --env prod/app redis-password REALTIME_REDIS_PASSWORD --generate 32`. The volume `api-sim-prod-app-redis-data` is made by `starci app stack prepare --env prod/app --execute`, or on the manager with `docker volume create`.
 
 ## Owner actions before the first release
 

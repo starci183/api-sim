@@ -1,6 +1,6 @@
 {
   "name": "api-sim",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "A local simulator of the SePay, Meta, Google, TikTok, Zalo, Telegram, Haravan, Sapo and Dynamics 365 APIs, with their webhooks and screens",
   "license": "MIT",
   "private": true,
