@@ -15,7 +15,7 @@ export interface Consent {
     readonly request: ConsentRequest | undefined
     readonly pages: ReadonlyArray<ConsentPage>
     readonly account: ConsentAccount | undefined
-    /** False at Zalo, which grants an Official Account and no person. */
+    /** False at a vendor that grants an account of a business (an Official Account, a shop) and no person. */
     readonly isByPerson: boolean
     readonly person: ConsentPerson
     readonly grants: ConsentGrants
@@ -26,6 +26,9 @@ export interface Consent {
     readonly retry: () => void
 }
 
+/** The vendors whose permission page grants a business and asks nobody to play a person. */
+const BUSINESS_VENDORS: ReadonlySet<ConsentVendorId> = new Set(["zalo", "haravan", "sapo"])
+
 /** The request named by `requestId` at one vendor, and everything its page does with it. */
 export const useConsent = (vendor: ConsentVendorId, requestId: string): Consent => {
     const read = useConsentRead(vendor)
@@ -34,7 +37,7 @@ export const useConsent = (vendor: ConsentVendorId, requestId: string): Consent 
     const person = useConsentPerson(request?.loginHint ?? "")
     const pages = read.state.pages
     const grants = useConsentGrants(vendor, request, pages)
-    const isByPerson = vendor !== "zalo"
+    const isByPerson = !BUSINESS_VENDORS.has(vendor)
     const stageOf = (): ConsentStage => {
         if (requestId === "") return "unusable"
         if (read.isFailed || (isByPerson && person.isFailed)) return "failed"

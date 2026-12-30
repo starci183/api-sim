@@ -46,6 +46,8 @@ The signature covers the **exact bytes** of the request body. Verify it on the r
 | Traveloka | `authorization: Basic ...` when set | See [Traveloka](./vendors/traveloka.md). The body is not signed. |
 | Trip.com | `code: <partnerCode>`, `Basic` or nothing | See [Trip.com](./vendors/trip.md). The body is not signed. |
 | KiotViet | `x-hub-signature: sha256=<hex>` | HMAC-SHA256 of the body with the `Secret` of the registration. Key form, encoding and prefix are assumed and can be changed in the settings. |
+| Haravan | `x-haravan-hmacsha256` | base64 HMAC-SHA256 of the body, by `webhookSecret`, or by `appSecret` once the app subscribed. |
+| Sapo | Not signed | Sapo publishes no signature. `signWebhooks` turns on an assumed one. |
 | Dynamics 365 | the header or query pair you set (`webhookAuth`) | Not a signature: Dataverse signs nothing; it sends the key or header you registered |
 | Google   | Not signed                                                | There is no body. Recognise the notice by `x-goog-channel-token`.                                       |
 
@@ -79,6 +81,8 @@ When your app answers wrongly, the simulator retries on the vendor's schedule. T
 | Traveloka | 200 with XML `Success` or `Errors` | 10 seconds | 1, 5 min (guess) |
 | Trip.com | 200 with a JSON `status` | 10 seconds | 1, 5, 15 min (guess) |
 | KiotViet | 200 | 5 seconds | 1 min, 10 min (guess); 400, 401, 403, 404, 405 stop |
+| Haravan | 200 | 5 seconds | 19 retries (the spacing is the simulator's own) |
+| Sapo | Any 2xx | 5 seconds | No retry |
 | Dynamics 365 | Any 2xx | 60 seconds | one, 60s later, only after 502, 503 or 504 |
 
 Notes:

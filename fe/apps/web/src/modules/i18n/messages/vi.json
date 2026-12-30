@@ -41,7 +41,9 @@
           "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn",
           "traveloka": "Đẩy tồn phòng; đặt, đổi, huỷ phòng gửi sang app",
           "trip": "Tin nhắn của khách; đặt, đổi, huỷ phòng gửi sang app; báo nhận phòng",
-          "kiotviet": "Hàng, khách, hóa đơn và đơn đặt của cửa hàng; webhook khi có thay đổi"
+          "kiotviet": "Hàng, khách, hóa đơn và đơn đặt của cửa hàng; webhook khi có thay đổi",
+          "haravan": "Đơn hàng, khách, sản phẩm; webhook ký HMAC khi đơn thay đổi",
+          "sapo": "Đơn hàng, khách, sản phẩm; webhook tạo bằng lời gọi"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -412,7 +414,9 @@
         "google": "[Giả lập] Xin quyền Google",
         "meta": "[Giả lập] Xin quyền Facebook và Instagram",
         "tiktok": "[Giả lập] Xin quyền TikTok",
-        "zalo": "[Giả lập] Xin quyền Zalo"
+        "zalo": "[Giả lập] Xin quyền Zalo",
+        "haravan": "[Giả lập] Xin quyền Haravan",
+        "sapo": "[Giả lập] Xin quyền Sapo"
       },
       "eyebrow": "Xin quyền giả lập · {vendor}",
       "question": "Cho app dùng tài khoản giả này?",
@@ -447,7 +451,9 @@
         "google": "Error 400",
         "meta": "Sign-in refused",
         "tiktok": "Authorization refused",
-        "zalo": "Invalid app_id or redirect_uri"
+        "zalo": "Invalid app_id or redirect_uri",
+        "haravan": "Unknown client_id",
+        "sapo": "Unknown client_id"
       },
       "retry": "Thử lại",
       "unusableTitle": "Yêu cầu xin quyền này không dùng được",
@@ -493,8 +499,19 @@
         "userStats": "Xem số người theo dõi và lượt thích của bạn",
         "videoList": "Xem danh sách video của bạn",
         "videoPublish": "Đăng video lên hồ sơ của bạn",
-        "videoUpload": "Tải video lên bản nháp của bạn"
-      }
+        "videoUpload": "Tải video lên bản nháp của bạn",
+        "ordersRead": "Xem đơn hàng",
+        "ordersWrite": "Sửa đơn hàng",
+        "customersRead": "Xem khách hàng",
+        "customersWrite": "Thêm và sửa khách hàng",
+        "productsRead": "Xem sản phẩm",
+        "webhooksManage": "Đăng ký nhận thông báo",
+        "offlineAccess": "Dùng tiếp khi bạn không mở app",
+        "grantService": "Chạy nền lâu dài"
+      },
+      "questionShop": "Cho app dùng tiệm giả này?",
+      "shopTitle": "Tiệm được cấp",
+      "shopId": "Mã tiệm {id}"
     },
     "shop": {
       "trigger": "Đổi cửa hàng, đang xem {name}",
@@ -782,6 +799,24 @@
           "hex": "Hex",
           "base64": "Base64"
         }
+      }
+    },
+    "haravan": {
+      "fields": {
+        "accessToken": "Token riêng của cửa hàng",
+        "webhookSecret": "Khoá ký webhook",
+        "appId": "App ID",
+        "appSecret": "Secret của ứng dụng",
+        "verifyToken": "Token xác minh đăng ký"
+      }
+    },
+    "sapo": {
+      "fields": {
+        "apiKey": "API key",
+        "apiSecret": "API secret",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "signWebhooks": "Ký webhook theo giả định"
       }
     }
   },
@@ -2262,6 +2297,98 @@
             }
           }
         }
+      },
+      "haravan": {
+        "web-order": {
+          "label": "Khách đặt trên web",
+          "role": "Khách của tiệm"
+        },
+        "pos-sale": {
+          "label": "Bán tại quầy",
+          "role": "Thu ngân của tiệm"
+        },
+        "payment": {
+          "label": "Tiền của đơn đã về",
+          "role": "Nhân viên của tiệm"
+        },
+        "confirm": {
+          "label": "Xác nhận đơn",
+          "role": "Nhân viên của tiệm"
+        },
+        "ship": {
+          "label": "Giao hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "cancel": {
+          "label": "Hủy đơn",
+          "role": "Nhân viên của tiệm"
+        },
+        "refund": {
+          "label": "Hoàn tiền",
+          "role": "Nhân viên của tiệm"
+        },
+        "customer": {
+          "label": "Thêm hoặc sửa khách",
+          "role": "Nhân viên của tiệm"
+        },
+        "product": {
+          "label": "Đổi giá mẫu hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "role": "Chủ tiệm"
+        },
+        "uninstall": {
+          "label": "Gỡ ứng dụng",
+          "role": "Chủ tiệm"
+        }
+      },
+      "sapo": {
+        "web-order": {
+          "label": "Khách đặt trên web",
+          "role": "Khách của tiệm"
+        },
+        "pos-sale": {
+          "label": "Bán tại quầy",
+          "role": "Thu ngân của tiệm"
+        },
+        "payment": {
+          "label": "Tiền của đơn đã về",
+          "role": "Nhân viên của tiệm"
+        },
+        "approve": {
+          "label": "Duyệt đơn",
+          "role": "Nhân viên của tiệm"
+        },
+        "ship": {
+          "label": "Giao hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "cancel": {
+          "label": "Hủy đơn",
+          "role": "Nhân viên của tiệm"
+        },
+        "refund": {
+          "label": "Hoàn tiền",
+          "role": "Nhân viên của tiệm"
+        },
+        "customer": {
+          "label": "Thêm hoặc sửa khách",
+          "role": "Nhân viên của tiệm"
+        },
+        "product": {
+          "label": "Đổi giá mẫu hàng",
+          "role": "Nhân viên của tiệm"
+        },
+        "sign-in": {
+          "label": "Cấp quyền app",
+          "role": "Chủ tiệm"
+        },
+        "uninstall": {
+          "label": "Gỡ ứng dụng",
+          "role": "Chủ tiệm"
+        }
       }
     },
     "fields": {
@@ -2365,6 +2492,32 @@
           "file": "Tệp",
           "location": "Vị trí"
         }
+      },
+      "orderId": {
+        "label": "Đơn hàng"
+      },
+      "variantId": {
+        "label": "Mẫu hàng",
+        "none": "Mẫu đầu tiên"
+      },
+      "quantity": {
+        "label": "Số lượng"
+      },
+      "price": {
+        "label": "Giá mới (đ)"
+      },
+      "note": {
+        "label": "Ghi chú"
+      },
+      "reason": {
+        "label": "Lý do",
+        "choices": {
+          "customer": "Khách đổi ý",
+          "inventory": "Hết hàng",
+          "fraud": "Đơn gian lận",
+          "declined": "Thanh toán bị từ chối",
+          "other": "Khác"
+        }
       }
     },
     "options": {
@@ -2445,6 +2598,16 @@
         "customers": "Chưa có khách nào.",
         "invoices": "Không còn hóa đơn nào để hủy.",
         "orders": "Không có đơn đặt nào đang mở."
+      },
+      "haravan": {
+        "orders": "Tiệm chưa có đơn hàng nào.",
+        "products_variants": "Tiệm chưa có mẫu hàng nào.",
+        "signInRequests": "App của bạn chưa mở trang xin quyền của Haravan."
+      },
+      "sapo": {
+        "orders": "Tiệm chưa có đơn hàng nào.",
+        "products_variants": "Tiệm chưa có mẫu hàng nào.",
+        "signInRequests": "App của bạn chưa mở trang xin quyền của Sapo."
       }
     },
     "problems": {
@@ -2916,6 +3079,67 @@
         "stock_update": {
           "title": "Tồn kho đổi"
         }
+      },
+      "haravan": {
+        "customers/create": {
+          "title": "Có khách mới"
+        },
+        "customers/update": {
+          "title": "Khách được sửa"
+        },
+        "orders/create": {
+          "title": "Có đơn mới"
+        },
+        "orders/paid": {
+          "title": "Đơn đã thu tiền"
+        },
+        "orders/updated": {
+          "title": "Đơn được sửa"
+        },
+        "orders/fulfilled": {
+          "title": "Đơn đã giao"
+        },
+        "orders/cancelled": {
+          "title": "Đơn đã hủy"
+        },
+        "products/update": {
+          "title": "Sản phẩm được sửa"
+        },
+        "app/uninstalled": {
+          "title": "Ứng dụng bị gỡ"
+        }
+      },
+      "sapo": {
+        "customers/create": {
+          "title": "Có khách mới"
+        },
+        "customers/update": {
+          "title": "Khách được sửa"
+        },
+        "orders/create": {
+          "title": "Có đơn mới"
+        },
+        "orders/paid": {
+          "title": "Đơn đã thu tiền"
+        },
+        "orders/updated": {
+          "title": "Đơn được sửa"
+        },
+        "orders/fulfilled": {
+          "title": "Đơn đã giao"
+        },
+        "orders/cancelled": {
+          "title": "Đơn đã hủy"
+        },
+        "products/update": {
+          "title": "Sản phẩm được sửa"
+        },
+        "app/uninstalled": {
+          "title": "Ứng dụng bị gỡ"
+        },
+        "order_transactions/create": {
+          "title": "Có giao dịch thu tiền"
+        }
       }
     },
     "notice": {
@@ -3040,6 +3264,16 @@
           "signatureKey": "KiotViet không ghi cách dùng Secret; chọn cách app của bạn kiểm.",
           "signatureEncoding": "KiotViet không ghi cách viết chữ ký.",
           "signaturePrefix": "KiotViet không ghi có tiền tố này hay không."
+        },
+        "haravan": {
+          "accessToken": "App gửi token này trong header Authorization.",
+          "webhookSecret": "Ký webhook khi app chưa đăng ký.",
+          "appSecret": "Đổi mã lấy token; ký webhook sau khi app đăng ký."
+        },
+        "sapo": {
+          "apiKey": "Gọi API bằng HTTP Basic cùng API secret.",
+          "clientSecret": "Ký hmac của đường quay về OAuth.",
+          "signWebhooks": "Sapo không công bố chữ ký webhook, nên mặc định tắt."
         }
       },
       "keys": "Cấu hình"
@@ -3244,6 +3478,14 @@
         "orders": "App đọc đơn đặt",
         "invoices": "App đọc hóa đơn",
         "read": "App đọc dữ liệu cửa hàng"
+      },
+      "haravan": {
+        "orders": "Đọc đơn hàng",
+        "subscribe": "Đăng ký webhook"
+      },
+      "sapo": {
+        "orders": "Đọc đơn hàng",
+        "subscribe": "Đăng ký webhook"
       }
     },
     "screens": {
@@ -3471,6 +3713,20 @@
             "title": "Chi nhánh",
             "hint": "Tên chi nhánh trung tâm",
             "refusal": "Tên chi nhánh gồm 2 đến 80 ký tự."
+          }
+        },
+        "haravan": {
+          "shopDomain": {
+            "title": "Tên miền cửa hàng",
+            "hint": "Địa chỉ Haravan gọi cửa hàng này. Hai cửa hàng không trùng nhau.",
+            "refusal": "Tên miền chỉ gồm chữ thường, số, dấu chấm và gạch nối, và chưa cửa hàng nào dùng."
+          }
+        },
+        "sapo": {
+          "shopDomain": {
+            "title": "Tên miền cửa hàng",
+            "hint": "Địa chỉ Sapo gọi cửa hàng này. Hai cửa hàng không trùng nhau.",
+            "refusal": "Tên miền chỉ gồm chữ thường, số, dấu chấm và gạch nối, và chưa cửa hàng nào dùng."
           }
         }
       },
@@ -4535,6 +4791,411 @@
           "stock": "Tồn"
         },
         "failed": "Không làm được: {job}"
+      },
+      "haravan": {
+        "title": "Haravan",
+        "walkIn": "Khách lẻ",
+        "money": "{sum} ₫",
+        "onHand": "Tồn: {count}",
+        "orderCount": "{count} đơn hàng",
+        "closed": "Đơn không còn việc gì để làm.",
+        "kinds": {
+          "orders": "Đơn hàng",
+          "customers": "Khách hàng",
+          "products": "Sản phẩm"
+        },
+        "empty": {
+          "orders": "Chưa có đơn hàng nào",
+          "customers": "Chưa có khách hàng nào",
+          "products": "Chưa có sản phẩm nào"
+        },
+        "fields": {
+          "goods": "Hàng",
+          "total": "Tổng tiền",
+          "payment": "Thanh toán",
+          "channel": "Kênh bán",
+          "note": "Ghi chú",
+          "phone": "Điện thoại",
+          "email": "Email",
+          "price": "Giá bán"
+        },
+        "jobs": {
+          "confirm": "Xác thực đơn hàng",
+          "payment": "Xác nhận thanh toán",
+          "ship": "Giao hàng",
+          "cancel": "Hủy đơn hàng",
+          "refund": "Hoàn tiền",
+          "price": "Đổi giá"
+        },
+        "stages": {
+          "new": "Chờ xác thực",
+          "approved": "Chưa giao hàng",
+          "sent": "Đã giao hàng",
+          "cancelled": "Đã hủy",
+          "refunded": "Đã hoàn tiền"
+        },
+        "payments": {
+          "pending": "Chưa thanh toán",
+          "paid": "Đã thanh toán",
+          "refunded": "Đã hoàn tiền"
+        },
+        "channels": {
+          "web": "Website",
+          "pos": "POS"
+        },
+        "failed": "Chưa làm được: {job}",
+        "app": {
+          "soon": "Chưa có trong bản mô phỏng",
+          "close": "Đóng",
+          "back": "Quay lại",
+          "no": "Không",
+          "send": "Gửi",
+          "search": "Tìm kiếm",
+          "walkIn": "Khách lẻ",
+          "order": "Đơn hàng",
+          "customer": "Khách hàng",
+          "product": "Sản phẩm",
+          "total": "Tổng tiền hàng",
+          "paid": "Khách đã trả",
+          "noOrders": "Chưa có đơn hàng nào",
+          "more": "Thêm",
+          "newOrder": "Tạo đơn hàng",
+          "counter": "Bán tại quầy",
+          "newCustomer": "Tạo khách hàng",
+          "list": "Danh sách đơn hàng",
+          "customers": "Danh sách khách hàng",
+          "export": "Xuất dữ liệu",
+          "allOrders": "Tất cả đơn hàng",
+          "fresh": "Đơn hàng mới",
+          "unsent": "Chưa giao hàng",
+          "unpaid": "Chưa thanh toán",
+          "code": "Mã",
+          "buyer": "Khách hàng",
+          "payment": "Thanh toán",
+          "delivery": "Giao hàng",
+          "amount": "Tổng tiền",
+          "channel": "Kênh",
+          "confirmTitle": "Xác thực đơn hàng",
+          "confirmAsk": "Xác thực đơn hàng {code}",
+          "confirmed": "Đơn hàng đã được xác thực",
+          "confirmHint": "Vui lòng xác thực đơn hàng",
+          "go": "Tiếp tục",
+          "payTitle": "Xác nhận thanh toán đơn hàng",
+          "payAsk": "Xác nhận đã nhận {sum} cho đơn {code}",
+          "shipTitle": "Giao đơn hàng {code}",
+          "warehouse": "Kho xuất hàng",
+          "place": "Địa điểm mặc định",
+          "carrier": "Giao hàng bằng",
+          "pickCarrier": "Chọn nhà vận chuyển",
+          "ship": "Giao hàng",
+          "cancelTitle": "Hủy đơn hàng",
+          "cancelAsk": "Hủy đơn {code}? Hàng được nhập lại kho.",
+          "refundTitle": "Hoàn tiền",
+          "refundAsk": "Hoàn {sum} cho đơn {code}",
+          "buyerInfo": "Thông tin người mua",
+          "goods": "Số lượng",
+          "price": "Giá",
+          "line": "Thành tiền",
+          "phone": "Điện thoại",
+          "email": "Email",
+          "orders": "SL đơn hàng",
+          "spent": "Tổng chi tiêu",
+          "stock": "Còn trong kho",
+          "variant": "Mẫu hàng",
+          "paymentBadge": {
+            "pending": "Chờ xử lý",
+            "paid": "Đã thanh toán",
+            "refunded": "Đã nhập trả"
+          },
+          "deliveryBadge": {
+            "none": "Chưa giao hàng",
+            "sent": "Đã giao",
+            "cancelled": "Đã hủy"
+          },
+          "time": "Ngày tạo",
+          "money": "{sum} ₫",
+          "brand": "haravan",
+          "shipping": "Phí giao hàng",
+          "rail": {
+            "home": "Tổng quan",
+            "orders": "Đơn hàng",
+            "ship": "Vận chuyển",
+            "products": "Sản phẩm",
+            "customers": "Khách hàng",
+            "stock": "Kho",
+            "promo": "Khuyến mãi",
+            "report": "Báo cáo",
+            "config": "Cấu hình"
+          },
+          "menu": "Menu",
+          "searchKey": "Ctrl K",
+          "help": "Trợ giúp",
+          "chat": "Trò chuyện",
+          "apps": "Ứng dụng",
+          "bell": "Thông báo",
+          "merge": "Gộp đơn",
+          "drafts": "Đơn hàng nháp",
+          "abandoned": "Chưa hoàn tất",
+          "bulk": "Giao hàng hàng loạt",
+          "marketing": "MARKETING",
+          "salesChannels": "KÊNH BÁN HÀNG",
+          "moreTabs": "Xem thêm",
+          "addFilter": "Thêm điều kiện lọc",
+          "noMatch": "Không tìm thấy",
+          "importData": "Nhập dữ liệu",
+          "allCustomers": "Tất cả khách hàng",
+          "customerCount": "Có {count} khách hàng",
+          "allProducts": "Tất cả sản phẩm",
+          "productList": "Danh sách sản phẩm",
+          "codeHead": "MÃ",
+          "deliveryHead": "TRẠNG THÁI GIAO HÀNG",
+          "paymentHead": "TRẠNG THÁI THANH TOÁN",
+          "channelOf": "Kênh bán hàng {channel}",
+          "today": "Hôm nay",
+          "am": "SA",
+          "pm": "CH",
+          "acts": "Thao tác",
+          "print": "In",
+          "reorder": "Đặt lại",
+          "copy": "Sao chép",
+          "edit": "Chỉnh sửa",
+          "archive": "Lưu trữ",
+          "returnGoods": "Hoàn trả",
+          "paymentWaiting": "Thanh toán chờ xử lý",
+          "paymentDone": "Đã thanh toán",
+          "paymentBack": "Đã nhập trả",
+          "orderNote": "Ghi Chú Đơn Hàng",
+          "orderNoteHint": "Thêm ghi chú cho đơn hàng",
+          "update": "Cập nhật",
+          "itemCount": "Số lượng sản phẩm",
+          "goodsSum": "Tổng tiền hàng",
+          "discount": "Giảm giá",
+          "tax": "Thuế VAT",
+          "orderTotal": "Tổng giá trị đơn hàng",
+          "paidSum": "Đã thanh toán",
+          "refundedSum": "Đã hoàn trả",
+          "history": "Lịch sử",
+          "eventCreated": "Đơn hàng được tạo",
+          "eventConfirmed": "Đơn hàng đã được xác thực",
+          "eventCancelled": "Đơn hàng đã bị hủy",
+          "confirmNow": "Xác Thực Đơn Hàng",
+          "buyerPlaced": "Đã đặt: {count} Đơn hàng",
+          "revenue": "Doanh thu tích lũy",
+          "deliveryInfo": "Thông tin giao hàng",
+          "staff": "Nhân Viên Tạo",
+          "owner": "Chủ cửa hàng",
+          "saleWarehouse": "Kho Bán",
+          "tags": "Nhãn",
+          "tagsHint": "Tìm nhãn",
+          "save": "Lưu",
+          "lineCount": "Số lượng",
+          "lineSum": "Thành tiền",
+          "sku": "SKU: {sku}",
+          "onHand": "Còn khả dụng {count} trong kho",
+          "weight": "Tổng khối lượng (kg)",
+          "method": "Phương thức vận chuyển",
+          "road": "Đường bộ",
+          "cod": "Số tiền thu hộ (COD)",
+          "tracking": "Mã vận đơn",
+          "auto": "Tự cập nhật",
+          "notify": "Gửi email thông báo đến khách hàng",
+          "reason": "Lý do hủy đơn hàng",
+          "reasonOther": "Khác",
+          "reasonNote": "Ghi chú",
+          "reasonHint": "Ghi chú khi hủy đơn hàng",
+          "restockItems": "Nhập kho {count} sản phẩm",
+          "unpaidWarning": "Đơn hàng chưa xác nhận thanh toán",
+          "menuClose": "Đóng menu"
+        },
+        "refusals": {
+          "HARAVAN_INPUT_INVALID": "Thông tin nhập chưa đúng. Hãy kiểm tra lại các ô.",
+          "HARAVAN_PROFILE_MISSING": "Không có người này.",
+          "HARAVAN_VARIANT_MISSING": "Không còn mẫu hàng này.",
+          "HARAVAN_ORDER_MISSING": "Không tìm thấy đơn hàng này.",
+          "HARAVAN_ORDER_CANCELLED": "Đơn hàng này đã bị hủy.",
+          "HARAVAN_STOCK_SHORT": "Không còn đủ hàng trong kho.",
+          "HARAVAN_PAID_ORDER_MISSING": "Đơn hàng này chưa được thanh toán nên không hoàn tiền được.",
+          "HARAVAN_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Hãy mở lại từ ứng dụng."
+        }
+      },
+      "sapo": {
+        "title": "Sapo",
+        "walkIn": "Khách lẻ",
+        "money": "{sum}₫",
+        "onHand": "Tồn: {count}",
+        "orderCount": "{count} đơn hàng",
+        "closed": "Đơn không còn việc gì để làm.",
+        "kinds": {
+          "orders": "Đơn hàng",
+          "customers": "Khách hàng",
+          "products": "Sản phẩm"
+        },
+        "empty": {
+          "orders": "Chưa có đơn hàng nào",
+          "customers": "Chưa có khách hàng nào",
+          "products": "Chưa có sản phẩm nào"
+        },
+        "fields": {
+          "goods": "Hàng",
+          "total": "Tổng tiền",
+          "payment": "Thanh toán",
+          "channel": "Kênh bán",
+          "note": "Ghi chú",
+          "phone": "Điện thoại",
+          "email": "Email",
+          "price": "Giá bán"
+        },
+        "jobs": {
+          "approve": "Duyệt đơn",
+          "payment": "Nhận tiền",
+          "ship": "Giao hàng",
+          "cancel": "Hủy đơn hàng",
+          "refund": "Hoàn tiền",
+          "price": "Đổi giá"
+        },
+        "stages": {
+          "new": "Chờ duyệt",
+          "approved": "Chưa giao hàng",
+          "sent": "Đã giao hàng",
+          "cancelled": "Đã hủy",
+          "refunded": "Đã hoàn tiền"
+        },
+        "payments": {
+          "pending": "Chưa thanh toán",
+          "paid": "Đã thanh toán",
+          "refunded": "Đã hoàn tiền"
+        },
+        "channels": {
+          "web": "Website",
+          "pos": "POS"
+        },
+        "failed": "Chưa làm được: {job}",
+        "app": {
+          "soon": "Chưa có trong bản mô phỏng",
+          "close": "Đóng",
+          "back": "Quay lại",
+          "no": "Không",
+          "send": "Gửi",
+          "search": "Tìm kiếm",
+          "walkIn": "Khách lẻ",
+          "order": "Đơn hàng",
+          "customer": "Khách hàng",
+          "product": "Sản phẩm",
+          "total": "Tổng tiền hàng",
+          "paid": "Khách đã trả",
+          "noOrders": "Chưa có đơn hàng nào",
+          "more": "Thêm",
+          "greeting": "Chủ cửa hàng",
+          "today": "Hôm nay",
+          "week": "Tuần này",
+          "month": "Tháng này",
+          "revenue": "Doanh thu thuần",
+          "orders": "Tổng đơn",
+          "average": "Giá trị đơn TB",
+          "items": "SL hàng bán",
+          "quick": "Thao tác nhanh",
+          "newOrder": "Tạo đơn hàng",
+          "counter": "POS",
+          "stockTake": "Kiểm kho",
+          "chat": "Chat OmniAI",
+          "waiting": "Đơn hàng chờ xử lý",
+          "toPay": "Chờ thanh toán",
+          "toApprove": "Chờ duyệt",
+          "toShip": "Chờ lấy hàng",
+          "home": "Tổng quan",
+          "ordersTab": "Đơn hàng",
+          "products": "Sản phẩm",
+          "report": "Báo cáo",
+          "count": "{count} đơn hàng",
+          "all": "Tất cả",
+          "record": "Chi tiết đơn hàng",
+          "branch": "Chi nhánh",
+          "mainBranch": "Cửa hàng chính",
+          "paymentTitle": "Thanh toán",
+          "method": "Phương thức thanh toán",
+          "cash": "Tiền mặt",
+          "given": "Tiền khách đưa",
+          "finish": "Hoàn tất",
+          "cancelTitle": "Hủy đơn hàng",
+          "restock": "Nhập lại kho tất cả sản phẩm",
+          "once": "Đơn đã hủy thì không mở lại được.",
+          "refundTitle": "Hoàn tiền",
+          "refundAsk": "Hoàn {sum} cho khách",
+          "refundGo": "Hoàn tiền",
+          "pos": "Cửa hàng chính",
+          "addCustomer": "Thêm khách hàng",
+          "quantity": "Số lượng",
+          "pay": "Thanh toán",
+          "mustPay": "Tổng khách phải trả",
+          "newCustomer": "Thêm khách hàng",
+          "stock": "Tồn: {count}",
+          "ordersOf": "{count} đơn hàng",
+          "paymentBadge": {
+            "pending": "Chưa thanh toán",
+            "paid": "Đã thanh toán",
+            "refunded": "Đã hoàn tiền"
+          },
+          "stage": {
+            "new": "Chờ duyệt",
+            "approved": "Chưa xử lý",
+            "sent": "Đã hoàn thành",
+            "cancelled": "Đã hủy",
+            "refunded": "Đã hoàn tiền"
+          },
+          "money": "{sum}₫",
+          "shipping": "Phí giao hàng",
+          "oneLess": "Bớt một",
+          "oneMore": "Thêm một",
+          "hello": "Xin chào,",
+          "bell": "Thông báo",
+          "seeMore": "Xem chi tiết",
+          "hideSum": "Ẩn số tiền",
+          "showSum": "Hiện số tiền",
+          "toProcess": "Chờ xử lý",
+          "listOrders": "Danh sách đơn hàng",
+          "drafts": "Danh sách đơn nháp",
+          "returns": "Trả hàng",
+          "shipments": "Quản lý vận đơn",
+          "scan": "Quét đóng gói",
+          "promo": "Khuyến mại",
+          "settings": "Cấu hình",
+          "searchHint": "Nhập tên, số điện thoại, mã đơn",
+          "searchRecords": "Tìm kiếm",
+          "tabUnsent": "Chưa xử lý giao hàng",
+          "sort": "Đổi thứ tự",
+          "filter": "Bộ lọc",
+          "barcode": "Quét mã vạch",
+          "noMatch": "Không tìm thấy",
+          "done": "Đã hoàn thành",
+          "unsent": "Chưa xử lý",
+          "unpaidBadge": "Chưa thanh toán",
+          "unapproved": "Chờ duyệt",
+          "menu": "Thao tác khác",
+          "copy": "Sao chép mã",
+          "message": "Nhắn tin",
+          "call": "Gọi điện",
+          "goodsOpen": "Chưa giao hàng ({count})",
+          "goodsGiven": "Đã giao hàng ({count})",
+          "goodsTotal": "Tổng tiền hàng ({count})",
+          "grand": "Thành tiền",
+          "owed": "Khách còn phải trả",
+          "change": "Tiền thừa trả khách",
+          "sku": "SKU: {sku}",
+          "chooseProduct": "Chọn sản phẩm",
+          "discount": "Giảm giá",
+          "hold": "Lưu tạm",
+          "contact": "Thông tin liên hệ"
+        },
+        "refusals": {
+          "SAPO_INPUT_INVALID": "Thông tin nhập chưa đúng. Hãy kiểm tra lại các ô.",
+          "SAPO_PROFILE_MISSING": "Không có người này.",
+          "SAPO_VARIANT_MISSING": "Không còn mẫu hàng này.",
+          "SAPO_ORDER_MISSING": "Không tìm thấy đơn hàng này.",
+          "SAPO_ORDER_CANCELLED": "Đơn hàng này đã bị hủy.",
+          "SAPO_STOCK_SHORT": "Không còn đủ hàng trong kho.",
+          "SAPO_PAID_ORDER_MISSING": "Đơn hàng này chưa được thanh toán nên không hoàn tiền được.",
+          "SAPO_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Hãy mở lại từ ứng dụng."
+        }
       }
     },
     "sides": {

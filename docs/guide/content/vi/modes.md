@@ -20,4 +20,4 @@ curl -H "Authorization: Bearer $TOKEN" -X PUT http://127.0.0.1:4901/_sim/mode/me
 
 - `errorKind`: `before` (mặc định) trả 500 mà không xử lý; `after` xử lý xong rồi mới trả 500. Dùng `after` để thử việc ứng dụng gọi lại một thao tác đã xảy ra.
 - `times`: từ 1 đến 1000, số lần dùng chế độ rồi quay về `normal`. Bỏ qua thì giữ mãi.
-- `expired`: với Meta, Google, TikTok và Zalo, giả lập huỷ token ngay rồi về `normal`; token cũ bị từ chối, ứng dụng phải làm mới hoặc đăng nhập lại. Page token mẫu của Meta cũng bị huỷ cho đến khi bạn reset. Với SePay và Telegram, chế độ giữ nguyên `expired` cho đến khi bạn đổi (`times` không có tác dụng); ở Telegram, mọi lời gọi có token khi đó nhận 401.
+- `expired`: với Meta, Google, TikTok và Zalo, giả lập huỷ token ngay rồi về `normal`; token cũ bị từ chối, ứng dụng phải làm mới hoặc đăng nhập lại. Page token mẫu của Meta cũng bị huỷ cho đến khi bạn reset. Với SePay và Telegram, chế độ giữ nguyên `expired` cho đến khi bạn đổi (`times` không có tác dụng); ở Telegram, mọi lời gọi có token khi đó nhận 401. Ở Haravan, token đã cấp cho app hết hạn; Sapo không có token hết hạn.

@@ -19,6 +19,17 @@ import { KiotVietMenu } from "@/components/composites/KiotVietMenu"
 import { KiotVietOverview } from "@/components/composites/KiotVietOverview"
 import { KiotVietRecord } from "@/components/frames/KiotVietRecord"
 import { KiotVietSale } from "@/components/frames/KiotVietSale"
+import { HaravanDialog } from "@/components/composites/HaravanDialog"
+import { HaravanForm } from "@/components/composites/HaravanForm"
+import { HaravanList } from "@/components/composites/HaravanList"
+import { HaravanRecord } from "@/components/composites/HaravanRecord"
+import { SapoDialog } from "@/components/composites/SapoDialog"
+import { SapoForm } from "@/components/composites/SapoForm"
+import { SapoHome } from "@/components/composites/SapoHome"
+import { SapoHubMore, SapoHubOrders } from "@/components/composites/SapoHub"
+import { SapoList } from "@/components/composites/SapoList"
+import { SapoPos } from "@/components/composites/SapoPos"
+import { SapoRecord } from "@/components/composites/SapoRecord"
 import { BookingDialog } from "@/components/composites/BookingDialog"
 import { BookingForm } from "@/components/composites/BookingForm"
 import { BookingGuest } from "@/components/composites/BookingGuest"
@@ -42,6 +53,25 @@ import "./dynamics.fragment.css"
 
 /** The vendor's own look of each desk that has one; without one the shared desk is drawn. */
 export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
+    haravan: {
+        frame: "window",
+        screens: {
+            list: HaravanList,
+            record: HaravanRecord,
+            form: HaravanForm,
+            dialog: HaravanDialog,
+            empty: HaravanList,
+        },
+        asksFirst: (job) => ["confirm", "payment", "ship", "cancel", "refund"].includes(job.id),
+    },
+    sapo: {
+        frame: "phone",
+        screens: { list: SapoList, record: SapoRecord, form: SapoForm, dialog: SapoDialog, empty: SapoList },
+        pages: { overview: SapoHome, orders: SapoHubOrders, more: SapoHubMore, pos: SapoPos },
+        start: "overview",
+        motion: "push",
+        asksFirst: (job) => ["payment", "cancel", "refund"].includes(job.id),
+    },
     kiotviet: {
         frame: "phone",
         screens: {

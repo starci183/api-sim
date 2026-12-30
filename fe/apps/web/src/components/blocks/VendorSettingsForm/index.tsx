@@ -5,7 +5,7 @@ import type { ReactElement } from "react"
 import { useCopy } from "@/hooks/reuseables"
 import { useAccountCard, useIsVendorDown, useSetupEditor, useSetupRows, useShops, useVendorView } from "@/hooks/sim"
 import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
-import type { VendorId } from "@/modules/config"
+import { callAddressOf, type VendorId } from "@/modules/config"
 import { VendorSettingsFormBase } from "./component"
 
 /** The vendor that is set up. */
@@ -54,7 +54,8 @@ export const VendorSettingsForm = (props: VendorSettingsFormProps): ReactElement
             }}
             on={{
                 press: (id) => {
-                    if (!setup.press(id) && view !== undefined) void clipboard.copy(view.origin)
+                    if (!setup.press(id) && view !== undefined)
+                        void clipboard.copy(callAddressOf(props.vendor, shop?.id, view.origin))
                 },
                 toggle: setup.toggle,
                 pick: (_, choice) => chooseAccount(choice === "" ? null : choice),

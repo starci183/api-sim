@@ -20,6 +20,8 @@ export const APP_ROUTES = {
     google: "/google",
     tiktok: "/tiktok",
     zalo: "/zalo",
+    haravan: "/haravan",
+    sapo: "/sapo",
     telegram: "/telegram",
     kiotviet: "/kiotviet",
     agoda: "/agoda",
@@ -38,6 +40,8 @@ const VENDOR_SIGN_IN_ROUTES: Readonly<Record<string, VendorId>> = {
     "/meta/login": "meta",
     "/tiktok/authorize": "tiktok",
     "/zalo/permission": "zalo",
+    "/haravan/permission": "haravan",
+    "/sapo/permission": "sapo",
 }
 
 /** True for the pages that send nobody to choose a profile first, besides the front door. */
@@ -71,6 +75,8 @@ const WITH_PREVIEW: ReadonlySet<VendorId> = new Set([
     "dynamics365",
     "booking",
     "kiotviet",
+    "haravan",
+    "sapo",
     "agoda",
     "misa",
     "trip",

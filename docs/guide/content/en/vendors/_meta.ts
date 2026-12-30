@@ -14,5 +14,7 @@ export default {
     ezcloud: "ezCloud",
     ipos: "iPOS.vn",
     kiotviet: "KiotViet",
+    haravan: "Haravan",
+    sapo: "Sapo",
     dynamics365: "Dynamics 365",
 }

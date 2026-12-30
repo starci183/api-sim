@@ -30,7 +30,6 @@ export const WebhookNotice = (props: WebhookNoticeProps): ReactElement => {
     return (
         <WebhookNoticeBase
             props={{
-                // Google sends to the address the app gives when it starts watching
                 isShown:
                     props.vendor !== "google" &&
                     !VENDORS[props.vendor].registersWebhooksByCall &&

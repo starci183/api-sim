@@ -30,6 +30,8 @@ export const VENDOR_IDS = [
     "trip",
     "ezcloud",
     "kiotviet",
+    "haravan",
+    "sapo",
     "sepay",
     "ipos",
     "misa",
@@ -57,6 +59,8 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     traveloka: { name: "Traveloka", company: "Traveloka", group: "travel" },
     trip: { name: "Trip.com", company: "Trip.com", group: "travel" },
     kiotviet: { name: "KiotViet", company: "KiotViet", group: "sales", registersWebhooksByCall: true },
+    haravan: { name: "Haravan", company: "Haravan", group: "sales" },
+    sapo: { name: "Sapo", company: "Sapo", group: "sales", registersWebhooksByCall: true },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
     ipos: { name: "iPOS.vn", company: "iPOS.vn", group: "sales", keysOnly: true },
     ezcloud: { name: "ezCloud", company: "ezCloud", group: "travel", keysOnly: true },
@@ -119,3 +123,7 @@ export const EMAIL_ENDING = "@example.test"
 
 /** The number the server stores: `84` first and digits only, with a leading 0 or +84 read the same way. */
 export const toStoredPhone = (typed: string): string => typed.replaceAll(/[\s.+-]/g, "").replace(/^0/, "84")
+
+/** The base address the app of one shop calls. Sapo gives every shop a host of its own: here the shop's id stands after the vendor's address. */
+export const callAddressOf = (vendor: VendorId, shopId: string | undefined, origin: string): string =>
+    vendor === "sapo" && shopId !== undefined ? `${origin}/${shopId}` : origin

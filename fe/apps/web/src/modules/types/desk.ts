@@ -5,6 +5,8 @@ import type { TravelokaDeskData } from "./desk-traveloka"
 import type { TripDeskData } from "./desk-trip"
 import type { MisaStateData } from "./desk-misa"
 import type { KiotVietStateData, KiotVietWords } from "./desk-kiotviet"
+import type { HaravanStateData } from "./desk-haravan"
+import type { SapoStateData } from "./desk-sapo"
 import type { BadgeTone } from "@starci/grammar/common"
 import type { SimulationActionBody } from "./action"
 import type { LogFact } from "./log"
@@ -72,6 +74,8 @@ export interface DeskData {
         | TravelokaDeskState
         | MisaDeskState
         | KiotVietDeskState
+        | HaravanDeskState
+        | SapoDeskState
         | null
     readonly title: string
     readonly organization: string
@@ -134,4 +138,20 @@ export interface KiotVietDeskState {
     readonly vendor: "kiotviet"
     readonly data: KiotVietStateData
     readonly words: KiotVietWords
+}
+
+/** The parsed records of Haravan. */
+export interface HaravanDeskState {
+    readonly vendor: "haravan"
+    readonly data: HaravanStateData
+    /** The words of the app itself, from the reader's `app` messages. */
+    readonly say: DeskWords
+}
+
+/** The parsed records of Sapo. */
+export interface SapoDeskState {
+    readonly vendor: "sapo"
+    readonly data: SapoStateData
+    /** The words of the app itself, from the reader's `app` messages. */
+    readonly say: DeskWords
 }

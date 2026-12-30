@@ -22,6 +22,8 @@ import { TIKTOK_SCENARIOS } from "@modules/domain/tiktok"
 import { TRAVELOKA_SCENARIOS } from "@modules/domain/traveloka"
 import { TRIP_SCENARIOS } from "@modules/domain/trip"
 import { KIOTVIET_SCENARIOS } from "@modules/domain/kiotviet"
+import { HARAVAN_SCENARIOS } from "@modules/domain/haravan"
+import { SAPO_SCENARIOS } from "@modules/domain/sapo"
 import { ZALO_SCENARIOS } from "@modules/domain/zalo"
 import type { VerifyAccessToken } from "@modules/integrations/passport"
 
@@ -56,6 +58,8 @@ export const domainModules = (
             TRIP_SCENARIOS,
             TRAVELOKA_SCENARIOS,
             KIOTVIET_SCENARIOS,
+            HARAVAN_SCENARIOS,
+            SAPO_SCENARIOS,
             CROSS_VENDOR_SCENARIOS,
         ],
     }),

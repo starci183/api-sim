@@ -49,7 +49,11 @@ const CAN_BE_CHOSEN: ReadonlyMap<string, (item: Item, above: Found["above"], val
                 textIn(button, "type").startsWith("oa.query.") && isOwnChat(above, values),
             // KiotViet: a cancelled invoice stays cancelled, and only a draft or a travelling order can be completed
             invoices: (invoice: Item) => invoice.status !== 2,
-            orders: (order: Item) => order.status === 1 || order.status === 2,
+            // KiotViet counts the states of an order; at Haravan and Sapo nothing more is done to a cancelled one
+            orders: (order: Item) =>
+                typeof order.status === "number"
+                    ? order.status === 1 || order.status === 2
+                    : (order.cancelled_at ?? order.cancelled_on ?? null) === null,
             // the private chat of a person is what an open choice means
             "bots.chats": (chat: Item) => chat.type === "group",
             "bots.chats.messages": (message: Item) => message.service === null,
@@ -82,11 +86,14 @@ const walk = (state: unknown, source: string): ReadonlyArray<Found> => {
     )
 }
 
+/** The id of a thing: a text, or the number a vendor counts its records with. */
+const idOf = (item: Item): string => (typeof item.id === "number" ? String(item.id) : textIn(item, "id"))
+
 /** A thing with an id, or a plain text such as a scope or the title of a tab. */
 const optionOf = (value: unknown): ActionOption | undefined => {
     if (typeof value === "string") return { value, name: value, profileId: "", at: "", item: {} }
-    if (!isItem(value) || textIn(value, "id") === "") return undefined
-    const id = textIn(value, "id")
+    if (!isItem(value) || idOf(value) === "") return undefined
+    const id = idOf(value)
     const account = [textIn(value, "bank"), textIn(value, "accountNumber")].filter((each) => each !== "").join(" ")
     const name = NAME_KEYS.map((key) => textIn(value, key)).find((each) => each !== "")
     return {

@@ -2,6 +2,8 @@ import "server-only"
 import type { PreviewFilling, PreviewScreenId, VendorCalls } from "@/modules/types"
 import { readAgodaPreview } from "./agoda"
 import { readBookingGuestPreview, readBookingPreview } from "./booking"
+import { readHaravanPreview } from "./haravan"
+import { readSapoPreview } from "./sapo"
 import { readDynamicsPreview } from "./dynamics365"
 import { readTelegramPreview } from "./telegram"
 import { readMisaPreview } from "./misa"
@@ -24,6 +26,8 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     "sepay-shop": readSepayShopPreview,
     google: () => readWatchedPreview("google"),
     tiktok: () => readWatchedPreview("tiktok"),
+    haravan: readHaravanPreview,
+    sapo: readSapoPreview,
     dynamics365: readDynamicsPreview,
     agoda: readAgodaPreview,
     booking: readBookingPreview,
@@ -48,6 +52,8 @@ export const readVendorCalls = async (): Promise<VendorCalls> => ({
     dynamics365: (await readPreview("dynamics365")).calls,
     booking: (await readPreview("booking")).calls,
     kiotviet: (await readPreview("kiotviet")).calls,
+    haravan: (await readPreview("haravan")).calls,
+    sapo: (await readPreview("sapo")).calls,
     agoda: (await readPreview("agoda")).calls,
     misa: (await readPreview("misa")).calls,
     trip: (await readPreview("trip")).calls,

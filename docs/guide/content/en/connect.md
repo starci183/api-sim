@@ -58,6 +58,10 @@ The answer is an object: the keys are real addresses, the values are simulator a
 | `https://developer.misa.vn`                            | `http://127.0.0.1:4921` | `https://misa.api-sim.starci.org`     |
 | `https://public.kiotapi.com` | `http://127.0.0.1:4917` | `https://kiotviet.api-sim.starci.org` |
 | `https://id.kiotviet.vn` | `http://127.0.0.1:4917` | `https://kiotviet.api-sim.starci.org` |
+| `https://apis.haravan.com` | `http://127.0.0.1:4918` | `https://haravan.api-sim.starci.org` |
+| `https://accounts.haravan.com` | `http://127.0.0.1:4918` | `https://haravan.api-sim.starci.org` |
+| `https://webhook.haravan.com` | `http://127.0.0.1:4918` | `https://haravan.api-sim.starci.org` |
+| `https://<store>.mysapo.net` | `http://127.0.0.1:4919/<shop id>` | `https://sapo.api-sim.starci.org/<shop id>` |
 | `https://login.microsoftonline.com`                    | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
 | `https://<org>.crm.dynamics.com`                       | `http://127.0.0.1:4920` | `https://dynamics365.api-sim.starci.org` |
 

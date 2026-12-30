@@ -93,7 +93,15 @@ const wordsIn = (value: unknown): Array<string> => {
  * What every shop has from the start, since no app can make it: the lead form with the kind of its Page, the approved
  * templates, the rooms of a hotel, and the branch, the seller and the goods of a shop system.
  */
-const EQUIPMENT: Readonly<Record<string, number>> = { meta: 2, zalo: 3, trip: 2, traveloka: 4, kiotviet: 9 }
+const EQUIPMENT: Readonly<Record<string, number>> = {
+    meta: 2,
+    zalo: 3,
+    trip: 2,
+    traveloka: 4,
+    kiotviet: 9,
+    haravan: 12,
+    sapo: 15,
+}
 
 afterEach(stopSimulations)
 

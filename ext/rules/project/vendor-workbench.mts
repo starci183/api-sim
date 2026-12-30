@@ -281,6 +281,22 @@ const VENDORS = [
         count: 9,
     },
     {
+        id: "haravan",
+        actions: "haravan-action.policy.ts",
+        list: "HARAVAN_ACTIONS",
+        seedFile: "haravan-seed.policy.ts",
+        seed: "haravanSeed",
+        count: 11,
+    },
+    {
+        id: "sapo",
+        actions: "sapo-action.policy.ts",
+        list: "SAPO_ACTIONS",
+        seedFile: "sapo-seed.policy.ts",
+        seed: "sapoSeed",
+        count: 11,
+    },
+    {
         id: "dynamics365",
         actions: "dynamics365-action.policy.ts",
         list: "DYNAMICS_ACTIONS",
@@ -432,6 +448,8 @@ const EMPTY_LISTS = { signInRequests: [], publishes: [], grants: [], templateMes
 const NEEDS_THE_APP = new Set([
     "meta.sign-in",
     "google.sign-in",
+    "haravan.sign-in",
+    "sapo.sign-in",
     "tiktok.sign-in",
     "tiktok.publish-finish",
     "tiktok.revoke",
@@ -468,6 +486,11 @@ const afterwards =
 const unanswered = ({ bookings }: Record<string, unknown>): object => ({
     bookings: (bookings as ReadonlyArray<{ readonly status: string }>).filter(({ status }) => status === "Pending"),
 })
+/** What the person has done before a refund: it gives back the money of a paid order. */
+const paidOrders = (state: Record<string, unknown>): Record<string, unknown> => {
+    const orders = state.orders as ReadonlyArray<object>
+    return { ...state, orders: orders.map((order) => ({ ...order, financial_status: "paid" })) }
+}
 type Before = (state: Record<string, unknown>) => Record<string, unknown> | Promise<Record<string, unknown>>
 const BEFORE: ReadonlyMap<string, Before> = new Map<string, Before>([
     ["booking.approve-reply", repliedReviews],
@@ -477,6 +500,8 @@ const BEFORE: ReadonlyMap<string, Before> = new Map<string, Before>([
     ["traveloka.change", afterwards("traveloka.book")],
     ["traveloka.cancel", afterwards("traveloka.book")],
     ["traveloka.repeat", afterwards("traveloka.book")],
+    ["haravan.refund", paidOrders],
+    ["sapo.refund", paidOrders],
 ])
 for (const [id, entry] of real) {
     await test(`${id}: every id field offers what the vendor holds, and no example sentence is ever filled in`, () => {

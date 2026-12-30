@@ -596,6 +596,24 @@
     },
     "vendor/kiotviet-app-empty": {
       "status": "drafted"
+    },
+    "vendor/workbench-haravan": {
+      "status": "drafted"
+    },
+    "vendor/workbench-sapo": {
+      "status": "drafted"
+    },
+    "vendor/workbench-sapo-settings": {
+      "status": "drafted"
+    },
+    "vendor/preview-haravan": {
+      "status": "drafted"
+    },
+    "vendor/preview-sapo": {
+      "status": "drafted"
+    },
+    "vendor/preview-haravan-mobile": {
+      "status": "drafted"
     }
   }
 }

@@ -24,6 +24,8 @@ import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modul
 import { TRAVELOKA_ERROR_KINDS, TRAVELOKA_MESSAGES, TRAVELOKA_VENDOR } from "@modules/domain/traveloka"
 import { TRIP_ERROR_KINDS, TRIP_MESSAGES, TRIP_VENDOR } from "@modules/domain/trip"
 import { KIOTVIET_ERROR_KINDS, KIOTVIET_MESSAGES, KIOTVIET_VENDOR } from "@modules/domain/kiotviet"
+import { HARAVAN_ERROR_KINDS, HARAVAN_MESSAGES, HARAVAN_VENDOR } from "@modules/domain/haravan"
+import { SAPO_ERROR_KINDS, SAPO_MESSAGES, SAPO_VENDOR } from "@modules/domain/sapo"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
 import { AGODA_ERROR_KINDS, AGODA_MESSAGES, AGODA_VENDOR } from "@modules/domain/agoda"
 import { BOOKING_ERROR_KINDS, BOOKING_MESSAGES, BOOKING_VENDOR } from "@modules/domain/booking"
@@ -44,6 +46,8 @@ const VENDORS = [
     ZALO_VENDOR,
     TELEGRAM_VENDOR,
     KIOTVIET_VENDOR,
+    HARAVAN_VENDOR,
+    SAPO_VENDOR,
     AGODA_VENDOR,
     MISA_VENDOR,
     EZCLOUD_VENDOR,
@@ -52,6 +56,44 @@ const VENDORS = [
     DYNAMICS365_VENDOR,
     TRIP_VENDOR,
     TRAVELOKA_VENDOR,
+]
+
+/** The messages of every vendor that has some of its own. */
+const VENDOR_MESSAGES = [
+    SEPAY_MESSAGES,
+    META_MESSAGES,
+    TIKTOK_MESSAGES,
+    GOOGLE_MESSAGES,
+    ZALO_MESSAGES,
+    TELEGRAM_MESSAGES,
+    KIOTVIET_MESSAGES,
+    HARAVAN_MESSAGES,
+    SAPO_MESSAGES,
+    AGODA_MESSAGES,
+    TRIP_MESSAGES,
+    TRAVELOKA_MESSAGES,
+    BOOKING_MESSAGES,
+    MISA_MESSAGES,
+    DYNAMICS365_MESSAGES,
+]
+
+/** The error kinds of every vendor that has some of its own. */
+const VENDOR_ERROR_KINDS = [
+    SEPAY_ERROR_KINDS,
+    META_ERROR_KINDS,
+    TIKTOK_ERROR_KINDS,
+    GOOGLE_ERROR_KINDS,
+    ZALO_ERROR_KINDS,
+    TELEGRAM_ERROR_KINDS,
+    KIOTVIET_ERROR_KINDS,
+    HARAVAN_ERROR_KINDS,
+    SAPO_ERROR_KINDS,
+    AGODA_ERROR_KINDS,
+    TRIP_ERROR_KINDS,
+    TRAVELOKA_ERROR_KINDS,
+    BOOKING_ERROR_KINDS,
+    MISA_ERROR_KINDS,
+    DYNAMICS365_ERROR_KINDS,
 ]
 
 /**
@@ -73,20 +115,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             HTTP_SECURITY_MESSAGES,
             IDENTITY_MESSAGES,
             SIMULATION_MESSAGES,
-            // One per vendor, in the order of `VENDORS`.
-            SEPAY_MESSAGES,
-            META_MESSAGES,
-            TIKTOK_MESSAGES,
-            GOOGLE_MESSAGES,
-            ZALO_MESSAGES,
-            TELEGRAM_MESSAGES,
-            KIOTVIET_MESSAGES,
-            AGODA_MESSAGES,
-            TRIP_MESSAGES,
-            TRAVELOKA_MESSAGES,
-            BOOKING_MESSAGES,
-            MISA_MESSAGES,
-            DYNAMICS365_MESSAGES,
+            ...VENDOR_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
             SCENARIOS_MESSAGES,
@@ -102,19 +131,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             IDENTITY_ERROR_KINDS,
             PASSPORT_ERROR_KINDS,
             SIMULATION_ERROR_KINDS,
-            SEPAY_ERROR_KINDS,
-            META_ERROR_KINDS,
-            TIKTOK_ERROR_KINDS,
-            GOOGLE_ERROR_KINDS,
-            ZALO_ERROR_KINDS,
-            TELEGRAM_ERROR_KINDS,
-            KIOTVIET_ERROR_KINDS,
-            AGODA_ERROR_KINDS,
-            TRIP_ERROR_KINDS,
-            TRAVELOKA_ERROR_KINDS,
-            BOOKING_ERROR_KINDS,
-            MISA_ERROR_KINDS,
-            DYNAMICS365_ERROR_KINDS,
+            ...VENDOR_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
             SCENARIOS_ERROR_KINDS,

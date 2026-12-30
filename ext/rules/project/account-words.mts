@@ -71,7 +71,7 @@ const keys = readdirSync(DOMAIN).flatMap((folder) =>
     keysIn(
         folder,
         readdirSync(path.join(DOMAIN, folder))
-            .filter((name) => /\.policy\.ts$/.test(name))
+            .filter((name) => /\.(?:policy|templates)\.ts$/.test(name))
             .map((name) => readFileSync(path.join(DOMAIN, folder, name), "utf8")),
     ),
 )

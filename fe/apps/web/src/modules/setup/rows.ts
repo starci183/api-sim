@@ -1,7 +1,8 @@
 import {
+    callAddressOf,
     PROFILE_FIELD_KINDS,
-    shopPictureUrl,
     VENDORS,
+    shopPictureUrl,
     type ProfileFieldName,
     type SetupSection,
     type VendorId,
@@ -143,8 +144,13 @@ const webhookRows = (words: SetupWords, view: SimulationVendorView): ReadonlyArr
 }
 
 /** Where the app calls the vendor and where the vendor calls the app; a vendor of which only keys are kept has neither. */
-const reachRows = (words: SetupWords, view: SimulationVendorView): ReadonlyArray<SetupRow> => [
-    { id: setupRowId.address, title: words.t("address"), value: view.origin, command: words.t("copy") },
+const reachRows = (words: SetupWords, shop: Shop, view: SimulationVendorView): ReadonlyArray<SetupRow> => [
+    {
+        id: setupRowId.address,
+        title: words.t("address"),
+        value: callAddressOf(words.vendor, shop.id, view.origin),
+        command: words.t("copy"),
+    },
     ...webhookRows(words, view),
 ]
 
@@ -154,7 +160,7 @@ export const appGroup = (words: SetupWords, shop: Shop, view: SimulationVendorVi
     title: words.t("sections.app"),
     rows: [
         ...accountRows(words, shop, view),
-        ...(VENDORS[words.vendor].keysOnly ? [] : reachRows(words, view)),
+        ...(VENDORS[words.vendor].keysOnly ? [] : reachRows(words, shop, view)),
         ...shownSettingFields(view).map((field) => settingRow(words, field, view.settings.values[field.key] ?? "")),
     ],
 })

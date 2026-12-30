@@ -37,6 +37,8 @@ export interface LogRowView {
         | "ezcloud"
         | "ipos"
         | "agoda"
+        | "haravan"
+        | "sapo"
         | "kiotviet"
         | "booking"
         | "traveloka"

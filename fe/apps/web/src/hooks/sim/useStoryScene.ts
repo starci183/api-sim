@@ -21,6 +21,8 @@ const MAIN_SCREENS: Readonly<Record<VendorId, PreviewScreenId | null>> = {
     dynamics365: "dynamics365",
     booking: "booking",
     kiotviet: "kiotviet",
+    haravan: "haravan",
+    sapo: "sapo",
     agoda: "agoda",
     misa: "misa",
     trip: "trip",

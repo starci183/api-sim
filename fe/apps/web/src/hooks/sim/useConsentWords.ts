@@ -47,6 +47,13 @@ type ConsentWord =
 /** The words of a permission page: one text for each part, and the steps that mend a request nobody can answer. */
 export type ConsentWords = Readonly<Record<ConsentWord, string>> & { readonly fixes: ReadonlyArray<string> }
 
+/** The question of a vendor whose page grants a business. */
+const QUESTION_OF: Readonly<Partial<Record<ConsentVendorId, "questionAccount" | "questionShop">>> = {
+    zalo: "questionAccount",
+    haravan: "questionShop",
+    sapo: "questionShop",
+}
+
 /** The words of one vendor's permission page, those of the dialog that makes a person among them. */
 export const useConsentWords = (vendor: ConsentVendorId): ConsentWords => {
     const t = useTranslations("app.consent")
@@ -54,17 +61,18 @@ export const useConsentWords = (vendor: ConsentVendorId): ConsentWords => {
     const brand = useTranslations("app.landing")("brand")
     const name = VENDORS[vendor].name
     const facts = CONSENT_VENDORS[vendor]
+    const isShop = vendor === "haravan" || vendor === "sapo"
     return {
         brand,
         eyebrow: t("eyebrow", { vendor: name }),
-        question: t(vendor === "zalo" ? "questionAccount" : "question"),
+        question: t(QUESTION_OF[vendor] ?? "question"),
         questionPick: t("questionPick"),
         playing: t("playing"),
         change: t("change"),
         people: t("people"),
         create: t("create"),
         pagesTitle: t("pagesTitle"),
-        accountTitle: t("accountTitle"),
+        accountTitle: t(isShop ? "shopTitle" : "accountTitle"),
         grantsTitle: t("grantsTitle"),
         offline: t("offline"),
         offlineParameter: t("offlineParameter"),
