@@ -63,6 +63,7 @@ export type {
 export type {
     CastPerson,
     NamedCall,
+    PreviewDesk,
     PreviewFilling,
     PreviewScreenId,
     PreviewScreens,

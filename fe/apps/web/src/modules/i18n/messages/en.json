@@ -2145,17 +2145,18 @@
       "emptyHint": "Do something on the phone and the result appears here.",
       "chosen": "The chosen line",
       "replay": "Send again",
+      "awaiting": "Waiting for your app to answer",
       "content": "See the content",
       "close": "Close",
       "failed": "This was not done",
       "openTraffic": "App side",
-      "awaiting": "Waiting for your app to answer",
       "enlarge": "Enlarge",
       "reduce": "Reduce",
       "openDesk": "People and jobs",
       "shape": "Screen size",
       "desktop": "Desktop",
-      "phone": "Phone"
+      "phone": "Phone",
+      "openJobs": "Other jobs"
     },
     "quick": {
       "zalo": {
@@ -2368,6 +2369,12 @@
           "apiKeySecret": {
             "title": "API Key Secret",
             "refusal": "An API Key Secret has 8 to 64 characters and no space."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Organization name",
+            "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter."
           }
         }
       },

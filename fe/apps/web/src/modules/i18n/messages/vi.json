@@ -2145,17 +2145,18 @@
       "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
       "chosen": "Dòng đang chọn",
       "replay": "Gửi lại",
+      "awaiting": "Chờ app trả lời",
       "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
       "openTraffic": "Phía app",
-      "awaiting": "Chờ app trả lời",
       "enlarge": "Phóng to",
       "reduce": "Thu nhỏ",
       "openDesk": "Vai và việc",
       "shape": "Kiểu màn hình",
       "desktop": "Máy tính",
-      "phone": "Điện thoại"
+      "phone": "Điện thoại",
+      "openJobs": "Việc khác"
     },
     "quick": {
       "zalo": {
@@ -2368,6 +2369,12 @@
           "apiKeySecret": {
             "title": "API Key Secret",
             "refusal": "API Key Secret gồm 8 đến 64 ký tự, không có khoảng trắng."
+          }
+        },
+        "dynamics365": {
+          "organization": {
+            "title": "Tên tổ chức",
+            "refusal": "Tên tổ chức dài 3 đến 40 chữ thường và chữ số, ký tự đầu là chữ."
           }
         }
       },

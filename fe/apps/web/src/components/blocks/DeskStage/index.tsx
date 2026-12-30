@@ -13,13 +13,19 @@ import { DESK_SKINS } from "./skins"
 const BATTERY = 82
 
 /** The vendor whose own look stands there. */
-type DeskStageProps = { readonly vendor: VendorId; readonly start?: string | undefined }
+type DeskStageProps = {
+    readonly vendor: VendorId
+    readonly start?: string | undefined
+    /** True where the screen follows the played customer. */
+    readonly usesPlayed?: boolean | undefined
+}
 
 /** A vendor's desk in its own look, when it has one. */
 export const DeskStage = (props: DeskStageProps): ReactElement => {
     const t = useTranslations("workbench.desk")
     const skin = DESK_SKINS[props.vendor]
-    useDeskReader(skin)
+    const reader = props.usesPlayed === true ? "played" : "staff"
+    useDeskReader(skin === undefined ? undefined : reader)
     const isPhone = useIsPhone()
     const isMobile = useDeskShapeStore((state) => state.mobile[props.vendor] === true)
     const chosen = isMobile || skin?.frame === "phone" ? "phone" : "window"

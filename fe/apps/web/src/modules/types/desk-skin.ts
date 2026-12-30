@@ -79,11 +79,6 @@ export interface DeskSkinProps {
 
 /** How a vendor's own app draws its desk. */
 export interface DeskSkin {
-    /**
-     * True when the screens are a customer's and read `playedId`. Without it the reader is the shop's own staff: no row
-     * of customers stands over the window and the top bar names no played person.
-     */
-    readonly usesPlayed?: boolean
     /** `phone`: the iPhone, 390 by 780. `window`: a browser window, 1024 by 720 in the page and 1280 by 800 opened. */
     readonly frame: "phone" | "window"
     readonly screens: Readonly<Record<DeskSkinScreen, (props: DeskSkinProps) => ReactElement | null>>
