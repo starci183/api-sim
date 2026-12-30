@@ -42,13 +42,13 @@ const ruleOf = (field: string, message: (key: string) => string) => {
 /** The least length the server takes for a secret of an account. */
 const SECRET_MIN = 8
 
-/** Whether a typed value holds the vendor's own rule. */
-const holdsOwnRule = (own: SetupOwnRule, typed: string): boolean => {
-    // an untouched box of a secret is left as it is
-    if (own.isSecret && typed === "") return true
-    if (own.isSecret && typed.length < SECRET_MIN) return false
-    return new RegExp(own.pattern).test(typed)
-}
+/** The rule a vendor declares. The box of a secret may be left as it is: empty. */
+const ownValue = (own: SetupOwnRule, short: string) =>
+    z
+        .string()
+        .trim()
+        .refine((typed) => !own.isSecret || typed === "" || typed.length >= SECRET_MIN, short)
+        .refine((typed) => (own.isSecret && typed === "") || new RegExp(own.pattern).test(typed), own.message)
 
 /** The form of the small dialog that changes one value of a tab. */
 export const useSetupFieldForm = (
@@ -61,13 +61,7 @@ export const useSetupFieldForm = (
         () =>
             z
                 .object({
-                    value:
-                        own === undefined
-                            ? ruleOf(field, t)
-                            : z
-                                  .string()
-                                  .trim()
-                                  .refine((typed) => holdsOwnRule(own, typed), own.message),
+                    value: own === undefined ? ruleOf(field, t) : ownValue(own, t("secretShort")),
                     number: z.string(),
                     holder: z.string().max(SHOP_LIMITS.holder, t("long")),
                 })

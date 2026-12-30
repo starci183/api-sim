@@ -1904,7 +1904,8 @@
         "pictureSize": "Ảnh nặng quá 1 MB.",
         "identityTaken": "Cửa hàng khác đã dùng giá trị này. Mỗi cửa hàng cần một giá trị riêng.",
         "pictureSmall": "Ảnh nhỏ quá: mỗi cạnh cần ít nhất 16 điểm ảnh.",
-        "pictureLarge": "Ảnh lớn quá: mỗi cạnh tối đa 4096 điểm ảnh."
+        "pictureLarge": "Ảnh lớn quá: mỗi cạnh tối đa 4096 điểm ảnh.",
+        "secretShort": "Cần ít nhất 8 ký tự."
       },
       "shows": {
         "name": "Tên",

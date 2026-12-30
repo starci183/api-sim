@@ -1904,7 +1904,8 @@
         "pictureSize": "The picture is heavier than 1 MB.",
         "identityTaken": "Another shop already has this value. Each shop needs its own.",
         "pictureSmall": "The picture is too small: each side needs at least 16 pixels.",
-        "pictureLarge": "The picture is too large: each side may be at most 4096 pixels."
+        "pictureLarge": "The picture is too large: each side may be at most 4096 pixels.",
+        "secretShort": "At least 8 characters."
       },
       "shows": {
         "name": "Name",
