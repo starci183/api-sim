@@ -20,31 +20,6 @@ shapes:
     title: Settings
     has: [tabs, settings]
     loading: false
-  haravan:
-    title: Haravan settings
-    has: [tabs, settings]
-    loading: false
-    at: /haravan
-  kiotviet:
-    title: KiotViet settings
-    has: [tabs, settings]
-    loading: false
-    at: /kiotviet
-  sapo:
-    title: Sapo settings
-    has: [tabs, settings]
-    loading: false
-    at: /sapo
-  traveloka:
-    title: Traveloka settings
-    has: [tabs, settings]
-    loading: false
-    at: /traveloka
-  trip:
-    title: Trip.com settings
-    has: [tabs, settings]
-    loading: false
-    at: /trip
 considered: []
 views:
   meta-page:
@@ -178,6 +153,121 @@ views:
     title: Dynamics 365 settings
     at: /dynamics365
     purpose: Developers configure a store's Dynamics 365 account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  haravan-page:
+    title: Haravan settings
+    at: /haravan
+    purpose: Developers configure a store's Haravan account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  kiotviet-page:
+    title: KiotViet settings
+    at: /kiotviet
+    purpose: Developers configure a store's KiotViet account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  sapo-page:
+    title: Sapo settings
+    at: /sapo
+    purpose: Developers configure a store's Sapo account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  traveloka-page:
+    title: Traveloka settings
+    at: /traveloka
+    purpose: Developers configure a store's Traveloka account, webhook address and keys. Customer and staff actions live in Preview.
+    parts:
+      tabs:
+        title: Vendor name, Preview and Settings
+        place: frame
+        component: Page
+        pick: "tabs.choose.role:panels"
+        why: The vendor and both tabs must be immediately visible
+      settings:
+        title: Settings
+        place: open
+        component: Form
+        pick: "entry-frame.choose.role:ordinary"
+        why: This is the main reason to visit the page
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings]
+        loading: false
+    considered: []
+  trip-page:
+    title: Trip.com settings
+    at: /trip
+    purpose: Developers configure a store's Trip.com account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
         title: Vendor name, Preview and Settings
