@@ -11,6 +11,6 @@
 {"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"8bb14fbd9bd2e3ef8e582ce6b9ff36819aa8535b9ee1533ddb94659ac6d20829","path":"README.md","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"fb2baa72691d3e81f5100546a8e011c350dd18d646fedb533016d05cd9e84c40","path":"codecov.yml","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"89ca2f31529ab3b5aec335fd476d797d0d23aecc873bf501e77402ef4ce516bd","path":"hfs.json","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"939df22f1d65409d11e8abd11696a2b7980f30e5080e0fb3ba7d4b29ea3a56d9","path":"package.json","step":"prettier","under":"d923457eb2da74f0"}
+{"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"39e8bd719eeeac84afa0c6d245af90c65032d707e8fc91170430010530bc2703","path":"package.json","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"b7c1afd345498cccc5adf823"},"findings":[],"hash":"81dee577105c6238568097950a9795d56d63b5509147723b065a651813615a84","path":"sonar-project.properties","step":"prettier","under":"d923457eb2da74f0"}
 {"data":{"settings":"afbc4570fa99a9971c43b5db"},"findings":[],"hash":"b249ad2cdb8664438d3833a9e7e856d55adfdc56115486bd441d5ce03ed3810a","path":"turbo.json","step":"prettier","under":"d923457eb2da74f0"}
