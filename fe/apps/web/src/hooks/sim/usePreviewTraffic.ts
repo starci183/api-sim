@@ -47,7 +47,11 @@ const SHOWN_LINES = { one: 5, several: 8 } as const
 const isSample = (entry: SimulationLogEntry): boolean =>
     entry.kind === "control" && entry.target.includes(`/${entry.vendor}/sample-`)
 
-const isTraffic = ({ entry }: LoggedCall): boolean => entry.kind !== "control" || isSample(entry)
+/** A webhook the log has while what it carries is still being read: it has no name yet, and stands as on its way a moment longer. */
+const isUnread = ({ entry, delivery }: LoggedCall): boolean => entry.kind === "webhook" && delivery === undefined
+
+const isTraffic = (call: LoggedCall): boolean =>
+    (call.entry.kind !== "control" && !isUnread(call)) || isSample(call.entry)
 
 /** The name of a call of the app, or the call itself where the vendor's preview has no name for it. */
 const callName = (entry: SimulationLogEntry, calls: ReadonlyArray<NamedCall>): string => {
