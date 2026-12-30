@@ -29,8 +29,8 @@ const quickOf = async (): Promise<ReadonlyArray<QuickAct>> => {
 export const readTripPreview = async (): Promise<PreviewFilling> => ({
     vendor: "trip",
     screens: null,
-    // the quick calls are made for the played guest; the open booking holds the only jobs beside the app
-    desk: { jobs: [], skin: "phone", usesPlayed: true, asideJobs: [] },
+    // the quick calls are made for the played guest; the open booking holds the jobs the app has no button for
+    desk: { jobs: [], skin: "phone", usesPlayed: true },
     quick: await quickOf(),
     calls: await callsOf(),
 })
