@@ -2674,7 +2674,7 @@
                 "nothing": "The hotel's data is not read yet",
                 "kinds": "Trip eBooking",
                 "counts": "{nights} night(s) - {guests} guest(s) - {rooms} room(s)",
-                "nights": "{nights} night(s)",
+                "nights": "{nights} day(s)",
                 "money": "VND {value, number}",
                 "status": {
                     "Pending": "Unprocessed",
@@ -2696,8 +2696,8 @@
                     "confirmed": "Confirmed",
                     "rejected": "Rejected",
                     "noReservations": "No reservations",
-                    "checkIn": "Check-in",
-                    "checkOut": "Check-out",
+                    "checkIn": "Check-in Date",
+                    "checkOut": "Check-out Date",
                     "bookingNo": "Booking No.",
                     "room": "Room",
                     "guests": "Guests",
@@ -2735,10 +2735,12 @@
                     "searchViews": "Search views",
                     "pageViews": "Page views",
                     "bookingsFigure": "Bookings",
-                    "cancelAsked": "Cancellation requested"
+                    "cancelAsked": "Cancellation requested",
+                    "messageTitle": "Message",
+                    "reservation": "Reservation"
                 },
                 "title": "Trip eBooking",
-                "date": "{day} {month}",
+                "date": "{month} {day}",
                 "month": {
                     "1": "Jan",
                     "2": "Feb",
@@ -2757,7 +2759,19 @@
                 "jobs": {
                     "change": "Guest changes the nights",
                     "cancel": "Guest cancels"
-                }
+                },
+                "rooms": "{rooms} room(s) · {guests} guest(s)",
+                "weekday": {
+                    "0": "Sun",
+                    "1": "Mon",
+                    "2": "Tue",
+                    "3": "Wed",
+                    "4": "Thu",
+                    "5": "Fri",
+                    "6": "Sat"
+                },
+                "longDate": "{weekday}, {month} {day}, {year}",
+                "shortDate": "{weekday}, {month} {day}"
             },
             "traveloka": {
                 "failed": "Could not be done: {job}",
