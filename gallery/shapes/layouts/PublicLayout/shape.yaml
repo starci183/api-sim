@@ -6,11 +6,6 @@ source: fe/apps/web/src/features/layouts/PublicLayout
 at: /
 purpose: Khung của trang ai cũng xem được, chỉ có tên, hai chỗ để đi và lời nhắc đây không phải trang của hãng.
 parts:
-  warning:
-    title: Dải cảnh báo giả lập
-    component: Alert
-    pick: none
-    why: Câu cố định, đứng trên mọi trang trừ các trang Preview, và không đóng được
   header:
     title: Đầu trang
     actions: [Tài liệu, GitHub, Đăng nhập]
@@ -22,14 +17,15 @@ parts:
     component: Footer
     pick: none
     why: Người đọc phải biết đây không phải trang của hãng
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   framed:
     title: Trang công khai
-    has: [warning, header, footer]
-    loading: false
-  preview:
-    title: Trang Preview, không có dải cảnh báo
     has: [header, footer]
     loading: false
+    covers: [trang Preview]
 considered: []
 review: null

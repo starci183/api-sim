@@ -8,7 +8,7 @@ import { useDeskReaderStore } from "@/hooks/zustand/desk-reader"
 import { useLiveLinkStore } from "@/hooks/zustand/live-link"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
 import { docsHref, personToneOf } from "@/modules/config"
-import { APP_ROUTES, isPreviewRoute, navigation } from "@/modules/routes"
+import { APP_ROUTES } from "@/modules/routes"
 import { SiteBarBase, type ShopBar } from "./component"
 
 /** The bar of every page of the tool. */
@@ -23,7 +23,6 @@ export const SiteBar = (): ReactElement => {
     const [shopBar, setShopBar] = useState<ShopBar>("wide")
     const isLost = useLiveLinkStore((link) => link.isLost)
     const isStaff = useDeskReaderStore((state) => state.staff > 0)
-    const isPreview = isPreviewRoute(navigation.usePathname())
     // the owner of a Page has no email: what they are stands there
     const customer = {
         role: played?.role ?? "",
@@ -41,7 +40,6 @@ export const SiteBar = (): ReactElement => {
             props={{
                 brand: t("brand"),
                 homeHref: APP_ROUTES.overview,
-                warning: isPreview ? "" : t("warning"),
                 lost: isLost ? t("lost") : "",
                 place: usePlaceName(),
                 shop: shops.current,

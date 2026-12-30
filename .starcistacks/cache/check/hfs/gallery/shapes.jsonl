@@ -25,7 +25,7 @@
 {"data":{},"findings":[],"hash":"ef7d7d12002081065accc83defe8b106bd50140e967b32c4ea191ab520c5f4c5","path":"gallery/shapes/blocks/SignInForm/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"f40be481fd998bac025177889f0d306f03a7b3c72bdd67557b237e3d747a846d","path":"gallery/shapes/blocks/SignUpForm/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"b679ef35c21dd764de122cf8c470a2c474a293431dbad70b5e1943dff176cbc5","path":"gallery/shapes/blocks/SimulationLog/shape.yaml","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"ef2329dec26a1b31fdf973d7c75f9bef1f50708bfbbbf21dbdce0c2eb6070b50","path":"gallery/shapes/blocks/SiteBar/shape.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e27f4cb1e98ab57bf0f36ea767a5660e08e213d5545171694bc3a847b554924c","path":"gallery/shapes/blocks/SiteBar/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"4f1c597fcde579bead33a6c14baca5cddf5b04b33176a750da4cf18f403a430a","path":"gallery/shapes/blocks/SiteBottomBar/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"1b85b93158c662d203caa8e27201f39746516acf77eb6c3b9d79c15bb9f73f1e","path":"gallery/shapes/blocks/SiteNavigation/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"75a3a2c953b5abbe8afe5214d1ac9c9572284cb587684c96867acf35bae6e01b","path":"gallery/shapes/blocks/StoryBoard/shape.yaml","step":"file-rules","under":"268530574616a3da"}
@@ -44,10 +44,10 @@
 {"data":{},"findings":[],"hash":"90452b686dd4a943291440c0be40126cf9baabd8a314e656dfe56c02d0771b79","path":"gallery/shapes/blocks/VendorSettingsForm/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"b91af6f25b95d5bccd39603be746231ce95320740219736b94ed91d865fffec7","path":"gallery/shapes/blocks/WebhookNotice/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"142ebb1d45fe71c5b7a3dcaaecbe7fa1c78e59486914e51460acd231cc191d27","path":"gallery/shapes/blocks/ZaloPhone/shape.yaml","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"504d352aeb47222dde66a4a64106d5c9838280d085440ceeabe1216fb46bdfa9","path":"gallery/shapes/layouts/EntryLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"949e16b31bd5cfc7d8e7c80c3e44699d8ab72246b86b8eaeb32e1be3ce4c08f7","path":"gallery/shapes/layouts/MissingLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"9a2178c41aa49d5feae436044da0fe18fd83cf763d4a707826f5730302ecc13d","path":"gallery/shapes/layouts/PermissionLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"a5ff00c20cfe4e3a0bb8de673e12b7521f0959ea9dcac4f014ef4d5eb774428d","path":"gallery/shapes/layouts/PublicLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"aded82cedc2d3b6d68f21276bf23aebc107d3e6f472b312b7dd9b758d4567242","path":"gallery/shapes/layouts/EntryLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"62720e1fa426356c573984444b3c3287854d4ed424a3594b9ebbd11fb227c71c","path":"gallery/shapes/layouts/MissingLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"fcb7a4601b3cda7ff904c44acf8ab04dccde20b8abbeea89e4b4b6467708f2df","path":"gallery/shapes/layouts/PermissionLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"434c0f6789d635793423fc067ceac2d8c2036364cece7884a06334a324578394","path":"gallery/shapes/layouts/PublicLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"a9f93cf433ee5e688f022984ed2aaec81a532c0a708a2c11a3cd59ca7f4e59c2","path":"gallery/shapes/layouts/WorkspaceLayout/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"1cdafb008a2a236f4b4dcdaac2ffa6a1bf7b0c0f9a8dd2ab1c07960e1453578d","path":"gallery/shapes/overlays/PreviewSideDrawer/shape.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"bcb2ca26372af0b6b7572dd905dcb1bdee13c658d490131f42876deeceaa8914","path":"gallery/shapes/overlays/ShopLoadDialog/shape.yaml","step":"file-rules","under":"268530574616a3da"}

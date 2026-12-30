@@ -1,3 +1,4 @@
+import manifest from "../../../../../package.json"
 import { useTestWorld } from "../../world/use-test-world"
 
 const EMAIL = "owner@e2e.test"
@@ -21,7 +22,7 @@ describe("the control doors of the simulator", () => {
         return signedUp.body.accessToken
     }
 
-    it("answers 401 without a token, 200 to a signed-in account, and health to anyone", async () => {
+    it("answers 401 without a token, 200 to a signed-in account, and health, with the version of the release, to anyone", async () => {
         const { api } = world.apps.api
 
         const anonymous = await api.get("/_sim/vendors")
@@ -34,6 +35,7 @@ describe("the control doors of the simulator", () => {
         expect(anonymous.status).toBe(401)
         expect(signedIn.status).toBe(200)
         expect(health.status).toBe(200)
+        expect(health.body).toMatchObject({ version: manifest.version })
     })
 
     it.each([

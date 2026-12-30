@@ -97,9 +97,6 @@ export const previewScreenHref = (vendor: VendorId, screen: string): string =>
 export const vendorHref = (vendor: VendorId): string =>
     hasPreview(vendor) ? vendorPreviewHref(vendor) : APP_ROUTES[vendor]
 
-/** True for the pages that show phones: they carry no words about what this tool is but its name. */
-export const isPreviewRoute = (pathname: string): boolean => pathname.split("/").includes("preview")
-
 /** The log with one line of it open. */
 export const logLineHref = (vendor: VendorId, line: string): string =>
     `${APP_ROUTES.logs}?vendor=${vendor}&line=${encodeURIComponent(line)}`

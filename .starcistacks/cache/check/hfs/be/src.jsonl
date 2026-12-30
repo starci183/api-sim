@@ -5364,7 +5364,7 @@
 {"findings":[],"hash":"5cf957b3750004786f0d3fee6cd0364998e80db16b1fbe035a4cfd036a06657a","path":"be/src/modules/platform/xml/xml.contracts.ts","step":"unit:image-inputs-imports","under":"268530574616a3da"}
 {"data":[],"findings":[],"hash":"4d849d314619f6c183260b22add224b4b3583eda99a37d632d8753958a084639","path":"be/src/modules/platform/xml/xml.contracts.ts","step":"unit:package-imports","under":"268530574616a3da"}
 {"findings":[],"hash":"e66cc979bed3bb090cfcc2936c7d3d0a5e3f22c2a1cd68d860f120b8fd14e9e7","path":"be/src/modules/platform/xml/xml.contracts.ts","step":"unit:recurring-observations","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"9be394d4dd93f334461b054ebd6313bb149766eec2a8f52b289e9cbe18202468","path":"be/src/tests/e2e/control-doors/control-doors.e2e-spec.ts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"b3fd05ce137fc39c5a17955b3a824698efdb78a7e3db9066ccfc3a4e88450b36","path":"be/src/tests/e2e/control-doors/control-doors.e2e-spec.ts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"3260a498bc7da7d71474f40f2d1d718b129eae562f0a48808a49961db4934770","path":"be/src/tests/e2e/control-doors/index.yaml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"a4978b23526fc43903a3e914f91e63d42d7d6132982148a4df2dda2fbaa303bd","path":"be/src/tests/e2e/control-doors/picture-door.e2e-spec.ts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"c235cb5b39ff029ff0a169f4b692a3f3aa583440011436d036e8aad498780836","path":"be/src/tests/e2e/control-doors/shop-accounts-door.e2e-spec.ts","step":"file-rules","under":"268530574616a3da"}

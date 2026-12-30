@@ -4,23 +4,18 @@ title: Thanh trên
 area: frame
 source: fe/apps/web/src/components/blocks/SiteBar
 at: /overview
-purpose: Người dùng luôn thấy đây là bộ giả lập, đang xem cửa hàng nào và đang đóng vai ai.
+purpose: Người dùng luôn thấy đang xem cửa hàng nào và đang đóng vai ai.
 parts:
   brand:
     title: Dấu và tên api-sim, dẫn về Tổng quan
     actions: [Về Tổng quan]
     component: Link
     pick: "identity-mark.choose.role:brand"
-  warning:
-    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
-    component: Badge
-    pick: none
-    why: Câu cố định của mọi trang, không đóng được; ở điện thoại là dòng nhỏ dưới tên trang
   lost:
     title: Câu mất kết nối, chỉ hiện khi luồng thay đổi bị đứt
     component: Badge
     pick: none
-    why: Trang tự nối lại nên không có nút; ở điện thoại nó đứng chỗ câu GIẢ LẬP cho tới khi nối lại được
+    why: Trang tự nối lại nên không có nút; ở điện thoại nó là dòng nhỏ dưới tên trang
   shop:
     title: Cửa hàng đang xem
     component: Avatar
@@ -40,26 +35,27 @@ parts:
     title: Lối đi các trang
     place: omitted
     why: Các nơi của công cụ nằm ở thanh bên (SiteNavigation), trên điện thoại ở thanh dưới (SiteBottomBar)
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   wide:
     title: Màn rộng
-    has: [brand, warning, shop, person]
+    has: [brand, shop, person]
     loading: false
     widths: [1440]
   phone:
     title: Điện thoại
-    has: [page-name, warning, shop, person]
+    has: [page-name, shop, person]
     loading: false
     widths: [390]
   lost:
     title: Mất kết nối
-    has: [brand, lost, warning, shop, person]
+    has: [brand, lost, shop, person]
     loading: false
 considered:
   - option: Mọi nơi của công cụ nằm trên thanh trên
     chosen: false
     why: Ở 1280 đến 1440 thanh cắt mất mọi mục sau Zalo
-  - option: Dải cảnh báo chạy ngang trên thanh
-    chosen: false
-    why: Chiếm một hàng của mọi trang; chip trong thanh vẫn luôn ở trong tầm mắt
 review: null

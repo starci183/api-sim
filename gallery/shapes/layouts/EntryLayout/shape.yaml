@@ -4,21 +4,20 @@ title: Khung các trang vào cửa
 area: frame
 source: fe/apps/web/src/features/layouts/EntryLayout
 at: /auth/signin
-purpose: Người chưa đăng nhập thấy ngay đây là trang giả lập, và không thấy lối đi nào họ chưa mở được.
+purpose: Người chưa đăng nhập không thấy lối đi nào họ chưa mở được.
 parts:
-  warning:
-    title: Dải cảnh báo giả lập
-    component: Alert
-    pick: none
-    why: Không dòng nào của bảng chọn nói về câu cố định; dải này đứng trên mọi trang trừ các trang Preview, và không đóng được
   frame:
     title: Tranh một bên, việc cần làm một bên
     component: EntryFrame
     pick: "entry-frame.choose.role:entry"
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    place: omitted
+    why: Chủ app bỏ câu này ở mọi trang; chỉ thẻ xin quyền còn ghi "Xin quyền giả lập"
 shapes:
   framed:
     title: Mọi trang vào cửa
-    has: [warning, frame]
+    has: [frame]
     loading: false
 considered: []
 review: null

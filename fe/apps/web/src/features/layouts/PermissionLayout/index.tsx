@@ -5,11 +5,11 @@ import { BareShell } from "@/components/frames/BareShell"
 
 type PermissionLayoutProps = { readonly content: ReactNode }
 
-/** The frame of a vendor's permission screens: the warning strip and the gate. The person came from the app under test, so nothing leads into the tool. */
+/** The frame of a vendor's permission screens: the gate and the screen, whose card says that the request is simulated. The person came from the app under test, so nothing leads into the tool. */
 export const PermissionLayout = async (props: PermissionLayoutProps): Promise<ReactElement> => {
     const t = await getTranslations("app.shell")
     return (
-        <BareShell warning={t("warning")} mainLabel={t("brand")}>
+        <BareShell mainLabel={t("brand")}>
             <AccessGate />
             {props.content}
         </BareShell>

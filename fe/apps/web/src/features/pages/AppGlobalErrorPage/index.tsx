@@ -11,7 +11,6 @@ export const AppGlobalErrorPage = (): ReactElement => (
         lang={DEFAULT_LOCALE}
         fontClass={brandFontClass}
         words={messages.app.errors}
-        warning={messages.app.shell.warning}
         documentTitle={simTitle(messages.app.errors.message)}
         staticsBase={staticsUrl()}
     />

@@ -2,7 +2,6 @@ import type { ReactElement } from "react"
 import { StaticsProvider } from "@starci/grammar/common"
 import { CoreGrammarRoot } from "@starci/grammar/core"
 import { ErrorNotice } from "@/components/composites/ErrorNotice"
-import { SimulationStrip } from "@/components/composites/SimulationStrip"
 import { APP_ROUTES } from "@/modules/routes"
 import { bodyClassName } from "./classNames"
 
@@ -18,8 +17,6 @@ type GlobalErrorNoticeProps = {
     readonly fontClass: string
     /** The catalog's words of the failure: the sentence and the way back. */
     readonly words: GlobalErrorWords
-    /** The sentence of the warning strip. */
-    readonly warning: string
     /** The document title, already marked. */
     readonly documentTitle: string
     /** The base address of the app's pictures. */
@@ -37,7 +34,6 @@ export const GlobalErrorNotice = (props: GlobalErrorNoticeProps): ReactElement =
         </head>
         <body className={bodyClassName(props.fontClass)}>
             <CoreGrammarRoot>
-                <SimulationStrip warning={props.warning} />
                 <StaticsProvider baseUrl={props.staticsBase}>
                     <ErrorNotice
                         message={props.words.message}

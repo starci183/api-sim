@@ -14,8 +14,6 @@ import { PHONE_ONLY_CLASS_NAME, WIDE_ONLY_CLASS_NAME } from "./classNames"
 export interface SiteBarView {
     readonly brand: string
     readonly homeHref: string
-    /** The words that say these are not the vendors' pages; nothing closes them. An empty string on a preview. */
-    readonly warning: string
     /** The words that say changes do not come in for now; an empty string while they do. */
     readonly lost: string
     /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
@@ -112,7 +110,7 @@ const shopOf = ({ props, on }: SiteBarBaseProps, isPictureOnly: boolean): ReactE
     )
 }
 
-/** The bar over the side bar: the tool's name, the warning, the shop and the person. */
+/** The bar over the side bar: the tool's name, the shop and the person. */
 const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <TopBar
         startInset="sidebar"
@@ -120,7 +118,6 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
         actions={
             <Cluster gap="section" align="center" wrap={false}>
                 {props.lost === "" ? null : <Badge tone="danger">{props.lost}</Badge>}
-                {props.warning === "" ? null : <Badge tone="warning">{props.warning}</Badge>}
                 {props.isSignedIn ? shopOf({ props, on }, false) : null}
                 {props.isSignedIn ? personMenu({ props, on }) : null}
             </Cluster>
@@ -128,13 +125,10 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
     />
 )
 
-/** The one line under the page's name on a phone: a broken connection is said first. */
-const bannerOf = ({ lost, warning }: SiteBarView): string => (lost === "" ? warning : lost)
-
 /** The picture of the one who is played, where they have one. */
 const pictureOf = ({ picture }: SiteBarView) => (picture === null ? {} : { src: picture })
 
-/** The bar of a phone: the page's name over the warning, and the two pictures. */
+/** The bar of a phone: the page's name, a broken connection under it, and the two pictures. */
 const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <TopBar
         brand={
@@ -144,9 +138,9 @@ const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
                 ) : (
                     <Heading level={1}>{props.place}</Heading>
                 )}
-                {bannerOf(props) === "" ? null : (
-                    <Text role="caption" tone={props.lost === "" ? "muted" : "danger"}>
-                        {bannerOf(props)}
+                {props.lost === "" ? null : (
+                    <Text role="caption" tone="danger">
+                        {props.lost}
                     </Text>
                 )}
             </Stack>
