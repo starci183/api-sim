@@ -71,20 +71,24 @@ type BookingConversationsProps = BookingRowsProps
 type BookingReviewsProps = BookingRowsProps
 
 /** The conversations with guests, and the switch that keeps the unanswered ones. */
-export const BookingConversations = (props: BookingConversationsProps): ReactElement => (
-    <Fragment reason="external: the simulated vendor's app">
-        <label className={BOOKING_UI.toggle}>
-            {props.say("unanswered")}
-            <input type="checkbox" role="switch" className={BOOKING_UI.switch} data-filter="unanswered" />
-        </label>
-        {props.view.props.kind.rows.length === 0 ? (
-            <p className={BOOKING_UI.empty}>{props.view.props.kind.empty}</p>
-        ) : null}
-        {props.view.props.kind.rows.map((row) => (
-            <ConversationLine key={row.id} view={props.view} row={row} />
-        ))}
-    </Fragment>
-)
+export const BookingConversations = (props: BookingConversationsProps): ReactElement => {
+    const talks = bookingData(props.view.props.desk)?.conversations ?? []
+    const spoken = new Set(talks.filter((each) => each.messages.length > 0).map((each) => each.reservationId))
+    /** The list holds the conversations somebody has written in; the others open from their booking. */
+    const written = props.view.props.kind.rows.filter((row) => spoken.has(row.id))
+    return (
+        <Fragment reason="external: the simulated vendor's app">
+            <label className={BOOKING_UI.toggle}>
+                {props.say("unanswered")}
+                <input type="checkbox" role="switch" className={BOOKING_UI.switch} data-filter="unanswered" />
+            </label>
+            {written.length === 0 ? <p className={BOOKING_UI.empty}>{props.view.props.kind.empty}</p> : null}
+            {written.map((row) => (
+                <ConversationLine key={row.id} view={props.view} row={row} />
+            ))}
+        </Fragment>
+    )
+}
 
 /** The guest reviews of the property. */
 export const BookingReviews = (props: BookingReviewsProps): ReactElement => (

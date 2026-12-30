@@ -235,6 +235,7 @@
     display: flex;
 }
 
+.booking-screen__off summary.booking-screen__chip,
 .booking-screen__off summary.booking-screen__row {
     display: flex;
 }
@@ -579,10 +580,10 @@
 
 /* The figure stands in a round of 28; under it a dot for the arrivals and one for the departures. */
 .booking-screen__days button {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto auto;
     justify-content: center;
-    align-content: flex-start;
+    align-content: start;
     gap: 0 2px;
     min-height: 42px;
     padding: 2px 0;
@@ -592,9 +593,9 @@
 }
 
 .booking-screen__days button span {
-    flex-basis: 100%;
-    margin: 0 auto;
-    max-width: 28px;
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 28px;
     border-radius: 14px;
     font-size: 14px;
     line-height: 28px;
@@ -606,6 +607,7 @@
 }
 
 .booking-screen__days i {
+    justify-self: center;
     width: 6px;
     height: 6px;
     border-radius: 3px;
