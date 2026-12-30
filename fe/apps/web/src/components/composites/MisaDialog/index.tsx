@@ -2,17 +2,15 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { MisaGlyph } from "@/components/leaves/MisaGlyph"
 import type { DeskSkinProps } from "@/modules/types"
-import { booksOf } from "./format"
-import { MisaList } from "./list"
 
 /** What the dialog is given. */
 type MisaDialogProps = DeskSkinProps
 
 /** The question before something is deleted. */
 export const MisaDialog = (props: MisaDialogProps): ReactElement => {
-    const books = booksOf(props.props)
+    const books = props.props.desk.state?.vendor === "misa" ? props.props.desk.state : null
     const { row, job } = props.props
-    if (books === null) return <MisaList props={props.props} on={props.on} />
+    if (books === null) return <Fragment reason="external: the screen underneath stays in sight">{[]}</Fragment>
     const { ui } = books
     return (
         <Fragment reason="external: MISA AMIS">

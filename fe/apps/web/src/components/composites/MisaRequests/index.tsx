@@ -1,18 +1,19 @@
 import { Fragment } from "@starci/grammar/common"
 import { useState, type ReactElement } from "react"
+import { MisaClose } from "@/components/branches/MisaClose"
 import { MisaGlyph } from "@/components/leaves/MisaGlyph"
-import type { DeskRow, DeskSkinProps, MisaDeskState } from "@/modules/types"
-import { requestOf } from "./format"
-import { Close } from "./pieces"
-import { Filters, type Filter } from "./requests-filters"
-import { Popups } from "./requests-popups"
-import { RequestTable } from "./requests-table"
+import type { DeskRow, DeskSkinProps, MisaDeskState, MisaRequestRecord } from "@/modules/types"
+import { MisaRequestsFilters, MisaRequestsPopups, MisaRequestsTable, type Filter } from "./component"
+
+/** The record a row stands for: a voucher's row has its request's id behind `v:`. */
+const requestOf = (state: MisaDeskState, rowId: string): MisaRequestRecord | undefined =>
+    state.data.requests.find((request) => request.id === rowId.replace(/^v:/, ""))
 
 const BOOKED = 1
 const ALL: Filter = { type: "", state: "" }
 
 /** The books and what the screen is given. */
-interface RequestsProps extends DeskSkinProps {
+interface MisaRequestsProps extends DeskSkinProps {
     readonly books: MisaDeskState
 }
 
@@ -20,7 +21,7 @@ const bookedIds = (books: MisaDeskState): ReadonlyArray<string> =>
     books.data.requests.filter((request) => request.status === BOOKED).map((request) => request.id)
 
 /** The requests the app sent, waiting for the accountant. */
-export const Requests = (props: RequestsProps): ReactElement => {
+export const MisaRequests = (props: MisaRequestsProps): ReactElement => {
     const { books, on } = props
     const { ui } = books
     const [chosen, setChosen] = useState<Filter>(ALL)
@@ -58,16 +59,16 @@ export const Requests = (props: RequestsProps): ReactElement => {
                     >
                         <MisaGlyph name="gear" />
                     </button>
-                    <Close label={ui("close")} close={() => on.openKind("vouchers")} />
+                    <MisaClose label={ui("close")} close={() => on.openKind("vouchers")} />
                 </div>
-                <Filters
+                <MisaRequestsFilters
                     ui={ui}
                     chosen={chosen}
                     choose={setChosen}
                     apply={() => setApplied(chosen)}
                     openConnect={() => on.go("connect")}
                 />
-                <RequestTable
+                <MisaRequestsTable
                     books={books}
                     rows={rows}
                     newRowIds={props.props.newRowIds}
@@ -76,7 +77,7 @@ export const Requests = (props: RequestsProps): ReactElement => {
                     open={props.on.openRow}
                 />
                 <div className="misa-foot">{ui("count", { count: rows.length })}</div>
-                <Popups
+                <MisaRequestsPopups
                     ui={ui}
                     isBooking={booking !== ""}
                     hasNotice={bookedIds(books).some((id) => !seen.has(id))}

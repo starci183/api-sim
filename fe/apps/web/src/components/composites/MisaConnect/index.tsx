@@ -1,9 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { MisaClose } from "@/components/branches/MisaClose"
 import type { DeskSkinProps } from "@/modules/types"
-import { booksOf } from "./format"
-import { MisaList } from "./list"
-import { Close } from "./pieces"
 
 const MASKED = "••••••••••••••••••••••••"
 
@@ -12,8 +10,8 @@ type MisaConnectProps = DeskSkinProps
 
 /** The connection of other programs, the API card opened: whether another program may push data to the books. */
 export const MisaConnect = (props: MisaConnectProps): ReactElement => {
-    const books = booksOf(props.props)
-    if (books === null) return <MisaList props={props.props} on={props.on} />
+    const books = props.props.desk.state?.vendor === "misa" ? props.props.desk.state : null
+    if (books === null) return <Fragment reason="external: nothing to draw before the books are read">{[]}</Fragment>
     const { ui, data } = books
     const flip = (): void => void props.on.submit({ action: "connection", body: { connected: !data.connected } })
     return (
@@ -24,7 +22,7 @@ export const MisaConnect = (props: MisaConnectProps): ReactElement => {
                         <h2>{ui("connect")}</h2>
                         <span className="misa-db">{ui("database")}</span>
                         <span className="misa-grow" />
-                        <Close label={ui("close")} close={() => props.on.go("list")} />
+                        <MisaClose label={ui("close")} close={() => props.on.go("list")} />
                     </div>
                     <div className="misa-connect">
                         <nav>

@@ -1,10 +1,11 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { MisaClose } from "@/components/branches/MisaClose"
+import { MisaRowJobs } from "@/components/branches/MisaRowJobs"
 import type { DeskRow, DeskSkinProps, MisaDeskState, MisaEntryRecord } from "@/modules/types"
-import { Close, RowJobs } from "./pieces"
 
 /** The words, the record and its row, and what closing and its jobs do. */
-interface EntryDrawerProps {
+interface MisaEntryDrawerProps {
     readonly ui: MisaDeskState["ui"]
     readonly title: string
     readonly row: DeskRow
@@ -13,13 +14,13 @@ interface EntryDrawerProps {
 }
 
 /** A customer or an item, opened over its list. */
-export const EntryDrawer = (props: EntryDrawerProps): ReactElement => (
+export const MisaEntryDrawer = (props: MisaEntryDrawerProps): ReactElement => (
     <Fragment reason="external: MISA AMIS">
         <div className="misa-veil misa-veil--side">
             <section className="misa-drawer">
                 <div className="misa-drawer__head">
                     <b>{props.title}</b>
-                    <Close label={props.ui("close")} close={props.on.back} />
+                    <MisaClose label={props.ui("close")} close={props.on.back} />
                 </div>
                 <span className="misa-field">
                     <span>{props.ui("f_name")}</span>
@@ -31,7 +32,7 @@ export const EntryDrawer = (props: EntryDrawerProps): ReactElement => (
                 </span>
                 <span className="misa-grow" />
                 <div className="misa-drawer__foot">
-                    <RowJobs row={props.row} press={props.on.press} look="misa-button" />
+                    <MisaRowJobs row={props.row} press={props.on.press} look="misa-button" />
                 </div>
             </section>
         </div>

@@ -1,10 +1,11 @@
-import { EmptyNotice } from "@starci/grammar/common"
+import { EmptyNotice, Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BrowserWindow } from "@/components/frames/BrowserWindow"
 import { DeskShapeBox } from "@/components/frames/DeskShapeBox"
 import { DeskMotion } from "@/components/frames/DeskMotion"
 import { IosPhone } from "@/components/frames/IosPhone"
 import type { DeskShape, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView, PhoneScreen } from "@/modules/types"
+import "./misa-window.fragment.css"
 
 /** The skin, the screen it stands on, and what the screen is given. */
 export interface DeskStageView {
@@ -40,12 +41,12 @@ export const DeskStageBase = (props: DeskStageBaseProps): ReactElement | null =>
         view === null ? (
             <EmptyNotice message={notice} />
         ) : (
-            <>
+            <Fragment reason="external: the simulated vendor's app">
                 {isOver ? <Under props={view} on={props.on} /> : null}
                 <DeskMotion key={moveKey} isOver={isOver} motion={moveKey === null ? undefined : skin.motion}>
                     <Screen props={view} on={props.on} />
                 </DeskMotion>
-            </>
+            </Fragment>
         )
     const cased = (
         <IosPhone screen={phone} tone="light">

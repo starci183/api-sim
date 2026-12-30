@@ -1,9 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { MisaClose } from "@/components/branches/MisaClose"
 import type { DeskSkinProps, WorkbenchField } from "@/modules/types"
-import { booksOf } from "./format"
-import { MisaList } from "./list"
-import { Close } from "./pieces"
 
 /** One field and what it reports. */
 interface FieldProps {
@@ -47,9 +45,10 @@ type MisaFormProps = DeskSkinProps
 
 /** The drawer a record is typed in, over the list it belongs to. */
 export const MisaForm = (props: MisaFormProps): ReactElement => {
-    const books = booksOf(props.props)
+    const books = props.props.desk.state?.vendor === "misa" ? props.props.desk.state : null
     const { form, job } = props.props
-    if (books === null || form === null) return <MisaList props={props.props} on={props.on} />
+    if (books === null || form === null)
+        return <Fragment reason="external: the screen underneath stays in sight">{[]}</Fragment>
     const { ui } = books
     const actionId = job?.ask?.actionId ?? form.actionId
     // the record the job was pressed on stays named by the form; its id is not for a person to type
@@ -65,7 +64,7 @@ export const MisaForm = (props: MisaFormProps): ReactElement => {
                     <section className="misa-drawer">
                         <div className="misa-drawer__head">
                             <b>{ui(titleOf(actionId))}</b>
-                            <Close label={ui("close")} close={props.on.back} />
+                            <MisaClose label={ui("close")} close={props.on.back} />
                         </div>
                         {fields.map((field) => (
                             <Field key={field.name} field={field} change={props.on.change} />
