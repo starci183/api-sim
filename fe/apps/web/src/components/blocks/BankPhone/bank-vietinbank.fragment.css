@@ -1,0 +1,871 @@
+/*
+ * VietinBank alone, as it was read from recordings of version 6; its colours are with the others in bank-phone.fragment.css.
+ * Sizes are points of a screen 390 wide: a number read on a 360 wide screen is taken times 1.083.
+ */
+.bank-vietinbank.bank-phone {
+    color: #1c2430;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__header {
+    min-height: 100px;
+    gap: 13px;
+    padding: 0 17px 8px;
+}
+
+.bank-vietinbank.bank-phone[data-stage="home"] .bank-phone__brand {
+    margin-right: auto;
+    padding: 0;
+    background: none;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__header .bank-phone__round {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    margin: 0;
+    background: #fff;
+    color: #061328;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__header .bank-phone__round svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-vietinbank.bank-phone[data-stage="home"] .bank-phone__body {
+    gap: 13px;
+    padding: 4px 17px 120px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__person {
+    gap: 10px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__person .bank-phone__face {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__person b {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__person small {
+    padding: 0 10px;
+    border-radius: 999px;
+    background: #dceffc;
+    color: #005993;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: none;
+}
+
+/* the white card of the balance, with the blue card standing behind its right end */
+.bank-vietinbank.bank-phone .bank-phone__home > .bank-phone__card:not(:has(.bank-phone__acts)) {
+    position: relative;
+    width: 276px;
+    padding: 8px 16px;
+    border-radius: 17px;
+    box-shadow: 62px 8px 0 -10px #1a78c2;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__home .bank-phone__muted {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__muted svg {
+    width: 14px;
+    height: 14px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__balance {
+    justify-content: flex-start;
+    font-size: 16px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__home-go {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: block;
+    box-sizing: border-box;
+    padding: 6px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eaf5fd;
+    color: #005993;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__home-go svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__pill {
+    min-height: 39px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__heading b {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__home .bank-phone__card:has(.bank-phone__acts) {
+    padding: 8px 0 12px;
+    border-radius: 17px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__acts {
+    gap: 0;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__act {
+    min-height: 92px;
+    padding-top: 8px;
+    font-size: 13px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__act .bank-phone__tile {
+    width: 30px;
+    height: 30px;
+    padding: 3px;
+    background: none;
+    color: #005993;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__act .bank-phone__tile svg {
+    width: 24px;
+    height: 24px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__link {
+    align-self: center;
+    min-height: 32px;
+    padding: 0 18px;
+    border: 1px solid #dbe6ee;
+    border-radius: 999px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__bar {
+    position: absolute;
+    bottom: 24px;
+    left: 73px;
+    width: 244px;
+    height: 72px;
+    margin: 0;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__middle {
+    width: 60px;
+    height: 60px;
+    margin: 0;
+    padding: 16px;
+}
+
+/* the list of receivers */
+.bank-vietinbank.bank-phone .bank-phone__entry {
+    min-height: 43px;
+}
+
+/* who is paid */
+.bank-vietinbank.bank-phone .bank-phone__who-tabs {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-tab {
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    color: #667085;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-tab[aria-pressed="true"] {
+    border-bottom-color: #d71249;
+    color: #101828;
+    font-weight: 700;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 14px;
+    border: 1px solid #e1e8ee;
+    border-radius: 14px;
+    background: #fff;
+    text-align: start;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-field > span {
+    flex: 1;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-number {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-heading {
+    font-size: 13px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-banks {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-bank {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 62px;
+    font-size: 11px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-go,
+.bank-vietinbank.bank-phone .bank-phone__staged-go,
+.bank-vietinbank.bank-phone .bank-phone__parties-go {
+    flex: none;
+    height: 48px;
+    border-radius: 999px;
+    background: var(--bank-phone-button);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__who-go {
+    margin-top: auto;
+}
+
+/* the sheet of banks: title at the left, each bank with its chip */
+.bank-vietinbank.bank-phone .bank-phone__top b {
+    text-align: start;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__list {
+    border-radius: 17px 17px 0 0;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__find {
+    border-radius: 999px;
+}
+
+/* the order */
+.bank-vietinbank.bank-phone[data-stage="form"] .bank-phone__body {
+    gap: 10px;
+    padding: 8px 17px 28px;
+    overflow: hidden;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-fields {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-fields > * {
+    flex: none;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-tab {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -10px;
+    padding: 4px 14px;
+    border-radius: 12px 12px 0 0;
+    background: #017ace;
+    color: #fff;
+    font-size: 12px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-tab button {
+    display: flex;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-tab svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-source,
+.bank-vietinbank.bank-phone .bank-phone__staged-receiver {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 76px;
+    padding: 10px 14px;
+    border-radius: 0 16px 16px;
+    background: #fff;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-receiver {
+    border-radius: 16px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-source > span,
+.bank-vietinbank.bank-phone .bank-phone__staged-receiver > span:last-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-source b {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-fields small {
+    color: #667085;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-source > svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-face,
+.bank-vietinbank.bank-phone .bank-phone__parties-face {
+    display: block;
+    flex: none;
+    box-sizing: border-box;
+    padding: 7px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e1e8ee;
+    border-radius: 50%;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-heading button {
+    color: #005993;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 58px;
+    padding: 6px 14px;
+    border: 1px solid #e1e8ee;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-box small {
+    flex-basis: 100%;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-box input {
+    flex: 1 1 200px;
+    min-width: 0;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-chip {
+    padding: 0 8px;
+    border-radius: 8px;
+    background: #eaf5fd;
+    color: #005993;
+    font-size: 12px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-inwords {
+    flex-basis: calc(100% + 28px);
+    margin: 4px -14px -6px;
+    padding: 4px 14px;
+    border-radius: 0 0 13px 13px;
+    background: #eaf5fd;
+    color: #005993;
+    font-size: 12px;
+    font-style: normal;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-chips {
+    display: flex;
+    gap: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-chips button {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid #dbe6ee;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-note {
+    color: #667085;
+    font-size: 12px;
+}
+
+/* the app's own number pad */
+.bank-vietinbank.bank-phone .bank-phone__pad {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 8px 30px;
+    background: #eef2f5;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__quick {
+    grid-column: span 2;
+    grid-row: 1;
+    min-height: 32px;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__key:nth-of-type(3n) {
+    grid-column: 1;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__key:nth-of-type(3n + 1) {
+    grid-column: 2;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__key:nth-of-type(3n + 2) {
+    grid-column: 3;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__pad > .bank-phone__pad-bar {
+    display: flex;
+    grid-column: 4;
+    grid-row: 2 / span 4;
+    padding: 0;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__pad-done {
+    width: 100%;
+    border-radius: 8px;
+    background: #017ace;
+    color: #fff;
+}
+
+/* the check: one card from this end to that */
+.bank-vietinbank.bank-phone[data-stage="confirm"] .bank-phone__body {
+    position: relative;
+    gap: 10px;
+    padding: 8px 17px 28px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 17px;
+    background: #fff;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-party {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-party > span:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-party small {
+    color: #667085;
+    font-size: 13px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-joint {
+    display: flex;
+    flex-basis: 100%;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    border-bottom: 1px dashed #c9d6e0;
+    color: #017ace;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #eef0f3;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-rows dt {
+    color: #667085;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-rows dd {
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-sum .bank-phone__money {
+    align-items: flex-end;
+    padding: 0;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-sum .bank-phone__amount {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-inwords {
+    color: #667085;
+    font-size: 12px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-go {
+    margin-top: auto;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-note {
+    text-align: center;
+    color: #667085;
+    font-size: 12px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-wait {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(255 255 255 / 55%);
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-wait::after {
+    content: "";
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border: 3px solid transparent;
+    border-top-color: #017ace;
+    border-right-color: #d71249;
+    border-radius: 50%;
+    animation: bank-vietinbank-turn 800ms linear infinite;
+}
+
+@keyframes bank-vietinbank-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* the account page */
+.bank-vietinbank.bank-phone .bank-phone__tabbed-tabs {
+    display: flex;
+    justify-content: space-around;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-tab {
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    color: #667085;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-tab[aria-pressed="true"] {
+    border-bottom-color: #d71249;
+    color: #101828;
+    font-weight: 700;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-account {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #015c99, #2b9be0);
+    color: #fff;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-account > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-account svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-money {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 30px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-chips {
+    display: flex;
+    gap: 8px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-chip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid #dbe6ee;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-chip[aria-pressed="true"] {
+    border-color: #017ace;
+    color: #005993;
+    font-weight: 700;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-chip svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-mark {
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-day {
+    color: #667085;
+    font-size: 12px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-card {
+    padding: 0 14px;
+    border-radius: 17px;
+    background: #fff;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 62px;
+    border-bottom: 1px solid #eef0f3;
+    text-align: start;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-row > span:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-row > svg {
+    width: 12px;
+    height: 12px;
+    color: #98a2b3;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-sum {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #c01822;
+    font-size: 13px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-row[data-in="true"] .bank-phone__tabbed-sum {
+    color: #12894a;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__tabbed-sum small {
+    color: #667085;
+    font-size: 11px;
+}
+
+/* the camera */
+.bank-vietinbank.bank-phone[data-stage="scan"] {
+    background: #0c0e10;
+    color: #fff;
+}
+
+.bank-vietinbank.bank-phone[data-stage="scan"] .bank-phone__header {
+    color: #fff;
+}
+
+.bank-vietinbank.bank-phone[data-stage="scan"] .bank-phone__body {
+    align-items: center;
+    gap: 18px;
+    padding: 8px 16px 30px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-marks {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 265px;
+    height: 265px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-mine {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #017ace;
+    font-weight: 700;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-mine svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-slider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 240px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-slider > span {
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, #fff 30%, rgb(255 255 255 / 30%) 30%);
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-sides {
+    display: flex;
+    align-self: stretch;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__zoom-side {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bank-vietinbank.bank-phone .bank-phone__parties-wait::after {
+        animation: none;
+    }
+}
+
+.bank-vietinbank.bank-phone .bank-phone__item em {
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #eaf5fd;
+    color: #017ace;
+    font-size: 10px;
+    font-style: normal;
+    text-transform: none;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__parties-joint svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Sizes laid beside the recordings once more. */
+.bank-vietinbank.bank-phone .bank-phone__home .bank-phone__acts {
+    padding: 0 7px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__act {
+    min-height: 97px;
+    font-size: 14px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__act .bank-phone__tile,
+.bank-vietinbank.bank-phone .bank-phone__act .bank-phone__tile svg {
+    width: 26px;
+    height: 26px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__bar {
+    height: 80px;
+    bottom: 20px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__staged-source {
+    min-height: 81px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__list .bank-phone__item {
+    min-height: 65px;
+}
+
+.bank-vietinbank.bank-phone .bank-phone__bar {
+    align-items: center;
+}

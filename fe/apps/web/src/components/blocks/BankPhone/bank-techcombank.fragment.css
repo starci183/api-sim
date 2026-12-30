@@ -1,0 +1,908 @@
+/* What is techcombank's own: every selector starts with .bank-techcombank.bank-phone, every animation name with bank-techcombank. */
+
+/* Techcombank as read from recordings; sizes are points on a screen 390 wide. */
+.bank-techcombank.bank-phone {
+    color: #101010;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.bank-techcombank.bank-phone:not([data-stage="receipt"]) .bank-phone__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+.bank-techcombank .own-top {
+    background: #fff;
+}
+
+.bank-techcombank .own-top__title {
+    color: #101010;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bank-techcombank .own-top__side:only-of-type + .own-top__title {
+    margin-inline-end: 48px;
+}
+
+.bank-techcombank .own-top__side svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* the home */
+.bank-techcombank .tc-home {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 80px;
+    background:
+        radial-gradient(circle at 18% 38%, rgb(255 196 120 / 55%), transparent 150px),
+        radial-gradient(circle at 92% 62%, rgb(120 30 60 / 65%), transparent 190px),
+        linear-gradient(170deg, #2b1022, #b3242c 45%, #e8825a 72%, #fff 72%);
+    scrollbar-width: none;
+}
+
+.bank-techcombank .tc-home__head {
+    display: grid;
+    grid-template-columns: 1fr 40px 40px;
+    gap: 0 9px;
+    align-content: start;
+    height: 420px;
+    box-sizing: border-box;
+    padding: 70px 16px 0;
+    color: #fff;
+}
+
+.bank-techcombank .tc-home__face {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.bank-techcombank .tc-home__face b {
+    width: 40px;
+    border-radius: 999px;
+    background: #fff;
+    color: #101010;
+    font-size: 16px;
+    line-height: 40px;
+    text-align: center;
+}
+
+.bank-techcombank .tc-home__face small {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #e21b23;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 14px;
+}
+
+.bank-techcombank .tc-home__round svg {
+    box-sizing: content-box;
+    width: 20px;
+    height: 20px;
+    padding: 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 18%);
+}
+
+.bank-techcombank .tc-home__card {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    justify-self: end;
+    gap: 4px;
+    width: 240px;
+    margin-top: 28px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgb(20 8 16 / 40%);
+    text-align: start;
+}
+
+.bank-techcombank .tc-home__card small {
+    font-size: 12px;
+}
+
+.bank-techcombank .tc-home__card span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.bank-techcombank .tc-home__card svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-techcombank .tc-home__bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0 16px;
+    padding: 13px 0;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 88%);
+    box-shadow: 0 6px 20px rgb(60 10 30 / 22%);
+}
+
+.bank-techcombank .tc-home__tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 0 2px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
+
+.bank-techcombank .tc-home__tool svg {
+    box-sizing: content-box;
+    width: 20px;
+    height: 20px;
+    padding: 10px;
+    border-radius: 999px;
+    background: #101010;
+    color: #fff;
+}
+
+.bank-techcombank .tc-home__sheet {
+    min-height: 180px;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+}
+
+.bank-techcombank .tc-home__sheet b {
+    font-size: 15px;
+}
+
+.bank-techcombank .tc-home__sheet p {
+    margin: 10px 0 0;
+    padding: 16px;
+    border-radius: 12px;
+    background: #fbeeee;
+}
+
+.bank-techcombank .tc-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 86px;
+    box-sizing: border-box;
+    padding-bottom: 22px;
+    border-top: 1px solid #ececec;
+    background: #fff;
+}
+
+.bank-techcombank .tc-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding-top: 6px;
+    color: #6d6d6d;
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+}
+
+.bank-techcombank .tc-bar__item[data-active="true"] {
+    box-shadow: inset 0 2px 0 #e21b23;
+    color: #101010;
+    font-weight: 700;
+}
+
+.bank-techcombank .tc-bar__item[data-active="true"] svg {
+    color: #e21b23;
+}
+
+.bank-techcombank .tc-bar__item svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* the choice of receiver */
+.bank-techcombank .tc-to {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 20px 30px;
+    scrollbar-width: none;
+}
+
+.bank-techcombank .tc-to__way {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 16px;
+    align-content: center;
+    width: 100%;
+    min-height: 91px;
+    border-bottom: 1px solid #ececec;
+    text-align: start;
+}
+
+.bank-techcombank .tc-to__way svg {
+    grid-row: span 2;
+    align-self: center;
+    width: 24px;
+    height: 24px;
+}
+
+.bank-techcombank .tc-to__way b {
+    font-size: 14px;
+}
+
+.bank-techcombank .tc-to__way small,
+.bank-techcombank .tc-to__row small {
+    color: #7a7a7a;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.bank-techcombank .tc-to__heading {
+    display: block;
+    padding: 20px 0 6px;
+    font-size: 15px;
+}
+
+.bank-techcombank .tc-to__saved,
+.bank-techcombank .tc-banks__list,
+.bank-techcombank .tc-book ul,
+.bank-techcombank .tc-line__facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bank-techcombank .tc-to__row,
+.bank-techcombank .tc-banks__row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 12px;
+    align-content: center;
+    width: 100%;
+    min-height: 68px;
+    text-align: start;
+}
+
+.bank-techcombank .tc-to__logo,
+.bank-techcombank .tc-banks__logo {
+    display: grid;
+    grid-row: span 2;
+    align-self: center;
+    place-items: center;
+    height: 44px;
+}
+
+/* the sentence */
+.bank-techcombank .tc-say {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6px 24px 12px;
+    scrollbar-width: none;
+}
+
+.bank-techcombank .tc-say__fixed,
+.bank-techcombank .tc-say__when {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+}
+
+.bank-techcombank .tc-say__bank {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2067d8;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: start;
+}
+
+.bank-techcombank .tc-say__bank[data-asking="true"] > span:not(.tc-say__logo) {
+    color: #9a9a9a;
+    font-weight: 500;
+}
+
+.bank-techcombank .tc-say__bank > svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-techcombank .tc-say__logo {
+    display: grid;
+    place-items: center;
+}
+
+.bank-techcombank .tc-say__number,
+.bank-techcombank .tc-say__words {
+    flex: none;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: #2067d8;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.bank-techcombank .tc-say__name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.bank-techcombank .tc-say__name svg {
+    width: 16px;
+    height: 16px;
+    color: #1d9c4b;
+}
+
+.bank-techcombank .tc-say__save {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 32px;
+}
+
+.bank-techcombank .tc-say__switch {
+    display: block;
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 12px 12px, #fff 0 9px, transparent 10px) #d2d2d2;
+}
+
+.bank-techcombank .tc-say__save[aria-checked="true"] .tc-say__switch {
+    background: radial-gradient(circle at 28px 12px, #fff 0 9px, transparent 10px) #101010;
+}
+
+.bank-techcombank .tc-say__sum {
+    color: #2067d8;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.bank-techcombank .tc-say__sum .own-sum__unit {
+    order: -1;
+}
+
+.bank-techcombank .tc-say__error {
+    color: #d5121a;
+    font-size: 11px;
+}
+
+.bank-techcombank .tc-say__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bank-techcombank .tc-say__chips button {
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #f0f0f0;
+    font-size: 12px;
+    line-height: 30px;
+}
+
+.bank-techcombank .tc-say__cards {
+    display: flex;
+    flex: none;
+    padding: 6px 16px 8px;
+}
+
+.bank-techcombank .tc-say__cards span {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border: 1px solid #101010;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.bank-techcombank .tc-say__next,
+.bank-techcombank .tc-check__confirm {
+    flex: none;
+    height: 48px;
+    margin: 8px 16px 28px;
+    border-radius: 999px;
+    background: #101010;
+    color: #fff;
+    font-weight: 700;
+}
+
+.bank-techcombank .tc-say__next:disabled {
+    background: #cfcfcf;
+}
+
+/* the check */
+.bank-techcombank.bank-phone[data-stage="confirm"] .bank-phone__body,
+.bank-techcombank.bank-phone[data-stage="confirm"] .own-top {
+    background: #7c7c7c;
+}
+
+.bank-techcombank[data-stage="confirm"] .own-top > * {
+    visibility: hidden;
+}
+
+.bank-techcombank .tc-check {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    margin-top: 10px;
+    overflow-y: auto;
+    padding: 12px 8px 0;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+    scrollbar-width: none;
+}
+
+.bank-techcombank .tc-check > * {
+    flex: none;
+    margin-inline: 16px;
+}
+
+.bank-techcombank .tc-check__close {
+    display: grid;
+    place-items: center;
+    align-self: flex-end;
+    width: 32px;
+    height: 32px;
+    margin-inline-end: 4px;
+}
+
+.bank-techcombank .tc-check__close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-techcombank .tc-check__head {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bank-techcombank .tc-check strong {
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.bank-techcombank .tc-check__from,
+.bank-techcombank .tc-check__to {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    column-gap: 12px;
+    padding: 6px 0;
+}
+
+.bank-techcombank .tc-check__logo {
+    display: grid;
+    grid-row: span 3;
+    align-self: start;
+    place-items: center;
+}
+
+.bank-techcombank .tc-check__from span:not(.tc-check__logo),
+.bank-techcombank .tc-check__to span:not(.tc-check__logo) {
+    color: #6d6d6d;
+    font-size: 12px;
+}
+
+.bank-techcombank .tc-check__facts {
+    margin-block: 4px 0;
+    padding-top: 8px;
+    border-top: 1px solid #ececec;
+}
+
+.bank-techcombank .tc-check__facts dt {
+    color: #7a7a7a;
+    font-size: 11px;
+}
+
+.bank-techcombank .tc-check__facts dd {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.bank-techcombank .tc-check__napas {
+    color: #1a3c8c;
+    font-style: italic;
+    font-weight: 800;
+}
+
+.bank-techcombank .tc-check > .tc-check__confirm {
+    margin: auto 8px 28px;
+}
+
+.bank-techcombank .tc-check__wait {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgb(255 255 255 / 35%);
+    border-top-color: #fff;
+    border-radius: 999px;
+    animation: bank-techcombank-turn 0.8s linear infinite;
+}
+
+@keyframes bank-techcombank-turn {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* the account and its history */
+.bank-techcombank.bank-phone[data-stage="history"] .bank-phone__body,
+.bank-techcombank.bank-phone[data-stage="history"] .own-top {
+    background: #f4f4f4;
+}
+
+.bank-techcombank .tc-book {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 16px 90px;
+    scrollbar-width: none;
+}
+
+.bank-techcombank .tc-book__account {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bank-techcombank .tc-book__account > b {
+    font-size: 22px;
+    line-height: 30px;
+}
+
+.bank-techcombank .tc-book__account small {
+    color: #7a7a7a;
+}
+
+.bank-techcombank .tc-book__number {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid #ececec;
+    color: #7a7a7a;
+}
+
+.bank-techcombank .tc-book__number span {
+    margin-inline-start: auto;
+    color: #101010;
+    font-weight: 600;
+}
+
+.bank-techcombank .tc-book__number svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-techcombank .tc-book__acts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 8px;
+    padding: 12px 0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bank-techcombank .tc-book__acts button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+}
+
+.bank-techcombank .tc-book__acts svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-techcombank .tc-book__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 16px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.bank-techcombank .tc-book__title svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-techcombank .tc-book__mark,
+.bank-techcombank .tc-book__day {
+    display: block;
+    padding-top: 8px;
+    color: #7a7a7a;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.bank-techcombank .tc-book__line {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    column-gap: 10px;
+    align-content: center;
+    width: 100%;
+    min-height: 74px;
+    border-bottom: 1px solid #e2e2e2;
+    text-align: start;
+}
+
+.bank-techcombank .tc-book__arrow svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-techcombank .tc-book__line b,
+.bank-techcombank .tc-book__line small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bank-techcombank .tc-book__line small {
+    grid-column: 2;
+    color: #7a7a7a;
+    font-size: 11px;
+}
+
+.bank-techcombank .tc-book__sum {
+    position: relative;
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    overflow: hidden;
+    font-weight: 700;
+}
+
+.bank-techcombank .tc-book__line[data-in="true"] .tc-book__sum,
+.bank-techcombank .tc-book__line[data-in="true"] .tc-book__arrow {
+    color: #1d9c4b;
+}
+
+.bank-techcombank .tc-book__statement {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #101010;
+    color: #fff;
+    font-weight: 700;
+    line-height: 40px;
+    transform: translateX(-50%);
+}
+
+/* one line, risen from the foot */
+.bank-techcombank .tc-line {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px 24px 30px;
+    overflow-y: auto;
+    background: #fff;
+    animation: bank-techcombank-rise 0.4s ease-out;
+}
+
+@keyframes bank-techcombank-rise {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+.bank-techcombank .tc-line__sum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.bank-techcombank .tc-line__sum strong {
+    font-size: 24px;
+    line-height: 32px;
+}
+
+.bank-techcombank .tc-line__facts li {
+    display: flex;
+    flex-direction: column;
+    padding: 9px 0;
+    border-bottom: 1px solid #ececec;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.bank-techcombank .tc-line__facts small {
+    color: #7a7a7a;
+    font-weight: 400;
+}
+
+.bank-techcombank .tc-line__trouble {
+    margin-top: auto;
+    color: #2067d8;
+}
+
+/* the page of banks */
+.bank-techcombank .tc-banks {
+    position: absolute;
+    z-index: 3;
+    inset: 52px 0 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 6px;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+    box-shadow: 0 -8px 30px rgb(0 0 0 / 25%);
+}
+
+.bank-techcombank .tc-banks__close {
+    display: grid;
+    place-items: center;
+    align-self: flex-end;
+    width: 40px;
+    height: 40px;
+    margin-inline-end: 8px;
+}
+
+.bank-techcombank .tc-banks__close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-techcombank .tc-banks__ask {
+    padding: 0 24px;
+    font-size: 17px;
+}
+
+.bank-techcombank .tc-banks__find {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px 16px;
+}
+
+.bank-techcombank .tc-banks__find svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-techcombank .tc-banks__find input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 17px;
+}
+
+.bank-techcombank .tc-banks__list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 24px 30px;
+    scrollbar-width: none;
+}
+
+.bank-techcombank .tc-banks__row small {
+    color: #7a7a7a;
+    font-size: 11px;
+}
+
+/* the camera */
+.bank-techcombank.bank-phone[data-stage="scan"] .bank-phone__body,
+.bank-techcombank.bank-phone[data-stage="scan"] .own-top {
+    background: #000;
+    color: #fff;
+}
+
+.bank-techcombank[data-stage="scan"] .own-top__side {
+    color: #fff;
+}
+
+.bank-techcombank .own-lens__nets {
+    order: -1;
+    margin: 4px 24px 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bank-techcombank .own-lens__nets b {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.bank-techcombank .own-lens__frame {
+    width: 294px;
+    height: 294px;
+    padding: 30px;
+}
+
+.bank-techcombank .own-lens__corners {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(#fff 0 0) 0 0,
+        linear-gradient(#fff 0 0) 0 0,
+        linear-gradient(#fff 0 0) 100% 0,
+        linear-gradient(#fff 0 0) 100% 0,
+        linear-gradient(#fff 0 0) 0 100%,
+        linear-gradient(#fff 0 0) 0 100%,
+        linear-gradient(#fff 0 0) 100% 100%,
+        linear-gradient(#fff 0 0) 100% 100%;
+    background-repeat: no-repeat;
+    background-size:
+        34px 4px,
+        4px 34px;
+}
+
+.bank-techcombank .own-lens__help {
+    order: 1;
+    margin: 40px 40px 0;
+}
+
+.bank-techcombank .own-lens__pick {
+    order: 2;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.bank-techcombank .own-lens__sides {
+    order: 3;
+    padding-bottom: 40px;
+}

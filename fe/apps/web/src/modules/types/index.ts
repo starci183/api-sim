@@ -62,6 +62,15 @@ export type {
 export type {
     BankId,
     BankAct,
+    BankBarItem,
+    BankDay,
+    BankEntry,
+    BankPayee,
+    BankListedPayee,
+    BankSheetKind,
+    BankTab,
+    BankFormPart,
+    BankSection,
     BankLogoData,
     BankTheme,
     BankSent,
@@ -106,6 +115,7 @@ export type {
     McpSetupView,
     McpToolsView,
 } from "./mcp"
+export type { BankLineName } from "./bank-glyph"
 export type { GlyphDrawing, PhoneScreen, SidedMessage } from "./phone"
 export type {
     SetupEditorKind,

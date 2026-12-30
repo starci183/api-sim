@@ -31,14 +31,7 @@ export const BankPicker = (props: BankPickerProps): ReactElement => (
                         onClick={() => props.on.choose(bank.id)}
                     >
                         <span className={BANK_PICKER.logo}>
-                            {bank.logo === null ? null : (
-                                <BankLogo
-                                    logo={bank.logo}
-                                    statics={props.view.statics}
-                                    part="mark"
-                                    height={bank.id === "bidv" || bank.id === "acb" ? 14 : 28}
-                                />
-                            )}
+                            <BankLogo logo={bank.logo} statics={props.view.statics} part="list" height={22} />
                         </span>
                         {bank.name}
                     </button>

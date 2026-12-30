@@ -1,0 +1,20 @@
+/** The parts of MB's account page and its statement, painted by its sheet. */
+export const MB_BOOK = {
+    scroll: "mb-book",
+    number: "mb-book__number",
+    balance: "mb-book__balance",
+    qr: "mb-book__qr",
+    nickname: "mb-book__nickname",
+    main: "mb-book__main",
+    cards: "mb-book__cards",
+    head: "mb-book__head",
+    dates: "mb-book__dates",
+    query: "mb-book__query",
+    note: "mb-book__note",
+    mark: "mb-book__mark",
+    day: "mb-book__day",
+    line: "mb-book__line",
+    arrow: "mb-book__arrow",
+    sum: "mb-book__sum",
+    words: "mb-book__words",
+} as const

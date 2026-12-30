@@ -58,6 +58,7 @@ export const PreviewSideDrawerBase = ({ props, on }: PreviewSideDrawerBaseProps)
                 vendor={props.filling.vendor}
                 quick={props.filling.quick}
                 hasOwner={props.filling.screens?.current === "facebook"}
+                isPersonless={props.filling.isPersonless === true}
             />
         ) : (
             <TrafficSide filling={props.filling} calls={props.calls} />

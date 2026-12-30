@@ -1,0 +1,117 @@
+/* What the banks that draw their own screens share: the bar over a screen, the amount field and the camera. */
+.bank-own .own-top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 102px;
+    padding: 50px 12px 0;
+}
+
+.bank-own .own-top__side {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+}
+
+.bank-own .own-top__title {
+    flex: 1;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.bank-own .own-sum {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.bank-own .own-sum__input {
+    min-width: 1ch;
+    max-width: 100%;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+}
+
+.bank-own .own-sum__input:focus-visible {
+    outline: 0;
+}
+
+.bank-own .own-sum__clear {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: center;
+    width: 24px;
+    height: 24px;
+}
+
+.bank-own .own-sum__clear svg {
+    width: 14px;
+    height: 14px;
+}
+
+.bank-own .own-lens__help,
+.bank-own .own-lens__nets {
+    text-align: center;
+}
+
+.bank-own .own-lens__nets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+}
+
+.bank-own .own-lens__nets b {
+    flex-basis: 100%;
+}
+
+.bank-own .own-lens__frame {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    align-self: center;
+}
+
+.bank-own .own-lens__pick,
+.bank-own .own-lens__side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: center;
+}
+
+.bank-own .own-lens__pick svg,
+.bank-own .own-lens__side svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-own .own-lens__sides {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: auto;
+}
+
+/* the sheet of banks stands over whatever a bank's own order raises */
+.bank-own .bank-phone__dim {
+    z-index: 2;
+}

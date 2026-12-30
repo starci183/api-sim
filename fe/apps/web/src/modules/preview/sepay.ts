@@ -18,6 +18,7 @@ const readSepay = async (current: "bank" | "shop"): Promise<PreviewFilling> => {
     ]
     return {
         vendor: "sepay",
+        isPersonless: current === "shop",
         screens: {
             title: current === "bank" ? words("customerSide") : words("shopSide"),
             label: words("sides"),

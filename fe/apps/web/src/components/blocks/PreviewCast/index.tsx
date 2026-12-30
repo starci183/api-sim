@@ -10,11 +10,14 @@ import { personToneOf, type VendorId } from "@/modules/config"
 import type { QuickAct } from "@/modules/types"
 import { PreviewCastBase } from "./component"
 
-/** The vendor, the phrases its preview offers, and whether the owner of its Page can be played too. */
+/** The vendor, the phrases its preview offers, and who can be played there. */
 type PreviewCastProps = {
     readonly vendor: VendorId
     readonly quick: ReadonlyArray<QuickAct>
+    /** The owner of the Page can be played too. */
     readonly hasOwner?: boolean
+    /** Nobody is offered to be played: it would change nothing on the screen. */
+    readonly isPersonless: boolean
 }
 
 /** Names the owner in the list; no person has this id. */
@@ -52,7 +55,8 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
                 isLoading: profiles === undefined,
                 quick: props.quick,
                 isPending,
-                choice: bank?.view,
+                choice: props.isPersonless ? undefined : bank?.view,
+                hasPeople: !props.isPersonless,
             }}
             on={{
                 play: (id) => {

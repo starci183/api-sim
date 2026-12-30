@@ -21,6 +21,7 @@ export interface PreviewCastView {
     readonly isPending: boolean
     /** The bank the played person pays with, where the vendor asks for one. */
     readonly choice: BankChoice | undefined
+    readonly hasPeople: boolean
 }
 
 /** What it reports. */
@@ -79,7 +80,7 @@ const Quick = ({ props, on }: PreviewCastBaseProps): ReactElement => (
 /** Who is played, what they send with one press, and the way to what the phone cannot do. */
 export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => (
     <Stack gap="section" align="stretch">
-        <People {...props} />
+        {props.props.hasPeople ? <People {...props} /> : null}
         {props.props.choice === undefined ? null : (
             <BankPicker view={props.props.choice} on={{ choose: props.on.chooseBank }} />
         )}

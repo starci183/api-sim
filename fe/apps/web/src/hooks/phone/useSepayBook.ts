@@ -24,7 +24,7 @@ export interface SepayBook {
     readonly ago: (at: string) => string
     readonly when: (at: string) => string
     /** Sends one transfer to the chosen account, and says whether it was done. */
-    readonly transfer: (amount: number, content: string) => Promise<boolean>
+    readonly transfer: (amount: number, content: string, number?: string) => Promise<boolean>
 }
 
 /** Reads and writes SePay for the shop on screen. */
@@ -52,9 +52,9 @@ export const useSepayBook = (): SepayBook => {
         money: (amount) => format.number(amount, { style: "currency", currency: "VND" }),
         ago: (at) => format.relativeTime(new Date(at), new Date(Math.max(now.getTime(), Date.parse(at)))),
         when: world.timeOf,
-        transfer: (amount, content) => {
+        transfer: (amount, content, number = account?.number) => {
             // the account is named by its number; without one the connection's own first account is paid
-            const to = account === undefined ? {} : { accountId: account.number }
+            const to = number === undefined ? {} : { accountId: number }
             return world.run("transfers", { amount, content, ...to })
         },
     }

@@ -1,0 +1,211 @@
+/* Vietcombank alone, as it was read from recordings of the app; its colours are with the others in bank-phone.fragment.css. */
+.bank-vietcombank.bank-phone[data-stage="home"] .bank-phone__header {
+    min-height: 196px;
+    align-items: flex-start;
+    padding-top: 56px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__body {
+    position: relative;
+}
+
+.bank-vietcombank.bank-phone[data-stage="home"] .bank-phone__body {
+    margin-top: -40px;
+    padding-top: 0;
+}
+
+/*
+ * Vietcombank as it was read from recordings of the app. Sizes are those of a screen 390 wide: a number read on a 360 wide
+ * screen is taken times 1.083, one read on a 393 wide screen stays.
+ */
+.bank-vietcombank.bank-phone {
+    color: #242424;
+}
+
+.bank-vietcombank.bank-phone[data-stage="home"] .bank-phone__header {
+    min-height: 168px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 52px 8px 0 16px;
+    color: #fff;
+}
+
+.bank-vietcombank.bank-phone[data-stage="home"] .bank-phone__body {
+    margin-top: 0;
+    padding: 0 16px 104px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__account {
+    position: relative;
+    gap: 0;
+    height: 132px;
+    box-sizing: border-box;
+    padding: 9px 14px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(120deg, #6ba243, #3b7c43);
+}
+
+.bank-vietcombank.bank-phone .bank-phone__account > :not(.bank-phone__crest) {
+    position: relative;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__strip {
+    height: 37px;
+    margin: auto -14px 0;
+    border-radius: 0;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__strip button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 37px;
+    font-size: 12px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__heading b {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__home .bank-phone__card {
+    position: relative;
+    padding: 4px 0;
+    background: none;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__acts {
+    gap: 0;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__act {
+    min-height: 89px;
+    font-size: 13px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__act .bank-phone__tile {
+    width: 40px;
+    height: 40px;
+    padding: 6px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+/* the floating foot: two names around the raised round button, and help cut into the right end */
+.bank-vietcombank.bank-phone .bank-phone__bar {
+    position: absolute;
+    right: 16px;
+    bottom: 22px;
+    left: 16px;
+    align-items: center;
+    height: 58px;
+    margin: 0;
+    padding: 0 8px;
+    font-size: 12px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__middle {
+    width: 51px;
+    height: 51px;
+    margin-top: -26px;
+    padding: 11px;
+    border-radius: 50%;
+}
+
+/* the screens after the home: a title at the left and the house at the right */
+.bank-vietcombank.bank-phone:not([data-stage="home"], [data-stage="scan"]) .bank-phone__header {
+    min-height: 100px;
+    padding-bottom: 6px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__header button {
+    margin: 0;
+}
+
+/* the order */
+.bank-vietcombank.bank-phone[data-stage="form"] .bank-phone__body {
+    gap: 0;
+    padding: 12px 15px 0;
+    overflow: hidden;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__fields .bank-phone__heading {
+    margin-top: 11px;
+    margin-bottom: -4px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__fields .bank-phone__heading b {
+    font-size: 16px;
+}
+
+/* the check, row under row */
+.bank-vietcombank.bank-phone[data-stage="confirm"] .bank-phone__body {
+    position: relative;
+    gap: 8px;
+    padding: 8px 15px 28px;
+}
+
+/* the history of the account and one line of it */
+.bank-vietcombank.bank-phone[data-stage="history"] .bank-phone__account {
+    flex: none;
+    gap: 4px;
+    height: 100px;
+    padding: 14px;
+    color: #fff;
+}
+
+.bank-vietcombank.bank-phone[data-stage="history"] .bank-phone__account > b {
+    text-transform: uppercase;
+}
+
+.bank-vietcombank.bank-phone[data-stage="history"] .bank-phone__account > svg {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+}
+
+/* the camera */
+.bank-vietcombank.bank-phone[data-stage="scan"] {
+    background: #101214;
+    color: #fff;
+}
+
+.bank-vietcombank.bank-phone[data-stage="scan"] .bank-phone__body {
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px 28px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__source {
+    background: linear-gradient(90deg, #a9cf72, #2f7a45);
+}
+
+/* Sizes laid beside the recordings once more. */
+.bank-vietcombank.bank-phone .bank-phone__fields .bank-phone__field {
+    min-height: 61px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__dock {
+    gap: 4px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__dock .bank-phone__next {
+    height: 52px;
+}
+
+.bank-vietcombank.bank-phone .bank-phone__chips .bank-phone__chip {
+    flex: none;
+    width: 82px;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+}

@@ -1,12 +1,17 @@
 "use client"
 
-import { useTranslations } from "next-intl"
-import { bankMoneyOf, groupedOf } from "@/modules/banks"
+import { useFormatter, useTranslations } from "next-intl"
+import { bankMoneyOf, daysOf, groupedOf, logoOfName, spellOf } from "@/modules/banks"
 import { staticsUrl } from "@/modules/config"
 import { qrCellsOf, vietQrOf } from "@/modules/qr"
-import type { BankActions, BankLine, BankPhoneView, BankSent, BankTheme, BankWords } from "@/modules/types"
+import type { BankActions, BankListedPayee, BankPayee, BankPhoneView } from "@/modules/types"
 import { SCANNED } from "./phone.shared"
+import { useBankActions } from "./useBankActions"
 import { useBankApp } from "./useBankApp"
+import { useBankDirectory } from "./useBankDirectory"
+import { useBankHistory } from "./useBankHistory"
+import { useBankTitle } from "./useBankTitle"
+import { useBankOwnedWords } from "./useBankOwnedWords"
 import { useSepayBook } from "./useSepayBook"
 
 /** What the bank app shows and reports. */
@@ -18,83 +23,57 @@ export interface BankPhoneModel {
 /** How full the battery of the phone is, in percent. */
 const BATTERY = 73
 
-/** The fixed words of the app; the word for the transfer text is the bank's. */
-const wordsOf = (t: ReturnType<typeof useTranslations<"phones.bank">>, theme: BankTheme): BankWords => ({
-    back: t("back"),
-    loading: t("loading"),
-    hello: t("hello"),
-    account: t("account"),
-    balance: t("balance"),
-    showBalance: t("showBalance"),
-    recent: t("recent"),
-    banner: t("banner"),
-    transfer: t("transfer"),
-    scan: t("scan"),
-    scanHint: t("scanHint"),
-    useCode: t("useCode"),
-    toBank: t("toBank"),
-    receiver: t("receiver"),
-    number: t("number"),
-    holder: t("holder"),
-    amount: t("amount"),
-    next: t("next"),
-    short: t("short"),
-    checkTitle: t("checkTitle"),
-    confirm: t("confirm"),
-    receipt: t("receipt"),
-    success: t("success"),
-    bankName: t("bankName"),
-    reference: t("reference"),
-    time: t("time"),
-    done: t("done"),
-    history: t("history"),
-    noHistory: t("noHistory"),
-    change: t("change"),
-    now: t("now"),
-    simulated: t("simulated"),
-    homeTab: t("homeTab"),
-    qrCode: t("qrCode"),
-    nets: t("nets"),
-    more: t("more"),
-    content: theme.words === "message" ? t("message") : t("content"),
-    acts: {
-        send: t("acts.send"),
-        scan: t("acts.scan"),
-        history: t("acts.history"),
-        bill: t("acts.bill"),
-        topup: t("acts.topup"),
-        save: t("acts.save"),
-        card: t("acts.card"),
-        gift: t("acts.gift"),
-    },
-})
+/** The made-up account number of a played person: ten digits that stay the same for them. */
+const numberOf = (personId: string): string =>
+    `10${String([...personId].reduce((sum, letter) => (sum * 31 + (letter.codePointAt(0) ?? 0)) % 100_000_000, 7)).padStart(8, "0")}`
+
+/** A receiver with the mark of their bank. */
+const listed = (each: BankPayee): BankListedPayee => ({ ...each, logo: logoOfName(each.bank) })
 
 /** The customer's bank app, live: a transfer made here is one SePay sees. Nothing while the simulator does not answer. */
 export const useBankPhone = (): BankPhoneModel | undefined => {
     const t = useTranslations("phones.bank")
+    const format = useFormatter()
     const book = useSepayBook()
     const app = useBankApp(book)
     const { theme } = app
-    const lineOf = (sent: BankSent): BankLine => ({
-        ...sent,
-        amount: bankMoneyOf(theme, -sent.amount),
-        time: book.when(sent.at),
-    })
-    const payee = book.account
+    const words = useBankOwnedWords(theme)
+    const title = useBankTitle(theme, app.step)
+    const { history, receipt, detail } = useBankHistory(app, book.when, book.instant())
+    const { directory, picked } = useBankDirectory(app)
+    const payee = app.payee === undefined ? undefined : listed(app.payee)
+    const own = numberOf(book.personId)
+    const on = useBankActions(book, app)
     if (book.isDown) return undefined
-    const cells = payee === undefined ? [] : qrCellsOf(vietQrOf({ bank: payee.bank, number: payee.number, ...SCANNED }))
+    // the camera looks at the shop's own code, whatever the order holds
+    const shown = book.account
+    const cells = shown === undefined ? [] : qrCellsOf(vietQrOf({ bank: shown.bank, number: shown.number, ...SCANNED }))
     return {
         props: {
             screen: { label: t("label"), clock: book.clock, battery: BATTERY },
             stage: book.transfers === undefined ? "loading" : app.step,
             theme,
             statics: staticsUrl(),
-            words: wordsOf(t, theme),
+            words,
+            title,
             person: book.person,
-            payees: book.shop === undefined ? [] : book.shop.bankAccounts,
+            payees: book.shop === undefined ? [] : book.shop.bankAccounts.map((each) => listed(each)),
             payee,
             balance: bankMoneyOf(theme, app.balance),
             isBalanceShown: app.isBalanceShown,
+            ownNumber: own,
+            maskedNumber: `\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 ${own.slice(-4)}`,
+            spelled: spellOf(Number(app.amount), t("spell").split(",")),
+            directory,
+            picked,
+            search: app.search,
+            typed: app.typed,
+            sheet: app.sheet,
+            isPadUp: app.isPadUp,
+            tab: app.tab,
+            detail,
+            isSaved: app.isSaved,
+            isNoticeShown: app.isNoticeShown,
             amount: groupedOf(app.amount, theme.money.group),
             money: bankMoneyOf(theme, Number(app.amount)),
             content: app.content,
@@ -106,22 +85,24 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
             isReady: app.isReady,
             isShort: app.isShort,
             isPending: app.isSending,
-            receipt: app.receipt === undefined ? undefined : lineOf(app.receipt),
-            history: app.sent.map((sent) => lineOf(sent)),
+            receipt,
+            history,
+            days: daysOf(history),
+            tabs: [
+                ["all", words.tabAll],
+                ["in", words.tabIn],
+                ["out", words.tabOut],
+            ],
+            today: format.dateTime(new Date(book.instant()), {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hourCycle: "h23",
+            }),
         },
-        on: {
-            back: app.back,
-            openForm: () => app.go("form"),
-            openScan: () => app.go("scan"),
-            openHistory: () => app.go("history"),
-            useScanned: app.scan,
-            choose: book.choose,
-            writeAmount: app.writeAmount,
-            writeContent: app.writeContent,
-            review: () => app.go("confirm"),
-            send: app.send,
-            finish: () => app.go("home"),
-            toggleBalance: app.toggleBalance,
-        },
+        on,
     }
 }

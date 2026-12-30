@@ -1,6 +1,6 @@
-import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankGlyphs, type BankGlyphName } from "@/components/leaves/BankGlyphs"
+import { GlyphSvg } from "@/components/leaves/GlyphSvg"
 import { GoogleGlyphs, type GoogleGlyphName } from "@/components/leaves/GoogleGlyphs"
 import { MessengerGlyphs, type MessengerGlyphName } from "@/components/leaves/MessengerGlyphs"
 import { MetaGlyphs, type MetaGlyphName } from "@/components/leaves/MetaGlyphs"
@@ -37,25 +37,6 @@ const PHONE_GLYPHS: Readonly<Record<PhoneGlyphName, GlyphDrawing>> = {
 type PhoneGlyphProps = { readonly name: PhoneGlyphName; readonly label?: string }
 
 /** One glyph of a vendor's app, drawn in the points of the phone; without `label` the control round it says what it is. */
-export const PhoneGlyph = (props: PhoneGlyphProps): ReactElement => {
-    const drawing = PHONE_GLYPHS[props.name]
-    const isDrawnByLine = drawing.stroke !== undefined
-    return (
-        <Fragment reason="external: the simulated vendor's app">
-            <svg
-                viewBox={`0 0 ${drawing.width} ${drawing.height}`}
-                width={drawing.width}
-                height={drawing.height}
-                fill={isDrawnByLine ? "none" : "currentColor"}
-                stroke={isDrawnByLine ? "currentColor" : "none"}
-                strokeWidth={drawing.stroke}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                focusable="false"
-                {...(props.label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": props.label })}
-            >
-                {drawing.shapes}
-            </svg>
-        </Fragment>
-    )
-}
+export const PhoneGlyph = (props: PhoneGlyphProps): ReactElement => (
+    <GlyphSvg drawing={PHONE_GLYPHS[props.name]} label={props.label} />
+)
