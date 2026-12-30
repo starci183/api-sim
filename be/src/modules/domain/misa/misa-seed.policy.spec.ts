@@ -31,6 +31,31 @@ describe("the books a shop starts with", () => {
         expect(state.tokens).toEqual([])
     })
 
+    it("gives each account under another the id of its parent", async () => {
+        const subject = await build()
+        const accounts = subject.misaSeed(NOW, sampleOpening()).others["5"] ?? []
+        const numberOf = new Map(accounts.map((account) => [account.id, account.data.account_number]))
+        const under = accounts.filter((account) => account.data.parent_id !== null)
+
+        expect(under.length).toBeGreaterThan(0)
+        for (const account of under) {
+            const parent = String(numberOf.get(String(account.data.parent_id)))
+            expect(String(account.data.account_number).startsWith(parent)).toBe(true)
+        }
+    })
+
+    it("keeps the chart of accounts, and no bank account or party, in the books of a shop made by hand", async () => {
+        const subject = await build()
+        const state = subject.misaSeed(NOW, {
+            ...sampleOpening(),
+            content: { posts: [], conversations: [], transactions: [] },
+        })
+
+        expect(state.others["5"]?.length).toBeGreaterThan(0)
+        expect(state.others["8"]).toBeUndefined()
+        expect(state.objects).toEqual([])
+    })
+
     it("gives the same ids again after a reset", async () => {
         const subject = await build()
         expect(subject.misaSeed(NOW, sampleOpening())).toEqual(subject.misaSeed(NOW, sampleOpening()))
