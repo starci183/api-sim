@@ -9,7 +9,42 @@ export interface ZaloOfficialAccount {
 }
 
 /** What a message can hold. */
-export type ZaloMessageKind = "text" | "image" | "sticker" | "file" | "location" | "template"
+export type ZaloMessageKind = "text" | "image" | "sticker" | "file" | "location" | "template" | "request"
+
+/** What pressing a button does: opens something on the phone, or sends its data back with or without showing it. */
+export type ZaloButtonType = "oa.open.url" | "oa.query.show" | "oa.query.hide" | "oa.open.sms" | "oa.open.phone"
+
+/** One button under a text of the account. */
+export interface ZaloButton {
+    /** Names the button at the simulator; Zalo gives it none. */
+    readonly id: string
+    /** Words on the button. */
+    readonly title: string
+    /** What a press does. */
+    readonly type: ZaloButtonType
+    /** The address, the phone number, or the text a query sends. */
+    readonly data: string
+    /** The words an SMS button fills in, else null. */
+    readonly note: string | null
+}
+
+/** What a customer handed over on the card that asks for it. */
+export interface ZaloSharedInfo {
+    /** Name the customer gave. */
+    readonly name: string
+    /** Phone number, as typed. */
+    readonly phone: string
+    /** Province or city. */
+    readonly city: string
+    /** Ward or commune. */
+    readonly ward: string
+    /** House and street. */
+    readonly address: string
+    /** `dd/MM/yyyy`, or null when not given. */
+    readonly birthday: string | null
+    /** Null when not given. */
+    readonly gender: "male" | "female" | null
+}
 
 /** One message of a chat. */
 export interface ZaloMessage {
@@ -21,7 +56,15 @@ export interface ZaloMessage {
     readonly kind: ZaloMessageKind
     /** Words of the message; null when the kind has none. */
     readonly text: string | null
-    /** A picture, sticker or file served by the vendor port. */
+    /** Title of a `request` card. */
+    readonly title?: string
+    /** Buttons under a text of the account. */
+    readonly buttons?: ReadonlyArray<ZaloButton>
+    /** True for the data of a hidden query: the app gets it, the customer's chat does not show it. */
+    readonly hidden?: boolean
+    /** ISO 8601 UTC time the customer answered a `request`; null until then. */
+    answeredAt?: string | null
+    /** A picture, sticker or file served by the vendor port, or by the control API for one out of a loaded file. */
     readonly url: string | null
     /** Name of an attached file; null for other kinds. */
     readonly fileName: string | null
@@ -53,6 +96,8 @@ export interface ZaloConversation {
     following: boolean
     /** ISO 8601 UTC time the customer last wrote; null if never. */
     lastCustomerAt: string | null
+    /** What the customer last shared on a `request` card. */
+    sharedInfo?: ZaloSharedInfo
     /** Every message of the chat, oldest first. */
     readonly messages: Array<ZaloMessage>
 }
@@ -150,11 +195,11 @@ export interface ZaloTokenPair {
 /** Everything the Zalo simulator holds. The newest template message stands first. */
 export interface ZaloState {
     /** The shop's Official Account. */
-    readonly account: ZaloOfficialAccount
+    account: ZaloOfficialAccount
     /** Chats with customers. */
     readonly conversations: Array<ZaloConversation>
     /** Templates a send can name. */
-    readonly templates: Array<ZaloTemplate>
+    templates: ReadonlyArray<ZaloTemplate>
     /** Template messages sent, newest first. */
     readonly templateMessages: Array<ZaloTemplateMessage>
     /** Template messages left today. */
@@ -174,12 +219,48 @@ export type ZaloSettingKey = "appId" | "appSecret" | "oaSecretKey" | "signatureP
 export interface ZaloMessageInput {
     /** Simulator profile playing the customer. */
     readonly profileId: string
-    /** `text` when absent; `template` is not allowed. */
+    /** `text` when absent; `template` and `request` are not allowed. */
     readonly kind?: ZaloMessageKind
     /** Words the customer types. */
     readonly text?: string
     /** With `image`: a JPEG or PNG of at most one megabyte as a `data:` URL; a sample picture when absent. */
     readonly picture?: string
+}
+
+/** `POST /_sim/zalo/read`: the customer sees what the Official Account sent. Answers how many messages that were. */
+export interface ZaloReadInput {
+    /** Simulator profile playing the customer. */
+    readonly profileId: string
+}
+
+/** `POST /_sim/zalo/press`: the customer presses a query button. Answers the message it sends. */
+export interface ZaloPressInput {
+    /** Simulator profile playing the customer. */
+    readonly profileId: string
+    /** `id` of the button in the chat. */
+    readonly buttonId: string
+}
+
+/** `POST /_sim/zalo/share-info`: the customer fills in a `request` card. Answers what was shared. */
+export interface ZaloShareInfoInput {
+    /** Simulator profile playing the customer. */
+    readonly profileId: string
+    /** The `request` message being answered. */
+    readonly messageId: string
+    /** Name the customer gives. */
+    readonly name: string
+    /** Phone number. */
+    readonly phone: string
+    /** Province or city. */
+    readonly city: string
+    /** Ward or commune. */
+    readonly ward: string
+    /** House and street. */
+    readonly address: string
+    /** `dd/MM/yyyy`. */
+    readonly birthday?: string
+    /** Left out when not given. */
+    readonly gender?: string
 }
 
 /** `POST /_sim/zalo/follow`: the customer follows (true when absent) or unfollows the Official Account. */

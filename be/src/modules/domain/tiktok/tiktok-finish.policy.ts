@@ -1,11 +1,20 @@
-import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation"
+import { numberFrom } from "@modules/platform/primitives"
+import type { SimulationContext, SimulationDeliveryId } from "@modules/platform/simulation-vendor"
 import type { TiktokPublish, TiktokState } from "./tiktok.contracts"
 import { tiktokEvent } from "./tiktok-webhook.policy"
 
 const AUTO_FINISH_MS = 5000
+const SAMPLE_SHOP = "tiem-mau"
 const VIDEO_ID_FIRST = 7_000_000_000_001_000
+const VIDEO_ID_ROOM = 1000
 // a pulled video is never fetched, so its size is made up
 const PULLED_BYTES = 10_485_760
+
+/** The id the videos of a shop count from: two shops never publish the same one. */
+const videoIdsAfter = (shopId: string): number =>
+    shopId === SAMPLE_SHOP
+        ? VIDEO_ID_FIRST
+        : VIDEO_ID_FIRST + Number(numberFrom(12, "tiktok-video", shopId)) * VIDEO_ID_ROOM
 
 /** Whether TikTok is still receiving the video. */
 export const isProcessing = (publish: TiktokPublish): boolean =>
@@ -25,7 +34,7 @@ export const completePublish = (
         publish.status = "SEND_TO_USER_INBOX"
         return null
     }
-    const videoId = String(context.nextNumber("video", VIDEO_ID_FIRST))
+    const videoId = String(context.nextNumber("video", videoIdsAfter(context.shop.id)))
     context.state.videos.unshift({
         id: videoId,
         profileId: publish.profileId,

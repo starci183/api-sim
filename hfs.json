@@ -11,7 +11,10 @@
           "contract": "rest"
         }
       ],
-      "kinds": ["api"],
+      "kinds": ["api", "realtime"],
+      "patterns": ["realtime"],
+      "backing": ["redis"],
+      "signUp": "direct",
       "connections": [
         {
           "name": "core",
@@ -21,7 +24,7 @@
           "provider": "postgres"
         }
       ],
-      "optionalSlots": ["be.contract.openapi"]
+      "optionalSlots": ["be.contract.openapi", "be.contract.mcp-tools"]
     },
     "fe": {
       "grammar": "core",
@@ -31,12 +34,14 @@
           "kind": "next"
         }
       ],
-      "reads": ["be/contracts/"]
+      "reads": ["be/contracts/"],
+      "optionalSlots": ["repo.i18n-dynamic-keys"]
     }
   },
   "docs": {
     "sites": [{ "name": "guide", "stack": "nextra", "locales": ["vi", "en"], "defaultLocale": "vi" }]
   },
+  "deps": { "devAllowsLocalRegistry": true },
   "databases": {
     "core": {
       "schema": "public",

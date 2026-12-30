@@ -28,10 +28,37 @@ export enum MetaErrorCode {
     MediaNotReady = "META_MEDIA_NOT_READY",
     /** The body of a control action is wrong. */
     ActionInput = "META_ACTION_INPUT",
+    /** There is no such Page. */
+    PageMissing = "META_PAGE_MISSING",
+    /** There is no such profile. */
+    ProfileMissing = "META_PROFILE_MISSING",
+    /** There is no such conversation. */
+    ConversationMissing = "META_CONVERSATION_MISSING",
+    /** There is no such published post. */
+    PostMissing = "META_POST_MISSING",
+    /** There is no such comment. */
+    CommentMissing = "META_COMMENT_MISSING",
+    /** The picture cannot be sent. */
+    PictureRefused = "META_PICTURE_REFUSED",
+    /** Nothing reaches this customer until the block is taken back. */
+    CustomerBlockedPage = "META_CUSTOMER_BLOCKED_PAGE",
+    /** The parent comment is on another post. */
+    ParentElsewhere = "META_PARENT_ELSEWHERE",
+    /** A Page cannot hide its own comment. */
+    OwnCommentHidden = "META_OWN_COMMENT_HIDDEN",
+    /** There is no such lead form. */
+    LeadFormMissing = "META_LEAD_FORM_MISSING",
+    /** The permission page is no longer open. */
+    PageClosed = "META_PAGE_CLOSED",
+    /** An app is connected, so the simulator does not answer in its place. */
+    AppConnected = "META_APP_CONNECTED",
+    /** The permission is given without a sample account. */
+    AccountNotChosen = "META_ACCOUNT_NOT_CHOSEN",
 }
 
 /** How each code travels inside the engine; the wire shape is in `errors.policy`. */
 export const META_ERROR_KINDS: Record<MetaErrorCode, ErrorKind> = {
+    [MetaErrorCode.AccountNotChosen]: "invalid",
     [MetaErrorCode.TokenExpired]: "forbidden",
     [MetaErrorCode.TokenInvalid]: "forbidden",
     [MetaErrorCode.MissingObject]: "not-found",
@@ -45,6 +72,18 @@ export const META_ERROR_KINDS: Record<MetaErrorCode, ErrorKind> = {
     [MetaErrorCode.AlreadyReplied]: "invalid",
     [MetaErrorCode.MediaNotReady]: "invalid",
     [MetaErrorCode.ActionInput]: "invalid",
+    [MetaErrorCode.PageMissing]: "invalid",
+    [MetaErrorCode.ProfileMissing]: "invalid",
+    [MetaErrorCode.ConversationMissing]: "invalid",
+    [MetaErrorCode.PostMissing]: "invalid",
+    [MetaErrorCode.CommentMissing]: "invalid",
+    [MetaErrorCode.PictureRefused]: "invalid",
+    [MetaErrorCode.CustomerBlockedPage]: "invalid",
+    [MetaErrorCode.ParentElsewhere]: "invalid",
+    [MetaErrorCode.OwnCommentHidden]: "invalid",
+    [MetaErrorCode.LeadFormMissing]: "invalid",
+    [MetaErrorCode.PageClosed]: "invalid",
+    [MetaErrorCode.AppConnected]: "invalid",
 }
 
 /** A refusal of the simulated Graph API or of a control action; `params.detail` names what was wrong. */

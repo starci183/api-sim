@@ -1,6 +1,10 @@
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_FREEBUSY_ROUTE } from "./google-freebusy.policy"
 import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -37,6 +41,8 @@ const event = (start: string, end: string, status: "confirmed" | "cancelled" = "
     updated: HOUR("00:00"),
     lastActor: "app" as const,
 })
+
+afterEach(stopSimulations)
 
 describe("freeBusy", () => {
     it("joins overlapping and touching events, clipped to the window, without the cancelled", async () => {

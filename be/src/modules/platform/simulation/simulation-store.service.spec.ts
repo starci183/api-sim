@@ -1,12 +1,14 @@
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
-import { builder, mock } from "@starci/jest-preset"
+import { builder, FakeClock, mock } from "@starci/jest-preset"
 import {
+    SECRET_ACCOUNT,
     simulationOptionsBase,
     simulationVendor,
     storedDelivery,
     vendorRecord,
 } from "@tests/fixtures/builders/simulation.builder"
+import { CLOCK } from "@modules/platform/clock"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, type Timer } from "@modules/platform/retry"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
@@ -15,22 +17,24 @@ import { StateFile, type StateRead } from "./state-file.adapter"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { VendorSeedService } from "./vendor-seed.service"
 
-const build = async (read: StateRead, dataDir: string | null = "/data") => {
+const build = async (read: StateRead, dataDir: string | null = "/data", vendor = simulationVendor()) => {
     const timer = mock<Timer>()
     const logger = mock<Logger>()
     const file = mock<StateFile>()
     const registry = mock<VendorRegistryService>()
     const seed = mock<VendorSeedService>()
-    const vendor = simulationVendor()
     timer.schedule.mockReturnValue(jest.fn())
     file.read.mockReturnValue(read)
     registry.all.mockReturnValue([vendor])
     registry.get.mockReturnValue(vendor)
-    seed.fresh.mockImplementation((_vendor, kept) => vendorRecord({ settings: kept ?? vendorRecord().settings }))
+    seed.fresh.mockImplementation((_vendor, _opening, kept) =>
+        vendorRecord({ settings: kept?.settings ?? vendorRecord().settings }),
+    )
     const moduleRef = await Test.createTestingModule({
         providers: [
             SimulationStoreService,
             { provide: SIMULATION_OPTIONS, useValue: builder<SimulationOptions>(simulationOptionsBase)({ dataDir }) },
+            { provide: CLOCK, useValue: new FakeClock("2026-01-15T03:00:00.000Z") },
             { provide: TIMER, useValue: timer },
             { provide: LOGGER, useValue: logger },
             { provide: StateFile, useValue: file },
@@ -38,7 +42,7 @@ const build = async (read: StateRead, dataDir: string | null = "/data") => {
             { provide: VendorSeedService, useValue: seed },
         ],
     }).compile()
-    return { store: moduleRef.get(SimulationStoreService), timer, logger, file }
+    return { store: moduleRef.get(SimulationStoreService), timer, logger, file, seed }
 }
 
 describe("SimulationStore", () => {
@@ -69,6 +73,16 @@ describe("SimulationStore", () => {
         expect(store.vendor("sample").deliveries[0]).toMatchObject({ state: "failed", nextAttemptAt: null })
     })
 
+    it("gives a saved record the parts of the data an older release did not have", async () => {
+        const record = vendorRecord()
+        const value = { version: 1, profiles: [{ id: "p" }], vendors: { sample: record } }
+
+        const { store, seed } = await build({ kind: "read", value })
+
+        const opening = { shop: store.shop(), place: null, part: "", content: "sample" }
+        expect(seed.complete.mock.calls).toEqual([[expect.anything(), opening, store.vendor("sample")]])
+    })
+
     it("saves once after a pause, and at once on shutdown", async () => {
         const { store, timer, file } = await build({ kind: "missing" })
 
@@ -76,7 +90,7 @@ describe("SimulationStore", () => {
         await store.onApplicationShutdown()
 
         expect(timer.schedule).toHaveBeenCalledTimes(1)
-        expect(file.write).toHaveBeenCalledWith("/data", expect.stringContaining('"version":1'))
+        expect(file.write).toHaveBeenCalledWith("/data", expect.stringContaining('"version":2'))
     })
 
     it("logs a write that fails instead of throwing", async () => {
@@ -109,5 +123,35 @@ describe("SimulationStore", () => {
 
         expect(store.vendor("sample")).toMatchObject({ settings, sequences: {} })
         expect(store.profiles()).toHaveLength(5)
+    })
+})
+
+describe("SimulationStore with the secret of an account", () => {
+    const secrets = { "tiem-mau": { sample: { apiKeySecret: "typed-in-secret" } } }
+    const vendor = simulationVendor({ account: SECRET_ACCOUNT })
+
+    it("saves it once, apart from the shop and the vendor's data", async () => {
+        const { store, file } = await build({ kind: "missing" }, "/data", vendor)
+        store.settleAll()
+
+        store.keepSecrets("tiem-mau", secrets["tiem-mau"])
+        await store.onApplicationShutdown()
+
+        const written = file.write.mock.calls[0]?.[1] ?? ""
+        const part = `"secrets":${JSON.stringify(secrets)}`
+        expect(written).toContain(part)
+        expect(written.replace(part, "")).not.toContain("typed-in-secret")
+    })
+
+    it("has it again after a restart, for the vendor's own code", async () => {
+        const first = await build({ kind: "missing" }, "/data", vendor)
+        first.store.settleAll()
+        const shops = first.store.shops()
+        const value = { version: 2, profiles: [{ id: "p" }], shops, world: null, vendors: {}, secrets }
+
+        const { store } = await build({ kind: "read", value }, "/data", vendor)
+
+        expect(store.place("sample", "tiem-mau")?.fields.apiKeySecret).toBe("typed-in-secret")
+        expect(store.shop().places.sample?.fields).not.toHaveProperty("apiKeySecret")
     })
 })

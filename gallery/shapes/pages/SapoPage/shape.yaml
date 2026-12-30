@@ -1,0 +1,59 @@
+schema: 2
+kind: page
+title: Sapo
+area: vendor
+source: fe/apps/web/src/features/pages/SapoPage
+at: /sapo
+purpose: Người tích hợp làm một việc ở Sapo giả lập và thấy ngay app của mình nhận gì, trả gì.
+parts:
+  tabs:
+    title: Tên hãng, địa chỉ gọi, Làm thử và Cấu hình
+    place: frame
+    component: Page
+    pick: "tabs.choose.role:panels"
+    why: Tên hãng và địa chỉ để dán vào app phải thấy ngay ở cả hai tab
+  act:
+    title: Việc và biểu mẫu
+    was: [window]
+    place: open
+    component: SurfaceCard
+    pick: "card.choose.role:object"
+    why: Đây là việc người đọc đến để làm, nên đứng trước mọi thứ khác
+  scenario:
+    title: Tình huống
+    was: [controls]
+    place: open
+    component: Tabs
+    pick: "tabs.choose.role:switch"
+    why: Ít dùng, nhưng phải thấy ngay hãng đang cư xử khác thường hay không
+  received:
+    title: App của bạn nhận được
+    was: [log]
+    place: open
+    component: Section
+    pick: "list-table.choose.role:list"
+    why: Đây là điều người đọc muốn xem sau khi bấm nút, nên không bao giờ gập
+  clock:
+    title: Giờ giả lập và dữ liệu
+    place: accordion
+    answer: Giờ đang chạy và tốc độ gửi lại
+    component: Disclosure
+    pick: none
+    why: Bảng chọn chưa có dòng nào cho một phần gập đứng một mình
+  settings:
+    title: Cấu hình
+    place: open
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+    why: Cả tab chỉ có biểu mẫu này
+shapes:
+  workbench:
+    title: Làm thử
+    has: [tabs, act, scenario, received, clock]
+    loading: true
+  settings:
+    title: Cấu hình
+    has: [tabs, settings]
+    loading: false
+considered: []
+review: null

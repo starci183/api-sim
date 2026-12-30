@@ -1,20 +1,51 @@
 schema: 2
 kind: block
-title: Sign-in form
-area: auth
+title: Đăng nhập
+area: entry
 source: fe/apps/web/src/components/blocks/SignInForm
-at: /
-purpose: A reader with an account signs in with email and password, without leaving the page.
+at: /auth/signin
+purpose: Người có tài khoản vào công cụ bằng Google hoặc bằng email và mật khẩu.
 parts:
+  google:
+    title: Tiếp tục với Google
+    actions: [Tiếp tục với Google]
+    component: SocialSignIn
+    pick: none
+    why: Nút của nhà cung cấp có sẵn logo và chữ hoặc; chỉ hiện khi máy chủ nói Google đang bật
   form:
-    title: Email, password and the sign-in button
-    actions: [Sign in]
+    title: Email, mật khẩu và nút đăng nhập
+    actions: [Đăng nhập, Hiện mật khẩu]
     component: Form
     pick: "entry-frame.choose.role:ordinary"
+  problem:
+    title: Vì sao chưa vào được
+    actions: [Thử lại]
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+    why: Bản vẽ đã duyệt đặt câu này ngay trên chỗ phải sửa, và nó đứng đó tới lần thử sau
+  door:
+    title: Lối sang tạo tài khoản
+    actions: [Tạo tài khoản]
+    component: Link
+    pick: "button.choose.role:link"
+    why: Lối sang trang khác là liên kết, để nút đăng nhập là nút chính duy nhất; không hiện khi máy chủ đóng đăng ký
 shapes:
   asking:
-    title: Waiting for the reader
-    has: [form]
+    title: Chờ người đọc điền
+    has: [google, form, door]
     loading: false
+    covers:
+      [
+        chưa biết Google có bật không nên giữ sẵn chỗ của nút,
+        Google tắt,
+        đăng ký đóng,
+        đang chuyển sang Google,
+        đang đăng nhập,
+      ]
+  refused:
+    title: Chưa vào được
+    has: [problem, google, form, door]
+    loading: false
+    covers: [sai thông tin, Google không vào được, thử quá nhiều lần, không tới được máy chủ]
 considered: []
 review: null

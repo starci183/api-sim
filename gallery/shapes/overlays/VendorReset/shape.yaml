@@ -1,0 +1,23 @@
+schema: 2
+kind: overlay
+title: Hỏi trước khi xoá dữ liệu
+area: vendor
+source: fe/apps/web/src/components/blocks/VendorControls
+at: /sepay
+purpose: Người tích hợp biết mất gì trước khi xoá dữ liệu thử của một hãng.
+parts:
+  consequence:
+    title: Điều sẽ mất
+    component: AlertDialog
+    pick: "dialog-drawer.choose.role:confirm"
+  choice:
+    title: Xoá hoặc thôi
+    actions: [Xoá dữ liệu, Thôi]
+    component: AlertDialog
+    pick: "dialog-drawer.choose.role:confirm"
+shapes:
+  question:
+    title: Đang hỏi
+    has: [consequence, choice]
+considered: []
+review: null

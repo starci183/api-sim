@@ -1,0 +1,244 @@
+/* A place on the map app, on a screen of 390 by 780; what stands behind a sign-in is guessed. */
+.google-place-phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding-top: 48px;
+    background: #fff;
+    color: #1f1f1f;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.google-place-phone p,
+.google-place-phone h2,
+.google-place-phone h3 {
+    margin: 0;
+}
+
+.google-place-phone button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.google-place-phone button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.google-place-phone button:focus-visible,
+.google-place-phone textarea:focus-visible {
+    outline: 2px solid #0b57d0;
+    outline-offset: 2px;
+}
+
+.google-place-phone__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.google-place-phone__cover {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    height: 150px;
+    color: #8ba3c7;
+    background: linear-gradient(160deg, #eef3fb, #dbe4f3);
+}
+
+.google-place-phone__cover svg {
+    width: 48px;
+    height: 48px;
+}
+
+.google-place-phone__cover img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.google-place-phone__part {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 16px 40px;
+}
+
+.google-place-phone__logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.google-place-phone__name {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.google-place-phone__muted {
+    color: #5f6368;
+    overflow-wrap: anywhere;
+}
+
+.google-place-phone__score {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.google-place-phone__stars {
+    display: inline-flex;
+    color: #dadce0;
+    vertical-align: -2px;
+}
+
+.google-place-phone__stars svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+}
+
+.google-place-phone__star--lit {
+    color: #fbbc04;
+}
+
+.google-place-phone__picker {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    color: #dadce0;
+}
+
+.google-place-phone .google-place-phone__picker button {
+    width: 48px;
+    height: 48px;
+}
+
+.google-place-phone .google-place-phone__picker .google-place-phone__star--lit {
+    color: #fbbc04;
+}
+
+.google-place-phone__picker svg {
+    width: 40px;
+    height: 40px;
+}
+
+.google-place-phone__heading {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.google-place-phone .google-place-phone__main {
+    flex: none;
+    min-height: 40px;
+    border-radius: 999px;
+    background: #0b57d0;
+    color: #fff;
+    font-weight: 500;
+}
+
+.google-place-phone .google-place-phone__link {
+    min-height: 32px;
+    color: #0b57d0;
+    font-weight: 500;
+}
+
+.google-place-phone__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.google-place-phone__review {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    overflow-wrap: anywhere;
+}
+
+.google-place-phone__who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.google-place-phone__reply {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-left: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f3f4;
+}
+
+.google-place-phone__acts {
+    display: flex;
+    gap: 24px;
+}
+
+.google-place-phone__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 8px;
+    border-bottom: 1px solid #e3e3e3;
+    font-size: 18px;
+}
+
+.google-place-phone__header button {
+    width: 44px;
+    height: 44px;
+}
+
+.google-place-phone__header svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.google-place-phone__field {
+    box-sizing: border-box;
+    width: 100%;
+    height: 140px;
+    padding: 12px;
+    border: 0;
+    border-bottom: 2px solid #c4c7c5;
+    color: inherit;
+    font: inherit;
+    resize: none;
+}
+
+/* What comes while the screen is open moves in once. */
+@media (prefers-reduced-motion: no-preference) {
+    .google-place-phone [data-enter="true"] {
+        animation: google-place-phone-enter 200ms ease-out;
+    }
+}
+
+@keyframes google-place-phone-enter {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+}

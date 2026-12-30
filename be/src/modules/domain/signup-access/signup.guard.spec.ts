@@ -53,6 +53,12 @@ describe("SignupGuard", () => {
         expect(() => guard.canActivate(request(signup, { email: "bo@example.test" }))).toThrow(SignupAccessError)
     })
 
+    it("leaves the provider doors open for the people of the list", async () => {
+        const guard = await build(["ann@example.test"])
+
+        expect(guard.canActivate(request(google, {}))).toBe(true)
+    })
+
     it("refuses every address while sign-up is closed, and the provider doors with it", async () => {
         const guard = await build([])
 

@@ -1,0 +1,795 @@
+/* BIDV SmartBanking as read from recordings; sizes are points on a screen 390 wide (dp of 360 times 1.083). */
+.bank-bidv.bank-phone {
+    color: #15302e;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.bank-bidv.bank-phone:not([data-stage="receipt"]) .bank-phone__body {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.bank-bidv .own-top__title {
+    color: #15302e;
+}
+
+/* the home */
+.bank-bidv.bank-phone[data-stage="home"] .bank-phone__body {
+    position: relative;
+    padding: 54px 16px 0;
+    color: #fff;
+}
+
+.bank-bidv .bidv-home__picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bank-bidv.bank-phone[data-stage="home"] .bank-phone__body > :not(.bidv-home__picture) {
+    position: relative;
+}
+
+.bank-bidv .bidv-home__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+}
+
+.bank-bidv .bidv-home__mark {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.bank-bidv .bidv-home__round {
+    display: block;
+    width: 39px;
+    height: 39px;
+    padding: 9px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 18%);
+}
+
+.bank-bidv .bidv-home__round svg {
+    width: 21px;
+    height: 21px;
+}
+
+.bank-bidv .bidv-home__panel {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 12%);
+}
+
+.bank-bidv .bidv-home__panel b {
+    font-size: 14px;
+}
+
+.bank-bidv .bidv-home__account {
+    display: flex;
+    flex: none;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    height: 36px;
+    margin-top: 178px;
+    padding: 0 12px 0 4px;
+    border-radius: 18px;
+    background: rgb(1 45 46 / 70%);
+    font-weight: 600;
+}
+
+.bank-bidv .bidv-home__account svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-bidv .bidv-home__face {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+    border-radius: 50%;
+    background: #fff;
+    color: #015354;
+}
+
+.bank-bidv .bidv-home__pills {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.bank-bidv .bidv-home__pills button {
+    flex: 1;
+    height: 43px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.bank-bidv .bidv-home__service {
+    background: #e0a63a;
+    color: #232300;
+}
+
+.bank-bidv .bidv-home__send {
+    background: #014b4b;
+}
+
+.bank-bidv .bidv-home__banners {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    margin: 18px -16px 0;
+    padding: 0 16px;
+    overflow: hidden;
+}
+
+.bank-bidv .bidv-home__banner {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 270px;
+    height: 104px;
+    margin: 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #fff, #dcefe9);
+    color: #015354;
+    font-weight: 600;
+    text-align: start;
+}
+
+.bank-bidv .bidv-home__dots {
+    align-self: center;
+    width: 28px;
+    height: 6px;
+    margin-top: 10px;
+    background: radial-gradient(circle 3px at 3px 3px, #fff 98%, transparent) 0 0 / 11px 6px;
+}
+
+.bank-bidv.bank-phone .bank-phone__bar {
+    height: 78px;
+    background: #014b4b;
+    color: #cfe3e0;
+}
+
+.bank-bidv .bank-phone__item[data-active="true"] {
+    color: #fff;
+}
+
+.bank-bidv.bank-phone .bank-phone__middle {
+    width: 50px;
+    height: 50px;
+    margin-top: -18px;
+    border: 3px solid #014b4b;
+    border-radius: 14px;
+    background: #e0a63a;
+    color: #023;
+}
+
+/* the order */
+.bank-bidv.bank-phone[data-stage="form"] .bank-phone__body {
+    padding: 0 13px 24px;
+}
+
+.bank-bidv .bidv-order {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.bank-bidv .bidv-order > * {
+    flex: none;
+}
+
+.bank-bidv .bidv-order__source {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 87px;
+    padding: 0 14px;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #014b4b, #0b6a66);
+    color: #fff;
+}
+
+.bank-bidv .bidv-order__source > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bank-bidv .bidv-order__face {
+    box-sizing: border-box;
+    flex: none;
+    width: 43px;
+    height: 43px;
+    padding: 9px;
+    border-radius: 50%;
+    background: #fff;
+    color: #015354;
+}
+
+.bank-bidv .bidv-order__source > svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-bidv .bidv-order__join {
+    position: absolute;
+    bottom: -20px;
+    left: calc(50% - 15px);
+    z-index: 1;
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    padding: 3px;
+    border: 3px solid var(--bank-phone-page);
+    border-radius: 50%;
+    background: #e0a63a;
+    color: #023;
+}
+
+.bank-bidv .bidv-order__join svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-bidv .bidv-order__receiver,
+.bank-bidv .bidv-order__amount,
+.bank-bidv .bidv-order__words,
+.bank-bidv .bidv-order__categories {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.bank-bidv .bidv-order__receiver {
+    min-height: 87px;
+    justify-content: center;
+    background: #dff0eb;
+}
+
+.bank-bidv .bidv-order__pick {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    text-align: start;
+}
+
+.bank-bidv .bidv-order__pick > span {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.bank-bidv .bidv-order__pick > svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+.bank-bidv .bidv-order__number {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 30px;
+}
+
+.bank-bidv .bidv-order input {
+    width: 100%;
+    min-width: 0;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: #15302e;
+    font: inherit;
+}
+
+.bank-bidv .bidv-order__number button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: #015354;
+}
+
+.bank-bidv .bidv-order__amount {
+    gap: 2px;
+    min-height: 91px;
+}
+
+.bank-bidv .bidv-order__amount > span:first-child,
+.bank-bidv .bidv-order__words > span {
+    display: flex;
+    justify-content: space-between;
+    color: #667b78;
+    font-size: 12px;
+}
+
+.bank-bidv .bidv-order__amount button {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: #015354;
+}
+
+.bank-bidv .bidv-order__amount button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.bank-bidv .bidv-order__amount .own-sum {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.bank-bidv .bidv-order__amount .own-sum__unit {
+    display: none;
+}
+
+.bank-bidv .bidv-order__amount .own-sum__input {
+    width: auto;
+}
+
+.bank-bidv .bidv-order__amount em {
+    color: #667b78;
+    font-size: 12px;
+    font-style: normal;
+}
+
+.bank-bidv .bidv-order__amount output {
+    color: #b42318;
+}
+
+.bank-bidv .bidv-order__words {
+    min-height: 67px;
+    justify-content: center;
+}
+
+.bank-bidv .bidv-order__words input {
+    font-weight: 700;
+}
+
+.bank-bidv .bidv-order__categories {
+    gap: 8px;
+}
+
+.bank-bidv .bidv-order__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bank-bidv .bidv-order__chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid #cfe0dc;
+    border-radius: 16px;
+    font-size: 12px;
+}
+
+.bank-bidv .bidv-order__chip svg {
+    width: 14px;
+    height: 14px;
+    color: #e0a63a;
+}
+
+.bank-bidv .bidv-order__next,
+.bank-bidv .bidv-check__confirm {
+    flex: none;
+    height: 50px;
+    margin: 0 4px;
+    border-radius: 999px;
+    background: #014b4b;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* the check */
+.bank-bidv.bank-phone[data-stage="confirm"] .bank-phone__body {
+    gap: 10px;
+    padding: 4px 13px 24px;
+}
+
+.bank-bidv .bidv-check__info {
+    display: flex;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1px solid #015354;
+    border-radius: 10px;
+    color: #015354;
+    font-size: 12px;
+}
+
+.bank-bidv .bidv-check__info svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+}
+
+.bank-bidv .bidv-check__card {
+    padding: 2px 14px;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.bank-bidv .bidv-check__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 45px;
+    padding: 4px 0;
+    border-bottom: 1px solid #e6eeec;
+    font-size: 12px;
+}
+
+.bank-bidv .bidv-check__row:last-child {
+    border-bottom: 0;
+}
+
+.bank-bidv .bidv-check__row dt {
+    flex: none;
+    color: #667b78;
+}
+
+.bank-bidv .bidv-check__row dd {
+    font-weight: 700;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.bank-bidv .bidv-check__holder {
+    color: #b9651b;
+}
+
+.bank-bidv .bidv-check__sum .bank-phone__money {
+    align-items: flex-end;
+    padding: 0;
+}
+
+.bank-bidv .bidv-check__sum .bank-phone__amount {
+    color: #d9731a;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.bank-bidv .bidv-check__confirm {
+    margin-top: auto;
+}
+
+/* the history, a tall sheet */
+.bank-bidv.bank-phone:is([data-stage="history"], [data-stage="detail"]) .own-top {
+    height: 48px;
+    padding: 0;
+    visibility: hidden;
+}
+
+.bank-bidv .bidv-book {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 13px 24px;
+    border-radius: 17px 17px 0 0;
+    background: #f4f9f7;
+    scrollbar-width: none;
+}
+
+.bank-bidv .bidv-book > * {
+    flex: none;
+}
+
+.bank-bidv .bidv-book__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+}
+
+.bank-bidv .bidv-book__head b {
+    flex: 1;
+    font-size: 15px;
+}
+
+.bank-bidv .bidv-book__head button {
+    color: #015354;
+}
+
+.bank-bidv .bidv-book__head svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-bidv .bidv-book__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: #fff;
+    color: #8a9a97;
+}
+
+.bank-bidv .bidv-book__search svg {
+    width: 17px;
+    height: 17px;
+}
+
+.bank-bidv .bidv-book__tabs {
+    display: flex;
+    border-bottom: 1px solid #d9e6e3;
+}
+
+.bank-bidv .bidv-book__tab {
+    flex: 1;
+    height: 36px;
+    border-bottom: 2px solid transparent;
+    color: #667b78;
+}
+
+.bank-bidv .bidv-book__tab[aria-pressed="true"] {
+    border-bottom-color: #015354;
+    color: #015354;
+    font-weight: 700;
+}
+
+.bank-bidv .bidv-book__mark {
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bank-bidv .bidv-book__day {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.bank-bidv .bidv-book__card {
+    padding: 0 12px;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.bank-bidv .bidv-book__line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: 6px 10px;
+    width: 100%;
+    min-height: 67px;
+    border-bottom: 1px solid #e6eeec;
+    text-align: start;
+}
+
+.bank-bidv .bidv-book__card li:last-child .bidv-book__line {
+    border-bottom: 0;
+}
+
+.bank-bidv .bidv-book__title {
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bank-bidv .bidv-book__sum {
+    position: relative;
+    overflow: hidden;
+    color: #c81e1e;
+    font-weight: 700;
+}
+
+.bank-bidv .bidv-book__line[data-in="true"] .bidv-book__sum {
+    color: #12894a;
+}
+
+.bank-bidv .bidv-book__line small {
+    color: #8a9a97;
+    font-size: 11px;
+}
+
+.bank-bidv .bidv-book__line small:last-child {
+    text-align: end;
+}
+
+/* one line opened */
+.bank-bidv .bidv-line {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: rgb(0 0 0 / 40%);
+}
+
+.bank-bidv .bidv-line__sheet {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 82%;
+    padding: 0 16px 28px;
+    border-radius: 20px 20px 0 0;
+    background: #fff;
+    animation: bank-phone-sheet 250ms ease-out;
+}
+
+.bank-bidv .bidv-line__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+}
+
+.bank-bidv .bidv-line__top b {
+    font-size: 16px;
+}
+
+.bank-bidv .bidv-line__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    border-bottom: 1px solid #e6eeec;
+}
+
+.bank-bidv .bidv-line__row dt {
+    flex: none;
+    color: #667b78;
+}
+
+.bank-bidv .bidv-line__row dd {
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.bank-bidv .bidv-line__sum .bank-phone__money {
+    align-items: flex-end;
+    padding: 0;
+}
+
+.bank-bidv .bidv-line__sum .bank-phone__amount {
+    color: #c81e1e;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.bank-bidv .bidv-line__sum[data-in="true"] .bank-phone__amount {
+    color: #12894a;
+}
+
+.bank-bidv .bidv-line__report {
+    height: 50px;
+    margin-top: auto;
+    border-radius: 999px;
+    background: #014b4b;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* the camera */
+.bank-bidv.bank-phone[data-stage="scan"] {
+    background: #05090a;
+    color: #fff;
+}
+
+.bank-bidv.bank-phone[data-stage="scan"] .own-top__title {
+    color: #fff;
+}
+
+.bank-bidv.bank-phone[data-stage="scan"] .bank-phone__body {
+    gap: 10px;
+    padding: 4px 17px 28px;
+}
+
+.bank-bidv .own-lens__help {
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.bank-bidv .own-lens__net {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bank-bidv .own-lens__net + .own-lens__net {
+    padding-left: 14px;
+    border-left: 1px solid rgb(255 255 255 / 40%);
+}
+
+.bank-bidv .own-lens__frame {
+    width: 335px;
+    height: 390px;
+    margin-top: 8px;
+    padding-bottom: 44px;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 9%);
+}
+
+.bank-bidv .own-lens__pick {
+    z-index: 1;
+    margin-top: -54px;
+    height: 34px;
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.bank-bidv .own-lens__zoom {
+    align-self: center;
+    width: 180px;
+    height: 14px;
+}
+
+.bank-bidv .own-lens__zoom {
+    background:
+        radial-gradient(circle 6px at 30% 50%, #fff 96%, transparent),
+        linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 45%)) center / 100% 2px no-repeat;
+}
+
+.bank-bidv .own-lens__sides {
+    align-self: stretch;
+}
+
+.bank-bidv .own-lens__side {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.bank-bidv .bank-phone__pad-done {
+    color: #015354;
+}
+
+.bank-bidv .bidv-home__art {
+    align-self: flex-end;
+    width: 52px;
+    height: 42px;
+    color: #015354;
+}

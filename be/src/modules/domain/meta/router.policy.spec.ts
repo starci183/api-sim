@@ -1,8 +1,10 @@
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
 import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { isRecord } from "@modules/platform/primitives"
 import type { MetaState } from "./meta.contracts"
@@ -33,14 +35,14 @@ const assertState: (value: unknown) => asserts value is MetaState = (value) => {
     expect(isState(value)).toBe(true)
 }
 
+afterEach(stopSimulations)
+
 describe("the Graph paths", () => {
     let sim: SimulationHarness
 
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)
@@ -68,7 +70,7 @@ describe("the Graph paths", () => {
         expect((await get(`/${PAGE}/conversations`, { user_id: person })).json).toMatchObject({ data: [{}] })
         expect((await get(`/${person}`, { fields: "name,profile_pic" })).json).toMatchObject({
             id: person,
-            name: "Nguyen Thi An",
+            name: SEED_NAMES["p-an"],
         })
         expect((await get(`/${state().conversations[0]?.id}`)).status).toBe(200)
         expect((await get(`/${IG}`, { fields: "username,media.limit(1){caption}" })).json).toMatchObject({
@@ -119,8 +121,6 @@ describe("the Graph paths of posts, comments and objects", () => {
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)
@@ -165,8 +165,6 @@ describe("Instagram, lead forms and subscriptions", () => {
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)

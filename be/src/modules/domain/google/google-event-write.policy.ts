@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleEvent, GoogleState } from "./google.contracts"
 import type { GoogleEventBody } from "./google.schema"
 import { instantOf, storedTime } from "./google-time.policy"

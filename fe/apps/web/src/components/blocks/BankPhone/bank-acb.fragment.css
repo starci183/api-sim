@@ -1,0 +1,881 @@
+/* ACB ONE as read from recordings; sizes are points on a screen 390 wide. */
+.bank-acb.bank-phone {
+    color: #10182b;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.bank-acb.bank-phone:not([data-stage="receipt"]) .bank-phone__body {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.bank-acb .own-top__title {
+    padding-right: 48px;
+    color: #10182b;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* the home */
+.bank-acb .acb-home {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 56px 12px 12px;
+    scrollbar-width: none;
+}
+
+.bank-acb .acb-home > * {
+    flex: none;
+}
+
+.bank-acb .acb-home__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px;
+}
+
+.bank-acb .acb-home__face {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding-top: 11px;
+    border-radius: 50%;
+    background: #e3ecff;
+    color: #0038a9;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bank-acb .acb-home__hello {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.bank-acb .acb-home__hello b {
+    font-size: 13px;
+}
+
+.bank-acb .acb-home__round {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    color: #0038a9;
+}
+
+.bank-acb .acb-home__round svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-acb .acb-home__tiles {
+    display: flex;
+    gap: 10px;
+}
+
+.bank-acb .acb-home__balance,
+.bank-acb .acb-home__rewards {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    box-sizing: border-box;
+    height: 52px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: #e8efff;
+    text-align: start;
+}
+
+.bank-acb .acb-home__balance button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #475467;
+    font-size: 12px;
+    text-align: start;
+}
+
+.bank-acb .acb-home__balance button + button {
+    color: #0070ff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.bank-acb .acb-home__balance svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-acb .acb-home__rewards {
+    color: #475467;
+    font-size: 12px;
+}
+
+.bank-acb .acb-home__rewards b {
+    color: #0070ff;
+    font-size: 15px;
+}
+
+.bank-acb .acb-home__banner {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    box-sizing: border-box;
+    width: 100%;
+    height: 150px;
+    padding: 16px 150px 16px 16px;
+    border-radius: 13px;
+    background:
+        radial-gradient(circle at 82% 34%, rgb(255 255 255 / 24%) 0 44px, transparent 45px),
+        radial-gradient(circle at 70% 70%, rgb(255 255 255 / 14%) 0 30px, transparent 31px),
+        linear-gradient(120deg, #0038a9, #0070ff);
+    color: #fff;
+    font-weight: 600;
+}
+
+.bank-acb .acb-home__head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.bank-acb .acb-home__head button {
+    color: #0070ff;
+    font-size: 12px;
+}
+
+.bank-acb .acb-home__services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 12px 6px;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.bank-acb .acb-home__services button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.bank-acb .acb-home__services svg {
+    width: 26px;
+    height: 26px;
+    color: #0070ff;
+}
+
+.bank-acb .acb-home__others {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.bank-acb .acb-home__other {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    box-sizing: border-box;
+    width: 126px;
+    height: 112px;
+    padding: 10px;
+    border-radius: 11px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: start;
+}
+
+.bank-acb .acb-bar {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    justify-content: space-around;
+    box-sizing: border-box;
+    height: 84px;
+    padding: 0 4px 22px;
+    background: #fff;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.bank-acb .acb-bar__item,
+.bank-acb .acb-bar__send {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 70px;
+}
+
+.bank-acb .acb-bar__item[data-active="true"] {
+    color: #0070ff;
+}
+
+.bank-acb .acb-bar svg {
+    width: 24px;
+    height: 24px;
+}
+
+.bank-acb .acb-bar__send svg {
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    padding: 11px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: #0038a9;
+    color: #fff;
+}
+
+/* the order */
+.bank-acb .acb-order {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 12px 28px;
+    scrollbar-width: none;
+}
+
+.bank-acb .acb-order > * {
+    flex: none;
+}
+
+.bank-acb .acb-order__source {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -12px;
+    padding: 9px 14px;
+    background: #fff;
+    box-shadow: inset 4px 0 0 #0070ff;
+    text-align: start;
+}
+
+.bank-acb .acb-order__source > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bank-acb .acb-order__source b {
+    color: #0070ff;
+    font-size: 17px;
+}
+
+.bank-acb .acb-order__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.bank-acb .acb-order__contacts {
+    color: #0070ff;
+}
+
+.bank-acb .acb-order__bank,
+.bank-acb .acb-order__card,
+.bank-acb .acb-order__amount,
+.bank-acb .acb-order__words {
+    display: flex;
+    flex-direction: column;
+    padding: 9px 14px;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.bank-acb .acb-order__bank {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+}
+
+.bank-acb .acb-order__bank > span {
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-acb .acb-order__bank svg {
+    color: #0070ff;
+}
+
+.bank-acb .acb-order small {
+    color: #667085;
+    font-size: 11px;
+}
+
+.bank-acb .acb-order__card {
+    gap: 10px;
+}
+
+.bank-acb .acb-order__kinds {
+    display: flex;
+    padding: 3px;
+    border-radius: 9px;
+    background: #f1f3f8;
+}
+
+.bank-acb .acb-order__kind {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 32px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.bank-acb .acb-order__kind[aria-pressed="true"] {
+    background: #dbe8ff;
+    color: #0038a9;
+    font-weight: 700;
+}
+
+.bank-acb .acb-order__kind svg {
+    width: 14px;
+    height: 14px;
+}
+
+.bank-acb .acb-order__field,
+.bank-acb .acb-order__name {
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-acb .acb-order__field > span,
+.bank-acb .acb-order__words > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bank-acb .acb-order__field svg,
+.bank-acb .acb-order__words svg {
+    width: 18px;
+    height: 18px;
+    color: #98a2b3;
+}
+
+.bank-acb .acb-order input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: #10182b;
+    font: inherit;
+    font-size: 15px;
+}
+
+.bank-acb .acb-order__name b {
+    text-transform: uppercase;
+}
+
+.bank-acb .acb-order__label {
+    margin-bottom: -4px;
+    padding-left: 2px;
+}
+
+.bank-acb .acb-order__amount .own-sum {
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e4e7ec;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.bank-acb .acb-order__amount .own-sum__input {
+    flex: 1;
+    color: #0070ff;
+}
+
+.bank-acb .acb-order__amount > span:not(.own-sum) {
+    padding-top: 5px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.bank-acb .acb-order__words input {
+    color: #0038a9;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.bank-acb .acb-order__words > small:last-child {
+    align-self: flex-end;
+}
+
+.bank-acb .acb-order__next,
+.bank-acb .acb-check__confirm {
+    flex: none;
+    align-self: center;
+    width: 180px;
+    height: 50px;
+    margin-top: auto;
+    border-radius: 25px;
+    background: #0038a9;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* the check */
+.bank-acb.bank-phone[data-stage="confirm"] .bank-phone__body {
+    gap: 7px;
+    padding: 0 12px 24px;
+    overflow-y: auto;
+}
+
+.bank-acb .acb-check__sum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 -12px;
+    padding: 8px 12px 10px;
+    background: #0070ff;
+    color: #fff;
+}
+
+.bank-acb .acb-check__sum .bank-phone__money {
+    padding: 0;
+    color: #fff;
+}
+
+.bank-acb .acb-check__sum .bank-phone__amount {
+    color: #fff;
+    font-size: 19px;
+    line-height: 26px;
+}
+
+.bank-acb .acb-check__sum .bank-phone__line {
+    padding: 0 8px;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.bank-acb .acb-check__party {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-weight: 700;
+}
+
+.bank-acb .acb-check__party svg {
+    width: 16px;
+    height: 16px;
+    color: #0070ff;
+}
+
+.bank-acb .acb-check__name,
+.bank-acb .acb-check__card {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 14px;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.bank-acb .acb-check__name b {
+    text-transform: uppercase;
+}
+
+.bank-acb .acb-check__name span {
+    color: #667085;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.bank-acb .acb-check__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 4px 0;
+}
+
+.bank-acb .acb-check__row dt {
+    flex: none;
+    color: #667085;
+}
+
+.bank-acb .acb-check__row dd {
+    font-weight: 700;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+/* the history and one line of it */
+.bank-acb.bank-phone[data-stage="history"] .bank-phone__body {
+    gap: 8px;
+    padding: 0 12px 24px;
+    overflow-y: auto;
+}
+
+.bank-acb .acb-book__tabs {
+    display: flex;
+    flex: none;
+    border-bottom: 1px solid #e4e7ec;
+}
+
+.bank-acb .acb-book__tab {
+    flex: 1;
+    height: 38px;
+    border-bottom: 2px solid transparent;
+    color: #667085;
+}
+
+.bank-acb .acb-book__tab[aria-pressed="true"] {
+    border-bottom-color: #0070ff;
+    color: #0070ff;
+    font-weight: 700;
+}
+
+.bank-acb .acb-book__mark {
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bank-acb .acb-book {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bank-acb .acb-book__line {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: #fff;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.bank-acb .acb-book__when {
+    color: #667085;
+    font-size: 11px;
+}
+
+.bank-acb .acb-book__sum {
+    position: relative;
+    align-self: flex-start;
+    overflow: hidden;
+    color: #c81e1e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.bank-acb .acb-book__line[data-in="true"] .acb-book__sum {
+    color: #12894a;
+}
+
+.bank-acb .acb-line {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 50px 12px 24px;
+    background: #f6f7fb;
+}
+
+.bank-acb .acb-line__head {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    font-size: 16px;
+}
+
+.bank-acb .acb-line__head b {
+    flex: 1;
+    padding-right: 40px;
+    text-align: center;
+}
+
+.bank-acb .acb-line__close {
+    width: 40px;
+    height: 40px;
+    padding-left: 4px;
+}
+
+.bank-acb .acb-line__rows {
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.bank-acb .acb-line__rows > b {
+    display: block;
+    margin-bottom: 4px;
+    padding-left: 7px;
+    border-left: 3px solid #0070ff;
+    font-size: 14px;
+}
+
+.bank-acb .acb-line__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 42px;
+    border-bottom: 1px solid #eef0f5;
+}
+
+.bank-acb .acb-line__row dt {
+    flex: none;
+    color: #667085;
+}
+
+.bank-acb .acb-line__row dd {
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.bank-acb .acb-line__sum .bank-phone__money {
+    align-items: flex-end;
+    padding: 0;
+}
+
+.bank-acb .acb-line__sum .bank-phone__amount {
+    color: #c81e1e;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.bank-acb .acb-line__sum[data-in="true"] .bank-phone__amount {
+    color: #12894a;
+}
+
+/* the page of banks */
+.bank-acb .acb-banks {
+    position: absolute;
+    inset: 44px 0 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    padding-top: 6px;
+    background: #f6f7fb;
+}
+
+.bank-acb .acb-banks__top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+}
+
+.bank-acb .acb-banks__top b {
+    flex: 1;
+    padding-right: 24px;
+    text-align: center;
+}
+
+.bank-acb .acb-banks__band {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #0070ff;
+    color: #fff;
+}
+
+.bank-acb .acb-banks__find {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: #fff;
+    color: #667085;
+}
+
+.bank-acb .acb-banks__find input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    font: inherit;
+}
+
+.bank-acb .acb-banks__find svg,
+.bank-acb .acb-banks__note svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-acb .acb-banks__note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.bank-acb .acb-banks__list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 12px 30px;
+    scrollbar-width: none;
+}
+
+.bank-acb .acb-banks__letter {
+    display: block;
+    padding: 8px 4px 4px;
+}
+
+.bank-acb .acb-banks__card {
+    border-radius: 11px;
+    background: #fff;
+}
+
+.bank-acb .acb-banks__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 66px;
+    padding: 6px 12px;
+    border-bottom: 1px solid #eef0f5;
+    font-size: 13px;
+    text-align: start;
+    text-transform: uppercase;
+}
+
+.bank-acb .acb-banks__item > span:nth-child(2) {
+    flex: 1;
+}
+
+.bank-acb .acb-banks__item > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: #0070ff;
+}
+
+.bank-acb .acb-banks__logo {
+    box-sizing: border-box;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 11px 2px;
+    border: 1px solid #e4e7ec;
+    border-radius: 9px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bank-acb .acb-banks__logo svg {
+    max-width: 100%;
+}
+
+/* the camera */
+.bank-acb.bank-phone[data-stage="scan"] {
+    background: #1a1c22;
+    color: #fff;
+}
+
+.bank-acb.bank-phone[data-stage="scan"] .own-top__title {
+    color: #fff;
+}
+
+.bank-acb.bank-phone[data-stage="scan"] .own-top {
+    justify-content: space-between;
+}
+
+.bank-acb.bank-phone[data-stage="scan"] .bank-phone__body {
+    gap: 16px;
+    padding: 4px 17px 32px;
+}
+
+.bank-acb .own-lens__help {
+    padding: 0 24px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.bank-acb .own-lens__net {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bank-acb .own-lens__frame {
+    width: 295px;
+    height: 295px;
+    margin-top: 39px;
+    border-radius: 20px;
+}
+
+.bank-acb .own-lens__corners {
+    position: absolute;
+    inset: 0;
+    border: 4px solid #fff;
+    border-radius: 20px;
+    mask:
+        linear-gradient(#000 0 0) top left / 56px 56px no-repeat,
+        linear-gradient(#000 0 0) top right / 56px 56px no-repeat,
+        linear-gradient(#000 0 0) bottom left / 56px 56px no-repeat,
+        linear-gradient(#000 0 0) bottom right / 56px 56px no-repeat;
+}
+
+.bank-acb .own-lens__pick {
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 19px;
+    background: rgb(255 255 255 / 16%);
+}
+
+.bank-acb .own-lens__side {
+    width: 190px;
+    height: 48px;
+    border-radius: 24px;
+    background: #fff;
+    color: #10182b;
+    font-weight: 600;
+}
+
+.bank-acb .bank-phone__pad-done {
+    color: #0070ff;
+}
+
+.bank-acb .acb-home__other {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.bank-acb .acb-home__art {
+    align-self: center;
+    width: 70px;
+    height: 56px;
+    color: #0070ff;
+}

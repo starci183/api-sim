@@ -1,0 +1,11 @@
+version: 1
+purpose: The access keys a person makes and revokes, on a real database.
+specs:
+  revoked-keys.integration-spec.ts:
+    rerunWhen:
+      - How revoked keys are kept, dropped or listed changes.
+    addWhen:
+      - A key gets another state or another limit.
+    scenarios:
+      - when: A person revokes more keys than are kept, beside a live one.
+        expect: The newest 20 revoked keys and the live key stay.

@@ -1,7 +1,7 @@
 # Development stack
 
 The dev environment is one command: `starci app stack up --env dev/app --execute`. It checks the machine, opens the dev custody, runs the setup
-commands, starts the dependencies in Docker Linux containers (the `db` service: the digest-pinned StarCi PostgreSQL with pgvector and pgmq; the `mail` service: Mailpit, the dev mail sink; the `storage` service: MinIO, the dev object store), gives the environment its own database role, migrates, applies the seed levels `.starcistacks/seeds/` then `.starcistacks/dev/app/seeds/`, starts the api and web
+commands, starts the dependencies in Docker Linux containers (the `db` service: the digest-pinned StarCi PostgreSQL with pgvector and pgmq; the `storage` service: MinIO, the dev object store; the `redis` service: the Redis of the pushes, its password the `redis` member), gives the environment its own database role, migrates, applies the seed levels `.starcistacks/seeds/` then `.starcistacks/dev/app/seeds/`, starts the api and web
 processes natively and waits for readiness. What it runs is the `local` block of `environments.dev/app` in `.starcistacks/application-stacks.yaml`
 (`contexts/project/dev-stack/dev-verbs.yaml`); this runbook never carries a docker command, an agent never runs docker by hand.
 
@@ -17,7 +17,7 @@ another environment. The `storage` service takes the `storage` member's `STORAGE
 credentials, the keys the api signs with.
 
 **Ports.** Every host port derives from `local.basePort` (R389, contexts/project/dev-stack/base-port.yaml): web on the base, the api on base + 1, the compose services
-from base + 80 (`db` base + 90, the `mail` SMTP and web UI base + 91 and base + 92, the `storage` S3 API and console base + 93 and base + 94), so
+from base + 80 (`db` base + 90, `redis` base + 95, the `storage` S3 API and console base + 93 and base + 94), so
 two apps run side by side on one machine.
 
 | Command | Operation |
@@ -29,8 +29,6 @@ two apps run side by side on one machine.
 | logs | `starci app stack logs --env dev/app --service api` (a process or a compose service, bounded and redacted). |
 | down | `starci app stack down --env dev/app --execute`: ends the processes and stops the compose project; volumes and sealed values stay. |
 | verification | `starci app stack verify --env dev/app`: the declared liveness and readiness probes after a real start, then `npm run lint` from the app root. |
-
-**Mail.** The confirmation and reset mails of the sign-in go to the `mail` service on its SMTP port (`MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURITY: none`: a plain channel that only the loopback sink accepts) and nothing leaves the machine. Open the web UI at the `mail` origin `up` prints (base + 92), sign up in the web app and follow the link from the message there. A deployed environment names a real SMTP server and `MAIL_SECURITY: starttls` or `tls`.
 
 **Storage.** The api reaches the `storage` service on its S3 port (`STORAGE_ENDPOINT`) and creates its bucket (`STORAGE_BUCKET`) on its first
 readiness probe, so `/health/ready` answers only once the database and the bucket answer; the console is the `storage` origin `up` prints.

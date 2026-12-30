@@ -1,0 +1,165 @@
+/* The list of transfers of SePay on a phone, measured on a screen 384 points wide and drawn on one of 390. */
+.sepay-list-phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #f7f9fc;
+    color: #495056;
+    font-size: 15px;
+    line-height: 21px;
+}
+
+.sepay-list-phone__header {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 116px;
+    padding: 0 16px 22px;
+    background: #fff;
+    box-shadow: 0 3px 7px rgb(0 0 0 / 5%);
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.sepay-list-phone button {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sepay-list-phone button:focus-visible {
+    outline: 2px solid #4080ea;
+    outline-offset: -2px;
+}
+
+.sepay-list-phone__header button {
+    width: 36px;
+    height: 24px;
+}
+
+.sepay-list-phone__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 22px 16px 40px;
+    scrollbar-width: none;
+}
+
+.sepay-list-phone__body p {
+    margin: 0;
+}
+
+.sepay-list-phone__title {
+    margin: 0;
+    font-size: 19.5px;
+    font-weight: 600;
+    line-height: 28px;
+}
+
+.sepay-list-phone__body .sepay-list-phone__sums {
+    display: flex;
+    gap: 20px;
+    margin: 14px 0 6px;
+    padding-left: 6px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 30px;
+}
+
+.sepay-list-phone__in {
+    flex: none;
+    color: #48bb78;
+}
+
+.sepay-list-phone__out {
+    flex: none;
+    color: #d9544f;
+}
+
+.sepay-list-phone__body .sepay-list-phone__count {
+    margin-top: 34px;
+}
+
+.sepay-list-phone__list {
+    margin: 14px 0 0;
+    padding: 0;
+    border: 1px solid #eef0f2;
+    border-radius: 7px;
+    background: #fff;
+    list-style: none;
+}
+
+.sepay-list-phone__list li + li {
+    border-top: 1px solid #eef0f2;
+}
+
+.sepay-list-phone .sepay-list-phone__row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    height: 76px;
+    padding: 0 18px;
+    text-align: start;
+}
+
+.sepay-list-phone__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.sepay-list-phone__cut {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sepay-list-phone__line .sepay-list-phone__in,
+.sepay-list-phone__line .sepay-list-phone__out {
+    font-weight: 600;
+}
+
+.sepay-list-phone__detail {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #eef0f2;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.sepay-list-phone__detail dt {
+    color: #6d747a;
+    font-size: 13px;
+}
+
+.sepay-list-phone__detail dd {
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+/* What comes while the screen is open moves in once. */
+@media (prefers-reduced-motion: no-preference) {
+    .sepay-list-phone [data-enter="true"] {
+        animation: sepay-list-phone-enter 200ms ease-out;
+    }
+}
+
+@keyframes sepay-list-phone-enter {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+}

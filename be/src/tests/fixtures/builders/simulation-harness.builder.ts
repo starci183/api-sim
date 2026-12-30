@@ -4,13 +4,17 @@
  * over `simulationProviders` and hands it to `createSimulationHarness`.
  *
  * ```ts
+ * afterEach(stopSimulations)
  * const moduleRef = await Test.createTestingModule({ providers: simulationProviders(MY_VENDOR) }).compile()
  * const sim = await createSimulationHarness(moduleRef, MY_VENDOR)
  * const answer = await sim.call("GET", "/things", { headers: { authorization: `Bearer ${sim.settings.values.token}` } })
  * const { deliveryIds } = await sim.act("transfers", { amount: 1000 })
  * sim.received[0] // { method, path, headers, rawBody, body } of the webhook
- * await sim.close()
  * ```
+ *
+ * The spec says `afterEach(stopSimulations)`, which closes the ports also when a test threw; `sim.close()` closes them earlier.
+ *
+ * const other = await sim.openShop({ name: "Second" }) // the same harness, for another shop with keys of its own
  *
  * `call` and `act` answer only after the webhooks they caused were sent. `reply` sets what the receiver answers from then
  * on (200 `{"success": true}` at first); `forward` moves the simulated clock and runs the retries and `after` work that
@@ -23,21 +27,27 @@ import { NodeHttpListener, UndiciRawSender, HTTP_LISTENER, RAW_SENDER, type RawS
 import { IDS, SystemIds } from "@modules/platform/ids"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, SystemTimerService } from "@modules/platform/retry"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import {
     ControlActionService,
     ControlSetupService,
+    ControlShopService,
     ControlViewService,
     SIMULATION_OPTIONS,
     SIMULATION_SERVICES,
     SimulationStoreService,
     VendorOriginsService,
     WebhookSenderService,
-    type SimulationVendor,
     type SimulationVendorView,
 } from "@modules/platform/simulation"
 import { simulationOptions } from "./simulation.builder"
 
 type LogPage = Awaited<ReturnType<ControlViewService["lines"]>>
+
+type ConnectionChoice = NonNullable<Parameters<ControlViewService["vendor"]>[1]>
+
+type ShopInput = Parameters<ControlShopService["create"]>[0]
 
 type ModeChange = Parameters<ControlSetupService["mode"]>[1]
 
@@ -77,12 +87,15 @@ export interface HarnessAnswer {
     readonly json: unknown
 }
 
-/** One vendor running for one spec. */
+/** One shop at one vendor, running for one spec. */
 export interface SimulationHarness {
+    /** The id of the shop. */
+    readonly shop: string
     /** `http://127.0.0.1:<port>` of the vendor. */
     readonly origin: string
     readonly webhookUrl: string
     readonly clock: FakeClock
+    /** Every webhook of every shop; `path` tells whose address it went to. */
     readonly received: Array<ReceivedWebhook>
     /** The app settings, the generated keys among them. */
     readonly settings: ReturnType<SimulationStoreService["vendor"]>["settings"]
@@ -108,7 +121,11 @@ export interface SimulationHarness {
     view(): Promise<SimulationVendorView>
     /** The log, masked. */
     log(): Promise<LogPage["entries"]>
-    /** Stops the ports and drops queued work. */
+    /** Adds a second shop, whose webhooks go to an address of its own, and answers the same harness for it. */
+    openShop(input: ShopInput): Promise<SimulationHarness>
+    /** The harness of another connection of this shop, reached by a bank account. */
+    openAccount(account: string): Promise<SimulationHarness>
+    /** Stops the ports and drops queued work, before the end of the test does. */
     close(): Promise<void>
 }
 
@@ -122,6 +139,8 @@ interface EncodedBody {
 export interface HarnessOptions {
     /** The time the clock starts at. */
     readonly now?: string
+    /** Every vendor the engine runs, when more than the one given. */
+    readonly vendors?: ReadonlyArray<SimulationVendor>
 }
 
 const bodyOf = (init: HarnessRequest): EncodedBody => {
@@ -181,22 +200,49 @@ export class ReceivingSender implements RawSender {
 
 /** The engine with one vendor, built from its services, with a clock the spec moves. */
 export const simulationProviders = (vendor: SimulationVendor, options: HarnessOptions = {}): Array<Provider> => [
-    { provide: SIMULATION_OPTIONS, useFactory: () => simulationOptions({ vendors: [vendor] }) },
+    {
+        provide: SIMULATION_OPTIONS,
+        useFactory: () => simulationOptions({ vendors: [...(options.vendors ?? [vendor])] }),
+    },
     { provide: CLOCK, useFactory: () => new FakeClock(options.now ?? START) },
     { provide: LOGGER, useFactory: () => mock<Logger>() },
     { provide: IDS, useClass: SystemIds },
     { provide: TIMER, useClass: SystemTimerService },
     { provide: HTTP_LISTENER, useClass: NodeHttpListener },
     { provide: RAW_SENDER, useClass: ReceivingSender },
+    { provide: SIM_ACTIVITY, useFactory: () => mock<SimActivityService>() },
     ...SIMULATION_SERVICES,
 ]
 
-/** Starts the vendor of a module compiled over `simulationProviders`; `close` it in the same test. */
-export const createSimulationHarness = async (
+/** The modules of this spec file whose ports are open. */
+const running = new Set<INestApplicationContext>()
+
+const stopModule = async (moduleRef: INestApplicationContext): Promise<void> => {
+    if (!running.delete(moduleRef)) return
+    await moduleRef.get(WebhookSenderService).settled()
+    await moduleRef.close()
+}
+
+/** Starts a module compiled over `simulationProviders`, ports included. `stopSimulations` stops it. */
+export const startModule = async (moduleRef: INestApplicationContext): Promise<void> => {
+    running.add(moduleRef)
+    await moduleRef.init()
+}
+
+/**
+ * Stops whatever the test left running. Every spec with a harness says `afterEach(stopSimulations)`: an open port keeps jest
+ * alive for ever, and a failed expectation skips a `sim.close()` that stands after it.
+ */
+export const stopSimulations = async (): Promise<void> => {
+    await Promise.all([...running].map((moduleRef) => stopModule(moduleRef)))
+}
+
+/** The harness of one connection of a running vendor. */
+const harnessOf = async (
     moduleRef: INestApplicationContext,
     vendor: SimulationVendor,
+    choice: ConnectionChoice = {},
 ): Promise<SimulationHarness> => {
-    await moduleRef.init()
     const clock = moduleRef.get<FakeClock>(CLOCK)
     const sender = moduleRef.get<ReceivingSender>(RAW_SENDER)
     const setup = moduleRef.get(ControlSetupService)
@@ -204,21 +250,25 @@ export const createSimulationHarness = async (
     const view = moduleRef.get(ControlViewService)
     const store = moduleRef.get(SimulationStoreService)
     const webhooks = moduleRef.get(WebhookSenderService)
+    const shop = store.shop(choice.shop).id
+    const connection = store.connection(vendor.id, choice)
     const origin = moduleRef.get(VendorOriginsService).of(vendor.id)
     const { received, answer } = sender
-    const webhookUrl = `${RECEIVER_ORIGIN}/webhook`
-    await setup.app(vendor.id, { webhookUrl })
+    const own = [choice.shop, choice.account].filter((part) => part !== undefined)
+    const webhookUrl = [`${RECEIVER_ORIGIN}/webhook`, ...own].join("/")
+    if (vendor.webhook) await setup.app(vendor.id, { webhookUrl }, choice)
 
     return {
+        shop,
         origin,
         webhookUrl,
         clock,
         received,
         get settings() {
-            return store.vendor(vendor.id).settings
+            return store.vendor(vendor.id, connection).settings
         },
         get state() {
-            return store.vendor(vendor.id).state
+            return store.vendor(vendor.id, connection).state
         },
         async call(method, path, init = {}) {
             const url = new URL(path, origin)
@@ -237,7 +287,7 @@ export const createSimulationHarness = async (
             return { status: response.status, headers: response.headers, text: response.body, json }
         },
         async act(name, input) {
-            const result = await actions.run(vendor.id, name, input)
+            const result = await actions.run(vendor.id, name, input, choice)
             await webhooks.settled()
             return result
         },
@@ -249,16 +299,27 @@ export const createSimulationHarness = async (
             await webhooks.settled()
         },
         async setMode(mode, change = {}) {
-            await setup.mode(vendor.id, { mode, ...change })
+            await setup.mode(vendor.id, { mode, ...change }, choice)
         },
         async configure(values) {
-            await setup.app(vendor.id, { values })
+            await setup.app(vendor.id, { values }, choice)
         },
-        view: () => view.vendor(vendor.id),
-        log: async () => (await view.lines({ limit: 2000 })).entries,
-        async close() {
-            await webhooks.settled()
-            await moduleRef.close()
+        view: () => view.vendor(vendor.id, choice),
+        log: async () => (await view.lines({ limit: 2000, shop })).entries,
+        async openShop(input) {
+            const made = await moduleRef.get(ControlShopService).create(input)
+            return harnessOf(moduleRef, vendor, { shop: made.id })
         },
+        openAccount: (account) => harnessOf(moduleRef, vendor, { shop, account }),
+        close: () => stopModule(moduleRef),
     }
+}
+
+/** Starts the vendor of a module compiled over `simulationProviders`. */
+export const createSimulationHarness = async (
+    moduleRef: INestApplicationContext,
+    vendor: SimulationVendor,
+): Promise<SimulationHarness> => {
+    await startModule(moduleRef)
+    return harnessOf(moduleRef, vendor)
 }

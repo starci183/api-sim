@@ -1,0 +1,50 @@
+basePrompt:
+  name: dark-entry-blocks
+  version: 1
+shot: shots/entry-blocks-dark.yaml
+references:
+  - file: references/entry-blocks.webp
+    sha256: fae9cb04944748205b839998082828123018f7f32db5871877319a975689e55c
+subject: a solid blue cube standing beside its stand-in, the same cube built only of its thick white
+  edges as an open frame, and one small light blue cube on its way from the frame to the solid one
+prompt: >-
+  MEDIUM: a clean 3D render of very few simple solid blocks, isometric, seen from above at about
+  thirty degrees
+
+  LINE: no drawn outlines; an edge is the softly rounded turn between two faces
+
+  COLOUR: clear blue (#2563EB) is the one strong colour, on the same things as in image 1; white and
+  pale cool grey blocks stay as they are; the whole ground is one flat near black (#060607), exactly
+  the same from the middle to every edge and corner
+
+  TEXTURE: smooth satin matte faces with no grain, no scratches and no reflection; the ground is
+  flat and empty, with no plane edge, no horizon, no floor tone
+
+  LIGHT: one soft light from the upper left falls on the blocks only; it never lights the ground,
+  and a shadow is at most barely darker than the ground
+
+  REFERENCES:
+    image 1 (strict): the scene: the same objects, shapes, places, sizes and camera; only the ground turns near black
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, person, user interface, light
+  ground, halo, glow, spotlight, vignette, gradient at the edge, reflection
+
+
+  SUBJECT: a solid blue cube standing beside its stand-in, the same cube built only of its thick
+  white edges as an open frame, and one small light blue cube on its way from the frame to the solid
+  one
+
+  STORY: the real thing and its stand-in have the same size and the same place to dock, so the small
+  cube fits either
+
+  COMPOSITION: the solid cube in the lower left, the open frame a little higher on the right, the
+  small cube on the ground between them; the group is small in the picture, about two thirds of the
+  width and half of the height, with a wide band of the same bare dark ground on all four sides, and
+  the ends of every soft shadow well inside it
+
+  NEVER DRAW IN THIS PICTURE: more than three objects, cable, ball, door
+
+  RATIO: 4:5
+model: codex image_gen
+ratio: 4:5
+aiGenerated: true
+approvedBy: null

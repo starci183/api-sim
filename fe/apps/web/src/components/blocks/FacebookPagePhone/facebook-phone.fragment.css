@@ -1,0 +1,468 @@
+/* A Facebook Page as a customer sees it on an iPhone in the light look, on a screen of 390 by 780 points. One point is one pixel. */
+.facebook-phone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #fff;
+    color: #080809;
+}
+
+.facebook-phone button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.facebook-phone button:disabled {
+    cursor: default;
+}
+
+.facebook-phone button:focus-visible {
+    outline: 2px solid #0866ff;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.facebook-phone svg {
+    display: block;
+    flex: none;
+}
+
+.facebook-phone__header {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 92px;
+    padding: 44px 12px 0 4px;
+    border-bottom: 1px solid #e4e6eb;
+}
+
+.facebook-phone__header button {
+    width: 40px;
+    height: 44px;
+}
+
+.facebook-phone__heading {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.facebook-phone__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #c9ccd1;
+    scrollbar-width: none;
+}
+
+.facebook-phone__about {
+    padding-bottom: 8px;
+    background: #fff;
+}
+
+.facebook-phone__cover {
+    display: block;
+    width: 100%;
+    height: 148px;
+    background: #d9dbe0;
+    object-fit: cover;
+}
+
+.facebook-phone__face {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    box-sizing: border-box;
+    margin: -44px 0 0 12px;
+    padding: 4px;
+    border-radius: 54px;
+    background: #fff;
+}
+
+.facebook-phone__about > div {
+    padding: 0 12px;
+}
+
+.facebook-phone__name {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 29px;
+    overflow-wrap: anywhere;
+}
+
+.facebook-phone__tick {
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: -1px;
+    color: #0866ff;
+}
+
+.facebook-phone__count {
+    margin-top: 2px;
+    color: #65686c;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.facebook-phone__count strong {
+    color: #080809;
+    font-weight: 600;
+}
+
+.facebook-phone__text {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 20px;
+    white-space: pre-line;
+}
+
+.facebook-phone__acts {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.facebook-phone .facebook-phone__act {
+    flex: 1;
+    height: 36px;
+    border-radius: 8px;
+    background: #e2e5e9;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.facebook-phone .facebook-phone__act[data-kind="message"] {
+    background: #0866ff;
+    color: #fff;
+}
+
+.facebook-phone__tabs {
+    display: flex;
+    gap: 4px;
+    margin: 10px 0 0;
+    border-top: 1px solid #e4e6eb;
+}
+
+.facebook-phone__tab {
+    padding: 0 12px;
+    color: #65686c;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 44px;
+}
+
+.facebook-phone__tab[data-on="true"] {
+    color: #0866ff;
+    box-shadow: inset 0 -3px 0 #0866ff;
+}
+
+.facebook-phone__post {
+    margin-top: 8px;
+    background: #fff;
+}
+
+.facebook-phone__by {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 12px 8px;
+}
+
+.facebook-phone__who {
+    flex: 1;
+    min-width: 0;
+}
+
+.facebook-phone__author {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 19px;
+}
+
+.facebook-phone__time {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    color: #65686c;
+    font-size: 13px;
+    line-height: 17px;
+}
+
+.facebook-phone__words {
+    padding: 0 12px 10px;
+    font-size: 15px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.facebook-phone__photo {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    background: #e4e6eb;
+    object-fit: cover;
+}
+
+.facebook-phone__counts {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    color: #65686c;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.facebook-phone__liked {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.facebook-phone__bar {
+    display: flex;
+    margin: 0 12px;
+    border-top: 1px solid #e4e6eb;
+}
+
+.facebook-phone .facebook-phone__tool {
+    flex: 1;
+    height: 40px;
+    color: #65686c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.facebook-phone .facebook-phone__tool[aria-pressed="true"] {
+    color: #0866ff;
+}
+
+.facebook-phone__none {
+    margin-top: 8px;
+    padding: 40px 24px;
+    background: #fff;
+    color: #65686c;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* The comments of one post stand on a sheet over the Page. */
+.facebook-phone__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.4);
+}
+
+.facebook-phone__sheet {
+    position: absolute;
+    inset: 100px 0 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+}
+
+.facebook-phone__top {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    border-bottom: 1px solid #e4e6eb;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.facebook-phone__top button {
+    position: absolute;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    color: #65686c;
+}
+
+.facebook-phone__list {
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+/* Opened by a comment that came, it is turned round like a chat: the newest stay in sight, and a few still begin at the top. */
+.facebook-phone__list[data-newest="true"] {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.facebook-phone__list[data-newest="true"] > div {
+    margin-bottom: auto;
+}
+
+.facebook-phone__comment {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.facebook-phone__comment[data-depth="reply"] {
+    margin-left: 40px;
+}
+
+.facebook-phone__balloon {
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 18px;
+    background: #f0f2f5;
+    font-size: 15px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.facebook-phone__signer {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 17px;
+}
+
+.facebook-phone__badge {
+    color: #0866ff;
+    font-weight: 600;
+}
+
+.facebook-phone__meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 2px 12px 0;
+    color: #65686c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.facebook-phone__meta button {
+    font-weight: 600;
+}
+
+.facebook-phone__target {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    border-top: 1px solid #e4e6eb;
+    color: #65686c;
+    font-size: 13px;
+}
+
+/* A hidden comment stands for its writer and for the Page alone. */
+.facebook-phone__comment[data-hidden="true"] .facebook-phone__balloon {
+    opacity: 0.55;
+}
+
+/* What stands in the place of the field while the Page answers nobody. */
+.facebook-phone__hint {
+    flex: none;
+    padding: 12px 16px 34px;
+    border-top: 1px solid #e4e6eb;
+    color: #65686c;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.facebook-phone form {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 8px 12px 30px;
+    border-top: 1px solid #e4e6eb;
+}
+
+.facebook-phone__box {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 40px;
+    padding: 0 4px 0 14px;
+    border-radius: 20px;
+    background: #f0f2f5;
+}
+
+.facebook-phone__box button {
+    width: 34px;
+    height: 34px;
+    color: #0866ff;
+}
+
+.facebook-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    border: 0;
+    background: none;
+    color: #080809;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+/* What arrives while the phone is on screen enters once. */
+.facebook-phone__post[data-enter="true"],
+.facebook-phone__comment[data-enter="true"] {
+    animation: facebook-phone-enter 200ms ease-out;
+}
+
+@keyframes facebook-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .facebook-phone__post[data-enter="true"],
+    .facebook-phone__comment[data-enter="true"] {
+        animation: none;
+    }
+}
+
+/* What the system draws over this white head is dark. */
+.facebook-phone ~ .site-ios__status {
+    color: #000;
+}
+
+.facebook-phone ~ .site-ios__status .site-ios__battery {
+    fill: #fff;
+}

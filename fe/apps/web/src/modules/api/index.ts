@@ -1,6 +1,18 @@
 /** The transport of the web app: the simulator's control API, on this origin. */
 export {
     deleteProfile,
+    deleteShop,
+    deleteStoryRun,
+    getShops,
+    getStories,
+    getStoryRuns,
+    getWorld,
+    patchShop,
+    postShop,
+    postStoryRun,
+    postWorld,
+    postWorldCheck,
+    getActions,
     getClock,
     getLog,
     getOrigins,
@@ -8,13 +20,17 @@ export {
     getVendorView,
     getVendors,
     patchProfile,
+    postAction,
     postClock,
     postProfile,
     postReplay,
     postReset,
+    postSignIn,
+    getConsentState,
     putApp,
     putMode,
     putRetrySpeed,
     readLogPage,
 } from "./rest"
-export type { GraphQLResponse } from "./graphql"
+export type { GraphQLFailure, GraphQLResponse } from "./graphql"
+export { deleteMcpKey, getMcpKeys, getSignInOptions, postMcpKey } from "./rest"

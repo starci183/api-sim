@@ -10,10 +10,12 @@ export interface VendorViewRead {
     readonly view: SimulationVendorView | undefined
     readonly slot: DataSlot<SimulationVendorView>
     readonly reload: () => void
+    /** Reads the vendor again and gives back what was read. */
+    readonly refresh: () => Promise<SimulationVendorView | undefined>
 }
 
-/** One vendor's view, polled every second. */
-export const useVendorView = (vendor: VendorId): VendorViewRead => {
-    const read = useGetSimVendorViewSwr(vendor)
-    return { view: read.data, slot: slotOfSwr(read), reload: () => void read.mutate() }
+/** One vendor's view; a sample leaves the read out. */
+export const useVendorView = (vendor: VendorId, isNeeded = true): VendorViewRead => {
+    const read = useGetSimVendorViewSwr(vendor, isNeeded)
+    return { view: read.data, slot: slotOfSwr(read), reload: () => void read.mutate(), refresh: () => read.mutate() }
 }

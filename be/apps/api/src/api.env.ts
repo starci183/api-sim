@@ -3,9 +3,9 @@ import { parseDatabaseConfig } from "@modules/platform/database"
 import { parseHttpConfig } from "@modules/platform/http"
 import { parseHttpSecurityConfig } from "@modules/platform/http-security"
 import { parseLoggingConfig } from "@modules/platform/logging"
+import { parseRealtimeConfig } from "@modules/platform/realtime"
 import { parseSignupAccessConfig } from "@modules/domain/signup-access"
 import { parsePassportConfig } from "@modules/integrations/passport"
-import { parseMailConfig } from "@modules/integrations/mail"
 import { parseObjectStorageConfig } from "@modules/integrations/object-storage"
 import { defaultDataDir, parseSimulationConfig } from "@modules/platform/simulation"
 import type { ApiOptions } from "./api.options"
@@ -27,10 +27,10 @@ export interface ApiEnv {
     readonly passport: ReturnType<typeof parsePassportConfig>
     /** Who may create an account: AUTH_SIGNUP_ALLOWED. */
     readonly signupAccess: ReturnType<typeof parseSignupAccessConfig>
+    /** The hub that carries a push to the clients, on every replica: the `REALTIME_*` keys. */
+    readonly realtime: ReturnType<typeof parseRealtimeConfig>
     /** S3-compatible object storage. */
     readonly objectStorage: ReturnType<typeof parseObjectStorageConfig>
-    /** Outgoing mail: the SMTP server and the app's own mail settings. */
-    readonly mail: ReturnType<typeof parseMailConfig>
     /** The engine's settings, from the `SIM_*` keys. */
     readonly simulation: ApiOptions["simulation"]
 }
@@ -44,7 +44,7 @@ export const readApiEnv = (env: EnvSource): ApiEnv => ({
     database: parseDatabaseConfig(env, "core"),
     passport: parsePassportConfig(env),
     signupAccess: parseSignupAccessConfig(env),
+    realtime: parseRealtimeConfig(env),
     objectStorage: parseObjectStorageConfig(env),
-    mail: parseMailConfig(env),
     simulation: { ...parseSimulationConfig(env, defaultDataDir(__dirname)), version: VERSION },
 })

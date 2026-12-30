@@ -1,0 +1,115 @@
+schema: 2
+kind: block
+title: Nối AI bằng khoá
+area: connect
+source: fe/apps/web/src/components/blocks/McpConnect
+at: /connect
+purpose: Người tích hợp tạo khoá, chép cấu hình vào AI của mình và thu hồi khoá không còn dùng.
+parts:
+  head:
+    {
+      title: Câu mở đầu và nút tạo khoá,
+      shows: "Một câu nói AI làm được gì, nút Tạo khoá và câu về dữ liệu dùng chung",
+      actions: [Tạo khoá],
+      component: Button,
+      pick: "action-group.choose.kind:pinned",
+      why: "Ở điện thoại nút ghim dưới ngón cái",
+    }
+  setup:
+    {
+      title: Cách nối,
+      shows: "Đoạn cấu hình của từng ứng dụng",
+      actions: [Đổi tab, Chép cấu hình, Chép địa chỉ, Chép header],
+      component: Tabs,
+      pick: "tabs.choose.role:panels",
+    }
+  keys:
+    {
+      title: Khoá của bạn,
+      shows: "Tên, tạo lúc, dùng lần cuối, hết hạn",
+      actions: [Thu hồi, Thử lại],
+      component: DataTable,
+      pick: "list-table.choose.role:table",
+    }
+  prompts:
+    {
+      title: Thử nói với AI,
+      shows: "Ba câu mẫu",
+      actions: [Chép câu],
+      component: Section,
+      pick: "list-table.choose.role:list",
+    }
+  tools:
+    {
+      title: AI làm được những gì,
+      shows: "Số công cụ, mở ra thấy tên và việc của từng công cụ",
+      actions: [Mở],
+      component: Disclosure,
+      pick: "section.choose.body:support",
+    }
+  first-run:
+    {
+      title: Ba bước đầu tiên,
+      shows: "Ba việc phải làm để AI dùng được api-sim",
+      actions: [Tạo khoá],
+      component: EmptyNotice,
+      pick: "empty-state.choose.cause:not-ready",
+    }
+  reveal:
+    {
+      title: Khoá mới hiện một lần,
+      shows: "Cấu hình đã điền khoá",
+      actions: [Chép cấu hình, Chỉ chép khoá, Đóng],
+      component: CodeBlock,
+      pick: "none",
+      why: "Khoá chỉ có lúc này nên cả trang là đoạn cần chép; hộp thoại dễ bấm ra ngoài làm mất khoá",
+    }
+  copied:
+    {
+      title: Đã chép,
+      shows: "Việc tiếp theo và một câu thử",
+      actions: [Xong, Chép lại, Chép câu],
+      component: SurfaceCard,
+      pick: "none",
+      why: "Giây quyết định của trang, chỉ hiện khi trình duyệt báo đã chép",
+    }
+  make-dialog:
+    {
+      title: Hộp đặt tên khoá,
+      shows: "Tên khoá",
+      actions: [Tạo khoá, Huỷ],
+      component: Dialog,
+      pick: "dialog-drawer.choose.role:short",
+    }
+  revoke-question:
+    {
+      title: Hộp hỏi thu hồi,
+      shows: "AI nào sẽ ngừng",
+      actions: [Giữ khoá, Thu hồi khoá],
+      component: AlertDialog,
+      pick: "dialog-drawer.choose.role:confirm",
+    }
+  leave-question:
+    {
+      title: Hộp hỏi đóng khi chưa chép,
+      shows: "Khoá sẽ mất",
+      actions: [Ở lại, Đóng],
+      component: AlertDialog,
+      pick: "dialog-drawer.choose.role:confirm",
+    }
+shapes:
+  keys:
+    {
+      title: Đang có khoá,
+      has: [head, setup, keys, prompts, tools, make-dialog, revoke-question],
+      loading: true,
+      covers: [đang tải, chưa tải được khoá],
+    }
+  limit: { title: Đủ 10 khoá, has: [head, keys, setup, prompts, tools, revoke-question] }
+  first-run: { title: Chưa có khoá, has: [first-run, make-dialog] }
+  reveal: { title: Khoá mới, has: [reveal, leave-question] }
+  copied: { title: Đã chép, has: [copied] }
+considered:
+  - { option: Hộp thoại cho khoá mới, chosen: false, why: Bấm ra ngoài là mất khoá }
+  - { option: Chọn hạn của khoá, chosen: false, why: Máy chủ chỉ nhận tên khoá }
+review: null

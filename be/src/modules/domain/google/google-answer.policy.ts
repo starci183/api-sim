@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 
 const STATUS_NAMES: Readonly<Record<number, string>> = {
     400: "INVALID_ARGUMENT",
@@ -7,6 +7,7 @@ const STATUS_NAMES: Readonly<Record<number, string>> = {
     404: "NOT_FOUND",
     409: "ALREADY_EXISTS",
     410: "FAILED_PRECONDITION",
+    429: "RESOURCE_EXHAUSTED",
     500: "INTERNAL",
 }
 
@@ -21,6 +22,12 @@ export const googleError = (code: number, reason: string, message: string): Simu
             status: STATUS_NAMES[code] ?? "UNKNOWN",
         },
     },
+})
+
+/** An error as the general rules of Google's APIs (google.aip.dev/193) give it: no list of `errors`, which only the older APIs add. */
+export const googleStatus = (code: number, message: string): SimulationResponse => ({
+    status: code,
+    json: { error: { code, message, status: STATUS_NAMES[code] ?? "UNKNOWN" } },
 })
 
 /** An error of an OAuth endpoint. */

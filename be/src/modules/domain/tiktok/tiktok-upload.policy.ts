@@ -1,4 +1,4 @@
-import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation"
+import type { SimulationResponse, SimulationRoute } from "@modules/platform/simulation-vendor"
 import type { TiktokState } from "./tiktok.contracts"
 import { isProcessing, finishLater } from "./tiktok-finish.policy"
 

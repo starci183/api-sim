@@ -1,0 +1,29 @@
+schema: 2
+kind: overlay
+title: Việc khác ở một hãng
+area: vendor
+source: fe/apps/web/src/features/overlays/VendorOtherDrawer
+at: /zalo/preview
+purpose: Làm việc mà điện thoại không có chỗ, vẫn thấy điện thoại phía sau.
+parts:
+  act:
+    title: Biểu mẫu của mọi việc
+    actions: [Chọn việc, Gửi]
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+  seen:
+    title: Báo đã xem
+    actions: [Bật hoặc tắt]
+    component: Switch
+    pick: none
+    why: Một lựa chọn bật tắt, có tác dụng ngay và trình duyệt nhớ
+shapes:
+  act:
+    title: Một việc
+    has: [act]
+    covers: [hãng khác Zalo]
+  zalo:
+    title: Zalo
+    has: [act, seen]
+considered: []
+review: null

@@ -1,0 +1,144 @@
+{
+  "schema": "starci/project-ext",
+  "api": 1,
+  "checks": [
+    {
+      "id": "misa-desk",
+      "run": "ext/rules/project/misa-desk.mts",
+      "why": "The MISA AMIS window shows the books of the app; this holds that a voucher's sums agree, that a booked one stands on the voucher list and that the newest stands first.",
+      "reads": ["ext/rules/project/misa-desk.mts", "fe/apps/web/src/modules", "be/src/modules/domain/misa"]
+    },
+    {
+      "id": "vendor-workbench",
+      "run": "ext/rules/project/vendor-workbench.mts",
+      "why": "The web app builds the form of every vendor action from its schema and shows each webhook as it was sent; this gives the requests to the vendors' real actions and compares the bytes.",
+      "reads": [
+        "ext/rules/project/vendor-workbench.mts",
+        "fe/apps/web/src/modules/action-form",
+        "fe/apps/web/src/modules/webhook-text",
+        "fe/apps/web/src/modules/types",
+        "be/src/modules/domain",
+        "be/src/modules/platform"
+      ]
+    },
+    {
+      "id": "connect-setup",
+      "run": "ext/rules/project/connect-setup.mts",
+      "why": "The connect AI page writes the setup text of each AI program and shows a new access key once; this checks the texts, the tool names against the contract, and that the key is let go of.",
+      "reads": [
+        "ext/rules/project/connect-setup.mts",
+        "fe/apps/web/src/hooks/mcp",
+        "fe/apps/web/src/hooks/reuseables",
+        "fe/apps/web/src/hooks/swr/api/rest/mutations",
+        "fe/apps/web/src/modules/config",
+        "be/contracts/api"
+      ]
+    },
+    {
+      "id": "return-path",
+      "run": "ext/rules/project/return-path.mts",
+      "why": "After signing in, the web app goes to an address anybody can write into a link; this gives the function that decides the addresses that would lead a browser off the site.",
+      "reads": ["ext/rules/project/return-path.mts", "fe/apps/web/src/modules/routes"]
+    },
+    {
+      "id": "consent-answers",
+      "run": "ext/rules/project/consent-answers.mts",
+      "why": "The permission pages of the web app build the answer they send; this gives that body, for allow, deny and a partial grant at each vendor, to the vendor's real sign-in action.",
+      "reads": [
+        "ext/rules/project/consent-answers.mts",
+        "fe/apps/web/src/hooks/sim/sim.shared.ts",
+        "fe/apps/web/src/modules/types",
+        "be/src/modules/domain",
+        "be/src/modules/platform"
+      ]
+    },
+    {
+      "id": "lost-answers",
+      "run": "ext/rules/project/lost-answers.mts",
+      "why": "An answer that is late or lost is not a refusal: this checks that sending a webhook again waits longer than each vendor does, that a sign-up tries the sign-in door before it says taken, and that the log of an API that started anew is read anew.",
+      "reads": [
+        "ext/rules/project/lost-answers.mts",
+        "fe/apps/web/next.config.ts",
+        "fe/apps/web/src/hooks/auth/auth.shared.ts",
+        "fe/apps/web/src/modules/api/rest/sim/operations.ts",
+        "fe/apps/web/src/modules/config/waits.ts",
+        "fe/apps/web/src/modules/simulation",
+        "fe/apps/web/src/modules/types",
+        "be/src/modules/domain",
+        "be/src/modules/platform"
+      ]
+    },
+    {
+      "id": "stopped-simulations",
+      "run": "ext/rules/project/stopped-simulations.mts",
+      "why": "A spec that starts a simulator opens real ports, and one left open keeps the test run alive for ever; this finds a spec that does not stop them after each test.",
+      "reads": ["ext/rules/project/stopped-simulations.mts", "be/src"]
+    },
+    {
+      "id": "bank-words",
+      "run": "ext/rules/project/bank-words.mts",
+      "why": "A bank's screen reads a word of its bank by name, and a name the bank's hook does not return draws nothing without a word of complaint; this follows every such read to the hooks.",
+      "reads": ["ext/rules/project/bank-words.mts", "fe/apps/web/src/components", "fe/apps/web/src/hooks/phone"]
+    },
+    {
+      "id": "web-words",
+      "run": "ext/rules/project/web-words.mts",
+      "why": "A key that stands twice in a words file is no error to JSON, the second one wins and the page shows raw keys; this finds it.",
+      "reads": ["ext/rules/project/web-words.mts", "fe/apps/web/src/modules/i18n/messages"]
+    },
+    {
+      "id": "web-image",
+      "run": "ext/rules/project/web-image.mts",
+      "why": "A build argument the Dockerfile does not name is dropped without a word, and the page keeps the address for development; this finds a public address the image does not hand to the build.",
+      "reads": [
+        "ext/rules/project/web-image.mts",
+        "fe/apps/web/Dockerfile",
+        "fe/apps/web/next.config.ts",
+        "fe/apps/web/src"
+      ]
+    },
+    {
+      "id": "desk-skin",
+      "run": "ext/rules/project/desk-skin.mts",
+      "why": "A skin of a desk stands on the places the reader can be in, on the records its own reader parsed and on the motion of the site's style sheet; this walks the places and compares all three.",
+      "reads": [
+        "ext/rules/project/desk-skin.mts",
+        "fe/apps/web/src/modules/desk",
+        "fe/apps/web/src/modules/vendor-state",
+        "fe/apps/web/src/modules/types",
+        "fe/apps/web/src/app/site.fragment.css",
+        "fe/apps/web/src/components/blocks/DeskAside"
+      ]
+    },
+    {
+      "id": "vendor-ports",
+      "run": "ext/rules/project/vendor-ports.mts",
+      "why": "A vendor's port stands in its own file, in README's table and in the local stack; this compares the three, so that a new vendor is reachable where the documentation says.",
+      "reads": [
+        "ext/rules/project/vendor-ports.mts",
+        "README.md",
+        ".starcistacks/dev/app/infra/compose/local.yaml",
+        "be/src/modules/platform/simulation/simulation.config.ts",
+        "be/src/modules/domain"
+      ]
+    },
+    {
+      "id": "account-words",
+      "run": "ext/rules/project/account-words.mts",
+      "why": "The setup page reads the title and the refusal of an account's value by a key put together at run time; this finds a value that has none in a language before a person meets the server's English sentence.",
+      "reads": ["ext/rules/project/account-words.mts", "be/src/modules/domain", "fe/apps/web/src/modules/i18n/messages"]
+    },
+    {
+      "id": "desk-aside",
+      "run": "ext/rules/project/desk-aside.mts",
+      "why": "A guest's or an accountant's job on a row of a desk is drawn beside the vendor's app only when the preview says who does it; this finds a desk whose jobs would show nowhere.",
+      "reads": ["ext/rules/project/desk-aside.mts", "fe/apps/web/src/modules/desk", "fe/apps/web/src/modules/preview"]
+    },
+    {
+      "id": "refusal-words",
+      "run": "ext/rules/project/refusal-words.mts",
+      "why": "A refused act on a desk or a phone is said by its code in the reader's language; this finds a code without words, which would show the engine's English sentence.",
+      "reads": ["ext/rules/project/refusal-words.mts", "be/src/modules/domain", "fe/apps/web/src/modules/i18n/messages"]
+    }
+  ]
+}

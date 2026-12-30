@@ -1,0 +1,13 @@
+version: 1
+purpose: The sessions of a signed-in browser, on a real database.
+specs:
+  refresh-race.integration-spec.ts:
+    rerunWhen:
+      - How a refresh token is rotated, how long a spent one counts or how a session ends changes.
+    addWhen:
+      - A session gets another way to be refreshed or ended.
+    scenarios:
+      - when: Several tabs refresh with one cookie at the same moment.
+        expect: All are answered, the session stays, and at most four successors are written.
+      - when: A spent token comes back after the window.
+        expect: The session ends.

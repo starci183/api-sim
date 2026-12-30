@@ -3,7 +3,7 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { GoogleCalendar, GoogleEvent, GoogleState } from "./google.contracts"
 import { calendarOf } from "./google-account.policy"
 import { googleEmpty, googleError, googleNotFound, googleOk } from "./google-answer.policy"

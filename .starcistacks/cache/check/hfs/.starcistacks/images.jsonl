@@ -1,4 +1,4 @@
-{"data":{},"findings":[],"hash":"38d5139e3ee255926881f58cbd7acaeeedd5cd9e32acf317f523f13439732edf","path":".starcistacks/images/docs/Dockerfile","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"e6ac971a5adfe8be768d376e83bf786b408a4fe3a92b7d9ef8d328b1aa712b03","path":".starcistacks/images/docs/Dockerfile.dockerignore","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"2951e70aa760d926e7d68014b8766d0ae4294430fb6438ce2cbd0b46b169162d","path":".starcistacks/images/static-assets/Dockerfile","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"5b74520e835b8f13eb7c80206572eff31fdaa89edff45e79d48dac0c86bf0a2e","path":".starcistacks/images/static-assets/Dockerfile.dockerignore","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"3df7485f0ca1d4179baf4cb48bf27e0dd3df6aa0d7db6883ff7951bc983d68cc","path":".starcistacks/images/docs/Dockerfile","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"89d1fe9f643c6a521f8d1a5358c0e31111bebbeb52300b715f6f569d5aeeb421","path":".starcistacks/images/docs/Dockerfile.dockerignore","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"77fe8d94605557f17f1d465e75d8471783915e3fa6eea4449cecb5b1eb8f4cfd","path":".starcistacks/images/static-assets/Dockerfile","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"6cb30ec68263093ac35a6e6ced26e157a5f6abac3a9bd0cd2f83e7a551cdcfd9","path":".starcistacks/images/static-assets/Dockerfile.dockerignore","step":"file-rules","under":"268530574616a3da"}

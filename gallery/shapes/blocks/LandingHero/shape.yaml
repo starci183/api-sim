@@ -1,0 +1,22 @@
+schema: 2
+kind: block
+title: Lời mở của trang giới thiệu
+area: landing
+source: fe/apps/web/src/components/blocks/LandingHero
+at: /
+purpose: Người lạ đọc một câu là biết đây là công cụ gì, rồi mở nó hoặc đọc tài liệu.
+parts:
+  opening:
+    title: Tên, một câu, hai lối vào và bức tranh
+    actions: [Mở công cụ, Đọc tài liệu]
+    component: Hero
+    pick: none
+    why: Tên và bức tranh đứng cạnh nhau, Mở công cụ là nút chính duy nhất
+shapes:
+  opening:
+    title: Lời mở
+    has: [opening]
+    loading: false
+    covers: [chưa đăng nhập, đã đăng nhập thì Mở công cụ vào thẳng Tổng quan]
+considered: []
+review: null

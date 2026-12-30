@@ -26,7 +26,7 @@ describe("the two credential settings", () => {
         )
 
         expect(fields).toEqual([
-            { key: "clientId", kind: "text", initial: { prefix: "id_", hex: 16 } },
+            { key: "clientId", kind: "text", identity: true, initial: { prefix: "id_", hex: 16 } },
             { key: "clientSecret", kind: "secret", initial: { prefix: "secret_", hex: 32 } },
         ])
     })

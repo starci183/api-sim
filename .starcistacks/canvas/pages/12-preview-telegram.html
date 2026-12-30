@@ -1,0 +1,806 @@
+<style>
+ .site-ios { container: site-ios / inline-size; position: relative; display: flex; flex-direction: column; width: 390px; max-width: 100%; height: 780px; overflow: hidden; border-radius: 40px; font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "Segoe UI", sans-serif; text-align: start; text-rendering: geometricprecision; -webkit-font-smoothing: antialiased; } .site-ios[data-tone="dark"] { background: #000; color: #fff; } .site-ios[data-tone="light"] { background: #fff; color: #111; } .site-ios__status { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; height: 48px; padding: 2px 17px 0 29px; color: #fff; pointer-events: none; } .site-ios__clock { flex: 1; font-size: 17px; font-weight: 600; line-height: 20px; letter-spacing: -0.95px; } .site-ios__signals { display: block; flex: none; width: 71px; height: 15px; } .site-ios__battery { fill: #000; font-size: 11.5px; font-weight: 700; letter-spacing: -0.3px; } .site-ios__home { position: absolute; bottom: 8px; left: 50%; width: 148px; height: 5px; border-radius: 3px; background: currentcolor; transform: translateX(-50%); pointer-events: none; } .site-ios[data-tone="light"] .site-ios__home { background: #000; } .site-face__ring { fill: #fff; } .site-face__disc { fill: #0f766e; } .site-face__letters { fill: #fff; font-size: 8.5px; font-weight: 600; } .site-ink-white { color: #fff; } .site-ink-seal { color: #f7941d; } .site-ink-coal { color: #1a1a1a; } .site-ink-black { color: #000; } .site-ink-slate { color: #333335; } .site-ink-sun { color: #fdbb5e; } .site-ink-dusk { color: #ee7f2c; } .site-ink-sent { color: #0068ff; }   
+section[id^="vendor-preview-telegram"] .panes3{display:grid;grid-template-columns:264px minmax(0,1fr) 320px;gap:24px;align-items:start;flex:1}
+section[id^="vendor-preview-telegram"] .panes3.m{grid-template-columns:minmax(0,1fr) 232px;gap:16px}section[id^="vendor-preview-telegram"] .m .pane.ph{padding:12px}section[id^="vendor-preview-telegram"] .pane.ph>.site-ios{width:min(414px,100%);min-width:0}section[id^="vendor-preview-telegram"] .m .pane.ph{justify-items:stretch}section[id^="vendor-preview-telegram"] .m .rowx{flex-wrap:wrap}section[id^="vendor-preview-telegram"] .m .rowx .g{flex-basis:100%}
+section[id^="vendor-preview-telegram"] .sidep{width:auto;padding:0}
+section[id^="vendor-preview-telegram"] .pane.ph{display:grid;justify-items:center;padding:16px}
+section[id^="vendor-preview-telegram"] .w1440 .site-ios,section[id^="vendor-preview-telegram"] .w960 .site-ios{height:708px;box-shadow:0 0 0 1px var(--line)}
+section[id^="vendor-preview-telegram"] .w960{width:960px}
+section[id^="vendor-preview-telegram"] .pp{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 12px;border-radius:16px;font-size:15px}section[id^="vendor-preview-telegram"] .pp.on{background:var(--fill)}
+section[id^="vendor-preview-telegram"] .pp small{display:block;font-size:13px;color:var(--muted);line-height:1.3}section[id^="vendor-preview-telegram"] .pp .g{line-height:1.35}
+section[id^="vendor-preview-telegram"] .qs{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+section[id^="vendor-preview-telegram"] .rowx.sel{background:var(--fill);border-radius:16px;margin:0 -12px;padding-inline:12px;border-color:transparent}section[id^="vendor-preview-telegram"] .rowx.sel+.rowx{border-color:transparent}
+section[id^="vendor-preview-telegram"] .rowx .g{flex:1;min-width:0}
+section[id^="vendor-preview-telegram"] .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14px}section[id^="vendor-preview-telegram"] .kv dt{color:var(--muted)}section[id^="vendor-preview-telegram"] .kv dd{margin:0;text-align:right}
+section[id^="vendor-preview-telegram"] .two2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+section[id^="vendor-preview-telegram"] .fa{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px;padding:14px 16px;border-radius:16px;background:#fdf0dc;color:#6b3f06;font-size:14px;line-height:1.45}section[id^="vendor-preview-telegram"] .fa .btn{background:var(--surface);color:var(--ink)}
+section[id^="vendor-preview-telegram"] .sidep .input{background:var(--surface)}section[id^="vendor-preview-telegram"] .input .g{flex:1}
+section[id^="vendor-preview-telegram"] .scr.w390{height:844px}section[id^="vendor-preview-telegram"] .w390 .main{padding:12px 0 0;display:flex;flex-direction:column}section[id^="vendor-preview-telegram"] .w390 .main>.seg{margin:0 16px}section[id^="vendor-preview-telegram"] .w390 .tb{margin:12px 16px}section[id^="vendor-preview-telegram"] .w390 .tb .btn{flex:1;padding:0 12px;font-size:14px}
+section[id^="vendor-preview-telegram"] .w390 .site-ios{height:588px;border-radius:0;width:100%}
+section[id^="vendor-preview-telegram"] .sc2{position:absolute;inset:0;background:rgb(0 0 0/40%);z-index:2}section[id^="vendor-preview-telegram"] .sh{position:absolute;z-index:3;inset:auto 0 0;max-height:760px;overflow:hidden;padding:16px 16px 24px;border-radius:24px 24px 0 0;background:var(--surface)}
+section[id^="vendor-preview-telegram"] .hh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}section[id^="vendor-preview-telegram"] .hh h2{margin:0}section[id^="vendor-preview-telegram"] .sh h2{font-size:17px;font-weight:500;margin:0 0 12px}section[id^="vendor-preview-telegram"] .sh .hh h2{margin:0}section[id^="vendor-preview-telegram"] .sh .card{background:none;box-shadow:none;border-radius:0;padding:0}section[id^="vendor-preview-telegram"] .sh .region.first{margin-top:0}section[id^="vendor-preview-telegram"] .sh .rowx.sel{margin:0 -12px}
+
+/* A private chat with a Telegram bot on an iPhone, 390 by 780. Sizes are measured on a phone of the same width, at two pixels a point; the colours are those of the light theme. */
+.telegram-phone {
+    --telegram-accent: #007aff;
+    --telegram-glass: rgb(255 255 255 / 82%);
+    --telegram-veil: rgb(63 92 68 / 46%);
+    --telegram-soft: #62696f;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background:
+        radial-gradient(120% 70% at 100% 0, #dbe3a9 0, transparent 70%),
+        radial-gradient(110% 70% at 0 30%, #9cc98f 0, transparent 72%),
+        radial-gradient(120% 70% at 100% 78%, #85b98f 0, transparent 70%), #cbd99b;
+    color: #000;
+}
+
+.telegram-phone button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.telegram-phone button:disabled {
+    cursor: default;
+}
+
+.telegram-phone button:focus-visible,
+.telegram-phone a:focus-visible {
+    outline: 2px solid var(--telegram-accent);
+    outline-offset: 1px;
+}
+
+.telegram-phone svg {
+    display: block;
+    flex: none;
+}
+
+/* What the system draws over this light ground is dark. */
+.telegram-phone ~ .site-ios__status {
+    color: #000;
+}
+
+.telegram-phone ~ .site-ios__status .site-ios__battery {
+    fill: #fff;
+}
+
+/* The head floats: the talk scrolls away under it, below the island. */
+.telegram-phone__header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+    align-items: center;
+    padding: 50px 8px 14px;
+    background: linear-gradient(rgb(214 224 172 / 92%) 45%, transparent);
+    pointer-events: none;
+}
+
+.telegram-phone__back button,
+.telegram-phone__title,
+.telegram-phone__face,
+.telegram-phone form > button,
+.telegram-phone__field {
+    background: var(--telegram-glass);
+    box-shadow:
+        0 0 0 0.5px rgb(0 0 0 / 7%),
+        0 1px 6px rgb(0 0 0 / 8%);
+    backdrop-filter: blur(14px);
+}
+
+.telegram-phone__back button {
+    width: 44px;
+    height: 44px;
+    padding-right: 3px;
+    border-radius: 50%;
+}
+
+.telegram-phone__title {
+    justify-self: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    height: 44px;
+    padding: 3px 20px 0;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.telegram-phone__name {
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 21px;
+    letter-spacing: -0.4px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.telegram-phone__state {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    color: var(--telegram-soft);
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: -0.1px;
+}
+
+.telegram-phone__state[data-active="true"] {
+    color: #0062cc;
+}
+
+.telegram-phone__dots {
+    display: inline-flex;
+    gap: 2.5px;
+}
+
+.telegram-phone__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentcolor;
+    animation: telegram-dot 1.2s ease-in-out infinite;
+}
+
+.telegram-phone__dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.telegram-phone__dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.telegram-phone__face {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+/* The scroller is turned round, so it opens at its end and stays there when a message comes. */
+.telegram-phone__thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.telegram-phone__talk {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 108px 8px 8px;
+}
+
+.telegram-phone__talk > :first-child {
+    margin-top: auto;
+}
+
+/* An empty chat says what the bot is for in its middle. */
+.telegram-phone__about {
+    box-sizing: border-box;
+    max-width: 270px;
+    margin: auto;
+    padding: 12px 16px 14px;
+    border-radius: 16px;
+    background: var(--telegram-veil);
+    color: #fff;
+    font-size: 15px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.telegram-phone__about-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.telegram-phone__group {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-start;
+}
+
+.telegram-phone__group[data-side="person"] {
+    align-items: flex-end;
+}
+
+.telegram-phone__message {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: fit-content;
+    max-width: 300px;
+    transform-origin: 0 100%;
+}
+
+.telegram-phone__group[data-side="person"] .telegram-phone__message {
+    transform-origin: 100% 100%;
+}
+
+.telegram-phone__message[data-enter="true"] {
+    animation: telegram-enter 200ms ease-out;
+}
+
+.telegram-phone__bubble {
+    position: relative;
+    box-sizing: border-box;
+    min-width: 72px;
+    padding: 7px 12px 7px 13px;
+    border-radius: 17px;
+    background: #fff;
+    font-size: 17px;
+    line-height: 21px;
+    letter-spacing: -0.4px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 1px 1px rgb(40 70 40 / 12%);
+}
+
+.telegram-phone__group[data-side="person"] .telegram-phone__bubble {
+    padding-left: 12px;
+    background: #e1fec6;
+}
+
+/* The last bubble of a run points at who wrote it. */
+.telegram-phone__message:last-child > .telegram-phone__bubble:not([data-bare="true"]) {
+    border-bottom-left-radius: 9px;
+}
+
+.telegram-phone__group[data-side="person"]
+    .telegram-phone__message:last-child
+    > .telegram-phone__bubble:not([data-bare="true"]) {
+    border-bottom-right-radius: 9px;
+    border-bottom-left-radius: 17px;
+}
+
+.telegram-phone__message:last-child > .telegram-phone__bubble::after {
+    position: absolute;
+    bottom: 0;
+    left: -5px;
+    width: 14px;
+    height: 17px;
+    background: #fff;
+    content: "";
+    clip-path: path("M5 0C5 8 4 12.500 0 16.200 5 17.400 11 16.400 14 14L14 0Z");
+}
+
+.telegram-phone__group[data-side="person"] .telegram-phone__message:last-child > .telegram-phone__bubble::after {
+    right: -5px;
+    left: auto;
+    background: #e1fec6;
+    transform: scaleX(-1);
+}
+
+.telegram-phone__message:last-child > .telegram-phone__bubble[data-bare="true"]::after {
+    content: none;
+}
+
+.telegram-phone__quote {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 1px 0 5px;
+    padding: 4px 8px 5px 9px;
+    border-left: 3px solid var(--telegram-accent);
+    border-radius: 6px;
+    background: rgb(0 122 255 / 9%);
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.2px;
+}
+
+.telegram-phone__group[data-side="person"] .telegram-phone__quote {
+    border-left-color: #2f8f2b;
+    background: rgb(47 143 43 / 12%);
+}
+
+.telegram-phone__quote-name {
+    display: block;
+    color: #0062cc;
+    font-weight: 600;
+}
+
+.telegram-phone__group[data-side="person"] .telegram-phone__quote-name {
+    color: #22701f;
+}
+
+.telegram-phone__quote-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* A picture fills its bubble to a hair's breadth of the edge. */
+.telegram-phone__photo {
+    width: calc(100% + 21px);
+    height: auto;
+    margin: -5px -10px 6px -11px;
+    border-radius: 15px 15px 5px 5px;
+}
+
+.telegram-phone__group[data-side="person"] .telegram-phone__photo {
+    margin-left: -10px;
+}
+
+.telegram-phone__bubble[data-bare="true"] {
+    padding-bottom: 2px;
+}
+
+.telegram-phone__bubble[data-bare="true"] .telegram-phone__photo {
+    margin-bottom: 0;
+    border-radius: 15px;
+}
+
+.telegram-phone__file {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0 10px;
+    align-items: center;
+    margin: 2px 0 4px;
+    color: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    text-decoration: none;
+}
+
+.telegram-phone__file-mark {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--telegram-accent);
+    color: #fff;
+}
+
+.telegram-phone__file-name {
+    align-self: end;
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.telegram-phone__file-size {
+    align-self: start;
+    color: var(--telegram-soft);
+    font-size: 13px;
+    line-height: 17px;
+}
+
+.telegram-phone__words {
+    white-space: pre-wrap;
+}
+
+.telegram-phone__meta {
+    display: inline-flex;
+    float: right;
+    gap: 3px;
+    align-items: center;
+    margin: 8px -4px -4px 8px;
+    color: var(--telegram-soft);
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.telegram-phone__group[data-side="person"] .telegram-phone__meta {
+    color: #2f7a2b;
+}
+
+.telegram-phone__bubble[data-bare="true"] .telegram-phone__meta {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    margin: 0;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: rgb(0 0 0 / 50%);
+    color: #fff;
+}
+
+/* The marks an app writes into a text. */
+.telegram-phone__bold {
+    font-weight: 600;
+}
+
+.telegram-phone__italic {
+    font-style: italic;
+}
+
+.telegram-phone__underline {
+    text-decoration: underline;
+}
+
+.telegram-phone__strike {
+    text-decoration: line-through;
+}
+
+.telegram-phone__code {
+    color: #0b5f8a;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.telegram-phone__spoiler {
+    border-radius: 4px;
+    background: rgb(98 105 111 / 28%);
+}
+
+.telegram-phone__cite {
+    display: block;
+    padding: 2px 8px;
+    border-left: 3px solid var(--telegram-accent);
+    border-radius: 5px;
+    background: rgb(0 122 255 / 9%);
+}
+
+.telegram-phone .telegram-phone__link {
+    display: inline;
+    color: #0062cc;
+    text-align: start;
+    text-decoration: none;
+}
+
+/* The buttons under a message are as wide as it and never narrower than their words. */
+.telegram-phone__keys {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 236px;
+}
+
+.telegram-phone__row {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 3px;
+}
+
+.telegram-phone__row .telegram-phone__key {
+    position: relative;
+    min-height: 42px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--telegram-veil);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 19px;
+    letter-spacing: -0.2px;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.telegram-phone__row a.telegram-phone__key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.telegram-phone__row:last-child .telegram-phone__key:first-child {
+    border-bottom-left-radius: 17px;
+}
+
+.telegram-phone__row:last-child .telegram-phone__key:last-child {
+    border-bottom-right-radius: 17px;
+}
+
+.telegram-phone__row .telegram-phone__key[data-style="primary"] {
+    background: #1a6fd6;
+}
+
+.telegram-phone__row .telegram-phone__key[data-style="success"] {
+    background: #21803a;
+}
+
+.telegram-phone__row .telegram-phone__key[data-style="danger"] {
+    background: #c9302c;
+}
+
+.telegram-phone__row button.telegram-phone__key:active {
+    filter: brightness(0.88);
+}
+
+/* A pressed button shows it is waiting until the app answers. */
+.telegram-phone__key[data-waiting="true"]::after {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid rgb(255 255 255 / 45%);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: telegram-turn 0.8s linear infinite;
+    content: "";
+}
+
+.telegram-phone__key svg {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+}
+
+/* What the app answered a press with: a line that goes by itself, or a box one closes. */
+.telegram-phone__toast {
+    position: absolute;
+    inset: 104px 8px auto;
+    z-index: 2;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: rgb(28 34 30 / 90%);
+    color: #fff;
+    font-size: 15px;
+    line-height: 20px;
+    animation: telegram-toast 4s ease-out forwards;
+}
+
+.telegram-phone__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    background: rgb(0 0 0 / 28%);
+}
+
+.telegram-phone__alert {
+    box-sizing: border-box;
+    width: 288px;
+    padding: 20px 16px 16px;
+    border-radius: 28px;
+    background: #fff;
+    font-size: 16px;
+    line-height: 21px;
+    text-align: center;
+}
+
+.telegram-phone .telegram-phone__alert-name {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.telegram-phone .telegram-phone__alert-text {
+    margin: 0 0 16px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.telegram-phone .telegram-phone__alert-close {
+    width: 100%;
+    height: 44px;
+    border-radius: 22px;
+    background: #0a6be0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* The foot: the line one writes on, or the one button of a chat that has not begun. */
+.telegram-phone__foot {
+    flex: none;
+    padding: 6px 8px 32px;
+}
+
+.telegram-phone__foot[data-keys="true"] {
+    padding-bottom: 8px;
+}
+
+.telegram-phone form {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.telegram-phone form > button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #1c1c1e;
+}
+
+.telegram-phone form > button[type="submit"] {
+    background: #0a7cff;
+    color: #fff;
+}
+
+.telegram-phone__field {
+    flex: 1;
+    min-width: 0;
+    border-radius: 22px;
+}
+
+.telegram-phone__field input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    color: #000;
+    font: inherit;
+    font-size: 17px;
+    letter-spacing: -0.35px;
+    outline: none;
+}
+
+.telegram-phone__field:focus-within {
+    outline: 2px solid var(--telegram-accent);
+}
+
+.telegram-phone__field input::placeholder {
+    color: #6d747a;
+    opacity: 1;
+}
+
+.telegram-phone__reply {
+    padding: 8px 14px 2px;
+}
+
+.telegram-phone__reply .telegram-phone__quote {
+    margin: 0;
+}
+
+.telegram-phone .telegram-phone__start {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+    background: #0a6be0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* The buttons that stand where the keyboard of the phone would. */
+.telegram-phone__board {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+    max-height: 260px;
+    padding: 8px 8px 34px;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    background: rgb(225 230 224 / 94%);
+    scrollbar-width: none;
+}
+
+.telegram-phone__board[data-tall="true"] {
+    height: 260px;
+}
+
+.telegram-phone__board .telegram-phone__row {
+    flex: 1 0 auto;
+    gap: 6px;
+}
+
+.telegram-phone__board .telegram-phone__plate {
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 14%);
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.2px;
+    overflow-wrap: anywhere;
+}
+
+.telegram-phone__board .telegram-phone__plate:active {
+    background: #eef1ee;
+}
+
+@keyframes telegram-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+}
+
+@keyframes telegram-dot {
+    30% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes telegram-turn {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes telegram-toast {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    5%,
+    94% {
+        opacity: 1;
+        transform: none;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes telegram-toast-still {
+    0%,
+    99% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Nothing moves for a reader who asked for that; the short answer still goes away by itself. */
+@media (prefers-reduced-motion: reduce) {
+    .telegram-phone__message[data-enter="true"],
+    .telegram-phone__dot,
+    .telegram-phone__key[data-waiting="true"]::after {
+        animation: none;
+    }
+
+    .telegram-phone__toast {
+        animation-name: telegram-toast-still;
+    }
+}
+
+/* The spacing of the letters above fits Inter to the widths of the system font; on Apple's own devices that font stands here itself. */
+@supports (font: -apple-system-body) {
+    .telegram-phone,
+    .telegram-phone * {
+        letter-spacing: normal;
+    }
+}
+
+section[id^="vendor-preview-telegram"] .scr.tgs{width:390px;height:780px;background:none;border:0;box-shadow:none;border-radius:40px;overflow:hidden}section[id^="vendor-preview-telegram"] .scr.tgs .site-ios{width:390px;height:780px}
+</style>
+<section class="page" data-pid="vendor/preview-telegram" data-route="/telegram/preview" data-title="Preview của Telegram" id="vendor-preview-telegram"><h2>Preview của Telegram</h2><div class="pid">gallery: vendor/preview-telegram</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row"><div class="frame"><div class="lbl">Preview · 1440</div><div class="scr w1440 zoom"><div class="top"><div class="brand">api-sim</div><span class="sw2"><span class="face shop">T</span>Tiệm Mẫu<svg class="ico crt" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span><span class="sw2"><span class="face">NA</span><span class="who2">Nguyễn Thị An<br/><span class="cap">Đang đóng vai</span></span><svg class="ico crt" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div><div class="app">
+<div class="side"><span aria-label="Thu nhỏ menu" class="foldb"><svg class="ico" viewBox="0 0 24 24"><path d="m18.750 19.500-7.500-7.500 7.500-7.500M11.250 19.500l-7.500-7.500 7.500-7.500"></path></svg></span><div class="nav-item"><svg class="ico" viewBox="0 0 24 24"><path d="M3.75 12 12 3.75 20.25 12M5.5 10.5v9.75h13V10.5"></path></svg>Tổng quan</div><div class="nav-item"><svg class="ico" viewBox="0 0 24 24"><path d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.01M3.75 12h.01m-.01 5.25h.01"></path></svg>Nhật ký</div><div class="grp">Nhắn tin và mạng xã hội</div><div class="nav-item"><i class="vl v-zalo"></i>Zalo</div><div class="nav-item"><i class="vl v-meta"></i>Facebook &amp; Instagram</div><div class="nav-item on"><i class="vl v-telegram"></i>Telegram</div><div class="nav-item"><i class="vl v-tiktok"></i>TikTok</div><div class="nav-item"><i class="vl v-google"></i>Google</div><div class="grp">Bán hàng và thanh toán</div><div class="nav-item"><i class="vl v-sepay"></i>SePay</div><div class="foot"></div><div class="nav-item"><svg class="ico" viewBox="0 0 24 24"><rect height="11" rx="3" width="14" x="5" y="8"></rect><path d="M12 8V4.5M9.5 12.5v1m5-1v1M9.5 16.25c1.5.9 3.500.9 5 0M2.750 12v3.500m18.500-3.500v3.500"></path></svg>Kết nối AI</div></div>
+<div class="main"><div class="phead"><h1><i class="vl v-telegram"></i>Telegram</h1><div class="seg vt"><span class="on">Preview</span><span>Cấu hình</span></div></div><div class="panes3"><div class="sidep"><div class="region first"><h2>Vào vai khách</h2><div class="pp on"><span class="face">NA</span><span class="g">Nguyễn Thị An</span></div><div class="pp"><span class="face">TB</span><span class="g">Trần Văn Bình</span></div><div class="pp"><span class="face">MC</span><span class="g">Lê Minh Chi</span></div><div class="pp"><span class="face">QD</span><span class="g">Phạm Quốc Dũng</span></div><div class="pp"><span class="face">HE</span><span class="g">Võ Hồng Em</span></div></div><div class="region"><h2>Gửi nhanh</h2><div class="qs"><span class="btn">/start</span><span class="btn">Áo thun còn size M không?</span><span class="btn">Gửi một ảnh</span></div></div><div class="region"><span class="btn">Việc khác</span></div></div><div class="pane ph"><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Telegram"><div class="telegram-phone"><header class="telegram-phone__header"><span class="telegram-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.6 1.5 1.8 9l7.8 7.5"/></svg></button></span><div class="telegram-phone__title"><div class="telegram-phone__name">Tiệm Mẫu</div><div class="telegram-phone__state" data-active="false">bot</div></div><span class="telegram-phone__face"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><circle class="site-face__disc" cx="12" cy="12" r="12"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span></header><div class="telegram-phone__thread" role="log" aria-label="Cuộc trò chuyện Telegram" tabindex="0"><div class="telegram-phone__talk"><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">/start</span><span class="telegram-phone__meta">13:16<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Chào bạn, Tiệm Mẫu giúp gì được cho bạn?</span><span class="telegram-phone__meta">13:16</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key">Xem mẫu áo</button><button type="button" class="telegram-phone__key">Giờ mở cửa</button></div></div></div></div><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Áo thun còn size M không?</span><span class="telegram-phone__meta">13:18<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><svg class="telegram-phone__photo" viewBox="0 0 274 190" role="img" aria-label="Ảnh"><rect width="274" height="190" fill="#e8ddcf"/><rect y="132" width="274" height="58" fill="#c9b49a"/><path d="M96 48 118 38q19 14 38 0l22 10 17 30-20 11-5-9v72H104V80l-5 9-20-11Z" fill="#fbfaf7"/><path d="M118 38q19 14 38 0" fill="none" stroke="#d8d2c8" stroke-width="3"/></svg><span class="telegram-phone__words">Dạ còn ạ. Áo <b class="telegram-phone__bold">150.000đ</b> một chiếc, mua hai chiếc tiệm miễn phí giao hàng.</span><span class="telegram-phone__meta">đã sửa 13:19</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key" data-style="success">Lấy một chiếc</button><button type="button" class="telegram-phone__key">Để sau</button></div><div class="telegram-phone__row"><a class="telegram-phone__key" href="#">Xem trên web<svg viewBox="0 0 9 9" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M1.500 7.500l6-6M3 1.500h4.500V6"/></svg></a></div></div></div></div></div></div><div class="telegram-phone__foot" data-keys="false"><form><button type="button" aria-label="Gửi ảnh"><svg viewBox="0 0 22 24" width="22" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19.500 11.200 11.300 19.400a5 5 0 0 1-7.100-7.100L12.900 3.600a3.300 3.300 0 0 1 4.700 4.700L9 16.900a1.650 1.650 0 0 1-2.350-2.350l7.800-7.800"/></svg></button><div class="telegram-phone__field"><input aria-label="Tin nhắn" placeholder="Tin nhắn" value=""/></div><button type="button" aria-label="Ghi âm" disabled=""><svg viewBox="0 0 18 24" width="18" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="5.500" y="1.500" width="7" height="13" rx="3.500"/><path d="M1.500 11a7.500 7.500 0 0 0 15 0M9 18.500v4"/></svg></button></form></div></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div><div class="sidep r"><div class="region first"><h2>App nhận và gửi</h2><div class="card rows"><div class="rowx"><span class="g"><span class="t">App trả lời khách</span><br/><span class="d">13:13:07</span></span><span class="chip ok">200</span></div><div class="rowx sel"><span class="g"><span class="t">Khách nhắn: Áo thun còn size M không?</span><br/><span class="d">12:42:07</span></span><span class="chip ok">App trả 200</span></div><div class="rowx"><span class="g"><span class="t">Khách bấm Bắt đầu</span><br/><span class="d">12:30:02</span></span><span class="chip ok">App trả 200</span></div></div></div><div class="region"><h2>Tin vừa chọn</h2><dl class="kv"><dt>Loại tin</dt><dd>message</dd><dt>App trả</dt><dd>200, sau 84 ms</dd><dt>Đúng giờ</dt><dd>12:42:07</dd></dl><div class="two2"><span class="btn">Gửi lại</span><span class="btn">Xem nội dung</span></div></div><div class="region"><h2>Thử lúc hãng gặp lỗi</h2><div class="input"><span class="g">Bình thường</span><svg class="ico" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></div></div><div class="region"><div class="card rows"><div class="rowx fold"><span class="t g">Giờ và dữ liệu</span><span class="d">13:20</span></div></div></div></div></div></div></div></div></div>
+<div class="frame"><div class="lbl">Preview · 390</div><div class="scr w390"><div class="topm"><span class="tt">Telegram</span><span class="face shop">T</span><span class="face">NA</span></div>
+<div class="main pane"><div class="seg vt"><span class="on">Preview</span><span>Cấu hình</span></div><div class="two2 tb"><span class="btn">Vai và gửi nhanh</span><span class="btn">App nhận và gửi</span></div><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Telegram"><div class="telegram-phone"><header class="telegram-phone__header"><span class="telegram-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.6 1.5 1.8 9l7.8 7.5"/></svg></button></span><div class="telegram-phone__title"><div class="telegram-phone__name">Tiệm Mẫu</div><div class="telegram-phone__state" data-active="false">bot</div></div><span class="telegram-phone__face"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><circle class="site-face__disc" cx="12" cy="12" r="12"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span></header><div class="telegram-phone__thread" role="log" aria-label="Cuộc trò chuyện Telegram" tabindex="0"><div class="telegram-phone__talk"><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">/start</span><span class="telegram-phone__meta">13:16<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Chào bạn, Tiệm Mẫu giúp gì được cho bạn?</span><span class="telegram-phone__meta">13:16</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key">Xem mẫu áo</button><button type="button" class="telegram-phone__key">Giờ mở cửa</button></div></div></div></div><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Áo thun còn size M không?</span><span class="telegram-phone__meta">13:18<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><svg class="telegram-phone__photo" viewBox="0 0 274 190" role="img" aria-label="Ảnh"><rect width="274" height="190" fill="#e8ddcf"/><rect y="132" width="274" height="58" fill="#c9b49a"/><path d="M96 48 118 38q19 14 38 0l22 10 17 30-20 11-5-9v72H104V80l-5 9-20-11Z" fill="#fbfaf7"/><path d="M118 38q19 14 38 0" fill="none" stroke="#d8d2c8" stroke-width="3"/></svg><span class="telegram-phone__words">Dạ còn ạ. Áo <b class="telegram-phone__bold">150.000đ</b> một chiếc, mua hai chiếc tiệm miễn phí giao hàng.</span><span class="telegram-phone__meta">đã sửa 13:19</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key" data-style="success">Lấy một chiếc</button><button type="button" class="telegram-phone__key">Để sau</button></div><div class="telegram-phone__row"><a class="telegram-phone__key" href="#">Xem trên web<svg viewBox="0 0 9 9" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M1.500 7.500l6-6M3 1.500h4.500V6"/></svg></a></div></div></div></div></div></div><div class="telegram-phone__foot" data-keys="false"><form><button type="button" aria-label="Gửi ảnh"><svg viewBox="0 0 22 24" width="22" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19.500 11.200 11.300 19.400a5 5 0 0 1-7.100-7.100L12.900 3.600a3.300 3.300 0 0 1 4.700 4.700L9 16.900a1.650 1.650 0 0 1-2.350-2.350l7.800-7.800"/></svg></button><div class="telegram-phone__field"><input aria-label="Tin nhắn" placeholder="Tin nhắn" value=""/></div><button type="button" aria-label="Ghi âm" disabled=""><svg viewBox="0 0 18 24" width="18" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="5.500" y="1.500" width="7" height="13" rx="3.500"/><path d="M1.500 11a7.500 7.500 0 0 0 15 0M9 18.500v4"/></svg></button></form></div></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div><div class="bottom"><span><svg class="ico" viewBox="0 0 24 24"><path d="M3.75 12 12 3.75 20.25 12M5.5 10.5v9.75h13V10.5"></path></svg>Tổng quan</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"></path></svg>Hãng</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.01M3.75 12h.01m-.01 5.25h.01"></path></svg>Nhật ký</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"></path></svg>Thêm</span></div></div></div><div class="frame"><div class="lbl">Lần đầu mở bot · 390 x 780</div><div class="scr tgs"><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Telegram"><div class="telegram-phone"><header class="telegram-phone__header"><span class="telegram-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.6 1.5 1.8 9l7.8 7.5"/></svg></button></span><div class="telegram-phone__title"><div class="telegram-phone__name">Tiệm Mẫu</div><div class="telegram-phone__state" data-active="false">bot</div></div><span class="telegram-phone__face"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><circle class="site-face__disc" cx="12" cy="12" r="12"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span></header><div class="telegram-phone__thread" role="log" aria-label="Cuộc trò chuyện Telegram" tabindex="0"><div class="telegram-phone__talk"><div class="telegram-phone__about"><p class="telegram-phone__about-title">Bot này làm được gì?</p>Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày. Bạn cần hỏi giá hay đặt lịch, cứ để lại lời nhắn.</div></div></div><div class="telegram-phone__foot" data-keys="false"><button type="button" class="telegram-phone__start">Bắt đầu</button></div></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div></div><div class="frame"><div class="lbl">Bot đang gõ</div><div class="scr tgs"><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Telegram"><div class="telegram-phone"><header class="telegram-phone__header"><span class="telegram-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.6 1.5 1.8 9l7.8 7.5"/></svg></button></span><div class="telegram-phone__title"><div class="telegram-phone__name">Tiệm Mẫu</div><div class="telegram-phone__state" data-active="true"><span class="telegram-phone__dots" aria-hidden="true"><span class="telegram-phone__dot"></span><span class="telegram-phone__dot"></span><span class="telegram-phone__dot"></span></span>đang gõ</div></div><span class="telegram-phone__face"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><circle class="site-face__disc" cx="12" cy="12" r="12"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span></header><div class="telegram-phone__thread" role="log" aria-label="Cuộc trò chuyện Telegram" tabindex="0"><div class="telegram-phone__talk"><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">/start</span><span class="telegram-phone__meta">13:16<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Chào bạn, Tiệm Mẫu giúp gì được cho bạn?</span><span class="telegram-phone__meta">13:16</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key">Xem mẫu áo</button><button type="button" class="telegram-phone__key">Giờ mở cửa</button></div></div></div></div><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Áo thun còn size M không?</span><span class="telegram-phone__meta">13:18<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div></div></div><div class="telegram-phone__foot" data-keys="false"><form><button type="button" aria-label="Gửi ảnh"><svg viewBox="0 0 22 24" width="22" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19.500 11.200 11.300 19.400a5 5 0 0 1-7.100-7.100L12.900 3.600a3.300 3.300 0 0 1 4.700 4.700L9 16.900a1.650 1.650 0 0 1-2.350-2.350l7.800-7.800"/></svg></button><div class="telegram-phone__field"><input aria-label="Tin nhắn" placeholder="Tin nhắn" value=""/></div><button type="button" aria-label="Ghi âm" disabled=""><svg viewBox="0 0 18 24" width="18" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="5.500" y="1.500" width="7" height="13" rx="3.500"/><path d="M1.500 11a7.500 7.500 0 0 0 15 0M9 18.500v4"/></svg></button></form></div></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div></div><div class="frame"><div class="lbl">Bàn phím của bot, ảnh, trả lời một tin</div><div class="scr tgs"><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Telegram"><div class="telegram-phone"><header class="telegram-phone__header"><span class="telegram-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.6 1.5 1.8 9l7.8 7.5"/></svg></button></span><div class="telegram-phone__title"><div class="telegram-phone__name">Tiệm Mẫu</div><div class="telegram-phone__state" data-active="false">bot</div></div><span class="telegram-phone__face"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><circle class="site-face__disc" cx="12" cy="12" r="12"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span></header><div class="telegram-phone__thread" role="log" aria-label="Cuộc trò chuyện Telegram" tabindex="0"><div class="telegram-phone__talk"><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Áo thun còn size M không?</span><span class="telegram-phone__meta">13:18<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Bạn lấy áo màu nào ạ?</span><span class="telegram-phone__meta">13:19</span></div></div></div><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble" data-bare=true><svg class="telegram-phone__photo" viewBox="0 0 274 190" role="img" aria-label="Ảnh"><rect width="274" height="190" fill="#e8ddcf"/><rect y="132" width="274" height="58" fill="#c9b49a"/><path d="M96 48 118 38q19 14 38 0l22 10 17 30-20 11-5-9v72H104V80l-5 9-20-11Z" fill="#fbfaf7"/><path d="M118 38q19 14 38 0" fill="none" stroke="#d8d2c8" stroke-width="3"/></svg><span class="telegram-phone__meta">13:20<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__quote"><span class="telegram-phone__quote-name">Tiệm Mẫu</span><span class="telegram-phone__quote-text">Bạn lấy áo màu nào ạ?</span></span><span class="telegram-phone__words">Màu giống ảnh này nhé</span><span class="telegram-phone__meta">13:20<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div></div></div><div class="telegram-phone__foot" data-keys="true"><form><button type="button" aria-label="Gửi ảnh"><svg viewBox="0 0 22 24" width="22" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19.500 11.200 11.300 19.400a5 5 0 0 1-7.100-7.100L12.900 3.600a3.300 3.300 0 0 1 4.700 4.700L9 16.900a1.650 1.650 0 0 1-2.350-2.350l7.800-7.800"/></svg></button><div class="telegram-phone__field"><input aria-label="Chọn một màu" placeholder="Chọn một màu" value=""/></div><button type="button" aria-label="Ghi âm" disabled=""><svg viewBox="0 0 18 24" width="18" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="5.500" y="1.500" width="7" height="13" rx="3.500"/><path d="M1.500 11a7.500 7.500 0 0 0 15 0M9 18.500v4"/></svg></button></form></div><div class="telegram-phone__board" role="group" aria-label="Bàn phím của bot"><div class="telegram-phone__row"><button type="button" class="telegram-phone__plate">Trắng</button><button type="button" class="telegram-phone__plate">Đen</button></div><div class="telegram-phone__row"><button type="button" class="telegram-phone__plate">Xanh lá</button></div><div class="telegram-phone__row"><button type="button" class="telegram-phone__plate">Thôi, mình xem lại</button></div></div></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div></div><div class="frame"><div class="lbl">Vừa bấm nút, app trả lời ngắn</div><div class="scr tgs"><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Telegram"><div class="telegram-phone"><header class="telegram-phone__header"><span class="telegram-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.6 1.5 1.8 9l7.8 7.5"/></svg></button></span><div class="telegram-phone__title"><div class="telegram-phone__name">Tiệm Mẫu</div><div class="telegram-phone__state" data-active="false">bot</div></div><span class="telegram-phone__face"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><circle class="site-face__disc" cx="12" cy="12" r="12"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span></header><div class="telegram-phone__thread" role="log" aria-label="Cuộc trò chuyện Telegram" tabindex="0"><div class="telegram-phone__talk"><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">/start</span><span class="telegram-phone__meta">13:16<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Chào bạn, Tiệm Mẫu giúp gì được cho bạn?</span><span class="telegram-phone__meta">13:16</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key">Xem mẫu áo</button><button type="button" class="telegram-phone__key">Giờ mở cửa</button></div></div></div></div><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Áo thun còn size M không?</span><span class="telegram-phone__meta">13:18<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Dạ còn ạ. Bạn lấy mấy chiếc?</span><span class="telegram-phone__meta">13:19</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key" data-waiting="true">Một chiếc</button><button type="button" class="telegram-phone__key">Hai chiếc</button></div></div></div></div></div></div><div class="telegram-phone__foot" data-keys="false"><form><button type="button" aria-label="Gửi ảnh"><svg viewBox="0 0 22 24" width="22" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19.500 11.200 11.300 19.400a5 5 0 0 1-7.100-7.100L12.900 3.600a3.300 3.300 0 0 1 4.700 4.700L9 16.900a1.650 1.650 0 0 1-2.350-2.350l7.800-7.800"/></svg></button><div class="telegram-phone__field"><input aria-label="Tin nhắn" placeholder="Tin nhắn" value="Giao giúp mình trước 18"/></div><button type="submit" aria-label="Gửi"><svg viewBox="0 0 18 20" width="18" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9 18.500V2M2 8.800 9 1.800l7 7"/></svg></button></form></div><output class="telegram-phone__toast" style="animation:none">Đã thêm một áo vào đơn của bạn.</output></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div></div><div class="frame"><div class="lbl">App trả lời bằng hộp thoại</div><div class="scr tgs"><div role="group" class="site-ios" data-tone="light" aria-label="Trò chuyện trên Telegram"><div class="telegram-phone"><header class="telegram-phone__header"><span class="telegram-phone__back"><button type="button" aria-label="Quay lại" disabled=""><svg viewBox="0 0 11 18" width="11" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.6 1.5 1.8 9l7.8 7.5"/></svg></button></span><div class="telegram-phone__title"><div class="telegram-phone__name">Tiệm Mẫu</div><div class="telegram-phone__state" data-active="false">bot</div></div><span class="telegram-phone__face"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><circle class="site-face__disc" cx="12" cy="12" r="12"></circle><text class="site-face__letters" x="12" y="15" text-anchor="middle">TM</text></svg></span></header><div class="telegram-phone__thread" role="log" aria-label="Cuộc trò chuyện Telegram" tabindex="0"><div class="telegram-phone__talk"><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">/start</span><span class="telegram-phone__meta">13:16<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Chào bạn, Tiệm Mẫu giúp gì được cho bạn?</span><span class="telegram-phone__meta">13:16</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key">Xem mẫu áo</button><button type="button" class="telegram-phone__key">Giờ mở cửa</button></div></div></div></div><div class="telegram-phone__group" data-side="person"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Áo thun còn size M không?</span><span class="telegram-phone__meta">13:18<svg viewBox="0 0 16 9" width="16" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Bot đã nhận"><path d="m1 5 2.800 2.800L9.600 1.300M7.400 7.300l.6.500 6.400-6.500"/></svg></span></div></div></div><div class="telegram-phone__group" data-side="account"><div class="telegram-phone__message"><div class="telegram-phone__bubble"><span class="telegram-phone__words">Dạ còn ạ. Bạn lấy mấy chiếc?</span><span class="telegram-phone__meta">13:19</span></div><div class="telegram-phone__keys" role="group" aria-label="Nút của tin"><div class="telegram-phone__row"><button type="button" class="telegram-phone__key">Một chiếc</button><button type="button" class="telegram-phone__key">Hai chiếc</button></div></div></div></div></div></div><div class="telegram-phone__foot" data-keys="false"><form><button type="button" aria-label="Gửi ảnh"><svg viewBox="0 0 22 24" width="22" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19.500 11.200 11.300 19.400a5 5 0 0 1-7.100-7.100L12.900 3.600a3.300 3.300 0 0 1 4.700 4.700L9 16.900a1.650 1.650 0 0 1-2.350-2.350l7.800-7.800"/></svg></button><div class="telegram-phone__field"><input aria-label="Tin nhắn" placeholder="Tin nhắn" value=""/></div><button type="button" aria-label="Ghi âm" disabled=""><svg viewBox="0 0 18 24" width="18" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="5.500" y="1.500" width="7" height="13" rx="3.500"/><path d="M1.500 11a7.500 7.500 0 0 0 15 0M9 18.500v4"/></svg></button></form></div><div class="telegram-phone__shade"><div class="telegram-phone__alert" role="alertdialog" aria-label="Tiệm Mẫu"><p class="telegram-phone__alert-name">Tiệm Mẫu</p><p class="telegram-phone__alert-text">Size M chỉ còn một chiếc, bạn đặt sớm giúp tiệm nhé.</p><button type="button" class="telegram-phone__alert-close">OK</button></div></div></div><div class="site-ios__status" aria-hidden="true"><span class="site-ios__clock">13:20</span><svg class="site-ios__signals" viewBox="0 0 71 15" aria-hidden="true"><g fill="currentColor"><rect x="0.5" y="5" width="3" height="4" rx="0.8"></rect><rect x="5" y="3.9" width="3" height="5.1" rx="0.8"></rect><rect x="9.5" y="2.4" width="3" height="6.6" rx="0.8"></rect><rect x="14" y="1.2" width="3" height="7.8" rx="0.8" opacity="0.3"></rect><rect x="0.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="9.5" y="10.6" width="3" height="3.2" rx="0.8"></rect><rect x="14" y="10.6" width="3" height="3.2" rx="0.8" opacity="0.3"></rect></g><g fill="none" stroke="currentColor"><path d="M23.4 5.1a10.6 10.6 0 0 1 14.2 0" stroke-width="2.2" opacity="0.3"></path><path d="M25.7 7.9a7 7 0 0 1 9.6 0" stroke-width="2.4"></path></g><path d="M30.5 13 28.1 10.5a3.5 3.5 0 0 1 4.8 0Z" fill="currentColor"></path><rect x="43.5" y="0.8" width="24" height="13.4" rx="4" fill="currentColor" opacity="0.5"></rect><svg x="43.5" y="0.8" width="17.52" height="13.4"><rect width="24" height="13.4" rx="4" fill="currentColor"></rect></svg><text class="site-ios__battery" x="55" y="11.6" text-anchor="middle">73</text><path d="M69 5.4a2.4 2.4 0 0 1 0 4.2Z" fill="currentColor" opacity="0.5"></path></svg></div><span class="site-ios__home" aria-hidden="true"></span></div></div></div></div>
+<div class="note"><p class="intro">Khung như mọi hãng, chỉ thay điện thoại, câu gửi nhanh và tên các lần app gọi. Năm trạng thái bên cạnh là của riêng điện thoại.</p><p>Dữ liệu: <code>state.bots[0]</code> của GET /_sim/state/telegram; việc làm: <code>start</code>, <code>messages</code>, <code>press</code> của POST /_sim/telegram. Tên và ảnh bot lấy từ cửa hàng.</p><p>Cỡ đo từ một điện thoại rộng 390; màu là bộ màu sáng. Chưa có ảnh chụp Telegram sáng trên iPhone: đầu trang, bàn phím của bot, dòng báo và hộp thoại vẽ theo hiểu biết, chưa đo.</p><p>Để ngoài: nhóm chat (làm ở Việc khác), danh sách lệnh của bot, ghi âm.</p><p>Luật: vùng điện thoại là Fragment (ui/pick/read/fragment.choose.region); khung là Page chrome="panes" như bản vẽ vendor/preview.</p></div></section>

@@ -1,25 +1,45 @@
 import type { ReactElement } from "react"
 import { EmptyNotice } from "@starci/grammar/common"
+import { DARK_PICTURE_CLASS_NAME, LIGHT_PICTURE_CLASS_NAME } from "./classNames"
 
-/** The words of a recoverable failure, its way home and its retry. */
+/** The words of a failure and its one way out. */
 type ErrorNoticeProps = {
-    readonly title: string
-    readonly description: string
+    readonly message: string
     readonly homeLabel: string
     readonly homeHref: string
-    readonly retryLabel: string
-    /** Re-render the segment that failed. */
-    readonly onRetry: () => void
+    /** Draws the page again; given when the reader already stands where the button leads, so that it still does something. */
+    readonly onRetry: (() => void) | undefined
 }
 
-/** A server failure (500): the one page-level empty state, the way home as its primary and the retry as its secondary. */
+/** A page that failed (500): its picture, one sentence and one way back. */
 export const ErrorNotice = (props: ErrorNoticeProps): ReactElement => (
-    <EmptyNotice
-        scope="page"
-        message={props.title}
-        description={props.description}
-        actionLabel={props.homeLabel}
-        actionHref={props.homeHref}
-        secondary={{ label: props.retryLabel, onPress: props.onRetry }}
-    />
+    <>
+        <div className={LIGHT_PICTURE_CLASS_NAME}>
+            <EmptyNotice
+                scope="page"
+                media={{
+                    systemPage: "server-error",
+                    illustration: { staticsKey: "illustrations/broken.webp", assetSlot: "illustrations/broken" },
+                }}
+                message={props.message}
+                actionLabel={props.homeLabel}
+                {...(props.onRetry === undefined ? { actionHref: props.homeHref } : { onAction: props.onRetry })}
+            />
+        </div>
+        <div className={DARK_PICTURE_CLASS_NAME}>
+            <EmptyNotice
+                scope="page"
+                media={{
+                    systemPage: "server-error",
+                    illustration: {
+                        staticsKey: "illustrations/broken-dark.webp",
+                        assetSlot: "illustrations/broken-dark",
+                    },
+                }}
+                message={props.message}
+                actionLabel={props.homeLabel}
+                {...(props.onRetry === undefined ? { actionHref: props.homeHref } : { onAction: props.onRetry })}
+            />
+        </div>
+    </>
 )

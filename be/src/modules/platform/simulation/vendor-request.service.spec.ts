@@ -1,14 +1,20 @@
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import type { InboundAnswer } from "@modules/platform/http"
-import type { SimulationRequest, SimulationResponse } from "./simulation.contracts"
+import type { SimulationRequest, SimulationResponse, SimulationVendor } from "@modules/platform/simulation-vendor"
 import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, FakeClock, mock } from "@starci/jest-preset"
-import { simulationOptionsBase, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import {
+    withOneShop,
+    simulationOptionsBase,
+    simulationVendor,
+    vendorRecord,
+} from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import type { InboundCall } from "@modules/platform/http"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, type Timer } from "@modules/platform/retry"
+import { ShopPicturesService } from "./shop-picture.service"
 import { SimulationContextsService } from "./simulation-context.service"
 import { SIMULATION_OPTIONS } from "./simulation.decorators"
 import { SimulationLogService } from "./simulation-log.service"
@@ -23,11 +29,12 @@ const call = (target: string, host = "127.0.0.1:4911"): InboundCall => ({
     rawBody: Buffer.alloc(0),
 })
 
-const build = async (overrides: Partial<SimulationOptions> = {}) => {
+const build = async (overrides: Partial<SimulationOptions> = {}, owns: SimulationVendor["owns"] = () => true) => {
     const handle = jest
         .fn<SimulationResponse, [SimulationRequest]>()
         .mockReturnValue({ status: 200, json: { done: true } })
     const vendor = simulationVendor({
+        owns,
         routes: [
             { method: "GET", pattern: "/things/:id", access: "token", handle },
             { method: "GET", pattern: "/sign-in", access: "open", handle },
@@ -36,8 +43,10 @@ const build = async (overrides: Partial<SimulationOptions> = {}) => {
     const record = vendorRecord()
     const registry = mock<VendorRegistryService>()
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const contexts = mock<SimulationContextsService>()
     const log = mock<SimulationLogService>()
+    const pictures = mock<ShopPicturesService>()
     const logger = mock<Logger>()
     const timer = mock<Timer>()
     registry.get.mockReturnValue(vendor)
@@ -58,11 +67,22 @@ const build = async (overrides: Partial<SimulationOptions> = {}) => {
             { provide: LOGGER, useValue: logger },
             { provide: VendorRegistryService, useValue: registry },
             { provide: SimulationStoreService, useValue: store },
+            { provide: ShopPicturesService, useValue: pictures },
             { provide: SimulationContextsService, useValue: contexts },
             { provide: SimulationLogService, useValue: log },
         ],
     }).compile()
-    return { subject: moduleRef.get(VendorRequestsService), record, handle, log, logger, timer }
+    return {
+        subject: moduleRef.get(VendorRequestsService),
+        record,
+        store,
+        contexts,
+        pictures,
+        handle,
+        log,
+        logger,
+        timer,
+    }
 }
 
 const bodyOf = async (answer: Promise<InboundAnswer>) => {
@@ -144,6 +164,83 @@ describe("VendorRequests", () => {
     })
 })
 
+describe("VendorRequests for a picture on a page", () => {
+    it("answers a picture a page shows without a log line and without spending the mode", async () => {
+        const { subject, record, log } = await build()
+        const mode = { mode: "error", errorKind: "before", remaining: 1 } as const
+        record.mode = mode
+        const plain = call("/things/1")
+
+        await expect(
+            subject.handle("sample", { ...plain, headers: { ...plain.headers, "sec-fetch-dest": "image" } }),
+        ).resolves.toMatchObject({ status: 200 })
+        expect(record.mode).toEqual(mode)
+        expect(log.add).not.toHaveBeenCalled()
+        await expect(subject.handle("sample", plain)).resolves.toMatchObject({ status: 500 })
+        expect(log.add).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe("VendorRequests with two shops", () => {
+    const twoShops = async (owns: SimulationVendor["owns"]) => {
+        const built = await build({}, owns)
+        const other = vendorRecord({ settings: { webhookUrl: "", values: { apiKey: "other" } } })
+        built.store.connections.mockReturnValue(["tiem-mau", "second"])
+        built.store.vendor.mockImplementation((_vendor, connection) => (connection === "second" ? other : built.record))
+        return { ...built, other }
+    }
+
+    it("answers with the data and the mode of the shop whose key the call carries, and names it in the log", async () => {
+        const { subject, contexts, log, other } = await twoShops(({ query }, { settings }) =>
+            Object.values(settings.values).includes(query.get("key") ?? ""),
+        )
+        other.mode = { mode: "error", errorKind: "before", remaining: 1 }
+
+        const first = await subject.handle("sample", call("/things/1?key=key_example"))
+        const failed = await subject.handle("sample", call("/things/1?key=other"))
+        await subject.handle("sample", call("/things/1?key=other"))
+
+        expect([first.status, failed.status]).toEqual([200, 500])
+        expect(contexts.of.mock.calls).toEqual([
+            ["sample", "tiem-mau"],
+            ["sample", "second"],
+        ])
+        expect(log.add.mock.calls.map(([line]) => line.shop)).toEqual(["tiem-mau", "second", "second"])
+    })
+
+    it("leaves a call with unknown credentials to the first shop's refusal and gives its line to no shop", async () => {
+        const { subject, contexts, log } = await twoShops(() => false)
+
+        await subject.handle("sample", call("/things/1?key=nobody"))
+
+        expect(contexts.of).toHaveBeenCalledWith("sample", "tiem-mau")
+        expect(log.add).toHaveBeenCalledWith(expect.objectContaining({ shop: "" }))
+    })
+
+    it("treats a call too broken to tell as nobody's instead of failing", async () => {
+        const { subject, log } = await twoShops(() => {
+            throw new SimulationError({ code: SimulationErrorCode.InputInvalid, params: { message: "Broken." } })
+        })
+
+        await expect(subject.handle("sample", call("/things/1"))).resolves.toMatchObject({ status: 200 })
+        expect(log.add).toHaveBeenCalledWith(expect.objectContaining({ shop: "" }))
+    })
+})
+
+describe("VendorRequests for the pictures of a shop", () => {
+    it("serves a kept picture as a picture, and nothing for an unknown one", async () => {
+        const { subject, pictures } = await build()
+        pictures.find.mockResolvedValueOnce({ type: "image/png", bytes: Buffer.from("png") }).mockResolvedValue(null)
+
+        await expect(subject.handle("sample", call("/_pictures/abc"))).resolves.toMatchObject({
+            status: 200,
+            headers: { "content-type": "image/png", "x-content-type-options": "nosniff" },
+        })
+        await expect(subject.handle("sample", call("/_pictures/none"))).resolves.toMatchObject({ status: 404 })
+        expect(pictures.find.mock.calls).toEqual([["abc"], ["none"]])
+    })
+})
+
 describe("VendorRequests behind a public domain", () => {
     it("accepts its own public name and not the one of another vendor", async () => {
         const { subject } = await build({ vendorDomain: "sim.example.com" })
@@ -152,5 +249,21 @@ describe("VendorRequests behind a public domain", () => {
         const other = await subject.handle("sample", call("/things/7", "other.sim.example.com"))
 
         expect([own.status, other.status]).toEqual([200, 403])
+    })
+})
+
+describe("VendorRequests notes", () => {
+    it("keeps the vendor's note for the log and never sends it", async () => {
+        const { subject, handle, log } = await build()
+        handle.mockReturnValue({ status: 404, json: { done: false }, note: "Not simulated." })
+
+        const answer = await subject.handle("sample", call("/things/7"))
+
+        expect(answer).toEqual({
+            status: 404,
+            headers: { "content-type": "application/json; charset=utf-8" },
+            body: Buffer.from('{"done":false}'),
+        })
+        expect(log.add).toHaveBeenCalledWith(expect.objectContaining({ status: 404, note: "Not simulated." }))
     })
 })

@@ -1,0 +1,62 @@
+/* The banks of the customer, beside the people who can be played. */
+.bank-picker {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.bank-picker__title {
+    padding: 0 0 8px;
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bank-picker__title small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.bank-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 8px;
+}
+
+.bank-picker .bank-picker__one {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px 4px;
+    border: 1px solid var(--separator);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--foreground);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.bank-picker .bank-picker__one[aria-pressed="true"] {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.bank-picker .bank-picker__one:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.bank-picker__logo {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 32px;
+    border-radius: 8px;
+    background: #fff;
+}

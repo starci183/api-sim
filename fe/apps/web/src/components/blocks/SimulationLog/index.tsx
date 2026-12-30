@@ -1,65 +1,68 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useState, type ReactElement } from "react"
-import { useIsWide } from "@/hooks/reuseables"
-import { useLogLines } from "@/hooks/sim"
+import type { ReactElement } from "react"
+import { useIsPhone, useLogCopy, useLogFilters, useLogLines } from "@/hooks/sim"
 import { useSlotLabels } from "@/hooks/slot"
-import { VENDOR_IDS, VENDOR_NAMES, type VendorId } from "@/modules/config"
-import type { SimulationLogKind } from "@/modules/types"
 import { SimulationLogBase } from "./component"
 
-const KINDS: ReadonlyArray<SimulationLogKind> = ["api", "webhook", "control"]
-const ALL = "all"
-const VENDOR_OPTIONS = VENDOR_IDS.map((id) => ({ id, label: VENDOR_NAMES[id] }))
-
-/** The vendor whose lines are shown; without one the reader filters all of them. */
-type SimulationLogProps = { readonly vendor?: VendorId }
-
-/** The live log: every call, webhook and control command, each row opening to what was sent and answered. */
-export const SimulationLog = (props: SimulationLogProps): ReactElement => {
-    const t = useTranslations("app.log")
+/** The live log: every call, webhook and control command, each row opening to what was sent and answered. The address keeps the filters. */
+export const SimulationLog = (): ReactElement => {
     const code = useTranslations("app.code")
+    const copy = useLogCopy()
     const labelsOf = useSlotLabels()
-    const isWide = useIsWide()
-    const [picked, setPicked] = useState<Readonly<Record<string, string>>>({ vendor: ALL, kind: ALL })
-    const [isOpen, setIsOpen] = useState<boolean | null>(null)
-    const log = useLogLines(
-        props.vendor ?? VENDOR_IDS.find((each) => each === picked.vendor),
-        KINDS.find((each) => each === picked.kind),
-    )
-    const filters = [
-        {
-            id: "vendor",
-            label: t("filterVendor"),
-            value: picked.vendor ?? ALL,
-            options: [{ id: ALL, label: t("allVendors") }, ...VENDOR_OPTIONS],
-        },
-        {
-            id: "kind",
-            label: t("filterKind"),
-            value: picked.kind ?? ALL,
-            options: [{ id: ALL, label: t("allKinds") }, ...KINDS.map((id) => ({ id, label: t(`kinds.${id}`) }))],
-        },
-    ]
+    const isPhone = useIsPhone()
+    const filters = useLogFilters()
+    const log = useLogLines({
+        vendor: filters.vendor,
+        kind: filters.kind,
+        query: filters.query,
+        isFailedOnly: filters.isFailedOnly,
+        line: filters.line,
+    })
+    const isFiltered =
+        filters.vendor !== undefined || filters.kind !== undefined || filters.query !== "" || filters.isFailedOnly
+    const lines = "items" in log.slot ? log.slot.items : undefined
+    const isBare = log.isSettled && lines?.rows.length === 0 && !isFiltered
     return (
         <SimulationLogBase
             props={{
-                title: t("title"),
-                replay: t("replay"),
-                lines: log.slot,
-                labels: labelsOf(t("empty")),
-                filters: props.vendor === undefined ? filters : [],
-                isFoldable: props.vendor !== undefined,
-                isExpanded: isOpen ?? isWide,
+                words: {
+                    ...copy.words,
+                    caption: lines === undefined || lines.rows.length === 0 ? "" : copy.captionOf(lines.rows.length),
+                },
+                lines: isBare ? { isEmpty: true } : log.slot,
+                labels: { ...labelsOf(copy.words.emptyTitle), error: copy.errorTitle },
+                filters: {
+                    kind: filters.kind ?? copy.all,
+                    kinds: copy.kinds,
+                    vendor: filters.vendor ?? copy.all,
+                    vendors: copy.vendors,
+                    vendorMark: filters.vendor,
+                    query: filters.query,
+                    isFailedOnly: filters.isFailedOnly,
+                    isFiltered,
+                },
+                isToolbarLoading: lines === undefined && !isFiltered,
+                isPhone,
+                detail: log.detail,
+                isGone: log.isGone,
+                hasOlder: log.hasOlder,
+                isLoadingOlder: log.isLoadingOlder,
+                detailId: filters.line,
                 codeLabels: { copy: code("copy"), copied: code("copied"), copyError: code("copyError") },
                 isReplaying: log.isReplaying,
             }}
             on={{
-                pick: (id, value) => setPicked({ ...picked, [id]: value }),
-                expand: setIsOpen,
+                pickKind: filters.setKind,
+                pickVendor: filters.setVendor,
+                search: filters.setQuery,
+                setFailedOnly: filters.setFailedOnly,
+                clear: filters.clear,
+                open: filters.openLine,
                 replay: log.replay,
                 retry: log.reload,
+                loadOlder: log.loadOlder,
             }}
         />
     )

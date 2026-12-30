@@ -2,7 +2,11 @@ import { Injectable, ValidationPipe } from "@nestjs/common"
 import type { ValidationError } from "class-validator"
 import { HttpSecurityError, HttpSecurityErrorCode } from "./errors/http-security.error"
 
-const fieldsOf = (errors: ReadonlyArray<ValidationError>): string => errors.map((error) => error.property).join(", ")
+/** The offending fields by their path, so that a key inside an object is named too: `places.meta.handle`. */
+const pathsOf = (errors: ReadonlyArray<ValidationError>, at: string): ReadonlyArray<string> =>
+    errors.flatMap(({ property, children = [] }) =>
+        children.length === 0 ? [`${at}${property}`] : pathsOf(children, `${at}${property}.`),
+    )
 
 @Injectable()
 /**
@@ -18,7 +22,7 @@ export class RequestValidationService extends ValidationPipe {
             exceptionFactory: (errors: Array<ValidationError>) =>
                 new HttpSecurityError({
                     code: HttpSecurityErrorCode.RequestInvalid,
-                    params: { fields: fieldsOf(errors) },
+                    params: { fields: pathsOf(errors, "").join(", ") },
                 }),
         })
     }

@@ -1,0 +1,6 @@
+subject: a long low row of white blocks, two open frames and two blue blocks, set out like goods on a counter
+story: a still of a short video about a small shop that makes things by hand
+composition: a wide band across the middle of a wide frame, with bare light ground above and below
+negative: [more than five objects, ball, door]
+ratio: "16:9"
+place: { key: preview/shop-cover, at: "the cover of the sample shop on the map preview", sizes: { "1440": 390, "390": 390 } }

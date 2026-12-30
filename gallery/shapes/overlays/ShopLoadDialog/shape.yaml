@@ -1,0 +1,41 @@
+schema: 2
+kind: overlay
+title: Nạp từ tệp
+area: frame
+source: fe/apps/web/src/features/overlays/ShopLoadDialog
+at: /overview
+purpose: Người dùng thay mọi cửa hàng bằng một tệp đã lưu, và biết tệp sai ở đâu trước khi thay.
+parts:
+  file:
+    title: Chọn tệp
+    actions: [Chọn tệp]
+    component: FileButton
+    pick: "upload.choose.role:command"
+  result:
+    title: Tệp có dùng được không
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+  problems:
+    title: Các chỗ sai trong tệp
+    component: Section
+    pick: "list-table.choose.role:list"
+  load:
+    title: Thay mọi cửa hàng
+    actions: [Nạp]
+    component: Button
+    pick: "button.choose.role:text"
+shapes:
+  pick:
+    title: Chưa chọn tệp
+    has: [file]
+    loading: false
+  good:
+    title: Tệp dùng được
+    has: [file, result, load]
+    loading: false
+  wrong:
+    title: Tệp có chỗ sai
+    has: [file, result, problems]
+    loading: false
+considered: []
+review: null

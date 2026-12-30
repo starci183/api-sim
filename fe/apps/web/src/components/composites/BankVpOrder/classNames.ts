@@ -1,0 +1,20 @@
+/** The parts of VPBank's order, painted by its sheet. */
+export const VP_ORDER = {
+    page: "vp-order",
+    label: "vp-order__label",
+    source: "vp-order__source",
+    band: "vp-order__band",
+    to: "vp-order__to",
+    bank: "vp-order__bank",
+    logo: "vp-order__logo",
+    field: "vp-order__field",
+    contacts: "vp-order__contacts",
+    holder: "vp-order__holder",
+    save: "vp-order__save",
+    switch: "vp-order__switch",
+    amount: "vp-order__amount",
+    chip: "vp-order__chip",
+    count: "vp-order__count",
+    extra: "vp-order__extra",
+    next: "vp-order__next",
+} as const

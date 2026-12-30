@@ -1,5 +1,6 @@
 "use client"
 
+import { useSession } from "@/hooks/auth"
 import { useDeleteSimProfileSwr, useGetSimProfilesSwr, usePatchSimProfileSwr, usePostSimProfileSwr } from "@/hooks/swr"
 import type { SimulationProblem, SimulationProfile, SimulationProfileDraft } from "@/modules/types"
 import { isAccepted, toProblem } from "./sim.shared"
@@ -16,7 +17,7 @@ export interface ProfileCommands {
 
 /** Creates, changes and deletes profiles. */
 export const useProfileCommands = (): ProfileCommands => {
-    const list = useGetSimProfilesSwr()
+    const list = useGetSimProfilesSwr(useSession().status === "signed-in")
     const post = usePostSimProfileSwr()
     const patch = usePatchSimProfileSwr()
     const remove = useDeleteSimProfileSwr()

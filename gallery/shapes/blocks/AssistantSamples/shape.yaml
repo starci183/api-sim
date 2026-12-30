@@ -1,0 +1,26 @@
+schema: 2
+kind: block
+title: Để AI bấm giúp
+area: landing
+source: fe/apps/web/src/components/blocks/AssistantSamples
+at: /
+purpose: Người lạ thấy có thể nói với AI của mình thay vì tự bấm, và biết nối vào địa chỉ nào.
+parts:
+  sentences:
+    title: Ba câu mẫu
+    actions: [Chép câu]
+    component: Section
+    pick: "list-table.choose.role:list"
+  address:
+    title: Địa chỉ MCP và cách nối
+    actions: [Chép địa chỉ, Xem cách nối AI]
+    component: CopyField
+    pick: none
+    why: Địa chỉ chỉ để chép nguyên văn sang ứng dụng khác
+shapes:
+  body:
+    title: Ba câu và địa chỉ
+    has: [sentences, address]
+    loading: false
+considered: []
+review: null

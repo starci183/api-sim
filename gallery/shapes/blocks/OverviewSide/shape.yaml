@@ -1,0 +1,27 @@
+schema: 2
+kind: block
+title: Bên cạnh Tổng quan
+area: overview
+source: fe/apps/web/src/components/blocks/OverviewSide
+at: /overview
+purpose: Người nối ứng dụng tìm lối nối AI và bảng đổi tên miền mà không lẫn với tình trạng của các hãng.
+parts:
+  connect:
+    title: Nối AI của bạn
+    actions: [Mở Kết nối AI]
+    component: Section
+    pick: none
+    why: Một dòng dẫn sang trang khác
+  origins:
+    title: Bảng đổi tên miền
+    actions: [Mở, Chép]
+    component: Accordion
+    pick: none
+    why: Dùng một lần khi nối app nên gập, hàng đóng nói có bao nhiêu tên miền
+shapes:
+  side:
+    title: Cột bên
+    has: [connect, origins]
+    loading: true
+considered: []
+review: null

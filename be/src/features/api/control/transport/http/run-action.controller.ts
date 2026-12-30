@@ -1,11 +1,13 @@
-import { Controller, HttpCode, Param, Post, Req } from "@nestjs/common"
+import { Controller, HttpCode, Param, Post, Query, Req } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiBody, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import type { Request } from "express"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type SimulationActionResult } from "@modules/platform/simulation"
+import type { SimulationActionResult } from "@modules/platform/simulation-vendor"
+import { ControlApi } from "@modules/platform/simulation"
 import { RunActionCommand } from "../../application/run-action.command"
 import { ActionRequest } from "./dto/action.request"
+import { ConnectionRequest } from "./dto/connection.request"
 import { ErrorResponse } from "./dto/error.response"
 import { ActionResponse } from "./dto/action.response"
 
@@ -26,8 +28,11 @@ export class RunActionController {
     runAction(
         @Param("vendor") vendor: string,
         @Param("action") action: string,
+        @Query() choice: ConnectionRequest,
         @Req() request: Request,
     ): Promise<SimulationActionResult> {
-        return this.commandBus.execute(new RunActionCommand({ request: { vendor, action, input: request.body } }))
+        return this.commandBus.execute(
+            new RunActionCommand({ request: { vendor, action, input: request.body, choice } }),
+        )
     }
 }

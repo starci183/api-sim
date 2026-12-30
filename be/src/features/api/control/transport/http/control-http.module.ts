@@ -15,7 +15,16 @@ import { ResetDataController } from "./reset-data.controller"
 import { ReadClockController } from "./read-clock.controller"
 import { MoveClockController } from "./move-clock.controller"
 import { ReadLogController } from "./read-log.controller"
+import { ListShopsController } from "./list-shops.controller"
+import { CreateShopController } from "./create-shop.controller"
+import { UpdateShopController } from "./update-shop.controller"
+import { DeleteShopController } from "./delete-shop.controller"
+import { ReadPictureController } from "./read-picture.controller"
+import { ReadWorldController } from "./read-world.controller"
+import { LoadWorldController } from "./load-world.controller"
+import { RestoreSampleController } from "./restore-sample.controller"
 import { ReplayDeliveryController } from "./replay-delivery.controller"
+import { ListActionsController } from "./list-actions.controller"
 import { RunActionController } from "./run-action.controller"
 import { ConfigurableModuleClass } from "./control-http.module-definition"
 
@@ -25,6 +34,7 @@ import { ConfigurableModuleClass } from "./control-http.module-definition"
     controllers: [
         CheckHealthController,
         ListOriginsController,
+        ListActionsController,
         ListVendorsController,
         ReadVendorController,
         ListProfilesController,
@@ -38,6 +48,14 @@ import { ConfigurableModuleClass } from "./control-http.module-definition"
         ReadClockController,
         MoveClockController,
         ReadLogController,
+        ListShopsController,
+        CreateShopController,
+        UpdateShopController,
+        DeleteShopController,
+        ReadPictureController,
+        ReadWorldController,
+        LoadWorldController,
+        RestoreSampleController,
         ReplayDeliveryController,
         RunActionController,
     ],

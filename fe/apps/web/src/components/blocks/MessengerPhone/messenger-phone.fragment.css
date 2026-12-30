@@ -1,0 +1,470 @@
+/* A Messenger chat with a Page on an iPhone in the dark look, on a screen of 390 by 780 points; sizes measured on a capture of an iPhone. One point is one pixel. */
+.messenger-phone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #000;
+    color: #e4e6eb;
+}
+
+.messenger-phone button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.messenger-phone button:disabled {
+    cursor: default;
+}
+
+.messenger-phone button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.messenger-phone svg {
+    display: block;
+    flex: none;
+}
+
+.messenger-phone__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: 97px;
+    padding: 44px 12px 0 9px;
+}
+
+.messenger-phone .messenger-phone__back {
+    gap: 0;
+    justify-content: flex-start;
+    min-width: 35px;
+    height: 44px;
+    padding: 0 0 0 1px;
+    color: #126bfd;
+}
+
+.messenger-phone__unread {
+    min-width: 23px;
+    height: 18px;
+    box-sizing: border-box;
+    padding: 0 3px;
+    border-radius: 9px;
+    background: #126bfd;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+    letter-spacing: -0.3px;
+}
+
+.messenger-phone__header > svg {
+    margin-left: 6px;
+}
+
+.messenger-phone__title {
+    min-width: 0;
+    margin-left: 10px;
+}
+
+.messenger-phone__name {
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: -0.3px;
+}
+
+.messenger-phone__kind {
+    margin-top: 2px;
+    color: #b0b3b8;
+    font-size: 13px;
+    line-height: 17px;
+    letter-spacing: 0;
+}
+
+/* The scroller is turned round, so it opens at its end and stays there when a message comes. */
+.messenger-phone__thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.messenger-phone__thread[data-opens="top"] {
+    flex-direction: column;
+}
+
+.messenger-phone__talk {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 12px 8px;
+}
+
+.messenger-phone__head {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.messenger-phone__head .messenger-phone__name {
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.6px;
+}
+
+.messenger-phone__category {
+    margin-top: 2px;
+    color: #b0b3b8;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.35px;
+}
+
+.messenger-phone .messenger-phone__privacy {
+    margin-top: 2px;
+    color: #5aa7ff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.21px;
+}
+
+.messenger-phone__shortcuts {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10.5px;
+}
+
+.messenger-phone .messenger-phone__shortcut {
+    flex-direction: column;
+    gap: 3.5px;
+    width: 65px;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    letter-spacing: -0.28px;
+}
+
+.messenger-phone .messenger-phone__profile {
+    height: 28px;
+    margin-top: 10.5px;
+    padding: 0 10.5px;
+    border-radius: 14px;
+    background: #1a1a1a;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.16px;
+}
+
+.messenger-phone__when {
+    flex: none;
+    margin: 14px 0 13px;
+    color: #b0b3b8;
+    font-size: 13px;
+    line-height: 17px;
+    text-align: center;
+    letter-spacing: -0.12px;
+}
+
+.messenger-phone__group {
+    display: flex;
+    position: relative;
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    padding-right: 60px;
+    padding-left: 36px;
+}
+
+.messenger-phone__group[data-side="person"] {
+    align-items: flex-end;
+    padding-right: 0;
+    padding-left: 60px;
+}
+
+.messenger-phone__group > .messenger-phone__avatar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.messenger-phone__bubble {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 10.5px 12px 7.5px;
+    border-radius: 18px;
+    background: #303030;
+    color: #fff;
+    font-size: 17px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    letter-spacing: -0.45px;
+}
+
+.messenger-phone__group[data-side="person"] .messenger-phone__bubble {
+    background: #126bfd;
+}
+
+.messenger-phone__group[data-side="person"] .messenger-phone__bubble:not(:last-of-type) {
+    border-end-end-radius: 4px;
+}
+
+.messenger-phone__group[data-side="person"] .messenger-phone__bubble ~ .messenger-phone__bubble {
+    border-start-end-radius: 4px;
+}
+
+.messenger-phone__group[data-side="page"] .messenger-phone__bubble:not(:last-of-type) {
+    border-end-start-radius: 4px;
+}
+
+.messenger-phone__group[data-side="page"] .messenger-phone__bubble ~ .messenger-phone__bubble {
+    border-start-start-radius: 4px;
+}
+
+.messenger-phone__sent {
+    flex: none;
+    margin-top: -4.5px;
+    padding-right: 12px;
+    color: #b0b3b8;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: end;
+    letter-spacing: -0.05px;
+}
+
+.messenger-phone form {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: 98px;
+    padding: 12px 5.5px 42px 4px;
+    color: #3d61ff;
+}
+
+.messenger-phone form button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+}
+
+.messenger-phone__box {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 44px;
+    margin: 0 6px 0 4px;
+    border-radius: 22px;
+    background: #333335;
+}
+
+.messenger-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 0 0 12px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 17px;
+    outline: none;
+    letter-spacing: -0.7px;
+}
+
+.messenger-phone input::placeholder {
+    color: #b0b3b8;
+    opacity: 1;
+}
+
+/* A bubble ends where its longest line ends: a wrapped text leaves its box as wide as it may grow, so the ground is drawn to the lines instead. */
+@supports (anchor-scope: --messenger-phone-words) {
+    .messenger-phone__group[data-side="page"] .messenger-phone__bubble {
+        position: relative;
+        isolation: isolate;
+        background: none;
+        anchor-scope: --messenger-phone-words;
+    }
+
+    .messenger-phone__words {
+        anchor-name: --messenger-phone-words;
+    }
+
+    .messenger-phone__group[data-side="page"] .messenger-phone__bubble::before {
+        position: absolute;
+        inset: 0 calc(anchor(--messenger-phone-words right) - 12px) 0 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: #303030;
+        content: "";
+    }
+}
+
+/* The spacing of the letters above fits Inter to the widths of the system font; on Apple's own devices that font stands here itself. */
+@supports (font: -apple-system-body) {
+    .messenger-phone,
+    .messenger-phone * {
+        letter-spacing: normal;
+    }
+}
+
+/* A picture sent in the chat stands without a ground. */
+.messenger-phone__picture {
+    display: block;
+    width: 236px;
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 18px;
+    background: #303030;
+    object-fit: cover;
+}
+
+/* The buttons the Page offers under its last message. */
+.messenger-phone__replies {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 4px 12px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.messenger-phone .messenger-phone__reply {
+    flex: none;
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid #3a3b3c;
+    border-radius: 17px;
+    color: #5aa7ff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+}
+
+/* The three dots of somebody writing. */
+.messenger-phone__typing {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 37px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: #303030;
+}
+
+.messenger-phone__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #8a8d91;
+    animation: messenger-phone-dot 1.2s ease-in-out infinite;
+}
+
+.messenger-phone__dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.messenger-phone__dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes messenger-phone-dot {
+    30% {
+        opacity: 0.35;
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messenger-phone__dot {
+        animation: none;
+    }
+}
+
+/* The small picture of the Page under the message it has read. */
+.messenger-phone__seen {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    margin: -5px 0 8px;
+}
+
+.messenger-phone__greeting {
+    max-width: 300px;
+    margin-top: 10px;
+    color: #e4e6eb;
+    font-size: 15px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.messenger-phone__tick {
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: -2px;
+    color: #126bfd;
+}
+
+/* What arrives while the phone is on screen enters once. */
+.messenger-phone__bubble[data-enter="true"],
+.messenger-phone__picture[data-enter="true"],
+.messenger-phone__typing {
+    animation: messenger-phone-enter 200ms ease-out;
+}
+
+@keyframes messenger-phone-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messenger-phone__bubble[data-enter="true"],
+    .messenger-phone__picture[data-enter="true"],
+    .messenger-phone__typing {
+        animation: none;
+    }
+}

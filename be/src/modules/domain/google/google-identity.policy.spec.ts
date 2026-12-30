@@ -1,7 +1,12 @@
+import { SEED_NAMES } from "@modules/platform/simulation-vendor"
 import { googleGrant, googleToken } from "@tests/fixtures/builders/google.builder"
 import { Test } from "@nestjs/testing"
 import { googleSubject } from "./google-secret.policy"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_IDENTITY_ROUTES } from "./google-identity.policy"
 import { googleSeed } from "./google-seed.policy"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
@@ -22,6 +27,8 @@ const build = async (...scopes: ReadonlyArray<string>) => {
 }
 
 const AUTH = { authorization: "Bearer ya29.an" }
+
+afterEach(stopSimulations)
 
 describe("who a Google token belongs to", () => {
     it("answers tokeninfo with the times in seconds as texts, the token in the query or the header", async () => {
@@ -66,9 +73,9 @@ describe("who a Google token belongs to", () => {
 
         expect(user.json).toEqual({
             sub: googleSubject("p-an"),
-            name: "Nguyen Thi An",
+            name: SEED_NAMES["p-an"],
             given_name: "An",
-            family_name: "Nguyen Thi",
+            family_name: SEED_NAMES["p-an"].slice(0, -" An".length),
         })
         await sim.close()
     })

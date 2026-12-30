@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto"
 import { META_COPY } from "./messages/meta.messages"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { badParameter, graphError } from "./errors.policy"
 import { MetaErrorCode } from "./errors/meta.error"
 import type { GraphCall, GraphParams } from "./graph.contracts"
@@ -33,7 +33,8 @@ const SHORT_SECONDS = 3600
 const LONG_SECONDS = 5_184_000
 const CODE_MS = 600_000
 
-const same = (given: string, held: string): boolean =>
+/** Equality of a given secret and the held one, in a time that does not tell where they differ. */
+export const same = (given: string, held: string): boolean =>
     given.length === held.length && timingSafeEqual(Buffer.from(given, "utf16le"), Buffer.from(held, "utf16le"))
 
 const expired = (token: MetaToken, now: Date): boolean =>

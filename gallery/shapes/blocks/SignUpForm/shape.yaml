@@ -1,0 +1,50 @@
+schema: 2
+kind: block
+title: Tạo tài khoản
+area: entry
+source: fe/apps/web/src/components/blocks/SignUpForm
+at: /auth/signup
+purpose: Người mới tạo tài khoản và vào thẳng công cụ, không phải xác nhận qua thư.
+parts:
+  google:
+    title: Tiếp tục với Google
+    actions: [Tiếp tục với Google]
+    component: SocialSignIn
+    pick: none
+    why: Cùng nút với trang đăng nhập; chỉ hiện khi máy chủ nói Google đang bật
+  form:
+    title: Họ tên, email, mật khẩu và nút tạo tài khoản
+    actions: [Tạo tài khoản, Hiện mật khẩu]
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+  problem:
+    title: Vì sao chưa tạo được
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+    why: Lời từ chối không thuộc một ô nào; email đã dùng và mật khẩu không hợp lệ thì nói ngay tại ô
+  door:
+    title: Lối sang đăng nhập
+    actions: [Đăng nhập]
+    component: Link
+    pick: "button.choose.role:link"
+    why: Lối sang trang khác là liên kết, để nút tạo tài khoản là nút chính duy nhất
+shapes:
+  asking:
+    title: Chờ người đọc điền
+    has: [google, form, door]
+    loading: false
+    covers:
+      [
+        chưa biết Google có bật không nên giữ sẵn chỗ của nút,
+        Google tắt,
+        email đã có tài khoản,
+        mật khẩu không hợp lệ,
+        đang tạo,
+      ]
+  refused:
+    title: Không được đăng ký
+    has: [problem, google, form, door]
+    loading: false
+    covers: [địa chỉ chưa được phép, thử quá nhiều lần, không tới được máy chủ]
+considered: []
+review: null

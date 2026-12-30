@@ -1,10 +1,10 @@
 # Kế hoạch api-sim
 
-Cập nhật: 29/12/2026. Trạng thái: API, webhook, đăng nhập và API điều khiển của cả năm hãng đã có code; trang tài liệu đã viết. Màn hình bấm tay của các hãng phần lớn **chưa làm**. Quay lại [Giới thiệu](./index.md).
+Cập nhật: 30/12/2026. Trạng thái: API, webhook, đăng nhập và API điều khiển của mọi hãng đã có code; trang tài liệu đã viết. Màn hình bấm tay của các hãng phần lớn **chưa làm**. Quay lại [Giới thiệu](./index.md).
 
 Những chỗ ghi **Chưa làm** là kế hoạch còn lại.
 
-Trong file này, "ứng dụng" là phần mềm của bạn đang được thử, "hãng" là SePay, Meta, Google, TikTok hoặc Zalo.
+Trong file này, "ứng dụng" là phần mềm của bạn đang được thử, "hãng" là SePay, Meta, Google, TikTok, Zalo hoặc Telegram.
 
 ## Mục lục
 
@@ -32,7 +32,7 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 
 **Làm:**
 
-- API, webhook, đăng nhập OAuth và màn hình của năm hãng.
+- API, webhook, đăng nhập OAuth và màn hình của mọi hãng.
 - Tạo lại các tình huống khó gặp với hãng thật: gửi trùng, chậm, lỗi máy chủ, hết hạn token.
 - Chạy độc lập. Ứng dụng viết bằng ngôn ngữ nào cũng dùng được, vì chỉ giao tiếp qua HTTP.
 
@@ -51,11 +51,21 @@ Muốn thử một ứng dụng nối với Facebook hay SePay, hôm nay phải 
 | ---- | ------------------------------------------------------------------ |
 | 4900 | Màn hình (Next). `/_sim/...` ở cổng này được chuyển tiếp sang 4901 |
 | 4901 | API điều khiển (NestJS)                                            |
-| 4911 | SePay                                                              |
-| 4912 | Meta (Facebook, Instagram)                                         |
-| 4913 | Google                                                             |
-| 4914 | TikTok                                                             |
-| 4915 | Zalo                                                               |
+| 4911 | SePay |
+| 4912 | Meta (Facebook, Instagram) |
+| 4913 | Google |
+| 4914 | TikTok |
+| 4915 | Zalo |
+| 4916 | Telegram |
+| 4917 | KiotViet |
+| 4918 | Haravan |
+| 4919 | Sapo |
+| 4920 | Dynamics 365 |
+| 4921 | MISA AMIS |
+| 4922 | Booking.com |
+| 4923 | Agoda |
+| 4924 | Trip.com |
+| 4925 | Traveloka |
 
 Docker Compose (`.starcistacks/dev/app/infra/compose/local.yaml`) hoặc `npx starci app stack up --env dev/app --execute` bật cả hai tiến trình. Các cổng của hãng do tiến trình back end mở.
 
@@ -78,17 +88,17 @@ Dự án theo cấu trúc app StarCi: back end ở `be/`, màn hình ở `fe/`, 
 
 Máy chung (cổng hãng, nhật ký, đồng hồ, chế độ, gửi webhook, kho dữ liệu) nằm ở `be/src/modules/platform/simulation/`. Mỗi hãng nằm trong một thư mục con của `be/src/modules/domain/`. API điều khiển nằm ở `be/src/features/api/control/`. Trang web nằm ở `fe/apps/web/src/features/pages/`, các khối giao diện ở `fe/apps/web/src/components/blocks/`.
 
-Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor` trong `be/src/modules/platform/simulation/simulation.contracts.ts`: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các lệnh điều khiển. Phần `simulation` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `domain`.
+Mỗi hãng khai báo cùng một bộ thông tin, theo kiểu `SimulationVendor` trong `be/src/modules/platform/simulation-vendor/simulation.contracts.ts`: tên miền thật mà nó thay thế, bảng đường dẫn, cách ký webhook, lịch gửi lại, hình dạng của lỗi 500 và lỗi hết hạn token, dữ liệu mẫu, các lệnh điều khiển. Phần `simulation` không chứa tên hãng nào. Thêm một hãng mới là thêm một thư mục trong `domain`.
 
 ### Đăng nhập và hồ sơ
 
-Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, thư xác nhận đọc ở hộp thư thử Mailpit chạy cùng trong Docker. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
+Bộ giả lập có đăng ký và đăng nhập riêng theo chuẩn StarCi: email và mật khẩu, đăng ký xong là vào được ngay. Đăng nhập xong thì tạo hoặc chọn một hồ sơ: tên, email `example.test`, số điện thoại giả, màu ảnh đại diện. Hồ sơ dùng chung cho mọi hãng: màn đăng nhập của Google, Facebook, TikTok và Zalo đều liệt kê các hồ sơ này và cho tạo thêm ngay tại đó. Hồ sơ đang chọn là người nhắn tin, bình luận hay chuyển khoản trên màn hình.
 
-Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký. Endpoint của các hãng chỉ kiểm token giả của hãng.
+Màn đăng nhập của hãng chỉ chọn hồ sơ, không có mật khẩu. API điều khiển đòi token của một tài khoản (`Authorization: Bearer`), trừ `GET /_sim/health`; test tự động đăng nhập ở `POST /auth/login` rồi gửi token. Biến `AUTH_SIGNUP_ALLOWED` quyết định ai được đăng ký, kể cả lần đầu vào bằng Google hay GitHub. Endpoint của các hãng chỉ kiểm token giả của hãng.
 
 ### Docker
 
-`docker compose up` chạy `api`, `web`, Postgres, Mailpit và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
+`docker compose up` chạy `api`, `web`, Postgres, Redis và kho file. Trong container, tiến trình nghe ở mọi địa chỉ, còn cổng chỉ mở ra `127.0.0.1` của máy. Tài khoản đăng nhập nằm trong Postgres, dữ liệu giả lập và hồ sơ nằm trong một volume. Webhook về ứng dụng chạy ngoài Docker đi tới `host.docker.internal`, tên này đã được khai trong `SIM_WEBHOOK_HOSTS` của file Compose.
 
 ### Lựa chọn kỹ thuật
 
@@ -116,7 +126,7 @@ Tua đồng hồ làm mốc thời gian trong chữ ký lệch với giờ của
 
 ### Chế độ công khai
 
-Đặt `SIM_VENDOR_DOMAIN` thì mỗi hãng có một tên máy riêng: `https://<hãng>.<tên miền>`, ứng dụng giữ nguyên đường dẫn. Kho mã khai báo một bản ở `api-sim.starci.org` (web), `sepay.`, `meta.`, `google.`, `tiktok.`, `zalo.api-sim.starci.org` (hãng) và `doc.api-sim.starci.org` (tài liệu). Mọi người trên một máy chủ dùng chung một bộ dữ liệu giả lập, nên không bao giờ nhập khoá thật hay dữ liệu khách hàng.
+Đặt `SIM_VENDOR_DOMAIN` thì mỗi hãng có một tên máy riêng: `https://<hãng>.<tên miền>`, ứng dụng giữ nguyên đường dẫn. Kho mã khai báo một bản ở `api-sim.starci.org` (web), `sepay.`, `meta.`, `google.`, `tiktok.`, `zalo.api-sim.starci.org` (hãng; Telegram ở `telegram.` khi bản phát hành kế tiếp khai báo) và `doc.api-sim.starci.org` (tài liệu). Mọi người trên một máy chủ dùng chung một bộ dữ liệu giả lập, nên không bao giờ nhập khoá thật hay dữ liệu khách hàng.
 
 ### Trang tài liệu
 
@@ -151,7 +161,8 @@ Tên biến là của ứng dụng, ở trên chỉ là ví dụ.
   "https://www.tiktok.com": "http://127.0.0.1:4914",
   "https://openapi.zalo.me": "http://127.0.0.1:4915",
   "https://oauth.zaloapp.com": "http://127.0.0.1:4915",
-  "https://business.openapi.zalo.me": "http://127.0.0.1:4915"
+  "https://business.openapi.zalo.me": "http://127.0.0.1:4915",
+  "https://api.telegram.org": "http://127.0.0.1:4916"
 }
 ```
 
@@ -187,9 +198,9 @@ Mỗi hãng có chế độ riêng. Đặt được "chỉ lần tới" hoặc "
 
 ## 5. Màn hình
 
-**Đã có:** trang giới thiệu công khai; đăng ký, xác nhận thư, đăng nhập, quên mật khẩu; trang tổng quan, hồ sơ, nhật ký; với mỗi hãng: tab cài đặt, bảng chế độ, tốc độ gửi lại, tua đồng hồ, nhật ký.
+**Đã có:** trang giới thiệu công khai; đăng ký, đăng nhập; trang tổng quan, hồ sơ, nhật ký; trang tạo khoá cho trợ lý AI; với mỗi hãng: tab thử hành động, tab cài đặt, chế độ, tốc độ gửi lại, tua đồng hồ, những gì ứng dụng đã nhận; trang xin quyền của hãng có nút cho phép và từ chối.
 
-**Chưa làm:** cửa sổ của từng hãng (giao dịch, chat, trang, lịch, video, tin mẫu) và nút cho phép hoặc từ chối trên các trang đăng nhập của hãng. Hiện làm những việc này bằng hành động `POST /_sim/<hãng>/<tên>`. Danh sách màn hình theo từng hãng ở các mục 8 đến 12 là kế hoạch.
+**Chưa làm:** cửa sổ giống màn hình thật của từng hãng (giao dịch, chat, trang, lịch, video, tin mẫu). Hiện làm những việc này bằng form trên trang của hãng hoặc hành động `POST /_sim/<hãng>/<tên>`. Danh sách màn hình theo từng hãng ở các mục 8 đến 12 là kế hoạch.
 
 Khung dự kiến:
 
@@ -197,17 +208,18 @@ Khung chung, giống nhau ở mọi hãng:
 
 ```text
 +--------------------------------------------------------------+
-| GIẢ LẬP: không phải trang thật của hãng         (dải vàng)   |
+| api-sim [GIẢ LẬP: không phải trang thật của hãng] Tiệm An |
 +-----------+--------------------------------------------------+
-| SePay     |                                                  |
-| Facebook  |                                                  |
-| Google    |          màn hình của hãng đang chọn             |
-| TikTok    |                                                  |
-| Zalo      |                                                  |
+| SePay | |
+| Facebook | |
+| Google | màn hình của hãng đang chọn |
+| TikTok | |
+| Zalo | |
+| Telegram | |
 +-----------+--------------------------------------------------+
-| [Bình thường] [Trùng] [Chậm 10s] [Lỗi 500] [Hết hạn]  [Xoá]  |
-| 14:02:11  webhook  SePay -> ứng dụng   200   84 ms           |
-| 14:02:12  API      GET /userapi/transactions/list   200      |
+| [Bình thường] [Trùng] [Chậm 10s] [Lỗi 500] [Hết hạn] [Xoá] |
+| 14:02:11 webhook SePay -> ứng dụng 200 84 ms |
+| 14:02:12 API GET /userapi/transactions/list 200 |
 +--------------------------------------------------------------+
 ```
 
@@ -228,9 +240,10 @@ Mọi thao tác trên màn hình đều đi qua API này, nên test làm đượ
 | `GET /_sim/state/:vendor`                                          | Toàn bộ dữ liệu hiện có của hãng                                                   |
 | `PUT /_sim/app/:vendor`                                            | Địa chỉ webhook, khoá, tuỳ chọn                                                    |
 | `PUT /_sim/mode/:vendor`, `PUT /_sim/retry-speed/:vendor`          | Chế độ; tốc độ gửi lại                                                             |
-| `POST /_sim/reset`                                                 | Xoá tất cả hoặc một hãng, về dữ liệu mẫu                                           |
+| `/_sim/shops`, `/_sim/world`                                       | [Cửa hàng](./shops.md): tối đa 10, khoá và dữ liệu riêng ở mỗi hãng; nạp, lưu tệp  |
+| `POST /_sim/reset`                                                 | Xoá tất cả, một hãng hoặc một cửa hàng, về tệp đã nạp hoặc dữ liệu mẫu             |
 | `GET`, `POST /_sim/clock`                                          | Xem, tua đồng hồ                                                                   |
-| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng và loại, `after` để chỉ lấy dòng mới                        |
+| `GET /_sim/log`                                                    | Nhật ký, lọc theo hãng, loại, chữ và lỗi; `after`, `before` để đi qua các trang    |
 | `POST /_sim/deliveries/:id/replay`                                 | Gửi lại một webhook                                                                |
 | `POST /_sim/:vendor/:action`                                       | Việc người dùng làm ở hãng: chuyển khoản, nhắn tin, bình luận, đồng ý cấp quyền... |
 
@@ -249,9 +262,9 @@ await sim.post("/_sim/sepay/transfers", { amount: 250000, content: "DH1024" })
 
 Một bản sao giống hệt trang đăng nhập Google hay Facebook đặt công khai thì dùng được làm công cụ lừa đảo, và repo sẽ bị gỡ. Các luật dưới đây bắt buộc với mọi thay đổi, và có test riêng.
 
-1. **Dải "Giả lập" luôn hiện** trên mọi màn hình, kể cả trang đăng nhập. Không có cấu hình nào tắt được. Tiêu đề tab cũng bắt đầu bằng "[Giả lập]".
+1. **Câu "GIẢ LẬP: không phải trang thật của hãng" luôn hiện** trên mọi màn hình trừ các trang Preview (`/preview` và `/<hãng>/preview`). Không có cấu hình nào tắt được, không có nút đóng. Trong ứng dụng, câu này nằm ở thanh trên cùng, trên điện thoại là dòng ngay dưới tên trang. Ở trang giới thiệu, trang đăng nhập và các trang cấp quyền, nó là một dải ngang trên cùng. Trang Preview không có câu này: nó nằm trong thanh của api-sim, có logo và tên, và không có ô nào để nhập mật khẩu, OTP hay số thẻ. Trang Cấu hình của các hãng và các trang cấp quyền thì luôn có. Tiêu đề tab của mọi trang bắt đầu bằng "[api-sim]", của trang cấp quyền bằng "[Giả lập]".
 2. **Không có ô mật khẩu, OTP hay số thẻ trên màn hình của hãng.** Đăng nhập ở đó là chọn một hồ sơ. Ô mật khẩu chỉ có ở trang đăng nhập của chính bộ giả lập, trang này không giống hãng nào.
-3. **Không dùng logo và tài sản thương hiệu.** Chỉ theo bố cục và luồng, tên hãng viết bằng chữ thường.
+3. **Logo của hãng chỉ để nhận ra hãng.** Nó đứng cạnh tên hãng, đúng hình và màu của chủ nó, không bao giờ thay cho logo của api-sim. Không chép phông chữ hay ảnh của hãng. Điện thoại ở các trang Preview theo đúng số đo màn hình của hãng, tự vẽ tay, nội dung là bịa; ngoài đó không trang nào chép nguyên trang của hãng. Màn cấp quyền có logo hãng thì vẫn có dải "Giả lập", dòng "Xin quyền giả lập" và không có ô nào để nhập mật khẩu, OTP hay số thẻ.
 4. **Mặc định chỉ nghe ở `127.0.0.1`**, trừ khi người vận hành bật chế độ công khai. Từ chối yêu cầu có `Host` lạ, để trang web khác không lợi dụng trình duyệt gọi vào. Cổng của một hãng nhận thêm tên miền thật của chính hãng đó, vì có ứng dụng đổi địa chỉ nhưng giữ nguyên `Host`. Mở ra mạng ngoài phải bật rõ và có cảnh báo.
 5. **API điều khiển đòi token của một tài khoản** (trừ `health`), và từ chối trình duyệt gọi từ trang khác.
 6. **Webhook không bao giờ gửi tới tên miền thật** của các hãng.
@@ -373,6 +386,7 @@ Nguồn: [OAuth cho web](https://developers.google.com/identity/protocols/oauth2
 | Calendar       | `www.googleapis.com`    | `/calendar/v3`: danh sách lịch, tạo, sửa, xoá sự kiện, `freeBusy`, `events/watch`, `channels/stop` |
 | Drive          | `www.googleapis.com`    | `/drive/v3`: `about`, danh sách, tạo, đọc, tải và xuất file, `changes`                             |
 | Sheets         | `sheets.googleapis.com` | `/v4/spreadsheets/{id}/values/{range}` đọc, và `:append`                                           |
+| Đánh giá       | `mybusiness*`, ba miền  | Tài khoản, địa điểm, danh sách đánh giá, trả lời và xoá câu trả lời                                |
 
 - Chỉ trả `refresh_token` khi xin `access_type=offline`.
 - Từ chối thì quay về với `error=access_denied`.
@@ -465,20 +479,21 @@ Nguồn: [webhook](https://developers.zalo.me/docs/official-account/webhook/tong
 
 ## 13. Thứ tự làm và tiêu chí xong
 
-| Chặng                        | Đã có                                                                                    | Chưa làm                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 0. Khung chung               | Cổng hãng, kho dữ liệu, nhật ký, đồng hồ, webhook và gửi lại, năm chế độ, API điều khiển | Dải và khung theo đúng mọi tiêu chí chưa được kiểm lại trên bản chạy thật |
-| 1. SePay, Facebook/Instagram | API, webhook, đăng nhập                                                                  | Cửa sổ màn hình, nút cho phép, ảnh chụp trong README, ứng dụng mẫu        |
-| 2. Google                    | API, webhook, đăng nhập                                                                  | Màn hình Calendar, Sheets, Drive                                          |
-| 3. TikTok                    | API, webhook, đăng nhập                                                                  | Màn hình                                                                  |
-| 4. Zalo                      | API, webhook, cấp quyền, tin mẫu                                                         | Màn hình; đối chiếu tài liệu ZBS mới                                      |
-| 5. Hãng tiếp theo            |                                                                                          | Toàn bộ                                                                   |
+| Chặng                        | Đã có                                                                                    | Chưa làm                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 0. Khung chung               | Cổng hãng, kho dữ liệu, nhật ký, đồng hồ, webhook và gửi lại, năm chế độ, API điều khiển | Câu "Giả lập" và khung theo đúng mọi tiêu chí chưa được kiểm lại trên bản chạy thật |
+| 1. SePay, Facebook/Instagram | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng, ảnh chụp trong README, ứng dụng mẫu                                |
+| 2. Google                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ Calendar, Sheets, Drive                                                      |
+| 3. TikTok                    | API, webhook, đăng nhập, form hành động, trang xin quyền                                 | Cửa sổ của hãng                                                                     |
+| 4. Zalo                      | API, webhook, cấp quyền, tin mẫu, form hành động, trang xin quyền                        | Cửa sổ của hãng; đối chiếu tài liệu ZBS mới                                         |
+| 5. Telegram                  | Bot API, `getUpdates`, webhook, nhóm có chế độ riêng tư, form hành động                  | Màn hình chat; các phương thức khác; nhiều bot                                      |
+| 6. Hãng tiếp theo            |                                                                                          | Toàn bộ                                                                             |
 
 Tiêu chí của từng chặng:
 
 ### Chặng 0: khung chung
 
-Máy chủ nhiều cổng, kho dữ liệu, nhật ký, đồng hồ, gửi webhook và gửi lại, năm chế độ, API điều khiển, khung màn hình có dải "Giả lập".
+Máy chủ nhiều cổng, kho dữ liệu, nhật ký, đồng hồ, gửi webhook và gửi lại, năm chế độ, API điều khiển, khung màn hình có câu "Giả lập".
 
 Xong khi: một hãng rỗng chạy được qua toàn bộ khung, và các test an toàn ở [mục 14](#14-kiểm-thử) đều qua.
 
@@ -507,7 +522,11 @@ Xong khi một video đi từ lúc gửi tới lúc đăng xong, có webhook, v�
 
 Đọc tài liệu ZBS Template Message trước. Xong khi chat hai chiều chạy, tin mẫu hiện đúng, và tạo lại được lỗi hai bên cùng làm mới token.
 
-### Chặng 5: hãng tiếp theo
+### Chặng 5: Telegram
+
+Xong khi một bot dùng thư viện Bot API chạy được cả hai kiểu nhận update (`getUpdates` và webhook), gửi được ảnh, nhận được nút bấm, sửa được tin, và chế độ riêng tư trong nhóm đúng như tài liệu. Chi tiết và các giả định: [trang Telegram](./vendors/telegram.md).
+
+### Chặng 6: hãng tiếp theo
 
 Chọn ở [mục 16](#16-các-hãng-có-thể-làm-tiếp) sau khi dùng thật bốn chặng đầu.
 
@@ -517,14 +536,14 @@ Repo đã công khai với giấy phép MIT. Sau chặng 1, trước khi giới 
 
 ## 14. Kiểm thử
 
-| Loại          | Kiểm tra gì                                                                                                     |
-| ------------- | --------------------------------------------------------------------------------------------------------------- |
-| Hình dạng API | Tên trường, kiểu dữ liệu và mã trạng thái đúng theo tài liệu, mỗi test ghi link nguồn                           |
-| Chữ ký        | Tính lại bằng đoạn code mẫu trong tài liệu của hãng, không dùng chung hàm ký của bộ giả lập                     |
-| Năm chế độ    | Từng hãng, từng chế độ, cả hai chiều                                                                            |
-| Gửi lại       | Đúng số lần, đúng khoảng cách, đúng điều kiện dừng, chạy bằng đồng hồ tua                                       |
-| Màn hình      | Bấm hết luồng chính ở hai kích thước                                                                            |
-| An toàn       | Dải "Giả lập" có trên mọi trang; không có ô `password`; `Host` lạ bị từ chối; webhook tới tên miền thật bị chặn |
+| Loại          | Kiểm tra gì                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Hình dạng API | Tên trường, kiểu dữ liệu và mã trạng thái đúng theo tài liệu, mỗi test ghi link nguồn                                                 |
+| Chữ ký        | Tính lại bằng đoạn code mẫu trong tài liệu của hãng, không dùng chung hàm ký của bộ giả lập                                           |
+| Năm chế độ    | Từng hãng, từng chế độ, cả hai chiều                                                                                                  |
+| Gửi lại       | Đúng số lần, đúng khoảng cách, đúng điều kiện dừng, chạy bằng đồng hồ tua                                                             |
+| Màn hình      | Bấm hết luồng chính ở hai kích thước                                                                                                  |
+| An toàn       | Câu "Giả lập" có trên mọi trang trừ các trang Preview; không có ô `password`; `Host` lạ bị từ chối; webhook tới tên miền thật bị chặn |
 
 Test chữ ký phải tự tính riêng. Nếu dùng chung hàm, hàm sai thì test vẫn qua.
 
@@ -532,22 +551,24 @@ Test chữ ký phải tự tính riêng. Nếu dùng chung hàm, hàm sai thì t
 
 Chưa có điều nào trong kế hoạch này được thử với hãng thật. Các chỗ dưới đây tài liệu bỏ trống hoặc tự mâu thuẫn, nên bộ giả lập phải chọn một cách và ghi rõ trong code.
 
-| Hãng   | Chưa rõ                                                                  | Tạm chọn                                                  |
-| ------ | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| SePay  | Trạng thái và nội dung khi token sai                                     | 401, dạng giống các trả lời khác                          |
-| SePay  | Độ lệch thời gian cho phép của chữ ký                                    | Không quyết định thay ứng dụng; code mẫu dùng 5 phút      |
-| SePay  | OAuth 2.0 cần 200 hay 201                                                | Để sau                                                    |
-| Meta   | Mã HTTP đi kèm từng mã lỗi                                               | 400 cho lỗi token và tham số, 403 cho thiếu quyền         |
-| Meta   | Còn gửi chữ ký SHA-1 cũ hay không                                        | Không gửi                                                 |
-| Meta   | Sửa và xoá bình luận dùng `edit` hay `edited`, `remove` hay `delete`     | `edited` và `remove`                                      |
-| Meta   | Mã bình luận Instagram nằm ở `id` hay `comment_id`                       | Theo kiểu đăng nhập, chọn được                            |
-| Meta   | Các mốc gửi lại cụ thể                                                   | Tự đặt                                                    |
-| Google | Các mốc gửi lại của thông báo lịch                                       | Tự đặt                                                    |
-| TikTok | Các mốc gửi lại; thời hạn token trong ví dụ khác với phần chữ            | Tự đặt; theo phần chữ                                     |
-| TikTok | `post.publish.failed` có nhắc tới nhưng không có trong danh sách sự kiện | Chưa gửi                                                  |
-| Zalo   | Giá trị chữ ký có tiền tố `mac=` hay không                               | Có, đổi được                                              |
-| Zalo   | Mã lỗi khi hết hạn token                                                 | `-216` và `-220`, là suy đoán                             |
-| Zalo   | Tin mẫu sau khi chuyển sang ZBS                                          | Đã viết theo tài liệu cũ; **chưa** đối chiếu tài liệu mới |
+| Hãng     | Chưa rõ                                                                  | Tạm chọn                                                  |
+| -------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| SePay    | Trạng thái và nội dung khi token sai                                     | 401, dạng giống các trả lời khác                          |
+| SePay    | Độ lệch thời gian cho phép của chữ ký                                    | Không quyết định thay ứng dụng; code mẫu dùng 5 phút      |
+| SePay    | OAuth 2.0 cần 200 hay 201                                                | Để sau                                                    |
+| Meta     | Mã HTTP đi kèm từng mã lỗi                                               | 400 cho lỗi token và tham số, 403 cho thiếu quyền         |
+| Meta     | Còn gửi chữ ký SHA-1 cũ hay không                                        | Không gửi                                                 |
+| Meta     | Sửa và xoá bình luận dùng `edit` hay `edited`, `remove` hay `delete`     | `edited` và `remove`                                      |
+| Meta     | Mã bình luận Instagram nằm ở `id` hay `comment_id`                       | Theo kiểu đăng nhập, chọn được                            |
+| Meta     | Các mốc gửi lại cụ thể                                                   | Tự đặt                                                    |
+| Google   | Các mốc gửi lại của thông báo lịch                                       | Tự đặt                                                    |
+| Google   | Câu trả lời của chủ có làm đổi `updateTime` của đánh giá không           | Không đổi                                                 |
+| TikTok   | Các mốc gửi lại; thời hạn token trong ví dụ khác với phần chữ            | Tự đặt; theo phần chữ                                     |
+| TikTok   | `post.publish.failed` có nhắc tới nhưng không có trong danh sách sự kiện | Chưa gửi                                                  |
+| Zalo     | Giá trị chữ ký có tiền tố `mac=` hay không                               | Có, đổi được                                              |
+| Zalo     | Mã lỗi khi hết hạn token                                                 | `-216` và `-220`, là suy đoán                             |
+| Zalo     | Tin mẫu sau khi chuyển sang ZBS                                          | Đã viết theo tài liệu cũ; **chưa** đối chiếu tài liệu mới |
+| Telegram | Hạn chờ và lịch gửi lại webhook; mã và câu của từng lỗi                  | Tự đặt, liệt kê ở [trang Telegram](./vendors/telegram.md) |
 
 Tài liệu đọc ngày 28/12/2026. Ai có tài khoản thật và thấy khác, hãy mở một issue kèm yêu cầu và trả lời đã xoá thông tin riêng.
 
@@ -559,7 +580,7 @@ Xếp theo mức hữu ích dự kiến với cửa hàng ở Việt Nam. Chưa 
 | ------- | ----------------------- | ------------------------------------------------------------- |
 | 1       | payOS, VNPay, MoMo      | Cùng luồng tiền với SePay, có trang thanh toán và báo kết quả |
 | 2       | GHN, GHTK               | Nối tiếp thanh toán: tạo đơn, đổi trạng thái giao hàng        |
-| 3       | Telegram, email         | Đơn giản, hay dùng để báo cho chủ cửa hàng                    |
+| 3       | Email                   | Đơn giản, hay dùng để báo cho chủ cửa hàng                    |
 | 4       | KiotViet, Haravan, Sapo | Nhiều dữ liệu cần dựng: hàng hoá, kho, đơn                    |
 | 5       | YouTube                 | Dùng lại được đăng nhập Google                                |
 

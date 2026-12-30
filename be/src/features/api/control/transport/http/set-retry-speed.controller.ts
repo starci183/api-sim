@@ -1,10 +1,11 @@
-import { Body, Controller, Param, Put } from "@nestjs/common"
+import { Body, Controller, Param, Put, Query } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectCommandBus } from "@modules/platform/cqrs"
 import { ControlApi, type SimulationVendorView } from "@modules/platform/simulation"
 import { SetRetrySpeedCommand } from "../../application/set-retry-speed.command"
 import { RetrySpeedRequest } from "./dto/retry-speed.request"
+import { ConnectionRequest } from "./dto/connection.request"
 import { ErrorResponse } from "./dto/error.response"
 import { VendorViewResponse } from "./dto/vendor-view.response"
 
@@ -20,7 +21,11 @@ export class SetRetrySpeedController {
     @Put(":vendor")
     @ApiOperation({ operationId: "control.setRetrySpeed" })
     @ApiOkResponse({ type: VendorViewResponse })
-    setRetrySpeed(@Param("vendor") vendor: string, @Body() body: RetrySpeedRequest): Promise<SimulationVendorView> {
-        return this.commandBus.execute(new SetRetrySpeedCommand({ request: { vendor, speed: body.speed } }))
+    setRetrySpeed(
+        @Param("vendor") vendor: string,
+        @Query() choice: ConnectionRequest,
+        @Body() body: RetrySpeedRequest,
+    ): Promise<SimulationVendorView> {
+        return this.commandBus.execute(new SetRetrySpeedCommand({ request: { vendor, speed: body.speed, choice } }))
     }
 }

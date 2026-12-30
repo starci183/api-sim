@@ -1,0 +1,28 @@
+import { Controller, Get, Query } from "@nestjs/common"
+import type { QueryBus } from "@nestjs/cqrs"
+import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
+import { InjectQueryBus } from "@modules/platform/cqrs"
+import { ControlApi, type ControlShopService } from "@modules/platform/simulation"
+import { ListShopsQuery } from "../../application/list-shops.query"
+import { ShopListRequest } from "./dto/shop-list.request"
+import { ErrorResponse } from "./dto/error.response"
+import { ShopResponse } from "./dto/shop.response"
+
+type SimulationShop = Awaited<ReturnType<ControlShopService["update"]>>
+
+@Controller("_sim/shops")
+@ApiDefaultResponse({ type: ErrorResponse })
+@ControlApi()
+@ApiBearerAuth()
+/** Every shop, or the one named alone. */
+export class ListShopsController {
+    constructor(@InjectQueryBus() private readonly queryBus: QueryBus) {}
+
+    /** Every shop, or the one named alone. */
+    @Get()
+    @ApiOperation({ operationId: "control.listShops" })
+    @ApiOkResponse({ type: [ShopResponse] })
+    listShops(@Query() query: ShopListRequest): Promise<ReadonlyArray<SimulationShop>> {
+        return this.queryBus.execute(new ListShopsQuery({ request: { only: query.only } }))
+    }
+}

@@ -1,22 +1,28 @@
 schema: 2
 kind: block
-title: Mẫu của năm hãng
+title: Mẫu của sáu hãng
 area: landing
 source: fe/apps/web/src/components/blocks/VendorSamples
 at: /
 purpose: Người lạ chọn hãng của mình và xem test được gì, gọi địa chỉ nào và app nhận webhook ra sao.
 parts:
   vendors:
-    title: Chọn hãng
-    actions: [SePay, Facebook, Google, TikTok, Zalo]
+    title: Chọn hãng, mỗi hãng có logo cạnh tên
+    actions: [SePay, Facebook, Google, TikTok, Zalo, Telegram, Haravan, Sapo, Dynamics 365]
     component: Tabs
     pick: "tabs.choose.role:panels"
     why: Mỗi hãng có một khung riêng, chỉ xem một khung một lúc
   facts:
-    title: Test được và địa chỉ gọi
+    title: Test được gì
     component: DescriptionList
     pick: none
-    why: Hai cặp tên và giá trị đọc cùng nhau
+    why: Một cặp tên và giá trị, chỉ để đọc
+  address:
+    title: Địa chỉ gọi
+    actions: [Chép địa chỉ]
+    component: CopyField
+    pick: none
+    why: Địa chỉ được chép nguyên văn sang app đang test
   sample:
     title: Webhook app nhận được
     component: CodeBlock
@@ -25,8 +31,8 @@ parts:
 shapes:
   body:
     title: Hãng đang chọn
-    has: [vendors, facts, sample]
-    covers: [SePay, Facebook, TikTok, Zalo, Google chỉ gửi header]
+    has: [vendors, facts, address, sample]
+    covers: [SePay, Facebook, TikTok, Zalo, Telegram, Dynamics 365, Google chỉ gửi header]
     loading: false
 considered: []
 review: null

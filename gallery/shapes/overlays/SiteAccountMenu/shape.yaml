@@ -1,0 +1,33 @@
+schema: 2
+kind: overlay
+title: Menu của người đang dùng
+area: frame
+source: fe/apps/web/src/components/blocks/SiteBar
+at: /overview
+purpose: Người dùng đổi người đang đóng vai, đổi ngôn ngữ, hoặc đăng xuất khỏi tài khoản thật của mình.
+parts:
+  person:
+    title: Người giả đang đóng vai
+    actions: [Đổi người đóng vai]
+    component: ListBox
+    pick: "menu.choose.placement:account"
+  tools:
+    title: Tài liệu và ngôn ngữ
+    actions: [Mở tài liệu, Đổi ngôn ngữ]
+    component: Tabs
+    pick: "menu.choose.placement:account"
+  account:
+    title: Email của tài khoản thật và lối ra
+    actions: [Đăng xuất]
+    component: ListBox
+    pick: "menu.choose.placement:account"
+shapes:
+  menu:
+    title: Đang mở
+    has: [person, tools, account]
+    widths: [1440]
+considered:
+  - option: DropdownMenu của Grammar
+    chosen: false
+    why: Menu đó chỉ chứa các lệnh; tấm được vẽ có một người, một email và nút chọn ngôn ngữ
+review: null

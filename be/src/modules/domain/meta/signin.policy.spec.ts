@@ -3,6 +3,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { isRecord } from "@modules/platform/primitives"
 import type { MetaState } from "./meta.contracts"
@@ -26,14 +27,14 @@ const assertState: (value: unknown) => asserts value is MetaState = (value) => {
     expect(isState(value)).toBe(true)
 }
 
+afterEach(stopSimulations)
+
 describe("signin", () => {
     let sim: SimulationHarness
 
     beforeEach(async () => {
         sim = await start()
     })
-    afterEach(() => sim.close())
-
     const state = (): MetaState => {
         const value: unknown = sim.state
         assertState(value)
@@ -49,6 +50,6 @@ describe("signin", () => {
         const { result } = await sim.act("sign-in", input)
         expect(JSON.stringify(result)).toContain('"redirectTo":"http://127.0.0.1:3000/cb?x=1&code=AQsim')
         expect(state().codes[0]?.pageIds).toEqual([PAGE])
-        await expect(sim.act("sign-in", input)).rejects.toMatchObject({ code: "META_ACTION_INPUT" })
+        await expect(sim.act("sign-in", input)).rejects.toMatchObject({ code: "META_PAGE_CLOSED" })
     })
 })

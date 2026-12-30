@@ -1,11 +1,11 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { commentEdge } from "./comments.policy"
 import { badParameter } from "./errors.policy"
 import type { GraphCall, GraphNode, GraphParams } from "./graph.contracts"
 import { graphTime, readEdge } from "./graph.policy"
-import { numericId } from "./ids.policy"
-import { mediaUrl, newAttachment } from "./media.policy"
-import type { MetaAttachment, MetaPage, MetaPost, MetaState } from "./meta.contracts"
+import { numericId, scopedIdOf } from "./ids.policy"
+import { mediaUrl, newAttachment, publicFiles } from "./media.policy"
+import type { MetaAttachment, MetaLiker, MetaPage, MetaPost, MetaState } from "./meta.contracts"
 import { objectOf, requiredText, structured, textOf } from "./request.policy"
 import { requirePage } from "./tokens.policy"
 import { send } from "./webhook.policy"
@@ -51,10 +51,39 @@ export const emitPost = (context: SimulationContext<MetaState>, page: MetaPage, 
     })
 }
 
+/** A person likes a post or takes the like back; a Page post reports it in the `feed` webhook, Instagram does not. */
+export const toggleLike = (context: SimulationContext<MetaState>, post: MetaPost, person: MetaLiker): Array<string> => {
+    const liked = post.likedBy ?? []
+    const taken = liked.includes(person.id)
+    post.likedBy = taken ? liked.filter((id) => id !== person.id) : [...liked, person.id]
+    post.likes = Math.max(0, post.likes + (taken ? -1 : 1))
+    const page = context.state.pages.find((one) => one.id === post.pageId)
+    if (!page || post.platform === "instagram") return []
+    return send(context, page, {
+        fields: ["feed"],
+        object: "page",
+        kind: "changes",
+        type: "feed",
+        item: {
+            field: "feed",
+            value: {
+                from: { id: scopedIdOf(post.platform, page.id, person.id), name: person.name },
+                item: "reaction",
+                reaction_type: "like",
+                verb: taken ? "remove" : "add",
+                post_id: post.id,
+                parent_id: post.id,
+                created_time: Math.floor(context.now().getTime() / 1000),
+            },
+        },
+    })
+}
+
 /** A post as a graph object; an Instagram media speaks of captions. */
 export const postNode = (call: GraphCall, post: MetaPost): GraphNode => {
     const page = call.context.state.pages.find((one) => one.id === post.pageId)
-    const picture = post.attachments[0]?.url
+    const files = publicFiles(call.context, post.attachments)
+    const picture = files[0]?.url
     const comments = (modifiers: Readonly<Record<string, string>>) => commentEdge(call, post, null, modifiers)
     const likes = () => ({ nodes: [], summary: { total_count: post.likes } })
     const permalink = `${call.context.origin}/${post.id}`
@@ -88,10 +117,10 @@ export const postNode = (call: GraphCall, post: MetaPost): GraphNode => {
             scheduled_publish_time: post.scheduledFor ? Math.floor(Date.parse(post.scheduledFor) / 1000) : undefined,
             full_picture: picture,
             attachments:
-                post.attachments.length === 0
+                files.length === 0
                     ? null
                     : {
-                          data: post.attachments.map(({ type, url }) => ({
+                          data: files.map(({ type, url }) => ({
                               type: type === "video" ? "video_inline" : "photo",
                               media: { image: { src: url } },
                               url,

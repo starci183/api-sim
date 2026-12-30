@@ -1,0 +1,52 @@
+schema: 2
+kind: page
+title: Preview của một hãng
+area: vendor
+source: fe/apps/web/src/features/pages/VendorPreviewPage
+at: /zalo/preview
+purpose: Làm như khách trên điện thoại của hãng, và thấy app của mình nhận gì, trả lời gì.
+parts:
+  phone:
+    title: Điện thoại của hãng
+    place: open
+    actions: [Gõ và gửi]
+    component: Pane
+    pick: none
+    why: Là việc chính của trang nên đứng giữa, trong khối trắng; phóng ra cả cửa sổ được
+  cast:
+    title: Vai và gửi nhanh
+    place: open
+    why: Đổi vai và gửi thử lặp lại nhiều lần nên đứng ngay cạnh điện thoại
+    component: ListBox
+    pick: "list-table.choose.role:list"
+  traffic:
+    title: App nhận và gửi
+    place: open
+    why: Kết quả của việc vừa làm phải thấy cùng lúc với điện thoại
+    component: ListBox
+    pick: "list-table.choose.role:list"
+  stories:
+    title: Tình huống mẫu
+    place: open
+    why: Bấm một lần là có việc để xem; đứng cạnh phần app nhận và gửi, bên trái điện thoại khi phóng to
+    actions: [Chạy, Dừng]
+    component: Section
+    pick: "list-table.choose.role:list"
+shapes:
+  preview:
+    title: Preview
+    has: [phone, cast, traffic, stories]
+    leads: phone
+    loading: true
+    covers:
+      [
+        "tình huống qua nhiều hãng đang chạy, điện thoại đi theo từng bước",
+        app ngân hàng của khách,
+        điện thoại của hãng khác,
+        đã chạy xong,
+      ]
+considered:
+  - option: Đổi cả trang sang hãng đang tới lượt
+    chosen: false
+    why: Tiêu đề, vai và danh sách nhảy theo giữa chừng, và người xem lạc khỏi trang mình mở
+review: null

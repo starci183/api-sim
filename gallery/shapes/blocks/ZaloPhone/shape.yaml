@@ -1,0 +1,44 @@
+schema: 2
+kind: block
+title: Điện thoại Zalo OA
+area: preview
+source: fe/apps/web/src/components/blocks/ZaloPhone
+at: /preview
+purpose: Nhìn là biết khách thấy gì khi nhắn với Official Account, và gõ thử được ngay.
+parts:
+  chat:
+    title: Màn chat với OA trên điện thoại
+    actions:
+      [
+        Quan tâm,
+        Bấm lời mời trong thẻ chào,
+        Gõ và gửi,
+        Gửi ảnh,
+        Gửi nhãn dán,
+        "Gửi vị trí hay tài liệu",
+        Mở tệp app gửi,
+        Bấm nút dưới tin của OA,
+        Điền và gửi thông tin OA xin,
+      ]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: Đây là màn hình của Zalo, vẽ theo số đo của ảnh chụp; nút hãng có mà api-sim không làm thì đứng yên và báo là không dùng được
+shapes:
+  chat:
+    title: Màn chat
+    has: [chat]
+    loading: false
+    covers:
+      [
+        khách chưa quan tâm,
+        "khách đã quan tâm, hàng Quan tâm biến mất",
+        đang gõ thì ba nút cuối thành nút gửi,
+        "có ảnh, nhãn dán, tệp, vị trí, tin theo mẫu",
+        đang mở khay nhãn dán,
+        đang mở khay gửi thêm,
+        "tin có nút, nút gọi điện đứng yên",
+        "tin xin thông tin: chưa gửi, đang điền, đã gửi",
+        tin vừa đến trượt vào một lần,
+      ]
+considered: []
+review: null

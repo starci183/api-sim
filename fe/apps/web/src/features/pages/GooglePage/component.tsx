@@ -1,35 +1,37 @@
-import { EmptyNotice, Page } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SimulationLog } from "@/components/blocks/SimulationLog"
+import { VendorActForm } from "@/components/blocks/VendorActForm"
+import { VendorBench } from "@/components/blocks/VendorBench"
 import { VendorControls } from "@/components/blocks/VendorControls"
-import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
+import { VendorReceived } from "@/components/blocks/VendorReceived"
+import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
+import { VendorSettings } from "@/components/frames/VendorSettings"
 import { VendorWorkspace } from "@/components/frames/VendorWorkspace"
-import type { VendorHeader } from "@/modules/workspace"
+import { VendorSettingsForm } from "@/components/blocks/VendorSettingsForm"
+import type { VendorHeader } from "@/modules/types"
 
 /** Props for {@link GooglePageBase}. */
 export type GooglePageBaseProps = { readonly props: VendorHeader }
 
-/** The Google page. A window screen goes here, chosen by the tab. */
+/** The Google page: one thing to do beside what the app received, or the settings. */
 export const GooglePageBase = ({ props }: GooglePageBaseProps): ReactElement => (
-    <Page
-        header={{
-            title: props.title,
-            breadcrumbs: "root",
-            tabs: { label: props.tabsLabel, items: [...props.tabs], selectedKey: props.selectedTab },
-        }}
-    >
-        <VendorWorkspace
-            notice={<WebhookNotice vendor="google" />}
-            window={
-                props.selectedTab === "settings" ? (
-                    <VendorSettingsForm vendor="google" />
-                ) : (
-                    <EmptyNotice message={props.emptyScreen} />
-                )
-            }
-            controls={<VendorControls vendor="google" />}
-            log={<SimulationLog vendor="google" />}
-        />
-    </Page>
+    <VendorBench header={props}>
+        {props.isSettings ? (
+            <VendorSettings
+                setup={<VendorSettingsForm vendor="google" />}
+                scenario={<VendorScenario vendor="google" />}
+                controls={<VendorControls vendor="google" />}
+            />
+        ) : (
+            <VendorWorkspace
+                // what one does, as an invented person
+                act={<VendorActForm vendor="google" />}
+                notice={<WebhookNotice vendor="google" />}
+                // what it does to the app under test
+                scenario={<VendorScenario vendor="google" />}
+                received={<VendorReceived vendor="google" />}
+                controls={<VendorControls vendor="google" />}
+            />
+        )}
+    </VendorBench>
 )

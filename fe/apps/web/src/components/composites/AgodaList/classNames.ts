@@ -1,0 +1,20 @@
+/** The parts of the two lists, painted by the sheet of the app. */
+export const AGODA_LIST = {
+    app: "agoda-app",
+    body: "agoda-app__body",
+    empty: "agoda-app__empty",
+    cards: "agoda-app__cards",
+    card: "agoda-app__card",
+    foot: "agoda-app__foot",
+    chat: "agoda-app__chat",
+    details: "agoda-app__main",
+    status: "agoda-app__status",
+    name: "agoda-app__name",
+    grey: "agoda-app__grey",
+    message: "agoda-app__msg",
+    avatar: "agoda-app__avatar",
+    dot: "agoda-app__dot",
+    rest: "agoda-app__rest",
+    top: "agoda-app__top",
+    line: "agoda-app__line",
+} as const

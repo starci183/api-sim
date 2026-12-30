@@ -1,11 +1,12 @@
 import { META_COPY } from "./messages/meta.messages"
-import type {
-    SimulationContext,
-    SimulationRequest,
-    SimulationResponse,
-    SimulationRoute,
-    SimulationVendor,
-} from "@modules/platform/simulation"
+import {
+    SAMPLE_SHOP_COPY,
+    type SimulationContext,
+    type SimulationRequest,
+    type SimulationResponse,
+    type SimulationRoute,
+    type SimulationVendor,
+} from "@modules/platform/simulation-vendor"
 import { isDomainError } from "@modules/platform/errors"
 import { META_ACTIONS } from "./actions.policy"
 import { batchOperations, runBatch, type BatchAnswer } from "./batch.policy"
@@ -17,6 +18,8 @@ import type { MetaState } from "./meta.contracts"
 import { paramsOf, presentedToken, segmentsOf } from "./request.policy"
 import { routeGraph } from "./router.policy"
 import { metaSeed } from "./seed.policy"
+import { metaKeep, metaOwns, metaTell } from "./shop.policy"
+import { metaDress } from "./shop-page.policy"
 import { openSignIn } from "./signin.policy"
 import { debugToken, exchangeToken, invalidateTokens, resolveToken } from "./tokens.policy"
 import { META_WEBHOOK } from "./webhook.policy"
@@ -117,6 +120,9 @@ const ROUTES: ReadonlyArray<SimulationRoute<MetaState>> = [
     })),
 ]
 
+const HANDLE: RegExp = /^[A-Za-z0-9][A-Za-z0-9._]{1,29}$/
+const HANDLE_REFUSAL = "The name in links must have 2 to 30 letters, digits, dots or underscores."
+
 /** Facebook, Messenger and Instagram: the Graph API, its webhooks and what a person does at its screens. */
 export const META_VENDOR: SimulationVendor<MetaState> = {
     id: "meta",
@@ -124,16 +130,42 @@ export const META_VENDOR: SimulationVendor<MetaState> = {
     portOffset: 1,
     realHosts: ["graph.facebook.com", "www.facebook.com", "facebook.com", "graph.instagram.com"],
     settings: [
-        { key: "appId", kind: "text", initial: "900000000000001" },
+        {
+            key: "appId",
+            kind: "text",
+            identity: true,
+            initial: "900000000000001",
+            initialElsewhere: { prefix: "9", digits: 14 },
+        },
         { key: "appSecret", kind: "secret", initial: { prefix: "", hex: 32 } },
         { key: "verifyToken", kind: "secret", initial: { prefix: "verify_", hex: 16 } },
-        { key: "pageToken", kind: "secret", initial: { prefix: "EAAsimready", hex: 40 } },
+        { key: "pageToken", kind: "secret", identity: true, initial: { prefix: "EAAsimready", hex: 40 } },
         { key: "instagramCommentId", kind: "choice", choices: ["id", "comment_id"], initial: "id" },
     ],
     webhook: META_WEBHOOK,
+    // one account stands for the Page and its Instagram; `handle` is the Instagram name
+    account: {
+        shows: ["logo", "cover", "kind", "description", "greeting", "phone", "address", "followers", "verified"],
+        fields: [
+            {
+                key: "handle",
+                pattern: HANDLE,
+                refusal: HANDLE_REFUSAL,
+                initial: "tiem.mau",
+                initialElsewhere: (shopId) => shopId.replaceAll("-", "."),
+            },
+        ],
+        sample: { kind: SAMPLE_SHOP_COPY.kind, greeting: SAMPLE_SHOP_COPY.greeting, followers: 128 },
+    },
     routes: ROUTES,
     actions: META_ACTIONS,
     seed: metaSeed,
+    owns: metaOwns,
+    dress: metaDress,
+    keep: metaKeep,
+    tell: metaTell,
+    chatPlaces: ["facebook", "instagram"],
+    postPlaces: ["facebook", "instagram"],
     serverError: graphServerError,
     expiredToken: () => graphErrorResponse(graphError(MetaErrorCode.TokenExpired), "simulated190"),
     notFound: (request) => graphErrorResponse(missingObject(request.path), "simulated404"),

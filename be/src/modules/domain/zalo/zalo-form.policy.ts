@@ -1,4 +1,4 @@
-import type { SimulationRequest } from "@modules/platform/simulation"
+import type { SimulationRequest } from "@modules/platform/simulation-vendor"
 
 /** The file of a multipart form. */
 export interface ZaloFormFile {

@@ -55,6 +55,8 @@ export interface SimulationDelivery {
     readonly attempts: ReadonlyArray<SimulationAttempt>
     readonly nextAttemptAt: string | null
     readonly scheduleIsPublished: boolean
+    /** The retries still to come, the planned one counted; 0 once delivered or failed. */
+    readonly retriesLeft: number
 }
 
 /** What a line of the log records. */
@@ -62,6 +64,8 @@ export type SimulationLogKind = "api" | "webhook" | "control"
 
 /** One line of the log. */
 export interface SimulationLogEntry {
+    /** Names the line whatever the question narrows by; an address carries it. */
+    readonly id: string
     readonly sequence: number
     readonly at: string
     readonly vendor: string
@@ -78,24 +82,73 @@ export interface SimulationLogEntry {
     readonly signedText: string | null
     readonly deliveryId: string | null
     readonly failure: SimulationFailure | null
+    /** What the vendor adds to the line, such as a method nobody simulates; an older line has none. */
+    readonly note?: string | undefined
 }
 
 /** The lines of the log after a sequence number, and the last number the server has. */
 export interface SimulationLogPage {
     readonly entries: ReadonlyArray<SimulationLogEntry>
     readonly last: number
+    /** Which start of the API these lines are of; the numbers begin again at each. An older API does not say it. */
+    readonly run?: string | undefined
 }
 
 /** What narrows one read of the log. */
 export interface SimulationLogQuery {
+    /** Only the line of this id. */
+    readonly id?: string
+    readonly shop?: string
     readonly vendor?: string
     readonly kind?: SimulationLogKind
     readonly after?: number
+    /** Lines older than this sequence number. */
+    readonly before?: number
+    /** Words looked for in the target of a line, at most 200 characters. */
+    readonly q?: string
+    readonly failed?: boolean
     readonly limit?: number
 }
 
+/** One thing a vendor calls the account of a shop by. */
+export interface VendorAccountField {
+    readonly key: string
+    /** The form of a value, as the source of a regular expression. */
+    readonly pattern: string
+    /** What the server says of a value of another form, in English. */
+    readonly refusal: string
+    /** True when no two shops may hold the same value. */
+    readonly isIdentity: boolean
+    /** True for a value nobody can read again; the shop only says whether it is set. */
+    readonly isSecret: boolean
+}
+
+/** The account a shop has at a vendor: what it shows of the shop, and what it calls the account by. */
+export interface VendorAccountForm {
+    readonly shows: ReadonlyArray<string>
+    readonly fields: ReadonlyArray<VendorAccountField>
+}
+
+/** What a vendor has at all, so that no screen needs a list of vendor names. */
+export interface VendorTraits {
+    readonly hasApi: boolean
+    readonly hasWebhook: boolean
+    /** Where the webhooks go is said in the settings, or only by a call of the vendor's API. */
+    readonly webhookBy: "setting" | "call" | null
+    readonly accountForm: VendorAccountForm | null
+}
+
+/** One webhook address an app registered by call. */
+export interface RegisteredHook {
+    readonly id: string
+    readonly type: string
+    readonly url: string
+    /** False once the vendor stopped sending to it. */
+    readonly isActive: boolean
+}
+
 /** One row of the vendor list. */
-export interface SimulationVendorSummary {
+export interface SimulationVendorSummary extends VendorTraits {
     readonly id: string
     readonly title: string
     readonly origin: string
@@ -105,7 +158,12 @@ export interface SimulationVendorSummary {
 }
 
 /** What a screen reads about one vendor. */
-export interface SimulationVendorView {
+export interface SimulationVendorView extends VendorTraits {
+    /** The shop this is about. */
+    readonly shop: string
+    /** The bank account each connection of the shop is reached by; one empty entry where the vendor keeps one. */
+    readonly accounts: ReadonlyArray<string>
+    readonly account: string
     readonly id: string
     readonly title: string
     readonly origin: string

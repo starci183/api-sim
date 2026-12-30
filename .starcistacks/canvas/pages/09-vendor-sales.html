@@ -1,0 +1,16 @@
+<style>
+section[id^="vendor-workbench-h"] .cols,section[id^="vendor-workbench-s"] .cols{display:grid;grid-template-columns:432px minmax(0,1fr);gap:32px}
+@media (max-width:760px){section[id^="vendor-workbench-h"] .cols,section[id^="vendor-workbench-s"] .cols{grid-template-columns:1fr}}
+</style>
+<section class="page" id="vendor-workbench-haravan" data-pid="vendor/workbench-haravan" data-route="/haravan" data-title="Haravan, vừa bán tại quầy">
+  <header><h1>Haravan</h1><nav><b>Làm thử</b> <span>Cấu hình</span></nav></header>
+  <div class="cols"><div><h2>Việc làm</h2><p>Khách đặt trên web · Thu ngân bán tại quầy (đang chọn) · Tiền về · Xác nhận · Giao · Hủy · Khách hàng · Đổi giá · Gỡ ứng dụng</p><p>Biểu mẫu: Khách (không bắt buộc), Mẫu hàng, Số lượng</p><button>Thu ngân bán tại quầy</button></div><div><h2>App của bạn nhận được</h2><p>orders/create, app trả 200 sau 17 ms. Header ký, thân đơn hàng, các lần gửi.</p></div></div>
+</section>
+<section class="page" id="vendor-workbench-sapo" data-pid="vendor/workbench-sapo" data-route="/sapo" data-title="Sapo, chưa có webhook nào">
+  <header><h1>Sapo</h1><nav><b>Làm thử</b> <span>Cấu hình</span></nav></header>
+  <div class="cols"><div><h2>Việc làm</h2><p>Khuôn như Haravan, không có Xác nhận.</p><button>Khách đặt trên web</button></div><div><h2>App của bạn nhận được</h2><p>App chưa nhận webhook nào. App tạo webhook bằng lời gọi POST /admin/webhooks.json.</p></div></div>
+</section>
+<section class="page" id="vendor-workbench-sapo-settings" data-pid="vendor/workbench-sapo-settings" data-route="/sapo?tab=settings" data-title="Sapo, tab Cấu hình">
+  <header><h1>Sapo</h1><nav><span>Làm thử</span> <b>Cấu hình</b></nav></header>
+  <div class="cols"><div><p>API key, API secret, Client ID, Client secret (ẩn, chép được); công tắc Ký webhook (mặc định tắt). Không có ô địa chỉ webhook.</p></div><div></div></div>
+</section>

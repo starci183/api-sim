@@ -2,6 +2,7 @@ import { META_COPY } from "./messages/meta.messages"
 import { badParameter, missingObject } from "./errors.policy"
 import type { GraphCall, GraphNode } from "./graph.contracts"
 import { readEdge, readNode } from "./graph.policy"
+import { mediaUrl } from "./media.policy"
 import type { MetaPage, MetaState } from "./meta.contracts"
 import { textOf } from "./request.policy"
 import { pageTokenFor, requirePage } from "./tokens.policy"
@@ -26,6 +27,27 @@ export const pageById = (state: MetaState, id: string): MetaPage => {
     return page
 }
 
+/** What the shop wrote about itself on the Page; a field nobody filled in is absent. */
+const aboutPage = ({ context }: GraphCall): GraphNode["fields"] => {
+    const {
+        logo = null,
+        cover = null,
+        description = "",
+        phone = "",
+        address = "",
+        verified = false,
+    } = context.place ?? {}
+    const url = logo === null ? mediaUrl(context, "avatar-teal") : context.pictureUrl(logo)
+    return {
+        picture: { data: { is_silhouette: logo === null, url } },
+        cover: cover === null ? undefined : { source: context.pictureUrl(cover) },
+        about: description === "" ? undefined : description,
+        phone: phone === "" ? undefined : `+${phone}`,
+        single_line_address: address === "" ? undefined : address,
+        verification_status: verified ? "blue_verified" : "not_verified",
+    }
+}
+
 /** The Page as a graph object; `access_token` shows for a user token that manages it. */
 export const pageNode = (call: GraphCall, page: MetaPage): GraphNode => {
     const manages = call.token.pageIds.includes(page.id)
@@ -45,6 +67,7 @@ export const pageNode = (call: GraphCall, page: MetaPage): GraphNode => {
             access_token: accessToken,
             instagram_business_account: instagram,
             connected_instagram_account: instagram,
+            ...aboutPage(call),
         },
         defaults: ["name"],
     }
@@ -76,6 +99,7 @@ export const listAccounts = (call: GraphCall): object => {
                 name: page.name,
                 category: page.category,
                 category_list: [{ id: "1", name: page.category }],
+                picture: aboutPage(call).picture,
                 access_token: pageTokenFor(call, page.id),
                 tasks: ["ADVERTISE", "ANALYZE", "CREATE_CONTENT", "MESSAGING", "MODERATE", "MANAGE"],
             },

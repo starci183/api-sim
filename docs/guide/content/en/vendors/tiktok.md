@@ -4,18 +4,22 @@ Simulates TikTok Login Kit, Display API and Content Posting API. Sample accounts
 
 Local address: `http://127.0.0.1:4914`. Public: `https://tiktok.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below. Sign in there as the shop with `"profileId": "shop:<id>"`.
+
 ## Settings
 
-| Key            | Default   | Meaning                                           |
-| -------------- | --------- | ------------------------------------------------- |
-| `clientKey`    | generated | Client key (`sim_ck_...`)                         |
-| `clientSecret` | generated | Client secret, also signs webhooks (`sim_cs_...`) |
-| `audited`      | `false`   | Unaudited apps may only post `SELF_ONLY`          |
-| `autoFinish`   | `true`    | A post finishes by itself after 5 seconds         |
+Open **TikTok** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.
+
+| Key            | On screen                           | Default   | Meaning                                           |
+| -------------- | ----------------------------------- | --------- | ------------------------------------------------- |
+| `clientKey`    | **Client key**                      | generated | Client key (`sim_ck_...`)                         |
+| `clientSecret` | **Client secret**                   | generated | Client secret, also signs webhooks (`sim_cs_...`) |
+| `audited`      | **App passed the audit**            | `false`   | Unaudited apps may only post `SELF_ONLY`          |
+| `autoFinish`   | **Finish publishing automatically** | `true`    | A post finishes by itself after 5 seconds         |
 
 ## Sign-in and consent
 
-`GET /v2/auth/authorize/` (`client_key`, `redirect_uri`, comma separated `scope`, `response_type=code`, `state`, PKCE `S256` with a hex SHA-256 challenge) redirects to `<web>/tiktok/authorize?request=<id>`. Consent with the `sign-in` action. `POST /v2/oauth/token/` returns an `access_token` (2 hours) and `refresh_token` (180 days); a refresh kills the old pair. `POST /v2/oauth/revoke/` revokes.
+`GET /v2/auth/authorize/` (`client_key`, `redirect_uri`, comma separated `scope`, `response_type=code`, `state`, PKCE `S256` with a hex SHA-256 challenge) redirects to `<web>/tiktok/authorize?request=<id>`. On that page, choose who you play and the permissions, then press **Allow** or **Deny** (you must be signed in to api-sim); scripts use the `sign-in` action. `POST /v2/oauth/token/` returns an `access_token` (2 hours) and `refresh_token` (180 days); a refresh kills the old pair. `POST /v2/oauth/revoke/` revokes.
 
 Scopes: `user.info.basic`, `user.info.profile`, `user.info.stats`, `video.list`, `video.publish`, `video.upload`.
 
@@ -43,13 +47,13 @@ Body: `{"client_key", "event", "create_time", "user_openid", "content"}`; `conte
 
 ## Actions
 
-At the time of writing this vendor's screen only has the settings tab. Run the actions below through the API.
+Open **TikTok** in the menu, tab **Try it**: choose an action, fill in the form and press the button that carries its name. Where a person does the action, the one you play is shown above the form; press **Change** to play someone else. At the right is **What your app received** ([how to read it](../index.md#in-the-web-app)). Scripts use the API:
 
-| Action `POST /_sim/tiktok/<name>` | Body                                              | What it does                       |
-| --------------------------------- | ------------------------------------------------- | ---------------------------------- |
-| `sign-in`                         | `{"requestId", "allow", "profileId"?, "scopes"?}` | Allow sign-in                      |
-| `publish-finish`                  | `{"publishId", "failReason"?}`                    | Finish a post, successfully or not |
-| `revoke`                          | `{"profileId"}`                                   | The person revokes access          |
+| Button on screen  | Action `POST /_sim/tiktok/<name>` | Body                                              | What it does                       |
+| ----------------- | --------------------------------- | ------------------------------------------------- | ---------------------------------- |
+| **Grant access**  | `sign-in`                         | `{"requestId", "allow", "profileId"?, "scopes"?}` | Allow sign-in                      |
+| **Finish a post** | `publish-finish`                  | `{"publishId", "failReason"?}`                    | Finish a post, successfully or not |
+| **Revoke access** | `revoke`                          | `{"profileId"}`                                   | The person revokes access          |
 
 ## Example from token to webhook
 

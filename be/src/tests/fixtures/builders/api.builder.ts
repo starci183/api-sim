@@ -1,3 +1,4 @@
+import { REALTIME_REDIS } from "@modules/platform/realtime"
 import { Secret } from "@modules/platform/config"
 import { dataSourceToken } from "@modules/platform/database"
 import { ACCESS_TOKEN_VERIFIER } from "@modules/domain/identity"
@@ -47,6 +48,7 @@ export const buildWiringProof = (): WiringProof => ({
             budget: { loginAttempts: 10, resetAttempts: 5, windowMs: 900000 },
         },
         signupAccess: {},
+        realtime: { hub: "redis", url: new Secret("redis://redis.fixture.example:6379"), db: 0, prefix: "fixture" },
         objectStorage: {
             endpoint: "https://storage.fixture.example",
             region: "us-east-1",
@@ -54,17 +56,6 @@ export const buildWiringProof = (): WiringProof => ({
             accessKeyId: new Secret("fixture-only"),
             secretAccessKey: new Secret("fixture-only"),
             defaultExpiresIn: 300,
-        },
-        mail: {
-            host: "127.0.0.1",
-            port: 2525,
-            security: "none",
-            from: { name: "Fixture", address: "no-reply@fixture.example" },
-            webOrigin: "https://app.fixture.example",
-            brandName: "Fixture",
-            defaultLanguage: "en",
-            confirmTtlSeconds: 86400,
-            resetTtlSeconds: 3600,
         },
         // Port 0 gives each vendor a free port, and no state is written.
         simulation: {
@@ -83,6 +74,8 @@ export const buildWiringProof = (): WiringProof => ({
         // The database module reads the pool of the driver to guard it; a double without a pool is left alone.
         { token: dataSourceToken("core"), value: { driver: {}, manager: {} } },
         { token: OBJECT_STORAGE, value: {} },
+        // The connections of the Redis hub open when they are built; a double listens and closes without a server.
+        { token: REALTIME_REDIS, value: { listen: () => undefined, close: () => Promise.resolve() } },
         { token: OWN_TOKEN_VERIFIER, value: () => ({ ok: false }) },
         { token: ACCESS_TOKEN_VERIFIER, value: () => ({ ok: false }) },
     ],

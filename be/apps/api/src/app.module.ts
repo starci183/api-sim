@@ -10,6 +10,7 @@ import { platformModules } from "./compose/platform"
 import { domainModules } from "./compose/domain"
 import { systemModules } from "./compose/system"
 import { apiModules } from "./compose/api"
+import { realtimeModules } from "./compose/realtime"
 import { webhooksModules } from "./compose/webhooks"
 import { integrationModules, integrationProviders } from "./compose/integrations"
 import type { ApiOptions } from "./api.options"
@@ -25,9 +26,14 @@ export class AppModule {
             imports: [
                 ...platformModules(options),
                 ...integrationModules(options),
-                ...domainModules(passport.verify, options.signupAccess),
+                ...domainModules(
+                    passport.verify,
+                    options.signupAccess,
+                    options.passport.google !== null && options.passport.google !== undefined,
+                ),
                 ...systemModules(),
                 ...apiModules(),
+                ...realtimeModules(),
                 ...webhooksModules(),
             ],
             providers: [

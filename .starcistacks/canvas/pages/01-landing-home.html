@@ -1,60 +1,148 @@
 <style>
-section[id^="landing-"] .wrap{width:1080px;margin:0 auto}
-section[id^="landing-"] .top{display:flex;align-items:center;gap:24px;height:72px;font-size:15px}
-section[id^="landing-"] .brand{font-weight:600;font-size:18px;flex:1}
-section[id^="landing-"] .open{padding:72px 0 48px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
-section[id^="landing-"] h1{font-size:52px;line-height:1.1;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
-section[id^="landing-"] .lead{font-size:18px;color:var(--muted)}
+section[id^="landing-"] .wrap{width:1200px;margin:0 auto}
+section[id^="landing-"] .top{display:flex;align-items:center;gap:28px;height:72px;font-size:15px;font-weight:500}
+section[id^="landing-"] .brand{flex:1;font-weight:600;font-size:18px}
+section[id^="landing-"] .hero{display:grid;grid-template-columns:440px minmax(0,1fr);gap:56px;align-items:center;padding:24px 0 72px}
+section[id^="landing-"] h1{font-size:48px;line-height:1.12;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+section[id^="landing-"] .lead{font-size:18px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+section[id^="landing-"] .say{display:flex;flex-direction:column;gap:20px}
 section[id^="landing-"] .acts{display:flex;gap:12px;margin-top:8px}
-section[id^="landing-"] .edge{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+section[id^="landing-"] .edge{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+section[id^="landing-"] .art{aspect-ratio:4/3;background:var(--band);border-radius:24px;overflow:hidden}
+section[id^="landing-"] .art img{display:block;width:100%;height:100%;object-fit:cover}
+section[id^="landing-"] h2{font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+section[id^="landing-"] .block{display:flex;flex-direction:column;gap:20px;padding-bottom:72px}
 section[id^="landing-"] .panel{padding:24px 32px 32px}
-section[id^="landing-"] .two{display:grid;grid-template-columns:5fr 6fr;gap:48px;margin-top:28px;align-items:start}
-section[id^="landing-"] dl{margin:0;display:flex;flex-direction:column;gap:20px}
-section[id^="landing-"] dt{font-size:14px;color:var(--muted)}
-section[id^="landing-"] dd{margin:2px 0 0;font-size:16px;overflow-wrap:anywhere}
-section[id^="landing-"] .ex{font-size:14px;color:var(--muted);margin-bottom:8px!important}
-section[id^="landing-"] .foot{display:flex;justify-content:space-between;gap:24px;padding:40px 0;font-size:14px;color:var(--muted)}
-section[id^="landing-"] .w390 .wrap{width:auto;margin:0 16px}
-section[id^="landing-"] .w390 .open{padding:48px 0 36px}
-section[id^="landing-"] .w390 h1{font-size:36px}
+section[id^="landing-"] .panel .seg{width:600px}
+section[id^="landing-"] .panel .seg>span{min-height:36px}
+section[id^="landing-"] .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:28px;align-items:start}
+section[id^="landing-"] dl{margin:0;display:flex;flex-direction:column;gap:24px}
+section[id^="landing-"] dt{font-size:14px;color:var(--muted);margin-bottom:6px}
+section[id^="landing-"] dd{margin:0;font-size:16px}
+section[id^="landing-"] .ex{font-size:14px;color:var(--muted);margin-bottom:6px}
+section[id^="landing-"] .cf{display:flex;align-items:center;gap:8px;height:44px;border-radius:12px;background:var(--band);padding:0 0 0 14px;font:400 14px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+section[id^="landing-"] .cf>span:first-child{flex:1;min-width:0;overflow:hidden}
+section[id^="landing-"] .copy{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}
+section[id^="landing-"] .code{white-space:pre;overflow:hidden}
+section[id^="landing-"] .ai{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+section[id^="landing-"] .say2{list-style:none;margin:0;padding:4px 24px}
+section[id^="landing-"] .say2 .copy{margin-right:-12px}
+section[id^="landing-"] .say2 li{display:flex;align-items:center;gap:12px;min-height:64px;border-top:1px solid var(--line);font-size:16px;padding:8px 0}
+section[id^="landing-"] .say2 li:first-child{border-top:0}
+section[id^="landing-"] .say2 li>span:first-child{flex:1;min-width:0}
+section[id^="landing-"] .join{display:flex;flex-direction:column;gap:12px}
+section[id^="landing-"] .join .cf{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+section[id^="landing-"] .join .link{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start;text-decoration:underline;text-underline-offset:4px}
+section[id^="landing-"] .foot{border-top:1px solid var(--line)}
+section[id^="landing-"] .foot .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:32px;padding-bottom:40px;font-size:14px;color:var(--muted)}
+section[id^="landing-"] .w390 .wrap{width:auto;margin:0;padding-left:16px;padding-right:16px}
+section[id^="landing-"] .w390 .top{height:60px;gap:8px}
+section[id^="landing-"] .w390 .menu{width:44px;height:44px;display:grid;place-items:center}
+section[id^="landing-"] .w390 .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:16px;padding-bottom:48px}
+section[id^="landing-"] .w390 .say{gap:14px}
+section[id^="landing-"] .w390 h1{font-size:34px}
 section[id^="landing-"] .w390 .lead{font-size:16px}
-section[id^="landing-"] .w390 .panel{padding:14px 16px 20px}
-section[id^="landing-"] .w390 .two{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
-section[id^="landing-"] .w390 .seg>span{padding:9px 0;font-size:13px}
-section[id^="landing-"] .w390 .top{height:60px;gap:16px}
-section[id^="landing-"] .w390 .foot{flex-direction:column;gap:12px}
-</style>
-<section class="page" id="landing-home" data-pid="landing/home" data-route="/" data-title="Trang giới thiệu"><h2>Trang giới thiệu</h2><div class="pid">gallery: landing/home</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row"><div class="frame"><div class="lbl">Trang giới thiệu, chọn SePay · 1440</div><div class="scr w1440 zoom"><div class="wrap"><div class="top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span></div>
-<div class="open"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
-<div class="card panel"><div class="seg"><span class="on">SePay</span><span class="">Facebook</span><span class="">Google</span><span class="">TikTok</span><span class="">Zalo</span></div><div class="two"><dl><div><dt>Test được</dt><dd>Báo tiền vào, tiền ra; tra danh sách giao dịch và tài khoản</dd></div><div><dt>Địa chỉ gọi</dt><dd style="font-family:ui-monospace,Consolas,monospace;font-size:15px">https://sepay.api-sim.starci.org</dd></div></dl><div><p class="ex">Webhook app nhận được</p><div class="code"><i>authorization: Apikey sim_…</i>
+section[id^="landing-"] .w390 .acts>.btn{flex:1}
+section[id^="landing-"] .w390 .art{border-radius:20px}
+section[id^="landing-"] .w390 h2{font-size:20px}
+section[id^="landing-"] .w390 .block{gap:16px;padding-bottom:48px}
+section[id^="landing-"] .w390 .panel{padding:12px 16px 16px}
+section[id^="landing-"] .w390 .panel .seg{width:auto}
+section[id^="landing-"] .w390 .seg>span{padding:8px 0;font-size:13px}
+section[id^="landing-"] .w390 .two,section[id^="landing-"] .w390 .ai{grid-template-columns:minmax(0,1fr);gap:24px}
+section[id^="landing-"] .w390 .two{margin-top:20px}
+section[id^="landing-"] .w390 .cf{font-size:13px}
+section[id^="landing-"] .w390 .code{font-size:12px;padding:12px}
+section[id^="landing-"] .w390 .say2{padding:4px 16px}
+section[id^="landing-"] .w390 .say2 .copy{margin-right:-10px}
+section[id^="landing-"] .w390 .say2 li{font-size:15px;gap:4px}
+section[id^="landing-"] .w390 .foot .wrap{flex-direction:column;gap:12px;padding-top:24px;padding-bottom:32px}
+.seg.logos>span>.vl{margin-right:0}.seg.logos>.on>.vl{margin-right:8px}.seg.logos>.on{flex:0 0 auto;padding:0 14px}</style>
+<section class="page" id="landing-home" data-pid="landing/home" data-route="/" data-title="Trang giới thiệu"><h2>Trang giới thiệu</h2><div class="pid">gallery: landing/home</div><div class="status">Đã duyệt</div><div class="row">
+<div class="frame"><div class="lbl">Trang giới thiệu, chọn SePay · 1440</div><div class="scr w1440 zoom">
+<div class="strip">GIẢ LẬP: không phải trang thật của hãng</div>
+<div class="wrap top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span><span class="btn">Đăng nhập</span></div>
+<div class="wrap hero"><div class="say"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
+<div class="art"><img src="../../../statics/illustrations/landing-hero.webp" alt=""></div></div>
+<div class="wrap block"><h2>Năm hãng</h2><div class="card panel"><div class="seg"><span class="on"><i class="vl v-sepay"></i>SePay</span><span><i class="vl v-meta"></i>Facebook</span><span><i class="vl v-google"></i>Google</span><span><i class="vl v-tiktok"></i>TikTok</span><span><i class="vl v-zalo"></i>Zalo</span></div><div class="two"><dl><div><dt>Test được</dt><dd>Báo tiền vào, tiền ra; tra danh sách giao dịch và tài khoản</dd></div><div><dt>Địa chỉ gọi</dt><dd class="cf"><span>https://sepay.api-sim.starci.org</span><span class="copy" role="button" aria-label="Chép địa chỉ"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></dd></div></dl>
+<div><p class="ex">Webhook app nhận được</p><div class="code"><i>authorization: Apikey sim_…</i>
 {
   "id": 92704,
   "transferType": "in",
   "transferAmount": 250000,
   "content": "DH1042"
-}</div></div></div></div>
-<div class="foot"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span style="white-space:nowrap">Giấy phép MIT</span></div></div></div></div><div class="frame"><div class="lbl">Trang giới thiệu, chọn SePay · 390</div><div class="scr w390"><div class="wrap"><div class="top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span></div>
-<div class="open"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
-<div class="card panel"><div class="seg"><span class="on">SePay</span><span class="">Facebook</span><span class="">Google</span><span class="">TikTok</span><span class="">Zalo</span></div><div class="two"><dl><div><dt>Test được</dt><dd>Báo tiền vào, tiền ra; tra danh sách giao dịch và tài khoản</dd></div><div><dt>Địa chỉ gọi</dt><dd style="font-family:ui-monospace,Consolas,monospace;font-size:15px">https://sepay.api-sim.starci.org</dd></div></dl><div><p class="ex">Webhook app nhận được</p><div class="code"><i>authorization: Apikey sim_…</i>
+}</div></div></div></div></div>
+<div class="wrap block"><h2>Để AI bấm giúp</h2><div class="ai"><ul class="card say2"><li><span>Giả lập khách chuyển 250.000 đ, nội dung DH1042</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Cho SePay gửi trùng webhook một lần</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Vì sao webhook vừa rồi không tới app của tôi?</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li></ul>
+<div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div class="cf"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
+<div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
+</div></div>
+<div class="frame"><div class="lbl">Trang giới thiệu, chọn SePay · 390</div><div class="scr w390">
+<div class="strip">GIẢ LẬP: không phải trang thật của hãng</div>
+<div class="wrap top"><span class="brand">api-sim</span><span class="btn">Đăng nhập</span><span class="menu" role="button" aria-label="Mở menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+<div class="wrap hero"><div class="say"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
+<div class="art"><img src="../../../statics/illustrations/landing-hero.webp" alt=""></div></div>
+<div class="wrap block"><h2>Năm hãng</h2><div class="card panel"><div class="seg logos"><span class="on" style="flex:0 0 auto;padding-left:14px;padding-right:14px"><i class="vl v-sepay"></i>SePay</span><span aria-label="Facebook"><i class="vl v-meta"></i></span><span aria-label="Google"><i class="vl v-google"></i></span><span aria-label="TikTok"><i class="vl v-tiktok"></i></span><span aria-label="Zalo"><i class="vl v-zalo"></i></span></div><div class="two"><dl><div><dt>Test được</dt><dd>Báo tiền vào, tiền ra; tra danh sách giao dịch và tài khoản</dd></div><div><dt>Địa chỉ gọi</dt><dd class="cf"><span>https://sepay.api-sim.starci.org</span><span class="copy" role="button" aria-label="Chép địa chỉ"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></dd></div></dl>
+<div><p class="ex">Webhook app nhận được</p><div class="code"><i>authorization: Apikey sim_…</i>
 {
   "id": 92704,
   "transferType": "in",
   "transferAmount": 250000,
   "content": "DH1042"
-}</div></div></div></div>
-<div class="foot"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span style="white-space:nowrap">Giấy phép MIT</span></div></div></div></div><div class="note"><div class="fm">title: Trang giới thiệu · route: / · area: landing</div><p class="intro">Mục tiêu: "ghi đơn giản là công cụ test thôi, landing làm kiểu khác". Thao tác: không gọi máy chủ. Bố cục: một màn, lời mở ở giữa, bên dưới là khung năm hãng. Nút chính: Mở công cụ. Lọc: không có. Khác bản hiện tại: "/" thành trang giới thiệu, màn đăng nhập chuyển nguyên sang /auth/signin. Lưu ý xung đột: plan.md đặt đăng nhập ở "/", theo lời thầy ngày 2026-12-29.</p><h4>Đầu trang</h4><p>Vì sao: chỉ có tên và hai chỗ để đi; không menu vì mỗi thứ đều nằm trong một màn.</p><p>Luật: ui/structure/shell; identity-mark.choose.logo:unknown</p><p>Grammar: `SiteHeader`, `entries`</p><h4>Lời mở</h4><p>Vì sao: nói thẳng tên việc, không hứa hẹn, theo lời thầy.</p><p>Luật: primary-count</p><p>Grammar: `Hero`, `primaryAction`, nút thứ hai kiểu `border`</p><h4>Năm hãng</h4><p>Vì sao: năm khung nhìn ngang hàng của cùng một thứ; người đọc chỉ cần hãng của mình. Webhook mẫu cho thấy ngay công cụ làm gì.</p><p>Luật: tabs.choose.role:panels</p><p>Grammar: `SurfaceCard`, `Tabs`, `DescriptionList`, `CodeBlock`</p><h4>Chân trang</h4><p>Vì sao: người đọc phải biết đây không phải trang của hãng.</p><p>Luật: ui/structure/shell/footer</p><p>Grammar: `Footer`, `legal`</p></div></div></section>
-<section class="page" id="landing-home-google" data-pid="landing/home-google" data-route="/" data-title="Trang giới thiệu, chọn Google"><h2>Trang giới thiệu, chọn Google</h2><div class="pid">gallery: landing/home-google</div><div class="status">Bản vẽ, chờ duyệt</div><div class="row"><div class="frame"><div class="lbl">Trang giới thiệu, chọn Google · 1440</div><div class="scr w1440 zoom"><div class="wrap"><div class="top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span></div>
-<div class="open"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
-<div class="card panel"><div class="seg"><span class="">SePay</span><span class="">Facebook</span><span class="on">Google</span><span class="">TikTok</span><span class="">Zalo</span></div><div class="two"><dl><div><dt>Test được</dt><dd>Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi</dd></div><div><dt>Địa chỉ gọi</dt><dd style="font-family:ui-monospace,Consolas,monospace;font-size:15px">https://google.api-sim.starci.org</dd></div></dl><div><p class="ex">Webhook app nhận được</p><div class="code"><i>x-goog-channel-id: lich-hen</i>
+}</div></div></div></div></div>
+<div class="wrap block"><h2>Để AI bấm giúp</h2><div class="ai"><ul class="card say2"><li><span>Giả lập khách chuyển 250.000 đ, nội dung DH1042</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Cho SePay gửi trùng webhook một lần</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Vì sao webhook vừa rồi không tới app của tôi?</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li></ul>
+<div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div class="cf"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
+<div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
+</div></div>
+<div class="note"><div class="fm">title: Trang giới thiệu · route: / · area: landing</div><p class="intro">Mục tiêu: một lập trình viên lạ hiểu trong ba giây đây là bản giả lập của năm hãng, rồi vào dùng hoặc nối AI vào. Thao tác: không gọi máy chủ, năm mẫu webhook viết sẵn trong trang; địa chỉ MCP trỏ tới cửa cần API: POST /mcp (đang làm ở nhánh khác). Bố cục: lời ở nửa trái, tranh ở nửa rộng hơn bên phải, rồi khối năm hãng, rồi phần AI; ở 390 xếp một cột, tranh nằm dưới hai nút. Nút chính: Mở công cụ (chưa đăng nhập thì tới /auth/signin, đã đăng nhập thì tới /overview). Lọc: không có. Khác bản hiện tại: thêm tranh, thêm phần để AI bấm giúp, thêm Đăng nhập trên đầu trang, địa chỉ hãng chép được. Lưu ý xung đột: không. Trạng thái này: SePay đang chọn.</p>
+<h4>Dải cảnh báo</h4><p>Vì sao: người lạ phải biết ngay đây không phải trang của hãng.</p><p>Luật: ui/judge/truth/claims</p><p>Grammar: `Alert` dạng dải, như khung app</p>
+<h4>Đầu trang</h4><p>Vì sao: tên, hai nơi đọc thêm và lối vào cho người đã có tài khoản; ở 390 Tài liệu và GitHub nằm trong menu.</p><p>Luật: bar-end (trang công khai)</p><p>Grammar: `SiteHeader`, `entries`, nút `Đăng nhập`</p>
+<h4>Lời mở và tranh</h4><p>Vì sao: chữ nói tên việc và năm hãng; tranh cho thấy năm khối trắng là năm hãng, một sợi dây cắm vào khối xanh là app của người đọc, là thứ người xem nhớ, nên chiếm nửa rộng hơn. Tranh không mang thông tin nào ngoài lời đã nói.</p><p>Luật: illustration.choose.place:hero; signature-moment; primary-count</p><p>Grammar: `Hero` với `media` là `Illustration` 4:3, `assetSlot` illustrations/landing-hero; nút chính `primaryAction`, nút phụ kiểu `border`</p>
+<h4>Năm hãng</h4><p>Vì sao: chỉ sản phẩm này có, nên đứng ngay sau lời mở; năm khung nhìn ngang hàng, người đọc chỉ cần hãng của mình. Google không gửi thân, chỉ có header, và trang nói rõ.</p><p>Luật: tabs.choose.role:panels</p><p>Grammar: `SurfaceCard`, `Tabs` (panels), `DescriptionList`, `CopyField`, `CodeBlock`</p>
+<h4>Để AI bấm giúp</h4><p>Vì sao: ba câu mẫu cho thấy việc nhờ được AI, địa chỉ chép được để nối; khoá và cách nối ở /connect, nên trang này chỉ dẫn sang.</p><p>Luật: ui/structure/surface/bare-or-surface; link-or-button</p><p>Grammar: `Section`; ba dòng có nút chép trong một `SurfaceCard`; `CopyField`; `Link` tới /connect</p>
+<h4>Chân trang</h4><p>Vì sao: nhắc công cụ độc lập và không nhập khoá thật; giấy phép cho người muốn lấy mã.</p><p>Luật: ui/structure/shell/footer</p><p>Grammar: `Footer`, `legal`</p>
+<p>Trạng thái không vẽ: tải, trống, lỗi, vì trang tĩnh.</p></div>
+</div></section>
+<section class="page" id="landing-home-google" data-pid="landing/home-google" data-route="/" data-title="Trang giới thiệu, Google"><h2>Trang giới thiệu, Google</h2><div class="pid">gallery: landing/home-google</div><div class="status">Đã duyệt</div><div class="row">
+<div class="frame"><div class="lbl">Trang giới thiệu, Google, chọn Google · 1440</div><div class="scr w1440 zoom">
+<div class="strip">GIẢ LẬP: không phải trang thật của hãng</div>
+<div class="wrap top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span><span class="btn">Đăng nhập</span></div>
+<div class="wrap hero"><div class="say"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
+<div class="art"><img src="../../../statics/illustrations/landing-hero.webp" alt=""></div></div>
+<div class="wrap block"><h2>Năm hãng</h2><div class="card panel"><div class="seg"><span><i class="vl v-sepay"></i>SePay</span><span><i class="vl v-meta"></i>Facebook</span><span class="on"><i class="vl v-google"></i>Google</span><span><i class="vl v-tiktok"></i>TikTok</span><span><i class="vl v-zalo"></i>Zalo</span></div><div class="two"><dl><div><dt>Test được</dt><dd>Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi</dd></div><div><dt>Địa chỉ gọi</dt><dd class="cf"><span>https://google.api-sim.starci.org</span><span class="copy" role="button" aria-label="Chép địa chỉ"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></dd></div></dl>
+<div><p class="ex">Webhook app nhận được</p><div class="code"><i>x-goog-channel-id: lich-hen</i>
+<i>x-goog-channel-token: sim_…</i>
+<i>x-goog-resource-id: 7Kq…</i>
 <i>x-goog-resource-state: exists</i>
 <i>x-goog-message-number: 2</i>
 
-Không có thân, giống Google thật.</div></div></div></div>
-<div class="foot"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span style="white-space:nowrap">Giấy phép MIT</span></div></div></div></div><div class="frame"><div class="lbl">Trang giới thiệu, chọn Google · 390</div><div class="scr w390"><div class="wrap"><div class="top"><span class="brand">api-sim</span><span>Tài liệu</span><span>GitHub</span></div>
-<div class="open"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
-<div class="card panel"><div class="seg"><span class="">SePay</span><span class="">Facebook</span><span class="on">Google</span><span class="">TikTok</span><span class="">Zalo</span></div><div class="two"><dl><div><dt>Test được</dt><dd>Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi</dd></div><div><dt>Địa chỉ gọi</dt><dd style="font-family:ui-monospace,Consolas,monospace;font-size:15px">https://google.api-sim.starci.org</dd></div></dl><div><p class="ex">Webhook app nhận được</p><div class="code"><i>x-goog-channel-id: lich-hen</i>
+<i>Không có thân, giống Google thật.</i></div></div></div></div></div>
+<div class="wrap block"><h2>Để AI bấm giúp</h2><div class="ai"><ul class="card say2"><li><span>Giả lập khách chuyển 250.000 đ, nội dung DH1042</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Cho SePay gửi trùng webhook một lần</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Vì sao webhook vừa rồi không tới app của tôi?</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li></ul>
+<div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div class="cf"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
+<div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
+</div></div>
+<div class="frame"><div class="lbl">Trang giới thiệu, Google, chọn Google · 390</div><div class="scr w390">
+<div class="strip">GIẢ LẬP: không phải trang thật của hãng</div>
+<div class="wrap top"><span class="brand">api-sim</span><span class="btn">Đăng nhập</span><span class="menu" role="button" aria-label="Mở menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+<div class="wrap hero"><div class="say"><h1>Công cụ test API và webhook</h1><p class="lead">Giả lập SePay, Facebook, Google, TikTok và Zalo bằng dữ liệu mẫu.</p><div class="acts"><span class="btn primary">Mở công cụ</span><span class="btn edge">Đọc tài liệu</span></div></div>
+<div class="art"><img src="../../../statics/illustrations/landing-hero.webp" alt=""></div></div>
+<div class="wrap block"><h2>Năm hãng</h2><div class="card panel"><div class="seg logos"><span aria-label="SePay"><i class="vl v-sepay"></i></span><span aria-label="Facebook"><i class="vl v-meta"></i></span><span class="on" style="flex:0 0 auto;padding-left:14px;padding-right:14px"><i class="vl v-google"></i>Google</span><span aria-label="TikTok"><i class="vl v-tiktok"></i></span><span aria-label="Zalo"><i class="vl v-zalo"></i></span></div><div class="two"><dl><div><dt>Test được</dt><dd>Đăng nhập, Lịch, Drive, Sheets; báo khi lịch hoặc tệp thay đổi</dd></div><div><dt>Địa chỉ gọi</dt><dd class="cf"><span>https://google.api-sim.starci.org</span><span class="copy" role="button" aria-label="Chép địa chỉ"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></dd></div></dl>
+<div><p class="ex">Webhook app nhận được</p><div class="code"><i>x-goog-channel-id: lich-hen</i>
+<i>x-goog-channel-token: sim_…</i>
+<i>x-goog-resource-id: 7Kq…</i>
 <i>x-goog-resource-state: exists</i>
 <i>x-goog-message-number: 2</i>
 
-Không có thân, giống Google thật.</div></div></div></div>
-<div class="foot"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span style="white-space:nowrap">Giấy phép MIT</span></div></div></div></div><div class="note"><div class="fm">title: Trang giới thiệu, chọn Google · route: / · area: landing</div><p class="intro">Mục tiêu: "ghi đơn giản là công cụ test thôi, landing làm kiểu khác". Thao tác: không gọi máy chủ. Bố cục: một màn, lời mở ở giữa, bên dưới là khung năm hãng. Nút chính: Mở công cụ. Lọc: không có. Khác bản hiện tại: "/" thành trang giới thiệu, màn đăng nhập chuyển nguyên sang /auth/signin. Lưu ý xung đột: plan.md đặt đăng nhập ở "/", theo lời thầy ngày 2026-12-29.</p><h4>Đầu trang</h4><p>Vì sao: chỉ có tên và hai chỗ để đi; không menu vì mỗi thứ đều nằm trong một màn.</p><p>Luật: ui/structure/shell; identity-mark.choose.logo:unknown</p><p>Grammar: `SiteHeader`, `entries`</p><h4>Lời mở</h4><p>Vì sao: nói thẳng tên việc, không hứa hẹn, theo lời thầy.</p><p>Luật: primary-count</p><p>Grammar: `Hero`, `primaryAction`, nút thứ hai kiểu `border`</p><h4>Năm hãng</h4><p>Vì sao: năm khung nhìn ngang hàng của cùng một thứ; người đọc chỉ cần hãng của mình. Webhook mẫu cho thấy ngay công cụ làm gì.</p><p>Luật: tabs.choose.role:panels</p><p>Grammar: `SurfaceCard`, `Tabs`, `DescriptionList`, `CodeBlock`</p><h4>Chân trang</h4><p>Vì sao: người đọc phải biết đây không phải trang của hãng.</p><p>Luật: ui/structure/shell/footer</p><p>Grammar: `Footer`, `legal`</p></div></div></section>
+<i>Không có thân, giống Google thật.</i></div></div></div></div></div>
+<div class="wrap block"><h2>Để AI bấm giúp</h2><div class="ai"><ul class="card say2"><li><span>Giả lập khách chuyển 250.000 đ, nội dung DH1042</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Cho SePay gửi trùng webhook một lần</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li><li><span>Vì sao webhook vừa rồi không tới app của tôi?</span><span class="copy" role="button" aria-label="Chép câu mẫu"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></li></ul>
+<div class="join"><p>Nối Claude Code, Cursor hoặc Codex vào địa chỉ MCP này, rồi nói điều bạn muốn thử.</p><div class="cf"><span>https://api.api-sim.starci.org/mcp</span><span class="copy" role="button" aria-label="Chép địa chỉ MCP"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/></svg></span></div><p class="cap">Cần đăng nhập và tạo khoá riêng cho AI.</p><span class="link">Xem cách nối AI</span></div></div></div>
+<div class="foot"><div class="wrap"><span>Công cụ độc lập, không thuộc các hãng trên. Đừng nhập mật khẩu hay khoá thật.</span><span>Giấy phép MIT</span></div></div>
+</div></div>
+<div class="note"><div class="fm">title: Trang giới thiệu, Google · route: / · area: landing</div><p class="intro">Mục tiêu: một lập trình viên lạ hiểu trong ba giây đây là bản giả lập của năm hãng, rồi vào dùng hoặc nối AI vào. Thao tác: không gọi máy chủ, năm mẫu webhook viết sẵn trong trang; địa chỉ MCP trỏ tới cửa cần API: POST /mcp (đang làm ở nhánh khác). Bố cục: lời ở nửa trái, tranh ở nửa rộng hơn bên phải, rồi khối năm hãng, rồi phần AI; ở 390 xếp một cột, tranh nằm dưới hai nút. Nút chính: Mở công cụ (chưa đăng nhập thì tới /auth/signin, đã đăng nhập thì tới /overview). Lọc: không có. Khác bản hiện tại: thêm tranh, thêm phần để AI bấm giúp, thêm Đăng nhập trên đầu trang, địa chỉ hãng chép được. Lưu ý xung đột: không. Trạng thái này: chọn Google, webhook chỉ có header, không có thân.</p>
+<h4>Dải cảnh báo</h4><p>Vì sao: người lạ phải biết ngay đây không phải trang của hãng.</p><p>Luật: ui/judge/truth/claims</p><p>Grammar: `Alert` dạng dải, như khung app</p>
+<h4>Đầu trang</h4><p>Vì sao: tên, hai nơi đọc thêm và lối vào cho người đã có tài khoản; ở 390 Tài liệu và GitHub nằm trong menu.</p><p>Luật: bar-end (trang công khai)</p><p>Grammar: `SiteHeader`, `entries`, nút `Đăng nhập`</p>
+<h4>Lời mở và tranh</h4><p>Vì sao: chữ nói tên việc và năm hãng; tranh cho thấy năm khối trắng là năm hãng, một sợi dây cắm vào khối xanh là app của người đọc, là thứ người xem nhớ, nên chiếm nửa rộng hơn. Tranh không mang thông tin nào ngoài lời đã nói.</p><p>Luật: illustration.choose.place:hero; signature-moment; primary-count</p><p>Grammar: `Hero` với `media` là `Illustration` 4:3, `assetSlot` illustrations/landing-hero; nút chính `primaryAction`, nút phụ kiểu `border`</p>
+<h4>Năm hãng</h4><p>Vì sao: chỉ sản phẩm này có, nên đứng ngay sau lời mở; năm khung nhìn ngang hàng, người đọc chỉ cần hãng của mình. Google không gửi thân, chỉ có header, và trang nói rõ.</p><p>Luật: tabs.choose.role:panels</p><p>Grammar: `SurfaceCard`, `Tabs` (panels), `DescriptionList`, `CopyField`, `CodeBlock`</p>
+<h4>Để AI bấm giúp</h4><p>Vì sao: ba câu mẫu cho thấy việc nhờ được AI, địa chỉ chép được để nối; khoá và cách nối ở /connect, nên trang này chỉ dẫn sang.</p><p>Luật: ui/structure/surface/bare-or-surface; link-or-button</p><p>Grammar: `Section`; ba dòng có nút chép trong một `SurfaceCard`; `CopyField`; `Link` tới /connect</p>
+<h4>Chân trang</h4><p>Vì sao: nhắc công cụ độc lập và không nhập khoá thật; giấy phép cho người muốn lấy mã.</p><p>Luật: ui/structure/shell/footer</p><p>Grammar: `Footer`, `legal`</p>
+<p>Trạng thái không vẽ: tải, trống, lỗi, vì trang tĩnh.</p></div>
+</div></section>

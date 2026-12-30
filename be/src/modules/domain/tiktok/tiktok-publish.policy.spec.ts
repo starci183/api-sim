@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
 
@@ -54,6 +55,8 @@ const call = (sim: SimulationHarness, token: unknown, path: string, json: unknow
 
 const errorOf = (json: unknown) => at(at(json, "error"), "code")
 
+afterEach(stopSimulations)
+
 describe("content posting", () => {
     it("lets an unaudited app post privately only", async () => {
         const sim = await build()
@@ -95,7 +98,7 @@ describe("content posting", () => {
             })
 
         const early = sim.act("publish-finish", { publishId })
-        await expect(early).rejects.toMatchObject({ code: "TIKTOK_INPUT_INVALID" })
+        await expect(early).rejects.toMatchObject({ code: "TIKTOK_UPLOAD_UNFINISHED" })
         const skipped = await put(5 * MB, size - 1)
         const one = await put(0, 5 * MB - 1)
         const two = await put(5 * MB, size - 1)

@@ -1,0 +1,20 @@
+schema: 2
+kind: layout
+title: Khung các màn xin quyền của hãng
+area: frame
+source: fe/apps/web/src/features/layouts/PermissionLayout
+at: /google/consent
+purpose: Người đến từ app đang thử thấy đây là trang giả lập, và chỉ có một việc là trả lời app đó.
+parts:
+  warning:
+    title: Dải cảnh báo giả lập
+    component: Alert
+    pick: none
+    why: Không dòng nào của bảng chọn nói về câu cố định; dải này đứng trên mọi trang trừ các trang Preview, và không đóng được
+shapes:
+  framed:
+    title: Mọi màn xin quyền
+    has: [warning]
+    loading: false
+considered: []
+review: null

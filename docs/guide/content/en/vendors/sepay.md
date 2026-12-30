@@ -4,18 +4,22 @@ Simulates SePay's bank balance notices: transactions, accounts and a webhook whe
 
 Local address: `http://127.0.0.1:4911`. Public: `https://sepay.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below. Each bank account has its own token, webhook address and key: add `&account=<id>`. The two sample accounts share one.
+
 ## Settings
 
-| Key                  | Default   | Meaning                                                      |
-| -------------------- | --------- | ------------------------------------------------------------ |
-| `apiToken`           | generated | Bearer token for the API (`sim_sepay_...`)                   |
-| `authMode`           | `apikey`  | `none`, `apikey` or `hmac`: how the webhook is authenticated |
-| `webhookApiKey`      | generated | Used with `apikey`                                           |
-| `webhookSecret`      | generated | Used with `hmac`                                             |
-| `eventType`          | `all`     | `all`, `in`, `out`: which transfers are reported             |
-| `codePrefix`         | `DH`      | Payment code prefix looked for in the content                |
-| `skipWithoutCode`    | `false`   | Do not report without a code                                 |
-| `retryOnServerError` | `false`   | Retry on a non-2xx answer                                    |
+Open **SePay** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.
+
+| Key                  | On screen                       | Default   | Meaning                                                      |
+| -------------------- | ------------------------------- | --------- | ------------------------------------------------------------ |
+| `apiToken`           | **API token**                   | generated | Bearer token for the API (`sim_sepay_...`)                   |
+| `authMode`           | **Webhook authentication**      | `apikey`  | `none`, `apikey` or `hmac`: how the webhook is authenticated |
+| `webhookApiKey`      | **Webhook API key**             | generated | Used with `apikey`                                           |
+| `webhookSecret`      | **Webhook secret key**          | generated | Used with `hmac`                                             |
+| `eventType`          | **Transactions sent**           | `all`     | `all`, `in`, `out`: which transfers are reported             |
+| `codePrefix`         | **Payment code prefix**         | `DH`      | Payment code prefix looked for in the content                |
+| `skipWithoutCode`    | **Skip without a payment code** | `false`   | Do not report without a code                                 |
+| `retryOnServerError` | **Retry when the app fails**    | `false`   | Retry on a non-2xx answer                                    |
 
 ## Sign-in and consent
 
@@ -43,11 +47,13 @@ The body has `id`, `gateway`, `transactionDate` (Vietnam time), `accountNumber`,
 
 ## Actions
 
-At the time of writing this vendor's screen only has the settings tab. Run the actions below through the API.
+Open **SePay** in the menu, tab **Try it**: fill in the transfer and press **Transfer money**. At the right is **What your app received** ([how to read it](../index.md#in-the-web-app)). Scripts use the API:
 
-| Action `POST /_sim/sepay/<name>` | Body                                                             | What it does                                                            |
-| -------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `transfers`                      | `{"amount", "content", "accountId"?, "direction"?: "in"\|"out"}` | Make a transfer. Sample accounts: id `1` (Vietcombank) and `2` (MBBank) |
+| Button on screen   | Action `POST /_sim/sepay/<name>` | Body                                                             | What it does                                                            |
+| ------------------ | -------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Transfer money** | `transfers`                      | `{"amount", "content", "accountId"?, "direction"?: "in"\|"out"}` | Make a transfer. Sample accounts: id `1` (Vietcombank) and `2` (MBBank) |
+
+While there is no webhook address, the SePay page asks for it on the spot (**Save the address**). Transfers are still recorded and listed under **Recent transfers**.
 
 ## Example from token to webhook
 

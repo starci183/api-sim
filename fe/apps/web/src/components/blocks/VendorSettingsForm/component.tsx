@@ -1,58 +1,32 @@
-import { Alert, Button, Form, Input, Section, Stack, Text } from "@starci/grammar/common"
+import { Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SettingField, type SecretWords } from "@/components/composites/SettingField"
-import { SlotView } from "@/components/composites/SlotView"
-import type { DataSlot, SimulationSettingField, SlotLabels } from "@/modules/types"
+import { AccountCard } from "@/components/composites/AccountCard"
+import { SetupEditor } from "@/components/composites/SetupEditor"
+import { SetupRows } from "@/components/composites/SetupRows"
+import { SideNote } from "@/components/frames/SideNote"
+import type { AccountCardView, SetupEditorView, SetupEditorWords, SetupGroup } from "@/modules/types"
 
-/** One choice of a field. */
-export interface SettingsChoice {
-    readonly id: string
-    readonly label: string
-}
-
-/** One field as the form draws it. */
-export interface SettingsFormField {
-    readonly key: string
-    readonly kind: SimulationSettingField["kind"]
-    readonly label: string
-    readonly value: string
-    readonly choices: ReadonlyArray<SettingsChoice>
-}
-
-/** The words of the settings form. */
-export interface VendorSettingsWords {
-    readonly title: string
-    readonly webhookLabel: string
-    readonly webhookHint: string
-    readonly webhookError: string
-    readonly save: string
-    readonly saved: string
-    readonly toggleHint: string
-    readonly secret: SecretWords
-}
-
-/** What the form holds once the vendor's view is read. */
-export interface SettingsFormData {
-    readonly webhookUrl: string
-    readonly fields: ReadonlyArray<SettingsFormField>
-}
-
-/** What the settings form draws. */
+/** What the tab draws. */
 export interface VendorSettingsFormView {
-    readonly words: VendorSettingsWords
-    readonly data: DataSlot<SettingsFormData>
-    readonly labels: SlotLabels
+    readonly groups: ReadonlyArray<SetupGroup>
+    readonly isLoading: boolean
+    readonly editor: SetupEditorView | null
+    readonly words: SetupEditorWords
     readonly isPending: boolean
-    readonly isSaved: boolean
-    readonly problem: string
+    /** The small card of a vendor that declares an account, beside the lists. */
+    readonly aside: AccountCardView | null
 }
 
-/** What the settings form reports. */
+/** What the tab reports. */
 export interface VendorSettingsFormActions {
-    readonly webhook: (value: string) => void
-    readonly field: (key: string, value: string) => void
-    readonly submit: () => void
-    readonly retry: () => void
+    readonly press: (id: string) => void
+    readonly toggle: (id: string, isOn: boolean) => void
+    readonly pick: (id: string, choice: string) => void
+    readonly change: (key: "value" | "number" | "holder", value: string) => void
+    readonly file: (file: File) => void
+    readonly remove: () => void
+    readonly save: () => void
+    readonly close: () => void
 }
 
 /** Props for {@link VendorSettingsFormBase}. */
@@ -61,65 +35,30 @@ export type VendorSettingsFormBaseProps = {
     readonly on: VendorSettingsFormActions
 }
 
-const PLACEHOLDER: SettingsFormData = { webhookUrl: "", fields: [] }
-
-/** What the fields draw. */
-interface FieldsProps extends VendorSettingsFormBaseProps {
-    readonly data: SettingsFormData
-}
-
-const Fields = ({ data, props, on }: FieldsProps): ReactElement => (
-    <Form label={props.words.title} onSubmit={on.submit}>
-        <Stack gap="row" measure="form">
-            <Input
-                id="webhook-url"
-                name="webhookUrl"
-                label={props.words.webhookLabel}
-                description={props.words.webhookHint}
-                autoComplete="off"
-                value={data.webhookUrl}
-                onValueChange={on.webhook}
-                {...(props.words.webhookError === ""
-                    ? {}
-                    : { errorMessage: props.words.webhookError, isInvalid: true })}
+const Lists = ({ props, on }: VendorSettingsFormBaseProps): ReactElement => (
+    <Stack gap="section">
+        {props.groups.map((group) => (
+            <SetupRows
+                key={group.id}
+                group={group}
+                isLoading={props.isLoading}
+                onPress={on.press}
+                onToggle={on.toggle}
+                onPick={on.pick}
             />
-            {data.fields.map((field) => (
-                <SettingField
-                    key={field.key}
-                    id={`setting-${field.key}`}
-                    kind={field.kind}
-                    label={field.label}
-                    value={field.value}
-                    choices={field.choices}
-                    secret={props.words.secret}
-                    toggleHint={props.words.toggleHint}
-                    onChange={(value) => on.field(field.key, value)}
-                />
-            ))}
-            {props.problem === "" ? null : <Alert tone="negative" title={props.problem} />}
-            <Stack gap="inline" align="start">
-                <Button variant="primary" type="submit" isPending={props.isPending}>
-                    {props.words.save}
-                </Button>
-                {props.isSaved ? <Text tone="success">{props.words.saved}</Text> : null}
-            </Stack>
-        </Stack>
-    </Form>
+        ))}
+        <SetupEditor editor={props.editor} words={props.words} isPending={props.isPending} on={on} />
+    </Stack>
 )
 
-const VendorSettingsFormView = ({ props, on }: VendorSettingsFormBaseProps): ReactElement => (
-    <Section title={props.words.title}>
-        <SlotView
-            slot={props.data}
-            placeholder={PLACEHOLDER}
-            labels={props.labels}
-            onRetry={on.retry}
-            render={(data) => <Fields data={data} props={props} on={on} />}
-        />
-    </Section>
-)
+const VendorSettingsFormFace = ({ props, on }: VendorSettingsFormBaseProps): ReactElement =>
+    props.aside === null ? (
+        <Lists props={props} on={on} />
+    ) : (
+        <SideNote main={<Lists props={props} on={on} />} side={<AccountCard card={props.aside} />} />
+    )
 
-/** The webhook address and the test values of one vendor. */
+/** One vendor set up by itself: what customers see there, then what connects the app. */
 export const VendorSettingsFormBase = (props: VendorSettingsFormBaseProps): ReactElement => (
-    <VendorSettingsFormView {...props} />
+    <VendorSettingsFormFace {...props} />
 )

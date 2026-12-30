@@ -1,0 +1,22 @@
+schema: 2
+kind: block
+title: Trang Facebook của cửa hàng
+area: preview
+source: fe/apps/web/src/components/blocks/FacebookPagePhone
+at: /meta/preview/facebook
+purpose: Khách xem bài của Trang, bình luận và nhắn tin như trên Facebook.
+parts:
+  screen:
+    title: Màn hình trên điện thoại
+    actions: [Mở một bài, Bình luận, Trả lời bình luận, Ẩn bình luận, Thích bài, Mở Messenger]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: Đây là màn hình của Facebook, vẽ theo ảnh của app thật
+shapes:
+  screen:
+    title: Màn hình
+    has: [screen]
+    loading: false
+    covers: [chưa có bài, có bài và bình luận]
+considered: []
+review: null

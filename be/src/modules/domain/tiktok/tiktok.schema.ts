@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { TIKTOK_FAIL_REASONS } from "./tiktok.templates"
 
 const TITLE_MAX = 2200
 const TEXT_MAX = 2000
@@ -135,10 +136,24 @@ export interface TiktokSignInBody {
 
 /** The body of `sign-in`. */
 export const tiktokSignInSchema: z.ZodType<TiktokSignInBody> = z.strictObject({
-    requestId: z.string().max(ID_MAX),
-    allow: z.boolean(),
-    profileId: z.string().max(ID_MAX).optional(),
-    scopes: z.array(z.string().max(ID_MAX)).max(PAGE_MAX).optional(),
+    requestId: z.string().max(ID_MAX).meta({
+        description: "The sign-in page the app opened.",
+        "x-sim-source": "signInRequests",
+    }),
+    allow: z.boolean().meta({ description: "True allows the app, false refuses it." }),
+    profileId: z.string().max(ID_MAX).optional().meta({
+        description: "Who signs in; needed to allow.",
+        "x-sim-source": "profiles",
+    }),
+    scopes: z
+        .array(
+            z.string().max(ID_MAX).meta({
+                "x-sim-source": "signInRequests.scopes",
+            }),
+        )
+        .max(PAGE_MAX)
+        .optional()
+        .meta({ description: "The permissions allowed; all the app asked for when absent." }),
 })
 
 /** The read body of `POST /_sim/tiktok/publish-finish`. */
@@ -151,8 +166,15 @@ export interface TiktokFinishBody {
 
 /** The body of `publish-finish`. */
 export const tiktokFinishSchema: z.ZodType<TiktokFinishBody> = z.strictObject({
-    publishId: z.string().max(ID_MAX),
-    failReason: z.string().max(ID_MAX).optional(),
+    publishId: z.string().max(ID_MAX).meta({
+        description: "A publish the app started and that is still waiting.",
+        "x-sim-source": "publishes",
+    }),
+    failReason: z
+        .string()
+        .max(ID_MAX)
+        .optional()
+        .meta({ description: "Why the publish fails; absent completes it.", enum: [...TIKTOK_FAIL_REASONS] }),
 })
 
 /** The read body of `POST /_sim/tiktok/revoke`. */
@@ -162,4 +184,26 @@ export interface TiktokRevokeBody {
 }
 
 /** The body of `revoke`. */
-export const tiktokRevokeSchema: z.ZodType<TiktokRevokeBody> = z.strictObject({ profileId: z.string().max(ID_MAX) })
+export const tiktokRevokeSchema: z.ZodType<TiktokRevokeBody> = z.strictObject({
+    profileId: z.string().max(ID_MAX).meta({
+        description: "A person who connected the app and now removes it.",
+        "x-sim-source": "grants.profileId",
+    }),
+})
+
+/** The read body of `sample-publish`. */
+export interface TiktokSampleBody {
+    /** Whose account it goes to. */
+    readonly profileId: string
+    /** The caption. */
+    readonly title: string
+}
+
+/** The body of `sample-publish`. */
+export const tiktokSampleSchema: z.ZodType<TiktokSampleBody> = z.strictObject({
+    profileId: z.string().max(ID_MAX).meta({
+        description: "The person whose account the video goes to.",
+        "x-sim-source": "profiles",
+    }),
+    title: z.string().max(ID_MAX).meta({ description: "The caption of the sample." }),
+})

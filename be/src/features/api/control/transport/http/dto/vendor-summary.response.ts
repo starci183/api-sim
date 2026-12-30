@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger"
 import type { SimulationErrorKind, SimulationMode, SimulationRetrySpeed } from "@modules/platform/simulation"
+import { VendorTraitsResponse } from "./vendor-traits.response"
 
 /** The mode of a vendor. */
 export class ModeSettingResponse {
@@ -12,9 +13,11 @@ export class ModeSettingResponse {
 }
 
 /** One vendor in short. */
-export class VendorSummaryResponse {
+export class VendorSummaryResponse extends VendorTraitsResponse {
     /** The id. */
     @ApiProperty() readonly id!: string
+    /** The shop this is about. */
+    @ApiProperty() readonly shop!: string
     /** The name shown. */
     @ApiProperty() readonly title!: string
     /** Its own port. */

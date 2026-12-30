@@ -30,7 +30,28 @@ const delivery = z.object({
     ),
     nextAttemptAt: z.string().nullable(),
     scheduleIsPublished: z.boolean(),
+    retriesLeft: z.number(),
 })
+
+const traits = {
+    hasApi: z.boolean(),
+    hasWebhook: z.boolean(),
+    webhookBy: z.enum(["setting", "call"]).nullable(),
+    accountForm: z
+        .object({
+            shows: z.array(z.string()),
+            fields: z.array(
+                z.object({
+                    key: z.string(),
+                    pattern: z.string(),
+                    refusal: z.string(),
+                    isIdentity: z.boolean(),
+                    isSecret: z.boolean().default(false),
+                }),
+            ),
+        })
+        .nullable(),
+}
 
 /** One row of `GET /_sim/vendors`. */
 export const vendorSummaries: z.ZodType<Array<SimulationVendorSummary>> = z.array(
@@ -41,14 +62,19 @@ export const vendorSummaries: z.ZodType<Array<SimulationVendorSummary>> = z.arra
         mode: modeSetting,
         retrySpeed,
         webhookUrl: z.string(),
+        ...traits,
     }),
 )
 
 /** `GET /_sim/state/:vendor`. */
 export const vendorView: z.ZodType<SimulationVendorView> = z.object({
+    ...traits,
     id: z.string(),
     title: z.string(),
     origin: z.string(),
+    shop: z.string(),
+    accounts: z.array(z.string()),
+    account: z.string(),
     mode: modeSetting,
     retrySpeed,
     settings: z.object({ webhookUrl: z.string(), values: headers }),
@@ -67,6 +93,7 @@ export const vendorView: z.ZodType<SimulationVendorView> = z.object({
 export const logPage: z.ZodType<SimulationLogPage> = z.object({
     entries: z.array(
         z.object({
+            id: z.string(),
             sequence: z.number(),
             at: z.string(),
             vendor: z.string(),
@@ -86,6 +113,7 @@ export const logPage: z.ZodType<SimulationLogPage> = z.object({
         }),
     ),
     last: z.number(),
+    run: z.string().optional(),
 })
 
 /** One profile. */

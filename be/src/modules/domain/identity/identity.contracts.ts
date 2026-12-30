@@ -21,6 +21,8 @@ export enum PublicReason {
     SignedWebhook = "signed-webhook",
     /** A declared public catalog read. */
     CatalogRead = "catalog-read",
+    /** A file anybody may read who has its address. */
+    PublicAsset = "public-asset",
 }
 
 /** The metadata `@Public` attaches to a door. */

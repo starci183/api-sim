@@ -18,7 +18,7 @@ describe("StateFile", () => {
         expect(file.read(folder)).toMatchObject({ kind: "corrupted" })
         await file.write(folder, '{"a":1}')
         expect(file.read(folder)).toEqual({ kind: "read", value: { a: 1 } })
-        await expect(readdir(folder)).resolves.toEqual(["state.json"])
+        await expect(readdir(folder)).resolves.toEqual(["state.json", "state.v2.json"])
         await rm(folder, { recursive: true })
     })
 

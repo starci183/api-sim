@@ -1,4 +1,4 @@
-import type { SimulationResponse } from "@modules/platform/simulation"
+import type { SimulationResponse } from "@modules/platform/simulation-vendor"
 import { MetaError, MetaErrorCode } from "./errors/meta.error"
 
 /** How one refusal looks on the wire. */
@@ -16,6 +16,9 @@ export interface GraphErrorShape {
 }
 
 const AUTH = "OAuthException"
+
+// a control action never travels on the Graph wire: these only name the refusal for the screen
+const ACTION_REFUSED: GraphErrorShape = { status: 400, code: 100, type: AUTH, message: "Invalid action." }
 
 /** The wire shape of every refusal. */
 export const GRAPH_ERRORS: Readonly<Record<MetaErrorCode, GraphErrorShape>> = {
@@ -75,6 +78,19 @@ export const GRAPH_ERRORS: Readonly<Record<MetaErrorCode, GraphErrorShape>> = {
     },
     // Never travels on the Graph wire: the control API answers it.
     [MetaErrorCode.ActionInput]: { status: 400, code: 100, type: AUTH, message: "Invalid action." },
+    [MetaErrorCode.AccountNotChosen]: ACTION_REFUSED,
+    [MetaErrorCode.PageMissing]: ACTION_REFUSED,
+    [MetaErrorCode.ProfileMissing]: ACTION_REFUSED,
+    [MetaErrorCode.ConversationMissing]: ACTION_REFUSED,
+    [MetaErrorCode.PostMissing]: ACTION_REFUSED,
+    [MetaErrorCode.CommentMissing]: ACTION_REFUSED,
+    [MetaErrorCode.PictureRefused]: ACTION_REFUSED,
+    [MetaErrorCode.CustomerBlockedPage]: ACTION_REFUSED,
+    [MetaErrorCode.ParentElsewhere]: ACTION_REFUSED,
+    [MetaErrorCode.OwnCommentHidden]: ACTION_REFUSED,
+    [MetaErrorCode.LeadFormMissing]: ACTION_REFUSED,
+    [MetaErrorCode.PageClosed]: ACTION_REFUSED,
+    [MetaErrorCode.AppConnected]: ACTION_REFUSED,
 }
 
 /** The `{"error": …}` answer of a refusal. */
@@ -114,7 +130,8 @@ export const graphServerError = (): SimulationResponse => ({
 export const graphError = (code: MetaErrorCode, detail = ""): MetaError => new MetaError({ code, params: { detail } })
 
 /** A wrong body of a control action; `sentence` is shown to the person. */
-export const actionInput = (sentence: string): MetaError => graphError(MetaErrorCode.ActionInput, sentence)
+export const actionInput = (sentence: string, code: MetaErrorCode = MetaErrorCode.ActionInput): MetaError =>
+    graphError(code, sentence)
 
 /** A wrong or missing parameter. */
 export const badParameter = (detail: string): MetaError => graphError(MetaErrorCode.Parameter, detail)

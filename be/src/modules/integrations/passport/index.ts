@@ -1,5 +1,13 @@
-export { AuthError, digestOf, isAcceptablePassword, isPresentablePassword, normalizeEmail } from "@starci/auth/server"
+export {
+    ApiKeyVerifier,
+    issueApiKey,
+    AuthError,
+    isAcceptablePassword,
+    isPresentablePassword,
+    normalizeEmail,
+} from "@starci/auth/server"
 export type {
+    ApiKeyRecord,
     AccountDirectory,
     AccountStanding,
     AuthAuthenticator,
@@ -19,6 +27,7 @@ export type {
 export type { AccessGrant, GoogleRedirect, JwksDocument } from "@starci/auth/contracts"
 export { parsePassportConfig } from "./passport.config"
 export {
+    InjectPassportAccounts,
     OWN_TOKEN_VERIFIER,
     PASSPORT_ACCOUNTS,
     PASSPORT_AUTHENTICATOR,

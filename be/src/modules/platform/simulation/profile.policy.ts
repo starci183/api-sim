@@ -1,5 +1,5 @@
+import { SEED_NAMES, type SimulationProfile } from "@modules/platform/simulation-vendor"
 import { simulationInputError } from "./simulation-input.mapper"
-import type { SimulationProfile } from "./simulation.contracts"
 import type { ProfileInput } from "./simulation-runtime.contracts"
 
 /** The colours of an avatar. */
@@ -20,11 +20,11 @@ const NAME_MAX = 60
 
 /** The people every fresh simulator starts with; all invented. */
 export const SEED_PROFILES: ReadonlyArray<SimulationProfile> = [
-    { id: "p-an", name: "Nguyen Thi An", email: "an@example.test", phone: "84900000001", color: "teal" },
-    { id: "p-binh", name: "Tran Van Binh", email: "binh@example.test", phone: "84900000002", color: "blue" },
-    { id: "p-chi", name: "Le Minh Chi", email: "chi@example.test", phone: "84900000003", color: "violet" },
-    { id: "p-dung", name: "Pham Quoc Dung", email: "dung@example.test", phone: "84900000004", color: "orange" },
-    { id: "p-em", name: "Vo Hong Em", email: "em@example.test", phone: "84900000005", color: "pink" },
+    { id: "p-an", name: SEED_NAMES["p-an"], email: "an@example.test", phone: "84900000001", color: "teal" },
+    { id: "p-binh", name: SEED_NAMES["p-binh"], email: "binh@example.test", phone: "84900000002", color: "blue" },
+    { id: "p-chi", name: SEED_NAMES["p-chi"], email: "chi@example.test", phone: "84900000003", color: "violet" },
+    { id: "p-dung", name: SEED_NAMES["p-dung"], email: "dung@example.test", phone: "84900000004", color: "orange" },
+    { id: "p-em", name: SEED_NAMES["p-em"], email: "em@example.test", phone: "84900000005", color: "pink" },
 ]
 
 const nameOf = (value: string): string => {
@@ -34,15 +34,26 @@ const nameOf = (value: string): string => {
     return name
 }
 
+const localPartOf = (value: string): string => value.trim().toLowerCase().split("@")[0] ?? ""
+
+/** True for a text the email of a person can be made from. */
+export const isEmailName = (value: string): boolean => LOCAL_PART.test(localPartOf(value))
+
 /** Only the part before `@` is kept: every address is at `example.test`. */
 const emailOf = (value: string): string => {
-    const local = value.trim().toLowerCase().split("@")[0] ?? ""
+    const local = localPartOf(value)
     if (!LOCAL_PART.test(local)) throw simulationInputError("The email name may hold letters, digits and . _ + - only.")
     return `${local}@example.test`
 }
 
-const phoneOf = (value: string): string => {
-    const digits = value.replaceAll(/[\s.+()-]/g, "").replace(/^0/, "84")
+const digitsOf = (value: string): string => value.replaceAll(/[\s.+()-]/g, "").replace(/^0/, "84")
+
+/** True for a Vietnamese number in any of the ways people write it. */
+export const isPhone = (value: string): boolean => PHONE.test(digitsOf(value))
+
+/** The digits of a Vietnamese number, `84` first; another number is refused. */
+export const phoneOf = (value: string): string => {
+    const digits = digitsOf(value)
     if (!PHONE.test(digits))
         throw simulationInputError("The phone number must be a Vietnamese number such as 84900000001.")
     return digits

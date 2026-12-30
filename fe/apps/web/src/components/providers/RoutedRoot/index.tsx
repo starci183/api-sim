@@ -1,6 +1,6 @@
 "use client"
 
-import { GrammarRoot } from "@starci/grammar/common"
+import { CoreGrammarRoot } from "@starci/grammar/core"
 import type { ReactNode } from "react"
 import { useGrammarRouting, type GrammarRouting } from "@/hooks/i18n"
 
@@ -9,9 +9,9 @@ type RoutedRootProps = { readonly children: ReactNode }
 
 /** The Grammar root with the routing it was given. */
 const renderRoot = (routing: GrammarRouting, children: ReactNode): ReactNode => (
-    <GrammarRoot navigate={routing.navigate} useHref={routing.hrefOf}>
+    <CoreGrammarRoot navigate={routing.navigate} useHref={routing.hrefOf}>
         {children}
-    </GrammarRoot>
+    </CoreGrammarRoot>
 )
 
 /**

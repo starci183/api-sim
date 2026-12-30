@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -54,6 +55,8 @@ const upload = (sim: SimulationHarness, kind: "image" | "file", type: string, te
     })
 
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+afterEach(stopSimulations)
 
 describe("the Zalo uploads", () => {
     it("answers an attachment id for a picture and a token for a file", async () => {
@@ -136,7 +139,7 @@ describe("the files of the vendor port", () => {
         const unknown = await sim.call("GET", "/files/sticker-none")
 
         expect(sticker.headers["content-type"]).toBe("image/svg+xml")
-        expect(sticker.text).toContain(">thanks</text>")
+        expect(sticker.text).toContain("#ff5a6e")
         expect(unknown.status).toBe(404)
         await sim.close()
     })

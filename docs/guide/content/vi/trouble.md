@@ -8,6 +8,7 @@ Lỗi của API điều khiển có dạng `{"code": ..., "kind": ..., "message"
 | `You need to sign in to do this.` / `Bạn cần đăng nhập để thực hiện thao tác này.` (401) | Gọi `/_sim` không có token hoặc token hết hạn | [Đăng nhập lại](./control-api.md#đăng-nhập-từ-script)       |
 | `The origin of the request is not allowed.`                                              | `POST /auth/login` thiếu `Origin`             | Thêm `-H 'Origin: http://localhost:4900'`                   |
 | `Địa chỉ này chưa được phép đăng ký.` / `This address may not sign up.`                  | `AUTH_SIGNUP_ALLOWED` không có email này      | Thêm email, hoặc bỏ biến                                    |
+| `Email này đã có tài khoản. Hãy đăng nhập, hoặc dùng email khác.` / `This email already has an account. Sign in, or use another email.` | Email đã được đăng ký | Đăng nhập, hoặc đăng ký bằng email khác |
 | `Unknown Host.`                                                                          | Gọi `/_sim` bằng tên máy lạ                   | Thêm tên vào `SIM_CONTROL_HOSTS`                            |
 | `Calls from another site are refused.`                                                   | Trang web khác gọi `/_sim` từ trình duyệt     | Gọi từ máy chủ hoặc dòng lệnh                               |
 | `This Origin may not call the control API.`                                              | `Origin` không phải địa chỉ web               | Đặt `SIM_UI_ORIGIN`                                         |
@@ -17,7 +18,7 @@ Lỗi của API điều khiển có dạng `{"code": ..., "kind": ..., "message"
 | `The webhook address must start with http:// or https:// and carry no user name.`        | Sai dạng địa chỉ                              | Sửa địa chỉ                                                 |
 | `There is no setting "key".`                                                             | Tên cài đặt sai                               | Xem `fields` ở `GET /_sim/state/<hãng>`                     |
 | `No action "x" at "sepay".`                                                              | Tên hành động sai                             | Xem trang của hãng                                          |
-| `No vendor "x".`                                                                         | Id hãng sai                                   | `sepay`, `meta`, `google`, `tiktok`, `zalo`                 |
+| `No vendor "x".`                                                                         | Id hãng sai                                   | `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `haravan`, `sapo`     |
 | `At least one profile must remain.`                                                      | Xoá hồ sơ cuối                                | Tạo hồ sơ khác trước                                        |
 
 ## Không khởi động được
@@ -25,6 +26,8 @@ Lỗi của API điều khiển có dạng `{"code": ..., "kind": ..., "message"
 Cổng bận hoặc thiếu công cụ: chạy `npx starci app stack doctor --env dev/app` (cách 2), hoặc kiểm tra Docker đang chạy và các cổng 4900 đến 4994 còn trống (cách 1).
 
 ## Không thấy webhook
+
+Trên web, làm lại việc đó ở tab **Làm thử**: dưới nút hiện **Đã xong, không có webhook nào được gửi** kèm lý do. Hoặc kiểm tra lần lượt:
 
 1. Địa chỉ đã đặt chưa? Không có địa chỉ thì `deliveryIds` là `[]`.
 2. Meta: ứng dụng đã gọi `POST /{page}/subscribed_apps` chưa? Chưa đăng ký trường thì không gửi gì.

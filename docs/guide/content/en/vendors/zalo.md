@@ -4,18 +4,22 @@ Simulates the Zalo Official Account and template messages. Sample OA `4000000000
 
 Local address: `http://127.0.0.1:4915`. Public: `https://zalo.api-sim.starci.org`.
 
+Further [shops](../shops.md) have their own keys, webhook address and data here; add `?shop=<id>` to the `/_sim` calls below.
+
 ## Settings
 
-| Key               | Default   | Meaning                                        |
-| ----------------- | --------- | ---------------------------------------------- |
-| `appId`           | generated | App id (`sim_za_...`)                          |
-| `appSecret`       | generated | Sent in the `secret_key` header (`sim_zs_...`) |
-| `oaSecretKey`     | generated | Signs webhooks (`sim_zk_...`)                  |
-| `signaturePrefix` | `true`    | Put `mac=` before the signature                |
+Open **Zalo** in the menu, choose the **Settings** tab, change the values and press **Save settings**. The address that receives webhooks is in **Webhook address**; left empty, nothing is sent.
+
+| Key               | On screen            | Default   | Meaning                                        |
+| ----------------- | -------------------- | --------- | ---------------------------------------------- |
+| `appId`           | **App ID**           | generated | App id (`sim_za_...`)                          |
+| `appSecret`       | **App secret key**   | generated | Sent in the `secret_key` header (`sim_zs_...`) |
+| `oaSecretKey`     | **OA secret key**    | generated | Signs webhooks (`sim_zk_...`)                  |
+| `signaturePrefix` | **Signature prefix** | `true`    | Put `mac=` before the signature                |
 
 ## Sign-in and consent
 
-`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) redirects to `<web>/zalo/permission?request=<id>`. Consent with the `sign-in` action; the redirect back carries `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) trades a code or `refresh_token` for an `access_token` (`expires_in` `90000`). Each `refresh_token` works once and lives 3 months. API calls send the token in the `access_token` header.
+`GET /v4/oa/permission` (`app_id`, `redirect_uri`, `state`, `code_challenge`) redirects to `<web>/zalo/permission?request=<id>`. On that page press **Allow** or **Deny** (you must be signed in to api-sim); scripts use the `sign-in` action. The redirect back carries `code`, `oa_id`, `state`. `POST /v4/oa/access_token` (header `secret_key`) trades a code or `refresh_token` for an `access_token` (`expires_in` `90000`). Each `refresh_token` works once and lives 3 months. API calls send the token in the `access_token` header.
 
 ## Endpoints
 
@@ -36,25 +40,51 @@ Local address: `http://127.0.0.1:4915`. Public: `https://zalo.api-sim.starci.org
 | `user_send_<kind>`      | Customer writes    |
 | `oa_send_<kind>`        | OA writes          |
 | `user_seen_message`     | Customer reads     |
+| `user_submit_info` | Customer shares the details the OA asked for |
 | `follow`, `unfollow`    | Follow, unfollow   |
 | `user_received_message` | Template delivered |
 
 The body has `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `event_name`, `timestamp`. Sample templates: `500001` (`customer_name`, `date`, `code`), `500002` (`customer_name`, `amount`); `500003` is pending.
 
+`user_seen_message` goes out only when the customer looks at what **your app** sent, once per message, with `message.msg_ids`. In the **Preview** tab a message is seen as soon as it stands on the phone of the person you play. To try a customer who has not looked yet, open **Something else** and turn off **Report seen when the customer opens the chat**.
+
+## Messages with buttons, and asking for details
+
+`POST /v3.0/oa/message/cs` takes two more kinds of message:
+
+- **With buttons**: `message.text` with `attachment.payload.buttons`, five at most. `oa.query.show` and `oa.query.hide` send their `payload` to your app as a `user_send_text` when pressed; `hide` does not show it in the chat. `oa.open.url`, `oa.open.phone` and `oa.open.sms` open something on the customer's phone and send no webhook.
+- **Asking for details**: `template_type` is `request_user_info`, with one element of `title`, `subtitle` and `image_url`. When the customer fills it in, your app receives `user_submit_info`, and `GET /v3.0/oa/user/detail` then has `shared_info`.
+
+```json
+{
+  "recipient": { "user_id": "<user_id>" },
+  "message": {
+    "text": "How can we help you?",
+    "attachment": {
+      "type": "template",
+      "payload": { "buttons": [{ "title": "Book a visit", "type": "oa.query.show", "payload": "Book a visit" }] }
+    }
+  }
+}
+```
+
 ## Actions
 
-At the time of writing this vendor's screen only has the settings tab. Run the actions below through the API.
+Open **Zalo** in the menu, tab **Try it**: choose an action, fill in the form and press the button that carries its name. Where a person does the action, the one you play is shown above the form; press **Change** to play someone else. At the right is **What your app received** ([how to read it](../index.md#in-the-web-app)). Scripts use the API:
 
-| Action `POST /_sim/zalo/<name>` | Body                                          | What it does                                                              |
-| ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------- |
-| `sign-in`                       | `{"requestId", "allow"}`                      | Grant access                                                              |
-| `messages`                      | `{"profileId", "kind"?, "text"?, "picture"?}` | Customer writes; `kind` is `text`, `image`, `sticker`, `file`, `location` |
-| `follow`                        | `{"profileId", "following"?}`                 | Follow or unfollow                                                        |
-| `template-delivered`            | `{"messageId"}`                               | Mark a template as delivered                                              |
+| Button on screen    | Action `POST /_sim/zalo/<name>` | Body                                          | What it does                                                              |
+| ------------------- | ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------- |
+| **Grant access**    | `sign-in`                       | `{"requestId", "allow"}`                      | Grant access                                                              |
+| **Send a message**  | `messages`                      | `{"profileId", "kind"?, "text"?, "picture"?}` | Customer writes; `kind` is `text`, `image`, `sticker`, `file`, `location` |
+| **Read the messages** | `read` | `{"profileId"}` | Customer looks at the new messages of the OA |
+| **Press a button** | `press` | `{"profileId", "buttonId"}` | Press an `oa.query.show` or `oa.query.hide` button |
+| **Share details** | `share-info` | `{"profileId", "messageId", "name", "phone", "address", "ward", "city", "birthday"?, "gender"?}` | Answer the message that asks for details; the birthday is written like `30/10/1999`, the gender is `male` or `female` |
+| **Follow the OA**   | `follow`                        | `{"profileId", "following"?}`                 | Follow or unfollow                                                        |
+| **Report delivery** | `template-delivered`            | `{"messageId"}`                               | Mark a template as delivered                                              |
 
 ## Send a real picture
 
-A customer can send your own picture: the field `picture` is a data URL of a JPEG or PNG of at most 1 MB. Set `kind: image` with it. Without `picture` a sample picture is used.
+A customer can send your own picture: the field `picture` is a data URL of a JPEG or PNG of at most 1 MB. Set `kind: image` with it. Without `picture` a sample picture is used. On screen: choose **Send a message**, set **Kind** to **Picture**, then **Choose a picture** under **Your own picture**.
 
 ```sh
 (printf '{"profileId":"p-an","kind":"image","picture":"data:image/jpeg;base64,'; base64 < photo.jpg | tr -d '\n'; printf '"}') \
@@ -131,6 +161,7 @@ curl -X POST http://127.0.0.1:4915/v3.0/oa/message/cs -H 'access_token: <access_
 
 - Errors are HTTP 200 with a negative `error`, for example `-220` expired token, `-213` not a follower, `-230` past 7 days. The numbers are **guesses**, as is the template quota of 500 a day.
 - The newer Zalo template documentation has not been checked again.
+- The event names `oa_send_text` for a message with buttons and `oa_send_list` for the one that asks for details are **guesses**: Zalo does not document them. So are the error codes for a wrong or too long button.
 - No webhook unsubscribe on failures.
 - The template quota only goes down and does not refill on the next day. Reset the vendor to refill it.
 - File upload also accepts `text/plain`. The real Zalo may accept only PDF and Word; this has not been checked again.

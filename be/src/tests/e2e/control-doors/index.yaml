@@ -1,0 +1,33 @@
+version: 1
+purpose: The control doors of the simulator, over HTTP with a real database.
+specs:
+  control-doors.e2e-spec.ts:
+    rerunWhen:
+      - The guard of the /_sim doors, the health door or the body limit changes.
+    addWhen:
+      - A control door gets another rule of access.
+    scenarios:
+      - when: A caller reads a control door without a token, with one, and asks for health.
+        expect: 401 without a token, 200 to a signed-in account, and health answers anyone.
+      - when: A body over the limit is sent.
+        expect: 413 in the app's error shape.
+  picture-door.e2e-spec.ts:
+    rerunWhen:
+      - The picture door or how a picture is kept and named changes.
+    addWhen:
+      - Another door answers without a token.
+    scenarios:
+      - when: Anybody opens a kept picture by its address.
+        expect: The picture, as a picture and nothing else, and nobody is signed in.
+      - when: An address names no picture.
+        expect: One and the same 404, and no list.
+      - when: Somebody changes, removes, loads or downloads without an account.
+        expect: Refused.
+  shop-accounts-door.e2e-spec.ts:
+    rerunWhen:
+      - The body of the doors that make or change a shop, or how an account at a vendor is named, changes.
+    addWhen:
+      - A shop door takes another part of a shop.
+    scenarios:
+      - when: A shop is sent with an account at a vendor that keeps none, or in a wrong shape.
+        expect: 400 with the place that is wrong, and no shop is added.

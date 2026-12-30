@@ -1,0 +1,41 @@
+import { Fragment } from "@starci/grammar/common"
+import type { ReactElement } from "react"
+import { BankLogo } from "@/components/leaves/BankLogo"
+import type { BankChoice, BankId } from "@/modules/types"
+import { BANK_PICKER } from "./classNames"
+
+/** The question, the banks, and the way to choose one. */
+type BankPickerProps = { readonly view: BankChoice; readonly on: BankPickerActions }
+
+/** What the picker reports. */
+interface BankPickerActions {
+    readonly choose: (id: BankId) => void
+}
+
+/** The banks the played person can pay with, each with its mark and its name. */
+export const BankPicker = (props: BankPickerProps): ReactElement => (
+    <Fragment reason="external: a bank app">
+        <fieldset className={BANK_PICKER.root}>
+            <legend className={BANK_PICKER.title}>
+                {props.view.title}
+                <small>{props.view.of}</small>
+            </legend>
+            <div className={BANK_PICKER.grid}>
+                {props.view.banks.map((bank) => (
+                    <button
+                        key={bank.id}
+                        type="button"
+                        className={BANK_PICKER.one}
+                        aria-pressed={bank.id === props.view.chosen}
+                        onClick={() => props.on.choose(bank.id)}
+                    >
+                        <span className={BANK_PICKER.logo}>
+                            <BankLogo logo={bank.logo} statics={props.view.statics} part="list" height={22} />
+                        </span>
+                        {bank.name}
+                    </button>
+                ))}
+            </div>
+        </fieldset>
+    </Fragment>
+)

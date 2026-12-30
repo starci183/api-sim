@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
 
@@ -46,6 +47,8 @@ const connect = async (sim: SimulationHarness, scope: string, profileId = "p-an"
 /** The headers of a signed-in call. */
 const bearer = (token: unknown) => ({ authorization: `Bearer ${String(at(token, "access_token"))}` })
 
+afterEach(stopSimulations)
+
 describe("the TikTok actions", () => {
     it("redirects a refusal to the app with the error and the state", async () => {
         const sim = await build()
@@ -65,7 +68,7 @@ describe("the TikTok actions", () => {
         const back = new URL(String(at(result, "redirectTo")))
         expect(Object.fromEntries(back.searchParams)).toMatchObject({ keep: "1", error: "access_denied", state: "s1" })
         await expect(sim.act("sign-in", { requestId, allow: false })).rejects.toMatchObject({
-            code: "TIKTOK_INPUT_INVALID",
+            code: "TIKTOK_PAGE_CLOSED",
         })
         await sim.close()
     })
@@ -83,19 +86,19 @@ describe("the TikTok actions", () => {
             user_openid: at(token, "open_id"),
             content: '{"reason":1}',
         })
-        await expect(sim.act("revoke", { profileId: "p-an" })).rejects.toMatchObject({ code: "TIKTOK_INPUT_INVALID" })
+        await expect(sim.act("revoke", { profileId: "p-an" })).rejects.toMatchObject({ code: "TIKTOK_NOT_CONNECTED" })
         await sim.close()
     })
 
     it("refuses wrong bodies", async () => {
         const sim = await build()
 
-        for (const [name, input] of [
-            ["sign-in", {}],
-            ["publish-finish", { publishId: "nope" }],
-            ["revoke", { profileId: 1 }],
+        for (const [name, input, code] of [
+            ["sign-in", {}, "TIKTOK_INPUT_INVALID"],
+            ["publish-finish", { publishId: "nope" }, "TIKTOK_PUBLISH_MISSING"],
+            ["revoke", { profileId: 1 }, "TIKTOK_INPUT_INVALID"],
         ] as const)
-            await expect(sim.act(name, input)).rejects.toMatchObject({ code: "TIKTOK_INPUT_INVALID" })
+            await expect(sim.act(name, input)).rejects.toHaveProperty("code", code)
         await sim.close()
     })
 })

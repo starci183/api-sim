@@ -1,0 +1,40 @@
+import type { BankTheme } from "@/modules/types"
+
+/** The bank app of Vietcombank, as far as its look goes. */
+export const VIETCOMBANK: BankTheme = {
+    id: "vietcombank",
+    name: "Vietcombank",
+    logo: {
+        file: "vietcombank.png",
+        width: 180,
+        height: 180,
+        whole: "0 0 180 180",
+        mark: "0 0 180 180",
+        isFull: false,
+    },
+    money: { group: ",", before: "", after: " VND" },
+    words: "content",
+    isPaleTop: true,
+    isHidden: true,
+    head: "picture",
+    sections: ["account", "grid"],
+    shortcuts: [],
+    grid: ["gift", "domestic", "dataTopup", "openSave", "mobile", "tickets"],
+    columns: 3,
+    bar: { kind: "float", items: ["products", "scan", "settings"], hasNames: true, hasHelp: true },
+    flow: { form: "picked", check: "rows", history: "account", scan: "camera" },
+    form: [
+        "sourceCard",
+        "receiverTitle",
+        "bankPick",
+        "account",
+        "name",
+        "save",
+        "dealTitle",
+        "amount",
+        "content",
+        "category",
+    ],
+    scanRow: ["pick", "myQr", "places"],
+    hasReceivers: false,
+}

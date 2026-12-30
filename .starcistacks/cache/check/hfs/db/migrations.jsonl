@@ -1,2 +1,6 @@
-{"data":{},"findings":[],"hash":"dd7bba73b0ed03f18ebfbbf2a7e656770ed9a09560ae65041778b9621d0285b4","path":"db/migrations/core/20261229024038_baseline.sql","step":"file-rules","under":"268530574616a3da"}
-{"findings":[],"hash":"aa55136937ff1e9b091a88788de38ec5d2f2d9bc7171bc615e5edc186d838452","path":"db/migrations/core/20261229024038_baseline.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"1181c72534506703137a54a8c8d1dad1b8945f94b720fd333d12ecf3ef3f3896","path":"db/migrations/core/20261229024038_baseline.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"17e9cd4e30b172d44bd63c405a65e37d2248d8787e8f985d8bfda5485f0d5aa7","path":"db/migrations/core/20261229024038_baseline.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"20b002f320dc398b079c41b6bac2f14fbd47e970b2abf6563e7d433fcd2a8162","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"e63374da23004de9487d01cd0a935f28e6c43c9798180043902e8957950b86d8","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"unit:recurring-observations","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"b5b58bcd3414e4f0605d09e343cf4496f363592f2a45b15d1c626f103f2e8118","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"file-rules","under":"268530574616a3da"}
+{"findings":[],"hash":"f33f5f4430d2737cd59abc30633e0b7a021652676348e98bda7e2938540848bd","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"unit:recurring-observations","under":"268530574616a3da"}

@@ -1,0 +1,52 @@
+basePrompt:
+  name: illustration
+  version: 3
+shot: shots/broken.yaml
+references:
+  - file: references/blocks.webp
+    sha256: 4f6e37d911d19ff7ed9de0327599245f2d5ba411b1b3b7e57be7d10c43157715
+subject: one white cube with a round hole in its front face and one thick blue cable that has
+  slipped out of it, its round end lying on the ground a short way in front of the hole
+prompt: >-
+  MEDIUM: a clean 3D render of very few simple solid blocks, isometric, seen from above at about
+  thirty degrees
+
+  LINE: no drawn outlines; an edge is the softly rounded turn between two faces
+
+  COLOUR: clear blue (#2563EB) is the one strong colour, on one or two things only; its light tints
+  (#93B4F8, #DBE6FE) on small things; white and pale cool grey for all the rest; the ground is one
+  very light cool grey (#F3F5F9)
+
+  TEXTURE: smooth satin matte faces with no grain, no scratches and no reflection; the ground is one
+  seamless plane with no edge in sight
+
+  LIGHT: one soft light from the upper left, short soft shadows to the lower right, no second shadow
+
+  SHAPE: thick cubes with rounded edges, round pegs and round holes, one thick round cable, and open
+  frames made of the thick edges of a cube; the thing still reads at 120 px
+
+  REFERENCES:
+    image 1 (strict): the blocks, their edges, the blue, the light and the ground
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, sign with writing, user
+  interface, screen, laptop, phone, person, face, robot, cloud symbol, house, building, wood, paper,
+  glass, neon, purple, green, orange, gradient background, glow, lens blur over the subject, busy
+  background, cropped subject
+
+
+  SUBJECT: one white cube with a round hole in its front face and one thick blue cable that has
+  slipped out of it, its round end lying on the ground a short way in front of the hole
+
+  STORY: the cable slid out a second ago; nothing is damaged, it only has to be plugged in again
+
+  COMPOSITION: a small still life in the middle of the picture, the cube a little to the right, the
+  cable in one easy curve on the left, with a wide band of the same bare light ground on all four
+  sides, and the ends of every soft shadow well inside it
+
+  NEVER DRAW IN THIS PICTURE: fire, smoke, sparks, cracks, warning sign, cross, second cube, plug
+  pins
+
+  RATIO: 1:1
+model: codex image_gen
+ratio: 1:1
+aiGenerated: true
+approvedBy: null

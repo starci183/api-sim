@@ -1,5 +1,10 @@
+import { noActionInput } from "@modules/platform/simulation-vendor"
 import { Test } from "@nestjs/testing"
-import { createSimulationHarness, simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
+import {
+    createSimulationHarness,
+    simulationProviders,
+    stopSimulations,
+} from "@tests/fixtures/builders/simulation-harness.builder"
 import { simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 
 /** The safety rules of plan section 7, proven on a running engine. */
@@ -32,6 +37,8 @@ const start = async (served: ReturnType<typeof simulationVendor>) => {
     return createSimulationHarness(moduleRef, moduleRef.get<ReturnType<typeof simulationVendor>>(SUBJECT))
 }
 
+afterEach(stopSimulations)
+
 describe("safety", () => {
     it("serves this machine and refuses a foreign Host", async () => {
         const sim = await start(vendor())
@@ -54,6 +61,9 @@ describe("safety", () => {
                     actions: [
                         {
                             name: "poke",
+                            summary: "Emits.",
+                            input: noActionInput,
+                            example: {},
                             run: (_input, context) => ({
                                 deliveryIds: [context.emit({ type: "poked", payload: {}, url }) ?? ""],
                                 result: null,

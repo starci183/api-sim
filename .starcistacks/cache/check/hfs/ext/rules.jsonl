@@ -1,0 +1,15 @@
+{"data":{},"findings":[],"hash":"2d3471863d49a42bd4167acd154974cc13251eb0f6e49fac79cadd5187e42528","path":"ext/rules/project/account-words.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"e5e858d25aeeae41b5af04e62dd2169508877c964f640ffe99c2346e8742c5e6","path":"ext/rules/project/bank-words.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"81a17e7a0d6464e72db44f4732e046b950c622b363d4e058e216bcb603a2d753","path":"ext/rules/project/connect-setup.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"9c13cc85fd864cea70b518d0c86afcf57f521776f34be3a28600793c776158d7","path":"ext/rules/project/consent-answers.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"210bba1ecd22999dbc6d0147f9b6749fbc02d3e75bc2c69e41053178bbf8ea38","path":"ext/rules/project/desk-aside.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"2b57461239dc33376ea6753d5829ff634262e4cfd72dac74eaff83a05d47d5a1","path":"ext/rules/project/desk-skin.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"37dc039d56317d612eab819d653ac7703725c96ebc1b7f587afb9c86b767f227","path":"ext/rules/project/lost-answers.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"67b6cc2c4f54812f15531da762af1ad83247651880ca56cc4fb901fb3b396db8","path":"ext/rules/project/misa-desk.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"5316e990eed2671b257c5a77284bbd786086a51250029a9803fcd53450994f90","path":"ext/rules/project/refusal-words.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"fc0b60a21d5b5be0e06fd7cac71fc318bd65db9cdcb9edb8efa30edd574a2247","path":"ext/rules/project/return-path.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"2942f799fd9dd3f97b2ac6897f5471821a20cbb6bbd33841a25b5e18bfb8a162","path":"ext/rules/project/stopped-simulations.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"ce910c37ef3635eb1065a69a31f95a7786c7046b555929a45472a838df8cb62e","path":"ext/rules/project/vendor-ports.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"1ed6a367df4c57ed16676bea3f314e04f5fe7b6e8237b3b7edbff1a67655ba1e","path":"ext/rules/project/vendor-workbench.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"1ecfb1403bfd80ec35f7146b34d11b48bcbd3271e864a4cd019b1fd08f38b627","path":"ext/rules/project/web-image.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"73ccf2a1dea974665c09ec43fd0e7ddc8ecf2651d5a37f28c9b0ce757351b6fe","path":"ext/rules/project/web-words.mts","step":"file-rules","under":"268530574616a3da"}

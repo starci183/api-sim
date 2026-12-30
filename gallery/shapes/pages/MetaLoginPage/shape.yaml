@@ -1,21 +1,23 @@
 schema: 2
 kind: page
-title: Màn đăng nhập meta
+title: Xin quyền Facebook và Instagram
 area: vendors
 source: fe/apps/web/src/features/pages/MetaLoginPage
 at: /meta/login
-purpose: Người đang thử một ứng dụng chọn hồ sơ rồi trả lời yêu cầu đăng nhập của hãng giả lập.
+with: [ConsentCard]
+purpose: Người đang thử một app trả lời yêu cầu xin quyền của Facebook và Instagram giả lập để app nhận mã hoặc lời từ chối.
 parts:
-  frame:
-    title: Tiêu đề và khung đăng nhập
+  card:
+    title: Thẻ xin quyền
+    was: [frame]
     place: open
-    component: Page
+    component: SurfaceCard
     pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    why: Một thẻ hẹp giữa trang, không thanh bên; khuôn thẻ là khối ConsentCard
 shapes:
   ready:
     title: Trang
-    has: [frame]
+    has: [card]
     loading: false
 considered: []
 review: null

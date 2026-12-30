@@ -3,28 +3,63 @@ kind: block
 title: Thanh trên
 area: frame
 source: fe/apps/web/src/components/blocks/SiteBar
-at: /
-purpose: Người dùng chuyển giữa các hãng và thấy mình đang là hồ sơ nào.
+at: /overview
+purpose: Người dùng luôn thấy đây là bộ giả lập, đang xem cửa hàng nào và đang đóng vai ai.
 parts:
+  brand:
+    title: Dấu và tên api-sim, dẫn về Tổng quan
+    actions: [Về Tổng quan]
+    component: Link
+    pick: "identity-mark.choose.role:brand"
+  warning:
+    title: Câu "GIẢ LẬP, không phải trang thật của hãng"
+    component: Badge
+    pick: none
+    why: Câu cố định của mọi trang, không đóng được; ở điện thoại là dòng nhỏ dưới tên trang
+  lost:
+    title: Câu mất kết nối, chỉ hiện khi luồng thay đổi bị đứt
+    component: Badge
+    pick: none
+    why: Trang tự nối lại nên không có nút; ở điện thoại nó đứng chỗ câu GIẢ LẬP cho tới khi nối lại được
+  shop:
+    title: Cửa hàng đang xem
+    component: Avatar
+    pick: none
+    why: Hiện chỉ có một cửa hàng mẫu nên chưa bấm được
+  person:
+    title: Người đang đóng vai, hoặc chủ Trang khi đang đóng vai Trang Facebook
+    was: [account, docs]
+    actions: [Mở menu của người đang dùng]
+    component: Popover
+    pick: "menu.choose.placement:account"
+  page-name:
+    title: Tên trang, ở điện thoại
+    component: Heading
+    pick: "page-header.choose.head:page"
   nav:
     title: Lối đi các trang
-    component: TopBar
-    pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
-  account:
-    title: Hồ sơ đang dùng
-    actions: [Đổi hồ sơ, Thoát hồ sơ]
-    component: DropdownMenu
-    pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    place: omitted
+    why: Các nơi của công cụ nằm ở thanh bên (SiteNavigation), trên điện thoại ở thanh dưới (SiteBottomBar)
 shapes:
-  chosen:
-    title: Đã chọn hồ sơ
-    has: [nav, account]
+  wide:
+    title: Màn rộng
+    has: [brand, warning, shop, person]
     loading: false
-  anonymous:
-    title: Chưa chọn hồ sơ
-    has: [nav]
+    widths: [1440]
+  phone:
+    title: Điện thoại
+    has: [page-name, warning, shop, person]
     loading: false
-considered: []
+    widths: [390]
+  lost:
+    title: Mất kết nối
+    has: [brand, lost, warning, shop, person]
+    loading: false
+considered:
+  - option: Mọi nơi của công cụ nằm trên thanh trên
+    chosen: false
+    why: Ở 1280 đến 1440 thanh cắt mất mọi mục sau Zalo
+  - option: Dải cảnh báo chạy ngang trên thanh
+    chosen: false
+    why: Chiếm một hàng của mọi trang; chip trong thanh vẫn luôn ở trong tầm mắt
 review: null

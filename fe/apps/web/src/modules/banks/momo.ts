@@ -1,0 +1,35 @@
+import type { BankTheme } from "@/modules/types"
+
+/** The bank app of MoMo, as far as its look goes. */
+export const MOMO: BankTheme = {
+    id: "momo",
+    name: "MoMo",
+    logo: { file: "momo.svg", width: 72, height: 72, whole: "0 0 72 72", mark: "0 0 72 72", isFull: false },
+    money: { group: ".", before: "", after: String.fromCodePoint(0x111) },
+    words: "message",
+    isPaleTop: true,
+    isHidden: true,
+    head: "search",
+    sections: ["shortcuts", "wallets", "grid"],
+    shortcuts: ["cash", "receive", "pay", "utility"],
+    grid: [
+        "send",
+        "sendBank",
+        "bill",
+        "topup",
+        "data",
+        "community",
+        "fastLoan",
+        "payLaterWallet",
+        "loanPay",
+        "movie",
+        "travel",
+        "more",
+    ],
+    columns: 4,
+    bar: { kind: "tabs", items: ["home", "gift", "scan", "deals", "mine"], scanName: "scanAll" },
+    flow: { form: "banner", check: "sheet", history: "list", scan: "lens" },
+    form: [],
+    scanRow: ["pick"],
+    hasReceivers: true,
+}

@@ -1,0 +1,50 @@
+basePrompt:
+  name: illustration
+  version: 3
+shot: shots/video-blue.yaml
+references:
+  - file: references/blocks.webp
+    sha256: 4f6e37d911d19ff7ed9de0327599245f2d5ba411b1b3b7e57be7d10c43157715
+subject: one low white square slab used as a work table, with four round pegs, one blue block and
+  one light blue block laid out on it
+prompt: >-
+  MEDIUM: a clean 3D render of very few simple solid blocks, isometric, seen from above at about
+  thirty degrees
+
+  LINE: no drawn outlines; an edge is the softly rounded turn between two faces
+
+  COLOUR: clear blue (#2563EB) is the one strong colour, on one or two things only; its light tints
+  (#93B4F8, #DBE6FE) on small things; white and pale cool grey for all the rest; the ground is one
+  very light cool grey (#F3F5F9)
+
+  TEXTURE: smooth satin matte faces with no grain, no scratches and no reflection; the ground is one
+  seamless plane with no edge in sight
+
+  LIGHT: one soft light from the upper left, short soft shadows to the lower right, no second shadow
+
+  SHAPE: thick cubes with rounded edges, round pegs and round holes, one thick round cable, and open
+  frames made of the thick edges of a cube; the thing still reads at 120 px
+
+  REFERENCES:
+    image 1 (strict): the blocks, their edges, the blue, the light and the ground
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, sign with writing, user
+  interface, screen, laptop, phone, person, face, robot, cloud symbol, house, building, wood, paper,
+  glass, neon, purple, green, orange, gradient background, glow, lens blur over the subject, busy
+  background, cropped subject
+
+
+  SUBJECT: one low white square slab used as a work table, with four round pegs, one blue block and
+  one light blue block laid out on it
+
+  STORY: a still of a short video about a small shop that makes things by hand
+
+  COMPOSITION: the group stands in the middle of a tall frame, about three quarters of its width,
+  with the same bare light ground above and below
+
+  NEVER DRAW IN THIS PICTURE: more than five objects, ball, door
+
+  RATIO: 9:16
+model: codex image_gen
+ratio: 9:16
+aiGenerated: true
+approvedBy: null

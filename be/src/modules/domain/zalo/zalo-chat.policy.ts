@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { ZaloConversation, ZaloMessage } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloUserId } from "./zalo-secret.policy"
@@ -11,7 +11,7 @@ export const conversationOf = (context: SimulationContext<ZaloStore>, profileId:
     if (found) return found
     const opened: ZaloConversation = {
         profileId,
-        userId: zaloUserId("oa", profileId),
+        userId: zaloUserId("oa", profileId, context.shop.id),
         following: false,
         lastCustomerAt: null,
         messages: [],
@@ -21,7 +21,10 @@ export const conversationOf = (context: SimulationContext<ZaloStore>, profileId:
 }
 
 /** What a new message holds. */
-export type ZaloDraft = Pick<ZaloMessage, "from" | "kind" | "text" | "url" | "fileName" | "location">
+export type ZaloDraft = Pick<
+    ZaloMessage,
+    "from" | "kind" | "text" | "url" | "fileName" | "location" | "title" | "buttons" | "hidden" | "answeredAt"
+>
 
 /** Adds a message at the end of a chat; its `deliveryId` comes from the notice it causes. */
 export const addMessage = (
@@ -31,6 +34,7 @@ export const addMessage = (
     announce: (message: ZaloMessage) => string | null,
 ): ZaloMessage => {
     const message: ZaloMessage = {
+        buttons: [],
         ...draft,
         id: context.randomHex(ID_HEX),
         at: context.now().toISOString(),

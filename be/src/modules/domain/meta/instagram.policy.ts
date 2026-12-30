@@ -1,4 +1,4 @@
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import { badParameter, graphError } from "./errors.policy"
 import { MetaErrorCode } from "./errors/meta.error"
 import type { GraphCall, GraphNode } from "./graph.contracts"
@@ -20,6 +20,7 @@ const mediaOf = (state: MetaState, page: MetaPage): Array<MetaPost> =>
 export const readAccount = (call: GraphCall, page: MetaPage): object => {
     requirePage(call, page, "instagram_basic")
     const media = () => ({ nodes: mediaOf(call.context.state, page).map((post) => postNode(call, post)) })
+    const { logo = null, description = "" } = call.context.place ?? {}
     const node: GraphNode = {
         id: page.instagramId,
         fields: {
@@ -28,7 +29,8 @@ export const readAccount = (call: GraphCall, page: MetaPage): object => {
             name: page.name,
             followers_count: page.followers,
             media_count: mediaOf(call.context.state, page).length,
-            profile_picture_url: mediaUrl(call.context, "avatar-teal"),
+            biography: description === "" ? undefined : description,
+            profile_picture_url: logo === null ? mediaUrl(call.context, "avatar-teal") : call.context.pictureUrl(logo),
         },
         edges: { media },
         defaults: [],

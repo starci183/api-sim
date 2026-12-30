@@ -1,0 +1,31 @@
+schema: 2
+kind: block
+title: Thanh bên
+area: frame
+source: fe/apps/web/src/components/blocks/SiteNavigation
+at: /overview
+purpose: Người tích hợp đi giữa các nơi của công cụ trên màn hình rộng, và thu thanh lại khi cần chỗ.
+parts:
+  places:
+    title: Tổng quan và Nhật ký, rồi các hãng theo nhóm
+    actions: [Mở một nơi, Thu nhỏ menu, Mở rộng menu]
+    component: Sidebar
+    pick: "sidebar.choose.places:sidebar"
+  connect:
+    title: Kết nối AI, nơi cuối của thanh
+    was: [person]
+    actions: [Mở Kết nối AI]
+    component: Sidebar
+    pick: "sidebar.choose.places:sidebar"
+shapes:
+  open:
+    title: Thanh bên
+    has: [places, connect]
+    loading: false
+    widths: [1440]
+    covers: [mở rộng, "thu nhỏ, chỉ còn biểu tượng"]
+considered:
+  - option: Năm hãng trong một danh sách không chia nhóm
+    chosen: false
+    why: Số hãng còn tăng, một danh sách dài thì khó tìm
+review: null

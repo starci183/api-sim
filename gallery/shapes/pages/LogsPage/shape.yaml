@@ -1,18 +1,18 @@
 schema: 2
 kind: page
 title: Nhật ký
-area: log
+area: logs
 source: fe/apps/web/src/features/pages/LogsPage
 at: /logs
-purpose: Người tích hợp xem mọi lời gọi và webhook của tất cả hãng.
+purpose: Người tích hợp tìm một lần gọi hay một webhook và hiểu vì sao nó hỏng.
 parts:
   log:
-    title: Nhật ký có bộ lọc
+    title: Bảng nhật ký
     place: open
     answer: Các lời gọi gần nhất
-    component: Disclosure
-    pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    component: DataTable
+    pick: list-table.choose.role:table
+    why: Đọc các lời gọi là lý do người dùng mở trang này
 shapes:
   ready:
     title: Trang

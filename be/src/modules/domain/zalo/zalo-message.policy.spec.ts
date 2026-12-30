@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { zaloUserId } from "./zalo-secret.policy"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
@@ -39,7 +40,7 @@ const signedIn = (sim: SimulationHarness) => {
     return { access_token: "access-a" }
 }
 
-const USER = zaloUserId("oa", "p-an")
+const USER = zaloUserId("oa", "p-an", "tiem-mau")
 
 const say = (sim: SimulationHarness, message: object, userId = USER) =>
     sim.call("POST", "/v3.0/oa/message/cs", {
@@ -62,6 +63,8 @@ const uploaded = (sim: SimulationHarness) => {
         ],
     })
 }
+
+afterEach(stopSimulations)
 
 describe("a Zalo consultation message", () => {
     it("adds the text to the chat and counts the free replies down", async () => {
@@ -161,7 +164,7 @@ describe("the consultation window", () => {
     it("tells a follower who never wrote apart from one who does not follow", async () => {
         const sim = await build()
         await sim.act("follow", { profileId: "p-binh", following: false })
-        const userId = zaloUserId("oa", "p-binh")
+        const userId = zaloUserId("oa", "p-binh", "tiem-mau")
 
         const stranger = await say(sim, { text: "x" }, userId)
         Object.assign(Object(at(sim.state, "conversations", 1)), { following: true })

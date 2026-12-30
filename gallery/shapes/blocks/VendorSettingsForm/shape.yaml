@@ -1,21 +1,31 @@
 schema: 2
 kind: block
-title: Cài đặt hãng
-area: vendors
+title: Cấu hình của hãng
+area: vendor
 source: fe/apps/web/src/components/blocks/VendorSettingsForm
-at: /sepay
-purpose: Người tích hợp đặt địa chỉ webhook và chép khoá thử.
+at: /sepay?tab=webhook
+purpose: Người tích hợp đặt nơi nhận webhook và chép khoá thử vào app của mình.
 parts:
-  fields:
-    title: Các ô cài đặt
-    actions: [Hiện, Chép, Lưu]
+  webhook:
+    title: Webhook gửi về app
+    was: [fields]
+    actions: [Hiện khoá, Chép khoá]
     component: Form
-    pick: none
-    why: Chưa tra bảng chọn thành phần cho phần này
+    pick: "entry-frame.choose.role:ordinary"
+  api:
+    title: App gọi API của hãng
+    actions: [Hiện khoá, Chép khoá]
+    component: Form
+    pick: "entry-frame.choose.role:ordinary"
+  save:
+    title: Lưu cấu hình
+    actions: [Lưu cấu hình]
+    component: Button
+    pick: "button.choose.role:text"
 shapes:
   ready:
     title: Đã đọc
-    has: [fields]
+    has: [webhook, api, save]
     loading: true
 considered: []
 review: null

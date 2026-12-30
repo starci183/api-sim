@@ -1,0 +1,51 @@
+schema: 2
+kind: block
+title: Tình huống mẫu
+area: vendor
+source: fe/apps/web/src/components/blocks/DemoStories
+at: /zalo/preview
+purpose: Bấm một lần là thấy một việc có thật chạy ở hãng, từng bước, và biết app của mình làm được bước nào.
+parts:
+  list:
+    title: Các tình huống của hãng, và những tình huống qua nhiều hãng có đi qua hãng này
+    actions: [Chạy một tình huống]
+    component: Section
+    pick: ["list-table.choose.role:list", "button.choose.role:icon"]
+  speed:
+    title: Tốc độ 1x hoặc 3x
+    actions: [Chọn tốc độ]
+    component: Tabs
+    pick: "tabs.choose.role:switch"
+  run:
+    title: Tình huống đang chạy, từng bước với thời gian hoặc lý do
+    actions: [Dừng, Chạy lại, Về danh sách]
+    component: Stepper
+    pick: "state.choose.progress:process"
+shapes:
+  list:
+    title: Danh sách của một hãng
+    has: [speed, list]
+    leads: list
+    loading: true
+  playing:
+    title: Đang chạy
+    has: [run]
+    loading: false
+    covers: [chưa nối app, app trả lỗi, đã dừng, đã chạy xong]
+  all:
+    title: Mọi tình huống, chia theo hãng
+    at: /preview
+    has: [run, speed, list]
+    leads: list
+    loading: true
+considered:
+  - option: Timeline cho các bước
+    chosen: false
+    why: Timeline kể việc đã xảy ra; ở đây các bước sau đã biết trước và người xem cần thấy còn bao nhiêu
+  - option: Danh sách vẫn đứng dưới lần đang chạy ở trang một hãng
+    chosen: false
+    why: Mỗi cửa hàng chỉ chạy một tình huống một lúc, danh sách lúc đó không bấm được mà chiếm chỗ
+  - option: Lần đang chạy đứng đúng chỗ danh sách, dưới App nhận và gửi
+    chosen: false
+    why: Mỗi webhook tới lại đẩy các bước xuống khỏi màn hình, người xem mất chỗ đang theo dõi
+review: null

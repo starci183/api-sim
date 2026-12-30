@@ -3,13 +3,14 @@ import type {
     SimulationRequest,
     SimulationResponse,
     SimulationRoute,
-} from "@modules/platform/simulation"
+} from "@modules/platform/simulation-vendor"
 import type { ZaloConversation } from "./zalo.contracts"
 import type { ZaloStore } from "./zalo-store.contracts"
 import { zaloError, zaloOk } from "./zalo-answer.policy"
 import { jsonOf } from "./zalo-body.policy"
 import { addMessage, type ZaloDraft } from "./zalo-chat.policy"
 import { messageEvent } from "./zalo-event.policy"
+import { infoRequest, textWithButtons } from "./zalo-interactive.policy"
 import { zaloRoute } from "./zalo-route.policy"
 import { fileUrl } from "./zalo-upload.policy"
 import { zaloSendSchema, type ZaloContentBody } from "./zalo.schema"
@@ -43,7 +44,12 @@ const outgoing = (context: SimulationContext<ZaloStore>, content: ZaloContentBod
     const { text, attachment } = content
     if ((text?.length ?? 0) > TEXT_LIMIT) return zaloError(-210, "Parameter exceeds allowable limit")
     if (!attachment) return text ? { ...plain, text } : zaloError(-201, "message is invalid!")
-    if (attachment.type === "template" && attachment.payload.template_type === "media") return media(context, content)
+    if (attachment.type === "template") {
+        const { template_type: template, buttons } = attachment.payload
+        if (template === "media") return media(context, content)
+        if (template === "request_user_info") return infoRequest(content)
+        if (template === undefined && buttons !== undefined) return textWithButtons(context, content)
+    }
     if (attachment.type !== "file") return zaloError(-233, "message type is invalid or not support")
     const id = attachment.payload.token ?? ""
     const file = context.state.uploads.find((upload) => upload.id === id && upload.kind === "file")

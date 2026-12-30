@@ -1,0 +1,20 @@
+schema: 2
+kind: overlay
+title: Lưu ra tệp
+area: frame
+source: fe/apps/web/src/features/overlays/ShopSaveDialog
+at: /overview
+purpose: Người dùng tải mọi cửa hàng và dữ liệu mẫu về một tệp để dùng lại hoặc gửi cho đồng nghiệp.
+parts:
+  keys:
+    title: Có kèm khoá hay không
+    actions: [Bật hoặc tắt, Lưu]
+    component: Switch
+    pick: "dialog-drawer.choose.role:short"
+shapes:
+  keys:
+    title: Đang mở
+    has: [keys]
+    loading: false
+considered: []
+review: null

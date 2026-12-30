@@ -19,6 +19,10 @@ export class SetRetrySpeedHandler extends ICQRSHandler<SetRetrySpeedCommand, Sim
     }
 
     protected override process(command: SetRetrySpeedCommand): Promise<SimulationVendorView> {
-        return this.setup.retrySpeed(command.params.request.vendor, command.params.request.speed)
+        return this.setup.retrySpeed(
+            command.params.request.vendor,
+            command.params.request.speed,
+            command.params.request.choice,
+        )
     }
 }

@@ -1,7 +1,7 @@
 import { Test } from "@nestjs/testing"
 import { createHmac } from "node:crypto"
 import { mock } from "@starci/jest-preset"
-import type { SimulationContext } from "@modules/platform/simulation"
+import type { SimulationContext } from "@modules/platform/simulation-vendor"
 import type { GoogleState } from "./google.contracts"
 import { googleSubject } from "./google-secret.policy"
 import { googleClaims, googleIdToken } from "./google-id-token.policy"

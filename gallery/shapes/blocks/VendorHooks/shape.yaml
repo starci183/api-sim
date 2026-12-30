@@ -1,0 +1,27 @@
+schema: 2
+kind: block
+title: Địa chỉ app đã đăng ký
+area: vendor
+source: fe/apps/web/src/components/blocks/VendorHooks
+at: /kiotviet
+purpose: Người tích hợp thấy app đã đăng ký những địa chỉ webhook nào bằng lời gọi API, và hãng còn gửi tới đó không.
+parts:
+  hooks:
+    title: Loại báo, địa chỉ và còn gửi hay đã dừng
+    component: Section
+    pick: "list-table.choose.role:list"
+  none:
+    title: App chưa đăng ký địa chỉ nào
+    component: EmptyNotice
+    pick: "empty-state.choose.cause:empty"
+shapes:
+  registered:
+    title: Có đăng ký
+    has: [hooks]
+    loading: true
+  none:
+    title: Chưa đăng ký
+    has: [none]
+    loading: false
+considered: []
+review: null

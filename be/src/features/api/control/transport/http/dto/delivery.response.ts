@@ -7,6 +7,8 @@ export class DeliveryResponse {
     @ApiProperty() readonly id!: string
     /** The vendor. */
     @ApiProperty() readonly vendor!: string
+    /** The shop it is about. */
+    @ApiProperty() readonly shop!: string
     /** The event name. */
     @ApiProperty() readonly type!: string
     /** Where it goes. */
@@ -20,4 +22,6 @@ export class DeliveryResponse {
     @ApiProperty({ oneOf: [{ type: "string" }, { type: "null" }] }) readonly nextAttemptAt!: string | null
     /** Whether the vendor publishes its retry schedule. */
     @ApiProperty() readonly scheduleIsPublished!: boolean
+    /** Retries still to come, the planned one included; 0 once delivered or failed. */
+    @ApiProperty({ minimum: 0 }) readonly retriesLeft!: number
 }

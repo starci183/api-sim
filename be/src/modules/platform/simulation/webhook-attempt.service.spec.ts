@@ -1,6 +1,11 @@
 import { Test } from "@nestjs/testing"
 import { FakeClock, mock } from "@starci/jest-preset"
-import { simulationVendor, storedDelivery, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import {
+    withOneShop,
+    simulationVendor,
+    storedDelivery,
+    vendorRecord,
+} from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { HttpError, HttpErrorCode, RAW_SENDER, type RawSender } from "@modules/platform/http"
 import { LOGGER, type Logger } from "@modules/platform/logging"
@@ -17,6 +22,7 @@ const build = async () => {
     const address = mock<WebhookAddressService>()
     const registry = mock<VendorRegistryService>()
     const store = mock<SimulationStoreService>()
+    withOneShop(store)
     const log = mock<SimulationLogService>()
     const logger = mock<Logger>()
     address.check.mockResolvedValue({ ok: true, address: "127.0.0.1" })
@@ -58,6 +64,7 @@ describe("WebhookAttempt", () => {
             address: "127.0.0.1",
         })
         expect(tried).toEqual({
+            receipt: { status: 200, body: "ok" },
             verdict: { ok: true },
             attempt: { number: 1, at: NOW, status: 200, durationMs: 0, failure: null, responseBody: "ok" },
         })
@@ -67,14 +74,15 @@ describe("WebhookAttempt", () => {
     it("tells the signer which try it is: a retry counts, a second copy does not", async () => {
         const seen: Array<number> = []
         const vendor = simulationVendor()
+        const { webhook } = vendor
         const { subject, registry } = await build()
         registry.get.mockReturnValue({
             ...vendor,
-            webhook: {
-                ...vendor.webhook,
+            webhook: webhook && {
+                ...webhook,
                 sign: (input) => {
                     seen.push(input.attempt)
-                    return vendor.webhook.sign(input)
+                    return webhook.sign(input)
                 },
             },
         })
@@ -93,7 +101,7 @@ describe("WebhookAttempt", () => {
         const tried = await subject.send(storedDelivery())
 
         expect(sender.send).not.toHaveBeenCalled()
-        expect(tried.verdict).toEqual({ ok: false, failure: "refused", retry: false })
+        expect(tried).toMatchObject({ verdict: { ok: false, failure: "refused", retry: false }, receipt: null })
     })
 
     it.each([
@@ -107,7 +115,9 @@ describe("WebhookAttempt", () => {
 
         expect(tried.verdict).toEqual({ ok: false, failure, retry: true })
     })
+})
 
+describe("WebhookAttempt with a broken vendor", () => {
     it("logs a signer that throws and gives the delivery up", async () => {
         const { subject, sender, logger } = await build()
         const failure = new Error("bad vendor")

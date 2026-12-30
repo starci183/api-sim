@@ -19,6 +19,10 @@ export class SetAppHandler extends ICQRSHandler<SetAppCommand, SimulationVendorV
     }
 
     protected override process(command: SetAppCommand): Promise<SimulationVendorView> {
-        return this.setup.app(command.params.request.vendor, command.params.request.change)
+        return this.setup.app(
+            command.params.request.vendor,
+            command.params.request.change,
+            command.params.request.choice,
+        )
     }
 }

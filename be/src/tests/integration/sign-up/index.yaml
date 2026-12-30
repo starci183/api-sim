@@ -1,0 +1,15 @@
+version: 1
+purpose: An account made with the address of another person, on a real database.
+specs:
+  account-takeover.integration-spec.ts:
+    rerunWhen:
+      - Sign-up, the Google sign-in or the linking of an identity changes.
+    addWhen:
+      - Another verified identity can take an account back.
+    scenarios:
+      - when: The owner of the address comes in with Google after a stranger signed up with it.
+        expect: The stranger keeps no password, name, session or key.
+      - when: The address is not listed.
+        expect: Refused before anything is written.
+      - when: The sessions cannot be ended.
+        expect: Nothing changes at all.

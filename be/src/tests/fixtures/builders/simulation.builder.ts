@@ -1,12 +1,8 @@
-import { builder } from "@starci/jest-preset"
-import type {
-    SimulationOptions,
-    SimulationVendor,
-    SimulationLogEntry,
-    SimulationStoreService,
-} from "@modules/platform/simulation"
+import { builder, type mock } from "@starci/jest-preset"
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import type { SimulationOptions, SimulationLogEntry, SimulationStoreService } from "@modules/platform/simulation"
 
-type LogDraft = Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "responseBody"> & {
+type LogDraft = Omit<SimulationLogEntry, "id" | "sequence" | "at" | "requestBody" | "responseBody"> & {
     readonly requestBody: string | Buffer
     readonly responseBody: string | Buffer
 }
@@ -14,6 +10,47 @@ type LogDraft = Omit<SimulationLogEntry, "sequence" | "at" | "requestBody" | "re
 type StoredDelivery = ReturnType<SimulationStoreService["vendor"]>["deliveries"][number]
 
 type VendorRecord = ReturnType<SimulationStoreService["vendor"]>
+
+type SimulationShop = ReturnType<SimulationStoreService["shop"]>
+
+type ShopVendorAccount = SimulationShop["places"][string]
+
+const account: ShopVendorAccount = {
+    name: "Sample shop",
+    logo: null,
+    cover: null,
+    kind: "",
+    description: "",
+    greeting: "",
+    phone: "",
+    address: "",
+    followers: 0,
+    verified: false,
+    fields: {},
+}
+
+const BUILT_IN_SHOP: SimulationShop = {
+    id: "tiem-mau",
+    name: "Sample shop",
+    places: {},
+    bankAccounts: [{ id: "1", bank: "ACB", number: "0000111122", holder: "SAMPLE", connection: "", balance: 0 }],
+}
+
+/** What a shop shows at one vendor when nobody has set it up there, with what is given instead. */
+export const samplePlace = (overrides: Partial<ShopVendorAccount> = {}): ShopVendorAccount => ({
+    ...account,
+    ...overrides,
+})
+
+/** What a vendor is seeded with for the built-in shop, with other bank accounts if they are given. */
+export const sampleOpening = (
+    bankAccounts: SimulationShop["bankAccounts"] = BUILT_IN_SHOP.bankAccounts,
+): Parameters<SimulationVendor["seed"]>[1] => ({
+    shop: { ...BUILT_IN_SHOP, bankAccounts },
+    place: null,
+    part: "",
+    content: "sample",
+})
 
 /** A kit builder of `T`. */
 type Build<T> = (overrides?: Partial<T>) => T
@@ -47,11 +84,49 @@ export const simulationVendor: Build<SimulationVendor> = builder<SimulationVendo
     routes: [],
     actions: [],
     seed: (now) => ({ seededAt: now.toISOString(), items: [] }),
+    owns: () => true,
     serverError: () => ({ status: 500, json: { error: "server" } }),
     expiredToken: () => ({ status: 401, json: { error: "expired" } }),
     notFound: () => ({ status: 404, json: { error: "unknown" } }),
     expireTokens: () => true,
 })
+
+/** The account a shop has at a vendor that knows it by a property id and by a code made from the shop's id. */
+export const SAMPLE_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
+    shows: ["logo", "address"],
+    fields: [
+        {
+            key: "propertyId",
+            pattern: /^\d{6}$/,
+            refusal: "The property id must have 6 digits.",
+            initial: "100001",
+            initialElsewhere: { prefix: "2", digits: 5 },
+            identity: true,
+        },
+        {
+            key: "code",
+            pattern: /^[a-z0-9-]{1,40}$/,
+            refusal: "The code must have small letters, digits or dashes.",
+            initial: "sample-code",
+            initialElsewhere: (shopId) => `code-${shopId}`,
+        },
+    ],
+    sample: { address: "1 Sample Street" },
+}
+
+/** An account with a secret somebody types in besides. */
+export const SECRET_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
+    ...SAMPLE_ACCOUNT,
+    fields: [
+        ...SAMPLE_ACCOUNT.fields,
+        {
+            key: "apiKeySecret",
+            pattern: /^[A-Za-z0-9+/=-]{8,64}$/,
+            refusal: "The API key secret must have 8 to 64 letters or digits.",
+            secret: true,
+        },
+    ],
+}
 
 /** Options of an engine that keeps nothing on disk and takes free ports. */
 export const simulationOptionsBase: SimulationOptions = {
@@ -81,10 +156,23 @@ export const vendorRecord = (overrides: Partial<VendorRecord> = {}): VendorRecor
     ...overrides,
 })
 
+/** Makes a mocked store hold the built-in shop alone, which has one connection at every vendor. */
+export const withOneShop = (store: ReturnType<typeof mock<SimulationStoreService>>): void => {
+    store.shops.mockReturnValue([BUILT_IN_SHOP])
+    store.shop.mockReturnValue(BUILT_IN_SHOP)
+    store.connection.mockReturnValue(BUILT_IN_SHOP.id)
+    store.connections.mockReturnValue([BUILT_IN_SHOP.id])
+    store.has.mockReturnValue(true)
+    store.place.mockReturnValue(null)
+    store.secretsOf.mockReturnValue({})
+    store.secretValues.mockReturnValue([])
+}
+
 /** A delivery that was not tried yet. */
 export const storedDelivery = (overrides: Partial<StoredDelivery> = {}): StoredDelivery => ({
     id: "dlv_1",
     vendor: "sample",
+    connection: "tiem-mau",
     type: "thing.made",
     url: "http://127.0.0.1:3000/hook",
     state: "sending",
@@ -100,6 +188,7 @@ export const storedDelivery = (overrides: Partial<StoredDelivery> = {}): StoredD
 /** A log line before masking. */
 export const logDraft: Build<LogDraft> = builder<LogDraft>({
     vendor: "sample",
+    shop: "tiem-mau",
     kind: "api",
     method: "GET",
     target: "/",

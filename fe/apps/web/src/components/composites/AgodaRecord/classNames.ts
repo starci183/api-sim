@@ -1,0 +1,21 @@
+/** The parts of a record and of a conversation, painted by the sheet of the app. */
+export const AGODA_RECORD = {
+    app: "agoda-app",
+    body: "agoda-app__body",
+    cards: "agoda-app__cards",
+    status: "agoda-app__status",
+    name: "agoda-app__name",
+    grey: "agoda-app__grey",
+    actions: "agoda-app__actions",
+    outline: "agoda-app__outline",
+    pending: "agoda-app__pending",
+    group: "agoda-app__group",
+    pair: "agoda-app__pair",
+    veil: "agoda-app__veil",
+    sheet: "agoda-app__sheet",
+    main: "agoda-app__main",
+    thread: "agoda-app__thread",
+    turns: "agoda-app__turns",
+    turn: "agoda-app__turn",
+    bubble: "agoda-app__bubble",
+} as const

@@ -1,17 +1,16 @@
-import { Page, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { ProfileChooser } from "@/components/blocks/ProfileChooser"
-import type { VendorSignInScreen } from "@/modules/workspace"
+import { ConsentCard } from "@/components/blocks/ConsentCard"
+
+/** What the page is handed. */
+export interface MetaLoginPageView {
+    /** The `?request=` of the address; an empty string when it has none. */
+    readonly requestId: string
+}
 
 /** Props for {@link MetaLoginPageBase}. */
-export type MetaLoginPageBaseProps = { readonly props: VendorSignInScreen }
+export type MetaLoginPageBaseProps = { readonly props: MetaLoginPageView }
 
-/** The plain frame of this vendor's sign-in screen: a profile is chosen first, and the window goes under it. */
+/** This vendor's permission page: the card is the whole page. */
 export const MetaLoginPageBase = ({ props }: MetaLoginPageBaseProps): ReactElement => (
-    <Page header={{ title: props.title, breadcrumbs: "root" }} measure="narrow">
-        <Stack gap="section">
-            <Text tone="muted">{props.requestLine}</Text>
-            <ProfileChooser isSignIn />
-        </Stack>
-    </Page>
+    <ConsentCard vendor="meta" requestId={props.requestId} />
 )

@@ -4,8 +4,12 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { TIKTOK_VENDOR } from "./tiktok-vendor.policy"
+
+/** The name of the built-in shop, not that of the played person who signs in. */
+const SHOP_NAME: unknown = expect.stringMatching(/^Ti.m M.u$/)
 
 const SUBJECT: unique symbol = Symbol("tiktok.vendor.policy")
 
@@ -46,6 +50,8 @@ const connect = async (sim: SimulationHarness, scope: string, profileId = "p-an"
 /** The headers of a signed-in call. */
 const bearer = (token: unknown) => ({ authorization: `Bearer ${String(at(token, "access_token"))}` })
 
+afterEach(stopSimulations)
+
 describe("the display API", () => {
     it("gives the fields asked for, within the scopes allowed", async () => {
         const sim = await build()
@@ -58,7 +64,7 @@ describe("the display API", () => {
         const videos = await sim.call("POST", "/v2/video/list/?fields=id", { headers: bearer(token), json: {} })
 
         expect(basic.json).toMatchObject({
-            data: { user: { open_id: at(token, "open_id"), display_name: "Nguyen Thi An" } },
+            data: { user: { open_id: at(token, "open_id"), display_name: SHOP_NAME } },
             error: { code: "ok", message: "" },
         })
         expect([beyond.status, beyond.json]).toMatchObject([401, { error: { code: "scope_not_authorized" } }])

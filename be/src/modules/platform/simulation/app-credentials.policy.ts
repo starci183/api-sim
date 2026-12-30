@@ -1,4 +1,4 @@
-import type { SimulationSettingField } from "./simulation.contracts"
+import type { SimulationSettingField } from "@modules/platform/simulation-vendor"
 
 /** One half of a vendor's app credential pair: the setting that holds it and how its generated test value starts. */
 export interface AppCredentialName {
@@ -16,6 +16,6 @@ export const appCredentialSettings = (
     id: AppCredentialName,
     secret: AppCredentialName,
 ): ReadonlyArray<SimulationSettingField> => [
-    { key: id.key, kind: "text", initial: { prefix: id.prefix, hex: 16 } },
+    { key: id.key, kind: "text", identity: true, initial: { prefix: id.prefix, hex: 16 } },
     { key: secret.key, kind: "secret", initial: { prefix: secret.prefix, hex: 32 } },
 ]

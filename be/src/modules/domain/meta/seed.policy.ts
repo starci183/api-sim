@@ -1,7 +1,17 @@
+import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { numericId, scopedIdOf } from "./ids.policy"
-import type { MetaComment, MetaConversation, MetaPost, MetaState } from "./meta.contracts"
-import { SEED_CHATS, SEED_FORM, SEED_PAGE, SEED_POSTS, type SeedChat, type SeedPost } from "./seed.templates"
+import type { MetaAttachment, MetaComment, MetaConversation, MetaPage, MetaPost, MetaState } from "./meta.contracts"
+import { SEED_CHATS, SEED_PAGE, SEED_POSTS, type SeedChat, type SeedPost } from "./seed.templates"
+import { formOfShop, pageOfShop } from "./shop-page.policy"
 import { ALL_SCOPES, READY_STATE_ENTRY } from "./tokens.policy"
+
+type Opening = Parameters<SimulationVendor["seed"]>[1]
+
+type Content = Exclude<Opening["content"], "sample">
+
+type OldConversation = Content["conversations"][number]
+
+type OldPost = Content["posts"][number]
 
 const MINUTE = 60_000
 
@@ -64,28 +74,111 @@ const post = (now: Date, source: SeedPost, index: number): MetaPost => {
     }
 }
 
-/** The sample data of a fresh simulator; no webhook field is subscribed yet, as at a new app. */
-export const metaSeed = (now: Date): MetaState => ({
-    pages: [{ ...SEED_PAGE, subscribedFields: [] }],
-    conversations: SEED_CHATS.map((chat, index) => conversation(now, chat, index)),
-    posts: SEED_POSTS.map((source, index) => post(now, source, index)),
-    containers: [],
-    media: [],
-    uploads: [],
-    leadForms: [{ ...SEED_FORM, pageId: SEED_PAGE.id }],
-    leads: [],
-    signInRequests: [],
-    codes: [],
-    tokens: [
-        {
-            token: READY_STATE_ENTRY,
-            kind: "page",
-            profileId: null,
-            pageIds: [SEED_PAGE.id],
-            scopes: ALL_SCOPES,
-            expiresAt: null,
-            valid: true,
-        },
-    ],
-    webhookVerified: null,
-})
+const oldPicture = (picture: string | null): Array<MetaAttachment> =>
+    picture === null ? [] : [{ type: "image", url: picture }]
+
+/** An old conversation of a loaded file; the customer has read what the Page wrote. */
+const oldConversation = (page: MetaPage, chat: OldConversation): MetaConversation => {
+    const platform = chat.on === "instagram" ? "instagram" : "messenger"
+    const messages = chat.messages.map((message, order) => ({
+        id: `${platform === "instagram" ? "aWdf" : "m_"}old${numericId(page.id, platform, chat.personId, String(order))}`,
+        from: message.from === "customer" ? ("customer" as const) : ("page" as const),
+        text: message.text === "" ? null : message.text,
+        attachments: oldPicture(message.picture),
+        at: message.at,
+        deliveredAt: message.from === "customer" ? null : message.at,
+        readAt: message.from === "customer" ? null : message.at,
+        commentId: null,
+        deliveryId: null,
+    }))
+    return {
+        id: `t_${numericId("conversation", page.id, platform, chat.personId)}`,
+        platform,
+        pageId: page.id,
+        profileId: chat.personId,
+        scopedId: scopedIdOf(platform, page.id, chat.personId),
+        lastCustomerAt: messages.findLast((message) => message.from === "customer")?.at ?? null,
+        blocked: false,
+        messages,
+    }
+}
+
+/** An old post of a loaded file with its comments and their answers. */
+const oldPost = (page: MetaPage, source: OldPost, index: number): MetaPost => {
+    const instagram = source.on === "instagram"
+    const serial = numericId("old-post", page.id, String(index))
+    const id = instagram ? `17${serial}` : `${page.id}_${serial}`
+    const commentOf = (
+        { personId, text, at }: OldPost["comments"][number],
+        place: string,
+        parentId: string | null,
+    ): MetaComment => {
+        const own = numericId("old-comment", id, place)
+        const commentId = instagram ? `18${own}` : `${serial}_${own}`
+        return { id: commentId, parentId, profileId: personId, message: text, hidden: false, at, editedAt: null }
+    }
+    const comments = source.comments.flatMap((old, order) => {
+        const comment = commentOf(old, String(order), null)
+        const replies = old.replies.map((reply, below) => commentOf(reply, `${order}.${below}`, comment.id))
+        return [comment, ...replies]
+    })
+    return {
+        id,
+        platform: instagram ? "instagram" : "messenger",
+        pageId: page.id,
+        message: source.text,
+        attachments: oldPicture(source.picture),
+        status: "published",
+        scheduledFor: null,
+        at: source.at,
+        madeByApp: false,
+        likes: source.likes,
+        comments,
+    }
+}
+
+/** The chats and posts a shop starts with, the newest post first. */
+const contentOf = (
+    now: Date,
+    page: MetaPage,
+    content: Opening["content"],
+): Pick<MetaState, "conversations" | "posts"> =>
+    content === "sample"
+        ? {
+              conversations: SEED_CHATS.map((chat, index) => conversation(now, chat, index)),
+              posts: SEED_POSTS.map((source, index) => post(now, source, index)),
+          }
+        : {
+              conversations: content.conversations
+                  .filter(({ on }) => on === "facebook" || on === "instagram")
+                  .map((chat) => oldConversation(page, chat)),
+              posts: content.posts.map((source, index) => oldPost(page, source, index)).reverse(),
+          }
+
+/** The data a shop starts with: one Page with Instagram. No webhook field is subscribed yet, as at a new app. */
+export const metaSeed = (now: Date, { shop, place, content }: Opening): MetaState => {
+    const page = pageOfShop(shop, place)
+    return {
+        pages: [page],
+        ...contentOf(now, page, content),
+        containers: [],
+        media: [],
+        uploads: [],
+        leadForms: [formOfShop(shop, page)],
+        leads: [],
+        signInRequests: [],
+        codes: [],
+        tokens: [
+            {
+                token: READY_STATE_ENTRY,
+                kind: "page",
+                profileId: null,
+                pageIds: [page.id],
+                scopes: ALL_SCOPES,
+                expiresAt: null,
+                valid: true,
+            },
+        ],
+        webhookVerified: null,
+    }
+}

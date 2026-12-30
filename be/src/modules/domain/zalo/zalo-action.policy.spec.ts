@@ -4,6 +4,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
 
@@ -42,6 +43,8 @@ const opened = (sim: SimulationHarness, state: string | null = "s1") => {
 
 const back = (result: unknown) => new URL(String(at(result, "redirectTo")))
 
+afterEach(stopSimulations)
+
 describe("answering the permission page", () => {
     it("hands out a code good for ten minutes and closes the page", async () => {
         const sim = await build()
@@ -61,7 +64,7 @@ describe("answering the permission page", () => {
             { code, codeChallenge: "challenge-1", expiresAt: "2026-01-15T03:10:00.000Z" },
         ])
         await expect(sim.act("sign-in", { requestId: "req-1", allow: true })).rejects.toMatchObject({
-            code: "ZALO_INPUT_INVALID",
+            code: "ZALO_PAGE_CLOSED",
             params: { message: "This permission page is no longer open." },
         })
         await sim.close()
@@ -100,7 +103,7 @@ describe("the customer writing", () => {
         await expect(sim.act("messages", { profileId: "nobody", text: "x" })).rejects.toMatchObject({
             params: { message: "There is no such profile." },
         })
-        await expect(sim.act("follow", { profileId: "nobody" })).rejects.toMatchObject({ code: "ZALO_INPUT_INVALID" })
+        await expect(sim.act("follow", { profileId: "nobody" })).rejects.toMatchObject({ code: "ZALO_PROFILE_MISSING" })
         expect(at(sim.state, "conversations")).toHaveLength(1)
         await sim.close()
     })

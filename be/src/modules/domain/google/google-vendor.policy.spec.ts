@@ -5,6 +5,7 @@ import {
     createSimulationHarness,
     simulationProviders,
     type SimulationHarness,
+    stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
 import { GOOGLE_MESSAGES } from "./messages/google.messages"
@@ -98,6 +99,8 @@ const event = (summary: string, hour = "10") => ({
     end: { dateTime: `2026-02-01T${hour}:30:00+07:00` },
 })
 
+afterEach(stopSimulations)
+
 describe("Google as an app uses it", () => {
     it("signs in with PKCE, books an event, and hears it through a watch", async () => {
         const sim = await build()
@@ -178,10 +181,10 @@ describe("Google as the person at the screen", () => {
         expect(sim.received).toHaveLength(7)
         const eventId = at(made.result, "id")
         await expect(sim.act("events", { calendarId, eventId, summary: "Back" })).rejects.toMatchObject({
-            code: "GOOGLE_INPUT_INVALID",
+            code: "GOOGLE_EVENT_MISSING",
         })
         await expect(sim.act("files-delete", { fileId: "nothing" })).rejects.toMatchObject({
-            code: "GOOGLE_INPUT_INVALID",
+            code: "GOOGLE_FILE_MISSING",
         })
         await sim.close()
     })

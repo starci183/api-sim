@@ -2,7 +2,8 @@ import { Injectable } from "@nestjs/common"
 import { InjectClock, type Clock } from "@modules/platform/clock"
 import { HttpError, HttpErrorCode, InjectRawSender, type RawSender } from "@modules/platform/http"
 import { InjectLogger, type Logger } from "@modules/platform/logging"
-import type { SimulationFailure, SimulationReceipt } from "./simulation.contracts"
+import { shopOfConnection } from "./connection.policy"
+import type { SimulationFailure, SimulationReceipt } from "@modules/platform/simulation-vendor"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationLogEvent } from "./simulation.log-events"
 import { SimulationStoreService } from "./simulation-store.service"
@@ -30,22 +31,29 @@ export class WebhookProbeService {
     ) {}
 
     /** The app's answer, or null when no address is set, it is refused or it cannot be reached. */
-    async probe(vendorId: string, query: Readonly<Record<string, string>>): Promise<SimulationReceipt | null> {
-        const { webhookUrl } = this.store.vendor(vendorId).settings
-        if (!webhookUrl) return null
+    async probe(
+        vendorId: string,
+        query: Readonly<Record<string, string>>,
+        connection: string = this.store.connection(vendorId),
+    ): Promise<SimulationReceipt | null> {
+        const { settings, mode } = this.store.vendor(vendorId, connection)
+        const { webhookUrl } = settings
+        const { webhook } = this.registry.get(vendorId)
+        if (!webhookUrl || !webhook) return null
         const started = this.clock.now()
         const url = new URL(webhookUrl)
         for (const [name, value] of Object.entries(query)) url.searchParams.append(name, value)
         const target = url.toString()
-        const { receipt, failure, responseBody } = await this.exchange(vendorId, target)
+        const { receipt, failure, responseBody } = await this.exchange(vendorId, target, webhook.timeoutMs)
         this.log.add({
             vendor: vendorId,
+            shop: shopOfConnection(connection),
             kind: "webhook",
             method: "GET",
             target,
             status: receipt?.status ?? null,
             durationMs: this.clock.now().getTime() - started.getTime(),
-            mode: this.store.vendor(vendorId).mode.mode,
+            mode: mode.mode,
             requestHeaders: {},
             requestBody: "",
             responseHeaders: {},
@@ -58,7 +66,7 @@ export class WebhookProbeService {
         return receipt
     }
 
-    private async exchange(vendorId: string, url: string): Promise<Probed> {
+    private async exchange(vendorId: string, url: string, timeoutMs: number): Promise<Probed> {
         const allowed = await this.address.check(url)
         if (!allowed.ok) {
             const failure = allowed.unresolvable ? "connection" : "refused"
@@ -69,7 +77,7 @@ export class WebhookProbeService {
                 url,
                 method: "GET",
                 headers: {},
-                timeoutMs: this.registry.get(vendorId).webhook.timeoutMs,
+                timeoutMs,
                 address: allowed.address,
             })
             return { receipt: { status, body }, failure: null, responseBody: body }
