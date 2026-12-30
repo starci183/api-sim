@@ -1,0 +1,7 @@
+base: dark-entry-blocks
+subject: a solid blue cube standing beside its stand-in, the same cube built only of its thick white edges as an open frame, and one small light blue cube on its way from the frame to the solid one
+story: the real thing and its stand-in have the same size and the same place to dock, so the small cube fits either
+composition: the solid cube in the lower left, the open frame a little higher on the right, the small cube on the ground between them; the group is small in the picture, about two thirds of the width and half of the height, with a wide band of the same bare dark ground on all four sides, and the ends of every soft shadow well inside it
+negative: [more than three objects, cable, ball, door]
+ratio: "4:5"
+place: { key: illustrations/entry-blocks-dark, at: "sign in and sign up, the artwork of the entry frame", sizes: { "1440": 720, "390": 342 } }

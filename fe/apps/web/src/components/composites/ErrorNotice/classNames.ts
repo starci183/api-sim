@@ -1,4 +1,7 @@
 import { cn } from "@heroui/react"
 
-/** The box a picture of the tool stands in, for the look it takes in the dark theme. */
-export const PICTURE_CLASS_NAME: string | undefined = cn("site-picture")
+/** The box of the picture the light theme shows. */
+export const LIGHT_PICTURE_CLASS_NAME: string | undefined = cn("site-picture-light")
+
+/** The box of its dark sibling, which the dark theme shows in its place. */
+export const DARK_PICTURE_CLASS_NAME: string | undefined = cn("site-picture-dark")

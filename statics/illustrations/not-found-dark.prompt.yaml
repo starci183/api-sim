@@ -1,0 +1,44 @@
+basePrompt:
+  name: dark-not-found
+  version: 1
+shot: shots/not-found-dark.yaml
+references:
+  - file: references/not-found.webp
+    sha256: d268ad3e82156c45029898e17ac50bc4dafffbb44e1580ba5c173684e19aa3f3
+subject: three equal white cubes in one straight row with an empty place among them where a fourth
+  should stand, marked on the ground only by a pale blue square
+prompt: >-
+  MEDIUM: a clean 3D render of very few simple solid blocks, isometric, seen from above at about
+  thirty degrees
+
+  LINE: no drawn outlines; an edge is the softly rounded turn between two faces
+
+  COLOUR: clear blue (#2563EB) is the one strong colour, on the same things as in image 1; white and
+  pale cool grey blocks stay as they are; the whole ground is one flat near black (#060607), exactly
+  the same from the middle to every edge and corner
+
+  TEXTURE: smooth satin matte faces with no grain, no scratches and no reflection; the ground is
+  flat and empty, with no plane edge, no horizon, no floor tone
+
+  LIGHT: one soft light from the upper left falls on the blocks only; it never lights the ground,
+  and a shadow is at most barely darker than the ground
+
+  REFERENCES:
+    image 1 (strict): the scene: the same objects, shapes, places, sizes and camera; only the ground turns near black
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, person, user interface, light
+  ground, halo, glow, spotlight, vignette, gradient at the edge, reflection
+
+
+  SUBJECT: three equal white cubes in one straight row with an empty place among them where a fourth
+  should stand, marked on the ground only by a pale blue square
+
+  STORY: somebody took the cube away and has put nothing back yet
+
+  COMPOSITION: a small still life in the middle of the picture; two cubes on the left, the empty
+  place, one cube on the right, with a wide band of the same bare dark ground on all four sides, and
+  the ends of every soft shadow well inside it
+
+  NEVER DRAW IN THIS PICTURE: question mark, cross, magnifying glass, a cube in the empty place
+model: codex image_gen
+aiGenerated: true
+approvedBy: null

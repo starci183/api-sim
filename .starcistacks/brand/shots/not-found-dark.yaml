@@ -1,0 +1,6 @@
+base: dark-not-found
+subject: three equal white cubes in one straight row with an empty place among them where a fourth should stand, marked on the ground only by a pale blue square
+story: somebody took the cube away and has put nothing back yet
+composition: a small still life in the middle of the picture; two cubes on the left, the empty place, one cube on the right, with a wide band of the same bare dark ground on all four sides, and the ends of every soft shadow well inside it
+negative: [question mark, cross, magnifying glass, a cube in the empty place]
+place: { key: illustrations/not-found-dark, at: the 404 page, sizes: { "1440": 200, "390": 160 } }

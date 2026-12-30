@@ -2,7 +2,7 @@ import { EntryFrame, Illustration, Text } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import { SimulationStrip } from "@/components/composites/SimulationStrip"
 import { SiteBrand } from "@/components/composites/SiteBrand"
-import { BRAND_CLASS_NAME, PICTURE_CLASS_NAME, STRIP_CLASS_NAME } from "./classNames"
+import { BRAND_CLASS_NAME, DARK_PICTURE_CLASS_NAME, LIGHT_PICTURE_CLASS_NAME, STRIP_CLASS_NAME } from "./classNames"
 
 /** What an entry page hands its frame. */
 type EntryShellProps = {
@@ -32,14 +32,23 @@ export const EntryShell = (props: EntryShellProps): ReactElement => (
                 </div>
             }
             artwork={
-                <div className={PICTURE_CLASS_NAME}>
-                    <Illustration
-                        staticsKey="illustrations/entry-blocks.webp"
-                        assetSlot="illustrations/entry-blocks"
-                        ratio="fill"
-                        loading="eager"
-                    />
-                </div>
+                <>
+                    <div className={LIGHT_PICTURE_CLASS_NAME}>
+                        <Illustration
+                            staticsKey="illustrations/entry-blocks.webp"
+                            assetSlot="illustrations/entry-blocks"
+                            ratio="fill"
+                            loading="eager"
+                        />
+                    </div>
+                    <div className={DARK_PICTURE_CLASS_NAME}>
+                        <Illustration
+                            staticsKey="illustrations/entry-blocks-dark.webp"
+                            assetSlot="illustrations/entry-blocks-dark"
+                            ratio="fill"
+                        />
+                    </div>
+                </>
             }
             intro={null}
             footer={

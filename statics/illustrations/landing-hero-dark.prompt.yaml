@@ -1,0 +1,50 @@
+basePrompt:
+  name: dark-landing-hero
+  version: 1
+shot: shots/landing-hero-dark.yaml
+references:
+  - file: references/landing-hero.webp
+    sha256: cbda9ce3a92b49798ed6b371c9e8590d88a4aa54f499d435ffd3d1e5f9b3ba75
+subject: five equal white cubes in one straight, evenly spaced row at the back, each with one round
+  hole in its front face, and in front of them one larger blue cube joined by a thick blue cable to
+  the hole of the middle one
+prompt: >-
+  MEDIUM: a clean 3D render of very few simple solid blocks, isometric, seen from above at about
+  thirty degrees
+
+  LINE: no drawn outlines; an edge is the softly rounded turn between two faces
+
+  COLOUR: clear blue (#2563EB) is the one strong colour, on the same things as in image 1; white and
+  pale cool grey blocks stay as they are; the whole ground is one flat near black (#060607), exactly
+  the same from the middle to every edge and corner
+
+  TEXTURE: smooth satin matte faces with no grain, no scratches and no reflection; the ground is
+  flat and empty, with no plane edge, no horizon, no floor tone
+
+  LIGHT: one soft light from the upper left falls on the blocks only; it never lights the ground,
+  and a shadow is at most barely darker than the ground
+
+  REFERENCES:
+    image 1 (strict): the scene: the same objects, shapes, places, sizes and camera; only the ground turns near black
+  NEVER DRAW: text, letters, numbers, logo, brand mark, watermark, person, user interface, light
+  ground, halo, glow, spotlight, vignette, gradient at the edge, reflection
+
+
+  SUBJECT: five equal white cubes in one straight, evenly spaced row at the back, each with one
+  round hole in its front face, and in front of them one larger blue cube joined by a thick blue
+  cable to the hole of the middle one
+
+  STORY: the cable was plugged into one of the five a second ago; the other four wait for their turn
+
+  COMPOSITION: the row of five across the upper half, the blue cube alone in the lower half a little
+  left of the middle, one small light blue cube beside it; the cable makes one easy curve between
+  them; the group takes about three quarters of the width, with a wide band of the same bare dark
+  ground on all four sides, and the ends of every soft shadow well inside it
+
+  NEVER DRAW IN THIS PICTURE: more than five white cubes, a second cable, plug pins, electric socket
+
+  RATIO: 4:3
+model: codex image_gen
+ratio: 4:3
+aiGenerated: true
+approvedBy: null

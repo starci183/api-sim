@@ -20,3 +20,43 @@ bases:
       A presenter framed from the chest up, centred, facing the camera in a plain, softly lit studio with a clean background of neutral tones and a small accent of
       the brand colour TODO(brand). Vertical 9:16 framing with clear space above the head for captions added later. No text, no letters, no numbers, no logos,
       no on-screen graphics.
+  dark-landing-hero:
+    version: 1
+    medium: a clean 3D render of very few simple solid blocks, isometric, seen from above at about thirty degrees
+    line: no drawn outlines; an edge is the softly rounded turn between two faces
+    colour: "clear blue (#2563EB) is the one strong colour, on the same things as in image 1; white and pale cool grey blocks stay as they are; the whole ground is one
+      flat near black (#060607), exactly the same from the middle to every edge and corner"
+    texture: smooth satin matte faces with no grain, no scratches and no reflection; the ground is flat and empty, with no plane edge, no horizon, no floor tone
+    light: one soft light from the upper left falls on the blocks only; it never lights the ground, and a shadow is at most barely darker than the ground
+    references: [{ file: references/landing-hero.webp, use: "the scene: the same objects, shapes, places, sizes and camera; only the ground turns near black", keep: strict }]
+    negative: [text, letters, numbers, logo, brand mark, watermark, person, user interface, light ground, halo, glow, spotlight, vignette, gradient at the edge, reflection]
+  dark-entry-blocks:
+    version: 1
+    medium: a clean 3D render of very few simple solid blocks, isometric, seen from above at about thirty degrees
+    line: no drawn outlines; an edge is the softly rounded turn between two faces
+    colour: "clear blue (#2563EB) is the one strong colour, on the same things as in image 1; white and pale cool grey blocks stay as they are; the whole ground is one
+      flat near black (#060607), exactly the same from the middle to every edge and corner"
+    texture: smooth satin matte faces with no grain, no scratches and no reflection; the ground is flat and empty, with no plane edge, no horizon, no floor tone
+    light: one soft light from the upper left falls on the blocks only; it never lights the ground, and a shadow is at most barely darker than the ground
+    references: [{ file: references/entry-blocks.webp, use: "the scene: the same objects, shapes, places, sizes and camera; only the ground turns near black", keep: strict }]
+    negative: [text, letters, numbers, logo, brand mark, watermark, person, user interface, light ground, halo, glow, spotlight, vignette, gradient at the edge, reflection]
+  dark-not-found:
+    version: 1
+    medium: a clean 3D render of very few simple solid blocks, isometric, seen from above at about thirty degrees
+    line: no drawn outlines; an edge is the softly rounded turn between two faces
+    colour: "clear blue (#2563EB) is the one strong colour, on the same things as in image 1; white and pale cool grey blocks stay as they are; the whole ground is one
+      flat near black (#060607), exactly the same from the middle to every edge and corner"
+    texture: smooth satin matte faces with no grain, no scratches and no reflection; the ground is flat and empty, with no plane edge, no horizon, no floor tone
+    light: one soft light from the upper left falls on the blocks only; it never lights the ground, and a shadow is at most barely darker than the ground
+    references: [{ file: references/not-found.webp, use: "the scene: the same objects, shapes, places, sizes and camera; only the ground turns near black", keep: strict }]
+    negative: [text, letters, numbers, logo, brand mark, watermark, person, user interface, light ground, halo, glow, spotlight, vignette, gradient at the edge, reflection]
+  dark-broken:
+    version: 1
+    medium: a clean 3D render of very few simple solid blocks, isometric, seen from above at about thirty degrees
+    line: no drawn outlines; an edge is the softly rounded turn between two faces
+    colour: "clear blue (#2563EB) is the one strong colour, on the same things as in image 1; white and pale cool grey blocks stay as they are; the whole ground is one
+      flat near black (#060607), exactly the same from the middle to every edge and corner"
+    texture: smooth satin matte faces with no grain, no scratches and no reflection; the ground is flat and empty, with no plane edge, no horizon, no floor tone
+    light: one soft light from the upper left falls on the blocks only; it never lights the ground, and a shadow is at most barely darker than the ground
+    references: [{ file: references/broken.webp, use: "the scene: the same objects, shapes, places, sizes and camera; only the ground turns near black", keep: strict }]
+    negative: [text, letters, numbers, logo, brand mark, watermark, person, user interface, light ground, halo, glow, spotlight, vignette, gradient at the edge, reflection]

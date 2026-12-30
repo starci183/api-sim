@@ -3215,14 +3215,21 @@
 }
 
 /*
- * The pictures of the tool have a light ground and no transparency. In the dark theme they are dimmed and their edges fade into
- * the page, so none of them stands there as a light box. The box round a picture takes no room of its own.
+ * Every picture of the tool has a sibling painted on the dark ground: the theme shows one of the two. The box round a picture
+ * takes no room of its own.
  */
-.site-picture {
+.site-picture-light {
     display: contents;
 }
 
-.site-picture:is(.dark *) img {
-    filter: brightness(0.62);
-    mask-image: radial-gradient(closest-side, #000 25%, transparent);
+.site-picture-dark {
+    display: none;
+}
+
+.site-picture-light:is(.dark *) {
+    display: none;
+}
+
+.site-picture-dark:is(.dark *) {
+    display: contents;
 }
