@@ -107,7 +107,7 @@ export const useTelegramTalk = (isLive: boolean): TelegramTalk => {
         doing: telegramDoingAt(chat, clock),
         board: telegramBoardOf(chat),
         reply: quoteOf(wanted?.messageId ?? null),
-        hint: [wanted?.placeholder, chat?.keyboard?.placeholder].find((hint) => hint !== "") ?? "",
+        hint: [wanted?.placeholder, chat?.keyboard?.placeholder].find(Boolean) ?? "",
         ...notice,
         isPressable: true,
         say: (text) => send({ text }),
