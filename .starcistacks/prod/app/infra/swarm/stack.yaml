@@ -18,8 +18,6 @@ services:
       AUTH_JWT_AUDIENCE: api-sim
       AUTH_JWT_KEY_ID: production-1
       AUTH_COOKIE_DOMAIN: api-sim.starci.org
-      # Closed until the owner decides who may sign up: a list of addresses, or no key for anybody.
-      AUTH_SIGNUP_ALLOWED: none
       STORAGE_ENDPOINT: https://storage.api-sim.starci.org
       STORAGE_REGION: us-east-1
       STORAGE_BUCKET: api-sim-prod-app

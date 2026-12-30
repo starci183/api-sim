@@ -5,13 +5,13 @@ The simulator runs on Docker Swarm behind the shared Traefik of the server; this
 | Service | What it does | Public name |
 | --- | --- | --- |
 | `web` | The screens. It forwards `/_sim` to the api. | `api-sim.starci.org` |
-| `api` | Sign-in, the control API, and one port for each simulated vendor (4911 to 4915). | `api.api-sim.starci.org`, and `sepay.`, `meta.`, `google.`, `tiktok.`, `zalo.api-sim.starci.org` |
+| `api` | Sign-in, the control API, and one port for each simulated vendor (4911 to 4925). | `api.api-sim.starci.org`, and `<vendor>.api-sim.starci.org` for each of `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `kiotviet`, `haravan`, `sapo`, `dynamics365`, `misa`, `booking`, `agoda`, `trip`, `traveloka` |
 | `docs` | The documentation site `docs/guide`, built from this repository. | `doc.api-sim.starci.org` |
 | `db` | PostgreSQL with the accounts, on the volume `db-data`. | none |
 | `storage` | The object store, S3 port only, on the volume `storage-data`. | `storage.api-sim.starci.org` |
 
 - The simulation lives in the one `api` process and its volume `sim-data`, so `api` has one replica and an update stops the old one first. A short pause at each deploy is expected.
-- Nobody can sign up: `AUTH_SIGNUP_ALLOWED` is `none` in the stack file until the owner decides who may. Without that key anybody can, and is signed in at once.
+- Anybody can sign up, and is signed in at once (the owner, 2026-12-30): `AUTH_SIGNUP_ALLOWED` is not set. `none` closes sign-up, a comma-separated list keeps it to those addresses.
 - Webhooks go to the hosts listed in the sealed member `sim-webhook-hosts` and nowhere else.
 - The screens follow `/_sim/stream` (server-sent events) through `web`, and scripts follow it at `api`. The route holds nothing back as it stands: the answer says `no-transform` and `X-Accel-Buffering: no`, and a heartbeat every 15 seconds stays under the 120 seconds after which `web` cuts a quiet call. Never put a `compress` or `buffering` middleware of Traefik on the routers of `web` and `api`, and keep any idle limit in front of them above 15 seconds.
 - One service calls another by its alias `api-sim-prod-app-<service>`. A short name such as `api` also stands for other stacks on the shared `edge` network.
@@ -20,7 +20,7 @@ The all-zero image digests are placeholders; the deploy replaces them with the d
 
 | Command | Operation |
 | --- | --- |
-| prepare | The owner grants deploy access to the server, seals the secret members and adds the nine names, then `starci app stack prepare --env prod/app --execute` makes the external volumes. |
+| prepare | The owner grants deploy access to the server, seals the secret members and adds the nineteen names, then `starci app stack prepare --env prod/app --execute` makes the external volumes. |
 | doctor | Run `starci app stack prepare --env prod/app` (a dry run, read-only): docker, swarm, volumes, services, secrets, configs and the release pointers on the intended manager. |
 | up | After preparation and review, run the manual stack-deploy workflow (Actions, deploy stack) on a release tag; it builds the images and runs `starci app stack deploy --env prod/app --image <service>=<repository>@sha256:<digest> --sha <sha> --execute`. A dry run is `starci app stack render --env prod/app` or `deploy --env prod/app` without `--execute`. |
 | status | Run `starci app stack prepare --env prod/app`, or `starci app stack converge --env prod/app --since <ISO time>` to inspect desired and running replicas plus update state. |
@@ -35,7 +35,7 @@ Every item is pending. Swarm initialization, provider URIs, DNS changes and key 
 | Area | Required owner action and evidence |
 | --- | --- |
 | Swarm and placement | None. The stack runs on the manager of the existing Swarm (`node.role == manager`). |
-| DNS | Add the nine names to the zone and keep the receipt in `.starcistacks/prod/app/infra/swarm/owner-actions.md`. |
+| DNS | Add the nineteen names to the zone and keep the receipt in `.starcistacks/prod/app/infra/swarm/owner-actions.md`. |
 | TLS | None. The shared Traefik issues the certificates; keep the receipt of the HTTPS check in `.starcistacks/prod/app/infra/swarm/owner-actions.md`. |
 | Database | Provision `api-sim-prod-app-db-data` on the stateful node; the deploy's roles bootstrap (run as the superuser the db container holds) creates `core_owner`, `core_migrator`, `core_app` and `core_readonly` before the first migration, which then runs as `core_migrator` (`starci app db migrate --db-url-env DATABASE_URL --execute` connects as the migrator, never as the superuser). Record the recovery owner without copying credentials here. |
 | Secret custody | Seal real values with `starci app secret set --env prod/app` at the declared `.starcistacks/prod/app/secrets/*.enc` paths, to the key of the server and its backup key; record their keys in `.starcistacks/prod/app/runtime/env/KEYS.md`. |

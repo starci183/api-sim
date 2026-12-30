@@ -4,11 +4,11 @@ Status: the owner approved the deploy on 2026-12-29. Each section below holds it
 
 ## DNS
 
-Nine names of the zone `starci.org` point at the shared edge of the server: `api-sim.starci.org`, `doc.api-sim.starci.org`, `api.api-sim.starci.org`, `storage.api-sim.starci.org`, and one for each simulated vendor, `sepay`, `meta`, `google`, `tiktok` and `zalo` under `api-sim.starci.org`. Receipt 2026-12-29: `starci vps domain add` made the ten DNS-only A records to the edge address of the server; all ten were seen to resolve. The tenth, `mail.api-sim.starci.org`, led to a mailbox the stack no longer runs; its record can go.
+Nineteen names of the zone `starci.org` point at the shared edge of the server: `api-sim.starci.org`, `doc.api-sim.starci.org`, `api.api-sim.starci.org`, `storage.api-sim.starci.org`, and one for each simulated vendor, `sepay`, `meta`, `google`, `tiktok`, `zalo`, `telegram`, `kiotviet`, `haravan`, `sapo`, `dynamics365`, `misa`, `booking`, `agoda`, `trip` and `traveloka` under `api-sim.starci.org`. Receipt 2026-12-29: `starci vps domain add` made the ten DNS-only A records to the edge address of the server; all ten were seen to resolve. The tenth, `mail.api-sim.starci.org`, led to a mailbox the stack no longer runs; its record can go. Receipt 2026-12-30: the same command made the ten records from `telegram` to `traveloka`; all ten were seen to resolve.
 
 ## TLS
 
-The shared Traefik of the server issues and renews the certificates by DNS-01 (resolver `cf`). This stack holds no certificate. Record the dated HTTPS check of the nine names here.
+The shared Traefik of the server issues and renews the certificates by DNS-01 (resolver `cf`). This stack holds no certificate. Record the dated HTTPS check of the nineteen names here.
 
 ## Access
 

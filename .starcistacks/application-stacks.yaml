@@ -217,6 +217,16 @@ environments:
         - {host: google.api-sim.starci.org, service: api, port: 4913}
         - {host: tiktok.api-sim.starci.org, service: api, port: 4914}
         - {host: zalo.api-sim.starci.org, service: api, port: 4915}
+        - {host: telegram.api-sim.starci.org, service: api, port: 4916}
+        - {host: kiotviet.api-sim.starci.org, service: api, port: 4917}
+        - {host: haravan.api-sim.starci.org, service: api, port: 4918}
+        - {host: sapo.api-sim.starci.org, service: api, port: 4919}
+        - {host: dynamics365.api-sim.starci.org, service: api, port: 4920}
+        - {host: misa.api-sim.starci.org, service: api, port: 4921}
+        - {host: booking.api-sim.starci.org, service: api, port: 4922}
+        - {host: agoda.api-sim.starci.org, service: api, port: 4923}
+        - {host: trip.api-sim.starci.org, service: api, port: 4924}
+        - {host: traveloka.api-sim.starci.org, service: api, port: 4925}
     dns:
       - {host: api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: doc.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
@@ -227,6 +237,16 @@ environments:
       - {host: google.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: tiktok.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
       - {host: zalo.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: telegram.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: kiotviet.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: haravan.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: sapo.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: dynamics365.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: misa.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: booking.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: agoda.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: trip.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
+      - {host: traveloka.api-sim.starci.org, owner: Production operator, receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#dns}
     tls:
       owner: Production operator
       receipt: .starcistacks/prod/app/infra/swarm/owner-actions.md#tls
