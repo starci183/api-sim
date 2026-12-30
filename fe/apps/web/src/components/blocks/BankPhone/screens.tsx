@@ -46,6 +46,13 @@ import { BankTcHome } from "@/components/composites/BankTcHome"
 import { BankTcLine } from "@/components/composites/BankTcLine"
 import { BankTcOrder } from "@/components/composites/BankTcOrder"
 import { BankTcReceivers } from "@/components/composites/BankTcReceivers"
+import { BankTpAmount } from "@/components/composites/BankTpAmount"
+import { BankTpBook } from "@/components/composites/BankTpBook"
+import { BankTpChat } from "@/components/composites/BankTpChat"
+import { BankTpCheck } from "@/components/composites/BankTpCheck"
+import { BankTpHome } from "@/components/composites/BankTpHome"
+import { BankTpLine } from "@/components/composites/BankTpLine"
+import { BankTpList } from "@/components/composites/BankTpList"
 import { BankViewfinder } from "@/components/composites/BankViewfinder"
 import { BankVpBanks } from "@/components/composites/BankVpBanks"
 import { BankVpBook } from "@/components/composites/BankVpBook"
@@ -60,6 +67,9 @@ import { BANK_PHONE } from "./classNames"
 
 /** What a screen is drawn from. */
 export type ScreenProps = { readonly props: BankPhoneView; readonly on: BankActions }
+
+/** What an order made of two parts is drawn from. */
+type OrderProps = { readonly view: BankPhoneView; readonly on: BankActions }
 
 /** One part of the home, in the place the bank gives it. */
 type SectionProps = ScreenProps & { readonly section: BankSection }
@@ -81,6 +91,14 @@ const Section = ({ props, on, section }: SectionProps): ReactElement => {
     return <BankHome view={props} on={on} section={section} />
 }
 
+/** TPBank's order is its chat, with the amount sheet over it. */
+const Talk = ({ view, on }: OrderProps): ReactElement => (
+    <>
+        <BankTpChat view={view} on={on} />
+        <BankTpAmount view={view} on={on} />
+    </>
+)
+
 /* Which part draws a screen is the bank's own choice, kept in its data. */
 const CAMERAS = { frame: BankScan, camera: BankCamera, zoom: BankZoom, lens: BankLens, viewfinder: BankViewfinder }
 const ORDERS = {
@@ -94,6 +112,7 @@ const ORDERS = {
     carded: BankMbOrder,
     underlined: BankVpOrder,
     sentence: BankTcOrder,
+    chat: Talk,
 }
 const CHECKS = {
     cards: BankCheck,
@@ -106,6 +125,7 @@ const CHECKS = {
     framed: BankMbCheck,
     paired: BankVpCheck,
     overlay: BankTcCheck,
+    spoken: BankTpCheck,
 }
 const RECEIVERS = {
     filled: BankReceivers,
@@ -118,6 +138,7 @@ const RECEIVERS = {
     carded: BankReceivers,
     underlined: BankReceivers,
     sentence: BankTcReceivers,
+    chat: BankTpList,
 }
 const HISTORIES = {
     account: BankLedger,
@@ -127,10 +148,25 @@ const HISTORIES = {
     statement: BankMbBook,
     lined: BankVpBook,
     dated: BankTcBook,
+    talked: BankTpBook,
 }
 
-const HOMES = { skyline: BankBidvHome, tiles: BankAcbHome, blue: BankMbHome, green: BankVpHome, seasonal: BankTcHome }
-const DETAILS = { drawer: BankBidvLine, page: BankAcbLine, card: BankMbLine, status: BankVpLine, risen: BankTcLine }
+const HOMES = {
+    skyline: BankBidvHome,
+    tiles: BankAcbHome,
+    blue: BankMbHome,
+    green: BankVpHome,
+    seasonal: BankTcHome,
+    purple: BankTpHome,
+}
+const DETAILS = {
+    drawer: BankBidvLine,
+    page: BankAcbLine,
+    card: BankMbLine,
+    status: BankVpLine,
+    risen: BankTcLine,
+    bubble: BankTpLine,
+}
 const BANK_PAGES = { lettered: BankAcbBanks, rows: BankVpBanks, asked: BankTcBanks }
 
 /** One transfer opened: the shared page, or the bank's own over its history. */

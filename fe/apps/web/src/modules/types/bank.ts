@@ -112,14 +112,25 @@ export interface BankFlow {
         | "carded"
         | "underlined"
         | "sentence"
+        | "chat"
     readonly check:
-        "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks" | "framed" | "paired" | "overlay"
-    readonly history: "list" | "account" | "tabbed" | "days" | "notices" | "statement" | "lined" | "dated"
+        | "cards"
+        | "rows"
+        | "parties"
+        | "sheet"
+        | "summary"
+        | "listed"
+        | "blocks"
+        | "framed"
+        | "paired"
+        | "overlay"
+        | "spoken"
+    readonly history: "list" | "account" | "tabbed" | "days" | "notices" | "statement" | "lined" | "dated" | "talked"
     readonly scan: "frame" | "camera" | "zoom" | "lens" | "viewfinder"
     /** A home drawn as one piece, where the sections of the shared home do not make it. */
-    readonly home?: "skyline" | "tiles" | "blue" | "green" | "seasonal"
+    readonly home?: "skyline" | "tiles" | "blue" | "green" | "seasonal" | "purple"
     /** One line opened over the history, where it is not the shared page of one line. */
-    readonly detail?: "drawer" | "page" | "card" | "status" | "risen"
+    readonly detail?: "drawer" | "page" | "card" | "status" | "risen" | "bubble"
     /** The list of banks as a page of the bank's own, where it is not the shared sheet. */
     readonly banks?: "lettered" | "rows" | "asked"
     /** A bar of the bank's own over its screens, in place of the shared head; the receipt keeps the shared one. */

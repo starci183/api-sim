@@ -1,1 +1,915 @@
 /* What is tpbank's own: every selector starts with .bank-tpbank.bank-phone, every animation name with bank-tpbank. */
+
+/* TPBank as read from recordings; sizes are points on a screen 390 wide. */
+.bank-tpbank.bank-phone {
+    color: #1c1230;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.bank-tpbank.bank-phone:not([data-stage="receipt"]) .bank-phone__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #f6f4f9;
+}
+
+.bank-tpbank .own-top {
+    background: linear-gradient(150deg, #5a1f8e, #8342bf);
+    color: #fff;
+}
+
+.bank-tpbank .own-top__title {
+    color: #fff;
+    text-align: center;
+}
+
+.bank-tpbank .own-top__side:only-of-type + .own-top__title {
+    margin-inline-end: 48px;
+}
+
+.bank-tpbank .own-top__side svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-tpbank[data-stage="receivers"] .own-top,
+.bank-tpbank[data-stage="form"] .own-top {
+    display: none;
+}
+
+/* the home */
+.bank-tpbank .tp-home {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 96px;
+    scrollbar-width: none;
+}
+
+.bank-tpbank .tp-home__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 56px 16px 20px;
+    background: linear-gradient(170deg, #4b1579, #8342bf);
+    color: #fff;
+}
+
+.bank-tpbank .tp-home__hello {
+    display: grid;
+    grid-template-columns: 30px 1fr 40px;
+    column-gap: 10px;
+    align-items: center;
+}
+
+.bank-tpbank .tp-home__mark {
+    grid-row: span 2;
+    padding: 6px 0;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-home__mark svg {
+    display: block;
+    margin: 0 1.5px;
+}
+
+.bank-tpbank .tp-home__hello small {
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-home__hello b {
+    grid-row: 2;
+    grid-column: 2;
+}
+
+.bank-tpbank .tp-home__hello button {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    place-items: center;
+    height: 40px;
+}
+
+.bank-tpbank .tp-home__hello button svg,
+.bank-tpbank .tp-home__account svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-tpbank .tp-home__account {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 10px;
+    align-items: center;
+}
+
+.bank-tpbank .tp-home__account small {
+    grid-column: 1 / -1;
+    opacity: 0.85;
+}
+
+.bank-tpbank .tp-home__account b {
+    font-size: 22px;
+    line-height: 30px;
+}
+
+.bank-tpbank .tp-home__rounds {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.bank-tpbank .tp-home__round {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+}
+
+.bank-tpbank .tp-home__round svg {
+    box-sizing: content-box;
+    width: 22px;
+    height: 22px;
+    padding: 11px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 25%);
+}
+
+.bank-tpbank .tp-home__notice {
+    margin: 12px 14px 0;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-home__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 0;
+    padding: 18px 12px;
+}
+
+.bank-tpbank .tp-home__tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+}
+
+.bank-tpbank .tp-home__tile svg {
+    width: 28px;
+    height: 28px;
+    color: #63259c;
+}
+
+.bank-tpbank .tp-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 86px;
+    box-sizing: border-box;
+    padding: 8px 0 24px;
+    background: #fff;
+    box-shadow: 0 -4px 14px rgb(40 10 70 / 8%);
+}
+
+.bank-tpbank .tp-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #8b8496;
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+}
+
+.bank-tpbank .tp-bar__item svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-tpbank .tp-bar__item[data-active="true"] {
+    color: #f58220;
+}
+
+.bank-tpbank .tp-bar__item[data-qr="true"] {
+    margin-top: -28px;
+}
+
+.bank-tpbank .tp-bar__item[data-qr="true"] svg {
+    box-sizing: content-box;
+    width: 26px;
+    height: 26px;
+    padding: 13px;
+    border-radius: 999px;
+    background: #63259c;
+    color: #fff;
+}
+
+/* the ChatPay list */
+.bank-tpbank .tp-list,
+.bank-tpbank .tp-chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.bank-tpbank .tp-list__head {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 50px 16px 43px;
+    background: linear-gradient(170deg, #4b1579, #8342bf);
+    color: #fff;
+}
+
+.bank-tpbank .tp-list__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+}
+
+.bank-tpbank .tp-list__bar svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-tpbank .tp-list__swap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.bank-tpbank .tp-list__title {
+    padding-bottom: 6px;
+    font-size: 17px;
+}
+
+.bank-tpbank .tp-list__pill {
+    display: grid;
+    grid-template-columns: 18px 1fr 14px;
+    column-gap: 10px;
+    align-items: center;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 21px;
+    background: rgb(255 255 255 / 16%);
+    font-size: 12px;
+    text-align: start;
+}
+
+.bank-tpbank .tp-list__pill svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-tpbank .tp-list__sheet {
+    flex: 1;
+    min-height: 0;
+    margin-top: -10px;
+    overflow-y: auto;
+    padding: 14px 16px 30px;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+    scrollbar-width: none;
+}
+
+.bank-tpbank .tp-list__find {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: #f1eef5;
+    color: #8b8496;
+    text-align: start;
+}
+
+.bank-tpbank .tp-list__find svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-tpbank .tp-list__chips {
+    display: flex;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.bank-tpbank .tp-list__chips button {
+    padding: 0 12px;
+    border: 1px solid #e4dfea;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 28px;
+}
+
+.bank-tpbank .tp-list__chips button[aria-pressed="true"] {
+    border-color: #63259c;
+    color: #63259c;
+}
+
+.bank-tpbank .tp-list__heading {
+    display: block;
+    color: #8b8496;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-list__row {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    column-gap: 12px;
+    align-content: center;
+    width: 100%;
+    min-height: 80px;
+    border-bottom: 1px solid #f0edf4;
+    text-align: start;
+}
+
+.bank-tpbank .tp-list__mark {
+    display: grid;
+    grid-row: 1 / span 3;
+    place-items: center;
+    align-self: center;
+}
+
+.bank-tpbank .tp-list__row time {
+    color: #8b8496;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-list__row small {
+    grid-column: 2 / -1;
+    overflow: hidden;
+    color: #8b8496;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* the chat */
+.bank-tpbank .tp-chat__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 50px 12px 12px;
+    background: linear-gradient(150deg, #4b1579, #8342bf);
+    color: #fff;
+}
+
+.bank-tpbank .tp-chat__head button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+}
+
+.bank-tpbank .tp-chat__head svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-tpbank .tp-chat__face {
+    flex: none;
+    padding: 6px 0;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-chat__face svg {
+    display: block;
+    width: 27px;
+    height: 18px;
+    margin: 0 1.5px;
+}
+
+.bank-tpbank .tp-chat__name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 15px;
+}
+
+.bank-tpbank .tp-chat__name small {
+    font-size: 10px;
+}
+
+.bank-tpbank .tp-chat__fresh {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+}
+
+.bank-tpbank .tp-chat__bank {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 14px;
+    border-radius: 26px;
+    background: #fff;
+    text-align: start;
+}
+
+.bank-tpbank .tp-chat__bank > span:not(.tp-chat__logo) {
+    flex: 1;
+}
+
+.bank-tpbank .tp-chat__bank > svg {
+    width: 14px;
+    height: 14px;
+}
+
+.bank-tpbank .tp-chat__logo {
+    display: grid;
+    place-items: center;
+}
+
+.bank-tpbank .tp-chat__field {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 18px;
+    border-radius: 26px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-chat__field label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.bank-tpbank .tp-chat__field small,
+.bank-tpbank .tp-chat__help {
+    color: #8b8496;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-chat__field input {
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+}
+
+.bank-tpbank .tp-chat__talk {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 14px;
+}
+
+.bank-tpbank .tp-chat__when {
+    align-self: center;
+    color: #8b8496;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-chat__out {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-self: flex-end;
+    width: 236px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #e9dcf7;
+    text-align: start;
+}
+
+.bank-tpbank .tp-chat__out strong {
+    font-size: 14px;
+}
+
+.bank-tpbank .tp-chat__out > span {
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-chat__sent {
+    align-self: flex-end;
+    color: #8b8496;
+    font-size: 10px;
+}
+
+.bank-tpbank .tp-chat__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px 30px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-chat__bar button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: #63259c;
+}
+
+.bank-tpbank .tp-chat__bar svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-tpbank .tp-chat__bar .tp-chat__write {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    border-radius: 20px;
+    background: #f1eef5;
+    color: #8b8496;
+}
+
+.bank-tpbank .tp-chat__write svg {
+    color: #f58220;
+}
+
+/* the amount sheet, over the chat and above the number pad */
+.bank-tpbank .tp-amount {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 16px 10px;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+    box-shadow: 0 0 0 100vmax rgb(20 8 36 / 45%);
+}
+
+.bank-tpbank.bank-phone[data-stage="form"] .tp-amount:not(:has(.tp-amount__chips)) {
+    padding-bottom: 30px;
+}
+
+.bank-tpbank .tp-amount__close {
+    position: absolute;
+    top: -46px;
+    left: 12px;
+    display: grid;
+    place-items: center;
+}
+
+.bank-tpbank .tp-amount__close svg {
+    box-sizing: content-box;
+    width: 16px;
+    height: 16px;
+    padding: 10px;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-amount__from {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #63259c;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-amount__sum {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.bank-tpbank .tp-amount output {
+    color: #d5121a;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-amount__words {
+    width: 100%;
+    height: 28px;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    text-align: center;
+}
+
+.bank-tpbank .tp-amount__send {
+    display: grid;
+    place-items: center;
+    align-self: flex-end;
+    color: #f58220;
+}
+
+.bank-tpbank .tp-amount__send svg {
+    box-sizing: content-box;
+    width: 18px;
+    height: 18px;
+    padding: 9px;
+    border-radius: 999px;
+    background: #f58220;
+    color: #fff;
+}
+
+.bank-tpbank .tp-amount__send:disabled {
+    opacity: 0.4;
+}
+
+.bank-tpbank .tp-amount__chips {
+    display: flex;
+    align-self: stretch;
+    justify-content: center;
+    gap: 8px;
+}
+
+.bank-tpbank .tp-amount__chips button {
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #f1eef5;
+    font-size: 12px;
+    line-height: 28px;
+}
+
+/* the check */
+.bank-tpbank .tp-check {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 16px 0;
+}
+
+.bank-tpbank .tp-check__sum,
+.bank-tpbank .tp-check__who,
+.bank-tpbank .tp-check__card {
+    flex: none;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-check__sum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bank-tpbank .tp-check__sum strong {
+    font-size: 24px;
+    line-height: 32px;
+}
+
+.bank-tpbank .tp-check__who {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    column-gap: 12px;
+}
+
+.bank-tpbank .tp-check__logo {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+}
+
+.bank-tpbank .tp-check__who small,
+.bank-tpbank .tp-check__card dt,
+.bank-tpbank .tp-line__facts th {
+    color: #8b8496;
+    font-weight: 400;
+}
+
+.bank-tpbank .tp-check__card > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 7px 0;
+}
+
+.bank-tpbank .tp-check__card dt {
+    flex: none;
+}
+
+.bank-tpbank .tp-check__card dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+.bank-tpbank .tp-check__confirm {
+    flex: none;
+    height: 48px;
+    margin: auto 0 28px;
+    border-radius: 999px;
+    background: #f58220;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* the history */
+.bank-tpbank .tp-book {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    padding: 0 16px 30px;
+    background: #fff;
+    list-style: none;
+    scrollbar-width: none;
+}
+
+.bank-tpbank .tp-book__mark {
+    padding-top: 10px;
+    color: #8b8496;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-book__day {
+    display: block;
+    padding-top: 10px;
+    color: #8b8496;
+    font-size: 11px;
+}
+
+.bank-tpbank .tp-book__row {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    column-gap: 12px;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0edf4;
+    text-align: start;
+}
+
+.bank-tpbank .tp-book__arrow {
+    grid-row: span 2;
+    align-self: center;
+}
+
+.bank-tpbank .tp-book__arrow svg {
+    box-sizing: content-box;
+    width: 18px;
+    height: 18px;
+    padding: 9px;
+    border-radius: 999px;
+    background: #f1eef5;
+    color: #63259c;
+}
+
+.bank-tpbank .tp-book__row > b,
+.bank-tpbank .tp-book__row small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bank-tpbank .tp-book__sum {
+    position: relative;
+    overflow: hidden;
+    font-weight: 700;
+}
+
+.bank-tpbank .tp-book__row small,
+.bank-tpbank .tp-book__row time {
+    color: #8b8496;
+    font-size: 11px;
+}
+
+/* one line */
+.bank-tpbank .tp-line {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 16px 30px;
+    overflow-y: auto;
+    background: #f6f4f9;
+}
+
+.bank-tpbank .tp-line__bubble {
+    align-self: flex-end;
+    width: 260px;
+    margin: 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: #e9dcf7;
+}
+
+.bank-tpbank .tp-line__bubble[data-in="true"] {
+    align-self: flex-start;
+    background: #e8e6ec;
+}
+
+.bank-tpbank .tp-line__bubble strong {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.bank-tpbank .tp-line__facts {
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bank-tpbank .tp-line__facts th,
+.bank-tpbank .tp-line__facts td {
+    padding: 9px 14px;
+    text-align: start;
+}
+
+.bank-tpbank .tp-line__facts td {
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+.bank-tpbank .tp-line__again {
+    flex: none;
+    height: 48px;
+    margin-top: auto;
+    border-radius: 999px;
+    background: #63259c;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* the camera */
+.bank-tpbank.bank-phone[data-stage="scan"] .bank-phone__body,
+.bank-tpbank.bank-phone[data-stage="scan"] .own-top {
+    background: #000;
+    color: #fff;
+}
+
+.bank-tpbank .own-lens__nets {
+    order: -1;
+    margin: 12px 24px 24px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bank-tpbank .own-lens__frame {
+    width: 290px;
+    height: 290px;
+    padding: 30px;
+    outline: 2px solid #8342bf;
+    border-radius: 18px;
+}
+
+.bank-tpbank .own-lens__help {
+    order: 1;
+    margin: 24px 40px 0;
+}
+
+.bank-tpbank .own-lens__pick {
+    order: 2;
+    margin-top: 16px;
+    font-weight: 700;
+}
+
+.bank-tpbank .own-lens__sides {
+    order: 3;
+    padding-bottom: 40px;
+}
+
+/* the field is as wide as its digits, so the unit stands beside them */
+.bank-tpbank .tp-amount__sum .own-sum__input {
+    field-sizing: content;
+    width: auto;
+    text-align: center;
+}
