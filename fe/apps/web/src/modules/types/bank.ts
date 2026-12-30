@@ -560,3 +560,9 @@ export interface BankChoice {
     readonly banks: ReadonlyArray<BankTheme>
     readonly chosen: BankId
 }
+
+/** What one bank writes its own way: words that replace the shared ones and words only it has, and names of its things. */
+export interface BankOwnWords {
+    readonly words?: Readonly<Record<string, string>>
+    readonly acts?: Readonly<Partial<BankWords["acts"]>>
+}

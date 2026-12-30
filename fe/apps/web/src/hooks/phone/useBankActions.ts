@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl"
 import { bankKeyOf, DIRECTORY, plainOf } from "@/modules/banks"
 import type { BankAct, BankActions, BankStep } from "@/modules/types"
 import type { BankApp } from "./useBankApp"
-import { useBankOwnWords } from "./useBankOwnWords"
 import type { SepayBook } from "./useSepayBook"
 
 /** What a thing of the app leads to; anything else is not played. */
@@ -23,12 +22,11 @@ const LEADS: Readonly<Partial<Record<BankAct, BankStep>>> = {
 export const useBankActions = (book: SepayBook, app: BankApp): BankActions => {
     const t = useTranslations("phones.bank")
     const { theme } = app
-    const ownText = useBankOwnWords(theme).words?.transferWords
     const open = (): void => {
         if (theme.flow.form !== "filled" && app.content === "") {
             const name = plainOf(book.person).toUpperCase()
             const key = theme.words === "message" ? "transferMomo" : "transferWords"
-            app.writeContent(ownText === undefined ? t(key, { name }) : ownText.replace("{name}", name))
+            app.writeContent(t(key, { name }))
         }
         if (theme.hasReceivers && app.step === "home") return app.go("receivers")
         app.go(theme.flow.form === "staged" && app.step === "receivers" ? "receiver" : "form")

@@ -1,0 +1,67 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+import type { BankOwnWords } from "@/modules/types"
+
+/** The words ACB writes its own way and the ones only it has. */
+export const useBankAcbOwnWords = (): BankOwnWords => {
+    const t = useTranslations("phones.bank.own.acb")
+    return {
+        words: {
+            title_form: t("words.title_form"),
+            title_confirm: t("words.title_confirm"),
+            title_history: t("words.title_history"),
+            greeting: t("words.greeting"),
+            keyNext: t("words.keyNext"),
+            next: t("words.next"),
+            content: t("words.content"),
+            fee: t("words.fee"),
+            free: t("words.free"),
+            detailTitle: t("words.detailTitle"),
+            change: t("words.change"),
+            reference: t("words.reference"),
+            receiverTitle: t("words.receiverTitle"),
+            holder: t("words.holder"),
+            chooseBank: t("words.chooseBank"),
+            searchBank: t("words.searchBank"),
+            dealTitle: t("words.dealTitle"),
+            accountName: t("words.accountName"),
+            bankName: t("words.bankName"),
+            fast: t("words.fast"),
+            normal: t("words.normal"),
+            numberName: t("words.numberName"),
+            left: String(t.raw("words.left")),
+            available: t("words.available"),
+            rewards: t("words.rewards"),
+            points: t("words.points"),
+            bankServices: t("words.bankServices"),
+            overview: t("words.overview"),
+            service_account: t("words.service_account"),
+            service_saving: t("words.service_saving"),
+            service_loan: t("words.service_loan"),
+            service_card: t("words.service_card"),
+            otherServices: t("words.otherServices"),
+            other_pay: t("words.other_pay"),
+            other_shop: t("words.other_shop"),
+            other_video: t("words.other_video"),
+            bar_home: t("words.bar_home"),
+            bar_scan: t("words.bar_scan"),
+            bar_send: t("words.bar_send"),
+            bar_pay: t("words.bar_pay"),
+            bar_more: t("words.bar_more"),
+            banksTitle: t("words.banksTitle"),
+            napas: t("words.napas"),
+            sender: t("words.sender"),
+            receiver: t("words.receiver"),
+            receiverAccount: t("words.receiverAccount"),
+            fastTitle: t("words.fastTitle"),
+            when: t("words.when"),
+            whenNow: t("words.whenNow"),
+            payer: t("words.payer"),
+            payerValue: t("words.payerValue"),
+            scanHelp: t("words.scanHelp"),
+            scanPick: t("words.scanPick"),
+            scanMine: t("words.scanMine"),
+        },
+    }
+}
