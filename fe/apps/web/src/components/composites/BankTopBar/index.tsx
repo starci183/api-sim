@@ -8,13 +8,22 @@ import { BANK_TOP } from "./classNames"
 type BankTopBarProps = { readonly view: BankView; readonly on: BankActions; readonly step: BankStep | "loading" }
 
 /** One button at a side of the bar: its glyph and what it does. */
-type Side = { readonly glyph: PhoneGlyphName; readonly does: "back" | "finish" | "more" }
+type Side = {
+    readonly glyph: PhoneGlyphName
+    readonly does: "back" | "finish" | "more"
+    /** The name of the own word shown in place of the glyph. */
+    readonly word?: string
+}
 
 const BACK: Side = { glyph: "bank/back", does: "back" }
 
 const HOME: Side = { glyph: "bank/home", does: "finish" }
 
 const FLASH: Side = { glyph: "bank/flash", does: "more" }
+
+const CANCEL: Side = { glyph: "bank/close", does: "finish", word: "cancel" }
+
+const FILTER: Side = { glyph: "bank/funnel", does: "more", word: "filter" }
 
 /** The two sides of the bar where a screen of a bank has more than the way back. */
 const SIDES: Readonly<Partial<Record<`${BankId}-${BankStep}`, readonly [Side, Side?]>>> = {
@@ -24,6 +33,9 @@ const SIDES: Readonly<Partial<Record<`${BankId}-${BankStep}`, readonly [Side, Si
     "mbbank-scan": [BACK, FLASH],
     "mbbank-history": [BACK, HOME],
     "mbbank-detail": [BACK, HOME],
+    "vpbank-scan": [{ glyph: "bank/close", does: "back" }, FLASH],
+    "vpbank-confirm": [BACK, CANCEL],
+    "vpbank-history": [BACK, FILTER],
 }
 
 /** What one button of the bar is drawn from. */
@@ -45,7 +57,7 @@ const SideButton = (props: ButtonProps): ReactElement => {
                 data-glyph={side.glyph}
                 onClick={presses[side.does]}
             >
-                <PhoneGlyph name={side.glyph} />
+                {side.word === undefined ? <PhoneGlyph name={side.glyph} /> : view.words.own[side.word]}
             </button>
         </Fragment>
     )

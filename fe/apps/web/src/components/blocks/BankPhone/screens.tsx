@@ -40,6 +40,12 @@ import { BankSheet } from "@/components/composites/BankSheet"
 import { BankStaged } from "@/components/composites/BankStaged"
 import { BankTabbed } from "@/components/composites/BankTabbed"
 import { BankViewfinder } from "@/components/composites/BankViewfinder"
+import { BankVpBanks } from "@/components/composites/BankVpBanks"
+import { BankVpBook } from "@/components/composites/BankVpBook"
+import { BankVpCheck } from "@/components/composites/BankVpCheck"
+import { BankVpHome } from "@/components/composites/BankVpHome"
+import { BankVpLine } from "@/components/composites/BankVpLine"
+import { BankVpOrder } from "@/components/composites/BankVpOrder"
 import { BankWho } from "@/components/composites/BankWho"
 import { BankZoom } from "@/components/composites/BankZoom"
 import type { BankActions, BankPhoneView, BankSection } from "@/modules/types"
@@ -79,6 +85,7 @@ const ORDERS = {
     stacked: BankBidvOrder,
     sectioned: BankAcbOrder,
     carded: BankMbOrder,
+    underlined: BankVpOrder,
 }
 const CHECKS = {
     cards: BankCheck,
@@ -89,6 +96,7 @@ const CHECKS = {
     listed: BankBidvCheck,
     blocks: BankAcbCheck,
     framed: BankMbCheck,
+    paired: BankVpCheck,
 }
 const RECEIVERS = {
     filled: BankReceivers,
@@ -99,6 +107,7 @@ const RECEIVERS = {
     stacked: BankReceivers,
     sectioned: BankReceivers,
     carded: BankReceivers,
+    underlined: BankReceivers,
 }
 const HISTORIES = {
     account: BankLedger,
@@ -106,11 +115,12 @@ const HISTORIES = {
     days: BankBidvBook,
     notices: BankAcbBook,
     statement: BankMbBook,
+    lined: BankVpBook,
 }
 
-const HOMES = { skyline: BankBidvHome, tiles: BankAcbHome, blue: BankMbHome }
-const DETAILS = { drawer: BankBidvLine, page: BankAcbLine, card: BankMbLine }
-const BANK_PAGES = { lettered: BankAcbBanks }
+const HOMES = { skyline: BankBidvHome, tiles: BankAcbHome, blue: BankMbHome, green: BankVpHome }
+const DETAILS = { drawer: BankBidvLine, page: BankAcbLine, card: BankMbLine, status: BankVpLine }
+const BANK_PAGES = { lettered: BankAcbBanks, rows: BankVpBanks }
 
 /** One transfer opened: the shared page, or the bank's own over its history. */
 const Detail = ({ props, on }: ScreenProps): ReactElement | null => {

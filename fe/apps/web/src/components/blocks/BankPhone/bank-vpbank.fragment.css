@@ -1,1 +1,926 @@
 /* What is vpbank's own: every selector starts with .bank-vpbank.bank-phone, every animation name with bank-vpbank. */
+
+/* VPBank NEO as read from its store pictures and recordings; sizes are points on a screen 390 wide. */
+.bank-vpbank.bank-phone {
+    color: #16211b;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.bank-vpbank.bank-phone:not([data-stage="receipt"]) .bank-phone__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+.bank-vpbank .own-top {
+    background: #fff;
+}
+
+.bank-vpbank .own-top__title {
+    color: #16211b;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bank-vpbank .own-top__side:only-of-type + .own-top__title {
+    margin-inline-end: 48px;
+}
+
+.bank-vpbank .own-top__side {
+    color: #007a39;
+    font-weight: 600;
+}
+
+.bank-vpbank .own-top__side svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-vpbank .own-top__side[data-glyph="bank/back"] {
+    color: #16211b;
+}
+
+/* the home */
+.bank-vpbank .vp-home {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 96px;
+    background: #fff;
+    scrollbar-width: none;
+}
+
+.bank-vpbank .vp-home__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 212px;
+    box-sizing: border-box;
+    padding: 46px 16px 40px;
+    background:
+        radial-gradient(circle at 92% 8%, rgb(255 255 255 / 14%) 0 74px, transparent 75px),
+        radial-gradient(circle at 70% 108%, rgb(255 255 255 / 10%) 0 96px, transparent 97px),
+        linear-gradient(160deg, #06592f, #01b64f);
+    color: #fff;
+}
+
+.bank-vpbank .vp-home__face {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.bank-vpbank .vp-home__face > b {
+    width: 40px;
+    border-radius: 999px;
+    background: #fff;
+    color: #007a39;
+    line-height: 40px;
+    text-align: center;
+}
+
+.bank-vpbank .vp-home__rank {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 30%);
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 14px;
+}
+
+.bank-vpbank .vp-home__account {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 12px;
+}
+
+.bank-vpbank .vp-home__account > button {
+    text-align: start;
+}
+
+.bank-vpbank .vp-home__eye {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.bank-vpbank .vp-home__eye svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bank-vpbank .vp-home__search {
+    flex: none;
+}
+
+.bank-vpbank .vp-home__search svg {
+    box-sizing: content-box;
+    width: 20px;
+    height: 20px;
+    padding: 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 20%);
+}
+
+.bank-vpbank .vp-home__main {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: -40px 14px 0;
+    padding: 14px 0 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgb(6 89 47 / 14%);
+}
+
+.bank-vpbank .vp-home__main button,
+.bank-vpbank .vp-home__tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+}
+
+.bank-vpbank .vp-home__main svg {
+    box-sizing: content-box;
+    width: 22px;
+    height: 22px;
+    padding: 9px;
+    border-radius: 14px;
+    background: linear-gradient(150deg, #01b64f, #06592f);
+    color: #fff;
+}
+
+.bank-vpbank .vp-home__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 0;
+    padding: 20px 14px 0;
+}
+
+.bank-vpbank .vp-home__icon {
+    color: #00ae4e;
+}
+
+.bank-vpbank .vp-home__icon svg {
+    box-sizing: content-box;
+    width: 22px;
+    height: 22px;
+    padding: 9px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgb(6 89 47 / 14%);
+}
+
+.bank-vpbank .vp-home__dots {
+    display: block;
+    width: 28px;
+    height: 4px;
+    margin: 14px auto;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #00ae4e 0 50%, #dfe5e1 50%);
+}
+
+.bank-vpbank .vp-home__banner {
+    margin: 0 14px;
+    padding: 18px 16px;
+    border-radius: 12px;
+    background: #eaf7ef;
+    color: #06592f;
+    font-weight: 600;
+}
+
+.bank-vpbank .vp-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 84px;
+    box-sizing: border-box;
+    padding: 10px 0 24px;
+    background: #fff;
+    box-shadow: 0 -4px 14px rgb(0 0 0 / 7%);
+}
+
+.bank-vpbank .vp-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #7c877f;
+    font-size: 10px;
+    line-height: 14px;
+}
+
+.bank-vpbank .vp-bar__item[data-place="2"],
+.bank-vpbank .vp-bar__item[data-place="3"] {
+    grid-column: span 1;
+    order: 2;
+}
+
+.bank-vpbank .vp-bar__item[data-active="true"] {
+    color: #00ae4e;
+}
+
+.bank-vpbank .vp-bar__item svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bank-vpbank .vp-bar__qr {
+    order: 1;
+    justify-self: center;
+    margin-top: -26px;
+}
+
+.bank-vpbank .vp-bar__qr svg {
+    box-sizing: content-box;
+    width: 28px;
+    height: 28px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #00ae4e;
+    color: #fff;
+}
+
+/* the order */
+.bank-vpbank .vp-order {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 16px 12px;
+    scrollbar-width: none;
+}
+
+.bank-vpbank .vp-order__label {
+    display: block;
+    padding-top: 6px;
+    color: #6b766f;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bank-vpbank .vp-order__source {
+    text-align: start;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 0 12px;
+}
+
+.bank-vpbank .vp-order__source > span {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.bank-vpbank .vp-order__source b {
+    font-size: 15px;
+}
+
+.bank-vpbank .vp-order__source small {
+    color: #6b766f;
+    font-size: 12px;
+}
+
+.bank-vpbank .vp-order__source svg {
+    width: 20px;
+    height: 20px;
+    color: #007a39;
+}
+
+.bank-vpbank .vp-order__band {
+    display: block;
+    height: 8px;
+    margin: 0 -16px;
+    background: #eef1ef;
+}
+
+.bank-vpbank .vp-order__bank {
+    text-align: start;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    border-bottom: 1px solid #e3e8e5;
+    font-weight: 600;
+}
+
+.bank-vpbank .vp-order__bank > span:not(.vp-order__logo) {
+    flex: 1;
+}
+
+.bank-vpbank .vp-order__bank > svg {
+    width: 14px;
+    height: 14px;
+}
+
+.bank-vpbank .vp-order__logo {
+    display: grid;
+    place-items: center;
+    width: 34px;
+}
+
+.bank-vpbank .vp-order__field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    border-bottom: 1px solid #e3e8e5;
+}
+
+.bank-vpbank .vp-order__field label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bank-vpbank .vp-order__field small,
+.bank-vpbank .vp-order__holder small,
+.bank-vpbank .vp-order__amount small {
+    color: #6b766f;
+    font-size: 11px;
+}
+
+.bank-vpbank .vp-order__field input {
+    min-width: 0;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+}
+
+.bank-vpbank .vp-order__field:focus-within {
+    border-bottom-color: #00ae4e;
+}
+
+.bank-vpbank .vp-order__contacts svg {
+    width: 20px;
+    height: 20px;
+    color: #00ae4e;
+}
+
+.bank-vpbank .vp-order__holder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 50px;
+    border-bottom: 1px solid #e3e8e5;
+    font-weight: 700;
+}
+
+.bank-vpbank .vp-order__save {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 44px;
+}
+
+.bank-vpbank .vp-order__switch {
+    display: block;
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 12px 12px, #fff 0 9px, transparent 10px) #cfd6d2;
+}
+
+.bank-vpbank .vp-order__save[aria-checked="true"] .vp-order__switch {
+    background: radial-gradient(circle at 28px 12px, #fff 0 9px, transparent 10px) #00ae4e;
+}
+
+.bank-vpbank .vp-order__amount {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 4px;
+    border-bottom: 1px solid #e3e8e5;
+    font-size: 22px;
+    line-height: 30px;
+}
+
+.bank-vpbank .vp-order__amount .own-sum__input {
+    font-weight: 600;
+}
+
+.bank-vpbank .vp-order__amount .own-sum > span:not(:first-child) {
+    align-self: center;
+    margin-inline-start: auto;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #eef1ef;
+    font-size: 13px;
+    line-height: 24px;
+}
+
+.bank-vpbank .vp-order__count {
+    display: block;
+    color: #8a948e;
+    font-size: 11px;
+    text-align: end;
+}
+
+.bank-vpbank .vp-order__extra {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.bank-vpbank .vp-order__extra button {
+    min-height: 40px;
+}
+
+.bank-vpbank .vp-order__extra button:first-child {
+    min-height: 30px;
+    margin-block: 6px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #eef1ef;
+    font-size: 12px;
+}
+
+.bank-vpbank .vp-order__next,
+.bank-vpbank .vp-check__confirm {
+    flex: none;
+    height: 44px;
+    margin: 8px 16px 28px;
+    border-radius: 4px;
+    background: #00ae4e;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bank-vpbank .vp-order__next:disabled {
+    background: #a9dfc0;
+}
+
+/* the check */
+.bank-vpbank .vp-check {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 16px;
+    scrollbar-width: none;
+}
+
+.bank-vpbank .vp-check__side {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    column-gap: 10px;
+    align-items: center;
+    margin-bottom: 22px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f3f7f5;
+}
+
+.bank-vpbank .vp-check__side small {
+    grid-column: 1 / -1;
+    color: #6b766f;
+    font-size: 11px;
+}
+
+.bank-vpbank .vp-check__logo {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+}
+
+.bank-vpbank .vp-check__side b {
+    grid-column: 2;
+}
+
+.bank-vpbank .vp-check__side > span:not(.vp-check__logo, .vp-check__down) {
+    grid-column: 2;
+    color: #6b766f;
+}
+
+.bank-vpbank .vp-check__side em {
+    grid-row: 2 / span 2;
+    grid-column: 3;
+    color: #007a39;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.bank-vpbank .vp-check__down {
+    position: absolute;
+    bottom: -23px;
+    left: calc(50% - 14px);
+}
+
+.bank-vpbank .vp-check__down svg {
+    box-sizing: content-box;
+    width: 12px;
+    height: 12px;
+    padding: 6px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #00ae4e;
+    color: #fff;
+}
+
+.bank-vpbank .vp-check__list {
+    margin: 0;
+}
+
+.bank-vpbank .vp-check__list > div {
+    padding: 7px 0;
+    border-bottom: 1px solid #e9edeb;
+}
+
+.bank-vpbank .vp-check__list dt {
+    color: #6b766f;
+    font-size: 11px;
+}
+
+.bank-vpbank .vp-check__list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.bank-vpbank .vp-check__sum {
+    display: flex;
+    flex-direction: column;
+}
+
+.bank-vpbank .vp-check__sum strong {
+    font-size: 22px;
+}
+
+.bank-vpbank .vp-check__sum > small {
+    font-weight: 400;
+}
+
+/* the history */
+.bank-vpbank .vp-book {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 14px 30px;
+    background: #f5f8f6;
+    scrollbar-width: none;
+}
+
+.bank-vpbank.bank-phone[data-stage="history"] .bank-phone__body,
+.bank-vpbank[data-stage="history"] .own-top {
+    background: #f5f8f6;
+}
+
+.bank-vpbank .vp-book__find {
+    text-align: start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    margin-top: 4px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #e9eeeb;
+    color: #7c877f;
+}
+
+.bank-vpbank .vp-book__find svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-vpbank .vp-book__mark {
+    display: block;
+    padding-top: 8px;
+    color: #8a948e;
+    font-size: 11px;
+}
+
+.bank-vpbank .vp-book__day {
+    display: block;
+    padding: 8px 0 6px;
+    color: #6b766f;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.bank-vpbank .vp-book__line {
+    text-align: start;
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    column-gap: 10px;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.bank-vpbank .vp-book__arrow {
+    grid-row: span 2;
+    align-self: center;
+    color: #de1313;
+}
+
+.bank-vpbank .vp-book__line[data-in="true"] .vp-book__arrow {
+    color: #00ae4e;
+}
+
+.bank-vpbank .vp-book__arrow svg {
+    box-sizing: content-box;
+    width: 14px;
+    height: 14px;
+    padding: 5px;
+    border-radius: 999px;
+    background: #fdecec;
+}
+
+.bank-vpbank .vp-book__line[data-in="true"] .vp-book__arrow svg {
+    background: #e5f6ec;
+}
+
+.bank-vpbank .vp-book__line > b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bank-vpbank .vp-book__sum {
+    position: relative;
+    grid-row: span 2;
+    overflow: hidden;
+    font-weight: 700;
+}
+
+.bank-vpbank .vp-book__line small {
+    overflow: hidden;
+    color: #6b766f;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* one line opened */
+.bank-vpbank .vp-line {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 12px 16px 30px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.bank-vpbank .vp-line__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #007a39;
+    font-weight: 700;
+}
+
+.bank-vpbank .vp-line__status svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-vpbank .vp-line__sum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bank-vpbank .vp-line__sum strong {
+    font-size: 24px;
+    line-height: 32px;
+}
+
+.bank-vpbank .vp-line__facts {
+    margin: 0;
+}
+
+.bank-vpbank .vp-line__facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e9edeb;
+}
+
+.bank-vpbank .vp-line__facts dt {
+    flex: none;
+    color: #6b766f;
+}
+
+.bank-vpbank .vp-line__facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+.bank-vpbank .vp-line__asks {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: auto;
+}
+
+.bank-vpbank .vp-line__asks button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+}
+
+.bank-vpbank .vp-line__asks svg {
+    box-sizing: content-box;
+    width: 20px;
+    height: 20px;
+    padding: 12px;
+    border-radius: 999px;
+    background: #00ae4e;
+    color: #fff;
+}
+
+/* the page of banks */
+.bank-vpbank .vp-banks {
+    position: absolute;
+    z-index: 3;
+    inset: 44px 0 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.bank-vpbank .vp-banks__top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 52px;
+    padding: 0 12px;
+}
+
+.bank-vpbank .vp-banks__top button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+}
+
+.bank-vpbank .vp-banks__top svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bank-vpbank .vp-banks__top b {
+    flex: 1;
+    margin-inline-end: 40px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.bank-vpbank .vp-banks__find {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    margin: 0 16px 6px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #eef1ef;
+}
+
+.bank-vpbank .vp-banks__find svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bank-vpbank .vp-banks__find input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+}
+
+.bank-vpbank .vp-banks__list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 16px 30px;
+    scrollbar-width: none;
+}
+
+.bank-vpbank .vp-banks__row {
+    text-align: start;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    column-gap: 12px;
+    align-content: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 6px 0;
+    border-bottom: 1px solid #eef1ef;
+}
+
+.bank-vpbank .vp-banks__logo {
+    display: grid;
+    grid-row: span 2;
+    align-self: center;
+    place-items: center;
+}
+
+.bank-vpbank .vp-banks__row small {
+    color: #6b766f;
+    font-size: 12px;
+}
+
+/* the camera */
+.bank-vpbank.bank-phone[data-stage="scan"] .bank-phone__body,
+.bank-vpbank[data-stage="scan"] .own-top {
+    background: #111513;
+    color: #fff;
+}
+
+.bank-vpbank[data-stage="scan"] .own-top__title,
+.bank-vpbank[data-stage="scan"] .own-top__side,
+.bank-vpbank[data-stage="scan"] .own-top__side[data-glyph="bank/back"] {
+    color: #fff;
+}
+
+.bank-vpbank .own-lens__nets {
+    padding: 14px 24px 22px;
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bank-vpbank .own-lens__frame {
+    width: 326px;
+    height: 326px;
+    padding: 34px;
+    background: rgb(255 255 255 / 6%);
+}
+
+.bank-vpbank .own-lens__corners {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(#fff 0 0) 0 0,
+        linear-gradient(#fff 0 0) 0 0,
+        linear-gradient(#fff 0 0) 100% 0,
+        linear-gradient(#fff 0 0) 100% 0,
+        linear-gradient(#fff 0 0) 0 100%,
+        linear-gradient(#fff 0 0) 0 100%,
+        linear-gradient(#fff 0 0) 100% 100%,
+        linear-gradient(#fff 0 0) 100% 100%;
+    background-repeat: no-repeat;
+    background-size:
+        36px 4px,
+        4px 36px;
+}
+
+.bank-vpbank .own-lens__help {
+    order: 1;
+    margin: 16px 40px 0;
+}
+
+.bank-vpbank .own-lens__pick {
+    order: 2;
+    margin-top: 22px;
+    font-weight: 600;
+}
+
+.bank-vpbank .own-lens__sides {
+    display: none;
+}

@@ -101,16 +101,17 @@ export interface BankBarData {
 /** Which shape the screens after the home take in a bank. */
 export interface BankFlow {
     /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
-    readonly form: "filled" | "picked" | "staged" | "banner" | "floating" | "stacked" | "sectioned" | "carded"
-    readonly check: "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks" | "framed"
-    readonly history: "list" | "account" | "tabbed" | "days" | "notices" | "statement"
+    readonly form:
+        "filled" | "picked" | "staged" | "banner" | "floating" | "stacked" | "sectioned" | "carded" | "underlined"
+    readonly check: "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks" | "framed" | "paired"
+    readonly history: "list" | "account" | "tabbed" | "days" | "notices" | "statement" | "lined"
     readonly scan: "frame" | "camera" | "zoom" | "lens" | "viewfinder"
     /** A home drawn as one piece, where the sections of the shared home do not make it. */
-    readonly home?: "skyline" | "tiles" | "blue"
+    readonly home?: "skyline" | "tiles" | "blue" | "green"
     /** One line opened over the history, where it is not the shared page of one line. */
-    readonly detail?: "drawer" | "page" | "card"
+    readonly detail?: "drawer" | "page" | "card" | "status"
     /** The list of banks as a page of the bank's own, where it is not the shared sheet. */
-    readonly banks?: "lettered"
+    readonly banks?: "lettered" | "rows"
     /** A bar of the bank's own over its screens, in place of the shared head; the receipt keeps the shared one. */
     readonly top?: "bar"
 }
@@ -131,7 +132,7 @@ export interface BankLogoData {
 
 /** How one bank writes money: what parts the thousands, and what stands before and after. */
 export interface BankMoneyForm {
-    readonly group: "," | "."
+    readonly group: "," | "." | " "
     readonly before: string
     readonly after: string
 }

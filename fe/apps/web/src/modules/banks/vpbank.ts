@@ -1,23 +1,32 @@
 import type { BankTheme } from "@/modules/types"
-import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of VPBank, as far as its look goes. */
 export const VPBANK: BankTheme = {
     id: "vpbank",
     name: "VPBank",
     logo: { file: "vpbank.svg", width: 154, height: 35, whole: "0 0 154 35", mark: "0 0 42 35", isFull: true },
-    money: { group: ",", before: "", after: " VND" },
+    money: { group: " ", before: "", after: " \u20ab" },
     words: "content",
-    isPaleTop: false,
+    isPaleTop: true,
+    isDarkReceipt: true,
     isHidden: true,
-    head: "brand",
-    sections: ["account", "shortcuts", "grid", "recent"],
-    shortcuts: ["send", "save", "card", "loan", "gift"],
-    grid: ["power", "topup", "water", "bill", "data", "history", "pay", "more"],
+    head: "picture",
+    sections: [],
+    shortcuts: [],
+    grid: [],
     columns: 4,
-    bar: { kind: "tabs", items: ["home", "card", "scan", "bill", "more"] },
-    flow: PLAIN_FLOW,
-    form: ["payees", "bank", "number", "holder", "amount", "content"],
+    bar: { kind: "none", items: [] },
+    flow: {
+        form: "underlined",
+        check: "paired",
+        history: "lined",
+        scan: "viewfinder",
+        home: "green",
+        detail: "status",
+        banks: "rows",
+        top: "bar",
+    },
+    form: [],
     scanRow: [],
     hasReceivers: false,
 }
