@@ -8,12 +8,14 @@ import { inputPictures, newShop, withShopInput, type KeptPictures } from "./shop
 import { readShopPicture, SHOP_PICTURE_FAULTS, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
 import { sharedPlaceSentence, withPlacesInput } from "./shop-places.policy"
+import { givenSecrets, shownShop } from "./shop-secrets.policy"
 import { SHOPS_MAX } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { simulationInputError } from "./simulation-input.mapper"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import type { Done } from "./simulation-runtime.contracts"
+import type { ShownShop } from "./simulation-view.contracts"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 const ID_HEX = 12
@@ -31,25 +33,28 @@ export class ControlShopService {
     ) {}
 
     /** Every shop, the first being the one meant wherever none is named; or only the one asked for, so no other is told of. */
-    list(only?: string): Promise<ReadonlyArray<SimulationShop>> {
-        return Promise.resolve().then(() => (only === undefined ? this.store.shops() : [this.store.shop(only)]))
+    list(only?: string): Promise<ReadonlyArray<ShownShop>> {
+        return Promise.resolve().then(() =>
+            (only === undefined ? this.store.shops() : [this.store.shop(only)]).map((shop) => this.shown(shop)),
+        )
     }
 
     /** Adds one, with new keys at every vendor and nothing in it yet. */
-    async create(input: ShopInput): Promise<SimulationShop> {
+    async create(input: ShopInput): Promise<ShownShop> {
         const kept = await this.kept(input)
         // Read after the pictures are kept: another call may have changed the shops meanwhile.
         const shops = this.store.shops()
         if (shops.length >= SHOPS_MAX) throw simulationInputError(`There can be at most ${SHOPS_MAX} shops.`)
         const shop = this.distinct(this.placed(newShop(`s-${this.hex.of(ID_HEX)}`, input, kept), input, kept))
         shops.push(shop)
+        this.store.keepSecrets(shop.id, givenSecrets(this.registry.all(), input.places))
         const settled = this.settled("POST", "/_sim/shops", shop)
         await this.prune()
         return settled
     }
 
     /** Changes the given fields of one; what one place shows changes at no other. */
-    async update(id: string, input: ShopInput): Promise<SimulationShop> {
+    async update(id: string, input: ShopInput): Promise<ShownShop> {
         this.store.shop(id)
         const kept = await this.kept(input)
         const shops = this.store.shops()
@@ -59,6 +64,7 @@ export class ControlShopService {
             1,
             changed,
         )
+        this.store.keepSecrets(id, givenSecrets(this.registry.all(), input.places))
         const settled = this.settled("PATCH", `/_sim/shops/${id}`, changed)
         await this.prune()
         return settled
@@ -117,9 +123,14 @@ export class ControlShopService {
         return shop
     }
 
-    private settled(method: string, target: string, shop: SimulationShop): SimulationShop {
+    private settled(method: string, target: string, shop: SimulationShop): ShownShop {
         this.store.settleAll()
         this.log.control("", method, target, { id: shop.id, name: shop.name }, shop.id)
-        return shop
+        return this.shown(shop)
+    }
+
+    /** What anybody may see of it. */
+    private shown(shop: SimulationShop): ShownShop {
+        return shownShop(this.registry.all(), shop, this.store.secretsOf(shop.id))
     }
 }

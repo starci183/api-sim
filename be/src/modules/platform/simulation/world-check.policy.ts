@@ -1,6 +1,13 @@
 import { isEmailName, isPhone } from "./profile.policy"
 import { readShopPicture } from "./shop-picture.policy"
-import { accountVendors, firstFieldValue, isFieldValue, unshownFields, type AccountVendor } from "./shop-places.policy"
+import {
+    accountVendors,
+    firstFieldValue,
+    isFieldValue,
+    openFields,
+    unshownFields,
+    type AccountVendor,
+} from "./shop-places.policy"
 import { SHOP_PLACES } from "./shop.policy"
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { problem, type WorldProblem } from "./world-problem.policy"
@@ -95,7 +102,7 @@ const placeProblems = (at: string, shop: WorldFileShop, vendors: ReadonlyArray<A
 /** What a vendor knows a shop by, written in the file or made from the shop's id; the same at two shops would mix them. */
 const sharedPlaces = (file: WorldFile, vendors: ReadonlyArray<AccountVendor>): Problems =>
     vendors.flatMap(({ id, form }) =>
-        form.fields
+        openFields(form)
             .filter(({ identity }) => identity === true)
             .flatMap((field) =>
                 doubles(

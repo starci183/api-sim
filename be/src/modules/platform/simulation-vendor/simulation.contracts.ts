@@ -90,14 +90,20 @@ export type SimulationAccountShown = Exclude<keyof ShopProfile, "name">
 /** Digits a value starts with elsewhere; the same shop always gets the same ones. */
 export type SimulationShopNumber = Pick<SimulationRandomNumber, "prefix" | "digits">
 
-/** One thing a vendor calls the account of a shop by: a property id, a shop domain, a company code. */
-export interface SimulationAccountField {
+/** What every field of a shop's account at a vendor says. */
+interface SimulationAccountFieldForm {
     /** The name the value is stored under. */
     readonly key: string
     /** The form of a value, over its whole length. */
     readonly pattern: RegExp
     /** What to say of a value that has another form, as one plain sentence. */
     readonly refusal: string
+}
+
+/** Something a vendor calls the account of a shop by, readable by whoever works with the simulator. */
+export interface SimulationAccountOpenField extends SimulationAccountFieldForm {
+    /** Absent or false: the value is shown. */
+    readonly secret?: false
     /** The value at the built-in shop. */
     readonly initial: string
     /** The first value at any other shop: digits made from its id, or a value the vendor makes from that id. */
@@ -105,6 +111,19 @@ export interface SimulationAccountField {
     /** True for a value that says whose call it is: two shops cannot hold the same one. */
     readonly identity?: boolean
 }
+
+/**
+ * A secret somebody types in, maybe a real one, so it is never shown again: every read says only whether it is set. It has at
+ * least 8 characters and is an empty text until then: refuse the call, never compare with it. The handlers and `owns` find it in
+ * `place.fields`, `seed` and `dress` do not; never write it into the state. A key the simulator makes is a setting of the kind `secret`.
+ */
+export interface SimulationAccountSecretField extends SimulationAccountFieldForm {
+    /** It is kept apart from the shop and never read out. */
+    readonly secret: true
+}
+
+/** One thing a vendor calls the account of a shop by. */
+export type SimulationAccountField = SimulationAccountOpenField | SimulationAccountSecretField
 
 /** The account a shop has at a vendor, as the vendor declares it. The name always belongs to it. */
 export interface SimulationAccountForm {

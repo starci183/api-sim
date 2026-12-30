@@ -109,6 +109,20 @@ export const SAMPLE_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
     sample: { address: "1 Sample Street" },
 }
 
+/** An account with a secret somebody types in besides. */
+export const SECRET_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
+    ...SAMPLE_ACCOUNT,
+    fields: [
+        ...SAMPLE_ACCOUNT.fields,
+        {
+            key: "apiKeySecret",
+            pattern: /^[A-Za-z0-9+/=-]{8,64}$/,
+            refusal: "The API key secret must have 8 to 64 letters or digits.",
+            secret: true,
+        },
+    ],
+}
+
 /** Options of an engine that keeps nothing on disk and takes free ports. */
 export const simulationOptionsBase: SimulationOptions = {
     vendors: [],
@@ -144,6 +158,9 @@ export const withOneShop = (store: ReturnType<typeof mock<SimulationStoreService
     store.connection.mockReturnValue(BUILT_IN_SHOP.id)
     store.connections.mockReturnValue([BUILT_IN_SHOP.id])
     store.has.mockReturnValue(true)
+    store.place.mockReturnValue(null)
+    store.secretsOf.mockReturnValue({})
+    store.secretValues.mockReturnValue([])
 }
 
 /** A delivery that was not tried yet. */

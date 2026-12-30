@@ -63,6 +63,32 @@ export const maskText = (text: string, secrets: ReadonlyArray<string>): string =
             text,
         )
 
+/** The forms a secret has in a text: plain, in an address, in a form, in JSON. */
+const formsOf = (secret: string): Array<string> => [
+    secret,
+    encodeURIComponent(secret),
+    new URLSearchParams([["", secret]]).toString().slice(1),
+    JSON.stringify(secret).slice(1, -1),
+]
+
+/** The text without anything of these secrets, not even their last characters: they may be real. */
+export const hideText = (text: string, hidden: ReadonlyArray<string>): string =>
+    hidden
+        .toSorted((left, right) => right.length - left.length)
+        .flatMap((secret) => formsOf(secret))
+        .reduce((current, form) => current.replaceAll(form, "****"), text)
+
+/** The headers without these secrets, also where a Basic credential wraps one. */
+export const hideHeaders = (headers: SimulationHeaders, hidden: ReadonlyArray<string>): SimulationHeaders =>
+    Object.fromEntries(
+        Object.entries(headers).map(([name, value]) => {
+            const [scheme = "", credential = ""] = value.split(" ", 2)
+            const inside = scheme.toLowerCase() === "basic" ? Buffer.from(credential, "base64").toString("utf8") : ""
+            const isWrapped = hidden.some((secret) => inside.includes(secret))
+            return [name, isWrapped ? `${scheme} ****` : hideText(value, hidden)]
+        }),
+    )
+
 /** The headers with secrets masked; a credential header keeps its scheme word. */
 export const maskHeaders = (headers: SimulationHeaders, secrets: ReadonlyArray<string>): SimulationHeaders =>
     Object.fromEntries(

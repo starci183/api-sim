@@ -1,4 +1,5 @@
 import type {
+    ShopVendorAccount,
     SimulationAccountShown,
     SimulationActionExample,
     SimulationAppSettings,
@@ -6,6 +7,7 @@ import type {
     SimulationHeaders,
     SimulationJsonSchema,
     SimulationSettingField,
+    SimulationShop,
 } from "@modules/platform/simulation-vendor"
 
 /** The five ways a simulated vendor can behave. */
@@ -146,6 +148,8 @@ export interface VendorAccountFieldView {
     readonly refusal: string
     /** True when no two shops may hold the same value. */
     readonly isIdentity: boolean
+    /** True for a value nobody can read again; the shop says under `secrets` whether it is set. */
+    readonly isSecret: boolean
 }
 
 /** The account a shop has at a vendor, for a form; the values stand in the shop under `places.<vendor id>`. */
@@ -154,6 +158,28 @@ export interface VendorAccountFormView {
     readonly shows: ReadonlyArray<SimulationAccountShown>
     /** What it calls the account. */
     readonly fields: ReadonlyArray<VendorAccountFieldView>
+}
+
+/** Whether each secret of an account is set, by key. */
+export interface SecretsSet {
+    readonly [key: string]: boolean
+}
+
+/** The account of a shop at a vendor as anybody may see it. */
+export interface ShownVendorAccount extends ShopVendorAccount {
+    /** Which of its secrets are set; the values are never shown. */
+    readonly secrets: SecretsSet
+}
+
+/** The accounts by vendor id. */
+export interface ShownVendorAccounts {
+    readonly [vendor: string]: ShownVendorAccount
+}
+
+/** A shop as anybody may see it. */
+export interface ShownShop extends SimulationShop {
+    /** Its accounts, with whether their secrets are set. */
+    readonly places: ShownVendorAccounts
 }
 
 /** What a vendor has at all, so that no screen needs a list of vendor names. */

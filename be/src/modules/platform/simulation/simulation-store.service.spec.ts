@@ -2,6 +2,7 @@ import type { SimulationOptions } from "./simulation.options"
 import { Test } from "@nestjs/testing"
 import { builder, FakeClock, mock } from "@starci/jest-preset"
 import {
+    SECRET_ACCOUNT,
     simulationOptionsBase,
     simulationVendor,
     storedDelivery,
@@ -16,13 +17,12 @@ import { StateFile, type StateRead } from "./state-file.adapter"
 import { VendorRegistryService } from "./vendor-registry.service"
 import { VendorSeedService } from "./vendor-seed.service"
 
-const build = async (read: StateRead, dataDir: string | null = "/data") => {
+const build = async (read: StateRead, dataDir: string | null = "/data", vendor = simulationVendor()) => {
     const timer = mock<Timer>()
     const logger = mock<Logger>()
     const file = mock<StateFile>()
     const registry = mock<VendorRegistryService>()
     const seed = mock<VendorSeedService>()
-    const vendor = simulationVendor()
     timer.schedule.mockReturnValue(jest.fn())
     file.read.mockReturnValue(read)
     registry.all.mockReturnValue([vendor])
@@ -123,5 +123,35 @@ describe("SimulationStore", () => {
 
         expect(store.vendor("sample")).toMatchObject({ settings, sequences: {} })
         expect(store.profiles()).toHaveLength(5)
+    })
+})
+
+describe("SimulationStore with the secret of an account", () => {
+    const secrets = { "tiem-mau": { sample: { apiKeySecret: "typed-in-secret" } } }
+    const vendor = simulationVendor({ account: SECRET_ACCOUNT })
+
+    it("saves it once, apart from the shop and the vendor's data", async () => {
+        const { store, file } = await build({ kind: "missing" }, "/data", vendor)
+        store.settleAll()
+
+        store.keepSecrets("tiem-mau", secrets["tiem-mau"])
+        await store.onApplicationShutdown()
+
+        const written = file.write.mock.calls[0]?.[1] ?? ""
+        const part = `"secrets":${JSON.stringify(secrets)}`
+        expect(written).toContain(part)
+        expect(written.replace(part, "")).not.toContain("typed-in-secret")
+    })
+
+    it("has it again after a restart, for the vendor's own code", async () => {
+        const first = await build({ kind: "missing" }, "/data", vendor)
+        first.store.settleAll()
+        const shops = first.store.shops()
+        const value = { version: 2, profiles: [{ id: "p" }], shops, world: null, vendors: {}, secrets }
+
+        const { store } = await build({ kind: "read", value }, "/data", vendor)
+
+        expect(store.place("sample", "tiem-mau")?.fields.apiKeySecret).toBe("typed-in-secret")
+        expect(store.shop().places.sample?.fields).not.toHaveProperty("apiKeySecret")
     })
 })
