@@ -1,8 +1,8 @@
 // The form of a vendor action is made from its JSON Schema in fe/apps/web/src/modules/action-form. This runs that module
-// for every kind of field, then for every action of the seven vendors on the data of a fresh simulator, and hands each
+// for every kind of field, then for every action of every vendor on the data of a fresh simulator, and hands each
 // request to the schema and to the action of the back end itself. It also lays out webhook bodies (modules/webhook-text).
 import assert from "node:assert/strict"
-import { existsSync, readFileSync, statSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { registerHooks } from "node:module"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
@@ -264,7 +264,22 @@ const VENDORS = [
         seed: "dynamicsSeed",
         count: 8,
     },
+    {
+        id: "booking",
+        actions: "booking-action.policy.ts",
+        list: "BOOKING_ACTIONS",
+        seedFile: "booking-seed.policy.ts",
+        seed: "bookingSeed",
+        count: 9,
+    },
 ]
+
+await test("every vendor of the back end stands in the list above", () => {
+    const folders = readdirSync(path.join(ROOT, DOMAIN)).filter((folder) =>
+        readdirSync(path.join(ROOT, DOMAIN, folder)).some((file) => /(^|-)vendor\.policy\.ts$/.test(file)),
+    )
+    assert.deepEqual(folders.toSorted(), VENDORS.map((vendor) => vendor.id).toSorted())
+})
 
 const { SAMPLE_SHOP } = await load("be/src/modules/platform/simulation/shop.policy.ts")
 /** What the built-in shop starts with. */
@@ -381,6 +396,7 @@ const NEEDS_THE_APP = new Set([
     "zalo.template-delivered",
     "zalo.press",
     "zalo.share-info",
+    "booking.flag-phishing",
 ])
 
 /** Who does an action that only some of the sample people can do: a review is deleted by the customer who left it, and only a
@@ -389,6 +405,13 @@ const DONE_BY: ReadonlyMap<string, string> = new Map([
     ["google.reviews-delete", "p-binh"],
     ["google.sample-answer", "p-binh"],
 ])
+/** What the property has done before an action can be: a reply is let through once it is written. */
+const repliedReviews = (state: unknown): object => {
+    const { reviews } = state as { readonly reviews: ReadonlyArray<object> }
+    const reply = { text: "Thank you", at: NOW, isApproved: false }
+    return { ...(state as object), reviews: reviews.map((review) => ({ ...review, reply })) }
+}
+const BEFORE: ReadonlyMap<string, (state: unknown) => object> = new Map([["booking.approve-reply", repliedReviews]])
 for (const [id, entry] of real) {
     await test(`${id}: every id field offers what the vendor holds, and no example sentence is ever filled in`, () => {
         const fields = fieldsOf(entry.form)
@@ -411,7 +434,7 @@ for (const [id, entry] of real) {
                 assert.ok(
                     Object.values(fill(id, { ...entry.seed(), ...EMPTY_LISTS }).problems).includes("nothingToChoose"),
                 )
-            else await accept(id, entry.seed(), {}, DONE_BY.get(id))
+            else await accept(id, BEFORE.get(id)?.(entry.seed()) ?? entry.seed(), {}, DONE_BY.get(id))
         },
     )
 }
@@ -816,7 +839,7 @@ await test("words: both languages have the same ones, none empty", () => {
         for (const each of pathsIn(words)) assert.notEqual(wordAt(words, each.split(".")), "", each)
 })
 for (const [language, words] of languages) {
-    await test(`words ${language}: every action, field and fixed choice of the six vendors`, () => {
+    await test(`words ${language}: every action, field and fixed choice of the vendors`, () => {
         const missing = [...real].flatMap(([id, { form: action }]) => {
             const [vendor = "", name = ""] = id.split(".")
             const own = ["actions", vendor, name]

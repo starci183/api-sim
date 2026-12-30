@@ -73,6 +73,17 @@
       "run": "ext/rules/project/web-words.mts",
       "why": "A key that stands twice in a words file is no error to JSON, the second one wins and the page shows raw keys; this finds it.",
       "reads": ["ext/rules/project/web-words.mts", "fe/apps/web/src/modules/i18n/messages"]
+    },
+    {
+      "id": "web-image",
+      "run": "ext/rules/project/web-image.mts",
+      "why": "A build argument the Dockerfile does not name is dropped without a word, and the page keeps the address for development; this finds a public address the image does not hand to the build.",
+      "reads": [
+        "ext/rules/project/web-image.mts",
+        "fe/apps/web/Dockerfile",
+        "fe/apps/web/next.config.ts",
+        "fe/apps/web/src"
+      ]
     }
   ]
 }
