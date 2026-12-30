@@ -2,6 +2,7 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankField } from "@/components/leaves/BankField"
 import { BankLogo } from "@/components/leaves/BankLogo"
+import { BankPicked } from "@/components/leaves/BankPicked"
 import { BankSum } from "@/components/leaves/BankSum"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
@@ -22,17 +23,22 @@ const Receiver = (props: BankVpOrderProps): ReactElement => {
     return (
         <div className={VP_ORDER.to}>
             <b className={VP_ORDER.label}>{view.words.own.toTitle}</b>
-            <button type="button" className={VP_ORDER.bank} onClick={() => on.openSheet("banks")}>
-                <BankLogo
-                    logo={view.picked?.logo ?? null}
-                    statics={view.statics}
-                    part="list"
-                    height={22}
-                    place={VP_ORDER.logo}
-                />
-                <span>{view.picked?.short ?? view.words.chooseBank}</span>
-                <PhoneGlyph name="bank/caret" />
-            </button>
+            <BankPicked
+                row={VP_ORDER.bank}
+                isAsking={view.picked === undefined}
+                mark={
+                    <BankLogo
+                        logo={view.picked?.logo ?? null}
+                        statics={view.statics}
+                        part="list"
+                        height={22}
+                        place={VP_ORDER.logo}
+                    />
+                }
+                label={view.picked?.short ?? view.words.chooseBank}
+                tail={<PhoneGlyph name="bank/caret" />}
+                onPress={() => on.openSheet("banks")}
+            />
             <BankField
                 row={VP_ORDER.field}
                 label={view.words.own.numberName}

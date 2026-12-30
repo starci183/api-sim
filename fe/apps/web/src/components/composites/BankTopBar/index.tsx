@@ -36,6 +36,11 @@ const SIDES: Readonly<Partial<Record<`${BankId}-${BankStep}`, readonly [Side, Si
     "vpbank-scan": [{ glyph: "bank/close", does: "back" }, FLASH],
     "vpbank-confirm": [BACK, CANCEL],
     "vpbank-history": [BACK, FILTER],
+    "techcombank-scan": [BACK, FLASH],
+    "techcombank-detail": [
+        { glyph: "bank/close", does: "back" },
+        { glyph: "bank/send", does: "more" },
+    ],
 }
 
 /** What one button of the bar is drawn from. */

@@ -14,6 +14,7 @@ export const useBankTitle = (theme: BankTheme, step: BankStep): string => {
         sectioned: words.acts.domestic,
         carded: words.acts.domestic,
         underlined: words.acts.domestic,
+        sentence: words.acts.domestic,
     }
     const forms = {
         filled: plain,
@@ -33,6 +34,7 @@ export const useBankTitle = (theme: BankTheme, step: BankStep): string => {
         blocks: words.checkTitle,
         framed: words.checkTitle,
         paired: words.checkTitle,
+        overlay: words.checkTitle,
     }
     const scans = {
         frame: words.scan,

@@ -1,5 +1,4 @@
 import type { BankTheme } from "@/modules/types"
-import { PLAIN_FLOW } from "./flow"
 
 /** The bank app of Techcombank, as far as its look goes. */
 export const TECHCOMBANK: BankTheme = {
@@ -15,16 +14,26 @@ export const TECHCOMBANK: BankTheme = {
     },
     money: { group: ",", before: "VND ", after: "" },
     words: "content",
-    isPaleTop: false,
-    isHidden: false,
-    head: "brand",
-    sections: ["balance", "grid", "recent"],
+    isPaleTop: true,
+    isDarkReceipt: true,
+    isHidden: true,
+    head: "picture",
+    sections: [],
     shortcuts: [],
-    grid: ["save", "bill", "scan", "invest", "more"],
+    grid: [],
     columns: 5,
-    bar: { kind: "tabs", items: ["home", "card", "send", "gift", "lookup"] },
-    flow: PLAIN_FLOW,
-    form: ["payees", "bank", "number", "holder", "amount", "content"],
+    bar: { kind: "none", items: [] },
+    flow: {
+        form: "sentence",
+        check: "overlay",
+        history: "dated",
+        scan: "viewfinder",
+        home: "seasonal",
+        detail: "risen",
+        banks: "asked",
+        top: "bar",
+    },
+    form: [],
     scanRow: [],
-    hasReceivers: false,
+    hasReceivers: true,
 }

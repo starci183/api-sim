@@ -20,6 +20,7 @@ type Lens = {
 }
 
 const LENSES: Readonly<Partial<Record<BankId, Lens>>> = {
+    techcombank: { nets: ["VietQR", "napas247", "VNPAY", "MDP"], accept: true, sides: ["bank/qr"] },
     vpbank: { nets: ["VPBank", "VNPAY-QR", "VietQR", "VietQR Cash", "Payoo", "napas247", "SmartPay"], sides: [] },
     bidv: { nets: ["BIDV", "VNPAY QR", "VietQR"], hasZoom: true, sides: ["bank/qr"] },
     acb: { nets: ["VietQR", "napas247", "VNPAY-QR"], sides: ["bank/qr"] },

@@ -39,6 +39,13 @@ import { BankScan } from "@/components/composites/BankScan"
 import { BankSheet } from "@/components/composites/BankSheet"
 import { BankStaged } from "@/components/composites/BankStaged"
 import { BankTabbed } from "@/components/composites/BankTabbed"
+import { BankTcBanks } from "@/components/composites/BankTcBanks"
+import { BankTcBook } from "@/components/composites/BankTcBook"
+import { BankTcCheck } from "@/components/composites/BankTcCheck"
+import { BankTcHome } from "@/components/composites/BankTcHome"
+import { BankTcLine } from "@/components/composites/BankTcLine"
+import { BankTcOrder } from "@/components/composites/BankTcOrder"
+import { BankTcReceivers } from "@/components/composites/BankTcReceivers"
 import { BankViewfinder } from "@/components/composites/BankViewfinder"
 import { BankVpBanks } from "@/components/composites/BankVpBanks"
 import { BankVpBook } from "@/components/composites/BankVpBook"
@@ -86,6 +93,7 @@ const ORDERS = {
     sectioned: BankAcbOrder,
     carded: BankMbOrder,
     underlined: BankVpOrder,
+    sentence: BankTcOrder,
 }
 const CHECKS = {
     cards: BankCheck,
@@ -97,6 +105,7 @@ const CHECKS = {
     blocks: BankAcbCheck,
     framed: BankMbCheck,
     paired: BankVpCheck,
+    overlay: BankTcCheck,
 }
 const RECEIVERS = {
     filled: BankReceivers,
@@ -108,6 +117,7 @@ const RECEIVERS = {
     sectioned: BankReceivers,
     carded: BankReceivers,
     underlined: BankReceivers,
+    sentence: BankTcReceivers,
 }
 const HISTORIES = {
     account: BankLedger,
@@ -116,11 +126,12 @@ const HISTORIES = {
     notices: BankAcbBook,
     statement: BankMbBook,
     lined: BankVpBook,
+    dated: BankTcBook,
 }
 
-const HOMES = { skyline: BankBidvHome, tiles: BankAcbHome, blue: BankMbHome, green: BankVpHome }
-const DETAILS = { drawer: BankBidvLine, page: BankAcbLine, card: BankMbLine, status: BankVpLine }
-const BANK_PAGES = { lettered: BankAcbBanks, rows: BankVpBanks }
+const HOMES = { skyline: BankBidvHome, tiles: BankAcbHome, blue: BankMbHome, green: BankVpHome, seasonal: BankTcHome }
+const DETAILS = { drawer: BankBidvLine, page: BankAcbLine, card: BankMbLine, status: BankVpLine, risen: BankTcLine }
+const BANK_PAGES = { lettered: BankAcbBanks, rows: BankVpBanks, asked: BankTcBanks }
 
 /** One transfer opened: the shared page, or the bank's own over its history. */
 const Detail = ({ props, on }: ScreenProps): ReactElement | null => {

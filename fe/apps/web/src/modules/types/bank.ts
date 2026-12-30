@@ -102,16 +102,26 @@ export interface BankBarData {
 export interface BankFlow {
     /** The order comes filled with the shop's account, or empty and the person picks the bank and types the number. */
     readonly form:
-        "filled" | "picked" | "staged" | "banner" | "floating" | "stacked" | "sectioned" | "carded" | "underlined"
-    readonly check: "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks" | "framed" | "paired"
-    readonly history: "list" | "account" | "tabbed" | "days" | "notices" | "statement" | "lined"
+        | "filled"
+        | "picked"
+        | "staged"
+        | "banner"
+        | "floating"
+        | "stacked"
+        | "sectioned"
+        | "carded"
+        | "underlined"
+        | "sentence"
+    readonly check:
+        "cards" | "rows" | "parties" | "sheet" | "summary" | "listed" | "blocks" | "framed" | "paired" | "overlay"
+    readonly history: "list" | "account" | "tabbed" | "days" | "notices" | "statement" | "lined" | "dated"
     readonly scan: "frame" | "camera" | "zoom" | "lens" | "viewfinder"
     /** A home drawn as one piece, where the sections of the shared home do not make it. */
-    readonly home?: "skyline" | "tiles" | "blue" | "green"
+    readonly home?: "skyline" | "tiles" | "blue" | "green" | "seasonal"
     /** One line opened over the history, where it is not the shared page of one line. */
-    readonly detail?: "drawer" | "page" | "card" | "status"
+    readonly detail?: "drawer" | "page" | "card" | "status" | "risen"
     /** The list of banks as a page of the bank's own, where it is not the shared sheet. */
-    readonly banks?: "lettered" | "rows"
+    readonly banks?: "lettered" | "rows" | "asked"
     /** A bar of the bank's own over its screens, in place of the shared head; the receipt keeps the shared one. */
     readonly top?: "bar"
 }
