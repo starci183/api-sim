@@ -723,6 +723,11 @@
 }
 
 @container desk-frame (max-width: 599px) {
+    /* the panes' own order stays inside the window, so the phone's status bar and home bar lie over all of them */
+    .misa-window {
+        isolation: isolate;
+    }
+
     .misa-window .misa-wide,
     .misa-window .misa-rail,
     .misa-window .misa-search,
