@@ -1701,8 +1701,16 @@
 
 /* Haravan's admin in a narrow frame: the same parts in one column. */
 .site-sk-hr .site-sk-hr__menu,
-.site-sk-hr__jobs {
+.site-sk-hr__jobs,
+.site-sk-hr__narrow,
+.site-sk-hr .site-sk-hr__entry[data-narrow="true"] {
     display: none;
+}
+
+.site-sk-hr__wide {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 @container desk-frame (max-width: 599px) {
@@ -1844,9 +1852,135 @@
         flex-direction: column;
     }
 
-    .site-sk-hr__labels,
-    .site-sk-hr__heads {
-        font-size: 14px;
+    .site-sk-hr__crumb,
+    .site-sk-hr__wide {
+        display: none;
+    }
+
+    .site-sk-hr__narrow {
+        display: inline-flex;
+    }
+
+    .site-sk-hr .site-sk-hr__entry[data-narrow="true"] {
+        display: block;
+    }
+
+    /* the head of an order: back, code and dots; the date; the two states */
+    .site-sk-hr__pagehead {
+        gap: 8px;
+    }
+
+    .site-sk-hr__back {
+        order: 1;
+    }
+
+    .site-sk-hr__back .site-sk-hr__button {
+        width: 40px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .site-sk-hr__labels[data-part="code"] {
+        order: 2;
+    }
+
+    .site-sk-hr__pagehead > .site-sk-hr__grow {
+        order: 3;
+    }
+
+    .site-sk-hr__menubox {
+        order: 4;
+    }
+
+    .site-sk-hr__menubox > .site-sk-hr__button {
+        width: 40px;
+        padding: 0;
+    }
+
+    .site-sk-hr__note {
+        order: 5;
+    }
+
+    .site-sk-hr__labels[data-part="state"] {
+        order: 6;
+    }
+
+    .site-sk-hr__labels > span:first-child:not(:only-child) {
+        display: none;
+    }
+
+    /* the head of a list: the title and the one button that makes */
+    .site-sk-hr__head {
+        flex-wrap: nowrap;
+    }
+
+    .site-sk-hr__head .site-sk-hr__button[data-off="true"],
+    .site-sk-hr__filters .site-sk-hr__button[data-off="true"] {
+        display: none;
+    }
+
+    .site-sk-hr__head .site-sk-hr__button[data-look="primary"] {
+        flex: none;
+        width: 40px;
+        gap: 0;
+        padding: 0;
+        font-size: 0;
+    }
+
+    /* one order as a card: code and sum, buyer and time, states and channel */
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row {
+        display: grid;
+        grid-template-areas:
+            "code code code sum"
+            "buyer time time time"
+            "pay send channel channel";
+        grid-template-columns: max-content max-content max-content 1fr;
+    }
+
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row > :nth-child(1) {
+        grid-area: code;
+    }
+
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row > :nth-child(2) {
+        grid-area: time;
+        padding-left: 10px;
+        border-left: 1px solid #d5d9de;
+    }
+
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row > :nth-child(3) {
+        grid-area: buyer;
+    }
+
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row > :nth-child(4) {
+        grid-area: pay;
+    }
+
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row > :nth-child(5) {
+        grid-area: send;
+    }
+
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row > :nth-child(6) {
+        grid-area: sum;
+        justify-self: end;
+        font-weight: 700;
+    }
+
+    .site-sk-hr__grid[data-kind="orders"] .site-sk-hr__row > :nth-child(7) {
+        grid-area: channel;
+        justify-self: end;
+    }
+
+    /* a long form scrolls behind its buttons */
+    .site-sk-hr__modal {
+        padding-bottom: 0;
+    }
+
+    .site-sk-hr__actions {
+        position: sticky;
+        bottom: 0;
+        flex: none;
+        padding: 10px 0 calc(var(--site-desk-foot, 0px) + 14px);
+        background: #fff;
     }
 
     /* the record's jobs stay at the bottom */
@@ -1856,7 +1990,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        padding: 10px 12px;
+        padding: 10px 12px calc(var(--site-desk-foot, 0px) + 10px);
         border-top: 1px solid #e5e7eb;
         background: #fff;
     }
@@ -1866,7 +2000,7 @@
     }
 
     .site-sk-hr__main:has(.site-sk-hr__jobs) {
-        padding-bottom: 120px;
+        padding-bottom: calc(var(--site-desk-foot, 0px) + 72px);
     }
 
     .site-sk-hr__dim {

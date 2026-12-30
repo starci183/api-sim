@@ -44,7 +44,9 @@ export const HaravanScreen = (props: HaravanScreenProps): ReactElement => {
                         <HaravanGlyph name="menu" size={22} />
                     </button>
                     <span className={HARAVAN_UI.word}>{t("brand")}</span>
-                    <span className={HARAVAN_UI.grow}>{props.crumb}</span>
+                    <span className={HARAVAN_UI.grow}>
+                        <span className={HARAVAN_UI.crumb}>{props.crumb}</span>
+                    </span>
                     {BAR_ICONS.map((id) => (
                         <button key={id} type="button" className={HARAVAN_UI.tool} aria-label={t(id)} onClick={soon}>
                             <HaravanGlyph name={id} />

@@ -2628,7 +2628,7 @@
       "haravan": {
         "title": "Haravan",
         "walkIn": "Walk-in",
-        "money": "{sum} ₫",
+        "money": "{sum} ₫",
         "onHand": "In stock: {count}",
         "orderCount": "{count} orders",
         "closed": "Nothing more to do with this order.",
@@ -2746,7 +2746,7 @@
             "cancelled": "Đã hủy"
           },
           "time": "Ngày tạo",
-          "money": "{sum} ₫",
+          "money": "{sum} ₫",
           "brand": "haravan",
           "shipping": "Shipping fee",
           "rail": {

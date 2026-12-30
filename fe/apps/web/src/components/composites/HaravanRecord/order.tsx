@@ -11,6 +11,8 @@ type HaravanRecordOrderProps = {
     readonly record: DeskSkinProps
     readonly order: HaravanStateOrder
     readonly now: number
+    /** The one act that stands at the foot of a narrow frame. */
+    readonly footId: string
     readonly onSoon: () => void
 }
 
@@ -39,6 +41,7 @@ export const HaravanRecordOrder = (props: HaravanRecordOrderProps): ReactElement
                 t={t}
                 now={props.now}
                 jobs={jobs.filter((job) => job.isDanger)}
+                later={jobs.filter((job) => !job.isDanger && job.id !== props.footId)}
                 onJob={(job) => record.on.press(row?.id ?? "", job)}
                 onBack={record.on.back}
                 onSoon={props.onSoon}

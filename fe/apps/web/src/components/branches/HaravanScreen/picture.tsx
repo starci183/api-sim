@@ -9,6 +9,7 @@ import {
     ChevronDownIcon,
     Cog6ToothIcon,
     CubeIcon,
+    EllipsisVerticalIcon,
     HomeIcon,
     MagnifyingGlassIcon,
     PlusCircleIcon,
@@ -38,6 +39,7 @@ export type HaravanGlyphName =
     | "help"
     | "home"
     | "menu"
+    | "more"
     | "orders"
     | "plus"
     | "print"
@@ -72,6 +74,7 @@ export const HaravanGlyph = (props: HaravanGlyphProps): ReactElement => {
                     help: <QuestionMarkCircleIcon {...box} />,
                     home: <HomeIcon {...box} />,
                     menu: <Bars3Icon {...box} />,
+                    more: <EllipsisVerticalIcon {...box} />,
                     orders: <ShoppingBagIcon {...box} />,
                     plus: <PlusCircleIcon {...box} />,
                     print: <PrinterIcon {...box} />,

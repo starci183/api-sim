@@ -56,4 +56,7 @@ export const HARAVAN_UI = {
     avatarCell: "site-sk-hr__avatarcell",
     crumb: "site-sk-hr__crumb",
     title: "site-sk-hr__title",
+    back: "site-sk-hr__back",
+    wide: "site-sk-hr__wide",
+    narrow: "site-sk-hr__narrow",
 } as const

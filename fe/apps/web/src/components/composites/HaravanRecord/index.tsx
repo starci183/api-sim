@@ -36,6 +36,10 @@ export const HaravanRecord = (props: HaravanRecordProps): ReactElement => {
             }}
         />
     )
+    // an order shows one act at the foot, the next step; another record shows all it has
+    const jobs = row?.jobs ?? []
+    const nextId = ["confirm", "payment", "ship"].find((id) => jobs.some((job) => job.id === id)) ?? ""
+    const atFoot = order === undefined ? jobs : jobs.filter((job) => job.id === nextId)
     const body =
         row === null ? null : (
             <Fragment reason="external: the simulated vendor's app">
@@ -47,7 +51,7 @@ export const HaravanRecord = (props: HaravanRecordProps): ReactElement => {
                         onBack={props.on.back}
                     />
                 ) : (
-                    <HaravanRecordOrder record={props} order={order} now={now} onSoon={soon} />
+                    <HaravanRecordOrder record={props} order={order} now={now} footId={nextId} onSoon={soon} />
                 )}
                 {props.props.failed === null ? null : <p className={HARAVAN_UI.toast}>{props.props.failed.label}</p>}
                 {presses === 0 ? null : (
@@ -55,8 +59,8 @@ export const HaravanRecord = (props: HaravanRecordProps): ReactElement => {
                         {t("soon")}
                     </p>
                 )}
-                {row.jobs.length === 0 ? null : (
-                    <span className={HARAVAN_UI.jobs}>{row.jobs.map((job) => button(job, row.id))}</span>
+                {atFoot.length === 0 ? null : (
+                    <span className={HARAVAN_UI.jobs}>{atFoot.map((job) => button(job, row.id))}</span>
                 )}
             </Fragment>
         )
