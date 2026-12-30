@@ -35,7 +35,7 @@ registerHooks({
 const desk: typeof import("../../../fe/apps/web/src/modules/desk/index.ts") = await import(
     pathToFileURL(path.join(WEB, "modules/desk/index.ts")).href
 )
-const { DESKS, startPlace, goToPage, openKind, openRow, waitFor, stepBack, screenOf } = desk
+const { DESKS, startPlace, goToPage, openKind, openRow, waitFor, stepBack, screenOf, paneAfterJob } = desk
 
 const failures: Array<string> = []
 let passed = 0
@@ -112,6 +112,14 @@ test("each way a skin comes in has its rule, and reduced motion stops it", () =>
     const css = readFileSync(path.join(WEB, "app/site.fragment.css"), "utf8")
     for (const motion of ["push", "sheet"]) assert.ok(css.includes(`.site-desk-motion[data-motion="${motion}"]`))
     assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.site-desk-motion\[data-motion\]/)
+})
+
+test("a job pressed in a drawer closes it, the phone over the whole window stays", () => {
+    for (const drawer of ["cast", "traffic", "other"] as const) assert.equal(paneAfterJob(drawer), null)
+    assert.equal(paneAfterJob("zoom"), "zoom")
+    assert.equal(paneAfterJob(null), null)
+    const aside = readFileSync(path.join(WEB, "components/blocks/DeskAside/index.tsx"), "utf8")
+    assert.match(aside, /stage\.on\.press\([^\n]*\n\s*uncover\(\)\n\s*focusScreen\(\)/)
 })
 
 for (const failure of failures) console.log(failure)

@@ -8,4 +8,5 @@ export const DESKS: Readonly<Partial<Record<VendorId, DeskReader>>> = {
     booking: readBookingDesk,
     dynamics365: readDynamicsDesk,
 }
+export { paneAfterJob } from "./pane"
 export { goToPage, openKind, openRow, screenOf, startPlace, stepBack, waitFor } from "./place"
