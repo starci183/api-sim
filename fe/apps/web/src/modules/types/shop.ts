@@ -139,7 +139,7 @@ export interface ShopMenuWords {
 }
 
 /** How a value of a tab is edited. */
-export type SetupEditorKind = "text" | "long" | "number" | "picture" | "secret" | "choice" | "bank"
+export type SetupEditorKind = "text" | "long" | "number" | "picture" | "secret" | "writeonly" | "choice" | "bank"
 
 /** One row of a tab: the value, and the one command at its end. */
 export interface SetupRow {

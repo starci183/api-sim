@@ -28,7 +28,7 @@ export const VendorSetupPageBase = ({ props }: VendorSetupPageBaseProps): ReactE
     return (
         <VendorBench header={props}>
             <VendorSettings
-                setup={<VendorSettingsForm vendor={props.vendor} />}
+                setup={<VendorSettingsForm vendor={props.vendor} hasPhone={phone !== undefined} />}
                 scenario={<VendorScenario vendor={props.vendor} />}
                 controls={<VendorControls vendor={props.vendor} />}
                 previewTitle={props.previewTitle}
