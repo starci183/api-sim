@@ -1,0 +1,43 @@
+title: Overview
+area: overview
+at: /overview
+purpose: Developers spot issues, retry webhooks or disable failure mode in place and copy vendor addresses.
+questions: ["Where do I open a vendor?"]
+parts:
+  attention:
+    title: Needs attention
+    actions: [Resend webhook, Disable failure mode]
+    component: Section
+    pick: none
+    why: Each issue gets one sentence and one button and appears only when relevant
+  steps:
+    title: Connect your app in three steps
+    actions: [Set webhook, Open vendor]
+    component: Section
+    pick: none
+    why: First visit only. Each step has one row with a status or action.
+  vendors:
+    title: Vendors grouped into lists
+    actions: [Copy address, Open vendor]
+    component: Section
+    pick: "list-table.choose.role:list"
+    why: The row opens the vendor. The copy button copies only its API address.
+shapes:
+  ready:
+    title: Issues need attention
+    has: [attention, vendors]
+    loading: true
+  first-visit:
+    title: First visit
+    has: [steps, vendors]
+considered:
+  - option: Use a row link and a separate copy button
+    chosen: true
+    why: The interaction is consistent on phones and desktops
+  - option: An Open button at the end of each row
+    chosen: false
+    why: Fifteen repeated buttons leave less space for addresses
+  - option: One table for all vendors
+    chosen: false
+    why: Vendors form groups and separate tables would repeat the headers
+review: null

@@ -1,0 +1,27 @@
+title: Sidebar
+area: frame
+at: /overview
+purpose: On wide screens developers navigate the tool and collapse the sidebar to free space.
+parts:
+  places:
+    title: Overview and logs followed by grouped vendors
+    actions: [Open destination, Collapse menu, Expand menu]
+    component: Sidebar
+    pick: "sidebar.choose.places:sidebar"
+  connect:
+    title: AI setup at the end of the sidebar
+    actions: [Open AI setup]
+    component: Sidebar
+    pick: "sidebar.choose.places:sidebar"
+shapes:
+  open:
+    title: Sidebar
+    has: [places, connect]
+    loading: false
+    widths: [1440]
+    covers: [expanded, "collapsed, icons only"]
+considered:
+  - option: Five vendors in one ungrouped list
+    chosen: false
+    why: As the number of vendors grows a long list becomes harder to scan
+review: null

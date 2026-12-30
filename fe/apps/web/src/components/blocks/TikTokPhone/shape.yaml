@@ -1,0 +1,19 @@
+title: TikTok profile and videos
+area: preview
+at: /tiktok/preview
+purpose: Viewers see a video published by the app on the profile as on TikTok.
+parts:
+  screen:
+    title: Phone screen
+    actions: [Open video, Watch next video, Follow]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: The view follows screenshots of TikTok
+shapes:
+  screen:
+    title: Screen
+    has: [screen]
+    loading: false
+    covers: [no videos, processing, "published, private or public"]
+considered: []
+review: null

@@ -1,0 +1,19 @@
+title: Google consent
+area: vendors
+at: /google/consent
+with: [ConsentCard]
+purpose: Testers respond to a simulated Google consent request so their app receives a code or denial.
+parts:
+  card:
+    title: Consent card
+    place: open
+    component: SurfaceCard
+    pick: none
+    why: One narrow centered ConsentCard without a sidebar
+shapes:
+  ready:
+    title: Page
+    has: [card]
+    loading: false
+considered: []
+review: null

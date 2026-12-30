@@ -1,0 +1,27 @@
+title: Shared workspace
+area: preview
+at: /dynamics365/preview
+purpose: Developers inspect records and perform available actions for vendors without a dedicated screen.
+parts:
+  records:
+    title: Records by type
+    actions: [Switch type, Open record, Perform available action]
+    component: Accordion
+    pick: "list-table.choose.role:list"
+    why: The Accordion shows each record's status at a glance and expands its details and actions in place.
+  refused:
+    title: Vendor rejected the action
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+shapes:
+  records:
+    title: Records available
+    has: [records]
+    loading: true
+    covers: [no records of this type]
+  refused:
+    title: Vendor rejected the action
+    has: [refused, records]
+    loading: false
+considered: []
+review: null

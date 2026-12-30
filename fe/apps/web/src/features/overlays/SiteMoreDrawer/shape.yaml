@@ -1,0 +1,34 @@
+title: Mobile More sheet
+area: frame
+at: /overview
+purpose: Phone users reach additional destinations, change language and sign out.
+parts:
+  places:
+    title: AI setup, identities and docs
+    actions: [Open destination]
+    component: Section
+    pick: "sidebar.choose.places:sidebar"
+    why: The bottom drawer groups these secondary links in a list section so they fit on a phone.
+  language:
+    title: Language
+    actions: [Change language]
+    component: Tabs
+    pick: "menu.choose.placement:account"
+    why: Tabs in the settings row show the current language and let the reader select another.
+  account:
+    title: Account email and Sign out button
+    actions: [Sign out]
+    component: Button
+    pick: "menu.choose.placement:account"
+    why: The drawer shows a full-width sign-out button below the signed-in email.
+shapes:
+  signed-in:
+    title: Signed in
+    has: [places, language, account]
+    widths: [390]
+  signed-out:
+    title: Signed out
+    has: [places, language]
+    widths: [390]
+considered: []
+review: null

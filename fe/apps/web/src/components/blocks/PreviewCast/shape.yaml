@@ -1,0 +1,31 @@
+title: Identity and quick replies
+area: vendor
+at: /zalo/preview
+purpose: Switch identities and send a preset message in one click.
+parts:
+  people:
+    title: Act as a customer
+    actions: [Choose an identity, Act as Page owner]
+    component: ListBox
+    pick: "list-table.choose.role:list"
+    why: A single-select listbox lets readers switch the active identity.
+  quick:
+    title: Quick replies
+    actions: [Send preset message]
+    component: Button
+    pick: none
+    why: Each button sends a message immediately without retaining a selection
+  other:
+    title: Other actions
+    actions: [Open all action forms]
+    component: Button
+    pick: none
+    why: A separate button opens a drawer beside quick replies
+shapes:
+  cast:
+    title: Identity and quick replies
+    has: [people, quick, other]
+    loading: true
+    covers: ["on Facebook Pages the owner appears first"]
+considered: []
+review: null

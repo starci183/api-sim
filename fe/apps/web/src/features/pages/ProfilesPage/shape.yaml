@@ -1,0 +1,19 @@
+title: Test identities
+area: profiles
+at: /profiles
+with: [ProfileChooser]
+purpose: Users select an identity before using the tool.
+parts:
+  chooser:
+    title: Identity list
+    place: open
+    component: Section
+    pick: none
+    why: The list fills the page
+shapes:
+  ready:
+    title: Page
+    has: [chooser]
+    loading: false
+considered: []
+review: null

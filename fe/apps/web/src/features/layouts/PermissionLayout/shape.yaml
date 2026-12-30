@@ -1,0 +1,21 @@
+title: Vendor consent frame
+area: frame
+at: /google/consent
+purpose: Visitors arriving from the app see that consent is simulated and their only task is to respond.
+parts:
+  card:
+    title: Consent card with a simulated consent notice and vendor name
+    component: EntryFrame
+    pick: none
+    why: The page owns ConsentCard. The frame provides space without extra navigation.
+  warning:
+    title: The "SIMULATION, not the actual vendor site" notice
+    place: omitted
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
+shapes:
+  framed:
+    title: All consent screens
+    has: [card]
+    loading: false
+considered: []
+review: null

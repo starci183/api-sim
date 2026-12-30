@@ -1,0 +1,18 @@
+title: Active scenario area
+area: preview
+at: /preview
+purpose: On shared pages the steps, phone and app activity appear only when a scenario is on screen.
+parts:
+  board:
+    title: Three scenario sections
+    component: Grid
+    pick: none
+    why: This block controls visibility. Other blocks render the three sections.
+shapes:
+  board:
+    title: Scenario present
+    has: [board]
+    loading: false
+    covers: [running, completed]
+considered: []
+review: null

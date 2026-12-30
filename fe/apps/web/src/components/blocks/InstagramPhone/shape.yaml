@@ -1,0 +1,19 @@
+title: Instagram messages
+area: preview
+at: /meta/preview/instagram
+purpose: Customers message the store on Instagram and see replies from the app.
+parts:
+  screen:
+    title: Phone screen
+    actions: [Type and send, Send photo, Press a message button]
+    component: Fragment
+    pick: "fragment.choose.region:fragment"
+    why: The view follows screenshots of Instagram
+shapes:
+  screen:
+    title: Screen
+    has: [screen]
+    loading: false
+    covers: [no messages, conversation in progress, photos and app buttons]
+considered: []
+review: null

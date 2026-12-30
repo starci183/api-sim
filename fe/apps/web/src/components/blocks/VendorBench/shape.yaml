@@ -1,0 +1,26 @@
+title: Vendor page
+area: vendor
+at: /sepay
+purpose: Developers identify the vendor, copy its address into their app and choose between testing and configuration.
+parts:
+  name:
+    title: Vendor name and logo
+    component: Page
+    pick: "page-header.choose.head:page"
+  address:
+    title: API address at the top of the white panel
+    actions: [Copy address]
+    component: CopyField
+    pick: "text-field.choose.role:copy"
+  tabs:
+    title: Try it and Settings
+    component: Page
+    pick: "tabs.choose.role:panels"
+    why: The Page header keeps the Try it and Settings tabs with the vendor name above the selected panel.
+shapes:
+  page:
+    title: Loaded
+    has: [name, address, tabs]
+    loading: true
+considered: []
+review: null

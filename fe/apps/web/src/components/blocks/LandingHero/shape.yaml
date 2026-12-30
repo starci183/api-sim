@@ -1,0 +1,26 @@
+title: Landing page introduction
+area: landing
+at: /
+purpose: Visitors learn what the tool does in one sentence, then open it or browse sample webhooks.
+questions: ["Can I see samples before signing in?"]
+parts:
+  opening:
+    title: Name, short description, two actions and illustration
+    actions: [Open the tool, View sample webhooks]
+    component: Hero
+    pick: none
+    why: The name sits beside the illustration with one primary action to open the tool
+shapes:
+  opening:
+    title: Introduction
+    has: [opening]
+    loading: false
+    covers: [signed out, signed-in visitors go straight to the overview]
+considered:
+  - option: Link directly to examples in the introduction
+    chosen: true
+    why: The header already links to the docs and samples need no account
+  - option: Repeat the docs link in the introduction
+    chosen: false
+    why: Visitors have to scroll to find vendor examples
+review: null

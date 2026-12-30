@@ -1,0 +1,32 @@
+title: Sign in
+area: entry
+at: /auth/signin
+purpose: Visitors sign in and continue to their intended destination.
+questions: ["How do I sign in?"]
+parts:
+  sign-in:
+    title: Sign-in card
+    place: open
+    actions: [Continue with Google, Sign in, Create account]
+    component: SurfaceCard
+    pick: "card.choose.role:sign-in"
+    why: Signing in is the only task for a returning guest
+  session:
+    title: Signed-in user and sign-out button
+    place: omitted
+    why: Signed-in users enter the app directly. Sign out is in the user menu at the bottom of the sidebar.
+shapes:
+  signed-out:
+    title: Sign in
+    has: [sign-in]
+    leads: sign-in
+    loading: false
+considered:
+  - option: Centered card with guidance below the password field
+    chosen: true
+    why: Users see the guidance before submitting
+  - option: Put the guidance at the bottom of the screen
+    chosen: false
+    why: The phone keyboard may cover the guidance
+  - { option: Password reset page, chosen: false, why: "The tool sends no email so a lost password cannot be reset" }
+review: null

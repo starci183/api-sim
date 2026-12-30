@@ -1,0 +1,63 @@
+title: Test identities
+area: profiles
+at: /profiles
+purpose: Users choose who to act as and create, edit or delete test identities without passwords.
+parts:
+  head:
+    title: Page header and new identity button
+    actions: [Create identity]
+    component: Page
+    pick: none
+    why: Standard reading page header without a matching selection rule
+  callout:
+    title: Prompt to select an identity
+    component: Alert
+    pick: none
+    why: Inline guidance for newly signed-in users
+  list:
+    title: Existing identities
+    actions: [Act as, Edit, Delete]
+    component: Section
+    pick: none
+    why: Each row has initials, a button and a menu
+  nobody:
+    title: No identities
+    actions: [Create identity]
+    component: EmptyNotice
+    pick: none
+    why: Only one action is available
+  editor:
+    title: Create or edit identity dialog
+    actions: [Create identity, Save changes, Discard changes]
+    component: Dialog
+    pick: none
+    why: Edit four short fields without leaving the list
+  confirm:
+    title: Confirm deletion
+    actions: [Keep identity, Delete identity]
+    component: AlertDialog
+    pick: none
+    why: Explain the consequences before an irreversible action
+shapes:
+  ready:
+    title: Active identity
+    has: [head, list]
+    loading: true
+  first-visit:
+    title: No identity selected
+    has: [head, callout, list]
+    loading: false
+  empty:
+    title: No identities
+    has: [head, nobody]
+    loading: false
+  editing:
+    title: Editing
+    has: [head, list, editor]
+    loading: false
+  removing:
+    title: Confirming deletion
+    has: [head, list, confirm]
+    loading: false
+considered: []
+review: null

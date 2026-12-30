@@ -1,0 +1,57 @@
+title: Simulated clock and data
+area: vendor
+at: /sepay
+purpose: Developers advance time, adjust retry speed and clear test data for one vendor.
+parts:
+  summary:
+    title: Current time and retry speed in the collapsed row
+    actions: [Expand]
+    component: Disclosure
+    pick: none
+    why: No selection rule covers a standalone disclosure
+  speed:
+    title: Retry speed
+    actions: [Real time, 60 times faster]
+    component: RadioGroup
+    pick: "select.choose.role:words"
+  clock:
+    title: Simulated clock
+    actions: [Advance 1 hour, Advance 24 hours, Advance, Return to real time]
+    component: Button
+    pick: "button.choose.role:text"
+  reset:
+    title: Clear vendor data
+    actions: [Clear data]
+    component: AlertDialog
+    pick: "dialog-drawer.choose.role:confirm"
+shapes:
+  closed:
+    title: Collapsed
+    has: [summary]
+    loading: true
+  open:
+    title: Expanded
+    has: [summary, speed, clock, reset]
+    loading: false
+considered: []
+views:
+  vendor-reset:
+    kind: overlay
+    title: Confirm data deletion
+    purpose: Developers see what will be lost before clearing test data for one vendor.
+    parts:
+      consequence:
+        title: Data to be lost
+        component: AlertDialog
+        pick: "dialog-drawer.choose.role:confirm"
+      choice:
+        title: Delete or cancel
+        actions: [Clear data, Cancel]
+        component: AlertDialog
+        pick: "dialog-drawer.choose.role:confirm"
+    shapes:
+      question:
+        title: Awaiting confirmation
+        has: [consequence, choice]
+    considered: []
+review: null

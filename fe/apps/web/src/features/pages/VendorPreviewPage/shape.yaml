@@ -1,0 +1,914 @@
+title: Vendor preview
+area: vendor
+at: /zalo/preview
+purpose: Act as a customer on the vendor phone and inspect what the app receives and returns.
+parts:
+  phone:
+    title: Vendor phone
+    place: open
+    actions: [Type and send]
+    component: Pane
+    pick: none
+    why: The primary task occupies the center of the white panel and can expand to fill the window
+  cast:
+    title: Identity and quick replies
+    place: open
+    why: Keep frequently used role and message controls beside the phone
+    component: ListBox
+    pick: "list-table.choose.role:list"
+  traffic:
+    title: Incoming and outgoing app activity
+    place: open
+    why: Show the outcome alongside the phone
+    component: ListBox
+    pick: "list-table.choose.role:list"
+  stories:
+    title: Sample scenarios
+    place: open
+    why: One click starts a scenario beside app activity or to the left of the expanded phone
+    actions: [Run, Stop]
+    component: Section
+    pick: "list-table.choose.role:list"
+shapes:
+  preview:
+    title: Preview
+    has: [phone, cast, traffic, stories]
+    leads: phone
+    loading: true
+    covers:
+      [
+        "cross-vendor scenario running, phone follows each step",
+        customer banking app,
+        another vendor's phone,
+        completed,
+      ]
+considered:
+  - option: Switch the whole page to the active vendor
+    chosen: false
+    why: The title, role and list would change mid-run and disorient the viewer
+views:
+  meta-preview-page:
+    title: Preview Messenger
+    at: /meta/preview
+    purpose: Act as a customer in Messenger and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  misa-preview-page:
+    title: MISA AMIS window preview
+    at: /misa/preview
+    purpose: Act as an accountant in MISA AMIS and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  sapo-preview-page:
+    title: Preview Sapo
+    at: /sapo/preview
+    purpose: Act as a merchant in Sapo and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  trip-preview-page:
+    title: Preview Trip eBooking
+    at: /trip/preview
+    purpose: Act as hotel staff in Trip eBooking and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  agoda-preview-page:
+    title: Preview Agoda YCS
+    at: /agoda/preview
+    purpose: Act as hotel staff in Agoda YCS and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  sepay-preview-page:
+    title: Banking app preview
+    at: /sepay/preview
+    purpose: Act as a sender in the banking app and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  google-preview-page:
+    title: Preview Google Maps
+    at: /google/preview
+    purpose: Act as a customer on Google Maps and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  tiktok-preview-page:
+    title: Preview TikTok
+    at: /tiktok/preview
+    purpose: Act as a customer on TikTok and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  booking-preview-page:
+    title: Booking.com Pulse preview
+    at: /booking/preview
+    purpose: Act as hotel staff in Booking.com Pulse and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  haravan-preview-page:
+    title: Haravan admin preview
+    at: /haravan/preview
+    purpose: Act as a store owner in Haravan admin and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  kiotviet-preview-page:
+    title: Preview KiotViet
+    at: /kiotviet/preview
+    purpose: Act as a merchant in KiotViet and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  telegram-preview-page:
+    title: Preview Telegram
+    at: /telegram/preview
+    purpose: Act as a customer on Telegram and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  sepay-shop-preview-page:
+    title: Store statement preview
+    at: /sepay/preview/shop
+    purpose: Act as a store owner reviewing a statement and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  traveloka-preview-page:
+    title: Traveloka TERA preview
+    at: /traveloka/preview
+    purpose: Act as hotel staff in Traveloka TERA and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  dynamics365-preview-page:
+    title: Dynamics 365 window preview
+    at: /dynamics365/preview
+    purpose: Act as a salesperson in Dynamics 365 and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  booking-guest-preview-page:
+    title: Booking.com guest preview
+    at: /booking/preview/guest
+    purpose: Act as a guest booking on Booking.com and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  meta-facebook-preview-page:
+    title: Facebook Page preview
+    at: /meta/preview/facebook
+    purpose: Act as a customer on a Facebook Page and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+  meta-instagram-preview-page:
+    title: Preview Instagram
+    at: /meta/preview/instagram
+    purpose: Act as a customer on Instagram and inspect what the app receives and returns.
+    parts:
+      phone:
+        title: Vendor phone
+        place: open
+        actions: [Type and send]
+        component: Pane
+        pick: none
+        why: The primary task occupies the center of the white panel and can expand to fill the window
+      cast:
+        title: Identity and quick replies
+        place: open
+        why: Keep frequently used role and message controls beside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      traffic:
+        title: Incoming and outgoing app activity
+        place: open
+        why: Show the outcome alongside the phone
+        component: ListBox
+        pick: "list-table.choose.role:list"
+      stories:
+        title: Sample scenarios
+        place: open
+        why: One click starts a scenario beside app activity or to the left of the expanded phone
+        actions: [Run, Stop]
+        component: Section
+        pick: "list-table.choose.role:list"
+    shapes:
+      preview:
+        title: Preview
+        has: [phone, cast, traffic, stories]
+        leads: phone
+        loading: true
+        covers:
+          [
+            "cross-vendor scenario running, phone follows each step",
+            customer banking app,
+            another vendor's phone,
+            completed,
+          ]
+    considered:
+      - option: Switch the whole page to the active vendor
+        chosen: false
+        why: The title, role and list would change mid-run and disorient the viewer
+review: null
