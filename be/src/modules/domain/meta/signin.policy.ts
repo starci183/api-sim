@@ -55,7 +55,7 @@ export const answerSignIn = (context: SimulationContext<MetaState>, answer: Sign
     const url = new URL(request.redirectUri)
     if (answer.allow) {
         const profile = context.profiles.find((candidate) => candidate.id === answer.profileId)
-        if (!profile) throw actionInput("Choose a sample account.")
+        if (!profile) throw actionInput("Choose a sample account.", MetaErrorCode.AccountNotChosen)
         const code = `AQsim${context.randomHex(48)}`
         const requested = request.scopes.length > 0 ? request.scopes : ALL_SCOPES
         const pages = context.state.pages.map((page) => page.id)

@@ -24,10 +24,13 @@ export enum ZaloErrorCode {
     CardAnswered = "ZALO_CARD_ANSWERED",
     /** An app is connected, so the simulator does not answer in its place. */
     AppConnected = "ZALO_APP_CONNECTED",
+    /** The simulator has no such sticker. */
+    StickerUnknown = "ZALO_STICKER_UNKNOWN",
 }
 
 /** How each Zalo code travels. */
 export const ZALO_ERROR_KINDS: Record<ZaloErrorCode, ErrorKind> = {
+    [ZaloErrorCode.StickerUnknown]: "invalid",
     [ZaloErrorCode.InputInvalid]: "invalid",
     [ZaloErrorCode.PageClosed]: "invalid",
     [ZaloErrorCode.TemplateMissing]: "invalid",

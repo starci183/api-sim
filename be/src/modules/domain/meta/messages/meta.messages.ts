@@ -15,6 +15,7 @@ export const META_MESSAGES: MessageBundle = {
         "errors.META_CALL_RATE": "Gửi tin quá nhiều.",
         "errors.META_ALREADY_REPLIED": "Bình luận này đã được trả lời riêng.",
         "errors.META_MEDIA_NOT_READY": "Nội dung chưa xử lý xong.",
+        "errors.META_ACCOUNT_NOT_CHOSEN": "{{detail}}",
         "errors.META_ACTION_INPUT": "{{detail}}",
         "errors.META_PAGE_MISSING": "{{detail}}",
         "errors.META_PROFILE_MISSING": "{{detail}}",

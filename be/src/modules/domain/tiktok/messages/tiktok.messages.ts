@@ -12,6 +12,7 @@ const SEED: Readonly<Record<string, string>> = {
 /** Display text of the TikTok codes: each error carries its own plain sentence in `message`. */
 export const TIKTOK_MESSAGES: MessageBundle = {
     vi: {
+        "errors.TIKTOK_FAIL_REASON_UNKNOWN": "{{message}}",
         "errors.TIKTOK_INPUT_INVALID": "{{message}}",
         "errors.TIKTOK_PAGE_CLOSED": "{{message}}",
         "errors.TIKTOK_PROFILE_NOT_CHOSEN": "{{message}}",

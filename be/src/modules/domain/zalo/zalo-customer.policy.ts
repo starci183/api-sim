@@ -46,7 +46,8 @@ export const customerDraft = (context: SimulationContext<ZaloStore>, body: ZaloM
     if (kind === "file") return { ...empty, text: body.text ?? null, ...textFile(context) }
     if (kind === "sticker") {
         const id = body.text ?? ZALO_STICKERS[0] ?? ""
-        if (!ZALO_STICKERS.includes(id)) throw zaloRefused(`A sticker is one of: ${ZALO_STICKERS.join(", ")}.`)
+        if (!ZALO_STICKERS.includes(id))
+            throw zaloRefused(`A sticker is one of: ${ZALO_STICKERS.join(", ")}.`, ZaloErrorCode.StickerUnknown)
         return { ...empty, url: fileUrl(context, id) }
     }
     if (!body.text?.trim()) throw zaloRefused("A text message needs a text.", ZaloErrorCode.TextMissing)

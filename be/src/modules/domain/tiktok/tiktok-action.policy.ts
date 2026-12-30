@@ -74,7 +74,10 @@ const publishFinish = (input: unknown, context: SimulationContext<TiktokState>) 
     if (!publish || !isOpen(publish))
         throw refused("There is no publish waiting with this id.", TiktokErrorCode.PublishMissing)
     if (failReason !== undefined && !TIKTOK_FAIL_REASONS.includes(failReason))
-        throw refused(`failReason must be one of: ${TIKTOK_FAIL_REASONS.join(", ")}.`)
+        throw refused(
+            `failReason must be one of: ${TIKTOK_FAIL_REASONS.join(", ")}.`,
+            TiktokErrorCode.FailReasonUnknown,
+        )
     if (failReason === undefined && publish.source === "FILE_UPLOAD" && publish.uploadedBytes < publish.videoBytes)
         throw refused("The app has not uploaded the whole file yet.", TiktokErrorCode.UploadUnfinished)
     const deliveryId =

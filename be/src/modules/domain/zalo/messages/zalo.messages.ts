@@ -23,6 +23,7 @@ const SEED: Readonly<Record<string, string>> = {
 /** Display text of the Zalo codes and of the sample data. */
 export const ZALO_MESSAGES: MessageBundle = {
     vi: {
+        "errors.ZALO_STICKER_UNKNOWN": "{{message}}",
         "errors.ZALO_INPUT_INVALID": "{{message}}",
         "errors.ZALO_PAGE_CLOSED": "{{message}}",
         "errors.ZALO_TEMPLATE_MISSING": "{{message}}",

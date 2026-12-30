@@ -2480,7 +2480,22 @@
       },
       "failReason": {
         "label": "Kết quả",
-        "none": "Đăng thành công"
+        "none": "Đăng thành công",
+        "choices": {
+          "file_format_check_failed": "Sai định dạng tệp",
+          "duration_check_failed": "Sai độ dài video",
+          "frame_rate_check_failed": "Sai tốc độ khung hình",
+          "picture_size_check_failed": "Sai kích thước ảnh",
+          "internal": "Lỗi phía TikTok",
+          "video_pull_failed": "Không tải được video",
+          "photo_pull_failed": "Không tải được ảnh",
+          "publish_cancelled": "Đã hủy đăng",
+          "auth_removed": "Đã bị gỡ quyền",
+          "spam_risk": "Nghi là spam",
+          "spam_risk_text": "Chữ bị nghi là spam",
+          "spam_risk_too_many_posts": "Đăng quá nhiều bài",
+          "spam_risk_user_banned_from_posting": "Tài khoản bị cấm đăng"
+        }
       },
       "messageId": {
         "label": "Tin theo mẫu app đã gửi"
@@ -3857,7 +3872,8 @@
           "TIKTOK_PUBLISH_MISSING": "Video này không còn chờ đăng. Tải lại trang để xem trạng thái mới.",
           "TIKTOK_UPLOAD_UNFINISHED": "App chưa tải xong tệp video. Chờ app tải xong rồi bấm lại.",
           "TIKTOK_NOT_CONNECTED": "Người này chưa kết nối với app. Cho họ đăng nhập từ app trước.",
-          "TIKTOK_APP_CONNECTED": "Đã nối app nên không đăng thay. Hãy đăng video từ app của bạn."
+          "TIKTOK_APP_CONNECTED": "Đã nối app nên không đăng thay. Hãy đăng video từ app của bạn.",
+          "TIKTOK_FAIL_REASON_UNKNOWN": "Không có lý do lỗi này. Hãy chọn một mục trong danh sách."
         }
       },
       "telegram": {
@@ -3892,7 +3908,8 @@
           "META_OWN_COMMENT_HIDDEN": "Trang không ẩn được bình luận của chính mình. Chỉ ẩn bình luận của khách.",
           "META_LEAD_FORM_MISSING": "Không có mẫu đăng ký này. Tải lại trang rồi chọn mẫu khác.",
           "META_PAGE_CLOSED": "Trang cấp quyền này đã đóng. Quay lại app và bấm đăng nhập lại.",
-          "META_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook."
+          "META_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook.",
+          "META_ACCOUNT_NOT_CHOSEN": "Bạn chưa chọn tài khoản mẫu. Hãy chọn một tài khoản."
         }
       },
       "zalo": {
@@ -3906,7 +3923,8 @@
           "ZALO_BUTTON_SILENT": "Nút này chỉ mở trên điện thoại, app không nhận gì. Bấm nút khác.",
           "ZALO_CARD_MISSING": "Khách không còn thẻ này. Tải lại trang để xem tin mới nhất.",
           "ZALO_CARD_ANSWERED": "Thẻ này đã được trả lời. Chờ app gửi thẻ mới.",
-          "ZALO_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook."
+          "ZALO_APP_CONNECTED": "Đã nối app nên không trả lời thay. Muốn thử, xoá địa chỉ webhook.",
+          "ZALO_STICKER_UNKNOWN": "Không có nhãn dán này. Để trống ô mã để gửi nhãn dán mẫu."
         }
       },
       "kinds": "Loại bản ghi",

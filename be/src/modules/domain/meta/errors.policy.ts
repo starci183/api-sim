@@ -78,6 +78,7 @@ export const GRAPH_ERRORS: Readonly<Record<MetaErrorCode, GraphErrorShape>> = {
     },
     // Never travels on the Graph wire: the control API answers it.
     [MetaErrorCode.ActionInput]: { status: 400, code: 100, type: AUTH, message: "Invalid action." },
+    [MetaErrorCode.AccountNotChosen]: ACTION_REFUSED,
     [MetaErrorCode.PageMissing]: ACTION_REFUSED,
     [MetaErrorCode.ProfileMissing]: ACTION_REFUSED,
     [MetaErrorCode.ConversationMissing]: ACTION_REFUSED,

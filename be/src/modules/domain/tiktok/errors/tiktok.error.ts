@@ -18,10 +18,13 @@ export enum TiktokErrorCode {
     NotConnected = "TIKTOK_NOT_CONNECTED",
     /** An app is connected, so the simulator does not post in its place. */
     AppConnected = "TIKTOK_APP_CONNECTED",
+    /** A publish cannot fail for this reason. */
+    FailReasonUnknown = "TIKTOK_FAIL_REASON_UNKNOWN",
 }
 
 /** How each TikTok code travels. */
 export const TIKTOK_ERROR_KINDS: Record<TiktokErrorCode, ErrorKind> = {
+    [TiktokErrorCode.FailReasonUnknown]: "invalid",
     [TiktokErrorCode.InputInvalid]: "invalid",
     [TiktokErrorCode.PageClosed]: "invalid",
     [TiktokErrorCode.ProfileNotChosen]: "invalid",

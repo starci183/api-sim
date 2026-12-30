@@ -104,6 +104,7 @@ describe("the kinds without typed words", () => {
         expect(named.result).toMatchObject({ text: null, url: `${sim.origin}/files/sticker-ok` })
         expect(unnamed.result).toMatchObject({ url: `${sim.origin}/files/sticker-smile` })
         await expect(write(sim, { kind: "sticker", text: "sticker-none" })).rejects.toMatchObject({
+            code: "ZALO_STICKER_UNKNOWN",
             params: { message: "A sticker is one of: sticker-smile, sticker-thanks, sticker-ok." },
         })
         await sim.close()

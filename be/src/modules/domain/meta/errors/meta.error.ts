@@ -52,10 +52,13 @@ export enum MetaErrorCode {
     PageClosed = "META_PAGE_CLOSED",
     /** An app is connected, so the simulator does not answer in its place. */
     AppConnected = "META_APP_CONNECTED",
+    /** The permission is given without a sample account. */
+    AccountNotChosen = "META_ACCOUNT_NOT_CHOSEN",
 }
 
 /** How each code travels inside the engine; the wire shape is in `errors.policy`. */
 export const META_ERROR_KINDS: Record<MetaErrorCode, ErrorKind> = {
+    [MetaErrorCode.AccountNotChosen]: "invalid",
     [MetaErrorCode.TokenExpired]: "forbidden",
     [MetaErrorCode.TokenInvalid]: "forbidden",
     [MetaErrorCode.MissingObject]: "not-found",
