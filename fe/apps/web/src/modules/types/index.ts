@@ -114,7 +114,8 @@ export type {
     McpSetupView,
     McpToolsView,
 } from "./mcp"
-export type { PhoneScreen, SidedMessage } from "./phone"
+export type { BankLineName } from "./bank-glyph"
+export type { GlyphDrawing, PhoneScreen, SidedMessage } from "./phone"
 export type {
     SetupEditorKind,
     SetupEditorView,

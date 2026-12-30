@@ -1,29 +1,12 @@
-import { GLYPH_INK } from "./classNames"
-import type { GlyphDrawing } from "./drawing"
+import type { GlyphDrawing } from "@/modules/types"
+import { META_INK } from "./classNames"
 
-/** The names of the glyphs below. */
+/** The names of these glyphs. */
 export type MetaGlyphName =
-    | "meta/call"
-    | "meta/video"
-    | "meta/mic"
-    | "meta/camera"
-    | "meta/picture"
-    | "meta/sticker"
-    | "meta/search"
-    | "meta/more"
-    | "meta/globe"
-    | "meta/thumb"
-    | "meta/thumb-on"
-    | "meta/comment"
-    | "meta/share"
-    | "meta/badge"
-    | "meta/verified"
-    | "meta/close"
-    | "meta/send"
-    | "meta/message"
+    `meta/${"call" | "video" | "mic" | "camera" | "picture" | "sticker" | "search" | "more" | "globe" | "thumb" | "thumb-on" | "comment" | "share" | "badge" | "verified" | "close" | "send" | "message"}`
 
 /** The glyphs of Instagram and of a Facebook Page. */
-export const META_GLYPHS: Readonly<Record<MetaGlyphName, GlyphDrawing>> = {
+export const MetaGlyphs: Readonly<Record<MetaGlyphName, GlyphDrawing>> = {
     "meta/call": {
         width: 24,
         height: 24,
@@ -159,9 +142,9 @@ export const META_GLYPHS: Readonly<Record<MetaGlyphName, GlyphDrawing>> = {
         height: 18,
         shapes: (
             <>
-                <circle cx="9" cy="9" r="9" className={GLYPH_INK.blue} fill="currentColor" />
+                <circle cx="9" cy="9" r="9" className={META_INK.blue} fill="currentColor" />
                 <path
-                    className={GLYPH_INK.white}
+                    className={META_INK.white}
                     fill="currentColor"
                     d="M5 8h1.600v5.200H5Zm2.400 0L9.200 4.700c.6-.6 1.500-.1 1.400.7L10.3 7.600h2.200c.8 0 1.4.7 1.2 1.500l-.8 3.200c-.1.5-.6.9-1.2.9H7.4Z"
                 />
@@ -176,7 +159,7 @@ export const META_GLYPHS: Readonly<Record<MetaGlyphName, GlyphDrawing>> = {
                 <path d="m8 .3 1.9 1.5 2.4-.2.7 2.3 2 1.400-.8 2.300.8 2.300-2 1.400-.7 2.300-2.400-.2L8 15.700l-1.9-1.500-2.4.2-.7-2.300-2-1.400.8-2.300L1 6.100l2-1.400.7-2.300 2.400.2Z" />
                 <path
                     fill="none"
-                    className={GLYPH_INK.white}
+                    className={META_INK.white}
                     stroke="currentColor"
                     strokeWidth="1.6"
                     d="m4.900 8.100 2.100 2.100 4.100-4.300"

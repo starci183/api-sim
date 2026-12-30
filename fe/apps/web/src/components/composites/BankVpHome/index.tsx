@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph, type PhoneGlyphName } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
 import { VP_HOME } from "./classNames"
 
@@ -102,6 +102,16 @@ const Bar = (props: BankVpHomeProps): ReactElement => (
     </nav>
 )
 
+/** What one action of the white bar is drawn from. */
+type ActionProps = { readonly glyph: PhoneGlyphName; readonly label: string | undefined; readonly press: () => void }
+
+const Action = (props: ActionProps): ReactElement => (
+    <button type="button" onClick={props.press}>
+        <PhoneGlyph name={props.glyph} />
+        {props.label}
+    </button>
+)
+
 /** VPBank's home: the green head, the white bar of actions, the grid of services, a banner and the tab bar. */
 export const BankVpHome = (props: BankVpHomeProps): ReactElement => {
     const { view, on } = props
@@ -111,10 +121,12 @@ export const BankVpHome = (props: BankVpHomeProps): ReactElement => {
                 <Head view={view} on={on} />
                 <div className={VP_HOME.main}>
                     {MAIN.map(([name, glyph], place) => (
-                        <button key={name} type="button" onClick={() => (place === 0 ? on.openForm() : on.act("more"))}>
-                            <PhoneGlyph name={glyph} />
-                            {view.words.own[name]}
-                        </button>
+                        <Action
+                            key={name}
+                            glyph={glyph}
+                            label={view.words.own[name]}
+                            press={() => (place === 0 ? on.openForm() : on.act("more"))}
+                        />
                     ))}
                 </div>
                 <div className={VP_HOME.grid}>

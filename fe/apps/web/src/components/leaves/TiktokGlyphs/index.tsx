@@ -1,10 +1,10 @@
-import type { GlyphDrawing } from "./drawing"
+import type { GlyphDrawing } from "@/modules/types"
 
-/** The names of the glyphs below. */
-export type TiktokGlyphName = "tiktok/back" | "tiktok/play" | "tiktok/heart" | "tiktok/comment" | "tiktok/share"
+/** The names of these glyphs. */
+export type TiktokGlyphName = `tiktok/${"back" | "play" | "heart" | "comment" | "share"}`
 
 /** The glyphs of the short video app. */
-export const TIKTOK_GLYPHS: Readonly<Record<TiktokGlyphName, GlyphDrawing>> = {
+export const TiktokGlyphs: Readonly<Record<TiktokGlyphName, GlyphDrawing>> = {
     "tiktok/back": { width: 24, height: 24, stroke: 2.5, shapes: <path d="m15 4-8 8 8 8" /> },
     "tiktok/play": { width: 56, height: 56, shapes: <path d="M18 11v34l29-17Z" /> },
     "tiktok/heart": {

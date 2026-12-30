@@ -1,8 +1,9 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankAim } from "@/components/leaves/BankAim"
 import { BankCode } from "@/components/leaves/BankCode"
 import { BankTabs } from "@/components/leaves/BankTabs"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
 import { BANK_LENS } from "./classNames"
 
@@ -13,14 +14,12 @@ type BankLensProps = { readonly view: BankView; readonly on: BankActions }
 export const BankLens = (props: BankLensProps): ReactElement => (
     <Fragment reason="external: a bank app">
         <p className={BANK_LENS.banner}>{props.view.words.scanBanner}</p>
-        <button
-            type="button"
-            className={BANK_LENS.frame}
-            aria-label={props.view.words.useCode}
-            onClick={props.on.useScanned}
-        >
-            <BankCode size={props.view.codeSize} path={props.view.codePath} on="camera" />
-        </button>
+        <BankAim
+            frame={BANK_LENS.frame}
+            label={props.view.words.useCode}
+            onPress={props.on.useScanned}
+            code={<BankCode size={props.view.codeSize} path={props.view.codePath} on="camera" />}
+        />
         <span className={BANK_LENS.sides}>
             <button type="button" className={BANK_LENS.side} onClick={() => props.on.act("more")}>
                 <PhoneGlyph name="bank/gear" />

@@ -4,7 +4,7 @@ import { BankField } from "@/components/leaves/BankField"
 import { BankLogo } from "@/components/leaves/BankLogo"
 import { BankPicked } from "@/components/leaves/BankPicked"
 import { BankSum } from "@/components/leaves/BankSum"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
 import { VP_ORDER } from "./classNames"
 

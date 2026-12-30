@@ -3,7 +3,7 @@ import type { ReactElement } from "react"
 import { BankLogo } from "@/components/leaves/BankLogo"
 import { BankPicked } from "@/components/leaves/BankPicked"
 import { BankSum } from "@/components/leaves/BankSum"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
 import { TC_ORDER } from "./classNames"
 

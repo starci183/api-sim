@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankCode } from "@/components/leaves/BankCode"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { BankAct, BankActions, BankView } from "@/modules/types"
 import { BANK_CAMERA } from "./classNames"
 

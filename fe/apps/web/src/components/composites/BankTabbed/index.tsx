@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankMoney } from "@/components/leaves/BankMoney"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankLine, BankView } from "@/modules/types"
 import { BANK_TABBED } from "./classNames"
 
@@ -77,7 +77,14 @@ export const BankTabbed = (props: BankTabbedProps): ReactElement => {
             <b className={BANK_TABBED.title}>{props.view.words.recentDeals}</b>
             <div className={BANK_TABBED.chips}>
                 {[props.view.words.twoWeeks, props.view.words.oneMonth].map((name, at) => (
-                    <button key={name} type="button" className={BANK_TABBED.chip} aria-pressed={at === 0}>
+                    <button
+                        key={name}
+                        type="button"
+                        className={BANK_TABBED.chip}
+                        aria-pressed={at === 0}
+                        // only the first period is played
+                        onClick={at === 0 ? undefined : () => props.on.act("more")}
+                    >
                         {name}
                     </button>
                 ))}

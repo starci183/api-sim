@@ -1,8 +1,8 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankMoney } from "@/components/leaves/BankMoney"
-import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
-import type { BankActions, BankLine, BankView } from "@/modules/types"
+import { PhoneGlyph, type PhoneGlyphName } from "@/components/branches/PhoneGlyph"
+import type { BankActions, BankDay, BankLine, BankView } from "@/modules/types"
 import { TC_BOOK } from "./classNames"
 
 /** What the account page is drawn from. */
@@ -19,25 +19,40 @@ const ACTS: ReadonlyArray<readonly [string, PhoneGlyphName]> = [
 ]
 
 /** One transfer: its arrow, who, the words under it and the sum with no currency. */
-const Line = (props: LineProps): ReactElement => (
-    <li>
-        <button
-            type="button"
-            className={TC_BOOK.line}
-            data-in={props.line.isIn}
-            onClick={() => props.on.openLine(props.line.code)}
-        >
-            <span className={TC_BOOK.arrow}>
-                <PhoneGlyph name={props.line.isIn ? "bank/incoming" : "bank/outgoing"} />
-            </span>
-            <b>{props.line.title}</b>
-            <span className={TC_BOOK.sum}>
-                {props.line.amount.replace(`${props.view.unit} `, "")}
-                <BankMoney words={props.view.words.simulated} />
-            </span>
-            <small>{props.line.content}</small>
-        </button>
-    </li>
+const Line = (props: LineProps): ReactElement => {
+    const arrow = <PhoneGlyph name={props.line.isIn ? "bank/incoming" : "bank/outgoing"} />
+    return (
+        <li>
+            <button
+                type="button"
+                className={TC_BOOK.line}
+                data-in={props.line.isIn}
+                onClick={() => props.on.openLine(props.line.code)}
+            >
+                <span className={TC_BOOK.arrow}>{arrow}</span>
+                <b>{props.line.title}</b>
+                <span className={TC_BOOK.sum}>
+                    {props.line.amount.replace(`${props.view.unit} `, "")}
+                    <BankMoney words={props.view.words.simulated} />
+                </span>
+                <small>{props.line.content}</small>
+            </button>
+        </li>
+    )
+}
+
+/** What one day of the history is drawn from. */
+type DayProps = BankTcBookProps & { readonly day: BankDay }
+
+const Day = (props: DayProps): ReactElement => (
+    <section>
+        <b className={TC_BOOK.day}>{props.day.date}</b>
+        <ul>
+            {props.day.lines.map((line) => (
+                <Line key={line.code} view={props.view} on={props.on} line={line} />
+            ))}
+        </ul>
+    </section>
 )
 
 /** Techcombank's account page: the balance, what can be done, the history under its days and the statement pill. */
@@ -74,14 +89,7 @@ export const BankTcBook = (props: BankTcBookProps): ReactElement => {
                 <span className={TC_BOOK.mark}>{view.words.simulated}</span>
                 {view.history.length === 0 ? <p>{view.words.noHistory}</p> : null}
                 {view.days.map((day) => (
-                    <section key={day.date}>
-                        <b className={TC_BOOK.day}>{day.date}</b>
-                        <ul>
-                            {day.lines.map((line) => (
-                                <Line key={line.code} view={view} on={on} line={line} />
-                            ))}
-                        </ul>
-                    </section>
+                    <Day key={day.date} view={view} on={on} day={day} />
                 ))}
             </div>
             <button type="button" className={TC_BOOK.statement} onClick={() => on.act("more")}>

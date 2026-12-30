@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph, type PhoneGlyphName } from "@/components/branches/PhoneGlyph"
 import type { BankAct, BankActions, BankView } from "@/modules/types"
 import { MB_HOME } from "./classNames"
 
@@ -107,6 +107,23 @@ const Bar = (props: BankMbHomeProps): ReactElement => (
     </nav>
 )
 
+/** What one round or square tile is drawn from. */
+type TileProps = {
+    readonly look: string
+    readonly glyph: PhoneGlyphName
+    readonly label: string | undefined
+    readonly press: () => void
+}
+
+const Tile = (props: TileProps): ReactElement => (
+    <button type="button" className={props.look} onClick={props.press}>
+        <span className={MB_HOME.icon}>
+            <PhoneGlyph name={props.glyph} />
+        </span>
+        {props.label}
+    </button>
+)
+
 /** MB's home: the blue picture head, a white sheet of actions, a banner, four round icons and the floating bar. */
 export const BankMbHome = (props: BankMbHomeProps): ReactElement => {
     const { view, on } = props
@@ -117,17 +134,13 @@ export const BankMbHome = (props: BankMbHomeProps): ReactElement => {
                 <div className={MB_HOME.sheet}>
                     <div className={MB_HOME.tiles}>
                         {TILES.map(([name, glyph], place) => (
-                            <button
+                            <Tile
                                 key={name}
-                                type="button"
-                                className={MB_HOME.tile}
-                                onClick={() => (place === 0 ? on.openForm() : on.act("more"))}
-                            >
-                                <span className={MB_HOME.icon}>
-                                    <PhoneGlyph name={glyph} />
-                                </span>
-                                {view.words.own[name]}
-                            </button>
+                                look={MB_HOME.tile}
+                                glyph={glyph}
+                                label={view.words.own[name]}
+                                press={() => (place === 0 ? on.openForm() : on.act("more"))}
+                            />
                         ))}
                     </div>
                     <button type="button" className={MB_HOME.more} onClick={() => on.act("more")}>
@@ -137,12 +150,13 @@ export const BankMbHome = (props: BankMbHomeProps): ReactElement => {
                     <b className={MB_HOME.title}>{view.words.own.fun}</b>
                     <div className={MB_HOME.tiles}>
                         {CIRCLES.map(([name, glyph]) => (
-                            <button key={name} type="button" className={MB_HOME.circle} onClick={() => on.act("more")}>
-                                <span className={MB_HOME.icon}>
-                                    <PhoneGlyph name={glyph} />
-                                </span>
-                                {view.words.own[name]}
-                            </button>
+                            <Tile
+                                key={name}
+                                look={MB_HOME.circle}
+                                glyph={glyph}
+                                label={view.words.own[name]}
+                                press={() => on.act("more")}
+                            />
                         ))}
                     </div>
                 </div>

@@ -1,68 +1,10 @@
-import type { GlyphDrawing } from "./drawing"
-
-/** The names of the glyphs below. */
-export type BankGlyphName =
-    | "bank/bank"
-    | "bank/chart"
-    | "bank/grid"
-    | "bank/wallet"
-    | "bank/chat"
-    | "bank/power"
-    | "bank/copy"
-    | "bank/sliders"
-    | "bank/phone"
-    | "bank/book"
-    | "bank/flash"
-    | "bank/gear"
-    | "bank/pin"
-    | "bank/chevron"
-    | "bank/caret"
-    | "bank/close"
-    | "bank/info"
-    | "bank/delete"
-    | "bank/arrow"
-    | "bank/ticket"
-    | "bank/crown"
-    | "bank/hotel"
-    | "bank/cap"
-    | "bank/funnel"
-    | "bank/minus"
-    | "bank/plus"
-    | "bank/scanbox"
-    | "bank/down"
-    | "bank/lock"
-    | "bank/back"
-    | "bank/send"
-    | "bank/scan"
-    | "bank/check"
-    | "bank/bill"
-    | "bank/topup"
-    | "bank/save"
-    | "bank/card"
-    | "bank/gift"
-    | "bank/history"
-    | "bank/bell"
-    | "bank/eye"
-    | "bank/search"
-    | "bank/home"
-    | "bank/user"
-    | "bank/joined"
-    | "bank/qr"
-    | "bank/image"
-    | "bank/dot"
-    | "bank/rocket"
-    | "bank/warning"
-    | "bank/menu"
-    | "bank/bot"
-    | "bank/star"
-    | "bank/incoming"
-    | "bank/outgoing"
+import type { BankBarItem, BankLineName, GlyphDrawing } from "@/modules/types"
 
 /** A glyph of the bank app drawn by one line on a square of 28 points. */
 const lined = (path: string): GlyphDrawing => ({ width: 28, height: 28, stroke: 2, shapes: <path d={path} /> })
 
 /** The glyphs of the bank app and of the SePay list. */
-export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
+const BANK_GLYPHS: Readonly<Record<BankLineName, GlyphDrawing>> = {
     "bank/joined": lined("m8 9 6 6 6-6M8 16l6 6 6-6"),
     "bank/qr": lined("M4 4h7v7H4zM17 4h7v7h-7zM4 17h7v7H4zM17 17h3v3h-3zM24 17v7h-4"),
     "bank/image": lined("M4 6h20v16H4zM9 10a2 2 0 1 0 .1 0M4 20l7-6 5 5 3-3 5 5"),
@@ -138,3 +80,69 @@ export const BANK_GLYPHS: Readonly<Record<BankGlyphName, GlyphDrawing>> = {
         ),
     },
 }
+
+/** The glyph of one thing a bank app offers, by what it offers. */
+type BankActGlyphName = `bank-act/${BankBarItem}`
+
+/** The glyphs under the names of the things. */
+const BANK_ACT_GLYPHS: Readonly<Record<BankActGlyphName, GlyphDrawing>> = {
+    "bank-act/send": BANK_GLYPHS["bank/send"],
+    "bank-act/domestic": BANK_GLYPHS["bank/send"],
+    "bank-act/sendBank": BANK_GLYPHS["bank/bank"],
+    "bank-act/scan": BANK_GLYPHS["bank/scan"],
+    "bank-act/history": BANK_GLYPHS["bank/history"],
+    "bank-act/lookup": BANK_GLYPHS["bank/search"],
+    "bank-act/bill": BANK_GLYPHS["bank/bill"],
+    "bank-act/power": BANK_GLYPHS["bank/bill"],
+    "bank-act/water": BANK_GLYPHS["bank/bill"],
+    "bank-act/topup": BANK_GLYPHS["bank/topup"],
+    "bank-act/data": BANK_GLYPHS["bank/topup"],
+    "bank-act/save": BANK_GLYPHS["bank/save"],
+    "bank-act/loan": BANK_GLYPHS["bank/wallet"],
+    "bank-act/card": BANK_GLYPHS["bank/card"],
+    "bank-act/gift": BANK_GLYPHS["bank/gift"],
+    "bank-act/invest": BANK_GLYPHS["bank/chart"],
+    "bank-act/advance": BANK_GLYPHS["bank/wallet"],
+    "bank-act/cash": BANK_GLYPHS["bank/wallet"],
+    "bank-act/receive": BANK_GLYPHS["bank/topup"],
+    "bank-act/pay": BANK_GLYPHS["bank/scan"],
+    "bank-act/utility": BANK_GLYPHS["bank/grid"],
+    "bank-act/finance": BANK_GLYPHS["bank/chart"],
+    "bank-act/explore": BANK_GLYPHS["bank/grid"],
+    "bank-act/myQr": BANK_GLYPHS["bank/scan"],
+    "bank-act/more": BANK_GLYPHS["bank/grid"],
+    "bank-act/places": BANK_GLYPHS["bank/home"],
+    "bank-act/pick": BANK_GLYPHS["bank/card"],
+    "bank-act/home": BANK_GLYPHS["bank/home"],
+    "bank-act/me": BANK_GLYPHS["bank/user"],
+    "bank-act/tickets": BANK_GLYPHS["bank/ticket"],
+    "bank-act/openSave": BANK_GLYPHS["bank/save"],
+    "bank-act/dataTopup": BANK_GLYPHS["bank/topup"],
+    "bank-act/mobile": BANK_GLYPHS["bank/topup"],
+    "bank-act/products": BANK_GLYPHS["bank/grid"],
+    "bank-act/settings": BANK_GLYPHS["bank/gear"],
+    "bank-act/savingsService": BANK_GLYPHS["bank/save"],
+    "bank-act/buyData": BANK_GLYPHS["bank/topup"],
+    "bank-act/hotel": BANK_GLYPHS["bank/hotel"],
+    "bank-act/lucky": BANK_GLYPHS["bank/gift"],
+    "bank-act/tuition": BANK_GLYPHS["bank/cap"],
+    "bank-act/loanProducts": BANK_GLYPHS["bank/wallet"],
+    "bank-act/community": BANK_GLYPHS["bank/user"],
+    "bank-act/fastLoan": BANK_GLYPHS["bank/wallet"],
+    "bank-act/payLaterWallet": BANK_GLYPHS["bank/card"],
+    "bank-act/loanPay": BANK_GLYPHS["bank/wallet"],
+    "bank-act/movie": BANK_GLYPHS["bank/gift"],
+    "bank-act/travel": BANK_GLYPHS["bank/home"],
+    "bank-act/deals": BANK_GLYPHS["bank/history"],
+    "bank-act/mine": BANK_GLYPHS["bank/user"],
+    "bank-act/cardTopup": BANK_GLYPHS["bank/card"],
+    "bank-act/bills": BANK_GLYPHS["bank/bill"],
+    "bank-act/globalx": BANK_GLYPHS["bank/chart"],
+    "bank-act/fund": BANK_GLYPHS["bank/wallet"],
+}
+
+/** A glyph of a bank app: one by what it means, or one by the thing the app offers. */
+export type BankGlyphName = BankLineName | BankActGlyphName
+
+/** Every glyph of the bank apps. */
+export const BankGlyphs: Readonly<Record<BankGlyphName, GlyphDrawing>> = { ...BANK_GLYPHS, ...BANK_ACT_GLYPHS }

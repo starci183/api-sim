@@ -2,7 +2,7 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import { BankLogo } from "@/components/leaves/BankLogo"
 import { BankMoney } from "@/components/leaves/BankMoney"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
 import { VP_CHECK } from "./classNames"
 

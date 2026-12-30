@@ -1,12 +1,22 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankLogo } from "@/components/leaves/BankLogo"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
 import { VP_BANKS } from "./classNames"
 
 /** What the page of banks is drawn from. */
 type BankVpBanksProps = { readonly view: BankView; readonly on: BankActions }
+
+/** The bar: a cross and the name of the page. */
+const Top = (props: BankVpBanksProps): ReactElement => (
+    <header className={VP_BANKS.top}>
+        <button type="button" aria-label={props.view.words.close} onClick={props.on.closeSheet}>
+            <PhoneGlyph name="bank/close" />
+        </button>
+        <b>{props.view.words.own.banksTitle}</b>
+    </header>
+)
 
 /** VPBank's page of banks: a cross, the grey search and one row a bank with its short name over both names. */
 export const BankVpBanks = (props: BankVpBanksProps): ReactElement => {
@@ -14,12 +24,7 @@ export const BankVpBanks = (props: BankVpBanksProps): ReactElement => {
     return (
         <Fragment reason="external: a bank app">
             <div className={VP_BANKS.page}>
-                <header className={VP_BANKS.top}>
-                    <button type="button" aria-label={view.words.close} onClick={on.closeSheet}>
-                        <PhoneGlyph name="bank/close" />
-                    </button>
-                    <b>{view.words.own.banksTitle}</b>
-                </header>
+                <Top view={view} on={on} />
                 <label className={VP_BANKS.find}>
                     <PhoneGlyph name="bank/search" />
                     <input

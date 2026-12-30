@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankMoney } from "@/components/leaves/BankMoney"
-import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph, type PhoneGlyphName } from "@/components/branches/PhoneGlyph"
 import type { BankActions, BankLine, BankView } from "@/modules/types"
 import { VP_LINE } from "./classNames"
 
@@ -13,6 +13,16 @@ const ASKS: ReadonlyArray<readonly [string, PhoneGlyphName]> = [
     ["contact", "bank/phone"],
     ["query", "bank/chat"],
 ]
+
+/** What one way to ask is drawn from. */
+type AskProps = { readonly glyph: PhoneGlyphName; readonly label: string | undefined; readonly press: () => void }
+
+const Ask = (props: AskProps): ReactElement => (
+    <button type="button" onClick={props.press}>
+        <PhoneGlyph name={props.glyph} />
+        {props.label}
+    </button>
+)
 
 /** VPBank's opened line: its state, the amount with its words, what it was and two ways to ask about it. */
 export const BankVpLine = (props: BankVpLineProps): ReactElement => {
@@ -45,10 +55,7 @@ export const BankVpLine = (props: BankVpLineProps): ReactElement => {
                 </dl>
                 <span className={VP_LINE.asks}>
                     {ASKS.map(([name, glyph]) => (
-                        <button key={name} type="button" onClick={() => on.act("more")}>
-                            <PhoneGlyph name={glyph} />
-                            {view.words.own[name]}
-                        </button>
+                        <Ask key={name} glyph={glyph} label={view.words.own[name]} press={() => on.act("more")} />
                     ))}
                 </span>
             </div>

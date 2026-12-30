@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 /** A message of a chat, as far as grouping needs it: which side of the talk wrote it. */
 export interface SidedMessage {
     readonly side: string
@@ -11,4 +12,12 @@ export interface PhoneScreen {
     readonly clock: string
     /** How full the battery is, in percent. */
     readonly battery: number
+}
+
+/** A glyph in points of the phone: its box and what is drawn in it. With a `stroke` its lines are drawn that wide, without one its shapes are filled. */
+export interface GlyphDrawing {
+    readonly width: number
+    readonly height: number
+    readonly stroke?: number
+    readonly shapes: ReactNode
 }

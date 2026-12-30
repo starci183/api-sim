@@ -1,7 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankArt, type BankArtName } from "@/components/leaves/BankArt"
-import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
+import { PhoneGlyph, type PhoneGlyphName } from "@/components/branches/PhoneGlyph"
 import type { BankAct, BankActions, BankView } from "@/modules/types"
 import { ACB_HOME } from "./classNames"
 
@@ -87,6 +87,25 @@ const Bar = (props: BankAcbHomeProps): ReactElement => {
     )
 }
 
+/** The balance and the points, side by side. */
+const Tiles = (props: BankAcbHomeProps): ReactElement => (
+    <div className={ACB_HOME.tiles}>
+        <span className={ACB_HOME.balance}>
+            <button type="button" aria-label={props.view.words.showBalance} onClick={props.on.toggleBalance}>
+                <PhoneGlyph name="bank/eye" />
+                {props.view.words.own.available}
+            </button>
+            <button type="button" onClick={() => props.on.act("history")}>
+                {props.view.isBalanceShown ? props.view.balance : `*** ${props.view.unit}`}
+            </button>
+        </span>
+        <button type="button" className={ACB_HOME.rewards} onClick={() => props.on.act("gift")}>
+            <span>{props.view.words.own.rewards}</span>
+            <b>{props.view.words.own.points}</b>
+        </button>
+    </div>
+)
+
 /** ACB's home: the greeting, the balance and the points side by side, a banner, the services and the bar. */
 export const BankAcbHome = (props: BankAcbHomeProps): ReactElement => {
     const { view, on } = props
@@ -94,21 +113,7 @@ export const BankAcbHome = (props: BankAcbHomeProps): ReactElement => {
         <Fragment reason="external: a bank app">
             <div className={ACB_HOME.scroll}>
                 <Top view={view} on={on} />
-                <div className={ACB_HOME.tiles}>
-                    <span className={ACB_HOME.balance}>
-                        <button type="button" aria-label={view.words.showBalance} onClick={on.toggleBalance}>
-                            <PhoneGlyph name="bank/eye" />
-                            {view.words.own.available}
-                        </button>
-                        <button type="button" onClick={() => on.act("history")}>
-                            {view.isBalanceShown ? view.balance : `*** ${view.unit}`}
-                        </button>
-                    </span>
-                    <button type="button" className={ACB_HOME.rewards} onClick={() => on.act("gift")}>
-                        <span>{view.words.own.rewards}</span>
-                        <b>{view.words.own.points}</b>
-                    </button>
-                </div>
+                <Tiles view={view} on={on} />
                 <p className={ACB_HOME.banner}>{view.words.banner}</p>
                 <span className={ACB_HOME.head}>
                     <b>{view.words.own.bankServices}</b>
