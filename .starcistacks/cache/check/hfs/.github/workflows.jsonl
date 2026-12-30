@@ -1,4 +1,5 @@
 {"data":{},"findings":[],"hash":"ce3cae0fff70e28f3db209c7f300d681aa74d3eb174163daa86f9d16c64d610c","path":".github/workflows/cache-verify.yml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"e11f14a846dec33d9602a3e191f3eb3f068b916724dd629704c97b6b1821a8e7","path":".github/workflows/ci.yml","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"a40bf9d05b437947386942f1a58e5f430c472ef57f40f1c90aa71788d4f89ca3","path":".github/workflows/ci.yml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"707447a0e52d491ea2e460c19a23626347e2c90ed86b5e13d062dd066b7d06cd","path":".github/workflows/images.yml","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"b0e3dfe2acef57c8b453cc8a07a465cb079240e8e2b1359b5f65ae2fc59891c3","path":".github/workflows/stack-deploy.yml","step":"file-rules","under":"268530574616a3da"}
