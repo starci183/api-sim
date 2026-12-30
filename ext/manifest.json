@@ -67,6 +67,12 @@
       "run": "ext/rules/project/stopped-simulations.mts",
       "why": "A spec that starts a simulator opens real ports, and one left open keeps the test run alive for ever; this finds a spec that does not stop them after each test.",
       "reads": ["ext/rules/project/stopped-simulations.mts", "be/src"]
+    },
+    {
+      "id": "web-words",
+      "run": "ext/rules/project/web-words.mts",
+      "why": "A key that stands twice in a words file is no error to JSON, the second one wins and the page shows raw keys; this finds it.",
+      "reads": ["ext/rules/project/web-words.mts", "fe/apps/web/src/modules/i18n/messages"]
     }
   ]
 }
