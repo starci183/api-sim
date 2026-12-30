@@ -1,4 +1,5 @@
 /** The shared types of the web app. */
+export type { DeskShape } from "./desk-shape"
 export type {
     SimulationMode,
     SimulationErrorKind,

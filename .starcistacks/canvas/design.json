@@ -42,6 +42,7 @@
         "vendor/preview-sapo": { "status": "drafted" },
         "vendor/workbench-dynamics365": { "status": "drafted" },
         "vendor/desk-dynamics365": { "status": "drafted" },
+        "vendor/desk-dynamics365-narrow": { "status": "drafted" },
         "vendor/desk-misa": { "status": "drafted" },
         "vendor/desk-booking": { "status": "drafted" },
         "vendor/desk-states": { "status": "drafted" },

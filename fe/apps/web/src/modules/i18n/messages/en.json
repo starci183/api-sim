@@ -704,7 +704,8 @@
         "webhookKey": "Webhook key",
         "onCreate": "Send on create",
         "onUpdate": "Send on update",
-        "onDelete": "Send on delete"
+        "onDelete": "Send on delete",
+        "organization": "Organization name"
       },
       "choices": {
         "webhookAuth": {
@@ -2187,7 +2188,10 @@
       "awaiting": "Waiting for your app to answer",
       "enlarge": "Enlarge",
       "reduce": "Reduce",
-      "openDesk": "People and jobs"
+      "openDesk": "People and jobs",
+      "shape": "Screen size",
+      "desktop": "Desktop",
+      "phone": "Phone"
     },
     "quick": {
       "zalo": {
@@ -2495,7 +2499,7 @@
         "app": {
           "app": "Dynamics 365",
           "hub": "Sales Hub",
-          "new": "+ New",
+          "new": "New",
           "rows": "Rows",
           "nothing": "We didn't find anything to show here",
           "saved": "- Saved",
@@ -2881,7 +2885,8 @@
           "oneMore": "One more"
         }
       },
-      "aside": "Other actions"
+      "aside": "Other actions",
+      "send": "Send"
     }
   },
   "phones": {

@@ -38,7 +38,7 @@ const text = (row: DynamicsStateRow, column: string): string => String(row.colum
 const joined = (...parts: ReadonlyArray<string>): string => parts.filter((part) => part !== "").join(" · ")
 
 const nameOf = (row: DynamicsStateRow): string =>
-    [text(row, "lastname"), text(row, "firstname")].filter((part) => part !== "").join(" ")
+    [text(row, "firstname"), text(row, "lastname")].filter((part) => part !== "").join(" ")
 
 /** What the form that changes a record starts with: the record's own values, so none is replaced by a sample. */
 const filledWith = (
@@ -317,8 +317,8 @@ export const readDynamicsDesk: DeskReader = (state, words): DeskData => {
             ? { vendor: "dynamics365", data, words: appWords(words), shown: shownByRow(data.tables, words) }
             : null,
         title: words("title"),
-        organization: data ? joined(data.organizationName, `${data.environment}.crm.dynamics.com`) : "",
-        address: data ? `${data.environment}.crm.dynamics.com` : "",
+        organization: data ? joined(data.organizationName, `${data.environment}.crm.example.test`) : "",
+        address: data ? `${data.environment}.crm.example.test` : "",
         kinds: [
             kindOf("lead", words, tables.lead, leadRow),
             kindOf("opportunity", words, tables.opportunity, dealRow),

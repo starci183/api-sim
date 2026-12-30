@@ -15,6 +15,7 @@ const ROW = z.object({
 const STATE = z.object({
     organizationName: z.string(),
     environment: z.string(),
+    logo: z.string().nullable(),
     users: z.array(z.object({ id: z.string(), fullname: z.string() })),
     tables: z.object({
         lead: z.array(ROW),
