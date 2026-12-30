@@ -222,6 +222,12 @@ export type BankSheetKind = "banks" | "contacts"
 export type BankTab = "all" | "in" | "out"
 
 /** A bank account of the shop a transfer can go to. */
+export interface BankListedPayee extends BankPayee {
+    /** The logo of the bank of the account, where one is kept. */
+    readonly logo: BankLogoData | null
+}
+
+/** A receiver as the shop's account says it. */
 export interface BankPayee {
     readonly id: string
     readonly holder: string
@@ -440,8 +446,8 @@ export interface BankView {
     readonly words: BankWords
     /** The name of the played person; empty when nobody is played. */
     readonly person: string
-    readonly payees: ReadonlyArray<BankPayee>
-    readonly payee: BankPayee | undefined
+    readonly payees: ReadonlyArray<BankListedPayee>
+    readonly payee: BankListedPayee | undefined
     readonly balance: string
     readonly isBalanceShown: boolean
     /** The played person's own account, in full and with its head hidden. */

@@ -55,11 +55,7 @@ export const BankWho = (props: BankWhoProps): ReactElement => (
                     className={BANK_WHO.bank}
                     onClick={() => props.on.pickBank(bank.code)}
                 >
-                    {bank.logo === null ? (
-                        <PhoneGlyph name="bank/bank" />
-                    ) : (
-                        <BankLogo logo={bank.logo} statics={props.view.statics} part="mark" height={24} isBoxed />
-                    )}
+                    <BankLogo logo={bank.logo} statics={props.view.statics} part="list" height={20} />
                     {bank.short}
                 </button>
             ))}

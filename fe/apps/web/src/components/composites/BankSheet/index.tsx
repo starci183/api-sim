@@ -2,11 +2,42 @@ import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankLogo } from "@/components/leaves/BankLogo"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
-import type { BankActions, BankView } from "@/modules/types"
+import type { BankActions, BankLogoData, BankView } from "@/modules/types"
 import { BANK_SHEET } from "./classNames"
 
 /** What the sheet is drawn from. */
 type BankSheetProps = { readonly view: BankView; readonly on: BankActions }
+
+/** What one row of the sheet is drawn from: its mark, its two lines and what a press does. */
+type RowProps = {
+    readonly view: BankView
+    readonly logo: BankLogoData | null
+    readonly name: string
+    readonly tag?: string | undefined
+    readonly detail: string
+    readonly onPress: () => void
+}
+
+const Row = (props: RowProps): ReactElement => (
+    <li>
+        <button type="button" className={BANK_SHEET.item} onClick={props.onPress}>
+            <BankLogo logo={props.logo} statics={props.view.statics} part="list" height={20} place={BANK_SHEET.mark} />
+            <span>
+                <b>
+                    {props.name}
+                    {props.tag === undefined ? null : <em>{props.tag}</em>}
+                </b>
+                <small>{props.detail}</small>
+            </span>
+        </button>
+    </li>
+)
+
+/** The word after a bank's name, in the bank that says whether a transfer stays inside it. */
+const tagOf = (view: BankView, code: string): string | undefined => {
+    if (view.theme.flow.form !== "staged") return undefined
+    return code === view.theme.id ? view.words.sameSystem : view.words.fastTag
+}
 
 /** The banks, searched by name. */
 const Banks = (props: BankSheetProps): ReactElement => (
@@ -22,30 +53,15 @@ const Banks = (props: BankSheetProps): ReactElement => (
         </label>
         <ul className={BANK_SHEET.rows}>
             {props.view.directory.map((bank) => (
-                <li key={bank.code}>
-                    <button type="button" className={BANK_SHEET.item} onClick={() => props.on.pickBank(bank.code)}>
-                        <span className={BANK_SHEET.mark} aria-hidden="true">
-                            {bank.logo === null ? (
-                                bank.short.charAt(0)
-                            ) : (
-                                <BankLogo logo={bank.logo} statics={props.view.statics} part="mark" height={24} />
-                            )}
-                        </span>
-                        <span>
-                            <b>
-                                {bank.short}
-                                {props.view.theme.flow.form === "staged" ? (
-                                    <em>
-                                        {bank.code === props.view.theme.id
-                                            ? props.view.words.sameSystem
-                                            : props.view.words.fastTag}
-                                    </em>
-                                ) : null}
-                            </b>
-                            <small>{bank.full}</small>
-                        </span>
-                    </button>
-                </li>
+                <Row
+                    key={bank.code}
+                    view={props.view}
+                    logo={bank.logo}
+                    name={bank.short}
+                    tag={tagOf(props.view, bank.code)}
+                    detail={bank.full}
+                    onPress={() => props.on.pickBank(bank.code)}
+                />
             ))}
         </ul>
     </>
@@ -55,17 +71,14 @@ const Banks = (props: BankSheetProps): ReactElement => (
 const Contacts = (props: BankSheetProps): ReactElement => (
     <ul className={BANK_SHEET.rows}>
         {props.view.payees.map((payee) => (
-            <li key={payee.id}>
-                <button type="button" className={BANK_SHEET.item} onClick={() => props.on.choose(payee.id)}>
-                    <span className={BANK_SHEET.mark} aria-hidden="true">
-                        {payee.bank.charAt(0)}
-                    </span>
-                    <span>
-                        <b>{payee.holder}</b>
-                        <small>{`${payee.number} · ${payee.bank}`}</small>
-                    </span>
-                </button>
-            </li>
+            <Row
+                key={payee.id}
+                view={props.view}
+                logo={payee.logo}
+                name={payee.holder}
+                detail={`${payee.number} \u00b7 ${payee.bank}`}
+                onPress={() => props.on.choose(payee.id)}
+            />
         ))}
     </ul>
 )

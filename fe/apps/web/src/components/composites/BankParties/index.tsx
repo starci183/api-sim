@@ -31,13 +31,13 @@ export const BankParties = (props: BankPartiesProps): ReactElement => (
                             <PhoneGlyph name="bank/down" />
                         </span>
                     ) : null}
-                    <span className={BANK_PARTIES.face} aria-hidden="true">
-                        {party.logo === null ? (
-                            <PhoneGlyph name="bank/bank" />
-                        ) : (
-                            <BankLogo logo={party.logo} statics={props.view.statics} part="mark" height={24} />
-                        )}
-                    </span>
+                    <BankLogo
+                        logo={party.logo}
+                        statics={props.view.statics}
+                        part="list"
+                        height={20}
+                        place={BANK_PARTIES.face}
+                    />
                     <span>
                         <b>{party.name}</b>
                         <small>{party.detail}</small>

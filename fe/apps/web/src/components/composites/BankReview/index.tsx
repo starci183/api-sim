@@ -41,7 +41,7 @@ export const BankReview = (props: BankReviewProps): ReactElement => (
                 <dt>{props.view.words.toBank}</dt>
                 <dd>
                     {props.view.picked?.logo == null ? null : (
-                        <BankLogo logo={props.view.picked.logo} statics={props.view.statics} part="mark" height={24} />
+                        <BankLogo logo={props.view.picked.logo} statics={props.view.statics} part="list" height={24} />
                     )}
                     {props.view.picked?.short ?? props.view.payee?.bank}
                     <small>{props.view.picked?.full}</small>

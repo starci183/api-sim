@@ -38,7 +38,7 @@ const Receiver = (props: BankBidvOrderProps): ReactElement => {
                 {view.picked?.logo == null ? (
                     <PhoneGlyph name="bank/bank" />
                 ) : (
-                    <BankLogo logo={view.picked.logo} statics={view.statics} part="mark" height={20} />
+                    <BankLogo logo={view.picked.logo} statics={view.statics} part="list" height={20} />
                 )}
                 <span>
                     {view.payee === undefined ? null : <b>{view.payee.holder}</b>}

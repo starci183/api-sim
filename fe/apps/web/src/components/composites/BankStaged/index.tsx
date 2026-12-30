@@ -19,7 +19,7 @@ const Ends = (props: BankStagedProps): ReactElement => (
         </span>
         <div className={BANK_STAGED.source}>
             {props.view.theme.logo === null ? null : (
-                <BankLogo logo={props.view.theme.logo} statics={props.view.statics} part="mark" height={24} />
+                <BankLogo logo={props.view.theme.logo} statics={props.view.statics} part="list" height={24} />
             )}
             <span>
                 <b>{props.view.isBalanceShown ? props.view.balance : "*** *** VND"}</b>
@@ -33,7 +33,7 @@ const Ends = (props: BankStagedProps): ReactElement => (
                 {props.view.picked?.logo == null ? (
                     <PhoneGlyph name="bank/bank" />
                 ) : (
-                    <BankLogo logo={props.view.picked.logo} statics={props.view.statics} part="mark" height={24} />
+                    <BankLogo logo={props.view.picked.logo} statics={props.view.statics} part="list" height={24} />
                 )}
             </span>
             <span>

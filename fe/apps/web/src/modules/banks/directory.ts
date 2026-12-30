@@ -37,3 +37,7 @@ export const plainOf = (name: string): string =>
         .replaceAll(/\p{M}/gu, "")
         .replaceAll(String.fromCodePoint(0x111), "d")
         .replaceAll(String.fromCodePoint(0x110), "D")
+
+/** The logo kept for a bank named the way an account names it, if there is one. */
+export const logoOfName = (name: string): BankLogoData | null =>
+    BANKS.find((each) => bankKeyOf(each.name) === bankKeyOf(name))?.logo ?? null

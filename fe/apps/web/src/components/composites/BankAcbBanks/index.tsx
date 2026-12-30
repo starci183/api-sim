@@ -15,13 +15,13 @@ type ItemProps = BankAcbBanksProps & { readonly bank: BankEntry }
 const Item = (props: ItemProps): ReactElement => (
     <li>
         <button type="button" className={ACB_BANKS.item} onClick={() => props.on.pickBank(props.bank.code)}>
-            <span className={ACB_BANKS.logo} aria-hidden="true">
-                {props.bank.logo === null ? (
-                    props.bank.short.charAt(0)
-                ) : (
-                    <BankLogo logo={props.bank.logo} statics={props.view.statics} part="mark" height={22} />
-                )}
-            </span>
+            <BankLogo
+                logo={props.bank.logo}
+                statics={props.view.statics}
+                part="list"
+                height={20}
+                place={ACB_BANKS.logo}
+            />
             <span>{`${props.bank.short} - ${props.bank.full}`}</span>
             <PhoneGlyph name="bank/rocket" />
         </button>

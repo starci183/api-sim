@@ -21,15 +21,13 @@ const QUICK = [
 /** The receiving bank on a card of its own colours, joined to the number the money goes to. */
 const Head = (props: ViewProps): ReactElement => (
     <div className={BANK_BANNER.head} data-to={props.view.picked?.code}>
-        <span className={BANK_BANNER.logo} aria-hidden="true">
-            <BankLogo
-                logo={props.view.picked?.logo ?? null}
-                statics={props.view.statics}
-                part="mark"
-                height={24}
-                isBoxed
-            />
-        </span>
+        <BankLogo
+            logo={props.view.picked?.logo ?? null}
+            statics={props.view.statics}
+            part="list"
+            height={24}
+            place={BANK_BANNER.logo}
+        />
         <span>
             <b>{props.view.picked?.short}</b>
             <small>{props.view.picked?.full}</small>

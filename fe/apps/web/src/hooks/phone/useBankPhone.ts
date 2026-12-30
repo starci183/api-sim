@@ -1,10 +1,10 @@
 "use client"
 
 import { useFormatter, useTranslations } from "next-intl"
-import { bankMoneyOf, daysOf, groupedOf, spellOf } from "@/modules/banks"
+import { bankMoneyOf, daysOf, groupedOf, logoOfName, spellOf } from "@/modules/banks"
 import { staticsUrl } from "@/modules/config"
 import { qrCellsOf, vietQrOf } from "@/modules/qr"
-import type { BankActions, BankPhoneView } from "@/modules/types"
+import type { BankActions, BankListedPayee, BankPayee, BankPhoneView } from "@/modules/types"
 import { SCANNED } from "./phone.shared"
 import { useBankActions } from "./useBankActions"
 import { useBankApp } from "./useBankApp"
@@ -27,6 +27,9 @@ const BATTERY = 73
 const numberOf = (personId: string): string =>
     `10${String([...personId].reduce((sum, letter) => (sum * 31 + (letter.codePointAt(0) ?? 0)) % 100_000_000, 7)).padStart(8, "0")}`
 
+/** A receiver with the mark of their bank. */
+const listed = (each: BankPayee): BankListedPayee => ({ ...each, logo: logoOfName(each.bank) })
+
 /** The customer's bank app, live: a transfer made here is one SePay sees. Nothing while the simulator does not answer. */
 export const useBankPhone = (): BankPhoneModel | undefined => {
     const t = useTranslations("phones.bank")
@@ -38,7 +41,7 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
     const title = useBankTitle(theme, app.step)
     const { history, receipt, detail } = useBankHistory(app, book.when, book.instant())
     const { directory, picked } = useBankDirectory(app)
-    const { payee } = app
+    const payee = app.payee === undefined ? undefined : listed(app.payee)
     const own = numberOf(book.personId)
     const on = useBankActions(book, app)
     if (book.isDown) return undefined
@@ -54,7 +57,7 @@ export const useBankPhone = (): BankPhoneModel | undefined => {
             words,
             title,
             person: book.person,
-            payees: book.shop === undefined ? [] : book.shop.bankAccounts,
+            payees: book.shop === undefined ? [] : book.shop.bankAccounts.map((each) => listed(each)),
             payee,
             balance: bankMoneyOf(theme, app.balance),
             isBalanceShown: app.isBalanceShown,

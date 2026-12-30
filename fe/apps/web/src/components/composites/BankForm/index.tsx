@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
-import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
+import { BankLogo } from "@/components/leaves/BankLogo"
 import type { BankActions, BankFormPart, BankView } from "@/modules/types"
 import { BANK_FORM } from "./classNames"
 
@@ -74,9 +74,13 @@ const Content = (props: BankFormProps): ReactElement => {
 /** Who is paid, on one card of their own. */
 const Receiver = (props: ViewProps): ReactElement => (
     <div className={BANK_FORM.receiver}>
-        <span className={BANK_FORM.face} aria-hidden="true">
-            <PhoneGlyph name="bank/bank" />
-        </span>
+        <BankLogo
+            logo={props.view.payee?.logo ?? null}
+            statics={props.view.statics}
+            part="list"
+            height={20}
+            place={BANK_FORM.face}
+        />
         <span>
             <b>{props.view.payee?.holder}</b>
             <small>

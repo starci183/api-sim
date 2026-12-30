@@ -44,7 +44,7 @@ export const BankEntrance = (props: BankEntranceProps): ReactElement => {
                         className={BANK_CHOOSER.bank}
                         onClick={() => pay(bank.code)}
                     >
-                        <BankLogo logo={bank.logo} statics={props.view.statics} part="mark" height={22} isBoxed />
+                        <BankLogo logo={bank.logo} statics={props.view.statics} part="list" height={22} />
                         {bank.short}
                     </button>
                 ))}
@@ -64,14 +64,13 @@ export const BankEntrance = (props: BankEntranceProps): ReactElement => {
                         title={payee.bank}
                         onClick={() => props.on.choose(payee.id)}
                     >
-                        <span className={BANK_CHOOSER.face} aria-hidden="true">
-                            <BankLogo
-                                logo={props.view.directory.find((bank) => bank.short === payee.bank)?.logo ?? null}
-                                statics={props.view.statics}
-                                part="mark"
-                                height={22}
-                            />
-                        </span>
+                        <BankLogo
+                            logo={payee.logo}
+                            statics={props.view.statics}
+                            part="list"
+                            height={22}
+                            place={BANK_CHOOSER.face}
+                        />
                         <span>
                             <b>{payee.holder}</b>
                             <small>{`${payee.bank} - ***${payee.number.slice(-4)}`}</small>

@@ -66,6 +66,7 @@ export type {
     BankEntry,
     BankFlow,
     BankPayee,
+    BankListedPayee,
     BankSheetKind,
     BankTab,
     BankFormPart,

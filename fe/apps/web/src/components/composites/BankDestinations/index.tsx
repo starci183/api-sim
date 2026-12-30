@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { BankLogo } from "@/components/leaves/BankLogo"
 import { PhoneGlyph, type PhoneGlyphName } from "@/components/leaves/PhoneGlyph"
 import type { BankActions, BankView } from "@/modules/types"
 import { BANK_DESTINATIONS } from "./classNames"
@@ -57,6 +58,13 @@ export const BankDestinations = (props: BankDestinationsProps): ReactElement => 
                         className={BANK_DESTINATIONS.payee}
                         onClick={() => props.on.choose(payee.id)}
                     >
+                        <BankLogo
+                            logo={payee.logo}
+                            statics={props.view.statics}
+                            part="list"
+                            height={20}
+                            place={BANK_DESTINATIONS.mark}
+                        />
                         <b>{payee.holder}</b>
                         <small>{`${payee.bank} · ${payee.number}`}</small>
                     </button>

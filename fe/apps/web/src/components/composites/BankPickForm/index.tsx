@@ -33,7 +33,7 @@ const Heading = (props: HeadingProps): ReactElement => (
 const BankField = (props: BankPickFormProps): ReactElement => (
     <button type="button" className={BANK_PICK.field} onClick={() => props.on.openSheet("banks")}>
         {props.view.picked?.logo == null ? null : (
-            <BankLogo logo={props.view.picked.logo} statics={props.view.statics} part="mark" height={24} />
+            <BankLogo logo={props.view.picked.logo} statics={props.view.statics} part="list" height={24} />
         )}
         <span>
             <small>{props.view.words.toBank}</small>

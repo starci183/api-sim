@@ -4,7 +4,8 @@ import type { BankTheme } from "@/modules/types"
 export const MBBANK: BankTheme = {
     id: "mbbank",
     name: "MBBank",
-    logo: null,
+    // no file of the bank could be fetched: its name in letters of our own, with the star
+    logo: { file: "mbbank.svg", width: 52, height: 20, whole: "0 0 52 20", mark: "0 0 52 20", isFull: true },
     money: { group: ",", before: "", after: " VND" },
     words: "content",
     isPaleTop: true,

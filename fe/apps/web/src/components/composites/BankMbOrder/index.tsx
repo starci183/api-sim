@@ -24,13 +24,7 @@ const Receiver = (props: BankMbOrderProps): ReactElement => {
     return (
         <div className={MB_ORDER.to}>
             <button type="button" className={MB_ORDER.bank} onClick={() => on.openSheet("banks")}>
-                <span className={MB_ORDER.logo} aria-hidden="true">
-                    {logo === null ? (
-                        <PhoneGlyph name="bank/bank" />
-                    ) : (
-                        <BankLogo logo={logo} statics={view.statics} part="mark" height={20} />
-                    )}
-                </span>
+                <BankLogo logo={logo} statics={view.statics} part="list" height={20} place={MB_ORDER.logo} />
                 <span>
                     <small>{view.words.own.bankName}</small>
                     <span>{view.picked?.short ?? view.words.chooseBank}</span>

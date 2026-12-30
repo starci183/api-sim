@@ -1,8 +1,9 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankMoney } from "@/components/leaves/BankMoney"
+import { BankLogo } from "@/components/leaves/BankLogo"
 import { PhoneGlyph } from "@/components/leaves/PhoneGlyph"
-import type { BankActions, BankView } from "@/modules/types"
+import type { BankActions, BankLogoData, BankView } from "@/modules/types"
 import { MB_CHECK } from "./classNames"
 
 /** What the check is drawn from. */
@@ -10,6 +11,8 @@ type BankMbCheckProps = { readonly view: BankView; readonly on: BankActions }
 
 /** One side of the transfer: its title, the mark of the bank, the name, the account and the bank. */
 type PartyProps = {
+    readonly logo: BankLogoData | null
+    readonly statics: string
     readonly title: string | undefined
     readonly name: string | undefined
     readonly account: string | undefined
@@ -20,9 +23,7 @@ const Party = (props: PartyProps): ReactElement => (
     <div className={MB_CHECK.party}>
         <small>{props.title}</small>
         <span>
-            <span className={MB_CHECK.logo} aria-hidden="true">
-                <PhoneGlyph name="bank/bank" />
-            </span>
+            <BankLogo logo={props.logo} statics={props.statics} part="list" height={18} place={MB_CHECK.logo} />
             <span>
                 <b>{props.name}</b>
                 <span>{props.account}</span>
@@ -45,12 +46,16 @@ export const BankMbCheck = (props: BankMbCheckProps): ReactElement => {
                         <small>{view.spelled}</small>
                     </div>
                     <Party
+                        logo={view.theme.logo}
+                        statics={view.statics}
                         title={view.words.own.sender}
                         name={view.person}
                         account={view.ownNumber}
                         bank={view.theme.name}
                     />
                     <Party
+                        logo={view.picked?.logo ?? null}
+                        statics={view.statics}
                         title={view.words.own.receiver}
                         name={view.payee?.holder}
                         account={view.payee?.number}

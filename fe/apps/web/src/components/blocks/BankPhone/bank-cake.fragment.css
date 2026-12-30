@@ -216,8 +216,9 @@
 }
 
 .bank-cake.bank-phone .bank-phone__dest-payee {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 10px;
     width: 100%;
     padding: 10px 14px;
     text-align: start;
@@ -478,4 +479,9 @@
 
 .bank-cake.bank-phone .bank-phone__acts .bank-phone__fast {
     display: none;
+}
+
+.bank-cake.bank-phone .bank-phone__dest-mark {
+    grid-row: span 2;
+    align-self: center;
 }

@@ -8,4 +8,5 @@ export const BANK_DESTINATIONS = {
     heading: "bank-phone__dest-heading",
     rows: "bank-phone__dest-rows",
     payee: "bank-phone__dest-payee",
+    mark: "bank-phone__dest-mark",
 } as const
