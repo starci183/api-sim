@@ -3314,21 +3314,6 @@
             "answering": "Replying to {name}",
             "comments": "{count, plural, one {# comment} other {# comments}}",
             "screen": "Facebook Page"
-        },
-        "tripGuest": {
-            "screen": "The guest's phone",
-            "chat": "The chat with the hotel",
-            "details": "Booking details",
-            "change": "Change dates",
-            "cancel": "Cancel booking",
-            "write": "Write a message ...",
-            "send": "Send",
-            "back": "Back",
-            "empty": "No messages yet",
-            "cancelled": "Cancelled",
-            "confirmed": "Confirmed",
-            "waiting": "Waiting for the hotel",
-            "rejected": "Rejected"
         }
     },
     "preview": {

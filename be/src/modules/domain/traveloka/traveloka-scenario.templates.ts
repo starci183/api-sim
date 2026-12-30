@@ -10,7 +10,9 @@ import {
     travelokaTakes,
 } from "./traveloka-scenario.policy"
 
-const { books, takes, stay, change, cancel, soldOut } = TRAVELOKA_SCENARIO_WORDS
+const { stay, change, cancel, soldOut } = TRAVELOKA_SCENARIO_WORDS
+const books = TRAVELOKA_SCENARIO_WORDS.books
+const takes = TRAVELOKA_SCENARIO_WORDS.takes
 
 const STAY: ScenarioAt<TravelokaPlace> = {
     id: "traveloka-book",

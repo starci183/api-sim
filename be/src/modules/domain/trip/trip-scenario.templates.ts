@@ -11,7 +11,9 @@ import {
     tripTakes,
 } from "./trip-scenario.policy"
 
-const { books, takes, stay, change, cancel, resend } = TRIP_SCENARIO_WORDS
+const { stay, change, cancel, resend } = TRIP_SCENARIO_WORDS
+const books = TRIP_SCENARIO_WORDS.books
+const takes = TRIP_SCENARIO_WORDS.takes
 
 const STAY: ScenarioAt<TripPlace> = {
     id: "trip-book",

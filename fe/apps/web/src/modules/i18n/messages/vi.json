@@ -3314,21 +3314,6 @@
             "answering": "Đang trả lời {name}",
             "comments": "{count, plural, other {# bình luận}}",
             "screen": "Trang Facebook"
-        },
-        "tripGuest": {
-            "screen": "Điện thoại của khách",
-            "chat": "Đoạn chat với khách sạn",
-            "details": "Booking details",
-            "change": "Change dates",
-            "cancel": "Cancel booking",
-            "write": "Write a message ...",
-            "send": "Send",
-            "back": "Back",
-            "empty": "No messages yet",
-            "cancelled": "Cancelled",
-            "confirmed": "Confirmed",
-            "waiting": "Waiting for the hotel",
-            "rejected": "Rejected"
         }
     },
     "preview": {
