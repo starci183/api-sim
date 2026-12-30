@@ -12,6 +12,7 @@ import { PreviewOpeners } from "@/components/blocks/PreviewOpeners"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { TelegramPhone } from "@/components/blocks/TelegramPhone"
 import { SepayListPhone } from "@/components/blocks/SepayListPhone"
+import { StoryPhone } from "@/components/blocks/StoryPhone"
 import { TikTokPhone } from "@/components/blocks/TikTokPhone"
 import { VendorAnswer } from "@/components/blocks/VendorAnswer"
 import { VendorControls } from "@/components/blocks/VendorControls"
@@ -22,7 +23,7 @@ import { PhoneStage } from "@/components/frames/PhoneStage"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import { PreviewSideDrawer } from "@/features/overlays/PreviewSideDrawer"
 import { VendorOtherDrawer } from "@/features/overlays/VendorOtherDrawer"
-import type { PreviewFilling, PreviewScreenId, PreviewScreens, VendorHeader } from "@/modules/types"
+import type { PreviewFilling, PreviewScreenId, PreviewScreens, VendorCalls, VendorHeader } from "@/modules/types"
 
 /** The names of the panes for a screen reader. */
 export interface VendorPreviewWords {
@@ -36,6 +37,8 @@ export interface VendorPreviewView {
     readonly header: VendorHeader
     readonly words: VendorPreviewWords
     readonly filling: PreviewFilling
+    /** What the calls of the app are named at every vendor a story may reach. */
+    readonly calls: VendorCalls
 }
 
 /** Props for {@link VendorPreviewPageBase}. */
@@ -81,7 +84,8 @@ const Screens = ({ screens }: ScreensProps): ReactElement => (
 
 /** The one frame of every vendor's preview: who is played, the phone in the white pane, and what the app under test received and sent. */
 export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
-    const { vendor, screens, quick, calls } = props.filling
+    const { vendor, screens, quick } = props.filling
+    const { calls } = props
     return (
         <Page chrome="panes" header={headOf(props.header)}>
             <PaneGrid label={props.header.title} {...PANES}>
@@ -95,8 +99,8 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                     <PaneSection>
                         {screens === null ? null : <Screens screens={screens} />}
                         <PreviewOpeners />
-                        <PreviewSideDrawer side="cast" filling={props.filling} />
-                        <PreviewSideDrawer side="traffic" filling={props.filling} />
+                        <PreviewSideDrawer side="cast" filling={props.filling} calls={calls} />
+                        <PreviewSideDrawer side="traffic" filling={props.filling} calls={calls} />
                     </PaneSection>
                 </Pane>
                 <Pane area="main" content="full" label={screens?.title ?? props.header.title}>
@@ -108,7 +112,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                             stories={<DemoStories vendor={vendor} />}
                             beside={<PreviewTraffic vendor={vendor} calls={calls} />}
                         >
-                            {PHONES[props.screen]}
+                            <StoryPhone vendor={vendor} own={PHONES[props.screen]} phones={PHONES} />
                         </PhoneStage>
                         <VendorOtherDrawer vendor={vendor} />
                     </PaneSection>

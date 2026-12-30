@@ -66,9 +66,14 @@ export interface CastPerson {
     readonly tone: WorkbenchTone
 }
 
+/** What the calls of the app are named, at each vendor. */
+export type VendorCalls = Readonly<Record<VendorId, ReadonlyArray<NamedCall>>>
+
 /** One line of what the app received or sent. */
 export interface TrafficRow {
     readonly id: string
+    /** The vendor whose logo stands at the line; left out where the whole list is of one vendor. */
+    readonly vendor?: VendorId
     readonly title: string
     readonly time: string
     readonly label: string

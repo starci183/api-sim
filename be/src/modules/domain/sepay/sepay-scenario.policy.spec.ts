@@ -37,6 +37,8 @@ describe("the stories at SePay", () => {
         const run = await story.play(id)
 
         await expect(notices(story)).resolves.toEqual(expected)
+        const amounts = run.steps.flatMap(({ payment }) => (payment === null ? [] : [String(payment.amount)]))
+        expect(amounts).toEqual(expected.map((notice) => notice.split(" ")[1]))
         expect([run.stage, ...run.steps.map(({ stage }) => stage)]).toEqual([
             "finished",
             ...run.steps.map(() => "done"),

@@ -18,6 +18,7 @@
         "vendor/preview-story-playing": { "status": "drafted" },
         "vendor/preview-story-no-app": { "status": "drafted" },
         "vendor/preview-story-missed": { "status": "drafted" },
+        "vendor/preview-story-across": { "status": "drafted" },
         "preview/stories": { "status": "drafted" },
         "preview/stories-playing": { "status": "drafted" },
         "preview/bank-themes": { "status": "drafted" },

@@ -1,7 +1,6 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import type { VendorId } from "@/modules/config"
 import type { SimulationDelivery, SimulationLogEntry, SimulationProfile } from "@/modules/types"
 import { factsOf, type WebhookFacts } from "@/modules/webhook-text"
 
@@ -80,15 +79,18 @@ const keysOf = (type: string, facts: WebhookFacts): ReadonlyArray<string> => {
     ]
 }
 
-/** What the webhooks of one vendor are called. A type without words is called by its type. */
+/**
+ * What the webhooks are called, each by the words of its own vendor. A type without words is called by its type.
+ *
+ * @param stateOf The data a vendor keeps, where the names behind the ids are found.
+ */
 export const useWebhookWords = (
-    vendor: VendorId,
-    state: unknown,
+    stateOf: (vendor: string) => unknown,
     profiles: ReadonlyArray<SimulationProfile> | undefined,
 ): ((webhook: NamedWebhook) => WebhookName) => {
     const t = useTranslations("workbench.events")
-    const titleOf = (type: string, facts: WebhookFacts, isEarlier: boolean): string => {
-        const names = namesOf(facts, state, profiles)
+    const titleOf = ({ type, vendor }: SimulationDelivery, facts: WebhookFacts, isEarlier: boolean): string => {
+        const names = namesOf(facts, stateOf(vendor), profiles)
         const keys = keysOf(type, facts).map((each) => `${vendor}.${each.replaceAll(".", "_")}`)
         const known = keys.find((each) => t.has(`${each}.title`))
         if (known === undefined) return type
@@ -114,9 +116,9 @@ export const useWebhookWords = (
         const facts = factsOf(entry?.requestBody ?? "", entry?.requestHeaders ?? {})
         const subject = facts.channel === "" ? delivery.type : t("channel", { channel: shortened(facts.channel) })
         return {
-            title: titleOf(delivery.type, facts, isEarlier),
+            title: titleOf(delivery, facts, isEarlier),
             subject,
-            about: vendor === "sepay" && facts.text !== "" ? shortened(facts.text) : subject,
+            about: delivery.vendor === "sepay" && facts.text !== "" ? shortened(facts.text) : subject,
         }
     }
 }

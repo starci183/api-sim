@@ -1,0 +1,24 @@
+schema: 2
+kind: block
+title: Điện thoại đi theo tình huống
+area: vendor
+source: fe/apps/web/src/components/blocks/StoryPhone
+at: /zalo/preview
+purpose: Tới bước nào thì thấy điện thoại của đúng nơi bước đó xảy ra, mà trang không đổi.
+parts:
+  phone:
+    title: Một điện thoại
+    component: PhoneStage
+    pick: none
+    why: Chỉ chọn một trong các điện thoại đã có, không vẽ gì thêm
+shapes:
+  phone:
+    title: Một điện thoại
+    has: [phone]
+    loading: false
+    covers: [điện thoại của trang, app ngân hàng của khách, điện thoại của hãng khác]
+considered:
+  - option: Hai điện thoại cạnh nhau, của hãng và của ngân hàng
+    chosen: false
+    why: Khách chỉ có một điện thoại, và giữa trang không đủ chỗ cho hai
+review: null

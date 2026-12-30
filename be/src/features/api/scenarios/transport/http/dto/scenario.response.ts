@@ -14,6 +14,8 @@ export class ScenarioStepResponse {
     @ApiProperty({ enum: ["do", "wait", "expect"] }) readonly kind!: "do" | "wait" | "expect"
     /** The vendor it happens at. */
     @ApiProperty() readonly vendor!: string
+    /** The screen of the vendor it is seen on; null where the vendor has one, or none. */
+    @ApiProperty({ type: String, nullable: true }) readonly screen!: string | null
     /** What it says; null for a pause nobody has to know of. */
     @ApiProperty({ type: ScenarioWordsResponse, nullable: true }) readonly title!: ScenarioWordsResponse | null
 }

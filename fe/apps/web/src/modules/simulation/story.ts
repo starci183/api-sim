@@ -1,35 +1,26 @@
-import type { DemoStory, StoryOutcome, StoryRun, StoryText } from "@/modules/types"
+import type { DemoStory, StoryOutcome, StoryRun, StoryText, StoryTransfer } from "@/modules/types"
 
 /** One step a reader has to know of, and how it stands. */
 export interface FollowedStep {
     /** Its place among all steps of the story. */
     readonly id: string
-    /** A person does it, time passes, or the app is waited for. */
-    readonly kind: "do" | "wait" | "expect"
-    /** The vendor it happens at. */
-    readonly vendor: string
-    /** The screen of that vendor, where it has several. */
-    readonly screen: string | null
     readonly title: StoryText
     readonly outcome: StoryOutcome
 }
 
-const WAITING: StoryOutcome = { stage: "waiting", durationMs: null, status: null, reason: null }
+const WAITING: StoryOutcome = { stage: "waiting", durationMs: null, status: null, reason: null, payment: null }
 
 /** The steps of a story that have words. While a pause without words passes, the step after it is the one on its way. */
 export const followedSteps = (story: DemoStory, run: StoryRun): ReadonlyArray<FollowedStep> => {
     const played = run.steps.findIndex(({ stage }) => stage === "running")
     const shown = story.steps.findIndex(({ title }, index) => played >= 0 && index >= played && title !== null)
-    return story.steps.flatMap(({ kind, title, vendor, screen }, index) => {
+    return story.steps.flatMap(({ title }, index) => {
         if (title === null) return []
         const outcome = run.steps[index] ?? WAITING
         const isShown = index === shown && run.stage === "playing"
         return [
             {
                 id: String(index),
-                kind,
-                vendor,
-                screen,
                 title,
                 outcome: isShown ? { ...outcome, stage: "running" } : outcome,
             },
@@ -43,20 +34,68 @@ export const currentStep = (steps: ReadonlyArray<FollowedStep>): FollowedStep | 
     steps.findLast(({ outcome }) => outcome.stage !== "waiting") ??
     steps[0]
 
-/** True once there is something to look at: the app did it, or a sample stands in its place. */
-const isThere = ({ outcome }: FollowedStep): boolean => outcome.stage === "done" || outcome.reason === "sample"
+/** Where something of a story is seen: the vendor, and the screen of it that the story names. */
+interface SeenAt {
+    readonly vendor: string
+    readonly screen: string | null
+}
+
+/** One step with what came of it. */
+interface PlayedStep extends SeenAt {
+    readonly kind: "do" | "wait" | "expect"
+    readonly outcome: StoryOutcome
+}
 
 /**
- * The screen of a vendor to look at now, or an empty string. It turns before a person does something there, and to what the app
- * does only once that is there: until then the last thing that happened is what one looks at.
+ * True once a step is what one looks at. It turns before a person does something there, and to what the app does only once that
+ * is there: until then the last thing that happened is what one looks at.
  */
-export const screenToWatch = (steps: ReadonlyArray<FollowedStep>, vendor: string | undefined): string =>
-    steps.findLast(
-        (step) =>
-            step.vendor === vendor &&
-            step.screen !== null &&
-            (isThere(step) || (step.kind === "do" && step.outcome.stage === "running")),
-    )?.screen ?? ""
+const isSeen = ({ kind, outcome }: PlayedStep): boolean =>
+    outcome.stage === "done" || outcome.reason === "sample" || (kind !== "expect" && outcome.stage === "running")
+
+/** The screen of a pause: the one its vendor shows already, or the one of the step the pause leads to. */
+const screenOfPause = (steps: ReadonlyArray<PlayedStep>, index: number): string | null => {
+    const vendor = steps[index]?.vendor
+    const isNamed = (step: PlayedStep): boolean => step.vendor === vendor && step.screen !== null
+    const step =
+        steps.slice(0, index).findLast((each) => isNamed(each)) ?? steps.slice(index).find((each) => isNamed(each))
+    return step?.screen ?? null
+}
+
+/** Where a run is to be looked at now; the first step while nothing of it has happened. */
+export const placeToWatch = (story: DemoStory, run: StoryRun): SeenAt | undefined => {
+    const steps = story.steps.map(({ kind, vendor, screen }, index): PlayedStep => ({
+        kind,
+        vendor,
+        screen,
+        outcome: run.steps[index] ?? WAITING,
+    }))
+    const index = Math.max(
+        0,
+        steps.findLastIndex((step) => isSeen(step)),
+    )
+    const step = steps[index]
+    if (step === undefined) return undefined
+    return { vendor: step.vendor, screen: step.kind === "wait" ? screenOfPause(steps, index) : step.screen }
+}
+
+/** The transfer of a run that is being written, or the last one that was made. */
+export const transferOf = (run: StoryRun): StoryTransfer | undefined => {
+    const index = run.steps.findLastIndex(({ payment, stage }) => payment !== null && stage !== "waiting")
+    const step = run.steps[index]
+    if (step === undefined || step.payment === null) return undefined
+    return {
+        id: `${run.id} ${index}`,
+        amount: step.payment.amount,
+        content: step.payment.content,
+        isWriting: step.stage === "running" && run.stage === "playing",
+        isDone: step.stage === "done",
+    }
+}
+
+/** True for a story in which the customer transfers money. */
+export const isPaying = (story: DemoStory): boolean =>
+    story.steps.some(({ kind, vendor }) => kind === "do" && vendor === "sepay")
 
 /** The stories that reach a vendor: its own first, then those over several. */
 export const storiesOf = (stories: ReadonlyArray<DemoStory>, vendor: string): ReadonlyArray<DemoStory> => [

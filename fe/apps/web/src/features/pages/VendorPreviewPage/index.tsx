@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server"
 import type { ReactElement } from "react"
 import { VENDORS, type VendorId } from "@/modules/config"
 import { simMetadata } from "@/modules/metadata"
-import { readPreview } from "@/modules/preview"
+import { readPreview, readVendorCalls } from "@/modules/preview"
 import type { PreviewScreenId } from "@/modules/types"
 import { readPreviewHeader } from "@/modules/workspace"
 import { VendorPreviewPageBase } from "./component"
@@ -17,6 +17,7 @@ type VendorPreviewPageProps = { readonly screen: PreviewScreenId }
 /** One screen of a vendor's preview: its phone, played as an invented person. */
 export const VendorPreviewPage = async (props: VendorPreviewPageProps): Promise<ReactElement> => {
     const filling = await readPreview(props.screen)
+    const calls = await readVendorCalls()
     const header = await readPreviewHeader(filling.vendor)
     const t = await getTranslations("workbench.stage")
     return (
@@ -26,6 +27,7 @@ export const VendorPreviewPage = async (props: VendorPreviewPageProps): Promise<
                 header,
                 words: { cast: t("openCast"), traffic: t("openTraffic") },
                 filling,
+                calls,
             }}
         />
     )

@@ -18,7 +18,7 @@ parts:
     pick: "tabs.choose.role:switch"
   run:
     title: Tình huống đang chạy, từng bước với thời gian hoặc lý do
-    actions: [Dừng, Chạy lại, Về danh sách, Xem điện thoại của hãng]
+    actions: [Dừng, Chạy lại, Về danh sách]
     component: Stepper
     pick: "state.choose.progress:process"
 shapes:

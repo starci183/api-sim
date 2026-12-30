@@ -2,8 +2,7 @@
 
 import { useFormatter, useLocale, useTranslations } from "next-intl"
 import { VENDOR_IDS, VENDORS, type VendorId } from "@/modules/config"
-import { hasPreview, vendorPreviewHref } from "@/modules/routes"
-import { currentStep, followedSteps, screenToWatch, storiesOf, type FollowedStep } from "@/modules/simulation"
+import { currentStep, followedSteps, storiesOf, type FollowedStep } from "@/modules/simulation"
 import type {
     DemoStory,
     StoryGroup,
@@ -14,14 +13,13 @@ import type {
     StoryStepView,
     StoryText,
 } from "@/modules/types"
-import { useLogWords } from "./useLogWords"
 
 /** The words of the demo stories, in the reader's language. */
 export interface StoryWords {
     /** The stories of one vendor under one name, or without one every story, vendor by vendor. */
     readonly groupsOf: (stories: ReadonlyArray<DemoStory>, vendor: VendorId | undefined) => ReadonlyArray<StoryGroup>
-    /** One playing, with the way to the phone it moves, unless that is the one of `here`. */
-    readonly runOf: (story: DemoStory, run: StoryRun, customer: string, here?: VendorId) => StoryRunView
+    /** One playing, step by step. */
+    readonly runOf: (story: DemoStory, run: StoryRun, customer: string) => StoryRunView
 }
 
 /** The look of each stage in the row of steps. */
@@ -51,7 +49,6 @@ export const useStoryWords = (): StoryWords => {
     const t = useTranslations("workbench.stories")
     const format = useFormatter()
     const isVietnamese = useLocale() === "vi"
-    const { vendorIdOf } = useLogWords()
     const said = (text: StoryText): string => (isVietnamese ? text.vi : text.en)
 
     const noteOf = ({ stage, reason, status }: StoryOutcome): string => {
@@ -72,13 +69,6 @@ export const useStoryWords = (): StoryWords => {
         took:
             outcome.durationMs === null || story.steps[Number(id)]?.kind !== "expect" ? "" : tookOf(outcome.durationMs),
     })
-    const phoneOf = (story: DemoStory, current: string, here: VendorId | undefined): StoryRunView["phone"] => {
-        const vendor = [current, ...story.vendors]
-            .map((each) => vendorIdOf(each))
-            .find((each) => each !== undefined && hasPreview(each))
-        if (vendor === undefined || vendor === here) return null
-        return { label: t("phone", { vendor: VENDORS[vendor].name }), href: vendorPreviewHref(vendor) }
-    }
     const groupOf = (
         id: string,
         title: string,
@@ -111,18 +101,15 @@ export const useStoryWords = (): StoryWords => {
                   ]
                 : [groupOf(vendor, t("title"), null, storiesOf(stories, vendor))]
             ).filter(({ rows }) => rows.length > 0),
-        runOf: (story, run, customer, here) => {
+        runOf: (story, run, customer) => {
             const steps = followedSteps(story, run)
-            const current = currentStep(steps)
             return {
                 title: said(story.title),
                 customer: customer === "" ? "" : t("customer", { name: customer }),
                 ending: run.stage === "playing" ? "" : t(`endings.${run.stage}`),
                 isPlaying: run.stage === "playing",
                 steps: steps.map((step) => stepOf(story, step)),
-                currentId: current?.id ?? "",
-                screen: screenToWatch(steps, here),
-                phone: phoneOf(story, current?.vendor ?? "", here),
+                currentId: currentStep(steps)?.id ?? "",
             }
         },
     }

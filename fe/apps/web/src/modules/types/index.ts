@@ -81,6 +81,7 @@ export type {
     PreviewScreens,
     QuickAct,
     TrafficRow,
+    VendorCalls,
     VendorAccount,
 } from "./preview"
 export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
@@ -162,9 +163,11 @@ export type {
     StoryRow,
     StoryRun,
     StoryRunView,
+    StoryScene,
     StorySpeed,
     StoryStepView,
     StoryText,
+    StoryTransfer,
 } from "./story"
 export type {
     ZaloDetails,

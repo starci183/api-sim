@@ -8,6 +8,8 @@ Một tình huống là một việc có thật ở hãng, chạy từng bước
 2. Chọn tốc độ. 3x rút ngắn khoảng nghỉ giữa hai người, còn thời gian chờ app vẫn như cũ.
 3. Bấm nút chạy. Điện thoại chuyển sang người khách của tình huống đó.
 
+Tình huống qua nhiều hãng diễn ra ngay trên trang đang mở: điện thoại đi từ Zalo sang app ngân hàng của khách, về lại Zalo rồi tới Google, và **App nhận và gửi** hiện webhook của mọi hãng trong đó. Khách chuyển tiền bằng ngân hàng đang chọn ở Preview của SePay, chưa chọn thì là Vietcombank. Chạy xong, bấm **Về danh sách** để trở lại điện thoại của hãng.
+
 Mỗi cửa hàng chạy một tình huống một lúc. Bấm **Dừng** để kết thúc sớm: việc đã xảy ra vẫn còn trong dữ liệu.
 
 ## Đọc các bước
@@ -55,7 +57,7 @@ App lỗi thì tình huống vẫn chạy hết. Trả lời mẫu có nhãn **T
 ## Điều nên biết
 
 - Khi app nối được, app phải tự trả lời: giả lập không viết thay. Hai tình huống qua nhiều hãng đọc mã đơn và số tiền trong tin app gửi, rồi chuyển khoản đúng như vậy.
-- Google không gửi webhook. App tự đọc danh sách đánh giá, tình huống chờ tối đa 2 phút. Mỗi người có một đánh giá ở mỗi địa điểm, nên chạy lại là sửa đánh giá cũ.
+- Google không gửi webhook. App tự đọc danh sách đánh giá, tình huống chờ tối đa 2 phút. Mỗi người có một đánh giá ở mỗi địa điểm, nên chạy lại thì khách xoá đánh giá cũ rồi viết cái mới.
 - Facebook và Instagram chỉ gửi webhook khi app đã đăng ký theo dõi Trang.
 - Bot Telegram không đặt webhook mà đọc bằng `getUpdates` theo kiểu hỏi liên tục với thời gian chờ ngắn có thể bị coi là chưa nối. Hãy đặt `timeout` dài hơn.
 - TikTok: tình huống dùng đăng thẳng. Video gửi vào hộp thư nháp thì không có webhook báo đã đăng.

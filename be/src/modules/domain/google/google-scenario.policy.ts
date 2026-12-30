@@ -14,8 +14,18 @@ const APP_READS_MS = 120_000
 const reviewOf = ({ state, customer }: Moment): GoogleReview | undefined =>
     state.locations[0]?.reviews.find(({ profileId }) => profileId === customer)
 
-/** The customer leaves this review, or turns theirs into it. */
+/** The customer leaves this review. One they left when the story played before goes first: the app sees a new one each time. */
 export const googleReviews = (title: ScenarioWords, stars: number, comment: string): Step => ({
+    do: "reviews",
+    title,
+    input: ({ state, customer }) => {
+        const [location] = state.locations
+        return location ? { locationId: location.id, profileId: customer, stars, comment, isNew: true } : null
+    },
+})
+
+/** The customer turns the review they left into this one. */
+export const googleReviewChanges = (title: ScenarioWords, stars: number, comment: string): Step => ({
     do: "reviews",
     title,
     input: ({ state, customer }) => {

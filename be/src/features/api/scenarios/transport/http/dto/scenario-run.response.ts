@@ -13,6 +13,14 @@ const REASONS: ReadonlyArray<NonNullable<ScenarioOutcome["reason"]>> = [
     "sample",
 ]
 
+/** A transfer the customer makes. */
+export class ScenarioPaymentResponse {
+    /** Whole dong. */
+    @ApiProperty() readonly amount!: number
+    /** The text of the transfer. */
+    @ApiProperty() readonly content!: string
+}
+
 /** What came of one step. */
 export class ScenarioOutcomeResponse {
     /** `missed`: the app did not do what was expected in time. `unconnected`: no app is there. */
@@ -23,6 +31,8 @@ export class ScenarioOutcomeResponse {
     @ApiProperty({ type: Number, nullable: true }) readonly status!: number | null
     /** What stands behind the stage. `refused` ends the story; `sample`: the simulator answered in the app's place. */
     @ApiProperty({ type: String, enum: REASONS, nullable: true }) readonly reason!: ScenarioOutcome["reason"]
+    /** The transfer the step is, told some seconds before it is made; null at any other step. */
+    @ApiProperty({ type: ScenarioPaymentResponse, nullable: true }) readonly payment!: ScenarioPaymentResponse | null
 }
 
 /** One playing of a story. */

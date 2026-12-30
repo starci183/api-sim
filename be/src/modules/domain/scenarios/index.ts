@@ -10,6 +10,7 @@ export type {
     ScenarioConnection,
     ScenarioMoment,
     ScenarioOutcome,
+    ScenarioPayment,
     ScenarioRunView,
     ScenarioSpeed,
     ScenarioStart,

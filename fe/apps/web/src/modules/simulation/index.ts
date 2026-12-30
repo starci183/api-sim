@@ -9,7 +9,7 @@ import type {
     SimulationVendorView,
 } from "@/modules/types"
 
-export { currentStep, followedSteps, screenToWatch, storiesOf, type FollowedStep } from "./story"
+export { currentStep, followedSteps, isPaying, placeToWatch, storiesOf, transferOf, type FollowedStep } from "./story"
 
 /** The last try of a webhook, or nothing while it has none. */
 export const lastAttemptOf = (delivery: SimulationDelivery): SimulationDelivery["attempts"][number] | undefined =>
@@ -43,13 +43,15 @@ const isOnItsWay = (delivery: SimulationDelivery, entries: ReadonlyArray<Simulat
     return Date.parse(now) - Date.parse(last.at) - last.durationMs < LOG_BEHIND_MS
 }
 
-/** The webhooks of a vendor that have left and are not in the log yet, the newest first; none while the vendor is not read. */
+/** The webhooks of these vendors that have left and are not in the log yet, the newest first; none while the vendors are not read. */
 export const onTheirWay = (
-    view: SimulationVendorView | undefined,
+    views: ReadonlyArray<SimulationVendorView> | undefined,
     entries: ReadonlyArray<SimulationLogEntry>,
     now: string,
 ): ReadonlyArray<SimulationDelivery> =>
-    view === undefined ? [] : view.deliveries.filter((each) => isOnItsWay(each, entries, now)).toReversed()
+    (views ?? [])
+        .flatMap(({ deliveries }) => deliveries.filter((each) => isOnItsWay(each, entries, now)).toReversed())
+        .toSorted((a, b) => (lastAttemptOf(b)?.at ?? now).localeCompare(lastAttemptOf(a)?.at ?? now))
 
 /** Headers as lines of text. */
 export const headerText = (headers: SimulationHeaders): string =>

@@ -13,6 +13,12 @@ parts:
     actions: [Chạy, Dừng]
     component: Section
     pick: "list-table.choose.role:list"
+  scene:
+    title: Các bước, điện thoại và App nhận và gửi của tình huống đang chạy
+    place: open
+    actions: [Dừng, Chạy lại, Về danh sách]
+    component: Grid
+    pick: "state.choose.progress:process"
   zalo:
     title: Zalo OA
     place: open
@@ -39,5 +45,14 @@ shapes:
     has: [stories, zalo, messenger]
     leads: stories
     loading: true
-considered: []
+  playing:
+    title: Một tình huống đang chạy
+    has: [scene, stories, zalo, messenger]
+    leads: scene
+    loading: false
+    covers: [ba phần cạnh nhau khi rộng, xếp dọc khi hẹp, đã chạy xong]
+considered:
+  - option: Nút dẫn sang trang của hãng đang tới lượt
+    chosen: false
+    why: Người xem phải tự đổi trang giữa chừng và mất các bước đang theo dõi
 review: null

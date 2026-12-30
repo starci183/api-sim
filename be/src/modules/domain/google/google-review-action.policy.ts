@@ -14,11 +14,12 @@ const locationNamed = (context: SimulationContext<GoogleState>, id: string): Goo
 }
 
 const reviews = (input: unknown, context: SimulationContext<GoogleState>) => {
-    const shape = '{"locationId": text, "profileId": text, "stars": 1 to 5, "comment"?: text}'
-    const { locationId, profileId, stars, comment } = googleInput(input, googleReviewActionSchema, shape)
+    const shape = '{"locationId": text, "profileId": text, "stars": 1 to 5, "comment"?: text, "isNew"?: boolean}'
+    const { locationId, profileId, stars, comment, isNew } = googleInput(input, googleReviewActionSchema, shape)
     const location = locationNamed(context, locationId)
     const profile = context.profiles.find((candidate) => candidate.id === profileId)
     if (!profile) throw googleRefused("There is no such profile.")
+    if (isNew === true) location.reviews = location.reviews.filter((each) => each.profileId !== profile.id)
     const review = leaveReview(context, location, profile, { stars, comment: (comment ?? "").trim() })
     // Google names a review after the account that reads it; a location of the shop's app has the first that allowed it
     const held = heldLocation(location, context.state.grants[0]?.profileId ?? "")

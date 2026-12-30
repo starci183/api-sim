@@ -30,7 +30,9 @@
     container-type: size;
 }
 
+/* On a page that scrolls the phone stays at the top, however long the parts beside it grow. */
 .site-stage[data-fit="width"] .site-stage__room {
+    place-items: start center;
     container-type: inline-size;
 }
 

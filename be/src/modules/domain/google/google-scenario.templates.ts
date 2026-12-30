@@ -1,6 +1,6 @@
 import type { ScenarioAt, ScenarioBook } from "@modules/domain/scenarios"
 import type { GooglePlace } from "./google-scenario.contracts"
-import { googleReplies, googleReviews, isGoogleConnected } from "./google-scenario.policy"
+import { googleReplies, googleReviewChanges, googleReviews, isGoogleConnected } from "./google-scenario.policy"
 import type { GoogleState } from "./google.contracts"
 import { GOOGLE_SCENARIO_WORDS } from "./messages/google-scenario.messages"
 
@@ -25,7 +25,7 @@ const COMPLAINT: ScenarioAt<GooglePlace> = {
         googleReviews(complaint.writes, 1, complaint.words),
         googleReplies(reads, complaint.sorry),
         { wait: 4000 },
-        googleReviews(complaint.edits, 4, complaint.better),
+        googleReviewChanges(complaint.edits, 4, complaint.better),
     ],
 }
 

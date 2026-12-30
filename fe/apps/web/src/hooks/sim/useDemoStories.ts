@@ -6,6 +6,7 @@ import { useSession } from "@/hooks/auth"
 import { mapSlot, slotOfSwr } from "@/hooks/slot"
 import { useDeleteSimStoryRunSwr, useGetSimStoriesSwr, useGetSimStoryRunsSwr, usePostSimStoryRunSwr } from "@/hooks/swr"
 import type { StoryPlace } from "@/hooks/effects"
+import { useBankStore } from "@/hooks/zustand/bank"
 import { useDemoStoryStore } from "@/hooks/zustand/demo-story"
 import type { VendorId } from "@/modules/config"
 import { previewScreenHref } from "@/modules/routes"
@@ -14,6 +15,8 @@ import { useCurrentProfile } from "./useCurrentProfile"
 import { useProfiles } from "./useProfiles"
 import { useShops } from "./useShops"
 import { useSimulationWrite } from "./useSimulationWrite"
+import { useStoryRun } from "./useStoryRun"
+import { useStoryScene } from "./useStoryScene"
 import { useStoryWords } from "./useStoryWords"
 
 /** The demo stories as a screen shows them. */
@@ -21,7 +24,7 @@ export interface DemoStoriesRead {
     readonly slot: DataSlot<ReadonlyArray<StoryGroup>>
     /** The run on screen: the one that plays, or the one that just ended until the reader goes back to the list. */
     readonly run: StoryRunView | null
-    /** Where the story goes on, at the vendor of the page; null when nothing plays there. */
+    /** The screen of the page's own vendor where the story goes on; null while it goes on elsewhere, or at a vendor with one screen. */
     readonly place: StoryPlace | null
     readonly speed: StorySpeed
     readonly isPending: boolean
@@ -44,25 +47,28 @@ export const useDemoStories = (vendor: VendorId | undefined): DemoStoriesRead =>
     const stories = useGetSimStoriesSwr(useSession().status === "signed-in")
     const runs = useGetSimStoryRunsSwr(shop)
     const { profiles } = useProfiles()
-    const { choose } = useCurrentProfile()
-    const { runId, speed, keep, leave, setSpeed } = useDemoStoryStore()
+    const { profile, choose } = useCurrentProfile()
+    const { speed, keep, leave, setSpeed } = useDemoStoryStore()
+    const { banks, choose: chooseBank } = useBankStore()
+    const scene = useStoryScene()
+    const played = useStoryRun()
     const post = usePostSimStoryRunSwr()
     const remove = useDeleteSimStoryRunSwr()
     const write = useSimulationWrite()
 
-    // one shop plays one story at a time, whoever began it
-    const playing = runs.data?.find(({ stage }) => stage === "playing")
-    const playingId = playing?.id
+    // a run somebody else began stays on screen after its end too
+    const playingId = played?.run.stage === "playing" ? played.run.id : undefined
     useEffect(() => {
         if (playingId !== undefined) keep(playingId)
     }, [playingId, keep])
 
-    const run = playing ?? runs.data?.find(({ id }) => id === runId)
-    const story = stories.data?.find(({ id }) => id === run?.scenario)
     const play = async (id: string): Promise<void> => {
         if (shop === undefined) return
         const begun = await write({ run: () => post.trigger({ story: id, shop, speed }), failed: t("failed") })
         if (begun !== undefined) {
+            // the customer pays with the bank chosen on this page
+            const bank = banks[profile?.id ?? ""]
+            if (bank !== undefined) chooseBank(begun.profile, bank)
             choose(begun.profile)
             keep(begun.id)
         }
@@ -72,25 +78,24 @@ export const useDemoStories = (vendor: VendorId | undefined): DemoStoriesRead =>
         await write({ run: () => remove.trigger(id), failed: t("stopFailed") })
         await runs.mutate()
     }
-    const customer = profiles?.find(({ id }) => id === run?.profile)?.name ?? ""
-    const view = run === undefined || story === undefined ? null : words.runOf(story, run, customer, vendor)
-    const screen = view?.screen ?? ""
+    const customer = profiles?.find(({ id }) => id === played?.run.profile)?.name ?? ""
+    const hasTurn = scene !== null && scene.isNamed && scene.vendor === vendor
     return {
         slot: mapSlot(slotOfSwr(stories), (read) => words.groupsOf(read, vendor)),
-        run: view,
+        run: played === undefined ? null : words.runOf(played.story, played.run, customer),
         place:
-            run === undefined || vendor === undefined || screen === ""
-                ? null
-                : { key: `${run.id} ${screen}`, href: previewScreenHref(vendor, screen) },
+            hasTurn && played !== undefined
+                ? { key: `${played.run.id} ${scene.screen}`, href: previewScreenHref(scene.vendor, scene.screen) }
+                : null,
         speed,
         isPending: post.isMutating || remove.isMutating,
         setSpeed,
         play: (id) => void play(id),
         again: () => {
-            if (story !== undefined) void play(story.id)
+            if (played !== undefined) void play(played.story.id)
         },
         stop: () => {
-            if (run !== undefined) void stop(run.id)
+            if (played !== undefined) void stop(played.run.id)
         },
         leave,
         reload: () => void stories.mutate(),

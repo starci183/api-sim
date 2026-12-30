@@ -26,6 +26,7 @@ const run: z.ZodType<StoryRun> = z.object({
     scenario: z.string(),
     shop: z.string(),
     profile: z.string(),
+    speed: z.literal([1, 3]),
     stage: z.enum(["playing", "finished", "stopped", "failed"]),
     steps: z.array(
         z.object({
@@ -35,6 +36,7 @@ const run: z.ZodType<StoryRun> = z.object({
             reason: z
                 .enum(["no-answer", "app-error", "no-failure", "not-sent", "nothing-there", "refused", "sample"])
                 .nullable(),
+            payment: z.object({ amount: z.number(), content: z.string() }).nullable(),
         }),
     ),
 })

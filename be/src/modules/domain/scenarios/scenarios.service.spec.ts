@@ -32,6 +32,7 @@ const build = async () => {
     const player = mock<ScenarioPlayerService>()
     player.under.mockImplementation((_scenario, _shop, work) => work())
     player.step.mockResolvedValue(doneStep(5))
+    player.payment.mockReturnValue(null)
     const data = mock<SimulationStoreService>()
     withOneShop(data)
     data.profiles.mockReturnValue([person("p-an"), person("p-binh")])
@@ -86,6 +87,28 @@ describe("ScenariosService.list", () => {
             ["do", "other"],
         ])
         expect(all.map(({ id }) => id)).toEqual(["sample-x", "across-x"])
+    })
+})
+
+describe("ScenariosService.start, a transfer", () => {
+    it("tells a transfer while the customer still writes it, and keeps it with what came of it", async () => {
+        const { scenarios, player } = await build()
+        const payment = { amount: 390_000, content: "SO9001" }
+        player.payment.mockReturnValueOnce(payment)
+        const gate = held(player)
+
+        const { id } = await scenarios.start({ scenario: "sample-x" })
+        const during = await scenarios.run(id)
+        gate.resolve(doneStep(5))
+        await settled()
+        const over = await scenarios.run(id)
+
+        expect(during.steps[0]).toMatchObject({ stage: "running", payment })
+        expect(over.steps.map((step) => [step.stage, step.payment])).toEqual([
+            ["done", payment],
+            ["done", null],
+            ["done", null],
+        ])
     })
 })
 

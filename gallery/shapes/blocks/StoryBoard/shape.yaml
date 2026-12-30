@@ -1,0 +1,21 @@
+schema: 2
+kind: block
+title: Chỗ của tình huống đang chạy
+area: preview
+source: fe/apps/web/src/components/blocks/StoryBoard
+at: /preview
+purpose: Ở trang không của riêng hãng nào, các bước, điện thoại và App nhận và gửi chỉ có mặt khi có tình huống trên màn hình.
+parts:
+  board:
+    title: Ba phần của tình huống
+    component: Grid
+    pick: none
+    why: Chỉ quyết định có hay không, ba phần bên trong là của các khối khác
+shapes:
+  board:
+    title: Có tình huống
+    has: [board]
+    loading: false
+    covers: [đang chạy, đã chạy xong]
+considered: []
+review: null
