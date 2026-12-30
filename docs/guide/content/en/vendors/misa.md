@@ -37,6 +37,18 @@ The body holds `success`, `app_id`, `error_code`, `error_message`, `signature`, 
 
 MISA sends nothing when the accountant books, refuses or deletes a voucher (its documentation has no such notice), so do not wait for one: call `get_voucher_request_status` when the app needs to know.
 
+## What the books start with
+
+The names are made up. `get_dictionary` answers them, with the field names of MISA's page:
+
+| `data_type` | Catalogue | What a new shop holds |
+| --- | --- | --- |
+| 1 | Customers, vendors, employees | A company, a person, a supplier, a walk-in guest (`KL`) and two booking channels (`KENH01`, `KENH02`) |
+| 5 | Accounts (`account_id`, `account_number`, `account_name`, `parent_id`) | Part of the common Vietnamese chart: 111, 112, 131, 133, 331, 333, 511 and 711, some with accounts under them |
+| 8 | Bank accounts (`bank_account_id`, `bank_account_number`, `account_holder`, `bank_name`, `bank_branch_name`) | Two |
+
+A shop somebody made by hand starts with the accounts and its branch, and no customer or bank account. Books that already exist keep what they hold until the shop is reset.
+
 ## Actions
 
 The **Preview** tab is the accountant's desk: the vouchers the app asked for, each with its state, and what the app sent and received. It also plays the accountant and the AMIS administrator: book, fail to book, delete a voucher, add, change and remove customers and items, book a debt, move stock, cut the connection, and make the next request fail or lose its callback. Scripts use `POST /_sim/misa/<name>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. No action sends a callback: MISA answers only the app's own calls.

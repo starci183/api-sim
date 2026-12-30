@@ -32,7 +32,7 @@
 {"data":{},"findings":[],"hash":"1817eb2f99db627ea2f7191caabad90013b3a49cc02b9b9ddb7b17934c36c9a1","path":"docs/guide/content/en/vendors/haravan.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"513ac4cb27e56b62c74b655147e3c1edaf273f63254fc04e29d33a323fc54803","path":"docs/guide/content/en/vendors/ipos.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"1677af6ac2b558600b1fa5f39e4b0e8fc6013c647b8110f78a4ff7a538c0f17a","path":"docs/guide/content/en/vendors/kiotviet.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"09fe7571740dd37d071b56c7be48b09fd02bc65dc1224b777030d711763babc1","path":"docs/guide/content/en/vendors/misa.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"6ae84661a25a4b79f5eec08823844a4870b153f6ad2f88dfb16c8d6afda6585f","path":"docs/guide/content/en/vendors/misa.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"6459a632e0920c9e5c207ab5767ed583b8e60550c4d301bd43c38f5920c1c859","path":"docs/guide/content/en/vendors/sapo.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"c9f7ed4b8ffb38278c8f17fd5260e8f87c4dff9be258681fe4a74796c07293b7","path":"docs/guide/content/en/vendors/sepay-v2.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"b8c437b7fc53dfd83517636606fd67ab886dc559dc2600897622a6db70f60565","path":"docs/guide/content/en/vendors/sepay.md","step":"file-rules","under":"268530574616a3da"}
@@ -68,7 +68,7 @@
 {"data":{},"findings":[],"hash":"0cbdf1e74118721b57d50d4c41b9a2b37642871d961f71e1861502d846225c5c","path":"docs/guide/content/vi/vendors/haravan.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"fa79f74dc92637db36c120f193770dc43aff7d2980f48d3efb782aeaede129db","path":"docs/guide/content/vi/vendors/ipos.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"82ab840b00ceee944a8b0a2a9ecf29555c609e44c9fcb2c23f6713ea98831d46","path":"docs/guide/content/vi/vendors/kiotviet.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"748bb283e6f98d0f4f2c1ee91157b63ef343db5d55a9e30a8545ff6f54976cde","path":"docs/guide/content/vi/vendors/misa.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"9f2cb4d2caf9e08d3c098f894f67a171db192d1b46c4e2282f4422d36c18d6d6","path":"docs/guide/content/vi/vendors/misa.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"facd1dfe6b8b0ee9ea67db9fc71eb4e7848119854d8f1719d1b8bf1f1df786b0","path":"docs/guide/content/vi/vendors/sapo.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"a7904f128605d6d01826cab667ba8c995c316bdb2e130fcd21336b174a126fa1","path":"docs/guide/content/vi/vendors/sepay-v2.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"26071840ea4c7e8aba6c9a7e069ef2635c44947c1271d262d33a9c743486a8bd","path":"docs/guide/content/vi/vendors/sepay.md","step":"file-rules","under":"268530574616a3da"}

@@ -37,6 +37,18 @@ Thân gồm `success`, `app_id`, `error_code`, `error_message`, `signature`, `da
 
 Kế toán lập, báo không lập được hay xoá chứng từ thì MISA không gửi thông báo nào (tài liệu của họ không có), nên app đừng chờ mà gọi `get_voucher_request_status` khi cần biết.
 
+## Sổ có sẵn những gì
+
+Tên trong sổ đều là tên tự đặt. `get_dictionary` trả về đúng tên trường như trang của MISA:
+
+| `data_type` | Danh mục | Cửa hàng mới có |
+| --- | --- | --- |
+| 1 | Khách hàng, nhà cung cấp, nhân viên | Một công ty, một cá nhân, một nhà cung cấp, khách lẻ (`KL`) và hai kênh đặt phòng (`KENH01`, `KENH02`) |
+| 5 | Tài khoản kế toán (`account_id`, `account_number`, `account_name`, `parent_id`) | Một phần hệ thống tài khoản thông dụng: 111, 112, 131, 133, 331, 333, 511 và 711, vài tài khoản có tài khoản con |
+| 8 | Tài khoản ngân hàng (`bank_account_id`, `bank_account_number`, `account_holder`, `bank_name`, `bank_branch_name`) | Hai tài khoản |
+
+Cửa hàng tự tạo bằng tay chỉ có sẵn tài khoản kế toán và chi nhánh, chưa có khách và tài khoản ngân hàng. Sổ đã có từ trước giữ nguyên dữ liệu cho đến khi đặt lại cửa hàng.
+
 ## Hành động
 
 Tab **Preview** là bàn làm việc của kế toán: các chứng từ app gửi sang kèm trạng thái, và những gì app đã nhận và gửi. Ở đó bạn đóng vai kế toán và quản trị AMIS: **Lập chứng từ**, **Báo không lập được**, **Xoá chứng từ đã lập**, thêm, sửa, xóa khách và hàng, ghi công nợ, nhập xuất kho, ngắt kết nối, và chọn để đề nghị kế tiếp bị lỗi hoặc mất callback. Script dùng `POST /_sim/misa/<tên>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. Không hành động nào gửi callback: MISA chỉ gọi lại cho lệnh của chính app.

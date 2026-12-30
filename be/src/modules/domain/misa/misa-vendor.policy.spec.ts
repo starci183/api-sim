@@ -25,7 +25,7 @@ describe("two shops at MISA AMIS", () => {
         })
 
         expect(two.clientId).not.toBe(one.clientId)
-        expect(at(first.json, "Data")).toHaveLength(4)
+        expect(at(first.json, "Data")).toHaveLength(7)
         expect(at(second.json, "Data")).toHaveLength(0)
         expect(foreign.json).toMatchObject({ ErrorCode: "InvalidAccessToken" })
         await sim.close()
