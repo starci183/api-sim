@@ -308,7 +308,7 @@
     background: #fff;
 }
 
-.misa-window .misa-table > * {
+.misa-window .misa-table > table {
     width: 100%;
     border-spacing: 0;
 }
@@ -855,7 +855,7 @@
         background: transparent;
     }
 
-    .misa-window .misa-table > * {
+    .misa-window .misa-table > table {
         display: block;
     }
 

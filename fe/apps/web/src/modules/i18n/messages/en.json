@@ -346,7 +346,7 @@
     },
     "notFound": {
       "title": "Page not found",
-      "message": "This address is not in api-sim.",
+      "message": "This address is not in api‑sim.",
       "home": "Back to Overview",
       "landing": "Back to the home page"
     },
@@ -908,7 +908,7 @@
       }
     },
     "firstRun": {
-      "title": "Let your AI test api-sim for you",
+      "title": "Let your AI test api‑sim for you",
       "description": "Three steps, about a minute.",
       "first": {
         "label": "Create a key",

@@ -1,5 +1,6 @@
 import type { ReactElement } from "react"
 import { EmptyNotice } from "@starci/grammar/common"
+import { PICTURE_CLASS_NAME } from "./classNames"
 
 /** The words of a failure and its one way out. */
 type ErrorNoticeProps = {
@@ -12,14 +13,16 @@ type ErrorNoticeProps = {
 
 /** A page that failed (500): its picture, one sentence and one way back. */
 export const ErrorNotice = (props: ErrorNoticeProps): ReactElement => (
-    <EmptyNotice
-        scope="page"
-        media={{
-            systemPage: "server-error",
-            illustration: { staticsKey: "illustrations/broken.webp", assetSlot: "illustrations/broken" },
-        }}
-        message={props.message}
-        actionLabel={props.homeLabel}
-        {...(props.onRetry === undefined ? { actionHref: props.homeHref } : { onAction: props.onRetry })}
-    />
+    <div className={PICTURE_CLASS_NAME}>
+        <EmptyNotice
+            scope="page"
+            media={{
+                systemPage: "server-error",
+                illustration: { staticsKey: "illustrations/broken.webp", assetSlot: "illustrations/broken" },
+            }}
+            message={props.message}
+            actionLabel={props.homeLabel}
+            {...(props.onRetry === undefined ? { actionHref: props.homeHref } : { onAction: props.onRetry })}
+        />
+    </div>
 )

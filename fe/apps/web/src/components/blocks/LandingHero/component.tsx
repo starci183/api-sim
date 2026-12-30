@@ -1,6 +1,6 @@
 import { Button, Cluster, Hero, Illustration } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { HEADLINE_CLASS_NAME, WAY_CLASS_NAME } from "./classNames"
+import { HEADLINE_CLASS_NAME, PICTURE_CLASS_NAME, WAY_CLASS_NAME } from "./classNames"
 
 /** The words of the opening and where its two ways lead. */
 export interface LandingHeroView {
@@ -36,12 +36,14 @@ const LandingHeroFace = ({ props }: LandingHeroBaseProps): ReactElement => (
                 </Cluster>
             }
             media={
-                <Illustration
-                    staticsKey="illustrations/landing-hero.webp"
-                    assetSlot="illustrations/landing-hero"
-                    ratio="4:3"
-                    loading="eager"
-                />
+                <div className={PICTURE_CLASS_NAME}>
+                    <Illustration
+                        staticsKey="illustrations/landing-hero.webp"
+                        assetSlot="illustrations/landing-hero"
+                        ratio="4:3"
+                        loading="eager"
+                    />
+                </div>
             }
         />
     </div>

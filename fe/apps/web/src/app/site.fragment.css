@@ -3213,3 +3213,16 @@
         font-size: 16px;
     }
 }
+
+/*
+ * The pictures of the tool have a light ground and no transparency. In the dark theme they are dimmed and their edges fade into
+ * the page, so none of them stands there as a light box. The box round a picture takes no room of its own.
+ */
+.site-picture {
+    display: contents;
+}
+
+.site-picture:is(.dark *) img {
+    filter: brightness(0.82);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}

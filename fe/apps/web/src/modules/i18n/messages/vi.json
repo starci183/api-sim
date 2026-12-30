@@ -346,7 +346,7 @@
     },
     "notFound": {
       "title": "Không tìm thấy trang",
-      "message": "Địa chỉ này không có trong api-sim.",
+      "message": "Địa chỉ này không có trong api‑sim.",
       "home": "Về Tổng quan",
       "landing": "Về trang chủ"
     },
@@ -908,7 +908,7 @@
       }
     },
     "firstRun": {
-      "title": "Cho AI thử api-sim giúp bạn",
+      "title": "Cho AI thử api‑sim giúp bạn",
       "description": "Ba bước, chừng một phút.",
       "first": {
         "label": "Tạo khoá",
