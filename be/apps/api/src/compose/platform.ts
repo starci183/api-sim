@@ -22,12 +22,26 @@ import { TIKTOK_ERROR_KINDS, TIKTOK_MESSAGES, TIKTOK_VENDOR } from "@modules/dom
 import { GOOGLE_ERROR_KINDS, GOOGLE_MESSAGES, GOOGLE_VENDOR } from "@modules/domain/google"
 import { TELEGRAM_ERROR_KINDS, TELEGRAM_MESSAGES, TELEGRAM_VENDOR } from "@modules/domain/telegram"
 import { ZALO_ERROR_KINDS, ZALO_MESSAGES, ZALO_VENDOR } from "@modules/domain/zalo"
+import { AGODA_ERROR_KINDS, AGODA_MESSAGES, AGODA_VENDOR } from "@modules/domain/agoda"
 import { BOOKING_ERROR_KINDS, BOOKING_MESSAGES, BOOKING_VENDOR } from "@modules/domain/booking"
 import { DYNAMICS365_ERROR_KINDS, DYNAMICS365_MESSAGES, DYNAMICS365_VENDOR } from "@modules/domain/dynamics365"
 import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import type { ApiOptions } from "../api.options"
+
+/** Every vendor of the simulator, in the order of its port; each brings its kinds and messages below. */
+const VENDORS = [
+    SEPAY_VENDOR,
+    META_VENDOR,
+    GOOGLE_VENDOR,
+    TIKTOK_VENDOR,
+    ZALO_VENDOR,
+    TELEGRAM_VENDOR,
+    AGODA_VENDOR,
+    BOOKING_VENDOR,
+    DYNAMICS365_VENDOR,
+]
 
 /**
  * The platform area of the API: every platform capability, registered once and app-wide. A composition group holds
@@ -48,13 +62,14 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             HTTP_SECURITY_MESSAGES,
             IDENTITY_MESSAGES,
             SIMULATION_MESSAGES,
-            // One per vendor, in the order of `vendors` below.
+            // One per vendor, in the order of `VENDORS`.
             SEPAY_MESSAGES,
             META_MESSAGES,
             TIKTOK_MESSAGES,
             GOOGLE_MESSAGES,
             ZALO_MESSAGES,
             TELEGRAM_MESSAGES,
+            AGODA_MESSAGES,
             BOOKING_MESSAGES,
             DYNAMICS365_MESSAGES,
             SIGNUP_ACCESS_MESSAGES,
@@ -78,6 +93,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             GOOGLE_ERROR_KINDS,
             ZALO_ERROR_KINDS,
             TELEGRAM_ERROR_KINDS,
+            AGODA_ERROR_KINDS,
             BOOKING_ERROR_KINDS,
             DYNAMICS365_ERROR_KINDS,
             SIGNUP_ACCESS_ERROR_KINDS,
@@ -96,19 +112,9 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
     }),
     RealtimeModule.register({ isGlobal: true }),
     SimActivityModule.register({ isGlobal: true }),
-    // Every vendor of the simulator, in the order of its port; each brings its kinds and messages above.
     SimulationModule.register({
         isGlobal: true,
         ...options.simulation,
-        vendors: [
-            SEPAY_VENDOR,
-            META_VENDOR,
-            GOOGLE_VENDOR,
-            TIKTOK_VENDOR,
-            ZALO_VENDOR,
-            TELEGRAM_VENDOR,
-            DYNAMICS365_VENDOR,
-            BOOKING_VENDOR,
-        ],
+        vendors: VENDORS,
     }),
 ]

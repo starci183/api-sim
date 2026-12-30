@@ -14,7 +14,17 @@ interface VendorEntry {
 }
 
 /** The simulated vendors, by the ids the control API knows and in the order every list shows them. */
-export const VENDOR_IDS = ["zalo", "meta", "telegram", "tiktok", "google", "booking", "sepay", "dynamics365"] as const
+export const VENDOR_IDS = [
+    "zalo",
+    "meta",
+    "telegram",
+    "tiktok",
+    "google",
+    "agoda",
+    "booking",
+    "sepay",
+    "dynamics365",
+] as const
 
 /** One simulated vendor's id. */
 export type VendorId = (typeof VENDOR_IDS)[number]
@@ -26,6 +36,7 @@ export const VENDORS: Readonly<Record<VendorId, VendorEntry>> = {
     telegram: { name: "Telegram", company: "Telegram", group: "social" },
     tiktok: { name: "TikTok", company: "TikTok", group: "social" },
     google: { name: "Google", company: "Google", group: "social" },
+    agoda: { name: "Agoda", company: "Agoda", group: "travel" },
     booking: { name: "Booking.com", company: "Booking.com", group: "travel" },
     sepay: { name: "SePay", company: "SePay", group: "sales" },
     dynamics365: { name: "Dynamics 365", company: "Microsoft", group: "crm" },

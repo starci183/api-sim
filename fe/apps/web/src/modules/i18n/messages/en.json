@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "A tool to test APIs and webhooks",
       "headline": "A tool to test\nAPIs and webhooks",
-      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data, to test the APIs and webhooks of your app.",
-      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo and Telegram with sample data.",
+      "description": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and Agoda with sample data, to test the APIs and webhooks of your app.",
+      "lead": "Simulates SePay, Facebook, Google, TikTok, Zalo, Telegram and Agoda with sample data.",
       "open": "Open the tool",
       "readDocs": "Read the docs",
       "header": {
@@ -21,7 +21,7 @@
         "license": "MIT license"
       },
       "samples": {
-        "label": "Six vendors",
+        "label": "Seven vendors",
         "tabs": "Choose a vendor",
         "previous": "Previous vendors",
         "next": "Next vendors",
@@ -37,7 +37,8 @@
           "zalo": "OA messages, customer pictures, template messages; notices when a customer writes, reads or follows",
           "telegram": "Messages, pictures and buttons of a bot; updates by webhook or getUpdates",
           "dynamics365": "Leads, contacts, accounts and opportunities over the Web API; webhooks on change",
-          "booking": "Reservations, guest messages and reviews; a notice when a guest writes"
+          "booking": "Reservations, guest messages and reviews; a notice when a guest writes",
+          "agoda": "Bookings and guest messages; a notice when a guest writes or a booking changes"
         },
         "copy": "Copy the address",
         "copied": "Copied",
@@ -698,6 +699,16 @@
           "basic": "Basic"
         }
       }
+    },
+    "agoda": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "hookTokenUrl": "Token URL of your app",
+        "hookClientId": "Client ID of your app",
+        "hookClientSecret": "Client secret of your app",
+        "bookingHintUrl": "Address for booking hints"
+      }
     }
   },
   "connect": {
@@ -854,7 +865,7 @@
   "workbench": {
     "workspace": {
       "tabs": "Screens of {vendor}",
-      "try": "Try it",
+      "try": "Preview",
       "settings": "Settings",
       "address": "Call address",
       "errorTitle": "{vendor}'s data could not be read",
@@ -1600,6 +1611,76 @@
             }
           }
         }
+      },
+      "agoda": {
+        "book": {
+          "label": "Guest books",
+          "role": "A guest of the hotel",
+          "fields": {
+            "arrival": {
+              "label": "Arrival day",
+              "hint": "As 2026-12-30. Empty means a week from now."
+            },
+            "nights": {
+              "label": "Nights"
+            },
+            "adults": {
+              "label": "Adults"
+            }
+          }
+        },
+        "change": {
+          "label": "Change booking",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            },
+            "arrival": {
+              "label": "New arrival day",
+              "hint": "Empty keeps the present day."
+            },
+            "nights": {
+              "label": "New number of nights"
+            },
+            "adults": {
+              "label": "Adults"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Guest cancels",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "acknowledge": {
+          "label": "Acknowledge",
+          "role": "The hotel, on the partner portal",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            }
+          }
+        },
+        "messages": {
+          "label": "Write a message",
+          "role": "The guest or Agoda writes to the hotel",
+          "fields": {
+            "bookingId": {
+              "label": "Booking"
+            },
+            "sender": {
+              "label": "From",
+              "choices": {
+                "guest": "Guest",
+                "agoda": "Agoda",
+                "property": "A person of the hotel"
+              }
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1761,6 +1842,9 @@
         "reservations": "There is no reservation yet.",
         "conversations_messages": "There is no message yet.",
         "reviews": "There is no review yet."
+      },
+      "agoda": {
+        "bookings": "There is no booking yet."
       }
     },
     "problems": {
@@ -2157,6 +2241,19 @@
         "OAUTH_TOKEN": {
           "title": "Token asked before a notification"
         }
+      },
+      "agoda": {
+        "MESSAGING_API_NEW_MESSAGE": {
+          "title": "A new message",
+          "text": "New message: {text}",
+          "from": "From {person}: {text}"
+        },
+        "oauth_token": {
+          "title": "Asking for a token before the message"
+        },
+        "booking_hint": {
+          "title": "A booking changed"
+        }
       }
     },
     "notice": {
@@ -2181,7 +2278,7 @@
       "real": "As real",
       "fast": "60 times faster",
       "time": "The time in api-sim: {time}",
-      "timeHint": "Moving the time sends the retries that come due. All six vendors share this clock.",
+      "timeHint": "Moving the time sends the retries that come due. All seven vendors share this clock.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
       "hours": "Hours ahead",
@@ -2249,6 +2346,11 @@
           "notificationAuth": "OAuth: a token is asked at the token URL first. Basic: a Basic header goes along.",
           "tokenUrl": "Where the app gives a token, used with OAuth.",
           "strictAck": "When on, an acknowledgement must carry the response token."
+        },
+        "agoda": {
+          "clientId": "Your app trades the client ID and secret for a token.",
+          "hookTokenUrl": "The simulator asks a token here before a message. Empty sends without a token.",
+          "bookingHintUrl": "Gets an XML note when a booking changes. Empty means your app asks on its own."
         }
       }
     },
@@ -2303,6 +2405,9 @@
         "plain": "Send 50,000, no code",
         "orderContent": "DH1003 payment",
         "plainContent": "Money transfer"
+      },
+      "agoda": {
+        "book": "A guest books a room"
       }
     },
     "calls": {
@@ -2390,6 +2495,13 @@
         "send": "Answers the guest",
         "reviews": "Reads reviews",
         "reply": "Replies to a review"
+      },
+      "agoda": {
+        "token": "App takes a token",
+        "read": "App reads messages",
+        "send": "App writes to the guest",
+        "markRead": "App marks a thread read",
+        "bookings": "App reads bookings"
       }
     },
     "screens": {
@@ -2540,6 +2652,24 @@
           "organization": {
             "title": "Organization name",
             "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter."
+          }
+        },
+        "agoda": {
+          "logo": {
+            "title": "Property photo",
+            "hint": "A square picture"
+          },
+          "name": {
+            "title": "Property name",
+            "hint": "The hotel's name on Agoda"
+          },
+          "address": {
+            "title": "Address",
+            "hint": "One line"
+          },
+          "propertyId": {
+            "title": "Property ID",
+            "hint": "4 to 10 digits, one per shop"
           }
         }
       },
@@ -2984,6 +3114,137 @@
         "replyChecked": "Replies are checked before they appear.",
         "sendReply": "Send reply",
         "hostAnswers": "Your host or the staff at the property can answer any questions you have about your upcoming trip"
+      },
+      "agoda": {
+        "title": "Agoda YCS",
+        "back": "Back",
+        "you": "You: {text}",
+        "agoda": "agoda: {text}",
+        "kinds": {
+          "bookings": "Reservations",
+          "messages": "Guest messages"
+        },
+        "empty": {
+          "bookings": "There are no other results that match your selected dates and filters.",
+          "messages": "No messages yet"
+        },
+        "status": {
+          "confirmed": "Confirmed",
+          "amended": "Amended",
+          "cancelled": "Cancelled"
+        },
+        "jobs": {
+          "acknowledge": "Pending acknowledgment"
+        },
+        "home": {
+          "hello": "Hello, Partner",
+          "sales": "Sales",
+          "period": "So far this month",
+          "bookings": "Bookings",
+          "nights": "Room nights",
+          "rate": "Average daily rate ({currency})",
+          "revenue": "Revenue ({currency})",
+          "checkIns": "Check-ins",
+          "checkOuts": "Check-outs",
+          "cancelled": "Cancelled bookings",
+          "unread": "Unread conversations: {count}"
+        },
+        "search": {
+          "field": "Booking ID / Guest name",
+          "dates": "Check-in date",
+          "button": "Search",
+          "statuses": "All statuses",
+          "rooms": "All rooms",
+          "ratePlans": "All rate plans",
+          "channels": "All channels",
+          "payments": "All payment models"
+        },
+        "booking": {
+          "title": "Booking details",
+          "number": "ID: {number}",
+          "nights": "{count, plural, =1 {# night} other {# nights}}",
+          "adults": "{count, plural, =1 {# adult} other {# adults}}",
+          "room": "Deluxe Room",
+          "collect": "Agoda Collect",
+          "contact": "Contact guest",
+          "pending": "Pending acknowledgment",
+          "acknowledged": "Acknowledged",
+          "bookingInfo": "Booking Info",
+          "stayInfo": "Stay Info",
+          "priceInfo": "Price Info",
+          "fields": {
+            "guest": "Guest Name",
+            "from": "Stay Date From",
+            "to": "Stay Date To",
+            "bookedAt": "Booking Date and Time",
+            "nights": "Nights",
+            "adults": "Adults",
+            "rooms": "Rooms",
+            "roomType": "Room Type",
+            "total": "Total Rate",
+            "payment": "Payment Model"
+          },
+          "details": "View details"
+        },
+        "acknowledge": {
+          "title": "Acknowledgement",
+          "ask": "Please enter your acknowledgement code :",
+          "field": "please enter acknowledgement code",
+          "close": "Close",
+          "apply": "Apply"
+        },
+        "composer": {
+          "field": "Write a message to guest",
+          "send": "Send"
+        },
+        "menu": {
+          "title": "Menu",
+          "manage": "Manage your property",
+          "active": "Active",
+          "reviews": "Guest reviews",
+          "performance": "Performance",
+          "rates": "Rates and availability",
+          "property": "Property",
+          "finance": "Finance",
+          "resources": "Resources",
+          "settings": "Settings",
+          "account": "Account: {name}",
+          "view": "View on Agoda",
+          "change": "Change property"
+        },
+        "failed": "Could not do: {job}",
+        "notHere": "Not in this simulation",
+        "month": {
+          "0": "Jan",
+          "1": "Feb",
+          "2": "Mar",
+          "3": "Apr",
+          "4": "May",
+          "5": "Jun",
+          "6": "Jul",
+          "7": "Aug",
+          "8": "Sep",
+          "9": "Oct",
+          "10": "Nov",
+          "11": "Dec"
+        },
+        "tabs": {
+          "home": "Dashboard",
+          "calendar": "Calendar",
+          "messages": "Messages",
+          "menu": "More"
+        },
+        "guest": {
+          "who": "Guest",
+          "change": "Changes the stay, one night more",
+          "cancel": "Cancels the booking",
+          "early": "Asks for an early check-in",
+          "text": {
+            "early": "Mình có thể nhận phòng sớm lúc 11 giờ được không?",
+            "late": "Mình đến muộn, khoảng 1 giờ sáng được không?"
+          },
+          "late": "Says the arrival is late"
+        }
       }
     },
     "sides": {

@@ -38,6 +38,7 @@ component_management:
       name: api
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/agoda/**"
         - "be/src/modules/domain/booking/**"
         - "be/src/modules/domain/cross-vendor-scenarios/**"
         - "be/src/modules/domain/dynamics365/**"
@@ -65,6 +66,7 @@ component_management:
       name: tier-b
       paths:
         - "be/src/modules/domain/access-keys/**"
+        - "be/src/modules/domain/agoda/**"
         - "be/src/modules/domain/booking/**"
         - "be/src/modules/domain/cross-vendor-scenarios/**"
         - "be/src/modules/domain/dynamics365/**"

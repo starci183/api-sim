@@ -257,6 +257,14 @@ const VENDORS = [
         count: 6,
     },
     {
+        id: "agoda",
+        actions: "agoda-action.policy.ts",
+        list: "AGODA_ACTIONS",
+        seedFile: "agoda-seed.policy.ts",
+        seed: "agodaSeed",
+        count: 5,
+    },
+    {
         id: "dynamics365",
         actions: "dynamics365-action.policy.ts",
         list: "DYNAMICS_ACTIONS",

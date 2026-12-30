@@ -1,5 +1,9 @@
 import { EmptyNotice, Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { AgodaHome } from "@/components/composites/AgodaHome"
+import { AgodaList } from "@/components/composites/AgodaList"
+import { AgodaMenu } from "@/components/composites/AgodaMenu"
+import { AgodaRecord } from "@/components/composites/AgodaRecord"
 import { BookingDialog } from "@/components/composites/BookingDialog"
 import { BookingForm } from "@/components/composites/BookingForm"
 import { BookingGuest } from "@/components/composites/BookingGuest"
@@ -16,10 +20,19 @@ import { DeskMotion } from "@/components/frames/DeskMotion"
 import { IosPhone } from "@/components/frames/IosPhone"
 import type { VendorId } from "@/modules/config"
 import type { DeskShape, DeskSkin, DeskSkinActions, DeskSkinScreen, DeskSkinView, PhoneScreen } from "@/modules/types"
+import "./agoda-app.fragment.css"
 import "./dynamics.fragment.css"
 
 /** The vendor's own look of each desk that has one; without one the shared desk is drawn. */
 export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
+    agoda: {
+        frame: "phone",
+        screens: { list: AgodaList, record: AgodaRecord, form: AgodaList, dialog: AgodaRecord, empty: AgodaList },
+        pages: { home: AgodaHome, menu: AgodaMenu },
+        start: "home",
+        motion: "push",
+        asksFirst: (job) => job.id === "acknowledge",
+    },
     booking: {
         frame: "phone",
         screens: {

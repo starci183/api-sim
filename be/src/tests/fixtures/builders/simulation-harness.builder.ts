@@ -27,8 +27,8 @@ import { NodeHttpListener, UndiciRawSender, HTTP_LISTENER, RAW_SENDER, type RawS
 import { IDS, SystemIds } from "@modules/platform/ids"
 import { LOGGER, type Logger } from "@modules/platform/logging"
 import { TIMER, SystemTimerService } from "@modules/platform/retry"
-import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
 import {
     ControlActionService,
     ControlSetupService,

@@ -55,6 +55,7 @@ const STORY_PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     google: <GooglePlacePhone />,
     tiktok: <TikTokPhone />,
     dynamics365: <DeskStage vendor="dynamics365" isInPhone />,
+    agoda: <DeskStage vendor="agoda" usesPlayed isInPhone />,
     booking: <DeskStage vendor="booking" usesPlayed isInPhone />,
     "booking-guest": <DeskStage vendor="booking" start="guest" usesPlayed isInPhone />,
 }

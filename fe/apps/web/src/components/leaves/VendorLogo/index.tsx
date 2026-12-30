@@ -89,6 +89,8 @@ const LOGOS: Readonly<Record<VendorId, LogoDrawing>> = {
         ),
     },
     telegram: { viewBox: GRAMMAR_GRID, mark: <BrandMark name={telegramLogo} /> },
+    // The mark belongs to Agoda. Source: https://www.agoda.com/favicon.ico
+    agoda: fileLogo("agoda.png", 24),
     // The mark belongs to Booking.com. Source: https://developers.booking.com/content-assets/favicon-67b012e63946c0c7.png
     booking: fileLogo("booking.png", 24),
     // Microsoft's own file, unchanged: its terms forbid cropping, turning or redrawing it and want the product name beside it.
@@ -126,6 +128,7 @@ export const vendorLogoSources: Readonly<Record<VendorId, IconSource>> = {
     telegram: (icon) => <VendorLogo vendor="telegram" size={ICON_SIZE} icon={icon} />,
     tiktok: (icon) => <VendorLogo vendor="tiktok" size={ICON_SIZE} icon={icon} />,
     google: (icon) => <VendorLogo vendor="google" size={ICON_SIZE} icon={icon} />,
+    agoda: (icon) => <VendorLogo vendor="agoda" size={ICON_SIZE} icon={icon} />,
     booking: (icon) => <VendorLogo vendor="booking" size={ICON_SIZE} icon={icon} />,
     sepay: (icon) => <VendorLogo vendor="sepay" size={ICON_SIZE} icon={icon} />,
     dynamics365: (icon) => <VendorLogo vendor="dynamics365" size={ICON_SIZE} icon={icon} />,

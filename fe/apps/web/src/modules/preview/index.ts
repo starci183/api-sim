@@ -1,5 +1,6 @@
 import "server-only"
 import type { PreviewFilling, PreviewScreenId, VendorCalls } from "@/modules/types"
+import { readAgodaPreview } from "./agoda"
 import { readBookingGuestPreview, readBookingPreview } from "./booking"
 import { readDynamicsPreview } from "./dynamics365"
 import { readTelegramPreview } from "./telegram"
@@ -20,6 +21,7 @@ const FILLINGS: Readonly<Record<PreviewScreenId, () => Promise<PreviewFilling>>>
     google: () => readWatchedPreview("google"),
     tiktok: () => readWatchedPreview("tiktok"),
     dynamics365: readDynamicsPreview,
+    agoda: readAgodaPreview,
     booking: readBookingPreview,
     "booking-guest": readBookingGuestPreview,
 }
@@ -37,4 +39,5 @@ export const readVendorCalls = async (): Promise<VendorCalls> => ({
     tiktok: (await readPreview("tiktok")).calls,
     dynamics365: (await readPreview("dynamics365")).calls,
     booking: (await readPreview("booking")).calls,
+    agoda: (await readPreview("agoda")).calls,
 })

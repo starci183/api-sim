@@ -21,6 +21,7 @@ export const APP_ROUTES = {
     tiktok: "/tiktok",
     zalo: "/zalo",
     telegram: "/telegram",
+    agoda: "/agoda",
     booking: "/booking",
     dynamics365: "/dynamics365",
 } as const
@@ -63,6 +64,7 @@ const WITH_PREVIEW: ReadonlySet<VendorId> = new Set([
     "telegram",
     "dynamics365",
     "booking",
+    "agoda",
 ])
 
 /** True for a vendor whose first tab is its preview. */

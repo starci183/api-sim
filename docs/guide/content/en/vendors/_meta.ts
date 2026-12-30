@@ -5,6 +5,7 @@ export default {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    agoda: "Agoda",
     booking: "Booking.com",
     dynamics365: "Dynamics 365",
 }

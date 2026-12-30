@@ -8,6 +8,7 @@ export const SAMPLE_TAB_NAMES: Readonly<Record<VendorId, string>> = {
     tiktok: "TikTok",
     zalo: "Zalo",
     telegram: "Telegram",
+    agoda: "Agoda",
     booking: "Booking",
     dynamics365: "Dynamics 365",
 }
@@ -69,6 +70,15 @@ export const WEBHOOK_SAMPLES: Readonly<Record<VendorId, ReadonlyArray<string>>> 
         '  "message": {',
         '    "from": { "id": 2410…, "is_bot": false },',
         '    "text": "Xin chao"',
+        "  } }",
+    ],
+    agoda: [
+        "authorization: Bearer eyJ…",
+        "{",
+        '  "metadata": { "type": "MESSAGING_API_NEW_MESSAGE" },',
+        '  "payload": {',
+        '    "content": "Xin chao",',
+        '    "conversation": { "conversation_reference": "8009…" }',
         "  } }",
     ],
     booking: [

@@ -213,8 +213,7 @@ services:
       SIM_WEBHOOK_HOSTS: host.docker.internal
     ports:
       - "127.0.0.1:4901:4901"
-      - "127.0.0.1:4911-4916:4911-4916"
-      - "127.0.0.1:4922:4922"
+      - "127.0.0.1:4911-4925:4911-4925"
     volumes:
       - sim-data:/app/.sim
       - keys-api:/run/secrets:ro

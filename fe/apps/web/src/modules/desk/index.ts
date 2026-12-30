@@ -1,5 +1,6 @@
 import type { VendorId } from "@/modules/config"
 import type { DeskReader } from "@/modules/types"
+import { readAgodaDesk } from "./agoda"
 import { readBookingDesk } from "./booking"
 import { readDynamicsDesk } from "./dynamics365"
 
@@ -7,6 +8,7 @@ import { readDynamicsDesk } from "./dynamics365"
 export const DESKS: Readonly<Partial<Record<VendorId, DeskReader>>> = {
     booking: readBookingDesk,
     dynamics365: readDynamicsDesk,
+    agoda: readAgodaDesk,
 }
 export { paneAfterJob } from "./pane"
 export { goToPage, openKind, openRow, screenOf, startPlace, stepBack, waitFor } from "./place"

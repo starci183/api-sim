@@ -4,8 +4,8 @@
       "brand": "api-sim",
       "title": "Công cụ test API và webhook",
       "headline": "Công cụ test\nAPI và webhook",
-      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
-      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo và Telegram bằng dữ liệu mẫu.",
+      "description": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và Agoda bằng dữ liệu mẫu để test API và webhook của ứng dụng.",
+      "lead": "Giả lập SePay, Facebook, Google, TikTok, Zalo, Telegram và Agoda bằng dữ liệu mẫu.",
       "open": "Mở công cụ",
       "readDocs": "Đọc tài liệu",
       "header": {
@@ -21,7 +21,7 @@
         "license": "Giấy phép MIT"
       },
       "samples": {
-        "label": "Sáu hãng",
+        "label": "Bảy hãng",
         "tabs": "Chọn hãng",
         "previous": "Hãng trước",
         "next": "Hãng sau",
@@ -37,7 +37,8 @@
           "zalo": "Tin nhắn OA, ảnh khách gửi, tin mẫu; báo khi khách nhắn, đã đọc hoặc theo dõi",
           "telegram": "Tin nhắn, ảnh, nút bấm của bot; nhận update bằng webhook hoặc getUpdates",
           "dynamics365": "Khách tiềm năng, liên hệ, công ty và cơ hội bán hàng qua Web API; báo về app khi dữ liệu đổi",
-          "booking": "Đặt phòng, tin nhắn và đánh giá của khách; thông báo khi khách nhắn"
+          "booking": "Đặt phòng, tin nhắn và đánh giá của khách; thông báo khi khách nhắn",
+          "agoda": "Đơn đặt phòng và tin nhắn của khách; báo khi khách nhắn hoặc đổi đơn"
         },
         "copy": "Chép địa chỉ",
         "copied": "Đã chép",
@@ -698,6 +699,16 @@
           "basic": "Basic"
         }
       }
+    },
+    "agoda": {
+      "fields": {
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "hookTokenUrl": "Token URL của app",
+        "hookClientId": "Client ID của app",
+        "hookClientSecret": "Client secret của app",
+        "bookingHintUrl": "Địa chỉ nhận báo đơn đặt phòng"
+      }
     }
   },
   "connect": {
@@ -854,7 +865,7 @@
   "workbench": {
     "workspace": {
       "tabs": "Màn của {vendor}",
-      "try": "Làm thử",
+      "try": "Preview",
       "settings": "Cấu hình",
       "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
@@ -1600,6 +1611,76 @@
             }
           }
         }
+      },
+      "agoda": {
+        "book": {
+          "label": "Khách đặt phòng",
+          "role": "Khách của khách sạn",
+          "fields": {
+            "arrival": {
+              "label": "Ngày nhận phòng",
+              "hint": "Dạng 2026-12-30. Để trống thì một tuần nữa."
+            },
+            "nights": {
+              "label": "Số đêm"
+            },
+            "adults": {
+              "label": "Số người lớn"
+            }
+          }
+        },
+        "change": {
+          "label": "Đổi đơn",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            },
+            "arrival": {
+              "label": "Ngày nhận phòng mới",
+              "hint": "Để trống thì giữ ngày cũ."
+            },
+            "nights": {
+              "label": "Số đêm mới"
+            },
+            "adults": {
+              "label": "Số người lớn"
+            }
+          }
+        },
+        "cancel": {
+          "label": "Khách huỷ",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "acknowledge": {
+          "label": "Xác nhận đơn",
+          "role": "Khách sạn làm trên trang đối tác",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            }
+          }
+        },
+        "messages": {
+          "label": "Nhắn tin",
+          "role": "Khách hoặc Agoda nhắn cho khách sạn",
+          "fields": {
+            "bookingId": {
+              "label": "Đơn đặt phòng"
+            },
+            "sender": {
+              "label": "Người nhắn",
+              "choices": {
+                "guest": "Khách",
+                "agoda": "Agoda",
+                "property": "Người của khách sạn"
+              }
+            }
+          }
+        }
       }
     },
     "fields": {
@@ -1761,6 +1842,9 @@
         "reservations": "Chưa có đơn đặt phòng nào.",
         "conversations_messages": "Chưa có tin nhắn nào.",
         "reviews": "Chưa có đánh giá nào."
+      },
+      "agoda": {
+        "bookings": "Chưa có đơn đặt phòng nào."
       }
     },
     "problems": {
@@ -2157,6 +2241,19 @@
         "OAUTH_TOKEN": {
           "title": "Xin token trước khi gửi thông báo"
         }
+      },
+      "agoda": {
+        "MESSAGING_API_NEW_MESSAGE": {
+          "title": "Tin nhắn mới",
+          "text": "Tin mới: {text}",
+          "from": "Tin từ {person}: {text}"
+        },
+        "oauth_token": {
+          "title": "Xin token trước khi gửi tin"
+        },
+        "booking_hint": {
+          "title": "Báo có thay đổi đơn đặt phòng"
+        }
       }
     },
     "notice": {
@@ -2181,7 +2278,7 @@
       "real": "Như thật",
       "fast": "Nhanh gấp 60",
       "time": "Giờ của api-sim: {time}",
-      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả sáu hãng.",
+      "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho cả bảy hãng.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
       "hours": "Số giờ muốn tua",
@@ -2249,6 +2346,11 @@
           "notificationAuth": "OAuth: xin token ở token URL trước. Basic: gửi kèm header Basic.",
           "tokenUrl": "Địa chỉ cấp token của app, dùng khi chọn OAuth.",
           "strictAck": "Bật thì xác nhận đã nhận phải kèm mã phản hồi của đơn."
+        },
+        "agoda": {
+          "clientId": "App đổi client ID và client secret lấy token.",
+          "hookTokenUrl": "Simulator xin token ở đây rồi mới gửi tin. Để trống thì gửi không kèm token.",
+          "bookingHintUrl": "Nhận XML báo đơn đặt phòng thay đổi. Để trống thì app tự hỏi theo giờ."
         }
       }
     },
@@ -2303,6 +2405,9 @@
         "plain": "Chuyển 50.000đ không mã đơn",
         "orderContent": "DH1003 thanh toán",
         "plainContent": "Chuyển tiền"
+      },
+      "agoda": {
+        "book": "Khách đặt phòng"
       }
     },
     "calls": {
@@ -2390,6 +2495,13 @@
         "send": "Trả lời khách",
         "reviews": "Đọc đánh giá",
         "reply": "Trả lời đánh giá"
+      },
+      "agoda": {
+        "token": "App lấy mã truy cập",
+        "read": "App đọc tin nhắn",
+        "send": "App trả lời khách",
+        "markRead": "App đánh dấu đã đọc",
+        "bookings": "App lấy đơn đặt phòng"
       }
     },
     "screens": {
@@ -2540,6 +2652,24 @@
           "organization": {
             "title": "Tên tổ chức",
             "refusal": "Tên tổ chức dài 3 đến 40 chữ thường và chữ số, ký tự đầu là chữ."
+          }
+        },
+        "agoda": {
+          "logo": {
+            "title": "Ảnh chỗ nghỉ",
+            "hint": "Ảnh vuông"
+          },
+          "name": {
+            "title": "Tên chỗ nghỉ",
+            "hint": "Tên khách sạn trên Agoda"
+          },
+          "address": {
+            "title": "Địa chỉ",
+            "hint": "Một dòng"
+          },
+          "propertyId": {
+            "title": "Mã chỗ nghỉ",
+            "hint": "4 đến 10 chữ số, không trùng giữa hai tiệm"
           }
         }
       },
@@ -2984,6 +3114,137 @@
         "replyChecked": "Replies are checked before they appear.",
         "sendReply": "Send reply",
         "hostAnswers": "Your host or the staff at the property can answer any questions you have about your upcoming trip"
+      },
+      "agoda": {
+        "title": "Agoda YCS",
+        "back": "Back",
+        "you": "You: {text}",
+        "agoda": "agoda: {text}",
+        "kinds": {
+          "bookings": "Reservations",
+          "messages": "Guest messages"
+        },
+        "empty": {
+          "bookings": "There are no other results that match your selected dates and filters.",
+          "messages": "No messages yet"
+        },
+        "status": {
+          "confirmed": "Confirmed",
+          "amended": "Amended",
+          "cancelled": "Cancelled"
+        },
+        "jobs": {
+          "acknowledge": "Pending acknowledgment"
+        },
+        "home": {
+          "hello": "Hello, Partner",
+          "sales": "Sales",
+          "period": "So far this month",
+          "bookings": "Bookings",
+          "nights": "Room nights",
+          "rate": "Average daily rate ({currency})",
+          "revenue": "Revenue ({currency})",
+          "checkIns": "Check-ins",
+          "checkOuts": "Check-outs",
+          "cancelled": "Cancelled bookings",
+          "unread": "Unread conversations: {count}"
+        },
+        "search": {
+          "field": "Booking ID / Guest name",
+          "dates": "Check-in date",
+          "button": "Search",
+          "statuses": "All statuses",
+          "rooms": "All rooms",
+          "ratePlans": "All rate plans",
+          "channels": "All channels",
+          "payments": "All payment models"
+        },
+        "booking": {
+          "title": "Booking details",
+          "number": "ID: {number}",
+          "nights": "{count, plural, =1 {# night} other {# nights}}",
+          "adults": "{count, plural, =1 {# adult} other {# adults}}",
+          "room": "Deluxe Room",
+          "collect": "Agoda Collect",
+          "contact": "Contact guest",
+          "pending": "Pending acknowledgment",
+          "acknowledged": "Acknowledged",
+          "bookingInfo": "Booking Info",
+          "stayInfo": "Stay Info",
+          "priceInfo": "Price Info",
+          "fields": {
+            "guest": "Guest Name",
+            "from": "Stay Date From",
+            "to": "Stay Date To",
+            "bookedAt": "Booking Date and Time",
+            "nights": "Nights",
+            "adults": "Adults",
+            "rooms": "Rooms",
+            "roomType": "Room Type",
+            "total": "Total Rate",
+            "payment": "Payment Model"
+          },
+          "details": "View details"
+        },
+        "acknowledge": {
+          "title": "Acknowledgement",
+          "ask": "Please enter your acknowledgement code :",
+          "field": "please enter acknowledgement code",
+          "close": "Close",
+          "apply": "Apply"
+        },
+        "composer": {
+          "field": "Write a message to guest",
+          "send": "Send"
+        },
+        "menu": {
+          "title": "Menu",
+          "manage": "Manage your property",
+          "active": "Active",
+          "reviews": "Guest reviews",
+          "performance": "Performance",
+          "rates": "Rates and availability",
+          "property": "Property",
+          "finance": "Finance",
+          "resources": "Resources",
+          "settings": "Settings",
+          "account": "Account: {name}",
+          "view": "View on Agoda",
+          "change": "Change property"
+        },
+        "failed": "Không làm được: {job}",
+        "notHere": "Chưa có trong bản mô phỏng",
+        "month": {
+          "0": "Jan",
+          "1": "Feb",
+          "2": "Mar",
+          "3": "Apr",
+          "4": "May",
+          "5": "Jun",
+          "6": "Jul",
+          "7": "Aug",
+          "8": "Sep",
+          "9": "Oct",
+          "10": "Nov",
+          "11": "Dec"
+        },
+        "tabs": {
+          "home": "Dashboard",
+          "calendar": "Calendar",
+          "messages": "Messages",
+          "menu": "More"
+        },
+        "guest": {
+          "who": "Khách",
+          "change": "Đổi lịch, thêm 1 đêm",
+          "cancel": "Hủy đặt phòng",
+          "early": "Hỏi nhận phòng sớm",
+          "text": {
+            "early": "Mình có thể nhận phòng sớm lúc 11 giờ được không?",
+            "late": "Mình đến muộn, khoảng 1 giờ sáng được không?"
+          },
+          "late": "Báo đến muộn"
+        }
       }
     },
     "sides": {

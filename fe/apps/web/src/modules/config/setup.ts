@@ -45,6 +45,7 @@ export interface SetupSection {
  * is one entry here and its words under `workbench.setup.fields.<vendor>`.
  */
 export const SETUP_SECTIONS: Readonly<Record<VendorId, ReadonlyArray<SetupSection>>> = {
+    agoda: [],
     zalo: [
         {
             id: "oa",

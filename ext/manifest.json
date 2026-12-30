@@ -97,6 +97,18 @@
         "fe/apps/web/src/app/site.fragment.css",
         "fe/apps/web/src/components/blocks/DeskAside"
       ]
+    },
+    {
+      "id": "vendor-ports",
+      "run": "ext/rules/project/vendor-ports.mts",
+      "why": "A vendor's port stands in its own file, in README's table and in the local stack; this compares the three, so that a new vendor is reachable where the documentation says.",
+      "reads": [
+        "ext/rules/project/vendor-ports.mts",
+        "README.md",
+        ".starcistacks/dev/app/infra/compose/local.yaml",
+        "be/src/modules/platform/simulation/simulation.config.ts",
+        "be/src/modules/domain"
+      ]
     }
   ]
 }

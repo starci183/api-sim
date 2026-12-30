@@ -19,28 +19,29 @@ export const useActionChoices = (profiles: ReadonlyArray<SimulationProfile> | un
         format.dateTime(new Date(at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
     const personOf = (profileId: string): string => profiles?.find((each) => each.id === profileId)?.name ?? ""
 
-    const optionLabelOf = (source: string, option: ActionOption): string => {
-        if (source === "signInRequests")
-            return option.at === "" ? option.name : t("options.openedAt", { time: timeOf(option.at) })
-        if (source === "calendars") {
-            return option.item.primary === true ? t("options.mainCalendar", { name: option.value }) : option.name
-        }
-        if (source === "grants.profileId") return personOf(option.value) || option.name
-        if (source === "conversations") {
+    /** How a thing is called, by the list it is taken from; a list that is not here calls it by its own name. */
+    const labels: Readonly<Record<string, (option: ActionOption) => string>> = {
+        signInRequests: (option) =>
+            option.at === "" ? option.name : t("options.openedAt", { time: timeOf(option.at) }),
+        calendars: (option) =>
+            option.item.primary === true ? t("options.mainCalendar", { name: option.value }) : option.name,
+        "grants.profileId": (option) => personOf(option.value) || option.name,
+        bookings: (option) => [option.name, personOf(option.profileId)].filter((each) => each !== "").join(", "),
+        conversations: (option) => {
             const platform = option.item.platform === "instagram" ? "Instagram" : "Messenger"
             return `${personOf(option.profileId) || option.name}, ${platform}`
-        }
-        if (source === "bots.chats.messages") {
+        },
+        "bots.chats.messages": (option) => {
             const says = option.name === option.value ? t("options.picture") : option.name
             return t("options.said", { person: personOf(option.profileId) || t("options.bot"), text: says })
-        }
+        },
         // a card that asks for the customer's details is known by its own title, and by when it came
-        if (source === "conversations.messages")
-            return t("options.asked", { title: option.name, time: timeOf(option.at) })
-        if (source === "bots.chats.messages.buttons")
-            return t("options.button", { text: option.name, message: option.value.split(".", 1)[0] ?? "" })
-        return option.name
+        "conversations.messages": (option) => t("options.asked", { title: option.name, time: timeOf(option.at) }),
+        "bots.chats.messages.buttons": (option) =>
+            t("options.button", { text: option.name, message: option.value.split(".", 1)[0] ?? "" }),
     }
+    const optionLabelOf = (source: string, option: ActionOption): string => labels[source]?.(option) ?? option.name
+
     return (action, { field, options }) => {
         const open = wordOf(action, `${field.name}.none`)
         const nothing = open === "" || field.isRequired ? [] : [{ id: NOTHING_CHOSEN, label: open }]

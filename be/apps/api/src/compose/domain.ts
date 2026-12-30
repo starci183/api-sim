@@ -8,6 +8,7 @@ import { CROSS_VENDOR_SCENARIOS } from "@modules/domain/cross-vendor-scenarios"
 import { DYNAMICS365_SCENARIOS } from "@modules/domain/dynamics365"
 import { GOOGLE_SCENARIOS } from "@modules/domain/google"
 import { IdentityModule } from "@modules/domain/identity"
+import { AGODA_SCENARIOS } from "@modules/domain/agoda"
 import { McpModule } from "@modules/domain/mcp"
 import { META_SCENARIOS } from "@modules/domain/meta"
 import { LivenessModule } from "@modules/domain/liveness"
@@ -44,6 +45,7 @@ export const domainModules = (
             TELEGRAM_SCENARIOS,
             GOOGLE_SCENARIOS,
             TIKTOK_SCENARIOS,
+            AGODA_SCENARIOS,
             BOOKING_SCENARIOS,
             DYNAMICS365_SCENARIOS,
             CROSS_VENDOR_SCENARIOS,

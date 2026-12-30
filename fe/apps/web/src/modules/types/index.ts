@@ -213,3 +213,18 @@ export type {
     DeskSkinScreen,
     DeskSkinView,
 } from "./desk-skin"
+export type {
+    AgodaBookingsProps,
+    AgodaRowsProps,
+    AgodaStateBooking,
+    AgodaStateData,
+    AgodaStateThread,
+    AgodaView,
+    AgodaViewBar,
+    AgodaViewBooking,
+    AgodaViewHome,
+    AgodaViewPair,
+    AgodaViewRecord,
+    AgodaViewThread,
+    AgodaViewThreadRow,
+} from "./desk-agoda"
