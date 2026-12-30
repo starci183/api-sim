@@ -21,8 +21,8 @@
     text-align: left;
 }
 
-.booking-screen button,
-.booking-screen summary {
+/* `:where` keeps this as weak as one class, so that a part's own size wins over the inherited font. */
+.booking-screen :where(button, summary) {
     cursor: pointer;
     font: inherit;
 }
@@ -151,6 +151,22 @@
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: none;
+}
+
+/* A screen without a foot ends above the home bar. */
+.booking-screen__scroll:last-child {
+    padding-bottom: 24px;
+}
+
+/* A conversation opens on its last message and stays there as more come. */
+.booking-screen__scroll:has(> .booking-screen__talk) {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+/* A short conversation still stands at the top. */
+.booking-screen__talk {
+    margin-bottom: auto;
 }
 
 .booking-screen__foot {

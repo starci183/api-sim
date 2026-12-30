@@ -39,6 +39,7 @@ export const BookingForm = (props: BookingFormProps): ReactElement => {
     return (
         <Fragment reason="external: the simulated vendor's app">
             <BookingScreen
+                isSheet
                 title={title}
                 left={<BookingBack label={say("close")} onPress={props.on.back} />}
                 body={

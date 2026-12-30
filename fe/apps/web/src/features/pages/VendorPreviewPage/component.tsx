@@ -26,6 +26,7 @@ import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
 import { ZaloPhone } from "@/components/blocks/ZaloPhone"
 import { PhoneStage } from "@/components/frames/PhoneStage"
+import { StageBar } from "@/components/frames/StageBar"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import { PreviewSideDrawer } from "@/features/overlays/PreviewSideDrawer"
 import { VendorOtherDrawer } from "@/features/overlays/VendorOtherDrawer"
@@ -142,6 +143,9 @@ const besideOf = (desk: PreviewDesk | undefined) => {
     }
 }
 
+/** A vendor's own app in the phone has its choice of a screen over it, on the line of the button that enlarges it. */
+const isInPhoneOf = (desk: PreviewDesk | undefined): boolean => desk?.skin === "phone"
+
 type CastSideProps = { readonly filling: PreviewFilling }
 
 /** Who is played, and the jobs that stand beside the vendor's app. */
@@ -150,7 +154,7 @@ const CastSide = ({ filling }: CastSideProps): ReactElement => {
     const { jobs, hasPeople, asksWho } = besideOf(desk)
     return (
         <>
-            {screens === null ? null : <Screens screens={screens} />}
+            {screens === null || isInPhoneOf(desk) ? null : <Screens screens={screens} />}
             {hasPeople ? (
                 <PreviewCast
                     vendor={vendor}
@@ -171,6 +175,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
     const { vendor, screens, desk } = props.filling
     const { calls } = props
     const isWindow = desk?.skin === "window"
+    const isInPhone = isInPhoneOf(desk)
     const { jobs, hasPeople, hasNoCast, asksWho } = besideOf(desk)
     return (
         <Page chrome="panes" header={headOf(props.header)}>
@@ -184,7 +189,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 )}
                 <Pane area="openers" content="full">
                     <PaneSection>
-                        {screens === null ? null : <Screens screens={screens} />}
+                        {screens === null || isInPhone ? null : <Screens screens={screens} />}
                         <PreviewOpeners
                             hasZoom={desk === undefined || desk.skin !== undefined}
                             hasCast={!hasNoCast}
@@ -197,6 +202,11 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                 </Pane>
                 <Pane area="main" content="full" label={screens?.title ?? props.header.title}>
                     <PaneSection grow>
+                        {screens !== null && isInPhone ? (
+                            <StageBar>
+                                <Screens screens={screens} />
+                            </StageBar>
+                        ) : null}
                         <VendorAnswer vendor={vendor} />
                         {isWindow ? <DeskPeople /> : null}
                         {isWindow ? <DeskShapeSwitch vendor={vendor} /> : null}

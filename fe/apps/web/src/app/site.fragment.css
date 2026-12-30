@@ -186,6 +186,16 @@
     }
 }
 
+/* The choice of side shares its line with the zoom button of the phone under it. */
+.site-stage-bar {
+    display: flex;
+    justify-content: center;
+}
+
+.site-stage-bar + .site-stage:not([data-zoomed]) .site-stage__tools {
+    top: -52px;
+}
+
 .site-stage[data-frame="window"] {
     --site-phone-width: 1024px;
     --site-phone-height: 720px;

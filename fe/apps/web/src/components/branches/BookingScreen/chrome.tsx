@@ -19,6 +19,8 @@ interface BookingScreenProps {
     readonly body: ReactNode
     readonly foot?: ReactNode
     readonly over?: ReactNode
+    /** A white sheet that may cover the guest's blue bar: the status bar over it is dark. */
+    readonly isSheet?: boolean
 }
 
 /** A screen of the app, with its bar. */
@@ -29,6 +31,7 @@ export const BookingScreen = (props: BookingScreenProps): ReactElement => (
                 className={BOOKING_UI.nav}
                 data-look={props.look}
                 {...(props.look === "guest" ? { "data-status-bar": "light" } : {})}
+                {...(props.isSheet === true ? { "data-status-bar": "dark" } : {})}
             >
                 {props.look === "title" ? null : <span className={BOOKING_UI.side}>{props.left}</span>}
                 <span className={BOOKING_UI.title}>
