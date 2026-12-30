@@ -3233,3 +3233,15 @@
 .site-picture-dark:is(.dark *) {
     display: contents;
 }
+
+/*
+ * The painted ground comes out a step or two off the page's: the lighter of the two shows, so the ground is the page's own.
+ * The page's container isolates, so the box of the picture brings the ground the picture blends with.
+ */
+.site-picture-dark:is(.dark *) picture {
+    background-color: var(--background);
+}
+
+.site-picture-dark:is(.dark *) img {
+    mix-blend-mode: lighten;
+}
