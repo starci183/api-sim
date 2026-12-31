@@ -1,6 +1,6 @@
 title: Import from file
 area: frame
-at: /overview
+at: /logs
 purpose: Users replace all stores from a saved file after reviewing any errors.
 parts:
   file:
@@ -25,14 +25,20 @@ shapes:
   pick:
     title: No file selected
     has: [file]
+    leads: file
     loading: false
+    covers: [The file being checked]
   good:
     title: Valid file
     has: [file, result, load]
+    leads: result
     loading: false
+    covers: [The file being loaded]
   wrong:
     title: Invalid file
     has: [file, result, problems]
+    leads: result
     loading: false
+    covers: [A file that is not JSON, A file over 8 MB]
 considered: []
 review: null

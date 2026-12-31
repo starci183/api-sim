@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 import { useDeleteSimShopSwr, usePatchSimShopSwr, usePostSimShopSwr } from "@/hooks/swr"
 import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
-import type { ShopChange } from "@/modules/types"
+import type { ShopChange, SimulationProblem } from "@/modules/types"
 import { toProblem } from "./sim.shared"
 import { useShops } from "./useShops"
 import { useSimulationWrite } from "./useSimulationWrite"
@@ -12,8 +12,8 @@ import { useSimulationWrite } from "./useSimulationWrite"
 export interface ShopCommands {
     /** Makes a shop and shows it. */
     readonly create: (name: string) => Promise<boolean>
-    /** A refusal is also handed to `refused` in the server's words, for a form that says it at its field. */
-    readonly change: (id: string, change: ShopChange, refused?: (message: string) => void) => Promise<boolean>
+    /** A failure is also handed to `refused`, for a form that says it at its field. */
+    readonly change: (id: string, change: ShopChange, refused?: (problem: SimulationProblem) => void) => Promise<boolean>
     readonly remove: (id: string) => Promise<boolean>
     readonly isPending: boolean
 }
@@ -46,7 +46,8 @@ export const useShopCommands = (): ShopCommands => {
                 // the list is read again before the word "saved": a row never shows the old value beside it
                 run: async () => {
                     const shop = await patch.trigger({ id, change }).catch((error: unknown) => {
-                        refused?.(toProblem(error)?.message ?? "")
+                        const problem = toProblem(error)
+                        if (problem !== null) refused?.(problem)
                         throw error
                     })
                     await reload()

@@ -1,0 +1,22 @@
+title: Acts of another person
+area: preview
+at: /misa/preview
+purpose: A developer with a record open makes the other person of the story act on it, where the vendor's app has no button for that, and reads the webhook that follows.
+parts:
+  jobs:
+    title: Another person's acts on the open record
+    shows: One button an act, each beside the name of who does it
+    actions: [Perform an act]
+    component: Button
+    pick: button.choose.role:text
+    why: The vendor's app has no button for what another person does, so it stands beside the app under a titled group
+shapes:
+  open:
+    title: The accountant can mark the open request as failed
+    has: [jobs]
+    leads: jobs
+    widths: [1440]
+    loading: false
+    covers: [More than one act on a record]
+considered: []
+review: null

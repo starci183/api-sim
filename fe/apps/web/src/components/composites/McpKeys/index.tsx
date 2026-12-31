@@ -1,4 +1,4 @@
-import { Button, DataTable, RelativeTime, Text } from "@starci/grammar/common"
+import { RelativeTime, Section, Text, type SectionRow } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { McpKeyRow, McpKeysWords } from "@/modules/types"
 
@@ -11,41 +11,34 @@ type McpKeysProps = {
     readonly onRevoke: (id: string) => void
 }
 
-/** The reader's keys: what each is called, when it was made and last used, and when it ends. */
+/** The reader's keys, a row each: its name, when it was last used and when it ends, and revoking it. */
 export const McpKeys = (props: McpKeysProps): ReactElement => {
     const { words } = props
-    const lastUse = (row: McpKeyRow): ReactElement =>
-        row.lastUsedAt === null ? (
-            <Text>{words.never}</Text>
-        ) : (
-            <RelativeTime dateTime={row.lastUsedAt} locale={props.locale} size="sm" />
-        )
-    const cell = (row: McpKeyRow, column: string): ReactElement => {
-        if (column === "name") return <Text isStrong>{row.name}</Text>
-        if (column === "created") return <Text>{row.created}</Text>
-        if (column === "lastUsed") return lastUse(row)
-        if (column === "expires") return <Text>{row.expires}</Text>
-        return (
-            <Button variant="link" onPress={() => props.onRevoke(row.id)}>
-                {words.revoke}
-            </Button>
-        )
-    }
+    const rowOf = (row: McpKeyRow): SectionRow => ({
+        id: row.id,
+        title: row.name,
+        description: (
+            <Text as="span" role="caption" tone="muted">
+                {row.lastUsedAt === null ? (
+                    words.never
+                ) : (
+                    <>
+                        {words.used} <RelativeTime dateTime={row.lastUsedAt} locale={props.locale} size="xs" />
+                    </>
+                )}
+                , {row.expires}
+            </Text>
+        ),
+        action: { label: words.revoke, variant: "border", press: () => props.onRevoke(row.id) },
+    })
     return (
-        <DataTable
-            label={words.title}
-            phone="list"
+        <Section
+            kind="list"
+            layout="settings"
+            ariaLabel={words.title}
             isLoading={props.isLoading}
-            columns={[
-                { id: "name", label: words.name, isRowHeader: true, isMultiline: true },
-                { id: "created", label: words.created },
-                { id: "lastUsed", label: words.lastUsed },
-                { id: "expires", label: words.expires },
-                { id: "actions", label: words.actions, isLabelHidden: true, align: "end" },
-            ]}
-            rows={props.rows}
-            renderCell={cell}
-            emptyContent={null}
+            items={props.rows.map((row) => rowOf(row))}
+            empty={null}
         />
     )
 }

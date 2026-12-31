@@ -1,3 +1,4 @@
+import { Page } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ConsentCard } from "@/components/blocks/ConsentCard"
 
@@ -10,7 +11,9 @@ export interface MetaLoginPageView {
 /** Props for {@link MetaLoginPageBase}. */
 export type MetaLoginPageBaseProps = { readonly props: MetaLoginPageView }
 
-/** This vendor's permission page: the card is the whole page. */
+/** This vendor's permission page: the card is the whole page, so the page adds no band and no box of its own. */
 export const MetaLoginPageBase = ({ props }: MetaLoginPageBaseProps): ReactElement => (
-    <ConsentCard vendor="meta" requestId={props.requestId} />
+    <Page chrome="document">
+        <ConsentCard vendor="meta" requestId={props.requestId} />
+    </Page>
 )

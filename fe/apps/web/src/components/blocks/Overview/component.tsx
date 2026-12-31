@@ -1,17 +1,18 @@
-import { Button, Section, Stack, type SectionRow } from "@starci/grammar/common"
+import { Alert, Grid, Section, Stack, type SectionRow } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { VendorRows, type AddressCopy, type VendorRowWords } from "@/components/composites/VendorRows"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
 import { API_VENDOR_IDS, VENDOR_GROUPS, type VendorGroupId } from "@/modules/config"
-import type { DataSlot, OverviewAttention, OverviewRow, OverviewStep, SlotLabels } from "@/modules/types"
+import type { DataSlot, OverviewBroken, OverviewRow, OverviewStep, SlotLabels } from "@/modules/types"
 
 /** The words of the overview. */
 export interface OverviewWords extends VendorRowWords {
-    readonly attention: string
+    readonly resend: string
+    readonly openLog: string
+    readonly addresses: string
     readonly steps: string
     readonly stepDone: string
-    readonly shared: string
     /** The name of each group of vendors. */
     readonly groups: Readonly<Record<VendorGroupId, string>>
 }
@@ -21,17 +22,16 @@ export interface OverviewView {
     readonly words: OverviewWords
     readonly vendors: DataSlot<ReadonlyArray<OverviewRow>>
     readonly labels: SlotLabels
-    readonly attention: ReadonlyArray<OverviewAttention>
+    /** The webhooks a vendor gave up on. */
+    readonly broken: ReadonlyArray<OverviewBroken>
     readonly steps: ReadonlyArray<OverviewStep>
-    readonly isPhone: boolean
     readonly copy: AddressCopy
     readonly isReplaying: boolean
-    readonly isRestoring: boolean
 }
 
 /** What the overview reports. */
 export interface OverviewActions {
-    readonly command: (command: OverviewAttention["command"]) => void
+    readonly replay: (id: string) => void
     readonly retry: () => void
     readonly copy: (row: OverviewRow) => void
 }
@@ -51,14 +51,17 @@ type StepsProps = {
 
 /** Props of the lists of vendors. */
 type VendorsProps = {
-    readonly words: OverviewWords
-    readonly labels: SlotLabels
-    readonly isPhone: boolean
+    readonly view: OverviewView
     readonly rows: ReadonlyArray<OverviewRow>
     readonly isLoading: boolean
-    readonly copy: AddressCopy
     readonly onCopy: (row: OverviewRow) => void
 }
+
+/** The groups of each of the two columns, which a phone reads one after the other. */
+const COLUMNS: ReadonlyArray<ReadonlyArray<VendorGroupId>> = [
+    ["social", "crm"],
+    ["travel", "sales"],
+]
 
 /** The rows drawn as bones while the first read waits. */
 const PLACEHOLDER: ReadonlyArray<OverviewRow> = API_VENDOR_IDS.map((id) => ({
@@ -66,44 +69,28 @@ const PLACEHOLDER: ReadonlyArray<OverviewRow> = API_VENDOR_IDS.map((id) => ({
     name: id,
     path: "/",
     origin: "http://127.0.0.1:4911",
+    address: "127.0.0.1:4911",
     copyLabel: "",
-    webhook: "https://app.example.test/hooks",
-    latest: { failure: "", text: "200", note: "" },
-    mode: "normal",
-    isFaulty: false,
+    status: "https://app.example.test",
+    isFailed: false,
 }))
 
-/** One thing to look at; on a phone its button takes the whole width, under the sentence. */
-const attentionRow = (props: OverviewBaseProps, item: OverviewAttention, isMain: boolean): SectionRow => {
-    const variant = isMain ? "primary" : "border"
-    const isPending = "replay" in item.command ? props.props.isReplaying : props.props.isRestoring
-    const press = (): void => props.on.command(item.command)
-    const action = { label: item.actionLabel, variant, isPending, press } as const
-    if (!props.props.isPhone) return { id: item.id, title: item.sentence, action }
-    const detail = (
-        <Button variant={variant} width="fill" isPending={isPending} onPress={press}>
-            {item.actionLabel}
-        </Button>
-    )
-    return { id: item.id, title: item.sentence, detail }
-}
-
-/** What needs a look, shown only while something does; the first webhook that did not arrive leads. */
-const Attention = (props: OverviewBaseProps): ReactElement | null => {
-    const { attention, words, labels } = props.props
-    if (attention.length === 0) return null
-    const main = attention.find((each) => "replay" in each.command)?.id
-    return (
-        <Section
-            kind="list"
-            layout="settings"
-            title={words.attention}
-            count={attention.length}
-            items={attention.map((item) => attentionRow(props, item, item.id === main))}
-            empty={labels.empty}
-        />
-    )
-}
+/** One white sheet for a webhook a vendor gave up on; only the first one's button leads the screen. */
+const brokenOf = (props: OverviewBaseProps, item: OverviewBroken, index: number): ReactElement => (
+    <Alert
+        key={item.id}
+        tone="negative"
+        title={item.title}
+        description={item.description}
+        action={{
+            label: props.props.words.resend,
+            isSecondary: index > 0,
+            isPending: props.props.isReplaying,
+            onAction: () => props.on.replay(item.id),
+        }}
+        secondaryAction={{ label: props.props.words.openLog, href: item.logHref }}
+    />
+)
 
 const stepRow = (step: OverviewStep, doneWord: string): SectionRow => ({
     id: step.id,
@@ -137,22 +124,33 @@ const Steps = (props: StepsProps): ReactElement | null => {
     )
 }
 
-/** The vendors, one list for each group; the line under the first name says that their data is shared. */
-const Vendors = (props: VendorsProps): ReadonlyArray<ReactElement> =>
-    VENDOR_GROUPS.filter((group) => group.vendors.some((id) => API_VENDOR_IDS.includes(id))).map((group, index) => (
-        <VendorRows
-            key={group.id}
-            title={props.words.groups[group.id]}
-            note={index === 0 ? props.words.shared : ""}
-            words={props.words}
-            rows={group.vendors.flatMap((id) => props.rows.filter((row) => row.id === id))}
-            isLoading={props.isLoading}
-            isPhone={props.isPhone}
-            empty={props.labels.empty}
-            copy={props.copy}
-            onCopy={props.onCopy}
-        />
-    ))
+/** The lists of one column. */
+const columnOf = (ids: ReadonlyArray<VendorGroupId>, props: VendorsProps): ReactElement => (
+    <Stack gap="section">
+        {VENDOR_GROUPS.filter((group) => ids.includes(group.id)).map((group) => (
+            <VendorRows
+                key={group.id}
+                title={props.view.words.groups[group.id]}
+                words={props.view.words}
+                rows={group.vendors.flatMap((id) => props.rows.filter((row) => row.id === id))}
+                isLoading={props.isLoading}
+                empty={props.view.labels.empty}
+                copy={props.view.copy}
+                onCopy={props.onCopy}
+            />
+        ))}
+    </Stack>
+)
+
+/** The address of every vendor, group by group. */
+const Vendors = (props: VendorsProps): ReactElement => (
+    <Section title={props.view.words.addresses} count={props.rows.length} isLoading={props.isLoading}>
+        <Grid kind="cards" columns={2} align="start">
+            {columnOf(COLUMNS[0] ?? [], props)}
+            {columnOf(COLUMNS[1] ?? [], props)}
+        </Grid>
+    </Section>
+)
 
 const OverviewView = (props: OverviewBaseProps): ReactElement => (
     <SlotView
@@ -163,21 +161,13 @@ const OverviewView = (props: OverviewBaseProps): ReactElement => (
         failedPage={{ reason: "offline" }}
         render={(rows, isLoading) => (
             <Stack gap="region">
-                <Attention {...props} />
+                {props.props.broken.map((item, index) => brokenOf(props, item, index))}
                 <Steps words={props.props.words} steps={props.props.steps} labels={props.props.labels} />
-                <Vendors
-                    words={props.props.words}
-                    labels={props.props.labels}
-                    isPhone={props.props.isPhone}
-                    rows={rows}
-                    isLoading={isLoading}
-                    copy={props.props.copy}
-                    onCopy={props.on.copy}
-                />
+                <Vendors view={props.props} rows={rows} isLoading={isLoading} onCopy={props.on.copy} />
             </Stack>
         )}
     />
 )
 
-/** What needs a look, or the three steps of a first visit, over the vendors group by group. */
+/** What a vendor gave up on, or the three steps of a first visit, over the address of every vendor. */
 export const OverviewBase = (props: OverviewBaseProps): ReactElement => <OverviewView {...props} />

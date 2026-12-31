@@ -1,0 +1,230 @@
+{
+  "request": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/google": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_google_1001",
+              "scopes": [
+                "openid",
+                "email",
+                "https://www.googleapis.com/auth/calendar.events",
+                "https://www.googleapis.com/auth/drive.file"
+              ],
+              "offline": true
+            }
+          ]
+        ]
+      ]
+    }
+  },
+  "picking": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/google": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_google_1001",
+              "scopes": [
+                "openid",
+                "email",
+                "https://www.googleapis.com/auth/calendar.events",
+                "https://www.googleapis.com/auth/drive.file"
+              ],
+              "offline": true
+            }
+          ]
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Đổi người')",
+        "settle": 800
+      }
+    ]
+  },
+  "unusable": {
+    "path": "/google/consent"
+  },
+  "reading": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "mock": {
+      "GET /_sim/state/google": "hang"
+    }
+  },
+  "unread": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "mock": {
+      "GET /_sim/state/google": {
+        "$status": 500
+      }
+    }
+  },
+  "nothing-ticked": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/google": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_google_1001",
+              "scopes": [
+                "openid"
+              ],
+              "offline": false
+            }
+          ]
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "click": "text=Biết bạn là ai",
+        "settle": 600
+      }
+    ]
+  },
+  "not-sent": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/google": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_google_1001",
+              "scopes": [
+                "openid",
+                "email",
+                "https://www.googleapis.com/auth/calendar.events",
+                "https://www.googleapis.com/auth/drive.file"
+              ],
+              "offline": true
+            }
+          ]
+        ]
+      ]
+    },
+    "mock": {
+      "POST /_sim/google/sign-in": {
+        "$status": 500
+      }
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Cho phép')",
+        "settle": 1500
+      }
+    ]
+  },
+  "new-person": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/google": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_google_1001",
+              "scopes": [
+                "openid",
+                "email",
+                "https://www.googleapis.com/auth/calendar.events",
+                "https://www.googleapis.com/auth/drive.file"
+              ],
+              "offline": true
+            }
+          ]
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Đổi người')",
+        "settle": 2500
+      },
+      {
+        "click": "button:has-text('Tạo người mới')",
+        "settle": 2500
+      }
+    ]
+  },
+  "pages": {
+    "path": "/meta/login?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/meta": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_meta_1001",
+              "scopes": [
+                "pages_show_list",
+                "pages_messaging",
+                "pages_manage_posts",
+                "instagram_basic"
+              ]
+            }
+          ]
+        ],
+        [
+          "state.pages",
+          [
+            {
+              "id": "page-1",
+              "name": "Tiệm Mẫu",
+              "instagramUsername": "tiemmau.example"
+            },
+            {
+              "id": "page-2",
+              "name": "Tiệm Mẫu Chi nhánh 2"
+            }
+          ]
+        ]
+      ]
+    }
+  },
+  "account": {
+    "path": "/zalo/permission?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/zalo": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "appId": "sim_za_1001"
+            }
+          ]
+        ],
+        [
+          "state.account",
+          {
+            "id": "oa-1001",
+            "name": "Tiệm Mẫu OA"
+          }
+        ]
+      ]
+    }
+  }
+}

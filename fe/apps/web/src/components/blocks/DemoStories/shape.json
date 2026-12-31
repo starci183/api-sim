@@ -1,0 +1,163 @@
+{
+  "shared": {
+    "path": "/sepay/preview",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "list": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "playing": {
+    "mock": {
+      "GET /_sim/scenarios/runs": [
+        {
+          "id": "run-1",
+          "scenario": "sepay-short",
+          "shop": "tiem-mau",
+          "profile": "p-an",
+          "speed": 1,
+          "stage": "playing",
+          "steps": [
+            {
+              "stage": "done",
+              "durationMs": 38,
+              "status": 200,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "done",
+              "durationMs": 38,
+              "status": 200,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "running",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "waiting",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "waiting",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            }
+          ]
+        }
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "all": {
+    "path": "/preview",
+    "mock": {
+      "GET /_sim/scenarios/runs": [
+        {
+          "id": "run-1",
+          "scenario": "sepay-short",
+          "shop": "tiem-mau",
+          "profile": "p-an",
+          "speed": 1,
+          "stage": "playing",
+          "steps": [
+            {
+              "stage": "done",
+              "durationMs": 38,
+              "status": 200,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "done",
+              "durationMs": 38,
+              "status": 200,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "running",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "waiting",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "waiting",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            }
+          ]
+        }
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "unread": {
+    "mock": {
+      "GET /_sim/scenarios": {
+        "$status": 500
+      }
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "empty": {
+    "mock": {
+      "GET /_sim/scenarios": []
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  }
+}

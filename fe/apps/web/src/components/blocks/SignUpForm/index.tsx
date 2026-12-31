@@ -28,6 +28,7 @@ const textOf = (input: FormData, name: string): string | undefined => {
 export const SignUpForm = (props: SignUpFormProps): ReactElement => {
     const t = useTranslations("app.signUp")
     const entry = useTranslations("app.entry")
+    const lead = useTranslations("app.landing")("title")
     const session = useSession()
     const doors = useEntryDoors(props.next)
     const { failure, pending, signUp, reject, amend } = useSignUp()
@@ -43,6 +44,7 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
             props={{
                 card: {
                     title: t("title"),
+                    lead,
                     google:
                         doors.google === "off"
                             ? undefined

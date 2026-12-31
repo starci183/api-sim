@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl"
 import { useCurrentProfile } from "@/hooks/sim"
 import { useBankStore } from "@/hooks/zustand/bank"
 import { BANKS, bankThemeOf } from "@/modules/banks"
-import { staticsUrl, type VendorId } from "@/modules/config"
+import { shortNameOf, type VendorId } from "@/modules/config"
 import type { BankChoice, BankId } from "@/modules/types"
 
 /** The choice of a bank, and the way to make it. */
@@ -22,9 +22,7 @@ export const useBankChoice = (vendor: VendorId): BankChooser | undefined => {
     if (vendor !== "sepay" || profile === undefined) return undefined
     return {
         view: {
-            title: t("picker"),
-            of: t("of", { name: profile.name }),
-            statics: staticsUrl(),
+            title: t("bankOf", { name: shortNameOf(profile.name) }),
             banks: BANKS,
             chosen: bankThemeOf(chosen).id,
         },

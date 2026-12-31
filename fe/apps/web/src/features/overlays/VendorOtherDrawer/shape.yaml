@@ -1,26 +1,46 @@
 title: Other vendor actions
 area: vendor
-at: /zalo/preview
+at: /sepay/preview
 purpose: Perform actions that do not fit on the phone while keeping it in view behind the panel.
 parts:
   act:
-    title: Forms for all actions
-    actions: [Choose action, Send]
+    title: The action choice, its fields and the send button
+    actions:
+      - Choose action
+      - Send
     component: Form
-    pick: "entry-frame.choose.role:ordinary"
+    pick: entry-frame.choose.role:ordinary
+    why: One form for whatever the vendor can do
   seen:
     title: Read receipts
-    actions: [Toggle]
+    actions:
+      - Toggle
     component: Switch
     pick: none
-    why: A single toggle takes effect immediately and persists in the browser
+    why: A single toggle takes effect at once and is kept in the browser
+  unread:
+    title: The actions could not be read, with Retry
+    actions:
+      - Retry
+    component: EmptyNotice
+    pick: none
+    why: A failed part says so inside the drawer
 shapes:
   act:
-    title: One action
+    title: SePay actions
     has: [act]
-    covers: [vendors other than Zalo]
+    covers:
+      - "Loading: three bone fields"
+      - "Sending: the button waits"
+      - The outcome under the button when no webhook came of it
+      - A field fault under its field
   zalo:
     title: Zalo
     has: [act, seen]
+    at: /zalo/preview
+  unread:
+    title: Actions not readable
+    has: [unread]
+    leads: unread
 considered: []
 review: null

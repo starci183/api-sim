@@ -19,32 +19,36 @@ type OverviewVendorId =
     | "sepay"
     | "dynamics365"
 
-/** Send a webhook again. */
-interface ReplayCommand {
-    readonly replay: string
-}
-
-/** Put a vendor's mode back to normal. */
-interface RestoreCommand {
-    readonly restore: OverviewVendorId
-}
-
-/** One thing that needs a look, with the one command that answers it. */
-export interface OverviewAttention {
+/** A webhook the vendor gave up on: the one thing only a person can set right. */
+export interface OverviewBroken {
+    /** The webhook, sent again by the button. */
     readonly id: string
-    readonly sentence: string
-    readonly actionLabel: string
-    /** A webhook to send again, or a vendor whose mode is put back to normal. */
-    readonly command: ReplayCommand | RestoreCommand
+    readonly title: string
+    readonly description: string
+    /** The lines of the log of this vendor that failed. */
+    readonly logHref: string
 }
 
-/** The newest webhook of a vendor as its row says it. */
-export interface OverviewLatest {
-    /** The failing status or failure, drawn as a chip, or an empty string. */
-    readonly failure: string
-    readonly text: string
-    /** What happens next to a failed webhook, or an empty string. */
-    readonly note: string
+/** A webhook that failed and is still being sent again by itself. */
+export interface OverviewRetrying {
+    readonly id: string
+    readonly vendor: OverviewVendorId
+    readonly title: string
+    readonly description: string
+}
+
+/** A vendor left in a test mode. */
+export interface OverviewMode {
+    readonly vendor: OverviewVendorId
+    readonly name: string
+    readonly description: string
+}
+
+/** What needs a look, by who has to act. */
+export interface OverviewAttention {
+    readonly broken: ReadonlyArray<OverviewBroken>
+    readonly retrying: ReadonlyArray<OverviewRetrying>
+    readonly modes: ReadonlyArray<OverviewMode>
 }
 
 /** One vendor as a row of its group. */
@@ -52,15 +56,15 @@ export interface OverviewRow {
     readonly id: OverviewVendorId
     readonly name: string
     readonly path: string
+    /** The whole address an app calls, as it is copied. */
     readonly origin: string
+    /** The same address without its scheme, as the row shows it. */
+    readonly address: string
     readonly copyLabel: string
-    /** The webhook address, or an empty string. */
-    readonly webhook: string
-    /** Nothing while no webhook was ever sent. */
-    readonly latest: OverviewLatest | null
-    readonly mode: string
-    /** True while the vendor does not behave normally. */
-    readonly isFaulty: boolean
+    /** What became of the newest webhook, or why none can go. */
+    readonly status: string
+    /** True while the newest webhook did not arrive. */
+    readonly isFailed: boolean
 }
 
 /** The button of an open step. */

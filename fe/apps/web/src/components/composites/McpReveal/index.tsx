@@ -1,4 +1,4 @@
-import { Button, Cluster, Heading, Stack, SurfaceCard, Text } from "@starci/grammar/common"
+import { Button, Cluster, Heading, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement, ReactNode } from "react"
 import type { McpRevealWords } from "@/modules/types"
 
@@ -28,36 +28,34 @@ export const McpReveal = (props: McpRevealProps): ReactElement => {
         </Button>
     )
     return (
-        <SurfaceCard ariaLabel={words.title}>
-            <Stack gap="row">
-                <Heading level={2}>{words.title}</Heading>
-                <Text>
-                    {words.before} <strong>{words.once}</strong>
-                    {words.after}
+        <Stack gap="row">
+            <Heading level={1}>{words.title}</Heading>
+            <Text>
+                {words.before} <strong>{words.once}</strong>
+                {words.after}
+            </Text>
+            {props.setup}
+            {words.failed === "" ? null : (
+                <Text tone="danger" live="assertive">
+                    {words.failed}
                 </Text>
-                {props.setup}
-                {words.failed === "" ? null : (
-                    <Text tone="danger" live="assertive">
-                        {words.failed}
-                    </Text>
-                )}
-                {props.hasCommand ? (
-                    <Cluster gap="inline" justify="between">
-                        <Cluster gap="identity">
-                            <Button variant="primary" onPress={props.onCopy}>
-                                {words.copyConfig}
-                            </Button>
-                            {keyOnly}
-                        </Cluster>
-                        {close}
-                    </Cluster>
-                ) : (
-                    <Cluster gap="inline" justify="between">
-                        {close}
+            )}
+            {props.hasCommand ? (
+                <Cluster gap="inline" justify="between">
+                    <Cluster gap="identity">
+                        <Button variant="primary" onPress={props.onCopy}>
+                            {words.copyConfig}
+                        </Button>
                         {keyOnly}
                     </Cluster>
-                )}
-            </Stack>
-        </SurfaceCard>
+                    {close}
+                </Cluster>
+            ) : (
+                <Cluster gap="inline" justify="between">
+                    {close}
+                    {keyOnly}
+                </Cluster>
+            )}
+        </Stack>
     )
 }

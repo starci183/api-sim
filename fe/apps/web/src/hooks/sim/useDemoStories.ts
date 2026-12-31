@@ -24,6 +24,8 @@ export interface DemoStoriesRead {
     readonly slot: DataSlot<ReadonlyArray<StoryGroup>>
     /** The run on screen: the one that plays, or the one that just ended until the reader goes back to the list. */
     readonly run: StoryRunView | null
+    /** The title of the run on screen, an empty string where none is; undefined until that has been read. */
+    readonly shownRun: string | undefined
     /** The screen of the page's own vendor where the story goes on; null while it goes on elsewhere, or at a vendor with one screen. */
     readonly place: StoryPlace | null
     readonly speed: StorySpeed
@@ -83,10 +85,13 @@ export const useDemoStories = (vendor: VendorId | undefined): DemoStoriesRead =>
         await runs.mutate()
     }
     const customer = profiles?.find(({ id }) => id === played?.run.profile)?.name ?? ""
+    const isRead = stories.data !== undefined && runs.data !== undefined
     const hasTurn = scene !== null && scene.isNamed && scene.vendor === vendor
+    const run = played === undefined ? null : words.runOf(played.story, played.run, customer)
     return {
         slot: mapSlot(slotOfSwr(stories), (read) => words.groupsOf(read, vendor)),
-        run: played === undefined ? null : words.runOf(played.story, played.run, customer),
+        run,
+        shownRun: isRead ? (run?.title ?? "") : undefined,
         place:
             hasTurn && played !== undefined
                 ? { key: `${played.run.id} ${scene.screen}`, href: previewScreenHref(scene.vendor, scene.screen) }

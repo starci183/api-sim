@@ -1,0 +1,23 @@
+title: Heading of the simulated phone
+area: vendor
+at: /sepay/preview
+purpose: Say that the phone is simulated and whom one is on it, with its screen switch and enlarge.
+parts:
+  head:
+    title: "\"Simulated phone\", whom one is on it, the screen switch and enlarge at the end of the line"
+    actions:
+      - Switch screen
+      - Enlarge
+    component: Tabs
+    pick: tabs.choose.role:switch
+    why: The phone is named as simulated and its sides are one switch beside it
+shapes:
+  person:
+    title: A person is played
+    has: [head]
+    loading: false
+    covers:
+      - A vendor with one screen has no switch
+      - Where nobody is played the second line is left out
+considered: []
+review: null

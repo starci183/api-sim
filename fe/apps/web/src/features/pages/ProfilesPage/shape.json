@@ -1,0 +1,45 @@
+{
+  "shared": {
+    "path": "/profiles",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "ready": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "first-visit": {},
+  "alone": {
+    "mock": {
+      "GET /_sim/profiles": [
+        {
+          "id": "p-an",
+          "name": "Nguyen Thi An",
+          "email": "an@example.test",
+          "phone": "84900000001",
+          "color": "teal"
+        }
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "unread": {
+    "mock": {
+      "GET /_sim/profiles": {
+        "$status": 500
+      }
+    }
+  }
+}

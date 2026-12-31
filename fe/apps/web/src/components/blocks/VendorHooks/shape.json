@@ -1,0 +1,30 @@
+{
+  "shared": {
+    "path": "/kiotviet",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "registered": {
+    "patch": {
+      "GET /_sim/state/kiotviet": [
+        [
+          "state.webhooks",
+          [
+            {
+              "id": "1",
+              "type": "order.update",
+              "url": "http://127.0.0.1:3999/webhooks/kiotviet",
+              "isActive": true
+            },
+            {
+              "id": "2",
+              "type": "stock.update",
+              "url": "http://127.0.0.1:3999/webhooks/kiotviet/stock",
+              "isActive": false
+            }
+          ]
+        ]
+      ]
+    }
+  },
+  "none": {}
+}

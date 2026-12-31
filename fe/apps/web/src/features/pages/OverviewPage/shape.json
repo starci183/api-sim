@@ -1,0 +1,537 @@
+{
+  "shared": {
+    "path": "/overview",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "ready": {
+    "patch": {
+      "GET /_sim/vendors": [
+        [
+          "0.webhookUrl",
+          "https://app.example.test/webhooks/sepay"
+        ],
+        [
+          "1.webhookUrl",
+          "https://app.example.test/webhooks/meta"
+        ],
+        [
+          "2.webhookUrl",
+          "https://app.example.test/webhooks/google"
+        ],
+        [
+          "3.webhookUrl",
+          "https://app.example.test/webhooks/tiktok"
+        ],
+        [
+          "4.webhookUrl",
+          "https://app.example.test/webhooks/zalo"
+        ],
+        [
+          "5.webhookUrl",
+          "https://app.example.test/webhooks/telegram"
+        ],
+        [
+          "6.webhookUrl",
+          "https://app.example.test/webhooks/kiotviet"
+        ],
+        [
+          "7.webhookUrl",
+          "https://app.example.test/webhooks/haravan"
+        ],
+        [
+          "8.webhookUrl",
+          "https://app.example.test/webhooks/sapo"
+        ],
+        [
+          "9.webhookUrl",
+          "https://app.example.test/webhooks/agoda"
+        ],
+        [
+          "11.webhookUrl",
+          "https://app.example.test/webhooks/misa"
+        ],
+        [
+          "14.webhookUrl",
+          "https://app.example.test/webhooks/booking"
+        ],
+        [
+          "16.webhookUrl",
+          "https://app.example.test/webhooks/trip"
+        ],
+        [
+          "1.mode.mode",
+          "slow"
+        ],
+        [
+          "14.mode.mode",
+          "error"
+        ]
+      ],
+      "GET /_sim/state/sepay": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_sepay",
+              "vendor": "sepay",
+              "shop": "tiem-mau",
+              "type": "transfer_in",
+              "url": "https://app.example.test/webhooks/sepay",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:05:09.000Z",
+                  "status": null,
+                  "durationMs": 30000,
+                  "failure": "timeout",
+                  "responseBody": ""
+                },
+                {
+                  "number": 2,
+                  "at": "2026-12-31T03:11:40.000Z",
+                  "status": null,
+                  "durationMs": 30000,
+                  "failure": "timeout",
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:41:40.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 4
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/meta": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_meta",
+              "vendor": "meta",
+              "shop": "tiem-mau",
+              "type": "messages",
+              "url": "https://app.example.test/webhooks/meta",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:26.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/google": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_google",
+              "vendor": "google",
+              "shop": "tiem-mau",
+              "type": "review",
+              "url": "https://app.example.test/webhooks/google",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T01:36:14.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/tiktok": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_tiktok",
+              "vendor": "tiktok",
+              "shop": "tiem-mau",
+              "type": "order_status_change",
+              "url": "https://app.example.test/webhooks/tiktok",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T02:48:37.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/zalo": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_zalo",
+              "vendor": "zalo",
+              "shop": "tiem-mau",
+              "type": "user_send_text",
+              "url": "https://app.example.test/webhooks/zalo",
+              "state": "failed",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T02:02:11.000Z",
+                  "status": 500,
+                  "durationMs": 180,
+                  "failure": "status",
+                  "responseBody": ""
+                },
+                {
+                  "number": 2,
+                  "at": "2026-12-31T02:02:41.000Z",
+                  "status": 500,
+                  "durationMs": 180,
+                  "failure": "status",
+                  "responseBody": ""
+                },
+                {
+                  "number": 3,
+                  "at": "2026-12-31T02:17:41.000Z",
+                  "status": 500,
+                  "durationMs": 180,
+                  "failure": "status",
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/telegram": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_telegram",
+              "vendor": "telegram",
+              "shop": "tiem-mau",
+              "type": "message",
+              "url": "https://app.example.test/webhooks/telegram",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:12:03.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/kiotviet": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_kiotviet",
+              "vendor": "kiotviet",
+              "shop": "tiem-mau",
+              "type": "order.update",
+              "url": "https://app.example.test/webhooks/kiotviet",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:16:12.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/haravan": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_haravan",
+              "vendor": "haravan",
+              "shop": "tiem-mau",
+              "type": "orders/create",
+              "url": "https://app.example.test/webhooks/haravan",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:14:52.000Z",
+                  "status": null,
+                  "durationMs": 4,
+                  "failure": "connection",
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:29:52.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 2
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/sapo": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_sapo",
+              "vendor": "sapo",
+              "shop": "tiem-mau",
+              "type": "orders/paid",
+              "url": "https://app.example.test/webhooks/sapo",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T02:31:44.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/agoda": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_agoda",
+              "vendor": "agoda",
+              "shop": "tiem-mau",
+              "type": "booking.created",
+              "url": "https://app.example.test/webhooks/agoda",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T01:12:30.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/expedia": [
+        [
+          "deliveries",
+          []
+        ]
+      ],
+      "GET /_sim/state/misa": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_misa",
+              "vendor": "misa",
+              "shop": "tiem-mau",
+              "type": "invoice.issued",
+              "url": "https://app.example.test/webhooks/misa",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T01:58:20.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/booking": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_booking",
+              "vendor": "booking",
+              "shop": "tiem-mau",
+              "type": "reservation",
+              "url": "https://app.example.test/webhooks/booking",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T02:55:48.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/dynamics365": [
+        [
+          "deliveries",
+          []
+        ]
+      ],
+      "GET /_sim/state/trip": [
+        [
+          "deliveries",
+          [
+            {
+              "id": "dlv_demo_trip",
+              "vendor": "trip",
+              "shop": "tiem-mau",
+              "type": "order.paid",
+              "url": "https://app.example.test/webhooks/trip",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T00:47:05.000Z",
+                  "status": 200,
+                  "durationMs": 180,
+                  "failure": null,
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ],
+      "GET /_sim/state/traveloka": [
+        [
+          "deliveries",
+          []
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "first-visit": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [],
+        "last": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/zalo": [
+        [
+          "deliveries",
+          []
+        ]
+      ],
+      "GET /_sim/vendors": [
+        [
+          "4.webhookUrl",
+          ""
+        ]
+      ]
+    }
+  },
+  "loading": {
+    "mock": {
+      "GET /_sim/vendors": "hang"
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "server-down": {
+    "mock": {
+      "GET /_sim/vendors": {
+        "$status": 500
+      }
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  }
+}

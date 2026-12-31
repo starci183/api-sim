@@ -3,6 +3,7 @@ import type { DynamicsStateData } from "./desk-dynamics365"
 import type { BookingStateData } from "./desk-booking"
 import type { TravelokaDeskData } from "./desk-traveloka"
 import type { TripDeskData } from "./desk-trip"
+import type { ExpediaDeskData } from "./desk-expedia"
 import type { MisaStateData } from "./desk-misa"
 import type { KiotVietStateData, KiotVietWords } from "./desk-kiotviet"
 import type { HaravanStateData } from "./desk-haravan"
@@ -72,6 +73,7 @@ export interface DeskData {
         | BookingDeskState
         | TripDeskState
         | TravelokaDeskState
+        | ExpediaDeskState
         | MisaDeskState
         | KiotVietDeskState
         | HaravanDeskState
@@ -124,6 +126,12 @@ export interface TripDeskState {
 export interface TravelokaDeskState {
     readonly vendor: "traveloka"
     readonly data: TravelokaDeskData
+}
+
+/** The property at Expedia. */
+export interface ExpediaDeskState {
+    readonly vendor: "expedia"
+    readonly data: ExpediaDeskData
 }
 
 /** The parsed books of MISA AMIS, and the words its own app shows, the same in every language. */

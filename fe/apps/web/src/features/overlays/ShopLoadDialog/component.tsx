@@ -39,29 +39,37 @@ export type ShopLoadDialogBaseProps = {
     readonly on: ShopLoadDialogActions
 }
 
-const Result = ({ props }: Pick<ShopLoadDialogBaseProps, "props">): ReactElement | null => {
+type ResultProps = Pick<ShopLoadDialogBaseProps, "props">
+
+/** What the check of the chosen file says. */
+const Verdict = ({ props }: ResultProps): ReactElement | null => {
     if (props.summary === "") return null
     return (
-        <Stack gap="section">
+        <Stack gap="row">
             {props.chosen === "" ? null : (
                 <Text role="caption" tone="muted">
                     {props.chosen}
                 </Text>
             )}
             <Alert tone={props.isGood ? "informative" : "negative"} title={props.summary} />
-            {props.problems.length === 0 ? null : (
-                <Section
-                    kind="list"
-                    ariaLabel={props.title}
-                    items={props.problems.map((each) => ({
-                        id: each.id,
-                        title: each.title,
-                        description: each.place,
-                    }))}
-                    empty={null}
-                />
-            )}
         </Stack>
+    )
+}
+
+/** What is wrong with the file, row by row. */
+const Problems = ({ props }: ResultProps): ReactElement | null => {
+    if (props.summary === "" || props.problems.length === 0) return null
+    return (
+        <Section
+            kind="list"
+            ariaLabel={props.title}
+            items={props.problems.map((each) => ({
+                id: each.id,
+                title: each.title,
+                description: each.place,
+            }))}
+            empty={null}
+        />
     )
 }
 
@@ -83,7 +91,8 @@ export const ShopLoadDialogBase = ({ props, on }: ShopLoadDialogBaseProps): Reac
                 isLoading={props.isPending}
                 onFilesChange={([file]) => (file === undefined ? undefined : on.pick(file))}
             />
-            <Result props={props} />
+            <Verdict props={props} />
+            <Problems props={props} />
             {props.isGood ? (
                 <Button variant="danger" isPending={props.isPending} onPress={on.load}>
                     {props.load}

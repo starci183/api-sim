@@ -1,8 +1,7 @@
-import { EmptyNotice, Section } from "@starci/grammar/common"
+import { Section, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import type { DataSlot, RegisteredHook, SlotLabels } from "@/modules/types"
-import { NARROW_CLASS_NAME } from "./classNames"
 
 /** The words around the registrations. */
 export interface VendorHooksWords {
@@ -13,10 +12,15 @@ export interface VendorHooksWords {
     readonly stopped: string
 }
 
+/** The registrations. */
+interface HookList {
+    readonly list: ReadonlyArray<RegisteredHook>
+}
+
 /** What the block draws. */
 export interface VendorHooksView {
     readonly words: VendorHooksWords
-    readonly hooks: DataSlot<ReadonlyArray<RegisteredHook>>
+    readonly hooks: DataSlot<HookList>
     readonly labels: SlotLabels
 }
 
@@ -31,17 +35,17 @@ export type VendorHooksBaseProps = {
     readonly on: VendorHooksActions
 }
 
-const PLACEHOLDER: ReadonlyArray<RegisteredHook> = [
-    { id: "bone", type: "x".repeat(14), url: "x".repeat(32), isActive: true },
-]
+const PLACEHOLDER: HookList = {
+    list: [{ id: "bone", type: "x".repeat(14), url: "x".repeat(32), isActive: true }],
+}
 
 type ListProps = { readonly hooks: ReadonlyArray<RegisteredHook>; readonly words: VendorHooksWords }
 
 const List = ({ hooks, words }: ListProps): ReactElement => {
     if (hooks.length === 0) {
         return (
-            <Section title={words.title}>
-                <EmptyNotice frame="card" message={words.none} description={words.noneHint} />
+            <Section title={words.title} caption={words.noneHint}>
+                <Text tone="muted">{words.none}</Text>
             </Section>
         )
     }
@@ -66,15 +70,13 @@ const List = ({ hooks, words }: ListProps): ReactElement => {
 }
 
 const VendorHooksView = ({ props, on }: VendorHooksBaseProps): ReactElement => (
-    <div className={NARROW_CLASS_NAME}>
-        <SlotView
-            slot={props.hooks}
-            placeholder={PLACEHOLDER}
-            labels={props.labels}
-            onRetry={on.retry}
-            render={(hooks) => <List hooks={hooks} words={props.words} />}
-        />
-    </div>
+    <SlotView
+        slot={props.hooks}
+        placeholder={PLACEHOLDER}
+        labels={props.labels}
+        onRetry={on.retry}
+        render={({ list }) => <List hooks={list} words={props.words} />}
+    />
 )
 
 /** The addresses the app registered, and whether the vendor still sends to each. */

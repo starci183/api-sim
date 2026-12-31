@@ -4,6 +4,11 @@ at: /auth/signin
 purpose: Account holders sign in with Google or an email address and password.
 questions: ["Which password should I use?"]
 parts:
+  head:
+    title: Title and what the tool is
+    component: Heading
+    pick: none
+    why: The card stands alone, so it names the task and the tool
   google:
     title: Continue with Google
     actions: [Continue with Google]
@@ -31,7 +36,7 @@ parts:
 shapes:
   asking:
     title: Awaiting input
-    has: [google, form, door]
+    has: [head, google, form, door]
     loading: false
     covers:
       [
@@ -43,7 +48,7 @@ shapes:
       ]
   refused:
     title: Unable to sign in
-    has: [problem, google, form, door]
+    has: [head, problem, google, form, door]
     loading: false
     covers: [invalid credentials, Google sign-in failed, too many attempts, server unreachable]
 considered:

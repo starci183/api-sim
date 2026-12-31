@@ -1,7 +1,6 @@
 export { setupRowId, type SetupWords, appGroup, bankGroup } from "./rows"
 export {
-    choicesOfTarget,
-    isTargetRemovable,
+    BANK_CHOICES,
     NO_SETUP_VALUES,
     targetOfRow,
     titleOfTarget,
@@ -9,8 +8,9 @@ export {
     type SetupValues,
     banksWith,
     profileValueToSend,
-    ownRuleOf,
 } from "./editor"
+export { typedFault } from "./fault"
+export { tabOf, webhookStateOf } from "./tab"
 export { connectionOf } from "./connection"
 export { declaredGroups, profileGroups } from "./account"
 export { pictureSentence } from "./refusal"

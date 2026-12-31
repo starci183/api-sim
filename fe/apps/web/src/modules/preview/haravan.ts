@@ -10,7 +10,7 @@ export const readHaravanPreview = async (): Promise<PreviewFilling> => {
     return {
         vendor: "haravan",
         screens: null,
-        desk: { jobs: ["web-order", "pos-sale", "customer"], asideJobs: ["web-order"], skin: "window" },
+        desk: { asideJobs: ["web-order"], skin: "window" },
         quick: [],
         calls: [
             { method: "GET", path: orders, label: calls("orders") },

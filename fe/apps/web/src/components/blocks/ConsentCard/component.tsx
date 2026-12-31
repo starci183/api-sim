@@ -1,4 +1,4 @@
-import { Button, Heading, Page, Section, Stack, SurfaceCard, Text, type ListRowData } from "@starci/grammar/common"
+import { Button, Heading, Section, Stack, SurfaceCard, Text, type ListRowData } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ConsentButtons, type ConsentButtonsWords } from "@/components/composites/ConsentButtons"
 import { ConsentTicks, type ConsentOption, type ConsentTicksWords } from "@/components/composites/ConsentTicks"
@@ -9,14 +9,12 @@ import {
     type ProfileDialogForm,
     type ProfileDialogWords,
 } from "@/components/composites/ProfileDialog"
-import { SiteBrand } from "@/components/composites/SiteBrand"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
 import type { ConsentVendorId } from "@/modules/types"
 
 /** The words of the card. */
 export interface ConsentCardWords
     extends ProfileDialogWords, ConsentTicksWords, ConsentButtonsWords, ConsentNoticeWords {
-    readonly brand: string
     readonly eyebrow: string
     readonly question: string
     readonly questionPick: string
@@ -228,37 +226,34 @@ const titleOf = ({ shape, props }: ConsentCardBaseProps): string => {
 
 /** The permission card of every vendor: who asks, who answers, what they hand over, and the answer. */
 export const ConsentCardBase = (props: ConsentCardBaseProps): ReactElement => (
-    <Page measure="narrow">
-        <Stack gap="row" align="center">
-            <SiteBrand name={props.props.words.brand} />
-            <SurfaceCard measure="narrow" ariaLabel={props.props.words.eyebrow}>
-                <Stack gap="section">
-                    <Stack gap="inline">
-                        <Text
-                            role="caption"
-                            tone="muted"
-                            startContent={<VendorLogo vendor={props.props.vendor} size={16} />}
-                        >
-                            {props.props.words.eyebrow}
-                        </Text>
-                        <Heading level={1} isLoading={props.props.isLoading}>
-                            {titleOf(props)}
-                        </Heading>
-                    </Stack>
-                    <Body shape={props.shape} props={props.props} on={props.on} />
+    <>
+        <SurfaceCard measure="formCompact" ariaLabel={props.props.words.eyebrow}>
+            <Stack gap="section">
+                <Stack gap="inline">
+                    <Text
+                        role="caption"
+                        tone="muted"
+                        startContent={<VendorLogo vendor={props.props.vendor} size={16} />}
+                    >
+                        {props.props.words.eyebrow}
+                    </Text>
+                    <Heading level={1} isLoading={props.props.isLoading}>
+                        {titleOf(props)}
+                    </Heading>
                 </Stack>
-            </SurfaceCard>
-            <ProfileDialog
-                form={props.props.form}
-                words={props.props.words}
-                colorOptions={props.props.colorOptions}
-                isPending={props.props.isPending}
-                isPhone={props.props.isPhone}
-                problem={props.props.problem}
-                onChange={props.on.change}
-                onSave={props.on.save}
-                onClose={props.on.close}
-            />
-        </Stack>
-    </Page>
+                <Body shape={props.shape} props={props.props} on={props.on} />
+            </Stack>
+        </SurfaceCard>
+        <ProfileDialog
+            form={props.props.form}
+            words={props.props.words}
+            colorOptions={props.props.colorOptions}
+            isPending={props.props.isPending}
+            isPhone={props.props.isPhone}
+            problem={props.props.problem}
+            onChange={props.on.change}
+            onSave={props.on.save}
+            onClose={props.on.close}
+        />
+    </>
 )

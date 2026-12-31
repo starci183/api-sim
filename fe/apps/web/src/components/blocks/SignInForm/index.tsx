@@ -28,6 +28,7 @@ const sendAgain = (): void => {
 export const SignInForm = (props: SignInFormProps): ReactElement => {
     const t = useTranslations("app.signIn")
     const entry = useTranslations("app.entry")
+    const lead = useTranslations("app.landing")("title")
     const session = useSession()
     const doors = useEntryDoors(props.next)
     const { failure, pending, signIn, reject } = useSignIn()
@@ -48,6 +49,7 @@ export const SignInForm = (props: SignInFormProps): ReactElement => {
             props={{
                 card: {
                     title: t("title"),
+                    lead,
                     google:
                         doors.google === "off"
                             ? undefined

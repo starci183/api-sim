@@ -1,0 +1,4050 @@
+[
+  {
+    "id": "zalo-order",
+    "vendor": "zalo",
+    "vendors": [
+      "zalo"
+    ],
+    "title": {
+      "vi": "Asks about stock, then orders",
+      "en": "Asks about stock, then orders"
+    },
+    "summary": {
+      "vi": "A customer asks whether a size is in stock, the app replies, the customer orders one and waits for the payment details.",
+      "en": "A customer asks whether a size is in stock, the app replies, the customer orders one and waits for the payment details."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer asks for size M",
+          "en": "The customer asks for size M"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app replies to the customer",
+          "en": "The app replies to the customer"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders one",
+          "en": "The customer orders one"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app sends the order details",
+          "en": "The app sends the order details"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer promises to pay",
+          "en": "The customer promises to pay"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zalo-photo",
+    "vendor": "zalo",
+    "vendors": [
+      "zalo"
+    ],
+    "title": {
+      "vi": "Sends a photo to ask for a style",
+      "en": "Sends a photo to ask for a style"
+    },
+    "summary": {
+      "vi": "A customer writes a line, sends a photo and then gives their measurements. See whether the app can read a message with a picture.",
+      "en": "A customer writes a line, sends a photo and then gives their measurements. See whether the app can read a message with a picture."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer looks for a style",
+          "en": "The customer looks for a style"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer sends a photo",
+          "en": "The customer sends a photo"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the photo",
+          "en": "The app receives the photo"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app replies to the customer",
+          "en": "The app replies to the customer"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer gives their measurements",
+          "en": "The customer gives their measurements"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app suggests a size",
+          "en": "The app suggests a size"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zalo-follow",
+    "vendor": "zalo",
+    "vendors": [
+      "zalo"
+    ],
+    "title": {
+      "vi": "Follows the account and is greeted",
+      "en": "Follows the account and is greeted"
+    },
+    "summary": {
+      "vi": "Somebody has just followed the shop's Zalo account. The app greets them and they ask what is new.",
+      "en": "Somebody has just followed the shop's Zalo account. The app greets them and they ask what is new."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer does not follow the shop yet",
+          "en": "The customer does not follow the shop yet"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer follows the shop",
+          "en": "The customer follows the shop"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app learns of the new follower",
+          "en": "The app learns of the new follower"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app sends a greeting",
+          "en": "The app sends a greeting"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer asks what is new",
+          "en": "The customer asks what is new"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app replies to the customer",
+          "en": "The app replies to the customer"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zalo-after-hours",
+    "vendor": "zalo",
+    "vendors": [
+      "zalo"
+    ],
+    "title": {
+      "vi": "Writes when the shop is closed",
+      "en": "Writes when the shop is closed"
+    },
+    "summary": {
+      "vi": "A customer writes late at night and wants to exchange something. See whether the app has an after-hours reply. The clock is not moved: the app sees the present time.",
+      "en": "A customer writes late at night and wants to exchange something. See whether the app has an after-hours reply. The clock is not moved: the app sees the present time."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer writes late at night",
+          "en": "The customer writes late at night"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app says that the shop is closed",
+          "en": "The app says that the shop is closed"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer leaves the order code",
+          "en": "The customer leaves the order code"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sepay-paid",
+    "vendor": "sepay",
+    "vendors": [
+      "sepay"
+    ],
+    "title": {
+      "vi": "Scans the code and pays in full",
+      "en": "Scans the code and pays in full"
+    },
+    "summary": {
+      "vi": "A customer scans the code of order DH1042 and transfers exactly 350,000 VND. The app has to match the order.",
+      "en": "A customer scans the code of order DH1042 and transfers exactly 350,000 VND. The app has to match the order."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers 350,000 VND for DH1042",
+          "en": "The customer transfers 350,000 VND for DH1042"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the money",
+          "en": "The app is told of the money"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sepay-short",
+    "vendor": "sepay",
+    "vendors": [
+      "sepay"
+    ],
+    "title": {
+      "vi": "Pays too little, then the rest",
+      "en": "Pays too little, then the rest"
+    },
+    "summary": {
+      "vi": "Order DH1043 costs 350,000 VND; the customer transfers 300,000 and later 50,000 more. The app has to add up both.",
+      "en": "Order DH1043 costs 350,000 VND; the customer transfers 300,000 and later 50,000 more. The app has to add up both."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers only 300,000 VND",
+          "en": "The customer transfers only 300,000 VND"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the money",
+          "en": "The app is told of the money"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "sepay",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers 50,000 VND more",
+          "en": "The customer transfers 50,000 VND more"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the money",
+          "en": "The app is told of the money"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sepay-twice",
+    "vendor": "sepay",
+    "vendors": [
+      "sepay"
+    ],
+    "title": {
+      "vi": "Pays twice by mistake",
+      "en": "Pays twice by mistake"
+    },
+    "summary": {
+      "vi": "Two transfers of the same amount for DH1044, each with an id of its own. The app has to see an overpayment and not drop the second one.",
+      "en": "Two transfers of the same amount for DH1044, each with an id of its own. The app has to see an overpayment and not drop the second one."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers 350,000 VND",
+          "en": "The customer transfers 350,000 VND"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the money",
+          "en": "The app is told of the money"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "sepay",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer thinks it failed and pays again",
+          "en": "The customer thinks it failed and pays again"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the money",
+          "en": "The app is told of the money"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sepay-no-code",
+    "vendor": "sepay",
+    "vendors": [
+      "sepay"
+    ],
+    "title": {
+      "vi": "Leaves out the order code",
+      "en": "Leaves out the order code"
+    },
+    "summary": {
+      "vi": "The customer pays in full but forgets the order code, so SePay reports no payment code. The app has to leave the match to a person.",
+      "en": "The customer pays in full but forgets the order code, so SePay reports no payment code. The app has to leave the match to a person."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers 350,000 VND without the code",
+          "en": "The customer transfers 350,000 VND without the code"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the money",
+          "en": "The app is told of the money"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sepay-resent",
+    "vendor": "sepay",
+    "vendors": [
+      "sepay"
+    ],
+    "title": {
+      "vi": "The app fails and SePay sends again",
+      "en": "The app fails and SePay sends again"
+    },
+    "summary": {
+      "vi": "You let the app answer 500 when the money comes in, then let it work again. While the story plays, sending again on an error is on and sixty times faster; afterwards your setting is back.",
+      "en": "You let the app answer 500 when the money comes in, then let it work again. While the story plays, sending again on an error is on and sixty times faster; afterwards your setting is back."
+    },
+    "steps": [
+      {
+        "kind": "wait",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "Let your app answer 500, or stop it",
+          "en": "Let your app answer 500, or stop it"
+        }
+      },
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers 350,000 VND for DH1045",
+          "en": "The customer transfers 350,000 VND for DH1045"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app does not take the notice",
+          "en": "The app does not take the notice"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "Let your app work again",
+          "en": "Let your app work again"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "SePay sends again and the app takes it",
+          "en": "SePay sends again and the app takes it"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sepay-reread",
+    "vendor": "sepay",
+    "vendors": [
+      "sepay"
+    ],
+    "title": {
+      "vi": "The app missed the notice and reads it from API v2",
+      "en": "The app missed the notice and reads it from API v2"
+    },
+    "summary": {
+      "vi": "The money comes in while the app is failing. Back again, the app reads the transaction list of API v2, where the transfer says its webhook did not succeed.",
+      "en": "The money comes in while the app is failing. Back again, the app reads the transaction list of API v2, where the transfer says its webhook did not succeed."
+    },
+    "steps": [
+      {
+        "kind": "wait",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "Let your app answer 500, or stop it",
+          "en": "Let your app answer 500, or stop it"
+        }
+      },
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers 350,000 VND for DH1046",
+          "en": "The customer transfers 350,000 VND for DH1046"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app does not take the notice",
+          "en": "The app does not take the notice"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "Let your app work again",
+          "en": "Let your app work again"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app reads the transfer from API v2",
+          "en": "The app reads the transfer from API v2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "meta-comment",
+    "vendor": "meta",
+    "vendors": [
+      "meta"
+    ],
+    "title": {
+      "vi": "Comments on a post, then a private chat",
+      "en": "Comments on a post, then a private chat"
+    },
+    "summary": {
+      "vi": "A customer asks for the price under a post. The app writes to them privately on Messenger and they go on to ask about delivery.",
+      "en": "A customer asks for the price under a post. The app writes to them privately on Messenger and they go on to ask about delivery."
+    },
+    "steps": [
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "facebook",
+        "title": {
+          "vi": "The customer asks for the price in a comment",
+          "en": "The customer asks for the price in a comment"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the comment",
+          "en": "The app receives the comment"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "messenger",
+        "title": {
+          "vi": "The app writes to the customer privately",
+          "en": "The app writes to the customer privately"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "messenger",
+        "title": {
+          "vi": "The customer asks on in Messenger",
+          "en": "The customer asks on in Messenger"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "messenger",
+        "title": {
+          "vi": "The app answers about delivery",
+          "en": "The app answers about delivery"
+        }
+      }
+    ]
+  },
+  {
+    "id": "meta-instagram",
+    "vendor": "meta",
+    "vendors": [
+      "meta"
+    ],
+    "title": {
+      "vi": "Asks for the price on Instagram",
+      "en": "Asks for the price on Instagram"
+    },
+    "summary": {
+      "vi": "A customer messages the shop's Instagram account about a dress, the app quotes the price and the customer asks to have it kept.",
+      "en": "A customer messages the shop's Instagram account about a dress, the app quotes the price and the customer asks to have it kept."
+    },
+    "steps": [
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "instagram",
+        "title": {
+          "vi": "The customer asks the price of a dress",
+          "en": "The customer asks the price of a dress"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "instagram",
+        "title": {
+          "vi": "The app quotes the price",
+          "en": "The app quotes the price"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "instagram",
+        "title": {
+          "vi": "The customer asks to have it kept",
+          "en": "The customer asks to have it kept"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "instagram",
+        "title": {
+          "vi": "The app confirms",
+          "en": "The app confirms"
+        }
+      }
+    ]
+  },
+  {
+    "id": "meta-complaint",
+    "vendor": "meta",
+    "vendors": [
+      "meta"
+    ],
+    "title": {
+      "vi": "Complains, is answered, then rewrites",
+      "en": "Complains, is answered, then rewrites"
+    },
+    "summary": {
+      "vi": "A customer complains about a late delivery under a post. The app answers in public, the customer calms down and edits the comment.",
+      "en": "A customer complains about a late delivery under a post. The app answers in public, the customer calms down and edits the comment."
+    },
+    "steps": [
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "facebook",
+        "title": {
+          "vi": "The customer complains under a post",
+          "en": "The customer complains under a post"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the complaint",
+          "en": "The app receives the complaint"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "facebook",
+        "title": {
+          "vi": "The app answers under the comment",
+          "en": "The app answers under the comment"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "facebook",
+        "title": {
+          "vi": "The customer edits the comment",
+          "en": "The customer edits the comment"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app learns that the comment changed",
+          "en": "The app learns that the comment changed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "telegram-booking",
+    "vendor": "telegram",
+    "vendors": [
+      "telegram"
+    ],
+    "title": {
+      "vi": "Opens the bot and books a visit",
+      "en": "Opens the bot and books a visit"
+    },
+    "summary": {
+      "vi": "A customer presses Start, the bot greets them, and they book a fitting for Saturday afternoon.",
+      "en": "A customer presses Start, the bot greets them, and they book a fitting for Saturday afternoon."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer presses Start",
+          "en": "The customer presses Start"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app receives /start",
+          "en": "The app receives /start"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The bot greets the customer",
+          "en": "The bot greets the customer"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "telegram",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer asks for a time",
+          "en": "The customer asks for a time"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The bot asks how many people",
+          "en": "The bot asks how many people"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "telegram",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer answers",
+          "en": "The customer answers"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The bot confirms",
+          "en": "The bot confirms"
+        }
+      }
+    ]
+  },
+  {
+    "id": "telegram-buttons",
+    "vendor": "telegram",
+    "vendors": [
+      "telegram"
+    ],
+    "title": {
+      "vi": "Presses a button in a message",
+      "en": "Presses a button in a message"
+    },
+    "summary": {
+      "vi": "A customer asks about an order and the bot sends a message with buttons. They press one, and the app has to answer the press or the button keeps spinning.",
+      "en": "A customer asks about an order and the bot sends a message with buttons. They press one, and the app has to answer the press or the button keeps spinning."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer asks about an order",
+          "en": "The customer asks about an order"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The bot sends a message with buttons",
+          "en": "The bot sends a message with buttons"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "telegram",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer presses the first button",
+          "en": "The customer presses the first button"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the press",
+          "en": "The app receives the press"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the press",
+          "en": "The app answers the press"
+        }
+      }
+    ]
+  },
+  {
+    "id": "telegram-block",
+    "vendor": "telegram",
+    "vendors": [
+      "telegram"
+    ],
+    "title": {
+      "vi": "Blocks the bot, then comes back",
+      "en": "Blocks the bot, then comes back"
+    },
+    "summary": {
+      "vi": "A customer blocks the bot, and the app has to know so that it stops writing. Later they unblock it and write again.",
+      "en": "A customer blocks the bot, and the app has to know so that it stops writing. Later they unblock it and write again."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer opens the bot",
+          "en": "The customer opens the bot"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "telegram",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer blocks the bot",
+          "en": "The customer blocks the bot"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app learns that it is blocked",
+          "en": "The app learns that it is blocked"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "telegram",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer unblocks the bot",
+          "en": "The customer unblocks the bot"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app learns that the customer is back",
+          "en": "The app learns that the customer is back"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "telegram",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The customer writes again",
+          "en": "The customer writes again"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "telegram",
+        "screen": null,
+        "title": {
+          "vi": "The bot replies",
+          "en": "The bot replies"
+        }
+      }
+    ]
+  },
+  {
+    "id": "google-praise",
+    "vendor": "google",
+    "vendors": [
+      "google"
+    ],
+    "title": {
+      "vi": "Praises with 5 stars",
+      "en": "Praises with 5 stars"
+    },
+    "summary": {
+      "vi": "A customer leaves 5 stars and kind words. Google sends no webhook: the app has to read the list of reviews by itself and reply.",
+      "en": "A customer leaves 5 stars and kind words. Google sends no webhook: the app has to read the list of reviews by itself and reply."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The customer writes a 5-star review",
+          "en": "The customer writes a 5-star review"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The app reads the review and replies, within 2 minutes",
+          "en": "The app reads the review and replies, within 2 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "id": "google-complaint",
+    "vendor": "google",
+    "vendors": [
+      "google"
+    ],
+    "title": {
+      "vi": "Gives 1 star, then changes it to 4",
+      "en": "Gives 1 star, then changes it to 4"
+    },
+    "summary": {
+      "vi": "A customer is angry about a long wait. The app replies with an apology and the customer changes that same review to 4 stars.",
+      "en": "A customer is angry about a long wait. The app replies with an apology and the customer changes that same review to 4 stars."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The customer writes a 1-star review",
+          "en": "The customer writes a 1-star review"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The app reads the review and replies, within 2 minutes",
+          "en": "The app reads the review and replies, within 2 minutes"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "google",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The customer changes it to 4 stars",
+          "en": "The customer changes it to 4 stars"
+        }
+      }
+    ]
+  },
+  {
+    "id": "google-stars",
+    "vendor": "google",
+    "vendors": [
+      "google"
+    ],
+    "title": {
+      "vi": "Leaves 3 stars without a word",
+      "en": "Leaves 3 stars without a word"
+    },
+    "summary": {
+      "vi": "For a review of stars only the API answers no comment at all. See whether the app copes and asks the customer how it went.",
+      "en": "For a review of stars only the API answers no comment at all. See whether the app copes and asks the customer how it went."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The customer gives 3 stars and no words",
+          "en": "The customer gives 3 stars and no words"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The app reads the review and replies, within 2 minutes",
+          "en": "The app reads the review and replies, within 2 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tiktok-published",
+    "vendor": "tiktok",
+    "vendors": [
+      "tiktok"
+    ],
+    "title": {
+      "vi": "Publishes a video and TikTok finishes it",
+      "en": "Publishes a video and TikTok finishes it"
+    },
+    "summary": {
+      "vi": "The app sends a video, TikTok processes it and reports that it is published. It then stands on the account's page.",
+      "en": "The app sends a video, TikTok processes it and reports that it is published. It then stands on the account's page."
+    },
+    "steps": [
+      {
+        "kind": "expect",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "Publish a video from your app, within 2 minutes",
+          "en": "Publish a video from your app, within 2 minutes"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "TikTok finishes the video",
+          "en": "TikTok finishes the video"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "The app learns that the video is published",
+          "en": "The app learns that the video is published"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tiktok-rejected",
+    "vendor": "tiktok",
+    "vendors": [
+      "tiktok"
+    ],
+    "title": {
+      "vi": "Publishes a video and TikTok refuses it",
+      "en": "Publishes a video and TikTok refuses it"
+    },
+    "summary": {
+      "vi": "TikTok reports a wrong file format. The app has to tell the author why instead of showing it as processing for ever.",
+      "en": "TikTok reports a wrong file format. The app has to tell the author why instead of showing it as processing for ever."
+    },
+    "steps": [
+      {
+        "kind": "expect",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "Publish a video from your app, within 2 minutes",
+          "en": "Publish a video from your app, within 2 minutes"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "TikTok refuses it: wrong file format",
+          "en": "TikTok refuses it: wrong file format"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "The app learns that the video was refused",
+          "en": "The app learns that the video was refused"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tiktok-revoked",
+    "vendor": "tiktok",
+    "vendors": [
+      "tiktok"
+    ],
+    "title": {
+      "vi": "The account owner removes the app",
+      "en": "The account owner removes the app"
+    },
+    "summary": {
+      "vi": "The owner removes the app's permission inside TikTok. The app has to stop publishing and ask to connect again. Needs an account that is connected.",
+      "en": "The owner removes the app's permission inside TikTok. The app has to stop publishing and ask to connect again. Needs an account that is connected."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "The owner removes the app",
+          "en": "The owner removes the app"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "tiktok",
+        "screen": null,
+        "title": {
+          "vi": "The app learns that it was removed",
+          "en": "The app learns that it was removed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "misa-booked",
+    "vendor": "misa",
+    "vendors": [
+      "misa"
+    ],
+    "title": {
+      "vi": "A sale is booked",
+      "en": "A sale is booked"
+    },
+    "summary": {
+      "vi": "The app sends a sales voucher, MISA calls back to say it took it, then the accountant books it. Asking for the status, the app sees the voucher number.",
+      "en": "The app sends a sales voucher, MISA calls back to say it took it, then the accountant books it. Asking for the status, the app sees the voucher number."
+    },
+    "steps": [
+      {
+        "kind": "expect",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "The app asks for a voucher",
+          "en": "The app asks for a voucher"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "MISA calls back: the request is taken",
+          "en": "MISA calls back: the request is taken"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "misa",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "The accountant books the voucher",
+          "en": "The accountant books the voucher"
+        }
+      }
+    ]
+  },
+  {
+    "id": "misa-refused",
+    "vendor": "misa",
+    "vendors": [
+      "misa"
+    ],
+    "title": {
+      "vi": "A voucher is refused with its reason",
+      "en": "A voucher is refused with its reason"
+    },
+    "summary": {
+      "vi": "The next request of the app fails. MISA calls back with the reason; the app has to tell the seller.",
+      "en": "The next request of the app fails. MISA calls back with the reason; the app has to tell the seller."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "The next request will fail",
+          "en": "The next request will fail"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "The app asks for a voucher",
+          "en": "The app asks for a voucher"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "MISA calls back: it failed",
+          "en": "MISA calls back: it failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "misa-declined",
+    "vendor": "misa",
+    "vendors": [
+      "misa"
+    ],
+    "title": {
+      "vi": "The accountant cannot book it",
+      "en": "The accountant cannot book it"
+    },
+    "summary": {
+      "vi": "MISA takes the request, but the accountant reports a missing ledger account. No second callback comes: the app has to ask for the status.",
+      "en": "MISA takes the request, but the accountant reports a missing ledger account. No second callback comes: the app has to ask for the status."
+    },
+    "steps": [
+      {
+        "kind": "expect",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "The app asks for a voucher",
+          "en": "The app asks for a voucher"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "MISA calls back: the request is taken",
+          "en": "MISA calls back: the request is taken"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "misa",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "misa",
+        "screen": null,
+        "title": {
+          "vi": "The accountant refuses it",
+          "en": "The accountant refuses it"
+        }
+      }
+    ]
+  },
+  {
+    "id": "agoda-late-arrival",
+    "vendor": "agoda",
+    "vendors": [
+      "agoda"
+    ],
+    "title": {
+      "vi": "A guest arrives late",
+      "en": "A guest arrives late"
+    },
+    "summary": {
+      "vi": "A guest with a booking says they will be late. See whether the app gets the message and answers.",
+      "en": "A guest with a booking says they will be late. See whether the app gets the message and answers."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The guest says they arrive at 1 am",
+          "en": "The guest says they arrive at 1 am"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "agoda",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The guest says thanks",
+          "en": "The guest says thanks"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      }
+    ]
+  },
+  {
+    "id": "agoda-new-booking",
+    "vendor": "agoda",
+    "vendors": [
+      "agoda"
+    ],
+    "title": {
+      "vi": "A new booking, then a question",
+      "en": "A new booking, then a question"
+    },
+    "summary": {
+      "vi": "A guest books and then asks about check-in. With an address for booking notes the app hears of it at once.",
+      "en": "A guest books and then asks about check-in. With an address for booking notes the app hears of it at once."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The guest books two nights",
+          "en": "The guest books two nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the booking note",
+          "en": "The app receives the booking note"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "agoda",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The guest asks about check-in",
+          "en": "The guest asks about check-in"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "agoda-cancel",
+    "vendor": "agoda",
+    "vendors": [
+      "agoda"
+    ],
+    "title": {
+      "vi": "Cancels, then asks about the money",
+      "en": "Cancels, then asks about the money"
+    },
+    "summary": {
+      "vi": "A guest cancels and then asks about a refund. See whether the app notices the cancellation and answers.",
+      "en": "A guest cancels and then asks about a refund. See whether the app notices the cancellation and answers."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The guest books",
+          "en": "The guest books"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the booking note",
+          "en": "The app receives the booking note"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "agoda",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The guest cancels",
+          "en": "The guest cancels"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the booking note",
+          "en": "The app receives the booking note"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "agoda",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The guest asks about a refund",
+          "en": "The guest asks about a refund"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "agoda",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "expedia-late-arrival",
+    "vendor": "expedia",
+    "vendors": [
+      "expedia"
+    ],
+    "title": {
+      "vi": "A guest arrives late",
+      "en": "A guest arrives late"
+    },
+    "summary": {
+      "vi": "A guest with a booking says they will be late. See whether the app gets the message and answers.",
+      "en": "A guest with a booking says they will be late. See whether the app gets the message and answers."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The guest says they arrive at 1 am",
+          "en": "The guest says they arrive at 1 am"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "expedia",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The guest says thanks",
+          "en": "The guest says thanks"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      }
+    ]
+  },
+  {
+    "id": "expedia-new-booking",
+    "vendor": "expedia",
+    "vendors": [
+      "expedia"
+    ],
+    "title": {
+      "vi": "A new booking, then a question",
+      "en": "A new booking, then a question"
+    },
+    "summary": {
+      "vi": "A guest books and then asks about check-in. The app hears of the new reservation and confirms it.",
+      "en": "A guest books and then asks about check-in. The app hears of the new reservation and confirms it."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The guest books two nights",
+          "en": "The guest books two nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the booking note",
+          "en": "The app receives the booking note"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app confirms the reservation",
+          "en": "The app confirms the reservation"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "expedia",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The guest asks about check-in",
+          "en": "The guest asks about check-in"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "expedia-cancel",
+    "vendor": "expedia",
+    "vendors": [
+      "expedia"
+    ],
+    "title": {
+      "vi": "Cancels, then asks about the money",
+      "en": "Cancels, then asks about the money"
+    },
+    "summary": {
+      "vi": "A guest cancels and then asks about a refund. See whether the app notices the cancellation and answers.",
+      "en": "A guest cancels and then asks about a refund. See whether the app notices the cancellation and answers."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The guest books",
+          "en": "The guest books"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the booking note",
+          "en": "The app receives the booking note"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "expedia",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The guest cancels",
+          "en": "The guest cancels"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the booking note",
+          "en": "The app receives the booking note"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "expedia",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The guest asks about a refund",
+          "en": "The guest asks about a refund"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "expedia",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "booking-new",
+    "vendor": "booking",
+    "vendors": [
+      "booking"
+    ],
+    "title": {
+      "vi": "A new reservation",
+      "en": "A new reservation"
+    },
+    "summary": {
+      "vi": "Booking.com sends no notice of a reservation, so the app has to ask. Unacknowledged for 30 minutes, it goes to the property by e-mail.",
+      "en": "Booking.com sends no notice of a reservation, so the app has to ask. Unacknowledged for 30 minutes, it goes to the property by e-mail."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest books two nights",
+          "en": "The guest books two nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app fetches the reservation and acknowledges it",
+          "en": "The app fetches the reservation and acknowledges it"
+        }
+      }
+    ]
+  },
+  {
+    "id": "booking-dates",
+    "vendor": "booking",
+    "vendors": [
+      "booking"
+    ],
+    "title": {
+      "vi": "The guest changes the nights",
+      "en": "The guest changes the nights"
+    },
+    "summary": {
+      "vi": "A guest books two nights and makes it three. See whether the app fetches the change and acknowledges again.",
+      "en": "A guest books two nights and makes it three. See whether the app fetches the change and acknowledges again."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest books two nights",
+          "en": "The guest books two nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app fetches the reservation and acknowledges it",
+          "en": "The app fetches the reservation and acknowledges it"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "booking",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest makes it three nights",
+          "en": "The guest makes it three nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app fetches the change and acknowledges it",
+          "en": "The app fetches the change and acknowledges it"
+        }
+      }
+    ]
+  },
+  {
+    "id": "booking-cancel",
+    "vendor": "booking",
+    "vendors": [
+      "booking"
+    ],
+    "title": {
+      "vi": "The guest cancels",
+      "en": "The guest cancels"
+    },
+    "summary": {
+      "vi": "A guest books and then cancels. See whether the app notices that the reservation is cancelled.",
+      "en": "A guest books and then cancels. See whether the app notices that the reservation is cancelled."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest books two nights",
+          "en": "The guest books two nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app fetches the reservation and acknowledges it",
+          "en": "The app fetches the reservation and acknowledges it"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "booking",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest cancels the reservation",
+          "en": "The guest cancels the reservation"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app fetches the cancellation and acknowledges it",
+          "en": "The app fetches the cancellation and acknowledges it"
+        }
+      }
+    ]
+  },
+  {
+    "id": "booking-stay",
+    "vendor": "booking",
+    "vendors": [
+      "booking"
+    ],
+    "title": {
+      "vi": "A question, a stay, a review",
+      "en": "A question, a stay, a review"
+    },
+    "summary": {
+      "vi": "A guest asks about parking and later reviews the stay. See whether the app answers both.",
+      "en": "A guest asks about parking and later reviews the stay. See whether the app answers both."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest books two nights",
+          "en": "The guest books two nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app fetches the reservation and acknowledges it",
+          "en": "The app fetches the reservation and acknowledges it"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "booking",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest asks about parking",
+          "en": "The guest asks about parking"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the guest's message",
+          "en": "The app receives the guest's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "booking",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The guest leaves a review of 9",
+          "en": "The guest leaves a review of 9"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "The app replies to the review",
+          "en": "The app replies to the review"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "booking",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "booking",
+        "screen": null,
+        "title": {
+          "vi": "Booking.com approves the reply",
+          "en": "Booking.com approves the reply"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dynamics365-won",
+    "vendor": "dynamics365",
+    "vendors": [
+      "dynamics365"
+    ],
+    "title": {
+      "vi": "A new lead becomes a won deal",
+      "en": "A new lead becomes a won deal"
+    },
+    "summary": {
+      "vi": "A customer fills in the form, the app marks the contact made, the seller sends an offer and wins. See whether the app gets every change.",
+      "en": "A customer fills in the form, the app marks the contact made, the seller sends an offer and wins. See whether the app gets every change."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "A customer asks for a price on the web form",
+          "en": "A customer asks for a price on the web form"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app marks the lead as contacted",
+          "en": "The app marks the lead as contacted"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The seller qualifies the lead",
+          "en": "The seller qualifies the lead"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The seller sends the offer",
+          "en": "The seller sends the offer"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The seller wins the deal",
+          "en": "The seller wins the deal"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dynamics365-lost",
+    "vendor": "dynamics365",
+    "vendors": [
+      "dynamics365"
+    ],
+    "title": {
+      "vi": "A deal lost to a competitor",
+      "en": "A deal lost to a competitor"
+    },
+    "summary": {
+      "vi": "A customer asks for a price, the seller calls and opens an opportunity, but the customer buys elsewhere. See whether the app stops following up.",
+      "en": "A customer asks for a price, the seller calls and opens an opportunity, but the customer buys elsewhere. See whether the app stops following up."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "A customer asks for a price on the web form",
+          "en": "A customer asks for a price on the web form"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The seller has called the customer",
+          "en": "The seller has called the customer"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The seller qualifies the lead",
+          "en": "The seller qualifies the lead"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The customer buys elsewhere",
+          "en": "The customer buys elsewhere"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dynamics365-contact",
+    "vendor": "dynamics365",
+    "vendors": [
+      "dynamics365"
+    ],
+    "title": {
+      "vi": "A new phone number, synced by the app",
+      "en": "A new phone number, synced by the app"
+    },
+    "summary": {
+      "vi": "The seller changes a contact's phone number, the app updates that contact and then reads what has changed.",
+      "en": "The seller changes a contact's phone number, the app updates that contact and then reads what has changed."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The seller changes the phone number",
+          "en": "The seller changes the phone number"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the Dynamics webhook",
+          "en": "The app receives the Dynamics webhook"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app updates the contact",
+          "en": "The app updates the contact"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "dynamics365",
+        "screen": null,
+        "title": {
+          "vi": "The app reads the change through change tracking",
+          "en": "The app reads the change through change tracking"
+        }
+      }
+    ]
+  },
+  {
+    "id": "trip-book",
+    "vendor": "trip",
+    "vendors": [
+      "trip"
+    ],
+    "title": {
+      "vi": "Books, then asks to check in early",
+      "en": "Books, then asks to check in early"
+    },
+    "summary": {
+      "vi": "A guest books a Deluxe room for two nights, then asks for an early check-in. The app has to confirm the booking and answer the message.",
+      "en": "A guest books a Deluxe room for two nights, then asks for an early check-in. The app has to confirm the booking and answer the message."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "trip",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The guest asks to check in early",
+          "en": "The guest asks to check in early"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app gets the message",
+          "en": "The app gets the message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app answers the guest",
+          "en": "The app answers the guest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "trip-change-dates",
+    "vendor": "trip",
+    "vendors": [
+      "trip"
+    ],
+    "title": {
+      "vi": "Stays one night longer",
+      "en": "Stays one night longer"
+    },
+    "summary": {
+      "vi": "Two nights become three and the price is worked out again. The app has to change the same booking, not make a new one.",
+      "en": "Two nights become three and the price is worked out again. The app has to change the same booking, not make a new one."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "trip",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The guest changes to three nights",
+          "en": "The guest changes to three nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app changes the booking",
+          "en": "The app changes the booking"
+        }
+      }
+    ]
+  },
+  {
+    "id": "trip-cancel",
+    "vendor": "trip",
+    "vendors": [
+      "trip"
+    ],
+    "title": {
+      "vi": "Cancels the booking",
+      "en": "Cancels the booking"
+    },
+    "summary": {
+      "vi": "A guest books, then cancels. The app has to cancel that booking and put the room back on sale.",
+      "en": "A guest books, then cancels. The app has to cancel that booking and put the room back on sale."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "trip",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The guest cancels",
+          "en": "The guest cancels"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app cancels the booking",
+          "en": "The app cancels the booking"
+        }
+      }
+    ]
+  },
+  {
+    "id": "trip-resend",
+    "vendor": "trip",
+    "vendors": [
+      "trip"
+    ],
+    "title": {
+      "vi": "Trip.com sends the booking again",
+      "en": "Trip.com sends the booking again"
+    },
+    "summary": {
+      "vi": "The same booking arrives twice, as when Trip.com saw no answer. The app must not hold two rooms.",
+      "en": "The same booking arrives twice, as when Trip.com saw no answer. The app must not hold two rooms."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "trip",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "Trip.com sends that booking again",
+          "en": "Trip.com sends that booking again"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "trip",
+        "screen": null,
+        "title": {
+          "vi": "The app takes it without a second booking",
+          "en": "The app takes it without a second booking"
+        }
+      }
+    ]
+  },
+  {
+    "id": "traveloka-book",
+    "vendor": "traveloka",
+    "vendors": [
+      "traveloka"
+    ],
+    "title": {
+      "vi": "Looks at the room, then books",
+      "en": "Looks at the room, then books"
+    },
+    "summary": {
+      "vi": "Traveloka asks the hotel whether the room is free, then the guest books two nights. The app has to answer both.",
+      "en": "Traveloka asks the hotel whether the room is free, then the guest books two nights. The app has to answer both."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The guest looks at the room",
+          "en": "The guest looks at the room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app answers about the room",
+          "en": "The app answers about the room"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      }
+    ]
+  },
+  {
+    "id": "traveloka-change-dates",
+    "vendor": "traveloka",
+    "vendors": [
+      "traveloka"
+    ],
+    "title": {
+      "vi": "Stays one night longer",
+      "en": "Stays one night longer"
+    },
+    "summary": {
+      "vi": "Two nights become three. The app has to change the same booking, not make a new one.",
+      "en": "Two nights become three. The app has to change the same booking, not make a new one."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The guest changes to three nights",
+          "en": "The guest changes to three nights"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app changes the booking",
+          "en": "The app changes the booking"
+        }
+      }
+    ]
+  },
+  {
+    "id": "traveloka-cancel",
+    "vendor": "traveloka",
+    "vendors": [
+      "traveloka"
+    ],
+    "title": {
+      "vi": "Cancels the booking",
+      "en": "Cancels the booking"
+    },
+    "summary": {
+      "vi": "A guest books, then cancels. The app has to cancel that booking and put the room back on sale.",
+      "en": "A guest books, then cancels. The app has to cancel that booking and put the room back on sale."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The guest cancels",
+          "en": "The guest cancels"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app cancels the booking",
+          "en": "The app cancels the booking"
+        }
+      }
+    ]
+  },
+  {
+    "id": "traveloka-sold-out",
+    "vendor": "traveloka",
+    "vendors": [
+      "traveloka"
+    ],
+    "title": {
+      "vi": "The double room sells out",
+      "en": "The double room sells out"
+    },
+    "summary": {
+      "vi": "A guest books the last double room. The app has to tell Traveloka to stop selling it, then answer the next guest.",
+      "en": "A guest books the last double room. The app has to tell Traveloka to stop selling it, then answer the next guest."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The guest books a room",
+          "en": "The guest books a room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app takes the booking",
+          "en": "The app takes the booking"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app tells Traveloka the double room is sold out",
+          "en": "The app tells Traveloka the double room is sold out"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "Another guest asks about that room",
+          "en": "Another guest asks about that room"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "traveloka",
+        "screen": null,
+        "title": {
+          "vi": "The app answers that it is sold out",
+          "en": "The app answers that it is sold out"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kiotviet-order",
+    "vendor": "kiotviet",
+    "vendors": [
+      "kiotviet"
+    ],
+    "title": {
+      "vi": "A new order, then collected",
+      "en": "A new order, then collected"
+    },
+    "summary": {
+      "vi": "The staff takes an order and the customer collects and pays a little later. The app has to learn of the new order, then that it became an invoice.",
+      "en": "The staff takes an order and the customer collects and pays a little later. The app has to learn of the new order, then that it became an invoice."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The staff takes an order",
+          "en": "The staff takes an order"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the order",
+          "en": "The app is told of the order"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The customer collects and pays in cash",
+          "en": "The customer collects and pays in cash"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the invoice",
+          "en": "The app is told of the invoice"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kiotviet-low-stock",
+    "vendor": "kiotviet",
+    "vendors": [
+      "kiotviet"
+    ],
+    "title": {
+      "vi": "Stock runs low, then goods arrive",
+      "en": "Stock runs low, then goods arrive"
+    },
+    "summary": {
+      "vi": "A large sale leaves very little in stock, then the store receives more. The app has to update what is left both times.",
+      "en": "A large sale leaves very little in stock, then the store receives more. The app has to update what is left both times."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "A customer buys most of what is in stock",
+          "en": "A customer buys most of what is in stock"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the new stock",
+          "en": "The app is told of the new stock"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The store receives 30 more",
+          "en": "The store receives 30 more"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the new stock",
+          "en": "The app is told of the new stock"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kiotviet-cancelled",
+    "vendor": "kiotviet",
+    "vendors": [
+      "kiotviet"
+    ],
+    "title": {
+      "vi": "An invoice is cancelled",
+      "en": "An invoice is cancelled"
+    },
+    "summary": {
+      "vi": "The customer changes their mind right after the sale: the invoice is cancelled and the goods return. The app must not count it as revenue.",
+      "en": "The customer changes their mind right after the sale: the invoice is cancelled and the goods return. The app must not count it as revenue."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The cashier sells an item",
+          "en": "The cashier sells an item"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the invoice",
+          "en": "The app is told of the invoice"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The customer changes their mind and the invoice is cancelled",
+          "en": "The customer changes their mind and the invoice is cancelled"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the invoice",
+          "en": "The app is told of the invoice"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kiotviet-customer",
+    "vendor": "kiotviet",
+    "vendors": [
+      "kiotviet"
+    ],
+    "title": {
+      "vi": "A new customer",
+      "en": "A new customer"
+    },
+    "summary": {
+      "vi": "The staff adds a new customer and then a note. The app has to create the customer, then update the same one rather than make a second.",
+      "en": "The staff adds a new customer and then a note. The app has to create the customer, then update the same one rather than make a second."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The staff adds a customer",
+          "en": "The staff adds a customer"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the customer",
+          "en": "The app is told of the customer"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The staff notes that they like their tea less sweet",
+          "en": "The staff notes that they like their tea less sweet"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "kiotviet",
+        "screen": null,
+        "title": {
+          "vi": "The app is told of the customer",
+          "en": "The app is told of the customer"
+        }
+      }
+    ]
+  },
+  {
+    "id": "haravan-order",
+    "vendor": "haravan",
+    "vendors": [
+      "haravan"
+    ],
+    "title": {
+      "vi": "A new order",
+      "en": "A new order"
+    },
+    "summary": {
+      "vi": "A customer orders one item on the shop's web. See whether the app takes and records the order.",
+      "en": "A customer orders one item on the shop's web. See whether the app takes and records the order."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders on the web",
+          "en": "The customer orders on the web"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "haravan-sold-out",
+    "vendor": "haravan",
+    "vendors": [
+      "haravan"
+    ],
+    "title": {
+      "vi": "The last pieces are bought",
+      "en": "The last pieces are bought"
+    },
+    "summary": {
+      "vi": "A customer orders everything left of one variant. See whether the app knows it is sold out. Clear the data to play it again.",
+      "en": "A customer orders everything left of one variant. See whether the app knows it is sold out. Clear the data to play it again."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders all that is left",
+          "en": "The customer orders all that is left"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "haravan-cancel",
+    "vendor": "haravan",
+    "vendors": [
+      "haravan"
+    ],
+    "title": {
+      "vi": "The customer cancels",
+      "en": "The customer cancels"
+    },
+    "summary": {
+      "vi": "A customer orders, changes their mind and staff cancel the order. See whether the app cancels it too.",
+      "en": "A customer orders, changes their mind and staff cancel the order. See whether the app cancels it too."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders",
+          "en": "The customer orders"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "haravan",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "Staff cancel the order",
+          "en": "Staff cancel the order"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "haravan-refund",
+    "vendor": "haravan",
+    "vendors": [
+      "haravan"
+    ],
+    "title": {
+      "vi": "Paid, then refunded",
+      "en": "Paid, then refunded"
+    },
+    "summary": {
+      "vi": "An order is paid and the shop then gives the money back. See whether the app records both.",
+      "en": "An order is paid and the shop then gives the money back. See whether the app records both."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders",
+          "en": "The customer orders"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "haravan",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The money arrives",
+          "en": "The money arrives"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "haravan",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The shop refunds",
+          "en": "The shop refunds"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "haravan",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sapo-order",
+    "vendor": "sapo",
+    "vendors": [
+      "sapo"
+    ],
+    "title": {
+      "vi": "A new order, then its money",
+      "en": "A new order, then its money"
+    },
+    "summary": {
+      "vi": "A customer orders on the web and pays. See whether the app takes the order and marks it paid.",
+      "en": "A customer orders on the web and pays. See whether the app takes the order and marks it paid."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders on the web",
+          "en": "The customer orders on the web"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "sapo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The money arrives",
+          "en": "The money arrives"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sapo-refund",
+    "vendor": "sapo",
+    "vendors": [
+      "sapo"
+    ],
+    "title": {
+      "vi": "A counter sale, refunded",
+      "en": "A counter sale, refunded"
+    },
+    "summary": {
+      "vi": "A customer buys at the counter and returns it; the shop refunds. See whether the app records the refund.",
+      "en": "A customer buys at the counter and returns it; the shop refunds. See whether the app records the refund."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The customer buys at the counter",
+          "en": "The customer buys at the counter"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "sapo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The shop refunds",
+          "en": "The shop refunds"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sapo-outOfStock",
+    "vendor": "sapo",
+    "vendors": [
+      "sapo"
+    ],
+    "title": {
+      "vi": "Out of stock, the order is cancelled",
+      "en": "Out of stock, the order is cancelled"
+    },
+    "summary": {
+      "vi": "A customer orders but the shop has nothing to send, so it cancels. See whether the app cancels too.",
+      "en": "A customer orders but the shop has nothing to send, so it cancels. See whether the app cancels too."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders on the web",
+          "en": "The customer orders on the web"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "sapo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The shop cancels for want of stock",
+          "en": "The shop cancels for want of stock"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sapo-soldOut",
+    "vendor": "sapo",
+    "vendors": [
+      "sapo"
+    ],
+    "title": {
+      "vi": "The counter sells the last pieces",
+      "en": "The counter sells the last pieces"
+    },
+    "summary": {
+      "vi": "A customer buys all that is left of one variant at the counter. See whether the app counts the stock down. Clear the data to play it again.",
+      "en": "A customer buys all that is left of one variant at the counter. See whether the app counts the stock down. Clear the data to play it again."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The customer buys all that is left",
+          "en": "The customer buys all that is left"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sapo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the webhook",
+          "en": "The app receives the webhook"
+        }
+      }
+    ]
+  },
+  {
+    "id": "across-zalo-order",
+    "vendor": "across",
+    "vendors": [
+      "zalo",
+      "sepay",
+      "google"
+    ],
+    "title": {
+      "vi": "From a question on Zalo to praise on Google",
+      "en": "From a question on Zalo to praise on Google"
+    },
+    "summary": {
+      "vi": "A customer asks about a shirt on Zalo, orders, pays through SePay and praises the shop on Google. The app has to see one order in all four.",
+      "en": "A customer asks about a shirt on Zalo, orders, pays through SePay and praises the shop on Google. The app has to see one order in all four."
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer asks about a shirt on Zalo",
+          "en": "The customer asks about a shirt on Zalo"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app quotes the price",
+          "en": "The app quotes the price"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The customer orders",
+          "en": "The customer orders"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app sends the order code and the amount",
+          "en": "The app sends the order code and the amount"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers the amount",
+          "en": "The customer transfers the amount"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app hears that the money came in",
+          "en": "The app hears that the money came in"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "zalo",
+        "screen": null,
+        "title": {
+          "vi": "The app tells the customer that it was paid",
+          "en": "The app tells the customer that it was paid"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "zalo",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "wait",
+        "vendor": "google",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The customer leaves 5 stars on Google",
+          "en": "The customer leaves 5 stars on Google"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The app reads the review and replies, within 2 minutes",
+          "en": "The app reads the review and replies, within 2 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "id": "across-facebook-order",
+    "vendor": "across",
+    "vendors": [
+      "meta",
+      "sepay",
+      "google"
+    ],
+    "title": {
+      "vi": "From a Facebook comment to praise on Google",
+      "en": "From a Facebook comment to praise on Google"
+    },
+    "summary": {
+      "vi": "A customer asks for a price in a comment, the app writes privately, they order in Messenger, pay through SePay and praise the shop on Google.",
+      "en": "A customer asks for a price in a comment, the app writes privately, they order in Messenger, pay through SePay and praise the shop on Google."
+    },
+    "steps": [
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "facebook",
+        "title": {
+          "vi": "The customer asks for the price in a comment",
+          "en": "The customer asks for the price in a comment"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the comment",
+          "en": "The app receives the comment"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "messenger",
+        "title": {
+          "vi": "The app writes to the customer privately",
+          "en": "The app writes to the customer privately"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "meta",
+        "screen": "messenger",
+        "title": {
+          "vi": "The customer orders in Messenger",
+          "en": "The customer orders in Messenger"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": null,
+        "title": {
+          "vi": "The app receives the customer's message",
+          "en": "The app receives the customer's message"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "messenger",
+        "title": {
+          "vi": "The app sends the order code and the amount",
+          "en": "The app sends the order code and the amount"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The customer transfers the amount",
+          "en": "The customer transfers the amount"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "sepay",
+        "screen": null,
+        "title": {
+          "vi": "The app hears that the money came in",
+          "en": "The app hears that the money came in"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "meta",
+        "screen": "messenger",
+        "title": {
+          "vi": "The app tells the customer that it was paid",
+          "en": "The app tells the customer that it was paid"
+        }
+      },
+      {
+        "kind": "wait",
+        "vendor": "meta",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "wait",
+        "vendor": "google",
+        "screen": null,
+        "title": null
+      },
+      {
+        "kind": "do",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The customer leaves 5 stars on Google",
+          "en": "The customer leaves 5 stars on Google"
+        }
+      },
+      {
+        "kind": "expect",
+        "vendor": "google",
+        "screen": null,
+        "title": {
+          "vi": "The app reads the review and replies, within 2 minutes",
+          "en": "The app reads the review and replies, within 2 minutes"
+        }
+      }
+    ]
+  }
+]

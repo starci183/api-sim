@@ -1,31 +1,80 @@
 title: Identity and quick replies
 area: vendor
-at: /zalo/preview
-purpose: Switch identities and send a preset message in one click.
+at: /sepay/preview
+purpose: Switch who is played, choose the bank they pay with, and send a ready message or transfer in one press.
 parts:
   people:
-    title: Act as a customer
-    actions: [Choose an identity, Act as Page owner]
-    component: ListBox
-    pick: "list-table.choose.role:list"
-    why: A single-select listbox lets readers switch the active identity.
+    title: Person discs in one row, the chosen one ringed, a first name under each
+    actions:
+      - Choose a person
+    component: Avatar
+    pick: list-table.choose.role:list
+    why: A single choice that is seen at a glance; the discs are the people, no icon
+  owner:
+    title: The Page owner first, with its picture
+    actions:
+      - Act as Page owner
+    component: Avatar
+    pick: list-table.choose.role:list
+    why: On Facebook the owner can be played too
+  bank:
+    title: "\"Bank of An\" and one field that holds the chosen bank"
+    actions:
+      - Choose a bank
+    component: Select
+    pick: select.choose.role:words
+    why: Ten banks take one field, not a grid that pushes the sends away
+  banks:
+    title: The open list of banks by name
+    component: Select
+    pick: select.choose.role:words
+    why: The field takes words; a bank logo cannot be handed to it
   quick:
-    title: Quick replies
-    actions: [Send preset message]
+    title: Quick sends as buttons that wrap
+    actions:
+      - Send
     component: Button
     pick: none
-    why: Each button sends a message immediately without retaining a selection
+    why: Each sends at once and keeps no selection
   other:
-    title: Other actions
-    actions: [Open all action forms]
+    title: Other actions at the end of the quick sends heading
+    actions:
+      - Open all action forms
     component: Button
     pick: none
-    why: A separate button opens a drawer beside quick replies
+    why: The way to everything the phone has no place for
+  more:
+    title: More people than one row holds, and long names cut to a first name under the disc
+    component: Avatar
+    pick: list-table.choose.role:list
+    why: The row wraps; the full name is the accessible name
 shapes:
   cast:
-    title: Identity and quick replies
-    has: [people, quick, other]
+    title: "SePay: people, bank, quick sends"
+    has: [people, bank, quick, other]
     loading: true
-    covers: ["on Facebook Pages the owner appears first"]
+    covers:
+      - "Loading: discs are bones"
+      - "A send under way: the quick sends wait"
+  no-bank:
+    title: A vendor that asks no bank
+    has: [people, quick, other]
+  owner:
+    title: Facebook Page
+    has: [owner, people, quick, other]
+    at: /meta/preview/facebook
+  bank-open:
+    title: Bank list open
+    has: [people, bank, banks, quick, other]
+    leads: banks
+  many:
+    title: Eight people with long names
+    has: [people, bank, quick, other, more]
+  personless:
+    title: "No person offered: the SePay list of the store"
+    has: [quick, other]
+    at: /sepay/preview/shop
+    covers:
+      - The quick sends and Other actions stay, without a disc row or a bank
 considered: []
 review: null

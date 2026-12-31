@@ -4,6 +4,7 @@ import type { ComponentType, ReactElement, ReactNode } from "react"
 import { brandFontClass } from "@/modules/brand"
 import { siteUrl } from "@/modules/config"
 import { simMetadata } from "@/modules/metadata"
+import { bodyClassName } from "./classNames"
 
 /** What the client providers are told by the locale segment. */
 interface ProviderSettings {
@@ -34,7 +35,7 @@ export const AppLayout = (props: AppLayoutProps): ReactElement => {
     const Provide = props.provide
     return (
         <html lang={props.locale} suppressHydrationWarning>
-            <body className={brandFontClass}>
+            <body className={bodyClassName(brandFontClass)}>
                 <Provide {...props.settings}>{props.content}</Provide>
             </body>
         </html>

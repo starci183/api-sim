@@ -82,7 +82,6 @@ export const useStoryWords = (): StoryWords => {
             id: story.id,
             title: said(story.title),
             length: t("length", { count: story.steps.filter((step) => step.title !== null).length }),
-            play: t("play", { story: said(story.title) }),
         })),
     })
     return {

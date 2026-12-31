@@ -6,19 +6,23 @@ parts:
   hooks:
     title: Event type, address and delivery status
     component: Section
-    pick: "list-table.choose.role:list"
+    pick: list-table.choose.role:list
   none:
     title: The app has registered no addresses
-    component: EmptyNotice
-    pick: "empty-state.choose.cause:empty"
+    component: Section
+    pick: none
+    why: One line under the heading says it; a picture in the middle of the settings would outweigh the keys
 shapes:
   registered:
     title: Registered
     has: [hooks]
+    leads: hooks
+    covers: [One address the vendor stopped sending to]
     loading: true
   none:
     title: Unregistered
     has: [none]
+    leads: none
     loading: false
 considered: []
 review: null

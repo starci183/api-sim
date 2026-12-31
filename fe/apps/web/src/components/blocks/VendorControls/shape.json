@@ -1,0 +1,101 @@
+{
+  "shared": {
+    "path": "/sepay/preview",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "closed": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "open": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[aria-expanded]')].filter((b) => !b.getAttribute('aria-haspopup')).at(-1).click()",
+        "settle": 1000
+      }
+    ]
+  },
+  "hours-wrong": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[aria-expanded]')].filter((b) => !b.getAttribute('aria-haspopup')).at(-1).click()",
+        "settle": 1000
+      },
+      {
+        "type": "0",
+        "into": "#clock-hours"
+      }
+    ]
+  },
+  "vendor-reset/question": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[aria-expanded]')].filter((b) => !b.getAttribute('aria-haspopup')).at(-1).click()",
+        "settle": 1000
+      },
+      {
+        "eval": "[...document.querySelectorAll('main button[data-variant=danger], main button')].filter((b) => b.offsetParent).at(-1).click()",
+        "settle": 1000
+      }
+    ]
+  },
+  "vendor-reset/refused": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[aria-expanded]')].filter((b) => !b.getAttribute('aria-haspopup')).at(-1).click()",
+        "settle": 1000
+      },
+      {
+        "eval": "[...document.querySelectorAll('main button[data-variant=danger], main button')].filter((b) => b.offsetParent).at(-1).click()",
+        "settle": 1000
+      },
+      {
+        "click": "[role=alertdialog] button >> nth=-1",
+        "settle": 1200
+      }
+    ],
+    "mock": {
+      "POST /_sim/reset": {
+        "$status": 500
+      }
+    }
+  }
+}

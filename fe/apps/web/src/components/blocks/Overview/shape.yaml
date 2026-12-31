@@ -1,15 +1,15 @@
 title: Overview
 area: overview
 at: /overview
-purpose: Developers spot issues, retry webhooks or disable failure mode in place and copy vendor addresses.
-questions: ["Where do I open a vendor?"]
+purpose: Developers see which webhook their app lost for good, send it again and copy the address of any vendor.
+questions: ["What is broken?", "Which address do I call for this vendor?"]
 parts:
-  attention:
-    title: Needs attention
-    actions: [Resend webhook, Disable failure mode]
-    component: Section
+  broken:
+    title: Webhooks a vendor gave up on
+    actions: [Send again, View log]
+    component: Alert
     pick: none
-    why: Each issue gets one sentence and one button and appears only when relevant
+    why: One white sheet for each, only while there is one. The first button is the only accent one.
   steps:
     title: Connect your app in three steps
     actions: [Set webhook, Open vendor]
@@ -17,19 +17,38 @@ parts:
     pick: none
     why: First visit only. Each step has one row with a status or action.
   vendors:
-    title: Vendors grouped into lists
+    title: API address of each vendor
     actions: [Copy address, Open vendor]
     component: Section
     pick: "list-table.choose.role:list"
-    why: The row opens the vendor. The copy button copies only its API address.
+    why: Two columns of named groups. The row opens the vendor; the button copies only its address.
 shapes:
-  ready:
-    title: Issues need attention
-    has: [attention, vendors]
-    loading: true
-  first-visit:
+  busy:
+    title: One webhook lost
+    has: [broken, vendors]
+    leads: broken
+    loading: false
+  two-broken:
+    title: Two webhooks lost
+    has: [broken, vendors]
+    leads: broken
+    loading: false
+  empty:
     title: First visit
     has: [steps, vendors]
+    leads: steps
+    loading: false
+  loading:
+    title: Waiting for the first read
+    has: [vendors]
+    leads: vendors
+    loading: true
+  server-down:
+    title: The server does not answer
+    has: []
+    leads: vendors
+    loading: false
+    covers: [the page's place takes a retry]
 considered:
   - option: Use a row link and a separate copy button
     chosen: true

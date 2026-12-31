@@ -1,0 +1,60 @@
+{
+  "shared": {
+    "path": "/sepay/preview",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "act": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[data-variant]')].filter((b) => !b.getAttribute('aria-haspopup') && !b.closest('[role=alert]'))[2].click()",
+        "settle": 1000
+      }
+    ]
+  },
+  "zalo": {
+    "path": "/zalo/preview",
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[data-variant]')].filter((b) => !b.getAttribute('aria-haspopup') && !b.closest('[role=alert]'))[2].click()",
+        "settle": 1000
+      }
+    ]
+  },
+  "unread": {
+    "mock": {
+      "GET /_sim/actions": {
+        "$status": 500
+      }
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[data-variant]')].filter((b) => !b.getAttribute('aria-haspopup') && !b.closest('[role=alert]'))[2].click()",
+        "settle": 1000
+      }
+    ]
+  }
+}

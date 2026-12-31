@@ -11,6 +11,8 @@ export interface WebhookName {
     readonly subject: string
     /** What a closed row says of it: the words of a transfer, else the subject. */
     readonly about: string
+    /** The name of the person it is about; an empty string where the webhook names nobody. */
+    readonly person: string
 }
 
 /** The webhook to name. */
@@ -116,6 +118,7 @@ export const useWebhookWords = (
         const facts = factsOf(entry?.requestBody ?? "", entry?.requestHeaders ?? {})
         const subject = facts.channel === "" ? delivery.type : t("channel", { channel: shortened(facts.channel) })
         return {
+            person: namesOf(facts, stateOf(delivery.vendor), profiles).person,
             title: titleOf(delivery, facts, isEarlier),
             subject,
             about: delivery.vendor === "sepay" && facts.text !== "" ? shortened(facts.text) : subject,

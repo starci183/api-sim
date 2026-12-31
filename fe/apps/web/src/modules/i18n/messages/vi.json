@@ -124,31 +124,36 @@
     },
     "overview": {
       "title": "Tổng quan",
-      "attention": {
-        "title": "Cần xem",
-        "webhook": "Webhook {vendor} không tới: {cause} lúc {time}{rest}",
-        "causes": {
-          "status": "app trả {status}",
-          "body": "app trả nội dung không đúng",
-          "timeout": "app trả lời quá chậm",
-          "connection": "không kết nối được tới app",
-          "refused": "api-sim không gửi tới địa chỉ này"
-        },
-        "rest": {
-          "left": ", còn gửi lại {count} lần.",
-          "spent": ", đã hết lượt gửi lại.",
-          "none": "."
-        },
-        "resend": "Gửi lại webhook",
-        "modes": {
-          "duplicate": "{vendor} đang bật chế độ {mode}, webhook sẽ tới hai lần.",
-          "slow": "{vendor} đang bật chế độ {mode}, app gọi {vendor} sẽ phải chờ.",
-          "error": "{vendor} đang bật chế độ {mode}, app gọi {vendor} sẽ nhận lỗi.",
-          "expired": "{vendor} đang bật chế độ {mode}, token đang dùng sẽ bị từ chối."
-        },
-        "turnOffError": "Tắt chế độ lỗi",
-        "turnOff": "Tắt chế độ này"
+      "description": "{count} hãng giả lập, dữ liệu dùng chung cho mọi người",
+      "causes": {
+        "status": "App trả {status}",
+        "body": "App trả nội dung không đúng",
+        "timeout": "App trả lời quá chậm",
+        "connection": "Không kết nối được tới app",
+        "refused": "api-sim không gửi tới địa chỉ này"
       },
+      "broken": {
+        "title": "Webhook {vendor} không tới app",
+        "description": "{cause}. Đã gửi {count} lần, lần cuối lúc {time}. Đã hết lượt gửi lại.",
+        "resend": "Gửi lại",
+        "log": "Xem nhật ký"
+      },
+      "retrying": {
+        "title": "Đang tự gửi lại",
+        "row": "{vendor}: {webhook}",
+        "at": "{cause}, gửi lại lúc {time}",
+        "soon": "{cause}, sẽ gửi lại",
+        "send": "Gửi ngay"
+      },
+      "modes": {
+        "title": "Chế độ thử đang bật",
+        "duplicate": "{mode}, webhook sẽ tới hai lần",
+        "slow": "{mode}, app gọi sẽ phải chờ",
+        "error": "{mode}, app gọi sẽ nhận lỗi",
+        "expired": "{mode}, token đang dùng sẽ bị từ chối",
+        "turnOff": "Tắt"
+      },
+      "addresses": "Địa chỉ API từng hãng",
       "steps": {
         "title": "Nối app trong ba bước",
         "done": "Đã xong",
@@ -170,38 +175,27 @@
           "action": "Mở {vendor}"
         }
       },
-      "shared": "Dữ liệu giả lập dùng chung cho mọi người trên bản cài này.",
       "copyAddress": "Chép địa chỉ {vendor}",
       "webhookMissing": "Chưa điền webhook",
+      "webhookRegistered": "App tự đăng ký",
       "neverSent": "Chưa gửi lần nào",
-      "sentAt": "App trả {status} lúc {time}",
-      "failedAt": "lúc {time}",
-      "noAnswer": {
-        "status": "Lỗi",
-        "body": "Trả lời sai",
-        "timeout": "Quá chậm",
-        "connection": "Không kết nối được",
-        "refused": "Không gửi"
-      },
-      "retriesLeft": "còn gửi lại {count} lần",
-      "spent": "đã hết lượt gửi lại",
+      "received": "App nhận lúc {time}",
+      "missed": "Không tới lúc {time}",
       "connect": {
-        "label": "Kết nối AI",
         "title": "Nối AI của bạn",
+        "action": "Mở Kết nối AI",
         "description": "Để Claude Code, Cursor hay Codex thử API giúp bạn."
       },
       "originsTitle": "Bảng đổi tên miền",
       "domains": "{count} tên miền",
       "error": "Chưa đọc được dữ liệu từ máy chủ api-sim.",
       "empty": "Chưa có hãng nào",
-      "side": "Nối app và AI",
-      "webhookRegistered": "App tự đăng ký"
+      "side": "Đang gửi lại, chế độ thử và kết nối AI"
     },
     "log": {
       "title": "Nhật ký",
-      "table": "Các dòng nhật ký",
-      "empty": "Chưa có dòng nào",
-      "emptyHint": "Khi app gọi một hãng, hoặc api-sim gửi webhook, dòng sẽ hiện ở đây.",
+      "empty": "Chưa có việc nào",
+      "emptyHint": "Khi app gọi một hãng, hoặc hãng gửi webhook, việc đó hiện ở đây.",
       "emptyAction": "Chọn một hãng",
       "errorTitle": "Chưa tải được nhật ký",
       "errorHint": "api-sim không trả lời.",
@@ -209,32 +203,19 @@
       "filterVendor": "Hãng",
       "filterKind": "Loại",
       "allVendors": "Mọi hãng",
-      "allKinds": "Mọi loại",
+      "allKinds": "Tất cả",
       "everyVendor": "Mọi hãng",
-      "search": "Tìm theo đích",
+      "search": "Tìm theo địa chỉ",
       "clearSearch": "Xoá ô tìm",
-      "failedOnly": "Chỉ lỗi",
-      "loadOlder": "Xem dòng cũ hơn",
-      "caption": "{count} dòng, mới nhất ở trên",
-      "noMatch": "Không có dòng nào khớp bộ lọc.",
+      "failedOnly": "Chỉ hiện việc lỗi",
+      "loadOlder": "Xem việc cũ hơn",
+      "noMatch": "Không có việc nào khớp bộ lọc.",
+      "filtersOn": "{count} bộ lọc đang bật",
       "clear": "Xoá bộ lọc",
-      "columns": {
-        "time": "Giờ",
-        "vendor": "Hãng",
-        "kind": "Loại",
-        "action": "Việc",
-        "result": "Kết quả",
-        "duration": "Thời gian"
-      },
       "kinds": {
         "api": "API",
         "webhook": "Webhook",
-        "control": "Điều khiển"
-      },
-      "kindsInline": {
-        "api": "API",
-        "webhook": "webhook",
-        "control": "điều khiển"
+        "control": "Thao tác"
       },
       "result": {
         "status": "App trả {status}",
@@ -249,42 +230,66 @@
       "spent": "Đã hết lượt gửi lại",
       "duration": "{ms} ms",
       "detail": {
-        "title": "{vendor}, {kind}",
-        "when": "{time}, {date}",
-        "goneTitle": "Không còn dòng này",
-        "goneText": "Máy chủ không còn giữ dòng nhật ký mà đường dẫn này trỏ tới.",
-        "close": "Đóng",
-        "facts": "Số liệu",
-        "folds": "Nội dung của dòng này",
+        "when": "{vendor}, {time}, {date}",
+        "goneTitle": "Không còn việc này",
+        "goneText": "api-sim không còn giữ dòng nhật ký mà đường dẫn này trỏ tới.",
+        "facts": "Chi tiết",
         "verdict": {
-          "status": "App của bạn trả lỗi {status}.",
-          "body": "App của bạn trả nội dung không đúng.",
-          "timeout": "App của bạn trả lời quá chậm.",
-          "connection": "api-sim không kết nối được tới app của bạn.",
-          "refused": "api-sim không gửi tới địa chỉ này.",
-          "accepted": "App của bạn đã nhận webhook.",
-          "api": "api-sim trả {status} cho lời gọi này.",
-          "control": "api-sim trả {status} cho lệnh điều khiển này.",
+          "status": "App của bạn trả lỗi {status}",
+          "body": "App của bạn trả nội dung không đúng",
+          "timeout": "App của bạn trả lời quá chậm",
+          "connection": "Không kết nối được tới app của bạn",
+          "refused": "api-sim không gửi tới địa chỉ này",
+          "accepted": "App của bạn đã nhận webhook",
+          "api": "api-sim trả {status} cho lời gọi này",
+          "control": "api-sim trả {status} cho thao tác này",
           "next": "api-sim sẽ gửi lại lúc {time}.",
           "spent": "Đã hết lượt gửi lại.",
           "later": "Một lần gửi sau đã tới."
         },
-        "tries": "Đã gửi {sent} lần.",
         "triesLeft": "Đã gửi {sent} lần, còn {left} lần theo lịch của {vendor}.",
         "triesLeftGuess": "Đã gửi {sent} lần, còn {left} lần theo lịch api-sim tự đặt.",
         "guess": "{vendor} không công bố lịch gửi lại, đây là lịch api-sim tự đặt.",
-        "target": "Đích",
-        "mode": "Chế độ của {vendor}",
-        "request": "Yêu cầu",
+        "advice": {
+          "connection": {
+            "title": "Có lẽ app chưa chạy ở {host}",
+            "text": "Bật app lên rồi gửi lại."
+          },
+          "timeout": {
+            "title": "Để app báo đã nhận trước, xử lý sau",
+            "text": "Sửa xong thì gửi lại."
+          },
+          "status": {
+            "title": "Xem log của app để biết vì sao lỗi",
+            "text": "Sửa xong thì gửi lại."
+          },
+          "body": {
+            "title": "{vendor} chờ app trả lời theo mẫu khác",
+            "text": "So mục Trả lời với tài liệu webhook của {vendor}, sửa rồi gửi lại."
+          },
+          "refused": {
+            "title": "api-sim không được phép gửi tới {host}",
+            "text": "Đổi địa chỉ webhook trong Cấu hình của {vendor}. Sự kiện mới sẽ tới địa chỉ mới."
+          }
+        },
+        "left": "còn {left} lần theo lịch của {vendor}",
+        "leftGuess": "còn {left} lần theo lịch api-sim tự đặt",
+        "target": "Gửi tới",
+        "mode": "Cách {vendor} trả lời",
+        "request": "Đã gửi",
         "signature": "Chữ ký",
         "response": "Trả lời",
-        "signed": "Có chuỗi đã ký",
-        "summary": {
-          "requestJson": "{method}, nội dung JSON",
-          "requestText": "{method}, nội dung chữ",
-          "requestEmpty": "{method}, không có nội dung"
-        },
-        "note": "Ghi chú của api-sim"
+        "result": "Kết quả",
+        "note": "Ghi chú của api-sim",
+        "triesSent": "Đã gửi {sent} lần.",
+        "tries": "Các lần gửi",
+        "try": "Lần {number}",
+        "took": "{ms} ms",
+        "ended": "{end}, {ms} ms",
+        "nextTry": "Sẽ tự gửi lại",
+        "duration": "Thời gian",
+        "content": "Nội dung",
+        "back": "Về danh sách"
       },
       "blocks": {
         "requestHeaders": "Header gửi đi",
@@ -292,6 +297,29 @@
         "signedText": "Chuỗi đã ký",
         "responseHeaders": "Header trả về",
         "responseBody": "Nội dung trả về"
+      },
+      "filters": "Lọc",
+      "list": "Các việc",
+      "problems": "Cần xem",
+      "rest": "Đã xong",
+      "about": {
+        "job": "{vendor}, {job}",
+        "failed": "{result}. {next}",
+        "api": "App gọi {vendor}",
+        "webhook": "{vendor} báo, app đã nhận",
+        "control": "Bạn làm ở {vendor}"
+      },
+      "acts": {
+        "app": "Đổi cấu hình app",
+        "mode": "Đổi cách hãng trả lời",
+        "deliveries": "Gửi lại một webhook",
+        "world": "Nạp dữ liệu",
+        "reset": "Xoá hết dữ liệu",
+        "clock": "Chỉnh đồng hồ",
+        "profiles": "Đổi người đóng vai",
+        "shops": "Đổi gian hàng",
+        "scenarios": "Chạy câu chuyện mẫu",
+        "retry-speed": "Đổi nhịp gửi lại"
       }
     },
     "profiles": {
@@ -299,10 +327,10 @@
       "intro": "Người này nhắn tin, bình luận và chuyển khoản trên các hãng. Không có mật khẩu.",
       "create": "Tạo người mới",
       "chooseFirst": "Chọn một người để vào công cụ.",
-      "title": "Người đã có",
+      "currentTitle": "Đang đóng vai",
       "shared": "Danh sách dùng chung cho mọi người trên bản cài này.",
       "choose": "Đóng vai",
-      "current": "Đang dùng",
+      "othersTitle": "Người khác",
       "edit": "Sửa",
       "remove": "Xoá",
       "lastOne": "Phải còn ít nhất một người.",
@@ -833,8 +861,9 @@
   },
   "connect": {
     "title": "Kết nối AI",
-    "lead": "Claude Code, Cursor hay Codex thử giúp bạn: đóng vai khách chuyển khoản, gửi webhook, đọc nhật ký.",
+    "lead": "Claude Code, Cursor hay Codex thử API giúp bạn",
     "makeKey": "Tạo khoá",
+    "sharedTitle": "Nên biết",
     "shared": "Dữ liệu giả lập dùng chung: AI của bạn cũng đụng vào dữ liệu người khác đang thử.",
     "full": "Đã đủ {limit} khoá. Thu hồi một khoá không còn dùng để tạo khoá mới.",
     "setupTitle": "Cách nối",
@@ -842,7 +871,7 @@
       "claude": "Claude Code",
       "cursor": "Cursor",
       "codex": "Codex",
-      "other": "Ứng dụng khác"
+      "other": "Khác"
     },
     "hint": {
       "claude": "Chạy lệnh này trong cửa sổ lệnh. Máy chủ được thêm cho mọi dự án của bạn.",
@@ -864,15 +893,11 @@
     },
     "keys": {
       "title": "Khoá của bạn",
-      "name": "Tên",
-      "created": "Tạo lúc",
-      "lastUsed": "Dùng lần cuối",
-      "expires": "Hết hạn",
-      "actions": "Thao tác",
+      "used": "Dùng",
       "never": "Chưa dùng",
-      "noExpiry": "Không hết hạn",
+      "noExpiry": "không hết hạn",
+      "expiresOn": "hết hạn {date}",
       "revoke": "Thu hồi",
-      "count": "{count} trên {limit}",
       "errorTitle": "Chưa tải được khoá của bạn",
       "errorDescription": "Khoá đã tạo vẫn dùng được.",
       "retry": "Thử lại"
@@ -886,8 +911,10 @@
       "fourth": "Chạy tình huống khách mua hàng ở Zalo, rồi cho biết app của tôi trả lời thế nào"
     },
     "tools": {
-      "title": "AI làm được những gì",
-      "summary": "{count} công cụ: đóng vai, đọc nhật ký, đổi cấu hình thử",
+      "title": "AI làm được gì",
+      "summary": "{count} công cụ: đóng vai, đọc nhật ký, đổi cấu hình thử.",
+      "all": "Xem cả {count}",
+      "less": "Thu gọn",
       "does": {
         "list_vendors": "Các hãng kèm địa chỉ, chế độ, tốc độ gửi lại và địa chỉ webhook",
         "get_vendor": "Một hãng: cài đặt và khoá thử, dữ liệu, các lần gửi webhook",
@@ -984,10 +1011,13 @@
   },
   "workbench": {
     "workspace": {
+      "webhook": {
+          "none": "Chưa nối webhook",
+          "open": "Đã nối webhook",
+          "failed": "Webhook gần nhất bị lỗi"
+      },
       "tabs": "Màn của {vendor}",
-      "try": "Preview",
       "settings": "Cấu hình",
-      "address": "Địa chỉ gọi",
       "errorTitle": "Chưa đọc được dữ liệu {vendor}",
       "errorHint": "api-sim không trả lời. Kiểm tra nó còn chạy rồi thử lại.",
       "empty": "Chưa có gì",
@@ -2910,60 +2940,8 @@
     },
     "received": {
       "title": "App của bạn nhận được",
-      "first": "App chưa nhận webhook nào",
-      "firstHint": "Làm một việc ở biểu mẫu, webhook sẽ hiện ở đây.",
-      "silent": "Việc vừa làm không có webhook",
-      "silentHint": "Xem kết quả ngay dưới nút bạn vừa bấm. Các webhook trước đó ở bên dưới.",
-      "firstWatch": "App chưa theo dõi lịch nào",
-      "firstWatchHint": "Google chỉ báo sau khi app gọi events.watch hoặc changes.watch.",
       "sending": "Đang gửi",
-      "waiting": "Đang chờ",
-      "sentAt": "{subject}, gửi {time}",
-      "times": "{count} lần gửi",
-      "duration": "{ms} ms",
-      "try": "Lần {number}, {time}",
-      "tries": "Các lần gửi",
-      "results": {
-        "status": "App trả {status}",
-        "body": "App trả lời sai",
-        "timeout": "Trả lời quá chậm",
-        "connection": "Không kết nối được",
-        "refused": "Không gửi tới được"
-      },
-      "failure": {
-        "causes": {
-          "status": "App của bạn trả {status}",
-          "body": "App của bạn trả nội dung không đúng",
-          "timeout": "App của bạn trả lời quá chậm",
-          "connection": "Không kết nối được tới app của bạn",
-          "refused": "api-sim không gửi tới địa chỉ này"
-        },
-        "next": "{vendor} gửi lại lúc {time}, giờ của api-sim.",
-        "left": "Còn {count} lần theo lịch của {vendor}.",
-        "leftGuess": "Còn {count} lần theo lịch api-sim tự đặt, vì {vendor} không công bố lịch.",
-        "spent": "{vendor} không gửi lại nữa.",
-        "resend": "Gửi lại ngay"
-      },
-      "headers": "Header {vendor} gửi",
-      "bodyTitle": "Thân",
-      "answer": "App trả về",
-      "signed": "Chuỗi đã ký, để so với app",
-      "body": {
-        "google": "Không có thân, giống Google thật. App gọi lại API để đọc thay đổi.",
-        "empty": "Webhook này không có thân.",
-        "meta": "Meta viết chữ có dấu thành mã \\u; app tính chữ ký trên đúng chuỗi này."
-      },
-      "noAnswerBody": "App trả về thân rỗng.",
-      "lost": "Header và thân của webhook này không có trong nhật ký.",
-      "earlier": "Trước đó",
-      "unsent": "Giao dịch gần đây",
-      "log": "Xem cả nhật ký {vendor}",
-      "moneyIn": "Tiền vào {amount, number} đ",
-      "moneyOut": "Tiền ra {amount, number} đ",
-      "notSent": "Không gửi",
-      "replayFailed": "{vendor} chưa gửi lại được",
-      "firstRegister": "App chưa nhận webhook nào",
-      "firstRegisterHint": "Hãng chỉ gửi sau khi app đăng ký địa chỉ nhận bằng một lời gọi API."
+      "replayFailed": "{vendor} chưa gửi lại được"
     },
     "events": {
       "channel": "Kênh {channel}",
@@ -3522,14 +3500,11 @@
       "quick": "Gửi nhanh",
       "other": "Việc khác",
       "otherTitle": "Việc khác ở {vendor}",
-      "openCast": "Vai và gửi nhanh",
       "traffic": "App nhận và gửi",
       "empty": "App chưa nhận hay gửi gì",
       "emptyHint": "Làm một việc trong điện thoại, kết quả hiện ở đây.",
-      "chosen": "Dòng đang chọn",
       "replay": "Gửi lại",
       "awaiting": "Chờ app trả lời",
-      "content": "Xem nội dung",
       "close": "Đóng",
       "failed": "Chưa làm được việc này",
       "openTraffic": "Phía app",
@@ -3541,11 +3516,37 @@
       "seen": "Báo đã xem khi khách mở cuộc trò chuyện",
       "seenHint": "Tắt để thử lúc khách chưa xem. Khách nhắn lại thì Zalo vẫn báo đã xem.",
       "castAll": "Vào vai",
-      "openDesk": "Vai và việc",
       "shape": "Kiểu màn hình",
       "desktop": "Máy tính",
       "phone": "Điện thoại",
-      "openJobs": "Việc khác"
+      "answer": {
+        "app": "App trả {status}",
+        "vendor": "{vendor} trả {status}"
+      },
+      "chosenTitle": "{answer} sau {ms} ms",
+      "triesLeft": "Còn {count} lần gửi theo lịch của {vendor}",
+      "triesLeftGuess": "Còn {count} lần gửi theo lịch api-sim tự đặt",
+      "failure": {
+        "amount": "{answer} cho {amount} đ",
+        "about": "{answer}. {event}",
+        "next": "Sửa app rồi gửi lại. {vendor} tự gửi lúc {time}.",
+        "spent": "Sửa app rồi gửi lại. {vendor} sẽ không tự gửi nữa."
+      },
+      "reply": {
+        "app": "App trả về",
+        "vendor": "{vendor} trả về"
+      },
+      "sent": {
+        "vendor": "{vendor} đã gửi · {target}",
+        "app": "App đã gửi · {target}"
+      },
+      "log": "Xem nhật ký",
+      "phoneTitle": "Điện thoại giả lập",
+      "phoneOf": "Bạn là {name}",
+      "note": {
+        "money": "Hãng giả lập, tiền không thật",
+        "plain": "Hãng giả lập"
+      }
     },
     "quick": {
       "telegram": {
@@ -3563,8 +3564,8 @@
         "hours": "Mấy giờ tiệm mở cửa?"
       },
       "sepay": {
-        "order": "Chuyển 150.000đ cho đơn DH1003",
-        "plain": "Chuyển 50.000đ không mã đơn",
+        "order": "150.000đ cho đơn DH1003",
+        "plain": "50.000đ không mã đơn",
         "orderContent": "DH1003 thanh toán",
         "plainContent": "Chuyển tiền"
       },
@@ -3997,15 +3998,10 @@
         }
       },
       "change": "Đổi",
-      "see": "Xem",
-      "copy": "Chép",
       "add": "Thêm",
       "empty": "Chưa điền",
-      "secretMade": "Đã tạo",
-      "secretNone": "Chưa có",
       "address": "Địa chỉ app gọi",
-      "webhook": "Webhook về app",
-      "webhookHint": "Để trống để không gửi",
+      "webhook": "Địa chỉ webhook của app",
       "account": "Tài khoản đang xem",
       "bankOption": "{bank} {number}",
       "bankLine": "{number} · {holder}",
@@ -4020,7 +4016,11 @@
       "pick": "Chọn ảnh",
       "removePicture": "Bỏ ảnh",
       "removeAccount": "Xoá tài khoản",
-      "preview": "Khách sẽ thấy",
+      "removeAccountAsk": "Xoá tài khoản này?",
+      "removeAccountHint": "Khoá và webhook riêng của tài khoản này mất theo.",
+      "more": "Việc khác",
+      "cancel": "Không xoá",
+      "preview": "Đang thấy ở {vendor}",
       "errors": {
         "required": "Không được để trống.",
         "long": "Quá dài.",
@@ -4029,10 +4029,13 @@
         "account": "Số tài khoản gồm 6 đến 19 chữ số.",
         "pictureType": "Chỉ nhận PNG, JPEG hoặc WebP.",
         "pictureSize": "Ảnh nặng quá 1 MB.",
+        "saveFailed": "Chưa lưu được. Thử lại.",
+        "saveUnsure": "Chưa rõ đã lưu chưa. Thử lại.",
         "identityTaken": "Cửa hàng khác đã dùng giá trị này. Mỗi cửa hàng cần một giá trị riêng.",
         "pictureSmall": "Ảnh nhỏ quá: mỗi cạnh cần ít nhất 16 điểm ảnh.",
         "pictureLarge": "Ảnh lớn quá: mỗi cạnh tối đa 4096 điểm ảnh.",
-        "secretShort": "Cần ít nhất 8 ký tự."
+        "secretShort": "Cần ít nhất 8 ký tự.",
+        "url": "Địa chỉ phải bắt đầu bằng http:// hoặc https://"
       },
       "shows": {
         "name": "Tên",
@@ -4046,12 +4049,21 @@
         "followers": "Số người theo dõi",
         "verified": "Đã xác minh"
       },
-      "webhookByCall": "App tự đăng ký bằng lời gọi API. Đang đăng ký: {url}",
-      "webhookByCallNone": "App tự đăng ký bằng lời gọi API. Chưa đăng ký địa chỉ nào.",
-      "seeInPreview": "Xem ở Preview",
       "secretSet": "Đã có",
-      "removeSecret": "Bỏ khoá này",
-      "secretAdvice": "Nên dùng khoá thử: tệp dữ liệu của trình giả lập không được mã hoá."
+      "undo": "Bỏ sửa",
+      "keys": "Khoá đưa vào app",
+      "keysHint": "Chép vào phần cài đặt của app. Muốn giá trị khác thì sửa ngay trong ô.",
+      "options": "Tuỳ chọn thêm",
+      "parts": "Các phần ít đổi",
+      "wire": {
+        "reaches": "App gọi được {vendor}",
+        "placeholder": "https://",
+        "connect": "Nối webhook",
+        "change": "Đổi địa chỉ",
+        "calls": "App gọi {vendor}",
+        "hooks": "{vendor} báo về app"
+      },
+      "removeSecret": "Bỏ khoá này"
     },
     "stories": {
       "title": "Tình huống",
@@ -4063,7 +4075,6 @@
         "fast": "3x"
       },
       "length": "{count} bước",
-      "play": "Chạy: {story}",
       "stop": "Dừng",
       "again": "Chạy lại",
       "back": "Về danh sách",
@@ -4687,6 +4698,83 @@
           "EXPEDIA_NOT_ALLOWED": "Bản ghi này hiện không làm được việc đó.",
           "EXPEDIA_INPUT_INVALID": "Giá trị chưa hợp lệ. Kiểm tra rồi thử lại."
         },
+        "app": {
+          "status": {
+            "booked": "To confirm",
+            "confirmed": "Confirmed",
+            "cancelled": "Cancelled"
+          },
+          "confirm": "Confirm",
+          "markCheckedIn": "Mark checked in",
+          "home": "Home",
+          "reservations": "Reservations",
+          "messages": "Messages",
+          "reviews": "Reviews",
+          "more": "More",
+          "back": "Back",
+          "today": "Today",
+          "arrivals": "Arrivals",
+          "departures": "Departures",
+          "inHouse": "In house",
+          "toConfirm": "To confirm",
+          "noneToConfirm": "Every booking is confirmed",
+          "waiting": "Waiting for your reply",
+          "noneWaiting": "No message is waiting",
+          "latestReview": "Latest review",
+          "noLatestReview": "No review yet",
+          "upcoming": "Upcoming",
+          "past": "Past",
+          "cancelled": "Cancelled",
+          "noUpcoming": "No upcoming reservations",
+          "noPast": "No past stays",
+          "noCancelled": "No cancellations",
+          "noThreads": "No messages yet",
+          "noReviews": "No reviews yet",
+          "reservationNo": "Reservation number",
+          "checkIn": "Check-in",
+          "checkOut": "Check-out",
+          "guests": "Guests",
+          "total": "Total",
+          "request": "Special request",
+          "bookedOn": "Booked on",
+          "confirmationCode": "Confirmation code",
+          "thread": "Guest messages",
+          "openThread": "Open messages",
+          "noThread": "No messages for this booking",
+          "silent": "The guest has not written",
+          "reply": "Write a reply",
+          "send": "Send",
+          "yourResponse": "Your response",
+          "writeResponse": "Write your response",
+          "postResponse": "Post response",
+          "yes": "Yes",
+          "keep": "Not now",
+          "close": "Close",
+          "notPlayed": "Not in this simulator yet",
+          "nights": "{count, plural, =1 {# night} other {# nights}}",
+          "guestCount": "{count, plural, =1 {# adult} other {# adults}}",
+          "money": "{currency} {value, number}",
+          "checkedInAt": "Checked in at {time}",
+          "propertyId": "Property ID {id}",
+          "outOf": "{rating} of 5",
+          "stage": {
+            "pending": "Waiting for Expedia",
+            "open": "Not answered",
+            "submitted": "Response in review",
+            "answered": "Answered",
+            "rejected": "Response rejected"
+          },
+          "note": {
+            "pending": "Expedia is checking this review. You can answer once it is approved.",
+            "submitted": "Expedia is checking your response.",
+            "answered": "Your response is published.",
+            "rejected": "Expedia rejected your response. You can write it again."
+          }
+        },
+        "aside": {
+          "guest": "Khách, trên Expedia",
+          "expedia": "Expedia"
+        },
         "title": "Dữ liệu chỗ nghỉ trên Expedia",
         "reviewLine": "{rating}/5 - {title}",
         "review": {
@@ -4733,18 +4821,18 @@
         },
         "date": "{day} {month}",
         "month": {
-          "1": "Th1",
-          "2": "Th2",
-          "3": "Th3",
-          "4": "Th4",
-          "5": "Th5",
-          "6": "Th6",
-          "7": "Th7",
-          "8": "Th8",
-          "9": "Th9",
-          "10": "Th10",
-          "11": "Th11",
-          "12": "Th12"
+          "1": "Jan",
+          "2": "Feb",
+          "3": "Mar",
+          "4": "Apr",
+          "5": "May",
+          "6": "Jun",
+          "7": "Jul",
+          "8": "Aug",
+          "9": "Sep",
+          "10": "Oct",
+          "11": "Nov",
+          "12": "Dec"
         }
       },
       "trip": {
@@ -5871,8 +5959,7 @@
       "change": "Biến động số dư",
       "now": "bây giờ",
       "simulated": "Tiền mô phỏng, api-sim",
-      "picker": "Khách dùng ngân hàng nào",
-      "of": "của {name}",
+      "bankOf": "Ngân hàng của {name}",
       "acts": {
         "send": "Chuyển tiền",
         "domestic": "Chuyển tiền trong nước",

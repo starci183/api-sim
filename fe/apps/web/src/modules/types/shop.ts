@@ -133,10 +133,10 @@ export interface ShopMenuWords {
     readonly commands: ReadonlyArray<ShopCommand>
 }
 
-/** How a value of a tab is edited. */
-export type SetupEditorKind = "text" | "long" | "number" | "picture" | "secret" | "writeonly" | "choice" | "bank"
+/** How a value is changed where it stands: `writeonly` is a secret nobody reads back, `copy` a value only taken away. */
+export type SetupRowLook = "text" | "long" | "secret" | "writeonly" | "copy"
 
-/** One row of a tab: the value, and the one command at its end. */
+/** One value of a tab: a field where it can be typed, else its words and the one command at its end. */
 export interface SetupRow {
     readonly id: string
     readonly title: string
@@ -149,7 +149,33 @@ export interface SetupRow {
     readonly isOn?: boolean
     /** Set when the row picks one of these. */
     readonly options?: ReadonlyArray<ShopCommand>
+    /** Set when the value is changed in its own field: how the field looks, and what stands in it. */
+    readonly look?: SetupRowLook
+    readonly typed?: string
+    /** True for a secret, a picture or a bank account that stands and may be taken away. */
+    readonly isRemovable?: boolean
 }
+
+/** A value somebody is typing, not saved yet, and what is wrong with it. */
+export interface SetupDraft {
+    readonly value: string
+    readonly error: string
+}
+
+/** The drafts of a tab, by the id of the row. */
+export type SetupDrafts = Readonly<Partial<Record<string, SetupDraft>>>
+
+/** A tab in the order it is worked through: the address, the keys, then what is seldom touched. */
+export interface SetupTab {
+    /** Where the webhooks go; nothing where the app registers its addresses by call. */
+    readonly webhook: SetupRow | undefined
+    readonly keys: ReadonlyArray<SetupRow>
+    readonly options: ReadonlyArray<SetupRow>
+    readonly groups: ReadonlyArray<SetupGroup>
+}
+
+/** Whether the vendor reaches the app: nowhere to send, sending, or the last webhook was refused. */
+export type WebhookState = "none" | "open" | "failed"
 
 /** One group of rows under its heading. */
 export interface SetupGroup {
@@ -158,13 +184,19 @@ export interface SetupGroup {
     readonly rows: ReadonlyArray<SetupRow>
 }
 
-/** The words of the small dialog. */
+/** The words of the fields and of the small dialog. */
 export interface SetupEditorWords {
     readonly save: string
+    readonly undo: string
     readonly closeLabel: string
     readonly pick: string
     readonly removePicture: string
     readonly removeAccount: string
+    readonly removeAccountAsk: string
+    readonly removeAccountHint: string
+    /** The name of the button of a row that opens its other commands. */
+    readonly more: string
+    readonly cancel: string
     readonly removeSecret: string
     readonly bank: string
     readonly number: string
@@ -178,32 +210,16 @@ export interface SetupEditorWords {
 /** The open editor. */
 export interface SetupEditorView {
     readonly title: string
-    readonly hint: string
-    readonly kind: SetupEditorKind
     readonly value: string
     readonly number: string
     readonly holder: string
     readonly choices: ReadonlyArray<WorkbenchChoice>
-    readonly error: string
     readonly numberError: string
     readonly holderError: string
-    /** True when a picture stands now, or an account may be deleted. */
-    readonly isRemovable: boolean
 }
 
-/** The small card beside the settings of a vendor that declares an account. */
-export interface AccountCardView {
-    readonly name: string
-    /** The address of the logo, or an empty string where there is none. */
-    readonly logo: string
-    readonly previewLabel: string
-    readonly previewHref: string
-}
-
-/** A form a vendor declares for one of its values. */
-export interface SetupOwnRule {
-    readonly pattern: string
+/** A picture the simulator did not take, at the row it was chosen for. */
+export interface SetupPictureFault {
+    readonly id: string
     readonly message: string
-    /** True for a secret: its box may be left empty, and a typed one has at least 8 characters. */
-    readonly isSecret: boolean
 }

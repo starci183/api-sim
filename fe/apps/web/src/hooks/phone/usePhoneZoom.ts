@@ -39,7 +39,7 @@ const coveredBy = (part: Element): ReadonlyArray<HTMLElement> => {
 
 /** The stage of the page's one phone; undefined while its phone stands aside. */
 const findStage = (): StageParts | undefined => {
-    const stage = document.querySelector<HTMLElement>(".site-stage[data-fit='pane']")
+    const stage = document.querySelector<HTMLElement>(".site-stage[data-fit='pane'], .site-stage[data-fit='screen']")
     const place = stage?.querySelector<HTMLElement>(".site-stage__place")
     return stage === null || place === null || place === undefined
         ? undefined

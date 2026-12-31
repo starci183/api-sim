@@ -1,113 +1,178 @@
 title: Connect AI with a key
 area: connect
 at: /connect
-purpose: Developers create keys, copy configuration into their AI client and revoke unused keys.
+purpose: Developers create keys, copy a setup into their AI program and revoke keys they no longer use.
 parts:
   head:
-    {
-      title: Introduction and key creation button,
-      shows: "AI capabilities, Create key button and shared data notice",
-      actions: [Create key],
-      component: Button,
-      pick: "action-group.choose.kind:pinned",
-      why: "On phones the button stays within thumb reach",
-    }
+    title: Name of the page and key creation
+    shows: What the assistant can do, and Create key
+    actions: [Create key]
+    component: PaneHeader
+    pick: none
+    why: The one heading of the page, with its one main button at the end
+  full:
+    title: The account is full
+    shows: Why no key can be made until one is revoked
+    component: Alert
+    pick: toast-alert.choose.owner:verdict
   setup:
-    {
-      title: Connection instructions,
-      shows: "Configuration snippet for each client",
-      actions: [Switch tab, Copy configuration, Copy address, Copy header],
-      component: Tabs,
-      pick: "tabs.choose.role:panels",
-    }
+    title: How to connect
+    shows: What to do, the AI programs and the setup text of the picked one
+    actions: [Switch tab, Copy setup, Copy address, Copy header]
+    component: Tabs
+    pick: tabs.choose.role:panels
   keys:
-    {
-      title: Your keys,
-      shows: "Name, creation time, last use and expiration",
-      actions: [Revoke, Retry],
-      component: DataTable,
-      pick: "list-table.choose.role:table",
-    }
+    title: Your keys
+    shows: How many are held; for each its name, when it was last used and when it ends
+    actions: [Revoke]
+    component: Section
+    pick: list-table.choose.role:list
+    why: A name is what one looks for, and each row ends with the one act it has
+  keys-waiting:
+    title: Keys being read
+    shows: Rows as bones
+    component: Section
+    pick: list-table.choose.role:list
+  keys-unread:
+    title: Keys could not be read
+    shows: That keys already made still work
+    actions: [Retry]
+    component: SurfaceCard
+    pick: empty-state.choose.cause:failed
   prompts:
-    {
-      title: Try a prompt,
-      shows: "Three example prompts",
-      actions: [Copy prompt],
-      component: Section,
-      pick: "list-table.choose.role:list",
-    }
+    title: Try telling your AI
+    shows: Four sentences to say, on the ground beside the keys
+    actions: [Copy a sentence]
+    component: Section
+    pick: list-table.choose.role:list
   tools:
-    {
-      title: AI capabilities,
-      shows: "Tool count and an expandable list of names and functions",
-      actions: [Expand],
-      component: Disclosure,
-      pick: "section.choose.body:support",
-      why: A single disclosure shows the tool count when collapsed and all tool descriptions when expanded.,
-    }
+    title: What the AI can do
+    shows: The number of tools in one line; every tool with what it does once asked for
+    actions: [See all, Show fewer]
+    component: Section
+    pick: none
+    why: Few readers want all the names, so they stay folded behind the head's command
+  shared-note:
+    title: Good to know
+    shows: That the simulated data is shared by everyone
+    component: Section
+    pick: none
+    why: A standing fact read once, bare on the ground
   first-run:
-    {
-      title: First three steps,
-      shows: "Three tasks to let AI use api-sim",
-      actions: [Create key],
-      component: EmptyNotice,
-      pick: "empty-state.choose.cause:not-ready",
-    }
+    title: First three steps
+    shows: What to do to let an AI use api-sim, and that the data is shared
+    actions: [Create key]
+    component: EmptyNotice
+    pick: empty-state.choose.cause:not-ready
   reveal:
-    {
-      title: New key shown once,
-      shows: "Configuration with key filled in",
-      actions: [Copy configuration, Copy key only, Close],
-      component: CodeBlock,
-      pick: "none",
-      why: "The key appears only once. A full page prevents losing it by dismissing a dialog accidentally.",
-    }
+    title: New key shown once
+    shows: The setup with the key filled in
+    actions: [Copy setup, Copy the key only, Close]
+    component: CodeBlock
+    pick: none
+    why: The key appears only once, and a whole pane keeps it from being lost by dismissing a dialog
   copied:
-    {
-      title: Copied,
-      shows: "Next step and a sample prompt",
-      actions: [Done, Copy again, Copy prompt],
-      component: SurfaceCard,
-      pick: "none",
-      why: "Show confirmation only after the browser reports success",
-    }
-  make-dialog:
-    {
-      title: Name key dialog,
-      shows: "Key name",
-      actions: [Create key, Cancel],
-      component: Dialog,
-      pick: "dialog-drawer.choose.role:short",
-    }
-  revoke-question:
-    {
-      title: Revoke confirmation,
-      shows: "Which AI will lose access",
-      actions: [Keep key, Revoke key],
-      component: AlertDialog,
-      pick: "dialog-drawer.choose.role:confirm",
-    }
-  leave-question:
-    {
-      title: Close without copying dialog,
-      shows: "The key will be lost",
-      actions: [Stay, Close],
-      component: AlertDialog,
-      pick: "dialog-drawer.choose.role:confirm",
-    }
+    title: Copied
+    shows: Where to paste and a sentence to say
+    actions: [Done, Copy again, Copy the sentence]
+    component: Stack
+    pick: none
+    why: Shown only after the browser reports success
 shapes:
-  keys:
-    {
-      title: Existing keys,
-      has: [head, setup, keys, prompts, tools, make-dialog, revoke-question],
-      loading: true,
-      covers: [loading, unable to load keys],
-    }
-  limit: { title: Limit of 10 keys reached, has: [head, keys, setup, prompts, tools, revoke-question] }
-  first-run: { title: No keys yet, has: [first-run, make-dialog] }
-  reveal: { title: New key, has: [reveal, leave-question] }
-  copied: { title: Copied, has: [copied] }
+  ready:
+    title: Keys held
+    has: [head, setup, keys, prompts, tools, shared-note]
+    leads: setup
+    covers:
+      - A few keys and many
+      - Long key names
+      - Every tool listed
+      - The browser refused to copy
+  limit:
+    title: Limit of 10 keys reached
+    has: [head, full, keys, setup, prompts, tools, shared-note]
+    leads: full
+  loading:
+    title: Keys being read
+    has: [head, setup, keys-waiting, prompts, tools, shared-note]
+    leads: setup
+  unread:
+    title: Keys could not be read
+    has: [head, setup, keys-unread, prompts, tools, shared-note]
+    leads: keys-unread
+  first-run:
+    title: No key yet
+    has: [head, first-run]
+    leads: first-run
+  reveal:
+    title: New key
+    has: [reveal]
+    leads: reveal
+  copied:
+    title: Copied
+    has: [copied]
+    leads: copied
+views:
+  make:
+    kind: overlay
+    title: Name a new key
+    purpose: A developer names the key after the machine or program that will hold it.
+    parts:
+      name-dialog:
+        title: Key name
+        shows: The name field; why a name is refused or the key was not made
+        actions: [Create key, Cancel]
+        component: Dialog
+        pick: dialog-drawer.choose.role:short
+    shapes:
+      name:
+        title: Naming a key
+        has: [name-dialog]
+        leads: name-dialog
+        covers: [No name typed, Name too long, The server did not make the key, Saving]
+    considered: []
+  revoke:
+    kind: overlay
+    title: Revoke a key
+    purpose: A developer confirms which program loses access.
+    parts:
+      revoke-question:
+        title: Revoke confirmation
+        shows: Which key, when it was last used and that it cannot be undone
+        actions: [Keep the key, Revoke key]
+        component: AlertDialog
+        pick: dialog-drawer.choose.role:confirm
+    shapes:
+      question:
+        title: The question
+        has: [revoke-question]
+        leads: revoke-question
+        covers: [A key never used, The server did not revoke it]
+    considered: []
+  leave:
+    kind: overlay
+    title: Close without copying
+    purpose: A developer is told the new key will be lost.
+    parts:
+      leave-question:
+        title: Close without copying
+        shows: That the key is shown once
+        actions: [Stay, Close]
+        component: AlertDialog
+        pick: dialog-drawer.choose.role:confirm
+    shapes:
+      question:
+        title: The question
+        has: [leave-question]
+        leads: leave-question
+    considered: []
 considered:
+  - {
+      option: Keys in a table with creation day and columns,
+      chosen: false,
+      why: Five columns for a handful of keys,
+      and a phone had to unfold them,
+    }
   - { option: New key dialog, chosen: false, why: Clicking outside loses the key }
   - { option: Choose expiration, chosen: false, why: The server accepts only a key name }
 review: null

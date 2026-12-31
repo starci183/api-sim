@@ -1,18 +1,29 @@
-title: Phone side panel controls
+title: Buttons that open what has no room
 area: vendor
-at: /zalo/preview
-purpose: On narrow screens both phone panels remain one tap away.
+at: /dynamics365/preview
+purpose: Where a vendor in a window has one column, open the app activity over it, or the window over the whole screen.
 parts:
-  openers:
-    title: Identity and quick replies, app activity and zoom
-    actions: [Open identity and quick replies, Open app activity, Enlarge phone]
+  traffic:
+    title: Open the app side
+    actions:
+      - Open
     component: Button
     pick: none
-    why: Visible only when there is no room for a side column
+    why: What stands at the right has no room
+  enlarge:
+    title: Enlarge the vendor's window
+    actions:
+      - Enlarge
+    component: IconButton
+    pick: none
+    why: The window is small on a phone
 shapes:
-  openers:
-    title: Three buttons
-    has: [openers]
+  window:
+    title: Vendor app in a window, at 390
+    has: [traffic, enlarge]
+    widths: [390]
     loading: false
+    covers:
+      - "A vendor seen on a phone, SePay among them, draws none: its whole page is one column"
 considered: []
 review: null

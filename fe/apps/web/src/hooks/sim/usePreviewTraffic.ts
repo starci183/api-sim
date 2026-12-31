@@ -1,21 +1,18 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { mapSlot } from "@/hooks/slot"
 import { VENDOR_IDS, type VendorId } from "@/modules/config"
-import { logLineHref } from "@/modules/routes"
 import { onTheirWay } from "@/modules/simulation"
 import type {
     DataSlot,
-    LogDetailView,
-    NamedCall,
-    SimulationDelivery,
-    SimulationLogEntry,
+    TrafficChosen,
+    TrafficFailure,
     TrafficRow,
     VendorCalls,
 } from "@/modules/types"
-import { useLogDetail } from "./useLogDetail"
+import { useTrafficLines } from "./useTrafficLines"
+import { isSample, useCallNames } from "./useCallNames"
 import { useLogWords } from "./useLogWords"
 import { useProfiles } from "./useProfiles"
 import { useSimulatedNow } from "./useSimulatedNow"
@@ -30,9 +27,9 @@ export interface PreviewTrafficRead {
     /** The line that is looked at: the newest until the reader chooses one. */
     readonly chosenId: string
     readonly choose: (id: string) => void
-    readonly detail: LogDetailView | null
-    /** The log with that line open. */
-    readonly contentHref: string
+    readonly chosen: TrafficChosen | null
+    /** The newest webhook the app failed and has not taken since; null while there is none. */
+    readonly failure: TrafficFailure | null
     /** The simulator does not answer: the page says so once. */
     readonly isDown: boolean
     readonly replay: (id: string) => void
@@ -43,43 +40,24 @@ export interface PreviewTrafficRead {
 /** How many lines stand beside a phone, of one vendor and of a story over several; the log has them all. */
 const SHOWN_LINES = { one: 5, several: 8 } as const
 
-/** An answer the simulator showed because no app is connected; it stands among the calls, marked as what it is. */
-const isSample = (entry: SimulationLogEntry): boolean =>
-    entry.kind === "control" && entry.target.includes(`/${entry.vendor}/sample-`)
-
 /** A webhook the log has while what it carries is still being read: it has no name yet, and stands as on its way a moment longer. */
 const isUnread = ({ entry, delivery }: LoggedCall): boolean => entry.kind === "webhook" && delivery === undefined
 
 const isTraffic = (call: LoggedCall): boolean =>
     (call.entry.kind !== "control" && !isUnread(call)) || isSample(call.entry)
 
-/** The name of a call of the app, or the call itself where the vendor's preview has no name for it. */
-const callName = (entry: SimulationLogEntry, calls: ReadonlyArray<NamedCall>): string => {
-    const [named] = calls
-        .filter((call) => call.method === entry.method && entry.target.startsWith(call.path))
-        .filter((call) => call.holds === undefined || `${entry.target} ${entry.requestBody}`.includes(call.holds))
-        .toSorted(
-            (one, other) =>
-                Number(other.holds !== undefined) - Number(one.holds !== undefined) ||
-                other.path.length - one.path.length,
-        )
-    return named?.label ?? `${entry.method} ${entry.target}`
-}
-
 /**
  * The webhooks and the calls of one vendor in the order they happened, the newest first, in the reader's words. While a story is
  * on screen they are those of every vendor it reaches, each line with the vendor it is of.
  */
 export const usePreviewTraffic = (vendor: VendorId | undefined, calls: VendorCalls): PreviewTrafficRead => {
-    const t = useTranslations("workbench")
-    const [chosen, setChosen] = useState("")
+    const [picked, setPicked] = useState("")
     const vendors = useStoryVendors(vendor)
     const [first = VENDOR_IDS[0]] = vendors
     const isDown = useVendorView(vendor ?? first).slot.isError === true
     const isMixed = vendors.length > 1 || first !== vendor
     const { profiles } = useProfiles()
     const words = useLogWords()
-    const detailOf = useLogDetail()
     const now = useSimulatedNow() ?? ""
     const log = useSimulationLog({
         ...(isMixed ? { vendor: undefined, among: vendors } : { vendor: first }),
@@ -89,54 +67,31 @@ export const usePreviewTraffic = (vendor: VendorId | undefined, calls: VendorCal
         line: "",
     })
     const nameOf = useWebhookWords((of) => log.views?.find(({ id }) => id === of)?.state, profiles)
-    const vendorOf = (id: string): VendorId => words.vendorIdOf(id) ?? first
-    const markOf = (id: string) => (isMixed ? { vendor: vendorOf(id) } : {})
+    const titleOf = useCallNames({ calls, views: log.views, profiles })
 
-    const titleOf = ({ entry, delivery }: LoggedCall): string => {
-        if (isSample(entry)) return t("stage.sampleTitle")
-        return delivery === undefined
-            ? callName(entry, calls[vendorOf(entry.vendor)])
-            : nameOf({ delivery, entry, isEarlier: false }).title
-    }
-    const rowOf = (call: LoggedCall): TrafficRow => {
-        const { isFailure, label } = words.resultOf(call.entry, call.delivery)
-        return {
-            id: call.entry.id,
-            ...markOf(call.entry.vendor),
-            title: titleOf(call),
-            time: words.times.exact(call.entry.at),
-            label: isSample(call.entry) ? t("stage.sample") : label,
-            isFailure,
-            isSending: false,
-            isSample: isSample(call.entry),
-        }
-    }
-    // a webhook has its line in the log only once the app has answered; until then it stands here, where that line will
-    const sendingRowOf = (delivery: SimulationDelivery): TrafficRow => ({
-        id: `sending-${delivery.id}`,
-        ...markOf(delivery.vendor),
-        title: nameOf({ delivery, entry: undefined, isEarlier: false }).title,
-        time: t("stage.awaiting"),
-        label: t("received.sending"),
-        isFailure: false,
-        isSending: true,
-    })
+    const lineOf = useTrafficLines({ nameOf, titleOf, profiles, first, isMixed })
     const shown = mapSlot(log.slot, (logged) => logged.filter((call) => isTraffic(call)))
-    const lines = "items" in shown ? shown.items : undefined
-    const entries = lines?.map(({ entry }) => entry) ?? []
+    const lines = "items" in shown ? (shown.items ?? []) : []
+    const entries = lines.map(({ entry }) => entry)
     const sending = onTheirWay(log.views, entries, now)
-    const open = lines?.find(({ entry }) => entry.id === chosen) ?? lines?.[0]
+    const open = lines.find(({ entry }) => entry.id === picked) ?? lines[0]
+    // a webhook a later try brought through is not broken any more
+    const broken = lines.find(
+        ({ entry, delivery }) =>
+            entry.kind === "webhook" && words.isFailure(entry) && delivery !== undefined && delivery.state !== "delivered",
+    )
+    const failure = broken?.delivery === undefined ? null : lineOf.failureOf(broken, broken.delivery)
     return {
         slot: mapSlot(shown, (read) =>
-            [...sending.map((each) => sendingRowOf(each)), ...read.map((line) => rowOf(line))].slice(
+            [...sending.map((each) => lineOf.sendingRowOf(each)), ...read.map((line) => lineOf.rowOf(line))].slice(
                 0,
                 isMixed ? SHOWN_LINES.several : SHOWN_LINES.one,
             ),
         ),
         chosenId: open === undefined ? "" : open.entry.id,
-        choose: setChosen,
-        detail: open === undefined ? null : detailOf(open),
-        contentHref: open === undefined ? "" : logLineHref(vendorOf(open.entry.vendor), open.entry.id),
+        choose: setPicked,
+        chosen: open === undefined ? null : lineOf.chosenOf(open, failure?.replayId ?? ""),
+        failure,
         isDown,
         replay: log.replay,
         isReplaying: log.isReplaying,

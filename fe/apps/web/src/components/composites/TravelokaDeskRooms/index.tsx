@@ -25,6 +25,12 @@ export const TravelokaDeskRooms = (props: TravelokaDeskRoomsProps): ReactElement
                 back={() => on.go("home")}
             />
             <div className="site-tera-desk__scroll">
+                {data.rooms.length === 0 ? (
+                    <div className="site-tera-desk__card site-tera-desk__empty">
+                        <HotelGlyph name="bed" size={72} />
+                        {words.noAllotment}
+                    </div>
+                ) : null}
                 {data.rooms.map((room) => (
                     <div key={room.id} className="site-tera-desk__card">
                         <b>{room.name}</b>
@@ -51,9 +57,11 @@ export const TravelokaDeskRooms = (props: TravelokaDeskRoomsProps): ReactElement
                         ))}
                     </div>
                 ))}
-                <div className="site-tera-desk__save">
-                    <HotelUnplayed label={words.save ?? ""} notice={words.notPlayed ?? ""} />
-                </div>
+                {data.rooms.length === 0 ? null : (
+                    <div className="site-tera-desk__save">
+                        <HotelUnplayed label={words.save ?? ""} notice={words.notPlayed ?? ""} />
+                    </div>
+                )}
             </div>
         </Fragment>
     )

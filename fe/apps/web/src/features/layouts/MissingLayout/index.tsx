@@ -7,6 +7,7 @@ import { SiteBottomBar } from "@/components/blocks/SiteBottomBar"
 import { SiteNavigation } from "@/components/blocks/SiteNavigation"
 import { BareShell } from "@/components/frames/BareShell"
 import { SiteShell } from "@/components/frames/SiteShell"
+import { StatePane } from "@/components/frames/StatePane"
 import { SiteMoreDrawer } from "@/features/overlays/SiteMoreDrawer"
 import { SiteVendorsDrawer } from "@/features/overlays/SiteVendorsDrawer"
 
@@ -30,7 +31,7 @@ export const MissingLayout = async (props: MissingLayoutProps): Promise<ReactEle
                     navigation={<SiteNavigation />}
                     bottomBar={<SiteBottomBar />}
                 >
-                    {props.content}
+                    <StatePane label={t("brand")}>{props.content}</StatePane>
                     <SiteVendorsDrawer />
                     <SiteMoreDrawer />
                 </SiteShell>

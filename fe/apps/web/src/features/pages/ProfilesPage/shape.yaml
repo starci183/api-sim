@@ -1,19 +1,82 @@
 title: Test identities
 area: profiles
 at: /profiles
-with: [ProfileChooser]
-purpose: Users select an identity before using the tool.
+with: [fe/apps/web/src/components/blocks/ProfileChooser]
+purpose: A developer comes here to say which made-up person they act as, before using any vendor.
+workspace: One narrow column that answers one question; its head, the person in use and the others are one job
 parts:
-  chooser:
-    title: Identity list
+  head:
+    title: Title, one sentence on what a played person does, and the button that makes a person
+    place: open
+    actions:
+      - Create identity
+    component: Stack
+    pick: none
+    why: The page is read from the top of one narrow column in the middle of the white pane, the same at 390 and 1440
+  callout:
+    title: Choose a person to enter the tool
+    place: open
+    component: Alert
+    pick: none
+    why: A signed-in reader with nobody chosen is sent here and cannot go on until one is
+  current:
+    title: The person acted as now
     place: open
     component: Section
     pick: none
-    why: The list fills the page
+    why: It answers the first question of the page, so it stands alone on a grey row above the others
+  others:
+    title: Every other person, with the count and the note that the list is shared
+    place: open
+    actions:
+      - Act as
+    component: Section
+    pick: none
+    why: The reader switches from here
+  notice:
+    title: The list could not be read, with a way to try again
+    place: open
+    actions:
+      - Retry
+    component: EmptyNotice
+    pick: none
+    why: Nothing else on the page can be done without the list
 shapes:
   ready:
-    title: Page
-    has: [chooser]
-    loading: false
-considered: []
+    title: Acting as one of five people
+    has: [head, current, others]
+    leads: current
+    loading: true
+    covers:
+      - "Loading: the skeleton is the current row and the other rows as bones"
+      - At 390 the email and the phone of a row stand on two lines; the Act as button stays at the end of the row and Create identity stays beside the title
+  first-visit:
+    title: Nobody chosen yet
+    has: [head, callout, others]
+    leads: callout
+    covers:
+      - Every person has the Act as button and the count is all of them
+  alone:
+    title: Only one person exists
+    has: [head, current]
+    leads: current
+    covers:
+      - No Others section; Delete stays in the row menu, disabled, with the reason
+  unread:
+    title: The list could not be read
+    has: [head, notice]
+    leads: notice
+    covers:
+      - The API answers an error or cannot be reached
+      - The Create identity button is not drawn
+considered:
+  - option: Cards in a grid of avatars
+    chosen: false
+    why: "Judged below the two rows groups: the email and phone that tell people apart were cut"
+  - option: A table of name, email, phone and action
+    chosen: false
+    why: Judged below the two row groups and it needs a second arrangement on a phone
+  - option: The person in use on a row of their own, then the others
+    chosen: true
+    why: Who one is now and whom one can become are read apart; chosen by blind judging
 review: null

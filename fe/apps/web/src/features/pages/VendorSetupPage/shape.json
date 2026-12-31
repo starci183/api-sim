@@ -1,0 +1,219 @@
+{
+  "settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "unreachable": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "mock": {
+      "GET /_sim/state/zalo": {
+        "$status": 500
+      }
+    }
+  },
+  "sepay-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "google-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "tiktok-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "meta-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "misa-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "agoda-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "expedia-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "booking-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "telegram-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "dynamics365-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "haravan-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "kiotviet-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sapo-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "traveloka-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "trip-page/settings": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "other-reply": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/zalo": [
+        [
+          "mode.mode",
+          "error"
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "eval": "document.querySelector('[role=alert],[data-slot=alert-root]')?.scrollIntoView({ block: 'center' })",
+        "settle": 500
+      }
+    ]
+  },
+  "booking-page/options": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "button[aria-expanded]:has-text('Tuỳ chọn thêm')"
+      },
+      {
+        "eval": "document.querySelector(\"[name='setting:notificationClientId']\").scrollIntoView({ block: 'center' })"
+      }
+    ]
+  }
+}

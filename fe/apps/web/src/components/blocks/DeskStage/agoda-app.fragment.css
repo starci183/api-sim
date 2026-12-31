@@ -119,9 +119,10 @@
 }
 .agoda-app__tint {
     display: flex;
+    flex: none;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px;
+    gap: 8px;
+    padding: 12px 16px;
     background: #eff4fc;
 }
 .agoda-app h3 {
@@ -139,7 +140,7 @@
     align-items: center;
     gap: 10px;
     box-sizing: border-box;
-    min-height: 44px;
+    min-height: 40px;
     padding: 0 12px;
     border: 1px solid #c9d1dc;
     border-radius: 8px;
@@ -186,10 +187,20 @@
     color: currentcolor;
     opacity: 0.55;
 }
+/* The filters stand in one line that scrolls, so the reservations are on the first screen. */
 .agoda-app__pills {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.agoda-app__pills > * {
+    flex: none;
+    white-space: nowrap;
+}
+.agoda-app__tint h3 {
+    font-size: 20px;
+    line-height: 26px;
 }
 .agoda-app__hint {
     color: #6b7280;

@@ -1,13 +1,16 @@
 "use client"
 
-import type { ReactElement } from "react"
+import { useState, type ReactElement } from "react"
 import { useMcpConnect } from "@/hooks/mcp"
+import { useCodeColours } from "@/hooks/reuseables"
 import { McpConnectBase } from "./component"
 
 /** The keys of the assistant: making one, setting a program up with it and revoking it. */
 export const McpConnect = (): ReactElement => {
     const page = useMcpConnect()
     const { screen } = page
+    const [isEveryTool, setIsEveryTool] = useState(false)
+    const colours = useCodeColours([{ code: page.setup.text }])
     return (
         <McpConnectBase
             shape={page.stage}
@@ -24,6 +27,8 @@ export const McpConnect = (): ReactElement => {
                 revoke: page.revoke,
                 leave: page.leave,
                 isPhone: page.isPhone,
+                isEveryTool,
+                colours,
             }}
             on={{
                 pickClient: screen.pickClient,
@@ -35,6 +40,7 @@ export const McpConnect = (): ReactElement => {
                 revoke: async () => ((await screen.revoke()) ? "done" : "refused"),
                 keep: screen.keep,
                 retry: page.reload,
+                toggleTools: () => setIsEveryTool((isOpen) => !isOpen),
                 copyPrompt: page.copyPrompt,
                 copySetup: () => void screen.copySetup(),
                 copyKey: () => void screen.copyKey(),

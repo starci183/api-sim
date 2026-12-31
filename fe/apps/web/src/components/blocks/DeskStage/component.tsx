@@ -4,6 +4,8 @@ import { AgodaHome } from "@/components/composites/AgodaHome"
 import { AgodaList } from "@/components/composites/AgodaList"
 import { AgodaMenu } from "@/components/composites/AgodaMenu"
 import { AgodaRecord } from "@/components/composites/AgodaRecord"
+import { ExpediaDeskSheet } from "@/components/composites/ExpediaDeskSheet"
+import { ExpediaDeskPage } from "@/components/frames/ExpediaDeskPage"
 import { TravelokaDeskPage } from "@/components/frames/TravelokaDeskPage"
 import { TripDeskPage } from "@/components/frames/TripDeskPage"
 import { TripDeskRecord } from "@/components/frames/TripDeskRecord"
@@ -51,6 +53,7 @@ import "./agoda-app.fragment.css"
 import "./kiotviet-app.fragment.css"
 import "./booking-app.fragment.css"
 import "./dynamics.fragment.css"
+import "./site-exp-desk.fragment.css"
 
 /** The vendor's own look of each desk that has one; without one the shared desk is drawn. */
 export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
@@ -102,6 +105,19 @@ export const DESK_SKINS: Readonly<Partial<Record<VendorId, DeskSkin>>> = {
             form: TripDeskRecord,
             dialog: TripDeskRecord,
             empty: TripDeskPage,
+        },
+    },
+    expedia: {
+        frame: "phone",
+        start: "home",
+        motion: "push",
+        pages: { home: ExpediaDeskPage },
+        screens: {
+            list: ExpediaDeskPage,
+            record: ExpediaDeskPage,
+            empty: ExpediaDeskPage,
+            form: ExpediaDeskSheet,
+            dialog: ExpediaDeskSheet,
         },
     },
     traveloka: {

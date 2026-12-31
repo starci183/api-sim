@@ -6,7 +6,7 @@ import { useBankChoice } from "@/hooks/phone"
 import { useCurrentProfile, useProfiles, useVendorAccount, useVendorDeed } from "@/hooks/sim"
 import { usePageOwnerStore } from "@/hooks/zustand/page-owner"
 import { usePreviewPaneStore } from "@/hooks/zustand/preview-pane"
-import { personToneOf, type VendorId } from "@/modules/config"
+import { personToneOf, shortNameOf, type VendorId } from "@/modules/config"
 import type { QuickAct } from "@/modules/types"
 import { PreviewCastBase } from "./component"
 
@@ -25,6 +25,14 @@ type PreviewCastProps = {
 /** Names the owner in the list; no person has this id. */
 const OWNER = "owner"
 
+/** The discs drawn as bones while the people are read. */
+const LOADING_DISCS = ["one", "two", "three", "four", "five"].map((id) => ({
+    id,
+    name: id,
+    shortName: "xxxx",
+    tone: personToneOf("teal"),
+}))
+
 /** The people who can be played, the owner of a Page first, and their quick phrases, beside a vendor's phone. */
 export const PreviewCast = (props: PreviewCastProps): ReactElement => {
     const t = useTranslations("workbench.stage")
@@ -39,20 +47,22 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
     const customers = (profiles ?? []).map((person) => ({
         id: person.id,
         name: person.name,
+        shortName: shortNameOf(person.name),
         tone: personToneOf(person.color),
     }))
     const owner = {
         id: OWNER,
         name: account.name,
-        role: t("owner"),
+        shortName: t("owner"),
         tone: personToneOf("teal"),
         ...(account.logo === null ? {} : { picture: account.logo }),
     }
+    const everyone = hasOwner ? [owner, ...customers] : customers
     return (
         <PreviewCastBase
             props={{
                 words: { cast: t(hasOwner ? "castAll" : "cast"), quick: t("quick"), other: t("other") },
-                people: hasOwner ? [owner, ...customers] : customers,
+                people: profiles === undefined ? LOADING_DISCS : everyone,
                 playedId: hasOwner && isPage ? OWNER : (profile?.id ?? ""),
                 isLoading: profiles === undefined,
                 quick: props.quick,

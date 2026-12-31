@@ -2,18 +2,17 @@
 
 import { useTranslations } from "next-intl"
 import { useState, type ReactElement } from "react"
-import { useIsPhone, useOverviewView } from "@/hooks/sim"
+import { useOverviewView } from "@/hooks/sim"
 import { useCopy } from "@/hooks/reuseables"
 import { useSlotLabels } from "@/hooks/slot"
 import { OverviewBase } from "./component"
 
-/** The first screen: what is failing, what each vendor is doing now, and the three steps of a first visit. */
+/** The first screen: what a vendor gave up on, the three steps of a first visit and the address of every vendor. */
 export const Overview = (): ReactElement => {
     const t = useTranslations("app.overview")
     const code = useTranslations("app.code")
     const groups = useTranslations("app.shell.groups")
     const labelsOf = useSlotLabels()
-    const isPhone = useIsPhone()
     const read = useOverviewView()
     const clipboard = useCopy()
     const [copiedId, setCopiedId] = useState("")
@@ -21,33 +20,29 @@ export const Overview = (): ReactElement => {
         <OverviewBase
             props={{
                 words: {
-                    attention: t("attention.title"),
+                    resend: t("broken.resend"),
+                    openLog: t("broken.log"),
+                    addresses: t("addresses"),
                     steps: t("steps.title"),
                     stepDone: t("steps.done"),
-                    shared: t("shared"),
                     groups: {
                         social: groups("social"),
                         travel: groups("travel"),
                         sales: groups("sales"),
                         crm: groups("crm"),
                     },
-                    webhookMissing: t("webhookMissing"),
-                    neverSent: t("neverSent"),
                     copied: code("copied"),
                     copyError: code("copyError"),
                 },
                 vendors: read.slot,
                 labels: { ...labelsOf(t("empty")), error: t("error") },
-                attention: read.attention,
+                broken: read.attention.broken,
                 steps: read.steps,
-                isPhone,
                 copy: { id: copiedId, state: clipboard.state },
                 isReplaying: read.isReplaying,
-                isRestoring: read.isRestoring,
             }}
             on={{
-                command: (command) =>
-                    "replay" in command ? read.replay(command.replay) : read.restore(command.restore),
+                replay: read.replay,
                 retry: read.reload,
                 copy: (row) => {
                     setCopiedId(row.id)

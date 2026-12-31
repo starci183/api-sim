@@ -1,8 +1,6 @@
-import { Avatar, Button, Cluster, Fragment, ListBox, Section, Stack } from "@starci/grammar/common"
+import { Avatar, Button, Cluster, Section, Select, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BankPicker } from "@/components/composites/BankPicker"
 import type { BankChoice, BankId, CastPerson, QuickAct } from "@/modules/types"
-import "./bank-picker.fragment.css"
 
 /** The names of the two lists, and of the way to everything else. */
 export interface PreviewCastWords {
@@ -38,39 +36,72 @@ export interface PreviewCastActions {
 /** Props for {@link PreviewCastBase}. */
 export type PreviewCastBaseProps = { readonly props: PreviewCastView; readonly on: PreviewCastActions }
 
-/** One person as a line of the list. */
-const personItem = (person: CastPerson) => ({
-    id: person.id,
-    label: person.name,
-    ...(person.role === undefined ? {} : { description: person.role }),
-    leading: (
+type DiscProps = PreviewCastBaseProps & { readonly person: CastPerson }
+
+/** One person as a disc with a short name under it; the played one is ringed. */
+const Disc = ({ person, props, on }: DiscProps): ReactElement => (
+    <Stack gap="identity" align="center">
         <Avatar
             name={person.name}
-            {...(person.picture === undefined ? {} : { src: person.picture })}
             tone={person.tone}
-            isDecorative
-        />
-    ),
-})
-
-const People = ({ props, on }: PreviewCastBaseProps): ReactElement => (
-    <Section title={props.words.cast}>
-        <ListBox
-            label={props.words.cast}
-            inset="panel"
-            selectionMode="single"
-            selectionIndicator="none"
+            {...(person.picture === undefined ? {} : { src: person.picture })}
+            isCurrent={person.id === props.playedId}
             isLoading={props.isLoading}
-            items={props.people.map((person) => personItem(person))}
-            selectedIds={props.playedId === "" ? [] : [props.playedId]}
-            onSelectionChange={([id]) => (id === undefined ? undefined : on.play(id))}
+            onPress={() => on.play(person.id)}
         />
+        <Text role="caption" tone={person.id === props.playedId ? "default" : "muted"}>
+            {person.shortName}
+        </Text>
+    </Stack>
+)
+
+const People = (part: PreviewCastBaseProps): ReactElement => (
+    <Section title={part.props.words.cast}>
+        <Cluster gap="inline" justify="between" label={part.props.words.cast}>
+            {part.props.people.map((person) => (
+                <Disc key={person.id} person={person} {...part} />
+            ))}
+        </Cluster>
     </Section>
 )
 
+/** Whose bank, and what is done when another is picked. */
+interface BankProps {
+    readonly choice: BankChoice
+    readonly onChoose: (id: BankId) => void
+}
+
+/** Whose bank, beside one field that holds it. */
+const Bank = ({ choice, onChoose }: BankProps): ReactElement => (
+    <Cluster gap="row" justify="between">
+        <Text role="caption" tone="muted">
+            {choice.title}
+        </Text>
+        <Select
+            label={choice.title}
+            isLabelHidden
+            options={choice.banks.map((bank) => ({ id: bank.id, label: bank.name }))}
+            value={choice.chosen}
+            onValueChange={(next) => {
+                const bank = choice.banks.find((each) => each.id === next)
+                if (bank !== undefined) onChoose(bank.id)
+            }}
+        />
+    </Cluster>
+)
+
 const Quick = ({ props, on }: PreviewCastBaseProps): ReactElement => (
-    <Section title={props.words.quick}>
-        <Stack gap="inline" align="start">
+    <Section
+        title={props.words.quick}
+        action={
+            props.hasOther ? (
+                <Button onPress={on.openOther}>
+                    {props.words.other}
+                </Button>
+            ) : null
+        }
+    >
+        <Stack gap="inline" align="stretch">
             {props.quick.map((act) => (
                 <Button key={act.id} isDisabled={props.isPending} onPress={() => on.send(act)}>
                     {act.label}
@@ -80,20 +111,18 @@ const Quick = ({ props, on }: PreviewCastBaseProps): ReactElement => (
     </Section>
 )
 
-/** Who is played, what they send with one press, and the way to what the phone cannot do. */
-export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => (
-    <Stack gap="section" align="stretch">
-        {props.props.hasPeople ? <People {...props} /> : null}
-        {props.props.choice === undefined ? null : (
-            <Fragment reason="external: the logos of the banks">
-                <BankPicker view={props.props.choice} on={{ choose: props.on.chooseBank }} />
-            </Fragment>
-        )}
-        {props.props.quick.length === 0 ? null : <Quick {...props} />}
-        {props.props.hasOther ? (
-            <Cluster gap="inline">
-                <Button onPress={props.on.openOther}>{props.props.words.other}</Button>
-            </Cluster>
-        ) : null}
-    </Stack>
-)
+/** Who is played, with which bank, and what they send with one press. */
+export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => {
+    const { choice, hasPeople, hasOther, quick } = props.props
+    return (
+        <Stack gap="section" align="stretch">
+            {hasPeople ? (
+                <Stack gap="row">
+                    <People {...props} />
+                    {choice === undefined ? null : <Bank choice={choice} onChoose={props.on.chooseBank} />}
+                </Stack>
+            ) : null}
+            {quick.length === 0 && !hasOther ? null : <Quick {...props} />}
+        </Stack>
+    )
+}

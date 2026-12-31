@@ -1,8 +1,10 @@
 import {
+    Accordion,
     AlertDialog,
     Button,
     Cluster,
     Disclosure,
+    Divider,
     Input,
     RadioGroup,
     Stack,
@@ -40,6 +42,7 @@ export interface VendorControlsView {
     readonly speeds: ReadonlyArray<WorkbenchChoice>
     readonly hours: string
     readonly isPending: boolean
+    readonly isListed: boolean
 }
 
 /** What the block reports. */
@@ -122,14 +125,19 @@ const Open = ({ props, on }: VendorControlsBaseProps): ReactElement => (
     </Stack>
 )
 
-const VendorControlsView = ({ props, on }: VendorControlsBaseProps): ReactElement => (
-    <Disclosure
-        title={props.words.title}
-        summary={props.words.summary}
-        headingLevel={2}
-        body={<Open props={props} on={on} />}
-    />
-)
+const VendorControlsView = ({ props, on }: VendorControlsBaseProps): ReactElement => {
+    const { title, summary } = props.words
+    const body = <Open props={props} on={on} />
+    // in a list of folded parts it stands as one of its rows, under a line of its own
+    return props.isListed ? (
+        <>
+            <Divider />
+            <Accordion label={title} items={[{ id: "clock", title, summary, content: body }]} headingLevel={2} />
+        </>
+    ) : (
+        <Disclosure title={title} summary={summary} headingLevel={2} body={body} />
+    )
+}
 
 /** The simulated clock, the speed of the retries and the reset of one vendor's data, folded under what is set now. */
 export const VendorControlsBase = (props: VendorControlsBaseProps): ReactElement => <VendorControlsView {...props} />

@@ -1,19 +1,49 @@
 title: SePay transactions
 area: preview
 at: /sepay/preview/shop
-purpose: Store owners check incoming payments in SePay and whether each webhook reached the app.
+purpose: Store owners check incoming payments in the simulated SePay list.
 parts:
-  screen:
-    title: Phone screen
-    actions: [Open transaction]
+  list:
+    title: Totals in, out and difference, the count, then the transfers newest first
+    actions:
+      - Open transaction
     component: Fragment
-    pick: "fragment.choose.region:fragment"
+    pick: fragment.choose.region:fragment
     why: The view follows screenshots of the SePay site
+  empty:
+    title: No transfer yet, under totals of zero
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: The list says it is empty
+  detail:
+    title: "One transfer: amount, account, memo, time, reference, balance after it"
+    actions:
+      - Back
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Read and go back
+  long:
+    title: A long memo cut to one line in the list
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: The whole memo is in the open transfer
 shapes:
   screen:
-    title: Screen
-    has: [screen]
+    title: Transfers
+    has: [list]
     loading: false
-    covers: [no transactions, new transaction slides in once]
+    covers:
+      - "Loading: the screen says it is loading"
+      - A new transfer slides in once
+      - "The simulator not answering: nothing is drawn"
+  empty:
+    title: Nothing yet
+    has: [empty]
+  detail:
+    title: One transfer
+    has: [detail]
+  long-memo:
+    title: Long memo
+    has: [list, long]
 considered: []
 review: null

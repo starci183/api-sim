@@ -1,0 +1,25 @@
+{
+  "ready": {
+    "path": "/sapo/permission?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/sapo": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_sapo_1001",
+              "scopes": [
+                "read_orders",
+                "write_orders",
+                "read_customers",
+                "read_products"
+              ]
+            }
+          ]
+        ]
+      ]
+    }
+  }
+}

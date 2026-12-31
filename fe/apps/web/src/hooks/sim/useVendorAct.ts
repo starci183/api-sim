@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { useFocusHome } from "@/hooks/effects"
 import { usePostSimActionSwr } from "@/hooks/swr"
-import { useVendorSilenceStore } from "@/hooks/zustand/vendor-silence"
 import { PROFILES_SOURCE } from "@/modules/action-form"
 import { personToneOf, type VendorId } from "@/modules/config"
 import type {
@@ -94,7 +93,6 @@ export const useVendorAct = (vendor: VendorId, only?: ReadonlyArray<string>): Ve
     const words = useActionWords(vendor, form.profiles)
     const outcomeOf = useActionOutcome()
     const { view, reload, refresh } = useVendorView(vendor)
-    const setSilentAfter = useVendorSilenceStore((state) => state.setSilentAfter)
     const webhookUrl = view?.settings.webhookUrl ?? ""
     const post = usePostSimActionSwr()
     const write = useSimulationWrite()
@@ -143,8 +141,7 @@ export const useVendorAct = (vendor: VendorId, only?: ReadonlyArray<string>): Ve
         }
         const toSay = outcomeOf({ vendor, actionId: action.id, body, outcome, state: view?.state, webhookUrl })
         setSaid({ actionId: action.id, outcome: toSay, webhookUrl })
-        const newest = ((await refresh()) ?? view)?.deliveries.at(-1)
-        setSilentAfter(vendor, outcome.deliveryIds.length > 0 ? undefined : newest?.id)
+        await refresh()
         return true
     }
     const sendAndTell = async (): Promise<boolean> => {

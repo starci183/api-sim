@@ -1,6 +1,6 @@
 title: Export to file
 area: frame
-at: /overview
+at: /logs
 purpose: Users download all stores and sample data in a file to reuse or share with colleagues.
 parts:
   keys:
@@ -13,6 +13,8 @@ shapes:
   keys:
     title: Expanded
     has: [keys]
+    leads: keys
     loading: false
+    covers: [Keys included, The file being made]
 considered: []
 review: null

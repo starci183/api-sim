@@ -1,4 +1,4 @@
-import { Avatar, Badge, Cluster, Heading, PlainPressable, Popover, Stack, Text, TopBar } from "@starci/grammar/common"
+import { Avatar, Badge, Cluster, PlainPressable, Popover, Stack, Text, TopBar } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { AccountPanel, type AccountPanelWords } from "@/components/composites/AccountPanel"
 import { PersonLine } from "@/components/composites/PersonLine"
@@ -16,8 +16,6 @@ export interface SiteBarView {
     readonly homeHref: string
     /** The words that say changes do not come in for now; an empty string while they do. */
     readonly lost: string
-    /** The page on screen, which a phone's bar names; an empty string for a page that has its own head there. */
-    readonly place: string
     /** The shop on screen; absent until the list is read. */
     readonly shop: ShopChoice | undefined
     /** The shops of the menu. */
@@ -128,16 +126,12 @@ const WideBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
 /** The picture of the one who is played, where they have one. */
 const pictureOf = ({ picture }: SiteBarView) => (picture === null ? {} : { src: picture })
 
-/** The bar of a phone: the page's name, a broken connection under it, and the two pictures. */
+/** The bar of a phone: the tool's name, a broken connection under it, and the two pictures. */
 const PhoneBar = ({ props, on }: SiteBarBaseProps): ReactElement => (
     <TopBar
         brand={
             <Stack gap="identity" align="start">
-                {props.place === "" ? (
-                    <Text role="title.section">{props.brand}</Text>
-                ) : (
-                    <Heading level={1}>{props.place}</Heading>
-                )}
+                <SiteBrand name={props.brand} href={props.homeHref} />
                 {props.lost === "" ? null : (
                     <Text role="caption" tone="danger">
                         {props.lost}

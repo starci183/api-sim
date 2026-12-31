@@ -1,9 +1,9 @@
 import {
+    AdjustmentsHorizontalIcon,
     ArrowRightStartOnRectangleIcon,
     ArrowsPointingInIcon,
     ArrowsPointingOutIcon,
     ArrowsRightLeftIcon,
-    BuildingStorefrontIcon,
     CheckIcon,
     ChevronDoubleLeftIcon,
     ChevronDoubleRightIcon,
@@ -18,6 +18,7 @@ import {
     ListBulletIcon,
     PlayIcon,
     PlusIcon,
+    Squares2X2Icon,
 } from "@heroicons/react/24/outline"
 import { RobotIcon } from "@starci/heroicons/24/outline"
 import { Icon as GrammarIcon, type IconSource } from "@starci/grammar/common"
@@ -45,12 +46,13 @@ type IconName =
     | "reduce"
     | "play"
     | "add"
+    | "filter"
 
 /** The glyph of each meaning, for a Grammar component that draws the icon itself. */
 export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
     overview: HomeIcon,
     logs: ListBulletIcon,
-    vendors: BuildingStorefrontIcon,
+    vendors: Squares2X2Icon,
     assistant: RobotIcon,
     more: EllipsisHorizontalIcon,
     document: DocumentTextIcon,
@@ -76,6 +78,8 @@ export const ICON_SOURCES: Readonly<Record<IconName, IconSource>> = {
     play: PlayIcon,
     /** A new one is made. */
     add: PlusIcon,
+    /** It narrows a list. */
+    filter: AdjustmentsHorizontalIcon,
 }
 
 /** Which glyph is drawn. */

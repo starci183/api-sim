@@ -9,7 +9,7 @@ export const readDynamicsPreview = async (): Promise<PreviewFilling> => {
     return {
         vendor: "dynamics365",
         screens: null,
-        desk: { jobs: ["web-lead", "contact", "account"], skin: "window" },
+        desk: { skin: "window" },
         quick: [],
         calls: [
             { method: "POST", path: "/", holds: "oauth2", label: calls("token") },

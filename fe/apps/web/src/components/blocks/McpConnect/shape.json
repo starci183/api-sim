@@ -1,0 +1,501 @@
+{
+  "shared": {
+    "path": "/connect",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "ready": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [
+          {
+            "id": "key-01",
+            "name": "Claude Code trên máy của Hà",
+            "createdAt": "2026-12-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-31T03:08:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-02",
+            "name": "Cursor của nhóm bán hàng",
+            "createdAt": "2026-12-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T10:40:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-03",
+            "name": "Codex chạy kiểm thử mỗi đêm",
+            "createdAt": "2026-12-02T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T19:00:00.000Z",
+            "revokedAt": null,
+            "expiresAt": "2027-03-02T16:59:00.000Z"
+          },
+          {
+            "id": "key-04",
+            "name": "Laptop dự phòng ở quầy lễ tân",
+            "createdAt": "2026-11-21T02:15:00.000Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "expiresAt": "2027-02-19T16:59:00.000Z"
+          },
+          {
+            "id": "key-05",
+            "name": "Máy thử của anh Khoa",
+            "createdAt": "2026-11-06T02:15:00.000Z",
+            "lastUsedAt": "2026-12-11T04:22:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          }
+        ],
+        "nextCursor": null
+      }
+    }
+  },
+  "limit": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [
+          {
+            "id": "key-01",
+            "name": "Claude Code trên máy của Hà",
+            "createdAt": "2026-12-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-31T03:08:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-02",
+            "name": "Cursor của nhóm bán hàng",
+            "createdAt": "2026-12-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T10:40:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-03",
+            "name": "Codex chạy kiểm thử mỗi đêm",
+            "createdAt": "2026-12-02T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T19:00:00.000Z",
+            "revokedAt": null,
+            "expiresAt": "2027-03-02T16:59:00.000Z"
+          },
+          {
+            "id": "key-04",
+            "name": "Laptop dự phòng ở quầy lễ tân",
+            "createdAt": "2026-11-21T02:15:00.000Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "expiresAt": "2027-02-19T16:59:00.000Z"
+          },
+          {
+            "id": "key-05",
+            "name": "Máy thử của anh Khoa",
+            "createdAt": "2026-11-06T02:15:00.000Z",
+            "lastUsedAt": "2026-12-11T04:22:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-06",
+            "name": "Claude Code ở máy nhà",
+            "createdAt": "2026-10-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-22T03:30:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-07",
+            "name": "Máy chủ CI nhánh thanh toán",
+            "createdAt": "2026-10-25T02:15:00.000Z",
+            "lastUsedAt": "2026-12-19T03:30:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-08",
+            "name": "Cursor của chị Ngọc",
+            "createdAt": "2026-10-22T02:15:00.000Z",
+            "lastUsedAt": "2026-12-16T03:30:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-09",
+            "name": "Kịch bản đặt phòng tự động",
+            "createdAt": "2026-10-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-13T03:30:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-10",
+            "name": "Máy của thực tập sinh",
+            "createdAt": "2026-10-16T02:15:00.000Z",
+            "lastUsedAt": "2026-12-10T03:30:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          }
+        ],
+        "nextCursor": null
+      }
+    }
+  },
+  "first-run": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [],
+        "nextCursor": null
+      }
+    }
+  },
+  "reveal": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [
+          {
+            "id": "key-01",
+            "name": "Claude Code trên máy của Hà",
+            "createdAt": "2026-12-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-31T03:08:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-02",
+            "name": "Cursor của nhóm bán hàng",
+            "createdAt": "2026-12-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T10:40:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-03",
+            "name": "Codex chạy kiểm thử mỗi đêm",
+            "createdAt": "2026-12-02T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T19:00:00.000Z",
+            "revokedAt": null,
+            "expiresAt": "2027-03-02T16:59:00.000Z"
+          },
+          {
+            "id": "key-04",
+            "name": "Laptop dự phòng ở quầy lễ tân",
+            "createdAt": "2026-11-21T02:15:00.000Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "expiresAt": "2027-02-19T16:59:00.000Z"
+          },
+          {
+            "id": "key-05",
+            "name": "Máy thử của anh Khoa",
+            "createdAt": "2026-11-06T02:15:00.000Z",
+            "lastUsedAt": "2026-12-11T04:22:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          }
+        ],
+        "nextCursor": null
+      },
+      "POST /mcp-keys": {
+        "id": "key-09",
+        "name": "Claude Code trên máy của Hà",
+        "createdAt": "2026-12-31T02:15:00.000Z",
+        "lastUsedAt": null,
+        "revokedAt": null,
+        "expiresAt": null,
+        "key": "apisim_demo_not_a_real_key_0000000000"
+      }
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Tạo khoá')",
+        "settle": 800
+      },
+      {
+        "type": "Claude Code trên máy của Hà",
+        "into": "#mcp-key-name"
+      },
+      {
+        "click": "[role=dialog] button:has-text('Tạo khoá')",
+        "settle": 1200
+      }
+    ]
+  },
+  "copied": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [
+          {
+            "id": "key-01",
+            "name": "Claude Code trên máy của Hà",
+            "createdAt": "2026-12-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-31T03:08:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-02",
+            "name": "Cursor của nhóm bán hàng",
+            "createdAt": "2026-12-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T10:40:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-03",
+            "name": "Codex chạy kiểm thử mỗi đêm",
+            "createdAt": "2026-12-02T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T19:00:00.000Z",
+            "revokedAt": null,
+            "expiresAt": "2027-03-02T16:59:00.000Z"
+          },
+          {
+            "id": "key-04",
+            "name": "Laptop dự phòng ở quầy lễ tân",
+            "createdAt": "2026-11-21T02:15:00.000Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "expiresAt": "2027-02-19T16:59:00.000Z"
+          },
+          {
+            "id": "key-05",
+            "name": "Máy thử của anh Khoa",
+            "createdAt": "2026-11-06T02:15:00.000Z",
+            "lastUsedAt": "2026-12-11T04:22:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          }
+        ],
+        "nextCursor": null
+      },
+      "POST /mcp-keys": {
+        "id": "key-09",
+        "name": "Claude Code trên máy của Hà",
+        "createdAt": "2026-12-31T02:15:00.000Z",
+        "lastUsedAt": null,
+        "revokedAt": null,
+        "expiresAt": null,
+        "key": "apisim_demo_not_a_real_key_0000000000"
+      }
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Tạo khoá')",
+        "settle": 800
+      },
+      {
+        "type": "Claude Code trên máy của Hà",
+        "into": "#mcp-key-name"
+      },
+      {
+        "click": "[role=dialog] button:has-text('Tạo khoá')",
+        "settle": 1200
+      },
+      {
+        "eval": "navigator.clipboard.writeText = () => Promise.resolve()"
+      },
+      {
+        "click": "button:has-text('Chép cấu hình')",
+        "settle": 1000
+      }
+    ]
+  },
+  "loading": {
+    "mock": {
+      "GET /mcp-keys": "hang"
+    }
+  },
+  "unread": {
+    "mock": {
+      "GET /mcp-keys": {
+        "$status": 500
+      }
+    }
+  },
+  "make/name": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [
+          {
+            "id": "key-01",
+            "name": "Claude Code trên máy của Hà",
+            "createdAt": "2026-12-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-31T03:08:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-02",
+            "name": "Cursor của nhóm bán hàng",
+            "createdAt": "2026-12-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T10:40:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-03",
+            "name": "Codex chạy kiểm thử mỗi đêm",
+            "createdAt": "2026-12-02T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T19:00:00.000Z",
+            "revokedAt": null,
+            "expiresAt": "2027-03-02T16:59:00.000Z"
+          },
+          {
+            "id": "key-04",
+            "name": "Laptop dự phòng ở quầy lễ tân",
+            "createdAt": "2026-11-21T02:15:00.000Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "expiresAt": "2027-02-19T16:59:00.000Z"
+          },
+          {
+            "id": "key-05",
+            "name": "Máy thử của anh Khoa",
+            "createdAt": "2026-11-06T02:15:00.000Z",
+            "lastUsedAt": "2026-12-11T04:22:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Tạo khoá')",
+        "settle": 900
+      }
+    ]
+  },
+  "revoke/question": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [
+          {
+            "id": "key-01",
+            "name": "Claude Code trên máy của Hà",
+            "createdAt": "2026-12-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-31T03:08:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-02",
+            "name": "Cursor của nhóm bán hàng",
+            "createdAt": "2026-12-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T10:40:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-03",
+            "name": "Codex chạy kiểm thử mỗi đêm",
+            "createdAt": "2026-12-02T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T19:00:00.000Z",
+            "revokedAt": null,
+            "expiresAt": "2027-03-02T16:59:00.000Z"
+          },
+          {
+            "id": "key-04",
+            "name": "Laptop dự phòng ở quầy lễ tân",
+            "createdAt": "2026-11-21T02:15:00.000Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "expiresAt": "2027-02-19T16:59:00.000Z"
+          },
+          {
+            "id": "key-05",
+            "name": "Máy thử của anh Khoa",
+            "createdAt": "2026-11-06T02:15:00.000Z",
+            "lastUsedAt": "2026-12-11T04:22:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Thu hồi')",
+        "settle": 900
+      }
+    ]
+  },
+  "leave/question": {
+    "mock": {
+      "GET /mcp-keys": {
+        "items": [
+          {
+            "id": "key-01",
+            "name": "Claude Code trên máy của Hà",
+            "createdAt": "2026-12-28T02:15:00.000Z",
+            "lastUsedAt": "2026-12-31T03:08:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-02",
+            "name": "Cursor của nhóm bán hàng",
+            "createdAt": "2026-12-19T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T10:40:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          },
+          {
+            "id": "key-03",
+            "name": "Codex chạy kiểm thử mỗi đêm",
+            "createdAt": "2026-12-02T02:15:00.000Z",
+            "lastUsedAt": "2026-12-30T19:00:00.000Z",
+            "revokedAt": null,
+            "expiresAt": "2027-03-02T16:59:00.000Z"
+          },
+          {
+            "id": "key-04",
+            "name": "Laptop dự phòng ở quầy lễ tân",
+            "createdAt": "2026-11-21T02:15:00.000Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "expiresAt": "2027-02-19T16:59:00.000Z"
+          },
+          {
+            "id": "key-05",
+            "name": "Máy thử của anh Khoa",
+            "createdAt": "2026-11-06T02:15:00.000Z",
+            "lastUsedAt": "2026-12-11T04:22:00.000Z",
+            "revokedAt": null,
+            "expiresAt": null
+          }
+        ],
+        "nextCursor": null
+      },
+      "POST /mcp-keys": {
+        "id": "key-09",
+        "name": "Claude Code trên máy của Hà",
+        "createdAt": "2026-12-31T02:15:00.000Z",
+        "lastUsedAt": null,
+        "revokedAt": null,
+        "expiresAt": null,
+        "key": "apisim_demo_not_a_real_key_0000000000"
+      }
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Tạo khoá')",
+        "settle": 800
+      },
+      {
+        "type": "Claude Code trên máy của Hà",
+        "into": "#mcp-key-name"
+      },
+      {
+        "click": "[role=dialog] button:has-text('Tạo khoá')",
+        "settle": 1200
+      },
+      {
+        "click": "button:text-is('Đóng')",
+        "settle": 900
+      }
+    ]
+  }
+}

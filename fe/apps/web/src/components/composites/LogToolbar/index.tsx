@@ -1,96 +1,119 @@
-import { Cluster, Grid, SearchField, Select, Switch, Tabs, Text } from "@starci/grammar/common"
+import { Button, Cluster, IconButton, Popover, SearchField, Select, Stack, Switch, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { ICON_SOURCES } from "@/components/leaves/Icon"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
-import type { LogRowView } from "@/modules/types"
+import type { VendorId } from "@/modules/config"
 
 /** One choice of a filter. */
-export interface LogFilterOption {
+interface LogFilterOption {
     readonly id: string
     readonly label: string
 }
 
-/** What the filters of the log draw and report. */
-type LogToolbarProps = {
-    readonly kindLabel: string
+/** The names of the filters. */
+export interface LogToolbarWords {
+    readonly filters: string
+    readonly filterKind: string
+    readonly filterVendor: string
+    readonly search: string
+    readonly clearSearch: string
+    readonly failedOnly: string
+    readonly clear: string
+}
+
+/** What the filters hold. */
+export interface LogFilterView {
     readonly kind: string
     readonly kinds: ReadonlyArray<LogFilterOption>
-    readonly searchLabel: string
-    readonly clearLabel: string
-    readonly query: string
-    readonly vendorLabel: string
     readonly vendor: string
     readonly vendors: ReadonlyArray<LogFilterOption>
     /** The vendor whose logo stands in the select, or nothing for all of them. */
-    readonly vendorMark: LogRowView["vendor"]
-    readonly failedLabel: string
+    readonly vendorMark: VendorId | undefined
+    readonly query: string
     readonly isFailedOnly: boolean
-    readonly isLoading: boolean
-    readonly isPhone: boolean
-    readonly onKind: (kind: string) => void
-    readonly onSearch: (query: string) => void
-    readonly onVendor: (vendor: string) => void
-    readonly onFailedOnly: (isFailedOnly: boolean) => void
+    /** True while any filter narrows the jobs. */
+    readonly isFiltered: boolean
+    /** How many of the filters behind the button are on, in words for a screen reader. */
+    readonly hiddenLabel: string
+    readonly hiddenCount: number
 }
 
-/**
- * The filters above the log: kind, search, vendor and failures only. Each stands directly in the section's filter row,
- * which lays them in one line; on a phone the vendor and the switch share one.
- */
-export const LogToolbar = (props: LogToolbarProps): ReactElement => {
-    const select = (
-        <Select
-            label={props.vendorLabel}
-            isLabelHidden
-            options={[...props.vendors]}
-            value={props.vendor}
-            onValueChange={(value) => props.onVendor(value ?? "")}
-            isLoading={props.isLoading}
-            {...(props.vendorMark === undefined ? {} : { icon: vendorLogoSources[props.vendorMark] })}
-        />
-    )
-    const failed = (
-        <Cluster gap="inline" align="center" wrap={false}>
-            <Switch
-                label={props.failedLabel}
-                isLabelHidden
-                isSelected={props.isFailedOnly}
-                onSelectedChange={props.onFailedOnly}
-                isLoading={props.isLoading}
-            />
-            <Text as="span">{props.failedLabel}</Text>
-        </Cluster>
-    )
-    return (
-        <>
-            <Tabs
-                kind="filter"
-                shape="pill"
-                label={props.kindLabel}
-                items={[...props.kinds]}
-                selectedKey={props.kind}
-                onSelect={props.onKind}
-            />
-            <SearchField
-                label={props.searchLabel}
-                isLabelHidden
-                placeholder={props.searchLabel}
-                value={props.query}
-                onValueChange={props.onSearch}
-                clearLabel={props.clearLabel}
-                isLoading={props.isLoading}
-            />
-            {props.isPhone ? (
-                // Two equal columns: the filter row sizes a wrapper to its content, and a switch measures too short there.
-                <Grid kind="cards" size="tile" columns={2} gap="inline" align="start">
-                    {select}
-                    {failed}
-                </Grid>
-            ) : (
-                <>
-                    {select}
-                    {failed}
-                </>
-            )}
-        </>
-    )
+/** What the filters report. */
+export interface LogFilterActions {
+    readonly pickKind: (kind: string) => void
+    readonly pickVendor: (vendor: string) => void
+    readonly search: (query: string) => void
+    readonly setFailedOnly: (isFailedOnly: boolean) => void
+    readonly clear: () => void
 }
+
+/** What the filters of the log draw and report. */
+type LogToolbarProps = {
+    readonly words: LogToolbarWords
+    readonly filters: LogFilterView
+    readonly on: LogFilterActions
+    readonly isLoading: boolean
+}
+
+/** The filters that few visits need, behind one button. */
+const Hidden = ({ words, filters, on, isLoading }: LogToolbarProps): ReactElement => (
+    <Popover
+        label={words.filters}
+        size="sm"
+        placement="bottom"
+        trigger={
+            <IconButton
+                label={words.filters}
+                source={ICON_SOURCES.filter}
+                isLoading={isLoading}
+                badge={filters.hiddenCount}
+                badgeLabel={filters.hiddenLabel}
+            />
+        }
+    >
+        <Stack gap="row">
+            <Select
+                label={words.filterKind}
+                options={[...filters.kinds]}
+                value={filters.kind}
+                onValueChange={(value) => on.pickKind(value ?? "")}
+            />
+            <Select
+                label={words.filterVendor}
+                options={[...filters.vendors]}
+                value={filters.vendor}
+                onValueChange={(value) => on.pickVendor(value ?? "")}
+                {...(filters.vendorMark === undefined ? {} : { icon: vendorLogoSources[filters.vendorMark] })}
+            />
+            <Cluster gap="inline" align="center" wrap={false}>
+                <Switch
+                    label={words.failedOnly}
+                    isLabelHidden
+                    isSelected={filters.isFailedOnly}
+                    onSelectedChange={on.setFailedOnly}
+                />
+                <Text as="span">{words.failedOnly}</Text>
+            </Cluster>
+            {filters.isFiltered ? <Button onPress={on.clear}>{words.clear}</Button> : null}
+        </Stack>
+    </Popover>
+)
+
+/** The filters over the jobs: a search, and the rest behind one button. */
+export const LogToolbar = (props: LogToolbarProps): ReactElement => (
+    <Cluster gap="inline" align="center" wrap={false}>
+        {/* the row stays one line on a phone only where the field is not its direct child */}
+        <Stack gap="identity">
+            <SearchField
+                label={props.words.search}
+                isLabelHidden
+                placeholder={props.words.search}
+                value={props.filters.query}
+                onValueChange={props.on.search}
+                clearLabel={props.words.clearSearch}
+                isLoading={props.isLoading}
+            />
+        </Stack>
+        <Hidden {...props} />
+    </Cluster>
+)

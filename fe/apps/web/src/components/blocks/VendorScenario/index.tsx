@@ -15,6 +15,29 @@ type VendorScenarioProps = {
     readonly vendor: VendorId
     /** Beside a phone the scenarios stand in one closed field, whatever the width of the page. */
     readonly isCompact?: boolean
+    /** A preview keeps the field in its head and the warning with what the app received; both together where left out. */
+    readonly part?: "field" | "warning"
+}
+
+/** The words a change that was refused or that spoiled a key is said with. */
+interface NoticeWords {
+    readonly t: ReturnType<typeof useTranslations<"workbench.scenario">>
+    readonly general: ReturnType<typeof useTranslations<"app.toast">>
+}
+
+/** What is said under the field once: the change was refused, or what the chosen scenario has done already. */
+const noticeOf = (
+    id: VendorId,
+    controls: ReturnType<typeof useVendorControls>,
+    { t, general }: NoticeWords,
+): ScenarioNotice | null => {
+    if (controls.problem !== null) {
+        return { tone: "negative", title: t("failed"), description: controls.problem.message || general("defaultHint") }
+    }
+    if (!controls.isSpoiled) return null
+    // Meta alone keeps a ready token in its settings, and that one has no refresh
+    const description = t(id === "meta" ? "spoiledMeta" : "spoiled", { vendor: VENDORS[id].company })
+    return { tone: "informative", title: t("spoiledTitle"), description }
 }
 
 /** The scenario one simulated vendor plays. */
@@ -29,23 +52,6 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
     const isNarrow = props.isCompact === true || isPageNarrow
     const controls = useVendorControls(props.vendor)
     const vendor = VENDORS[props.vendor].company
-    const noticeOf = (): ScenarioNotice | null => {
-        if (controls.problem !== null) {
-            return {
-                tone: "negative",
-                title: t("failed"),
-                description: controls.problem.message || general("defaultHint"),
-            }
-        }
-        return controls.isSpoiled
-            ? {
-                  tone: "informative",
-                  title: t("spoiledTitle"),
-                  // Meta alone keeps a ready token in its settings, and that one has no refresh
-                  description: t(props.vendor === "meta" ? "spoiledMeta" : "spoiled", { vendor }),
-              }
-            : null
-    }
     // a vendor with no API has nothing to behave or keep time with
     if (isDown || view?.hasApi === false) return null
     return (
@@ -81,9 +87,10 @@ export const VendorScenario = (props: VendorScenarioProps): ReactElement | null 
                     { id: "before", label: t("before") },
                     { id: "after", label: t("after") },
                 ],
-                notice: noticeOf(),
+                notice: noticeOf(props.vendor, controls, { t, general }),
                 isFolded: isNarrow || controls.slot.isLoading === true,
                 isNarrow,
+                part: props.part,
             }}
             on={{
                 mode: (value) => {

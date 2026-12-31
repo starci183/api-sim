@@ -1,85 +1,75 @@
-import { Button, Drawer, EmptyNotice, Section, Text, type CodeBlockLabels } from "@starci/grammar/common"
+import {
+    Alert,
+    Button,
+    EmptyNotice,
+    IconTile,
+    Pane,
+    PaneGrid,
+    PaneHeader,
+    PaneSection,
+    type CodeBlockLabels,
+} from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { LogLine } from "@/components/composites/LogLine"
-import { LogTable, type LogTableWords } from "@/components/composites/LogTable"
-import { LogToolbar, type LogFilterOption } from "@/components/composites/LogToolbar"
+import { LogLine, type LogLineWords } from "@/components/composites/LogLine"
+import { LogList, type LogListWords } from "@/components/composites/LogList"
+import {
+    LogToolbar,
+    type LogFilterActions,
+    type LogFilterView,
+    type LogToolbarWords,
+} from "@/components/composites/LogToolbar"
 import { SlotView } from "@/components/composites/SlotView"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
-import type { DataSlot, LogDetailView, LogRowView, SlotLabels } from "@/modules/types"
+import { VendorLogo } from "@/components/leaves/VendorLogo"
+import type { VendorId } from "@/modules/config"
+import type { CodeColours, DataSlot, LogJobs, LogOpenJob, SlotLabels } from "@/modules/types"
 
 /** The words of the log. */
-export interface SimulationLogWords extends LogTableWords {
+export interface SimulationLogWords extends LogLineWords, LogListWords, LogToolbarWords {
     readonly title: string
-    readonly search: string
-    readonly clearSearch: string
-    readonly failedOnly: string
-    readonly filterKind: string
-    readonly filterVendor: string
-    /** How many lines stand in the table, or an empty string while the first read waits. */
-    readonly caption: string
+    readonly replay: string
     readonly noMatch: string
-    readonly clear: string
     readonly emptyTitle: string
     readonly emptyHint: string
     readonly emptyAction: string
     readonly emptyHref: string
     readonly errorHint: string
-    readonly replay: string
-    readonly close: string
-    readonly facts: string
-    readonly folds: string
     readonly loadOlder: string
+    readonly back: string
     readonly goneTitle: string
     readonly goneText: string
-}
-
-/** What the filters hold. */
-export interface SimulationLogFilterView {
-    readonly kind: string
-    readonly kinds: ReadonlyArray<LogFilterOption>
-    readonly vendor: string
-    readonly vendors: ReadonlyArray<LogFilterOption>
-    /** The vendor whose logo stands in the select, or nothing for all of them. */
-    readonly vendorMark: LogRowView["vendor"]
-    readonly query: string
-    readonly isFailedOnly: boolean
-    /** True while any filter narrows the lines. */
-    readonly isFiltered: boolean
-}
-
-/** The rows the table draws. */
-export interface SimulationLogRows {
-    readonly rows: ReadonlyArray<LogRowView>
 }
 
 /** What the log draws. */
 export interface SimulationLogView {
     readonly words: SimulationLogWords
-    readonly lines: DataSlot<SimulationLogRows>
+    readonly jobs: DataSlot<LogJobs>
     readonly labels: SlotLabels
-    readonly filters: SimulationLogFilterView
-    /** True while the first read of an unfiltered log waits: the filters are bones too. */
-    readonly isToolbarLoading: boolean
-    readonly isPhone: boolean
-    /** The open line, or null while none is. */
-    readonly detail: LogDetailView | null
+    readonly filters: LogFilterView
+    /** The open job, or null while none is. */
+    readonly open: LogOpenJob | null
+    readonly openId: string
+    readonly openVendor: VendorId | undefined
+    /** True where the reader opened the job: a phone then shows it in the place of the list. */
+    readonly isChosen: boolean
+    /** The side of the open job whose text is on show. */
+    readonly part: string
     /** True where the server no longer has the line the address names. */
     readonly isGone: boolean
+    /** True where one pane shows at a time, so what one says cannot stand in the other. */
+    readonly isPhone: boolean
     readonly hasOlder: boolean
     readonly isLoadingOlder: boolean
-    readonly detailId: string
     readonly codeLabels: Partial<CodeBlockLabels>
+    /** The colours of the open job's texts. */
+    readonly colours: CodeColours
     readonly isReplaying: boolean
 }
 
 /** What the log reports. */
-export interface SimulationLogActions {
-    readonly pickKind: (kind: string) => void
-    readonly pickVendor: (vendor: string) => void
-    readonly search: (query: string) => void
-    readonly setFailedOnly: (isFailedOnly: boolean) => void
-    readonly clear: () => void
+export interface SimulationLogActions extends LogFilterActions {
     readonly open: (id: string) => void
+    readonly pickPart: (part: string) => void
     readonly replay: (id: string) => void
     readonly retry: () => void
     readonly loadOlder: () => void
@@ -91,163 +81,181 @@ export type SimulationLogBaseProps = {
     readonly on: SimulationLogActions
 }
 
-/** Props of the table inside the log. */
-type TableProps = SimulationLogBaseProps & {
-    readonly rows: ReadonlyArray<LogRowView>
-    readonly isLoading: boolean
-}
+type LogStateProps = SimulationLogBaseProps & { readonly jobs: LogJobs; readonly isLoading: boolean }
 
 /** The rows drawn as bones while the first read waits. */
-const PLACEHOLDER: SimulationLogRows = {
-    rows: Array.from({ length: 8 }, (_, index) => ({
-        id: `placeholder-${index}`,
-        time: "00:00:00",
-        vendor: undefined,
-        vendorName: "Google",
-        kind: "Webhook",
-        method: "POST",
-        target: "https://app.example.test/hooks",
-        result: { isFailure: false, label: "200", note: "" },
-        duration: "00 ms",
+const PLACEHOLDER: LogJobs = {
+    problems: [],
+    rest: Array.from({ length: 8 }, (_, index) => ({
+        key: String(index),
+        id: String(index),
+        time: "00:00",
+        vendor: "zalo" as const,
+        title: String(index),
+        about: String(index),
     })),
 }
 
-const Table = ({ props, on, rows, isLoading }: TableProps): ReactElement => (
-    <LogTable
-        words={props.words}
-        rows={rows}
-        isLoading={isLoading}
-        isPhone={props.isPhone}
-        onOpen={on.open}
-        {...(props.hasOlder
-            ? {
-                  footer: (
-                      <Button isPending={props.isLoadingOlder} onPress={on.loadOlder}>
-                          {props.words.loadOlder}
-                      </Button>
-                  ),
-              }
-            : {})}
-        empty={
-            props.filters.isFiltered ? (
-                <EmptyNotice
-                    mark="none"
-                    message={props.words.noMatch}
-                    actionLabel={props.words.clear}
-                    actionVariant="border"
-                    onAction={on.clear}
-                />
-            ) : (
-                <EmptyNotice message={props.labels.empty} />
-            )
-        }
+const isBareOf = ({ jobs, isLoading }: LogStateProps): boolean =>
+    !isLoading && jobs.problems.length + jobs.rest.length === 0
+
+/** No job fits the filters, and the way out of them. */
+const NoMatch = ({ props, on }: SimulationLogBaseProps): ReactElement => (
+    <EmptyNotice
+        message={props.words.noMatch}
+        actionLabel={props.words.clear}
+        actionVariant="border"
+        onAction={on.clear}
     />
 )
 
-/** The filters of the log page, in the reader's words. */
-const Toolbar = ({ props, on }: SimulationLogBaseProps): ReactElement => (
-    <LogToolbar
-        kindLabel={props.words.filterKind}
-        kind={props.filters.kind}
-        kinds={props.filters.kinds}
-        searchLabel={props.words.search}
-        clearLabel={props.words.clearSearch}
-        query={props.filters.query}
-        vendorLabel={props.words.filterVendor}
-        vendor={props.filters.vendor}
-        vendors={props.filters.vendors}
-        vendorMark={props.filters.vendorMark}
-        failedLabel={props.words.failedOnly}
-        isFailedOnly={props.filters.isFailedOnly}
-        isLoading={props.isToolbarLoading}
-        isPhone={props.isPhone}
-        onKind={on.pickKind}
-        onSearch={on.search}
-        onVendor={on.pickVendor}
-        onFailedOnly={on.setFailedOnly}
-    />
-)
-
-/** The log page: the filters over the table. */
-const PageLog = (props: SimulationLogBaseProps): ReactElement => (
-    <SlotView
-        slot={props.props.lines}
-        placeholder={PLACEHOLDER}
-        labels={props.props.labels}
-        onRetry={props.on.retry}
-        failedPage={{ description: props.props.words.errorHint, reason: "failed" }}
-        emptyPage={{
-            icon: ICON_SOURCES.logs,
-            description: props.props.words.emptyHint,
-            actionLabel: props.props.words.emptyAction,
-            actionHref: props.props.words.emptyHref,
-        }}
-        render={(lines, isLoading) => (
-            <Section
-                ariaLabel={props.props.words.title}
-                filter={<Toolbar {...props} />}
-                {...(props.props.words.caption === "" ? {} : { caption: props.props.words.caption })}
-            >
-                <Table {...props} rows={lines.rows} isLoading={isLoading} />
-            </Section>
-        )}
-    />
-)
-
-/** The button that sends the open line's webhook again, at the foot of a phone's screen. */
-const FootButton = ({ props, on }: SimulationLogBaseProps): ReactElement => (
-    <Button
-        variant={props.detail?.isReplayMain === true ? "primary" : "border"}
-        width="fill"
-        isPending={props.isReplaying}
-        onPress={() => on.replay(props.detail?.replayId ?? "")}
-    >
-        {props.words.replay}
-    </Button>
-)
-
-/** The open line in a side sheet; on a phone it takes the screen and its button stands at the foot. */
-const Detail = (input: SimulationLogBaseProps): ReactElement => {
-    const { props, on } = input
-    const detail = props.detail
-    const hasFootButton = detail !== null && props.isPhone && detail.replayId !== ""
-    const bodyButton = props.isPhone ? {} : { onReplay: on.replay }
+/** The filters, then the jobs under them; where no job fits, the wide pane beside says so. */
+const Side = (input: LogStateProps): ReactElement => {
+    const { props, on, jobs, isLoading } = input
+    if (isBareOf(input) && !props.isPhone)
+        return (
+            <PaneSection>
+                <LogToolbar words={props.words} filters={props.filters} on={on} isLoading={isLoading} />
+            </PaneSection>
+        )
     return (
-        <Drawer
-            isOpen={detail !== null || props.isGone}
-            onOpenChange={(isOpen) => {
-                if (!isOpen) on.open("")
-            }}
-            title={props.isGone ? props.words.goneTitle : (detail?.title ?? "")}
-            description={detail?.when ?? ""}
-            closeLabel={props.words.close}
-            placement="right"
-            width="wide"
-            {...(hasFootButton ? { footer: <FootButton {...input} /> } : {})}
-        >
-            {props.isGone ? <Text tone="muted">{props.words.goneText}</Text> : null}
-            {detail === null ? null : (
-                <LogLine
-                    key={props.detailId}
-                    detail={detail}
-                    factsLabel={props.words.facts}
-                    foldsLabel={props.words.folds}
-                    replayLabel={props.words.replay}
-                    codeLabels={props.codeLabels}
-                    isReplaying={props.isReplaying}
-                    {...bodyButton}
-                />
-            )}
-        </Drawer>
+        <>
+            {/* a phone shows the list alone, with nothing above it that names the page */}
+            {props.isPhone ? (
+                <PaneSection align="center">
+                    <PaneHeader headingLevel={1} title={props.words.title} />
+                </PaneSection>
+            ) : null}
+            <PaneSection>
+                <LogToolbar words={props.words} filters={props.filters} on={on} isLoading={isLoading} />
+            </PaneSection>
+            <PaneSection>
+                {isBareOf(input) ? (
+                    <NoMatch props={props} on={on} />
+                ) : (
+                    <LogList
+                        words={props.words}
+                        jobs={jobs}
+                        openId={props.openId}
+                        isLoading={isLoading}
+                        onOpen={on.open}
+                    />
+                )}
+                {props.hasOlder ? (
+                    <Button isPending={props.isLoadingOlder} onPress={on.loadOlder}>
+                        {props.words.loadOlder}
+                    </Button>
+                ) : null}
+            </PaneSection>
+        </>
     )
 }
 
-const SimulationLogView = (props: SimulationLogBaseProps): ReactElement => (
-    <>
-        <PageLog {...props} />
-        <Detail {...props} />
-    </>
-)
+/** The open job under its name. */
+const Room = (input: LogStateProps): ReactElement | null => {
+    const { props, on } = input
+    const { words, open, openVendor } = props
+    if (props.isGone)
+        return (
+            <PaneSection>
+                {props.isPhone ? (
+                    <EmptyNotice
+                        message={words.goneTitle}
+                        description={words.goneText}
+                        actionLabel={words.back}
+                        actionVariant="border"
+                        onAction={() => on.open("")}
+                    />
+                ) : (
+                    <EmptyNotice message={words.goneTitle} description={words.goneText} />
+                )}
+            </PaneSection>
+        )
+    if (open === null)
+        return isBareOf(input) ? (
+            <PaneSection>
+                <NoMatch props={props} on={on} />
+            </PaneSection>
+        ) : null
+    return (
+        <>
+            <PaneSection align="center">
+                <PaneHeader
+                    headingLevel={1}
+                    title={open.isFailure ? open.cause : open.title}
+                    description={open.isFailure ? open.about : open.when}
+                    back={{ label: words.back, onPress: () => on.open("") }}
+                    {...(openVendor === undefined
+                        ? {}
+                        : { mark: <IconTile artwork={<VendorLogo vendor={openVendor} />} /> })}
+                    {...(open.replayId === ""
+                        ? {}
+                        : {
+                              actions: (
+                                  <Button
+                                      {...(open.isFailure ? { variant: "primary" as const } : {})}
+                                      isPending={props.isReplaying}
+                                      onPress={() => on.replay(open.replayId)}
+                                  >
+                                      {words.replay}
+                                  </Button>
+                              ),
+                          })}
+                />
+            </PaneSection>
+            <PaneSection gap="section">
+                {open.advice === null ? null : (
+                    <Alert tone="cautionary" title={open.advice.title} description={open.advice.text} />
+                )}
+                <LogLine
+                    words={words}
+                    detail={open}
+                    part={props.part}
+                    codeLabels={props.codeLabels}
+                    colours={props.colours}
+                    onPart={on.pickPart}
+                />
+            </PaneSection>
+        </>
+    )
+}
 
-/** The live log, newest first, and the line that is open. */
-export const SimulationLogBase = (props: SimulationLogBaseProps): ReactElement => <SimulationLogView {...props} />
+/** The jobs on the ground and the open one on the raised pane; a phone shows one of the two. */
+const Panes = (input: LogStateProps): ReactElement => {
+    const { words, isChosen } = input.props
+    return (
+        <PaneGrid
+            label={words.title}
+            areas={{ base: [isChosen ? "main" : "list"], medium: ["list main"] }}
+            columns={{ base: ["fill"], medium: ["list", "fill"] }}
+        >
+            <Pane area="list" content="full" scroll label={words.list} keepPlace="log">
+                <Side {...input} />
+            </Pane>
+            <Pane area="main" content="full" scroll label={input.props.open?.title ?? words.title}>
+                <Room {...input} />
+            </Pane>
+        </PaneGrid>
+    )
+}
+
+/** The live log: every job in words, the failed ones first, beside the one that is open. */
+export const SimulationLogBase = (props: SimulationLogBaseProps): ReactElement => {
+    const { props: view, on } = props
+    return (
+        <SlotView
+            slot={view.jobs}
+            placeholder={PLACEHOLDER}
+            labels={view.labels}
+            onRetry={on.retry}
+            failedPage={{ description: view.words.errorHint, reason: "failed" }}
+            emptyPage={{
+                icon: ICON_SOURCES.logs,
+                description: view.words.emptyHint,
+                actionLabel: view.words.emptyAction,
+                actionHref: view.words.emptyHref,
+            }}
+            render={(jobs, isLoading) => <Panes {...props} jobs={jobs} isLoading={isLoading} />}
+        />
+    )
+}

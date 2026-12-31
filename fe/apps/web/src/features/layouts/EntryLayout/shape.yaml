@@ -5,10 +5,10 @@ purpose: Guests see only destinations they can open.
 questions: ["What am I signing in to?"]
 parts:
   frame:
-    title: Illustration on one side and task on the other
+    title: Product name in the corner and one card in the middle of the ground
     component: EntryFrame
     pick: "entry-frame.choose.role:entry"
-    why: Guests have one task so the frame omits internal navigation
+    why: Guests have one task so the frame holds no navigation
   warning:
     title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
@@ -19,10 +19,10 @@ shapes:
     has: [frame]
     loading: false
 considered:
-  - option: Logo beside the artwork or above the card when artwork is hidden
+  - option: One card in the middle of the ground
     chosen: true
-    why: The product name stays with the brand at both widths
-  - option: Product name in the tools corner
+    why: Before a reader is inside there is one task and no frame
+  - option: Artwork on one half and the card on the other
     chosen: false
-    why: Phone users must look at the top of the screen to identify the service
+    why: The approved sign-in page is the card alone
 review: null

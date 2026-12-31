@@ -4,10 +4,10 @@ at: /ipos
 purpose: Developers manage each store's iPOS.vn key pair. This is the only task because the vendor has no public API.
 parts:
   title:
-    title: Vendor name
-    place: frame
-    component: Page
-    pick: none
+    title: Logo and vendor name
+    place: open
+    component: PaneHeader
+    pick: "page-header.choose.head:page"
     why: The vendor name identifies this single-purpose page
   keys:
     title: API ID and key
@@ -28,10 +28,10 @@ views:
     purpose: Developers manage each store's ezCloud key pair. This is the only task because the vendor has no public API.
     parts:
       title:
-        title: Vendor name
-        place: frame
-        component: Page
-        pick: none
+        title: Logo and vendor name
+        place: open
+        component: PaneHeader
+        pick: "page-header.choose.head:page"
         why: The vendor name identifies this single-purpose page
       keys:
         title: API ID and key

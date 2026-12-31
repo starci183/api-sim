@@ -18,13 +18,19 @@ const STATE = z.object({
             confirmationCode: z.string().nullable(),
             checkedInAt: z.string().nullable(),
             waiverToken: z.string().nullable(),
+            nightly: z.number(),
+            currency: z.string(),
+            specialRequest: z.string().nullable(),
+            createdAt: z.string(),
         }),
     ),
     threads: z.array(
         z.object({
             id: z.string(),
             reservationId: z.string(),
-            messages: z.array(z.object({ fromRole: z.string(), body: z.string(), createdAt: z.string() })),
+            messages: z.array(
+                z.object({ id: z.string(), fromRole: z.string(), body: z.string(), createdAt: z.string() }),
+            ),
         }),
     ),
     reviews: z.array(
@@ -33,8 +39,10 @@ const STATE = z.object({
             reservationId: z.string(),
             status: z.string(),
             title: z.string(),
+            body: z.string(),
             rating: z.number(),
-            response: z.object({ status: z.string() }).nullable(),
+            createdAt: z.string(),
+            response: z.object({ status: z.string(), body: z.string() }).nullable(),
         }),
     ),
 })

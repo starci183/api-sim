@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import type { ReactElement } from "react"
+import { API_VENDOR_IDS } from "@/modules/config"
 import { simMetadata } from "@/modules/metadata"
 import { OverviewPageBase } from "./component"
 
@@ -11,5 +12,6 @@ export const overviewMetadata = async (): Promise<Metadata> =>
 /** The overview: how to connect and what each vendor does. */
 export const OverviewPage = async (): Promise<ReactElement> => {
     const t = await getTranslations("app.overview")
-    return <OverviewPageBase props={{ title: t("title"), side: t("side") }} />
+    const description = t("description", { count: API_VENDOR_IDS.length })
+    return <OverviewPageBase props={{ title: t("title"), description, side: t("side") }} />
 }

@@ -8,7 +8,7 @@ export const readKiotVietPreview = async (): Promise<PreviewFilling> => {
     return {
         vendor: "kiotviet",
         screens: null,
-        desk: { jobs: ["sell", "take-order", "add-customer"], skin: "phone" },
+        desk: { skin: "phone" },
         quick: [],
         // of several paths that fit, the longest names the call
         calls: [

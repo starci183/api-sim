@@ -24,10 +24,10 @@ const chooserWords = (t: ProfilesTranslator, removingName: string): ProfileChoos
     intro: t("intro"),
     create: t("create"),
     chooseFirst: t("chooseFirst"),
-    title: t("title"),
+    currentTitle: t("currentTitle"),
+    othersTitle: t("othersTitle"),
     shared: t("shared"),
     choose: t("choose"),
-    current: t("current"),
     edit: t("edit"),
     remove: t("remove"),
     lastOne: t("lastOne"),
@@ -61,7 +61,8 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
         router.push(safeNextPath(props.next))
     }
     const editor = useProfileEditor(pick)
-    useFocusHome(String(profiles?.length ?? 0), t("title"))
+    // until the people are read there is nothing to watch: the first read takes no focus
+    useFocusHome(profiles === undefined ? undefined : String(profiles.length), t("currentTitle"))
     const refusal = t(editor.removing === undefined ? "saveFailed" : "removeFailed")
     const words = chooserWords(t, editor.removing?.name ?? "")
     const find = (id: string): SimulationProfile | undefined => profiles?.find((each) => each.id === id)

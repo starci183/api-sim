@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "path": "/logs",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "wide": {},
+  "phone": {},
+  "lost": {
+    "mock": {
+      "GET /_sim/stream": {
+        "$status": 500
+      }
+    }
+  },
+  "lost-on-phone": {
+    "mock": {
+      "GET /_sim/stream": {
+        "$status": 500
+      }
+    }
+  },
+  "shop-menu/menu": {
+    "patch": {
+      "GET /_sim/shops": [
+        [
+          "+",
+          {
+            "id": "sample-cafe",
+            "name": "Sample Cafe",
+            "places": {},
+            "bankAccounts": []
+          }
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      }
+    ]
+  },
+  "site-account-menu/menu": {
+    "actions": [
+      {
+        "click": "header button:visible >> nth=-1",
+        "settle": 800
+      }
+    ]
+  }
+}

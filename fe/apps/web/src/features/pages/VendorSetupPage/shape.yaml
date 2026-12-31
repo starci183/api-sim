@@ -1,52 +1,166 @@
-title: Zalo, Facebook & Instagram and Telegram settings
+title: Zalo settings
 area: vendor
 at: /zalo
-purpose: Developers configure the store profile, webhook address and keys for a vendor with a dedicated Preview page.
+purpose: Developers configure what a vendor shows of the store, the webhook address and the keys, with the vendor's live phone beside them.
 parts:
   tabs:
-    title: Vendor name, Preview and Settings
-    place: frame
-    component: Page
-    pick: "tabs.choose.role:panels"
-    why: The vendor and both tabs must be immediately visible
-  settings:
-    title: Settings
+    title: Vendor name, how its webhook stands, Preview and Settings
     place: open
-    component: Form
-    pick: "entry-frame.choose.role:ordinary"
-    why: This is the main reason to visit the page
+    component: PaneHeader
+    pick: "tabs.choose.role:panels"
+    why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+  settings:
+    title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+    place: open
+    component: Pane
+    pick: none
+    why: One white pane in the order a person works, so the first thing seen is what is still missing
+  phone:
+    title: The vendor's live Zalo phone
+    place: open
+    component: Fragment
+    pick: none
+    why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
+  warning:
+    title: What the vendor does now instead of answering as usual, and the way back
+    place: open
+    component: Alert
+    pick: "toast-alert.choose.owner:wrong"
+    why: Another reply mode breaks the app's calls on purpose, so it must not be forgotten
 shapes:
   settings:
     title: Settings
-    has: [tabs, settings]
+    has: [tabs, settings, phone]
+    leads: settings
     loading: false
+  unreachable:
+    title: The vendor cannot be read, so the white pane takes the width
+    has: [tabs, settings]
+    leads: tabs
+    covers: [Nothing of the vendor stands beside]
+  other-reply:
+    title: Another reply mode chosen
+    has: [tabs, settings, warning, phone]
+    leads: warning
 considered: []
 views:
+  sepay-page:
+    title: SePay settings
+    at: /sepay
+    purpose: Developers connect the simulated SePay to their app and set how it answers, with what SePay shows beside them.
+    parts:
+      tabs:
+        title: Vendor name, how its webhook stands, Preview and Settings
+        place: open
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The transfers SePay has seen, on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings, phone]
+        leads: settings
+        loading: false
+    considered: []
+  google-page:
+    title: Google settings
+    at: /google
+    purpose: Developers connect the simulated Google to their app and set how it answers, with what Google shows beside them.
+    parts:
+      tabs:
+        title: Vendor name, how its webhook stands, Preview and Settings
+        place: open
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The shop's place on the map app, on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings, phone]
+        leads: settings
+        loading: false
+    considered: []
+  tiktok-page:
+    title: TikTok settings
+    at: /tiktok
+    purpose: Developers connect the simulated TikTok to their app and set how it answers, with what TikTok shows beside them.
+    parts:
+      tabs:
+        title: Vendor name, how its webhook stands, Preview and Settings
+        place: open
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The shop's page on the video app, on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
+    shapes:
+      settings:
+        title: Settings
+        has: [tabs, settings, phone]
+        leads: settings
+        loading: false
+    considered: []
   meta-page:
     title: Facebook and Instagram settings
     at: /meta
     purpose: Developers configure a store's Facebook and Instagram account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The store's live Messenger phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
       window:
         title: Customer and Page actions
         place: omitted
         why: Available on the Messenger, Facebook and Instagram phones in Preview
-      controls:
-        title: Scenario
-        place: omitted
-        why: Beside the phone in Preview for immediate feedback
       log:
         title: Incoming and outgoing app activity
         place: omitted
@@ -54,7 +168,8 @@ views:
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, phone]
+        leads: settings
         loading: false
     considered: []
   misa-page:
@@ -63,21 +178,22 @@ views:
     purpose: Developers configure a store's MISA AMIS account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
     shapes:
       settings:
         title: Settings
         has: [tabs, settings]
+        leads: settings
         loading: false
     considered: []
   agoda-page:
@@ -86,21 +202,28 @@ views:
     purpose: Developers configure a store's Agoda account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The hotel's Agoda screen on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, phone]
+        leads: settings
         loading: false
     considered: []
   expedia-page:
@@ -109,21 +232,28 @@ views:
     purpose: Developers configure a store's Expedia account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The hotel's Expedia screen on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, phone]
+        leads: settings
         loading: false
     considered: []
   booking-page:
@@ -132,21 +262,39 @@ views:
     purpose: Developers configure a store's Booking.com account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      options:
+        title: The options opened
+        place: open
+        component: Disclosure
+        pick: none
+        why: Drawn open here; at rest it is closed under the names of what it holds
+      phone:
+        title: The hotel's Booking.com screen on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, phone]
+        leads: settings
+        loading: false
+      options:
+        title: The options open
+        has: [tabs, settings, options, phone]
+        leads: options
         loading: false
     considered: []
   telegram-page:
@@ -155,21 +303,28 @@ views:
     purpose: Developers configure a store's Telegram account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The bot's live Telegram phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, phone]
+        leads: settings
         loading: false
     considered: []
   dynamics365-page:
@@ -178,21 +333,22 @@ views:
     purpose: Developers configure a store's Dynamics 365 account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
     shapes:
       settings:
         title: Settings
         has: [tabs, settings]
+        leads: settings
         loading: false
     considered: []
   haravan-page:
@@ -201,21 +357,22 @@ views:
     purpose: Developers configure a store's Haravan account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
     shapes:
       settings:
         title: Settings
         has: [tabs, settings]
+        leads: settings
         loading: false
     considered: []
   kiotviet-page:
@@ -224,21 +381,34 @@ views:
     purpose: Developers configure a store's KiotViet account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      hooks:
+        title: Addresses the app registered by call, or that there are none
+        place: open
+        component: Section
+        pick: "list-table.choose.role:list"
+        why: This vendor has no address field, so what the app registered is shown under the keys
+      phone:
+        title: The store's KiotViet screen on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, hooks, phone]
+        leads: settings
         loading: false
     considered: []
   sapo-page:
@@ -247,21 +417,34 @@ views:
     purpose: Developers configure a store's Sapo account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      hooks:
+        title: Addresses the app registered by call, or that there are none
+        place: open
+        component: Section
+        pick: "list-table.choose.role:list"
+        why: This vendor has no address field, so what the app registered is shown under the keys
+      phone:
+        title: The store's Sapo screen on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, hooks, phone]
+        leads: settings
         loading: false
     considered: []
   traveloka-page:
@@ -270,21 +453,28 @@ views:
     purpose: Developers configure a store's Traveloka account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The hotel's Traveloka screen on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, phone]
+        leads: settings
         loading: false
     considered: []
   trip-page:
@@ -293,21 +483,28 @@ views:
     purpose: Developers configure a store's Trip.com account, webhook address and keys. Customer and staff actions live in Preview.
     parts:
       tabs:
-        title: Vendor name, Preview and Settings
-        place: frame
-        component: Page
-        pick: "tabs.choose.role:panels"
-        why: The vendor and both tabs must be immediately visible
-      settings:
-        title: Settings
+        title: Vendor name, how its webhook stands, Preview and Settings
         place: open
-        component: Form
-        pick: "entry-frame.choose.role:ordinary"
-        why: This is the main reason to visit the page
+        component: PaneHeader
+        pick: "tabs.choose.role:panels"
+        why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
+      settings:
+        title: The webhook address, what the app copies, how the vendor answers, then the closed parts
+        place: open
+        component: Pane
+        pick: none
+        why: One white pane in the order a person works, so the first thing seen is what is still missing
+      phone:
+        title: The hotel's Trip.com screen on a phone
+        place: open
+        component: Fragment
+        pick: none
+        why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
         title: Settings
-        has: [tabs, settings]
+        has: [tabs, settings, phone]
+        leads: settings
         loading: false
     considered: []
 review: null

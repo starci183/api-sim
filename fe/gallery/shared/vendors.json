@@ -1,0 +1,553 @@
+[
+  {
+    "id": "sepay",
+    "shop": "tiem-mau",
+    "title": "SePay",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": null,
+    "origin": "http://127.0.0.1:59650",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "meta",
+    "shop": "tiem-mau",
+    "title": "Facebook and Instagram",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "cover",
+        "kind",
+        "description",
+        "greeting",
+        "phone",
+        "address",
+        "followers",
+        "verified"
+      ],
+      "fields": [
+        {
+          "key": "handle",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._]{1,29}$",
+          "refusal": "The name in links must have 2 to 30 letters, digits, dots or underscores.",
+          "isIdentity": false,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59651",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "google",
+    "shop": "tiem-mau",
+    "title": "Google",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "cover",
+        "kind",
+        "description",
+        "phone",
+        "address"
+      ],
+      "fields": []
+    },
+    "origin": "http://127.0.0.1:59653",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "tiktok",
+    "shop": "tiem-mau",
+    "title": "TikTok",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "description",
+        "followers",
+        "verified"
+      ],
+      "fields": [
+        {
+          "key": "handle",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._]{1,29}$",
+          "refusal": "The name in links must have 2 to 30 letters, digits, dots or underscores.",
+          "isIdentity": false,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59654",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "zalo",
+    "shop": "tiem-mau",
+    "title": "Zalo",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "cover",
+        "greeting",
+        "verified",
+        "kind",
+        "description",
+        "followers"
+      ],
+      "fields": []
+    },
+    "origin": "http://127.0.0.1:59655",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": "http://127.0.0.1:3999/webhooks/zalo"
+  },
+  {
+    "id": "telegram",
+    "shop": "tiem-mau",
+    "title": "Telegram",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "description",
+        "greeting"
+      ],
+      "fields": [
+        {
+          "key": "handle",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._]{1,29}$",
+          "refusal": "The name in links must have 2 to 30 letters, digits, dots or underscores.",
+          "isIdentity": false,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59656",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "kiotviet",
+    "shop": "tiem-mau",
+    "title": "KiotViet",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "call",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "address"
+      ],
+      "fields": [
+        {
+          "key": "retailer",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,29}$",
+          "refusal": "A store name is 3 to 30 lower-case letters, digits or hyphens.",
+          "isIdentity": true,
+          "isSecret": false
+        },
+        {
+          "key": "branch",
+          "pattern": "^.{2,80}$",
+          "refusal": "A branch name is 2 to 80 characters.",
+          "isIdentity": false,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59657",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "haravan",
+    "shop": "tiem-mau",
+    "title": "Haravan",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "phone"
+      ],
+      "fields": [
+        {
+          "key": "shopDomain",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,58}\\.myharavan\\.com$",
+          "refusal": "A shop domain looks like ten-shop.myharavan.com.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59658",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "sapo",
+    "shop": "tiem-mau",
+    "title": "Sapo",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "call",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "phone"
+      ],
+      "fields": [
+        {
+          "key": "shopDomain",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,58}\\.mysapo\\.net$",
+          "refusal": "A shop domain looks like ten-shop.mysapo.net.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59659",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "agoda",
+    "shop": "tiem-mau",
+    "title": "Agoda",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "address"
+      ],
+      "fields": [
+        {
+          "key": "propertyId",
+          "pattern": "^\\d{4,10}$",
+          "refusal": "An Agoda property id is 4 to 10 digits.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59660",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "expedia",
+    "shop": "tiem-mau",
+    "title": "Expedia",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo",
+        "address"
+      ],
+      "fields": [
+        {
+          "key": "propertyId",
+          "pattern": "^\\d{3,10}$",
+          "refusal": "An Expedia property id is 3 to 10 digits.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59661",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "misa",
+    "shop": "tiem-mau",
+    "title": "MISA AMIS",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [],
+      "fields": [
+        {
+          "key": "companyCode",
+          "pattern": "^[A-Za-z0-9_-]{2,30}$",
+          "refusal": "A company code has 2 to 30 letters, digits, dashes or underscores.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59662",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "ezcloud",
+    "shop": "tiem-mau",
+    "title": "ezCloud",
+    "hasApi": false,
+    "hasWebhook": false,
+    "webhookBy": null,
+    "accountForm": {
+      "shows": [],
+      "fields": [
+        {
+          "key": "apiKeyId",
+          "pattern": "^[A-Za-z0-9._-]{0,64}$",
+          "refusal": "An API key id has at most 64 letters, digits, dots, dashes or underscores.",
+          "isIdentity": false,
+          "isSecret": false
+        },
+        {
+          "key": "apiKeySecret",
+          "pattern": "^[\\x21-\\x7e]{8,64}$",
+          "refusal": "An API key secret has 8 to 64 characters and no space.",
+          "isIdentity": false,
+          "isSecret": true
+        }
+      ]
+    },
+    "origin": "",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "ipos",
+    "shop": "tiem-mau",
+    "title": "iPOS.vn",
+    "hasApi": false,
+    "hasWebhook": false,
+    "webhookBy": null,
+    "accountForm": {
+      "shows": [],
+      "fields": [
+        {
+          "key": "apiKeyId",
+          "pattern": "^[A-Za-z0-9._-]{0,64}$",
+          "refusal": "An API key id has at most 64 letters, digits, dots, dashes or underscores.",
+          "isIdentity": false,
+          "isSecret": false
+        },
+        {
+          "key": "apiKeySecret",
+          "pattern": "^[\\x21-\\x7e]{8,64}$",
+          "refusal": "An API key secret has 8 to 64 characters and no space.",
+          "isIdentity": false,
+          "isSecret": true
+        }
+      ]
+    },
+    "origin": "",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "booking",
+    "shop": "tiem-mau",
+    "title": "Booking.com",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo"
+      ],
+      "fields": [
+        {
+          "key": "propertyId",
+          "pattern": "^\\d{5,10}$",
+          "refusal": "The property id is 5 to 10 digits.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59663",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "dynamics365",
+    "shop": "tiem-mau",
+    "title": "Dynamics 365",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [
+        "logo"
+      ],
+      "fields": [
+        {
+          "key": "organization",
+          "pattern": "^[a-z][a-z0-9]{2,39}$",
+          "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59664",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "trip",
+    "shop": "tiem-mau",
+    "title": "Trip.com",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [],
+      "fields": [
+        {
+          "key": "hotelId",
+          "pattern": "^[A-Z0-9-]{3,20}$",
+          "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59665",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  },
+  {
+    "id": "traveloka",
+    "shop": "tiem-mau",
+    "title": "Traveloka",
+    "hasApi": true,
+    "hasWebhook": true,
+    "webhookBy": "setting",
+    "accountForm": {
+      "shows": [],
+      "fields": [
+        {
+          "key": "hotelId",
+          "pattern": "^[A-Z0-9-]{3,20}$",
+          "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes.",
+          "isIdentity": true,
+          "isSecret": false
+        }
+      ]
+    },
+    "origin": "http://127.0.0.1:59666",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "webhookUrl": ""
+  }
+]

@@ -1,0 +1,235 @@
+{
+  "shared": {
+    "path": "/profiles",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "ready": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "full": {
+    "mock": {
+      "GET /_sim/profiles": [
+        {
+          "id": "p-an",
+          "name": "Nguyen Thi An",
+          "email": "an@example.test",
+          "phone": "84900000001",
+          "color": "teal"
+        },
+        {
+          "id": "p-binh",
+          "name": "Tran Van Binh",
+          "email": "binh@example.test",
+          "phone": "84900000002",
+          "color": "blue"
+        },
+        {
+          "id": "p-chi",
+          "name": "Le Minh Chi",
+          "email": "chi@example.test",
+          "phone": "84900000003",
+          "color": "violet"
+        },
+        {
+          "id": "p-dung",
+          "name": "Pham Quoc Dung",
+          "email": "dung@example.test",
+          "phone": "84900000004",
+          "color": "orange"
+        },
+        {
+          "id": "p-em",
+          "name": "Vo Hong Em",
+          "email": "em@example.test",
+          "phone": "84900000005",
+          "color": "pink"
+        },
+        {
+          "id": "p-long",
+          "name": "Nguyen Hoang Phuong Thao Minh Chau Khanh Linh Sample",
+          "email": "phuong-thao.minh-chau.khanh-linh.01@example.test",
+          "phone": "84900000006",
+          "color": "red"
+        },
+        {
+          "id": "p-7",
+          "name": "Test Person 7",
+          "email": "person7@example.test",
+          "phone": "84900000007",
+          "color": "amber"
+        },
+        {
+          "id": "p-8",
+          "name": "Test Person 8",
+          "email": "person8@example.test",
+          "phone": "84900000008",
+          "color": "green"
+        },
+        {
+          "id": "p-9",
+          "name": "Test Person 9",
+          "email": "person9@example.test",
+          "phone": "84900000009",
+          "color": "teal"
+        },
+        {
+          "id": "p-10",
+          "name": "Test Person 10",
+          "email": "person10@example.test",
+          "phone": "84900000010",
+          "color": "blue"
+        },
+        {
+          "id": "p-11",
+          "name": "Test Person 11",
+          "email": "person11@example.test",
+          "phone": "84900000011",
+          "color": "violet"
+        },
+        {
+          "id": "p-12",
+          "name": "Test Person 12",
+          "email": "person12@example.test",
+          "phone": "84900000012",
+          "color": "pink"
+        }
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "first-visit": {},
+  "alone": {
+    "mock": {
+      "GET /_sim/profiles": [
+        {
+          "id": "p-an",
+          "name": "Nguyen Thi An",
+          "email": "an@example.test",
+          "phone": "84900000001",
+          "color": "teal"
+        }
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "unread": {
+    "mock": {
+      "GET /_sim/profiles": {
+        "$status": 500
+      }
+    }
+  },
+  "row-menu": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "button[aria-label$='Tran Van Binh']",
+        "settle": 600
+      }
+    ]
+  },
+  "last-one-menu": {
+    "mock": {
+      "GET /_sim/profiles": [
+        {
+          "id": "p-an",
+          "name": "Nguyen Thi An",
+          "email": "an@example.test",
+          "phone": "84900000001",
+          "color": "teal"
+        }
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "button[aria-label$='Nguyen Thi An']",
+        "settle": 600
+      }
+    ]
+  },
+  "removing": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "button[aria-label$='Tran Van Binh']",
+        "settle": 600
+      },
+      {
+        "click": "[role=menuitem] >> nth=1",
+        "settle": 1000
+      }
+    ]
+  },
+  "remove-refused": {
+    "mock": {
+      "DELETE /_sim/profiles/p-binh": {
+        "$status": 500
+      }
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "button[aria-label$='Tran Van Binh']",
+        "settle": 600
+      },
+      {
+        "click": "[role=menuitem] >> nth=1",
+        "settle": 1000
+      },
+      {
+        "click": "[role=alertdialog] button >> nth=-1",
+        "settle": 1200
+      }
+    ]
+  }
+}

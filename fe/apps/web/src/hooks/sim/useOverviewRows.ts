@@ -3,42 +3,41 @@
 import { useFormatter, useTranslations } from "next-intl"
 import { VENDORS } from "@/modules/config"
 import { vendorHref } from "@/modules/routes"
-import type { OverviewLatest, OverviewRow, SimulationDelivery } from "@/modules/types"
-import { lastAttemptOf, retriesRemaining } from "@/modules/simulation"
+import type { OverviewRow, SimulationDelivery } from "@/modules/types"
+import { lastAttemptOf } from "@/modules/simulation"
 import type { OverviewVendorRead } from "./useOverview"
 
-/** The vendors as rows of the table, in the reader's words. */
+/** The scheme of an address, which a row leaves out. */
+const SCHEME = /^https?:\/\//
+
+/** The vendors as rows of their lists, in the reader's words. */
 export const useOverviewRows = (): ((vendors: ReadonlyArray<OverviewVendorRead>) => ReadonlyArray<OverviewRow>) => {
     const t = useTranslations("app.overview")
-    const modes = useTranslations("app.modes")
     const format = useFormatter()
 
-    const noteOf = (delivery: SimulationDelivery): string => {
-        if (delivery.state === "delivered") return ""
-        if (delivery.state === "failed") return t("spent")
-        const count = retriesRemaining(delivery)
-        return count > 0 ? t("retriesLeft", { count }) : ""
-    }
-    const latestOf = (delivery: SimulationDelivery | undefined): OverviewLatest | null => {
+    /** What became of the newest webhook. */
+    const sentOf = (delivery: SimulationDelivery | undefined, unsent: string) => {
         const attempt = delivery === undefined ? undefined : lastAttemptOf(delivery)
-        if (delivery === undefined || attempt === undefined) return null
+        if (attempt === undefined) return { status: unsent, isFailed: false }
         const time = format.dateTime(new Date(attempt.at), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-        if (attempt.failure === null) {
-            return { failure: "", text: t("sentAt", { status: String(attempt.status ?? ""), time }), note: "" }
-        }
-        const failure = attempt.status === null ? t(`noAnswer.${attempt.failure}`) : String(attempt.status)
-        return { failure, text: t("failedAt", { time }), note: noteOf(delivery) }
+        return attempt.failure === null
+            ? { status: t("received", { time }), isFailed: false }
+            : { status: t("missed", { time }), isFailed: true }
     }
     return (vendors) =>
-        vendors.map(({ id, summary, latest }) => ({
-            id,
-            name: VENDORS[id].name,
-            path: vendorHref(id),
-            origin: summary.origin,
-            copyLabel: t("copyAddress", { vendor: VENDORS[id].name }),
-            webhook: VENDORS[id].registersWebhooksByCall ? t("webhookRegistered") : summary.webhookUrl,
-            latest: latestOf(latest),
-            mode: modes(summary.mode.mode),
-            isFaulty: summary.mode.mode !== "normal",
-        }))
+        vendors.map(({ id, summary, latest }) => {
+            const isRegistered = VENDORS[id].registersWebhooksByCall === true
+            const unsent = isRegistered ? t("webhookRegistered") : t("neverSent")
+            const isMissing = !isRegistered && summary.webhookUrl === ""
+            const sent = isMissing ? { status: t("webhookMissing"), isFailed: false } : sentOf(latest, unsent)
+            return {
+                id,
+                name: VENDORS[id].name,
+                path: vendorHref(id),
+                origin: summary.origin,
+                address: summary.origin.replace(SCHEME, ""),
+                copyLabel: t("copyAddress", { vendor: VENDORS[id].name }),
+                ...sent,
+            }
+        })
 }

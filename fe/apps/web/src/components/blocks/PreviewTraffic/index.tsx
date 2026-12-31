@@ -13,12 +13,15 @@ type PreviewTrafficProps = {
     readonly vendor?: VendorId
     /** What the calls of the app are named, at every vendor a story may reach. */
     readonly calls: VendorCalls
+    /** Only the failure, or only the lines, where the people stand between them; both when left out. */
+    readonly part?: "failure" | "list"
 }
 
 /** What the app under test received from the vendor of the page and asked of it, or from every vendor of the story that plays. */
 export const PreviewTraffic = (props: PreviewTrafficProps): ReactElement | null => {
     const t = useTranslations("workbench.stage")
     const labelsOf = useSlotLabels()
+    const copy = useTranslations("workbench.copy")
     const traffic = usePreviewTraffic(props.vendor, props.calls)
     if (traffic.isDown) return null
     return (
@@ -28,16 +31,19 @@ export const PreviewTraffic = (props: PreviewTrafficProps): ReactElement | null 
                     title: t("traffic"),
                     empty: t("empty"),
                     emptyHint: t("emptyHint"),
-                    chosen: t("chosen"),
                     replay: t("replay"),
-                    content: t("content"),
+                    log: t("log"),
+                    copy: copy("copy"),
+                    copied: copy("copied"),
+                    copyError: copy("error"),
                 },
                 rows: traffic.slot,
                 labels: labelsOf(t("empty")),
                 chosenId: traffic.chosenId,
-                detail: traffic.detail,
-                contentHref: traffic.contentHref,
+                chosen: traffic.chosen,
+                broken: traffic.failure,
                 isReplaying: traffic.isReplaying,
+                part: props.part,
             }}
             on={{ choose: traffic.choose, replay: traffic.replay, retry: traffic.reload }}
         />

@@ -18,11 +18,10 @@ export interface McpPageWords {
     readonly firstRun: McpFirstRunView
 }
 
-/** How the account and the window stand. */
+/** How the account stands. */
 export interface McpPageState {
     readonly isFull: boolean
     readonly isLoading: boolean
-    readonly isPhone: boolean
     readonly copiedPrompt: string
 }
 
@@ -31,12 +30,13 @@ export const useMcpPageWords = (state: McpPageState): McpPageWords => {
     const t = useTranslations("connect")
     return {
         head: {
+            title: t("title"),
             lead: t("lead"),
             makeLabel: t("makeKey"),
-            note: state.isFull ? t("full", { limit: MCP_KEY_LIMIT }) : t("shared"),
-            isFull: state.isFull,
+            full: state.isFull ? t("full", { limit: MCP_KEY_LIMIT }) : "",
+            sharedTitle: t("sharedTitle"),
+            shared: t("shared"),
             isDisabled: state.isFull || state.isLoading,
-            hasCommand: !state.isPhone,
         },
         prompts: {
             title: t("prompts.title"),
@@ -48,6 +48,8 @@ export const useMcpPageWords = (state: McpPageState): McpPageWords => {
         tools: {
             title: t("tools.title"),
             summary: t("tools.summary", { count: MCP_TOOL_NAMES.length }),
+            all: t("tools.all", { count: MCP_TOOL_NAMES.length }),
+            less: t("tools.less"),
             items: MCP_TOOL_NAMES.map((id) => ({ id, does: t(`tools.does.${id}`) })),
         },
         firstRun: {

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useIsVendorDown, useVendorHooks } from "@/hooks/sim"
-import { useSlotLabels } from "@/hooks/slot"
+import { mapSlot, useSlotLabels } from "@/hooks/slot"
 import type { VendorId } from "@/modules/config"
 import { VendorHooksBase } from "./component"
 
@@ -27,7 +27,8 @@ export const VendorHooks = (props: VendorHooksProps): ReactElement | null => {
                     active: t("active"),
                     stopped: t("stopped"),
                 },
-                hooks: slot,
+                // kept in an object: no address is an answer of its own here, said under the heading
+                hooks: mapSlot(slot, (list) => ({ list })),
                 labels: labelsOf(""),
             }}
             on={{ retry: reload }}

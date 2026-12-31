@@ -1,5 +1,6 @@
 import { Tabs } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { DeskShapeBar } from "@/components/frames/DeskShapeBox"
 
 /** One shape on offer. */
 export interface DeskShapeItem {
@@ -24,11 +25,13 @@ export type DeskShapeSwitchBaseProps = { readonly props: DeskShapeSwitchView; re
 
 /** The switch between the window and the phone. */
 export const DeskShapeSwitchBase = (props: DeskShapeSwitchBaseProps): ReactElement => (
-    <Tabs
-        kind="filter"
-        label={props.props.label}
-        items={props.props.items}
-        selectedKey={props.props.selected}
-        onSelect={props.on.choose}
-    />
+    <DeskShapeBar>
+        <Tabs
+            kind="filter"
+            label={props.props.label}
+            items={props.props.items}
+            selectedKey={props.props.selected}
+            onSelect={props.on.choose}
+        />
+    </DeskShapeBar>
 )

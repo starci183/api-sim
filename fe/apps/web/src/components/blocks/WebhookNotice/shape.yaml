@@ -1,23 +1,53 @@
 title: Missing webhook address
 area: vendor
-at: /sepay
+at: /sepay/preview
 purpose: Developers see that the vendor has no destination and enter one in place.
 parts:
   notice:
-    title: Missing information
+    title: What is missing and what happens meanwhile
     component: Section
     pick: none
-    why: The title separates this section within the white panel without an extra border
+    why: It stands at the top of the app side, where a failure would stand, with no extra border
   address:
-    title: Webhook address
-    actions: [Save address]
+    title: The address field with its hint, and Save
+    actions:
+      - Save address
     component: Form
-    pick: "text-field.choose.role:line"
-    why: The Form groups the address Input with the Save action so the reader can submit the address in place.
+    pick: text-field.choose.role:line
+    why: The reader can end the lack in place
+  fault:
+    title: The reason under the field
+    component: Input
+    pick: none
+    why: A fault is said at its field
+  toast:
+    title: The save was refused, said once
+    component: Toast
+    pick: toast-alert.choose.owner:wrong
+    why: The typed address stays in the field
+  long:
+    title: A long address scrolls inside the field
+    component: Input
+    pick: none
+    why: The column keeps its width
 shapes:
   missing:
     title: Not configured
     has: [notice, address]
     loading: false
+    covers:
+      - "Saving: the button waits"
+      - Not drawn for Google, nor for a vendor told its address by a call, nor once an address stands
+  empty-sent:
+    title: Saved empty
+    has: [notice, address, fault]
+    leads: fault
+  save-refused:
+    title: Save refused or not reachable
+    has: [notice, address, toast]
+    leads: toast
+  long-address:
+    title: Long address typed
+    has: [notice, address, long]
 considered: []
 review: null

@@ -1,6 +1,6 @@
 title: Mobile More sheet
 area: frame
-at: /overview
+at: /logs
 purpose: Phone users reach additional destinations, change language and sign out.
 parts:
   places:
@@ -25,10 +25,13 @@ shapes:
   signed-in:
     title: Signed in
     has: [places, language, account]
+    leads: places
     widths: [390]
+    covers: [No person chosen, The Facebook Page owner named]
   signed-out:
     title: Signed out
     has: [places, language]
+    leads: places
     widths: [390]
 considered: []
 review: null

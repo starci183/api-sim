@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
-import { setupMetadata, VendorSetupPage } from "@/features/pages/VendorSetupPage"
+import type { ReactElement } from "react"
+import { VendorSetupPage } from "@/features/pages/VendorSetupPage"
+import { vendorMetadata } from "@/modules/metadata"
+import { readVendorHeader } from "@/modules/workspace"
 
 /** The document title of this page. */
-export const generateMetadata = (): Metadata => setupMetadata("meta")
-
-/** What the address carries. */
-type PageProps = { readonly searchParams: Promise<Record<string, string | ReadonlyArray<string> | undefined>> }
+export const generateMetadata = (): Metadata => vendorMetadata("meta")
 
 /** The route's page slot. */
-const Page = (props: PageProps) => <VendorSetupPage vendor="meta" searchParams={props.searchParams} />
+const Page = async (): Promise<ReactElement> => <VendorSetupPage header={await readVendorHeader("meta")} />
 
 export default Page

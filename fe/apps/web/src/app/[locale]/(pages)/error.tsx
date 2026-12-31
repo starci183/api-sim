@@ -5,6 +5,6 @@ import { AppErrorPage } from "@/features/pages/AppErrorPage"
 type ErrorProps = { readonly reset: () => void }
 
 /** The pages group's error boundary slot. */
-const ErrorBoundary = (props: ErrorProps) => <AppErrorPage onRetry={props.reset} />
+const ErrorBoundary = (props: ErrorProps) => <AppErrorPage onRetry={props.reset} isInFrame />
 
 export default ErrorBoundary

@@ -1,8 +1,12 @@
 import {
+    Alert,
     AlertDialog,
     Button,
     Cluster,
     EmptyNotice,
+    Pane,
+    PaneGrid,
+    PaneSection,
     PinnedActionBar,
     Section,
     Stack,
@@ -22,6 +26,7 @@ import { McpTools } from "@/components/composites/McpTools"
 import { SlotView } from "@/components/composites/SlotView"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
 import type {
+    CodeColours,
     McpCopiedView,
     McpDialogView,
     McpFirstRunView,
@@ -56,6 +61,10 @@ export interface McpConnectView {
     readonly revoke: McpRevokeView
     readonly leave: McpLeaveView
     readonly isPhone: boolean
+    /** True while every tool is listed. */
+    readonly isEveryTool: boolean
+    /** The colours of the setup text. */
+    readonly colours: CodeColours
 }
 
 /** What the block reports. */
@@ -69,6 +78,7 @@ export interface McpConnectActions {
     readonly revoke: () => Promise<ActOutcome>
     readonly keep: () => void
     readonly retry: () => void
+    readonly toggleTools: () => void
     readonly copyPrompt: (id: string) => void
     readonly copySetup: () => void
     readonly copyKey: () => void
@@ -94,22 +104,16 @@ type HeldProps = PartProps & {
 }
 
 /** The rows drawn as bones before the first answer. */
-const BONES: ReadonlyArray<McpKeyRow> = ["one", "two"].map((id) => ({
-    id,
-    name: id,
-    created: id,
-    lastUsedAt: null,
-    expires: id,
-}))
+const BONES: ReadonlyArray<McpKeyRow> = ["one", "two"].map((id) => ({ id, name: id, lastUsedAt: null, expires: id }))
 
 const Setup = ({ props, on }: PartProps): ReactElement => (
     <Section title={props.setup.words.title}>
-        <McpSetup {...props.setup} onPick={on.pickClient} onCopy={on.copySetup} />
+        <McpSetup {...props.setup} colours={props.colours} onPick={on.pickClient} onCopy={on.copySetup} />
     </Section>
 )
 
 const Keys = ({ props, on }: PartProps): ReactElement => (
-    <Section title={props.keys.words.title} {...(props.keys.meta === "" ? {} : { meta: props.keys.meta })}>
+    <Section title={props.keys.words.title} {...(props.keys.count === undefined ? {} : { count: props.keys.count })}>
         <SlotView
             slot={props.keys.slot}
             placeholder={BONES}
@@ -129,72 +133,70 @@ const Keys = ({ props, on }: PartProps): ReactElement => (
     </Section>
 )
 
-/** The command of the page at the bottom edge of a phone, with the line about the shared data. */
-const PinnedMake = ({ props, on }: PartProps): ReactElement => (
-    <PinnedActionBar label={props.head.makeLabel}>
-        <Stack gap="inline">
-            <Text role="caption" tone="muted">
-                {props.head.note}
-            </Text>
-            <Button
-                variant="primary"
-                width="fill"
-                startGlyph="plus"
-                isDisabled={props.head.isDisabled}
-                onPress={on.openMake}
-            >
-                {props.head.makeLabel}
-            </Button>
-        </Stack>
-    </PinnedActionBar>
-)
-
 const MakeDialog = ({ props, on }: PartProps): ReactElement => (
     <McpMakeDialog {...props.dialog} onShut={on.shutMake} onChange={on.changeName} onSubmit={on.submitName} />
 )
 
+/** The side stands beside the keys where there is room, and under them where there is not. */
+const PANES = {
+    areas: { base: ["main", "side"], wide: ["main side"] },
+    columns: { base: ["fill"], wide: ["fill", "standard"] },
+    rows: { base: ["auto", "auto"], wide: ["fill"] },
+} as const
+
+/** The setup and the keys, and beside them what to say, what the assistant can do and what to know. */
 const Held = ({ props, on, isFull }: HeldProps): ReactElement => {
     const keys = <Keys props={props} on={on} />
     const setup = <Setup props={props} on={on} />
     return (
-        <Stack gap="section">
-            <McpHead {...props.head} onMake={on.openMake} />
-            {isFull ? keys : setup}
-            {isFull ? setup : keys}
-            <McpPrompts {...props.prompts} onCopy={on.copyPrompt} />
-            <McpTools {...props.tools} />
-            {props.isPhone && !isFull ? <PinnedMake props={props} on={on} /> : null}
+        <>
+            <PaneGrid label={props.head.title} {...PANES}>
+                <Pane area="main" content="full" scroll label={props.head.title}>
+                    <PaneSection align="center">
+                        <McpHead {...props.head} onMake={on.openMake} />
+                    </PaneSection>
+                    <PaneSection gap="section">
+                        {props.head.full === "" ? null : <Alert tone="cautionary" title={props.head.full} />}
+                        {isFull ? keys : setup}
+                        {isFull ? setup : keys}
+                    </PaneSection>
+                </Pane>
+                <Pane area="side" content="full" scroll label={props.prompts.title}>
+                    <PaneSection gap="section">
+                        <McpPrompts {...props.prompts} onCopy={on.copyPrompt} />
+                        <McpTools {...props.tools} isOpen={props.isEveryTool} onToggle={on.toggleTools} />
+                        <Section title={props.head.sharedTitle}>
+                            <Text role="caption" tone="muted">
+                                {props.head.shared}
+                            </Text>
+                        </Section>
+                    </PaneSection>
+                </Pane>
+            </PaneGrid>
             <MakeDialog props={props} on={on} />
             <McpRevokeQuestion {...props.revoke} onKeep={on.keep} onRevoke={on.revoke} />
-        </Stack>
+        </>
     )
 }
 
+/** The greeting of an account without a key. */
 const FirstRun = ({ props, on }: PartProps): ReactElement => (
-    <Stack gap="section">
-        <Stack gap="row">
-            <EmptyNotice
-                media={{ icon: ICON_SOURCES.key }}
-                message={props.firstRun.title}
-                description={props.firstRun.description}
-                steps={[...props.firstRun.steps]}
-            />
-            {props.isPhone ? null : (
-                <Stack gap="inline" align="center">
-                    <Cluster gap="identity" justify="center">
-                        <Button variant="primary" startGlyph="plus" onPress={on.openMake}>
-                            {props.head.makeLabel}
-                        </Button>
-                    </Cluster>
-                    <Text role="caption" tone="muted">
-                        {props.head.note}
-                    </Text>
-                </Stack>
-            )}
-        </Stack>
-        {props.isPhone ? <PinnedMake props={props} on={on} /> : null}
+    <>
+        <EmptyNotice
+            media={{ icon: ICON_SOURCES.key }}
+            message={props.firstRun.title}
+            description={props.firstRun.description}
+            steps={[...props.firstRun.steps]}
+            actionLabel={props.head.makeLabel}
+            onAction={on.openMake}
+        />
+        <Cluster gap="inline" justify="center">
+            <Text role="caption" tone="muted">
+                {props.head.shared}
+            </Text>
+        </Cluster>
         <MakeDialog props={props} on={on} />
-    </Stack>
+    </>
 )
 
 const Reveal = ({ props, on }: PartProps): ReactElement => (
@@ -205,6 +207,7 @@ const Reveal = ({ props, on }: PartProps): ReactElement => (
             setup={
                 <McpSetup
                     {...props.setup}
+                    colours={props.colours}
                     onPick={on.pickClient}
                     onCopy={on.copySetup}
                     onHeaderCopied={on.headerCopied}
@@ -258,28 +261,35 @@ const Copied = ({ props, on }: PartProps): ReactElement => (
     </Stack>
 )
 
-/** A part that is read, in one column from the start edge of the pane. */
-const inColumn = (part: ReactElement): ReactElement => (
-    <Stack gap="row" measure="reading" align="start">
-        <Stack gap="inline" measure="reading">
-            {part}
-        </Stack>
-    </Stack>
+/** Little content: the pane keeps its full size and what is in it stands narrow in the middle. */
+const inMiddle = (label: string, part: ReactElement, head: ReactElement | null = null): ReactElement => (
+    <PaneGrid label={label} areas={["main"]}>
+        <Pane area="main" content="full" label={label}>
+            {head === null ? null : <PaneSection align="center">{head}</PaneSection>}
+            <PaneSection gap="section" scroll={{ label, align: "center" }}>
+                <Cluster gap="row" justify="center">
+                    <Stack gap="inline" measure="reading">
+                        {part}
+                    </Stack>
+                </Cluster>
+            </PaneSection>
+        </Pane>
+    </PaneGrid>
 )
 
-/** An account without a key is greeted in the middle of the page; everything else is read in one column. */
+/** An account with keys reads two panes; a first visit, a new key and its copy stand alone in the middle. */
 const McpConnectView = ({ shape, props, on }: McpConnectBaseProps): ReactElement => {
     switch (shape) {
         case "keys":
-            return inColumn(<Held props={props} on={on} isFull={false} />)
+            return <Held props={props} on={on} isFull={false} />
         case "limit":
-            return inColumn(<Held props={props} on={on} isFull />)
+            return <Held props={props} on={on} isFull />
         case "first-run":
-            return <FirstRun props={props} on={on} />
+            return inMiddle(props.head.title, <FirstRun props={props} on={on} />, <McpHead {...props.head} />)
         case "reveal":
-            return inColumn(<Reveal props={props} on={on} />)
+            return inMiddle(props.reveal.title, <Reveal props={props} on={on} />)
         case "copied":
-            return inColumn(<Copied props={props} on={on} />)
+            return inMiddle(props.copied.title, <Copied props={props} on={on} />)
     }
 }
 

@@ -1,0 +1,591 @@
+{
+  "id": "haravan",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Haravan",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "phone"
+    ],
+    "fields": [
+      {
+        "key": "shopDomain",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,58}\\.myharavan\\.com$",
+        "refusal": "A shop domain looks like ten-shop.myharavan.com.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59658",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "accessToken": "sample-accesstoken",
+      "webhookSecret": "sample-webhooksecret",
+      "appId": "sim_hra_sample",
+      "appSecret": "sample-appsecret",
+      "verifyToken": "sample-verifytoken"
+    }
+  },
+  "fields": [
+    {
+      "key": "accessToken",
+      "kind": "secret",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_hrv_",
+        "hex": 48
+      }
+    },
+    {
+      "key": "webhookSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_hrw_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "appId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_hra_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "appSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_hrs_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "verifyToken",
+      "kind": "text",
+      "initial": {
+        "prefix": "sim_hrt_",
+        "hex": 16
+      }
+    }
+  ],
+  "state": {
+    "orgId": 200000001,
+    "name": "Sample Shop",
+    "logo": null,
+    "phone": "",
+    "domain": "tiem-mau.myharavan.com",
+    "bucket": {
+      "level": 0,
+      "at": 1798686683044
+    },
+    "signInRequests": [],
+    "account": {
+      "id": "200000001",
+      "name": "Sample Shop"
+    },
+    "codes": [],
+    "grants": [],
+    "subscription": null,
+    "customers": [
+      {
+        "id": 1100000001,
+        "first_name": "An",
+        "last_name": "Nguyen Thi",
+        "email": "an@example.test",
+        "phone": "0900000001",
+        "state": "Disabled",
+        "orders_count": 1,
+        "total_spent": 320000,
+        "total_paid": 0,
+        "last_order_id": 1900000001,
+        "last_order_name": "#100001",
+        "last_order_date": "2026-12-30T07:11:23.044Z",
+        "note": null,
+        "tags": null,
+        "accepts_marketing": false,
+        "verified_email": false,
+        "birthday": null,
+        "gender": null,
+        "created_at": "2026-12-28T03:11:23.044Z",
+        "updated_at": "2026-12-28T03:11:23.044Z",
+        "addresses": [],
+        "default_address": null
+      },
+      {
+        "id": 1100000002,
+        "first_name": "Binh",
+        "last_name": "Tran Van",
+        "email": "binh@example.test",
+        "phone": "0900000002",
+        "state": "Disabled",
+        "orders_count": 2,
+        "total_spent": 490000,
+        "total_paid": 320000,
+        "last_order_id": 1900000101,
+        "last_order_name": "#100101",
+        "last_order_date": "2026-12-31T03:11:23.230Z",
+        "note": null,
+        "tags": null,
+        "accepts_marketing": false,
+        "verified_email": false,
+        "birthday": null,
+        "gender": null,
+        "created_at": "2026-12-28T03:11:23.044Z",
+        "updated_at": "2026-12-28T03:11:23.044Z",
+        "addresses": [],
+        "default_address": null
+      },
+      {
+        "id": 1100000101,
+        "first_name": "Chi",
+        "last_name": "Le Minh",
+        "email": "chi@example.test",
+        "phone": "0900000003",
+        "state": "Disabled",
+        "orders_count": 1,
+        "total_spent": 150000,
+        "total_paid": 150000,
+        "last_order_id": 1900000102,
+        "last_order_name": "#100102",
+        "last_order_date": "2026-12-31T03:11:23.239Z",
+        "note": null,
+        "tags": null,
+        "accepts_marketing": false,
+        "verified_email": false,
+        "birthday": null,
+        "gender": null,
+        "created_at": "2026-12-31T03:11:23.238Z",
+        "updated_at": "2026-12-31T03:11:23.238Z",
+        "addresses": [],
+        "default_address": null
+      }
+    ],
+    "products": [
+      {
+        "id": 1000000001,
+        "title": "Moc porcelain cup",
+        "handle": "coc-su-moc",
+        "body_html": "<p>A sample product, not a real one.</p>",
+        "vendor": "Household",
+        "product_type": "Household",
+        "tags": null,
+        "published_scope": "global",
+        "published_at": "2026-12-31T03:11:23.044Z",
+        "created_at": "2026-12-31T03:11:23.044Z",
+        "updated_at": "2026-12-31T03:11:23.044Z",
+        "options": [
+          {
+            "id": 2400000001,
+            "name": "Kind",
+            "position": 1,
+            "product_id": 1000000001
+          }
+        ],
+        "images": [],
+        "variants": [
+          {
+            "id": 1200000001,
+            "product_id": 1000000001,
+            "title": "Blue",
+            "option1": "Blue",
+            "option2": null,
+            "option3": null,
+            "sku": "COC-X",
+            "barcode": null,
+            "price": 150000,
+            "compare_at_price": null,
+            "inventory_quantity": 22,
+            "inventory_management": "haravan",
+            "inventory_policy": "deny",
+            "position": 1,
+            "requires_shipping": true,
+            "taxable": false,
+            "grams": 300
+          },
+          {
+            "id": 1200000002,
+            "product_id": 1000000001,
+            "title": "White",
+            "option1": "White",
+            "option2": null,
+            "option3": null,
+            "sku": "COC-T",
+            "barcode": null,
+            "price": 140000,
+            "compare_at_price": null,
+            "inventory_quantity": 18,
+            "inventory_management": "haravan",
+            "inventory_policy": "deny",
+            "position": 2,
+            "requires_shipping": true,
+            "taxable": false,
+            "grams": 300
+          }
+        ]
+      },
+      {
+        "id": 1000000002,
+        "title": "Hand-woven rattan basket",
+        "handle": "gio-may-dan-tay",
+        "body_html": "<p>A sample product, not a real one.</p>",
+        "vendor": "Household",
+        "product_type": "Household",
+        "tags": null,
+        "published_scope": "global",
+        "published_at": "2026-12-31T03:11:23.044Z",
+        "created_at": "2026-12-31T03:11:23.044Z",
+        "updated_at": "2026-12-31T03:11:23.044Z",
+        "options": [
+          {
+            "id": 2400000002,
+            "name": "Kind",
+            "position": 1,
+            "product_id": 1000000002
+          }
+        ],
+        "images": [],
+        "variants": [
+          {
+            "id": 1200000003,
+            "product_id": 1000000002,
+            "title": "Small",
+            "option1": "Small",
+            "option2": null,
+            "option3": null,
+            "sku": "GIO-N",
+            "barcode": null,
+            "price": 320000,
+            "compare_at_price": null,
+            "inventory_quantity": 9,
+            "inventory_management": "haravan",
+            "inventory_policy": "deny",
+            "position": 1,
+            "requires_shipping": true,
+            "taxable": false,
+            "grams": 300
+          }
+        ]
+      }
+    ],
+    "orders": [
+      {
+        "id": 1900000001,
+        "number": 1900000001,
+        "name": "#100001",
+        "order_number": "#100001",
+        "created_at": "2026-12-30T07:11:23.044Z",
+        "updated_at": "2026-12-30T07:11:23.044Z",
+        "confirmed_at": null,
+        "closed_at": null,
+        "cancelled_at": null,
+        "cancel_reason": null,
+        "financial_status": "pending",
+        "fulfillment_status": "notfulfilled",
+        "confirmed_status": "unconfirmed",
+        "closed_status": "unclosed",
+        "cancelled_status": "uncancelled",
+        "source": "web",
+        "source_name": "web",
+        "currency": "VND",
+        "gateway": "COD",
+        "email": "an@example.test",
+        "contact_email": "an@example.test",
+        "subtotal_price": 300000,
+        "total_line_items_price": 300000,
+        "total_discounts": 0,
+        "total_price": 320000,
+        "total_tax": 0,
+        "taxes_included": false,
+        "note": null,
+        "tags": null,
+        "location_id": 700001,
+        "user_id": 0,
+        "customer": {
+          "id": 1100000001,
+          "first_name": "An",
+          "last_name": "Nguyen Thi",
+          "phone": "0900000001",
+          "email": "an@example.test",
+          "orders_count": 0
+        },
+        "shipping_address": {
+          "name": "Nguyen Thi An",
+          "address1": "12 Sample Flower Street, Sample Ward",
+          "province": "Hanoi",
+          "province_code": "1001",
+          "country_code": "VN",
+          "phone": "0900000001"
+        },
+        "line_items": [
+          {
+            "id": 2100000001,
+            "product_id": 1000000001,
+            "variant_id": 1200000001,
+            "title": "Moc porcelain cup",
+            "variant_title": "Blue",
+            "name": "Moc porcelain cup - Blue",
+            "sku": "COC-X",
+            "quantity": 2,
+            "price": 150000,
+            "total_discount": 0
+          }
+        ],
+        "shipping_lines": [
+          {
+            "code": "Standard",
+            "title": "Standard",
+            "price": 20000
+          }
+        ],
+        "transactions": [],
+        "fulfillments": [],
+        "refunds": []
+      },
+      {
+        "id": 1900000002,
+        "number": 1900000002,
+        "name": "#100002",
+        "order_number": "#100002",
+        "created_at": "2026-12-31T01:11:23.044Z",
+        "updated_at": "2026-12-31T01:11:23.044Z",
+        "confirmed_at": "2026-12-31T01:11:23.044Z",
+        "closed_at": null,
+        "cancelled_at": null,
+        "cancel_reason": null,
+        "financial_status": "paid",
+        "fulfillment_status": "fulfilled",
+        "confirmed_status": "confirmed",
+        "closed_status": "unclosed",
+        "cancelled_status": "uncancelled",
+        "source": "pos",
+        "source_name": "pos",
+        "currency": "VND",
+        "gateway": "Cash",
+        "email": "binh@example.test",
+        "contact_email": "binh@example.test",
+        "subtotal_price": 320000,
+        "total_line_items_price": 320000,
+        "total_discounts": 0,
+        "total_price": 320000,
+        "total_tax": 0,
+        "taxes_included": false,
+        "note": null,
+        "tags": null,
+        "location_id": 700001,
+        "user_id": 0,
+        "customer": {
+          "id": 1100000002,
+          "first_name": "Binh",
+          "last_name": "Tran Van",
+          "phone": "0900000002",
+          "email": "binh@example.test",
+          "orders_count": 0
+        },
+        "shipping_address": null,
+        "line_items": [
+          {
+            "id": 2100000002,
+            "product_id": 1000000002,
+            "variant_id": 1200000003,
+            "title": "Hand-woven rattan basket",
+            "variant_title": "Small",
+            "name": "Hand-woven rattan basket - Small",
+            "sku": "GIO-N",
+            "quantity": 1,
+            "price": 320000,
+            "total_discount": 0
+          }
+        ],
+        "shipping_lines": [],
+        "transactions": [
+          {
+            "id": 1700000001,
+            "order_id": 1900000002,
+            "kind": "capture",
+            "gateway": "Cash",
+            "amount": 320000,
+            "currency": "VND",
+            "created_at": "2026-12-31T01:11:23.044Z"
+          }
+        ],
+        "fulfillments": [
+          {
+            "id": 1600000001,
+            "order_id": 1900000002,
+            "status": "success",
+            "created_at": "2026-12-31T01:11:23.044Z"
+          }
+        ],
+        "refunds": []
+      },
+      {
+        "id": 1900000101,
+        "number": 1900000101,
+        "name": "#100101",
+        "order_number": "#100101",
+        "created_at": "2026-12-31T03:11:23.230Z",
+        "updated_at": "2026-12-31T03:11:23.230Z",
+        "confirmed_at": null,
+        "closed_at": null,
+        "cancelled_at": null,
+        "cancel_reason": null,
+        "financial_status": "pending",
+        "fulfillment_status": "notfulfilled",
+        "confirmed_status": "unconfirmed",
+        "closed_status": "unclosed",
+        "cancelled_status": "uncancelled",
+        "source": "web",
+        "source_name": "web",
+        "currency": "VND",
+        "gateway": "COD",
+        "email": "binh@example.test",
+        "contact_email": "binh@example.test",
+        "subtotal_price": 150000,
+        "total_line_items_price": 150000,
+        "total_discounts": 0,
+        "total_price": 170000,
+        "total_tax": 0,
+        "taxes_included": false,
+        "note": null,
+        "tags": null,
+        "location_id": 700001,
+        "user_id": 0,
+        "customer": {
+          "id": 1100000002,
+          "first_name": "Binh",
+          "last_name": "Tran Van",
+          "phone": "0900000002",
+          "email": "binh@example.test",
+          "orders_count": 1
+        },
+        "shipping_address": {
+          "name": "Tran Van Binh",
+          "address1": "12 Sample Flower Street, Sample Ward",
+          "province": "Hanoi",
+          "province_code": "1001",
+          "country_code": "VN",
+          "phone": "0900000002"
+        },
+        "line_items": [
+          {
+            "id": 2100000101,
+            "product_id": 1000000001,
+            "variant_id": 1200000001,
+            "title": "Moc porcelain cup",
+            "variant_title": "Blue",
+            "name": "Moc porcelain cup - Blue",
+            "sku": "COC-X",
+            "quantity": 1,
+            "price": 150000,
+            "total_discount": 0
+          }
+        ],
+        "shipping_lines": [
+          {
+            "code": "Standard",
+            "title": "Standard",
+            "price": 20000
+          }
+        ],
+        "transactions": [],
+        "fulfillments": [],
+        "refunds": []
+      },
+      {
+        "id": 1900000102,
+        "number": 1900000102,
+        "name": "#100102",
+        "order_number": "#100102",
+        "created_at": "2026-12-31T03:11:23.239Z",
+        "updated_at": "2026-12-31T03:11:23.239Z",
+        "confirmed_at": "2026-12-31T03:11:23.239Z",
+        "closed_at": null,
+        "cancelled_at": null,
+        "cancel_reason": null,
+        "financial_status": "paid",
+        "fulfillment_status": "fulfilled",
+        "confirmed_status": "confirmed",
+        "closed_status": "unclosed",
+        "cancelled_status": "uncancelled",
+        "source": "pos",
+        "source_name": "pos",
+        "currency": "VND",
+        "gateway": "Cash",
+        "email": "chi@example.test",
+        "contact_email": "chi@example.test",
+        "subtotal_price": 150000,
+        "total_line_items_price": 150000,
+        "total_discounts": 0,
+        "total_price": 150000,
+        "total_tax": 0,
+        "taxes_included": false,
+        "note": null,
+        "tags": null,
+        "location_id": 700001,
+        "user_id": 0,
+        "customer": {
+          "id": 1100000101,
+          "first_name": "Chi",
+          "last_name": "Le Minh",
+          "phone": "0900000003",
+          "email": "chi@example.test",
+          "orders_count": 0
+        },
+        "shipping_address": null,
+        "line_items": [
+          {
+            "id": 2100000102,
+            "product_id": 1000000001,
+            "variant_id": 1200000001,
+            "title": "Moc porcelain cup",
+            "variant_title": "Blue",
+            "name": "Moc porcelain cup - Blue",
+            "sku": "COC-X",
+            "quantity": 1,
+            "price": 150000,
+            "total_discount": 0
+          }
+        ],
+        "shipping_lines": [],
+        "transactions": [
+          {
+            "id": 1700000101,
+            "order_id": 1900000102,
+            "kind": "capture",
+            "gateway": "Cash",
+            "amount": 150000,
+            "currency": "VND",
+            "created_at": "2026-12-31T03:11:23.239Z"
+          }
+        ],
+        "fulfillments": [
+          {
+            "id": 1600000101,
+            "order_id": 1900000102,
+            "status": "success",
+            "created_at": "2026-12-31T03:11:23.239Z"
+          }
+        ],
+        "refunds": []
+      }
+    ]
+  },
+  "deliveries": []
+}

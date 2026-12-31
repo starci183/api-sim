@@ -21,6 +21,11 @@ parts:
     title: Mobile bottom bar without an active item
     component: BottomNav
     pick: "bottom-nav.choose.compact:more"
+  pane:
+    title: White pane with the message in the middle
+    component: PaneGrid
+    pick: none
+    why: Inside the tool the pane keeps its full size
   warning:
     title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
@@ -33,7 +38,7 @@ shapes:
     covers: [session unknown]
   member:
     title: Signed in
-    has: [bar, navigation, bottom-bar]
+    has: [bar, navigation, pane, bottom-bar]
     loading: false
 considered: []
 review: null

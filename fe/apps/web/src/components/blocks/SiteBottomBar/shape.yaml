@@ -1,6 +1,6 @@
 title: Mobile bottom bar
 area: frame
-at: /overview
+at: /logs
 purpose: Developers navigate the tool with their thumb on phones.
 parts:
   places:
@@ -17,8 +17,10 @@ shapes:
   places:
     title: Four destinations
     has: [places, sheets]
+    leads: places
     loading: false
     widths: [390]
+    covers: [Overview, Vendors, Logs or More marked as the current place]
 considered:
   - option: Vendors opens SePay directly
     chosen: false

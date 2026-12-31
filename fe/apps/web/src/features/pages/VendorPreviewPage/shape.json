@@ -1,0 +1,2201 @@
+{
+  "shared": {
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "meta-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/meta": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/meta"
+        ]
+      ]
+    }
+  },
+  "misa-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/misa": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/misa"
+        ]
+      ]
+    }
+  },
+  "sapo-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sapo": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sapo"
+        ]
+      ]
+    }
+  },
+  "trip-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/trip": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/trip"
+        ]
+      ]
+    }
+  },
+  "agoda-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/agoda": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/agoda"
+        ]
+      ]
+    }
+  },
+  "expedia-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/expedia": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/expedia"
+        ]
+      ]
+    }
+  },
+  "sepay-preview-page/ready": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/bankaccounts/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-1",
+            "sequence": 1,
+            "at": "2026-12-31T03:17:55.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1003,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":null,\"content\":\"Chuyen tien\",\"transferType\":\"in\",\"description\":\"Chuyen tien\",\"transferAmount\":50000,\"accumulated\":5470000,\"referenceCode\":\"SIM0000000003\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1003",
+            "failure": null,
+            "id": "line-2",
+            "sequence": 2,
+            "at": "2026-12-31T03:18:41.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/transactions/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-3",
+            "sequence": 3,
+            "at": "2026-12-31T03:19:02.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 500,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":false}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": "status",
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1003",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:41.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            },
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 500,
+                  "durationMs": 38,
+                  "failure": "status",
+                  "responseBody": "{\"success\":false}"
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:21:20.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 7
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      },
+      "api-sim.bank": {
+        "state": {
+          "banks": {},
+          "spent": {},
+          "sent": {
+            "p-an": [
+              {
+                "code": "SIM0000000004",
+                "at": "2026-12-31T03:20:20.000Z",
+                "amount": 150000,
+                "content": "DH1003 thanh toan",
+                "holder": "TIEM MAU",
+                "bank": "Vietcombank",
+                "number": "0000111122"
+              },
+              {
+                "code": "SIM0000000003",
+                "at": "2026-12-31T03:18:41.000Z",
+                "amount": 50000,
+                "content": "Chuyen tien",
+                "holder": "TIEM MAU",
+                "bank": "Vietcombank",
+                "number": "0000111122"
+              }
+            ]
+          }
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/answered": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": null,
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/nothing-yet": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [],
+        "last": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          []
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/no-address": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [],
+        "last": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          ""
+        ],
+        [
+          "deliveries",
+          []
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/sending": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/bankaccounts/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-1",
+            "sequence": 1,
+            "at": "2026-12-31T03:17:55.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1003,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":null,\"content\":\"Chuyen tien\",\"transferType\":\"in\",\"description\":\"Chuyen tien\",\"transferAmount\":50000,\"accumulated\":5470000,\"referenceCode\":\"SIM0000000003\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1003",
+            "failure": null,
+            "id": "line-2",
+            "sequence": 2,
+            "at": "2026-12-31T03:18:41.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/transactions/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-3",
+            "sequence": 3,
+            "at": "2026-12-31T03:19:02.000Z"
+          }
+        ],
+        "last": 3
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1003",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:41.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            },
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "sending",
+              "attempts": [],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 7
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/unreachable": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/bankaccounts/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-1",
+            "sequence": 1,
+            "at": "2026-12-31T03:17:55.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1003,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":null,\"content\":\"Chuyen tien\",\"transferType\":\"in\",\"description\":\"Chuyen tien\",\"transferAmount\":50000,\"accumulated\":5470000,\"referenceCode\":\"SIM0000000003\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1003",
+            "failure": null,
+            "id": "line-2",
+            "sequence": 2,
+            "at": "2026-12-31T03:18:41.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/transactions/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-3",
+            "sequence": 3,
+            "at": "2026-12-31T03:19:02.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": null,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": "connection",
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1003",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:41.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            },
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": null,
+                  "durationMs": 38,
+                  "failure": "connection",
+                  "responseBody": ""
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:21:20.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 7
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/spent": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/bankaccounts/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-1",
+            "sequence": 1,
+            "at": "2026-12-31T03:17:55.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1003,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":null,\"content\":\"Chuyen tien\",\"transferType\":\"in\",\"description\":\"Chuyen tien\",\"transferAmount\":50000,\"accumulated\":5470000,\"referenceCode\":\"SIM0000000003\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1003",
+            "failure": null,
+            "id": "line-2",
+            "sequence": 2,
+            "at": "2026-12-31T03:18:41.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/transactions/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-3",
+            "sequence": 3,
+            "at": "2026-12-31T03:19:02.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 500,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":false}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": "status",
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1003",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:41.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            },
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "failed",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 500,
+                  "durationMs": 38,
+                  "failure": "status",
+                  "responseBody": "{\"success\":false}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      },
+      "api-sim.bank": {
+        "state": {
+          "banks": {},
+          "spent": {},
+          "sent": {
+            "p-an": [
+              {
+                "code": "SIM0000000004",
+                "at": "2026-12-31T03:20:20.000Z",
+                "amount": 150000,
+                "content": "DH1003 thanh toan",
+                "holder": "TIEM MAU",
+                "bank": "Vietcombank",
+                "number": "0000111122"
+              },
+              {
+                "code": "SIM0000000003",
+                "at": "2026-12-31T03:18:41.000Z",
+                "amount": 50000,
+                "content": "Chuyen tien",
+                "holder": "TIEM MAU",
+                "bank": "Vietcombank",
+                "number": "0000111122"
+              }
+            ]
+          }
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/column": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/bankaccounts/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-1",
+            "sequence": 1,
+            "at": "2026-12-31T03:17:55.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1003,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":null,\"content\":\"Chuyen tien\",\"transferType\":\"in\",\"description\":\"Chuyen tien\",\"transferAmount\":50000,\"accumulated\":5470000,\"referenceCode\":\"SIM0000000003\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1003",
+            "failure": null,
+            "id": "line-2",
+            "sequence": 2,
+            "at": "2026-12-31T03:18:41.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/transactions/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-3",
+            "sequence": 3,
+            "at": "2026-12-31T03:19:02.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 500,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":false}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": "status",
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1003",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:41.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            },
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 500,
+                  "durationMs": 38,
+                  "failure": "status",
+                  "responseBody": "{\"success\":false}"
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:21:20.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 7
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/other-reply": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": null,
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ],
+        [
+          "mode.mode",
+          "error"
+        ],
+        [
+          "mode.remaining",
+          1
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/story-running": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": null,
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      },
+      "GET /_sim/scenarios/runs": [
+        {
+          "id": "run-1",
+          "scenario": "sepay-short",
+          "shop": "tiem-mau",
+          "profile": "p-an",
+          "speed": 1,
+          "stage": "playing",
+          "steps": [
+            {
+              "stage": "done",
+              "durationMs": 38,
+              "status": 200,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "done",
+              "durationMs": 38,
+              "status": 200,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "running",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "waiting",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            },
+            {
+              "stage": "waiting",
+              "durationMs": null,
+              "status": null,
+              "reason": null,
+              "payment": null
+            }
+          ]
+        }
+      ]
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/silent": {
+    "mock": {
+      "GET /_sim/state/sepay": {
+        "$status": 500
+      }
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/log-unread": {
+    "mock": {
+      "GET /_sim/log": {
+        "$status": 500
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/stories-unread": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": null,
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      },
+      "GET /_sim/scenarios": {
+        "$status": 500
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/resend-refused": {
+    "mock": {
+      "GET /_sim/log": {
+        "$sequence": [
+          {
+            "run": "sample-run",
+            "entries": [
+              {
+                "vendor": "sepay",
+                "shop": "tiem-mau",
+                "kind": "api",
+                "method": "GET",
+                "target": "/userapi/bankaccounts/list",
+                "status": 200,
+                "durationMs": 38,
+                "mode": "normal",
+                "requestHeaders": {},
+                "requestBody": "",
+                "responseHeaders": {},
+                "responseBody": "{\"status\":200}",
+                "signedText": null,
+                "deliveryId": null,
+                "failure": null,
+                "id": "line-1",
+                "sequence": 1,
+                "at": "2026-12-31T03:17:55.000Z"
+              },
+              {
+                "vendor": "sepay",
+                "shop": "tiem-mau",
+                "kind": "webhook",
+                "method": "POST",
+                "target": "http://127.0.0.1:3999/webhooks/sepay",
+                "status": 200,
+                "durationMs": 38,
+                "mode": "normal",
+                "requestHeaders": {
+                  "content-type": "application/json"
+                },
+                "requestBody": "{\"id\":1003,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":null,\"content\":\"Chuyen tien\",\"transferType\":\"in\",\"description\":\"Chuyen tien\",\"transferAmount\":50000,\"accumulated\":5470000,\"referenceCode\":\"SIM0000000003\"}",
+                "responseHeaders": {},
+                "responseBody": "{\"success\":true}",
+                "signedText": null,
+                "deliveryId": "d-1003",
+                "failure": null,
+                "id": "line-2",
+                "sequence": 2,
+                "at": "2026-12-31T03:18:41.000Z"
+              },
+              {
+                "vendor": "sepay",
+                "shop": "tiem-mau",
+                "kind": "api",
+                "method": "GET",
+                "target": "/userapi/transactions/list",
+                "status": 200,
+                "durationMs": 38,
+                "mode": "normal",
+                "requestHeaders": {},
+                "requestBody": "",
+                "responseHeaders": {},
+                "responseBody": "{\"status\":200}",
+                "signedText": null,
+                "deliveryId": null,
+                "failure": null,
+                "id": "line-3",
+                "sequence": 3,
+                "at": "2026-12-31T03:19:02.000Z"
+              },
+              {
+                "vendor": "sepay",
+                "shop": "tiem-mau",
+                "kind": "webhook",
+                "method": "POST",
+                "target": "http://127.0.0.1:3999/webhooks/sepay",
+                "status": 500,
+                "durationMs": 38,
+                "mode": "normal",
+                "requestHeaders": {
+                  "content-type": "application/json"
+                },
+                "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+                "responseHeaders": {},
+                "responseBody": "{\"success\":false}",
+                "signedText": null,
+                "deliveryId": "d-1004",
+                "failure": "status",
+                "id": "line-4",
+                "sequence": 4,
+                "at": "2026-12-31T03:20:20.000Z"
+              }
+            ],
+            "last": 4
+          },
+          {
+            "run": "sample-run",
+            "entries": [],
+            "last": 4
+          }
+        ]
+      },
+      "POST /_sim/deliveries/[^/]+/replay": {
+        "$status": 404,
+        "code": "not_found",
+        "message": "No delivery \"d-1004\"."
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1003",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:41.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            },
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 500,
+                  "durationMs": 38,
+                  "failure": "status",
+                  "responseBody": "{\"success\":false}"
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:21:20.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 7
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "button:has-text('Gửi lại')",
+        "settle": 1200
+      }
+    ]
+  },
+  "sepay-preview-page/long-words": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://host.docker.internal:3999/api/integrations/payments/bank-transfers/sepay/notifications",
+            "status": 500,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan phan con lai cua don dat hang gom nhieu mon va phi giao hang tan noi\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan phan con lai cua don dat hang gom nhieu mon va phi giao hang tan noi\",\"transferAmount\":1250000000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":false,\"message\":\"The order DH1003 could not be matched because the amount differs from the amount stored\"}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": "status",
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://host.docker.internal:3999/api/integrations/payments/bank-transfers/sepay/notifications"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 500,
+                  "durationMs": 38,
+                  "failure": "status",
+                  "responseBody": "{\"success\":false,\"message\":\"The order DH1003 could not be matched because the amount differs from the amount stored\"}"
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:21:20.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 7
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-preview-page/enlarged": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": null,
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "main button[aria-label='Phóng to'] >> nth=0",
+        "settle": 1200
+      }
+    ]
+  },
+  "google-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/google": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/google"
+        ]
+      ]
+    }
+  },
+  "tiktok-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/tiktok": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/tiktok"
+        ]
+      ]
+    }
+  },
+  "booking-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/booking": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/booking"
+        ]
+      ]
+    }
+  },
+  "haravan-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/haravan": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/haravan"
+        ]
+      ]
+    }
+  },
+  "kiotviet-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/kiotviet": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/kiotviet"
+        ]
+      ]
+    }
+  },
+  "telegram-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/telegram": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/telegram"
+        ]
+      ]
+    }
+  },
+  "sepay-shop-preview-page/ready": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": null,
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "path": "/sepay/preview/shop"
+  },
+  "sepay-shop-preview-page/answered-500": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/bankaccounts/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-1",
+            "sequence": 1,
+            "at": "2026-12-31T03:17:55.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1003,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":null,\"content\":\"Chuyen tien\",\"transferType\":\"in\",\"description\":\"Chuyen tien\",\"transferAmount\":50000,\"accumulated\":5470000,\"referenceCode\":\"SIM0000000003\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":true}",
+            "signedText": null,
+            "deliveryId": "d-1003",
+            "failure": null,
+            "id": "line-2",
+            "sequence": 2,
+            "at": "2026-12-31T03:18:41.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "api",
+            "method": "GET",
+            "target": "/userapi/transactions/list",
+            "status": 200,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {},
+            "requestBody": "",
+            "responseHeaders": {},
+            "responseBody": "{\"status\":200}",
+            "signedText": null,
+            "deliveryId": null,
+            "failure": null,
+            "id": "line-3",
+            "sequence": 3,
+            "at": "2026-12-31T03:19:02.000Z"
+          },
+          {
+            "vendor": "sepay",
+            "shop": "tiem-mau",
+            "kind": "webhook",
+            "method": "POST",
+            "target": "http://127.0.0.1:3999/webhooks/sepay",
+            "status": 500,
+            "durationMs": 38,
+            "mode": "normal",
+            "requestHeaders": {
+              "content-type": "application/json"
+            },
+            "requestBody": "{\"id\":1004,\"gateway\":\"Vietcombank\",\"transactionDate\":\"2026-12-31 10:20:20\",\"accountNumber\":\"0000111122\",\"subAccount\":null,\"code\":\"DH1003\",\"content\":\"DH1003 thanh toan\",\"transferType\":\"in\",\"description\":\"DH1003 thanh toan\",\"transferAmount\":150000,\"accumulated\":5620000,\"referenceCode\":\"SIM0000000004\"}",
+            "responseHeaders": {},
+            "responseBody": "{\"success\":false}",
+            "signedText": null,
+            "deliveryId": "d-1004",
+            "failure": "status",
+            "id": "line-4",
+            "sequence": 4,
+            "at": "2026-12-31T03:20:20.000Z"
+          }
+        ],
+        "last": 4
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          [
+            {
+              "id": "d-1003",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "delivered",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:18:41.000Z",
+                  "status": 200,
+                  "durationMs": 38,
+                  "failure": null,
+                  "responseBody": "{\"success\":true}"
+                }
+              ],
+              "nextAttemptAt": null,
+              "scheduleIsPublished": true,
+              "retriesLeft": 0
+            },
+            {
+              "id": "d-1004",
+              "vendor": "sepay",
+              "type": "transfer.in",
+              "url": "http://127.0.0.1:3999/webhooks/sepay",
+              "state": "waiting",
+              "attempts": [
+                {
+                  "number": 1,
+                  "at": "2026-12-31T03:20:20.000Z",
+                  "status": 500,
+                  "durationMs": 38,
+                  "failure": "status",
+                  "responseBody": "{\"success\":false}"
+                }
+              ],
+              "nextAttemptAt": "2026-12-31T03:21:20.000Z",
+              "scheduleIsPublished": true,
+              "retriesLeft": 7
+            }
+          ]
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "path": "/sepay/preview/shop"
+  },
+  "sepay-shop-preview-page/nothing-yet": {
+    "path": "/sepay/preview/shop",
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [],
+        "last": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/sepay"
+        ],
+        [
+          "deliveries",
+          []
+        ],
+        [
+          "state.transactions",
+          []
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "sepay-shop-preview-page/silent": {
+    "mock": {
+      "GET /_sim/state/sepay": {
+        "$status": 500
+      }
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "path": "/sepay/preview/shop"
+  },
+  "traveloka-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/traveloka": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/traveloka"
+        ]
+      ]
+    }
+  },
+  "dynamics365-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/dynamics365": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/dynamics365"
+        ]
+      ]
+    }
+  },
+  "booking-guest-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/booking": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/booking"
+        ]
+      ]
+    }
+  },
+  "meta-facebook-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/meta": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/meta"
+        ]
+      ]
+    }
+  },
+  "meta-instagram-preview-page/preview": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/meta": [
+        [
+          "settings.webhookUrl",
+          "http://127.0.0.1:3999/webhooks/meta"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "ready": {
+    "path": "/zalo/permission?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/zalo": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "appId": "sim_za_1001"
+            }
+          ]
+        ],
+        [
+          "state.account",
+          {
+            "id": "oa-1001",
+            "name": "Tiệm Mẫu OA"
+          }
+        ]
+      ]
+    }
+  }
+}

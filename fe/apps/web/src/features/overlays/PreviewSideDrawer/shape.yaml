@@ -1,30 +1,25 @@
-title: Phone side panel on narrow screens
+title: Side panel of a vendor in a window, on a narrow screen
 area: vendor
-at: /zalo/preview
-purpose: Switch roles, send a quick reply or inspect app activity alongside the current phone.
+at: /dynamics365/preview
+purpose: Read app activity over the window of a vendor, where one column has no room for it. A vendor seen on a phone opens none.
 parts:
-  cast:
-    title: Identity and quick replies
-    actions: [Choose an identity, Send a preset message, Open other actions]
-    component: ListBox
-    pick: "list-table.choose.role:list"
-    why: The identity list tracks the single person being played.
   traffic:
-    title: App activity
-    actions: [Select row, Resend]
+    title: App activity with the failure and the chosen line
+    actions:
+      - Select row
+      - Send again
     component: ListBox
-    pick: "list-table.choose.role:list"
-    why: Selecting a traffic row opens its details and makes its resend action available when supported.
+    pick: list-table.choose.role:list
+    why: Selecting a row opens its details
   stories:
     title: Sample scenarios
-    actions: [Run, Stop]
+    actions:
+      - Run
+      - Stop
     component: Section
-    pick: "list-table.choose.role:list"
+    pick: list-table.choose.role:list
+    why: Run beside what they cause
 shapes:
-  cast:
-    title: Identity and quick replies
-    has: [cast]
-    widths: [390]
   traffic:
     title: App activity
     has: [traffic, stories]

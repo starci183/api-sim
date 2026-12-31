@@ -26,17 +26,17 @@ export interface McpKeyRevoked {
     readonly status: "ok"
 }
 
-/** The head of the page under its title. */
+/** The head of the page. */
 export interface McpHeadView {
+    readonly title: string
     readonly lead: string
     readonly makeLabel: string
-    /** The line about the shared data, or why no key can be made. */
-    readonly note: string
-    /** True when the account is full: the note then is the reason and reads in full ink. */
-    readonly isFull: boolean
+    /** Why no key can be made, or an empty string. */
+    readonly full: string
+    /** The line about the shared data, under its name. */
+    readonly sharedTitle: string
+    readonly shared: string
     readonly isDisabled: boolean
-    /** False on a phone, where the command is pinned to the bottom edge. */
-    readonly hasCommand: boolean
 }
 
 /** The words around the setup texts. */
@@ -85,20 +85,17 @@ export interface McpSetupView {
 export interface McpKeyRow {
     readonly id: string
     readonly name: string
-    readonly created: string
     /** ISO instant of the last use, or `null` when never used. */
     readonly lastUsedAt: string | null
+    /** When the key ends, in words. */
     readonly expires: string
 }
 
-/** The column names of the list. */
+/** The words of the list. */
 export interface McpKeysWords {
     readonly title: string
-    readonly name: string
-    readonly created: string
-    readonly lastUsed: string
-    readonly expires: string
-    readonly actions: string
+    /** Leads into the time of the last use. */
+    readonly used: string
     readonly never: string
     readonly revoke: string
 }
@@ -111,8 +108,8 @@ export interface McpKeysView {
     readonly failedDescription: string
     readonly words: McpKeysWords
     readonly locale: string
-    /** How many of the allowed keys are held, when the account is full; else empty. */
-    readonly meta: string
+    /** How many keys are held, or nothing while the list is not read. */
+    readonly count: number | undefined
 }
 
 /** One sentence to say to the assistant. */
@@ -141,6 +138,9 @@ export interface McpToolLine {
 export interface McpToolsView {
     readonly title: string
     readonly summary: string
+    /** The command that lists every tool, and the one that folds them away. */
+    readonly all: string
+    readonly less: string
     readonly items: ReadonlyArray<McpToolLine>
 }
 

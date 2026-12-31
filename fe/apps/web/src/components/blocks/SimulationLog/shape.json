@@ -1,0 +1,118 @@
+{
+  "shared": {
+    "path": "/logs",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "broken": {},
+  "delivered": {
+    "patch": {
+      "GET /_sim/log": [
+        ["entries.34.status", 200],
+        ["entries.34.failure", null],
+        [
+          "entries.34.requestBody",
+          "{\"app_id\": \"sim_za_sample\", \"user_id_by_app\": \"5121916129617077511\", \"sender\": {\"id\": \"3465906121058194236\"}, \"recipient\": {\"id\": \"4000000000000000001\"}, \"message\": {\"msg_id\": \"5de9b8e9201941869428\", \"text\": \"Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible. Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible. Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible. Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible.\", \"attachments\": [{\"type\": \"image\", \"payload\": {\"url\": \"https://files.example.test/photos/table-by-the-window-1.jpg\", \"thumbnail\": \"https://files.example.test/thumbs/1.jpg\"}}, {\"type\": \"image\", \"payload\": {\"url\": \"https://files.example.test/photos/table-by-the-window-2.jpg\", \"thumbnail\": \"https://files.example.test/thumbs/2.jpg\"}}, {\"type\": \"image\", \"payload\": {\"url\": \"https://files.example.test/photos/table-by-the-window-3.jpg\", \"thumbnail\": \"https://files.example.test/thumbs/3.jpg\"}}]}, \"event_name\": \"user_send_image\", \"timestamp\": \"1798686683295\"}"
+        ],
+        [
+          "entries.34.responseBody",
+          "{\"ok\": true, \"received\": \"5de9b8e9201941869428\", \"queued\": [\"reply\", \"crm\", \"notify\"], \"trace\": \"tr_4f9a1c7e4f9a1c7e4f9a1c7e4f9a1c7e4f9a1c7e4f9a1c7e4f9a1c7e4f9a1c7e\"}"
+        ],
+        [
+          "entries.34.responseHeaders",
+          {
+            "content-type": "application/json",
+            "x-request-id": "req_8d1f0b6a42c94e5f9a0b7c3d1e2f4a5b"
+          }
+        ]
+      ],
+      "GET /_sim/state/zalo": [
+        ["deliveries.0.state", "delivered"],
+        ["deliveries.0.nextAttemptAt", null],
+        ["deliveries.0.attempts.2.failure", null],
+        ["deliveries.0.attempts.2.status", 200]
+      ]
+    }
+  },
+  "fine": {
+    "path": "/logs?line=48f0b18a-5507-44ca-a69b-bc983ce473c7",
+    "patch": {
+      "GET /_sim/log": [
+        ["entries.31.kind", "api"],
+        ["entries.31.method", "POST"],
+        ["entries.31.target", "/v3.0/oa/message/cs"],
+        ["entries.31.durationMs", 38],
+        [
+          "entries.31.requestHeaders",
+          {
+            "content-type": "application/json",
+            "access_token": "sim-token-sample"
+          }
+        ],
+        [
+          "entries.31.requestBody",
+          "{\"recipient\": {\"user_id\": \"3465906121058194236\"}, \"message\": {\"text\": \"Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible. Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible. Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible. Good morning, I would like to book a table for six on Saturday evening at 7 pm, near the window if possible.\", \"attachment\": {\"type\": \"template\", \"payload\": {\"template_type\": \"list\", \"elements\": [{\"title\": \"Table 1 by the window\", \"subtitle\": \"Six seats, Saturday 7 pm\", \"image_url\": \"https://files.example.test/photos/table-1.jpg\"}, {\"title\": \"Table 2 by the window\", \"subtitle\": \"Six seats, Saturday 7 pm\", \"image_url\": \"https://files.example.test/photos/table-2.jpg\"}, {\"title\": \"Table 3 by the window\", \"subtitle\": \"Six seats, Saturday 7 pm\", \"image_url\": \"https://files.example.test/photos/table-3.jpg\"}]}}}}"
+        ],
+        [
+          "entries.31.responseHeaders",
+          {
+            "content-type": "application/json"
+          }
+        ],
+        [
+          "entries.31.responseBody",
+          "{\"error\": 0, \"message\": \"Success\", \"data\": {\"message_id\": \"9c1e47ab52d04f6f8b3a\", \"user_id\": \"3465906121058194236\", \"quota\": {\"remain\": 47, \"total\": 48}}}"
+        ]
+      ]
+    }
+  },
+  "filters/open": {
+    "actions": [
+      {
+        "click": "button[aria-label^='Lọc']",
+        "settle": 1500
+      }
+    ]
+  },
+  "list-on-phone": {},
+  "failed-on-phone": {
+    "path": "/logs?line=b8ec8beb-d084-458a-b3d8-0550a9bd6a62"
+  },
+  "gone": {
+    "path": "/logs?line=gone",
+    "mock": {
+      "GET /_sim/log/gone": null
+    }
+  },
+  "gone-on-phone": {
+    "path": "/logs?line=gone",
+    "mock": {
+      "GET /_sim/log/gone": null
+    }
+  },
+  "no-match": {
+    "path": "/logs?q=refund",
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [],
+        "last": 0
+      }
+    }
+  },
+  "empty": {
+    "mock": {
+      "GET /_sim/log": {
+        "run": "sample-run",
+        "entries": [],
+        "last": 0
+      }
+    }
+  },
+  "unread": {
+    "mock": {
+      "GET /_sim/log": {
+        "$status": 500
+      }
+    }
+  }
+}

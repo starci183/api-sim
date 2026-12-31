@@ -1,0 +1,135 @@
+{
+  "shared": {
+    "path": "/sepay/preview",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "cast": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "no-bank": {
+    "path": "/zalo/preview",
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "owner": {
+    "path": "/meta/preview/facebook",
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "bank-open": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "main button[aria-haspopup=listbox] >> nth=1",
+        "settle": 800
+      }
+    ]
+  },
+  "many": {
+    "mock": {
+      "GET /_sim/profiles": [
+        {
+          "id": "p-an",
+          "name": "Nguyen Thi An",
+          "email": "an@example.test",
+          "phone": "84900000001",
+          "color": "teal"
+        },
+        {
+          "id": "p-2",
+          "name": "Nguyen Hoang Phuong Thao 2",
+          "email": "person2@example.test",
+          "phone": "84900000002",
+          "color": "blue"
+        },
+        {
+          "id": "p-3",
+          "name": "Nguyen Hoang Phuong Thao 3",
+          "email": "person3@example.test",
+          "phone": "84900000003",
+          "color": "violet"
+        },
+        {
+          "id": "p-4",
+          "name": "Nguyen Hoang Phuong Thao 4",
+          "email": "person4@example.test",
+          "phone": "84900000004",
+          "color": "orange"
+        },
+        {
+          "id": "p-5",
+          "name": "Nguyen Hoang Phuong Thao 5",
+          "email": "person5@example.test",
+          "phone": "84900000005",
+          "color": "pink"
+        },
+        {
+          "id": "p-6",
+          "name": "Nguyen Hoang Phuong Thao 6",
+          "email": "person6@example.test",
+          "phone": "84900000006",
+          "color": "red"
+        },
+        {
+          "id": "p-7",
+          "name": "Nguyen Hoang Phuong Thao 7",
+          "email": "person7@example.test",
+          "phone": "84900000007",
+          "color": "amber"
+        },
+        {
+          "id": "p-8",
+          "name": "Nguyen Hoang Phuong Thao 8",
+          "email": "person8@example.test",
+          "phone": "84900000008",
+          "color": "green"
+        }
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "personless": {
+    "path": "/sepay/preview/shop",
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  }
+}

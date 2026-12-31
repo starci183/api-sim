@@ -1,0 +1,11 @@
+{
+  "signed-out": {
+    "guest": true,
+    "mock": {
+      "GET /auth/options": {
+        "google": true,
+        "signup": "open"
+      }
+    }
+  }
+}

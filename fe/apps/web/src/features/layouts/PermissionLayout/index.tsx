@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server"
 import type { ReactElement, ReactNode } from "react"
 import { AccessGate } from "@/components/blocks/AccessGate"
-import { BareShell } from "@/components/frames/BareShell"
+import { EntryShell } from "@/components/frames/EntryShell"
 
 type PermissionLayoutProps = { readonly content: ReactNode }
 
@@ -9,9 +9,9 @@ type PermissionLayoutProps = { readonly content: ReactNode }
 export const PermissionLayout = async (props: PermissionLayoutProps): Promise<ReactElement> => {
     const t = await getTranslations("app.shell")
     return (
-        <BareShell mainLabel={t("brand")}>
+        <EntryShell label={t("brand")} brand={t("brand")}>
             <AccessGate />
             {props.content}
-        </BareShell>
+        </EntryShell>
     )
 }

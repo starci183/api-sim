@@ -5,7 +5,6 @@ import { CONSENT_VENDORS, VENDORS } from "@/modules/config"
 import type { ConsentVendorId } from "@/modules/types"
 
 type ConsentWord =
-    | "brand"
     | "eyebrow"
     | "question"
     | "questionPick"
@@ -58,12 +57,10 @@ const QUESTION_OF: Readonly<Partial<Record<ConsentVendorId, "questionAccount" | 
 export const useConsentWords = (vendor: ConsentVendorId): ConsentWords => {
     const t = useTranslations("app.consent")
     const people = useTranslations("app.profiles")
-    const brand = useTranslations("app.landing")("brand")
     const name = VENDORS[vendor].name
     const facts = CONSENT_VENDORS[vendor]
     const isShop = vendor === "haravan" || vendor === "sapo"
     return {
-        brand,
         eyebrow: t("eyebrow", { vendor: name }),
         question: t(QUESTION_OF[vendor] ?? "question"),
         questionPick: t("questionPick"),

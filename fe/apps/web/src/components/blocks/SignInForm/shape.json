@@ -1,0 +1,15 @@
+{
+  "shared": {
+    "guest": true,
+    "mock": {
+      "GET /auth/options": {
+        "google": true,
+        "signup": "open"
+      }
+    }
+  },
+  "asking": {},
+  "refused": {
+    "path": "/auth/signin?auth=error"
+  }
+}

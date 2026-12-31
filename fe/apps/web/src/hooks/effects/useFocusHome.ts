@@ -24,13 +24,16 @@ const focusNamed = (name: string): void => {
 /**
  * Keeps the reader's place when what had the focus is gone: a button the next view does not have, the row of a deleted
  * thing. After each change of `watched` it looks for a moment whether the focus fell to the page, and only then puts it on
- * the heading or the button named `home`. The first draw takes no focus.
+ * the heading or the button named `home`. The first draw takes no focus; while `watched` is still being read it is
+ * `undefined`, and what is read first counts as that first draw.
  */
-export const useFocusHome = (watched: string, home: string): void => {
+export const useFocusHome = (watched: string | undefined, home: string): void => {
     const seen = useRef(watched)
     useEffect(() => {
-        if (seen.current === watched) return undefined
+        const before = seen.current
+        if (watched === undefined || before === watched) return undefined
         seen.current = watched
+        if (before === undefined) return undefined
         const end = performance.now() + WATCH_MS
         let lost = 0
         let frame = 0

@@ -6,6 +6,7 @@ export {
     PROFILE_COLORS,
     PROFILE_TONES,
     personToneOf,
+    shortNameOf,
     toStoredPhone,
     VENDOR_GROUPS,
     VENDOR_IDS,

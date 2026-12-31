@@ -1,0 +1,20 @@
+title: Window or phone
+area: preview
+at: /haravan/preview
+purpose: A developer switches a vendor's web app between a computer's window and a phone to see how a user of either meets it.
+parts:
+  switch:
+    title: Desktop or phone
+    shows: Two choices, the current one marked
+    actions: [Switch to the phone, Switch to the window]
+    component: Tabs
+    pick: tabs.choose.role:switch
+shapes:
+  window:
+    title: Window or phone, one chosen
+    has: [switch]
+    widths: [1440]
+    loading: false
+    covers: [The phone chosen]
+considered: []
+review: null

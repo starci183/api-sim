@@ -14,7 +14,7 @@ parts:
     title: Identity and quick replies
     place: open
     why: Keep frequently used role and message controls beside the phone
-    component: ListBox
+    component: Avatar
     pick: "list-table.choose.role:list"
   traffic:
     title: Incoming and outgoing app activity
@@ -63,7 +63,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -111,7 +111,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -159,7 +159,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -207,7 +207,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -255,7 +255,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -304,7 +304,7 @@ views:
         place: open
         actions: [Choose a guest, Send a quick phrase, Fill in the action]
         why: Keep frequently used role and message controls beside the records; below the wide width they open from a drawer
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -340,51 +340,305 @@ views:
   sepay-preview-page:
     title: Banking app preview
     at: /sepay/preview
-    purpose: Act as a sender in the banking app and inspect what the app receives and returns.
+    purpose: A developer acts as a customer who pays by bank transfer and sees what SePay sends to their app and what the app answers.
+    workspace: "A test bench: who acts, the phone and what the app received are worked together"
     parts:
-      phone:
-        title: Vendor phone
-        place: open
-        actions: [Type and send]
-        component: Pane
+      head:
+        title: "Vendor logo and name, \"simulated vendor, money is not real\" under it, how the vendor answers, then Preview and Settings"
+        place: frame
+        actions:
+          - Choose reply mode
+          - Open settings
+        component: Page
         pick: none
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 tabs come before the reply choice
+      warning:
+        title: What the vendor does now instead of answering as usual, and the way back
+        place: open
+        actions:
+          - Reset to normal
+        component: Alert
+        pick: toast-alert.choose.owner:wrong
+        why: A chosen reply mode breaks the app on purpose
+      address:
+        title: No webhook address, with the field that ends it
+        place: open
+        actions:
+          - Save address
+        component: Form
+        pick: text-field.choose.role:line
+        why: Without it nothing reaches the app; it stands where the failure stands
+      failure:
+        title: "The newest webhook the app failed: what it answered for which amount, when the vendor tries again, and Send again"
+        place: open
+        actions:
+          - Send again
+        component: Alert
+        pick: toast-alert.choose.owner:wrong
+        why: What is broken now comes first; on a phone right under the reply choice, the button across
       cast:
-        title: Identity and quick replies
+        title: Five person discs with a first name, then the bank of the played person
         place: open
-        why: Keep frequently used role and message controls beside the phone
-        component: ListBox
-        pick: "list-table.choose.role:list"
-      traffic:
-        title: Incoming and outgoing app activity
+        actions:
+          - Choose a person
+          - Choose a bank
+        component: Avatar
+        pick: list-table.choose.role:list
+        why: Who is played and with which bank is chosen before anything is sent; on the grey at the left, under the alert on a phone
+      quick:
+        title: Quick sends, with Other actions at the end of the heading
         place: open
-        why: Show the outcome alongside the phone
-        component: ListBox
-        pick: "list-table.choose.role:list"
+        actions:
+          - Send
+          - Open other actions
+        component: Button
+        pick: none
+        why: One press makes the usual transfer
       stories:
-        title: Sample scenarios
+        title: Sample scenarios with speed, each with its number of steps and a run button
         place: open
-        why: One click starts a scenario beside app activity or to the left of the expanded phone
-        actions: [Run, Stop]
+        actions:
+          - Run
+          - Choose speed
         component: Section
-        pick: "list-table.choose.role:list"
+        pick: list-table.choose.role:list
+        why: "They are read and started, not worked on: bare on the grey under the quick sends, after the phone on a phone"
+      run:
+        title: The scenario that runs, step by step, in the place of the list
+        place: open
+        actions:
+          - Stop
+          - Run again
+          - Back to list
+        component: Stepper
+        pick: state.choose.progress:process
+        why: One scenario a store at a time
+      phone-head:
+        title: "\"Simulated phone\", whom one is on it, the switch between the bank app and SePay, and enlarge"
+        place: open
+        actions:
+          - Switch screen
+          - Enlarge
+        component: Tabs
+        pick: tabs.choose.role:switch
+        why: The phone is named as simulated and its two sides are one switch beside it
+      phone:
+        title: The customer bank app, or the SePay list of the store
+        place: open
+        actions:
+          - Use the bank app
+        component: Fragment
+        pick: fragment.choose.region:fragment
+        why: It is where the developer acts; in the middle of the white pane, below the app activity on a phone
+      traffic:
+        title: "App activity, newest first: a person disc on a webhook row that names a person, the answer under the title, the time at the end"
+        place: open
+        actions:
+          - Select row
+        component: ListBox
+        pick: list-table.choose.role:list
+        why: The answer of the app is read beside the phone that caused it
+      empty:
+        title: Nothing sent or received yet, with what makes a line appear
+        place: open
+        component: EmptyNotice
+        pick: none
+        why: The region says how to fill it
+      chosen:
+        title: "The chosen line: the answer and its time, retries left, and View log"
+        place: open
+        actions:
+          - View log
+        component: Section
+        pick: none
+        why: One event is read without leaving the page
+      sent:
+        title: "What the vendor sent: method, address and body"
+        place: open
+        component: Fragment
+        pick: fragment.choose.region:fragment
+        why: The body is what the developer compares with their code
+      reply:
+        title: What the app returned, above what was sent
+        place: open
+        component: Fragment
+        pick: fragment.choose.region:fragment
+        why: The reply explains the failure, so it is read first
+      clock:
+        title: Clock and data, closed under the simulated time and retry speed
+        place: open
+        actions:
+          - Expand
+        component: Disclosure
+        pick: none
+        why: Rare tools stay last and show what is set
+      down:
+        title: The simulator does not answer for this vendor, with what to check and Retry, in the place of the phone and the reply choice
+        place: open
+        actions:
+          - Retry
+        component: EmptyNotice
+        pick: none
+        why: Nothing of the vendor can be shown or done
+      log-unread:
+        title: App activity could not be read, with Retry
+        place: open
+        actions:
+          - Retry
+        component: EmptyNotice
+        pick: none
+        why: Only this region failed; the phone and the sends still work
+      stories-unread:
+        title: Scenarios could not be read, with Retry
+        place: open
+        actions:
+          - Retry
+        component: EmptyNotice
+        pick: none
+        why: Only this region failed
+      toast:
+        title: The send again was refused, said once
+        place: frame
+        component: Toast
+        pick: toast-alert.choose.owner:wrong
+        why: The failure stays on the page with its button
+      wrapped:
+        title: A long address, memo and reply wrap; no amount or status is cut
+        place: open
+        component: Section
+        pick: none
+        why: What tells two events apart stays readable
+      zoom:
+        title: The phone over the whole window with scenarios before it and app activity after it
+        place: open
+        actions:
+          - Restore
+        component: Fragment
+        pick: fragment.choose.region:fragment
+        why: The recording view of the same phone
+      column:
+        title: "One column in this order: head, tabs, reply choice, failure, person and bank, quick sends, activity, chosen line, phone, scenarios, clock"
+        place: frame
+        component: PaneGrid
+        pick: none
+        why: A phone has no second column, so what is broken and what acts on it come before the picture; no drawer and no opener button
+      spent:
+        title: "The failure with no next try: the vendor will not send again"
+        place: open
+        actions:
+          - Send again
+        component: Alert
+        pick: toast-alert.choose.owner:wrong
+        why: Now only the developer can send it
     shapes:
-      preview:
-        title: Preview
-        has: [phone, cast, traffic, stories]
-        leads: phone
+      ready:
+        title: App answered 500, retry waiting
+        has: [head, cast, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock]
+        leads: failure
         loading: true
         covers:
-          [
-            "cross-vendor scenario running, phone follows each step",
-            customer banking app,
-            another vendor's phone,
-            completed,
-          ]
+          - "Loading: cast, activity, scenarios and reply choice are bones, the phone says it is opening, the clock says it is reading the time"
+          - App answered an error other than 500, or 200 with a body SePay does not accept, or too late
+          - "Sending again under way: the button waits"
+          - "A quick send under way: the quick sends wait"
+      answered:
+        title: App answered 200, a single line
+        has: [head, cast, quick, stories, phone-head, phone, traffic, chosen, reply, sent, clock]
+        leads: phone
+        covers:
+          - "A retry later reached the app: the failure leaves"
+      nothing-yet:
+        title: First visit, nothing sent
+        has: [head, cast, quick, stories, phone-head, phone, empty, clock]
+        leads: phone
+      no-address:
+        title: No webhook address
+        has: [head, cast, quick, stories, phone-head, phone, address, empty, clock]
+        leads: address
+        covers:
+          - Transfers are recorded and not sent
+          - "Saved: the notice leaves"
+          - "Sent empty: the reason under the field"
+      sending:
+        title: Webhook on its way
+        has: [head, cast, quick, stories, phone-head, phone, traffic, chosen, clock]
+        leads: traffic
+        covers:
+          - The first row reads waiting for the app and is neither success nor failure; the chosen line is the newest answered one
+      unreachable:
+        title: App not reachable, retry waiting
+        has: [head, cast, quick, stories, phone-head, phone, failure, traffic, chosen, sent, clock]
+        leads: failure
+        covers:
+          - The address refused by api-sim
+      spent:
+        title: Retries used up
+        has: [head, cast, quick, stories, phone-head, phone, spent, traffic, chosen, reply, sent, clock]
+        leads: failure
+        covers:
+          - The failure says SePay will not send again; Send again stays
+      column:
+        title: Phone arrangement, app answered 500
+        has: [head, failure, cast, quick, traffic, chosen, reply, sent, phone-head, phone, stories, clock, column]
+        leads: failure
+        widths: [390]
+      other-reply:
+        title: A reply mode other than normal
+        has: [head, cast, quick, stories, phone-head, phone, warning, traffic, chosen, reply, sent, clock]
+        leads: warning
+      story-running:
+        title: A scenario running
+        has: [head, cast, quick, phone-head, phone, run, traffic, chosen, reply, sent, clock]
+        leads: phone
+        covers:
+          - "Finished, stopped or failed: Run again and Back to list"
+          - A step the app missed says why
+          - "A scenario over several vendors: each activity row has its vendor logo and the phone follows"
+      silent:
+        title: The simulator does not answer for SePay
+        has: [head, cast, quick, stories, down]
+        leads: down
+      log-unread:
+        title: App activity not readable
+        has: [head, cast, quick, stories, phone-head, phone, log-unread, clock]
+        leads: phone
+      stories-unread:
+        title: Scenarios not readable
+        has: [head, cast, quick, phone-head, phone, stories-unread, traffic, chosen, reply, sent, clock]
+        leads: phone
+      resend-refused:
+        title: Send again refused
+        has: [head, cast, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock, toast]
+        leads: failure
+      long-words:
+        title: Long address, memo and reply
+        has:
+          - head
+          - cast
+          - quick
+          - stories
+          - phone-head
+          - phone
+          - failure
+          - traffic
+          - chosen
+          - reply
+          - sent
+          - clock
+          - wrapped
+        leads: failure
+      enlarged:
+        title: Phone over the whole window
+        has: [zoom, phone, stories, traffic, chosen, reply, sent]
+        leads: phone
+        widths: [1440]
     considered:
-      - option: Switch the whole page to the active vendor
+      - option: The failure as a button inside its activity row
         chosen: false
-        why: The title, role and list would change mid-run and disorient the viewer
+        why: What is broken read as one line among others
+      - option: The failure said once above the activity with its one act, the reply and the webhook body under the chosen line, person, bank and scenarios on the grey at the left
+        chosen: true
+        why: Chosen by blind judging
   google-preview-page:
     title: Preview Google Maps
     at: /google/preview
@@ -401,7 +655,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -449,7 +703,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -497,7 +751,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -545,7 +799,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -593,7 +847,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -641,7 +895,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -676,51 +930,133 @@ views:
   sepay-shop-preview-page:
     title: Store statement preview
     at: /sepay/preview/shop
-    purpose: Act as a store owner reviewing a statement and inspect what the app receives and returns.
+    purpose: A developer reads the statement as the store does and sees whether each webhook reached their app.
+    workspace: "A test bench: who acts, the phone and what the app received are worked together"
     parts:
-      phone:
-        title: Vendor phone
-        place: open
-        actions: [Type and send]
-        component: Pane
+      head:
+        title: "Vendor logo and name, \"simulated vendor, money is not real\" under it, how the vendor answers, then Preview and Settings"
+        place: frame
+        actions:
+          - Choose reply mode
+          - Open settings
+        component: Page
         pick: none
-        why: The primary task occupies the center of the white panel and can expand to fill the window
-      cast:
-        title: Identity and quick replies
+        why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 tabs come before the reply choice
+      failure:
+        title: "The newest webhook the app failed: what it answered for which amount, when the vendor tries again, and Send again"
         place: open
-        why: Keep frequently used role and message controls beside the phone
-        component: ListBox
-        pick: "list-table.choose.role:list"
-      traffic:
-        title: Incoming and outgoing app activity
+        actions:
+          - Send again
+        component: Alert
+        pick: toast-alert.choose.owner:wrong
+        why: What is broken now comes first; on a phone right under the reply choice, the button across
+      quick:
+        title: Quick sends, with Other actions at the end of the heading
         place: open
-        why: Show the outcome alongside the phone
-        component: ListBox
-        pick: "list-table.choose.role:list"
+        actions:
+          - Send
+          - Open other actions
+        component: Button
+        pick: none
+        why: One press makes the usual transfer
       stories:
-        title: Sample scenarios
+        title: Sample scenarios with speed, each with its number of steps and a run button
         place: open
-        why: One click starts a scenario beside app activity or to the left of the expanded phone
-        actions: [Run, Stop]
+        actions:
+          - Run
+          - Choose speed
         component: Section
-        pick: "list-table.choose.role:list"
+        pick: list-table.choose.role:list
+        why: "They are read and started, not worked on: bare on the grey under the quick sends, after the phone on a phone"
+      phone-head:
+        title: "\"Simulated phone\", whom one is on it, the switch between the bank app and SePay, and enlarge"
+        place: open
+        actions:
+          - Switch screen
+          - Enlarge
+        component: Tabs
+        pick: tabs.choose.role:switch
+        why: The phone is named as simulated and its two sides are one switch beside it
+      phone:
+        title: The customer bank app, or the SePay list of the store
+        place: open
+        actions:
+          - Use the bank app
+        component: Fragment
+        pick: fragment.choose.region:fragment
+        why: It is where the developer acts; in the middle of the white pane, below the app activity on a phone
+      traffic:
+        title: "App activity, newest first: a person disc on a webhook row that names a person, the answer under the title, the time at the end"
+        place: open
+        actions:
+          - Select row
+        component: ListBox
+        pick: list-table.choose.role:list
+        why: The answer of the app is read beside the phone that caused it
+      empty:
+        title: Nothing sent or received yet, with what makes a line appear
+        place: open
+        component: EmptyNotice
+        pick: none
+        why: The region says how to fill it
+      chosen:
+        title: "The chosen line: the answer and its time, retries left, and View log"
+        place: open
+        actions:
+          - View log
+        component: Section
+        pick: none
+        why: One event is read without leaving the page
+      sent:
+        title: "What the vendor sent: method, address and body"
+        place: open
+        component: Fragment
+        pick: fragment.choose.region:fragment
+        why: The body is what the developer compares with their code
+      reply:
+        title: What the app returned, above what was sent
+        place: open
+        component: Fragment
+        pick: fragment.choose.region:fragment
+        why: The reply explains the failure, so it is read first
+      clock:
+        title: Clock and data, closed under the simulated time and retry speed
+        place: open
+        actions:
+          - Expand
+        component: Disclosure
+        pick: none
+        why: Rare tools stay last and show what is set
+      down:
+        title: The simulator does not answer for this vendor, with what to check and Retry, in the place of the phone and the reply choice
+        place: open
+        actions:
+          - Retry
+        component: EmptyNotice
+        pick: none
+        why: Nothing of the vendor can be shown or done
     shapes:
-      preview:
-        title: Preview
-        has: [phone, cast, traffic, stories]
+      ready:
+        title: SePay list with activity
+        has: [head, quick, stories, phone-head, phone, traffic, chosen, reply, sent, clock]
         leads: phone
         loading: true
         covers:
-          [
-            "cross-vendor scenario running, phone follows each step",
-            customer banking app,
-            another vendor's phone,
-            completed,
-          ]
-    considered:
-      - option: Switch the whole page to the active vendor
-        chosen: false
-        why: The title, role and list would change mid-run and disorient the viewer
+          - "Loading: the phone says it is loading"
+          - "No person and no bank: they would change nothing on this screen; the quick sends stay"
+      answered-500:
+        title: App answered 500
+        has: [head, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock]
+        leads: failure
+      nothing-yet:
+        title: No transfer and no activity
+        has: [head, quick, stories, phone-head, phone, empty, clock]
+        leads: phone
+      silent:
+        title: The simulator does not answer for SePay
+        has: [head, quick, stories, down]
+        leads: down
+    considered: []
   traveloka-preview-page:
     title: Traveloka TERA preview
     at: /traveloka/preview
@@ -737,7 +1073,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -785,7 +1121,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -833,7 +1169,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -881,7 +1217,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
@@ -929,7 +1265,7 @@ views:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
-        component: ListBox
+        component: Avatar
         pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity

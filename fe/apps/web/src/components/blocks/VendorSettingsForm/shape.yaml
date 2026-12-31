@@ -1,27 +1,176 @@
 title: Vendor settings
 area: vendor
-at: /sepay?tab=webhook
-purpose: Developers set a webhook destination and copy test keys into their app.
+at: /booking
+select: main
+purpose: A developer opens this once per vendor to join their app to it - paste the app's webhook address, copy the keys into the app - and comes back to change one value.
 parts:
   webhook:
-    title: Webhooks sent to the app
-    actions: [Show key, Copy key]
+    title: Under the vendor reports to your app, the app's webhook address
     component: Form
-    pick: "entry-frame.choose.role:ordinary"
-  api:
-    title: App calls the vendor API
-    actions: [Show key, Copy key]
-    component: Form
-    pick: "entry-frame.choose.role:ordinary"
-  save:
-    title: Save settings
-    actions: [Save settings]
+    pick: entry-frame.choose.role:ordinary
+    why: The one value the vendor needs from the app, so it stands first
+  connect:
+    title: Button that sends the address
+    shows: Only while no address stands or the one that stands is being changed
+    actions: [Connect webhook, Change address]
     component: Button
-    pick: "button.choose.role:text"
+    pick: button.choose.role:text
+  message:
+    title: Message on a field
+    shows: What the typed value lacks
+    component: Input
+    pick: none
+    why: The field itself carries its message
+  keys:
+    title: Under the app calls the vendor, what to copy into the app, one field a line, with the sentence over them
+    actions: [Show, Copy, Choose a bank account, Remove a kept secret]
+    component: Grid
+    pick: text-field.choose.role:copy
+    why: Copied often and changed seldom, so each value stands in its own field, copied by one press and edited where it stands
+  unsaved:
+    title: Save and undo
+    shows: Only under a field that holds something not saved
+    actions: [Save, Undo]
+    component: Button
+    pick: button.choose.role:text
+  bank:
+    title: Bank accounts
+    actions: [Change an account, Add an account, Delete an account]
+    component: Section
+    pick: list-table.choose.role:list
+  more:
+    title: What customers see, and options
+    actions: [Open a part]
+    component: Accordion
+    pick: none
+    why: Seldom touched, so each part stays closed under the names of what it holds
+  open-part:
+    title: The values of an opened part
+    actions: [Change a value, Switch an option, Choose a picture, Remove a picture]
+    component: Grid
+    pick: none
+    why: The same fields and rows as above, shown when their part is opened
 shapes:
-  ready:
-    title: Loaded
-    has: [webhook, api, save]
+  not-connected:
+    title: No webhook address yet
+    has: [webhook, connect, keys, more]
+    leads: webhook
+    covers: [An address that stands is being changed]
     loading: true
-considered: []
+  wrong-address:
+    title: Pressed with no address
+    has: [webhook, connect, message, keys, more]
+    leads: message
+    covers: [Something that is not a web address]
+  typed:
+    title: A key being changed
+    has: [webhook, connect, keys, unsaved, more]
+    leads: unsaved
+  wrong-value:
+    title: A key the vendor does not take
+    has: [webhook, connect, keys, unsaved, message, more]
+    leads: message
+    covers: [A secret that is too short, A code another shop already has]
+  last-refused:
+    title: The address stands and the last webhook failed
+    has: [webhook, keys, more]
+    leads: webhook
+    covers: [The address stands and answers well, A long address]
+  keys-only:
+    title: A vendor of which only keys are kept
+    has: [keys]
+    leads: keys
+    covers: [A secret already kept, with the way to remove it]
+  part-open:
+    title: The part of what customers see open
+    has: [webhook, keys, more, open-part]
+    leads: open-part
+    covers: [The options open, A picture that stands with the way to remove it]
+  bank-accounts:
+    title: A vendor with bank accounts
+    has: [webhook, connect, keys, bank, more]
+    leads: webhook
+    covers: [Several accounts at the vendor, with a picker among the keys]
+  loading:
+    title: Not read yet
+    has: [keys, more]
+    leads: keys
+  saving:
+    title: A key on its way to the vendor
+    has: [webhook, connect, keys, unsaved, more]
+    leads: unsaved
+    covers: [Another field waits until this one is saved]
+  not-saved:
+    title: A key that was not saved, kept in its field
+    has: [webhook, connect, keys, unsaved, message, more]
+    leads: message
+    covers: [No answer came, so it may or may not be saved]
+  address-saving:
+    title: The address on its way
+    has: [webhook, connect, keys, more]
+    leads: connect
+  address-refused:
+    title: An address the server does not take
+    has: [webhook, connect, message, keys, more]
+    leads: message
+    covers: [The server gives no sentence, and the field says it was not saved]
+  long-values:
+    title: Values longer than their fields
+    has: [webhook, keys, more]
+    leads: keys
+  picture-refused:
+    title: A file that is not a picture
+    has: [webhook, keys, more, open-part, message]
+    leads: message
+    covers: [A picture that is too large or too small]
+  bank-account-saved:
+    title: An account just added
+    has: [webhook, connect, keys, bank, more]
+    leads: bank
+views:
+  bank-account:
+    kind: overlay
+    title: Bank account
+    purpose: A developer adds or changes a bank account SePay reports transfers of.
+    parts:
+      account:
+        title: Bank, number and holder, with save
+        actions: [Save, Close]
+        component: Dialog
+        pick: dialog-drawer.choose.role:short
+    shapes:
+      open:
+        title: Changing a bank account that stands
+        has: [account]
+        leads: account
+        covers: [The save on its way]
+      wrong:
+        title: A new account with a number the bank does not have
+        has: [account]
+        leads: account
+        covers: [A holder that is refused]
+    considered: []
+  bank-account-removal:
+    kind: overlay
+    title: Deleting a bank account
+    purpose: A developer confirms that a bank account goes, with the keys and the webhook it has of its own.
+    parts:
+      question:
+        title: What is deleted and what goes with it
+        actions: [Delete the account, Keep it]
+        component: AlertDialog
+        pick: dialog-drawer.choose.role:confirm
+    shapes:
+      open:
+        title: Asked before an account is deleted
+        has: [question]
+        leads: question
+    considered: []
+considered:
+  - option: A dialog to choose a picture
+    chosen: false
+    why: It held one button that opened the file picker, so it was one press more and hid what stands now
+  - option: A list of rows with a Change button each, opening a dialog
+    chosen: false
+    why: Nine equal grey buttons gave no order, hid the values behind a dialog and buried the address to paste
 review: null

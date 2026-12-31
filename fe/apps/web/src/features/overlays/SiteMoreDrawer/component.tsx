@@ -14,6 +14,7 @@ export interface SiteMoreDrawerView {
     readonly personHref: string
     /** Who is played now, in words. */
     readonly personNow: string
+    /** The name of the person played; an empty string while nobody is chosen. */
     readonly personName: string
     /** The colours of the person's picture, theirs everywhere. */
     readonly personTone: ReturnType<typeof personToneOf>
@@ -55,12 +56,11 @@ const rowsOf = ({ props, on }: SiteMoreDrawerBaseProps): ReadonlyArray<ListRowDa
         description: props.personNow,
         href: props.personHref,
         onFollow: on.close,
-        leading: {
-            avatar: {
-                name: props.personName,
-                tone: props.personTone,
-            },
-        },
+        // nobody is chosen: the initials of that sentence would name a person who is not there
+        leading:
+            props.personName === ""
+                ? { icon: ICON_SOURCES.switch, size: "sm" }
+                : { avatar: { name: props.personName, tone: props.personTone } },
     },
     {
         id: "docs",

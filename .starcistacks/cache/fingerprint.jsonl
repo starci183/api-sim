@@ -34,7 +34,7 @@
 {"name":"pkg:@starci/eslint-canon-fe","sha256":"10ee9ef507c325319e7e5ab7b45daa2417bc9213474acfaa664c03779d2813d8"}
 {"name":"pkg:@starci/eslint-grammar","sha256":"b88c8d88396d228640f6dfd50b45855a01343988d6cb08bc7995e3c66b67a3da"}
 {"name":"pkg:@starci/event-stream","sha256":"3f1c4850afa771eaf620761a9994d3fa109e7b7dfeece1174348e14603d4b483"}
-{"name":"pkg:@starci/grammar","sha256":"175ef9cdb77ac410e96d8e3c374c4dc236b1c34f469100d498b299518bd973b0"}
+{"name":"pkg:@starci/grammar","sha256":"6dae5f326bf5997312ab3a5e1d156e8eaffcdb9195575c7b2b3862dedbcf2fc8"}
 {"name":"pkg:@starci/heroicons","sha256":"2666f8258516c7905b9893690aed3c9c886ea4334382124c3d4d7ba01f020e92"}
 {"name":"pkg:@starci/hfs","sha256":"a3b569f27faedfe6832cdf849732858511e2148606bdcbc998c1048f2333c57e"}
 {"name":"pkg:@starci/hfs:canon-pins","sha256":"e58e680dd8afd8682da6a25cf7b769a3df287e557d35602b5fc8ff0f2c0be451"}
@@ -54,6 +54,6 @@
 {"name":"scripts:fe/gallery/package.json","sha256":"c404c4ca02c13c0c3eee120691e9470c759227d40446b1031565487599aed00b"}
 {"name":"scripts:package.json","sha256":"c0bcc3672a61e6d11e7731ccb1aed0bdf9d3a6e23908256be76c0522ac7c77d4"}
 {"name":"shape:docs/guide/package.json","sha256":"fc75faf6c06a165e01d6b79fb529af6333987cf7e7094d08db7a6aa7467dd4fb"}
-{"name":"shape:fe/apps/web/package.json","sha256":"800471f4f151bcaf51e3d76d395156b0696d0a2fbe8cba6f4a4cc0d48d94bd16"}
+{"name":"shape:fe/apps/web/package.json","sha256":"9120aa3b5818635469146305a235453220f7a32c3b7a682558d0ffb9bbb12794"}
 {"name":"shape:fe/gallery/package.json","sha256":"b10e8d8f99d85b78160ea13c61b36f9ea6aa24200b3669585ce3e93d4497989a"}
 {"name":"shape:package.json","sha256":"da5518fb02beaf774b67d599637352f7edff63a54f0f4574e2095c5978c6616e"}

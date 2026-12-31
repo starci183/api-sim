@@ -7,7 +7,11 @@ import { VENDORS, type VendorId } from "@/modules/config"
 import { VendorControlsBase } from "./component"
 
 /** The vendor whose retries and data are changed. */
-type VendorControlsProps = { readonly vendor: VendorId }
+type VendorControlsProps = {
+    readonly vendor: VendorId
+    /** It is the last row of a list of folded parts, so it stands as one of them. */
+    readonly isListed?: boolean
+}
 
 /** The simulated clock and the data of one vendor. */
 export const VendorControls = (props: VendorControlsProps): ReactElement | null => {
@@ -54,6 +58,7 @@ export const VendorControls = (props: VendorControlsProps): ReactElement | null 
                 ],
                 hours: time.hours,
                 isPending: time.isPending,
+                isListed: props.isListed === true,
             }}
             on={{
                 speed: (value) => time.setSpeed(value === "fast" ? "fast" : "real"),

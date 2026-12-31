@@ -3,16 +3,18 @@ area: connect
 at: /connect
 purpose: Developers connect their AI client to operate the tool on their behalf.
 parts:
-  band:
-    title: Page title
-    place: frame
-    component: Page
-    pick: "page-header.choose.head:page"
-    why: Orient the reader
+  connect:
+    title: Keys and setup
+    place: open
+    answer: How to connect an AI program, and which keys are held
+    component: PaneGrid
+    pick: none
+    why: The block draws its own panes, the setup and the keys on the raised one and what is only read beside it
 shapes:
   ready:
-    title: Page
-    has: [band]
-    loading: false
+    title: Keys held
+    has: [connect]
+    leads: connect
+    loading: true
 considered: []
 review: null

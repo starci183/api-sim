@@ -1,0 +1,217 @@
+{
+  "id": "trip",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Trip.com",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [],
+    "fields": [
+      {
+        "key": "hotelId",
+        "pattern": "^[A-Z0-9-]{3,20}$",
+        "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59665",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "partnerCode": "880100",
+      "accountName": "sim_partner",
+      "accountPassword": "sample-accountpassword",
+      "callbackAuth": "code",
+      "appUsername": "sim_app_user",
+      "appPassword": "sample-apppassword",
+      "bookingUrl": "",
+      "modifyUrl": "",
+      "cancelUrl": "",
+      "messageUrl": ""
+    }
+  },
+  "fields": [
+    {
+      "key": "partnerCode",
+      "kind": "text",
+      "identity": true,
+      "initial": "880100",
+      "initialElsewhere": {
+        "prefix": "88",
+        "digits": 4
+      }
+    },
+    {
+      "key": "accountName",
+      "kind": "text",
+      "initial": "sim_partner"
+    },
+    {
+      "key": "accountPassword",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_tp_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "callbackAuth",
+      "kind": "choice",
+      "choices": [
+        "code",
+        "basic",
+        "none"
+      ],
+      "initial": "code"
+    },
+    {
+      "key": "appUsername",
+      "kind": "text",
+      "initial": "sim_app_user"
+    },
+    {
+      "key": "appPassword",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_ta_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "bookingUrl",
+      "kind": "text",
+      "initial": ""
+    },
+    {
+      "key": "modifyUrl",
+      "kind": "text",
+      "initial": ""
+    },
+    {
+      "key": "cancelUrl",
+      "kind": "text",
+      "initial": ""
+    },
+    {
+      "key": "messageUrl",
+      "kind": "text",
+      "initial": ""
+    }
+  ],
+  "state": {
+    "property": {
+      "hotelCode": "SIM-H1",
+      "name": "Frangipani Hotel"
+    },
+    "imAccount": {
+      "accountName": "frontdesk.sim",
+      "accountType": 1
+    },
+    "rooms": [
+      {
+        "roomTypeCode": "DLX",
+        "name": "Deluxe double room",
+        "ratePlanCode": "BAR-BB",
+        "nightBeforeTax": 900000
+      },
+      {
+        "roomTypeCode": "TWN",
+        "name": "Twin room",
+        "ratePlanCode": "BAR-RO",
+        "nightBeforeTax": 750000
+      }
+    ],
+    "bookings": [
+      {
+        "tripReservationId": "880000102",
+        "profileId": "p-binh",
+        "guestName": "Tran Van Binh",
+        "stay": {
+          "checkIn": "2027-01-14",
+          "checkOut": "2027-01-15",
+          "rooms": 1,
+          "adults": 2,
+          "roomTypeCode": "DLX",
+          "remark": ""
+        },
+        "status": "Pending",
+        "supplierReservationId": "",
+        "hotelConfirmationNo": "",
+        "audit": null,
+        "createdAt": "2026-12-31T03:11:23.197Z"
+      },
+      {
+        "tripReservationId": "880000101",
+        "profileId": "p-an",
+        "guestName": "Nguyen Thi An",
+        "stay": {
+          "checkIn": "2027-01-14",
+          "checkOut": "2027-01-16",
+          "rooms": 1,
+          "adults": 2,
+          "roomTypeCode": "DLX",
+          "remark": ""
+        },
+        "status": "Pending",
+        "supplierReservationId": "",
+        "hotelConfirmationNo": "",
+        "audit": null,
+        "createdAt": "2026-12-31T03:11:23.189Z"
+      },
+      {
+        "tripReservationId": "880000100",
+        "profileId": "p-an",
+        "guestName": "Nguyen Thi An",
+        "stay": {
+          "checkIn": "2027-01-07",
+          "checkOut": "2027-01-09",
+          "rooms": 1,
+          "adults": 2,
+          "roomTypeCode": "DLX",
+          "remark": ""
+        },
+        "status": "Reserved",
+        "supplierReservationId": "PMS-1001",
+        "hotelConfirmationNo": "H-1001",
+        "audit": null,
+        "createdAt": "2026-12-30T03:11:23.046Z"
+      }
+    ],
+    "chats": [
+      {
+        "chatGroupId": "sim-cg-77101",
+        "profileId": "p-an",
+        "guestName": "Nguyen Thi An",
+        "reservationId": "",
+        "openedBy": "guest",
+        "openedAt": "2026-12-31T03:11:23.206Z",
+        "closed": false,
+        "messages": [
+          {
+            "id": "sim-im-9001",
+            "at": "2026-12-31T03:11:23.206Z",
+            "from": "Guest",
+            "type": 0,
+            "content": {
+              "text": "We arrive around 11 in the morning. Is an early check-in possible?"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deliveries": []
+}

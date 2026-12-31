@@ -1,0 +1,190 @@
+{
+  "id": "sepay",
+  "shop": "tiem-mau",
+  "accounts": [
+    "1"
+  ],
+  "account": "1",
+  "title": "SePay",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": null,
+  "origin": "http://127.0.0.1:59650",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "apiToken": "sample-apitoken",
+      "authMode": "apikey",
+      "webhookApiKey": "sample-webhookapikey",
+      "webhookSecret": "sample-webhooksecret",
+      "eventType": "all",
+      "codePrefix": "DH",
+      "skipWithoutCode": "false",
+      "retryOnServerError": "false"
+    }
+  },
+  "fields": [
+    {
+      "key": "apiToken",
+      "kind": "secret",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_sepay_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "authMode",
+      "kind": "choice",
+      "choices": [
+        "none",
+        "apikey",
+        "hmac"
+      ],
+      "initial": "apikey"
+    },
+    {
+      "key": "webhookApiKey",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_key_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "webhookSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_whsec_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "eventType",
+      "kind": "choice",
+      "choices": [
+        "all",
+        "in",
+        "out"
+      ],
+      "initial": "all"
+    },
+    {
+      "key": "codePrefix",
+      "kind": "text",
+      "initial": "DH"
+    },
+    {
+      "key": "skipWithoutCode",
+      "kind": "toggle",
+      "initial": "false"
+    },
+    {
+      "key": "retryOnServerError",
+      "kind": "toggle",
+      "initial": "false"
+    }
+  ],
+  "state": {
+    "connection": "",
+    "idsAfter": 1000,
+    "accounts": [
+      {
+        "id": "1",
+        "key": "1",
+        "label": "Sample Shop",
+        "bank": "Vietcombank",
+        "accountNumber": "0000111122",
+        "holder": "TIEM MAU",
+        "subAccount": null,
+        "balance": 7170000
+      },
+      {
+        "id": "2",
+        "key": "2",
+        "label": "Sample Shop",
+        "bank": "MBBank",
+        "accountNumber": "0000333344",
+        "holder": "TIEM MAU",
+        "subAccount": "VQRTIEMMAU",
+        "balance": 1000000
+      }
+    ],
+    "transactions": [
+      {
+        "id": 1005,
+        "accountId": "1",
+        "at": "2026-12-31T03:11:23.067Z",
+        "amountIn": 1250000,
+        "amountOut": 0,
+        "accumulated": 7170000,
+        "content": "DH1005 coc 50 phan tram",
+        "code": "DH1005",
+        "reference": "SIM6AA75C6962",
+        "deliveryId": null,
+        "skipped": "no-address"
+      },
+      {
+        "id": 1004,
+        "accountId": "1",
+        "at": "2026-12-31T03:11:23.058Z",
+        "amountIn": 450000,
+        "amountOut": 0,
+        "accumulated": 5920000,
+        "content": "DH1004 thanh toan don hang",
+        "code": "DH1004",
+        "reference": "SIM1808D00AEA",
+        "deliveryId": null,
+        "skipped": "no-address"
+      },
+      {
+        "amountIn": 120000,
+        "amountOut": 0,
+        "content": "DH1002 cam on",
+        "code": "DH1002",
+        "reference": "SIM0000000003",
+        "at": "2026-12-31T02:11:23.044Z",
+        "id": 1003,
+        "accountId": "1",
+        "accumulated": 5470000,
+        "deliveryId": null,
+        "skipped": "no-address"
+      },
+      {
+        "amountIn": 0,
+        "amountOut": 200000,
+        "content": "Tra tien nhap hang",
+        "code": null,
+        "reference": "SIM0000000002",
+        "at": "2026-12-30T03:11:23.044Z",
+        "id": 1002,
+        "accountId": "2",
+        "accumulated": 1000000,
+        "deliveryId": null,
+        "skipped": "no-address"
+      },
+      {
+        "amountIn": 350000,
+        "amountOut": 0,
+        "content": "DH1001 thanh toan don hang",
+        "code": "DH1001",
+        "reference": "SIM0000000001",
+        "at": "2026-12-29T03:11:23.044Z",
+        "id": 1001,
+        "accountId": "1",
+        "accumulated": 5350000,
+        "deliveryId": null,
+        "skipped": "no-address"
+      }
+    ],
+    "recentCalls": []
+  },
+  "deliveries": []
+}

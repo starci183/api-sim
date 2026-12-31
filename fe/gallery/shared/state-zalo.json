@@ -1,0 +1,262 @@
+{
+  "id": "zalo",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Zalo",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "cover",
+      "greeting",
+      "verified",
+      "kind",
+      "description",
+      "followers"
+    ],
+    "fields": []
+  },
+  "origin": "http://127.0.0.1:59655",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "http://127.0.0.1:3999/webhooks/zalo",
+    "values": {
+      "appId": "sim_za_sample",
+      "appSecret": "sample-appsecret",
+      "oaSecretKey": "sample-oasecretkey",
+      "signaturePrefix": "true"
+    }
+  },
+  "fields": [
+    {
+      "key": "appId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_za_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "appSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_zs_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "oaSecretKey",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_zk_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "signaturePrefix",
+      "kind": "toggle",
+      "initial": "true"
+    }
+  ],
+  "state": {
+    "account": {
+      "id": "4000000000000000001",
+      "name": "Sample Shop",
+      "description": "A test shop, not a real business."
+    },
+    "conversations": [
+      {
+        "profileId": "p-an",
+        "userId": "3465906121058194236",
+        "following": true,
+        "lastCustomerAt": "2026-12-31T03:11:23.295Z",
+        "messages": [
+          {
+            "id": "seed-hello",
+            "from": "customer",
+            "kind": "text",
+            "text": "Is there still a free slot tomorrow?",
+            "url": null,
+            "fileName": null,
+            "location": null,
+            "buttons": [],
+            "at": "2026-12-31T02:11:23.044Z",
+            "seenAt": null,
+            "deliveryId": null
+          },
+          {
+            "buttons": [],
+            "from": "customer",
+            "kind": "text",
+            "text": "Could you send me the price list?",
+            "url": null,
+            "fileName": null,
+            "location": null,
+            "id": "aa17de2c768f42f7acf7",
+            "at": "2026-12-31T03:11:23.114Z",
+            "seenAt": null,
+            "deliveryId": null
+          },
+          {
+            "buttons": [],
+            "from": "oa",
+            "kind": "text",
+            "text": "Here is our latest price list. Write to us if you want advice on any of them.",
+            "url": null,
+            "fileName": null,
+            "location": null,
+            "id": "1daa969e98aa49d6b209",
+            "at": "2026-12-31T03:11:23.122Z",
+            "seenAt": "2026-12-31T03:11:23.129Z",
+            "deliveryId": null
+          },
+          {
+            "buttons": [],
+            "from": "customer",
+            "kind": "text",
+            "text": "I will take two",
+            "url": null,
+            "fileName": null,
+            "location": null,
+            "id": "184261ad451d41cba45b",
+            "at": "2026-12-31T03:11:23.129Z",
+            "seenAt": null,
+            "deliveryId": null
+          },
+          {
+            "buttons": [],
+            "from": "customer",
+            "kind": "text",
+            "text": "How late are you open?",
+            "url": null,
+            "fileName": null,
+            "location": null,
+            "id": "5de9b8e9201941869428",
+            "at": "2026-12-31T03:11:23.295Z",
+            "seenAt": null,
+            "deliveryId": "dlv_21ff05b94f0b465b"
+          }
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "id": "500001",
+        "name": "Client visits",
+        "status": "ENABLE",
+        "body": "Hello <customer_name>, you have a visit at Sample Shop on <date>, code <code>.",
+        "params": [
+          {
+            "name": "customer_name",
+            "required": true,
+            "type": "STRING",
+            "maxLength": 30
+          },
+          {
+            "name": "date",
+            "required": true,
+            "type": "DATE",
+            "maxLength": 30
+          },
+          {
+            "name": "code",
+            "required": true,
+            "type": "STRING",
+            "maxLength": 30
+          }
+        ]
+      },
+      {
+        "id": "500002",
+        "name": "Payment received",
+        "status": "ENABLE",
+        "body": "Sample Shop received <amount> VND from <customer_name>.",
+        "params": [
+          {
+            "name": "customer_name",
+            "required": true,
+            "type": "STRING",
+            "maxLength": 30
+          },
+          {
+            "name": "amount",
+            "required": true,
+            "type": "CURRENCY",
+            "maxLength": 30
+          }
+        ]
+      },
+      {
+        "id": "500003",
+        "name": "Weekend offer",
+        "status": "PENDING_REVIEW",
+        "body": "<customer_name>, Sample Shop has an offer this weekend.",
+        "params": [
+          {
+            "name": "customer_name",
+            "required": true,
+            "type": "STRING",
+            "maxLength": 30
+          }
+        ]
+      }
+    ],
+    "templateMessages": [],
+    "remainingQuota": 500,
+    "signInRequests": [],
+    "codes": [],
+    "tokens": null,
+    "uploads": [],
+    "followersAtStart": 1
+  },
+  "deliveries": [
+    {
+      "id": "dlv_21ff05b94f0b465b",
+      "vendor": "zalo",
+      "shop": "tiem-mau",
+      "type": "user_send_text",
+      "url": "http://127.0.0.1:3999/webhooks/zalo",
+      "state": "waiting",
+      "attempts": [
+        {
+          "number": 1,
+          "at": "2026-12-31T03:11:23.295Z",
+          "status": null,
+          "durationMs": 5,
+          "failure": "connection",
+          "responseBody": ""
+        },
+        {
+          "number": 2,
+          "at": "2026-12-31T03:11:53.314Z",
+          "status": null,
+          "durationMs": 1,
+          "failure": "connection",
+          "responseBody": ""
+        },
+        {
+          "number": 3,
+          "at": "2026-12-31T03:16:53.321Z",
+          "status": null,
+          "durationMs": 2,
+          "failure": "connection",
+          "responseBody": ""
+        }
+      ],
+      "nextAttemptAt": "2026-12-31T03:31:53.324Z",
+      "scheduleIsPublished": true,
+      "retriesLeft": 3
+    }
+  ]
+}

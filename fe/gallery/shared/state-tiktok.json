@@ -1,0 +1,182 @@
+{
+  "id": "tiktok",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "TikTok",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "description",
+      "followers",
+      "verified"
+    ],
+    "fields": [
+      {
+        "key": "handle",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._]{1,29}$",
+        "refusal": "The name in links must have 2 to 30 letters, digits, dots or underscores.",
+        "isIdentity": false,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59654",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "clientKey": "sim_ck_sample",
+      "clientSecret": "sample-clientsecret",
+      "audited": "false",
+      "autoFinish": "true"
+    }
+  },
+  "fields": [
+    {
+      "key": "clientKey",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_ck_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "clientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_cs_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "audited",
+      "kind": "toggle",
+      "initial": "false"
+    },
+    {
+      "key": "autoFinish",
+      "kind": "toggle",
+      "initial": "true"
+    }
+  ],
+  "state": {
+    "shopProfileId": "p-an",
+    "accounts": [
+      {
+        "profileId": "p-an",
+        "username": "tiemmau",
+        "bio": "Sample Shop, handmade goods",
+        "followers": 1280,
+        "following": 36,
+        "name": "Sample Shop",
+        "avatar": null,
+        "verified": false,
+        "openId": "-sample",
+        "unionId": "-sample"
+      },
+      {
+        "name": null,
+        "avatar": null,
+        "verified": false,
+        "profileId": "p-binh",
+        "username": "binh.example",
+        "bio": "",
+        "followers": 42,
+        "following": 120,
+        "openId": "-sample",
+        "unionId": "-sample"
+      }
+    ],
+    "videos": [
+      {
+        "id": "7000000000000004",
+        "profileId": "p-an",
+        "title": "A draft only I can see",
+        "privacy": "SELF_ONLY",
+        "coverColor": "violet",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "durationSeconds": 24,
+        "at": "2026-12-31T02:11:23.044Z",
+        "madeByApp": false
+      },
+      {
+        "id": "7000000000000003",
+        "profileId": "p-an",
+        "title": "Packing orders at the weekend",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "coverColor": "teal",
+        "views": 5400,
+        "likes": 450,
+        "comments": 60,
+        "shares": 27,
+        "durationSeconds": 24,
+        "at": "2026-12-30T03:11:23.044Z",
+        "madeByApp": false
+      },
+      {
+        "id": "7000000000000002",
+        "profileId": "p-binh",
+        "title": "Trying the new camera",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "coverColor": "blue",
+        "views": 310,
+        "likes": 25,
+        "comments": 3,
+        "shares": 1,
+        "durationSeconds": 24,
+        "at": "2026-12-29T03:11:23.044Z",
+        "madeByApp": false
+      },
+      {
+        "id": "7000000000000001",
+        "profileId": "p-an",
+        "title": "New in",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "coverColor": "orange",
+        "views": 2100,
+        "likes": 175,
+        "comments": 23,
+        "shares": 10,
+        "durationSeconds": 24,
+        "at": "2026-12-28T03:11:23.044Z",
+        "madeByApp": false
+      }
+    ],
+    "publishes": [
+      {
+        "id": "v_pub_url~v2.sample",
+        "profileId": "p-an",
+        "kind": "direct",
+        "source": "PULL_FROM_URL",
+        "title": "Packing orders at the weekend",
+        "privacy": "PUBLIC_TO_EVERYONE",
+        "at": "2026-12-31T03:11:23.275Z",
+        "videoBytes": 0,
+        "uploadedBytes": 0,
+        "status": "PROCESSING_DOWNLOAD",
+        "failReason": null,
+        "videoId": null,
+        "deliveryId": null
+      }
+    ],
+    "signInRequests": [],
+    "codes": [],
+    "grants": []
+  },
+  "deliveries": []
+}

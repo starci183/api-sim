@@ -1,0 +1,41 @@
+{
+  "shared": {
+    "guest": true,
+    "mock": {
+      "GET /auth/options": {
+        "google": true,
+        "signup": "open"
+      }
+    }
+  },
+  "asking": {},
+  "refused": {
+    "mock": {
+      "GET /auth/options": {
+        "google": true,
+        "signup": "open"
+      },
+      "POST /auth/signup": {
+        "$status": 403,
+        "code": "SIGNUP_ACCESS_CLOSED",
+        "error": {
+          "code": "SIGNUP_ACCESS_CLOSED"
+        }
+      }
+    },
+    "actions": [
+      {
+        "type": "an@example.test",
+        "into": "input[name=email]"
+      },
+      {
+        "type": "mat-khau-thu",
+        "into": "input[name=password]"
+      },
+      {
+        "click": "button[type=submit]",
+        "settle": 1500
+      }
+    ]
+  }
+}

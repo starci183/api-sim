@@ -1,27 +1,19 @@
-import {
-    Badge,
-    Button,
-    Cluster,
-    DescriptionList,
-    EmptyNotice,
-    ListBox,
-    Section,
-    Stack,
-    Text,
-} from "@starci/grammar/common"
+import { Alert, Avatar, Button, Cluster, CodeBlock, EmptyNotice, ListBox, Section, Stack, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
-import type { DataSlot, LogDetailView, SlotLabels, TrafficRow } from "@/modules/types"
+import type { DataSlot, SlotLabels, TrafficChosen, TrafficFailure, TrafficRow } from "@/modules/types"
 
 /** The words around the lines. */
 export interface PreviewTrafficWords {
     readonly title: string
     readonly empty: string
     readonly emptyHint: string
-    readonly chosen: string
     readonly replay: string
-    readonly content: string
+    readonly log: string
+    readonly copy: string
+    readonly copied: string
+    readonly copyError: string
 }
 
 /** What stands beside the phone on the side of the app. */
@@ -30,10 +22,11 @@ export interface PreviewTrafficView {
     readonly rows: DataSlot<ReadonlyArray<TrafficRow>>
     readonly labels: SlotLabels
     readonly chosenId: string
-    readonly detail: LogDetailView | null
-    /** The log with this line open: its headers, its body and its answer. */
-    readonly contentHref: string
+    readonly chosen: TrafficChosen | null
+    readonly broken: TrafficFailure | null
     readonly isReplaying: boolean
+    /** A phone says the failure before the people, so the two are drawn apart; both together where left out. */
+    readonly part: "failure" | "list" | undefined
 }
 
 /** What it reports. */
@@ -51,15 +44,16 @@ const BONES: ReadonlyArray<TrafficRow> = ["one", "two", "three"].map((id) => ({
     id,
     title: id.padEnd(18, "x"),
     time: "00:00:00",
-    label: "200",
+    answer: "xxxxxxxxxx",
     isFailure: false,
-    isSending: false,
 }))
 
-/** A webhook on its way, and an answer the app did not write, are neither a success nor a failure of the app. */
-const toneOf = (row: TrafficRow) => {
-    if (row.isSending === true || row.isSample === true) return "neutral"
-    return row.isFailure ? "danger" : "success"
+/** The person of a line, or the vendor where lines of several stand together. */
+const leadingOf = (row: TrafficRow) => {
+    if (row.person !== undefined) {
+        return { leading: <Avatar name={row.person.name} tone={row.person.tone} isDecorative /> }
+    }
+    return row.vendor === undefined ? {} : { leading: <VendorLogo vendor={row.vendor} /> }
 }
 
 type RowsProps = PreviewTrafficBaseProps & { readonly rows: ReadonlyArray<TrafficRow>; readonly isLoading: boolean }
@@ -71,44 +65,89 @@ const Rows = ({ rows, isLoading, props, on }: RowsProps): ReactElement =>
         <ListBox
             label={props.words.title}
             inset="panel"
-            size="sm"
             selectionMode="single"
             selectionIndicator="none"
             isLoading={isLoading}
             items={rows.map((row) => ({
                 id: row.id,
                 label: row.title,
-                description: row.time,
-                ...(row.vendor === undefined ? {} : { leading: <VendorLogo vendor={row.vendor} /> }),
-                trailing: <Badge tone={toneOf(row)}>{row.label}</Badge>,
+                description: (
+                    <Text as="span" role="caption" tone={row.isFailure ? "danger" : "muted"}>
+                        {row.answer}
+                    </Text>
+                ),
+                ...leadingOf(row),
+                ...(row.time === ""
+                    ? {}
+                    : {
+                          meta: (
+                              <Text as="span" role="caption" tone="muted">
+                                  {row.time}
+                              </Text>
+                          ),
+                      }),
             }))}
             selectedIds={[props.chosenId]}
             onSelectionChange={([id]) => (id === undefined ? undefined : on.choose(id))}
         />
     )
 
-type ChosenProps = PreviewTrafficBaseProps & { readonly detail: LogDetailView }
+type ChosenProps = PreviewTrafficBaseProps & { readonly chosen: TrafficChosen }
 
-/** The line that is looked at: what happened, its figures, and sending it again. */
-const Chosen = ({ detail, props, on }: ChosenProps): ReactElement => (
-    <Section title={props.words.chosen}>
-        <Stack gap="inline">
-            <Text>{detail.verdict}</Text>
-            <DescriptionList items={detail.facts} />
+/** The line that is looked at: the answer, the way to the log, then what came back and what was sent. */
+const Chosen = ({ chosen, props, on }: ChosenProps): ReactElement => {
+    const labels = { copy: props.words.copy, copied: props.words.copied, copyError: props.words.copyError }
+    return (
+    <Stack gap="row">
+        <Cluster gap="inline" justify="between">
+            <Stack gap="identity">
+                <Text role="title.section">{chosen.title}</Text>
+                {chosen.note === "" ? null : (
+                    <Text role="caption" tone="muted">
+                        {chosen.note}
+                    </Text>
+                )}
+            </Stack>
             <Cluster gap="identity">
-                {detail.replayId === "" ? null : (
-                    <Button isPending={props.isReplaying} onPress={() => on.replay(detail.replayId)}>
+                {chosen.replayId === "" ? null : (
+                    <Button isPending={props.isReplaying} onPress={() => on.replay(chosen.replayId)}>
                         {props.words.replay}
                     </Button>
                 )}
-                <Button href={props.contentHref}>{props.words.content}</Button>
+                <Button href={chosen.href}>{props.words.log}</Button>
             </Cluster>
-        </Stack>
-    </Section>
-)
+        </Cluster>
+        {chosen.blocks.map((block) => (
+            <CodeBlock
+                key={block.id}
+                title={block.title}
+                code={block.code}
+                language={block.language}
+                labels={labels}
+                maxLines={20}
+                lineNumbers={false}
+            />
+        ))}
+    </Stack>
+    )
+}
 
-/** What the app under test received and sent, the newest first, and the line that is looked at. */
-export const PreviewTrafficBase = (props: PreviewTrafficBaseProps): ReactElement => (
+/** The newest webhook the app failed, said once over the lines, with the one act that sends it again. */
+const Failure = ({ props, on }: PreviewTrafficBaseProps): ReactElement | null => {
+    const { broken } = props
+    if (broken === null) return null
+    return (
+        <Alert
+            tone="negative"
+            urgency="polite"
+            title={broken.title}
+            description={broken.description}
+            action={{ label: props.words.replay, onAction: () => on.replay(broken.replayId) }}
+        />
+    )
+}
+
+const Lines = (props: PreviewTrafficBaseProps): ReactElement => (
     <Stack gap="section">
         <Section title={props.props.words.title}>
             <SlotView
@@ -119,6 +158,19 @@ export const PreviewTrafficBase = (props: PreviewTrafficBaseProps): ReactElement
                 render={(rows, isLoading) => <Rows rows={rows} isLoading={isLoading} {...props} />}
             />
         </Section>
-        {props.props.detail === null ? null : <Chosen detail={props.props.detail} {...props} />}
+        {props.props.chosen === null ? null : <Chosen chosen={props.props.chosen} {...props} />}
     </Stack>
 )
+
+/** What the app under test received and sent: what is broken now, the lines newest first, and the line looked at. */
+export const PreviewTrafficBase = (props: PreviewTrafficBaseProps): ReactElement | null => {
+    const { part, broken } = props.props
+    if (part === "failure") return broken === null ? null : <Failure {...props} />
+    if (part === "list") return <Lines {...props} />
+    return (
+        <Stack gap="section">
+            <Failure {...props} />
+            <Lines {...props} />
+        </Stack>
+    )
+}

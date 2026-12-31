@@ -1,13 +1,13 @@
 "use client"
 
-import { useFormatter, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { SETUP_SECTIONS, type VendorId } from "@/modules/config"
-import type { SetupGroup, Shop, SimulationVendorView } from "@/modules/types"
-import { appGroup, bankGroup, declaredGroups, profileGroups, type SetupWords } from "@/modules/setup"
+import type { SetupTab, Shop, SimulationVendorView } from "@/modules/types"
+import { appGroup, bankGroup, declaredGroups, profileGroups, tabOf, type SetupWords } from "@/modules/setup"
 
-/** The groups of a tab, and the words the editor of one of them needs. */
+/** The parts of a tab, and the words its fields are written in. */
 export interface SetupRowsRead {
-    readonly groups: ReadonlyArray<SetupGroup>
+    readonly tab: SetupTab
     readonly words: SetupWords
 }
 
@@ -20,7 +20,6 @@ export const useSetupRows = (
     const t = useTranslations("workbench.setup")
     const settings = useTranslations("workbench.settings")
     const names = useTranslations("vendors")
-    const format = useFormatter()
     const nameIn = (path: string, fallback: string): string => {
         const key = `${vendor}.${path}`
         return names.has(key) ? names(key) : fallback
@@ -28,7 +27,6 @@ export const useSetupRows = (
     const words: SetupWords = {
         vendor,
         t,
-        followers: (count) => format.number(count),
         labelOf: (name) => {
             const own = `fields.${vendor}.${name}.title`
             if (t.has(own)) return t(own)
@@ -52,11 +50,12 @@ export const useSetupRows = (
         choicesOf: (field) =>
             (field.choices ?? []).map((id) => ({ id, label: nameIn(`choices.${field.key}.${id}`, id) })),
     }
-    if (shop === undefined || view === undefined) return { groups: [], words }
+    if (shop === undefined || view === undefined) return { tab: tabOf([]), words }
     const sections = SETUP_SECTIONS[vendor]
     // a vendor the web sets out no groups for has its tab drawn from the form it declares
-    if (sections.length === 0 && view.accountForm !== null) return { groups: declaredGroups(words, shop, view), words }
+    if (sections.length === 0 && view.accountForm !== null)
+        return { tab: tabOf(declaredGroups(words, shop, view)), words }
     const banks = vendor === "sepay" ? [bankGroup(words, shop)] : []
     const groups = [...profileGroups(words, sections, shop, view), ...banks, appGroup(words, shop, view)]
-    return { groups, words }
+    return { tab: tabOf(groups), words }
 }

@@ -2,17 +2,15 @@ import { Drawer, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { DemoStories } from "@/components/blocks/DemoStories"
 import { DeskAside } from "@/components/blocks/DeskAside"
-import { PreviewCast } from "@/components/blocks/PreviewCast"
 import { PreviewTraffic } from "@/components/blocks/PreviewTraffic"
 import { VendorActForm } from "@/components/blocks/VendorActForm"
 import { VendorControls } from "@/components/blocks/VendorControls"
 import { VendorScenario } from "@/components/blocks/VendorScenario"
 import { WebhookNotice } from "@/components/blocks/WebhookNotice"
-import type { PreviewDesk, PreviewFilling, VendorCalls } from "@/modules/types"
+import type { PreviewFilling, VendorCalls } from "@/modules/types"
 
-/** One of the two parts beside the phone, where it has no room there. */
+/** What stands at the right of a window, where it has no room there. */
 export interface PreviewSideDrawerView {
-    readonly side: "cast" | "traffic"
     readonly filling: PreviewFilling
     /** What the calls of the app are named, at every vendor a story may reach. */
     readonly calls: VendorCalls
@@ -36,51 +34,24 @@ type SideProps = { readonly filling: PreviewFilling; readonly calls: VendorCalls
 
 const TrafficSide = ({ filling, calls }: SideProps): ReactElement => (
     <Stack gap="section">
-        {filling.desk?.skin === "window" && filling.desk.asideJobs !== undefined ? (
+        {filling.desk?.asideJobs === undefined ? null : (
             <VendorActForm
                 vendor={filling.vendor}
                 only={filling.desk.asideJobs}
                 asksWho={filling.desk.usesPlayed !== true}
             />
-        ) : null}
-        {filling.desk?.skin === "window" ? <DeskAside vendor={filling.vendor} start={filling.desk.start} /> : null}
+        )}
+        <DeskAside vendor={filling.vendor} start={filling.desk?.start} />
         <DemoStories vendor={filling.vendor} part="run" />
         <WebhookNotice vendor={filling.vendor} />
         <PreviewTraffic vendor={filling.vendor} calls={calls} />
         <DemoStories vendor={filling.vendor} part="list" />
-        <VendorScenario vendor={filling.vendor} isCompact />
+        <VendorScenario vendor={filling.vendor} part="warning" />
         <VendorControls vendor={filling.vendor} />
     </Stack>
 )
 
-type CastSideProps = { readonly filling: PreviewFilling }
-
-type DrawerJobsProps = { readonly vendor: PreviewFilling["vendor"]; readonly desk: PreviewDesk }
-
-/** The jobs of no record: all of them beside the shared desk, beside a skin those it has no button for. */
-const DrawerJobs = ({ vendor, desk }: DrawerJobsProps): ReactElement | null => {
-    const jobs = desk.skin === undefined ? desk.jobs : desk.asideJobs
-    const asksWho = desk.skin !== undefined && desk.usesPlayed !== true
-    return jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} />
-}
-
-const CastSide = ({ filling }: CastSideProps): ReactElement => (
-    <Stack gap="section">
-        {filling.desk?.skin === undefined || filling.desk.usesPlayed === true ? (
-            <PreviewCast
-                vendor={filling.vendor}
-                quick={filling.quick}
-                hasOwner={filling.screens?.current === "facebook"}
-                isPersonless={filling.isPersonless === true}
-                hasOther={filling.desk === undefined}
-            />
-        ) : null}
-        {filling.desk === undefined ? null : <DrawerJobs vendor={filling.vendor} desk={filling.desk} />}
-        {filling.desk?.skin === undefined ? null : <DeskAside vendor={filling.vendor} start={filling.desk.start} />}
-    </Stack>
-)
-
-/** The people and their phrases, or what the app received and sent, over the phone. */
+/** The jobs of a window, and what the app received and sent, over it. */
 export const PreviewSideDrawerBase = ({ props, on }: PreviewSideDrawerBaseProps): ReactElement => (
     <Drawer
         title={props.title}
@@ -90,10 +61,6 @@ export const PreviewSideDrawerBase = ({ props, on }: PreviewSideDrawerBaseProps)
             if (!isOpen) on.close()
         }}
     >
-        {props.side === "cast" ? (
-            <CastSide filling={props.filling} />
-        ) : (
-            <TrafficSide filling={props.filling} calls={props.calls} />
-        )}
+        <TrafficSide filling={props.filling} calls={props.calls} />
     </Drawer>
 )

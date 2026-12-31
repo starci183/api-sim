@@ -16,7 +16,7 @@ export interface OriginsText {
 /** The overview as its screen draws it. */
 export interface OverviewViewRead {
     readonly slot: DataSlot<ReadonlyArray<OverviewRow>>
-    readonly attention: ReadonlyArray<OverviewAttention>
+    readonly attention: OverviewAttention
     /** Empty once all three are done, and while the reads wait. */
     readonly steps: ReadonlyArray<OverviewStep>
     /** The table of real hosts as text to copy, and how many it holds; nothing until it is read. */
@@ -29,7 +29,7 @@ export interface OverviewViewRead {
 }
 
 /** Nothing to look at, while the reads wait or failed. */
-const NO_ATTENTION: ReadonlyArray<OverviewAttention> = []
+const NO_ATTENTION: OverviewAttention = { broken: [], retrying: [], modes: [] }
 
 /** The vendors, what needs a look and the steps still open, in the reader's words. */
 export const useOverviewView = (): OverviewViewRead => {
@@ -38,7 +38,7 @@ export const useOverviewView = (): OverviewViewRead => {
     const rowsOf = useOverviewRows()
     const stepsOf = useOverviewSteps()
     const attention = "items" in read.slot ? attentionOf(read.slot.items) : NO_ATTENTION
-    const hasMainCommand = attention.some((each) => "replay" in each.command)
+    const hasMainCommand = attention.broken.length > 0
     return {
         slot: mapSlot(read.slot, rowsOf),
         attention,

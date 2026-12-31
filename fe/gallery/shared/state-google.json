@@ -1,0 +1,253 @@
+{
+  "id": "google",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Google",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "cover",
+      "kind",
+      "description",
+      "phone",
+      "address"
+    ],
+    "fields": []
+  },
+  "origin": "http://127.0.0.1:59653",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "clientId": "sim_gc_sample",
+      "clientSecret": "sample-clientsecret"
+    }
+  },
+  "fields": [
+    {
+      "key": "clientId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_gc_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "clientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_gs_",
+        "hex": 32
+      }
+    }
+  ],
+  "state": {
+    "calendars": [
+      {
+        "id": "an@example.test",
+        "profileId": "p-an",
+        "summary": "an@example.test",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "primary": true,
+        "events": [
+          {
+            "id": "seedconsultation",
+            "summary": "Advice for An",
+            "description": "",
+            "location": "Sample Shop, 12 Test Street",
+            "start": "2027-01-01T03:11:23.044Z",
+            "end": "2027-01-01T04:11:23.044Z",
+            "attendees": [],
+            "status": "confirmed",
+            "created": "2026-12-31T03:11:23.044Z",
+            "updated": "2026-12-31T03:11:23.044Z",
+            "lastActor": "person"
+          },
+          {
+            "id": "seeddelivery",
+            "summary": "Delivery to a customer",
+            "description": "",
+            "location": "Sample Shop, 12 Test Street",
+            "start": "2027-01-02T03:11:23.044Z",
+            "end": "2027-01-02T04:11:23.044Z",
+            "attendees": [],
+            "status": "confirmed",
+            "created": "2026-12-31T03:11:23.044Z",
+            "updated": "2026-12-31T03:11:23.044Z",
+            "lastActor": "person"
+          }
+        ]
+      },
+      {
+        "id": "binh@example.test",
+        "profileId": "p-binh",
+        "summary": "binh@example.test",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "primary": true,
+        "events": []
+      },
+      {
+        "id": "chi@example.test",
+        "profileId": "p-chi",
+        "summary": "chi@example.test",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "primary": true,
+        "events": []
+      }
+    ],
+    "files": [
+      {
+        "id": "1Pfolder",
+        "name": "Sample Shop",
+        "mimeType": "application/vnd.google-apps.folder",
+        "parentId": null,
+        "content": null,
+        "profileId": "p-an",
+        "created": "2026-12-31T03:11:23.044Z",
+        "modified": "2026-12-31T03:11:23.044Z",
+        "trashed": false,
+        "lastActor": "person"
+      },
+      {
+        "id": "1Pnote",
+        "name": "Morning notes.txt",
+        "mimeType": "text/plain",
+        "parentId": "1Pfolder",
+        "content": "TeG7nyBj4butYSBsw7pjIDggZ2nhu50uIE5o4bubIGfhu41pIGzhuqFpIGNobyBraMOhY2ggxJHhurd0IGzhu4tjaC4=",
+        "profileId": "p-an",
+        "created": "2026-12-31T03:11:23.044Z",
+        "modified": "2026-12-31T03:11:23.044Z",
+        "trashed": false,
+        "lastActor": "person"
+      },
+      {
+        "id": "1Pbookings",
+        "name": "Client visits",
+        "mimeType": "application/vnd.google-apps.spreadsheet",
+        "parentId": "1Pfolder",
+        "content": null,
+        "profileId": "p-an",
+        "created": "2026-12-31T03:11:23.044Z",
+        "modified": "2026-12-31T03:11:23.044Z",
+        "trashed": false,
+        "lastActor": "person"
+      }
+    ],
+    "spreadsheets": [
+      {
+        "id": "1Pbookings",
+        "tabs": [
+          {
+            "title": "Visits",
+            "rows": [
+              [
+                "Date",
+                "Client",
+                "Service"
+              ],
+              [
+                "2027-01-01",
+                "Tran Van Binh",
+                "Advice at the shop"
+              ]
+            ],
+            "appRows": []
+          }
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "id": "10000000000000000001",
+        "profileId": "p-an",
+        "title": "Sample Shop",
+        "phone": "+84 900 000 001",
+        "street": "12 Test Street",
+        "city": "Sample City",
+        "reviews": [
+          {
+            "id": "sim_review_lamp",
+            "profileId": "p-binh",
+            "displayName": "Tran Van Binh",
+            "isAnonymous": false,
+            "stars": 5,
+            "comment": "A pretty paper lamp, packed with care. The person who advised me was lovely.",
+            "created": "2026-11-21T03:11:23.044Z",
+            "updated": "2026-11-21T03:11:23.044Z",
+            "reply": {
+              "comment": "Thank you so much. Come by when the paper needs changing and we will do it for you.",
+              "updated": "2026-11-22T03:11:23.044Z"
+            }
+          },
+          {
+            "id": "sim_review_stars",
+            "profileId": null,
+            "displayName": "Hoang Gia Khanh",
+            "isAnonymous": false,
+            "stars": 4,
+            "comment": "",
+            "created": "2026-12-05T03:11:23.044Z",
+            "updated": "2026-12-05T03:11:23.044Z",
+            "reply": null
+          },
+          {
+            "id": "sim_review_late",
+            "profileId": null,
+            "displayName": "Do Mai Lan",
+            "isAnonymous": false,
+            "stars": 1,
+            "comment": "Delivery was promised for Saturday and came on Sunday; nobody answered my two calls.",
+            "created": "2026-12-14T03:11:23.044Z",
+            "updated": "2026-12-14T03:11:23.044Z",
+            "reply": {
+              "comment": "We are sorry for the delay. We have called you back and refunded the delivery fee.",
+              "updated": "2026-12-15T03:11:23.044Z"
+            }
+          },
+          {
+            "id": "sim_review_parking",
+            "profileId": null,
+            "displayName": "",
+            "isAnonymous": true,
+            "stars": 3,
+            "comment": "Nice things, but parking is tight.",
+            "created": "2026-12-22T03:11:23.044Z",
+            "updated": "2026-12-22T03:11:23.044Z",
+            "reply": null
+          },
+          {
+            "id": "sim_review_crack",
+            "profileId": "p-chi",
+            "displayName": "Le Minh Chi",
+            "isAnonymous": false,
+            "stars": 2,
+            "comment": "The cup I bought has a crack in the handle, and my message has no answer yet.",
+            "created": "2026-12-28T03:11:23.044Z",
+            "updated": "2026-12-28T03:11:23.044Z",
+            "reply": null
+          }
+        ]
+      }
+    ],
+    "quotas": [],
+    "changes": [],
+    "channels": [],
+    "signInRequests": [],
+    "codes": [],
+    "grants": [],
+    "tokens": []
+  },
+  "deliveries": []
+}

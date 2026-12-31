@@ -1,0 +1,178 @@
+{
+  "id": "agoda",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Agoda",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "address"
+    ],
+    "fields": [
+      {
+        "key": "propertyId",
+        "pattern": "^\\d{4,10}$",
+        "refusal": "An Agoda property id is 4 to 10 digits.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59660",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "clientId": "sim_ag_sample",
+      "clientSecret": "sample-clientsecret",
+      "hookTokenUrl": "",
+      "hookClientId": "",
+      "hookClientSecret": "",
+      "bookingHintUrl": ""
+    }
+  },
+  "fields": [
+    {
+      "key": "clientId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_ag_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "clientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_ags_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "hookTokenUrl",
+      "kind": "text",
+      "initial": ""
+    },
+    {
+      "key": "hookClientId",
+      "kind": "text",
+      "initial": ""
+    },
+    {
+      "key": "hookClientSecret",
+      "kind": "secret",
+      "initial": ""
+    },
+    {
+      "key": "bookingHintUrl",
+      "kind": "text",
+      "initial": ""
+    }
+  ],
+  "state": {
+    "propertyName": "Sample Shop",
+    "propertyId": "5550001",
+    "propertyLogo": null,
+    "propertyAddress": "",
+    "bookings": [
+      {
+        "id": "800900102",
+        "createdAt": "2026-12-31T03:11:23.163Z",
+        "lastAction": "2026-12-31T03:11:23.163Z",
+        "status": "ConfirmBooking",
+        "acknowledge": 0,
+        "arrival": "2027-01-07",
+        "departure": "2027-01-08",
+        "adults": 1,
+        "profileId": "p-chi",
+        "guestName": "Le Minh Chi",
+        "nightly": 90,
+        "currency": "USD"
+      },
+      {
+        "id": "800900101",
+        "createdAt": "2026-12-31T03:11:23.155Z",
+        "lastAction": "2026-12-31T03:11:23.155Z",
+        "status": "ConfirmBooking",
+        "acknowledge": 0,
+        "arrival": "2027-01-07",
+        "departure": "2027-01-10",
+        "adults": 2,
+        "profileId": "p-binh",
+        "guestName": "Tran Van Binh",
+        "nightly": 90,
+        "currency": "USD"
+      },
+      {
+        "id": "800900100",
+        "createdAt": "2026-12-31T01:11:23.045Z",
+        "lastAction": "2026-12-31T01:11:23.045Z",
+        "status": "ConfirmBooking",
+        "acknowledge": 0,
+        "arrival": "2027-01-10",
+        "departure": "2027-01-11",
+        "adults": 2,
+        "profileId": "p-an",
+        "guestName": "Nguyen Thi An",
+        "nightly": 90,
+        "currency": "USD"
+      }
+    ],
+    "conversations": [
+      {
+        "id": "700100200",
+        "bookingId": "800900100",
+        "writableUntil": "2027-01-25T00:00:00.000Z",
+        "unread": {
+          "property": 1,
+          "guest": 0
+        },
+        "messages": [
+          {
+            "id": "600500400",
+            "sender": "guest",
+            "type": "free_text",
+            "content": "Does the hotel have parking for one car?",
+            "at": "2026-12-31T02:11:23.045Z",
+            "attachmentIds": [],
+            "deliveryId": null
+          }
+        ]
+      },
+      {
+        "id": "700100201",
+        "bookingId": "800900101",
+        "writableUntil": "2027-01-24T00:00:00.000Z",
+        "unread": {
+          "property": 0,
+          "guest": 0
+        },
+        "messages": []
+      },
+      {
+        "id": "700100202",
+        "bookingId": "800900102",
+        "writableUntil": "2027-01-22T00:00:00.000Z",
+        "unread": {
+          "property": 0,
+          "guest": 0
+        },
+        "messages": []
+      }
+    ],
+    "tokens": []
+  },
+  "deliveries": []
+}

@@ -1,27 +1,71 @@
 title: Scenario
 area: vendor
 at: /zalo
-purpose: Developers test duplicate or delayed deliveries, errors and expired tokens.
+purpose: "Developers choose how the vendor answers: duplicate or delayed deliveries, errors and expired tokens."
 parts:
   scenario:
-    title: Active scenario
-    actions: [Choose scenario]
-    component: Tabs
-    pick: "tabs.choose.role:switch"
+    title: "\"How SePay replies\" with its choice: in the page header of a preview as a label and one field, a line of tabs on a wide settings page"
+    actions:
+      - Choose scenario
+    component: Select
+    pick: select.choose.role:words
+    why: It changes everything below, so it stands by the vendor name; on a phone under the tabs, label and field across
+  menu:
+    title: The open list of the five ways to answer
+    component: Select
+    pick: select.choose.role:words
+    why: Words only
   warning:
-    title: Current behavior and duration
-    actions: [Next time only, Until changed, Reset to normal]
+    title: "Current behavior and how long: next time only, or until changed, and Reset to normal"
+    actions:
+      - Next time only
+      - Until changed
+      - Reset to normal
     component: Alert
-    pick: "toast-alert.choose.owner:wrong"
+    pick: toast-alert.choose.owner:wrong
+    why: Grammar Alert lacks a slot beside its action, so the choice is a form field
+  error-kind:
+    title: Whether the 500 comes before or after the work
+    component: RadioGroup
+    pick: select.choose.role:words
+    why: Only the error mode asks it
+  said:
+    title: "What was said once: tokens expired, or the change refused"
+    component: Alert
+    pick: toast-alert.choose.owner:wrong
+    why: Needs no answer
 shapes:
   normal:
     title: Normal
     has: [scenario]
+    leads: scenario
     loading: true
+    covers:
+      - "Loading: the field is a bone"
+      - "A vendor with no API or a server that is down: nothing is drawn"
+  menu:
+    title: Choices open
+    has: [scenario, menu]
+    leads: menu
   disturbed:
     title: Nonstandard behavior
     has: [scenario, warning]
-    loading: false
+    leads: warning
+    covers:
+      - Sent twice
+      - Ten seconds slow
+      - Token expired
+      - Until changed
+  answers-500:
+    title: Error 500
+    has: [scenario, warning, error-kind]
+    leads: warning
+  refused:
+    title: Change refused or not reachable
+    has: [scenario, said]
+    leads: said
+    covers:
+      - Tokens just made to expire, after which the vendor is normal again
 considered:
   - option: Alert with a two-button choice beside the primary action
     chosen: false

@@ -982,6 +982,10 @@
     font-size: 14px;
 }
 
+.booking-app.booking-app--over {
+    background: none;
+}
+
 .booking-app__over {
     position: absolute;
     inset: 0;

@@ -1,0 +1,68 @@
+title: Make or change a test identity
+area: profiles
+kind: overlay
+at: /profiles
+purpose: Users write the four things a made-up person has, without leaving the list and without any password.
+parts:
+  fields:
+    title: Name, first part of the email with the fixed ending said under it, made-up phone number, avatar colour
+    component: Dialog
+    pick: dialog-drawer.choose.role:short
+    why: Four short values; no field takes a password or a real login
+  create:
+    title: Create identity
+    component: Button
+    pick: none
+    why: One primary act; the close control drops the form
+  edit:
+    title: Discard changes and Save changes; on a phone stacked, Save first
+    component: Button
+    pick: none
+    why: A person who exists may be left as they were
+  faults:
+    title: The reason under each field that is wrong
+    component: Input
+    pick: none
+    why: A fault is said at its field
+  long:
+    title: A long name and email stay inside their fields
+    component: Input
+    pick: none
+    why: The fields scroll their text and the dialog keeps its width
+  refusal:
+    title: The sentence that nothing was saved, above the footer
+    component: Alert
+    pick: none
+    why: The form stays filled so the reader can try again
+shapes:
+  create:
+    title: Empty form
+    has: [fields, create]
+    leads: fields
+    loading: false
+    covers:
+      - "The save under way: the button waits"
+      - "Saved: the dialog closes and the new person is played"
+  create-faults:
+    title: Sent empty
+    has: [fields, create, faults]
+    leads: faults
+    covers:
+      - Name empty or over 60 characters
+      - Email part with a capital, a space or over 40 characters
+      - Phone not 0 or 84 then 9 digits
+  editing:
+    title: Changing a person
+    has: [fields, edit]
+    leads: fields
+  editing-long:
+    title: Changing a person with long words
+    has: [fields, edit, long]
+  save-refused:
+    title: Save refused or not reachable
+    has: [fields, create, refusal]
+    leads: refusal
+    covers:
+      - The same sentence under the edit form
+considered: []
+review: null

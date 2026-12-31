@@ -1,0 +1,16 @@
+{
+  "shared": {
+    "path": "/dynamics365/preview",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "window": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  }
+}

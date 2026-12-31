@@ -1,19 +1,49 @@
 title: Name store
 area: frame
-at: /overview
+at: /logs
 purpose: Users add a store or rename the current one.
 parts:
   name:
-    title: Store name
-    actions: [Save]
+    title: Store name and the button that adds it
+    actions: [Add]
     component: Form
     pick: "dialog-drawer.choose.role:short"
-    why: The dialog contains a form that submits the store name and displays field validation.
+    why: The dialog contains a form that submits the store name.
+  refusal:
+    title: Why the name is not taken, under the field
+    component: Input
+    pick: none
+    why: A refusal of one field is said at that field
 shapes:
   name:
-    title: Expanded
+    title: New store
     has: [name]
+    leads: name
     loading: false
-    covers: [new store, rename, name rejected]
+    covers: [The button waiting for the server]
+  refused:
+    title: Name refused
+    has: [name, refusal]
+    leads: refusal
+    loading: false
+    covers: [An empty name, A name longer than 60 characters, A name the server refuses]
+views:
+  rename:
+    title: Rename store
+    purpose: Users give the current store another name.
+    parts:
+      name:
+        title: The present name, filled in, and the button that saves it
+        actions: [Save]
+        component: Form
+        pick: "dialog-drawer.choose.role:short"
+        why: The same form, filled with the name the store has.
+    shapes:
+      name:
+        title: Present name filled in
+        has: [name]
+        leads: name
+        covers: [A new name refused under the field]
+    considered: []
 considered: []
 review: null

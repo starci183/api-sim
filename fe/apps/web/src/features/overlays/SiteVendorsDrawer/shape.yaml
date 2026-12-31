@@ -1,6 +1,6 @@
 title: Mobile Vendors sheet
 area: frame
-at: /overview
+at: /logs
 purpose: Phone users choose a vendor and spot missing webhooks or active failure modes.
 parts:
   vendors:
@@ -13,6 +13,8 @@ shapes:
   vendors:
     title: Vendors
     has: [vendors]
+    leads: vendors
     widths: [390]
+    covers: [Vendors not read yet, A vendor without a webhook, A vendor in a failure mode]
 considered: []
 review: null

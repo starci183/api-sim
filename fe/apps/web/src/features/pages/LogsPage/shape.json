@@ -1,0 +1,14 @@
+{
+  "ready": {
+    "path": "/logs",
+    "now": "2026-12-31T03:20:00.000Z",
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  }
+}

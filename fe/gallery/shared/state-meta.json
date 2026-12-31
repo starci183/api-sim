@@ -1,0 +1,376 @@
+{
+  "id": "meta",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Facebook and Instagram",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "cover",
+      "kind",
+      "description",
+      "greeting",
+      "phone",
+      "address",
+      "followers",
+      "verified"
+    ],
+    "fields": [
+      {
+        "key": "handle",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._]{1,29}$",
+        "refusal": "The name in links must have 2 to 30 letters, digits, dots or underscores.",
+        "isIdentity": false,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59651",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "appId": "900000000000001",
+      "appSecret": "sample-appsecret",
+      "verifyToken": "sample-verifytoken",
+      "pageToken": "sample-pagetoken",
+      "instagramCommentId": "id"
+    }
+  },
+  "fields": [
+    {
+      "key": "appId",
+      "kind": "text",
+      "identity": true,
+      "initial": "900000000000001",
+      "initialElsewhere": {
+        "prefix": "9",
+        "digits": 14
+      }
+    },
+    {
+      "key": "appSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "",
+        "hex": 32
+      }
+    },
+    {
+      "key": "verifyToken",
+      "kind": "secret",
+      "initial": {
+        "prefix": "verify_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "pageToken",
+      "kind": "secret",
+      "identity": true,
+      "initial": {
+        "prefix": "EAAsimready",
+        "hex": 40
+      }
+    },
+    {
+      "key": "instagramCommentId",
+      "kind": "choice",
+      "choices": [
+        "id",
+        "comment_id"
+      ],
+      "initial": "id"
+    }
+  ],
+  "state": {
+    "pages": [
+      {
+        "id": "100900000000001",
+        "instagramId": "17840000000000001",
+        "name": "Sample Shop",
+        "category": "Shop",
+        "instagramUsername": "tiem.mau",
+        "followers": 128,
+        "subscribedFields": []
+      }
+    ],
+    "conversations": [
+      {
+        "id": "t_7095136552148006",
+        "platform": "messenger",
+        "pageId": "100900000000001",
+        "profileId": "p-an",
+        "scopedId": "6227555413640933",
+        "lastCustomerAt": "2026-12-31T03:11:23.080Z",
+        "blocked": false,
+        "messages": [
+          {
+            "id": "m_seed00",
+            "from": "customer",
+            "text": "Hi, is this one still in stock?",
+            "attachments": [],
+            "at": "2026-12-31T02:11:23.044Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          },
+          {
+            "id": "m_seed01",
+            "from": "page",
+            "text": "Yes, it is 150,000 VND.",
+            "attachments": [],
+            "at": "2026-12-31T02:12:23.044Z",
+            "deliveredAt": "2026-12-31T02:12:23.044Z",
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          },
+          {
+            "id": "m_d1c7fee2890c457bbf466612cd28c869",
+            "from": "customer",
+            "text": "I would like one more set like last time",
+            "attachments": [],
+            "at": "2026-12-31T03:11:23.074Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          },
+          {
+            "id": "m_5a8928df3c0b456daa17e6ae443f89db",
+            "from": "customer",
+            "text": "Can you deliver today?",
+            "attachments": [],
+            "at": "2026-12-31T03:11:23.080Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          },
+          {
+            "id": "m_d1e5e0ec3c064ec28aab00ea6e729091",
+            "from": "page",
+            "text": "Yes, we deliver this afternoon.",
+            "attachments": [],
+            "at": "2026-12-31T03:11:23.088Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          }
+        ]
+      },
+      {
+        "id": "t_2849947446768575",
+        "platform": "messenger",
+        "pageId": "100900000000001",
+        "profileId": "p-binh",
+        "scopedId": "3487628295311363",
+        "lastCustomerAt": "2026-12-31T02:21:23.044Z",
+        "blocked": false,
+        "messages": [
+          {
+            "id": "m_seed10",
+            "from": "customer",
+            "text": "How much is delivery?",
+            "attachments": [],
+            "at": "2026-12-31T02:21:23.044Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          }
+        ]
+      },
+      {
+        "id": "t_6634481828619241",
+        "platform": "instagram",
+        "pageId": "100900000000001",
+        "profileId": "p-chi",
+        "scopedId": "3424403314960997",
+        "lastCustomerAt": "2026-12-31T02:31:23.044Z",
+        "blocked": false,
+        "messages": [
+          {
+            "id": "aWdfseed20",
+            "from": "customer",
+            "text": "Is the blue one still in stock?",
+            "attachments": [],
+            "at": "2026-12-31T02:31:23.044Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          }
+        ]
+      },
+      {
+        "id": "t_dd805642d99b4277",
+        "platform": "instagram",
+        "pageId": "100900000000001",
+        "profileId": "p-an",
+        "scopedId": "1915825212921070",
+        "lastCustomerAt": "2026-12-31T03:11:23.098Z",
+        "blocked": false,
+        "messages": [
+          {
+            "id": "aWdf8ecfe276534d498eb1fae3560b85eafd",
+            "from": "customer",
+            "text": "Do you still have this one in blue?",
+            "attachments": [],
+            "at": "2026-12-31T03:11:23.098Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          },
+          {
+            "id": "aWdf13b1d5c4503844689d056929565763c8",
+            "from": "page",
+            "text": "Yes, all three colours are in stock.",
+            "attachments": [],
+            "at": "2026-12-31T03:11:23.106Z",
+            "deliveredAt": null,
+            "readAt": null,
+            "commentId": null,
+            "deliveryId": null
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "100900000000001_8549465465094605",
+        "platform": "messenger",
+        "pageId": "100900000000001",
+        "message": "New pieces are in, come and see them.",
+        "attachments": [
+          {
+            "type": "image",
+            "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Crect width='320' height='320' fill='%2394a3b8'/%3E%3C/svg%3E"
+          }
+        ],
+        "status": "published",
+        "scheduledFor": null,
+        "at": "2026-12-31T01:11:23.044Z",
+        "madeByApp": false,
+        "likes": 12,
+        "comments": [
+          {
+            "id": "8549465465094605_1",
+            "parentId": null,
+            "profileId": "p-binh",
+            "message": "How much is this one?",
+            "hidden": false,
+            "at": "2026-12-31T02:41:23.044Z",
+            "editedAt": null
+          },
+          {
+            "id": "8549465465094605_2",
+            "parentId": null,
+            "profileId": "p-dung",
+            "message": "So pretty!",
+            "hidden": false,
+            "at": "2026-12-31T02:42:23.044Z",
+            "editedAt": null
+          }
+        ]
+      },
+      {
+        "id": "100900000000001_6579883501377929",
+        "platform": "messenger",
+        "pageId": "100900000000001",
+        "message": "At the weekend we open at 8.",
+        "attachments": [],
+        "status": "published",
+        "scheduledFor": null,
+        "at": "2026-12-30T15:11:23.044Z",
+        "madeByApp": false,
+        "likes": 3,
+        "comments": []
+      },
+      {
+        "id": "179388808113329639",
+        "platform": "instagram",
+        "pageId": "100900000000001",
+        "message": "A corner of Sample Shop",
+        "attachments": [
+          {
+            "type": "image",
+            "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Crect width='320' height='320' fill='%2394a3b8'/%3E%3C/svg%3E"
+          }
+        ],
+        "status": "published",
+        "scheduledFor": null,
+        "at": "2026-12-30T05:11:23.044Z",
+        "madeByApp": false,
+        "likes": 27,
+        "comments": [
+          {
+            "id": "184615309746750029",
+            "parentId": null,
+            "profileId": "p-em",
+            "message": "These are lovely",
+            "hidden": false,
+            "at": "2026-12-31T02:41:23.044Z",
+            "editedAt": null
+          }
+        ]
+      }
+    ],
+    "containers": [],
+    "media": [],
+    "uploads": [],
+    "leadForms": [
+      {
+        "id": "200900000000001",
+        "name": "Get a quote",
+        "pageId": "100900000000001"
+      }
+    ],
+    "leads": [],
+    "signInRequests": [],
+    "codes": [],
+    "tokens": [
+      {
+        "token": "sample-token",
+        "kind": "page",
+        "profileId": null,
+        "pageIds": [
+          "100900000000001"
+        ],
+        "scopes": [
+          "pages_show_list",
+          "pages_messaging",
+          "pages_read_engagement",
+          "pages_read_user_content",
+          "pages_manage_posts",
+          "pages_manage_engagement",
+          "pages_manage_metadata",
+          "instagram_basic",
+          "instagram_manage_messages",
+          "instagram_manage_comments",
+          "instagram_content_publish",
+          "leads_retrieval"
+        ],
+        "expiresAt": null,
+        "valid": true
+      }
+    ],
+    "webhookVerified": null
+  },
+  "deliveries": []
+}

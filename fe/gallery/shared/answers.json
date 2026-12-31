@@ -1,0 +1,208 @@
+{
+  "GET /_sim/origins": {
+    "$shared": "origins"
+  },
+  "GET /_sim/vendors": {
+    "$shared": "vendors"
+  },
+  "GET /_sim/clock": {
+    "now": "2026-12-31T03:24:47.270Z",
+    "offsetMs": 0
+  },
+  "GET /_sim/profiles": [
+    {
+      "id": "p-an",
+      "name": "Nguyen Thi An",
+      "email": "an@example.test",
+      "phone": "84900000001",
+      "color": "teal"
+    },
+    {
+      "id": "p-binh",
+      "name": "Tran Van Binh",
+      "email": "binh@example.test",
+      "phone": "84900000002",
+      "color": "blue"
+    },
+    {
+      "id": "p-chi",
+      "name": "Le Minh Chi",
+      "email": "chi@example.test",
+      "phone": "84900000003",
+      "color": "violet"
+    },
+    {
+      "id": "p-dung",
+      "name": "Pham Quoc Dung",
+      "email": "dung@example.test",
+      "phone": "84900000004",
+      "color": "orange"
+    },
+    {
+      "id": "p-em",
+      "name": "Vo Hong Em",
+      "email": "em@example.test",
+      "phone": "84900000005",
+      "color": "pink"
+    }
+  ],
+  "GET /_sim/shops": {
+    "$shared": "shops"
+  },
+  "GET /_sim/actions": {
+    "$shared": "actions"
+  },
+  "GET /_sim/scenarios": {
+    "$shared": "scenarios"
+  },
+  "GET /_sim/log": {
+    "$shared": "log"
+  },
+  "GET /_sim/scenarios/runs": [],
+  "GET /_sim/state/zalo": {
+    "$shared": "state-zalo"
+  },
+  "GET /_sim/state/meta": {
+    "$shared": "state-meta"
+  },
+  "GET /_sim/state/telegram": {
+    "$shared": "state-telegram"
+  },
+  "GET /_sim/state/tiktok": {
+    "$shared": "state-tiktok"
+  },
+  "GET /_sim/state/google": {
+    "$shared": "state-google"
+  },
+  "GET /_sim/state/agoda": {
+    "$shared": "state-agoda"
+  },
+  "GET /_sim/state/expedia": {
+    "$shared": "state-expedia"
+  },
+  "GET /_sim/state/booking": {
+    "$shared": "state-booking"
+  },
+  "GET /_sim/state/traveloka": {
+    "$shared": "state-traveloka"
+  },
+  "GET /_sim/state/trip": {
+    "$shared": "state-trip"
+  },
+  "GET /_sim/state/kiotviet": {
+    "$shared": "state-kiotviet"
+  },
+  "GET /_sim/state/haravan": {
+    "$shared": "state-haravan"
+  },
+  "GET /_sim/state/sapo": {
+    "$shared": "state-sapo"
+  },
+  "GET /_sim/state/sepay": {
+    "$shared": "state-sepay"
+  },
+  "GET /_sim/state/misa": {
+    "$shared": "state-misa"
+  },
+  "GET /_sim/state/dynamics365": {
+    "$shared": "state-dynamics365"
+  },
+  "GET /_sim/state/ezcloud": {
+    "id": "ezcloud",
+    "shop": "tiem-mau",
+    "accounts": [
+      ""
+    ],
+    "account": "",
+    "title": "ezCloud",
+    "hasApi": false,
+    "hasWebhook": false,
+    "webhookBy": null,
+    "accountForm": {
+      "shows": [],
+      "fields": [
+        {
+          "key": "apiKeyId",
+          "pattern": "^[A-Za-z0-9._-]{0,64}$",
+          "refusal": "An API key id has at most 64 letters, digits, dots, dashes or underscores.",
+          "isIdentity": false,
+          "isSecret": false
+        },
+        {
+          "key": "apiKeySecret",
+          "pattern": "^[\\x21-\\x7e]{8,64}$",
+          "refusal": "An API key secret has 8 to 64 characters and no space.",
+          "isIdentity": false,
+          "isSecret": true
+        }
+      ]
+    },
+    "origin": "",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "settings": {
+      "webhookUrl": "",
+      "values": {}
+    },
+    "fields": [],
+    "state": {},
+    "deliveries": []
+  },
+  "GET /_sim/state/ipos": {
+    "id": "ipos",
+    "shop": "tiem-mau",
+    "accounts": [
+      ""
+    ],
+    "account": "",
+    "title": "iPOS.vn",
+    "hasApi": false,
+    "hasWebhook": false,
+    "webhookBy": null,
+    "accountForm": {
+      "shows": [],
+      "fields": [
+        {
+          "key": "apiKeyId",
+          "pattern": "^[A-Za-z0-9._-]{0,64}$",
+          "refusal": "An API key id has at most 64 letters, digits, dots, dashes or underscores.",
+          "isIdentity": false,
+          "isSecret": false
+        },
+        {
+          "key": "apiKeySecret",
+          "pattern": "^[\\x21-\\x7e]{8,64}$",
+          "refusal": "An API key secret has 8 to 64 characters and no space.",
+          "isIdentity": false,
+          "isSecret": true
+        }
+      ]
+    },
+    "origin": "",
+    "mode": {
+      "mode": "normal",
+      "errorKind": "before",
+      "remaining": null
+    },
+    "retrySpeed": "real",
+    "settings": {
+      "webhookUrl": "",
+      "values": {}
+    },
+    "fields": [],
+    "state": {},
+    "deliveries": []
+  },
+  "GET /auth/options": {
+    "google": false,
+    "signup": "open"
+  },
+  "GET /mcp-keys": {
+    "items": [],
+    "nextCursor": null
+  }
+}

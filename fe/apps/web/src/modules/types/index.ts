@@ -38,14 +38,7 @@ export type {
     SimulationActionOutcome,
 } from "./action"
 export type {
-    ReceivedData,
-    ReceivedSlot,
     VendorHeader,
-    WebhookFailureView,
-    WebhookResult,
-    WebhookRow,
-    WebhookTry,
-    WebhookView,
     WorkbenchChoice,
     WorkbenchField,
     WorkbenchFieldLook,
@@ -95,11 +88,32 @@ export type {
     PreviewScreens,
     QuickAct,
     TrafficRow,
+    VendorPreviewWords,
+    VendorPreviewView,
+    TrafficFailure,
+    TrafficChosen,
     VendorCalls,
     VendorAccount,
 } from "./preview"
-export type { OverviewAttention, OverviewLatest, OverviewRow, OverviewStep } from "./overview"
-export type { LogBlock, LogDetailView, LogFold, LogResult, LogRowView } from "./log"
+export type {
+    OverviewAttention,
+    OverviewBroken,
+    OverviewMode,
+    OverviewRetrying,
+    OverviewRow,
+    OverviewStep,
+} from "./overview"
+export type {
+    LogAdvice,
+    LogBlock,
+    LogDetailView,
+    LogJobs,
+    LogJobView,
+    LogOpenJob,
+    LogPart,
+    LogResult,
+    LogTryView,
+} from "./log"
 export type {
     CreatedMcpKey,
     McpCopiedView,
@@ -123,18 +137,20 @@ export type {
 export type { BankLineName } from "./bank-glyph"
 export type { GlyphDrawing, PhoneScreen, SidedMessage } from "./phone"
 export type {
-    SetupEditorKind,
     SetupEditorView,
     SetupEditorWords,
     SetupGroup,
+    SetupPictureFault,
     SetupRow,
+    SetupDraft,
+    SetupDrafts,
+    SetupTab,
+    WebhookState,
     Shop,
     ShopBankAccount,
     ShopBankAccountChange,
     ShopChange,
     ShopChoice,
-    AccountCardView,
-    SetupOwnRule,
     ShopMenuWords,
     ShopPlaceAccount,
     ShopPlaceChange,
@@ -235,7 +251,16 @@ export type {
     AgodaViewThread,
     AgodaViewThreadRow,
 } from "./desk-agoda"
-export type { ExpediaStateData, ExpediaStateReservation, ExpediaStateReview } from "./desk-expedia"
+export type {
+    ExpediaDeskData,
+    ExpediaReservationView,
+    ExpediaReviewView,
+    ExpediaStateData,
+    ExpediaStateReservation,
+    ExpediaStateReview,
+    ExpediaTab,
+    ExpediaThreadView,
+} from "./desk-expedia"
 export type {
     KiotVietDayBar,
     KiotVietDocumentData,
@@ -252,3 +277,4 @@ export type {
     KiotVietSaleStep,
     KiotVietStepProps,
 } from "./desk-kiotviet-screens"
+export type { CodeColours, CodeText } from "./code"

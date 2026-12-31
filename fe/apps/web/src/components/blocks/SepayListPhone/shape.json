@@ -1,0 +1,82 @@
+{
+  "shared": {
+    "path": "/sepay/preview/shop",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "screen": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "empty": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "state.transactions",
+          []
+        ]
+      ]
+    }
+  },
+  "detail": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-enter] button >> nth=0",
+        "settle": 800
+      }
+    ]
+  },
+  "long-memo": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "state.transactions",
+          [
+            {
+              "id": 1006,
+              "accountId": "1",
+              "at": "2026-12-31T03:01:00.000Z",
+              "amountIn": 1250000000,
+              "amountOut": 0,
+              "accumulated": 5620000,
+              "content": "DH1003 thanh toan phan con lai cua don dat hang gom nhieu mon va phi giao hang tan noi",
+              "code": null,
+              "reference": "SIM0000000006",
+              "deliveryId": null,
+              "skipped": null
+            }
+          ]
+        ]
+      ]
+    }
+  }
+}

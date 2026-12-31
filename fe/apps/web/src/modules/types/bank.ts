@@ -553,10 +553,8 @@ export interface BankPhoneView extends BankView {
 
 /** The banks the played person can pay with, and the one they do. */
 export interface BankChoice {
+    /** Whose bank it is. */
     readonly title: string
-    /** Whose choice it is. */
-    readonly of: string
-    readonly statics: string
     readonly banks: ReadonlyArray<BankTheme>
     readonly chosen: BankId
 }

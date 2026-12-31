@@ -55,6 +55,7 @@ const groupsOf = ({ props }: SiteNavigationPlaces): ReadonlyArray<SidebarGroup> 
         items: [
             { id: "overview", label: props.overview, href: props.overviewHref, source: ICON_SOURCES.overview },
             { id: "logs", label: props.logs, href: props.logsHref, source: ICON_SOURCES.logs },
+            { id: "connect", label: props.connect, href: props.connectHref, source: ICON_SOURCES.assistant },
         ],
     },
     ...props.groups.map((group) => ({
@@ -62,11 +63,6 @@ const groupsOf = ({ props }: SiteNavigationPlaces): ReadonlyArray<SidebarGroup> 
         label: group.label,
         items: group.vendors.map((vendor) => ({ ...vendor, source: vendorLogoSources[vendor.id] })),
     })),
-    {
-        id: "end",
-        placement: "end",
-        items: [{ id: "connect", label: props.connect, href: props.connectHref, source: ICON_SOURCES.assistant }],
-    },
 ]
 
 const SiteNavigationFace = ({ props, on }: SiteNavigationBaseProps): ReactElement => (
@@ -82,5 +78,5 @@ const SiteNavigationFace = ({ props, on }: SiteNavigationBaseProps): ReactElemen
     />
 )
 
-/** The side bar of the tool: its two places, the vendors group by group and the door to an AI; it folds to its icons. */
+/** The side bar of the tool: its three places, then the vendors group by group; it folds to its icons. */
 export const SiteNavigationBase = (props: SiteNavigationBaseProps): ReactElement => <SiteNavigationFace {...props} />

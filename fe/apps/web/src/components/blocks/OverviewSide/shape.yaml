@@ -1,31 +1,48 @@
 title: Overview sidebar
 area: overview
 at: /overview
-purpose: Developers can find AI setup and domain mapping separately from vendor status.
-questions: ["Which domains do I replace?"]
+purpose: Developers see what is sent again by itself and which vendor is in a test mode, and find AI setup and the domain table.
+questions: ["What runs without me?", "Which domains do I replace?"]
 parts:
+  retrying:
+    title: Webhooks retrying by themselves
+    actions: [Send now]
+    component: Section
+    pick: none
+    why: Nobody has to act, so it stands beside the page on the grey
+  modes:
+    title: Test modes on
+    actions: [Turn off]
+    component: Section
+    pick: none
+    why: A mode left on explains an odd answer and is turned off where it is read
   connect:
     title: Connect your AI
     actions: [Open AI setup]
     component: Section
     pick: "card.choose.role:line"
-    why: One row links to another page
+    why: One sentence and one link to another page
   origins:
     title: Domain mapping table
     actions: [Expand, Copy]
     component: Accordion
     pick: "section.choose.body:support"
-    why: Collapse the table after setup and show the domain count in the closed row
+    why: Collapsed after setup, with the domain count in the closed row
 shapes:
-  side:
-    title: Sidebar
-    has: [origins, connect]
-    loading: true
-considered:
-  - option: Show domain mapping before AI setup
-    chosen: true
-    why: Users need the domains in the first step
-  - option: Introduce AI first
-    chosen: false
-    why: The first step requires no AI
+  busy:
+    title: Retries and test modes
+    has: [retrying, modes, connect, origins]
+    leads: retrying
+    loading: false
+  quiet:
+    title: Nothing runs
+    has: [connect, origins]
+    leads: connect
+    loading: false
+  table-open:
+    title: Domain table open
+    has: [retrying, connect, origins]
+    leads: origins
+    loading: false
+considered: []
 review: null

@@ -1,0 +1,249 @@
+{
+  "id": "telegram",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Telegram",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "description",
+      "greeting"
+    ],
+    "fields": [
+      {
+        "key": "handle",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._]{1,29}$",
+        "refusal": "The name in links must have 2 to 30 letters, digits, dots or underscores.",
+        "isIdentity": false,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59656",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "botToken": "sample-bottoken",
+      "privacyMode": "true",
+      "webhookSecretToken": ""
+    }
+  },
+  "fields": [
+    {
+      "key": "botToken",
+      "kind": "secret",
+      "identity": true,
+      "initial": {
+        "prefix": "7000000001:AAsim_",
+        "hex": 29
+      },
+      "initialElsewhere": {
+        "prefix": "7",
+        "digits": 9,
+        "tail": {
+          "prefix": ":AAsim_",
+          "hex": 29
+        }
+      }
+    },
+    {
+      "key": "privacyMode",
+      "kind": "toggle",
+      "initial": "true"
+    },
+    {
+      "key": "webhookSecretToken",
+      "kind": "secret",
+      "initial": ""
+    }
+  ],
+  "state": {
+    "bots": [
+      {
+        "id": "bot-1",
+        "chats": [
+          {
+            "id": "1161056681",
+            "type": "private",
+            "name": "",
+            "profileId": "p-an",
+            "memberIds": [
+              "p-an"
+            ],
+            "botStatus": "member",
+            "keyboard": null,
+            "forceReply": null,
+            "chatAction": null,
+            "messages": [
+              {
+                "entities": [
+                  {
+                    "type": "bot_command",
+                    "offset": 0,
+                    "length": 6
+                  }
+                ],
+                "photo": null,
+                "document": null,
+                "replyToId": null,
+                "buttons": [],
+                "service": null,
+                "isSeen": true,
+                "editedAt": null,
+                "profileId": "p-an",
+                "text": "/start",
+                "id": "1",
+                "at": "2026-12-31T02:11:23.044Z"
+              },
+              {
+                "entities": [],
+                "photo": null,
+                "document": null,
+                "replyToId": null,
+                "buttons": [
+                  {
+                    "id": "2.0.0",
+                    "row": 0,
+                    "column": 0,
+                    "text": "See the menu",
+                    "kind": "callback",
+                    "value": "menu",
+                    "style": null
+                  },
+                  {
+                    "id": "2.0.1",
+                    "row": 0,
+                    "column": 1,
+                    "text": "Opening hours",
+                    "kind": "callback",
+                    "value": "hours",
+                    "style": null
+                  }
+                ],
+                "service": null,
+                "isSeen": true,
+                "editedAt": null,
+                "profileId": null,
+                "text": "Hello, how can Sample Shop help you?",
+                "id": "2",
+                "at": "2026-12-31T02:11:23.044Z"
+              },
+              {
+                "text": "I would like a table for tonight",
+                "entities": [],
+                "photo": null,
+                "document": null,
+                "replyToId": null,
+                "buttons": [],
+                "service": null,
+                "isSeen": true,
+                "profileId": "p-an",
+                "id": "4",
+                "at": "2026-12-31T03:11:23.139Z",
+                "editedAt": null
+              },
+              {
+                "text": "For how many people?",
+                "entities": [],
+                "photo": null,
+                "document": null,
+                "replyToId": null,
+                "buttons": [],
+                "service": null,
+                "isSeen": true,
+                "profileId": null,
+                "id": "5",
+                "at": "2026-12-31T03:11:23.146Z",
+                "editedAt": null
+              }
+            ]
+          },
+          {
+            "id": "-4200000001",
+            "type": "group",
+            "name": "Sample Shop group",
+            "profileId": null,
+            "memberIds": [
+              "p-an",
+              "p-binh",
+              "p-chi"
+            ],
+            "botStatus": "member",
+            "keyboard": null,
+            "forceReply": null,
+            "chatAction": null,
+            "messages": [
+              {
+                "entities": [],
+                "photo": null,
+                "document": null,
+                "replyToId": null,
+                "buttons": [],
+                "service": null,
+                "isSeen": false,
+                "editedAt": null,
+                "profileId": "p-binh",
+                "text": "When do we open this weekend?",
+                "id": "3",
+                "at": "2026-12-31T02:11:23.044Z"
+              }
+            ]
+          }
+        ],
+        "callbacks": [],
+        "commands": [],
+        "updates": [
+          {
+            "id": 1798686683,
+            "kind": "message",
+            "at": "2026-12-31T03:11:23.139Z",
+            "payload": {
+              "update_id": 1798686683,
+              "message": {
+                "message_id": 4,
+                "from": {
+                  "id": 1161056681,
+                  "is_bot": false,
+                  "first_name": "Nguyen Thi An",
+                  "username": "an_sim",
+                  "language_code": "vi"
+                },
+                "chat": {
+                  "id": 1161056681,
+                  "first_name": "Nguyen Thi An",
+                  "username": "an_sim",
+                  "type": "private"
+                },
+                "date": 1798686683,
+                "text": "I would like a table for tonight"
+              }
+            },
+            "deliveryId": null
+          }
+        ],
+        "files": [],
+        "webhook": {
+          "allowedUpdates": null,
+          "maxConnections": 40,
+          "hasCertificate": false,
+          "lastError": null
+        },
+        "nextUpdateId": 1798686684,
+        "pollId": null
+      }
+    ]
+  },
+  "deliveries": []
+}

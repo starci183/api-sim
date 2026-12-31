@@ -1,40 +1,79 @@
 title: Sample scenarios
 area: vendor
-at: /zalo/preview
+at: /sepay/preview
 purpose: Run a vendor workflow in one click and see which steps the app completes.
 parts:
-  list:
-    title: Vendor scenarios and cross-vendor scenarios involving this vendor
-    actions: [Run scenario]
-    component: Section
-    pick: ["list-table.choose.role:list", "button.choose.role:icon"]
   speed:
-    title: Playback speed of 1x or 3x
-    actions: [Choose speed]
+    title: 1x or 3x at the end of the heading
+    actions:
+      - Choose speed
     component: Tabs
-    pick: "tabs.choose.role:switch"
+    pick: tabs.choose.role:switch
+    why: Set once before running
+  list:
+    title: Scenarios, each a row pressed whole, with its title, its number of steps and a play mark; no logo where all are of one vendor, no line between rows
+    actions:
+      - Run scenario
+    component: Section
+    pick:
+      - list-table.choose.role:list
+      - button.choose.role:icon
+    why: Read and started, not worked on, so it lies bare on the grey
+  groups:
+    title: Scenarios of every vendor under one heading a vendor, with its logo
+    component: Section
+    pick: list-table.choose.role:list
+    why: The page of no vendor lists them all
   run:
-    title: Active scenario with a time or reason for each step
-    actions: [Stop, Run again, Back to list]
+    title: "The running scenario: title, customer, each step with the time or the reason, Stop"
+    actions:
+      - Stop
+      - Run again
+      - Back to list
     component: Stepper
-    pick: "state.choose.progress:process"
+    pick: state.choose.progress:process
+    why: How many known steps remain is seen
+  unread:
+    title: The list could not be read, with Retry
+    actions:
+      - Retry
+    component: EmptyNotice
+    pick: none
+    why: A failed part says so where it stands
+  empty:
+    title: No scenario for this vendor
+    component: EmptyNotice
+    pick: none
+    why: A vendor without one says so
 shapes:
   list:
-    title: Scenarios for one vendor
+    title: Scenarios of SePay
     has: [speed, list]
     leads: list
     loading: true
+    covers:
+      - "Loading: three bones"
+      - "A press under way or a story running: the rows rest"
+      - A guest sees nothing
   playing:
     title: Running
     has: [run]
     loading: false
-    covers: [app disconnected, app error, stopped, completed]
+    covers:
+      - "Finished, stopped or failed: Run again and Back to list"
+      - App not connected, app error, app silent
   all:
     title: All scenarios grouped by vendor
+    has: [run, speed, groups]
     at: /preview
-    has: [run, speed, list]
-    leads: list
     loading: true
+  unread:
+    title: List not readable
+    has: [unread]
+    leads: unread
+  empty:
+    title: No scenario
+    has: [empty]
 considered:
   - option: Timeline for the steps
     chosen: false
@@ -42,7 +81,4 @@ considered:
   - option: Keep the list under the active run on a vendor page
     chosen: false
     why: A store runs one scenario at a time so the disabled list takes up space
-  - option: Replace the list with the run below incoming and outgoing app activity
-    chosen: false
-    why: Each webhook would push the steps down and make viewers lose their place
 review: null

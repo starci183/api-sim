@@ -5,7 +5,7 @@ import { VENDORS, type VendorId } from "@/modules/config"
 import { simMetadata } from "@/modules/metadata"
 import { readPreview, readVendorCalls } from "@/modules/preview"
 import type { PreviewScreenId } from "@/modules/types"
-import { readPreviewHeader } from "@/modules/workspace"
+import { readVendorHeader } from "@/modules/workspace"
 import { VendorPreviewPageBase } from "./component"
 
 /** The document title of a vendor's preview. */
@@ -18,14 +18,18 @@ type VendorPreviewPageProps = { readonly screen: PreviewScreenId }
 export const VendorPreviewPage = async (props: VendorPreviewPageProps): Promise<ReactElement> => {
     const filling = await readPreview(props.screen)
     const calls = await readVendorCalls()
-    const header = await readPreviewHeader(filling.vendor)
+    const header = await readVendorHeader(filling.vendor)
     const t = await getTranslations("workbench.stage")
     return (
         <VendorPreviewPageBase
             props={{
                 screen: props.screen,
                 header,
-                words: { cast: t("openCast"), traffic: t("openTraffic") },
+                words: {
+                    cast: t("cast"),
+                    traffic: t("openTraffic"),
+                    note: t(filling.vendor === "sepay" ? "note.money" : "note.plain"),
+                },
                 filling,
                 calls,
             }}

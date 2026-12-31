@@ -11,7 +11,7 @@ export const readTravelokaPreview = async (): Promise<PreviewFilling> => {
         vendor: "traveloka",
         screens: null,
         // the quick calls are made for the played guest; the open booking holds the jobs the app has no button for
-        desk: { jobs: [], skin: "phone", usesPlayed: true },
+        desk: { skin: "phone", usesPlayed: true },
         quick: [
             { id: "book", label: quick("book"), action: "book", body: {} },
             { id: "look", label: quick("look"), action: "check-availability", body: {} },

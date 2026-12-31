@@ -9,8 +9,8 @@ export const readExpediaPreview = async (): Promise<PreviewFilling> => {
     return {
         vendor: "expedia",
         screens: null,
-        // no app of Expedia is drawn: the shared desk shows the records
-        desk: { jobs: [] },
+        // the quick call is made for the played guest; the open record holds the jobs the app has no button for
+        desk: { skin: "phone", usesPlayed: true },
         quick: [{ id: "book", label: quick("book"), action: "book", body: {} }],
         calls: [
             { method: "POST", path: "/identity/oauth2/v3/token", label: calls("token") },

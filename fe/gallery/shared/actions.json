@@ -1,0 +1,5193 @@
+[
+  {
+    "id": "sepay.transfers",
+    "vendor": "sepay",
+    "method": "POST",
+    "path": "/_sim/sepay/transfers",
+    "query": [
+      "shop",
+      "account"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000,
+          "description": "Whole VND, above zero."
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "The transfer text the customer types; the payment code is searched in it."
+        },
+        "accountId": {
+          "description": "The receiving bank account by its id or number; the first one when absent.",
+          "x-sim-source": "accounts",
+          "type": "string",
+          "maxLength": 50
+        },
+        "direction": {
+          "description": "Money into the account or out of it.",
+          "default": "in",
+          "type": "string",
+          "enum": [
+            "in",
+            "out"
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "amount": 150000,
+      "content": "DH1003 thanh toan"
+    }
+  },
+  {
+    "id": "meta.messages",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/messages",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person acting.",
+          "x-sim-source": "profiles"
+        },
+        "platform": {
+          "description": "Messenger or Instagram.",
+          "default": "messenger",
+          "type": "string",
+          "enum": [
+            "messenger",
+            "instagram"
+          ]
+        },
+        "pageId": {
+          "description": "The Page; the first one when absent.",
+          "x-sim-source": "pages",
+          "type": "string",
+          "maxLength": 200
+        },
+        "text": {
+          "description": "The words of the message; needed without image.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "image": {
+          "description": "Sends a picture with the message.",
+          "default": false,
+          "type": "boolean"
+        },
+        "picture": {
+          "description": "With image: a JPEG or PNG as a data URL; a sample picture when absent.",
+          "type": "string",
+          "maxLength": 1398166
+        },
+        "quickReply": {
+          "description": "The payload of the quick reply tapped; the webhook carries it.",
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "profileId"
+      ]
+    },
+    "example": {
+      "profileId": "p-an",
+      "platform": "messenger",
+      "text": "Is it still in stock?"
+    }
+  },
+  {
+    "id": "meta.read",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/read",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The conversation.",
+          "x-sim-source": "conversations"
+        }
+      },
+      "required": [
+        "conversationId"
+      ]
+    },
+    "example": {
+      "conversationId": "t_7095136552148006"
+    }
+  },
+  {
+    "id": "meta.block",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/block",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The conversation.",
+          "x-sim-source": "conversations"
+        },
+        "blocked": {
+          "description": "False unblocks.",
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "conversationId"
+      ]
+    },
+    "example": {
+      "conversationId": "t_7095136552148006",
+      "blocked": true
+    }
+  },
+  {
+    "id": "meta.comments",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/comments",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person acting.",
+          "x-sim-source": "profiles"
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A published post.",
+          "x-sim-source": "posts"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The words of the comment."
+        },
+        "parentId": {
+          "description": "The comment replied to; a top comment when absent.",
+          "x-sim-source": "posts.comments",
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "profileId",
+        "postId",
+        "message"
+      ]
+    },
+    "example": {
+      "profileId": "p-an",
+      "postId": "100900000000001_8549465465094605",
+      "message": "How much is this one?"
+    }
+  },
+  {
+    "id": "meta.likes",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/likes",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person acting.",
+          "x-sim-source": "profiles"
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A published post.",
+          "x-sim-source": "posts"
+        }
+      },
+      "required": [
+        "profileId",
+        "postId"
+      ]
+    },
+    "example": {
+      "profileId": "p-an",
+      "postId": "100900000000001_8549465465094605"
+    }
+  },
+  {
+    "id": "meta.comments-edit",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/comments-edit",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "commentId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The comment.",
+          "x-sim-source": "posts.comments"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The new words."
+        }
+      },
+      "required": [
+        "commentId",
+        "message"
+      ]
+    },
+    "example": {
+      "commentId": "8549465465094605_1",
+      "message": "How much is this one, please?"
+    }
+  },
+  {
+    "id": "meta.comments-delete",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/comments-delete",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "commentId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The comment.",
+          "x-sim-source": "posts.comments"
+        }
+      },
+      "required": [
+        "commentId"
+      ]
+    },
+    "example": {
+      "commentId": "8549465465094605_1"
+    }
+  },
+  {
+    "id": "meta.comments-reply",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/comments-reply",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "commentId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The comment.",
+          "x-sim-source": "posts.comments"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The words of the Page's reply."
+        }
+      },
+      "required": [
+        "commentId",
+        "message"
+      ]
+    },
+    "example": {
+      "commentId": "8549465465094605_1",
+      "message": "Please send us a message."
+    }
+  },
+  {
+    "id": "meta.comments-hide",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/comments-hide",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "commentId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The comment.",
+          "x-sim-source": "posts.comments"
+        },
+        "hidden": {
+          "description": "True hides, false shows again.",
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "commentId"
+      ]
+    },
+    "example": {
+      "commentId": "8549465465094605_1",
+      "hidden": true
+    }
+  },
+  {
+    "id": "meta.posts",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/posts",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The words of the post."
+        },
+        "platform": {
+          "description": "Messenger or Instagram.",
+          "default": "messenger",
+          "type": "string",
+          "enum": [
+            "messenger",
+            "instagram"
+          ]
+        },
+        "pageId": {
+          "description": "The Page; the first one when absent.",
+          "x-sim-source": "pages",
+          "type": "string",
+          "maxLength": 200
+        },
+        "image": {
+          "description": "Adds a sample picture; Instagram always has one.",
+          "default": false,
+          "type": "boolean"
+        },
+        "picture": {
+          "description": "With image: a JPEG or PNG as a data URL; a sample picture when absent.",
+          "type": "string",
+          "maxLength": 1398166
+        }
+      },
+      "required": [
+        "message"
+      ]
+    },
+    "example": {
+      "message": "New in",
+      "platform": "messenger"
+    }
+  },
+  {
+    "id": "meta.leads",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/leads",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person acting.",
+          "x-sim-source": "profiles"
+        },
+        "formId": {
+          "description": "The lead form; the first one when absent.",
+          "x-sim-source": "leadForms",
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "profileId"
+      ]
+    },
+    "example": {
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "meta.sign-in",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/sign-in",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The sign-in page the app opened.",
+          "x-sim-source": "signInRequests"
+        },
+        "allow": {
+          "type": "boolean",
+          "description": "True allows the app, false refuses it."
+        },
+        "profileId": {
+          "description": "Who signs in; needed to allow.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "maxLength": 200
+        },
+        "pageIds": {
+          "description": "The Pages ticked; every Page when absent.",
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "x-sim-source": "pages"
+          }
+        },
+        "scopes": {
+          "description": "The permissions ticked; all the app asked for when absent.",
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "x-sim-source": "signInRequests.scopes"
+          }
+        }
+      },
+      "required": [
+        "requestId",
+        "allow"
+      ]
+    },
+    "example": {
+      "requestId": "the id of a pending sign-in page",
+      "allow": true,
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "meta.sample-answer",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/sample-answer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person acting.",
+          "x-sim-source": "profiles"
+        },
+        "platform": {
+          "description": "Messenger or Instagram.",
+          "default": "messenger",
+          "type": "string",
+          "enum": [
+            "messenger",
+            "instagram"
+          ]
+        },
+        "commentId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The comment.",
+          "x-sim-source": "posts.comments"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The words of the sample."
+        }
+      },
+      "required": [
+        "profileId",
+        "text"
+      ]
+    },
+    "example": {
+      "profileId": "p-an",
+      "platform": "messenger",
+      "text": "Yes, it is."
+    }
+  },
+  {
+    "id": "meta.verify",
+    "vendor": "meta",
+    "method": "POST",
+    "path": "/_sim/meta/verify",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {}
+    },
+    "example": {}
+  },
+  {
+    "id": "google.sign-in",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/sign-in",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "The sign-in page the app opened.",
+          "x-sim-source": "signInRequests"
+        },
+        "allow": {
+          "type": "boolean",
+          "description": "True allows the app, false refuses it."
+        },
+        "profileId": {
+          "description": "Who signs in; needed to allow.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "maxLength": 1024
+        },
+        "scopes": {
+          "description": "The permissions ticked; all the app asked for when absent.",
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1024,
+            "x-sim-source": "signInRequests.scopes"
+          }
+        }
+      },
+      "required": [
+        "requestId",
+        "allow"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "requestId": "the id of a pending consent page",
+      "allow": true,
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "google.events",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/events",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The calendar.",
+          "x-sim-source": "calendars"
+        },
+        "eventId": {
+          "description": "The event to change; a new event when absent.",
+          "x-sim-source": "calendars.events",
+          "type": "string",
+          "maxLength": 1024
+        },
+        "summary": {
+          "description": "The title of the event.",
+          "type": "string",
+          "maxLength": 10000
+        },
+        "start": {
+          "description": "Start: an instant with offset, or a date for a whole day.",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1024,
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            {
+              "type": "string",
+              "maxLength": 1024,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          ]
+        },
+        "end": {
+          "description": "End, in the same form as start.",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1024,
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            {
+              "type": "string",
+              "maxLength": 1024,
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "calendarId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "calendarId": "an@example.test",
+      "summary": "Advice for a client",
+      "start": "2026-01-20T03:00:00Z",
+      "end": "2026-01-20T04:00:00Z"
+    }
+  },
+  {
+    "id": "google.events-delete",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/events-delete",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "calendarId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The calendar.",
+          "x-sim-source": "calendars"
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The event to delete.",
+          "x-sim-source": "calendars.events"
+        }
+      },
+      "required": [
+        "calendarId",
+        "eventId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "calendarId": "an@example.test",
+      "eventId": "seedconsultation"
+    }
+  },
+  {
+    "id": "google.cells",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/cells",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "spreadsheetId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The spreadsheet.",
+          "x-sim-source": "spreadsheets"
+        },
+        "tab": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The title of the tab.",
+          "x-sim-source": "spreadsheets.tabs.title"
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "Row number; 0 is the first."
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Column number; 0 is column A."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "What the person types into the cell."
+        }
+      },
+      "required": [
+        "spreadsheetId",
+        "tab",
+        "row",
+        "column",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "spreadsheetId": "1Pbookings",
+      "tab": "Visits",
+      "row": 1,
+      "column": 1,
+      "value": "New customer"
+    }
+  },
+  {
+    "id": "google.files",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/files",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Whose Drive.",
+          "x-sim-source": "profiles"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "The file name."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "The text the file holds."
+        }
+      },
+      "required": [
+        "profileId",
+        "name",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "name": "Notes.txt",
+      "text": "The words of the note"
+    }
+  },
+  {
+    "id": "google.files-delete",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/files-delete",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "fileId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The file to delete.",
+          "x-sim-source": "files"
+        }
+      },
+      "required": [
+        "fileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "fileId": "1Pnote"
+    }
+  },
+  {
+    "id": "google.reviews",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/reviews",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "locationId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The business location.",
+          "x-sim-source": "locations"
+        },
+        "profileId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The customer.",
+          "x-sim-source": "profiles"
+        },
+        "stars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Stars, 1 to 5."
+        },
+        "comment": {
+          "description": "The words of the review; a review of stars only when absent.",
+          "type": "string",
+          "maxLength": 10000
+        },
+        "isNew": {
+          "description": "True deletes the review this person has and writes a new one; without it that review changes.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "locationId",
+        "profileId",
+        "stars"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "locationId": "10000000000000000001",
+      "profileId": "p-dung",
+      "stars": 2,
+      "comment": "The staff forgot my order and I waited half an hour more."
+    }
+  },
+  {
+    "id": "google.reviews-delete",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/reviews-delete",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "locationId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The business location.",
+          "x-sim-source": "locations"
+        },
+        "profileId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The customer.",
+          "x-sim-source": "profiles"
+        }
+      },
+      "required": [
+        "locationId",
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "locationId": "10000000000000000001",
+      "profileId": "p-binh"
+    }
+  },
+  {
+    "id": "google.sample-answer",
+    "vendor": "google",
+    "method": "POST",
+    "path": "/_sim/google/sample-answer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "locationId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The business location.",
+          "x-sim-source": "locations"
+        },
+        "profileId": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The customer.",
+          "x-sim-source": "profiles"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "description": "The words of the sample."
+        }
+      },
+      "required": [
+        "locationId",
+        "profileId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "locationId": "10000000000000000001",
+      "profileId": "p-binh",
+      "text": "Thank you so much!"
+    }
+  },
+  {
+    "id": "tiktok.sign-in",
+    "vendor": "tiktok",
+    "method": "POST",
+    "path": "/_sim/tiktok/sign-in",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The sign-in page the app opened.",
+          "x-sim-source": "signInRequests"
+        },
+        "allow": {
+          "type": "boolean",
+          "description": "True allows the app, false refuses it."
+        },
+        "profileId": {
+          "description": "Who signs in; needed to allow.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "maxLength": 100
+        },
+        "scopes": {
+          "description": "The permissions allowed; all the app asked for when absent.",
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100,
+            "x-sim-source": "signInRequests.scopes"
+          }
+        }
+      },
+      "required": [
+        "requestId",
+        "allow"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "requestId": "the id of a pending sign-in page",
+      "allow": true,
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "tiktok.publish-finish",
+    "vendor": "tiktok",
+    "method": "POST",
+    "path": "/_sim/tiktok/publish-finish",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "publishId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A publish the app started and that is still waiting.",
+          "x-sim-source": "publishes"
+        },
+        "failReason": {
+          "description": "Why the publish fails; absent completes it.",
+          "enum": [
+            "file_format_check_failed",
+            "duration_check_failed",
+            "frame_rate_check_failed",
+            "picture_size_check_failed",
+            "internal",
+            "video_pull_failed",
+            "photo_pull_failed",
+            "publish_cancelled",
+            "auth_removed",
+            "spam_risk",
+            "spam_risk_text",
+            "spam_risk_too_many_posts",
+            "spam_risk_user_banned_from_posting"
+          ],
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "publishId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "publishId": "the id of a waiting publish"
+    }
+  },
+  {
+    "id": "tiktok.revoke",
+    "vendor": "tiktok",
+    "method": "POST",
+    "path": "/_sim/tiktok/revoke",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A person who connected the app and now removes it.",
+          "x-sim-source": "grants.profileId"
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "the id of a profile that allowed the app"
+    }
+  },
+  {
+    "id": "tiktok.sample-publish",
+    "vendor": "tiktok",
+    "method": "POST",
+    "path": "/_sim/tiktok/sample-publish",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The person whose account the video goes to.",
+          "x-sim-source": "profiles"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The caption of the sample."
+        }
+      },
+      "required": [
+        "profileId",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "title": "Packing orders at the weekend"
+    }
+  },
+  {
+    "id": "zalo.sign-in",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/sign-in",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The permission page the app opened.",
+          "x-sim-source": "signInRequests"
+        },
+        "allow": {
+          "type": "boolean",
+          "description": "True allows the app, false refuses it."
+        }
+      },
+      "required": [
+        "requestId",
+        "allow"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "requestId": "the id of a pending permission page",
+      "allow": true
+    }
+  },
+  {
+    "id": "zalo.messages",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/messages",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer who writes to the official account.",
+          "x-sim-source": "profiles"
+        },
+        "kind": {
+          "description": "What the message holds.",
+          "default": "text",
+          "type": "string",
+          "enum": [
+            "text",
+            "image",
+            "sticker",
+            "file",
+            "location"
+          ]
+        },
+        "text": {
+          "description": "The words, or the sticker id of a sticker.",
+          "type": "string",
+          "maxLength": 10000
+        },
+        "picture": {
+          "description": "With kind image: a JPEG or PNG as a data URL; a sample picture when absent.",
+          "type": "string",
+          "maxLength": 1398166
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "kind": "text",
+      "text": "Is it still in stock?"
+    }
+  },
+  {
+    "id": "zalo.read",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/read",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer who opens the chat.",
+          "x-sim-source": "profiles"
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "zalo.press",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/press",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer who presses.",
+          "x-sim-source": "profiles"
+        },
+        "buttonId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A query button under a message of the account.",
+          "x-sim-source": "conversations.messages.buttons"
+        }
+      },
+      "required": [
+        "profileId",
+        "buttonId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "buttonId": "the id of a button under a message the app sent"
+    }
+  },
+  {
+    "id": "zalo.share-info",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/share-info",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer who shares.",
+          "x-sim-source": "profiles"
+        },
+        "messageId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A card that asks for the customer's information and has no answer yet.",
+          "x-sim-source": "conversations.messages"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The phone number."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "House and street."
+        },
+        "ward": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Ward or commune."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Province or city."
+        },
+        "birthday": {
+          "description": "The birthday, dd/MM/yyyy.",
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{2}\\/\\d{2}\\/\\d{4}$"
+        },
+        "gender": {
+          "description": "The gender.",
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ]
+        }
+      },
+      "required": [
+        "profileId",
+        "messageId",
+        "name",
+        "phone",
+        "address",
+        "ward",
+        "city"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "messageId": "the id of a card the app sent",
+      "name": "Nguyen Thi An",
+      "phone": "84900000001",
+      "address": "12 Number 3 Street",
+      "ward": "Tan Thuan Ward",
+      "city": "Ho Chi Minh City"
+    }
+  },
+  {
+    "id": "zalo.follow",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/follow",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer.",
+          "x-sim-source": "profiles"
+        },
+        "following": {
+          "description": "True follows, false unfollows.",
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "following": false
+    }
+  },
+  {
+    "id": "zalo.template-delivered",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/template-delivered",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A template message the app sent.",
+          "x-sim-source": "templateMessages"
+        }
+      },
+      "required": [
+        "messageId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "messageId": "the id of a template message the app sent"
+    }
+  },
+  {
+    "id": "zalo.sample-answer",
+    "vendor": "zalo",
+    "method": "POST",
+    "path": "/_sim/zalo/sample-answer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer who is written to.",
+          "x-sim-source": "profiles"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "description": "The words of the sample."
+        }
+      },
+      "required": [
+        "profileId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "text": "Yes, it is."
+    }
+  },
+  {
+    "id": "telegram.messages",
+    "vendor": "telegram",
+    "method": "POST",
+    "path": "/_sim/telegram/messages",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person who writes.",
+          "x-sim-source": "profiles"
+        },
+        "chatId": {
+          "description": "A group, or the person's own private chat; that private chat when absent, opened if there is none.",
+          "x-sim-source": "bots.chats",
+          "type": "string",
+          "maxLength": 200
+        },
+        "text": {
+          "description": "The words; beside a picture its caption.",
+          "type": "string",
+          "maxLength": 4096
+        },
+        "replyToId": {
+          "description": "The message of the same chat it answers.",
+          "x-sim-source": "bots.chats.messages",
+          "type": "string",
+          "maxLength": 200
+        },
+        "image": {
+          "description": "True sends a picture.",
+          "default": false,
+          "type": "boolean"
+        },
+        "picture": {
+          "description": "With image true: a JPEG or PNG as a data URL; a sample picture when absent.",
+          "type": "string",
+          "maxLength": 1398166
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "text": "I would like a table for tonight"
+    }
+  },
+  {
+    "id": "telegram.press",
+    "vendor": "telegram",
+    "method": "POST",
+    "path": "/_sim/telegram/press",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "buttonId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A button under a message of the bot.",
+          "x-sim-source": "bots.chats.messages.buttons"
+        },
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Who presses, in a group; in a private chat it is always the person of that chat.",
+          "x-sim-source": "profiles"
+        }
+      },
+      "required": [
+        "buttonId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "buttonId": "2.0.0",
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "telegram.start",
+    "vendor": "telegram",
+    "method": "POST",
+    "path": "/_sim/telegram/start",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person who opens the bot and presses Start.",
+          "x-sim-source": "profiles"
+        },
+        "payload": {
+          "description": "The start parameter of a link to the bot: letters, digits, _ and -, at most 64.",
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[\\w-]*$"
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-chi"
+    }
+  },
+  {
+    "id": "telegram.membership",
+    "vendor": "telegram",
+    "method": "POST",
+    "path": "/_sim/telegram/membership",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "groupId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The group.",
+          "x-sim-source": "bots.chats"
+        },
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person who adds or removes the bot.",
+          "x-sim-source": "profiles"
+        },
+        "isMember": {
+          "description": "True adds the bot, false removes it.",
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "groupId",
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "groupId": "-4200000001",
+      "profileId": "p-an",
+      "isMember": false
+    }
+  },
+  {
+    "id": "telegram.block",
+    "vendor": "telegram",
+    "method": "POST",
+    "path": "/_sim/telegram/block",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person who blocks the bot; their private chat must be open.",
+          "x-sim-source": "profiles"
+        },
+        "isBlocked": {
+          "description": "True blocks, false unblocks.",
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "isBlocked": true
+    }
+  },
+  {
+    "id": "telegram.sample-answer",
+    "vendor": "telegram",
+    "method": "POST",
+    "path": "/_sim/telegram/sample-answer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The person who is written to.",
+          "x-sim-source": "profiles"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "description": "The words of the sample."
+        },
+        "buttons": {
+          "description": "Labels of buttons under it, one in a row.",
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "profileId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "text": "Yes, it is."
+    }
+  },
+  {
+    "id": "kiotviet.sell",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/sell",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The branch.",
+          "x-sim-source": "branches"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The product.",
+          "x-sim-source": "products"
+        },
+        "quantity": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "description": "How many."
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The customer.",
+          "x-sim-source": "customers"
+        },
+        "method": {
+          "description": "How the customer pays.",
+          "default": "Cash",
+          "type": "string",
+          "enum": [
+            "Cash",
+            "Card",
+            "Transfer"
+          ]
+        }
+      },
+      "required": [
+        "branchId",
+        "productId",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "branchId": "41001",
+      "productId": "5200001",
+      "quantity": 1,
+      "customerId": "9100001",
+      "method": "Cash"
+    }
+  },
+  {
+    "id": "kiotviet.cancel-invoice",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/cancel-invoice",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The invoice.",
+          "x-sim-source": "invoices"
+        }
+      },
+      "required": [
+        "invoiceId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "invoiceId": "6300001"
+    }
+  },
+  {
+    "id": "kiotviet.take-order",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/take-order",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The branch.",
+          "x-sim-source": "branches"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The product.",
+          "x-sim-source": "products"
+        },
+        "quantity": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "description": "How many."
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The customer.",
+          "x-sim-source": "customers"
+        }
+      },
+      "required": [
+        "branchId",
+        "productId",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "branchId": "41001",
+      "productId": "5200002",
+      "quantity": 1,
+      "customerId": "9100002"
+    }
+  },
+  {
+    "id": "kiotviet.complete-order",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/complete-order",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": "6500001"
+    }
+  },
+  {
+    "id": "kiotviet.add-customer",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/add-customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "contactNumber": {
+          "description": "An invented phone number.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "address": {
+          "description": "The address.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "comments": {
+          "description": "A note of the staff.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The customer's name."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "Do Thi Thu",
+      "contactNumber": "0900000303"
+    }
+  },
+  {
+    "id": "kiotviet.edit-customer",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/edit-customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "contactNumber": {
+          "description": "An invented phone number.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "address": {
+          "description": "The address.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "comments": {
+          "description": "A note of the staff.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The customer.",
+          "x-sim-source": "customers"
+        },
+        "name": {
+          "description": "The new name.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "customerId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "customerId": "9100001",
+      "comments": "Call before delivery"
+    }
+  },
+  {
+    "id": "kiotviet.delete-customer",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/delete-customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The customer.",
+          "x-sim-source": "customers"
+        }
+      },
+      "required": [
+        "customerId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "customerId": "9100002"
+    }
+  },
+  {
+    "id": "kiotviet.change-price",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/change-price",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The product.",
+          "x-sim-source": "products"
+        },
+        "basePrice": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000,
+          "description": "The new price in VND."
+        }
+      },
+      "required": [
+        "productId",
+        "basePrice"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "productId": "5200001",
+      "basePrice": 95000
+    }
+  },
+  {
+    "id": "kiotviet.receive-stock",
+    "vendor": "kiotviet",
+    "method": "POST",
+    "path": "/_sim/kiotviet/receive-stock",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The branch.",
+          "x-sim-source": "branches"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[1-9]\\d{0,15}$",
+          "description": "The product.",
+          "x-sim-source": "products"
+        },
+        "quantity": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "description": "How many."
+        }
+      },
+      "required": [
+        "branchId",
+        "productId",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "branchId": "41001",
+      "productId": "5200001",
+      "quantity": 10
+    }
+  },
+  {
+    "id": "haravan.web-order",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/web-order",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer who buys.",
+          "x-sim-source": "profiles"
+        },
+        "variantId": {
+          "description": "A variant of the shop; the first one when absent.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quantity": {
+          "description": "How many.",
+          "default": 1,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "haravan.pos-sale",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/pos-sale",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "description": "The customer, when the cashier notes one.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "maxLength": 200
+        },
+        "variantId": {
+          "description": "A variant of the shop; the first one when absent.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quantity": {
+          "description": "How many.",
+          "default": 1,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "haravan.payment",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/payment",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 1900000001
+    }
+  },
+  {
+    "id": "haravan.confirm",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/confirm",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 1900000001
+    }
+  },
+  {
+    "id": "haravan.ship",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/ship",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 1900000001
+    }
+  },
+  {
+    "id": "haravan.cancel",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/cancel",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        },
+        "reason": {
+          "description": "Why the order is cancelled.",
+          "default": "other",
+          "type": "string",
+          "enum": [
+            "customer",
+            "inventory",
+            "fraud",
+            "declined",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 1900000001
+    }
+  },
+  {
+    "id": "haravan.refund",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/refund",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 1900000002
+    }
+  },
+  {
+    "id": "haravan.customer",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer to add or change.",
+          "x-sim-source": "profiles"
+        },
+        "note": {
+          "description": "The shop's note on the customer.",
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "note": "A regular, likes afternoon delivery."
+    }
+  },
+  {
+    "id": "haravan.product",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/product",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "variantId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "A variant of the shop.",
+          "x-sim-source": "products.variants"
+        },
+        "price": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "The new price in VND."
+        }
+      },
+      "required": [
+        "variantId",
+        "price"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "variantId": 1200000001,
+      "price": 155000
+    }
+  },
+  {
+    "id": "haravan.sign-in",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/sign-in",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The permission page the app opened.",
+          "x-sim-source": "signInRequests"
+        },
+        "allow": {
+          "type": "boolean",
+          "description": "True allows the app, false refuses it."
+        },
+        "scopes": {
+          "description": "The scopes left ticked; all that were asked when absent.",
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "x-sim-source": "signInRequests.scopes"
+          }
+        }
+      },
+      "required": [
+        "requestId",
+        "allow"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "requestId": "the id of a pending permission page",
+      "allow": true
+    }
+  },
+  {
+    "id": "haravan.uninstall",
+    "vendor": "haravan",
+    "method": "POST",
+    "path": "/_sim/haravan/uninstall",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "example": {}
+  },
+  {
+    "id": "sapo.web-order",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/web-order",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer who buys.",
+          "x-sim-source": "profiles"
+        },
+        "variantId": {
+          "description": "A variant of the shop; the first one when absent.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quantity": {
+          "description": "How many.",
+          "default": 1,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "sapo.pos-sale",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/pos-sale",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "description": "The customer, when the cashier notes one.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "maxLength": 200
+        },
+        "variantId": {
+          "description": "A variant of the shop; the first one when absent.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quantity": {
+          "description": "How many.",
+          "default": 1,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "sapo.payment",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/payment",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 450000001
+    }
+  },
+  {
+    "id": "sapo.approve",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/approve",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 450000001
+    }
+  },
+  {
+    "id": "sapo.ship",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/ship",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 450000001
+    }
+  },
+  {
+    "id": "sapo.cancel",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/cancel",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        },
+        "reason": {
+          "description": "Why the order is cancelled.",
+          "default": "other",
+          "type": "string",
+          "enum": [
+            "customer",
+            "inventory",
+            "fraud",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 450000001
+    }
+  },
+  {
+    "id": "sapo.refund",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/refund",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The order.",
+          "x-sim-source": "orders"
+        }
+      },
+      "required": [
+        "orderId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orderId": 450000002
+    }
+  },
+  {
+    "id": "sapo.customer",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The customer to add or change.",
+          "x-sim-source": "profiles"
+        },
+        "note": {
+          "description": "The shop's note on the customer.",
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "note": "A regular, likes afternoon delivery."
+    }
+  },
+  {
+    "id": "sapo.product",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/product",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "variantId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "A variant of the shop.",
+          "x-sim-source": "products.variants"
+        },
+        "price": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "description": "The new price in VND."
+        }
+      },
+      "required": [
+        "variantId",
+        "price"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "variantId": 808000001,
+      "price": 155000
+    }
+  },
+  {
+    "id": "sapo.sign-in",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/sign-in",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The permission page the app opened.",
+          "x-sim-source": "signInRequests"
+        },
+        "allow": {
+          "type": "boolean",
+          "description": "True allows the app, false refuses it."
+        },
+        "scopes": {
+          "description": "The scopes left ticked.",
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "x-sim-source": "signInRequests.scopes"
+          }
+        }
+      },
+      "required": [
+        "requestId",
+        "allow"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "requestId": "the id of a pending permission page",
+      "allow": true
+    }
+  },
+  {
+    "id": "sapo.uninstall",
+    "vendor": "sapo",
+    "method": "POST",
+    "path": "/_sim/sapo/uninstall",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "example": {}
+  },
+  {
+    "id": "agoda.book",
+    "vendor": "agoda",
+    "method": "POST",
+    "path": "/_sim/agoda/book",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The guest who books.",
+          "x-sim-source": "profiles"
+        },
+        "arrival": {
+          "description": "Arrival day; a week from now when absent.",
+          "type": "string",
+          "maxLength": 10,
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "nights": {
+          "description": "Nights of the stay.",
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "adults": {
+          "description": "Adults.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "nights": 1,
+      "adults": 2
+    }
+  },
+  {
+    "id": "agoda.change",
+    "vendor": "agoda",
+    "method": "POST",
+    "path": "/_sim/agoda/change",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A booking of this hotel.",
+          "x-sim-source": "bookings"
+        },
+        "arrival": {
+          "description": "New arrival day; the present one when absent.",
+          "type": "string",
+          "maxLength": 10,
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "nights": {
+          "description": "New number of nights.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "adults": {
+          "description": "New number of adults.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "bookingId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "bookingId": "800900100",
+      "nights": 2
+    }
+  },
+  {
+    "id": "agoda.cancel",
+    "vendor": "agoda",
+    "method": "POST",
+    "path": "/_sim/agoda/cancel",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A booking of this hotel.",
+          "x-sim-source": "bookings"
+        }
+      },
+      "required": [
+        "bookingId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "bookingId": "800900100"
+    }
+  },
+  {
+    "id": "agoda.acknowledge",
+    "vendor": "agoda",
+    "method": "POST",
+    "path": "/_sim/agoda/acknowledge",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A booking of this hotel.",
+          "x-sim-source": "bookings"
+        }
+      },
+      "required": [
+        "bookingId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "bookingId": "800900100"
+    }
+  },
+  {
+    "id": "agoda.messages",
+    "vendor": "agoda",
+    "method": "POST",
+    "path": "/_sim/agoda/messages",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "A booking of this hotel.",
+          "x-sim-source": "bookings"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2800,
+          "description": "The words."
+        },
+        "sender": {
+          "description": "Who writes.",
+          "default": "guest",
+          "type": "string",
+          "enum": [
+            "guest",
+            "agoda",
+            "property"
+          ]
+        }
+      },
+      "required": [
+        "bookingId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "bookingId": "800900100",
+      "text": "We arrive around 23:00. Is check-in still open?"
+    }
+  },
+  {
+    "id": "expedia.book",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/book",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The traveler who books.",
+          "x-sim-source": "profiles"
+        },
+        "arrival": {
+          "description": "Arrival day; a week from now when absent.",
+          "type": "string",
+          "maxLength": 10,
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "nights": {
+          "description": "Nights of the stay.",
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "adults": {
+          "description": "Adults.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "businessModel": {
+          "description": "Who collects the money.",
+          "default": "EXPEDIA_COLLECT",
+          "type": "string",
+          "enum": [
+            "EXPEDIA_COLLECT",
+            "HOTEL_COLLECT"
+          ]
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "nights": 1,
+      "adults": 2
+    }
+  },
+  {
+    "id": "expedia.modify",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/modify",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A reservation of this property.",
+          "x-sim-source": "reservations"
+        },
+        "arrival": {
+          "description": "New arrival day; the present one when absent.",
+          "type": "string",
+          "maxLength": 10,
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "nights": {
+          "description": "New number of nights.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "adults": {
+          "description": "New number of adults.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "2187114000",
+      "nights": 2
+    }
+  },
+  {
+    "id": "expedia.cancel",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/cancel",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A reservation of this property.",
+          "x-sim-source": "reservations"
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "2187114000"
+    }
+  },
+  {
+    "id": "expedia.request-waiver",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/request-waiver",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A reservation of this property.",
+          "x-sim-source": "reservations"
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "2187114000"
+    }
+  },
+  {
+    "id": "expedia.confirm",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/confirm",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A reservation of this property.",
+          "x-sim-source": "reservations"
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "2187114000"
+    }
+  },
+  {
+    "id": "expedia.check-in",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/check-in",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A reservation of this property.",
+          "x-sim-source": "reservations"
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "2187114000"
+    }
+  },
+  {
+    "id": "expedia.message",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/message",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A reservation of this property.",
+          "x-sim-source": "reservations"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The words."
+        },
+        "sender": {
+          "description": "Who writes.",
+          "default": "traveler",
+          "type": "string",
+          "enum": [
+            "traveler",
+            "property"
+          ]
+        }
+      },
+      "required": [
+        "reservationId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "2187114000",
+      "text": "We arrive around 23:00. Is check-in still open?"
+    }
+  },
+  {
+    "id": "expedia.review",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/review",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A reservation of this property.",
+          "x-sim-source": "reservations"
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Stars, 1 to 5."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "A short heading."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The words."
+        }
+      },
+      "required": [
+        "reservationId",
+        "rating",
+        "title",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "2187114001",
+      "rating": 4,
+      "title": "Will come back",
+      "text": "A comfortable stay, we will come back."
+    }
+  },
+  {
+    "id": "expedia.approve-review",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/approve-review",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A review of this property.",
+          "x-sim-source": "reviews"
+        }
+      },
+      "required": [
+        "reviewId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reviewId": "sample"
+    }
+  },
+  {
+    "id": "expedia.respond",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/respond",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A review of this property.",
+          "x-sim-source": "reviews"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The words."
+        }
+      },
+      "required": [
+        "reviewId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reviewId": "sample",
+      "text": "Thank you for coming, see you again."
+    }
+  },
+  {
+    "id": "expedia.moderate-response",
+    "vendor": "expedia",
+    "method": "POST",
+    "path": "/_sim/expedia/moderate-response",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "A review of this property.",
+          "x-sim-source": "reviews"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "reject"
+          ],
+          "description": "What Expedia decides about the answer."
+        }
+      },
+      "required": [
+        "reviewId",
+        "decision"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reviewId": "sample",
+      "decision": "approve"
+    }
+  },
+  {
+    "id": "misa.book",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/book",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orgRefid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "A voucher request the app sent.",
+          "x-sim-source": "requests"
+        }
+      },
+      "required": [
+        "orgRefid"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orgRefid": "the id of a request the app sent"
+    }
+  },
+  {
+    "id": "misa.fail-booking",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/fail-booking",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orgRefid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "A voucher request the app sent.",
+          "x-sim-source": "requests"
+        },
+        "reason": {
+          "description": "Why it could not be booked.",
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "orgRefid"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orgRefid": "the id of a request the app sent",
+      "reason": "An account is missing"
+    }
+  },
+  {
+    "id": "misa.unbook",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/unbook",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "orgRefid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "A voucher request the app sent.",
+          "x-sim-source": "requests"
+        }
+      },
+      "required": [
+        "orgRefid"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "orgRefid": "the id of a request the app sent"
+    }
+  },
+  {
+    "id": "misa.add-customer",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/add-customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "The invented name of the new customer."
+        },
+        "phone": {
+          "description": "A made-up phone number.",
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "Forest Honey Ltd",
+      "phone": "0900000009"
+    }
+  },
+  {
+    "id": "misa.edit-customer",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/edit-customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "A customer or supplier in the books.",
+          "x-sim-source": "objects"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "The new name."
+        },
+        "phone": {
+          "description": "A made-up phone number.",
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "customerId",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "customerId": "the id of a customer",
+      "name": "Forest Honey Ltd"
+    }
+  },
+  {
+    "id": "misa.remove-customer",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/remove-customer",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "A customer or supplier in the books.",
+          "x-sim-source": "objects"
+        }
+      },
+      "required": [
+        "customerId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "customerId": "the id of a customer"
+    }
+  },
+  {
+    "id": "misa.add-item",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/add-item",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "The name of the new item."
+        },
+        "price": {
+          "description": "The sale price, VND.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "Small vase",
+      "price": 120000
+    }
+  },
+  {
+    "id": "misa.edit-item",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/edit-item",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "An item in the books.",
+          "x-sim-source": "items"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "The new name."
+        },
+        "price": {
+          "description": "The sale price, VND.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "itemId",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "itemId": "the id of an item",
+      "name": "Small vase"
+    }
+  },
+  {
+    "id": "misa.remove-item",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/remove-item",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "An item in the books.",
+          "x-sim-source": "items"
+        }
+      },
+      "required": [
+        "itemId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "itemId": "the id of an item"
+    }
+  },
+  {
+    "id": "misa.debt",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/debt",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "A customer or supplier in the books.",
+          "x-sim-source": "objects"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000,
+          "description": "Added to what is owed, VND; below zero for a payment."
+        },
+        "side": {
+          "description": "Owed to the shop, or by it.",
+          "default": "receivable",
+          "type": "string",
+          "enum": [
+            "receivable",
+            "payable"
+          ]
+        }
+      },
+      "required": [
+        "customerId",
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "customerId": "the id of a customer",
+      "amount": 250000,
+      "side": "receivable"
+    }
+  },
+  {
+    "id": "misa.stock-move",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/stock-move",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "An item in the books.",
+          "x-sim-source": "items"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000,
+          "description": "How many came in; below zero for how many went out."
+        }
+      },
+      "required": [
+        "itemId",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "itemId": "the id of an item",
+      "quantity": 5
+    }
+  },
+  {
+    "id": "misa.connection",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/connection",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "connected": {
+          "type": "boolean",
+          "description": "False cuts the app off in AMIS, true connects it again."
+        }
+      },
+      "required": [
+        "connected"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "connected": false
+    }
+  },
+  {
+    "id": "misa.next-processing",
+    "vendor": "misa",
+    "method": "POST",
+    "path": "/_sim/misa/next-processing",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "fail",
+            "lose-callback"
+          ],
+          "description": "What happens to the next request the app sends."
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "outcome": "fail"
+    }
+  },
+  {
+    "id": "booking.book",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/book",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The guest who books.",
+          "x-sim-source": "profiles"
+        },
+        "daysAhead": {
+          "description": "Days until arrival.",
+          "default": 10,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 365
+        },
+        "nights": {
+          "description": "How many nights.",
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "daysAhead": 10,
+      "nights": 1
+    }
+  },
+  {
+    "id": "booking.change",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/change",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The reservation the guest changes.",
+          "x-sim-source": "reservations"
+        },
+        "nights": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "description": "The new number of nights."
+        }
+      },
+      "required": [
+        "reservationId",
+        "nights"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "4100200300",
+      "nights": 2
+    }
+  },
+  {
+    "id": "booking.cancel",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/cancel",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The reservation the guest cancels.",
+          "x-sim-source": "reservations"
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "4100200300"
+    }
+  },
+  {
+    "id": "booking.messages",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/messages",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The reservation the guest writes about.",
+          "x-sim-source": "reservations"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The words."
+        },
+        "topic": {
+          "description": "A special request the guest chose.",
+          "type": "string",
+          "enum": [
+            "checkin",
+            "checkout",
+            "parking",
+            "bed_type",
+            "extra_crib",
+            "extra_bed",
+            "free_text_parking"
+          ]
+        }
+      },
+      "required": [
+        "reservationId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "4100200300",
+      "text": "Does the hotel have parking?"
+    }
+  },
+  {
+    "id": "booking.flag-phishing",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/flag-phishing",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The message that is flagged.",
+          "x-sim-source": "conversations.messages"
+        }
+      },
+      "required": [
+        "messageId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "messageId": "the id of a message"
+    }
+  },
+  {
+    "id": "booking.reviews",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/reviews",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The stay that is reviewed.",
+          "x-sim-source": "reservations"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Out of ten."
+        },
+        "positive": {
+          "description": "What the guest liked. Without words the review has scores only.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "negative": {
+          "description": "What the guest did not like.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "headline": {
+          "description": "The title of the review.",
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "reservationId",
+        "score"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "4100200300",
+      "score": 9
+    }
+  },
+  {
+    "id": "booking.approve-reply",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/approve-reply",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The review whose reply is approved.",
+          "x-sim-source": "reviews"
+        }
+      },
+      "required": [
+        "reviewId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reviewId": "the id of a review with a reply"
+    }
+  },
+  {
+    "id": "booking.answer-guest",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/answer-guest",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The reservation the property writes about.",
+          "x-sim-source": "reservations"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The words."
+        }
+      },
+      "required": [
+        "reservationId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "4100200300",
+      "text": "Yes, the front desk is open all night."
+    }
+  },
+  {
+    "id": "booking.answer-review",
+    "vendor": "booking",
+    "method": "POST",
+    "path": "/_sim/booking/answer-review",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The review the property replies to.",
+          "x-sim-source": "reviews"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The reply."
+        }
+      },
+      "required": [
+        "reviewId",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reviewId": "the id of a review with words",
+      "text": "Yes, the front desk is open all night."
+    }
+  },
+  {
+    "id": "dynamics365.web-lead",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/web-lead",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Who filled in the form.",
+          "x-sim-source": "profiles"
+        },
+        "subject": {
+          "description": "What the person asks about; a sample when absent.",
+          "type": "string",
+          "maxLength": 300
+        },
+        "company": {
+          "description": "The company written in the form.",
+          "type": "string",
+          "maxLength": 300
+        },
+        "description": {
+          "description": "What the person wrote.",
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an"
+    }
+  },
+  {
+    "id": "dynamics365.lead-status",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/lead-status",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "A lead.",
+          "x-sim-source": "tables.lead"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "contacted",
+            "lost",
+            "cannot-contact",
+            "no-longer-interested",
+            "canceled"
+          ],
+          "description": "Contacted, or why the lead is disqualified."
+        }
+      },
+      "required": [
+        "leadId",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "leadId": "the id of an open lead",
+      "status": "contacted"
+    }
+  },
+  {
+    "id": "dynamics365.qualify",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/qualify",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "A lead.",
+          "x-sim-source": "tables.lead"
+        },
+        "opportunity": {
+          "description": "Also open an opportunity.",
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "leadId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "leadId": "the id of an open lead"
+    }
+  },
+  {
+    "id": "dynamics365.contact",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/contact",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "contactId": {
+          "description": "The contact to change; a new one when absent.",
+          "x-sim-source": "tables.contact",
+          "type": "string",
+          "maxLength": 64
+        },
+        "firstname": {
+          "description": "First name.",
+          "type": "string",
+          "maxLength": 50
+        },
+        "lastname": {
+          "description": "Last name; a new contact needs it.",
+          "type": "string",
+          "maxLength": 50
+        },
+        "emailaddress1": {
+          "description": "E-mail.",
+          "type": "string",
+          "maxLength": 100
+        },
+        "telephone1": {
+          "description": "Phone.",
+          "type": "string",
+          "maxLength": 50
+        },
+        "jobtitle": {
+          "description": "Job title.",
+          "type": "string",
+          "maxLength": 100
+        },
+        "accountId": {
+          "description": "The company the person works for.",
+          "x-sim-source": "tables.account",
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "lastname": "Pham",
+      "firstname": "Quynh"
+    }
+  },
+  {
+    "id": "dynamics365.account",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/account",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "description": "The account to change; a new one when absent.",
+          "x-sim-source": "tables.account",
+          "type": "string",
+          "maxLength": 64
+        },
+        "name": {
+          "description": "Company name; a new account needs it.",
+          "type": "string",
+          "maxLength": 160
+        },
+        "emailaddress1": {
+          "description": "E-mail.",
+          "type": "string",
+          "maxLength": 100
+        },
+        "telephone1": {
+          "description": "Phone.",
+          "type": "string",
+          "maxLength": 50
+        },
+        "address1_city": {
+          "description": "City.",
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "Pine Hill Woodworks"
+    }
+  },
+  {
+    "id": "dynamics365.deal",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/deal",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "opportunityId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "An opportunity.",
+          "x-sim-source": "tables.opportunity"
+        },
+        "salesstage": {
+          "description": "0 Qualify, 1 Develop, 2 Propose, 3 Close.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "estimatedvalue": {
+          "description": "Estimated value.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "closeprobability": {
+          "description": "Probability, 0 to 100.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "opportunityId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "opportunityId": "the id of an open opportunity",
+      "salesstage": 2
+    }
+  },
+  {
+    "id": "dynamics365.close",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/close",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "opportunityId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "An opportunity.",
+          "x-sim-source": "tables.opportunity"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "won",
+            "canceled",
+            "out-sold"
+          ],
+          "description": "Won, or lost as canceled or out-sold."
+        },
+        "actualvalue": {
+          "description": "The value it closed at.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "opportunityId",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "opportunityId": "the id of an open opportunity",
+      "outcome": "won"
+    }
+  },
+  {
+    "id": "dynamics365.delete",
+    "vendor": "dynamics365",
+    "method": "POST",
+    "path": "/_sim/dynamics365/delete",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "contactId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The contact to delete.",
+          "x-sim-source": "tables.contact"
+        }
+      },
+      "required": [
+        "contactId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "contactId": "the id of a contact"
+    }
+  },
+  {
+    "id": "trip.book",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/book",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The traveller who books.",
+          "x-sim-source": "profiles"
+        },
+        "roomTypeCode": {
+          "description": "The room.",
+          "default": "DLX",
+          "type": "string",
+          "enum": [
+            "DLX",
+            "TWN"
+          ]
+        },
+        "nights": {
+          "description": "How many nights, from two weeks ahead.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "rooms": {
+          "description": "How many rooms.",
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "adults": {
+          "description": "Adults per room.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "remark": {
+          "description": "What the guest asks of the hotel.",
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "roomTypeCode": "DLX",
+      "nights": 2
+    }
+  },
+  {
+    "id": "trip.change",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/change",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "description": "The booking.",
+          "x-sim-source": "bookings.tripReservationId",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "profileId": {
+          "description": "The traveller, whose newest booking is meant.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "hard": {
+          "description": "True changes the nights and so the price.",
+          "default": false,
+          "type": "boolean"
+        },
+        "nights": {
+          "description": "With hard: the new number of nights.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "remark": {
+          "description": "What the guest asks of the hotel.",
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "880000100",
+      "remark": "A high floor, please."
+    }
+  },
+  {
+    "id": "trip.cancel",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/cancel",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "description": "The booking.",
+          "x-sim-source": "bookings.tripReservationId",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "profileId": {
+          "description": "The traveller, whose newest booking is meant.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "penalty": {
+          "description": "The penalty in VND.",
+          "default": 0,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "outsidePolicy": {
+          "description": "Customer service cancels outside the policy.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "880000100"
+    }
+  },
+  {
+    "id": "trip.repeat",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/repeat",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The booking.",
+          "x-sim-source": "bookings.tripReservationId"
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "880000100"
+    }
+  },
+  {
+    "id": "trip.confirm",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/confirm",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The booking.",
+          "x-sim-source": "bookings.tripReservationId"
+        },
+        "confirmationNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The hotel's confirmation number."
+        }
+      },
+      "required": [
+        "reservationId",
+        "confirmationNo"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "the id of a waiting booking",
+      "confirmationNo": "H-1002"
+    }
+  },
+  {
+    "id": "trip.reject",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/reject",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The booking.",
+          "x-sim-source": "bookings.tripReservationId"
+        }
+      },
+      "required": [
+        "reservationId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "reservationId": "the id of a waiting booking"
+    }
+  },
+  {
+    "id": "trip.messages",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/messages",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The traveller who writes.",
+          "x-sim-source": "profiles"
+        },
+        "text": {
+          "description": "The words, at most 5 KB; a sample sentence when absent.",
+          "type": "string",
+          "maxLength": 5120
+        },
+        "reservationId": {
+          "description": "A booking the chat is about.",
+          "x-sim-source": "bookings.tripReservationId",
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "text": "We arrive around 11 in the morning. Is an early check-in possible?"
+    }
+  },
+  {
+    "id": "trip.close-chat",
+    "vendor": "trip",
+    "method": "POST",
+    "path": "/_sim/trip/close-chat",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "chatGroupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The chat.",
+          "x-sim-source": "chats.chatGroupId"
+        }
+      },
+      "required": [
+        "chatGroupId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "chatGroupId": "the id of an open chat"
+    }
+  },
+  {
+    "id": "traveloka.book",
+    "vendor": "traveloka",
+    "method": "POST",
+    "path": "/_sim/traveloka/book",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The traveller.",
+          "x-sim-source": "profiles"
+        },
+        "roomTypeCode": {
+          "description": "The room.",
+          "default": "501",
+          "type": "string",
+          "enum": [
+            "501",
+            "502"
+          ]
+        },
+        "nights": {
+          "description": "How many nights, from two weeks ahead.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "rooms": {
+          "description": "How many rooms.",
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "adults": {
+          "description": "Adults per room.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "request": {
+          "description": "What the guest asks of the hotel.",
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "roomTypeCode": "501",
+      "nights": 2
+    }
+  },
+  {
+    "id": "traveloka.change",
+    "vendor": "traveloka",
+    "method": "POST",
+    "path": "/_sim/traveloka/change",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The booking.",
+          "x-sim-source": "bookings"
+        },
+        "profileId": {
+          "description": "The traveller, whose newest booking is meant.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "nights": {
+          "description": "The new number of nights; one more when absent.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "request": {
+          "description": "What the guest asks of the hotel.",
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "bookingId": "the id of a booking",
+      "request": "A quiet room, please."
+    }
+  },
+  {
+    "id": "traveloka.cancel",
+    "vendor": "traveloka",
+    "method": "POST",
+    "path": "/_sim/traveloka/cancel",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The booking.",
+          "x-sim-source": "bookings"
+        },
+        "profileId": {
+          "description": "The traveller, whose newest booking is meant.",
+          "x-sim-source": "profiles",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false
+    },
+    "example": {
+      "bookingId": "the id of a booking"
+    }
+  },
+  {
+    "id": "traveloka.repeat",
+    "vendor": "traveloka",
+    "method": "POST",
+    "path": "/_sim/traveloka/repeat",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The booking.",
+          "x-sim-source": "bookings"
+        }
+      },
+      "required": [
+        "bookingId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "bookingId": "the id of a booking"
+    }
+  },
+  {
+    "id": "traveloka.check-availability",
+    "vendor": "traveloka",
+    "method": "POST",
+    "path": "/_sim/traveloka/check-availability",
+    "query": [
+      "shop"
+    ],
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The traveller.",
+          "x-sim-source": "profiles"
+        },
+        "roomTypeCode": {
+          "description": "The room.",
+          "default": "501",
+          "type": "string",
+          "enum": [
+            "501",
+            "502"
+          ]
+        },
+        "nights": {
+          "description": "How many nights, from two weeks ahead.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "rooms": {
+          "description": "How many rooms.",
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "adults": {
+          "description": "Adults per room.",
+          "default": 2,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "request": {
+          "description": "What the guest asks of the hotel.",
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "profileId": "p-an",
+      "roomTypeCode": "501"
+    }
+  }
+]

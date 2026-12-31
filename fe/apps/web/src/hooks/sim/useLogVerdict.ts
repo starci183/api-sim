@@ -1,14 +1,28 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import type { SimulationDelivery, SimulationLogEntry } from "@/modules/types"
+import type { LogAdvice, SimulationDelivery, SimulationLogEntry } from "@/modules/types"
 import { retriesRemaining } from "@/modules/simulation"
 import { useLogWords } from "./useLogWords"
 
-/** The words above the figures of an open line: what happened, what happens next and how often it went. */
+/** The words above the figures of an open line. */
 export interface LogVerdict {
-    readonly verdictOf: (entry: SimulationLogEntry, delivery: SimulationDelivery | undefined) => string
-    readonly triesOf: (delivery: SimulationDelivery | undefined, vendor: string) => string
+    /** How the line ended. */
+    readonly causeOf: (entry: SimulationLogEntry) => string
+    /** What happens next and how often the webhook went. */
+    readonly followUpOf: (entry: SimulationLogEntry, delivery: SimulationDelivery | undefined, vendor: string) => string
+    /** What to do about a webhook that did not arrive. */
+    readonly adviceOf: (
+        entry: SimulationLogEntry,
+        delivery: SimulationDelivery | undefined,
+        vendor: string,
+    ) => LogAdvice | null
+    /** What the list of tries does not show by itself. */
+    readonly afterTriesOf: (
+        entry: SimulationLogEntry,
+        delivery: SimulationDelivery | undefined,
+        vendor: string,
+    ) => string
 }
 
 /** The verdict of an open line. */
@@ -24,7 +38,7 @@ export const useLogVerdict = (): LogVerdict => {
         if (!words.isFailure(entry)) return t("detail.verdict.accepted")
         return t(`detail.verdict.${entry.failure ?? "status"}`, { status })
     }
-    const followUpOf = (entry: SimulationLogEntry, delivery: SimulationDelivery | undefined): string => {
+    const nextOf = (entry: SimulationLogEntry, delivery: SimulationDelivery | undefined): string => {
         if (delivery === undefined || !words.isFailure(entry)) return ""
         if (delivery.nextAttemptAt !== null) {
             return t("detail.verdict.next", { time: words.times.short(delivery.nextAttemptAt) })
@@ -41,12 +55,26 @@ export const useLogVerdict = (): LogVerdict => {
             const key = delivery.scheduleIsPublished ? "detail.triesLeft" : "detail.triesLeftGuess"
             return t(key, { sent, left, vendor })
         }
-        const count = t("detail.tries", { sent })
+        const count = t("detail.triesSent", { sent })
         return delivery.scheduleIsPublished ? count : `${count} ${t("detail.guess", { vendor })}`
     }
+    const adviceOf: LogVerdict["adviceOf"] = (entry, delivery, vendor) => {
+        if (entry.kind !== "webhook" || !words.isFailure(entry)) return null
+        if (delivery?.state === undefined || delivery.state === "delivered") return null
+        const failure = entry.failure ?? "status"
+        const names = { vendor, host: entry.target.split("/")[2] ?? entry.target }
+        return { title: t(`detail.advice.${failure}.title`, names), text: t(`detail.advice.${failure}.text`, names) }
+    }
+    const afterTriesOf: LogVerdict["afterTriesOf"] = (entry, delivery, vendor) => {
+        if (delivery?.nextAttemptAt !== null) return ""
+        const guess = delivery.scheduleIsPublished ? "" : t("detail.guess", { vendor })
+        return [nextOf(entry, delivery), guess].filter((each) => each !== "").join(" ")
+    }
     return {
-        verdictOf: (entry, delivery) =>
-            [causeOf(entry), followUpOf(entry, delivery)].filter((each) => each !== "").join(" "),
-        triesOf,
+        adviceOf,
+        afterTriesOf,
+        causeOf,
+        followUpOf: (entry, delivery, vendor) =>
+            [nextOf(entry, delivery), triesOf(delivery, vendor)].filter((each) => each !== "").join(" "),
     }
 }

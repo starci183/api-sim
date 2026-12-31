@@ -11,7 +11,7 @@ type ShopLineProps = {
 }
 
 /** The colours of a shop without a picture, ink on ground reversed, which no played person can have. */
-const SHOP_TONE = { soft: "var(--foreground)", ink: "var(--background)" } as const
+export const SHOP_TONE = { soft: "var(--foreground)", ink: "var(--background)" } as const
 
 /** The shop on screen, by its picture and its name. */
 export const ShopLine = (props: ShopLineProps): ReactElement => {

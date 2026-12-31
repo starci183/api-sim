@@ -30,7 +30,7 @@ export const readTripPreview = async (): Promise<PreviewFilling> => ({
     vendor: "trip",
     screens: null,
     // the quick calls are made for the played guest; the open booking holds the jobs the app has no button for
-    desk: { jobs: [], skin: "phone", usesPlayed: true },
+    desk: { skin: "phone", usesPlayed: true },
     quick: await quickOf(),
     calls: await callsOf(),
 })

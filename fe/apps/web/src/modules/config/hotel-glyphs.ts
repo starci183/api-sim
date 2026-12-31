@@ -25,6 +25,7 @@ export const HOTEL_GLYPHS = {
     checked: "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8 12.5l3 3 5.5-6",
     unchecked: "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z",
     accepted: "M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17ZM8 12.5l2.8 2.8L16.5 9",
+    star: "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.9l-5.3 2.8 1-5.9-4.3-4.1 5.9-.9Z",
 } as const
 
 /** The name of one glyph. */

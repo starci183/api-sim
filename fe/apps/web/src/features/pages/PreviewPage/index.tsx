@@ -5,7 +5,6 @@ import type { ReactElement } from "react"
 import { BankPhone } from "@/components/blocks/BankPhone"
 import { DemoStories } from "@/components/blocks/DemoStories"
 import { DeskStage } from "@/components/blocks/DeskStage"
-import { VendorDesk } from "@/components/blocks/VendorDesk"
 import { FacebookPagePhone } from "@/components/blocks/FacebookPagePhone"
 import { GooglePlacePhone } from "@/components/blocks/GooglePlacePhone"
 import { InstagramPhone } from "@/components/blocks/InstagramPhone"
@@ -60,7 +59,7 @@ const STORY_PHONES: Readonly<Record<PreviewScreenId, ReactElement>> = {
     haravan: <DeskStage vendor="haravan" isInPhone />,
     sapo: <DeskStage vendor="sapo" isInPhone />,
     agoda: <DeskStage vendor="agoda" usesPlayed isInPhone />,
-    expedia: <VendorDesk vendor="expedia" />,
+    expedia: <DeskStage vendor="expedia" usesPlayed isInPhone />,
     misa: <DeskStage vendor="misa" isInPhone />,
     trip: <DeskStage vendor="trip" usesPlayed isInPhone />,
     traveloka: <DeskStage vendor="traveloka" usesPlayed isInPhone />,

@@ -1,7 +1,7 @@
 "use client"
 
 import type { VendorId } from "@/modules/config"
-import type { Shop, ShopPlaceChange } from "@/modules/types"
+import type { Shop, ShopPlaceChange, SimulationProblem } from "@/modules/types"
 import { banksWith, profileValueToSend, type SetupTarget, type SetupValues } from "@/modules/setup"
 import { useShopCommands } from "./useShopCommands"
 import { useVendorSettings } from "./useVendorSettings"
@@ -9,10 +9,17 @@ import { useVendorSettings } from "./useVendorSettings"
 /** The writes of a tab; each says whether it was saved. */
 export interface SetupWrite {
     readonly isPending: boolean
-    readonly save: (target: SetupTarget, values: SetupValues) => Promise<boolean>
+    readonly save: (
+        target: SetupTarget,
+        values: SetupValues,
+        refused?: (problem: SimulationProblem) => void,
+    ) => Promise<boolean>
     readonly setting: (key: string, value: string) => Promise<boolean>
     /** One value of the shop's account at the vendor. */
-    readonly declared: (change: ShopPlaceChange, refused?: (message: string) => void) => Promise<boolean>
+    readonly declared: (
+        change: ShopPlaceChange,
+        refused?: (problem: SimulationProblem) => void,
+    ) => Promise<boolean>
     readonly removeBank: (id: string) => Promise<boolean>
 }
 
@@ -33,11 +40,11 @@ export const useSetupWrite = (vendor: VendorId, shop: Shop | undefined): SetupWr
             shop === undefined
                 ? Promise.resolve(false)
                 : commands.change(shop.id, { bankAccounts: banksWith(shop, id, null) }),
-        save: (target, values) => {
+        save: (target, values, refused) => {
             if (target.kind === "shown")
-                return declared({ [target.field]: profileValueToSend(target.field, values.value) })
-            if (target.kind === "field") return declared({ fields: { [target.field.key]: values.value.trim() } })
-            if (target.kind === "webhook") return settings.save({ webhookUrl: values.value.trim() })
+                return declared({ [target.field]: profileValueToSend(target.field, values.value) }, refused)
+            if (target.kind === "field") return declared({ fields: { [target.field.key]: values.value.trim() } }, refused)
+            if (target.kind === "webhook") return settings.save({ webhookUrl: values.value.trim() }, refused)
             if (target.kind === "setting") return setting(target.field.key, values.value)
             if (shop === undefined) return Promise.resolve(false)
             const holder = values.holder.trim()

@@ -1,0 +1,46 @@
+{
+  "shared": {
+    "path": "/logs",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "name": {
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      },
+      {
+        "click": "[role=option]:has-text('Thêm cửa hàng')",
+        "settle": 1000
+      }
+    ]
+  },
+  "refused": {
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      },
+      {
+        "click": "[role=option]:has-text('Thêm cửa hàng')",
+        "settle": 1000
+      },
+      {
+        "click": "[role=dialog] button[type=submit]",
+        "settle": 800
+      }
+    ]
+  },
+  "rename/name": {
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      },
+      {
+        "click": "[role=option]:has-text('Đổi tên')",
+        "settle": 1000
+      }
+    ]
+  }
+}

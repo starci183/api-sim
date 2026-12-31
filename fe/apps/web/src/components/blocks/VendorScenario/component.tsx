@@ -1,4 +1,4 @@
-import { Alert, RadioGroup, Select, Stack, Tabs, Text } from "@starci/grammar/common"
+import { Alert, Cluster, RadioGroup, Select, Stack, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import type { DataSlot, SlotLabels, WorkbenchChoice } from "@/modules/types"
@@ -49,6 +49,11 @@ export interface VendorScenarioView {
     readonly isFolded: boolean
     /** The scenarios do not fit on a line: the field that stays carries its name. */
     readonly isNarrow: boolean
+    /**
+     * A preview draws the two apart: `field` is the name beside one closed field, for the head of the page, with what was
+     * said once; `warning` is what the chosen scenario does now. Both together where it is left out.
+     */
+    readonly part: "field" | "warning" | undefined
 }
 
 /** What the block reports. */
@@ -105,6 +110,23 @@ const Warning = ({ warning, props, on }: WarningProps): ReactElement => (
 
 type ChooserProps = VendorScenarioBaseProps & { readonly mode: string; readonly isLoading: boolean }
 
+/** The name beside one closed field, as the head of a page holds it. */
+const HeadField = ({ mode, isLoading, props, on }: ChooserProps): ReactElement => (
+    <Cluster gap="inline" justify="between">
+        <Text role="caption" tone="muted">
+            {props.words.label}
+        </Text>
+        <Select
+            label={props.words.label}
+            isLabelHidden
+            options={props.modes}
+            value={mode}
+            isLoading={isLoading}
+            onValueChange={(next) => (next === null ? undefined : on.mode(next))}
+        />
+    </Cluster>
+)
+
 const Chooser = ({ mode, isLoading, props, on }: ChooserProps): ReactElement =>
     props.isFolded ? (
         <Select
@@ -133,25 +155,41 @@ const Chooser = ({ mode, isLoading, props, on }: ChooserProps): ReactElement =>
         </Stack>
     )
 
+const Current = ({ props, on }: VendorScenarioBaseProps): ReactElement => (
+    <SlotView
+        slot={props.current}
+        placeholder={PLACEHOLDER}
+        labels={props.labels}
+        onRetry={on.retry}
+        render={(current, isLoading) => {
+            const Field = props.part === "field" ? HeadField : Chooser
+            return (
+                <Stack gap="row">
+                    {props.part === "warning" ? null : (
+                        <Field mode={current.mode} isLoading={isLoading} props={props} on={on} />
+                    )}
+                    {props.part === "field" || current.warning === null ? null : (
+                        <Warning warning={current.warning} props={props} on={on} />
+                    )}
+                </Stack>
+            )
+        }}
+    />
+)
+
 const VendorScenarioView = ({ props, on }: VendorScenarioBaseProps): ReactElement => (
     <Stack gap="row">
-        <SlotView
-            slot={props.current}
-            placeholder={PLACEHOLDER}
-            labels={props.labels}
-            onRetry={on.retry}
-            render={(current, isLoading) => (
-                <Stack gap="row">
-                    <Chooser mode={current.mode} isLoading={isLoading} props={props} on={on} />
-                    {current.warning === null ? null : <Warning warning={current.warning} props={props} on={on} />}
-                </Stack>
-            )}
-        />
-        {props.notice === null ? null : (
+        <Current props={props} on={on} />
+        {props.notice === null || props.part === "warning" ? null : (
             <Alert tone={props.notice.tone} title={props.notice.title} description={props.notice.description} />
         )}
     </Stack>
 )
 
 /** How the simulated vendor behaves now, and what that does to the app under test. */
-export const VendorScenarioBase = (props: VendorScenarioBaseProps): ReactElement => <VendorScenarioView {...props} />
+export const VendorScenarioBase = (props: VendorScenarioBaseProps): ReactElement | null => {
+    // the warning alone takes no room while the vendor behaves as usual
+    const { current, part } = props.props
+    if (part === "warning" && !("items" in current && Boolean(current.items?.warning))) return null
+    return <VendorScenarioView {...props} />
+}

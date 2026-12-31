@@ -1,0 +1,331 @@
+{
+  "id": "booking",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Booking.com",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo"
+    ],
+    "fields": [
+      {
+        "key": "propertyId",
+        "pattern": "^\\d{5,10}$",
+        "refusal": "The property id is 5 to 10 digits.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59663",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "clientId": "sim_bk_sample",
+      "clientSecret": "sample-clientsecret",
+      "notificationAuth": "oauth",
+      "tokenUrl": "",
+      "notificationClientId": "sim_bkn_sample",
+      "notificationClientSecret": "sample-notificationclientsecret",
+      "strictAck": "false"
+    }
+  },
+  "fields": [
+    {
+      "key": "clientId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_bk_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "clientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_bks_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "notificationAuth",
+      "kind": "choice",
+      "choices": [
+        "oauth",
+        "basic"
+      ],
+      "initial": "oauth"
+    },
+    {
+      "key": "tokenUrl",
+      "kind": "text",
+      "initial": ""
+    },
+    {
+      "key": "notificationClientId",
+      "kind": "text",
+      "initial": {
+        "prefix": "sim_bkn_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "notificationClientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_bkh_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "strictAck",
+      "kind": "toggle",
+      "initial": "false"
+    }
+  ],
+  "state": {
+    "propertyId": 1656980,
+    "propertyName": "Sample Shop",
+    "reservations": [
+      {
+        "id": "4100200298",
+        "title": "Tran Van Binh, 4100200298",
+        "profileId": "p-binh",
+        "createdAt": "2026-12-11T03:11:23.045Z",
+        "changedAt": "2026-12-11T03:11:23.045Z",
+        "status": "new",
+        "ackPending": null,
+        "pendingSince": "2026-12-11T03:11:23.045Z",
+        "responseToken": "cfe3540b",
+        "isFallbackSent": false,
+        "guest": {
+          "givenName": "Van Binh",
+          "surname": "Tran",
+          "email": "p-binh.66c8ce@guest.example.test",
+          "countryCode": "VN"
+        },
+        "room": {
+          "roomReservationId": "5100200298",
+          "typeCode": 165698001,
+          "name": "Family room, garden view",
+          "arrival": "2026-12-16",
+          "departure": "2026-12-18",
+          "guests": 2,
+          "ratePlan": 900001,
+          "nightly": 90000000
+        }
+      },
+      {
+        "id": "4100200299",
+        "title": "Le Minh Chi, 4100200299",
+        "profileId": "p-chi",
+        "createdAt": "2026-12-19T03:11:23.045Z",
+        "changedAt": "2026-12-19T03:11:23.045Z",
+        "status": "new",
+        "ackPending": null,
+        "pendingSince": "2026-12-19T03:11:23.045Z",
+        "responseToken": "66070bd4",
+        "isFallbackSent": false,
+        "guest": {
+          "givenName": "Minh Chi",
+          "surname": "Le",
+          "email": "p-chi.d50b20@guest.example.test",
+          "countryCode": "VN"
+        },
+        "room": {
+          "roomReservationId": "5100200299",
+          "typeCode": 165698001,
+          "name": "Double room, river view",
+          "arrival": "2026-12-27",
+          "departure": "2026-12-28",
+          "guests": 2,
+          "ratePlan": 900001,
+          "nightly": 90000000
+        }
+      },
+      {
+        "id": "4100200300",
+        "title": "Nguyen Thi An, 4100200300",
+        "profileId": "p-an",
+        "createdAt": "2026-12-31T03:01:23.045Z",
+        "changedAt": "2026-12-31T03:01:23.045Z",
+        "status": "new",
+        "ackPending": "new",
+        "pendingSince": "2026-12-31T03:01:23.045Z",
+        "responseToken": "567c3c7e",
+        "isFallbackSent": false,
+        "guest": {
+          "givenName": "Thi An",
+          "surname": "Nguyen",
+          "email": "p-an.3a2914@guest.example.test",
+          "countryCode": "VN"
+        },
+        "room": {
+          "roomReservationId": "5100200300",
+          "typeCode": 165698001,
+          "name": "Double room, river view",
+          "arrival": "2027-01-10",
+          "departure": "2027-01-11",
+          "guests": 2,
+          "ratePlan": 900001,
+          "nightly": 90000000
+        }
+      },
+      {
+        "id": "4100200301",
+        "title": "Le Minh Chi, 4100200301",
+        "profileId": "p-chi",
+        "createdAt": "2026-12-31T03:11:23.173Z",
+        "changedAt": "2026-12-31T03:11:23.173Z",
+        "status": "new",
+        "ackPending": "new",
+        "pendingSince": "2026-12-31T03:11:23.173Z",
+        "responseToken": "26d052fa",
+        "isFallbackSent": false,
+        "guest": {
+          "givenName": "Minh Chi",
+          "surname": "Le",
+          "email": "p-chi.d50b20@guest.example.test",
+          "countryCode": "VN"
+        },
+        "room": {
+          "roomReservationId": "5100200301",
+          "typeCode": 165698001,
+          "name": "Double room, river view",
+          "arrival": "2027-01-04",
+          "departure": "2027-01-06",
+          "guests": 2,
+          "ratePlan": 900001,
+          "nightly": 90000000
+        }
+      },
+      {
+        "id": "4100200302",
+        "title": "Pham Quoc Dung, 4100200302",
+        "profileId": "p-dung",
+        "createdAt": "2026-12-31T03:11:23.181Z",
+        "changedAt": "2026-12-31T03:11:23.181Z",
+        "status": "new",
+        "ackPending": "new",
+        "pendingSince": "2026-12-31T03:11:23.181Z",
+        "responseToken": "c8f2704a",
+        "isFallbackSent": false,
+        "guest": {
+          "givenName": "Quoc Dung",
+          "surname": "Pham",
+          "email": "p-dung.b894e6@guest.example.test",
+          "countryCode": "VN"
+        },
+        "room": {
+          "roomReservationId": "5100200302",
+          "typeCode": 165698001,
+          "name": "Double room, river view",
+          "arrival": "2026-12-31",
+          "departure": "2027-01-01",
+          "guests": 2,
+          "ratePlan": 900001,
+          "nightly": 90000000
+        }
+      }
+    ],
+    "conversations": [
+      {
+        "id": "d387dd61-5920-497f-8380-57d47628bd5a",
+        "reservationId": "4100200298",
+        "profileId": "p-binh",
+        "guestId": "16b6364e-2faf-4d0e-81ff-5428e374fb03",
+        "propertyParticipantId": "ce245041-b01b-4435-81d0-8eebe4891d7c",
+        "messages": []
+      },
+      {
+        "id": "73540ed6-bc42-4c15-824f-484711cae7f1",
+        "reservationId": "4100200299",
+        "profileId": "p-chi",
+        "guestId": "742d65a1-6741-434a-8340-6e6f36460e2e",
+        "propertyParticipantId": "ce245041-b01b-4435-81d0-8eebe4891d7c",
+        "messages": []
+      },
+      {
+        "id": "355b6615-e626-4178-835a-da099baee939",
+        "reservationId": "4100200300",
+        "profileId": "p-an",
+        "guestId": "61b3c7a1-8fa3-419a-8eb0-411df2b0495c",
+        "propertyParticipantId": "ce245041-b01b-4435-81d0-8eebe4891d7c",
+        "messages": [
+          {
+            "id": "7affe406-7c56-4916-89f2-c9a5f7215465",
+            "from": "guest",
+            "type": "free_text",
+            "text": "We arrive late. Can we check in at 1 in the morning?",
+            "at": "2026-12-31T03:06:23.045Z",
+            "isRedacted": false,
+            "topic": null,
+            "isQueued": true,
+            "deliveryId": null
+          }
+        ]
+      },
+      {
+        "id": "fd102afd-8b94-4e0a-8af0-a58d2cc7822f",
+        "reservationId": "4100200301",
+        "profileId": "p-chi",
+        "guestId": "742d65a1-6741-434a-8340-6e6f36460e2e",
+        "propertyParticipantId": "ce245041-b01b-4435-81d0-8eebe4891d7c",
+        "messages": []
+      },
+      {
+        "id": "ab261938-7a35-4cd9-8e46-60f478445f21",
+        "reservationId": "4100200302",
+        "profileId": "p-dung",
+        "guestId": "f3ef9ed8-a418-4ec2-8dba-70acb5d2274d",
+        "propertyParticipantId": "ce245041-b01b-4435-81d0-8eebe4891d7c",
+        "messages": []
+      }
+    ],
+    "reviews": [
+      {
+        "id": "simd3984182",
+        "reservationId": "4100200298",
+        "profileId": "p-binh",
+        "title": "Tran Van Binh, 8/10",
+        "createdAt": "2026-12-30T03:11:23.045Z",
+        "changedAt": "2026-12-30T03:11:23.045Z",
+        "score": 8,
+        "content": {
+          "language": "vi",
+          "headline": "Quiet, close to the river",
+          "positive": "The night staff were kind.",
+          "negative": "The shower is a little weak."
+        },
+        "reply": null
+      },
+      {
+        "id": "simfd8b4ac3",
+        "reservationId": "4100200299",
+        "profileId": "p-chi",
+        "title": "Le Minh Chi, 9/10",
+        "createdAt": "2026-12-30T03:11:23.045Z",
+        "changedAt": "2026-12-30T03:11:23.045Z",
+        "score": 9,
+        "content": null,
+        "reply": null
+      }
+    ],
+    "tokens": [],
+    "tokenCalls": []
+  },
+  "deliveries": []
+}

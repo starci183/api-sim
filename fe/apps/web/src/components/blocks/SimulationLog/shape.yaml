@@ -1,38 +1,166 @@
-title: Logs
+title: Log
 area: logs
 at: /logs
-purpose: Developers filter logs, inspect the outcome, request, signature and response, and resend webhooks.
+purpose: A developer whose test went wrong finds the call or webhook that failed, reads what to do about it, and sends it again once the app is mended.
 parts:
+  page-name:
+    title: Name of the page on a phone
+    shows: Log, where the list stands alone
+    component: PaneHeader
+    pick: none
+    why: The bar of a phone does not name the page
   filters:
-    title: Filter bar
-    actions: [Select type, Search destination, Choose vendor, Errors only]
+    title: Search and the filter button
+    shows: A search by address, and one button that says how many filters are on
+    actions: [Search an address, Open the filters]
+    component: SearchField
+    pick: none
+    why: Tabs of kind do not fit the width of the list, and few visits narrow it, so only the search stands open
+  jobs:
+    title: Jobs
+    shows: What happened in words with the vendor's logo and the time; what failed and was not mended stands first, the rest under it, the newest first
+    actions: [Open a job, Load older ones]
+    component: ListBox
+    pick: list-table.choose.role:pick
+    not: A table gives every line the same weight and spends its width on addresses, while nobody holds two lines against each other
+  job-head:
+    title: Name of the open job
+    shows: For a failure why it did not arrive, then the vendor and the job; else the job, the vendor and when. A webhook can be sent again from here
+    actions: [Send again, Back to the list on a phone]
+    component: PaneHeader
+    pick: none
+    why: The heading of the raised pane, with the vendor's logo beside it
+  advice:
+    title: What to do about it
+    shows: Where the app or its address is likely at fault, and the step that mends it
+    component: Alert
+    pick: toast-alert.choose.owner:verdict
+  tries:
+    title: Tries
+    shows: How many went, each with its time and answer, the one still to come with what is left of the schedule, and where none is left or a later one arrived, that
+    component: Timeline
+    pick: list-table.choose.role:timeline
+  facts:
+    title: Where it went
+    shows: The result of what went well, the address, how the vendor behaved, and the time taken where there are no tries
+    component: DescriptionList
+    pick: none
+    why: A few named values read once, beside the tries where there are any
+  content:
+    title: What was sent and answered
+    shows: The headers and the body of the request, the text that was signed, and the answer
+    actions: [Choose a side, Copy]
     component: Tabs
-    pick: tabs.choose.role:filter
-  lines:
-    title: Log table
-    actions: [Open row, Clear filters]
-    component: DataTable
-    pick: list-table.choose.role:table
-  empty:
-    title: No entries yet
-    actions: [Choose vendor]
+    pick: tabs.choose.role:panels
+  no-match:
+    title: No job fits the filters
+    actions: [Clear the filters]
+    component: EmptyNotice
+    pick: empty-state.choose.cause:filtered
+  first:
+    title: Nothing was logged yet
+    shows: What fills the log
+    actions: [Choose a vendor]
     component: EmptyNotice
     pick: empty-state.choose.cause:first-run
-  detail:
-    title: Entry details
-    actions: [Resend now, Close, Copy]
-    component: Drawer
-    pick: dialog-drawer.choose.role:long
+  unread:
+    title: The log could not be read
+    shows: That api-sim did not answer
+    actions: [Retry]
+    component: EmptyNotice
+    pick: empty-state.choose.cause:failed
+  gone:
+    title: The line is no longer kept
+    shows: That the server dropped the line the address names
+    component: EmptyNotice
+    pick: empty-state.choose.cause:failed
 shapes:
-  all:
-    title: All vendors
-    has: [filters, lines]
+  broken:
+    title: A webhook that failed is open
+    has: [filters, jobs, job-head, advice, tries, facts, content]
+    leads: advice
+    widths: [1440]
+    covers:
+      - A webhook whose tries are used up
+      - A failed call of the app
+      - Another side of the content chosen
+      - Older jobs to load
+      - Sending again
+      - The first read, as bones
     loading: true
-  open:
-    title: One entry open
-    has: [filters, lines, detail]
+  unread:
+    title: The log could not be read
+    has: [unread]
+    leads: unread
+  delivered:
+    title: A webhook that arrived is open, with a long message and answer
+    has: [filters, jobs, job-head, tries, facts, content]
+    leads: tries
+    widths: [1440]
+  fine:
+    title: A call of the app is open, request and answer
+    has: [filters, jobs, job-head, facts, content]
+    leads: facts
+    widths: [1440]
+    covers:
+      - A long message and a long answer
+      - An act of the reader
+      - The same job on a phone
+  list-on-phone:
+    title: On a phone, the jobs alone
+    has: [page-name, filters, jobs]
+    leads: jobs
+    widths: [390]
+  failed-on-phone:
+    title: On a phone, a failed job alone
+    has: [job-head, advice, tries, facts, content]
+    leads: advice
+    widths: [390]
+    covers:
+      - A delivered webhook on a phone, with the button to send it again
+  gone:
+    title: The address names a line that is gone
+    has: [filters, jobs, gone]
+    leads: gone
+    widths: [1440]
+  gone-on-phone:
+    title: On a phone, the line that is gone
+    has: [gone]
+    leads: gone
+    widths: [390]
+  no-match:
+    title: Filters with no match
+    has: [filters, no-match]
+    leads: no-match
   empty:
-    title: No entries
-    has: [empty]
-considered: []
+    title: First visit
+    has: [first]
+    leads: first
+views:
+  filters:
+    kind: overlay
+    title: Filters of the log
+    purpose: A developer narrows the jobs to one kind, one vendor or the failed ones.
+    parts:
+      filter-panel:
+        title: Filters in a popover
+        shows: The kind, the vendor with its logo, and the failed ones only; once one is on, a way to clear them
+        actions: [Choose a kind, Choose a vendor, Keep the failed ones, Clear the filters]
+        component: Popover
+        pick: none
+        why: Three filters that few visits need, opened from one button
+    shapes:
+      open:
+        title: The filters open
+        has: [filter-panel]
+        leads: filter-panel
+        covers: [One vendor chosen, Only the failed ones kept, A way to clear while a filter is on]
+    considered: []
+considered:
+  - option: A wide table of all lines with a side sheet for the open one
+    chosen: false
+    why: Three tries of one webhook were three rows of the same weight, addresses took the room of words, and the sheet hid the list it came from
+  - option: Strictly by time, with the failed ones only coloured
+    chosen: false
+    why: After a test the failed job is what the reader comes for, and it sinks under the calls that follow it; the time still stands on every row
 review: null

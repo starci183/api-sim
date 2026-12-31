@@ -1,0 +1,235 @@
+{
+  "shared": {
+    "path": "/sepay/preview",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "home": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "scan": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=scan] >> nth=0",
+        "settle": 800
+      }
+    ]
+  },
+  "receivers": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=send] >> nth=0",
+        "settle": 800
+      }
+    ]
+  },
+  "receiver": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=send] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[data-stage=receivers] button >> nth=1",
+        "settle": 800
+      }
+    ]
+  },
+  "form": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=scan] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[data-stage=scan] button >> nth=-1",
+        "settle": 1000
+      }
+    ]
+  },
+  "short-balance": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=scan] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[data-stage=scan] button >> nth=-1",
+        "settle": 1000
+      },
+      {
+        "type": "999999999999",
+        "into": "[data-stage=form] input >> nth=0"
+      }
+    ]
+  },
+  "long-memo": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=scan] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[data-stage=scan] button >> nth=-1",
+        "settle": 1000
+      },
+      {
+        "type": "DH1003 thanh toan phan con lai cua don dat hang gom nhieu mon va phi giao hang",
+        "into": "[data-stage=form] input >> nth=-1"
+      }
+    ]
+  },
+  "confirm": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=scan] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[data-stage=scan] button >> nth=-1",
+        "settle": 1000
+      },
+      {
+        "click": "[data-stage=form] button >> nth=-1",
+        "settle": 1000
+      }
+    ]
+  },
+  "receipt": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=scan] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[data-stage=scan] button >> nth=-1",
+        "settle": 1000
+      },
+      {
+        "click": "[data-stage=form] button >> nth=-1",
+        "settle": 1000
+      },
+      {
+        "click": "[data-stage=confirm] button >> nth=-1",
+        "settle": 1500
+      }
+    ],
+    "mock": {
+      "POST /_sim/sepay/transfers": {
+        "deliveryIds": [
+          "d-1004"
+        ],
+        "result": {
+          "id": 1004,
+          "reference": "SIM0000000004"
+        }
+      }
+    }
+  },
+  "history": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=history] >> nth=0",
+        "settle": 800
+      }
+    ]
+  },
+  "detail": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "[data-stage=home] [data-act=history] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[data-stage=history] li button >> nth=0",
+        "settle": 800
+      }
+    ]
+  }
+}

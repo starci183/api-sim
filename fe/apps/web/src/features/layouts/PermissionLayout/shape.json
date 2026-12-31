@@ -1,0 +1,11 @@
+{
+  "framed": {
+    "path": "/google/consent?request=yeu-cau-mau",
+    "actions": [
+      {
+        "eval": "document.querySelector('[data-gallery-slot]').textContent = 'Nội dung của trang'",
+        "settle": 500
+      }
+    ]
+  }
+}

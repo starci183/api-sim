@@ -23,6 +23,34 @@
     max-width: 100%;
 }
 
+/*
+ * In a column of a page that scrolls the phone is as wide as the column, and no taller than the window leaves under the
+ * page's head. Its own line over it holds the button that enlarges it, so the stage's button shows only while enlarged.
+ */
+.site-stage[data-fit="screen"]:not([data-zoomed]) {
+    flex: none;
+    width: min(
+        100%,
+        var(--site-phone-width),
+        calc((100dvh - 13rem) * tan(atan2(var(--site-phone-width), var(--site-phone-height))))
+    );
+    min-width: min(100%, 20rem);
+    margin-inline: auto;
+}
+
+.site-stage[data-fit="screen"]:not([data-zoomed]) .site-stage__room {
+    place-items: start center;
+    container-type: inline-size;
+}
+
+.site-stage[data-fit="screen"]:not([data-zoomed]) .site-stage__place {
+    --site-scale: min(1, var(--site-by-width));
+}
+
+.site-stage[data-fit="screen"]:not([data-zoomed]) .site-stage__tools {
+    display: none;
+}
+
 .site-stage__room {
     display: grid;
     place-items: center;
@@ -34,6 +62,11 @@
 .site-stage[data-fit="width"] .site-stage__room {
     place-items: start center;
     container-type: inline-size;
+}
+
+/* Under a heading of its own the phone hangs from it. */
+.site-stage[data-place="top"] .site-stage__room {
+    place-items: start center;
 }
 
 /* The tangent of the angle between two lengths is their ratio as a plain number, which a scale needs. */
@@ -71,6 +104,11 @@
 .site-stage__stories,
 .site-stage__beside {
     display: none;
+}
+
+/* The pane that scrolls fades its edges with a mask, and a mask cuts even what is fixed inside it: no fade while enlarged. */
+.site .scroll-shadow:has(.site-stage[data-zoomed]) {
+    mask-image: none;
 }
 
 /* The phone over the whole window: it may grow past its own size. The stories stand before it and what the app received after it. */
@@ -186,16 +224,6 @@
     }
 }
 
-/* The choice of side shares its line with the zoom button of the phone under it. */
-.site-stage-bar {
-    display: flex;
-    justify-content: center;
-}
-
-.site-stage-bar + .site-stage:not([data-zoomed]) .site-stage__tools {
-    top: -52px;
-}
-
 .site-stage[data-frame="window"] {
     --site-phone-width: 1024px;
     --site-phone-height: 720px;
@@ -215,6 +243,29 @@
 
 .site-stage[data-frame="window"][data-zoomed] .site-stage__place {
     --site-scale: min(1, var(--site-by-width), var(--site-by-height));
+}
+
+/*
+ * A browser window fills the height its pane has left: it keeps its width of 1024, is scaled by the width (and by no less
+ * than a window 560 high asks), and is laid out as tall as the room, so nothing floats over dead ground under it.
+ */
+.site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="window"]) .site-stage__place {
+    --site-scale: min(1, var(--site-by-width), tan(atan2(100cqh, 560px)));
+
+    height: 100cqh;
+}
+
+.site-stage[data-frame="window"]:has(.site-desk-shape[data-shape="window"]) .site-stage__phone {
+    height: calc(100cqh / var(--site-scale));
+}
+
+/* The choice of window or phone stands on one line with the button that enlarges what is under it. */
+.site-desk-bar {
+    display: flex;
+}
+
+.site-desk-bar + .site-stage:not([data-zoomed]) .site-stage__tools {
+    top: -52px;
 }
 
 /*
@@ -582,86 +633,7 @@
     fill: #fff;
 }
 
-/* The desk of a vendor without a phone: the vendor's colour on its head alone. */
-.site-desk {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-    min-height: 0;
-}
-
-.site-desk__head {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border-radius: 16px;
-    color: #fff;
-}
-
-/* The one line of a vendor with a desk: the colour of its head. */
-.site-desk[data-vendor="dynamics365"] .site-desk__head {
-    background: #002050;
-}
-
-.site-desk[data-vendor="expedia"] .site-desk__head {
-    background: #1f2a44;
-}
-
-.site-desk[data-vendor="misa"] .site-desk__head {
-    background: #0f573f;
-}
-
-.site-desk__mark {
-    flex: none;
-    padding: 8px 8px 4px;
-    border-radius: 8px;
-    background: #fff;
-}
-
-/* The ground of the mark is white in the dark theme too, and a glyph names the text colour of the page. */
-.site-desk__mark svg {
-    color: #1a1a1a;
-}
-
-.site-desk__names,
-.site-desk__row {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.site-desk__title {
-    font-weight: 600;
-}
-
-.site-desk__organization {
-    font-size: 13px;
-    overflow-wrap: anywhere;
-    opacity: 0.85;
-}
-
-.site-desk__body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-}
-
-.site-desk__row {
-    text-align: start;
-}
-
-.site-desk__detail {
-    font-size: 13px;
-    font-weight: 400;
-    opacity: 0.65;
-}
-
-/* A row that has just come in, on the shared desk and on every vendor's look of it: a ground that fades. */
-.site-desk__row[data-enter="true"],
+/* A row that has just come in, on every vendor's look of a desk: a ground that fades. */
 .site-desk-shape [data-enter="true"] {
     animation: site-desk-enter 1.5s ease-in;
 }
@@ -675,7 +647,6 @@
 
 /* With reduced motion the ground stands still for as long as the row counts as new. */
 @media (prefers-reduced-motion: reduce) {
-    .site-desk__row[data-enter="true"],
     .site-desk-shape [data-enter="true"] {
         background-color: #ffefc2;
         animation: none;
@@ -2879,7 +2850,7 @@
 .site-sk-form__note {
     color: #6b7280;
 }
-.site-sk-form__send {
+.site-sk-form .site-sk-form__send {
     min-height: 44px;
     border: 0;
     border-radius: 8px;

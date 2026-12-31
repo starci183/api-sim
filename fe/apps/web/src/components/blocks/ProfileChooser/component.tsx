@@ -2,13 +2,12 @@ import {
     Alert,
     AlertDialog,
     Button,
-    Cluster,
     EmptyNotice,
     Page,
     Pane,
     PaneGrid,
+    PaneHeader,
     PaneSection,
-    PinnedActionBar,
     Section,
     Stack,
     Text,
@@ -23,6 +22,7 @@ import {
     type ProfileDialogWords,
 } from "@/components/composites/ProfileDialog"
 import { SlotView } from "@/components/composites/SlotView"
+import { VendorColumn } from "@/components/frames/VendorColumn"
 import type { DataSlot, SlotLabels } from "@/modules/types"
 
 /** One person as the list shows them. */
@@ -46,10 +46,12 @@ export interface ProfileChooserWords extends ProfileDialogWords {
     readonly intro: string
     readonly create: string
     readonly chooseFirst: string
-    readonly title: string
+    /** Over the person in use. */
+    readonly currentTitle: string
+    /** Over everybody else. */
+    readonly othersTitle: string
     readonly shared: string
     readonly choose: string
-    readonly current: string
     readonly edit: string
     readonly remove: string
     readonly lastOne: string
@@ -72,7 +74,7 @@ export interface ProfileChooserView {
     readonly isRemoving: boolean
     readonly isPending: boolean
     readonly problem: string
-    /** On a phone the row's command stands under its text and the page's command at the lower end. */
+    /** On a phone a row's email and phone stand on two lines. */
     readonly isPhone: boolean
 }
 
@@ -103,7 +105,7 @@ const PLACEHOLDER: ReadonlyArray<ChooserProfile> = ["1", "2", "3", "4", "5"].map
     phone: id,
     soft: "var(--color-blue-100)",
     ink: "var(--color-blue-800)",
-    isCurrent: false,
+    isCurrent: id === "1",
     menuLabel: id,
 }))
 
@@ -111,35 +113,26 @@ const PLACEHOLDER: ReadonlyArray<ChooserProfile> = ["1", "2", "3", "4", "5"].map
 const detailOf = (email: string, phone: string, isPhone: boolean): ListRowData["description"] =>
     isPhone ? (
         <Stack gap="identity">
-            <Text tone="muted">{email}</Text>
-            <Text tone="muted">{phone}</Text>
+            <Text role="caption" tone="muted">
+                {email}
+            </Text>
+            <Text role="caption" tone="muted">
+                {phone}
+            </Text>
         </Stack>
     ) : (
         `${email} · ${phone}`
     )
 
-/** The row's command: at the row's end on a wide screen, under the row's text on a phone. */
-const chooseOf = (label: string, choose: () => void, isPhone: boolean): Pick<ListRowData, "action" | "detail"> =>
-    isPhone
-        ? {
-              detail: (
-                  <Cluster gap="inline">
-                      <Button variant="border" onPress={choose}>
-                          {label}
-                      </Button>
-                  </Cluster>
-              ),
-          }
-        : { action: { label, press: choose, variant: "border" } }
-
+/** One person as a row. The row of the person in use is marked and has no command of its own. */
 const rowOf = ({ props, on }: ProfileChooserBaseProps, profile: ChooserProfile, isOnly: boolean): ListRowData => ({
     id: profile.id,
     title: profile.name,
     description: detailOf(profile.email, profile.phone, props.isPhone),
     leading: { avatar: { name: profile.name, seed: profile.id, tone: { soft: profile.soft, ink: profile.ink } } },
     ...(profile.isCurrent
-        ? { badges: [{ label: props.words.current, tone: "accent" }] }
-        : chooseOf(props.words.choose, () => on.choose(profile.id), props.isPhone)),
+        ? { isCurrent: true }
+        : { action: { label: props.words.choose, press: () => on.choose(profile.id), variant: "border" } }),
     menu: {
         label: profile.menuLabel,
         entries: [
@@ -156,55 +149,88 @@ const rowOf = ({ props, on }: ProfileChooserBaseProps, profile: ChooserProfile, 
     },
 })
 
+type GroupsProps = ProfileChooserBaseProps & {
+    readonly profiles: ReadonlyArray<ChooserProfile>
+    readonly isLoading: boolean
+}
+
+/** The person in use, then everybody else with their count; a group with nobody in it is left out. */
+const Groups = ({ profiles, isLoading, ...rest }: GroupsProps): ReactElement => {
+    const { words } = rest.props
+    const isOnly = profiles.length === 1
+    const current = profiles.filter((profile) => profile.isCurrent)
+    const others = profiles.filter((profile) => !profile.isCurrent)
+    return (
+        <Stack gap="section">
+            {current.length === 0 ? null : (
+                <Section
+                    kind="list"
+                    title={words.currentTitle}
+                    isLoading={isLoading}
+                    items={current.map((profile) => rowOf(rest, profile, isOnly))}
+                    empty={null}
+                />
+            )}
+            {others.length === 0 ? null : (
+                <Section
+                    kind="list"
+                    title={words.othersTitle}
+                    count={others.length}
+                    // Between the head and the list: the sentence is read before the list it is about.
+                    filter={
+                        <Text role="caption" tone="muted">
+                            {words.shared}
+                        </Text>
+                    }
+                    isLoading={isLoading}
+                    items={others.map((profile) => rowOf(rest, profile, isOnly))}
+                    empty={null}
+                />
+            )}
+        </Stack>
+    )
+}
+
 const People = (props: ProfileChooserBaseProps): ReactElement => (
     <SlotView
         slot={props.props.profiles}
         placeholder={PLACEHOLDER}
         labels={props.props.labels}
         onRetry={props.on.retry}
-        render={(profiles, isLoading) => (
-            <Section
-                kind="list"
-                layout="settings"
-                title={props.props.words.title}
-                count={profiles.length}
-                isLoading={isLoading}
-                // Between the head and the card: the sentence is read before the list it is about.
-                filter={
-                    <Text role="caption" tone="muted">
-                        {props.props.words.shared}
-                    </Text>
-                }
-                items={profiles.map((profile) => rowOf(props, profile, profiles.length === 1))}
-                empty={props.props.words.empty}
-            />
-        )}
+        render={(profiles, isLoading) => <Groups profiles={profiles} isLoading={isLoading} {...props} />}
     />
-)
-
-/** The command that makes a person, at the end of the page's head; on a phone it is pinned below. */
-const Create = ({ props, on }: ProfileChooserBaseProps): ReactElement => (
-    <Button variant="primary" onPress={on.create}>
-        {props.words.create}
-    </Button>
-)
-
-/** The page's command at the lower edge of a phone, as on the connect page. */
-const PinnedCreate = ({ props, on }: ProfileChooserBaseProps): ReactElement => (
-    <PinnedActionBar label={props.words.create}>
-        <Button variant="primary" width="fill" onPress={on.create}>
-            {props.words.create}
-        </Button>
-    </PinnedActionBar>
 )
 
 /** True once the list is read and holds nobody. */
 const isNobodyIn = (view: ProfileChooserView): boolean => "items" in view.profiles && view.profiles.items?.length === 0
 
-/** What the pane holds: what a played person does, then the people, or the way to make the first one. */
+/** The one heading of the page with the command that makes a person, then what a played person does. */
+const Head = ({ props, on }: ProfileChooserBaseProps): ReactElement => {
+    const hasCreate = !isNobodyIn(props) && props.profiles.isError !== true
+    return (
+        <Stack gap="inline">
+            <PaneHeader
+                headingLevel={1}
+                title={props.words.pageTitle}
+                {...(hasCreate
+                    ? {
+                          actions: (
+                              <Button variant="primary" onPress={on.create}>
+                                  {props.words.create}
+                              </Button>
+                          ),
+                      }
+                    : {})}
+            />
+            <Text tone="muted">{props.words.intro}</Text>
+        </Stack>
+    )
+}
+
+/** Under the head: the people, or the way to make the first one. */
 const Body = (props: ProfileChooserBaseProps): ReactElement => (
     <Stack gap="section">
-        <Text tone="muted">{props.props.words.intro}</Text>
+        <Head {...props} />
         {props.props.isChoosingFirst && !isNobodyIn(props.props) ? (
             <Alert kind="callout" title={props.props.words.chooseFirst} />
         ) : null}
@@ -223,28 +249,14 @@ const Body = (props: ProfileChooserBaseProps): ReactElement => (
 /** The played people: choose who you are, and make, change or delete one. */
 export const ProfileChooserBase = (props: ProfileChooserBaseProps): ReactElement => {
     const { props: view, on } = props
-    const isNobody = isNobodyIn(view)
-    const hasCreate = !isNobody && view.profiles.isError !== true
     return (
-        <Page
-            chrome="panes"
-            headerCollapse="narrow"
-            header={{
-                title: view.words.pageTitle,
-                breadcrumbs: "root",
-                ...(hasCreate ? { actions: <Create {...props} /> } : {}),
-            }}
-        >
+        <Page chrome="panes">
             <PaneGrid label={view.words.pageTitle} areas={["main"]}>
                 <Pane area="main" content="full" scroll label={view.words.pageTitle}>
                     <PaneSection gap="section">
-                        {/* The outer column stands on the title's start edge; the inner one keeps its full width inside it. */}
-                        <Stack gap="row" measure="reading" align="start">
-                            <Stack gap="inline" measure="reading">
-                                <Body {...props} />
-                            </Stack>
-                        </Stack>
-                        {hasCreate && view.isPhone ? <PinnedCreate {...props} /> : null}
+                        <VendorColumn>
+                            <Body {...props} />
+                        </VendorColumn>
                         <ProfileDialog
                             form={view.form}
                             words={view.words}

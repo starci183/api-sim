@@ -1,19 +1,133 @@
 title: Customer banking app
 area: preview
 at: /sepay/preview
-purpose: Customers transfer money to the store in their chosen banking app so SePay can notify the app.
+purpose: "Customers transfer money to the store in their chosen banking app so SePay can notify the app. It is a drawn app: it takes no password and no real account."
 parts:
-  screen:
-    title: Phone screen
-    actions: [Sign in, Choose recipient, Enter amount and memo, Confirm transfer, Check balance changes]
+  home:
+    title: Balance, things to do and recent lines
+    actions:
+      - Transfer
+      - Scan
+      - History
     component: Fragment
-    pick: "fragment.choose.region:fragment"
-    why: Each bank follows its own app screenshots. Unsupported controls remain visible and inactive.
+    pick: fragment.choose.region:fragment
+    why: Each bank follows its own app; controls that do nothing stay visible
+  scan:
+    title: Camera on the code of the store
+    actions:
+      - Use the store code
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Reading the code fills the order
+  receivers:
+    title: "Where to send: a new receiver or one already known"
+    actions:
+      - New receiver
+      - Paste
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Banks that ask it first
+  receiver:
+    title: Bank and account of the receiver
+    actions:
+      - Continue
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Banks that split the form
+  form:
+    title: Receiver, amount and memo
+    actions:
+      - Choose receiver
+      - Continue
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: The order is written as the bank writes it
+  short:
+    title: The amount is more than the balance
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: The bank refuses in place
+  confirm:
+    title: What will be sent
+    actions:
+      - Confirm
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Checked before money moves
+  receipt:
+    title: "Receipt on plain white: small outline mark, black words, the amount, the rows of receiver, account, bank, memo and code, \"simulated money, api-sim\", Done"
+    actions:
+      - Done
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Calm, so the failure beside it is what stands out; the simulation line is never left off
+  history:
+    title: Lines by day with tabs
+    actions:
+      - Open a line
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: What was sent from this browser
+  detail:
+    title: One line with its code and time
+    actions:
+      - Back
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: The code is what the app is told
+  long:
+    title: A long memo and holder wrap
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Nothing of a transfer is cut
 shapes:
-  screen:
-    title: Screen
-    has: [screen]
+  home:
+    title: Home
+    has: [home]
     loading: false
-    covers: ["ten banks with distinct colors and layouts", "home, amount, confirmation, completion", failed transfer]
-considered: []
+    covers:
+      - Ten banks with distinct colors and layouts
+      - "Opening: the screen says it is opening"
+      - Below 700 wide the case, status bar and home line are not drawn and the screen is 470 high
+  scan:
+    title: Scan
+    has: [scan]
+  receivers:
+    title: Receivers
+    has: [receivers]
+    covers:
+      - Only banks whose app has this step
+  receiver:
+    title: Receiver
+    has: [receiver]
+    covers:
+      - Only banks whose app has this step
+  form:
+    title: Amount and memo
+    has: [form]
+  short-balance:
+    title: More than the balance
+    has: [form, short]
+  long-memo:
+    title: Long memo
+    has: [form, long]
+  confirm:
+    title: Confirmation
+    has: [confirm]
+    covers:
+      - "Sending: the button waits"
+      - "Refused: said in a toast and the screen stays"
+  receipt:
+    title: Sent
+    has: [receipt]
+  history:
+    title: History
+    has: [history]
+  detail:
+    title: One line
+    has: [detail]
+considered:
+  - option: The receipt in the colours of the bank
+    chosen: false
+    why: Judged louder than the failure beside it
 review: null

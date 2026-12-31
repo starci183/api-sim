@@ -1,30 +1,121 @@
 title: Incoming and outgoing app activity
 area: vendor
-at: /zalo/preview
-purpose: See webhooks received and vendor calls made by the app and resend a webhook.
+at: /sepay/preview
+purpose: See what broke last, the webhooks received and calls made by the app, and what was sent and answered, and send a webhook again.
 parts:
+  failure:
+    title: "Newest failed webhook: status and amount, what to do, when the vendor tries again, Send again"
+    actions:
+      - Send again
+    component: Alert
+    pick: toast-alert.choose.owner:wrong
+    why: Said once above the list; on a phone the button runs across under the text
+  spent:
+    title: "The same with no next try: the vendor will not send again"
+    actions:
+      - Send again
+    component: Alert
+    pick: toast-alert.choose.owner:wrong
+    why: Only the developer can send it now
   lines:
-    title: Incoming and outgoing events, newest first
-    actions: [Select row]
+    title: "Events newest first: a person disc where the row names one, title, the answer under it, the time at the end"
+    actions:
+      - Select row
     component: ListBox
-    pick: "list-table.choose.role:list"
-    why: A single-select listbox lets readers choose which event details to show.
+    pick: list-table.choose.role:list
+    why: A call of the app has no person and so no disc; no icon stands for it
+  sending:
+    title: A first row that waits for the app, neither success nor failure
+    component: ListBox
+    pick: list-table.choose.role:list
+    why: A webhook has no log line until the app answers
+  marked:
+    title: Each row with the logo of its vendor
+    component: ListBox
+    pick: list-table.choose.role:list
+    why: A scenario over several vendors mixes their events in time order
   chosen:
-    title: Selected row
-    actions: [Resend, View contents]
-    component: DescriptionList
+    title: "The chosen line: answer and duration, retries left, View log"
+    actions:
+      - View log
+    component: Section
     pick: none
-    why: Read details for one event beside the list without changing pages
+    why: Read one event without leaving the page
+  reply:
+    title: What the app returned
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Read before what was sent, for it explains the failure
+  sent:
+    title: "What the vendor sent: method, address, body"
+    component: Fragment
+    pick: fragment.choose.region:fragment
+    why: Compared with the developer own code
+  empty:
+    title: Nothing received or sent yet
+    component: EmptyNotice
+    pick: none
+    why: Says what makes a line appear
+  unread:
+    title: The log could not be read, with Retry
+    actions:
+      - Retry
+    component: EmptyNotice
+    pick: none
+    why: Only this region failed
+  toast:
+    title: Send again refused, said once
+    component: Toast
+    pick: toast-alert.choose.owner:wrong
+    why: The failure and its button stay
+  wrapped:
+    title: Long address, memo and reply wrap
+    component: Section
+    pick: none
+    why: No status or amount is cut
 shapes:
   lines:
-    title: Activity present
-    has: [lines, chosen]
+    title: App answered 500, retry waiting
+    has: [failure, lines, chosen, reply, sent]
     loading: true
-    covers: ["in cross-vendor scenarios each row shows its vendor logo"]
+    leads: failure
+    covers:
+      - "Loading: three bone rows and no chosen line"
+      - At most five rows of one vendor
+      - App answered another error, a wrong body, or too late
+      - A sample answer of an app that is not connected reads as a sample, not as success
+  answered:
+    title: App answered 200
+    has: [lines, chosen, reply, sent]
+    leads: lines
+  spent:
+    title: Retries used up
+    has: [spent, lines, chosen, reply, sent]
+    leads: spent
+  unreachable:
+    title: App not reachable
+    has: [failure, lines, chosen, sent]
+    leads: failure
+  sending:
+    title: On its way
+    has: [sending, lines, chosen, sent, reply]
   empty:
     title: No activity yet
-    has: [lines]
+    has: [empty]
     loading: false
+  unread:
+    title: Log not readable
+    has: [unread]
+    leads: unread
+  resend-refused:
+    title: Send again refused
+    has: [failure, lines, chosen, reply, sent, toast]
+  long-words:
+    title: Long words
+    has: [failure, lines, chosen, reply, sent, wrapped]
+  across:
+    title: Scenario over several vendors
+    has: [marked, chosen, reply, sent]
 considered:
   - option: Separate vendor lists for cross-vendor scenarios
     chosen: false

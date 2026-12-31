@@ -10,7 +10,6 @@ export const readMisaPreview = async (): Promise<PreviewFilling> => {
         vendor: "misa",
         screens: null,
         desk: {
-            jobs: ["add-customer", "add-item", "debt", "stock-move", "connection", "next-processing"],
             // what the accountant's app has no button for: the figures of the books, and how the next request ends
             asideJobs: ["debt", "stock-move", "next-processing"],
             skin: "window",

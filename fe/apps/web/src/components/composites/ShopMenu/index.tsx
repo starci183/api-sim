@@ -1,7 +1,7 @@
 import { Avatar, Cluster, ListBox, PlainPressable, Popover, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { SHOP_TONE } from "@/components/composites/ShopLine"
 import { Icon } from "@/components/leaves/Icon"
-import { PROFILE_TONES } from "@/modules/config"
 import type { ShopChoice, ShopMenuWords } from "@/modules/types"
 
 /** The shop switch of the bar. */
@@ -24,7 +24,7 @@ const itemOf = (shop: ShopChoice) => ({
     leading: (
         <Avatar
             name={shop.name}
-            tone={PROFILE_TONES.teal}
+            tone={SHOP_TONE}
             {...(shop.picture === undefined ? {} : { src: shop.picture })}
             isDecorative
         />

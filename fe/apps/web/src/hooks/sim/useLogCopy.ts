@@ -11,13 +11,10 @@ const ALL = "all"
 /** The fixed words of the log screen. */
 export interface LogScreenWords {
     readonly title: string
-    readonly table: string
-    readonly time: string
-    readonly vendor: string
-    readonly kind: string
-    readonly action: string
-    readonly result: string
-    readonly duration: string
+    readonly filters: string
+    readonly list: string
+    readonly problems: string
+    readonly rest: string
     readonly search: string
     readonly clearSearch: string
     readonly failedOnly: string
@@ -31,10 +28,11 @@ export interface LogScreenWords {
     readonly emptyHref: string
     readonly errorHint: string
     readonly replay: string
-    readonly close: string
+    readonly tries: string
     readonly facts: string
-    readonly folds: string
+    readonly content: string
     readonly loadOlder: string
+    readonly back: string
     readonly goneTitle: string
     readonly goneText: string
 }
@@ -51,7 +49,8 @@ export interface LogCopy {
     readonly kinds: ReadonlyArray<LogChoice>
     readonly vendors: ReadonlyArray<LogChoice>
     readonly errorTitle: string
-    readonly captionOf: (count: number) => string
+    /** How many filters behind the button are on. */
+    readonly hiddenOf: (count: number) => string
     readonly words: LogScreenWords
 }
 
@@ -66,16 +65,13 @@ export const useLogCopy = (): LogCopy => {
             ...API_VENDOR_IDS.map((id) => ({ id, label: VENDORS[id].name })),
         ],
         errorTitle: t("errorTitle"),
-        captionOf: (count: number): string => t("caption", { count }),
+        hiddenOf: (count) => t("filtersOn", { count }),
         words: {
             title: t("title"),
-            table: t("table"),
-            time: t("columns.time"),
-            vendor: t("columns.vendor"),
-            kind: t("columns.kind"),
-            action: t("columns.action"),
-            result: t("columns.result"),
-            duration: t("columns.duration"),
+            filters: t("filters"),
+            list: t("list"),
+            problems: t("problems"),
+            rest: t("rest"),
             search: t("search"),
             clearSearch: t("clearSearch"),
             failedOnly: t("failedOnly"),
@@ -89,10 +85,11 @@ export const useLogCopy = (): LogCopy => {
             emptyHref: APP_ROUTES.overview,
             errorHint: t("errorHint"),
             replay: t("replay"),
-            close: t("detail.close"),
+            tries: t("detail.tries"),
             facts: t("detail.facts"),
-            folds: t("detail.folds"),
+            content: t("detail.content"),
             loadOlder: t("loadOlder"),
+            back: t("detail.back"),
             goneTitle: t("detail.goneTitle"),
             goneText: t("detail.goneText"),
         },

@@ -21,7 +21,7 @@ const readSide = async (side: "hotel" | "guest"): Promise<PreviewFilling> => {
             ],
         },
         // both sides act as the played guest: the hotel's side books for them, the guest's side is theirs
-        desk: { jobs: [], skin: "phone", usesPlayed: true, ...(side === "guest" ? { start: "guest" } : {}) },
+        desk: { skin: "phone", usesPlayed: true, ...(side === "guest" ? { start: "guest" } : {}) },
         quick: [{ id: "book", label: sides("book"), action: "book", body: {} }],
         calls: [
             { method: "POST", path: "/token-based-authentication", label: calls("token") },

@@ -3,13 +3,15 @@
 import { useTranslations } from "next-intl"
 import { usePutSimAppSwr } from "@/hooks/swr"
 import { VENDORS, type VendorId } from "@/modules/config"
-import type { SimulationAppChange } from "@/modules/types"
+import type { SimulationAppChange, SimulationProblem } from "@/modules/types"
+import { toProblem } from "./sim.shared"
 import { useSimulationWrite } from "./useSimulationWrite"
 import { useVendorView } from "./useVendorView"
 
 /** Saving the settings of one vendor. */
 export interface VendorSettingsSave {
-    readonly save: (change: SimulationAppChange) => Promise<boolean>
+    /** A failure is also handed to `refused`, for a form that says it at its field. */
+    readonly save: (change: SimulationAppChange, refused?: (problem: SimulationProblem) => void) => Promise<boolean>
     readonly isPending: boolean
 }
 
@@ -21,10 +23,18 @@ export const useVendorSettings = (vendor: VendorId): VendorSettingsSave => {
     const write = useSimulationWrite()
     const name = VENDORS[vendor].name
     return {
-        save: async (change) => {
+        save: async (change, refused) => {
             const done = await write({
                 vendor,
-                run: () => put.trigger({ vendor, change }).then(() => true),
+                run: () =>
+                    put.trigger({ vendor, change }).then(
+                        () => true,
+                        (error: unknown) => {
+                            const problem = toProblem(error)
+                            if (problem !== null) refused?.(problem)
+                            throw error
+                        },
+                    ),
                 failed: t("failed", { vendor: name }),
                 done: t("saved", { vendor: name }),
             })

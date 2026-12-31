@@ -1,19 +1,28 @@
 title: Logs
 area: logs
 at: /logs
-purpose: Developers locate a call or webhook and diagnose why it failed.
+purpose: A developer comes here from a test that went wrong to find the call or webhook that failed, whichever vendor it belongs to.
 parts:
   log:
-    title: Log table
+    title: Log of every vendor
     place: open
-    answer: Recent calls
-    component: DataTable
-    pick: list-table.choose.role:table
-    why: Reviewing calls is the main reason to visit this page
+    answer: Which call failed, and what was sent and answered
+    component: PaneGrid
+    pick: list-table.choose.role:pick
+    why: It is all the reader comes for; the jobs stand on the ground and the open one on the raised pane, so both stay in view
 shapes:
   ready:
-    title: Page
+    title: Lines of every vendor
     has: [log]
+    leads: log
+    covers:
+      - A failed or a fine job open
+      - On a phone, the jobs alone, then the open job alone
+      - The filters open
+      - A webhook whose tries are used up
+      - A line that is no longer kept
+      - Filters with no match
+      - First visit
     loading: true
 considered: []
 review: null

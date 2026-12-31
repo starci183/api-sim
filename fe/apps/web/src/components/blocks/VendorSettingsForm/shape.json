@@ -1,0 +1,1155 @@
+{
+    "shared": {
+        "path": "/booking",
+        "now": "2026-12-31T03:20:00.000Z"
+    },
+    "not-connected": {},
+    "wrong-address": {
+        "actions": [
+            {
+                "click": "button:has-text('webhook')"
+            }
+        ]
+    },
+    "typed": {
+        "actions": [
+            {
+                "type": "1656981",
+                "into": "[name='field:propertyId']"
+            }
+        ]
+    },
+    "wrong-value": {
+        "actions": [
+            {
+                "type": "12",
+                "into": "[name='field:propertyId']"
+            },
+            {
+                "click": "button:has-text('Lưu')"
+            }
+        ]
+    },
+    "last-refused": {
+        "path": "/zalo",
+        "patch": {
+            "GET /_sim/state/zalo": [
+                [
+                    "settings.webhookUrl",
+                    "http://app-under-test.staging.example.test:3999/api/integrations/zalo/official-account/webhooks/incoming"
+                ]
+            ]
+        }
+    },
+    "keys-only": {
+        "path": "/ezcloud"
+    },
+    "part-open": {
+        "path": "/zalo",
+        "actions": [
+            {
+                "click": "button[aria-expanded]:has-text('Trang OA')",
+                "settle": 1000
+            },
+            {
+                "eval": "document.querySelector(\"[name='shown:name']\").scrollIntoView({ block: 'center' })",
+                "settle": 500
+            }
+        ]
+    },
+    "bank-accounts": {
+        "path": "/sepay",
+        "actions": [
+            {
+                "eval": "[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Thêm').scrollIntoView({ block: 'center' })"
+            }
+        ]
+    },
+    "bank-account/open": {
+        "path": "/sepay",
+        "actions": [
+            {
+                "click": "button:text-is('Đổi')"
+            }
+        ]
+    },
+    "bank-account-removal/open": {
+        "path": "/sepay",
+        "actions": [
+            {
+                "click": "button[aria-label^='Việc khác: ']",
+                "settle": 500
+            },
+            {
+                "click": "[role=menuitem]:has-text('Xoá tài khoản')",
+                "settle": 500
+            }
+        ]
+    },
+    "loading": {
+        "mock": {
+            "GET /_sim/state/booking": "hang"
+        }
+    },
+    "saving": {
+        "mock": {
+            "PATCH /_sim/shops/tiem-mau": "hang"
+        },
+        "actions": [
+            {
+                "type": "1656981",
+                "into": "[name='field:propertyId']"
+            },
+            {
+                "click": "button:has-text('Lưu')",
+                "settle": 800
+            }
+        ]
+    },
+    "not-saved": {
+        "mock": {
+            "PATCH /_sim/shops/tiem-mau": {
+                "$status": 400,
+                "code": "invalid_request",
+                "message": ""
+            }
+        },
+        "actions": [
+            {
+                "type": "1656981",
+                "into": "[name='field:propertyId']"
+            },
+            {
+                "click": "button:has-text('Lưu')",
+                "settle": 800
+            }
+        ]
+    },
+    "address-saving": {
+        "mock": {
+            "PUT /_sim/app/booking": "hang"
+        },
+        "actions": [
+            {
+                "type": "http://127.0.0.1:3999/webhooks/booking",
+                "into": "[name='webhook']"
+            },
+            {
+                "click": "button:has-text('Nối webhook')",
+                "settle": 800
+            }
+        ]
+    },
+    "address-refused": {
+        "mock": {
+            "PUT /_sim/app/booking": {
+                "$status": 400,
+                "code": "invalid_request",
+                "message": "api-sim cannot send to that address. Use an http address on this machine or an https one."
+            }
+        },
+        "actions": [
+            {
+                "type": "http://app-under-test.example.test/webhooks/booking",
+                "into": "[name='webhook']"
+            },
+            {
+                "click": "button:has-text('Nối webhook')",
+                "settle": 800
+            }
+        ]
+    },
+    "long-values": {
+        "patch": {
+            "GET /_sim/state/booking": [
+                [
+                    "settings.webhookUrl",
+                    "http://app-under-test.staging.example.test:3999/api/integrations/booking/connectivity/notifications/incoming"
+                ],
+                [
+                    "settings.values.clientId",
+                    "sim_bk_sample_property_group_of_the_northern_region_front_desk_0000000001"
+                ],
+                [
+                    "settings.values.clientSecret",
+                    "sample-client-secret-that-is-much-longer-than-the-field-can-show-at-once-0000000001"
+                ]
+            ]
+        }
+    },
+    "picture-refused": {
+        "path": "/zalo",
+        "actions": [
+            {
+                "click": "button[aria-expanded]:has-text('Trang OA')",
+                "settle": 1000
+            },
+            {
+                "eval": "(() => { const input = document.querySelector('input[type=file]'); const given = new DataTransfer(); given.items.add(new File(['x'], 'note.txt', { type: 'text/plain' })); input.files = given.files; input.dispatchEvent(new Event('change', { bubbles: true })); })()",
+                "settle": 800
+            },
+            {
+                "eval": "document.querySelector('input[type=file]').closest('li').scrollIntoView({ block: 'center' })",
+                "settle": 300
+            }
+        ]
+    },
+    "bank-account/wrong": {
+        "path": "/sepay",
+        "actions": [
+            {
+                "click": "button:text-is('Thêm')",
+                "settle": 800
+            },
+            {
+                "type": "12",
+                "into": "#setup-number"
+            },
+            {
+                "click": "[role=dialog] button[type=submit]",
+                "settle": 800
+            }
+        ]
+    },
+    "bank-account-saved": {
+        "path": "/sepay",
+        "mock": {
+            "PATCH /_sim/shops/tiem-mau": {
+                "id": "tiem-mau",
+                "name": "Sample Shop",
+                "places": {
+                    "meta": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "Shop",
+                        "description": "",
+                        "greeting": "Hello, Sample Shop here!",
+                        "phone": "",
+                        "address": "",
+                        "followers": 128,
+                        "verified": false,
+                        "fields": {
+                            "handle": "tiem.mau"
+                        },
+                        "secrets": {}
+                    },
+                    "google": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "Shop",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "84900000001",
+                        "address": "12 Test Street, Sample City",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {},
+                        "secrets": {}
+                    },
+                    "tiktok": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "Sample Shop, handmade goods",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 1280,
+                        "verified": false,
+                        "fields": {
+                            "handle": "tiemmau"
+                        },
+                        "secrets": {}
+                    },
+                    "zalo": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "A test shop, not a real business.",
+                        "greeting": "Hello, Sample Shop here!",
+                        "phone": "",
+                        "address": "",
+                        "followers": 1,
+                        "verified": true,
+                        "fields": {},
+                        "secrets": {}
+                    },
+                    "telegram": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "Hello, Sample Shop here!",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "handle": "tiem_mau_sim_bot"
+                        },
+                        "secrets": {}
+                    },
+                    "kiotviet": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "12 Sample Lane, Cau Giay, Hanoi",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "retailer": "tiemmau",
+                            "branch": "Cau Giay branch"
+                        },
+                        "secrets": {}
+                    },
+                    "haravan": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "shopDomain": "tiem-mau.myharavan.com"
+                        },
+                        "secrets": {}
+                    },
+                    "sapo": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "shopDomain": "tiem-mau.mysapo.net"
+                        },
+                        "secrets": {}
+                    },
+                    "agoda": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "propertyId": "5550001"
+                        },
+                        "secrets": {}
+                    },
+                    "expedia": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "propertyId": "12345678"
+                        },
+                        "secrets": {}
+                    },
+                    "misa": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "companyCode": "demoshop"
+                        },
+                        "secrets": {}
+                    },
+                    "ezcloud": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "apiKeyId": ""
+                        },
+                        "secrets": {
+                            "apiKeySecret": false
+                        }
+                    },
+                    "ipos": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "apiKeyId": ""
+                        },
+                        "secrets": {
+                            "apiKeySecret": false
+                        }
+                    },
+                    "booking": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "propertyId": "1656980"
+                        },
+                        "secrets": {}
+                    },
+                    "dynamics365": {
+                        "name": "Sample Shop",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "organization": "tiemmau"
+                        },
+                        "secrets": {}
+                    },
+                    "trip": {
+                        "name": "Frangipani Hotel",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "hotelId": "SIM-H1"
+                        },
+                        "secrets": {}
+                    },
+                    "traveloka": {
+                        "name": "Bamboo Quay Hotel",
+                        "logo": null,
+                        "cover": null,
+                        "kind": "",
+                        "description": "",
+                        "greeting": "",
+                        "phone": "",
+                        "address": "",
+                        "followers": 0,
+                        "verified": false,
+                        "fields": {
+                            "hotelId": "SIM-H1"
+                        },
+                        "secrets": {}
+                    }
+                },
+                "bankAccounts": [
+                    {
+                        "id": "1",
+                        "bank": "Vietcombank",
+                        "number": "0000111122",
+                        "holder": "TIEM MAU",
+                        "connection": "",
+                        "balance": 5000000
+                    },
+                    {
+                        "id": "2",
+                        "bank": "MBBank",
+                        "number": "0000333344",
+                        "holder": "TIEM MAU",
+                        "connection": "",
+                        "balance": 1200000
+                    },
+                    {
+                        "id": "3",
+                        "bank": "Vietcombank",
+                        "number": "0000555566",
+                        "holder": "TIEM MAU",
+                        "connection": "",
+                        "balance": 0
+                    }
+                ]
+            },
+            "GET /_sim/shops": {
+                "$after": "PATCH /_sim/shops/tiem-mau",
+                "then": [
+                    {
+                        "id": "tiem-mau",
+                        "name": "Sample Shop",
+                        "places": {
+                            "meta": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "Shop",
+                                "description": "",
+                                "greeting": "Hello, Sample Shop here!",
+                                "phone": "",
+                                "address": "",
+                                "followers": 128,
+                                "verified": false,
+                                "fields": {
+                                    "handle": "tiem.mau"
+                                },
+                                "secrets": {}
+                            },
+                            "google": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "Shop",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "84900000001",
+                                "address": "12 Test Street, Sample City",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {},
+                                "secrets": {}
+                            },
+                            "tiktok": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "Sample Shop, handmade goods",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 1280,
+                                "verified": false,
+                                "fields": {
+                                    "handle": "tiemmau"
+                                },
+                                "secrets": {}
+                            },
+                            "zalo": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "A test shop, not a real business.",
+                                "greeting": "Hello, Sample Shop here!",
+                                "phone": "",
+                                "address": "",
+                                "followers": 1,
+                                "verified": true,
+                                "fields": {},
+                                "secrets": {}
+                            },
+                            "telegram": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "Hello, Sample Shop here!",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "handle": "tiem_mau_sim_bot"
+                                },
+                                "secrets": {}
+                            },
+                            "kiotviet": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "12 Sample Lane, Cau Giay, Hanoi",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "retailer": "tiemmau",
+                                    "branch": "Cau Giay branch"
+                                },
+                                "secrets": {}
+                            },
+                            "haravan": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "shopDomain": "tiem-mau.myharavan.com"
+                                },
+                                "secrets": {}
+                            },
+                            "sapo": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "shopDomain": "tiem-mau.mysapo.net"
+                                },
+                                "secrets": {}
+                            },
+                            "agoda": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "propertyId": "5550001"
+                                },
+                                "secrets": {}
+                            },
+                            "expedia": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "propertyId": "12345678"
+                                },
+                                "secrets": {}
+                            },
+                            "misa": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "companyCode": "demoshop"
+                                },
+                                "secrets": {}
+                            },
+                            "ezcloud": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "apiKeyId": ""
+                                },
+                                "secrets": {
+                                    "apiKeySecret": false
+                                }
+                            },
+                            "ipos": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "apiKeyId": ""
+                                },
+                                "secrets": {
+                                    "apiKeySecret": false
+                                }
+                            },
+                            "booking": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "propertyId": "1656980"
+                                },
+                                "secrets": {}
+                            },
+                            "dynamics365": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "organization": "tiemmau"
+                                },
+                                "secrets": {}
+                            },
+                            "trip": {
+                                "name": "Frangipani Hotel",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "hotelId": "SIM-H1"
+                                },
+                                "secrets": {}
+                            },
+                            "traveloka": {
+                                "name": "Bamboo Quay Hotel",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "hotelId": "SIM-H1"
+                                },
+                                "secrets": {}
+                            }
+                        },
+                        "bankAccounts": [
+                            {
+                                "id": "1",
+                                "bank": "Vietcombank",
+                                "number": "0000111122",
+                                "holder": "TIEM MAU",
+                                "connection": "",
+                                "balance": 5000000
+                            },
+                            {
+                                "id": "2",
+                                "bank": "MBBank",
+                                "number": "0000333344",
+                                "holder": "TIEM MAU",
+                                "connection": "",
+                                "balance": 1200000
+                            },
+                            {
+                                "id": "3",
+                                "bank": "Vietcombank",
+                                "number": "0000555566",
+                                "holder": "TIEM MAU",
+                                "connection": "",
+                                "balance": 0
+                            }
+                        ]
+                    }
+                ],
+                "else": [
+                    {
+                        "id": "tiem-mau",
+                        "name": "Sample Shop",
+                        "places": {
+                            "meta": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "Shop",
+                                "description": "",
+                                "greeting": "Hello, Sample Shop here!",
+                                "phone": "",
+                                "address": "",
+                                "followers": 128,
+                                "verified": false,
+                                "fields": {
+                                    "handle": "tiem.mau"
+                                },
+                                "secrets": {}
+                            },
+                            "google": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "Shop",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "84900000001",
+                                "address": "12 Test Street, Sample City",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {},
+                                "secrets": {}
+                            },
+                            "tiktok": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "Sample Shop, handmade goods",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 1280,
+                                "verified": false,
+                                "fields": {
+                                    "handle": "tiemmau"
+                                },
+                                "secrets": {}
+                            },
+                            "zalo": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "A test shop, not a real business.",
+                                "greeting": "Hello, Sample Shop here!",
+                                "phone": "",
+                                "address": "",
+                                "followers": 1,
+                                "verified": true,
+                                "fields": {},
+                                "secrets": {}
+                            },
+                            "telegram": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "Hello, Sample Shop here!",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "handle": "tiem_mau_sim_bot"
+                                },
+                                "secrets": {}
+                            },
+                            "kiotviet": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "12 Sample Lane, Cau Giay, Hanoi",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "retailer": "tiemmau",
+                                    "branch": "Cau Giay branch"
+                                },
+                                "secrets": {}
+                            },
+                            "haravan": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "shopDomain": "tiem-mau.myharavan.com"
+                                },
+                                "secrets": {}
+                            },
+                            "sapo": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "shopDomain": "tiem-mau.mysapo.net"
+                                },
+                                "secrets": {}
+                            },
+                            "agoda": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "propertyId": "5550001"
+                                },
+                                "secrets": {}
+                            },
+                            "expedia": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "propertyId": "12345678"
+                                },
+                                "secrets": {}
+                            },
+                            "misa": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "companyCode": "demoshop"
+                                },
+                                "secrets": {}
+                            },
+                            "ezcloud": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "apiKeyId": ""
+                                },
+                                "secrets": {
+                                    "apiKeySecret": false
+                                }
+                            },
+                            "ipos": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "apiKeyId": ""
+                                },
+                                "secrets": {
+                                    "apiKeySecret": false
+                                }
+                            },
+                            "booking": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "propertyId": "1656980"
+                                },
+                                "secrets": {}
+                            },
+                            "dynamics365": {
+                                "name": "Sample Shop",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "organization": "tiemmau"
+                                },
+                                "secrets": {}
+                            },
+                            "trip": {
+                                "name": "Frangipani Hotel",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "hotelId": "SIM-H1"
+                                },
+                                "secrets": {}
+                            },
+                            "traveloka": {
+                                "name": "Bamboo Quay Hotel",
+                                "logo": null,
+                                "cover": null,
+                                "kind": "",
+                                "description": "",
+                                "greeting": "",
+                                "phone": "",
+                                "address": "",
+                                "followers": 0,
+                                "verified": false,
+                                "fields": {
+                                    "hotelId": "SIM-H1"
+                                },
+                                "secrets": {}
+                            }
+                        },
+                        "bankAccounts": [
+                            {
+                                "id": "1",
+                                "bank": "Vietcombank",
+                                "number": "0000111122",
+                                "holder": "TIEM MAU",
+                                "connection": "",
+                                "balance": 5000000
+                            },
+                            {
+                                "id": "2",
+                                "bank": "MBBank",
+                                "number": "0000333344",
+                                "holder": "TIEM MAU",
+                                "connection": "",
+                                "balance": 1200000
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "actions": [
+            {
+                "click": "button:text-is('Thêm')",
+                "settle": 800
+            },
+            {
+                "type": "0000555566",
+                "into": "#setup-number"
+            },
+            {
+                "type": "TIEM MAU",
+                "into": "#setup-holder"
+            },
+            {
+                "click": "[role=dialog] button[type=submit]",
+                "settle": 1500
+            },
+            {
+                "eval": "[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Thêm').scrollIntoView({ block: 'center' })",
+                "settle": 300
+            }
+        ]
+    }
+}

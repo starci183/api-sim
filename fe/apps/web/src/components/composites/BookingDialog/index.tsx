@@ -1,6 +1,5 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { BookingScreen } from "@/components/branches/BookingScreen"
 import { bookingSay } from "@/modules/i18n"
 import type { DeskSkinProps } from "@/modules/types"
 import { BOOKING_UI } from "./classNames"
@@ -32,5 +31,10 @@ export const BookingDialog = (props: BookingDialogProps): ReactElement => {
             </div>
         </Fragment>
     )
-    return <BookingScreen title={props.props.kind.label} body={null} over={sheet} />
+    // the booking stays in view behind the question
+    return (
+        <Fragment reason="external: the simulated vendor's app">
+            <div className={BOOKING_UI.host}>{sheet}</div>
+        </Fragment>
+    )
 }

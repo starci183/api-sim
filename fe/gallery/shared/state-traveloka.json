@@ -1,0 +1,152 @@
+{
+  "id": "traveloka",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Traveloka",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [],
+    "fields": [
+      {
+        "key": "hotelId",
+        "pattern": "^[A-Z0-9-]{3,20}$",
+        "refusal": "A hotel id is 3 to 20 capital letters, digits or dashes.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59666",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "username": "sim_channel_manager",
+      "password": "sample-password",
+      "providerId": "simprovider",
+      "appUsername": "",
+      "appPassword": "",
+      "availabilityUrl": ""
+    }
+  },
+  "fields": [
+    {
+      "key": "username",
+      "kind": "text",
+      "identity": true,
+      "initial": "sim_channel_manager",
+      "initialElsewhere": {
+        "prefix": "sim_channel_",
+        "digits": 6
+      }
+    },
+    {
+      "key": "password",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_tvl_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "providerId",
+      "kind": "text",
+      "initial": "simprovider"
+    },
+    {
+      "key": "appUsername",
+      "kind": "text",
+      "initial": ""
+    },
+    {
+      "key": "appPassword",
+      "kind": "secret",
+      "initial": ""
+    },
+    {
+      "key": "availabilityUrl",
+      "kind": "text",
+      "initial": ""
+    }
+  ],
+  "state": {
+    "hotel": {
+      "hotelCode": "SIM-H1",
+      "name": "Bamboo Quay Hotel"
+    },
+    "rooms": [
+      {
+        "roomTypeCode": "501",
+        "name": "Twin room, garden view",
+        "ratePlans": [
+          {
+            "code": "9001",
+            "name": "Breakfast included",
+            "nightBeforeTax": 800000
+          }
+        ],
+        "adults": 2,
+        "children": 1
+      },
+      {
+        "roomTypeCode": "502",
+        "name": "Double room, street view",
+        "ratePlans": [
+          {
+            "code": "9002",
+            "name": "Room only",
+            "nightBeforeTax": 700000
+          }
+        ],
+        "adults": 2,
+        "children": 0
+      }
+    ],
+    "ari": [],
+    "bookings": [
+      {
+        "id": "9900000002",
+        "profileId": "p-chi",
+        "guestName": "Le Minh Chi",
+        "stay": {
+          "checkIn": "2027-01-14",
+          "checkOut": "2027-01-15",
+          "rooms": 1,
+          "adults": 2,
+          "roomTypeCode": "501",
+          "ratePlanCode": "9001",
+          "request": ""
+        },
+        "status": "Commit",
+        "createdAt": "2026-12-31T03:11:23.222Z"
+      },
+      {
+        "id": "9900000001",
+        "profileId": "p-an",
+        "guestName": "Nguyen Thi An",
+        "stay": {
+          "checkIn": "2027-01-14",
+          "checkOut": "2027-01-16",
+          "rooms": 1,
+          "adults": 2,
+          "roomTypeCode": "501",
+          "ratePlanCode": "9001",
+          "request": ""
+        },
+        "status": "Commit",
+        "createdAt": "2026-12-31T03:11:23.214Z"
+      }
+    ]
+  },
+  "deliveries": []
+}

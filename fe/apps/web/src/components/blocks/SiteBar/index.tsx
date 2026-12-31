@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl"
 import { useState, type ReactElement } from "react"
 import { useLanguage } from "@/hooks/i18n"
-import { useAccount, usePlaceName, useShopSwitch } from "@/hooks/sim"
+import { useAccount, useShopSwitch } from "@/hooks/sim"
 import { useDeskReaderStore } from "@/hooks/zustand/desk-reader"
 import { useLiveLinkStore } from "@/hooks/zustand/live-link"
 import { useSiteSheetStore } from "@/hooks/zustand/site-sheet"
@@ -41,7 +41,6 @@ export const SiteBar = (): ReactElement => {
                 brand: t("brand"),
                 homeHref: APP_ROUTES.overview,
                 lost: isLost ? t("lost") : "",
-                place: usePlaceName(),
                 shop: shops.current,
                 shops: shops.shops,
                 shopWords: shops.words,

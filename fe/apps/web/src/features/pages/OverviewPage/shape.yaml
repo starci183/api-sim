@@ -2,32 +2,42 @@ title: Overview
 area: overview
 at: /overview
 purpose: Developers check whether their app is connected and identify problems.
-questions: ["Where do I open a vendor?"]
+questions: ["What is broken?", "Where do I open a vendor?"]
 parts:
   overview:
-    title: Issues and vendors
+    title: What is broken and every vendor's address
     place: open
     answer: What is failing
     component: Section
     pick: none
-    why: The Overview block fills the page. Its record defines the individual sections.
+    why: The white pane holds the one heading and the Overview block
   side:
-    title: Domain mapping and AI setup
+    title: Retries, test modes and AI setup
     place: open
-    answer: What else to connect
+    answer: What runs by itself
     component: Section
     pick: none
-    why: Both setup tools sit in the sidebar and move below the content on narrow screens
+    why: Read-only work stands beside on the grey and moves under the page on a phone
 shapes:
   ready:
-    title: Page
+    title: One webhook lost, retries and test modes
     has: [overview, side]
+    leads: overview
+    loading: false
+  first-visit:
+    title: First visit
+    has: [overview, side]
+    leads: overview
+    loading: false
+  loading:
+    title: Loading
+    has: [overview, side]
+    leads: overview
     loading: true
-considered:
-  - option: Use a row link and a separate copy button
-    chosen: true
-    why: The interaction is consistent on phones and desktops
-  - option: An Open button at the end of each row
-    chosen: false
-    why: Fifteen repeated buttons leave less space for addresses
+  server-down:
+    title: The server does not answer
+    has: [overview, side]
+    leads: overview
+    loading: false
+considered: []
 review: null

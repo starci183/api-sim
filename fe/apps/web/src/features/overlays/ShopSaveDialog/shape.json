@@ -1,0 +1,18 @@
+{
+  "shared": {
+    "path": "/logs",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "keys": {
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      },
+      {
+        "click": "[role=option]:has-text('Tải về')",
+        "settle": 1000
+      }
+    ]
+  }
+}

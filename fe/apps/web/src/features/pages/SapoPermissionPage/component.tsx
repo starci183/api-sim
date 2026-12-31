@@ -1,3 +1,4 @@
+import { Page } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ConsentCard } from "@/components/blocks/ConsentCard"
 
@@ -10,7 +11,9 @@ export interface SapoPermissionPageView {
 /** Props for {@link SapoPermissionPageBase}. */
 export type SapoPermissionPageBaseProps = { readonly props: SapoPermissionPageView }
 
-/** This vendor's permission page: the card is the whole page. */
+/** This vendor's permission page: the card is the whole page, so the page adds no band and no box of its own. */
 export const SapoPermissionPageBase = ({ props }: SapoPermissionPageBaseProps): ReactElement => (
-    <ConsentCard vendor="sapo" requestId={props.requestId} />
+    <Page chrome="document">
+        <ConsentCard vendor="sapo" requestId={props.requestId} />
+    </Page>
 )

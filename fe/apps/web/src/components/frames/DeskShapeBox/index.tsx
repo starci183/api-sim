@@ -16,3 +16,18 @@ export const DeskShapeBox = (props: DeskShapeBoxProps): ReactElement => (
         </div>
     </Fragment>
 )
+
+/** What stands on the line over a window skin. */
+interface DeskShapeBarProps {
+    readonly children: ReactNode
+}
+
+/**
+ * The line over a window skin: the choice of window or phone at its start, and the button that enlarges the window, which
+ * the stage keeps, drawn up onto the same line at its end.
+ */
+export const DeskShapeBar = (props: DeskShapeBarProps): ReactElement => (
+    <Fragment reason="external: the line over the place of a simulated vendor's app">
+        <div className="site-desk-bar">{props.children}</div>
+    </Fragment>
+)

@@ -1,0 +1,31 @@
+title: Vendor heading
+area: vendor
+at: /sepay
+purpose: Developers see which vendor is open and whether it reaches their app, on one heading.
+parts:
+  name:
+    title: Logo, the vendor's name and one line on how the webhook stands, the one heading of the page
+    component: PaneHeader
+    pick: "page-header.choose.head:page"
+  tabs:
+    title: Preview and Settings, at the end of the heading, on a line of their own on a phone
+    component: Tabs
+    pick: "tabs.choose.role:switch"
+  failed:
+    title: The vendor cannot be read, with what to check and a way to try again
+    component: EmptyNotice
+    pick: none
+    why: Nothing else can be said, so it takes the place of the tabs
+shapes:
+  page:
+    title: Loaded, no webhook yet
+    has: [name, tabs]
+    leads: name
+    covers: [The webhook connected, The last webhook failed]
+    loading: true
+  unreachable:
+    title: The vendor cannot be read
+    has: [name, failed]
+    leads: failed
+considered: []
+review: null

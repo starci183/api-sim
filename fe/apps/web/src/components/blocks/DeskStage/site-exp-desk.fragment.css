@@ -1,0 +1,491 @@
+/* The Expedia partner app as the simulator draws it: its own colours and sizes, only inside the phone. */
+.site-exp-desk {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #f1f2f5;
+    color: #191e3b;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: start;
+}
+.site-exp-desk--over {
+    position: absolute;
+    inset: 0;
+    background: none;
+}
+.site-exp-desk h3,
+.site-exp-desk p {
+    margin: 0;
+}
+.site-exp-desk h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+.site-exp-desk button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.site-exp-desk button:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+.site-exp-desk button:focus-visible,
+.site-exp-desk input:focus-visible,
+.site-exp-desk textarea:focus-visible,
+.site-exp-desk select:focus-visible {
+    outline: 2px solid #1668e3;
+    outline-offset: 1px;
+}
+.site-exp-desk__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 104px;
+    padding: 50px 16px 12px;
+    background: #191e3b;
+    color: #fff;
+}
+.site-exp-desk__bar > button {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: -8px;
+}
+.site-exp-desk__bar > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.site-exp-desk__bar b {
+    overflow: hidden;
+    font-size: 17px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.site-exp-desk__bar span {
+    color: #c3c8da;
+    font-size: 12px;
+}
+.site-exp-desk__scroll {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 12px 32px;
+}
+.site-exp-desk__scroll > * {
+    flex: none;
+}
+/* With nothing under it, the list ends above the home bar of the phone. */
+.site-exp-desk__scroll:last-child {
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+}
+.site-exp-desk__today {
+    margin: -12px -12px 4px;
+    padding: 0 16px 16px;
+    border-bottom: 3px solid #ffc94c;
+    background: #191e3b;
+    color: #c3c8da;
+    font-size: 12px;
+}
+.site-exp-desk__today > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+.site-exp-desk__today > div > span {
+    display: flex;
+    flex-direction: column;
+}
+.site-exp-desk__today b {
+    color: #fff;
+    font-size: 30px;
+    line-height: 1.15;
+}
+.site-exp-desk__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fff;
+}
+.site-exp-desk button.site-exp-desk__card {
+    align-items: stretch;
+    padding: 14px;
+    border-radius: 12px;
+    background: #fff;
+}
+.site-exp-desk__count {
+    min-width: 24px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #ffc94c;
+    font-size: 13px;
+    text-align: center;
+}
+.site-exp-desk button.site-exp-desk__row {
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+}
+.site-exp-desk__row > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.site-exp-desk__row > span:not(.site-exp-desk__score):not(.site-exp-desk__time) {
+    flex: 1;
+}
+.site-exp-desk__row > span > span,
+.site-exp-desk__quiet {
+    color: #5e6479;
+    font-size: 13px;
+}
+.site-exp-desk__row > svg {
+    flex: none;
+    color: #1668e3;
+}
+.site-exp-desk__clip {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.site-exp-desk__time {
+    color: #5e6479;
+    font-size: 12px;
+}
+.site-exp-desk__score {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #191e3b;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+}
+.site-exp-desk__tabs {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(3, 1fr);
+    background: #fff;
+}
+.site-exp-desk .site-exp-desk__tabs button {
+    justify-content: center;
+    height: 44px;
+    border-bottom: 3px solid transparent;
+    color: #5e6479;
+}
+.site-exp-desk .site-exp-desk__tabs button[aria-pressed="true"] {
+    border-bottom-color: #1668e3;
+    color: #1668e3;
+    font-weight: 700;
+}
+.site-exp-desk__booking > span,
+.site-exp-desk__preview > span:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.site-exp-desk__preview[data-waiting="true"] {
+    box-shadow: inset 4px 0 0 #ffc94c;
+}
+.site-exp-desk button.site-exp-desk__card.site-exp-desk__review {
+    flex-direction: row;
+    gap: 12px;
+}
+.site-exp-desk__review > span:last-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+.site-exp-desk__pill {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: #e8eaf0;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.site-exp-desk__pill[data-tone="success"] {
+    background: #dcf3e4;
+    color: #13622f;
+}
+.site-exp-desk__pill[data-tone="warning"] {
+    background: #ffedbd;
+    color: #6b4a00;
+}
+.site-exp-desk__pill[data-tone="danger"] {
+    background: #fde3e1;
+    color: #a3211b;
+}
+.site-exp-desk__pill[data-tone="info"] {
+    background: #e0ecfd;
+    color: #0d4fb0;
+}
+.site-exp-desk__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 56px 16px;
+    color: #5e6479;
+    text-align: center;
+}
+.site-exp-desk__empty svg {
+    color: #aab1c6;
+}
+.site-exp-desk__stay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.site-exp-desk__stay > span {
+    display: flex;
+    flex-direction: column;
+    color: #5e6479;
+    font-size: 12px;
+}
+.site-exp-desk__stay b {
+    color: #191e3b;
+    font-size: 22px;
+}
+.site-exp-desk__good {
+    color: #13622f;
+    font-weight: 700;
+}
+.site-exp-desk__fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+.site-exp-desk__fact > span:first-child {
+    color: #5e6479;
+}
+.site-exp-desk__fact > span:last-child {
+    min-width: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+.site-exp-desk button.site-exp-desk__link {
+    min-height: 40px;
+    color: #1668e3;
+    font-weight: 700;
+}
+.site-exp-desk__foot {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px 32px;
+    background: #fff;
+}
+.site-exp-desk button.site-exp-desk__button {
+    flex: 1;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #1668e3;
+    border-radius: 22px;
+    color: #1668e3;
+    font-weight: 700;
+}
+.site-exp-desk button.site-exp-desk__button[data-fill="true"] {
+    background: #1668e3;
+    color: #fff;
+}
+.site-exp-desk__notice {
+    padding: 10px 14px;
+    border-inline-start: 4px solid #ffc94c;
+    border-radius: 8px;
+    background: #fff6dd;
+}
+.site-exp-desk__rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.site-exp-desk__rating > span:last-child {
+    margin-inline-start: auto;
+    align-self: center;
+}
+.site-exp-desk textarea,
+.site-exp-desk input,
+.site-exp-desk select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #c5cad8;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+.site-exp-desk textarea {
+    resize: none;
+}
+.site-exp-desk__talk {
+    justify-content: flex-start;
+}
+.site-exp-desk__bubble {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 14px;
+    border-end-start-radius: 4px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+.site-exp-desk__bubble[data-side="property"] {
+    align-self: flex-end;
+    border-end-start-radius: 14px;
+    border-end-end-radius: 4px;
+    background: #dbe8fc;
+}
+.site-exp-desk__composer {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    padding: 10px 12px 32px;
+    background: #fff;
+}
+.site-exp-desk__composer button {
+    flex: none;
+    justify-content: center;
+    min-width: 72px;
+    border-radius: 8px;
+    background: #1668e3;
+    color: #fff;
+    font-weight: 700;
+}
+.site-exp-desk__nav {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px 28px;
+    border-top: 1px solid #e1e4ec;
+    background: #fff;
+    color: #5e6479;
+    font-size: 11px;
+}
+.site-exp-desk__nav > button,
+.site-exp-desk__nav > div summary {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+}
+.site-exp-desk .site-exp-desk__nav > button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+.site-exp-desk .site-exp-desk__nav > button[aria-current="page"] {
+    color: #1668e3;
+    font-weight: 700;
+}
+.site-exp-desk__nav .site-unplayed summary {
+    opacity: 0.45;
+}
+.site-exp-desk__badge {
+    position: absolute;
+    top: 0;
+    inset-inline-start: calc(50% + 6px);
+    min-width: 16px;
+    border-radius: 8px;
+    background: #ffc94c;
+    color: #191e3b;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+.site-exp-desk__alert {
+    position: absolute;
+    inset-inline: 12px;
+    bottom: 96px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #a3211b;
+    color: #fff;
+}
+.site-exp-desk__shade {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    background: rgb(25 30 59 / 45%);
+}
+.site-exp-desk__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 85%;
+    overflow-y: auto;
+    padding: 16px 16px 34px;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+}
+.site-exp-desk__sheet label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 700;
+}
+.site-exp-desk__sheet label :is(input, select, textarea) {
+    font-weight: 400;
+}
+.site-exp-desk__sheet label span {
+    color: #a3211b;
+    font-weight: 400;
+}
+.site-exp-desk .site-exp-desk__sheet h3 button {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+.site-exp-desk__pair {
+    display: flex;
+    gap: 8px;
+}

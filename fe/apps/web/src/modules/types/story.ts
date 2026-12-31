@@ -75,8 +75,6 @@ export interface StoryRow {
     readonly id: string
     readonly title: string
     readonly length: string
-    /** What the button that plays it is called. */
-    readonly play: string
 }
 
 /** The stories under one name: those of a vendor, or those over several. */

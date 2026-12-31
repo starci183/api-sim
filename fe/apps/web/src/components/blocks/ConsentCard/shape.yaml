@@ -37,6 +37,33 @@ parts:
     component: Button
     pick: none
     why: Allow is the primary action and Deny is secondary
+  pages:
+    title: Pages the app may use
+    actions: [Tick]
+    component: CheckboxGroup
+    pick: none
+    why: Only Facebook hands over Pages
+  account:
+    title: The Official Account or store being granted, and the fixed grant
+    component: Section
+    pick: none
+    why: These vendors grant a business, so nobody is played
+  warning:
+    title: Nothing is ticked
+    component: CheckboxGroup
+    pick: none
+    why: Said at the boxes, and Allow waits
+  problem:
+    title: The answer did not arrive
+    component: Alert
+    pick: none
+    why: Stands above the buttons that send it again
+  retry:
+    title: Read the request again
+    actions: [Retry]
+    component: Button
+    pick: none
+    why: Nothing has been sent, so reading again is safe
   note:
     title: Notice that the page never asks for a password
     component: Text
@@ -58,14 +85,49 @@ shapes:
   request:
     title: App requesting access
     has: [head, app, person, grants, answer, note]
+    loading: false
+    covers: [offline access asked, sending the answer]
+  pages:
+    title: Facebook, with its Pages
+    has: [head, app, person, pages, grants, answer, note]
+    loading: false
+  account:
+    title: A vendor that grants a business
+    has: [head, app, account, answer, note]
+    loading: false
+    covers: [Zalo sends no scope, Haravan and Sapo grant a store]
+  reading:
+    title: Reading the request
+    has: [head, app, answer, note]
     loading: true
   picking:
     title: Choose an identity
-    has: [head, app, people, note, editor]
+    has: [head, app, people, note]
+    loading: false
+    covers: [nobody is played yet]
+  new-person:
+    title: New identity
+    select: "[role=dialog]"
+    has: [head, app, people, editor]
+    loading: false
+    covers: [saving, save refused]
+  nothing-ticked:
+    title: Nothing ticked
+    has: [head, app, person, grants, warning, answer, note]
+    loading: false
+  not-sent:
+    title: The answer did not arrive
+    has: [head, app, person, grants, problem, answer, note]
     loading: false
   unusable:
     title: Invalid request
     has: [head, repair]
     loading: false
+    covers: [no request in the address, wrong or answered request]
+  unread:
+    title: Request not read
+    has: [head, retry]
+    loading: false
+    covers: [the server did not answer, the identities were not read]
 considered: []
 review: null

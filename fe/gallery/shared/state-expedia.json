@@ -1,0 +1,347 @@
+{
+  "id": "expedia",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Expedia",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "address"
+    ],
+    "fields": [
+      {
+        "key": "propertyId",
+        "pattern": "^\\d{3,10}$",
+        "refusal": "An Expedia property id is 3 to 10 digits.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59661",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "clientId": "EQCsim_33b690dd4b0b4864",
+      "clientSecret": "sample-clientsecret",
+      "apiKey": "sample-apikey",
+      "signingSecret": "sample-signingsecret"
+    }
+  },
+  "fields": [
+    {
+      "key": "clientId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "EQCsim_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "clientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_egs_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "apiKey",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_egk_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "signingSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_egw_",
+        "hex": 40
+      }
+    }
+  ],
+  "state": {
+    "propertyName": "Sample Shop",
+    "propertyId": "12345678",
+    "propertyLogo": null,
+    "propertyAddress": "",
+    "reservations": [
+      {
+        "id": "2187114101",
+        "uuid": "916acb08-79f8-4220-8fbe-c87dfbc6db80",
+        "createdAt": "2026-12-31T03:11:23.282Z",
+        "updatedAt": "2026-12-31T03:11:23.282Z",
+        "status": "BOOKED",
+        "businessModel": "EXPEDIA_COLLECT",
+        "checkInDate": "2027-01-07",
+        "checkOutDate": "2027-01-08",
+        "adultCount": 2,
+        "profileId": "p-an",
+        "firstName": "An",
+        "lastName": "Nguyen Thi",
+        "email": "an@example.test",
+        "phone": "84900000001",
+        "nightly": 90,
+        "currency": "USD",
+        "specialRequest": null,
+        "confirmationToken": "sample-confirmationtoken",
+        "actionType": "BOOKED",
+        "confirmationCode": null,
+        "checkedInAt": null,
+        "isCardInvalid": false,
+        "reconciliation": null,
+        "waiverToken": null
+      },
+      {
+        "id": "2187114000",
+        "uuid": "00000000-0000-4000-8000-002187114000",
+        "createdAt": "2026-12-21T01:11:23.045Z",
+        "updatedAt": "2026-12-21T01:11:23.045Z",
+        "status": "BOOKED",
+        "businessModel": "EXPEDIA_COLLECT",
+        "checkInDate": "2027-01-10",
+        "checkOutDate": "2027-01-12",
+        "adultCount": 2,
+        "profileId": "p-an",
+        "firstName": "An",
+        "lastName": "Nguyen Thi",
+        "email": "p-an@example.test",
+        "phone": "84900000000",
+        "nightly": 90,
+        "currency": "USD",
+        "specialRequest": "A high floor if there is one, please.",
+        "confirmationToken": "sample-confirmationtoken",
+        "actionType": "BOOKED",
+        "confirmationCode": null,
+        "checkedInAt": null,
+        "isCardInvalid": false,
+        "reconciliation": null,
+        "waiverToken": null
+      },
+      {
+        "id": "2187114001",
+        "uuid": "00000000-0000-4000-8000-002187114001",
+        "createdAt": "2026-12-06T01:11:23.045Z",
+        "updatedAt": "2026-12-06T01:11:23.045Z",
+        "status": "BOOKED",
+        "businessModel": "EXPEDIA_COLLECT",
+        "checkInDate": "2026-12-26",
+        "checkOutDate": "2026-12-28",
+        "adultCount": 2,
+        "profileId": "p-binh",
+        "firstName": "Binh",
+        "lastName": "Tran Van",
+        "email": "p-binh@example.test",
+        "phone": "84900000000",
+        "nightly": 90,
+        "currency": "USD",
+        "specialRequest": null,
+        "confirmationToken": "sample-confirmationtoken",
+        "actionType": "BOOKED",
+        "confirmationCode": null,
+        "checkedInAt": null,
+        "isCardInvalid": false,
+        "reconciliation": null,
+        "waiverToken": null
+      },
+      {
+        "id": "2187114002",
+        "uuid": "00000000-0000-4000-8000-002187114002",
+        "createdAt": "2026-12-03T01:11:23.045Z",
+        "updatedAt": "2026-12-03T01:11:23.045Z",
+        "status": "BOOKED",
+        "businessModel": "EXPEDIA_COLLECT",
+        "checkInDate": "2026-12-23",
+        "checkOutDate": "2026-12-25",
+        "adultCount": 2,
+        "profileId": "p-chi",
+        "firstName": "Chi",
+        "lastName": "Le Minh",
+        "email": "p-chi@example.test",
+        "phone": "84900000000",
+        "nightly": 90,
+        "currency": "USD",
+        "specialRequest": null,
+        "confirmationToken": "sample-confirmationtoken",
+        "actionType": "BOOKED",
+        "confirmationCode": null,
+        "checkedInAt": null,
+        "isCardInvalid": false,
+        "reconciliation": null,
+        "waiverToken": null
+      },
+      {
+        "id": "2187114003",
+        "uuid": "00000000-0000-4000-8000-002187114003",
+        "createdAt": "2026-11-29T01:11:23.045Z",
+        "updatedAt": "2026-11-29T01:11:23.045Z",
+        "status": "BOOKED",
+        "businessModel": "HOTEL_COLLECT",
+        "checkInDate": "2026-12-19",
+        "checkOutDate": "2026-12-21",
+        "adultCount": 2,
+        "profileId": "p-binh",
+        "firstName": "Binh",
+        "lastName": "Tran Van",
+        "email": "p-binh@example.test",
+        "phone": "84900000000",
+        "nightly": 90,
+        "currency": "USD",
+        "specialRequest": null,
+        "confirmationToken": "sample-confirmationtoken",
+        "actionType": "BOOKED",
+        "confirmationCode": null,
+        "checkedInAt": null,
+        "isCardInvalid": false,
+        "reconciliation": null,
+        "waiverToken": null
+      },
+      {
+        "id": "2187114004",
+        "uuid": "00000000-0000-4000-8000-002187114004",
+        "createdAt": "2026-11-25T01:11:23.045Z",
+        "updatedAt": "2026-11-25T01:11:23.045Z",
+        "status": "BOOKED",
+        "businessModel": "EXPEDIA_COLLECT",
+        "checkInDate": "2026-12-15",
+        "checkOutDate": "2026-12-17",
+        "adultCount": 2,
+        "profileId": "p-chi",
+        "firstName": "Chi",
+        "lastName": "Le Minh",
+        "email": "p-chi@example.test",
+        "phone": "84900000000",
+        "nightly": 90,
+        "currency": "USD",
+        "specialRequest": null,
+        "confirmationToken": "sample-confirmationtoken",
+        "actionType": "BOOKED",
+        "confirmationCode": null,
+        "checkedInAt": null,
+        "isCardInvalid": false,
+        "reconciliation": null,
+        "waiverToken": null
+      },
+      {
+        "id": "2187114005",
+        "uuid": "00000000-0000-4000-8000-002187114005",
+        "createdAt": "2026-12-31T01:11:23.045Z",
+        "updatedAt": "2026-12-31T01:11:23.045Z",
+        "status": "BOOKED",
+        "businessModel": "HOTEL_COLLECT",
+        "checkInDate": "2027-01-20",
+        "checkOutDate": "2027-01-22",
+        "adultCount": 2,
+        "profileId": "p-an",
+        "firstName": "An",
+        "lastName": "Nguyen Thi",
+        "email": "p-an@example.test",
+        "phone": "84900000000",
+        "nightly": 90,
+        "currency": "USD",
+        "specialRequest": null,
+        "confirmationToken": "sample-confirmationtoken",
+        "actionType": "BOOKED",
+        "confirmationCode": null,
+        "checkedInAt": null,
+        "isCardInvalid": false,
+        "reconciliation": null,
+        "waiverToken": null
+      }
+    ],
+    "threads": [
+      {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "reservationId": "2187114000",
+        "createdAt": "2026-12-21T01:11:23.045Z",
+        "messages": [
+          {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "fromRole": "TRAVELER",
+            "type": "FREE_TEXT",
+            "body": "Can we leave our bags before check-in?",
+            "createdAt": "2026-12-31T02:11:23.045Z",
+            "reviewStatus": "ACCEPTED"
+          }
+        ]
+      },
+      {
+        "id": "0829cc3c-518c-482b-8146-b000e3973be5",
+        "reservationId": "2187114101",
+        "createdAt": "2026-12-31T03:11:23.282Z",
+        "messages": [
+          {
+            "id": "e7a20ea3-0075-4c01-8966-aba82b1b2c12",
+            "fromRole": "TRAVELER",
+            "type": "BOOKING",
+            "body": "",
+            "createdAt": "2026-12-31T03:11:23.282Z",
+            "reviewStatus": "ACCEPTED"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "sample",
+        "status": "PENDING",
+        "response": null,
+        "reservationId": "2187114002",
+        "createdAt": "2026-12-31T02:11:23.045Z",
+        "updatedAt": "2026-12-31T02:11:23.045Z",
+        "title": "Clean room, kind staff",
+        "body": "We stayed two nights; the room is quiet and close to the centre. Breakfast has few dishes.",
+        "rating": 4
+      },
+      {
+        "id": "sample",
+        "status": "APPROVED",
+        "response": null,
+        "reservationId": "2187114003",
+        "createdAt": "2026-12-31T02:11:23.045Z",
+        "updatedAt": "2026-12-31T02:11:23.045Z",
+        "title": "Clean room, kind staff",
+        "body": "We stayed two nights; the room is quiet and close to the centre. Breakfast has few dishes.",
+        "rating": 4
+      },
+      {
+        "id": "sample",
+        "status": "APPROVED",
+        "response": {
+          "body": "Thank you for coming, see you again.",
+          "locale": "vi-VN",
+          "createdAt": "2026-12-31T02:11:23.045Z",
+          "updatedAt": "2026-12-31T02:11:23.045Z",
+          "status": "SUBMITTED"
+        },
+        "reservationId": "2187114004",
+        "createdAt": "2026-12-31T02:11:23.045Z",
+        "updatedAt": "2026-12-31T02:11:23.045Z",
+        "title": "Clean room, kind staff",
+        "body": "We stayed two nights; the room is quiet and close to the centre. Breakfast has few dishes.",
+        "rating": 4
+      }
+    ],
+    "callbacks": [],
+    "subscriptions": [],
+    "undelivered": [],
+    "tests": [],
+    "tokens": []
+  },
+  "deliveries": []
+}

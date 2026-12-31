@@ -10,6 +10,7 @@ type McpPromptsProps = McpPromptsView & { readonly onCopy: (id: string) => void 
 export const McpPrompts = (props: McpPromptsProps): ReactElement => (
     <Section
         kind="list"
+        layout="suggestions"
         title={props.title}
         empty={null}
         items={props.items.map((prompt) => ({

@@ -1,6 +1,7 @@
 title: Store not found
 area: frame
 at: /overview
+select: "[role=dialog]"
 purpose: Visitors opening a store-specific address learn why there is nothing to display.
 parts:
   notice:

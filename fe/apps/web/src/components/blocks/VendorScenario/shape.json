@@ -1,0 +1,106 @@
+{
+  "shared": {
+    "path": "/zalo",
+    "now": "2026-12-31T03:20:20.000Z"
+  },
+  "normal": {
+    "path": "/sepay/preview",
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "menu": {
+    "path": "/sepay/preview",
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "main button[aria-haspopup=listbox] >> nth=0",
+        "settle": 800
+      }
+    ]
+  },
+  "disturbed": {
+    "path": "/sepay/preview",
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "mode.mode",
+          "duplicate"
+        ],
+        [
+          "mode.remaining",
+          1
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "answers-500": {
+    "path": "/sepay/preview",
+    "patch": {
+      "GET /_sim/state/sepay": [
+        [
+          "mode.mode",
+          "error"
+        ],
+        [
+          "mode.remaining",
+          1
+        ]
+      ]
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    }
+  },
+  "refused": {
+    "path": "/sepay/preview",
+    "mock": {
+      "PUT /_sim/mode/sepay": {
+        "$status": 500
+      }
+    },
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "click": "main button[aria-haspopup=listbox] >> nth=0",
+        "settle": 800
+      },
+      {
+        "click": "[role=option] >> nth=2",
+        "settle": 1500
+      }
+    ]
+  }
+}

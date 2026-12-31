@@ -2,7 +2,6 @@ import {
     Button,
     Cluster,
     Grid,
-    IconButton,
     Section,
     Stack,
     Stepper,
@@ -12,7 +11,7 @@ import {
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
-import { ICON_SOURCES } from "@/components/leaves/Icon"
+import { Icon } from "@/components/leaves/Icon"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
 import type {
     DataSlot,
@@ -70,7 +69,7 @@ const BONES: ReadonlyArray<StoryGroup> = [
         id: "waiting",
         title: "",
         vendor: null,
-        rows: ["one", "two", "three"].map((id) => ({ id, title: id.padEnd(24, "x"), length: "0", play: "" })),
+        rows: ["one", "two", "three"].map((id) => ({ id, title: id.padEnd(24, "x"), length: "0" })),
     },
 ]
 
@@ -80,23 +79,23 @@ type GroupProps = DemoStoriesBaseProps & {
     readonly isLoading: boolean
 }
 
-/** The stories of one vendor, each with the button that plays it; the first list carries the speed for all. */
+/** The stories of one vendor, each a row that is pressed whole to play it; the first list carries the speed for all. */
 const Group = ({ group, isFirst, isLoading, props, on }: GroupProps): ReactElement => {
-    const isPlaying = props.run?.isPlaying === true
+    const isResting = props.isPending || props.run?.isPlaying === true
     const rowOf = (row: StoryRow) => ({
         id: row.id,
         title: row.title,
-        description: row.length,
-        ...(group.vendor === null ? {} : { leading: { icon: vendorLogoSources[group.vendor] } }),
-        control: (
-            <IconButton
-                source={ICON_SOURCES.play}
-                label={row.play}
-                variant="link"
-                isDisabled={props.isPending || isPlaying}
-                onPress={() => on.play(row.id)}
-            />
+        value: (
+            <Cluster gap="inline">
+                <Text role="caption" tone="muted">
+                    {row.length}
+                </Text>
+                <Icon name="play" />
+            </Cluster>
         ),
+        // in the list of one vendor its logo would say nothing: the page names it already
+        ...(group.vendor === null || !props.isEvery ? {} : { leading: { icon: vendorLogoSources[group.vendor] } }),
+        ...(isResting ? {} : { onPress: () => on.play(row.id) }),
     })
     return (
         <Section

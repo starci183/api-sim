@@ -1,0 +1,411 @@
+{
+  "id": "kiotviet",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "KiotViet",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "call",
+  "accountForm": {
+    "shows": [
+      "logo",
+      "address"
+    ],
+    "fields": [
+      {
+        "key": "retailer",
+        "pattern": "^[a-z0-9][a-z0-9-]{2,29}$",
+        "refusal": "A store name is 3 to 30 lower-case letters, digits or hyphens.",
+        "isIdentity": true,
+        "isSecret": false
+      },
+      {
+        "key": "branch",
+        "pattern": "^.{2,80}$",
+        "refusal": "A branch name is 2 to 80 characters.",
+        "isIdentity": false,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59657",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "clientId": "sim_kv_sample",
+      "clientSecret": "sample-clientsecret",
+      "apiOn": "true",
+      "allowOrders": "true",
+      "signatureKey": "decoded",
+      "signatureEncoding": "hex",
+      "signaturePrefix": "true"
+    }
+  },
+  "fields": [
+    {
+      "key": "clientId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_kv_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "clientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_ks_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "apiOn",
+      "kind": "toggle",
+      "initial": "true"
+    },
+    {
+      "key": "allowOrders",
+      "kind": "toggle",
+      "initial": "true"
+    },
+    {
+      "key": "signatureKey",
+      "kind": "choice",
+      "choices": [
+        "decoded",
+        "text"
+      ],
+      "initial": "decoded"
+    },
+    {
+      "key": "signatureEncoding",
+      "kind": "choice",
+      "choices": [
+        "hex",
+        "base64"
+      ],
+      "initial": "hex"
+    },
+    {
+      "key": "signaturePrefix",
+      "kind": "toggle",
+      "initial": "true"
+    }
+  ],
+  "state": {
+    "front": {
+      "name": "Sample Shop",
+      "logo": null,
+      "retailer": "tiemmau",
+      "branch": "Cau Giay branch"
+    },
+    "retailerId": 700123,
+    "tokens": [],
+    "reads": {
+      "since": "2026-12-31T03:11:23.044Z",
+      "count": 0
+    },
+    "branches": [
+      {
+        "id": "41001",
+        "code": "CN01",
+        "name": "Cau Giay branch",
+        "phone": "0900000101",
+        "email": "caugiay@example.test",
+        "address": "12 Sample Lane, Cau Giay, Hanoi",
+        "status": 1,
+        "createdDate": "2026-03-06T03:11:23.044Z"
+      },
+      {
+        "id": "41002",
+        "code": "CN02",
+        "name": "Dong Da branch",
+        "phone": "0900000102",
+        "email": "dongda@example.test",
+        "address": "5 Test Road, Dong Da, Hanoi",
+        "status": 1,
+        "createdDate": "2026-12-01T03:11:23.044Z"
+      }
+    ],
+    "users": [
+      {
+        "id": "8001",
+        "userName": "thungan",
+        "name": "Le Van Thu",
+        "phone": "0900000111",
+        "createdDate": "2026-03-06T03:11:23.044Z"
+      },
+      {
+        "id": "8002",
+        "userName": "banhang",
+        "name": "Pham Thi Mau",
+        "phone": "0900000112",
+        "createdDate": "2026-12-01T03:11:23.044Z"
+      }
+    ],
+    "bankAccounts": [
+      {
+        "id": "4001",
+        "bankName": "Vietcombank",
+        "accountNumber": "0000111122",
+        "createdDate": "2026-03-06T03:11:23.044Z"
+      }
+    ],
+    "categories": [
+      {
+        "id": "310001",
+        "name": "Drinks"
+      },
+      {
+        "id": "310002",
+        "name": "Handmade goods"
+      }
+    ],
+    "groups": [
+      {
+        "id": "2001",
+        "name": "Regulars",
+        "createdDate": "2026-12-01T03:11:23.044Z"
+      }
+    ],
+    "customers": [
+      {
+        "id": "9100001",
+        "code": "KH000001",
+        "name": "Tran Thi Mau",
+        "gender": false,
+        "birthDate": null,
+        "contactNumber": "0900000202",
+        "address": "5 Test Road, Dong Da",
+        "locationName": "Hanoi - Dong Da District",
+        "wardName": "Lang Ha Ward",
+        "email": "mau.tran@example.test",
+        "comments": "Likes afternoon delivery",
+        "type": 0,
+        "organization": null,
+        "taxCode": null,
+        "groupIds": [
+          "2001"
+        ],
+        "createdDate": "2026-12-01T03:11:23.044Z",
+        "modifiedDate": "2026-12-31T03:11:23.260Z"
+      },
+      {
+        "id": "9100002",
+        "code": "KH000002",
+        "name": "Nguyen Van Thu",
+        "gender": false,
+        "birthDate": null,
+        "contactNumber": "0900000203",
+        "address": "5 Test Road, Dong Da",
+        "locationName": "Hanoi - Dong Da District",
+        "wardName": "Lang Ha Ward",
+        "email": "thu.nguyen@example.test",
+        "comments": "Likes afternoon delivery",
+        "type": 0,
+        "organization": null,
+        "taxCode": null,
+        "groupIds": [
+          "2001"
+        ],
+        "createdDate": "2026-12-01T03:11:23.044Z",
+        "modifiedDate": "2026-12-31T02:11:23.044Z"
+      }
+    ],
+    "products": [
+      {
+        "id": "5200001",
+        "code": "SP000001",
+        "categoryId": "310001",
+        "basePrice": 90000,
+        "barCode": "8930000000001",
+        "name": "Sample lotus tea",
+        "unit": "box",
+        "weight": 200,
+        "stock": [
+          {
+            "branchId": "41001",
+            "onHand": 32,
+            "reserved": 0,
+            "cost": 54000
+          }
+        ],
+        "createdDate": "2026-03-06T03:11:23.044Z",
+        "modifiedDate": "2026-12-31T03:11:23.260Z"
+      },
+      {
+        "id": "5200002",
+        "code": "SP000002",
+        "categoryId": "310002",
+        "basePrice": 150000,
+        "barCode": "8930000000002",
+        "name": "Sample rattan basket",
+        "unit": "piece",
+        "weight": 200,
+        "stock": [
+          {
+            "branchId": "41001",
+            "onHand": 12,
+            "reserved": 2,
+            "cost": 90000
+          }
+        ],
+        "createdDate": "2026-03-06T03:11:23.044Z",
+        "modifiedDate": "2026-12-31T03:11:23.268Z"
+      },
+      {
+        "id": "5200003",
+        "code": "SP000003",
+        "categoryId": "310002",
+        "basePrice": 65000,
+        "barCode": "8930000000003",
+        "name": "Sample clay cup",
+        "unit": "piece",
+        "weight": 200,
+        "stock": [
+          {
+            "branchId": "41001",
+            "onHand": 40,
+            "reserved": 0,
+            "cost": 39000
+          }
+        ],
+        "createdDate": "2026-03-06T03:11:23.044Z",
+        "modifiedDate": "2026-03-06T03:11:23.044Z"
+      }
+    ],
+    "invoices": [
+      {
+        "branchId": "41001",
+        "soldById": "8001",
+        "discount": 0,
+        "purchaseDate": "2026-12-31T02:11:23.044Z",
+        "createdDate": "2026-12-31T02:11:23.044Z",
+        "modifiedDate": "2026-12-31T02:11:23.044Z",
+        "id": "6300001",
+        "code": "HD000001",
+        "summary": "HD000001 · Tran Thi Mau",
+        "customerId": "9100001",
+        "status": 1,
+        "orderId": null,
+        "description": "",
+        "lines": [
+          {
+            "productId": "5200001",
+            "quantity": 2,
+            "price": 90000,
+            "discount": 0,
+            "note": null
+          }
+        ],
+        "payments": [
+          {
+            "id": "7400001",
+            "code": "TTHD000001",
+            "amount": 180000,
+            "method": "Cash",
+            "accountId": null,
+            "transDate": "2026-12-31T02:11:23.044Z"
+          }
+        ]
+      },
+      {
+        "id": "6300011",
+        "code": "HD000011",
+        "summary": "HD000011 · Tran Thi Mau",
+        "branchId": "41001",
+        "customerId": "9100001",
+        "soldById": "8001",
+        "lines": [
+          {
+            "productId": "5200001",
+            "quantity": 2,
+            "price": 90000,
+            "discount": 0,
+            "note": null
+          }
+        ],
+        "discount": 0,
+        "description": "",
+        "purchaseDate": "2026-12-31T03:11:23.260Z",
+        "createdDate": "2026-12-31T03:11:23.260Z",
+        "modifiedDate": "2026-12-31T03:11:23.260Z",
+        "status": 1,
+        "orderId": null,
+        "payments": [
+          {
+            "amount": 180000,
+            "method": "Cash",
+            "accountId": null,
+            "id": "7400011",
+            "code": "TTHD000011",
+            "transDate": "2026-12-31T03:11:23.260Z"
+          }
+        ]
+      }
+    ],
+    "orders": [
+      {
+        "branchId": "41001",
+        "soldById": "8001",
+        "discount": 0,
+        "purchaseDate": "2026-12-31T02:11:23.044Z",
+        "createdDate": "2026-12-31T02:11:23.044Z",
+        "modifiedDate": "2026-12-31T02:11:23.044Z",
+        "id": "6500001",
+        "code": "DH000001",
+        "summary": "DH000001 · Nguyen Van Thu",
+        "customerId": "9100002",
+        "status": 1,
+        "description": "Giao sau 17h",
+        "totalPayment": 0,
+        "lines": [
+          {
+            "productId": "5200002",
+            "quantity": 1,
+            "price": 150000,
+            "discount": 0,
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "6500011",
+        "code": "DH000011",
+        "summary": "DH000011 · Nguyen Van Thu",
+        "branchId": "41001",
+        "customerId": "9100002",
+        "soldById": "8001",
+        "lines": [
+          {
+            "productId": "5200002",
+            "quantity": 1,
+            "price": 150000,
+            "discount": 0,
+            "note": null
+          }
+        ],
+        "discount": 0,
+        "description": "",
+        "purchaseDate": "2026-12-31T03:11:23.268Z",
+        "createdDate": "2026-12-31T03:11:23.268Z",
+        "modifiedDate": "2026-12-31T03:11:23.268Z",
+        "status": 1,
+        "totalPayment": 0
+      }
+    ],
+    "removedCustomerIds": [],
+    "webhooks": []
+  },
+  "deliveries": []
+}

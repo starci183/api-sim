@@ -1,0 +1,1333 @@
+{
+    "shared": {
+        "path": "/haravan/preview",
+        "now": "2026-12-31T03:20:00.000Z"
+    },
+    "narrow": {
+        "actions": [
+            {
+                "click": "[role=tab]:has-text('Điện thoại')"
+            }
+        ]
+    },
+    "haravan/list": {
+        "path": "/haravan/preview"
+    },
+    "haravan/record": {
+        "path": "/haravan/preview",
+        "actions": [
+            {
+                "click": ".site-sk-hr__row >> nth=1"
+            }
+        ]
+    },
+    "haravan/form": {
+        "path": "/haravan/preview",
+        "actions": [
+            {
+                "click": ".site-sk-hr__button:has-text('Tạo đơn hàng')"
+            }
+        ]
+    },
+    "haravan/dialog": {
+        "path": "/haravan/preview",
+        "actions": [
+            {
+                "click": ".site-sk-hr__row >> nth=1"
+            },
+            {
+                "click": ".site-sk-hr__button:has-text('Xác thực đơn hàng')"
+            }
+        ]
+    },
+    "haravan/empty": {
+        "path": "/haravan/preview",
+        "patch": {
+            "GET /_sim/state/haravan": [
+                [
+                    "state.orders",
+                    []
+                ]
+            ]
+        }
+    },
+    "sapo/home": {
+        "path": "/sapo/preview"
+    },
+    "sapo/hub": {
+        "path": "/sapo/preview",
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tab:has-text('Đơn hàng')"
+            }
+        ]
+    },
+    "sapo/list": {
+        "path": "/sapo/preview",
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tab:has-text('Đơn hàng')"
+            },
+            {
+                "click": "button.site-sk-sp__item:has-text('Danh sách đơn hàng')"
+            }
+        ]
+    },
+    "sapo/record": {
+        "path": "/sapo/preview",
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tab:has-text('Đơn hàng')"
+            },
+            {
+                "click": "button.site-sk-sp__item:has-text('Danh sách đơn hàng')"
+            },
+            {
+                "click": "button.site-sk-sp__item:has-text('#1103')"
+            }
+        ]
+    },
+    "sapo/sale": {
+        "path": "/sapo/preview",
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tile:has-text('POS')"
+            }
+        ]
+    },
+    "sapo/form": {
+        "path": "/sapo/preview",
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tab:has-text('Thêm')"
+            },
+            {
+                "click": "button.site-sk-sp__item:has-text('Khách hàng')"
+            },
+            {
+                "click": "button.site-sk-sp__fab"
+            }
+        ]
+    },
+    "sapo/dialog": {
+        "path": "/sapo/preview",
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tab:has-text('Đơn hàng')"
+            },
+            {
+                "click": "button.site-sk-sp__item:has-text('Danh sách đơn hàng')"
+            },
+            {
+                "click": "button.site-sk-sp__item:has-text('#1103')"
+            },
+            {
+                "click": "button.site-sk-sp__button:has-text('Nhận tiền')"
+            }
+        ]
+    },
+    "sapo/menu": {
+        "path": "/sapo/preview",
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tab:has-text('Thêm')"
+            }
+        ]
+    },
+    "sapo/empty": {
+        "path": "/sapo/preview",
+        "patch": {
+            "GET /_sim/state/sapo": [
+                [
+                    "state.orders",
+                    []
+                ]
+            ]
+        },
+        "actions": [
+            {
+                "click": "button.site-sk-sp__tab:has-text('Đơn hàng')"
+            },
+            {
+                "click": "button.site-sk-sp__item:has-text('Danh sách đơn hàng')"
+            }
+        ]
+    },
+    "kiotviet/home": {
+        "path": "/kiotviet/preview"
+    },
+    "kiotviet/menu": {
+        "path": "/kiotviet/preview",
+        "actions": [
+            {
+                "click": "button.kiotviet-app__tab:has-text('Nhiều hơn')"
+            }
+        ]
+    },
+    "kiotviet/list": {
+        "path": "/kiotviet/preview",
+        "actions": [
+            {
+                "click": "button.kiotviet-app__tab:has-text('Hóa đơn')"
+            }
+        ]
+    },
+    "kiotviet/record": {
+        "path": "/kiotviet/preview",
+        "actions": [
+            {
+                "click": "button.kiotviet-app__tab:has-text('Hóa đơn')"
+            },
+            {
+                "click": "button.kiotviet-app__row >> nth=0"
+            }
+        ]
+    },
+    "kiotviet/sale": {
+        "path": "/kiotviet/preview",
+        "actions": [
+            {
+                "click": "button.kiotviet-app__tab:has-text('Bán hàng')"
+            }
+        ]
+    },
+    "kiotviet/form": {
+        "path": "/kiotviet/preview",
+        "actions": [
+            {
+                "click": "button.kiotviet-app__tab:has-text('Nhiều hơn')"
+            },
+            {
+                "click": "button.kiotviet-app__entry:has-text('Khách hàng')"
+            },
+            {
+                "click": "button.kiotviet-app__fab"
+            }
+        ]
+    },
+    "kiotviet/dialog": {
+        "path": "/kiotviet/preview",
+        "actions": [
+            {
+                "click": "button.kiotviet-app__tab:has-text('Hóa đơn')"
+            },
+            {
+                "click": "button.kiotviet-app__row >> nth=0"
+            },
+            {
+                "click": "button[aria-label='Thêm']"
+            },
+            {
+                "click": "button.kiotviet-app__action:has-text('Hủy hóa đơn')"
+            }
+        ]
+    },
+    "kiotviet/empty": {
+        "path": "/kiotviet/preview",
+        "patch": {
+            "GET /_sim/state/kiotviet": [
+                [
+                    "state.invoices",
+                    []
+                ]
+            ]
+        },
+        "actions": [
+            {
+                "click": "button.kiotviet-app__tab:has-text('Hóa đơn')"
+            }
+        ]
+    },
+    "misa/list": {
+        "path": "/misa/preview"
+    },
+    "misa/record": {
+        "path": "/misa/preview",
+        "actions": [
+            {
+                "click": "button.misa-name >> nth=0"
+            }
+        ]
+    },
+    "misa/requests": {
+        "path": "/misa/preview",
+        "patch": {
+            "GET /_sim/state/misa": [
+                [
+                    "state.requests",
+                    [
+                        {
+                            "id": "req-1",
+                            "orgRefNo": "DH-1001",
+                            "voucherType": 13,
+                            "status": 0,
+                            "refNoFinance": "",
+                            "errorMessage": "",
+                            "createdAt": "2026-12-31T02:11:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Song Lam Ceramics Ltd",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 450000,
+                                "total_vat_amount": 45000,
+                                "total_amount": 495000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 3,
+                                        "unit_price": 150000,
+                                        "amount": 450000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "req-2",
+                            "orgRefNo": "DH-1002",
+                            "voucherType": 13,
+                            "status": 3,
+                            "refNoFinance": "",
+                            "errorMessage": "The customer code does not exist in the books.",
+                            "createdAt": "2026-12-31T02:12:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Le Thi Hanh",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 300000,
+                                "total_vat_amount": 30000,
+                                "total_amount": 330000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 2,
+                                        "unit_price": 150000,
+                                        "amount": 300000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "req-3",
+                            "orgRefNo": "DH-1003",
+                            "voucherType": 13,
+                            "status": 1,
+                            "refNoFinance": "BH00012",
+                            "errorMessage": "",
+                            "createdAt": "2026-12-31T02:13:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Walk-in customer",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 150000,
+                                "total_vat_amount": 15000,
+                                "total_amount": 165000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 1,
+                                        "unit_price": 150000,
+                                        "amount": 150000
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                ]
+            ]
+        }
+    },
+    "misa/sales": {
+        "path": "/misa/preview",
+        "patch": {
+            "GET /_sim/state/misa": [
+                [
+                    "state.requests",
+                    [
+                        {
+                            "id": "req-1",
+                            "orgRefNo": "DH-1001",
+                            "voucherType": 13,
+                            "status": 0,
+                            "refNoFinance": "",
+                            "errorMessage": "",
+                            "createdAt": "2026-12-31T02:11:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Song Lam Ceramics Ltd",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 450000,
+                                "total_vat_amount": 45000,
+                                "total_amount": 495000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 3,
+                                        "unit_price": 150000,
+                                        "amount": 450000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "req-2",
+                            "orgRefNo": "DH-1002",
+                            "voucherType": 13,
+                            "status": 3,
+                            "refNoFinance": "",
+                            "errorMessage": "The customer code does not exist in the books.",
+                            "createdAt": "2026-12-31T02:12:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Le Thi Hanh",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 300000,
+                                "total_vat_amount": 30000,
+                                "total_amount": 330000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 2,
+                                        "unit_price": 150000,
+                                        "amount": 300000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "req-3",
+                            "orgRefNo": "DH-1003",
+                            "voucherType": 13,
+                            "status": 1,
+                            "refNoFinance": "BH00012",
+                            "errorMessage": "",
+                            "createdAt": "2026-12-31T02:13:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Walk-in customer",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 150000,
+                                "total_vat_amount": 15000,
+                                "total_amount": 165000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 1,
+                                        "unit_price": 150000,
+                                        "amount": 150000
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                ]
+            ]
+        },
+        "actions": [
+            {
+                "click": "button.misa-x[aria-label='Đóng']"
+            }
+        ]
+    },
+    "misa/voucher": {
+        "path": "/misa/preview",
+        "patch": {
+            "GET /_sim/state/misa": [
+                [
+                    "state.requests",
+                    [
+                        {
+                            "id": "req-1",
+                            "orgRefNo": "DH-1001",
+                            "voucherType": 13,
+                            "status": 0,
+                            "refNoFinance": "",
+                            "errorMessage": "",
+                            "createdAt": "2026-12-31T02:11:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Song Lam Ceramics Ltd",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 450000,
+                                "total_vat_amount": 45000,
+                                "total_amount": 495000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 3,
+                                        "unit_price": 150000,
+                                        "amount": 450000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "req-2",
+                            "orgRefNo": "DH-1002",
+                            "voucherType": 13,
+                            "status": 3,
+                            "refNoFinance": "",
+                            "errorMessage": "The customer code does not exist in the books.",
+                            "createdAt": "2026-12-31T02:12:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Le Thi Hanh",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 300000,
+                                "total_vat_amount": 30000,
+                                "total_amount": 330000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 2,
+                                        "unit_price": 150000,
+                                        "amount": 300000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "req-3",
+                            "orgRefNo": "DH-1003",
+                            "voucherType": 13,
+                            "status": 1,
+                            "refNoFinance": "BH00012",
+                            "errorMessage": "",
+                            "createdAt": "2026-12-31T02:13:00.000Z",
+                            "voucher": {
+                                "refdate": "2026-12-31",
+                                "account_object_code": "KH0001",
+                                "account_object_name": "Walk-in customer",
+                                "account_object_address": "12 Sample Street",
+                                "account_object_tax_code": "0100000000",
+                                "journal_memo": "Sale from your app",
+                                "currency_id": "VND",
+                                "total_sale_amount": 150000,
+                                "total_vat_amount": 15000,
+                                "total_amount": 165000,
+                                "detail": [
+                                    {
+                                        "inventory_item_code": "LY01",
+                                        "description": "Clay cup",
+                                        "unit_name": "Piece",
+                                        "quantity": 1,
+                                        "unit_price": 150000,
+                                        "amount": 150000
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                ]
+            ]
+        },
+        "actions": [
+            {
+                "click": "button.misa-x[aria-label='Đóng']"
+            },
+            {
+                "click": "button.misa-cover >> nth=0"
+            }
+        ]
+    },
+    "misa/form": {
+        "path": "/misa/preview",
+        "actions": [
+            {
+                "click": "button.misa-button:has-text('Thêm')"
+            }
+        ]
+    },
+    "misa/dialog": {
+        "path": "/misa/preview",
+        "actions": [
+            {
+                "click": "button.misa-name >> nth=0"
+            },
+            {
+                "click": ".misa-drawer button:has-text('Xóa')"
+            }
+        ]
+    },
+    "misa/connect": {
+        "path": "/misa/preview",
+        "actions": [
+            {
+                "click": "button[aria-label='Kết nối ứng dụng']"
+            }
+        ]
+    },
+    "misa/empty": {
+        "path": "/misa/preview",
+        "patch": {
+            "GET /_sim/state/misa": [
+                [
+                    "state.objects",
+                    []
+                ],
+                [
+                    "state.items",
+                    []
+                ]
+            ]
+        }
+    },
+    "dynamics365/list": {
+        "path": "/dynamics365/preview"
+    },
+    "dynamics365/record": {
+        "path": "/dynamics365/preview",
+        "actions": [
+            {
+                "click": "button:has-text('Minh Anh Do')"
+            }
+        ]
+    },
+    "dynamics365/form": {
+        "path": "/dynamics365/preview",
+        "actions": [
+            {
+                "click": "button:has-text('New')"
+            }
+        ]
+    },
+    "dynamics365/dialog": {
+        "path": "/dynamics365/preview",
+        "actions": [
+            {
+                "click": "button:has-text('Minh Anh Do')"
+            },
+            {
+                "click": "button:has-text('Disqualify')"
+            }
+        ]
+    },
+    "dynamics365/empty": {
+        "path": "/dynamics365/preview",
+        "patch": {
+            "GET /_sim/state/dynamics365": [
+                [
+                    "state.tables.lead",
+                    []
+                ]
+            ]
+        }
+    },
+    "agoda/home": {
+        "path": "/agoda/preview"
+    },
+    "agoda/menu": {
+        "path": "/agoda/preview",
+        "actions": [
+            {
+                "click": ".agoda-app__tabs button >> nth=3"
+            }
+        ]
+    },
+    "agoda/list": {
+        "path": "/agoda/preview",
+        "actions": [
+            {
+                "click": ".agoda-app__tabs button >> nth=1"
+            }
+        ]
+    },
+    "agoda/record": {
+        "path": "/agoda/preview",
+        "actions": [
+            {
+                "click": ".agoda-app__tabs button >> nth=1"
+            },
+            {
+                "click": ".agoda-app__card .agoda-app__main >> nth=0"
+            }
+        ]
+    },
+    "agoda/messages": {
+        "path": "/agoda/preview",
+        "actions": [
+            {
+                "click": ".agoda-app__tabs button >> nth=2"
+            }
+        ]
+    },
+    "agoda/thread": {
+        "path": "/agoda/preview",
+        "actions": [
+            {
+                "click": ".agoda-app__tabs button >> nth=2"
+            },
+            {
+                "click": ".agoda-app__msg >> nth=0"
+            }
+        ]
+    },
+    "agoda/dialog": {
+        "path": "/agoda/preview",
+        "actions": [
+            {
+                "click": ".agoda-app__tabs button >> nth=1"
+            },
+            {
+                "click": ".agoda-app__card .agoda-app__main >> nth=0"
+            },
+            {
+                "click": ".agoda-app__pending"
+            }
+        ]
+    },
+    "agoda/empty": {
+        "path": "/agoda/preview",
+        "actions": [
+            {
+                "click": ".agoda-app__tabs button >> nth=1"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/agoda": [
+                [
+                    "state.bookings",
+                    []
+                ],
+                [
+                    "state.conversations",
+                    []
+                ]
+            ]
+        }
+    },
+    "booking/home": {
+        "path": "/booking/preview"
+    },
+    "booking/list": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=1"
+            }
+        ]
+    },
+    "booking/record": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=1"
+            },
+            {
+                "click": ".booking-app__stay button >> nth=0"
+            }
+        ]
+    },
+    "booking/messages": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=2"
+            }
+        ]
+    },
+    "booking/thread": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=2"
+            },
+            {
+                "click": ".booking-app__row >> nth=0"
+            }
+        ]
+    },
+    "booking/more": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=3"
+            }
+        ]
+    },
+    "booking/reviews": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=3"
+            },
+            {
+                "click": ".booking-app__menu >> nth=0"
+            }
+        ]
+    },
+    "booking/review": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=3"
+            },
+            {
+                "click": ".booking-app__menu >> nth=0"
+            },
+            {
+                "click": ".booking-app__row >> nth=0"
+            }
+        ]
+    },
+    "booking/form": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=1"
+            },
+            {
+                "click": ".booking-app__stay button >> nth=0"
+            },
+            {
+                "click": "button:has-text('Đổi số đêm')"
+            }
+        ]
+    },
+    "booking/dialog": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=1"
+            },
+            {
+                "click": ".booking-app__stay button >> nth=0"
+            },
+            {
+                "click": "button:has-text('Huỷ đơn')"
+            }
+        ]
+    },
+    "booking/empty": {
+        "path": "/booking/preview",
+        "patch": {
+            "GET /_sim/state/booking": [
+                [
+                    "state.reservations",
+                    []
+                ],
+                [
+                    "state.conversations",
+                    []
+                ],
+                [
+                    "state.reviews",
+                    []
+                ]
+            ]
+        }
+    },
+    "booking/empty-day": {
+        "path": "/booking/preview",
+        "actions": [
+            {
+                "click": ".booking-app__foot button >> nth=1"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/booking": [
+                [
+                    "state.reservations",
+                    []
+                ],
+                [
+                    "state.conversations",
+                    []
+                ],
+                [
+                    "state.reviews",
+                    []
+                ]
+            ]
+        }
+    },
+    "booking-guest/list": {
+        "path": "/booking/preview/guest"
+    },
+    "booking-guest/thread": {
+        "path": "/booking/preview/guest",
+        "actions": [
+            {
+                "click": ".booking-app__row >> nth=0"
+            }
+        ]
+    },
+    "booking-guest/empty": {
+        "path": "/booking/preview/guest",
+        "patch": {
+            "GET /_sim/state/booking": [
+                [
+                    "state.reservations",
+                    []
+                ],
+                [
+                    "state.conversations",
+                    []
+                ]
+            ]
+        }
+    },
+    "traveloka/home": {
+        "path": "/traveloka/preview"
+    },
+    "traveloka/list": {
+        "path": "/traveloka/preview",
+        "actions": [
+            {
+                "click": ".site-tera-desk__outline >> nth=0"
+            }
+        ]
+    },
+    "traveloka/record": {
+        "path": "/traveloka/preview",
+        "actions": [
+            {
+                "click": ".site-tera-desk__outline >> nth=0"
+            },
+            {
+                "click": ".site-tera-desk__row >> nth=0"
+            }
+        ]
+    },
+    "traveloka/rooms": {
+        "path": "/traveloka/preview",
+        "actions": [
+            {
+                "click": ".site-tera-desk__outline >> nth=1"
+            }
+        ]
+    },
+    "traveloka/empty": {
+        "path": "/traveloka/preview",
+        "actions": [
+            {
+                "click": ".site-tera-desk__outline >> nth=0"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/traveloka": [
+                [
+                    "state.bookings",
+                    []
+                ]
+            ]
+        }
+    },
+    "traveloka/empty-rooms": {
+        "path": "/traveloka/preview",
+        "actions": [
+            {
+                "click": ".site-tera-desk__outline >> nth=1"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/traveloka": [
+                [
+                    "state.rooms",
+                    []
+                ]
+            ]
+        }
+    },
+    "trip/home": {
+        "path": "/trip/preview"
+    },
+    "trip/list": {
+        "path": "/trip/preview",
+        "actions": [
+            {
+                "click": ".site-trip-desk__bar button >> nth=1"
+            }
+        ]
+    },
+    "trip/record": {
+        "path": "/trip/preview",
+        "actions": [
+            {
+                "click": ".site-trip-desk__bar button >> nth=1"
+            },
+            {
+                "click": ".site-trip-desk__item >> nth=0"
+            }
+        ]
+    },
+    "trip/messages": {
+        "path": "/trip/preview",
+        "actions": [
+            {
+                "click": ".site-trip-desk__bar button >> nth=2"
+            }
+        ]
+    },
+    "trip/thread": {
+        "path": "/trip/preview",
+        "actions": [
+            {
+                "click": ".site-trip-desk__bar button >> nth=2"
+            },
+            {
+                "click": ".site-trip-desk__preview >> nth=0"
+            }
+        ]
+    },
+    "trip/form": {
+        "path": "/trip/preview",
+        "actions": [
+            {
+                "click": ".site-trip-desk__bar button >> nth=1"
+            },
+            {
+                "click": ".site-trip-desk__item >> nth=0"
+            },
+            {
+                "click": ".site-trip-desk__button:has-text('Confirm')"
+            }
+        ]
+    },
+    "trip/dialog": {
+        "path": "/trip/preview",
+        "actions": [
+            {
+                "click": ".site-trip-desk__bar button >> nth=1"
+            },
+            {
+                "click": ".site-trip-desk__item >> nth=0"
+            },
+            {
+                "click": ".site-trip-desk__button:has-text('Reject')"
+            }
+        ]
+    },
+    "trip/empty": {
+        "path": "/trip/preview",
+        "actions": [
+            {
+                "click": ".site-trip-desk__bar button >> nth=1"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/trip": [
+                [
+                    "state.bookings",
+                    []
+                ],
+                [
+                    "state.chats",
+                    []
+                ]
+            ]
+        }
+    },
+    "expedia/home": {
+        "path": "/expedia/preview"
+    },
+    "expedia/list": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=1"
+            }
+        ]
+    },
+    "expedia/record": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=1"
+            },
+            {
+                "click": ".site-exp-desk__booking >> nth=0"
+            }
+        ]
+    },
+    "expedia/messages": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=2"
+            }
+        ]
+    },
+    "expedia/thread": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=2"
+            },
+            {
+                "click": ".site-exp-desk__preview >> nth=0"
+            }
+        ]
+    },
+    "expedia/reviews": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=3"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/expedia": [
+                [
+                    "state.reviews.0.id",
+                    "review-1"
+                ],
+                [
+                    "state.reviews.1.id",
+                    "review-2"
+                ],
+                [
+                    "state.reviews.2.id",
+                    "review-3"
+                ],
+                [
+                    "state.reviews.0.createdAt",
+                    "2026-12-30T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.1.createdAt",
+                    "2026-12-29T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.2.createdAt",
+                    "2026-12-28T02:11:00.000Z"
+                ]
+            ]
+        }
+    },
+    "expedia/review-pending": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=3"
+            },
+            {
+                "click": ".site-exp-desk__review >> nth=0"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/expedia": [
+                [
+                    "state.reviews.0.id",
+                    "review-1"
+                ],
+                [
+                    "state.reviews.1.id",
+                    "review-2"
+                ],
+                [
+                    "state.reviews.2.id",
+                    "review-3"
+                ],
+                [
+                    "state.reviews.0.createdAt",
+                    "2026-12-30T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.1.createdAt",
+                    "2026-12-29T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.2.createdAt",
+                    "2026-12-28T02:11:00.000Z"
+                ]
+            ]
+        }
+    },
+    "expedia/review": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=3"
+            },
+            {
+                "click": ".site-exp-desk__review >> nth=1"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/expedia": [
+                [
+                    "state.reviews.0.id",
+                    "review-1"
+                ],
+                [
+                    "state.reviews.1.id",
+                    "review-2"
+                ],
+                [
+                    "state.reviews.2.id",
+                    "review-3"
+                ],
+                [
+                    "state.reviews.0.createdAt",
+                    "2026-12-30T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.1.createdAt",
+                    "2026-12-29T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.2.createdAt",
+                    "2026-12-28T02:11:00.000Z"
+                ]
+            ]
+        }
+    },
+    "expedia/review-answered": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=3"
+            },
+            {
+                "click": ".site-exp-desk__review >> nth=2"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/expedia": [
+                [
+                    "state.reviews.0.id",
+                    "review-1"
+                ],
+                [
+                    "state.reviews.1.id",
+                    "review-2"
+                ],
+                [
+                    "state.reviews.2.id",
+                    "review-3"
+                ],
+                [
+                    "state.reviews.0.createdAt",
+                    "2026-12-30T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.1.createdAt",
+                    "2026-12-29T02:11:00.000Z"
+                ],
+                [
+                    "state.reviews.2.createdAt",
+                    "2026-12-28T02:11:00.000Z"
+                ]
+            ]
+        }
+    },
+    "expedia/form": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=1"
+            },
+            {
+                "click": ".site-exp-desk__booking >> nth=0"
+            },
+            {
+                "click": "button:has-text('Khách đổi đơn')"
+            }
+        ]
+    },
+    "expedia/dialog": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=1"
+            },
+            {
+                "click": ".site-exp-desk__booking >> nth=0"
+            },
+            {
+                "click": "button:has-text('Khách huỷ')"
+            }
+        ]
+    },
+    "expedia/empty": {
+        "path": "/expedia/preview",
+        "patch": {
+            "GET /_sim/state/expedia": [
+                [
+                    "state.reservations",
+                    []
+                ],
+                [
+                    "state.threads",
+                    []
+                ],
+                [
+                    "state.reviews",
+                    []
+                ]
+            ]
+        }
+    },
+    "expedia/empty-list": {
+        "path": "/expedia/preview",
+        "actions": [
+            {
+                "click": ".site-exp-desk__nav > button >> nth=1"
+            }
+        ],
+        "patch": {
+            "GET /_sim/state/expedia": [
+                [
+                    "state.reservations",
+                    []
+                ],
+                [
+                    "state.threads",
+                    []
+                ],
+                [
+                    "state.reviews",
+                    []
+                ]
+            ]
+        }
+    }
+}

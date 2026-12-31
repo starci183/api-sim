@@ -1,0 +1,502 @@
+{
+  "id": "misa",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "MISA AMIS",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [],
+    "fields": [
+      {
+        "key": "companyCode",
+        "pattern": "^[A-Za-z0-9_-]{2,30}$",
+        "refusal": "A company code has 2 to 30 letters, digits, dashes or underscores.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59662",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "clientId": "sim_misa_sample",
+      "accessCode": "sim_mc_sample"
+    }
+  },
+  "fields": [
+    {
+      "key": "clientId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_misa_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "accessCode",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_mc_",
+        "hex": 32
+      }
+    }
+  ],
+  "state": {
+    "companyName": "Sample Shop",
+    "companyCode": "demoshop",
+    "connected": true,
+    "failNext": false,
+    "loseNext": false,
+    "branchId": "4429b815-003b-443b-8778-2632db0ed360",
+    "objects": [
+      {
+        "id": "99be7647-8578-4f6b-8103-295ec53a6fda",
+        "name": "Song Lam Ceramics Ltd",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "account_object_id": "99be7647-8578-4f6b-8103-295ec53a6fda",
+          "account_object_code": "KH0001",
+          "account_object_name": "Song Lam Ceramics Ltd",
+          "account_object_type": 0,
+          "is_customer": true,
+          "is_vendor": false,
+          "is_employee": false,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+          "address": "18 Test Street, Vinh",
+          "mobile": "0900000007"
+        }
+      },
+      {
+        "id": "a3692ff5-14d9-49b8-842e-40c97f740cee",
+        "name": "Le Thi Hanh",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "account_object_id": "a3692ff5-14d9-49b8-842e-40c97f740cee",
+          "account_object_code": "KH0002",
+          "account_object_name": "Le Thi Hanh",
+          "account_object_type": 1,
+          "is_customer": true,
+          "is_vendor": false,
+          "is_employee": false,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+          "address": "18 Test Street, Vinh",
+          "mobile": "0900000007"
+        }
+      },
+      {
+        "id": "0645a293-22a5-4d31-8214-8b705866123e",
+        "name": "Tea Hill Textiles JSC",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "account_object_id": "0645a293-22a5-4d31-8214-8b705866123e",
+          "account_object_code": "NCC0001",
+          "account_object_name": "Tea Hill Textiles JSC",
+          "account_object_type": 0,
+          "is_customer": false,
+          "is_vendor": true,
+          "is_employee": false,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+          "address": "18 Test Street, Vinh",
+          "mobile": "0900000007"
+        }
+      },
+      {
+        "id": "5349a39b-c695-4798-81cf-3385edcb7bb0",
+        "name": "Walk-in customer",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "account_object_id": "5349a39b-c695-4798-81cf-3385edcb7bb0",
+          "account_object_code": "KL",
+          "account_object_name": "Walk-in customer",
+          "account_object_type": 1,
+          "is_customer": true,
+          "is_vendor": false,
+          "is_employee": false,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+          "address": "18 Test Street, Vinh",
+          "mobile": "0900000007"
+        }
+      },
+      {
+        "id": "bf9b227a-0705-4a90-8d19-a3612524a54c",
+        "name": "White Cloud Bookings Ltd",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "account_object_id": "bf9b227a-0705-4a90-8d19-a3612524a54c",
+          "account_object_code": "KENH01",
+          "account_object_name": "White Cloud Bookings Ltd",
+          "account_object_type": 0,
+          "is_customer": true,
+          "is_vendor": false,
+          "is_employee": false,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+          "address": "18 Test Street, Vinh",
+          "mobile": "0900000007"
+        }
+      },
+      {
+        "id": "0783f0c3-d541-463e-88e5-722477db6f9a",
+        "name": "Green River Travel Ltd",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "account_object_id": "0783f0c3-d541-463e-88e5-722477db6f9a",
+          "account_object_code": "KENH02",
+          "account_object_name": "Green River Travel Ltd",
+          "account_object_type": 0,
+          "is_customer": true,
+          "is_vendor": false,
+          "is_employee": false,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+          "address": "18 Test Street, Vinh",
+          "mobile": "0900000007"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "f8f2545a-06d3-4647-8ed9-8db4135fc7da",
+        "name": "Clay cup",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "inventory_item_id": "f8f2545a-06d3-4647-8ed9-8db4135fc7da",
+          "inventory_item_code": "LY01",
+          "inventory_item_name": "Clay cup",
+          "inventory_item_type": 0,
+          "unit_id": "90cdd112-b528-4ce6-8a71-5f9d72f2d094",
+          "unit_name": "Piece",
+          "sale_price1": 150000,
+          "unit_price": 150000,
+          "tax_rate": 10,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360"
+        }
+      },
+      {
+        "id": "0847215e-571c-4867-8922-42da47d3a2be",
+        "name": "Tablecloth",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "inventory_item_id": "0847215e-571c-4867-8922-42da47d3a2be",
+          "inventory_item_code": "KT01",
+          "inventory_item_name": "Tablecloth",
+          "inventory_item_type": 0,
+          "unit_id": "90cdd112-b528-4ce6-8a71-5f9d72f2d094",
+          "unit_name": "Piece",
+          "sale_price1": 320000,
+          "unit_price": 320000,
+          "tax_rate": 10,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360"
+        }
+      },
+      {
+        "id": "4254323c-7a1e-4879-8c93-9205b5734f0b",
+        "name": "Gift wrapping",
+        "modifiedAt": "2026-12-30T03:11:23.045Z",
+        "data": {
+          "inventory_item_id": "4254323c-7a1e-4879-8c93-9205b5734f0b",
+          "inventory_item_code": "GQ01",
+          "inventory_item_name": "Gift wrapping",
+          "inventory_item_type": 2,
+          "unit_id": "cf1626e7-c3f9-46a3-8856-7bdf3c69ebfe",
+          "unit_name": "Time",
+          "sale_price1": 30000,
+          "unit_price": 30000,
+          "tax_rate": 10,
+          "inactive": false,
+          "branch_id": "4429b815-003b-443b-8778-2632db0ed360"
+        }
+      }
+    ],
+    "others": {
+      "3": [
+        {
+          "id": "fe88ec38-abc0-4894-899e-bc26c3bfec54",
+          "name": "Main store",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "stock_id": "fe88ec38-abc0-4894-899e-bc26c3bfec54",
+            "stock_code": "KHO",
+            "stock_name": "Main store"
+          }
+        }
+      ],
+      "4": [
+        {
+          "id": "90cdd112-b528-4ce6-8a71-5f9d72f2d094",
+          "name": "Piece",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "unit_id": "90cdd112-b528-4ce6-8a71-5f9d72f2d094",
+            "unit_name": "Piece"
+          }
+        },
+        {
+          "id": "cf1626e7-c3f9-46a3-8856-7bdf3c69ebfe",
+          "name": "Time",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "unit_id": "cf1626e7-c3f9-46a3-8856-7bdf3c69ebfe",
+            "unit_name": "Time"
+          }
+        }
+      ],
+      "5": [
+        {
+          "id": "20ed17d8-b2d1-408f-8fd3-42deb7e6853d",
+          "name": "Cash",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "20ed17d8-b2d1-408f-8fd3-42deb7e6853d",
+            "account_number": "111",
+            "account_name": "Cash",
+            "parent_id": null
+          }
+        },
+        {
+          "id": "cc8a9fec-120f-4c50-8740-ee20fa6d8892",
+          "name": "Cash, VND",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "cc8a9fec-120f-4c50-8740-ee20fa6d8892",
+            "account_number": "1111",
+            "account_name": "Cash, VND",
+            "parent_id": "20ed17d8-b2d1-408f-8fd3-42deb7e6853d"
+          }
+        },
+        {
+          "id": "a1db87f5-73bb-4d8d-8250-dfa3410779fb",
+          "name": "Bank deposits",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "a1db87f5-73bb-4d8d-8250-dfa3410779fb",
+            "account_number": "112",
+            "account_name": "Bank deposits",
+            "parent_id": null
+          }
+        },
+        {
+          "id": "b3739d16-1f24-4faf-8ffd-bc13e7815051",
+          "name": "Bank deposits, VND",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "b3739d16-1f24-4faf-8ffd-bc13e7815051",
+            "account_number": "1121",
+            "account_name": "Bank deposits, VND",
+            "parent_id": "a1db87f5-73bb-4d8d-8250-dfa3410779fb"
+          }
+        },
+        {
+          "id": "34f21bf8-63f1-445e-82b6-42055d8b25ba",
+          "name": "Bank deposits, foreign currency",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "34f21bf8-63f1-445e-82b6-42055d8b25ba",
+            "account_number": "1122",
+            "account_name": "Bank deposits, foreign currency",
+            "parent_id": "a1db87f5-73bb-4d8d-8250-dfa3410779fb"
+          }
+        },
+        {
+          "id": "401b2e14-688c-4c41-8ebd-e87005f650b6",
+          "name": "Trade receivables",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "401b2e14-688c-4c41-8ebd-e87005f650b6",
+            "account_number": "131",
+            "account_name": "Trade receivables",
+            "parent_id": null
+          }
+        },
+        {
+          "id": "e38f84b2-13ac-4282-8823-d1049d9cc59d",
+          "name": "Deductible VAT",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "e38f84b2-13ac-4282-8823-d1049d9cc59d",
+            "account_number": "133",
+            "account_name": "Deductible VAT",
+            "parent_id": null
+          }
+        },
+        {
+          "id": "c584f48a-7016-4928-89cf-1db8e57c5479",
+          "name": "Trade payables",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "c584f48a-7016-4928-89cf-1db8e57c5479",
+            "account_number": "331",
+            "account_name": "Trade payables",
+            "parent_id": null
+          }
+        },
+        {
+          "id": "3013f7a1-9ca3-4f50-84ac-ff07a5d0f9bd",
+          "name": "Taxes payable",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "3013f7a1-9ca3-4f50-84ac-ff07a5d0f9bd",
+            "account_number": "333",
+            "account_name": "Taxes payable",
+            "parent_id": null
+          }
+        },
+        {
+          "id": "d94a61a0-54a0-4db1-8f93-acabf301f7f5",
+          "name": "VAT payable",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "d94a61a0-54a0-4db1-8f93-acabf301f7f5",
+            "account_number": "3331",
+            "account_name": "VAT payable",
+            "parent_id": "3013f7a1-9ca3-4f50-84ac-ff07a5d0f9bd"
+          }
+        },
+        {
+          "id": "cf516713-be61-4299-834f-e40f4907fe57",
+          "name": "Revenue from sales and services",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "cf516713-be61-4299-834f-e40f4907fe57",
+            "account_number": "511",
+            "account_name": "Revenue from sales and services",
+            "parent_id": null
+          }
+        },
+        {
+          "id": "ed305291-55d0-4df9-8a51-3a156385164b",
+          "name": "Revenue from goods",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "ed305291-55d0-4df9-8a51-3a156385164b",
+            "account_number": "5111",
+            "account_name": "Revenue from goods",
+            "parent_id": "cf516713-be61-4299-834f-e40f4907fe57"
+          }
+        },
+        {
+          "id": "140be882-d79c-40d8-8658-0bbb385657b4",
+          "name": "Revenue from services",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "140be882-d79c-40d8-8658-0bbb385657b4",
+            "account_number": "5113",
+            "account_name": "Revenue from services",
+            "parent_id": "cf516713-be61-4299-834f-e40f4907fe57"
+          }
+        },
+        {
+          "id": "92f612f5-1f8e-4f45-81a2-876f0354164c",
+          "name": "Other income",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "account_id": "92f612f5-1f8e-4f45-81a2-876f0354164c",
+            "account_number": "711",
+            "account_name": "Other income",
+            "parent_id": null
+          }
+        }
+      ],
+      "6": [
+        {
+          "id": "4429b815-003b-443b-8778-2632db0ed360",
+          "name": "Main branch",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "organization_unit_id": "4429b815-003b-443b-8778-2632db0ed360",
+            "organization_unit_code": "CN01",
+            "organization_unit_name": "Main branch"
+          }
+        }
+      ],
+      "8": [
+        {
+          "id": "df6bbed3-9833-4f76-8964-3505cfc24d99",
+          "name": "Tea Hill Bank",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "bank_account_id": "df6bbed3-9833-4f76-8964-3505cfc24d99",
+            "bank_account_number": "0000000001",
+            "account_holder": "Main branch",
+            "bank_name": "Tea Hill Bank",
+            "bank_branch_name": "Vinh branch",
+            "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+            "inactive": false
+          }
+        },
+        {
+          "id": "f7651699-58d1-48aa-8eb2-d84136ba4020",
+          "name": "River Quay Bank",
+          "modifiedAt": "2026-12-30T03:11:23.045Z",
+          "data": {
+            "bank_account_id": "f7651699-58d1-48aa-8eb2-d84136ba4020",
+            "bank_account_number": "0000000002",
+            "account_holder": "Main branch",
+            "bank_name": "River Quay Bank",
+            "bank_branch_name": "Vinh branch",
+            "branch_id": "4429b815-003b-443b-8778-2632db0ed360",
+            "inactive": false
+          }
+        }
+      ]
+    },
+    "deleted": [],
+    "requests": [],
+    "debts": [
+      {
+        "accountObjectId": "99be7647-8578-4f6b-8103-295ec53a6fda",
+        "side": 0,
+        "debtAmount": 495000,
+        "invoiceDebtAmount": 0,
+        "modifiedAt": "2026-12-30T03:11:23.045Z"
+      },
+      {
+        "accountObjectId": "0645a293-22a5-4d31-8214-8b705866123e",
+        "side": 1,
+        "debtAmount": 1200000,
+        "invoiceDebtAmount": 0,
+        "modifiedAt": "2026-12-30T03:11:23.045Z"
+      }
+    ],
+    "stock": [
+      {
+        "itemId": "f8f2545a-06d3-4647-8ed9-8db4135fc7da",
+        "stockId": "fe88ec38-abc0-4894-899e-bc26c3bfec54",
+        "quantity": 40,
+        "amount": 6000000,
+        "modifiedAt": "2026-12-30T03:11:23.045Z"
+      },
+      {
+        "itemId": "0847215e-571c-4867-8922-42da47d3a2be",
+        "stockId": "fe88ec38-abc0-4894-899e-bc26c3bfec54",
+        "quantity": 12,
+        "amount": 3840000,
+        "modifiedAt": "2026-12-30T03:11:23.045Z"
+      }
+    ],
+    "tokens": [],
+    "callbacks": [],
+    "lastCallbackError": null,
+    "recentCalls": {}
+  },
+  "deliveries": []
+}

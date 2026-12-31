@@ -57,9 +57,12 @@ const EntryProblem = (props: EntryProblemProps): ReactElement => (
 export const EntryCard = (props: EntryCardProps): ReactElement => (
     <SurfaceCard measure="formCompact" ariaLabel={props.title}>
         <Stack gap="section">
-            <Heading level={1} scale="title">
-                {props.title}
-            </Heading>
+            <Stack gap="identity" align="center">
+                <Heading level={1} scale="title">
+                    {props.title}
+                </Heading>
+                <Text tone="muted">{props.lead}</Text>
+            </Stack>
             {props.googleProblem === undefined ? null : <Alert tone="negative" title={props.googleProblem} />}
             {props.google === undefined ? null : <EntryGoogle {...props.google} onChoose={props.onGoogle} />}
             {props.problem === undefined ? null : <EntryProblem {...props.problem} onRetry={props.onRetry} />}

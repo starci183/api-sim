@@ -1,11 +1,12 @@
 title: api-sim is not responding
 area: vendor
-at: /zalo/preview
+at: /sepay/preview
 purpose: Users know what to check and can retry when api-sim does not respond.
 parts:
   notice:
-    title: Message and Retry button
-    actions: [Retry]
+    title: Message naming the vendor, what to check, and Retry
+    actions:
+      - Retry
     component: EmptyNotice
     pick: none
     why: The message replaces the phone while other sections recede
@@ -14,5 +15,7 @@ shapes:
     title: No response
     has: [notice]
     loading: false
+    covers:
+      - While the vendor answers, or is still being read, nothing is drawn
 considered: []
 review: null

@@ -1,38 +1,66 @@
 title: Simulated clock and data
 area: vendor
-at: /sepay
+at: /sepay/preview
 purpose: Developers advance time, adjust retry speed and clear test data for one vendor.
 parts:
   summary:
-    title: Current time and retry speed in the collapsed row
-    actions: [Expand]
+    title: Title, with the current time and retry speed at the end of the closed row
+    actions:
+      - Expand
     component: Disclosure
     pick: none
-    why: No selection rule covers a standalone disclosure
+    why: The closed row shows its answer
   speed:
     title: Retry speed
-    actions: [Real time, 60 times faster]
+    actions:
+      - Real time
+      - 60 times faster
     component: RadioGroup
-    pick: "select.choose.role:words"
+    pick: select.choose.role:words
+    why: Two words
   clock:
     title: Simulated clock
-    actions: [Advance 1 hour, Advance 24 hours, Advance, Return to real time]
+    actions:
+      - Advance 1 hour
+      - Advance 24 hours
+      - Advance
+      - Return to real time
     component: Button
-    pick: "button.choose.role:text"
+    pick: button.choose.role:text
+    why: Set steps and a typed number of hours
   reset:
     title: Clear vendor data
-    actions: [Clear data]
+    actions:
+      - Clear data
     component: AlertDialog
-    pick: "dialog-drawer.choose.role:confirm"
+    pick: dialog-drawer.choose.role:confirm
+    why: Destructive, so it asks first
+  fault:
+    title: The reason under the hours field
+    component: Input
+    pick: none
+    why: A fault is said at its field
 shapes:
   closed:
     title: Collapsed
     has: [summary]
+    leads: summary
     loading: true
+    covers:
+      - The clock not read yet
+      - A vendor with no API or a server that is down, where nothing is drawn
   open:
     title: Expanded
     has: [summary, speed, clock, reset]
+    leads: clock
     loading: false
+    covers:
+      - "A change under way: the buttons wait"
+      - A change that fails is said in a toast
+  hours-wrong:
+    title: A number that is not above zero
+    has: [summary, speed, clock, fault, reset]
+    leads: fault
 considered: []
 views:
   vendor-reset:
@@ -43,15 +71,31 @@ views:
       consequence:
         title: Data to be lost
         component: AlertDialog
-        pick: "dialog-drawer.choose.role:confirm"
+        pick: dialog-drawer.choose.role:confirm
+        why: Said before the act
       choice:
         title: Delete or cancel
-        actions: [Clear data, Cancel]
+        actions:
+          - Clear data
+          - Cancel
         component: AlertDialog
-        pick: "dialog-drawer.choose.role:confirm"
+        pick: dialog-drawer.choose.role:confirm
+        why: Two answers
+      toast:
+        title: The data was not cleared, said once
+        component: Toast
+        pick: toast-alert.choose.owner:wrong
+        why: The dialog stays for another try
     shapes:
       question:
         title: Awaiting confirmation
         has: [consequence, choice]
+        leads: consequence
+        covers:
+          - The deletion under way
+      refused:
+        title: Refused or not reachable
+        has: [consequence, choice, toast]
+        leads: toast
     considered: []
 review: null

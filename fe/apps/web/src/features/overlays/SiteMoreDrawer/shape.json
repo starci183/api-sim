@@ -1,0 +1,23 @@
+{
+  "shared": {
+    "path": "/logs",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "signed-in": {
+    "actions": [
+      {
+        "click": "nav button:has-text('Thêm')",
+        "settle": 1000
+      }
+    ]
+  },
+  "signed-out": {
+    "guest": true,
+    "actions": [
+      {
+        "click": "nav button:has-text('Thêm')",
+        "settle": 1000
+      }
+    ]
+  }
+}

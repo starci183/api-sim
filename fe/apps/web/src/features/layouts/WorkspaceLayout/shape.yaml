@@ -1,18 +1,13 @@
 title: Application frame
 area: frame
-at: /overview
-purpose: Shared frame for the tool with a reminder that vendor interactions are simulated.
+at: /logs
+purpose: Every page of the tool stands in one frame that names the shop and the person played and leads to the other places.
 parts:
-  warning:
-    title: Simulation warning in the top bar
-    component: Badge
-    pick: none
-    why: No selection rule covers a permanent notice. It cannot be dismissed and appears outside Preview pages.
   bar:
     title: Top bar
     component: TopBar
     pick: "identity-mark.choose.role:brand"
-    why: The TopBar groups the wide brand link with shop and account controls and can show the current page title on phones.
+    why: The TopBar groups the brand link with the shop and the person; a page says its own name in its pane.
   navigation:
     title: Sidebar on wide screens
     component: Sidebar
@@ -22,9 +17,19 @@ parts:
     component: BottomNav
     pick: "bottom-nav.choose.compact:more"
 shapes:
-  framed:
-    title: All pages
-    has: [warning, bar, navigation, bottom-bar]
+  wide:
+    title: Wide screen
+    has: [bar, navigation]
+    leads: bar
     loading: false
+    widths: [1440]
+    covers: [sidebar folded to icons]
+  phone:
+    title: Phone
+    has: [bar, bottom-bar]
+    leads: bar
+    loading: false
+    widths: [390]
+    covers: [the sheets and the shop dialogs, each drawn by its own record]
 considered: []
 review: null

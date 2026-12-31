@@ -35,7 +35,6 @@ export const shownSettingFields = (view: SimulationVendorView): ReadonlyArray<Si
 export interface SetupWords {
     readonly vendor: VendorId
     readonly t: (key: string, values?: Readonly<Record<string, string>>) => string
-    readonly followers: (count: number) => string
     /** The label of a value of an account a vendor declares: its own word, a common one, or the key itself. */
     readonly labelOf: (name: string) => string
     /** The sentence under such a value, empty where there is nothing to say. */
@@ -57,6 +56,8 @@ export const bankGroup = (words: SetupWords, shop: Shop): SetupGroup => ({
             title: account.bank,
             value: words.t("bankLine", { number: account.number, holder: account.holder }),
             command: words.t("change"),
+            // a vendor keeps at least one account of the shop
+            isRemovable: shop.bankAccounts.length > 1,
         })),
         {
             id: setupRowId.newBank,
@@ -71,12 +72,8 @@ export const bankGroup = (words: SetupWords, shop: Shop): SetupGroup => ({
 export const settingRow = (words: SetupWords, field: SimulationSettingField, value: string): SetupRow => {
     const row = { id: setupRowId.setting(field.key), title: words.nameOf(field.key) }
     if (field.kind === "toggle") return { ...row, value: words.hintOf(field), isOn: value === "true" }
-    if (field.kind === "secret") {
-        return { ...row, value: words.t(value === "" ? "secretNone" : "secretMade"), command: words.t("see") }
-    }
-    const chosen = field.kind === "choice" ? words.choicesOf(field).find((each) => each.id === value) : undefined
-    const shown = chosen?.label ?? value
-    return { ...row, value: shown === "" ? words.t("empty") : shown, command: words.t("change") }
+    if (field.kind === "choice") return { ...row, value, options: words.choicesOf(field) }
+    return { ...row, value: "", look: field.kind === "secret" ? "secret" : "text", typed: value }
 }
 
 /** Where the vendor keeps several connections a shop (SePay's bank accounts), the row that picks one. */
@@ -90,21 +87,33 @@ export const accountRows = (words: SetupWords, shop: Shop, view: SimulationVendo
     return [{ id: setupRowId.account, title: words.t("account"), value: view.account, options }]
 }
 
+/** The address the webhooks go to. */
+export const webhookRow = (words: SetupWords, view: SimulationVendorView): SetupRow => ({
+    id: setupRowId.webhook,
+    title: words.t("webhook"),
+    value: "",
+    look: "text",
+    typed: view.settings.webhookUrl,
+})
+
+/** The address the app calls in place of the vendor's own servers. */
+export const addressRow = (words: SetupWords, address: string): SetupRow => ({
+    id: setupRowId.address,
+    title: words.t("address"),
+    value: "",
+    look: "copy",
+    typed: address,
+})
+
 /** The address the webhooks go to; none where the app registers its addresses by call. */
 const webhookRows = (words: SetupWords, view: SimulationVendorView): ReadonlyArray<SetupRow> => {
     if (VENDORS[words.vendor].registersWebhooksByCall) return []
-    const value = view.settings.webhookUrl === "" ? words.t("empty") : view.settings.webhookUrl
-    return [{ id: setupRowId.webhook, title: words.t("webhook"), value, command: words.t("change") }]
+    return [webhookRow(words, view)]
 }
 
 /** Where the app calls the vendor and where the vendor calls the app; a vendor of which only keys are kept has neither. */
 const reachRows = (words: SetupWords, shop: Shop, view: SimulationVendorView): ReadonlyArray<SetupRow> => [
-    {
-        id: setupRowId.address,
-        title: words.t("address"),
-        value: callAddressOf(words.vendor, shop.id, view.origin),
-        command: words.t("copy"),
-    },
+    addressRow(words, callAddressOf(words.vendor, shop.id, view.origin)),
     ...webhookRows(words, view),
 ]
 

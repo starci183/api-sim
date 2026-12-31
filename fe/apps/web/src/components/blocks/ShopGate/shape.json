@@ -1,0 +1,16 @@
+{
+  "notice": {
+    "path": "/overview?only=khong-co",
+    "mock": {
+      "GET /_sim/shops": {
+        "$status": 404,
+        "code": "SIMULATION_NOT_FOUND",
+        "message": "There is no such shop.",
+        "error": {
+          "code": "SIMULATION_NOT_FOUND",
+          "message": "There is no such shop."
+        }
+      }
+    }
+  }
+}

@@ -104,20 +104,22 @@ export const readMisaDesk: DeskReader = (state, words): DeskData => {
     const data = misaStateOf(state)
     const booked = data?.requests.filter((request) => request.status === BOOKED) ?? []
     const ui: DeskWords = (key, values) => words(`ui.${key}`, values)
+    const kinds: ReadonlyArray<DeskKind> = [
+        kindOf("requests", words, data?.requests.map((each) => requestRow(each, words)) ?? []),
+        kindOf(
+            "vouchers",
+            words,
+            booked.map((each) => voucherRow(each, words)),
+        ),
+        kindOf("customers", words, data?.customers.map((each) => entryRow(each, words, "customer")) ?? []),
+        kindOf("items", words, data?.items.map((each) => entryRow(each, words, "item")) ?? []),
+    ]
     return {
         state: data ? { vendor: "misa", data, ui } : null,
         title: words("title"),
         organization: data?.companyName ?? "",
         address: words("address"),
-        kinds: [
-            kindOf("requests", words, data?.requests.map((each) => requestRow(each, words)) ?? []),
-            kindOf(
-                "vouchers",
-                words,
-                booked.map((each) => voucherRow(each, words)),
-            ),
-            kindOf("customers", words, data?.customers.map((each) => entryRow(each, words, "customer")) ?? []),
-            kindOf("items", words, data?.items.map((each) => entryRow(each, words, "item")) ?? []),
-        ],
+        // the books open on the first list that holds something: while the app has sent no request that is the customers
+        kinds: [...kinds].sort((first, second) => Number(second.rows.length > 0) - Number(first.rows.length > 0)),
     }
 }

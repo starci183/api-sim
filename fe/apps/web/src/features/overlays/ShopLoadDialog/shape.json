@@ -1,0 +1,119 @@
+{
+  "shared": {
+    "path": "/logs",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "pick": {
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      },
+      {
+        "click": "[role=option]:has-text('Nạp từ file')",
+        "settle": 1000
+      }
+    ]
+  },
+  "good": {
+    "mock": {
+      "POST /_sim/world": {
+        "ok": true,
+        "problems": [],
+        "name": "sample-world",
+        "shops": [
+          {
+            "id": "tiem-mau",
+            "name": "Sample Shop",
+            "isKnown": true
+          },
+          {
+            "id": "sample-cafe",
+            "name": "Sample Cafe",
+            "isKnown": false
+          }
+        ],
+        "people": 5,
+        "posts": 12,
+        "conversations": 8,
+        "transactions": 24,
+        "hasKeys": false
+      }
+    },
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      },
+      {
+        "click": "[role=option]:has-text('Nạp từ file')",
+        "settle": 1000
+      },
+      {
+        "eval": "(() => { const input = document.querySelector('[role=dialog] input[type=file]'); const data = new DataTransfer(); data.items.add(new File(['{}'], 'sample-world.json', { type: 'application/json' })); input.files = data.files; input.dispatchEvent(new Event('change', { bubbles: true })) })()",
+        "settle": 1500
+      }
+    ]
+  },
+  "wrong": {
+    "mock": {
+      "POST /_sim/world": {
+        "ok": false,
+        "problems": [
+          {
+            "at": "shops.0.name",
+            "code": "required",
+            "message": "Required",
+            "values": {}
+          },
+          {
+            "at": "shops.1.places.zalo.followers",
+            "code": "small",
+            "message": "Too small",
+            "values": {
+              "min": 0
+            }
+          },
+          {
+            "at": "people.2.phone",
+            "code": "phone",
+            "message": "Not a phone number",
+            "values": {}
+          }
+        ],
+        "name": "sample-world",
+        "shops": [
+          {
+            "id": "tiem-mau",
+            "name": "Sample Shop",
+            "isKnown": true
+          },
+          {
+            "id": "sample-cafe",
+            "name": "Sample Cafe",
+            "isKnown": false
+          }
+        ],
+        "people": 5,
+        "posts": 12,
+        "conversations": 8,
+        "transactions": 24,
+        "hasKeys": false
+      }
+    },
+    "actions": [
+      {
+        "click": "button[aria-label^='Đổi cửa hàng']",
+        "settle": 800
+      },
+      {
+        "click": "[role=option]:has-text('Nạp từ file')",
+        "settle": 1000
+      },
+      {
+        "eval": "(() => { const input = document.querySelector('[role=dialog] input[type=file]'); const data = new DataTransfer(); data.items.add(new File(['{}'], 'sample-world.json', { type: 'application/json' })); input.files = data.files; input.dispatchEvent(new Event('change', { bubbles: true })) })()",
+        "settle": 1500
+      }
+    ]
+  }
+}

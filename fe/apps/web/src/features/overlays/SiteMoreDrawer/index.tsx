@@ -30,7 +30,7 @@ export const SiteMoreDrawer = (): ReactElement => {
                 person: t("person"),
                 personHref: APP_ROUTES.profiles,
                 personNow: now,
-                personName: played?.name ?? t("noPerson"),
+                personName: played?.name ?? "",
                 personTone: played?.tone ?? personToneOf(undefined),
                 docs: t("docs"),
                 docsHref: docsHref(useLocale()),

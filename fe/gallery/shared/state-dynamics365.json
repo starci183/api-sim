@@ -1,0 +1,327 @@
+{
+  "id": "dynamics365",
+  "shop": "tiem-mau",
+  "accounts": [
+    ""
+  ],
+  "account": "",
+  "title": "Dynamics 365",
+  "hasApi": true,
+  "hasWebhook": true,
+  "webhookBy": "setting",
+  "accountForm": {
+    "shows": [
+      "logo"
+    ],
+    "fields": [
+      {
+        "key": "organization",
+        "pattern": "^[a-z][a-z0-9]{2,39}$",
+        "refusal": "The organization name is 3 to 40 lowercase letters and digits, the first one a letter.",
+        "isIdentity": true,
+        "isSecret": false
+      }
+    ]
+  },
+  "origin": "http://127.0.0.1:59664",
+  "mode": {
+    "mode": "normal",
+    "errorKind": "before",
+    "remaining": null
+  },
+  "retrySpeed": "real",
+  "settings": {
+    "webhookUrl": "",
+    "values": {
+      "tenantId": "sample",
+      "clientId": "sim_d3_sample",
+      "clientSecret": "sample-clientsecret",
+      "webhookAuth": "WebhookKey",
+      "webhookAuthName": "x-webhook-key",
+      "webhookKey": "sim_dk_sample",
+      "onCreate": "true",
+      "onUpdate": "true",
+      "onDelete": "true"
+    }
+  },
+  "fields": [
+    {
+      "key": "tenantId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "",
+        "hex": 32
+      }
+    },
+    {
+      "key": "clientId",
+      "kind": "text",
+      "identity": true,
+      "initial": {
+        "prefix": "sim_d3_",
+        "hex": 16
+      }
+    },
+    {
+      "key": "clientSecret",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_ds_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "webhookAuth",
+      "kind": "choice",
+      "choices": [
+        "WebhookKey",
+        "HttpHeader",
+        "HttpQueryString"
+      ],
+      "initial": "WebhookKey"
+    },
+    {
+      "key": "webhookAuthName",
+      "kind": "text",
+      "initial": "x-webhook-key"
+    },
+    {
+      "key": "webhookKey",
+      "kind": "secret",
+      "initial": {
+        "prefix": "sim_dk_",
+        "hex": 32
+      }
+    },
+    {
+      "key": "onCreate",
+      "kind": "toggle",
+      "initial": "true"
+    },
+    {
+      "key": "onUpdate",
+      "kind": "toggle",
+      "initial": "true"
+    },
+    {
+      "key": "onDelete",
+      "kind": "toggle",
+      "initial": "true"
+    }
+  ],
+  "state": {
+    "organizationName": "Sample Shop",
+    "logo": null,
+    "environment": "tiemmau",
+    "organizationId": "0826f450-4113-4b82-ad39-89176aeaf98c",
+    "businessUnitId": "0c89bc93-e16f-455a-a88a-efded6f84e03",
+    "appUserId": "11ce3fb6-d451-43c8-af3a-d5b8a4908884",
+    "users": [
+      {
+        "id": "11ce3fb6-d451-43c8-af3a-d5b8a4908884",
+        "fullname": "api-sim app"
+      },
+      {
+        "id": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+        "fullname": "Sales clerk"
+      }
+    ],
+    "tables": {
+      "lead": [
+        {
+          "title": "Price of a set of clay cups, Minh Anh Do",
+          "id": "09389bb2-8620-447a-af4a-0551340d2c38",
+          "version": 40079,
+          "createdon": "2026-12-30T22:11:23Z",
+          "modifiedon": "2026-12-30T22:11:23Z",
+          "statecode": 0,
+          "statuscode": 1,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "subject": "Price of a set of clay cups",
+            "firstname": "Minh Anh",
+            "lastname": "Do",
+            "companyname": "Lotus Leaf Tea House",
+            "emailaddress1": "anh.do@example.test",
+            "telephone1": "0900000031",
+            "description": "Needs a quote for 200 sets as New Year gifts.",
+            "estimatedamount": 48000000,
+            "leadsourcecode": 8,
+            "leadqualitycode": 2
+          },
+          "lookups": {}
+        },
+        {
+          "title": "Rattan baskets as gifts, Gia Bao Vu",
+          "id": "016bea2b-61c9-4c69-a929-48b581d1296d",
+          "version": 40053,
+          "createdon": "2026-12-28T03:11:23Z",
+          "modifiedon": "2026-12-28T03:11:23Z",
+          "statecode": 0,
+          "statuscode": 2,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "subject": "Rattan baskets as gifts",
+            "firstname": "Gia Bao",
+            "lastname": "Vu",
+            "emailaddress1": "bao.vu@example.test",
+            "telephone1": "0900000032",
+            "description": "Wants to see a sample before ordering.",
+            "leadsourcecode": 9
+          },
+          "lookups": {}
+        }
+      ],
+      "contact": [
+        {
+          "title": "Thu Ha Lam",
+          "id": "2180beac-5267-42bc-a40a-233421c65136",
+          "version": 40011,
+          "createdon": "2026-11-22T03:11:23Z",
+          "modifiedon": "2026-11-22T03:11:23Z",
+          "statecode": 0,
+          "statuscode": 1,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "firstname": "Thu Ha",
+            "lastname": "Lam",
+            "emailaddress1": "ha.lam@example.test",
+            "telephone1": "0900000007",
+            "jobtitle": "Purchasing lead",
+            "address1_city": "Da Nang"
+          },
+          "lookups": {
+            "parentcustomerid": {
+              "table": "account",
+              "id": "1391925c-6fbd-46b1-ad3a-28e97c21d11f"
+            }
+          }
+        },
+        {
+          "title": "Hoai Nam Tran",
+          "id": "21bfff5c-1977-4aba-a9a8-4550594d7e2b",
+          "version": 40073,
+          "createdon": "2026-12-13T03:11:23Z",
+          "modifiedon": "2026-12-13T03:11:23Z",
+          "statecode": 0,
+          "statuscode": 1,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "firstname": "Hoai Nam",
+            "lastname": "Tran",
+            "emailaddress1": "nam.tran@example.test",
+            "telephone1": "0900000012",
+            "jobtitle": "Shop owner"
+          },
+          "lookups": {
+            "parentcustomerid": {
+              "table": "account",
+              "id": "477967b0-55c5-4973-acd6-7ea079f60476"
+            }
+          }
+        }
+      ],
+      "account": [
+        {
+          "title": "Song Lam Ceramics",
+          "id": "1391925c-6fbd-46b1-ad3a-28e97c21d11f",
+          "version": 40031,
+          "createdon": "2026-11-21T03:11:23Z",
+          "modifiedon": "2026-11-21T03:11:23Z",
+          "statecode": 0,
+          "statuscode": 1,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "name": "Song Lam Ceramics",
+            "accountnumber": "KH-001",
+            "emailaddress1": "lienhe@gomsonglam.example.test",
+            "telephone1": "0900000021",
+            "address1_city": "Da Nang",
+            "numberofemployees": 18
+          },
+          "lookups": {
+            "primarycontactid": {
+              "table": "contact",
+              "id": "2180beac-5267-42bc-a40a-233421c65136"
+            }
+          }
+        },
+        {
+          "title": "White Cloud Bakery",
+          "id": "477967b0-55c5-4973-acd6-7ea079f60476",
+          "version": 40042,
+          "createdon": "2026-12-11T03:11:23Z",
+          "modifiedon": "2026-12-11T03:11:23Z",
+          "statecode": 0,
+          "statuscode": 1,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "name": "White Cloud Bakery",
+            "emailaddress1": "dathang@maytrang.example.test",
+            "telephone1": "0900000022",
+            "address1_city": "Hue",
+            "numberofemployees": 6
+          },
+          "lookups": {}
+        }
+      ],
+      "opportunity": [
+        {
+          "title": "200 cup sets for New Year",
+          "id": "3172bfff-92b2-4a3d-a813-b0513c9cdcb6",
+          "version": 40007,
+          "createdon": "2026-12-21T03:11:23Z",
+          "modifiedon": "2026-12-21T03:11:23Z",
+          "statecode": 0,
+          "statuscode": 1,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "name": "200 cup sets for New Year",
+            "estimatedvalue": 48000000,
+            "closeprobability": 60,
+            "salesstage": 2,
+            "stepname": "Send the quote",
+            "opportunityratingcode": 1
+          },
+          "lookups": {
+            "customerid": {
+              "table": "account",
+              "id": "1391925c-6fbd-46b1-ad3a-28e97c21d11f"
+            },
+            "parentcontactid": {
+              "table": "contact",
+              "id": "2180beac-5267-42bc-a40a-233421c65136"
+            }
+          }
+        },
+        {
+          "title": "Mooncake boxes for the staff",
+          "id": "11071c06-f621-4755-afb4-51010bcd1069",
+          "version": 40083,
+          "createdon": "2026-12-23T03:11:23Z",
+          "modifiedon": "2026-12-23T03:11:23Z",
+          "statecode": 0,
+          "statuscode": 1,
+          "ownerid": "29d3e132-857c-42b9-af9c-cd8aee60dd0a",
+          "columns": {
+            "name": "Mooncake boxes for the staff",
+            "estimatedvalue": 12500000,
+            "salesstage": 1
+          },
+          "lookups": {
+            "customerid": {
+              "table": "account",
+              "id": "477967b0-55c5-4973-acd6-7ea079f60476"
+            }
+          }
+        }
+      ]
+    },
+    "changes": [],
+    "sequence": 0,
+    "forgotten": 0,
+    "tokens": []
+  },
+  "deliveries": []
+}

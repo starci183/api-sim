@@ -15,6 +15,8 @@ type DemoStoriesProps = {
     readonly vendor?: VendorId
     /** Only the run, or only the list, for a page that keeps them apart; both when left out. */
     readonly part?: "run" | "list"
+    /** This one stands on the page where the run is watched: it turns the page as the run goes. */
+    readonly follows?: boolean
 }
 
 /** Real situations at the vendors, each played with one press. A guest, who has no shop to play them at, sees none. */
@@ -26,9 +28,9 @@ export const DemoStories = (props: DemoStoriesProps): ReactElement | null => {
     const { pane, close } = usePreviewPaneStore()
     const title = t("title")
     // the button pressed goes away with the list: the reader goes on at the run, and back at the list
-    useFocusHome(stories.run === null ? "" : stories.run.title, title)
+    useFocusHome(stories.shownRun, title)
     // one of the parts turns the page: the run at the side is there on every vendor page. The enlarged phone changes in place
-    useFollowStoryEffect(props.part === "run" && pane !== "zoom" ? stories.place : null)
+    useFollowStoryEffect((props.part === "run" || props.follows === true) && pane !== "zoom" ? stories.place : null)
     // on a phone the list stands over the chat, where the story is about to appear
     const uncover = (): void => {
         if (pane === "traffic") close()

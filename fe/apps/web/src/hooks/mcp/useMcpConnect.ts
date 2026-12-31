@@ -51,12 +51,12 @@ export const useMcpConnect = (): McpConnect => {
     }
     const isLoading = read.slot.isLoading === true
     const stage = stageOf()
-    const keys = useMcpKeysView(read.slot, isFull)
+    const keys = useMcpKeysView(read.slot)
     const page = {
-        ...useMcpPageWords({ isFull, isLoading, isPhone, copiedPrompt: screen.copiedPrompt }),
+        ...useMcpPageWords({ isFull, isLoading, copiedPrompt: screen.copiedPrompt }),
         ...useMcpOnceWords(screen),
     }
-    useFocusHome(`${stage} ${count ?? 0}`, homeOf(stage, page, keys.words.title))
+    useFocusHome(count === undefined ? undefined : `${stage} ${count}`, homeOf(stage, page, keys.words.title))
     return {
         ...page,
         ...useMcpQuestions(screen),

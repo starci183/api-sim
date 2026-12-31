@@ -123,6 +123,9 @@ export const PROFILE_TONES: Readonly<Record<(typeof PROFILE_COLORS)[number], Pro
 export const personToneOf = (color: string | undefined): ProfileTone =>
     PROFILE_TONES[PROFILE_COLORS.find((each) => each === color) ?? PROFILE_COLORS[0]]
 
+/** What a person is called under their disc: the last word of the name, which is the given name here. */
+export const shortNameOf = (name: string): string => name.trim().split(/\s+/).at(-1) ?? name
+
 /** The fixed ending of every profile's address: it can reach nobody. */
 export const EMAIL_ENDING = "@example.test"
 

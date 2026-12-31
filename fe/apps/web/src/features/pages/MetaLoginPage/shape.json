@@ -1,0 +1,39 @@
+{
+  "ready": {
+    "path": "/meta/login?request=yeu-cau-mau",
+    "patch": {
+      "GET /_sim/state/meta": [
+        [
+          "state.signInRequests",
+          [
+            {
+              "id": "yeu-cau-mau",
+              "redirectUri": "https://shop.example.test/oauth/callback",
+              "clientId": "sim_meta_1001",
+              "scopes": [
+                "pages_show_list",
+                "pages_messaging",
+                "pages_manage_posts",
+                "instagram_basic"
+              ]
+            }
+          ]
+        ],
+        [
+          "state.pages",
+          [
+            {
+              "id": "page-1",
+              "name": "Tiệm Mẫu",
+              "instagramUsername": "tiemmau.example"
+            },
+            {
+              "id": "page-2",
+              "name": "Tiệm Mẫu Chi nhánh 2"
+            }
+          ]
+        ]
+      ]
+    }
+  }
+}
