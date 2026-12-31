@@ -92,6 +92,17 @@ The usual order is `list_vendors`, `set_webhook`, `run_action`, `read_log`.
 | `load_sample_world` | Return to the built-in sample                                             |
 | `reset_data`      | Throw data away and go back to the loaded world or the samples, for one vendor, one shop or everything. It affects everybody who shares the installation |
 
+### What a key may do
+
+An access key is held to the shops it made itself, here as at the [control API](./control-api.md):
+
+- `create_shop` makes a shop of the key, at most 3 at once. `list_shops` lists those alone, and `update_shop` and `delete_shop` work on those alone.
+- The tools about a shop, `read_log`, `replay_webhook` and the stories work on the key's own shops; a call that names no shop means the first of them, not the first of the installation.
+- Any other shop, its deliveries and its story runs are "not found".
+- What everybody shares is refused to a key: `read_clock`, `move_clock`, `list_profiles`, `create_profile`, `reset_data`, `load_world`, `load_sample_world`.
+
+Every call over MCP carries a key, so make a shop before anything else.
+
 A tool that is about a vendor takes `shop`, and at SePay `account`; without them it means the first shop. Saving a world file is done with `GET /_sim/world`, since answers here are cut.
 
 ## Limits

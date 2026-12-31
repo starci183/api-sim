@@ -1,6 +1,6 @@
 # Control API
 
-Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` and `GET /_sim/pictures/<id>` needs `Authorization: Bearer <access token>`. Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok`, `zalo` or `telegram`.
+Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and also through the web app (`http://127.0.0.1:4900`). Every call except `GET /_sim/health` and `GET /_sim/pictures/<id>` needs `Authorization: Bearer <access token>`. An [access key](./mcp.md#make-a-key) may stand in place of the token at the doors a test needs, and opens only the shops it made ([end-to-end tests](./end-to-end.md)). Send JSON with `content-type: application/json`. `<vendor>` is `sepay`, `meta`, `google`, `tiktok`, `zalo` or `telegram`.
 
 | Method and path                     | Body or query                                        | Effect                                                                                                                                      |
 | ----------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |

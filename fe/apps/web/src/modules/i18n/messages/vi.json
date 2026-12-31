@@ -2202,6 +2202,24 @@
             }
           }
         },
+        "add-bank-account": {
+          "label": "Thêm tài khoản ngân hàng",
+          "role": "Kế toán làm việc trong AMIS",
+          "fields": {
+            "number": {
+              "label": "Số tài khoản"
+            },
+            "bankName": {
+              "label": "Ngân hàng"
+            },
+            "holder": {
+              "label": "Chủ tài khoản"
+            },
+            "branchName": {
+              "label": "Chi nhánh ngân hàng"
+            }
+          }
+        },
         "edit-customer": {
           "label": "Sửa khách hàng",
           "role": "Kế toán làm việc trong AMIS",
@@ -3805,6 +3823,10 @@
           "handle": {
             "title": "Tên người dùng",
             "refusal": "Tên người dùng gồm 2 đến 30 ký tự: chữ cái, chữ số, dấu chấm hoặc dấu gạch dưới."
+          },
+          "pageId": {
+            "title": "ID của Trang",
+            "refusal": "ID của Trang gồm 5 đến 32 chữ số."
           }
         },
         "tiktok": {

@@ -8,6 +8,7 @@ export default {
     vendors: "Nhà cung cấp",
     shops: "Cửa hàng",
     "control-api": "API điều khiển",
+    "end-to-end": "Dùng trong kiểm thử đầu cuối",
     mcp: "MCP cho trợ lý AI",
     server: "Máy chủ công khai",
     env: "Biến môi trường",

@@ -19,7 +19,7 @@ export class McpService {
                 name: MCP_SERVER_NAME,
                 version: MCP_SERVER_VERSION,
                 instructions: MCP_INSTRUCTIONS,
-                tools: this.tools.tools(request.language),
+                tools: this.tools.tools(request.language, request.keyId),
             },
             request,
         )

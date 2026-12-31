@@ -17,6 +17,6 @@ export class ListShopsHandler extends ICQRSHandler<ListShopsQuery, ReadonlyArray
     }
 
     protected override process(query: ListShopsQuery): Promise<ReadonlyArray<SimulationShop>> {
-        return this.shops.list(query.params.request.only)
+        return this.shops.list(query.params.request.only, query.params.request.keyId)
     }
 }

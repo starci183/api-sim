@@ -44,7 +44,7 @@ A shop keeps its account at a vendor under `places.<vendor id>`: a name, what th
 
 | Vendor     | What it shows                                                                                                  | In `fields` |
 | ---------- | -------------------------------------------------------------------------------------------------------------- | ----------- |
-| `meta`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified`        | `handle`    |
+| `meta`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified`        | `handle`, `pageId` (digits) |
 | `zalo`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `followers`, `verified`                            |             |
 | `tiktok`   | `name`, `logo`, `description`, `followers`, `verified`                                                         | `handle`    |
 | `google`   | `name`, `logo`, `cover`, `kind`, `description`, `phone`, `address`                                             |             |

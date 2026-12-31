@@ -49,7 +49,7 @@ const words = ["vi", "en"].map(
 )
 
 // the platform's own modules keep refusals that are not a vendor's
-const NOT_VENDORS = new Set(["access-keys", "identity", "signup-access", "scenarios", "cross-vendor-scenarios"])
+const NOT_VENDORS = new Set(["access-keys", "mcp", "identity", "signup-access", "scenarios", "cross-vendor-scenarios"])
 
 let said = 0
 const failures: Array<string> = []

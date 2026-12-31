@@ -1,8 +1,9 @@
 import { Controller, Get, Query } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
-import { InjectQueryBus } from "@modules/platform/cqrs"
-import { ControlApi, type ControlShopService } from "@modules/platform/simulation"
+import { CurrentPrincipal } from "@modules/domain/identity"
+import { InjectQueryBus, type Principal } from "@modules/platform/cqrs"
+import { ControlApi, KeyDoor, type ControlShopService } from "@modules/platform/simulation"
 import { ListShopsQuery } from "../../application/list-shops.query"
 import { ShopListRequest } from "./dto/shop-list.request"
 import { ErrorResponse } from "./dto/error.response"
@@ -20,9 +21,14 @@ export class ListShopsController {
 
     /** Every shop, or the one named alone. */
     @Get()
+    @KeyDoor("own")
     @ApiOperation({ operationId: "control.listShops" })
     @ApiOkResponse({ type: [ShopResponse] })
-    listShops(@Query() query: ShopListRequest): Promise<ReadonlyArray<SimulationShop>> {
-        return this.queryBus.execute(new ListShopsQuery({ request: { only: query.only } }))
+    listShops(
+        @Query() query: ShopListRequest,
+        @CurrentPrincipal() principal: Principal,
+    ): Promise<ReadonlyArray<SimulationShop>> {
+        const request = { only: query.only, keyId: principal.accessKeyId }
+        return this.queryBus.execute(new ListShopsQuery({ request }))
     }
 }

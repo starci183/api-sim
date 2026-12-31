@@ -1,0 +1,47 @@
+version: 1
+purpose: The script a test of another app copies, run over HTTP against the simulator with a real database.
+specs:
+  end-to-end.e2e-spec.ts:
+    rerunWhen:
+      - The script of end-to-end tests, the file the guide hands out, an access key or the shape of a vendor's data changes.
+    addWhen:
+      - The script reads another thing of a vendor.
+    scenarios:
+      - when: Two shops of one run, a customer is played in one and the app under test answers there.
+        expect: The answer is read in that shop alone, and a removed shop is gone.
+      - when: A customer or the app acts at each vendor the script reads.
+        expect: The named fields of that vendor hold what was done.
+      - when: A wait is not met, and later the key is revoked.
+        expect: The failure says what the vendor held, and the revoked key gets 401.
+  readings.e2e-spec.ts:
+    rerunWhen:
+      - The script of end-to-end tests or the shape of a vendor's data changes.
+    addWhen:
+      - The script reads another thing of a vendor.
+    scenarios:
+      - when: The app under test answers on Zalo, posts and comments, and a web lead arrives.
+        expect: The message, the post, the reply and the phone of the lead are read.
+      - when: Stays are booked, written to by the property and confirmed.
+        expect: Each message is read, and the confirmed bookings read as acknowledged.
+  key-scope.e2e-spec.ts:
+    rerunWhen:
+      - A door of the control API is added, or who may call one changes.
+    addWhen:
+      - A door is opened to access keys.
+    scenarios:
+      - when: A key calls every door of the control API about a shop a signed-in person made.
+        expect: Each says not found, and the key's list of shops is empty.
+      - when: A key reads the log and replays a delivery, of its own shop and of a person's.
+        expect: Its own are answered, the person's are not found.
+      - when: A key makes shops past its limit and is later revoked.
+        expect: The fourth is refused with the reason, and the person keeps the three.
+  mcp-scope.e2e-spec.ts:
+    rerunWhen:
+      - A tool of the MCP server is added, or who may call one changes.
+    addWhen:
+      - A tool is added that reads or changes something of a shop.
+    scenarios:
+      - when: A key calls every tool of the MCP server about what a signed-in person made.
+        expect: Each is on the list, and answers not found, refused, or nothing of that person.
+      - when: A key makes, uses and removes shops of its own over MCP.
+        expect: It works on those alone, a call that names no shop means its first, and the fourth is refused.

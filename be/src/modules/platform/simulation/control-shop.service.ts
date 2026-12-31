@@ -9,7 +9,7 @@ import { readShopPicture, SHOP_PICTURE_FAULTS, type ShopPicture } from "./shop-p
 import { ShopPicturesService } from "./shop-picture.service"
 import { sharedPlaceSentence, withPlacesInput } from "./shop-places.policy"
 import { givenSecrets, shownShop } from "./shop-secrets.policy"
-import { SHOPS_MAX } from "./shop.policy"
+import { SHOPS_MAX, SHOPS_PER_KEY_MAX } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { simulationInputError } from "./simulation-input.mapper"
 import { SimulationLogService } from "./simulation-log.service"
@@ -19,6 +19,9 @@ import type { ShownShop } from "./simulation-view.contracts"
 import { VendorRegistryService } from "./vendor-registry.service"
 
 const ID_HEX = 12
+
+const notFound = (message: string): SimulationError =>
+    new SimulationError({ code: SimulationErrorCode.NotFound, params: { message } })
 
 @Injectable()
 /** The invented shops, each with a connection of its own at every vendor; at least one stays. */
@@ -32,20 +35,58 @@ export class ControlShopService {
         private readonly hex: RandomHexService,
     ) {}
 
-    /** Every shop, the first being the one meant wherever none is named; or only the one asked for, so no other is told of. */
-    list(only?: string): Promise<ReadonlyArray<ShownShop>> {
+    /**
+     * Every shop, the first being the one meant wherever none is named; or only the one asked for, so no other is told of.
+     * An access key is told of the shops it made alone.
+     */
+    list(only?: string, keyId?: string): Promise<ReadonlyArray<ShownShop>> {
         return Promise.resolve().then(() =>
-            (only === undefined ? this.store.shops() : [this.store.shop(only)]).map((shop) => this.shown(shop)),
+            (only === undefined ? this.store.shops() : [this.store.shop(only)])
+                .filter((shop) => keyId === undefined || shop.madeByKey === keyId)
+                .map((shop) => this.shown(shop)),
         )
     }
 
+    /** True when the shop exists and this access key made it. */
+    isMadeBy(id: string, keyId: string): boolean {
+        return this.store.shops().some((shop) => shop.id === id && shop.madeByKey === keyId)
+    }
+
+    /** The first shop the key made; "not found" when it has none. */
+    firstOf(keyId: string): string {
+        const first = this.store.shops().find((shop) => shop.madeByKey === keyId)
+        if (first === undefined)
+            throw notFound("No such shop: this access key has none yet, make one with create_shop.")
+        return first.id
+    }
+
+    /** Refuses, as "not found", a shop the key did not make. */
+    requireMadeBy(id: string, keyId: string): void {
+        if (!this.isMadeBy(id, keyId)) throw notFound("No such shop.")
+    }
+
+    /** Refuses, in the words of an unknown one, a delivery that is not of a shop the key made. */
+    requireDelivery(deliveryId: string, keyId: string): void {
+        const delivery = this.registry
+            .all()
+            .flatMap(({ id }) => this.store.connections(id).flatMap((key) => this.store.vendor(id, key).deliveries))
+            .find((each) => each.id === deliveryId)
+        if (delivery === undefined || !this.isMadeBy(shopOfConnection(delivery.connection), keyId))
+            throw notFound(`No delivery "${deliveryId}".`)
+    }
+
     /** Adds one, with new keys at every vendor and nothing in it yet. */
-    async create(input: ShopInput): Promise<ShownShop> {
+    async create(input: ShopInput, keyId?: string): Promise<ShownShop> {
         const kept = await this.kept(input)
         // Read after the pictures are kept: another call may have changed the shops meanwhile.
         const shops = this.store.shops()
         if (shops.length >= SHOPS_MAX) throw simulationInputError(`There can be at most ${SHOPS_MAX} shops.`)
-        const shop = this.distinct(this.placed(newShop(`s-${this.hex.of(ID_HEX)}`, input), input, kept))
+        if (keyId !== undefined && shops.filter((each) => each.madeByKey === keyId).length >= SHOPS_PER_KEY_MAX)
+            throw simulationInputError(
+                `This access key already has ${SHOPS_PER_KEY_MAX} shops, the most it may have: delete one first.`,
+            )
+        const made = this.distinct(this.placed(newShop(`s-${this.hex.of(ID_HEX)}`, input), input, kept))
+        const shop = keyId === undefined ? made : { ...made, madeByKey: keyId }
         shops.push(shop)
         this.store.keepSecrets(shop.id, givenSecrets(this.registry.all(), input.places))
         const settled = this.settled("POST", "/_sim/shops", shop)

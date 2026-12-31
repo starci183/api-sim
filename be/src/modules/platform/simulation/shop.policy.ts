@@ -36,6 +36,8 @@ export const SHOP_TEXT_MAX: Readonly<Record<ShopTextField, number>> = {
 export const SHOP_FOLLOWERS_MAX = 100_000_000
 /** The most shops one simulator holds. */
 export const SHOPS_MAX = 10
+/** The most shops one access key holds at once: enough for the workers of a test run, few enough to leave room for people. */
+export const SHOPS_PER_KEY_MAX = 3
 /** The most bank accounts of one shop. */
 export const SHOP_BANK_ACCOUNTS_MAX = 5
 /** The form of a shop's id. */

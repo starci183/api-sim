@@ -8,17 +8,32 @@ import { textOf } from "./request.policy"
 import { pageTokenFor, requirePage } from "./tokens.policy"
 import { verifyWebhook } from "./webhook.policy"
 
-/** The webhook fields a Page can subscribe to; `comments` stands in for the Instagram field of the app dashboard (guess). */
-export const SUBSCRIBABLE: ReadonlyArray<string> = [
-    "messages",
-    "message_echoes",
-    "message_deliveries",
-    "message_reads",
-    "messaging_postbacks",
-    "feed",
-    "leadgen",
-    "comments",
-]
+/**
+ * Every `subscribed_fields` value of Meta's reference for `POST /{page-id}/subscribed_apps`, read on 2026-12-31 at
+ * developers.facebook.com/docs/graph-api/reference/page/subscribed_apps; `comments` stands in for the Instagram field
+ * of the app dashboard (guess).
+ */
+export const SUBSCRIBABLE: ReadonlyArray<string> = (
+    "feed mention name picture category description conversations feature_access_list inbox_labels standby " +
+    "message_mention messages message_reactions messaging_account_linking messaging_checkout_updates " +
+    "messaging_customer_information message_echoes message_edits message_deliveries message_context " +
+    "messaging_game_plays messaging_optins messaging_optouts messaging_payments messaging_postbacks " +
+    "messaging_pre_checkouts message_reads messaging_referrals messaging_handovers messaging_policy_enforcement " +
+    "marketing_message_delivery_failed marketing_message_echoes marketing_message_deliveries " +
+    "marketing_message_clicks marketing_message_reads messaging_appointments messaging_direct_sends " +
+    "messaging_fblogin_account_linking user_action messaging_feedback send_cart group_feed calls " +
+    "call_permission_reply call_settings_update response_feedback messaging_integrity business_integrity " +
+    "messaging_in_thread_lead_form_submit message_template_status_update founded company_overview mission " +
+    "products general_info leadgen leadgen_fat leadgen_update location hours parking public_transit " +
+    "page_about_story mcom_invoice_change invoice_access_invoice_change invoice_access_invoice_draft_change " +
+    "invoice_access_onboarding_status_active invoice_access_bank_slip_events local_delivery phone email website " +
+    "ratings attire payment_options culinary_team general_manager price_range awards hometown current_location " +
+    "bio affiliation birthday personal_info personal_interests members checkins page_upcoming_change " +
+    "page_change_proposal merchant_review product_review videos live_videos video_text_question_responses " +
+    "registration payment_request_update publisher_subscriptions invalid_topic_placeholder " +
+    "marketing_messages_subscriber_upload_status follow story_share comment_poll_response story_poll_response " +
+    "comments"
+).split(" ")
 
 /** The Page of the id, or of the Page token when the id is `me`. */
 export const pageById = (state: MetaState, id: string): MetaPage => {

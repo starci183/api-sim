@@ -3,7 +3,7 @@ import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiBody, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import type { Request } from "express"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type SimulationVendorView } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor, type SimulationVendorView } from "@modules/platform/simulation"
 import { SetAppCommand } from "../../application/set-app.command"
 import { SetAppRequest } from "./dto/set-app.request"
 import { ConnectionRequest } from "./dto/connection.request"
@@ -20,6 +20,7 @@ export class SetAppController {
 
     /** Sets the webhook address and settings. */
     @Put(":vendor")
+    @KeyDoor("shop")
     @ApiOperation({ operationId: "control.setApp" })
     @ApiBody({ type: SetAppRequest })
     @ApiOkResponse({ type: VendorViewResponse })

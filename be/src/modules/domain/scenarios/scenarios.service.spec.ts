@@ -185,6 +185,16 @@ describe("ScenariosService.start", () => {
     })
 })
 
+describe("ScenariosService.run", () => {
+    it("is as unknown to a reader who may not see its shop", async () => {
+        const { scenarios } = await build()
+        const { id } = await scenarios.start({ scenario: "across-x" })
+
+        await expect(scenarios.run(id, () => false)).rejects.toMatchObject({ code: "SCENARIOS_NOT_FOUND" })
+        await expect(scenarios.run(id, () => true)).resolves.toMatchObject({ id })
+    })
+})
+
 describe("ScenariosService.stop", () => {
     it("ends a run where it is, once, and plays nothing more of it", async () => {
         const { scenarios, player, told } = await build()

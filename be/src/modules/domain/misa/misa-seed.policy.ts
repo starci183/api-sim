@@ -147,8 +147,9 @@ const held = (seeding: Seeding, key: string, quantity: number, price: number): M
 
 /** The books of a shop somebody made by hand: the chart of accounts, the units and its own branch, nothing of the sample. */
 const emptied = (books: MisaStore, seeding: Seeding, shopName: string): MisaStore => {
-    const { "3": _warehouses, "8": _banks, ...others } = catalogues(seeding, shopName)
-    return { ...books, objects: [], items: [], others, debts: [], stock: [] }
+    const { "3": _warehouses, ...others } = catalogues(seeding, shopName)
+    // the list of bank accounts stands empty, so a script reads it before and after it adds one
+    return { ...books, objects: [], items: [], others: { ...others, "8": [] }, debts: [], stock: [] }
 }
 
 /**

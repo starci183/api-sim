@@ -57,7 +57,7 @@ Permissions: `pages_show_list`, `pages_messaging`, `pages_read_engagement`, `pag
 | `comments`                            | New Instagram comments (edits, hiding and removals are not reported) |
 | `leadgen`                             | New lead                                                     |
 
-Before any webhook, your app must subscribe fields: `messages`, `message_echoes`, `message_deliveries`, `message_reads`, `messaging_postbacks`, `feed`, `leadgen`, `comments`. With none subscribed **nothing is sent**. When subscribing with a webhook set, the simulator makes the `GET` verification (`hub.mode=subscribe`, `hub.verify_token`, `hub.challenge`); answer with `hub.challenge`. Body: `{"object": "page"|"instagram", "entry": [...]}`.
+Before any webhook, your app must subscribe fields: every field of a Page that Meta's `subscribed_apps` reference lists (`feed`, `messages`, `messaging_referrals`, `leadgen`, …) is taken, and `comments`. With none subscribed **nothing is sent**. When subscribing with a webhook set, the simulator makes the `GET` verification (`hub.mode=subscribe`, `hub.verify_token`, `hub.challenge`); answer with `hub.challenge`. Body: `{"object": "page"|"instagram", "entry": [...]}`.
 
 ## Actions
 

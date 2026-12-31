@@ -21,6 +21,7 @@ import type {
     ScenarioStart,
     ScenarioStep,
     ScenarioView,
+    ShopIsShown,
 } from "./scenarios.contracts"
 import { ScenariosLogEvent } from "./scenarios.log-events"
 
@@ -98,9 +99,13 @@ export class ScenariosService implements OnModuleDestroy {
         )
     }
 
-    /** One run with every step so far. */
-    run(id: string): Promise<ScenarioRunView> {
-        return Promise.resolve().then(() => toRunView(this.kept(id)))
+    /** One run with every step so far; one at a shop the reader may not see is as unknown as no run. */
+    run(id: string, isShown: ShopIsShown = () => true): Promise<ScenarioRunView> {
+        return Promise.resolve().then(() => {
+            const run = this.kept(id)
+            if (!isShown(run.shop)) throw notFound(id)
+            return toRunView(run)
+        })
     }
 
     /** Ends a run where it is; one that is over stays as it is. What was done at the vendor stays done. */

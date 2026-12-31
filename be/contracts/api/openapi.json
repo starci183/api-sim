@@ -1062,6 +1062,9 @@
           "id": {
             "type": "string"
           },
+          "madeByKey": {
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },

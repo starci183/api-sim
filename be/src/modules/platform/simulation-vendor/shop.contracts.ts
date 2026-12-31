@@ -60,6 +60,8 @@ export interface SimulationShop {
     readonly id: string
     /** What the simulator calls it in its own lists; no customer sees it. */
     readonly name: string
+    /** The access key that made it; absent for a shop a signed-in person made. That key opens this shop and no other. */
+    readonly madeByKey?: string
     /** Its account at every vendor that declares the form of one. */
     readonly places: ShopVendorAccounts
     /** Where it is paid, at least one. */

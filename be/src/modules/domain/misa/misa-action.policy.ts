@@ -3,10 +3,11 @@ import type { SimulationAction, SimulationContext } from "@modules/platform/simu
 import type { MisaEntry, MisaRequest, MisaStore } from "./misa.contracts"
 import { MISA_MESSAGES } from "./messages/misa.messages"
 import { addDebt, applyBooking, moveStock } from "./misa-booking.policy"
-import { putEntry, removeEntry } from "./misa-catalogue.policy"
+import { catalogueOf, putEntry, removeEntry } from "./misa-catalogue.policy"
 import { misaGuid } from "./misa-format.policy"
 import { misaInput, misaRefused } from "./misa-input.policy"
 import {
+    misaAddBankAccountSchema,
     misaAddCustomerSchema,
     misaAddItemSchema,
     misaBookSchema,
@@ -93,6 +94,25 @@ const addCustomer = (input: unknown, context: SimulationContext<MisaStore>) => {
             inactive: false,
             branch_id: context.state.branchId,
             mobile: phone ?? "",
+        }),
+    )
+}
+
+const addBankAccount = (input: unknown, context: SimulationContext<MisaStore>) => {
+    const shape = '{"number": text, "bankName": text, "holder"?: text, "branchName"?: text}'
+    const { number, bankName, holder, branchName } = misaInput(input, misaAddBankAccountSchema, shape)
+    if (catalogueOf(context.state, "8").some((entry) => entry.data.bank_account_number === number))
+        throw misaRefused("The books already have this bank account.")
+    const id = misaGuid("bank", context.randomHex(16))
+    return done(
+        putEntry(context, "8", id, {
+            bank_account_id: id,
+            bank_account_number: number,
+            account_holder: holder ?? context.state.companyName,
+            bank_name: bankName,
+            bank_branch_name: branchName ?? "",
+            branch_id: context.state.branchId,
+            inactive: false,
         }),
     )
 }
@@ -207,6 +227,13 @@ export const MISA_ACTIONS: ReadonlyArray<SimulationAction<MisaStore>> = [
         input: misaAddCustomerSchema,
         example: { name: example("example.customer"), phone: "0900000009" },
         run: addCustomer,
+    },
+    {
+        name: "add-bank-account",
+        summary: "The accountant adds a bank account to the books.",
+        input: misaAddBankAccountSchema,
+        example: { number: "0000000009", bankName: example("seed.bankFirst") },
+        run: addBankAccount,
     },
     {
         name: "edit-customer",

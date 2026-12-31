@@ -52,7 +52,7 @@ describe("the books a shop starts with", () => {
         })
 
         expect(state.others["5"]?.length).toBeGreaterThan(0)
-        expect(state.others["8"]).toBeUndefined()
+        expect(state.others["8"]).toEqual([])
         expect(state.objects).toEqual([])
     })
 

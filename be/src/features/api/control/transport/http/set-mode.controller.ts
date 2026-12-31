@@ -2,7 +2,7 @@ import { Body, Controller, Param, Put, Query } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type SimulationVendorView } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor, type SimulationVendorView } from "@modules/platform/simulation"
 import { SetModeCommand } from "../../application/set-mode.command"
 import { ModeRequest } from "./dto/mode.request"
 import { ConnectionRequest } from "./dto/connection.request"
@@ -19,6 +19,7 @@ export class SetModeController {
 
     /** Sets the mode. */
     @Put(":vendor")
+    @KeyDoor("shop")
     @ApiOperation({ operationId: "control.setMode" })
     @ApiOkResponse({ type: VendorViewResponse })
     setMode(

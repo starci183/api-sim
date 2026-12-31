@@ -342,3 +342,6 @@ export interface KeptRun extends Omit<ScenarioRunView, "stage" | "steps"> {
     /** Whether the app did not take the webhook of the last deed, so its answer is hardly to be expected. */
     unheard: boolean
 }
+
+/** Tells whether the reader may see what is at a shop. */
+export type ShopIsShown = (shop: string) => boolean

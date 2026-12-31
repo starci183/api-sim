@@ -8,7 +8,7 @@ export enum SimulationErrorCode {
     VendorClash = "SIMULATION_VENDOR_CLASH",
     /** No such vendor, profile, delivery or action; `message` names it. */
     NotFound = "SIMULATION_NOT_FOUND",
-    /** A control call from another site or with a foreign Host. */
+    /** A control call from another site or with a foreign Host, or a tool an access key may not use. */
     Forbidden = "SIMULATION_FORBIDDEN",
     /** A vendor port is not listening. */
     NotReady = "SIMULATION_NOT_READY",

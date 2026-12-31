@@ -270,7 +270,7 @@ const VENDORS = [
         list: "MISA_ACTIONS",
         seedFile: "misa-seed.policy.ts",
         seed: "misaSeed",
-        count: 13,
+        count: 14,
     },
     {
         id: "kiotviet",

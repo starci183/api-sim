@@ -44,7 +44,7 @@ Cửa hàng giữ tài khoản ở mỗi hãng trong `places.<mã hãng>`: tên,
 
 | Hãng       | Những gì khách thấy                                                                                            | Trong `fields` |
 | ---------- | -------------------------------------------------------------------------------------------------------------- | -------------- |
-| `meta`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified`        | `handle`       |
+| `meta`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `phone`, `address`, `followers`, `verified`        | `handle`, `pageId` (chữ số) |
 | `zalo`     | `name`, `logo`, `cover`, `kind`, `description`, `greeting`, `followers`, `verified`                            |                |
 | `tiktok`   | `name`, `logo`, `description`, `followers`, `verified`                                                         | `handle`       |
 | `google`   | `name`, `logo`, `cover`, `kind`, `description`, `phone`, `address`                                             |                |

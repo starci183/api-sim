@@ -5,4 +5,6 @@ type ShopInput = Parameters<ControlShopService["update"]>[1]
 export interface CreateShopRequest {
     /** What to set; the rest is made. */
     readonly input: ShopInput
+    /** The access key that asks; absent for a signed-in person. */
+    readonly keyId?: string | undefined
 }

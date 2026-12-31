@@ -57,3 +57,31 @@ describe("the Page of a shop", () => {
         ])
     })
 })
+
+describe("the Page id a shop asks for", () => {
+    const OWN = "555000111222333"
+
+    it("is the id of the Page from the start, everywhere the books of the shop name the Page", async () => {
+        await build()
+        const place = samplePlace({ fields: { handle: "tiem.mau", pageId: OWN } })
+        const state = metaSeed(new Date("2026-01-15T03:00:00.000Z"), { ...sampleOpening(), place })
+
+        expect(state.pages[0]?.id).toBe(OWN)
+        expect(JSON.stringify(state)).not.toContain("100900000000001")
+        expect(state.conversations.every((chat) => chat.pageId === OWN)).toBe(true)
+        expect(state.tokens[0]?.pageIds).toEqual([OWN])
+    })
+
+    it("replaces the old id when the shop is changed", async () => {
+        const { metaDress: dress } = await build()
+        const state = metaSeed(new Date("2026-01-15T03:00:00.000Z"), sampleOpening())
+
+        dress(state, shop, samplePlace({ fields: { handle: "tiem.mau", pageId: OWN } }))
+
+        expect(state.pages[0]?.id).toBe(OWN)
+        expect(JSON.stringify(state)).not.toContain("100900000000001")
+        expect(
+            state.posts.filter((post) => post.platform === "messenger").every((post) => post.id.startsWith(`${OWN}_`)),
+        ).toBe(true)
+    })
+})

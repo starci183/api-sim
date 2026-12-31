@@ -2,7 +2,7 @@ import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 import { numericId, scopedIdOf } from "./ids.policy"
 import type { MetaAttachment, MetaComment, MetaConversation, MetaPage, MetaPost, MetaState } from "./meta.contracts"
 import { SEED_CHATS, SEED_PAGE, SEED_POSTS, type SeedChat, type SeedPost } from "./seed.templates"
-import { formOfShop, pageOfShop } from "./shop-page.policy"
+import { formOfShop, pageOfShop, renamePage } from "./shop-page.policy"
 import { ALL_SCOPES, READY_STATE_ENTRY } from "./tokens.policy"
 
 type Opening = Parameters<SimulationVendor["seed"]>[1]
@@ -158,7 +158,7 @@ const contentOf = (
 /** The data a shop starts with: one Page with Instagram. No webhook field is subscribed yet, as at a new app. */
 export const metaSeed = (now: Date, { shop, place, content }: Opening): MetaState => {
     const page = pageOfShop(shop, place)
-    return {
+    const state: MetaState = {
         pages: [page],
         ...contentOf(now, page, content),
         containers: [],
@@ -181,4 +181,6 @@ export const metaSeed = (now: Date, { shop, place, content }: Opening): MetaStat
         ],
         webhookVerified: null,
     }
+    renamePage(state, place)
+    return state
 }

@@ -2,7 +2,7 @@ import { Body, Controller, Param, Put, Query } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type SimulationVendorView } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor, type SimulationVendorView } from "@modules/platform/simulation"
 import { SetRetrySpeedCommand } from "../../application/set-retry-speed.command"
 import { RetrySpeedRequest } from "./dto/retry-speed.request"
 import { ConnectionRequest } from "./dto/connection.request"
@@ -19,6 +19,7 @@ export class SetRetrySpeedController {
 
     /** Sets the retry speed. */
     @Put(":vendor")
+    @KeyDoor("shop")
     @ApiOperation({ operationId: "control.setRetrySpeed" })
     @ApiOkResponse({ type: VendorViewResponse })
     setRetrySpeed(

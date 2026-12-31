@@ -15,7 +15,7 @@ import { CurrentPrincipal } from "@modules/domain/identity"
 import type { Principal } from "@modules/platform/cqrs"
 import { InjectRealtimeHub, type RealtimeHub } from "@modules/platform/realtime"
 import { simActivityTopic } from "@modules/platform/sim-activity"
-import { ControlApi } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor } from "@modules/platform/simulation"
 
 const ID_MAX = 60
 
@@ -43,6 +43,7 @@ export class SimActivityController {
 
     /** Follows the simulator, or one shop of it; `Last-Event-ID` brings what a lost connection missed. */
     @Sse("stream")
+    @KeyDoor("only")
     @ApiOperation({ operationId: "control.stream" })
     @ApiProduces("text/event-stream")
     @ApiHeader({ name: "last-event-id", required: false })

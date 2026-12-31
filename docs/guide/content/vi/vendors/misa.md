@@ -51,7 +51,7 @@ Cửa hàng tự tạo bằng tay chỉ có sẵn tài khoản kế toán và ch
 
 ## Hành động
 
-Tab **Preview** là bàn làm việc của kế toán: các chứng từ app gửi sang kèm trạng thái, và những gì app đã nhận và gửi. Ở đó bạn đóng vai kế toán và quản trị AMIS: **Lập chứng từ**, **Báo không lập được**, **Xoá chứng từ đã lập**, thêm, sửa, xóa khách và hàng, ghi công nợ, nhập xuất kho, ngắt kết nối, và chọn để đề nghị kế tiếp bị lỗi hoặc mất callback. Script dùng `POST /_sim/misa/<tên>`: `book`, `fail-booking`, `unbook`, `add-customer`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. Không hành động nào gửi callback: MISA chỉ gọi lại cho lệnh của chính app.
+Tab **Preview** là bàn làm việc của kế toán: các chứng từ app gửi sang kèm trạng thái, và những gì app đã nhận và gửi. Ở đó bạn đóng vai kế toán và quản trị AMIS: **Lập chứng từ**, **Báo không lập được**, **Xoá chứng từ đã lập**, thêm, sửa, xóa khách và hàng, ghi công nợ, nhập xuất kho, ngắt kết nối, và chọn để đề nghị kế tiếp bị lỗi hoặc mất callback. Script dùng `POST /_sim/misa/<tên>`: `book`, `fail-booking`, `unbook`, `add-customer`, `add-bank-account`, `edit-customer`, `remove-customer`, `add-item`, `edit-item`, `remove-item`, `debt`, `stock-move`, `connection`, `next-processing`. `add-bank-account` nhận `{"number", "bankName", "holder"?, "branchName"?}`: sổ của cửa hàng tạo bằng tay, hoặc nạp từ tệp, ban đầu chưa có tài khoản ngân hàng nào. Không hành động nào gửi callback: MISA chỉ gọi lại cho lệnh của chính app.
 
 Muốn báo không lập được trên màn hình: bấm số chứng từ gốc của đề nghị, rồi bấm **Không lập được** ở mục **Việc khác** bên cạnh.
 

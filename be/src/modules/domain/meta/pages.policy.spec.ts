@@ -51,4 +51,16 @@ describe("pages", () => {
         expect(state().pages[0]?.subscribedFields).toEqual(["messages", "feed"])
         expect(state().webhookVerified).toBe(true)
     })
+
+    it("takes every field of a Page the real subscription takes, and no invented one", async () => {
+        const subscribe = (subscribed_fields: string) =>
+            sim.call("POST", `/${PAGE}/subscribed_apps`, { json: { access_token: token(), subscribed_fields } })
+
+        const taken = await subscribe("feed,messages,messaging_referrals,leadgen")
+        const refused = await subscribe("feed,nope")
+
+        expect(taken.json).toEqual({ success: true })
+        expect(refused.status).toBe(400)
+        expect(state().pages[0]?.subscribedFields).toEqual(["feed", "messages", "messaging_referrals", "leadgen"])
+    })
 })

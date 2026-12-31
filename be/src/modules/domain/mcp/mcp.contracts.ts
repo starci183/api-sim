@@ -1,12 +1,13 @@
 import type { McpCall, McpTool, McpToolAnnotations } from "@modules/integrations/mcp"
 import type { ControlShopService } from "@modules/platform/simulation"
+import type { McpToolName } from "./mcp-key-scope.policy"
 import type { McpInputSchema } from "./mcp.schema"
 
 type ShopInput = Parameters<ControlShopService["create"]>[0]
 
 /** Makes one tool out of its words, its input and its work. */
 export type McpToolOf = <Input>(
-    name: string,
+    name: McpToolName,
     title: string,
     description: string,
     inputSchema: McpInputSchema<Input>,
@@ -16,6 +17,8 @@ export type McpToolOf = <Input>(
 
 /** One request to the MCP door. */
 export interface McpRequest extends McpCall {
+    /** The id of the access key that calls; it is kept to the shops it made. */
+    readonly keyId: string | undefined
     /** The `Accept-Language` header, for the words of a refusal. */
     readonly language: string | undefined
 }
@@ -165,4 +168,22 @@ export interface McpLoadWorldInput {
     readonly world: Readonly<Record<string, unknown>>
     /** True only reads it. */
     readonly check?: boolean | undefined
+}
+
+/** What the key scope reads of a call that may name a shop. */
+export interface McpAboutShop {
+    /** The shop the call names. */
+    readonly shop?: string | undefined
+}
+
+/** What the key scope reads of a call about a story's run. */
+export interface McpAboutRun {
+    /** The run the call names. */
+    readonly run: string
+}
+
+/** What the key scope reads of a call about a delivery. */
+export interface McpAboutDelivery {
+    /** The delivery the call names. */
+    readonly deliveryId: string
 }

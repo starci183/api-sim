@@ -1,8 +1,9 @@
 import { Body, Controller, HttpCode, Post } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
-import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type ControlShopService } from "@modules/platform/simulation"
+import { CurrentPrincipal } from "@modules/domain/identity"
+import { InjectCommandBus, type Principal } from "@modules/platform/cqrs"
+import { ControlApi, KeyDoor, type ControlShopService } from "@modules/platform/simulation"
 import { CreateShopCommand } from "../../application/create-shop.command"
 import { ShopRequest } from "./dto/shop.request"
 import { ErrorResponse } from "./dto/error.response"
@@ -20,10 +21,12 @@ export class CreateShopController {
 
     /** Adds a shop with keys of its own at every vendor. */
     @Post()
+    @KeyDoor("own")
     @HttpCode(200)
     @ApiOperation({ operationId: "control.createShop" })
     @ApiOkResponse({ type: ShopResponse })
-    createShop(@Body() body: ShopRequest): Promise<SimulationShop> {
-        return this.commandBus.execute(new CreateShopCommand({ request: { input: body } }))
+    createShop(@Body() body: ShopRequest, @CurrentPrincipal() principal: Principal): Promise<SimulationShop> {
+        const request = { input: body, keyId: principal.accessKeyId }
+        return this.commandBus.execute(new CreateShopCommand({ request }))
     }
 }

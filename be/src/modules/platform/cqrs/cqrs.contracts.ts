@@ -6,6 +6,8 @@ export interface Principal {
     readonly email?: string
     /** The authenticated provider role. */
     readonly role: "authenticated"
+    /** Set when an access key of the person calls, not their session: the id of that key. */
+    readonly accessKeyId?: string
     /** The device session the access token belongs to, when the token names one. */
     readonly sessionId?: string
 }

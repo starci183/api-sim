@@ -12,5 +12,6 @@ export const MCP_INSTRUCTIONS: string = [
     "All data is invented and shared by everybody who uses this installation.",
     "Never enter a real API key, password or customer data.",
     "Several invented shops may stand side by side, each with its own keys and webhook addresses: see list_shops; a call that names no shop means the first.",
+    "An access key sees and changes only the shops it made, at most 3 at once: make one with create_shop before anything else.",
     "The usual order: list_vendors, set_webhook, run_action, read_log. Read list_actions before the first run_action.",
 ].join(" ")

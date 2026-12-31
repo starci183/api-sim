@@ -165,6 +165,7 @@ export const mcpClient = async (moduleRef: INestApplicationContext): Promise<Mcp
             method: "POST",
             headers: { accept: "application/json, text/event-stream", "content-type": "application/json" },
             body: { jsonrpc: "2.0", id: 1, method, params },
+            keyId: undefined,
             language: "en",
             response,
         })
@@ -172,7 +173,7 @@ export const mcpClient = async (moduleRef: INestApplicationContext): Promise<Mcp
     }
     const send = async (method: string): Promise<number> => {
         const { written, response } = keeping()
-        await service.serve({ method, headers: {}, body: undefined, language: undefined, response })
+        await service.serve({ method, headers: {}, body: undefined, keyId: undefined, language: undefined, response })
         return written.status
     }
     const call = async (name: string, args: object): Promise<McpCallAnswer> => {

@@ -1,4 +1,5 @@
 import { Module, type DynamicModule } from "@nestjs/common"
+import { McpKeyScopeService } from "./mcp-key-scope.service"
 import { McpShopToolsService } from "./mcp-shop-tools.service"
 import { McpToolsService } from "./mcp-tools.service"
 import { ConfigurableModuleClass, OPTIONS_TYPE } from "./mcp.module-definition"
@@ -12,7 +13,13 @@ export class McpModule extends ConfigurableModuleClass {
         const base = super.register(options)
         return {
             ...base,
-            providers: [...(base.providers ?? []), McpShopToolsService, McpToolsService, McpService],
+            providers: [
+                ...(base.providers ?? []),
+                McpKeyScopeService,
+                McpShopToolsService,
+                McpToolsService,
+                McpService,
+            ],
             exports: [McpService],
         }
     }

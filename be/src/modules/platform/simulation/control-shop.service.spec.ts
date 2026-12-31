@@ -10,6 +10,7 @@ import { ShopPicturesService } from "./shop-picture.service"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { SimulationLogService } from "./simulation-log.service"
+import type { StoredDelivery } from "./simulation-runtime.contracts"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorRegistryService } from "./vendor-registry.service"
 
@@ -82,5 +83,37 @@ describe("ControlShopService", () => {
         expect(clock.drop.mock.calls).toEqual([["sample/second"], ["sample/second:9"]])
         expect(shops).toEqual([SAMPLE_SHOP])
         expect(pictures.prune).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe("ControlShopService, what an access key asks", () => {
+    const made: SimulationShop = { ...SAMPLE_SHOP, id: "s-mine", madeByKey: "key-1" }
+
+    it("means the first shop the key made, and none when it made none", async () => {
+        const { subject } = await build([SAMPLE_SHOP, made])
+
+        expect(subject.firstOf("key-1")).toBe("s-mine")
+        expect(() => subject.firstOf("key-2")).toThrow(SimulationErrorCode.NotFound)
+    })
+
+    it("does not find a shop another made", async () => {
+        const { subject } = await build([SAMPLE_SHOP, made])
+
+        expect(() => subject.requireMadeBy("s-mine", "key-1")).not.toThrow()
+        expect(() => subject.requireMadeBy(SAMPLE_SHOP.id, "key-1")).toThrow(SimulationErrorCode.NotFound)
+    })
+
+    it.each([
+        ["a delivery of another's shop", SAMPLE_SHOP.id],
+        ["no delivery at all", undefined],
+    ])("does not find %s", async (_case, connection) => {
+        const { subject, store } = await build([SAMPLE_SHOP, made])
+        const record = mock<ReturnType<SimulationStoreService["vendor"]>>({
+            deliveries: connection ? [mock<StoredDelivery>({ id: "dlv_1", connection })] : [],
+        })
+        store.connections.mockReturnValue(["one"])
+        store.vendor.mockReturnValue(record)
+
+        expect(() => subject.requireDelivery("dlv_1", "key-1")).toThrow(SimulationErrorCode.NotFound)
     })
 })

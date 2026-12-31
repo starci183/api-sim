@@ -2,7 +2,7 @@ import { Controller, Get, Param, Query } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectQueryBus } from "@modules/platform/cqrs"
-import { ControlApi, type SimulationVendorView } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor, type SimulationVendorView } from "@modules/platform/simulation"
 import { ReadVendorQuery } from "../../application/read-vendor.query"
 import { ConnectionRequest } from "./dto/connection.request"
 import { ErrorResponse } from "./dto/error.response"
@@ -18,6 +18,7 @@ export class ReadVendorController {
 
     /** Everything about one vendor. */
     @Get(":vendor")
+    @KeyDoor("shop")
     @ApiOperation({ operationId: "control.readVendor" })
     @ApiOkResponse({ type: VendorViewResponse })
     readVendor(@Param("vendor") vendor: string, @Query() choice: ConnectionRequest): Promise<SimulationVendorView> {

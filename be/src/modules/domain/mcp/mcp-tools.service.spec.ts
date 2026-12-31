@@ -13,6 +13,7 @@ import {
     type ControlViewService,
 } from "@modules/platform/simulation"
 import { SCENARIOS, type ScenarioRunView, type ScenariosService } from "@modules/domain/scenarios"
+import { McpKeyScopeService } from "./mcp-key-scope.service"
 import { MCP_TEXT_MAX } from "./mcp-result.mapper"
 import { McpShopToolsService } from "./mcp-shop-tools.service"
 import { McpToolsService } from "./mcp-tools.service"
@@ -37,6 +38,7 @@ const build = async () => {
     const profiles = mock<ControlProfileService>()
     const shops = mock<McpShopToolsService>()
     shops.tools.mockReturnValue([])
+    const scope = mock<McpKeyScopeService>()
     const scenarios = mock<ScenariosService>()
     const errors = mock<ErrorsService>()
     errors.describe.mockReturnValue({ code: "ERRORS_INTERNAL", kind: "internal", status: 500, params: {} })
@@ -51,14 +53,16 @@ const build = async () => {
             { provide: CONTROL_ACTION, useValue: actions },
             { provide: CONTROL_PROFILE, useValue: profiles },
             { provide: McpShopToolsService, useValue: shops },
+            { provide: McpKeyScopeService, useValue: scope },
             { provide: SCENARIOS, useValue: scenarios },
             { provide: ERRORS_SERVICE, useValue: errors },
             { provide: REQUEST_LOCALE, useValue: locale },
         ],
     }).compile()
-    const tools = moduleRef.get(McpToolsService).tools("en")
+    const service = moduleRef.get(McpToolsService)
+    const tools = service.tools("en")
     const run = (name: string, input: unknown) => tools.find((one) => one.name === name)?.run(input)
-    return { tools, run, view, setup, actions, scenarios }
+    return { service, tools, run, view, setup, actions, scenarios, scope }
 }
 
 describe("McpToolsService.tools", () => {
@@ -138,6 +142,20 @@ describe("McpToolsService.tools", () => {
 
         expect(answer?.isError).toBe(true)
         expect(answer?.text).not.toContain("/var/data")
+    })
+})
+
+describe("McpToolsService.tools, an access key", () => {
+    it("runs a tool of an access key with what the scope admits, and a person's call as it came", async () => {
+        const { service, run, setup, scope } = await build()
+        scope.admit.mockResolvedValue({ shop: "its-own" })
+        const keyed = service.tools("en", "key-1").find((tool) => tool.name === "reset_data")
+
+        await keyed?.run({})
+        await run("reset_data", {})
+
+        expect(scope.admit.mock.calls).toEqual([["reset_data", {}, "key-1"]])
+        expect(setup.reset.mock.calls).toEqual([[{ shop: "its-own" }], [{}]])
     })
 })
 

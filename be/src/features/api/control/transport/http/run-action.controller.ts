@@ -4,7 +4,7 @@ import { ApiBearerAuth, ApiBody, ApiDefaultResponse, ApiOkResponse, ApiOperation
 import type { Request } from "express"
 import { InjectCommandBus } from "@modules/platform/cqrs"
 import type { SimulationActionResult } from "@modules/platform/simulation-vendor"
-import { ControlApi } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor } from "@modules/platform/simulation"
 import { RunActionCommand } from "../../application/run-action.command"
 import { ActionRequest } from "./dto/action.request"
 import { ConnectionRequest } from "./dto/connection.request"
@@ -21,6 +21,7 @@ export class RunActionController {
 
     /** Runs an action of a vendor; its body is checked by the action. */
     @Post(":vendor/:action")
+    @KeyDoor("shop")
     @HttpCode(200)
     @ApiOperation({ operationId: "control.runAction" })
     @ApiBody({ type: ActionRequest })

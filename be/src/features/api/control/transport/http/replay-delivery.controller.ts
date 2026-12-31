@@ -2,7 +2,7 @@ import { Controller, HttpCode, Param, Post } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type SimulationDelivery } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor, type SimulationDelivery } from "@modules/platform/simulation"
 import { ReplayDeliveryCommand } from "../../application/replay-delivery.command"
 import { ErrorResponse } from "./dto/error.response"
 import { DeliveryResponse } from "./dto/delivery.response"
@@ -17,6 +17,7 @@ export class ReplayDeliveryController {
 
     /** Sends a webhook again now. */
     @Post(":id/replay")
+    @KeyDoor("delivery")
     @HttpCode(200)
     @ApiOperation({ operationId: "control.replayDelivery" })
     @ApiOkResponse({ type: DeliveryResponse })

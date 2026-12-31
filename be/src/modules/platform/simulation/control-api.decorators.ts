@@ -11,3 +11,16 @@ export const CONTROL_API: unique symbol = Symbol("platform.simulation.control-ap
  * Origin; a request with a cookie still owes an allowed one.
  */
 export const ControlApi = (): DoorDecorator => applyDecorators(SetMetadata(CONTROL_API, true), ServerToServer())
+
+/** Metadata key of `@KeyDoor`. */
+export const KEY_DOOR: unique symbol = Symbol("platform.simulation.key-door")
+
+/**
+ * How a control door that an access key may use knows the shop it is asked about: `shop`, `only` (query),
+ * `id` (path), `own` for a door that itself answers no other shop than the key's, `delivery` for the delivery in the
+ * path, or `none` for a door that tells of no shop.
+ */
+export type KeyDoorShop = "shop" | "only" | "id" | "own" | "delivery" | "none"
+
+/** Opens a control door to access keys, for the shops the calling key made; a door without it does not exist for a key. */
+export const KeyDoor = (shop: KeyDoorShop): DoorDecorator => applyDecorators(SetMetadata(KEY_DOOR, shop))

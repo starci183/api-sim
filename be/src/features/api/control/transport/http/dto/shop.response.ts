@@ -1,4 +1,4 @@
-import { ApiExtraModels, ApiProperty } from "@nestjs/swagger"
+import { ApiExtraModels, ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 
 /** What any vendor may show of a shop. */
 export class ShopProfileResponse {
@@ -55,6 +55,8 @@ export class ShopResponse {
     @ApiProperty() readonly id!: string
     /** What the simulator calls it. */
     @ApiProperty() readonly name!: string
+    /** The access key that made it; absent for a shop a signed-in person made. */
+    @ApiPropertyOptional() readonly madeByKey?: string
     /** Its accounts at the vendors, by vendor id. */
     @ApiProperty({
         type: "object",

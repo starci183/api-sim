@@ -9,3 +9,11 @@ specs:
     scenarios:
       - when: A person revokes more keys than are kept, beside a live one.
         expect: The newest 20 revoked keys and the live key stay.
+  key-shops.integration-spec.ts:
+    rerunWhen:
+      - How a shop keeps the key that made it, or what a key is told of, changes.
+    addWhen:
+      - A key may open another shop than the ones it made.
+    scenarios:
+      - when: One person has two keys and the first makes a shop.
+        expect: The second key does not find or list it, and the person sees it.

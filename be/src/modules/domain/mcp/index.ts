@@ -1,4 +1,6 @@
 export type { McpRequest } from "./mcp.contracts"
 export { InjectMcpService } from "./mcp.decorators"
 export { McpModule } from "./mcp.module"
+export { MCP_ERROR_KINDS } from "./errors/mcp.error"
+export { MCP_MESSAGES } from "./messages/mcp.messages"
 export { McpService } from "./mcp.service"

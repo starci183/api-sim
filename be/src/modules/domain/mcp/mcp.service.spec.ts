@@ -23,7 +23,7 @@ describe("McpService.serve", () => {
     it("answers the request as the server api-sim, with its tools in the caller's language", async () => {
         const { service, client, tools } = await build()
         const response = { status: jest.fn(), setHeader: jest.fn(), send: jest.fn() }
-        const request = { method: "POST", headers: {}, body: {}, language: "en", response }
+        const request = { method: "POST", headers: {}, body: {}, keyId: "key-1", language: "en", response }
 
         await service.serve(request)
 
@@ -35,6 +35,6 @@ describe("McpService.serve", () => {
             tools: [],
         })
         expect(call).toBe(request)
-        expect(tools.tools.mock.calls).toEqual([["en"]])
+        expect(tools.tools.mock.calls).toEqual([["en", "key-1"]])
     })
 })

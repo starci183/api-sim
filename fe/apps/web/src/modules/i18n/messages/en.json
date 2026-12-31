@@ -2202,6 +2202,24 @@
             }
           }
         },
+        "add-bank-account": {
+          "label": "Add a bank account",
+          "role": "The accountant works in AMIS",
+          "fields": {
+            "number": {
+              "label": "Account number"
+            },
+            "bankName": {
+              "label": "Bank"
+            },
+            "holder": {
+              "label": "Account holder"
+            },
+            "branchName": {
+              "label": "Branch of the bank"
+            }
+          }
+        },
         "edit-customer": {
           "label": "Change a customer",
           "role": "The accountant works in AMIS",
@@ -3805,6 +3823,10 @@
           "handle": {
             "title": "Username",
             "refusal": "A username is 2 to 30 letters, digits, dots or underscores."
+          },
+          "pageId": {
+            "title": "Page ID",
+            "refusal": "A Page ID is 5 to 32 digits."
           }
         },
         "tiktok": {

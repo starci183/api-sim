@@ -19,12 +19,12 @@ export class McpShopToolsService {
         @InjectControlWorldService() private readonly world: ControlWorldService,
     ) {}
 
-    /** Every tool, made by `tool`. */
-    tools(tool: McpToolOf): Array<McpTool> {
-        return [...this.shopTools(tool), ...this.worldTools(tool)]
+    /** Every tool, made by `tool`; with `keyId`, the shops listed and made are that access key's. */
+    tools(tool: McpToolOf, keyId?: string): Array<McpTool> {
+        return [...this.shopTools(tool, keyId), ...this.worldTools(tool)]
     }
 
-    private shopTools(tool: McpToolOf): Array<McpTool> {
+    private shopTools(tool: McpToolOf, keyId: string | undefined): Array<McpTool> {
         return [
             tool(
                 "list_shops",
@@ -32,7 +32,7 @@ export class McpShopToolsService {
                 "The invented shops. Each has an app, keys, a webhook address and data of its own at every vendor. The first is the one meant wherever no shop is named.",
                 mcpNoInput,
                 toolHints("read"),
-                () => this.shops.list(),
+                () => this.shops.list(undefined, keyId),
             ),
             tool(
                 "create_shop",
@@ -40,7 +40,7 @@ export class McpShopToolsService {
                 "Adds an invented shop, with new keys at every vendor and no data yet. Never give the name or picture of a real shop.",
                 mcpCreateShopInput,
                 toolHints("act"),
-                (input) => this.shops.create(input),
+                (input) => this.shops.create(input, keyId),
             ),
             tool(
                 "update_shop",

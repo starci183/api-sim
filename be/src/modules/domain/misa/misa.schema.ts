@@ -205,6 +205,26 @@ export const misaAddCustomerSchema: MisaReader<MisaAddCustomerBody> = z.strictOb
     phone,
 })
 
+/** What `misaAddBankAccountSchema` reads. */
+export interface MisaAddBankAccountBody {
+    /** The account number. */
+    readonly number: string
+    /** The bank. */
+    readonly bankName: string
+    /** Who holds it; the company of the books when left out. */
+    readonly holder?: string | undefined
+    /** The branch of the bank. */
+    readonly branchName?: string | undefined
+}
+
+/** The body of `add-bank-account`. */
+export const misaAddBankAccountSchema: MisaReader<MisaAddBankAccountBody> = z.strictObject({
+    number: id.meta({ description: "A made-up account number." }),
+    bankName: name.meta({ description: "The name of the bank." }),
+    holder: name.optional().meta({ description: "Who holds it; the company of the books when left out." }),
+    branchName: name.optional().meta({ description: "The branch of the bank." }),
+})
+
 /** What `misaEditCustomerSchema` reads. */
 export interface MisaEditCustomerBody {
     /** A customer or supplier in the books. */

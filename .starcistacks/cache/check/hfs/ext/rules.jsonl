@@ -6,10 +6,10 @@
 {"data":{},"findings":[],"hash":"e58510e134f24f7c2fad6f9b58573fc4a8174c8448a28c57e47d59a370e41e58","path":"ext/rules/project/desk-skin.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"7dc9698739609d458602e7fe6834c1578522ffd877c32329a3ba1d950cf2b256","path":"ext/rules/project/lost-answers.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"e14188e03e365a446edf12944229cb222bb399cf42b163e3873d45ac23f751d4","path":"ext/rules/project/misa-desk.mts","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"da650ef137bb677fe0d63b3b5e13ff865189a1f1ef437c7578dd8ba9aa52efdf","path":"ext/rules/project/refusal-words.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"377802e310aa1b5107ed423bbf5a0e0762d64f3f43c198a4191c12dedb38f4f5","path":"ext/rules/project/refusal-words.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"f7ab768fdd77f72ae293b567d9616a44962364e7a30f2fb12c317d801f38d6d0","path":"ext/rules/project/return-path.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"735ebfe3ae3255d20d02cf4b8d369f63f7f69f4843585efe2dd83e73426a9bae","path":"ext/rules/project/stopped-simulations.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"379c1be71fe066e665a2532ab8c69ae9b57daed8adc0dcab54fbdb753510fbfc","path":"ext/rules/project/vendor-ports.mts","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"7f82581a52a9e0b4eeb4cadae53a85cf564aa859aa86a71134cb066c373fe868","path":"ext/rules/project/vendor-workbench.mts","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"92bf0213ebfcfa6c59ce8e4f4aebe1e0b42d4b568179e352161523e9d933b277","path":"ext/rules/project/vendor-workbench.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"1eede16764edce7e6159514a16a0c5d6049446bbc964aec7c78a23c48be2701d","path":"ext/rules/project/web-image.mts","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"6bf0666411471c5a1512358d2549d8a2dd0c9726e965213d9b2aced8ac0a8128","path":"ext/rules/project/web-words.mts","step":"file-rules","under":"268530574616a3da"}

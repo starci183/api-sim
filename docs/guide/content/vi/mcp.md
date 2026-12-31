@@ -92,6 +92,17 @@ Thứ tự thường dùng: `list_vendors`, `set_webhook`, `run_action`, `read_l
 | `load_sample_world` | Về dữ liệu mẫu có sẵn |
 | `reset_data`      | Bỏ dữ liệu của một hãng, một cửa hàng hoặc tất cả, về tệp đã nạp hoặc dữ liệu mẫu. Ảnh hưởng tới mọi người dùng chung bản cài |
 
+### Khóa được làm gì
+
+Khóa truy cập chỉ được đụng tới cửa hàng do chính nó tạo, ở đây cũng như ở [API điều khiển](./control-api.md):
+
+- `create_shop` tạo một cửa hàng của khóa, cùng lúc tối đa 3. `list_shops` chỉ liệt kê các cửa hàng đó, `update_shop` và `delete_shop` cũng chỉ sửa và xóa được chúng.
+- Các công cụ nói về một cửa hàng, `read_log`, `replay_webhook` và các kịch bản chỉ làm trên cửa hàng của khóa; lời gọi không ghi cửa hàng được hiểu là cửa hàng đầu tiên của khóa, không phải cửa hàng đầu tiên của bản cài.
+- Mọi cửa hàng khác, các lần gửi webhook và lượt chạy kịch bản của chúng đều trả lời "không tìm thấy".
+- Những gì dùng chung cho mọi người thì khóa bị từ chối: `read_clock`, `move_clock`, `list_profiles`, `create_profile`, `reset_data`, `load_world`, `load_sample_world`.
+
+Lời gọi MCP nào cũng đi bằng khóa, nên hãy tạo cửa hàng trước tiên.
+
 Công cụ nói về một hãng nhận thêm `shop`, ở SePay thêm `account`; không ghi thì hiểu là cửa hàng đầu tiên. Muốn lưu tệp dữ liệu thì dùng `GET /_sim/world`, vì câu trả lời ở đây bị cắt ngắn.
 
 ## Giới hạn

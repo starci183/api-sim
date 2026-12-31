@@ -8,6 +8,7 @@ export default {
     vendors: "Vendors",
     shops: "Shops",
     "control-api": "Control API",
+    "end-to-end": "Use it in an end-to-end test",
     mcp: "MCP for AI clients",
     server: "Public server",
     env: "Environment keys",

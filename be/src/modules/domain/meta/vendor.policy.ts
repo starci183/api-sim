@@ -19,7 +19,8 @@ import { paramsOf, presentedToken, segmentsOf } from "./request.policy"
 import { routeGraph } from "./router.policy"
 import { metaSeed } from "./seed.policy"
 import { metaKeep, metaOwns, metaTell } from "./shop.policy"
-import { metaDress } from "./shop-page.policy"
+import { metaDress, pageIdOfShop } from "./shop-page.policy"
+import { SEED_PAGE } from "./seed.templates"
 import { openSignIn } from "./signin.policy"
 import { debugToken, exchangeToken, invalidateTokens, resolveToken } from "./tokens.policy"
 import { META_WEBHOOK } from "./webhook.policy"
@@ -123,6 +124,9 @@ const ROUTES: ReadonlyArray<SimulationRoute<MetaState>> = [
 const HANDLE: RegExp = /^[A-Za-z0-9][A-Za-z0-9._]{1,29}$/
 const HANDLE_REFUSAL = "The name in links must have 2 to 30 letters, digits, dots or underscores."
 
+const PAGE_ID: RegExp = /^\d{5,32}$/
+const PAGE_ID_REFUSAL = "The Page id must have 5 to 32 digits."
+
 /** Facebook, Messenger and Instagram: the Graph API, its webhooks and what a person does at its screens. */
 export const META_VENDOR: SimulationVendor<MetaState> = {
     id: "meta",
@@ -143,7 +147,7 @@ export const META_VENDOR: SimulationVendor<MetaState> = {
         { key: "instagramCommentId", kind: "choice", choices: ["id", "comment_id"], initial: "id" },
     ],
     webhook: META_WEBHOOK,
-    // one account stands for the Page and its Instagram; `handle` is the Instagram name
+    // one account stands for the Page and its Instagram; `handle` is the Instagram name, `pageId` the Page id
     account: {
         shows: ["logo", "cover", "kind", "description", "greeting", "phone", "address", "followers", "verified"],
         fields: [
@@ -153,6 +157,14 @@ export const META_VENDOR: SimulationVendor<MetaState> = {
                 refusal: HANDLE_REFUSAL,
                 initial: "tiem.mau",
                 initialElsewhere: (shopId) => shopId.replaceAll("-", "."),
+            },
+            {
+                key: "pageId",
+                pattern: PAGE_ID,
+                refusal: PAGE_ID_REFUSAL,
+                identity: true,
+                initial: SEED_PAGE.id,
+                initialElsewhere: pageIdOfShop,
             },
         ],
         sample: { kind: SAMPLE_SHOP_COPY.kind, greeting: SAMPLE_SHOP_COPY.greeting, followers: 128 },

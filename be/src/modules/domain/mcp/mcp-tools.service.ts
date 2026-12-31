@@ -15,6 +15,7 @@ import {
     type SimulationVendorView,
 } from "@modules/platform/simulation"
 import { toolHints } from "./mcp-hints.policy"
+import { McpKeyScopeService } from "./mcp-key-scope.service"
 import { mcpResultText } from "./mcp-result.mapper"
 import { McpShopToolsService } from "./mcp-shop-tools.service"
 import type { McpShopChoice, McpToolOf } from "./mcp.contracts"
@@ -60,13 +61,14 @@ export class McpToolsService {
         @InjectControlActionService() private readonly actions: ControlActionService,
         @InjectControlProfileService() private readonly profiles: ControlProfileService,
         private readonly shops: McpShopToolsService,
+        private readonly scope: McpKeyScopeService,
         @InjectScenariosService() private readonly scenarios: ScenariosService,
         @InjectErrorsService() private readonly errors: ErrorsService,
         @InjectRequestLocale() private readonly requestLocale: RequestLocale,
     ) {}
 
-    /** Every tool, answering a refusal in the words of `language`. */
-    tools(language: string | undefined): ReadonlyArray<McpTool> {
+    /** Every tool, answering a refusal in the words of `language`; with `keyId`, held to that access key's own shops. */
+    tools(language: string | undefined, keyId?: string): ReadonlyArray<McpTool> {
         const tool: McpToolOf = (name, title, description, inputSchema, annotations, run) => ({
             name,
             title,
@@ -75,7 +77,8 @@ export class McpToolsService {
             annotations,
             run: async (input) => {
                 try {
-                    return { text: mcpResultText(await run(inputSchema.parse(input))), isError: false }
+                    const asked = keyId === undefined ? input : await this.scope.admit(name, input, keyId)
+                    return { text: mcpResultText(await run(inputSchema.parse(asked))), isError: false }
                 } catch (error) {
                     return { text: this.refusal(error, language), isError: true }
                 }
@@ -85,7 +88,7 @@ export class McpToolsService {
             ...this.readTools(tool),
             ...this.settingTools(tool),
             ...this.actTools(tool),
-            ...this.shops.tools(tool),
+            ...this.shops.tools(tool, keyId),
             ...this.storyTools(tool),
         ]
     }

@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { MisaErrorCode } from "./errors/misa.error"
 import { MISA_VENDOR } from "./misa-vendor.policy"
 import {
     MISA_SUBJECT,
@@ -29,6 +30,25 @@ describe("MISA actions", () => {
         const status = await app.post("get_voucher_request_status", { org_refid: ["r-1"] })
 
         expect(at(status.json, "Data", 0)).toMatchObject({ status: 3, error_message: "Wrong account" })
+        await sim.close()
+    })
+
+    it("adds a bank account the app then reads in MISA's own shape, and only once", async () => {
+        const sim = await build()
+        const app = await misaApp(sim)
+        const account = { number: "0123456789", bankName: "Sample Bank" }
+
+        await sim.act("add-bank-account", account)
+        const listed = await app.post("get_dictionary", { data_type: 8, take: 100 })
+
+        expect(at(listed.json, "Data")).toContainEqual(
+            expect.objectContaining({
+                bank_account_number: "0123456789",
+                bank_name: "Sample Bank",
+                inactive: false,
+            }),
+        )
+        await expect(sim.act("add-bank-account", account)).rejects.toThrow(MisaErrorCode.InputInvalid)
         await sim.close()
     })
 

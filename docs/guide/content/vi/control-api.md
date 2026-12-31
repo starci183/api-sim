@@ -1,6 +1,6 @@
 # API điều khiển
 
-Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` và `GET /_sim/pictures/<id>` cần `Authorization: Bearer <access token>`. Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok`, `zalo` hoặc `telegram`.
+Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0.0.1:4901`) và cả qua web (`http://127.0.0.1:4900`). Mọi lời gọi trừ `GET /_sim/health` và `GET /_sim/pictures/<id>` cần `Authorization: Bearer <access token>`. Ở những cửa một bài kiểm thử cần, có thể dùng [khóa truy cập](./mcp.md) thay cho token; khóa chỉ mở cửa hàng do nó tạo ([kiểm thử đầu cuối](./end-to-end.md)). Gửi JSON kèm `content-type: application/json`. `<vendor>` là `sepay`, `meta`, `google`, `tiktok`, `zalo` hoặc `telegram`.
 
 | Phương thức và đường dẫn            | Thân hoặc tham số                                      | Tác dụng                                                                                                                |
 | ----------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |

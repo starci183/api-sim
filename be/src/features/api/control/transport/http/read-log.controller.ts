@@ -2,7 +2,7 @@ import { Controller, Get, Query } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectQueryBus } from "@modules/platform/cqrs"
-import { ControlApi, type ControlViewService } from "@modules/platform/simulation"
+import { ControlApi, KeyDoor, type ControlViewService } from "@modules/platform/simulation"
 import { ReadLogQuery } from "../../application/read-log.query"
 import { LogRequest } from "./dto/log.request"
 import { ErrorResponse } from "./dto/error.response"
@@ -20,6 +20,7 @@ export class ReadLogController {
 
     /** Lines of the log. */
     @Get("log")
+    @KeyDoor("shop")
     @ApiOperation({ operationId: "control.readLog" })
     @ApiOkResponse({ type: LogResponse })
     readLog(@Query() query: LogRequest): Promise<LogPage> {

@@ -5,14 +5,15 @@ import type { Request } from "express"
 import { mock } from "@starci/jest-preset"
 import type { Principal } from "@modules/platform/cqrs"
 import { ok, refused } from "@modules/platform/primitives"
-import { PassportErrorCode } from "@modules/integrations/passport"
+import { PassportError, PassportErrorCode } from "@modules/integrations/passport"
+import { CONTROL_API } from "@modules/platform/simulation"
 import type { VerifyAccessToken } from "@modules/integrations/passport"
 import { AuthGuard } from "./auth.guard"
-import type { CredentialMetadata, CredentialPrincipal } from "./credential.contracts"
+import type { CredentialAuthenticator, CredentialMetadata, CredentialPrincipal } from "./credential.contracts"
 import { IdentityErrorCode } from "./errors/identity.error"
 import type { PublicMetadata } from "./identity.contracts"
 import { PublicReason } from "./identity.contracts"
-import { ACCESS_TOKEN_VERIFIER, CREDENTIAL_KEY, PUBLIC_KEY } from "./identity.decorators"
+import { ACCESS_TOKEN_VERIFIER, CREDENTIAL_AUTHENTICATOR, CREDENTIAL_KEY, PUBLIC_KEY } from "./identity.decorators"
 
 const principal: Principal = { id: "user-1", role: "authenticated" }
 const API_KEY: CredentialPrincipal = { kind: "api-key", subject: "key-1", workspaceId: "ws-1" }
@@ -29,20 +30,25 @@ interface TokenVerifierDouble {
     verify: VerifyAccessToken
 }
 
-const build = async (metadata: PublicMetadata | undefined, credential?: CredentialMetadata) => {
+const build = async (metadata: PublicMetadata | undefined, credential?: CredentialMetadata, isControlDoor = false) => {
     const verifier = mock<TokenVerifierDouble>()
     const reflector = mock<Reflector>()
-    reflector.getAllAndOverride.mockImplementation((key: unknown) =>
-        key === CREDENTIAL_KEY ? credential : key === PUBLIC_KEY ? metadata : undefined,
-    )
+    const marks = new Map<unknown, unknown>([
+        [CREDENTIAL_KEY, credential],
+        [PUBLIC_KEY, metadata],
+        [CONTROL_API, isControlDoor],
+    ])
+    reflector.getAllAndOverride.mockImplementation((key: unknown) => marks.get(key))
+    const authenticator = mock<CredentialAuthenticator>()
     const moduleRef = await Test.createTestingModule({
         providers: [
             AuthGuard,
             { provide: Reflector, useValue: reflector },
             { provide: ACCESS_TOKEN_VERIFIER, useFactory: () => verifier.verify },
+            { provide: CREDENTIAL_AUTHENTICATOR, useValue: authenticator },
         ],
     }).compile()
-    return { guard: moduleRef.get(AuthGuard), verify: verifier.verify }
+    return { guard: moduleRef.get(AuthGuard), verify: verifier.verify, authenticator }
 }
 
 const contextOf = (
@@ -153,5 +159,50 @@ describe("AuthGuard credential doors", () => {
         await expect(guard.canActivate(context)).rejects.toThrow(IdentityErrorCode.Unauthenticated)
 
         expect(verify).not.toHaveBeenCalled()
+    })
+})
+
+describe("AuthGuard access keys at the control doors", () => {
+    it("admits an access key at a control door and records the owner of the key as the caller", async () => {
+        const { guard, verify, authenticator } = await build(undefined, undefined, true)
+        verify.mockResolvedValue(refused(PassportErrorCode.AccessTokenInvalid))
+        authenticator.authenticate.mockResolvedValue(API_KEY)
+        const { context, request } = contextOf("Bearer apisim_key.secret")
+
+        await expect(guard.canActivate(context)).resolves.toBe(true)
+
+        expect(authenticator.authenticate).toHaveBeenCalledWith({ kind: "api-key" }, "Bearer apisim_key.secret")
+        expect(request.principal).toEqual({ id: "ws-1", role: "authenticated", accessKeyId: "key-1" })
+    })
+
+    it("refuses at a control door what is neither a session token nor a key", async () => {
+        const { guard, verify, authenticator } = await build(undefined, undefined, true)
+        verify.mockResolvedValue(refused(PassportErrorCode.AccessTokenInvalid))
+        authenticator.authenticate.mockRejectedValue(new PassportError({ code: PassportErrorCode.ApiKeyRejected }))
+        const { context, request } = contextOf("Bearer forged-token")
+
+        await expect(guard.canActivate(context)).rejects.toThrow(IdentityErrorCode.Unauthenticated)
+
+        expect(request.principal).toBeUndefined()
+    })
+
+    it("does not try an access key at a door that is no control door", async () => {
+        const { guard, verify, authenticator } = await build(undefined)
+        verify.mockResolvedValue(refused(PassportErrorCode.AccessTokenInvalid))
+        const { context } = contextOf("Bearer apisim_key.secret")
+
+        await expect(guard.canActivate(context)).rejects.toThrow(IdentityErrorCode.Unauthenticated)
+
+        expect(authenticator.authenticate).not.toHaveBeenCalled()
+    })
+
+    it("passes on a failure that is not a refusal of the key", async () => {
+        const { guard, verify, authenticator } = await build(undefined, undefined, true)
+        verify.mockResolvedValue(refused(PassportErrorCode.AccessTokenInvalid))
+        const outage = new Error("the store is away")
+        authenticator.authenticate.mockRejectedValue(outage)
+        const { context } = contextOf("Bearer apisim_key.secret")
+
+        await expect(guard.canActivate(context)).rejects.toBe(outage)
     })
 })

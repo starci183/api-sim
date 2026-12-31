@@ -33,6 +33,7 @@ import { BOOKING_ERROR_KINDS, BOOKING_MESSAGES, BOOKING_VENDOR } from "@modules/
 import { DYNAMICS365_ERROR_KINDS, DYNAMICS365_MESSAGES, DYNAMICS365_VENDOR } from "@modules/domain/dynamics365"
 import { SCENARIOS_ERROR_KINDS, SCENARIOS_MESSAGES } from "@modules/domain/scenarios"
 import { ACCESS_KEYS_ERROR_KINDS, ACCESS_KEYS_MESSAGES } from "@modules/domain/access-keys"
+import { MCP_ERROR_KINDS, MCP_MESSAGES } from "@modules/domain/mcp"
 import { SIGNUP_ACCESS_ERROR_KINDS, SIGNUP_ACCESS_MESSAGES } from "@modules/domain/signup-access"
 import { MISA_ERROR_KINDS, MISA_MESSAGES, MISA_VENDOR } from "@modules/domain/misa"
 import { EZCLOUD_VENDOR, IPOS_VENDOR } from "@modules/domain/key-vendors"
@@ -123,6 +124,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             SIGNUP_ACCESS_MESSAGES,
             ACCESS_KEYS_MESSAGES,
             SCENARIOS_MESSAGES,
+            MCP_MESSAGES,
         ],
     }),
     ErrorsModule.register({
@@ -139,6 +141,7 @@ export const platformModules = (options: ApiOptions): Array<DynamicModule> => [
             SIGNUP_ACCESS_ERROR_KINDS,
             ACCESS_KEYS_ERROR_KINDS,
             SCENARIOS_ERROR_KINDS,
+            MCP_ERROR_KINDS,
         ],
     }),
     CqrsModule.register({ isGlobal: true }),

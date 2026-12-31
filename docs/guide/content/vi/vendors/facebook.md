@@ -57,7 +57,7 @@ Quyền: `pages_show_list`, `pages_messaging`, `pages_read_engagement`, `pages_r
 | `comments`                            | Bình luận Instagram mới (sửa, ẩn và xoá không báo) |
 | `leadgen`                             | Lead mới                                       |
 
-Trước khi có webhook, ứng dụng phải đăng ký trường: `messages`, `message_echoes`, `message_deliveries`, `message_reads`, `messaging_postbacks`, `feed`, `leadgen`, `comments`. Chưa đăng ký thì **không gửi gì**. Khi đăng ký mà đã đặt webhook, giả lập gọi `GET` xác minh (`hub.mode=subscribe`, `hub.verify_token`, `hub.challenge`); ứng dụng phải trả lại `hub.challenge`. Thân: `{"object": "page"|"instagram", "entry": [...]}`.
+Trước khi có webhook, ứng dụng phải đăng ký trường: giả lập nhận mọi trường của Trang mà tài liệu `subscribed_apps` của Meta liệt kê (`feed`, `messages`, `messaging_referrals`, `leadgen`, …) và `comments`. Chưa đăng ký thì **không gửi gì**. Khi đăng ký mà đã đặt webhook, giả lập gọi `GET` xác minh (`hub.mode=subscribe`, `hub.verify_token`, `hub.challenge`); ứng dụng phải trả lại `hub.challenge`. Thân: `{"object": "page"|"instagram", "entry": [...]}`.
 
 ## Hành động
 

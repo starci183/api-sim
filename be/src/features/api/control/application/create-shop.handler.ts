@@ -17,6 +17,6 @@ export class CreateShopHandler extends ICQRSHandler<CreateShopCommand, Simulatio
     }
 
     protected override process(command: CreateShopCommand): Promise<SimulationShop> {
-        return this.shops.create(command.params.request.input)
+        return this.shops.create(command.params.request.input, command.params.request.keyId)
     }
 }
