@@ -1,3 +1,0 @@
-{"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"b14a7fe93f2fbae4b322fc6f5e897cdfecdd125c84ff44d00e96843c8a005128","path":"fe/gallery/gallery.config.ts","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"fee538eb898d2864a0593b5c"},"findings":[],"hash":"8c7784e41b670ecf6d714cdf8c95b81d85434aa4608390412bf8a1916005b978","path":"fe/gallery/look.json","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"fee538eb898d2864a0593b5c"},"findings":[],"hash":"e63e3cb1102f5bd5d61abf045afbc6ad85010e068a621b2ff863bcc9a57939e1","path":"fe/gallery/package.json","step":"prettier","under":"d923457eb2da74f0"}

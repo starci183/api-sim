@@ -1,2 +1,2 @@
-{"data":{"baseContent":"d310362cd846c1ff400bd1def0769dc41c4f0392bb6781be3ca554c59ac3fc10"},"findings":[],"hash":"d310362cd846c1ff400bd1def0769dc41c4f0392bb6781be3ca554c59ac3fc10","path":"base","step":"reference"}
+{"data":{"baseContent":"badb241b8ef9e960c51f69fcf310fc901c120c1f4f396fd62ef323f2e188baa3"},"findings":[],"hash":"badb241b8ef9e960c51f69fcf310fc901c120c1f4f396fd62ef323f2e188baa3","path":"base","step":"reference"}
 {"data":{"owner":"codecov.yml","patch":80,"project":"auto"},"findings":[],"hash":"7aa7e36411ba39b5655f78d542504e3a04d9778c4c0e583e8b7036168e662151","path":"targets","step":"reference"}

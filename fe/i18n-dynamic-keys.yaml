@@ -1,9 +1,0 @@
-# Keys whose path is put together while the app runs, which the unused-key check cannot follow.
-schema: starci/i18n-dynamic-keys
-namespaces:
-  workbench.setup.fields.haravan.shopDomain:
-    - key: refusal
-      reason: the setup rows put the path together from the vendor and the field
-  workbench.setup.fields.sapo.shopDomain:
-    - key: refusal
-      reason: the setup rows put the path together from the vendor and the field

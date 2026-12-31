@@ -1,4 +1,0 @@
-{"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"5648fd6cdbeded061bbfadc79d85c83f43251295cff92e5960bc7b56a25ff4ce","path":"db/migrations/core/20261229024038_baseline.sql","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"5c1d9cb6296a87cd26ac6cb15d3a0a457e996da311efa2d8d024fabc6ea430ca","path":"db/migrations/core/20261229125749_add-mcp-keys.sql","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"52e301bd65546d75cbcc6b25113982a1e5204f1e6df3f0e749711fcac63795a7","path":"db/migrations/core/20261229155500_add-reclaim-door.sql","step":"prettier","under":"d923457eb2da74f0"}
-{"data":{"settings":"ac842ea9bbb530c761643e8d"},"findings":[],"hash":"98654e1300eee0244c5af9de2f8f5b3c97b24556dc32f009ad5068bda1bea915","path":"db/migrations/core/20261230102600_drop-mail-doors.sql","step":"prettier","under":"d923457eb2da74f0"}
