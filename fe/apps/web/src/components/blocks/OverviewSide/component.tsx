@@ -1,4 +1,13 @@
-import { Accordion, CodeBlock, Link, Section, Stack, Text, type CodeBlockLabels, type SectionRow } from "@starci/grammar/common"
+import {
+    Accordion,
+    CodeBlock,
+    Link,
+    Section,
+    Stack,
+    Text,
+    type CodeBlockLabels,
+    type SectionRow,
+} from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
 import type { OverviewMode, OverviewRetrying } from "@/modules/types"

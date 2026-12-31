@@ -8,7 +8,6 @@ parts:
     place: open
     answer: How to connect an AI program, and which keys are held
     component: PaneGrid
-    pick: none
     why: The block draws its own panes, the setup and the keys on the raised one and what is only read beside it
 shapes:
   ready:

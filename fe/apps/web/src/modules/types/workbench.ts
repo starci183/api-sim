@@ -80,4 +80,3 @@ export interface WorkbenchForm {
     readonly sendLabel: string
     readonly outcome: WorkbenchOutcome | null
 }
-

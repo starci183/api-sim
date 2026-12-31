@@ -1,5 +1,6 @@
 import { Avatar, Cluster, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { SHOP_TONE } from "@/modules/config"
 
 /** The shop on screen. */
 type ShopLineProps = {
@@ -9,9 +10,6 @@ type ShopLineProps = {
     /** On a phone the picture stands alone and carries the name for a screen reader. */
     readonly isPictureOnly: boolean
 }
-
-/** The colours of a shop without a picture, ink on ground reversed, which no played person can have. */
-export const SHOP_TONE = { soft: "var(--foreground)", ink: "var(--background)" } as const
 
 /** The shop on screen, by its picture and its name. */
 export const ShopLine = (props: ShopLineProps): ReactElement => {

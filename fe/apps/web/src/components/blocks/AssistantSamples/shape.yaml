@@ -8,12 +8,10 @@ parts:
     title: Three example prompts
     actions: [Copy prompt]
     component: Section
-    pick: "list-table.choose.role:list"
   address:
     title: MCP address and setup instructions
     actions: [Copy address, See how to connect AI]
     component: CopyField
-    pick: "text-field.choose.role:copy"
     why: The address is copied as is into another app
 shapes:
   body:

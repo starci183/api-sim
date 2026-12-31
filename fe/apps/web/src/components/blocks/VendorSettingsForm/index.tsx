@@ -2,7 +2,15 @@
 
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useIsVendorDown, useSetupDrafts, useSetupEditor, useSetupRows, useShops, useVendorView, useWebhookState } from "@/hooks/sim"
+import {
+    useIsVendorDown,
+    useSetupDrafts,
+    useSetupEditor,
+    useSetupRows,
+    useShops,
+    useVendorView,
+    useWebhookState,
+} from "@/hooks/sim"
 import { VENDORS, type VendorId } from "@/modules/config"
 import { VendorSettingsFormBase, type VendorSettingsFormView } from "./component"
 

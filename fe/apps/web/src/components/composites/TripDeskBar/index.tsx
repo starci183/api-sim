@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { HotelBarTab } from "@/components/branches/HotelBarTab"
 import { HotelGlyph } from "@/components/leaves/HotelGlyph"
 import { HotelUnplayed } from "@/components/leaves/HotelUnplayed"
 import type { DeskSkinProps, TripDeskData } from "@/modules/types"
@@ -38,17 +39,15 @@ export const TripDeskBar = (props: TripDeskBarProps): ReactElement => {
                             />
                         </div>
                     ) : (
-                        <button
+                        <HotelBarTab
                             key={place.id}
-                            type="button"
-                            className="site-trip-desk__tab"
-                            aria-current={place.id === props.at ? "page" : undefined}
-                            onClick={place.open}
-                        >
-                            <HotelGlyph name={place.glyph} />
-                            {words[place.id]}
-                            {place.count === 0 ? null : <span className="site-trip-desk__badge">{place.count}</span>}
-                        </button>
+                            app="trip"
+                            glyph={place.glyph}
+                            label={words[place.id]}
+                            count={place.count}
+                            isCurrent={place.id === props.at}
+                            open={place.open}
+                        />
                     ),
                 )}
             </nav>

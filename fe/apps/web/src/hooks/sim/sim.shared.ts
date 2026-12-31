@@ -1,4 +1,10 @@
-import type { ConsentAnswer, ConsentChoice, ConsentVendorId, SimulationProblem } from "@/modules/types"
+import type {
+    ConsentAnswer,
+    ConsentChoice,
+    ConsentVendorId,
+    SimulationLogEntry,
+    SimulationProblem,
+} from "@/modules/types"
 
 /** What any thrown value says, as a code and a sentence; nothing for no failure. */
 export const toProblem = (reason: unknown): SimulationProblem | null => {
@@ -41,3 +47,7 @@ export const isWebAddress = (address: string): boolean =>
 
 /** The choice that leaves an optional field of an action out. */
 export const NOTHING_CHOSEN = "none"
+
+/** An answer the simulator showed because no app is connected. */
+export const isSample = (entry: SimulationLogEntry): boolean =>
+    entry.kind === "control" && entry.target.includes(`/${entry.vendor}/sample-`)

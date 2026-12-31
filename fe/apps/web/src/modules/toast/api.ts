@@ -16,7 +16,7 @@ export interface UnansweredWords {
     readonly description: string
 }
 
-/** What a run*WithToast call takes: the action's own words (contexts/code/fe/error/user-words.yaml). */
+/** What a run*WithToast call takes: the action's own words. */
 export interface RunWithToastOptions {
     /** Toast a success too (default true); an error is always toasted. */
     readonly showSuccessToast?: boolean

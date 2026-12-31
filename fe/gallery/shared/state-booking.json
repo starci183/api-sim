@@ -1,18 +1,14 @@
 {
   "id": "booking",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Booking.com",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo"
-    ],
+    "shows": ["logo"],
     "fields": [
       {
         "key": "propertyId",
@@ -63,10 +59,7 @@
     {
       "key": "notificationAuth",
       "kind": "choice",
-      "choices": [
-        "oauth",
-        "basic"
-      ],
+      "choices": ["oauth", "basic"],
       "initial": "oauth"
     },
     {

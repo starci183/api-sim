@@ -8,70 +8,58 @@ parts:
     actions:
       - Send again
     component: Alert
-    pick: toast-alert.choose.owner:wrong
     why: Said once above the list; on a phone the button runs across under the text
   spent:
     title: "The same with no next try: the vendor will not send again"
     actions:
       - Send again
     component: Alert
-    pick: toast-alert.choose.owner:wrong
     why: Only the developer can send it now
   lines:
     title: "Events newest first: a person disc where the row names one, title, the answer under it, the time at the end"
     actions:
       - Select row
     component: ListBox
-    pick: list-table.choose.role:list
     why: A call of the app has no person and so no disc; no icon stands for it
   sending:
     title: A first row that waits for the app, neither success nor failure
     component: ListBox
-    pick: list-table.choose.role:list
     why: A webhook has no log line until the app answers
   marked:
     title: Each row with the logo of its vendor
     component: ListBox
-    pick: list-table.choose.role:list
     why: A scenario over several vendors mixes their events in time order
   chosen:
     title: "The chosen line: answer and duration, retries left, View log"
     actions:
       - View log
     component: Section
-    pick: none
     why: Read one event without leaving the page
   reply:
     title: What the app returned
     component: Fragment
-    pick: fragment.choose.region:fragment
     why: Read before what was sent, for it explains the failure
   sent:
     title: "What the vendor sent: method, address, body"
     component: Fragment
-    pick: fragment.choose.region:fragment
     why: Compared with the developer own code
   empty:
     title: Nothing received or sent yet
     component: EmptyNotice
-    pick: none
     why: Says what makes a line appear
   unread:
     title: The log could not be read, with Retry
     actions:
       - Retry
     component: EmptyNotice
-    pick: none
     why: Only this region failed
   toast:
     title: Send again refused, said once
     component: Toast
-    pick: toast-alert.choose.owner:wrong
     why: The failure and its button stay
   wrapped:
     title: Long address, memo and reply wrap
     component: Section
-    pick: none
     why: No status or amount is cut
 shapes:
   lines:

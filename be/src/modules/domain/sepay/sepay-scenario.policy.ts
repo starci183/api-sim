@@ -26,7 +26,7 @@ export const sepayTakes = (title: ScenarioWords): Step => ({
 type RereadState = SepayPlace["state"] & { readonly recentV2Calls?: ReadonlyArray<number> }
 
 /** The app reads from API v2, which the story of a missed notice waits for. */
-export const sepayReadsV2 = (title: ScenarioWords, withinMs: number): Step => ({
+export const sepayRereads = (title: ScenarioWords, withinMs: number): Step => ({
     expect: "call",
     withinMs,
     title,

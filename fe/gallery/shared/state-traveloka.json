@@ -1,9 +1,7 @@
 {
   "id": "traveloka",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Traveloka",
   "hasApi": true,

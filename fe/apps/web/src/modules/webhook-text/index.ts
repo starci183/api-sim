@@ -1,3 +1,2 @@
-/** The bytes of a webhook made readable, with nothing added and nothing worked out. */
-export { laidOutBody } from "./layout"
+/** What a webhook tells, read from the bytes it came in. */
 export { factsOf, type WebhookFacts } from "./facts"

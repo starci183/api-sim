@@ -312,13 +312,11 @@
       "acts": {
         "app": "App settings changed",
         "mode": "Vendor behaviour changed",
-        "deliveries": "Webhook sent again",
         "world": "Data loaded",
         "reset": "All data cleared",
         "clock": "Clock changed",
         "profiles": "Played person changed",
         "shops": "Shop changed",
-        "scenarios": "Sample story played",
         "retry-speed": "Retry pace changed"
       }
     },
@@ -2940,7 +2938,6 @@
     },
     "received": {
       "title": "What your app received",
-      "sending": "Sending",
       "replayFailed": "{vendor} did not send it again"
     },
     "events": {
@@ -3594,8 +3591,8 @@
         },
         "dealer": {
           "size": "Can I book a test drive?",
-          "hours": "What is the on-road price of this car?",
-          "price": "Can I pay in instalments through a bank?"
+          "hours": "What is the on-road price?",
+          "price": "Can I pay in instalments?"
         }
       }
     },

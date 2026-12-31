@@ -18,7 +18,6 @@ parts:
         Enter and send the information requested by the OA,
       ]
     component: Fragment
-    pick: "fragment.choose.region:fragment"
     why: Measurements follow Zalo screenshots. Unsupported controls stay in place and indicate they are unavailable.
 shapes:
   chat:

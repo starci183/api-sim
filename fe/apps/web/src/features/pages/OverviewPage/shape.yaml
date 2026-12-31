@@ -9,35 +9,24 @@ parts:
     place: open
     answer: What is failing
     component: Section
-    pick: none
     why: The white pane holds the one heading and the Overview block
   side:
     title: Retries, test modes and AI setup
     place: open
     answer: What runs by itself
     component: Section
-    pick: none
     why: Read-only work stands beside on the grey and moves under the page on a phone
 shapes:
   ready:
     title: One webhook lost, retries and test modes
     has: [overview, side]
     leads: overview
-    loading: false
-  first-visit:
-    title: First visit
-    has: [overview, side]
-    leads: overview
-    loading: false
-  loading:
-    title: Loading
-    has: [overview, side]
-    leads: overview
     loading: true
-  server-down:
-    title: The server does not answer
-    has: [overview, side]
-    leads: overview
-    loading: false
+    covers:
+      [
+        "First visit, with the three steps in place of a lost webhook",
+        "Waiting for the first read, the blocks drawn as bones",
+        "The server does not answer, and the overview offers a retry",
+      ]
 considered: []
 review: null

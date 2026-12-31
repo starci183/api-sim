@@ -31,13 +31,7 @@ import { PhoneStage } from "@/components/frames/PhoneStage"
 import { PreviewSideDrawer } from "@/features/overlays/PreviewSideDrawer"
 import { VendorOtherDrawer } from "@/features/overlays/VendorOtherDrawer"
 import { besideOf, panesOf } from "@/modules/preview-layout"
-import type {
-    PreviewDesk,
-    PreviewFilling,
-    PreviewScreenId,
-    PreviewScreens,
-    VendorPreviewView,
-} from "@/modules/types"
+import type { PreviewDesk, PreviewFilling, PreviewScreenId, PreviewScreens, VendorPreviewView } from "@/modules/types"
 
 /** Props for {@link VendorPreviewPageBase}. */
 export type VendorPreviewPageBaseProps = { readonly props: VendorPreviewView }
@@ -136,27 +130,32 @@ const PhoneColumn = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     )
 }
 
-/** Room for two: the phone, and beside it what the app received and sent. */
-const PhonePair = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
+/** The phone, and beside it what the app received and sent. */
+const PhoneSides = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     const { filling, calls } = props
     const { vendor, desk } = filling
     return (
-        <PaneSection gap="section">
-            <Grid
-                kind="pair"
-                leading={<Phone props={props} />}
-                trailing={
-                    <Stack gap="section">
-                        <State filling={filling} />
-                        <PreviewTraffic vendor={vendor} calls={calls} />
-                        {besideOf(desk).hasNoCast ? <DemoStories vendor={vendor} follows /> : null}
-                        <VendorControls vendor={vendor} />
-                    </Stack>
-                }
-            />
-        </PaneSection>
+        <Grid
+            kind="pair"
+            leading={<Phone props={props} />}
+            trailing={
+                <Stack gap="section">
+                    <State filling={filling} />
+                    <PreviewTraffic vendor={vendor} calls={calls} />
+                    {besideOf(desk).hasNoCast ? <DemoStories vendor={vendor} follows /> : null}
+                    <VendorControls vendor={vendor} />
+                </Stack>
+            }
+        />
     )
 }
+
+/** Room for two: the pair is all this band of the pane holds. */
+const PhonePair = ({ props }: VendorPreviewPageBaseProps): ReactElement => (
+    <PaneSection>
+        <PhoneSides props={props} />
+    </PaneSection>
+)
 
 type DeskProps = VendorPreviewPageBaseProps & { readonly desk: PreviewDesk }
 /** What stands in the middle for a desk in a window: who is at it, then the vendor's own look of it. */
@@ -252,7 +251,12 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                     </Pane>
                 )}
                 {/* a window fills the height the pane has left; the rest is read down the pane */}
-                <Pane area="main" content="full" label={header.title} {...(atDesk === undefined ? { scroll: true as const } : { scroll: false as const })}>
+                <Pane
+                    area="main"
+                    content="full"
+                    label={header.title}
+                    {...(atDesk === undefined ? { scroll: true as const } : { scroll: false as const })}
+                >
                     <PaneSection gap="section">
                         <ByRoom wide={<Head props={props} isPhone={false} />} narrow={<Head props={props} isPhone />} />
                     </PaneSection>

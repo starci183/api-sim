@@ -1,24 +1,14 @@
 {
   "id": "zalo",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Zalo",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "cover",
-      "greeting",
-      "verified",
-      "kind",
-      "description",
-      "followers"
-    ],
+    "shows": ["logo", "cover", "greeting", "verified", "kind", "description", "followers"],
     "fields": []
   },
   "origin": "http://127.0.0.1:59655",

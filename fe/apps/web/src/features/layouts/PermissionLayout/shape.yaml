@@ -6,12 +6,10 @@ parts:
   brand:
     title: Product name in the corner, leading nowhere
     component: EntryFrame
-    pick: "entry-frame.choose.role:entry"
     why: The reader must know this is api-sim and not the vendor, and must answer before leaving
   card:
     title: Consent card with a simulated consent notice and vendor name
     component: EntryFrame
-    pick: none
     why: The page owns ConsentCard. The frame provides space without extra navigation.
   warning:
     title: The "SIMULATION, not the actual vendor site" notice

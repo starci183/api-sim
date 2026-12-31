@@ -1,7 +1,7 @@
 import { Avatar, Cluster, ListBox, PlainPressable, Popover, Stack } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { SHOP_TONE } from "@/components/composites/ShopLine"
 import { Icon } from "@/components/leaves/Icon"
+import { SHOP_TONE } from "@/modules/config"
 import type { ShopChoice, ShopMenuWords } from "@/modules/types"
 
 /** The shop switch of the bar. */

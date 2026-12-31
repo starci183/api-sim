@@ -23,12 +23,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/sepay": [
-        [
-          "state.transactions",
-          []
-        ]
-      ]
+      "GET /_sim/state/sepay": [["state.transactions", []]]
     }
   },
   "detail": {

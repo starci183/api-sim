@@ -7,23 +7,19 @@ parts:
     title: api-sim logo and name linking to the overview
     actions: [Back to overview]
     component: Link
-    pick: "identity-mark.choose.role:brand"
   lost:
     title: Disconnected notice visible only when the update stream breaks
     component: Badge
-    pick: none
     why: The page reconnects automatically. Phones show a short line below the name.
   shop:
     title: Current store, which opens the shop menu
     actions: [Open shop menu]
     component: Popover
-    pick: none
     why: No selection rule covers one control that both chooses the store and holds what is done with stores
   person:
     title: Current identity or Facebook Page owner when acting as the Page
     actions: [Open current user menu]
     component: Popover
-    pick: "menu.choose.placement:account"
     why: The popover anchors the account panel to the identity control and hosts the language selector and account actions. On a phone the picture opens the More sheet.
   nav:
     title: Page navigation
@@ -39,31 +35,20 @@ shapes:
     has: [brand, shop, person]
     leads: shop
     loading: false
-    widths: [1440]
     covers:
-      - A link that opens one shop only, where the store name stands alone with no menu
-      - The Facebook Page owner named as the person
-      - A shop app reading as staff, where the account email stands as the person
-      - No session, on an open address, where only the brand stands
-  phone:
-    title: Phone
-    has: [brand, shop, person]
-    leads: brand
-    loading: false
-    widths: [390]
-    covers: [The pictures of the shop and the person stand alone, each opening its own]
+      [
+        "A link that opens one shop only, where the store name stands alone with no menu",
+        "The Facebook Page owner named as the person",
+        "A shop app reading as staff, where the account email stands as the person",
+        "No session, on an open address, where only the brand stands",
+        "On a phone the pictures of the shop and the person stand alone, each opening its own, and the brand leads",
+      ]
   lost:
     title: Disconnected
     has: [brand, lost, shop, person]
     leads: lost
     loading: false
-    widths: [1440]
-  lost-on-phone:
-    title: On a phone, disconnected
-    has: [brand, lost, shop, person]
-    leads: lost
-    loading: false
-    widths: [390]
+    covers: ["On a phone, disconnected, with the short line below the name"]
 considered:
   - option: All destinations in the top bar
     chosen: false
@@ -78,13 +63,11 @@ views:
         title: Stores with the current one ticked
         actions: [Switch store]
         component: ListBox
-        pick: none
         why: A short list of named stores, each with its picture, one of them chosen
       commands:
         title: What is done with stores
         actions: [Add a store, Rename, Delete store, Load from file, Download, Copy the one-shop link]
         component: ListBox
-        pick: none
         why: Commands stand under the list they act on, in the same panel
     shapes:
       menu:
@@ -102,19 +85,16 @@ views:
         title: Current test identity
         actions: [Switch identity]
         component: ListBox
-        pick: "menu.choose.placement:account"
         why: The popover shows the current test identity alongside a list of links for switching identities and opening docs.
       tools:
         title: Documentation and language
         actions: [Open docs, Change language]
         component: Tabs
-        pick: "menu.choose.placement:account"
         why: Tabs show the active language and let the reader select another.
       account:
         title: Account email and sign-out link
         actions: [Sign out]
         component: ListBox
-        pick: "menu.choose.placement:account"
         why: The popover shows the signed-in email alongside a separate sign-out row.
     shapes:
       menu:

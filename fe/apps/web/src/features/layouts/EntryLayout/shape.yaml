@@ -7,7 +7,6 @@ parts:
   frame:
     title: Product name in the corner and one card in the middle of the ground
     component: EntryFrame
-    pick: "entry-frame.choose.role:entry"
     why: Guests have one task so the frame holds no navigation
   warning:
     title: The "SIMULATION, not the actual vendor site" notice

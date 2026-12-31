@@ -1,3 +1,0 @@
-{"data":{"digestOf":"sonar-project.properties"},"findings":[],"hash":"880e53f584bd2b5d07ecbe5e2056a24f2cefe5225ed29e55da63d9d1891a0f48","path":"analysis-scope","step":"reference"}
-{"data":{"baseContent":"badb241b8ef9e960c51f69fcf310fc901c120c1f4f396fd62ef323f2e188baa3"},"findings":[],"hash":"badb241b8ef9e960c51f69fcf310fc901c120c1f4f396fd62ef323f2e188baa3","path":"new-code-base","step":"reference"}
-{"data":{"coverageMinPercent":80,"duplicationMaxPercent":3,"owner":"runtime/knowledge/sonar-gate.yaml"},"findings":[],"hash":"466227d9a3703613e41ccbba616779f5522cd8bfb822a13a516f66e809e70b67","path":"quality-gate","step":"reference"}

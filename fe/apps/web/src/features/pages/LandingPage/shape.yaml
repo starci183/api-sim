@@ -9,20 +9,17 @@ parts:
     place: open
     actions: [Open the tool, View sample webhooks]
     component: Hero
-    pick: none
     why: Describe the tool directly with a single primary action to open it
   samples:
     title: Sample webhooks by vendor
     place: open
     component: Tabs
-    pick: "tabs.choose.role:panels"
     why: Selecting a vendor updates both the address and the sample
   assistant:
     title: Test with AI via MCP
     place: open
     actions: [See how to connect AI]
     component: Section
-    pick: "list-table.choose.role:list"
     why: Readers need to know their AI client can operate the tool
 shapes:
   home:

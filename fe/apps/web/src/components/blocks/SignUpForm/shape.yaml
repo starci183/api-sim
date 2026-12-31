@@ -7,30 +7,25 @@ parts:
   head:
     title: Title and what the tool is
     component: Heading
-    pick: none
     why: The card stands alone, so it names the task and the tool
   google:
     title: Continue with Google
     actions: [Continue with Google]
     component: SocialSignIn
-    pick: "button.choose.role:provider"
     why: Use the same button as on sign-in when the server enables Google
   form:
     title: Name, email, password and account creation button
     actions: [Create account, Show password]
     component: Form
-    pick: ["entry-frame.choose.role:ordinary", "text-field.choose.role:line"]
     why: Show password guidance while users type
   problem:
     title: Why registration failed
     component: Alert
-    pick: "toast-alert.choose.owner:wrong"
     why: General errors appear here. Email conflicts and password errors appear by their fields.
   door:
     title: Link to sign-in
     actions: [Sign in]
     component: Link
-    pick: "button.choose.role:link"
     why: A link keeps Create account as the sole primary action
 shapes:
   asking:

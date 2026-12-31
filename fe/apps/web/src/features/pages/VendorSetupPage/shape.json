@@ -184,12 +184,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/zalo": [
-        [
-          "mode.mode",
-          "error"
-        ]
-      ]
+      "GET /_sim/state/zalo": [["mode.mode", "error"]]
     },
     "actions": [
       {

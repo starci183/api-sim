@@ -1,19 +1,14 @@
 {
   "id": "sapo",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Sapo",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "call",
   "accountForm": {
-    "shows": [
-      "logo",
-      "phone"
-    ],
+    "shows": ["logo", "phone"],
     "fields": [
       {
         "key": "shopDomain",
@@ -232,10 +227,7 @@
             "product_id": 632000001,
             "name": "Kind",
             "position": 1,
-            "values": [
-              "Blue",
-              "White"
-            ]
+            "values": ["Blue", "White"]
           }
         ],
         "images": [],
@@ -284,9 +276,7 @@
             "product_id": 632000002,
             "name": "Kind",
             "position": 1,
-            "values": [
-              "Small"
-            ]
+            "values": ["Small"]
           }
         ],
         "images": [],
@@ -315,9 +305,7 @@
         "user_id": null,
         "currency": "VND",
         "gateway": "COD",
-        "payment_gateway_names": [
-          "COD"
-        ],
+        "payment_gateway_names": ["COD"],
         "email": "an@example.test",
         "note": null,
         "tags": "",
@@ -390,9 +378,7 @@
         "user_id": null,
         "currency": "VND",
         "gateway": "Cash",
-        "payment_gateway_names": [
-          "Cash"
-        ],
+        "payment_gateway_names": ["Cash"],
         "email": "binh@example.test",
         "note": null,
         "tags": "",
@@ -452,9 +438,7 @@
         "user_id": null,
         "currency": "VND",
         "gateway": "COD",
-        "payment_gateway_names": [
-          "COD"
-        ],
+        "payment_gateway_names": ["COD"],
         "email": "binh@example.test",
         "note": null,
         "tags": "",
@@ -527,9 +511,7 @@
         "user_id": null,
         "currency": "VND",
         "gateway": "Cash",
-        "payment_gateway_names": [
-          "Cash"
-        ],
+        "payment_gateway_names": ["Cash"],
         "email": "chi@example.test",
         "note": null,
         "tags": "",

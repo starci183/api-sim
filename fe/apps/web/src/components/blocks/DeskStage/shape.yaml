@@ -7,13 +7,11 @@ parts:
     title: "Phone case"
     shows: "The same web app narrow, in an iPhone"
     component: Fragment
-    pick: none
     why: "A developer checks the narrow layout without a phone; drawn inside Fragment since it is the place of the vendor, not a Grammar surface"
   screen:
     title: "Vendor's screen"
     shows: "The vendor's own screen, whichever it is"
     component: Fragment
-    pick: none
     why: "The thing the reader came to act in; drawn inside Fragment since it is the place of the vendor, not a Grammar surface"
 shapes:
   narrow:
@@ -21,6 +19,7 @@ shapes:
     has: [case, screen]
     leads: screen
     widths: [1440]
+    loading: true
 views:
   haravan:
     title: "Haravan admin"
@@ -32,42 +31,36 @@ views:
         shows: "The top bar and the side menu of the admin"
         actions: ["Open a section"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       orders:
         title: "Order table"
         shows: "The orders with payment and delivery, the newest first"
         actions: ["Open an order", "Create an order", "Choose a tab"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       order:
         title: "One order"
         shows: "Lines, money, delivery and the customer of one order"
         actions: ["Go back", "Confirm payment", "Ship", "Save a tag"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       sale:
         title: "Point of sale form"
         shows: "The product and quantity of a sale at the counter"
         actions: ["Sell at the counter", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before an act"
         shows: "What is about to happen, with yes and no"
         actions: ["Confirm", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "No record yet"
         shows: "The empty table and how to create the first one"
         actions: ["Create an order"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       list:
@@ -103,70 +96,60 @@ views:
         shows: "Revenue of the day, quick acts and the orders waiting"
         actions: ["Create an order", "Open the point of sale", "Open waiting orders"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       tabs:
         title: "Bottom tabs"
         shows: "Overview, orders, products, more"
         actions: ["Change tab"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       hub:
         title: "Order menu"
         shows: "The doors to orders, drafts, returns and shipments"
         actions: ["Open the order list", "Create an order"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       list:
         title: "Record list"
         shows: "Orders, products or customers, one row each"
         actions: ["Open a row", "Filter", "Search", "Add"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One order"
         shows: "Money, lines, customer and what can be done now"
         actions: ["Collect money", "Approve", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       sale:
         title: "Point of sale"
         shows: "Product, quantity and the sum to take"
         actions: ["Change quantity", "Take the money", "Keep as draft"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       form:
         title: "Form sheet"
         shows: "The fields of a new customer"
         actions: ["Save", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before an act"
         shows: "What is about to happen, with yes and no"
         actions: ["Confirm", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       more:
         title: "More menu"
         shows: "Customers and the parts the simulator does not play"
         actions: ["Open customers"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "No record yet"
         shows: "The empty list and what fills it"
         actions: ["Create the first one"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       home:
@@ -218,63 +201,54 @@ views:
         shows: "Revenue of today and a chart of the last week"
         actions: ["Open a shortcut"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       tabs:
         title: "Bottom tabs"
         shows: "Overview, goods, sell, invoices, more"
         actions: ["Change tab"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       menu:
         title: "Menu of the store"
         shows: "Every part of the app"
         actions: ["Open invoices", "Open goods", "Open customers", "Sell"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       list:
         title: "Record list"
         shows: "Invoices, goods or customers, one row each"
         actions: ["Open a row", "Search", "Sort", "Add"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One invoice"
         shows: "Lines, money and the customer of one invoice"
         actions: ["Go back", "Open the other acts"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       sale:
         title: "Sale screen"
         shows: "Goods to pick and the basket"
         actions: ["Pick goods", "Order", "Sell"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       form:
         title: "Customer form"
         shows: "The fields of a new customer"
         actions: ["Save", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before an act"
         shows: "What is about to happen, with yes and no"
         actions: ["Confirm", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "No record yet"
         shows: "The empty list and what fills it"
         actions: ["Sell"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       home:
@@ -322,69 +296,59 @@ views:
         shows: "The folded menu, the company bar and the tabs of sales"
         actions: ["Open a tab", "Open the connection settings"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       parties:
         title: "Customers and items"
         shows: "One row a customer or item with edit and delete"
         actions: ["Add", "Edit", "Delete", "Open one"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       drawer:
         title: "One customer"
         shows: "What the books keep of one customer"
         actions: ["Edit", "Delete", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       requests:
         title: "Requests of the app"
         shows: "The vouchers the app asked for and whether they were booked"
         actions: ["Book", "Fetch data", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       sales:
         title: "Booked vouchers"
         shows: "One row a booked voucher"
         actions: ["Open one", "Delete"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       voucher:
         title: "One voucher"
         shows: "The head, the lines and the sums of a booked voucher"
         actions: ["Delete", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       form:
         title: "Entry form"
         shows: "The fields of a customer"
         actions: ["Save", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before an act"
         shows: "What is about to happen, with yes and no"
         actions: ["Yes", "No"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       connect:
         title: "Connection settings"
         shows: "Whether your app is connected, and the button to change it"
         actions: ["Connect or disconnect", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "No record yet"
         shows: "The empty table of the books"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       list:
@@ -437,42 +401,36 @@ views:
         shows: "The top bar and the rail of tables"
         actions: ["Open a table"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       grid:
         title: "Record grid"
         shows: "The open records of one table"
         actions: ["Open one", "Create"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One record"
         shows: "The command bar, the form sheet and the stage of one record"
         actions: ["Go back", "Qualify", "Disqualify"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       pane:
         title: "Quick create pane"
         shows: "The fields of a new record"
         actions: ["Save and close", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before an act"
         shows: "What is about to happen, with yes and no"
         actions: ["Confirm", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "No record yet"
         shows: "The empty grid"
         actions: ["Create"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       list:
@@ -508,68 +466,58 @@ views:
         shows: "The sales of the month, check-ins and unread conversations"
         actions: ["Open reservations", "Open messages", "Open the menu"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       tabs:
         title: "Bottom tabs"
         shows: "Dashboard, reservations, messages, more"
         actions: ["Change tab"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       menu:
         title: "Menu"
         shows: "The property and the parts the simulator does not play"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       search:
         title: "Reservation search"
         shows: "Guest or number, arrival day and status"
         actions: ["Search", "Choose a filter"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       list:
         title: "Reservation cards"
         shows: "One card a booking, the status first"
         actions: ["Open a booking", "Open its chat"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One reservation"
         shows: "Acknowledgement, contact and the facts of one booking"
         actions: ["Contact guest", "Acknowledge", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       threads:
         title: "Guest messages"
         shows: "One row a conversation, unread marked"
         actions: ["Open a conversation"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       thread:
         title: "One conversation"
         shows: "The messages of one booking and the line to answer in"
         actions: ["Send", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       sheet:
         title: "Acknowledgement sheet"
         shows: "The question before the booking is acknowledged"
         actions: ["Apply", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "Nothing yet"
         shows: "What is said when the list holds nothing"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       home:
@@ -617,83 +565,71 @@ views:
         shows: "New bookings and cancellations as notices"
         actions: ["Open a notice", "Choose a filter"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       foot:
         title: "Bottom bar"
         shows: "Home, bookings, messages, more"
         actions: ["Change tab"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       calendar:
         title: "Calendar and the day"
         shows: "The month and who arrives, stays and leaves"
         actions: ["Choose a day", "Open a booking", "Open a chat"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One booking"
         shows: "The stay, the guest and the price"
         actions: ["Message guest", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       threads:
         title: "Messages"
         shows: "One row a conversation"
         actions: ["Open a conversation", "Show unanswered only"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       thread:
         title: "One conversation"
         shows: "The messages and the composer"
         actions: ["Send", "Show details", "Mark as done"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       more:
         title: "More menu"
         shows: "Guest reviews and the parts not played"
         actions: ["Open guest reviews"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       reviews:
         title: "Guest reviews"
         shows: "One row a review with its score"
         actions: ["Open a review"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       review:
         title: "One review"
         shows: "The score, the guest, the comments and the reply"
         actions: ["Reply", "View the booking", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       form:
         title: "Sheet of a guest act"
         shows: "The fields of a change the guest makes"
         actions: ["Send", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before an act"
         shows: "The question over the booking, with yes and no"
         actions: ["Cancel the booking", "Keep it"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "Nothing yet"
         shows: "What is said when there is no activity or nobody arrives"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       home:
@@ -759,20 +695,17 @@ views:
         shows: "The conversations with properties and what writing there is for"
         actions: ["Open a conversation"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       thread:
         title: "One conversation"
         shows: "The messages with the property and the composer"
         actions: ["Send", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "No message yet"
         shows: "What is said when nothing was written"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       list:
@@ -799,34 +732,29 @@ views:
         shows: "Today's arrivals and departures and the doors to bookings and rooms"
         actions: ["Choose check-in or check-out", "Manage bookings", "Open the allotment"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       list:
         title: "Bookings"
         shows: "One row a booking with its status and acknowledgement"
         actions: ["Open a booking", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One booking"
         shows: "The stay, the room and price, and its numbers"
         actions: ["Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       rooms:
         title: "Room allotment"
         shows: "Each room night by night as it was pushed"
         actions: ["Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "Nothing yet"
         shows: "What is said when no booking or no room is there"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       home:
@@ -864,62 +792,53 @@ views:
         title: "Home"
         shows: "The hotel and the figures of its bookings"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       bar:
         title: "Bottom bar"
         shows: "Home, reservations, messages"
         actions: ["Change tab"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       list:
         title: "Reservations"
         shows: "Bookings under the day they were made, with status tabs"
         actions: ["Choose a tab", "Open a booking"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One reservation"
         shows: "The stay, the room, the price and what the hotel can do"
         actions: ["Confirm", "Reject", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       threads:
         title: "Messages"
         shows: "One row a chat"
         actions: ["Open a chat"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       thread:
         title: "One chat"
         shows: "The messages with a guest; the partner app answers"
         actions: ["Open the reservation", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       sheet:
         title: "Confirmation number sheet"
         shows: "The number the hotel types to confirm"
         actions: ["Submit", "Cancel"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before rejecting"
         shows: "Whether to reject the booking"
         actions: ["Reject", "Keep"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "Nothing yet"
         shows: "What is said when there is no reservation or chat"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       home:
@@ -974,95 +893,81 @@ views:
         shows: "Today's arrivals, departures and guests in house, then what waits for the hotel"
         actions: ["Open a booking to confirm", "Open a waiting message", "Open the latest review"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       bar:
         title: "Bottom bar"
         shows: "Home, reservations, messages, reviews"
         actions: ["Change tab"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       list:
         title: "Reservations"
         shows: "Upcoming, past and cancelled bookings"
         actions: ["Choose a list", "Open a booking"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       record:
         title: "One reservation"
         shows: "The stay, its facts and the last message"
         actions: ["Confirm", "Mark checked in", "Open messages", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       threads:
         title: "Messages"
         shows: "One row a thread, the ones waiting marked"
         actions: ["Open a thread"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       thread:
         title: "One thread"
         shows: "The messages and the line to answer in"
         actions: ["Send", "Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       reviews:
         title: "Reviews"
         shows: "One row a review with its score and where it stands"
         actions: ["Open a review"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       review:
         title: "One review"
         shows: "The score and the words of the guest"
         actions: ["Go back"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       notice:
         title: "Where the review stands"
         shows: "What Expedia is checking"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       answer:
         title: "Response box"
         shows: "Where the hotel writes its response"
         actions: ["Post response"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       response:
         title: "The hotel's response"
         shows: "The words the hotel posted"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       sheet:
         title: "Sheet of a guest act"
         shows: "The fields of a change the guest makes"
         actions: ["Send", "Close"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       ask:
         title: "Question before an act"
         shows: "Whether to do it"
         actions: ["Yes", "Not now"]
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
       nothing:
         title: "Nothing yet"
         shows: "What is said when the list or the queue is empty"
         component: Fragment
-        pick: none
         why: "The vendor's own screen, drawn with its own style sheet inside Fragment so that it reads as that vendor's app and never as api-sim"
     shapes:
       home:

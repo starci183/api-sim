@@ -8,75 +8,55 @@ parts:
     shows: What the assistant can do, and Create key
     actions: [Create key]
     component: PaneHeader
-    pick: none
     why: The one heading of the page, with its one main button at the end
   full:
     title: The account is full
     shows: Why no key can be made until one is revoked
     component: Alert
-    pick: toast-alert.choose.owner:verdict
   setup:
     title: How to connect
     shows: What to do, the AI programs and the setup text of the picked one
     actions: [Switch tab, Copy setup, Copy address, Copy header]
     component: Tabs
-    pick: tabs.choose.role:panels
   keys:
     title: Your keys
+    was: [keys-waiting, keys-unread]
     shows: How many are held; for each its name, when it was last used and when it ends
     actions: [Revoke]
     component: Section
-    pick: list-table.choose.role:list
     why: A name is what one looks for, and each row ends with the one act it has
-  keys-waiting:
-    title: Keys being read
-    shows: Rows as bones
-    component: Section
-    pick: list-table.choose.role:list
-  keys-unread:
-    title: Keys could not be read
-    shows: That keys already made still work
-    actions: [Retry]
-    component: SurfaceCard
-    pick: empty-state.choose.cause:failed
   prompts:
     title: Try telling your AI
     shows: Four sentences to say, on the ground beside the keys
     actions: [Copy a sentence]
     component: Section
-    pick: list-table.choose.role:list
   tools:
     title: What the AI can do
     shows: The number of tools in one line; every tool with what it does once asked for
     actions: [See all, Show fewer]
     component: Section
-    pick: none
     why: Few readers want all the names, so they stay folded behind the head's command
   shared-note:
     title: Good to know
     shows: That the simulated data is shared by everyone
     component: Section
-    pick: none
     why: A standing fact read once, bare on the ground
   first-run:
     title: First three steps
     shows: What to do to let an AI use api-sim, and that the data is shared
     actions: [Create key]
     component: EmptyNotice
-    pick: empty-state.choose.cause:not-ready
   reveal:
     title: New key shown once
     shows: The setup with the key filled in
     actions: [Copy setup, Copy the key only, Close]
     component: CodeBlock
-    pick: none
     why: The key appears only once, and a whole pane keeps it from being lost by dismissing a dialog
   copied:
     title: Copied
     shows: Where to paste and a sentence to say
     actions: [Done, Copy again, Copy the sentence]
     component: Stack
-    pick: none
     why: Shown only after the browser reports success
 shapes:
   ready:
@@ -84,22 +64,19 @@ shapes:
     has: [head, setup, keys, prompts, tools, shared-note]
     leads: setup
     covers:
-      - A few keys and many
-      - Long key names
-      - Every tool listed
-      - The browser refused to copy
+      [
+        "A few keys and many",
+        "Long key names",
+        "Every tool listed",
+        "The browser refused to copy",
+        "Keys being read, rows drawn as bones",
+        "Keys could not be read, with a retry and the note that keys already made still work",
+      ]
+    loading: true
   limit:
     title: Limit of 10 keys reached
     has: [head, full, keys, setup, prompts, tools, shared-note]
     leads: full
-  loading:
-    title: Keys being read
-    has: [head, setup, keys-waiting, prompts, tools, shared-note]
-    leads: setup
-  unread:
-    title: Keys could not be read
-    has: [head, setup, keys-unread, prompts, tools, shared-note]
-    leads: keys-unread
   first-run:
     title: No key yet
     has: [head, first-run]
@@ -123,7 +100,6 @@ views:
         shows: The name field; why a name is refused or the key was not made
         actions: [Create key, Cancel]
         component: Dialog
-        pick: dialog-drawer.choose.role:short
     shapes:
       name:
         title: Naming a key
@@ -141,7 +117,6 @@ views:
         shows: Which key, when it was last used and that it cannot be undone
         actions: [Keep the key, Revoke key]
         component: AlertDialog
-        pick: dialog-drawer.choose.role:confirm
     shapes:
       question:
         title: The question
@@ -159,7 +134,6 @@ views:
         shows: That the key is shown once
         actions: [Stay, Close]
         component: AlertDialog
-        pick: dialog-drawer.choose.role:confirm
     shapes:
       question:
         title: The question
@@ -170,8 +144,7 @@ considered:
   - {
       option: Keys in a table with creation day and columns,
       chosen: false,
-      why: Five columns for a handful of keys,
-      and a phone had to unfold them,
+      why: "Five columns for a handful of keys, and a phone had to unfold them",
     }
   - { option: New key dialog, chosen: false, why: Clicking outside loses the key }
   - { option: Choose expiration, chosen: false, why: The server accepts only a key name }

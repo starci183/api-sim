@@ -93,13 +93,7 @@ const Bank = ({ choice, onChoose }: BankProps): ReactElement => (
 const Quick = ({ props, on }: PreviewCastBaseProps): ReactElement => (
     <Section
         title={props.words.quick}
-        action={
-            props.hasOther ? (
-                <Button onPress={on.openOther}>
-                    {props.words.other}
-                </Button>
-            ) : null
-        }
+        action={props.hasOther ? <Button onPress={on.openOther}>{props.words.other}</Button> : null}
     >
         <Stack gap="inline" align="stretch">
             {props.quick.map((act) => (

@@ -6,7 +6,6 @@ parts:
   notice:
     title: Redirect notice
     component: Alert
-    pick: none
     why: Component selection has not been checked yet
 shapes:
   leaving:

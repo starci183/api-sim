@@ -1,4 +1,15 @@
-import { Alert, Avatar, Button, Cluster, CodeBlock, EmptyNotice, ListBox, Section, Stack, Text } from "@starci/grammar/common"
+import {
+    Alert,
+    Avatar,
+    Button,
+    Cluster,
+    CodeBlock,
+    EmptyNotice,
+    ListBox,
+    Section,
+    Stack,
+    Text,
+} from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { VendorLogo } from "@/components/leaves/VendorLogo"
@@ -98,37 +109,37 @@ type ChosenProps = PreviewTrafficBaseProps & { readonly chosen: TrafficChosen }
 const Chosen = ({ chosen, props, on }: ChosenProps): ReactElement => {
     const labels = { copy: props.words.copy, copied: props.words.copied, copyError: props.words.copyError }
     return (
-    <Stack gap="row">
-        <Cluster gap="inline" justify="between">
-            <Stack gap="identity">
-                <Text role="title.section">{chosen.title}</Text>
-                {chosen.note === "" ? null : (
-                    <Text role="caption" tone="muted">
-                        {chosen.note}
-                    </Text>
-                )}
-            </Stack>
-            <Cluster gap="identity">
-                {chosen.replayId === "" ? null : (
-                    <Button isPending={props.isReplaying} onPress={() => on.replay(chosen.replayId)}>
-                        {props.words.replay}
-                    </Button>
-                )}
-                <Button href={chosen.href}>{props.words.log}</Button>
+        <Stack gap="row">
+            <Cluster gap="inline" justify="between">
+                <Stack gap="identity">
+                    <Text role="title.section">{chosen.title}</Text>
+                    {chosen.note === "" ? null : (
+                        <Text role="caption" tone="muted">
+                            {chosen.note}
+                        </Text>
+                    )}
+                </Stack>
+                <Cluster gap="identity">
+                    {chosen.replayId === "" ? null : (
+                        <Button isPending={props.isReplaying} onPress={() => on.replay(chosen.replayId)}>
+                            {props.words.replay}
+                        </Button>
+                    )}
+                    <Button href={chosen.href}>{props.words.log}</Button>
+                </Cluster>
             </Cluster>
-        </Cluster>
-        {chosen.blocks.map((block) => (
-            <CodeBlock
-                key={block.id}
-                title={block.title}
-                code={block.code}
-                language={block.language}
-                labels={labels}
-                maxLines={20}
-                lineNumbers={false}
-            />
-        ))}
-    </Stack>
+            {chosen.blocks.map((block) => (
+                <CodeBlock
+                    key={block.id}
+                    title={block.title}
+                    code={block.code}
+                    language={block.language}
+                    labels={labels}
+                    maxLines={20}
+                    lineNumbers={false}
+                />
+            ))}
+        </Stack>
     )
 }
 

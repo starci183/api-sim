@@ -1,19 +1,14 @@
 {
   "id": "agoda",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Agoda",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "address"
-    ],
+    "shows": ["logo", "address"],
     "fields": [
       {
         "key": "propertyId",

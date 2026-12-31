@@ -1,7 +1,7 @@
 import type { ScenarioAt, ScenarioBook } from "@modules/domain/scenarios"
 import type { SepayPlace } from "./sepay-scenario.contracts"
 import { SEPAY_SCENARIO_WORDS } from "./messages/sepay-scenario.messages"
-import { sepayPays, sepayReadsV2, sepayTakes } from "./sepay-scenario.policy"
+import { sepayPays, sepayRereads, sepayTakes } from "./sepay-scenario.policy"
 
 const { paid, short, twice, noCode, resent, reread } = SEPAY_SCENARIO_WORDS
 
@@ -70,7 +70,7 @@ const REREAD: ScenarioAt<SepayPlace> = {
         sepayPays(reread.pays, PRICE, "DH1046"),
         { expect: "delivery", what: "failed", withinMs: APP_FAILS_MS, title: resent.fails },
         { wait: 3000, title: resent.mend },
-        sepayReadsV2(reread.reads, APP_READS_MS),
+        sepayRereads(reread.reads, APP_READS_MS),
     ],
 }
 

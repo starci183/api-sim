@@ -1,19 +1,14 @@
 {
   "id": "expedia",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Expedia",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "address"
-    ],
+    "shows": ["logo", "address"],
     "fields": [
       {
         "key": "propertyId",

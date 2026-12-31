@@ -9,21 +9,18 @@ parts:
       - Choose action
       - Send
     component: Form
-    pick: entry-frame.choose.role:ordinary
     why: One form for whatever the vendor can do
   seen:
     title: Read receipts
     actions:
       - Toggle
     component: Switch
-    pick: none
     why: A single toggle takes effect at once and is kept in the browser
   unread:
     title: The actions could not be read, with Retry
     actions:
       - Retry
     component: EmptyNotice
-    pick: none
     why: A failed part says so inside the drawer
 shapes:
   act:

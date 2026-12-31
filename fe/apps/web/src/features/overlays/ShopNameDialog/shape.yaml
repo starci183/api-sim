@@ -7,12 +7,10 @@ parts:
     title: Store name and the button that adds it
     actions: [Add]
     component: Form
-    pick: "dialog-drawer.choose.role:short"
     why: The dialog contains a form that submits the store name.
   refusal:
     title: Why the name is not taken, under the field
     component: Input
-    pick: none
     why: A refusal of one field is said at that field
 shapes:
   name:
@@ -36,7 +34,6 @@ views:
         title: The present name, filled in, and the button that saves it
         actions: [Save]
         component: Form
-        pick: "dialog-drawer.choose.role:short"
         why: The same form, filled with the name the store has.
     shapes:
       name:

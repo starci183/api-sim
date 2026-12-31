@@ -4,10 +4,7 @@
     "vendor": "sepay",
     "method": "POST",
     "path": "/_sim/sepay/transfers",
-    "query": [
-      "shop",
-      "account"
-    ],
+    "query": ["shop", "account"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -33,16 +30,10 @@
           "description": "Money into the account or out of it.",
           "default": "in",
           "type": "string",
-          "enum": [
-            "in",
-            "out"
-          ]
+          "enum": ["in", "out"]
         }
       },
-      "required": [
-        "amount",
-        "content"
-      ],
+      "required": ["amount", "content"],
       "additionalProperties": false
     },
     "example": {
@@ -55,9 +46,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/messages",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -72,10 +61,7 @@
           "description": "Messenger or Instagram.",
           "default": "messenger",
           "type": "string",
-          "enum": [
-            "messenger",
-            "instagram"
-          ]
+          "enum": ["messenger", "instagram"]
         },
         "pageId": {
           "description": "The Page; the first one when absent.",
@@ -104,9 +90,7 @@
           "maxLength": 2000
         }
       },
-      "required": [
-        "profileId"
-      ]
+      "required": ["profileId"]
     },
     "example": {
       "profileId": "p-an",
@@ -119,9 +103,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/read",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -133,9 +115,7 @@
           "x-sim-source": "conversations"
         }
       },
-      "required": [
-        "conversationId"
-      ]
+      "required": ["conversationId"]
     },
     "example": {
       "conversationId": "t_7095136552148006"
@@ -146,9 +126,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/block",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -165,9 +143,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "conversationId"
-      ]
+      "required": ["conversationId"]
     },
     "example": {
       "conversationId": "t_7095136552148006",
@@ -179,9 +155,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/comments",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -210,11 +184,7 @@
           "maxLength": 200
         }
       },
-      "required": [
-        "profileId",
-        "postId",
-        "message"
-      ]
+      "required": ["profileId", "postId", "message"]
     },
     "example": {
       "profileId": "p-an",
@@ -227,9 +197,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/likes",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -247,10 +215,7 @@
           "x-sim-source": "posts"
         }
       },
-      "required": [
-        "profileId",
-        "postId"
-      ]
+      "required": ["profileId", "postId"]
     },
     "example": {
       "profileId": "p-an",
@@ -262,9 +227,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/comments-edit",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -281,10 +244,7 @@
           "description": "The new words."
         }
       },
-      "required": [
-        "commentId",
-        "message"
-      ]
+      "required": ["commentId", "message"]
     },
     "example": {
       "commentId": "8549465465094605_1",
@@ -296,9 +256,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/comments-delete",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -310,9 +268,7 @@
           "x-sim-source": "posts.comments"
         }
       },
-      "required": [
-        "commentId"
-      ]
+      "required": ["commentId"]
     },
     "example": {
       "commentId": "8549465465094605_1"
@@ -323,9 +279,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/comments-reply",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -342,10 +296,7 @@
           "description": "The words of the Page's reply."
         }
       },
-      "required": [
-        "commentId",
-        "message"
-      ]
+      "required": ["commentId", "message"]
     },
     "example": {
       "commentId": "8549465465094605_1",
@@ -357,9 +308,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/comments-hide",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -376,9 +325,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "commentId"
-      ]
+      "required": ["commentId"]
     },
     "example": {
       "commentId": "8549465465094605_1",
@@ -390,9 +337,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/posts",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -406,10 +351,7 @@
           "description": "Messenger or Instagram.",
           "default": "messenger",
           "type": "string",
-          "enum": [
-            "messenger",
-            "instagram"
-          ]
+          "enum": ["messenger", "instagram"]
         },
         "pageId": {
           "description": "The Page; the first one when absent.",
@@ -428,9 +370,7 @@
           "maxLength": 1398166
         }
       },
-      "required": [
-        "message"
-      ]
+      "required": ["message"]
     },
     "example": {
       "message": "New in",
@@ -442,9 +382,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/leads",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -462,9 +400,7 @@
           "maxLength": 200
         }
       },
-      "required": [
-        "profileId"
-      ]
+      "required": ["profileId"]
     },
     "example": {
       "profileId": "p-an"
@@ -475,9 +411,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/sign-in",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -519,10 +453,7 @@
           }
         }
       },
-      "required": [
-        "requestId",
-        "allow"
-      ]
+      "required": ["requestId", "allow"]
     },
     "example": {
       "requestId": "the id of a pending sign-in page",
@@ -535,9 +466,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/sample-answer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -552,10 +481,7 @@
           "description": "Messenger or Instagram.",
           "default": "messenger",
           "type": "string",
-          "enum": [
-            "messenger",
-            "instagram"
-          ]
+          "enum": ["messenger", "instagram"]
         },
         "commentId": {
           "type": "string",
@@ -570,10 +496,7 @@
           "description": "The words of the sample."
         }
       },
-      "required": [
-        "profileId",
-        "text"
-      ]
+      "required": ["profileId", "text"]
     },
     "example": {
       "profileId": "p-an",
@@ -586,9 +509,7 @@
     "vendor": "meta",
     "method": "POST",
     "path": "/_sim/meta/verify",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -601,9 +522,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/sign-in",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -635,10 +554,7 @@
           }
         }
       },
-      "required": [
-        "requestId",
-        "allow"
-      ],
+      "required": ["requestId", "allow"],
       "additionalProperties": false
     },
     "example": {
@@ -652,9 +568,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/events",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -711,9 +625,7 @@
           ]
         }
       },
-      "required": [
-        "calendarId"
-      ],
+      "required": ["calendarId"],
       "additionalProperties": false
     },
     "example": {
@@ -728,9 +640,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/events-delete",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -748,10 +658,7 @@
           "x-sim-source": "calendars.events"
         }
       },
-      "required": [
-        "calendarId",
-        "eventId"
-      ],
+      "required": ["calendarId", "eventId"],
       "additionalProperties": false
     },
     "example": {
@@ -764,9 +671,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/cells",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -801,13 +706,7 @@
           "description": "What the person types into the cell."
         }
       },
-      "required": [
-        "spreadsheetId",
-        "tab",
-        "row",
-        "column",
-        "value"
-      ],
+      "required": ["spreadsheetId", "tab", "row", "column", "value"],
       "additionalProperties": false
     },
     "example": {
@@ -823,9 +722,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/files",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -848,11 +745,7 @@
           "description": "The text the file holds."
         }
       },
-      "required": [
-        "profileId",
-        "name",
-        "text"
-      ],
+      "required": ["profileId", "name", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -866,9 +759,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/files-delete",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -880,9 +771,7 @@
           "x-sim-source": "files"
         }
       },
-      "required": [
-        "fileId"
-      ],
+      "required": ["fileId"],
       "additionalProperties": false
     },
     "example": {
@@ -894,9 +783,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/reviews",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -929,11 +816,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "locationId",
-        "profileId",
-        "stars"
-      ],
+      "required": ["locationId", "profileId", "stars"],
       "additionalProperties": false
     },
     "example": {
@@ -948,9 +831,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/reviews-delete",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -968,10 +849,7 @@
           "x-sim-source": "profiles"
         }
       },
-      "required": [
-        "locationId",
-        "profileId"
-      ],
+      "required": ["locationId", "profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -984,9 +862,7 @@
     "vendor": "google",
     "method": "POST",
     "path": "/_sim/google/sample-answer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1010,11 +886,7 @@
           "description": "The words of the sample."
         }
       },
-      "required": [
-        "locationId",
-        "profileId",
-        "text"
-      ],
+      "required": ["locationId", "profileId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -1028,9 +900,7 @@
     "vendor": "tiktok",
     "method": "POST",
     "path": "/_sim/tiktok/sign-in",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1062,10 +932,7 @@
           }
         }
       },
-      "required": [
-        "requestId",
-        "allow"
-      ],
+      "required": ["requestId", "allow"],
       "additionalProperties": false
     },
     "example": {
@@ -1079,9 +946,7 @@
     "vendor": "tiktok",
     "method": "POST",
     "path": "/_sim/tiktok/publish-finish",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1113,9 +978,7 @@
           "maxLength": 100
         }
       },
-      "required": [
-        "publishId"
-      ],
+      "required": ["publishId"],
       "additionalProperties": false
     },
     "example": {
@@ -1127,9 +990,7 @@
     "vendor": "tiktok",
     "method": "POST",
     "path": "/_sim/tiktok/revoke",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1141,9 +1002,7 @@
           "x-sim-source": "grants.profileId"
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1155,9 +1014,7 @@
     "vendor": "tiktok",
     "method": "POST",
     "path": "/_sim/tiktok/sample-publish",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1174,10 +1031,7 @@
           "description": "The caption of the sample."
         }
       },
-      "required": [
-        "profileId",
-        "title"
-      ],
+      "required": ["profileId", "title"],
       "additionalProperties": false
     },
     "example": {
@@ -1190,9 +1044,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/sign-in",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1208,10 +1060,7 @@
           "description": "True allows the app, false refuses it."
         }
       },
-      "required": [
-        "requestId",
-        "allow"
-      ],
+      "required": ["requestId", "allow"],
       "additionalProperties": false
     },
     "example": {
@@ -1224,9 +1073,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/messages",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1241,13 +1088,7 @@
           "description": "What the message holds.",
           "default": "text",
           "type": "string",
-          "enum": [
-            "text",
-            "image",
-            "sticker",
-            "file",
-            "location"
-          ]
+          "enum": ["text", "image", "sticker", "file", "location"]
         },
         "text": {
           "description": "The words, or the sticker id of a sticker.",
@@ -1260,9 +1101,7 @@
           "maxLength": 1398166
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1276,9 +1115,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/read",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1290,9 +1127,7 @@
           "x-sim-source": "profiles"
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1304,9 +1139,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/press",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1324,10 +1157,7 @@
           "x-sim-source": "conversations.messages.buttons"
         }
       },
-      "required": [
-        "profileId",
-        "buttonId"
-      ],
+      "required": ["profileId", "buttonId"],
       "additionalProperties": false
     },
     "example": {
@@ -1340,9 +1170,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/share-info",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1398,21 +1226,10 @@
         "gender": {
           "description": "The gender.",
           "type": "string",
-          "enum": [
-            "male",
-            "female"
-          ]
+          "enum": ["male", "female"]
         }
       },
-      "required": [
-        "profileId",
-        "messageId",
-        "name",
-        "phone",
-        "address",
-        "ward",
-        "city"
-      ],
+      "required": ["profileId", "messageId", "name", "phone", "address", "ward", "city"],
       "additionalProperties": false
     },
     "example": {
@@ -1430,9 +1247,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/follow",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1449,9 +1264,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1464,9 +1277,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/template-delivered",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1478,9 +1289,7 @@
           "x-sim-source": "templateMessages"
         }
       },
-      "required": [
-        "messageId"
-      ],
+      "required": ["messageId"],
       "additionalProperties": false
     },
     "example": {
@@ -1492,9 +1301,7 @@
     "vendor": "zalo",
     "method": "POST",
     "path": "/_sim/zalo/sample-answer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1512,10 +1319,7 @@
           "description": "The words of the sample."
         }
       },
-      "required": [
-        "profileId",
-        "text"
-      ],
+      "required": ["profileId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -1528,9 +1332,7 @@
     "vendor": "telegram",
     "method": "POST",
     "path": "/_sim/telegram/messages",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1569,9 +1371,7 @@
           "maxLength": 1398166
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1584,9 +1384,7 @@
     "vendor": "telegram",
     "method": "POST",
     "path": "/_sim/telegram/press",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1604,9 +1402,7 @@
           "x-sim-source": "profiles"
         }
       },
-      "required": [
-        "buttonId"
-      ],
+      "required": ["buttonId"],
       "additionalProperties": false
     },
     "example": {
@@ -1619,9 +1415,7 @@
     "vendor": "telegram",
     "method": "POST",
     "path": "/_sim/telegram/start",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1639,9 +1433,7 @@
           "pattern": "^[\\w-]*$"
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1653,9 +1445,7 @@
     "vendor": "telegram",
     "method": "POST",
     "path": "/_sim/telegram/membership",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1678,10 +1468,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "groupId",
-        "profileId"
-      ],
+      "required": ["groupId", "profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1695,9 +1482,7 @@
     "vendor": "telegram",
     "method": "POST",
     "path": "/_sim/telegram/block",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1714,9 +1499,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -1729,9 +1512,7 @@
     "vendor": "telegram",
     "method": "POST",
     "path": "/_sim/telegram/sample-answer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1758,10 +1539,7 @@
           }
         }
       },
-      "required": [
-        "profileId",
-        "text"
-      ],
+      "required": ["profileId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -1774,9 +1552,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/sell",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1812,18 +1588,10 @@
           "description": "How the customer pays.",
           "default": "Cash",
           "type": "string",
-          "enum": [
-            "Cash",
-            "Card",
-            "Transfer"
-          ]
+          "enum": ["Cash", "Card", "Transfer"]
         }
       },
-      "required": [
-        "branchId",
-        "productId",
-        "quantity"
-      ],
+      "required": ["branchId", "productId", "quantity"],
       "additionalProperties": false
     },
     "example": {
@@ -1839,9 +1607,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/cancel-invoice",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1854,9 +1620,7 @@
           "x-sim-source": "invoices"
         }
       },
-      "required": [
-        "invoiceId"
-      ],
+      "required": ["invoiceId"],
       "additionalProperties": false
     },
     "example": {
@@ -1868,9 +1632,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/take-order",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1903,11 +1665,7 @@
           "x-sim-source": "customers"
         }
       },
-      "required": [
-        "branchId",
-        "productId",
-        "quantity"
-      ],
+      "required": ["branchId", "productId", "quantity"],
       "additionalProperties": false
     },
     "example": {
@@ -1922,9 +1680,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/complete-order",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1937,9 +1693,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -1951,9 +1705,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/add-customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1980,9 +1732,7 @@
           "description": "The customer's name."
         }
       },
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "additionalProperties": false
     },
     "example": {
@@ -1995,9 +1745,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/edit-customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2031,9 +1779,7 @@
           "maxLength": 200
         }
       },
-      "required": [
-        "customerId"
-      ],
+      "required": ["customerId"],
       "additionalProperties": false
     },
     "example": {
@@ -2046,9 +1792,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/delete-customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2061,9 +1805,7 @@
           "x-sim-source": "customers"
         }
       },
-      "required": [
-        "customerId"
-      ],
+      "required": ["customerId"],
       "additionalProperties": false
     },
     "example": {
@@ -2075,9 +1817,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/change-price",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2096,10 +1836,7 @@
           "description": "The new price in VND."
         }
       },
-      "required": [
-        "productId",
-        "basePrice"
-      ],
+      "required": ["productId", "basePrice"],
       "additionalProperties": false
     },
     "example": {
@@ -2112,9 +1849,7 @@
     "vendor": "kiotviet",
     "method": "POST",
     "path": "/_sim/kiotviet/receive-stock",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2140,11 +1875,7 @@
           "description": "How many."
         }
       },
-      "required": [
-        "branchId",
-        "productId",
-        "quantity"
-      ],
+      "required": ["branchId", "productId", "quantity"],
       "additionalProperties": false
     },
     "example": {
@@ -2158,9 +1889,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/web-order",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2185,9 +1914,7 @@
           "maximum": 100
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -2199,9 +1926,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/pos-sale",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2237,9 +1962,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/payment",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2252,9 +1975,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2266,9 +1987,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/confirm",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2281,9 +2000,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2295,9 +2012,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/ship",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2310,9 +2025,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2324,9 +2037,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/cancel",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2342,18 +2053,10 @@
           "description": "Why the order is cancelled.",
           "default": "other",
           "type": "string",
-          "enum": [
-            "customer",
-            "inventory",
-            "fraud",
-            "declined",
-            "other"
-          ]
+          "enum": ["customer", "inventory", "fraud", "declined", "other"]
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2365,9 +2068,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/refund",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2380,9 +2081,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2394,9 +2093,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2413,9 +2110,7 @@
           "maxLength": 2000
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -2428,9 +2123,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/product",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2449,10 +2142,7 @@
           "description": "The new price in VND."
         }
       },
-      "required": [
-        "variantId",
-        "price"
-      ],
+      "required": ["variantId", "price"],
       "additionalProperties": false
     },
     "example": {
@@ -2465,9 +2155,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/sign-in",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2493,10 +2181,7 @@
           }
         }
       },
-      "required": [
-        "requestId",
-        "allow"
-      ],
+      "required": ["requestId", "allow"],
       "additionalProperties": false
     },
     "example": {
@@ -2509,9 +2194,7 @@
     "vendor": "haravan",
     "method": "POST",
     "path": "/_sim/haravan/uninstall",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2525,9 +2208,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/web-order",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2552,9 +2233,7 @@
           "maximum": 100
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -2566,9 +2245,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/pos-sale",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2604,9 +2281,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/payment",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2619,9 +2294,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2633,9 +2306,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/approve",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2648,9 +2319,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2662,9 +2331,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/ship",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2677,9 +2344,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2691,9 +2356,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/cancel",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2709,17 +2372,10 @@
           "description": "Why the order is cancelled.",
           "default": "other",
           "type": "string",
-          "enum": [
-            "customer",
-            "inventory",
-            "fraud",
-            "other"
-          ]
+          "enum": ["customer", "inventory", "fraud", "other"]
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2731,9 +2387,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/refund",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2746,9 +2400,7 @@
           "x-sim-source": "orders"
         }
       },
-      "required": [
-        "orderId"
-      ],
+      "required": ["orderId"],
       "additionalProperties": false
     },
     "example": {
@@ -2760,9 +2412,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2779,9 +2429,7 @@
           "maxLength": 2000
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -2794,9 +2442,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/product",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2815,10 +2461,7 @@
           "description": "The new price in VND."
         }
       },
-      "required": [
-        "variantId",
-        "price"
-      ],
+      "required": ["variantId", "price"],
       "additionalProperties": false
     },
     "example": {
@@ -2831,9 +2474,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/sign-in",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2859,10 +2500,7 @@
           }
         }
       },
-      "required": [
-        "requestId",
-        "allow"
-      ],
+      "required": ["requestId", "allow"],
       "additionalProperties": false
     },
     "example": {
@@ -2875,9 +2513,7 @@
     "vendor": "sapo",
     "method": "POST",
     "path": "/_sim/sapo/uninstall",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2891,9 +2527,7 @@
     "vendor": "agoda",
     "method": "POST",
     "path": "/_sim/agoda/book",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2926,9 +2560,7 @@
           "maximum": 8
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -2942,9 +2574,7 @@
     "vendor": "agoda",
     "method": "POST",
     "path": "/_sim/agoda/change",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -2975,9 +2605,7 @@
           "maximum": 8
         }
       },
-      "required": [
-        "bookingId"
-      ],
+      "required": ["bookingId"],
       "additionalProperties": false
     },
     "example": {
@@ -2990,9 +2618,7 @@
     "vendor": "agoda",
     "method": "POST",
     "path": "/_sim/agoda/cancel",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3004,9 +2630,7 @@
           "x-sim-source": "bookings"
         }
       },
-      "required": [
-        "bookingId"
-      ],
+      "required": ["bookingId"],
       "additionalProperties": false
     },
     "example": {
@@ -3018,9 +2642,7 @@
     "vendor": "agoda",
     "method": "POST",
     "path": "/_sim/agoda/acknowledge",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3032,9 +2654,7 @@
           "x-sim-source": "bookings"
         }
       },
-      "required": [
-        "bookingId"
-      ],
+      "required": ["bookingId"],
       "additionalProperties": false
     },
     "example": {
@@ -3046,9 +2666,7 @@
     "vendor": "agoda",
     "method": "POST",
     "path": "/_sim/agoda/messages",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3069,17 +2687,10 @@
           "description": "Who writes.",
           "default": "guest",
           "type": "string",
-          "enum": [
-            "guest",
-            "agoda",
-            "property"
-          ]
+          "enum": ["guest", "agoda", "property"]
         }
       },
-      "required": [
-        "bookingId",
-        "text"
-      ],
+      "required": ["bookingId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -3092,9 +2703,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/book",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3130,15 +2739,10 @@
           "description": "Who collects the money.",
           "default": "EXPEDIA_COLLECT",
           "type": "string",
-          "enum": [
-            "EXPEDIA_COLLECT",
-            "HOTEL_COLLECT"
-          ]
+          "enum": ["EXPEDIA_COLLECT", "HOTEL_COLLECT"]
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -3152,9 +2756,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/modify",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3185,9 +2787,7 @@
           "maximum": 8
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -3200,9 +2800,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/cancel",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3214,9 +2812,7 @@
           "x-sim-source": "reservations"
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -3228,9 +2824,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/request-waiver",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3242,9 +2836,7 @@
           "x-sim-source": "reservations"
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -3256,9 +2848,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/confirm",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3270,9 +2860,7 @@
           "x-sim-source": "reservations"
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -3284,9 +2872,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/check-in",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3298,9 +2884,7 @@
           "x-sim-source": "reservations"
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -3312,9 +2896,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/message",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3335,16 +2917,10 @@
           "description": "Who writes.",
           "default": "traveler",
           "type": "string",
-          "enum": [
-            "traveler",
-            "property"
-          ]
+          "enum": ["traveler", "property"]
         }
       },
-      "required": [
-        "reservationId",
-        "text"
-      ],
+      "required": ["reservationId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -3357,9 +2933,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/review",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3389,12 +2963,7 @@
           "description": "The words."
         }
       },
-      "required": [
-        "reservationId",
-        "rating",
-        "title",
-        "text"
-      ],
+      "required": ["reservationId", "rating", "title", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -3409,9 +2978,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/approve-review",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3423,9 +2990,7 @@
           "x-sim-source": "reviews"
         }
       },
-      "required": [
-        "reviewId"
-      ],
+      "required": ["reviewId"],
       "additionalProperties": false
     },
     "example": {
@@ -3437,9 +3002,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/respond",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3457,10 +3020,7 @@
           "description": "The words."
         }
       },
-      "required": [
-        "reviewId",
-        "text"
-      ],
+      "required": ["reviewId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -3473,9 +3033,7 @@
     "vendor": "expedia",
     "method": "POST",
     "path": "/_sim/expedia/moderate-response",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3488,17 +3046,11 @@
         },
         "decision": {
           "type": "string",
-          "enum": [
-            "approve",
-            "reject"
-          ],
+          "enum": ["approve", "reject"],
           "description": "What Expedia decides about the answer."
         }
       },
-      "required": [
-        "reviewId",
-        "decision"
-      ],
+      "required": ["reviewId", "decision"],
       "additionalProperties": false
     },
     "example": {
@@ -3511,9 +3063,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/book",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3526,9 +3076,7 @@
           "x-sim-source": "requests"
         }
       },
-      "required": [
-        "orgRefid"
-      ],
+      "required": ["orgRefid"],
       "additionalProperties": false
     },
     "example": {
@@ -3540,9 +3088,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/fail-booking",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3560,9 +3106,7 @@
           "maxLength": 500
         }
       },
-      "required": [
-        "orgRefid"
-      ],
+      "required": ["orgRefid"],
       "additionalProperties": false
     },
     "example": {
@@ -3575,9 +3119,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/unbook",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3590,9 +3132,7 @@
           "x-sim-source": "requests"
         }
       },
-      "required": [
-        "orgRefid"
-      ],
+      "required": ["orgRefid"],
       "additionalProperties": false
     },
     "example": {
@@ -3604,9 +3144,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/add-customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3623,9 +3161,7 @@
           "maxLength": 100
         }
       },
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "additionalProperties": false
     },
     "example": {
@@ -3638,9 +3174,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/edit-customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3664,10 +3198,7 @@
           "maxLength": 100
         }
       },
-      "required": [
-        "customerId",
-        "name"
-      ],
+      "required": ["customerId", "name"],
       "additionalProperties": false
     },
     "example": {
@@ -3680,9 +3211,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/remove-customer",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3695,9 +3224,7 @@
           "x-sim-source": "objects"
         }
       },
-      "required": [
-        "customerId"
-      ],
+      "required": ["customerId"],
       "additionalProperties": false
     },
     "example": {
@@ -3709,9 +3236,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/add-item",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3729,9 +3254,7 @@
           "maximum": 1000000000000
         }
       },
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "additionalProperties": false
     },
     "example": {
@@ -3744,9 +3267,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/edit-item",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3771,10 +3292,7 @@
           "maximum": 1000000000000
         }
       },
-      "required": [
-        "itemId",
-        "name"
-      ],
+      "required": ["itemId", "name"],
       "additionalProperties": false
     },
     "example": {
@@ -3787,9 +3305,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/remove-item",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3802,9 +3318,7 @@
           "x-sim-source": "items"
         }
       },
-      "required": [
-        "itemId"
-      ],
+      "required": ["itemId"],
       "additionalProperties": false
     },
     "example": {
@@ -3816,9 +3330,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/debt",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3840,16 +3352,10 @@
           "description": "Owed to the shop, or by it.",
           "default": "receivable",
           "type": "string",
-          "enum": [
-            "receivable",
-            "payable"
-          ]
+          "enum": ["receivable", "payable"]
         }
       },
-      "required": [
-        "customerId",
-        "amount"
-      ],
+      "required": ["customerId", "amount"],
       "additionalProperties": false
     },
     "example": {
@@ -3863,9 +3369,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/stock-move",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3884,10 +3388,7 @@
           "description": "How many came in; below zero for how many went out."
         }
       },
-      "required": [
-        "itemId",
-        "quantity"
-      ],
+      "required": ["itemId", "quantity"],
       "additionalProperties": false
     },
     "example": {
@@ -3900,9 +3401,7 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/connection",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3912,9 +3411,7 @@
           "description": "False cuts the app off in AMIS, true connects it again."
         }
       },
-      "required": [
-        "connected"
-      ],
+      "required": ["connected"],
       "additionalProperties": false
     },
     "example": {
@@ -3926,26 +3423,18 @@
     "vendor": "misa",
     "method": "POST",
     "path": "/_sim/misa/next-processing",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
       "properties": {
         "outcome": {
           "type": "string",
-          "enum": [
-            "normal",
-            "fail",
-            "lose-callback"
-          ],
+          "enum": ["normal", "fail", "lose-callback"],
           "description": "What happens to the next request the app sends."
         }
       },
-      "required": [
-        "outcome"
-      ],
+      "required": ["outcome"],
       "additionalProperties": false
     },
     "example": {
@@ -3957,9 +3446,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/book",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -3985,9 +3472,7 @@
           "maximum": 30
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -4001,9 +3486,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/change",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4021,10 +3504,7 @@
           "description": "The new number of nights."
         }
       },
-      "required": [
-        "reservationId",
-        "nights"
-      ],
+      "required": ["reservationId", "nights"],
       "additionalProperties": false
     },
     "example": {
@@ -4037,9 +3517,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/cancel",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4051,9 +3529,7 @@
           "x-sim-source": "reservations"
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -4065,9 +3541,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/messages",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4087,21 +3561,10 @@
         "topic": {
           "description": "A special request the guest chose.",
           "type": "string",
-          "enum": [
-            "checkin",
-            "checkout",
-            "parking",
-            "bed_type",
-            "extra_crib",
-            "extra_bed",
-            "free_text_parking"
-          ]
+          "enum": ["checkin", "checkout", "parking", "bed_type", "extra_crib", "extra_bed", "free_text_parking"]
         }
       },
-      "required": [
-        "reservationId",
-        "text"
-      ],
+      "required": ["reservationId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -4114,9 +3577,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/flag-phishing",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4128,9 +3589,7 @@
           "x-sim-source": "conversations.messages"
         }
       },
-      "required": [
-        "messageId"
-      ],
+      "required": ["messageId"],
       "additionalProperties": false
     },
     "example": {
@@ -4142,9 +3601,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/reviews",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4177,10 +3634,7 @@
           "maxLength": 2000
         }
       },
-      "required": [
-        "reservationId",
-        "score"
-      ],
+      "required": ["reservationId", "score"],
       "additionalProperties": false
     },
     "example": {
@@ -4193,9 +3647,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/approve-reply",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4207,9 +3659,7 @@
           "x-sim-source": "reviews"
         }
       },
-      "required": [
-        "reviewId"
-      ],
+      "required": ["reviewId"],
       "additionalProperties": false
     },
     "example": {
@@ -4221,9 +3671,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/answer-guest",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4241,10 +3689,7 @@
           "description": "The words."
         }
       },
-      "required": [
-        "reservationId",
-        "text"
-      ],
+      "required": ["reservationId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -4257,9 +3702,7 @@
     "vendor": "booking",
     "method": "POST",
     "path": "/_sim/booking/answer-review",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4277,10 +3720,7 @@
           "description": "The reply."
         }
       },
-      "required": [
-        "reviewId",
-        "text"
-      ],
+      "required": ["reviewId", "text"],
       "additionalProperties": false
     },
     "example": {
@@ -4293,9 +3733,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/web-lead",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4322,9 +3760,7 @@
           "maxLength": 2000
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -4336,9 +3772,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/lead-status",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4351,20 +3785,11 @@
         },
         "status": {
           "type": "string",
-          "enum": [
-            "contacted",
-            "lost",
-            "cannot-contact",
-            "no-longer-interested",
-            "canceled"
-          ],
+          "enum": ["contacted", "lost", "cannot-contact", "no-longer-interested", "canceled"],
           "description": "Contacted, or why the lead is disqualified."
         }
       },
-      "required": [
-        "leadId",
-        "status"
-      ],
+      "required": ["leadId", "status"],
       "additionalProperties": false
     },
     "example": {
@@ -4377,9 +3802,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/qualify",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4396,9 +3819,7 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "leadId"
-      ],
+      "required": ["leadId"],
       "additionalProperties": false
     },
     "example": {
@@ -4410,9 +3831,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/contact",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4467,9 +3886,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/account",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4512,9 +3929,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/deal",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4544,9 +3959,7 @@
           "maximum": 100
         }
       },
-      "required": [
-        "opportunityId"
-      ],
+      "required": ["opportunityId"],
       "additionalProperties": false
     },
     "example": {
@@ -4559,9 +3972,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/close",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4574,11 +3985,7 @@
         },
         "outcome": {
           "type": "string",
-          "enum": [
-            "won",
-            "canceled",
-            "out-sold"
-          ],
+          "enum": ["won", "canceled", "out-sold"],
           "description": "Won, or lost as canceled or out-sold."
         },
         "actualvalue": {
@@ -4588,10 +3995,7 @@
           "maximum": 1000000000000
         }
       },
-      "required": [
-        "opportunityId",
-        "outcome"
-      ],
+      "required": ["opportunityId", "outcome"],
       "additionalProperties": false
     },
     "example": {
@@ -4604,9 +4008,7 @@
     "vendor": "dynamics365",
     "method": "POST",
     "path": "/_sim/dynamics365/delete",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4618,9 +4020,7 @@
           "x-sim-source": "tables.contact"
         }
       },
-      "required": [
-        "contactId"
-      ],
+      "required": ["contactId"],
       "additionalProperties": false
     },
     "example": {
@@ -4632,9 +4032,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/book",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4650,10 +4048,7 @@
           "description": "The room.",
           "default": "DLX",
           "type": "string",
-          "enum": [
-            "DLX",
-            "TWN"
-          ]
+          "enum": ["DLX", "TWN"]
         },
         "nights": {
           "description": "How many nights, from two weeks ahead.",
@@ -4682,9 +4077,7 @@
           "maxLength": 500
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -4698,9 +4091,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/change",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4748,9 +4139,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/cancel",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4792,9 +4181,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/repeat",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4807,9 +4194,7 @@
           "x-sim-source": "bookings.tripReservationId"
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -4821,9 +4206,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/confirm",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4842,10 +4225,7 @@
           "description": "The hotel's confirmation number."
         }
       },
-      "required": [
-        "reservationId",
-        "confirmationNo"
-      ],
+      "required": ["reservationId", "confirmationNo"],
       "additionalProperties": false
     },
     "example": {
@@ -4858,9 +4238,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/reject",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4873,9 +4251,7 @@
           "x-sim-source": "bookings.tripReservationId"
         }
       },
-      "required": [
-        "reservationId"
-      ],
+      "required": ["reservationId"],
       "additionalProperties": false
     },
     "example": {
@@ -4887,9 +4263,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/messages",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4913,9 +4287,7 @@
           "maxLength": 200
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -4928,9 +4300,7 @@
     "vendor": "trip",
     "method": "POST",
     "path": "/_sim/trip/close-chat",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4943,9 +4313,7 @@
           "x-sim-source": "chats.chatGroupId"
         }
       },
-      "required": [
-        "chatGroupId"
-      ],
+      "required": ["chatGroupId"],
       "additionalProperties": false
     },
     "example": {
@@ -4957,9 +4325,7 @@
     "vendor": "traveloka",
     "method": "POST",
     "path": "/_sim/traveloka/book",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -4975,10 +4341,7 @@
           "description": "The room.",
           "default": "501",
           "type": "string",
-          "enum": [
-            "501",
-            "502"
-          ]
+          "enum": ["501", "502"]
         },
         "nights": {
           "description": "How many nights, from two weeks ahead.",
@@ -5007,9 +4370,7 @@
           "maxLength": 500
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {
@@ -5023,9 +4384,7 @@
     "vendor": "traveloka",
     "method": "POST",
     "path": "/_sim/traveloka/change",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -5068,9 +4427,7 @@
     "vendor": "traveloka",
     "method": "POST",
     "path": "/_sim/traveloka/cancel",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -5101,9 +4458,7 @@
     "vendor": "traveloka",
     "method": "POST",
     "path": "/_sim/traveloka/repeat",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -5116,9 +4471,7 @@
           "x-sim-source": "bookings"
         }
       },
-      "required": [
-        "bookingId"
-      ],
+      "required": ["bookingId"],
       "additionalProperties": false
     },
     "example": {
@@ -5130,9 +4483,7 @@
     "vendor": "traveloka",
     "method": "POST",
     "path": "/_sim/traveloka/check-availability",
-    "query": [
-      "shop"
-    ],
+    "query": ["shop"],
     "input": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -5148,10 +4499,7 @@
           "description": "The room.",
           "default": "501",
           "type": "string",
-          "enum": [
-            "501",
-            "502"
-          ]
+          "enum": ["501", "502"]
         },
         "nights": {
           "description": "How many nights, from two weeks ahead.",
@@ -5180,9 +4528,7 @@
           "maxLength": 500
         }
       },
-      "required": [
-        "profileId"
-      ],
+      "required": ["profileId"],
       "additionalProperties": false
     },
     "example": {

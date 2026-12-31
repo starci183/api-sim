@@ -8,14 +8,12 @@ parts:
     actions:
       - Open
     component: Button
-    pick: none
     why: What stands at the right has no room
   enlarge:
     title: Enlarge the vendor's window
     actions:
       - Enlarge
     component: IconButton
-    pick: none
     why: The window is small on a phone
 shapes:
   window:

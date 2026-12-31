@@ -9,39 +9,33 @@ parts:
     actions:
       - Create identity
     component: Stack
-    pick: none
     why: The head sits inside the 560 column, not across the pane, so title, button and rows share both edges. The button is primary and is not pinned on a phone
   callout:
     title: Choose a person to enter the tool
     component: Alert
-    pick: none
     why: Inline guidance under the head while nobody is chosen
   current:
-    title: "Heading \"Acting as\" and one grey rounded row: initials disc, name, email and phone, row menu"
+    title: 'Heading "Acting as" and one grey rounded row: initials disc, name, email and phone, row menu'
     actions:
       - Edit
       - Delete
     component: Section
-    pick: none
     why: The grey row is the mark of the choice, so no badge and no button stand on it
   others:
-    title: "Heading \"Others\" with their count, the note that the list is shared, then rows parted by a line"
+    title: 'Heading "Others" with their count, the note that the list is shared, then rows parted by a line'
     actions:
       - Act as
       - Edit
       - Delete
     component: Section
-    pick: none
     why: Each row is a disc, a name, one line of email and phone, the Act as button and the menu
   wrapped:
     title: A name and an email too long for one line wrap inside the row; the button and the menu keep their width
     component: Section
-    pick: none
     why: Nothing that tells two people apart is cut
   scrolled:
     title: More rows than the pane holds; the white pane scrolls and the head goes with it
     component: Page
-    pick: none
     why: The pane keeps its size
   menu:
     title: "Row menu: Edit and Delete"
@@ -49,19 +43,16 @@ parts:
       - Edit
       - Delete
     component: DropdownMenu
-    pick: none
     why: Rare and destructive acts stay one press away
   last-one:
-    title: "Delete disabled in the menu, with \"at least one person must remain\" under it"
+    title: 'Delete disabled in the menu, with "at least one person must remain" under it'
     component: DropdownMenu
-    pick: none
     why: The API refuses to delete the last person, and the reason is said where the act is
   notice:
     title: The list could not be read, with Retry
     actions:
       - Retry
     component: EmptyNotice
-    pick: none
     why: A failed read is a mark on the page, and the only act left is to try again
   confirm:
     title: Delete question naming the person, what is lost, Keep and Delete
@@ -69,12 +60,10 @@ parts:
       - Keep identity
       - Delete identity
     component: AlertDialog
-    pick: dialog-drawer.choose.role:confirm
     why: Cannot be undone, so it is asked first
   refusal:
     title: The sentence that the person was not deleted, inside the question
     component: Text
-    pick: none
     why: The question stays open so the reader can try again or keep the person
 shapes:
   ready:
@@ -125,7 +114,7 @@ shapes:
     has: [head, current, others, confirm, refusal]
     leads: refusal
 considered:
-  - option: "A badge \"In use\" on the chosen row of one list"
+  - option: 'A badge "In use" on the chosen row of one list'
     chosen: false
     why: The choice was found by reading badges
   - option: The Create identity button pinned at the lower edge of a phone

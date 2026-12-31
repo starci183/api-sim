@@ -7,12 +7,10 @@ parts:
     title: Overview and logs
     actions: [Open destination]
     component: BottomNav
-    pick: "bottom-nav.choose.compact:more"
   sheets:
     title: Vendors and More each open a sheet
     actions: [Open Vendors sheet, Open More sheet]
     component: BottomNav
-    pick: "bottom-nav.choose.compact:more"
 shapes:
   places:
     title: Four destinations

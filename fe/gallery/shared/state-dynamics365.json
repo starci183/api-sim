@@ -1,18 +1,14 @@
 {
   "id": "dynamics365",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Dynamics 365",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo"
-    ],
+    "shows": ["logo"],
     "fields": [
       {
         "key": "organization",
@@ -74,11 +70,7 @@
     {
       "key": "webhookAuth",
       "kind": "choice",
-      "choices": [
-        "WebhookKey",
-        "HttpHeader",
-        "HttpQueryString"
-      ],
+      "choices": ["WebhookKey", "HttpHeader", "HttpQueryString"],
       "initial": "WebhookKey"
     },
     {

@@ -7,7 +7,6 @@ parts:
     title: Grouped vendors with logos, webhook status and failure mode
     actions: [Open vendor]
     component: Section
-    pick: "sidebar.choose.places:sidebar"
     why: The bottom drawer uses one list section per vendor group, with room for status on each row.
 shapes:
   vendors:

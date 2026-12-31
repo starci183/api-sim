@@ -7,25 +7,21 @@ parts:
     title: Vendor name, how its webhook stands, Preview and Settings
     place: open
     component: PaneHeader
-    pick: "tabs.choose.role:panels"
     why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
   settings:
     title: The webhook address, what the app copies, how the vendor answers, then the closed parts
     place: open
     component: Pane
-    pick: none
     why: One white pane in the order a person works, so the first thing seen is what is still missing
   phone:
     title: The vendor's live Zalo phone
     place: open
     component: Fragment
-    pick: none
     why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
   warning:
     title: What the vendor does now instead of answering as usual, and the way back
     place: open
     component: Alert
-    pick: "toast-alert.choose.owner:wrong"
     why: Another reply mode breaks the app's calls on purpose, so it must not be forgotten
 shapes:
   settings:
@@ -53,19 +49,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The transfers SePay has seen, on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -83,19 +76,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The shop's place on the map app, on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -113,19 +103,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The shop's page on the video app, on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -143,19 +130,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The store's live Messenger phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
       window:
         title: Customer and Page actions
@@ -181,13 +165,11 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
     shapes:
       settings:
@@ -205,19 +187,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The hotel's Agoda screen on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -235,19 +214,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The hotel's Expedia screen on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -265,25 +241,21 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       options:
         title: The options opened
         place: open
         component: Disclosure
-        pick: none
         why: Drawn open here; at rest it is closed under the names of what it holds
       phone:
         title: The hotel's Booking.com screen on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -306,19 +278,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The bot's live Telegram phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -336,13 +305,11 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
     shapes:
       settings:
@@ -360,13 +327,11 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
     shapes:
       settings:
@@ -384,25 +349,21 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       hooks:
         title: Addresses the app registered by call, or that there are none
         place: open
         component: Section
-        pick: "list-table.choose.role:list"
         why: This vendor has no address field, so what the app registered is shown under the keys
       phone:
         title: The store's KiotViet screen on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -420,25 +381,21 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       hooks:
         title: Addresses the app registered by call, or that there are none
         place: open
         component: Section
-        pick: "list-table.choose.role:list"
         why: This vendor has no address field, so what the app registered is shown under the keys
       phone:
         title: The store's Sapo screen on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -456,19 +413,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The hotel's Traveloka screen on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:
@@ -486,19 +440,16 @@ views:
         title: Vendor name, how its webhook stands, Preview and Settings
         place: open
         component: PaneHeader
-        pick: "tabs.choose.role:panels"
         why: The one heading of the page stands at the top of the white pane, the vendor and both tabs at once
       settings:
         title: The webhook address, what the app copies, how the vendor answers, then the closed parts
         place: open
         component: Pane
-        pick: none
         why: One white pane in the order a person works, so the first thing seen is what is still missing
       phone:
         title: The hotel's Trip.com screen on a phone
         place: open
         component: Fragment
-        pick: none
         why: A changed value is seen at once; seen only on a wide screen, below it the Preview tab holds it
     shapes:
       settings:

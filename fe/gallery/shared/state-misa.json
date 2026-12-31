@@ -1,9 +1,7 @@
 {
   "id": "misa",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "MISA AMIS",
   "hasApi": true,

@@ -8,45 +8,38 @@ parts:
     actions:
       - Choose a person
     component: Avatar
-    pick: list-table.choose.role:list
     why: A single choice that is seen at a glance; the discs are the people, no icon
   owner:
     title: The Page owner first, with its picture
     actions:
       - Act as Page owner
     component: Avatar
-    pick: list-table.choose.role:list
     why: On Facebook the owner can be played too
   bank:
     title: '"Bank of An" and one field that holds the chosen bank'
     actions:
       - Choose a bank
     component: Select
-    pick: select.choose.role:words
     why: Ten banks take one field, not a grid that pushes the sends away
   banks:
     title: The open list of banks by name
     component: Select
-    pick: select.choose.role:words
     why: The field takes words; a bank logo cannot be handed to it
   quick:
     title: Quick sends as buttons that wrap
     actions:
       - Send
     component: Button
-    pick: none
     why: Each sends at once and keeps no selection
   other:
     title: Other actions at the end of the quick sends heading
     actions:
       - Open all action forms
     component: Button
-    pick: none
     why: The way to everything the phone has no place for
   more:
     title: More people than one row holds, and long names cut to a first name under the disc
     component: Avatar
-    pick: list-table.choose.role:list
     why: The row wraps; the full name is the accessible name
 shapes:
   cast:

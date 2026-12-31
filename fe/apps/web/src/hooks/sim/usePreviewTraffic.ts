@@ -4,15 +4,10 @@ import { useState } from "react"
 import { mapSlot } from "@/hooks/slot"
 import { VENDOR_IDS, type VendorId } from "@/modules/config"
 import { onTheirWay } from "@/modules/simulation"
-import type {
-    DataSlot,
-    TrafficChosen,
-    TrafficFailure,
-    TrafficRow,
-    VendorCalls,
-} from "@/modules/types"
+import type { DataSlot, TrafficChosen, TrafficFailure, TrafficRow, VendorCalls } from "@/modules/types"
 import { useTrafficLines } from "./useTrafficLines"
-import { isSample, useCallNames } from "./useCallNames"
+import { isSample } from "./sim.shared"
+import { useCallNames } from "./useCallNames"
 import { useLogWords } from "./useLogWords"
 import { useProfiles } from "./useProfiles"
 import { useSimulatedNow } from "./useSimulatedNow"
@@ -78,7 +73,10 @@ export const usePreviewTraffic = (vendor: VendorId | undefined, calls: VendorCal
     // a webhook a later try brought through is not broken any more
     const broken = lines.find(
         ({ entry, delivery }) =>
-            entry.kind === "webhook" && words.isFailure(entry) && delivery !== undefined && delivery.state !== "delivered",
+            entry.kind === "webhook" &&
+            words.isFailure(entry) &&
+            delivery !== undefined &&
+            delivery.state !== "delivered",
     )
     const failure = broken?.delivery === undefined ? null : lineOf.failureOf(broken, broken.delivery)
     return {

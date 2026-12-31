@@ -7,20 +7,16 @@ parts:
     title: Choose file
     actions: [Choose file]
     component: FileButton
-    pick: "upload.choose.role:command"
   result:
     title: File validity
     component: Alert
-    pick: "toast-alert.choose.owner:wrong"
   problems:
     title: File errors
     component: Section
-    pick: "list-table.choose.role:list"
   load:
     title: Replace all stores
     actions: [Import]
     component: Button
-    pick: "button.choose.role:text"
 shapes:
   pick:
     title: No file selected

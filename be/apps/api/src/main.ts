@@ -43,7 +43,7 @@ const bootstrap = async (): Promise<void> => {
     applyHttpSecurity(app, options.httpSecurity, { trustProxy: 1 })
     // A vendor action may carry a picture; every other door keeps the default body limit.
     app.use(actionBodyParser())
-    // Serves the OpenAPI document of the rest contract over the head the emit reads (contexts/code/be/transport/openapi.yaml).
+    // Serves the OpenAPI document of the rest contract over the head the emit reads.
     SwaggerModule.setup("docs", app, () => SwaggerModule.createDocument(app, OPENAPI))
     app.enableShutdownHooks()
     // Loopback unless SIM_LISTEN says otherwise: the control doors open without an account.

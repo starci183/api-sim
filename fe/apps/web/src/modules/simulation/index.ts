@@ -70,9 +70,6 @@ const parsed = (body: string): unknown => {
     }
 }
 
-/** True for a body that reads as JSON. */
-export const isJson = (body: string): boolean => parsed(body) !== undefined
-
 /** A JSON body laid out; anything else as it came. */
 export const laidOut = (body: string): Pick<LogBlock, "code" | "language"> => {
     const value = parsed(body)
@@ -80,26 +77,6 @@ export const laidOut = (body: string): Pick<LogBlock, "code" | "language"> => {
         ? { code: body, language: "text" }
         : { code: JSON.stringify(value, null, 2), language: "json" }
 }
-
-/** The longest reason shown on a closed row. */
-const REASON_LENGTH = 60
-
-const messageOf = (value: unknown): string => {
-    if (typeof value !== "object" || value === null) return ""
-    if ("error" in value && typeof value.error === "string") return value.error
-    return "message" in value && typeof value.message === "string" ? value.message : ""
-}
-
-/** What an answer says in one short line: its error or message field, or the start of a body of plain text. */
-export const reasonOf = (body: string): string => {
-    const value = parsed(body)
-    const text = value === undefined ? (body.trim().split("\n")[0] ?? "") : messageOf(value)
-    return text.length > REASON_LENGTH ? `${text.slice(0, REASON_LENGTH)}…` : text
-}
-
-/** The name of the header a webhook was signed in, or an empty string. */
-export const signatureHeaderOf = (headers: SimulationHeaders): string =>
-    Object.keys(headers).find((name) => /signature/i.test(name)) ?? ""
 
 /** The longest search the log door takes. */
 export const SEARCH_LENGTH = 200

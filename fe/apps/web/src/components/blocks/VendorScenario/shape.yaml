@@ -4,16 +4,14 @@ at: /zalo
 purpose: "Developers choose how the vendor answers: duplicate or delayed deliveries, errors and expired tokens."
 parts:
   scenario:
-    title: "\"How SePay replies\" with its choice: in the page header of a preview as a label and one field, a line of tabs on a wide settings page"
+    title: '"How SePay replies" with its choice: in the page header of a preview as a label and one field, a line of tabs on a wide settings page'
     actions:
       - Choose scenario
     component: Select
-    pick: select.choose.role:words
     why: It changes everything below, so it stands by the vendor name; on a phone under the tabs, label and field across
   menu:
     title: The open list of the five ways to answer
     component: Select
-    pick: select.choose.role:words
     why: Words only
   warning:
     title: "Current behavior and how long: next time only, or until changed, and Reset to normal"
@@ -22,17 +20,14 @@ parts:
       - Until changed
       - Reset to normal
     component: Alert
-    pick: toast-alert.choose.owner:wrong
     why: Grammar Alert lacks a slot beside its action, so the choice is a form field
   error-kind:
     title: Whether the 500 comes before or after the work
     component: RadioGroup
-    pick: select.choose.role:words
     why: Only the error mode asks it
   said:
     title: "What was said once: tokens expired, or the change refused"
     component: Alert
-    pick: toast-alert.choose.owner:wrong
     why: Needs no answer
 shapes:
   normal:

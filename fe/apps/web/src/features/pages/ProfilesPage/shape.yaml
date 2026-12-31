@@ -11,19 +11,16 @@ parts:
     actions:
       - Create identity
     component: Stack
-    pick: none
     why: The page is read from the top of one narrow column in the middle of the white pane, the same at 390 and 1440
   callout:
     title: Choose a person to enter the tool
     place: open
     component: Alert
-    pick: none
     why: A signed-in reader with nobody chosen is sent here and cannot go on until one is
   current:
     title: The person acted as now
     place: open
     component: Section
-    pick: none
     why: It answers the first question of the page, so it stands alone on a grey row above the others
   others:
     title: Every other person, with the count and the note that the list is shared
@@ -31,7 +28,6 @@ parts:
     actions:
       - Act as
     component: Section
-    pick: none
     why: The reader switches from here
   notice:
     title: The list could not be read, with a way to try again
@@ -39,7 +35,6 @@ parts:
     actions:
       - Retry
     component: EmptyNotice
-    pick: none
     why: Nothing else on the page can be done without the list
 shapes:
   ready:

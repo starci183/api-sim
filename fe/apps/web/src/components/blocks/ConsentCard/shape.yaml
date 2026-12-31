@@ -6,80 +6,66 @@ parts:
   head:
     title: Vendor consent notice and question
     component: Heading
-    pick: none
     why: All four vendors use one card with vendor details supplied as data
   app:
     title: Requesting app and callback address
     component: Text
-    pick: none
     why: Read only
   person:
     title: Current identity or authorized Official Account
     actions: [Switch identity]
     component: Section
-    pick: none
     why: One row with initials and a button
   people:
     title: Available identities
     actions: [Select, Create identity]
     component: Section
-    pick: none
     why: Tap a row to choose that identity
   grants:
     title: Pages and permissions requested
     actions: [Tick]
     component: CheckboxGroup
-    pick: none
     why: Clear a checkbox to test partial access
   answer:
     title: Decision buttons and submission error
     actions: [Allow, Deny]
     component: Button
-    pick: none
     why: Allow is the primary action and Deny is secondary
   pages:
     title: Pages the app may use
     actions: [Tick]
     component: CheckboxGroup
-    pick: none
     why: Only Facebook hands over Pages
   account:
     title: The Official Account or store being granted, and the fixed grant
     component: Section
-    pick: none
     why: These vendors grant a business, so nobody is played
   warning:
     title: Nothing is ticked
     component: CheckboxGroup
-    pick: none
     why: Said at the boxes, and Allow waits
   problem:
     title: The answer did not arrive
     component: Alert
-    pick: none
     why: Stands above the buttons that send it again
   retry:
     title: Read the request again
     actions: [Retry]
     component: Button
-    pick: none
     why: Nothing has been sent, so reading again is safe
   note:
     title: Notice that the page never asks for a password
     component: Text
-    pick: none
     why: Fixed message
   repair:
     title: What to fix in the app
     actions: [View logs]
     component: Text
-    pick: none
     why: Developers can tell what to fix immediately
   editor:
     title: New identity dialog
     actions: [Create identity]
     component: Dialog
-    pick: none
     why: Create an identity here just as on the identities page
 shapes:
   request:

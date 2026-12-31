@@ -9,27 +9,23 @@ parts:
     why: Signed-in users choose and run a scenario above the sample phones
     actions: [Run, Stop]
     component: Section
-    pick: "list-table.choose.role:list"
   scene:
     title: Steps, phone and app activity for the active scenario
     place: open
     why: All three sections stay visible as the phone and app follow each step
     actions: [Stop, Run again, Back to list]
     component: Grid
-    pick: "state.choose.progress:process"
   zalo:
     title: Zalo OA
     place: open
     actions: [Type and send a test message]
     component: Section
-    pick: none
     why: Each phone opens below its vendor name so visitors can compare them immediately
   messenger:
     title: Messenger
     place: open
     actions: [Type and send a test message]
     component: Section
-    pick: none
     why: Each phone opens below its vendor name so visitors can compare them immediately
 shapes:
   phones:

@@ -65,7 +65,7 @@ const inRows = (fields: ReadonlyArray<WorkbenchField>): ReadonlyArray<ReadonlyAr
     }, [])
 
 /** Who does it, for an action whose request names a person. */
-const personOf = (form: ActionFormState, draft: ActionDraft, role: string): WorkbenchPerson | null => {
+const actorOf = (form: ActionFormState, draft: ActionDraft, role: string): WorkbenchPerson | null => {
     const field = draft.fields.find((each) => each.field.source === PROFILES_SOURCE)
     if (field === undefined) return null
     const person = form.profiles?.find((each) => each.id === field.value) ?? form.profile
@@ -113,7 +113,7 @@ export const useVendorAct = (vendor: VendorId, only?: ReadonlyArray<string>): Ve
         return {
             actions: actions.map((each) => ({ id: each.id, label: words.labelOf(each) })),
             actionId: open.action.id,
-            person: personOf(form, open, words.roleOf(open.action)),
+            person: actorOf(form, open, words.roleOf(open.action)),
             rows: inRows(fields),
             sendLabel: words.labelOf(open.action),
             outcome: isVerdictHere ? said.outcome : null,

@@ -118,10 +118,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -211,10 +208,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -346,10 +340,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -501,10 +492,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -634,10 +622,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -695,14 +680,8 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
-        [
-          "deliveries",
-          []
-        ]
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
+        ["deliveries", []]
       ]
     },
     "storage": {
@@ -722,10 +701,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -860,10 +836,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1065,10 +1038,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [

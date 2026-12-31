@@ -49,11 +49,7 @@ export interface SetupEditorRead {
 type DialogErrors = FieldErrors<SetupValues>
 
 /** The dialog as it is drawn from what stands typed; null while it is shut. */
-const editorOf = (
-    title: string | null,
-    typed: Partial<SetupValues>,
-    errors: DialogErrors,
-): SetupEditorView | null =>
+const editorOf = (title: string | null, typed: Partial<SetupValues>, errors: DialogErrors): SetupEditorView | null =>
     title === null
         ? null
         : {
@@ -97,7 +93,9 @@ export const useSetupEditor = (
         const wrong = pictureFault(file)
         if (wrong !== null) return say(t(wrong === "type" ? "pictureType" : "pictureSize"))
         setFault(null)
-        await write.declared({ [field]: await readAsDataUrl(file) }, (problem) => say(pictureSentence(problem.message, t)))
+        await write.declared({ [field]: await readAsDataUrl(file) }, (problem) =>
+            say(pictureSentence(problem.message, t)),
+        )
     }
     return {
         editor: editorOf(title, typed, errors),

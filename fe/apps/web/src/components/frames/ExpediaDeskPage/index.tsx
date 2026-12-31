@@ -1,12 +1,11 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ExpediaDeskHome } from "@/components/composites/ExpediaDeskHome"
-import { ExpediaDeskMessages } from "@/components/composites/ExpediaDeskMessages"
+import { ExpediaDeskList } from "@/components/composites/ExpediaDeskList"
 import { ExpediaDeskNav } from "@/components/composites/ExpediaDeskNav"
 import { ExpediaDeskReservation } from "@/components/composites/ExpediaDeskReservation"
 import { ExpediaDeskReservations } from "@/components/composites/ExpediaDeskReservations"
 import { ExpediaDeskReview } from "@/components/composites/ExpediaDeskReview"
-import { ExpediaDeskReviews } from "@/components/composites/ExpediaDeskReviews"
 import { ExpediaDeskThread } from "@/components/composites/ExpediaDeskThread"
 import type { DeskSkinProps, ExpediaDeskData } from "@/modules/types"
 
@@ -36,7 +35,8 @@ const reservationsOf = (props: DeskSkinProps, data: ExpediaDeskData): Stood => {
 const messagesOf = (props: DeskSkinProps, data: ExpediaDeskData): Stood => {
     const { row, isPending } = props.props
     const thread = data.threads.find((each) => each.id === row?.id)
-    if (thread === undefined) return { at: "messages", body: <ExpediaDeskMessages data={data} on={props.on} /> }
+    if (thread === undefined)
+        return { at: "messages", body: <ExpediaDeskList list="messages" data={data} on={props.on} /> }
     return {
         at: null,
         body: <ExpediaDeskThread data={data} thread={thread} isPending={isPending} on={props.on} />,
@@ -47,7 +47,7 @@ const reviewsOf = (props: DeskSkinProps, data: ExpediaDeskData): Stood => {
     const { row, isPending } = props.props
     const review = data.reviews.find((each) => each.id === row?.id)
     if (review === undefined || row === null)
-        return { at: "reviews", body: <ExpediaDeskReviews data={data} on={props.on} /> }
+        return { at: "reviews", body: <ExpediaDeskList list="reviews" data={data} on={props.on} /> }
     return {
         at: null,
         body: <ExpediaDeskReview data={data} review={review} row={row} isPending={isPending} on={props.on} />,

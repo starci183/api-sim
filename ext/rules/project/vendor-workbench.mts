@@ -888,20 +888,9 @@ await test("an empty address is the reason at each vendor that sends to the sett
 })
 
 // 4. A webhook as the reader sees it.
-const { laidOutBody, factsOf }: typeof import("../../../fe/apps/web/src/modules/webhook-text/index.ts") = await load(
+const { factsOf }: typeof import("../../../fe/apps/web/src/modules/webhook-text/index.ts") = await load(
     "fe/apps/web/src/modules/webhook-text/index.ts",
 )
-await test("body: escaped letters stay escaped, only blanks are added, and it still reads as the same value", () => {
-    const escaped = String.raw`{"entry":[{"id":"1","messaging":[{"message":{"text":"Shop c\u00f2n \"\u00e1o\", {size}: M?"}}]}],"none":[],"empty":{},"n":-1.5e3,"b":null}`
-    const shown = laidOutBody(escaped)
-    assert.ok(shown.includes(String.raw`"Shop c\u00f2n \"\u00e1o\", {size}: M?"`), shown)
-    assert.deepEqual(JSON.parse(shown), JSON.parse(escaped))
-    assert.equal(shown.replaceAll(/\n */g, "").replaceAll('": ', '":'), escaped)
-    assert.ok(shown.includes('"none": []') && shown.includes('"empty": {}'), shown)
-})
-await test("body: what is not JSON, cut short or empty comes back as it is", () => {
-    for (const body of ["", "OK", '{"a": 1, "b', "<p>x</p>", '"one"']) assert.equal(laidOutBody(body), body)
-})
 await test("facts: read from what was sent, empty when it does not say", () => {
     const pressed = factsOf('{"callback_query":{"from":{"first_name":"An"},"data":"menu"}}', {})
     const pictured = factsOf('{"message":{"from":{"first_name":"An"},"caption":"Ao nay"}}', {})

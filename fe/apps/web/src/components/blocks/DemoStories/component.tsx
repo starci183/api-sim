@@ -1,14 +1,4 @@
-import {
-    Button,
-    Cluster,
-    Grid,
-    Section,
-    Stack,
-    Stepper,
-    SurfaceCard,
-    Tabs,
-    Text,
-} from "@starci/grammar/common"
+import { Button, Cluster, Grid, Section, Stack, Stepper, SurfaceCard, Tabs, Text } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { Icon } from "@/components/leaves/Icon"

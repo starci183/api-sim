@@ -7,12 +7,10 @@ parts:
     title: Deletion confirmation
     actions: [Delete, Keep]
     component: AlertDialog
-    pick: "dialog-drawer.choose.role:confirm"
   last:
     title: Why the only store stays, with the delete button off
     actions: [Keep]
     component: AlertDialog
-    pick: "dialog-drawer.choose.role:confirm"
 shapes:
   question:
     title: One of several stores

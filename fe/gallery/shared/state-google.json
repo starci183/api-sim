@@ -1,23 +1,14 @@
 {
   "id": "google",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Google",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "cover",
-      "kind",
-      "description",
-      "phone",
-      "address"
-    ],
+    "shows": ["logo", "cover", "kind", "description", "phone", "address"],
     "fields": []
   },
   "origin": "http://127.0.0.1:59653",
@@ -152,16 +143,8 @@
           {
             "title": "Visits",
             "rows": [
-              [
-                "Date",
-                "Client",
-                "Service"
-              ],
-              [
-                "2027-01-01",
-                "Tran Van Binh",
-                "Advice at the shop"
-              ]
+              ["Date", "Client", "Service"],
+              ["2027-01-01", "Tran Van Binh", "Advice at the shop"]
             ],
             "appRows": []
           }

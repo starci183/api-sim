@@ -1,12 +1,12 @@
 {
-    "shared": {
-        "path": "/sepay",
-        "now": "2026-12-31T03:20:00.000Z"
-    },
-    "page": {},
-    "unreachable": {
-        "mock": {
-            "GET /_sim/state/sepay": { "$status": 500 }
-        }
+  "shared": {
+    "path": "/sepay",
+    "now": "2026-12-31T03:20:00.000Z"
+  },
+  "page": {},
+  "unreachable": {
+    "mock": {
+      "GET /_sim/state/sepay": { "$status": 500 }
     }
+  }
 }

@@ -10,12 +10,7 @@
               "id": "yeu-cau-mau",
               "redirectUri": "https://shop.example.test/oauth/callback",
               "clientId": "sim_meta_1001",
-              "scopes": [
-                "pages_show_list",
-                "pages_messaging",
-                "pages_manage_posts",
-                "instagram_basic"
-              ]
+              "scopes": ["pages_show_list", "pages_messaging", "pages_manage_posts", "instagram_basic"]
             }
           ]
         ],

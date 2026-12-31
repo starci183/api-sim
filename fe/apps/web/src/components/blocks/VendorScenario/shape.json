@@ -35,14 +35,8 @@
     "path": "/sepay/preview",
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "mode.mode",
-          "duplicate"
-        ],
-        [
-          "mode.remaining",
-          1
-        ]
+        ["mode.mode", "duplicate"],
+        ["mode.remaining", 1]
       ]
     },
     "storage": {
@@ -58,14 +52,8 @@
     "path": "/sepay/preview",
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "mode.mode",
-          "error"
-        ],
-        [
-          "mode.remaining",
-          1
-        ]
+        ["mode.mode", "error"],
+        ["mode.remaining", 1]
       ]
     },
     "storage": {

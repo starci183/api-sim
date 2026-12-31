@@ -8,7 +8,6 @@ parts:
     shows: One button an act, each beside the name of who does it
     actions: [Perform an act]
     component: Button
-    pick: button.choose.role:text
     why: The vendor's app has no button for what another person does, so it stands beside the app under a titled group
 shapes:
   open:

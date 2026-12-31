@@ -1,6 +1,6 @@
 # api-sim illustration
 
-How the pictures of api-sim look and why (contexts/media/brand/base-or-shot.yaml). What the drawing tool reads is [illustration.yaml](illustration.yaml); this page
+How the pictures of api-sim look and why. What the drawing tool reads is [illustration.yaml](illustration.yaml); this page
 says what a field cannot, and copies none of them.
 
 ## Why it looks like this

@@ -9,7 +9,6 @@ parts:
     place: open
     actions: [Continue with Google, Create account, Sign in]
     component: SurfaceCard
-    pick: "card.choose.role:sign-in"
     why: Only email and password are required so one card holds the whole page
 shapes:
   signed-out:

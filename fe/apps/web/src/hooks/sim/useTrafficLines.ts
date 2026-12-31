@@ -14,7 +14,7 @@ import type {
     TrafficRow,
 } from "@/modules/types"
 import { factsOf } from "@/modules/webhook-text"
-import { isSample } from "./useCallNames"
+import { isSample } from "./sim.shared"
 import { useLogDetail } from "./useLogDetail"
 import { useLogWords, type LogWords } from "./useLogWords"
 import type { LoggedCall } from "./useSimulationLog"

@@ -7,26 +7,21 @@ parts:
     title: Action
     actions: [Choose action]
     component: RadioGroup
-    pick: "select.choose.role:words"
   person:
     title: Current identity
     actions: [Switch]
     component: DropdownMenu
-    pick: "menu.choose.anchor:trigger"
   fields:
     title: Action fields
     component: Form
-    pick: "entry-frame.choose.role:ordinary"
   send:
     title: Button named after the action
     actions: [Perform selected action]
     component: Button
-    pick: "button.choose.role:text"
   outcome:
     title: Outcome when no webhook is available
     actions: [Open your app, Open settings]
     component: Alert
-    pick: "toast-alert.choose.owner:wrong"
 shapes:
   single:
     title: Vendor with one action

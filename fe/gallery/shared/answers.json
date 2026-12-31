@@ -110,9 +110,7 @@
   "GET /_sim/state/ezcloud": {
     "id": "ezcloud",
     "shop": "tiem-mau",
-    "accounts": [
-      ""
-    ],
+    "accounts": [""],
     "account": "",
     "title": "ezCloud",
     "hasApi": false,
@@ -155,9 +153,7 @@
   "GET /_sim/state/ipos": {
     "id": "ipos",
     "shop": "tiem-mau",
-    "accounts": [
-      ""
-    ],
+    "accounts": [""],
     "account": "",
     "title": "iPOS.vn",
     "hasApi": false,

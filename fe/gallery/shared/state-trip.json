@@ -1,9 +1,7 @@
 {
   "id": "trip",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Trip.com",
   "hasApi": true,
@@ -70,11 +68,7 @@
     {
       "key": "callbackAuth",
       "kind": "choice",
-      "choices": [
-        "code",
-        "basic",
-        "none"
-      ],
+      "choices": ["code", "basic", "none"],
       "initial": "code"
     },
     {

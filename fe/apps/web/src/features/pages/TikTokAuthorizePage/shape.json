@@ -10,11 +10,7 @@
               "id": "yeu-cau-mau",
               "redirectUri": "https://shop.example.test/oauth/callback",
               "clientKey": "sim_ck_1001",
-              "scopes": [
-                "user.info.basic",
-                "video.list",
-                "video.publish"
-              ]
+              "scopes": ["user.info.basic", "video.list", "video.publish"]
             }
           ]
         ]

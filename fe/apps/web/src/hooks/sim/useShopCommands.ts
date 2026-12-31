@@ -13,7 +13,11 @@ export interface ShopCommands {
     /** Makes a shop and shows it. */
     readonly create: (name: string) => Promise<boolean>
     /** A failure is also handed to `refused`, for a form that says it at its field. */
-    readonly change: (id: string, change: ShopChange, refused?: (problem: SimulationProblem) => void) => Promise<boolean>
+    readonly change: (
+        id: string,
+        change: ShopChange,
+        refused?: (problem: SimulationProblem) => void,
+    ) => Promise<boolean>
     readonly remove: (id: string) => Promise<boolean>
     readonly isPending: boolean
 }

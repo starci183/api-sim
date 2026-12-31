@@ -7,13 +7,11 @@ parts:
     title: Logo and vendor name
     place: open
     component: PaneHeader
-    pick: "page-header.choose.head:page"
     why: The vendor name identifies this single-purpose page
   keys:
     title: API ID and key
     place: open
     component: Form
-    pick: "entry-frame.choose.role:ordinary"
     why: The only task on this page
 shapes:
   keys:
@@ -31,13 +29,11 @@ views:
         title: Logo and vendor name
         place: open
         component: PaneHeader
-        pick: "page-header.choose.head:page"
         why: The vendor name identifies this single-purpose page
       keys:
         title: API ID and key
         place: open
         component: Form
-        pick: "entry-frame.choose.role:ordinary"
         why: The only task on this page
     shapes:
       keys:
