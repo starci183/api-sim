@@ -21,6 +21,7 @@ export const sampleAnswer = (input: unknown, context: TelegramContext): Simulati
     if (chat.botStatus !== "member")
         throw telegramInvalid("The bot is not in this chat now.", TelegramErrorCode.BotAway)
     const message = addMessage(context, chat, { profileId: null, text })
+    message.isSample = true
     message.buttons = placedButtons(
         message.id,
         buttons.map((label, row) => ({

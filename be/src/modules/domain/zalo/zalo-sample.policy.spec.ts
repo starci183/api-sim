@@ -29,7 +29,7 @@ describe("the sample answer at Zalo", () => {
         const { deliveryIds, result } = await sim.act("sample-answer", { profileId: "p-an", text: "Hello" })
 
         expect(deliveryIds).toEqual([])
-        expect(result).toMatchObject({ from: "oa", kind: "text", text: "Hello" })
+        expect(result).toMatchObject({ from: "oa", kind: "text", text: "Hello", isSample: true })
         expect(sim.received).toEqual([])
         await sim.close()
     })

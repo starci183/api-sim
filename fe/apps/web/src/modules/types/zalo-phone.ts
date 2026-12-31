@@ -31,12 +31,18 @@ export interface ZaloTalkMessage {
     /** It reaches from side to side and has no round picture beside it. */
     readonly isWide: boolean
     readonly time: string
+    /** The line of the day it begins; null while the day stays the same. */
+    readonly day: string | null
+    /** The simulator wrote it in the place of an app. */
+    readonly isSample: boolean
     /** It came while the reader looked, so it moves in once. */
     readonly isNew: boolean
 }
 
 /** The words a message is drawn with. */
 export interface ZaloMessageWords {
+    /** Under a message the simulator wrote in the place of an app. */
+    readonly sample: string
     readonly react: string
     readonly picture: string
     readonly sticker: string

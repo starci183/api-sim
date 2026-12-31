@@ -96,6 +96,8 @@ export interface TelegramMessage {
     readonly service: "bot-added" | "bot-removed" | null
     /** False when privacy mode or the bot's absence kept it from the bot. */
     readonly isSeen: boolean
+    /** True for what the simulator wrote in the place of an app; the phone says so under it. */
+    isSample?: boolean
 }
 
 /** The buttons in place of the keyboard of the phone. */

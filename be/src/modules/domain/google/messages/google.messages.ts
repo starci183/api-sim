@@ -26,7 +26,7 @@ const SEED = {
     "seed.reviewCrack": "Chiếc ly mình mua bị nứt ở quai, nhắn tiệm chưa thấy trả lời.",
     "seed.customerKhanh": "Hoàng Gia Khánh",
     "seed.customerLan": "Đỗ Mai Lan",
-    "example.sample": "Tiệm cảm ơn bạn nhiều!",
+    "example.sample": "Cảm ơn bạn nhiều ạ!",
     "example.review": "Nhân viên quên món mình đặt, phải chờ thêm nửa tiếng.",
     "example.summary": "Tư vấn khách hàng",
     "example.cell": "Khách mới",

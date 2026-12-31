@@ -18,10 +18,18 @@ export interface ScenarioPlace {
     readonly actions: object
 }
 
+/** What a shop of a story trades in: the people of a hotel or of a car dealer do not talk about shirts. */
+export type ShopTrade = "goods" | "hotel" | "dealer"
+
+/** What a person writes in a story: the same words at every shop, or one wording for each trade. */
+export type ScenarioSpeech = string | Readonly<Record<ShopTrade, string>>
+
 /** What a step reads when its turn comes. */
 export interface ScenarioMoment<State> {
     /** The id of the person who plays the customer. */
     readonly customer: string
+    /** What the shop of the run trades in. */
+    readonly trade: ShopTrade
     /** The data of the vendor of this step at the shop of the run, as it is now. */
     readonly state: State
     /** The simulated ISO instant at which the last thing was done; what the app did after it is an answer to it. */

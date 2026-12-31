@@ -11,6 +11,7 @@ import {
     type ControlActionService,
     type ControlSetupService,
 } from "@modules/platform/simulation"
+import type { SimulationShop } from "@modules/platform/simulation-vendor"
 import { ScenariosError, ScenariosErrorCode } from "./errors/scenarios.error"
 import { SCENARIO_BOOKS } from "./scenario-books.decorators"
 import { ScenarioPlayerService } from "./scenario-player.service"
@@ -61,6 +62,7 @@ const build = async (book: Partial<ScenarioBook> = {}) => {
     const data = mock<SimulationStoreService>()
     data.connection.mockReturnValue("tiem-mau")
     data.vendor.mockReturnValue(record)
+    data.shop.mockReturnValue(mock<SimulationShop>({ places: {} }))
     const moduleRef = await Test.createTestingModule({
         providers: [
             ScenarioPlayerService,

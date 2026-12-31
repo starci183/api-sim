@@ -67,6 +67,8 @@ shapes:
     has: [run, speed, groups]
     at: /preview
     loading: true
+    covers:
+      - "In a tab opened for one shop, only the scenarios of its trade"
   unread:
     title: List not readable
     has: [unread]

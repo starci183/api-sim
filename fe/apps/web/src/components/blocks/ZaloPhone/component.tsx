@@ -9,6 +9,7 @@ import { ZaloDetailsForm } from "@/components/composites/ZaloDetailsForm"
 import { ZaloMessage } from "@/components/composites/ZaloMessage"
 import { ZaloTray } from "@/components/composites/ZaloTray"
 import { IosPhone } from "@/components/frames/IosPhone"
+import { PhoneDayBadge } from "@/components/leaves/PhoneDayBadge"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
 import { PhoneGlyph } from "@/components/branches/PhoneGlyph"
 import type {
@@ -146,40 +147,43 @@ const Thread = ({ props, on }: ZaloPhoneBaseProps): ReactElement => {
                     </div>
                 )}
                 {props.groups.map((group) => (
-                    <div key={group[0]?.id} className={ZALO_PHONE.group} data-side={group[0]?.side}>
-                        {group[0]?.side === "account" && !group[0].isWide ? (
-                            <span className={ZALO_PHONE.avatar}>
-                                <PhoneFace
-                                    initials={props.initials}
-                                    picture={props.picture ?? null}
-                                    size={24}
-                                    isRinged
-                                />
-                            </span>
-                        ) : null}
-                        {group.map((message, index) =>
-                            CARDS.has(message.kind) ? (
-                                <ZaloCard
-                                    key={message.id}
-                                    message={message}
-                                    words={props.messageWords}
-                                    initials={props.initials}
-                                    picture={props.picture}
-                                    onShare={on.share}
-                                />
-                            ) : (
-                                <ZaloMessage
-                                    key={message.id}
-                                    message={message}
-                                    words={props.messageWords}
-                                    personInitials={props.personInitials}
-                                    isLast={index === group.length - 1}
-                                    hasHeart={message.id === lastAnswer}
-                                    onPress={on.press}
-                                />
-                            ),
-                        )}
-                    </div>
+                    <Fragment key={group[0]?.id} reason="external: Zalo">
+                        <PhoneDayBadge day={group[0]?.day} />
+                        <div className={ZALO_PHONE.group} data-side={group[0]?.side}>
+                            {group[0]?.side === "account" && !group[0].isWide ? (
+                                <span className={ZALO_PHONE.avatar}>
+                                    <PhoneFace
+                                        initials={props.initials}
+                                        picture={props.picture ?? null}
+                                        size={24}
+                                        isRinged
+                                    />
+                                </span>
+                            ) : null}
+                            {group.map((message, index) =>
+                                CARDS.has(message.kind) ? (
+                                    <ZaloCard
+                                        key={message.id}
+                                        message={message}
+                                        words={props.messageWords}
+                                        initials={props.initials}
+                                        picture={props.picture}
+                                        onShare={on.share}
+                                    />
+                                ) : (
+                                    <ZaloMessage
+                                        key={message.id}
+                                        message={message}
+                                        words={props.messageWords}
+                                        personInitials={props.personInitials}
+                                        isLast={index === group.length - 1}
+                                        hasHeart={message.id === lastAnswer}
+                                        onPress={on.press}
+                                    />
+                                ),
+                            )}
+                        </div>
+                    </Fragment>
                 ))}
             </div>
         </div>

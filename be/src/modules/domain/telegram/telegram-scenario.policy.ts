@@ -1,4 +1,11 @@
-import type { ScenarioConnection, ScenarioMoment, ScenarioStepAt, ScenarioWords } from "@modules/domain/scenarios"
+import {
+    spoken,
+    type ScenarioConnection,
+    type ScenarioMoment,
+    type ScenarioStepAt,
+    type ScenarioWords,
+    type ScenarioSpeech,
+} from "@modules/domain/scenarios"
 import type { TelegramPlace } from "./telegram-scenario.contracts"
 import type { TelegramButton, TelegramMessage, TelegramStore } from "./telegram.contracts"
 
@@ -17,10 +24,10 @@ export const telegramStarts = (title: ScenarioWords): Step => ({
 })
 
 /** The customer writes to the bot in private. */
-export const telegramSays = (title: ScenarioWords, text: string): Step => ({
+export const telegramSays = (title: ScenarioWords, text: ScenarioSpeech): Step => ({
     do: "messages",
     title,
-    input: ({ customer }) => ({ profileId: customer, text }),
+    input: ({ customer, trade }) => ({ profileId: customer, text: spoken(text, trade) }),
 })
 
 /** The customer blocks the bot, or unblocks it. */
@@ -54,14 +61,25 @@ const buttonOf = (moment: Moment): TelegramButton | undefined =>
         ?.buttons.find(({ kind }) => kind === "callback")
 
 /** The bot writes to the customer; without an app these words, over these buttons, are shown as a sample. */
-export const telegramReplies = (title: ScenarioWords, sample: string, buttons: ReadonlyArray<string> = []): Step => ({
+export const telegramReplies = (
+    title: ScenarioWords,
+    sample: ScenarioSpeech,
+    buttons: ReadonlyArray<ScenarioSpeech> = [],
+): Step => ({
     expect: "call",
     what: (moment) =>
         sentTo(moment).some((sent) => sent.at >= moment.since && (buttons.length === 0 || sent.buttons.length > 0)),
     heard: (moment) => sentTo(moment).findLast(({ at }) => at >= moment.since)?.text ?? "",
     withinMs: APP_WRITES_MS,
     title,
-    sample: { do: "sample-answer", input: ({ customer }) => ({ profileId: customer, text: sample, buttons }) },
+    sample: {
+        do: "sample-answer",
+        input: ({ customer, trade }) => ({
+            profileId: customer,
+            text: spoken(sample, trade),
+            buttons: buttons.map((button) => spoken(button, trade)),
+        }),
+    },
 })
 
 /** The customer presses the first button of the newest message with buttons. */
@@ -75,7 +93,7 @@ export const telegramPresses = (title: ScenarioWords): Step => ({
 })
 
 /** The app answers the press, which stops the button from spinning. */
-export const telegramAnswersPress = (title: ScenarioWords, sample: string): Step => ({
+export const telegramAnswersPress = (title: ScenarioWords, sample: ScenarioSpeech): Step => ({
     expect: "call",
     what: ({ state, customer, since }) =>
         state.bots
@@ -83,7 +101,10 @@ export const telegramAnswersPress = (title: ScenarioWords, sample: string): Step
             .some(({ profileId, at, answeredAt }) => profileId === customer && at >= since && answeredAt !== null),
     withinMs: APP_WRITES_MS,
     title,
-    sample: { do: "sample-answer", input: ({ customer }) => ({ profileId: customer, text: sample }) },
+    sample: {
+        do: "sample-answer",
+        input: ({ customer, trade }) => ({ profileId: customer, text: spoken(sample, trade) }),
+    },
 })
 
 /** An app that asks with `getUpdates` needs no webhook address. */

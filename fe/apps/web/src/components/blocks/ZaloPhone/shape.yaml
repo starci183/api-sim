@@ -36,6 +36,8 @@ shapes:
         "message with buttons, call button inactive",
         "information request pending, being edited or submitted",
         new message slides in once,
+        a badge of the day over the first message of each day,
+        an answer the simulator wrote says it is a sample,
       ]
 considered: []
 review: null

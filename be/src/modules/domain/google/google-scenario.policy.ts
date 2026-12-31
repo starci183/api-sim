@@ -1,4 +1,11 @@
-import type { ScenarioConnection, ScenarioMoment, ScenarioStepAt, ScenarioWords } from "@modules/domain/scenarios"
+import {
+    spoken,
+    type ScenarioConnection,
+    type ScenarioMoment,
+    type ScenarioStepAt,
+    type ScenarioWords,
+    type ScenarioSpeech,
+} from "@modules/domain/scenarios"
 import { hasReviewsApp } from "./google-sample.policy"
 import type { GooglePlace } from "./google-scenario.contracts"
 import type { GoogleReview, GoogleState } from "./google.contracts"
@@ -15,36 +22,38 @@ const reviewOf = ({ state, customer }: Moment): GoogleReview | undefined =>
     state.locations[0]?.reviews.find(({ profileId }) => profileId === customer)
 
 /** The customer leaves this review. One they left when the story played before goes first: the app sees a new one each time. */
-export const googleReviews = (title: ScenarioWords, stars: number, comment: string): Step => ({
+export const googleReviews = (title: ScenarioWords, stars: number, comment: ScenarioSpeech): Step => ({
     do: "reviews",
     title,
-    input: ({ state, customer }) => {
+    input: ({ state, customer, trade }) => {
         const [location] = state.locations
-        return location ? { locationId: location.id, profileId: customer, stars, comment, isNew: true } : null
+        const said = spoken(comment, trade)
+        return location ? { locationId: location.id, profileId: customer, stars, comment: said, isNew: true } : null
     },
 })
 
 /** The customer turns the review they left into this one. */
-export const googleReviewChanges = (title: ScenarioWords, stars: number, comment: string): Step => ({
+export const googleReviewChanges = (title: ScenarioWords, stars: number, comment: ScenarioSpeech): Step => ({
     do: "reviews",
     title,
-    input: ({ state, customer }) => {
+    input: ({ state, customer, trade }) => {
         const [location] = state.locations
-        return location ? { locationId: location.id, profileId: customer, stars, comment } : null
+        const said = spoken(comment, trade)
+        return location ? { locationId: location.id, profileId: customer, stars, comment: said } : null
     },
 })
 
 /** The app replies to the review; without an app these words are shown as a sample. */
-export const googleReplies = (title: ScenarioWords, sample: string): Step => ({
+export const googleReplies = (title: ScenarioWords, sample: ScenarioSpeech): Step => ({
     expect: "call",
     what: (moment) => (reviewOf(moment)?.reply?.updated ?? "") >= moment.since,
     withinMs: APP_READS_MS,
     title,
     sample: {
         do: "sample-answer",
-        input: ({ state, customer }) => {
+        input: ({ state, customer, trade }) => {
             const [location] = state.locations
-            return location ? { locationId: location.id, profileId: customer, text: sample } : null
+            return location ? { locationId: location.id, profileId: customer, text: spoken(sample, trade) } : null
         },
     },
 })

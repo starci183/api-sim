@@ -5,7 +5,7 @@ const SEED: Readonly<Record<string, string>> = {
     "seed.oaName": "Tiệm Mẫu",
     "seed.customerHello": "Cho mình hỏi lịch hẹn ngày mai còn chỗ không?",
     "example.message": "Shop còn hàng không?",
-    "example.sample": "Dạ còn ạ.",
+    "example.sample": "Dạ, bên em nhận được tin rồi ạ.",
     "example.name": "Nguyễn Thị An",
     "example.address": "12 Đường Số 3",
     "example.ward": "Phường Tân Thuận",

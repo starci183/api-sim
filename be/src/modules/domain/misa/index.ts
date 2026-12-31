@@ -1,4 +1,6 @@
 export { MISA_ERROR_KINDS } from "./errors/misa.error"
 export { MISA_MESSAGES } from "./messages/misa.messages"
 export { MISA_VENDOR } from "./misa-vendor.policy"
+export { misaAppSends, misaBooks, misaCallsBack } from "./misa-scenario.policy"
+export type { MisaPlace } from "./misa-scenario.contracts"
 export { MISA_SCENARIOS } from "./misa-scenario.templates"

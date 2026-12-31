@@ -779,3 +779,16 @@
         letter-spacing: normal;
     }
 }
+
+/* The simulator's own answer says so, small and quiet. */
+.telegram-phone__sample {
+    display: block;
+    color: #fff;
+    font-size: 11px;
+    line-height: 14px;
+    width: fit-content;
+    margin-top: 2px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--telegram-phone-veil);
+}

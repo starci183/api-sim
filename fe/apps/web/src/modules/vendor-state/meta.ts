@@ -17,6 +17,7 @@ const STATE = z.object({
                     text: z.string().nullable(),
                     attachments: z.array(attachment),
                     at: z.string(),
+                    isSample: z.boolean().optional(),
                     quickReplies: z.array(z.object({ title: z.string(), payload: z.string() })).optional(),
                 }),
             ),

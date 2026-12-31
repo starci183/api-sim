@@ -27,6 +27,7 @@ const inChat = (context: SimulationContext<MetaState>, input: MetaSampleInput): 
         readAt: null,
         commentId: null,
         deliveryId: null,
+        isSample: true,
     }
     conversationOf(context, page, platform, profileId).messages.push(message)
     return message

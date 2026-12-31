@@ -18,7 +18,7 @@ parts:
     pick: list-table.choose.role:list
     why: On Facebook the owner can be played too
   bank:
-    title: "\"Bank of An\" and one field that holds the chosen bank"
+    title: '"Bank of An" and one field that holds the chosen bank'
     actions:
       - Choose a bank
     component: Select
@@ -56,6 +56,7 @@ shapes:
     covers:
       - "Loading: discs are bones"
       - "A send under way: the quick sends wait"
+      - "The quick lines follow the trade of the shop: fashion, hotel, car dealer"
   no-bank:
     title: A vendor that asks no bank
     has: [people, quick, other]

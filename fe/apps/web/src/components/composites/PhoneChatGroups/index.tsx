@@ -16,34 +16,40 @@ export const PhoneChatGroups = (props: PhoneChatGroupsProps): ReactElement => {
     const classes = PHONE_CHAT_GROUP[props.app]
     return (
         <Fragment reason="external: the simulated vendor's app">
-            <div className={classes.when}>{props.talk.startedAt}</div>
+            {props.talk.groups.length === 0 ? <div className={classes.when}>{props.talk.startedAt}</div> : null}
             {props.talk.groups.map((group) => (
-                <div key={group[0]?.id} className={classes.group} data-side={group[0]?.side}>
-                    {group[0]?.side === "page" ? (
-                        <span className={classes.avatar}>
-                            <PhoneFace initials={props.talk.initials} picture={props.talk.logo} size={28} />
-                        </span>
-                    ) : null}
-                    {group.map((message) => (
-                        <Fragment key={message.id} reason="external: the simulated vendor's app">
-                            {message.picture === null ? null : (
-                                <PhonePicture
-                                    src={message.picture}
-                                    width={PICTURE[props.app].width}
-                                    height={PICTURE[props.app].height}
-                                    label={props.talk.words.photo}
-                                    shape={props.app}
-                                    isNew={message.isNew}
-                                />
-                            )}
-                            {message.text === null ? null : (
-                                <div className={classes.bubble} data-enter={message.isNew}>
-                                    <span className={classes.words}>{message.text}</span>
-                                </div>
-                            )}
-                        </Fragment>
-                    ))}
-                </div>
+                <Fragment key={group[0]?.id} reason="external: the simulated vendor's app">
+                    {group[0]?.day ? <div className={classes.when}>{group[0].day}</div> : null}
+                    <div className={classes.group} data-side={group[0]?.side}>
+                        {group[0]?.side === "page" ? (
+                            <span className={classes.avatar}>
+                                <PhoneFace initials={props.talk.initials} picture={props.talk.logo} size={28} />
+                            </span>
+                        ) : null}
+                        {group.map((message) => (
+                            <Fragment key={message.id} reason="external: the simulated vendor's app">
+                                {message.picture === null ? null : (
+                                    <PhonePicture
+                                        src={message.picture}
+                                        width={PICTURE[props.app].width}
+                                        height={PICTURE[props.app].height}
+                                        label={props.talk.words.photo}
+                                        shape={props.app}
+                                        isNew={message.isNew}
+                                    />
+                                )}
+                                {message.text === null ? null : (
+                                    <div className={classes.bubble} data-enter={message.isNew}>
+                                        <span className={classes.words}>{message.text}</span>
+                                    </div>
+                                )}
+                                {message.isSample ? (
+                                    <span className={classes.sample}>{props.talk.words.sample}</span>
+                                ) : null}
+                            </Fragment>
+                        ))}
+                    </div>
+                </Fragment>
             ))}
         </Fragment>
     )

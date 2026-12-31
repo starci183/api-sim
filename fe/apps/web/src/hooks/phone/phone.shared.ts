@@ -6,7 +6,8 @@ export const groupsBySide = <Message extends SidedMessage>(
 ): ReadonlyArray<ReadonlyArray<Message>> =>
     messages.reduce<ReadonlyArray<ReadonlyArray<Message>>>((groups, message) => {
         const last = groups.at(-1)
-        const isTogether = last?.[0]?.side === message.side && last[0].isWide !== true && message.isWide !== true
+        const isTogether =
+            !message.day && last?.[0]?.side === message.side && last[0].isWide !== true && message.isWide !== true
         return isTogether ? [...groups.slice(0, -1), [...last, message]] : [...groups, [message]]
     }, [])
 

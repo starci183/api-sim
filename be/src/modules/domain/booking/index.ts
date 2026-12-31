@@ -1,4 +1,6 @@
 export { BOOKING_ERROR_KINDS } from "./errors/booking.error"
 export { BOOKING_MESSAGES } from "./messages/booking.messages"
 export { BOOKING_VENDOR } from "./booking-vendor.policy"
+export { bookingAcknowledges, bookingBooks } from "./booking-scenario.policy"
+export type { BookingPlace } from "./booking-scenario.contracts"
 export { BOOKING_SCENARIOS } from "./booking-scenario.templates"

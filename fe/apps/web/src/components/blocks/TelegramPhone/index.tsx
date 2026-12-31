@@ -15,6 +15,7 @@ type TelegramPhoneProps = { readonly isLive?: boolean }
 
 /** The private chat with the shop's Telegram bot. */
 export const TelegramPhone = (props: TelegramPhoneProps): ReactElement | null => {
+    const sampleWord = useTranslations("phones")
     const t = useTranslations("phones.telegram")
     const account = useVendorAccount("telegram")
     const talk = useTelegramTalk(props.isLive === true)
@@ -54,6 +55,7 @@ export const TelegramPhone = (props: TelegramPhoneProps): ReactElement | null =>
                     board: t("board"),
                     close: t("close"),
                     picture: t("photo"),
+                    sample: sampleWord("sample"),
                     keys: t("keys"),
                     edited: t("edited"),
                     taken: t("taken"),

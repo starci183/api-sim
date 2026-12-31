@@ -18,6 +18,8 @@ import "./instagram-phone.fragment.css"
 
 /** The fixed words of the chat. */
 export interface InstagramWords {
+    /** Under a message the simulator wrote in the place of an app. */
+    readonly sample: string
     readonly back: string
     readonly call: string
     readonly video: string

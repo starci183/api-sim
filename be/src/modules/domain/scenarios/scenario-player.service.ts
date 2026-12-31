@@ -17,6 +17,7 @@ import {
     unconnectedStep,
     type ScenarioJudgement,
 } from "./scenario-outcome.policy"
+import { tradeOf } from "./scenario-trade.policy"
 import { vendorOfStep } from "./scenario-view.mapper"
 import type {
     KeptRun,
@@ -123,7 +124,11 @@ export class ScenarioPlayerService {
     }
 
     private moment(run: KeptRun, vendor: string): ScenarioMoment<unknown> {
-        return { customer: run.profile, since: run.since, heard: run.heard, state: this.record(vendor, run.shop).state }
+        // every account of a shop says the same trade, or none
+        const places = Object.values(this.data.shop(run.shop).places)
+        const kind = places.map((place) => place.kind ?? "").find((said) => said !== "") ?? ""
+        const { state } = this.record(vendor, run.shop)
+        return { customer: run.profile, trade: tradeOf(kind), since: run.since, heard: run.heard, state }
     }
 
     /** Whether an app is there; once it was seen in a run it stays so. */

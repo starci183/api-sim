@@ -53,6 +53,8 @@ A story plays to its end even when your app fails. A sample answer carries the b
 |  | `tiktok-revoked` | The account owner removes the app |
 | Across vendors | `across-zalo-order` | From a question on Zalo to praise on Google |
 |  | `across-facebook-order` | From a Facebook comment to praise on Google |
+|  | `across-hotel-stay` | Hotel: a booking, a deposit and its voucher |
+|  | `across-car-deposit` | Car dealer: a price, a lead and a deposit |
 
 ## Good to know
 

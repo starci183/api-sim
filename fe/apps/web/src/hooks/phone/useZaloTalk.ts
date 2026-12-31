@@ -2,13 +2,14 @@
 
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { usePhoneWorld, useVendorAccount } from "@/hooks/sim"
+import { usePhoneWorld, useSimulatedNow, useVendorAccount } from "@/hooks/sim"
 import type { SimulationActionBody, ZaloTalkButton, ZaloTalkMessage } from "@/modules/types"
 import { zaloChatOf } from "@/modules/vendor-state"
 import { useArrivals } from "./useArrivals"
 import { type PictureSize, usePictureSizes } from "./usePictureSizes"
 import { useSampleTalk } from "./useSampleTalk"
 import { useZaloSeen } from "./useZaloSeen"
+import { useChatDays } from "./useChatDays"
 
 /** The stickers api-sim has; each is served at the address of the vendor. */
 const STICKERS = ["smile", "thanks", "ok"] as const
@@ -90,14 +91,17 @@ const useSampleZaloTalk = (): ZaloTalk => {
     // the greeting names the shop the phone is headed by
     const shop = useVendorAccount("zalo").name
     const now = talk.clock("13:20")
+    const { today } = useChatDays()
     return {
         isDown: false,
         person: t("person"),
         phone: "",
         isFollowing,
         messages: [
-            ...LINES.map((line) => ({
+            ...LINES.map((line, index) => ({
                 ...PLAIN,
+                day: index === 0 ? today : null,
+                isSample: false,
                 ...line,
                 text: t(`zalo.lines.${line.id}`, { shop }),
                 time: talk.clock(line.time),
@@ -108,6 +112,8 @@ const useSampleZaloTalk = (): ZaloTalk => {
                 id: `mine-${index}`,
                 side: "person" as const,
                 text,
+                day: null,
+                isSample: false,
                 time: now,
                 isNew: true,
             })),
@@ -130,6 +136,8 @@ export const useZaloTalk = (isLive: boolean): ZaloTalk => {
     const sample = useSampleZaloTalk()
     const world = usePhoneWorld("zalo", isLive)
     const chat = zaloChatOf(world.state, world.personId)
+    const clock = useSimulatedNow(isLive)
+    const { mark } = useChatDays()
     const arrivals = useArrivals(
         `${world.shop}:${world.personId}`,
         world.state === undefined || world.personId === "" ? undefined : chat.messages.map((message) => message.id),
@@ -147,7 +155,9 @@ export const useZaloTalk = (isLive: boolean): ZaloTalk => {
         person: world.person,
         phone: world.phone,
         isFollowing: chat.isFollowing,
-        messages: chat.messages.map((message) => ({
+        messages: mark(chat.messages, clock).map((message) => ({
+            day: message.day,
+            isSample: message.isSample,
             id: message.id,
             side: message.from === "oa" ? "account" : "person",
             kind: message.kind,

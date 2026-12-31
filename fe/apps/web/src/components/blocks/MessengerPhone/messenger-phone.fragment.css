@@ -468,3 +468,17 @@
         animation: none;
     }
 }
+
+/* The simulator's own answer says so, small and quiet. */
+.messenger-phone__sample {
+    display: block;
+    color: #8a8d91;
+    font-size: 11px;
+    line-height: 14px;
+    margin: 0 0 2px 4px;
+}
+
+/* The face stays beside the last bubble, not beside the mark under it. */
+.messenger-phone__group:has(> .messenger-phone__sample:last-child) > .messenger-phone__avatar {
+    bottom: 16px;
+}

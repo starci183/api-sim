@@ -14,6 +14,7 @@ type InstagramPhoneProps = { readonly isLive?: boolean }
 
 /** The direct messages with the shop's Instagram account. */
 export const InstagramPhone = (props: InstagramPhoneProps): ReactElement | null => {
+    const sampleWord = useTranslations("phones")
     const t = useTranslations("phones.instagram")
     const format = useFormatter()
     const account = useVendorAccount("meta")
@@ -48,6 +49,7 @@ export const InstagramPhone = (props: InstagramPhoneProps): ReactElement | null 
                     camera: t("camera"),
                     record: t("record"),
                     picture: t("picture"),
+                    sample: sampleWord("sample"),
                     emoji: t("emoji"),
                     placeholder: t("placeholder"),
                     send: t("send"),

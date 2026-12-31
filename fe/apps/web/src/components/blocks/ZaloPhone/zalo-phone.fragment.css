@@ -685,3 +685,12 @@
         letter-spacing: normal;
     }
 }
+
+/* The simulator's own answer says so, small and quiet. */
+.zalo-phone__sample {
+    display: block;
+    color: #767d84;
+    font-size: 11px;
+    line-height: 14px;
+    margin-top: 2px;
+}

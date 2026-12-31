@@ -74,6 +74,8 @@ export interface ZaloMessage {
     readonly at: string
     /** ISO 8601 UTC time the customer saw it; null until then. */
     seenAt: string | null
+    /** True for what the simulator wrote in the place of an app; the phone says so under it. */
+    readonly isSample?: boolean
     /** Webhook that reported it; null when none was queued. */
     readonly deliveryId: string | null
 }

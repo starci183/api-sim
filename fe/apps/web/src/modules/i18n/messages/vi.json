@@ -3585,6 +3585,18 @@
       "traveloka": {
         "book": "Khách đặt phòng",
         "look": "Khách xem phòng"
+      },
+      "trade": {
+        "hotel": {
+          "size": "Tối nay còn phòng không ạ?",
+          "hours": "Mấy giờ được nhận phòng ạ?",
+          "price": "Giá phòng một đêm bao nhiêu ạ?"
+        },
+        "dealer": {
+          "size": "Cho mình đăng ký lái thử được không ạ?",
+          "hours": "Xe này giá lăn bánh bao nhiêu ạ?",
+          "price": "Mua trả góp qua ngân hàng được không ạ?"
+        }
       }
     },
     "calls": {
@@ -6593,7 +6605,12 @@
       "back": "Quay lại",
       "next": "Video tiếp theo",
       "followed": "Đang follow"
-    }
+    },
+    "day": {
+      "today": "Hôm nay",
+      "yesterday": "Hôm qua"
+    },
+    "sample": "Trả lời mẫu"
   },
   "preview": {
     "title": "Preview",

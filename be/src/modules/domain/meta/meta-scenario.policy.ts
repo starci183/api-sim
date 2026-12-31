@@ -1,4 +1,10 @@
-import type { ScenarioMoment, ScenarioStepAt, ScenarioWords } from "@modules/domain/scenarios"
+import {
+    spoken,
+    type ScenarioMoment,
+    type ScenarioStepAt,
+    type ScenarioWords,
+    type ScenarioSpeech,
+} from "@modules/domain/scenarios"
 import type { MetaPlace } from "./meta-scenario.contracts"
 import type { MetaComment, MetaPlatform, MetaState } from "./meta.contracts"
 
@@ -23,32 +29,32 @@ const commentOf = (moment: Moment): MetaComment | undefined =>
         ?.comments.findLast(({ profileId }) => profileId === moment.customer)
 
 /** The customer writes to the shop. */
-export const metaSays = (title: ScenarioWords, platform: MetaPlatform, text: string): Step => ({
+export const metaSays = (title: ScenarioWords, platform: MetaPlatform, text: ScenarioSpeech): Step => ({
     do: "messages",
     screen: platform,
     title,
-    input: ({ customer }) => ({ profileId: customer, platform, text }),
+    input: ({ customer, trade }) => ({ profileId: customer, platform, text: spoken(text, trade) }),
 })
 
 /** The customer comments under the newest post. */
-export const metaComments = (title: ScenarioWords, message: string): Step => ({
+export const metaComments = (title: ScenarioWords, message: ScenarioSpeech): Step => ({
     do: "comments",
     screen: PAGE_SCREEN,
     title,
     input: (moment) => {
         const postId = postOf(moment)
-        return postId === null ? null : { profileId: moment.customer, postId, message }
+        return postId === null ? null : { profileId: moment.customer, postId, message: spoken(message, moment.trade) }
     },
 })
 
 /** The customer changes the words of that comment. */
-export const metaEdits = (title: ScenarioWords, message: string): Step => ({
+export const metaEdits = (title: ScenarioWords, message: ScenarioSpeech): Step => ({
     do: "comments-edit",
     screen: PAGE_SCREEN,
     title,
     input: (moment) => {
         const comment = commentOf(moment)
-        return comment ? { commentId: comment.id, message } : null
+        return comment ? { commentId: comment.id, message: spoken(message, moment.trade) } : null
     },
 })
 
@@ -70,18 +76,21 @@ const wroteSince = ({ state, customer, since }: Moment, platform: MetaPlatform):
 }
 
 /** The app writes to the customer; without an app these words are shown as a sample. */
-export const metaReplies = (title: ScenarioWords, platform: MetaPlatform, sample: string): Step => ({
+export const metaReplies = (title: ScenarioWords, platform: MetaPlatform, sample: ScenarioSpeech): Step => ({
     expect: "call",
     what: (moment) => wroteSince(moment, platform) !== null,
     heard: (moment) => wroteSince(moment, platform) ?? "",
     withinMs: APP_WRITES_MS,
     screen: platform,
     title,
-    sample: { do: "sample-answer", input: ({ customer }) => ({ profileId: customer, platform, text: sample }) },
+    sample: {
+        do: "sample-answer",
+        input: ({ customer, trade }) => ({ profileId: customer, platform, text: spoken(sample, trade) }),
+    },
 })
 
 /** The app answers under the comment of the customer, where everybody reads it. */
-export const metaAnswersComment = (title: ScenarioWords, sample: string): Step => ({
+export const metaAnswersComment = (title: ScenarioWords, sample: ScenarioSpeech): Step => ({
     expect: "call",
     what: (moment) => {
         const comment = commentOf(moment)
@@ -97,7 +106,9 @@ export const metaAnswersComment = (title: ScenarioWords, sample: string): Step =
         do: "sample-answer",
         input: (moment) => {
             const comment = commentOf(moment)
-            return comment ? { profileId: moment.customer, commentId: comment.id, text: sample } : null
+            return comment
+                ? { profileId: moment.customer, commentId: comment.id, text: spoken(sample, moment.trade) }
+                : null
         },
     },
 })

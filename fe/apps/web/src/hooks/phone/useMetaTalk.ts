@@ -6,6 +6,7 @@ import { metaPageIdOf, metaThreadOf } from "@/modules/vendor-state"
 import type { MetaChatApp, MetaPhoneConversation, PhoneChatMessage, PhoneReply } from "@/modules/types"
 import { useArrivals } from "./useArrivals"
 import { useSampleTalk } from "./useSampleTalk"
+import { useChatDays } from "./useChatDays"
 
 /** A chat with a Page on Messenger or with an account on Instagram. */
 export interface MetaTalk {
@@ -41,6 +42,7 @@ const THUMB = String.fromCodePoint(0x1f44d)
 const useSampleMetaTalk = (): MetaTalk => {
     const t = useTranslations("preview")
     const talk = useSampleTalk()
+    const { today } = useChatDays()
     const say = (text: string): Promise<boolean> => {
         talk.say(text)
         return Promise.resolve(true)
@@ -48,7 +50,12 @@ const useSampleMetaTalk = (): MetaTalk => {
     const messages = [
         ...LINES.map((line) => ({ ...line, text: t(`messenger.lines.${line.id}`), isNew: false })),
         ...talk.said.map((text, index) => ({ id: `mine-${index}`, side: "person" as const, text, isNew: true })),
-    ].map((message) => ({ ...message, picture: null }))
+    ].map((message, index) => ({
+        ...message,
+        picture: null,
+        day: index === 0 ? `${today} ${talk.clock("12:58")}` : null,
+        isSample: false,
+    }))
     return {
         isDown: false,
         messages,
@@ -90,6 +97,7 @@ export const useMetaTalk = (app: MetaChatApp, isLive: boolean): MetaTalk => {
     const world = usePhoneWorld("meta", isLive)
     const clock = useSimulatedNow(isLive)
     const thread = metaThreadOf(world.state, app, world.personId)
+    const { mark } = useChatDays()
     const arrivals = useArrivals(
         `${app}:${world.personId}:${metaPageIdOf(world.state)}`,
         world.state === undefined ? undefined : (thread?.messages.map((message) => message.id) ?? []),
@@ -97,7 +105,10 @@ export const useMetaTalk = (app: MetaChatApp, isLive: boolean): MetaTalk => {
     if (!isLive) return sample
     const send = (body: Readonly<Record<string, unknown>>): Promise<boolean> =>
         world.run("messages", { platform: app, ...body })
-    const messages = (thread?.messages ?? []).map((message) => ({
+    const marked = mark(thread?.messages ?? [], clock, (day, message) => `${day} ${world.timeOf(message.at)}`)
+    const messages = marked.map((message) => ({
+        day: message.day,
+        isSample: message.isSample === true,
         id: message.id,
         side: message.from === "page" ? ("page" as const) : ("person" as const),
         text: message.text === "" ? null : message.text,

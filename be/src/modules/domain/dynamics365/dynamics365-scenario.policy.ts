@@ -101,6 +101,17 @@ export const dynamicsAppMarks = (title: ScenarioWords, subject: string): Step =>
     title,
 })
 
+/** The app is expected to make a lead for the customer who asked: a lead of its own since something was last done. */
+export const dynamicsAppOpensLead = (title: ScenarioWords): Step => ({
+    expect: "call",
+    what: ({ state, since }) => {
+        const from = stampOf(new Date(since))
+        return state.tables.lead.some((row) => row.ownerid === state.appUserId && row.createdon >= from)
+    },
+    withinMs: APP_CALLS_MS,
+    title,
+})
+
 /** The app is expected to write to a contact. */
 export const dynamicsAppUpdates = (title: ScenarioWords): Step => ({
     expect: "call",

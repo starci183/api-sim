@@ -23,7 +23,17 @@ export const conversationOf = (context: SimulationContext<ZaloStore>, profileId:
 /** What a new message holds. */
 export type ZaloDraft = Pick<
     ZaloMessage,
-    "from" | "kind" | "text" | "url" | "fileName" | "location" | "title" | "buttons" | "hidden" | "answeredAt"
+    | "from"
+    | "kind"
+    | "text"
+    | "url"
+    | "fileName"
+    | "location"
+    | "title"
+    | "buttons"
+    | "hidden"
+    | "answeredAt"
+    | "isSample"
 >
 
 /** Adds a message at the end of a chat; its `deliveryId` comes from the notice it causes. */

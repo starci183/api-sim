@@ -21,6 +21,8 @@ shapes:
         bot typing,
         bot keyboard replaces device keyboard,
         notice and dialog when the app responds to a tap,
+        a badge of the day over the first message of each day,
+        an answer the simulator wrote says it is a sample,
       ]
 considered: []
 review: null

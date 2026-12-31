@@ -8,12 +8,15 @@ import { useDeleteSimStoryRunSwr, useGetSimStoriesSwr, useGetSimStoryRunsSwr, us
 import type { StoryPlace } from "@/hooks/effects"
 import { useBankStore } from "@/hooks/zustand/bank"
 import { useDemoStoryStore } from "@/hooks/zustand/demo-story"
+import { useShopScopeStore } from "@/hooks/zustand/shop-scope"
 import type { VendorId } from "@/modules/config"
+import { fitsTrade } from "@/modules/simulation"
 import { previewScreenHref } from "@/modules/routes"
 import type { DataSlot, StoryGroup, StoryRunView, StorySpeed } from "@/modules/types"
 import { useCurrentProfile } from "./useCurrentProfile"
 import { useProfiles } from "./useProfiles"
 import { useShops } from "./useShops"
+import { useShopTrade } from "./useShopTrade"
 import { useSimulationWrite } from "./useSimulationWrite"
 import { useStoryRun } from "./useStoryRun"
 import { useStoryScene } from "./useStoryScene"
@@ -46,6 +49,9 @@ export const useDemoStories = (vendor: VendorId | undefined): DemoStoriesRead =>
     const t = useTranslations("workbench.stories")
     const words = useStoryWords()
     const shop = useShops().shop?.id
+    const trade = useShopTrade()
+    // the list of every story, in a tab opened for one shop, keeps to what that shop would live through
+    const isForOne = useShopScopeStore((scope) => scope.only) !== null && vendor === undefined
     const stories = useGetSimStoriesSwr(useSession().status === "signed-in")
     const runs = useGetSimStoryRunsSwr(shop)
     const { profiles } = useProfiles()
@@ -89,7 +95,9 @@ export const useDemoStories = (vendor: VendorId | undefined): DemoStoriesRead =>
     const hasTurn = scene !== null && scene.isNamed && scene.vendor === vendor
     const run = played === undefined ? null : words.runOf(played.story, played.run, customer)
     return {
-        slot: mapSlot(slotOfSwr(stories), (read) => words.groupsOf(read, vendor)),
+        slot: mapSlot(slotOfSwr(stories), (read) =>
+            words.groupsOf(isForOne ? read.filter((story) => fitsTrade(story, trade)) : read, vendor),
+        ),
         run,
         shownRun: isRead ? (run?.title ?? "") : undefined,
         place:

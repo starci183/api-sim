@@ -14,6 +14,13 @@ shapes:
     title: Screen
     has: [screen]
     loading: false
-    covers: [no messages, conversation in progress, photos and app buttons]
+    covers:
+      [
+        no messages,
+        conversation in progress,
+        photos and app buttons,
+        a line of the day over the first message of each day,
+        an answer the simulator wrote says it is a sample,
+      ]
 considered: []
 review: null

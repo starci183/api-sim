@@ -59,6 +59,8 @@ export interface MetaMessage {
     readonly quickReplies?: ReadonlyArray<MetaQuickReply>
     /** The payload of the button a customer tapped to send this message. */
     readonly quickReplyPayload?: string
+    /** True for what the simulator wrote in the place of an app; the phone says so under it. */
+    readonly isSample?: boolean
 }
 
 /** One customer talking to one Page on one platform. Messages stand oldest first. */

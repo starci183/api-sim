@@ -58,6 +58,8 @@ export interface TelegramStateMessage {
     readonly replyToId: string | null
     readonly buttons: ReadonlyArray<TelegramStateButton>
     readonly isSeen: boolean
+    /** The simulator wrote it in the place of an app. */
+    readonly isSample?: boolean | undefined
 }
 
 /** One press of a button under a message, and what the app answered. */
@@ -116,6 +118,7 @@ const MESSAGE = z.object({
         }),
     ),
     isSeen: z.boolean(),
+    isSample: z.boolean().optional(),
 })
 
 const CHAT = z.object({

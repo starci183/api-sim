@@ -15,6 +15,7 @@ import {
     type TelegramStatePress,
     type TelegramStateTalk,
 } from "@/modules/vendor-state"
+import { type DayMarked, useChatDays } from "./useChatDays"
 import { useArrivals } from "./useArrivals"
 import { useSampleTelegramTalk } from "./useSampleTelegramTalk"
 
@@ -22,7 +23,7 @@ const KILOBYTE = 1024
 
 /** How the messages of a chat are drawn, and one of them where another answers it. */
 interface TelegramBubbles {
-    readonly bubbleOf: (message: TelegramStateMessage) => TelegramBubbleView
+    readonly bubbleOf: (message: TelegramStateMessage & DayMarked) => TelegramBubbleView
     /** One line of a message by its id; null when it is none or gone. */
     readonly quoteOf: (id: string | null) => TelegramQuote | null
 }
@@ -43,7 +44,9 @@ const useBubbles = (
         const { profileId, text, photo } = answered
         return { name: profileId === null ? bot : t("you"), text: text || t(photo === null ? "file" : "photo") }
     }
-    const bubbleOf = (message: TelegramStateMessage): TelegramBubbleView => ({
+    const bubbleOf = (message: TelegramStateMessage & DayMarked): TelegramBubbleView => ({
+        day: message.day,
+        isSample: message.isSample === true,
         id: message.id,
         side: message.profileId === null ? "account" : "person",
         pieces: telegramPieces(message.text, message.entities),
@@ -95,6 +98,7 @@ export const useTelegramTalk = (isLive: boolean): TelegramTalk => {
     const { isNew } = useArrivals(`${shopId}:${world.personId}`, world.state === undefined ? undefined : ids)
     const { bubbleOf, quoteOf } = useBubbles(state, world.timeOf, isNew)
     const notice = useNotice(presses, isNew)
+    const { mark } = useChatDays()
     if (!isLive) return sample
     const wanted = chat?.forceReply ?? null
     const send = (body: SimulationActionBody): Promise<boolean> =>
@@ -102,7 +106,7 @@ export const useTelegramTalk = (isLive: boolean): TelegramTalk => {
     return {
         isDown: world.isDown,
         stage: telegramStageOf(chat),
-        messages: (chat?.messages ?? []).map((message) => bubbleOf(message)),
+        messages: mark(chat?.messages ?? [], clock).map((message) => bubbleOf(message)),
         now: world.now,
         doing: telegramDoingAt(chat, clock),
         board: telegramBoardOf(chat),

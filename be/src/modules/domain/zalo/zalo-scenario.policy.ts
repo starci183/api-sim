@@ -1,4 +1,10 @@
-import type { ScenarioMoment, ScenarioStepAt, ScenarioWords } from "@modules/domain/scenarios"
+import {
+    spoken,
+    type ScenarioMoment,
+    type ScenarioStepAt,
+    type ScenarioWords,
+    type ScenarioSpeech,
+} from "@modules/domain/scenarios"
 import type { ZaloPlace } from "./zalo-scenario.contracts"
 
 type Moment = ScenarioMoment<ZaloPlace["state"]>
@@ -9,10 +15,10 @@ const APP_TAKES_MS = 10_000
 const APP_WRITES_MS = 30_000
 
 /** The customer writes these words. */
-export const zaloSays = (title: ScenarioWords, text: string): Step => ({
+export const zaloSays = (title: ScenarioWords, text: ScenarioSpeech): Step => ({
     do: "messages",
     title,
-    input: ({ customer }) => ({ profileId: customer, text }),
+    input: ({ customer, trade }) => ({ profileId: customer, text: spoken(text, trade) }),
 })
 
 /** The customer sends a picture. */
@@ -47,11 +53,14 @@ const wroteSince = ({ state, customer, since }: Moment): string | null => {
 }
 
 /** The app writes to the customer; without an app these words are shown as a sample. */
-export const zaloReplies = (title: ScenarioWords, sample: string): Step => ({
+export const zaloReplies = (title: ScenarioWords, sample: ScenarioSpeech): Step => ({
     expect: "call",
     what: (moment) => wroteSince(moment) !== null,
     heard: (moment) => wroteSince(moment) ?? "",
     withinMs: APP_WRITES_MS,
     title,
-    sample: { do: "sample-answer", input: ({ customer }) => ({ profileId: customer, text: sample }) },
+    sample: {
+        do: "sample-answer",
+        input: ({ customer, trade }) => ({ profileId: customer, text: spoken(sample, trade) }),
+    },
 })

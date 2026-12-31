@@ -60,6 +60,10 @@ export interface TelegramBubbleView {
     readonly rows: ReadonlyArray<ReadonlyArray<TelegramKey>>
     /** The time it was sent, written as the reader's language writes it. */
     readonly time: string
+    /** The line of the day it begins; null while the day stays the same. */
+    readonly day: string | null
+    /** The simulator wrote it in the place of an app. */
+    readonly isSample: boolean
     readonly isEdited: boolean
     /** The bot was told of it: a filter of the app or privacy mode may keep a message from it. */
     readonly isTaken: boolean

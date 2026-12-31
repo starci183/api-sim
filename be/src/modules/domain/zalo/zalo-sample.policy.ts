@@ -16,7 +16,7 @@ const sampleAnswer = (input: unknown, context: SimulationContext<ZaloStore>) => 
     if (context.settings.webhookUrl !== "")
         throw zaloRefused("An app is connected here; it answers by itself.", ZaloErrorCode.AppConnected)
     const chat = knownChat(context, profileId)
-    const draft = { from: "oa", kind: "text", text, url: null, fileName: null, location: null } as const
+    const draft = { from: "oa", kind: "text", text, url: null, fileName: null, location: null, isSample: true } as const
     return { deliveryIds: [], result: addMessage(context, chat, draft, () => null) }
 }
 

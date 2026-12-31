@@ -36,6 +36,7 @@ describe("the sample answer at Telegram", () => {
         await sim.act("sample-answer", { profileId: "p-an", text: "Done" })
 
         expect(asked.deliveryIds).toEqual([])
+        expect(valueAt(sampleBot(sim), "chats", 0, "messages", -1, "isSample")).toBe(true)
         expect(waiting).toBeNull()
         expect(valueAt(sampleBot(sim), "callbacks", -1, "answeredAt")).toBe(sim.clock.now().toISOString())
         expect(sim.received).toEqual([])

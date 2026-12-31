@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 
 /** A message of a chat, as far as grouping needs it: which side of the talk wrote it. */
 export interface SidedMessage {
+    /** The line of the day it begins; a run of messages ends before it. */
+    readonly day?: string | null
     readonly side: string
     /** It reaches from side to side and stands in no run; left out where a chat has nothing of that kind. */
     readonly isWide?: boolean

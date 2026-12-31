@@ -6,6 +6,7 @@ export const PHONE_CHAT_GROUP = {
         bubble: "messenger-phone__bubble",
         words: "messenger-phone__words",
         when: "messenger-phone__when",
+        sample: "messenger-phone__sample",
     },
     instagram: {
         group: "instagram-phone__group",
@@ -13,5 +14,6 @@ export const PHONE_CHAT_GROUP = {
         bubble: "instagram-phone__bubble",
         words: "instagram-phone__words",
         when: "instagram-phone__when",
+        sample: "instagram-phone__sample",
     },
 } as const

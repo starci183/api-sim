@@ -10,6 +10,7 @@ import type {
     SimulationVendorView,
 } from "@/modules/types"
 
+export { fitsTrade, tradeOf, type ShopTrade } from "./trade"
 export { currentStep, followedSteps, isPaying, placeToWatch, storiesOf, transferOf, type FollowedStep } from "./story"
 
 /** The last try of a webhook, or nothing while it has none. */

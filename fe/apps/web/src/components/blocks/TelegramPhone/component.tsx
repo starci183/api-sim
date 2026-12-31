@@ -7,6 +7,7 @@ import { TelegramBubble } from "@/components/composites/TelegramBubble"
 import { TelegramKeys } from "@/components/composites/TelegramKeys"
 import { IosPhone } from "@/components/frames/IosPhone"
 import { PhoneForm } from "@/components/frames/PhoneForm"
+import { PhoneDayBadge } from "@/components/leaves/PhoneDayBadge"
 import { PhoneFace } from "@/components/leaves/PhoneFace"
 import { TelegramQuoteLine } from "@/components/leaves/TelegramQuoteLine"
 import type {
@@ -23,6 +24,8 @@ import "./telegram-phone.fragment.css"
 
 /** The fixed words of the chat. */
 export interface TelegramWords extends TelegramBubbleWords {
+    /** Under a message the simulator wrote in the place of an app. */
+    readonly sample: string
     readonly back: string
     readonly thread: string
     readonly about: string
@@ -105,21 +108,27 @@ const Thread = ({ props, on }: TelegramPhoneBaseProps): ReactElement => (
                 </div>
             ) : null}
             {props.groups.map((group) => (
-                <div key={group[0]?.id} className={TELEGRAM_PHONE.group} data-side={group[0]?.side}>
-                    {group.map((message) => (
-                        <div key={message.id} className={TELEGRAM_PHONE.message} data-enter={message.isNew}>
-                            <TelegramBubble message={message} words={props.words} onCommand={on.say} />
-                            {message.rows.length === 0 ? null : (
-                                <TelegramKeys
-                                    label={props.words.keys}
-                                    rows={message.rows}
-                                    isPressable={props.isPressable}
-                                    onPress={on.press}
-                                />
-                            )}
-                        </div>
-                    ))}
-                </div>
+                <Fragment key={group[0]?.id} reason="external: Telegram">
+                    <PhoneDayBadge day={group[0]?.day} />
+                    <div className={TELEGRAM_PHONE.group} data-side={group[0]?.side}>
+                        {group.map((message) => (
+                            <div key={message.id} className={TELEGRAM_PHONE.message} data-enter={message.isNew}>
+                                <TelegramBubble message={message} words={props.words} onCommand={on.say} />
+                                {message.rows.length === 0 ? null : (
+                                    <TelegramKeys
+                                        label={props.words.keys}
+                                        rows={message.rows}
+                                        isPressable={props.isPressable}
+                                        onPress={on.press}
+                                    />
+                                )}
+                                {message.isSample ? (
+                                    <span className={TELEGRAM_PHONE.sample}>{props.words.sample}</span>
+                                ) : null}
+                            </div>
+                        ))}
+                    </div>
+                </Fragment>
             ))}
         </div>
     </div>

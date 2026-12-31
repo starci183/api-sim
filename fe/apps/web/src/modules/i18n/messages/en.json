@@ -3585,6 +3585,18 @@
       "traveloka": {
         "book": "Guest books a room",
         "look": "Guest looks at a room"
+      },
+      "trade": {
+        "hotel": {
+          "size": "Do you have a room for tonight?",
+          "hours": "What time can I check in?",
+          "price": "How much is one night?"
+        },
+        "dealer": {
+          "size": "Can I book a test drive?",
+          "hours": "What is the on-road price of this car?",
+          "price": "Can I pay in instalments through a bank?"
+        }
       }
     },
     "calls": {
@@ -6593,7 +6605,12 @@
       "back": "Back",
       "next": "Next video",
       "followed": "Following"
-    }
+    },
+    "day": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "sample": "Sample reply"
   },
   "preview": {
     "title": "Preview",

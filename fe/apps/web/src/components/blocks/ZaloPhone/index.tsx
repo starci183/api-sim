@@ -17,6 +17,7 @@ type ZaloPhoneProps = { readonly isLive?: boolean; readonly opensAtTop?: boolean
 
 /** The chat with a Zalo Official Account. */
 export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
+    const sampleWord = useTranslations("phones")
     const t = useTranslations("phones.zalo")
     const account = useVendorAccount("zalo")
     const isLive = props.isLive === true
@@ -49,6 +50,7 @@ export const ZaloPhone = (props: ZaloPhoneProps): ReactElement | null => {
                 messageWords: {
                     react: t("react"),
                     picture: t("kinds.image"),
+                    sample: sampleWord("sample"),
                     sticker: t("kinds.sticker"),
                     place: t("place"),
                     share: t("request.share"),

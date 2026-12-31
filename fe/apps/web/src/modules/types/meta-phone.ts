@@ -20,6 +20,7 @@ export interface MetaPhoneMessage {
     readonly text: string | null
     readonly attachments: ReadonlyArray<MetaPhoneAttachment>
     readonly at: string
+    readonly isSample?: boolean | undefined
     readonly quickReplies?: ReadonlyArray<PhoneReply> | undefined
 }
 
@@ -63,6 +64,10 @@ export interface PhoneChatMessage {
     readonly text: string | null
     /** The address of its picture, or null. */
     readonly picture: string | null
+    /** The line of the day it begins; null while the day stays the same. */
+    readonly day: string | null
+    /** The simulator wrote it in the place of an app. */
+    readonly isSample: boolean
     /** It arrived while the phone was on screen: it enters once. */
     readonly isNew: boolean
 }
@@ -80,6 +85,8 @@ export interface PhoneChatTalk {
 /** The words the runs of messages need. */
 export interface PhoneChatTalkWords {
     readonly photo: string
+    /** Under a message the simulator wrote in the place of an app. */
+    readonly sample: string
 }
 
 /** The picture that stands over a name, and how large it is. */

@@ -15,6 +15,7 @@ export const TELEGRAM_PHONE = {
     aboutTitle: "telegram-phone__about-title",
     group: "telegram-phone__group",
     message: "telegram-phone__message",
+    sample: "telegram-phone__sample",
     toast: "telegram-phone__toast",
     shade: "telegram-phone__shade",
     alert: "telegram-phone__alert",

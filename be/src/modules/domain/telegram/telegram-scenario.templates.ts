@@ -1,4 +1,4 @@
-import type { ScenarioAt, ScenarioBook } from "@modules/domain/scenarios"
+import { perTrade, type ScenarioAt, type ScenarioBook } from "@modules/domain/scenarios"
 import { TELEGRAM_SCENARIO_WORDS } from "./messages/telegram-scenario.messages"
 import type { TelegramPlace } from "./telegram-scenario.contracts"
 import {
@@ -24,15 +24,15 @@ const BOOKING: ScenarioAt<TelegramPlace> = {
     steps: [
         telegramStarts(booking.starts),
         telegramTakes(booking.opened),
-        telegramReplies(booking.greets, booking.hello),
+        telegramReplies(booking.greets, perTrade(booking.hello.goods, booking.hello.hotel, booking.hello.dealer)),
         { wait: 2500 },
-        telegramSays(booking.books, booking.request),
+        telegramSays(booking.books, perTrade(booking.request.goods, booking.request.hotel, booking.request.dealer)),
         telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
-        telegramReplies(booking.asks, booking.howMany),
+        telegramReplies(booking.asks, perTrade(booking.howMany.goods, booking.howMany.hotel, booking.howMany.dealer)),
         { wait: 2000 },
         telegramSays(booking.answers, booking.two),
         telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
-        telegramReplies(booking.confirms, booking.done),
+        telegramReplies(booking.confirms, perTrade(booking.done.goods, booking.done.hotel, booking.done.dealer)),
     ],
 }
 
@@ -43,13 +43,19 @@ const BUTTONS: ScenarioAt<TelegramPlace> = {
     summary: buttons.summary,
     customer: "p-an",
     steps: [
-        telegramSays(buttons.asks, buttons.question),
+        telegramSays(buttons.asks, perTrade(buttons.question.goods, buttons.question.hotel, buttons.question.dealer)),
         telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
-        telegramReplies(buttons.offers, buttons.choose, [buttons.track, buttons.change]),
+        telegramReplies(buttons.offers, perTrade(buttons.choose.goods, buttons.choose.hotel, buttons.choose.dealer), [
+            perTrade(buttons.track.goods, buttons.track.hotel, buttons.track.dealer),
+            perTrade(buttons.change.goods, buttons.change.hotel, buttons.change.dealer),
+        ]),
         { wait: 2500 },
         telegramPresses(buttons.presses),
         telegramTakes(buttons.pressed),
-        telegramAnswersPress(buttons.answersPress, buttons.journey),
+        telegramAnswersPress(
+            buttons.answersPress,
+            perTrade(buttons.journey.goods, buttons.journey.hotel, buttons.journey.dealer),
+        ),
     ],
 }
 
@@ -68,9 +74,9 @@ const BLOCK: ScenarioAt<TelegramPlace> = {
         telegramBlocks(block.unblocks, false),
         telegramTakes(block.learnsBack),
         { wait: 1500 },
-        telegramSays(block.writes, block.back),
+        telegramSays(block.writes, perTrade(block.back.goods, block.back.hotel, block.back.dealer)),
         telegramTakes(TELEGRAM_SCENARIO_WORDS.takes),
-        telegramReplies(block.replies, block.sale),
+        telegramReplies(block.replies, perTrade(block.sale.goods, block.sale.hotel, block.sale.dealer)),
     ],
 }
 

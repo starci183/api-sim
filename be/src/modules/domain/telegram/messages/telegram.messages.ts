@@ -8,7 +8,7 @@ const SEED: Readonly<Record<string, string>> = {
     "seed.groupName": "Nhóm Tiệm Mẫu",
     "seed.groupHello": "Cuối tuần này tiệm mở cửa mấy giờ nhỉ?",
     "example.message": "Cho mình đặt một bàn tối nay",
-    "example.sample": "Dạ còn ạ.",
+    "example.sample": "Dạ, bên em nhận được tin rồi ạ.",
     "seed.linkedFile": "Tệp mẫu. api-sim không tải tệp mà app gửi bằng địa chỉ.",
 }
 

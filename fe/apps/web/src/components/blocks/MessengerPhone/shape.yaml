@@ -14,6 +14,12 @@ shapes:
     title: Conversation in progress
     has: [chat]
     loading: false
-    covers: [typing replaces Like with Send, sent receipt after the latest customer message]
+    covers:
+      [
+        typing replaces Like with Send,
+        sent receipt after the latest customer message,
+        a line of the day over the first message of each day,
+        an answer the simulator wrote says it is a sample,
+      ]
 considered: []
 review: null

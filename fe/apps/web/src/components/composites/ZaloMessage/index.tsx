@@ -169,6 +169,7 @@ export const ZaloMessage = (props: ZaloMessageProps): ReactElement => {
             ) : null}
             {message.kind === "sticker" ? <Sticker message={message} words={words} /> : null}
             {isLast && !isTimeInside(message) ? <span className={ZALO_MESSAGE.stamp}>{message.time}</span> : null}
+            {message.isSample ? <span className={ZALO_MESSAGE.sample}>{words.sample}</span> : null}
         </Fragment>
     )
 }

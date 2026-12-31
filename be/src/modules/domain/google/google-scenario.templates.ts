@@ -1,4 +1,4 @@
-import type { ScenarioAt, ScenarioBook } from "@modules/domain/scenarios"
+import { perTrade, type ScenarioAt, type ScenarioBook } from "@modules/domain/scenarios"
 import type { GooglePlace } from "./google-scenario.contracts"
 import { googleReplies, googleReviewChanges, googleReviews, isGoogleConnected } from "./google-scenario.policy"
 import type { GoogleState } from "./google.contracts"
@@ -12,7 +12,13 @@ const PRAISE: ScenarioAt<GooglePlace> = {
     title: praise.title,
     summary: praise.summary,
     customer: "p-em",
-    steps: [googleReviews(praise.writes, 5, praise.words), googleReplies(GOOGLE_SCENARIO_WORDS.reads, praise.thanks)],
+    steps: [
+        googleReviews(praise.writes, 5, perTrade(praise.words.goods, praise.words.hotel, praise.words.dealer)),
+        googleReplies(
+            GOOGLE_SCENARIO_WORDS.reads,
+            perTrade(praise.thanks.goods, praise.thanks.hotel, praise.thanks.dealer),
+        ),
+    ],
 }
 
 const COMPLAINT: ScenarioAt<GooglePlace> = {
@@ -22,10 +28,21 @@ const COMPLAINT: ScenarioAt<GooglePlace> = {
     summary: complaint.summary,
     customer: "p-dung",
     steps: [
-        googleReviews(complaint.writes, 1, complaint.words),
-        googleReplies(GOOGLE_SCENARIO_WORDS.reads, complaint.sorry),
+        googleReviews(
+            complaint.writes,
+            1,
+            perTrade(complaint.words.goods, complaint.words.hotel, complaint.words.dealer),
+        ),
+        googleReplies(
+            GOOGLE_SCENARIO_WORDS.reads,
+            perTrade(complaint.sorry.goods, complaint.sorry.hotel, complaint.sorry.dealer),
+        ),
         { wait: 4000 },
-        googleReviewChanges(complaint.edits, 4, complaint.better),
+        googleReviewChanges(
+            complaint.edits,
+            4,
+            perTrade(complaint.better.goods, complaint.better.hotel, complaint.better.dealer),
+        ),
     ],
 }
 
@@ -35,7 +52,10 @@ const STARS: ScenarioAt<GooglePlace> = {
     title: stars.title,
     summary: stars.summary,
     customer: "p-em",
-    steps: [googleReviews(stars.gives, 3, ""), googleReplies(GOOGLE_SCENARIO_WORDS.reads, stars.asks)],
+    steps: [
+        googleReviews(stars.gives, 3, ""),
+        googleReplies(GOOGLE_SCENARIO_WORDS.reads, perTrade(stars.asks.goods, stars.asks.hotel, stars.asks.dealer)),
+    ],
 }
 
 /** The stories at Google. */

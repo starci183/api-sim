@@ -18,6 +18,8 @@ import "./messenger-phone.fragment.css"
 
 /** The fixed words of the chat. */
 export interface MessengerWords {
+    /** Under a message the simulator wrote in the place of an app. */
+    readonly sample: string
     readonly back: string
     readonly kind: string
     readonly privacy: string

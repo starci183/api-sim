@@ -1,4 +1,5 @@
 /** What the screens of the simulator read and write. */
+export { useTradeQuick } from "./useTradeQuick"
 export { useAccount } from "./useAccount"
 export { appNameOf } from "./sim.shared"
 export { useConsent, type Consent } from "./useConsent"

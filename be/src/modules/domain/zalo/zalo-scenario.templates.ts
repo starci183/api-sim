@@ -1,4 +1,4 @@
-import type { ScenarioAt, ScenarioBook } from "@modules/domain/scenarios"
+import { perTrade, type ScenarioAt, type ScenarioBook } from "@modules/domain/scenarios"
 import type { ZaloPlace } from "./zalo-scenario.contracts"
 import { ZALO_SCENARIO_WORDS } from "./messages/zalo-scenario.messages"
 import { zaloFollows, zaloReplies, zaloSays, zaloSendsPicture, zaloTakes } from "./zalo-scenario.policy"
@@ -56,11 +56,11 @@ const FOLLOW: ScenarioAt<ZaloPlace> = {
         { wait: 1500 },
         zaloFollows(follow.follows, true),
         zaloTakes(follow.learns),
-        zaloReplies(follow.greets, follow.greeting),
+        zaloReplies(follow.greets, perTrade(follow.greeting.goods, follow.greeting.hotel, follow.greeting.dealer)),
         { wait: 2500 },
-        zaloSays(follow.asks, follow.question),
+        zaloSays(follow.asks, perTrade(follow.question.goods, follow.question.hotel, follow.question.dealer)),
         zaloTakes(ZALO_SCENARIO_WORDS.takes),
-        zaloReplies(ZALO_SCENARIO_WORDS.replies, follow.news),
+        zaloReplies(ZALO_SCENARIO_WORDS.replies, perTrade(follow.news.goods, follow.news.hotel, follow.news.dealer)),
     ],
 }
 
@@ -71,11 +71,17 @@ const AFTER_HOURS: ScenarioAt<ZaloPlace> = {
     summary: afterHours.summary,
     customer: "p-dung",
     steps: [
-        zaloSays(afterHours.writes, afterHours.message),
+        zaloSays(
+            afterHours.writes,
+            perTrade(afterHours.message.goods, afterHours.message.hotel, afterHours.message.dealer),
+        ),
         zaloTakes(ZALO_SCENARIO_WORDS.takes),
-        zaloReplies(afterHours.closes, afterHours.closed),
+        zaloReplies(
+            afterHours.closes,
+            perTrade(afterHours.closed.goods, afterHours.closed.hotel, afterHours.closed.dealer),
+        ),
         { wait: 3000 },
-        zaloSays(afterHours.leaves, afterHours.code),
+        zaloSays(afterHours.leaves, perTrade(afterHours.code.goods, afterHours.code.hotel, afterHours.code.dealer)),
         zaloTakes(ZALO_SCENARIO_WORDS.takes),
     ],
 }

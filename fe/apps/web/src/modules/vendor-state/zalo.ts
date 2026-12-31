@@ -22,6 +22,8 @@ interface ZaloStateMessage {
     readonly isAnswered: boolean
     /** The person looked at it; what they wrote themselves counts as seen. */
     readonly isSeen: boolean
+    /** The simulator wrote it in the place of an app. */
+    readonly isSample: boolean
     readonly at: string
 }
 
@@ -53,6 +55,7 @@ const STATE = z.object({
                     answeredAt: z.string().nullish(),
                     seenAt: z.string().nullish(),
                     at: z.string(),
+                    isSample: z.boolean().optional(),
                 }),
             ),
         }),
@@ -81,6 +84,7 @@ export const zaloChatOf = (data: unknown, profileId: string): ZaloStateChat => {
             isAnswered: false,
             // Zalo reports that such a message arrived, and never that it was looked at
             isSeen: true,
+            isSample: false,
         }))
     const said = (chat?.messages ?? [])
         // what a button sent without showing it stands in no chat
@@ -97,6 +101,7 @@ export const zaloChatOf = (data: unknown, profileId: string): ZaloStateChat => {
             buttons: message.buttons ?? [],
             isAnswered: typeof message.answeredAt === "string",
             isSeen: message.from === "customer" || message.seenAt !== null,
+            isSample: message.isSample === true,
         }))
     return {
         isFollowing: chat?.following ?? false,

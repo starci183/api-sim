@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl"
 import { useVendorAccount } from "@/hooks/sim"
 import type { TelegramTalk } from "@/modules/types"
 import { telegramPieces } from "@/modules/vendor-state"
+import { useChatDays } from "./useChatDays"
 import { useSampleTalk } from "./useSampleTalk"
 
 /** The lines of the sample: who says each and when. The words stand in the catalog under the same names. */
@@ -22,7 +23,18 @@ export const useSampleTelegramTalk = (): TelegramTalk => {
     const talk = useSampleTalk()
     const shop = useVendorAccount("telegram").name
     const now = talk.clock("13:20")
-    const plain = { picture: null, file: null, quote: null, rows: [], isEdited: false, isTaken: true, isNew: false }
+    const { today } = useChatDays()
+    const plain = {
+        picture: null,
+        file: null,
+        quote: null,
+        rows: [],
+        isEdited: false,
+        isTaken: true,
+        isNew: false,
+        day: null,
+        isSample: false,
+    }
     const keys = SAMPLE_KEYS.map((id) => ({
         id,
         text: t(`keys.${id}`),
@@ -36,9 +48,10 @@ export const useSampleTelegramTalk = (): TelegramTalk => {
         isDown: false,
         stage: "open",
         messages: [
-            ...LINES.map((line) => ({
+            ...LINES.map((line, index) => ({
                 ...plain,
                 ...line,
+                day: index === 0 ? today : null,
                 pieces: telegramPieces(t(`lines.${line.id}`, { shop }), []),
                 rows: line.id === "offer" ? [keys] : [],
                 time: talk.clock(line.time),

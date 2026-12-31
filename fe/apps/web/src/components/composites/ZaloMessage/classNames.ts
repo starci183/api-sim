@@ -4,6 +4,7 @@ export const ZALO_MESSAGE = {
     words: "zalo-phone__words",
     time: "zalo-phone__time",
     stamp: "zalo-phone__stamp",
+    sample: "zalo-phone__sample",
     asked: "zalo-phone__asked",
     bar: "zalo-phone__bar",
     wide: "zalo-phone__wide",

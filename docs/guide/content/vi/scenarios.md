@@ -53,6 +53,8 @@ App lỗi thì tình huống vẫn chạy hết. Trả lời mẫu có nhãn **T
 |  | `tiktok-revoked` | Chủ tài khoản gỡ app |
 | Qua nhiều hãng | `across-zalo-order` | Mua hàng từ Zalo tới lời khen trên Google |
 |  | `across-facebook-order` | Mua hàng từ Facebook tới lời khen trên Google |
+|  | `across-hotel-stay` | Khách sạn: đặt phòng, tiền cọc và chứng từ |
+|  | `across-car-deposit` | Đại lý xe: hỏi giá, khách tiềm năng và tiền cọc |
 
 ## Điều nên biết
 

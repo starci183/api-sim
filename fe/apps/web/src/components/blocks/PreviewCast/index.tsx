@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useBankChoice } from "@/hooks/phone"
-import { useCurrentProfile, useProfiles, useVendorAccount, useVendorDeed } from "@/hooks/sim"
+import { useCurrentProfile, useProfiles, useTradeQuick, useVendorAccount, useVendorDeed } from "@/hooks/sim"
 import { usePageOwnerStore } from "@/hooks/zustand/page-owner"
 import { usePreviewPaneStore } from "@/hooks/zustand/preview-pane"
 import { personToneOf, shortNameOf, type VendorId } from "@/modules/config"
@@ -40,6 +40,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
     const { profile, choose } = useCurrentProfile()
     const hasOwner = props.hasOwner === true
     const account = useVendorAccount(props.vendor)
+    const quick = useTradeQuick(props.quick)
     const { isPage, play } = usePageOwnerStore()
     const { run, isPending } = useVendorDeed(props.vendor)
     const { open, close } = usePreviewPaneStore()
@@ -65,7 +66,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
                 people: profiles === undefined ? LOADING_DISCS : everyone,
                 playedId: hasOwner && isPage ? OWNER : (profile?.id ?? ""),
                 isLoading: profiles === undefined,
-                quick: props.quick,
+                quick,
                 isPending,
                 choice: props.isPersonless ? undefined : bank?.view,
                 hasPeople: !props.isPersonless,

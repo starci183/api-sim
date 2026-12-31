@@ -366,3 +366,17 @@
 .instagram-phone ~ .site-ios__status .site-ios__battery {
     fill: #fff;
 }
+
+/* The simulator's own answer says so, small and quiet. */
+.instagram-phone__sample {
+    display: block;
+    color: #737373;
+    font-size: 11px;
+    line-height: 14px;
+    margin: 0 0 2px 4px;
+}
+
+/* The face stays beside the last bubble, not beside the mark under it. */
+.instagram-phone__group:has(> .instagram-phone__sample:last-child) > .instagram-phone__avatar {
+    bottom: 16px;
+}

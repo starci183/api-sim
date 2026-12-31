@@ -38,7 +38,7 @@ describe("the sample answer at Meta", () => {
         const chat = await sim.act("sample-answer", { profileId: "p-em", platform: "instagram", text: "Hello" })
         const under = await sim.act("sample-answer", { profileId: "p-an", commentId, text: "Thanks" })
 
-        expect(chat).toMatchObject({ deliveryIds: [], result: { from: "page", text: "Hello" } })
+        expect(chat).toMatchObject({ deliveryIds: [], result: { from: "page", text: "Hello", isSample: true } })
         expect(under).toMatchObject({ deliveryIds: [], result: { profileId: null, parentId: commentId } })
         expect(sim.received).toEqual([])
         await sim.close()

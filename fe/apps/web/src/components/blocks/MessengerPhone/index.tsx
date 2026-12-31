@@ -17,6 +17,7 @@ type MessengerPhoneProps = { readonly isLive?: boolean; readonly opensAtTop?: bo
 
 /** The Messenger chat with the shop's Page. */
 export const MessengerPhone = (props: MessengerPhoneProps): ReactElement | null => {
+    const sampleWord = useTranslations("phones")
     const t = useTranslations("phones.messenger")
     const account = useVendorAccount("meta")
     const talk = useMetaTalk("messenger", props.isLive === true)
@@ -51,6 +52,7 @@ export const MessengerPhone = (props: MessengerPhoneProps): ReactElement | null 
                     add: t("add"),
                     camera: t("camera"),
                     picture: t("picture"),
+                    sample: sampleWord("sample"),
                     record: t("record"),
                     placeholder: t("placeholder"),
                     emoji: t("emoji"),

@@ -16,7 +16,7 @@
 {"data":{},"findings":[],"hash":"be62ac334014c5cd2653e2f52bf1326f9951815e9514b2a53de89eb02c7e0e18","path":"docs/guide/content/en/mcp.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"9b4ac912e55943f619515132ac0a488ed5ea9202c0722e36504df22196cc23c0","path":"docs/guide/content/en/modes.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"d41c84ccf81d2c71f33cb1f052812a58b5905294dede2bf020684bef1b09acb5","path":"docs/guide/content/en/plan.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"4e4bbd68389276aec04e5979bca85daf1c6751b7a2605c13dba2b239e29a0c74","path":"docs/guide/content/en/scenarios.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"481bfbe47f7b6c13f8fcee1841ff89948b54ed01281c9aafd03e27441cc4f562","path":"docs/guide/content/en/scenarios.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"b4fe4daf8ba792f2d67b7ada4bae4a47edd9abeea1ee2150fdeb6f9ce628a47b","path":"docs/guide/content/en/server.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"2098ae3cbf7178a3acd55118deced9c9d6096b412a30016c01ab5fd8d6fec9c6","path":"docs/guide/content/en/shops.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"7db04d2a506c430ffb35c69576ad49d536e44bfc3947b98eac807c134bf77fcd","path":"docs/guide/content/en/start.md","step":"file-rules","under":"268530574616a3da"}
@@ -53,7 +53,7 @@
 {"data":{},"findings":[],"hash":"b36aa875c9fe971a23be9ca145467abfd61017ed0152e6c274a9bbc8ff9a4756","path":"docs/guide/content/vi/mcp.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"6536adc9583bd39cb906f590113b7e99cd5d54ed78f82e4e8481ac0fbccefbce","path":"docs/guide/content/vi/modes.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"8ffbeaff3bb61f5854d582ea10894febf5bccd6837430bc90c39b7b8d83b95ad","path":"docs/guide/content/vi/plan.md","step":"file-rules","under":"268530574616a3da"}
-{"data":{},"findings":[],"hash":"20fe594d2b3fd4abc1e4c5c66ad88e787d271c6c9b2340a429d59815b45215f2","path":"docs/guide/content/vi/scenarios.md","step":"file-rules","under":"268530574616a3da"}
+{"data":{},"findings":[],"hash":"0413616e755754ded26ecc9b69e710829d52812c30c4179d7b5ee910819e23a4","path":"docs/guide/content/vi/scenarios.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"766616f76c16d5dc875e2cb5ffe393c5526b9649fdfae6eb87950b66e2b94b69","path":"docs/guide/content/vi/server.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"c420ce9c533d9b48ccb34ddf1aefc9d1f041265e269f6c10d8319204997be8be","path":"docs/guide/content/vi/shops.md","step":"file-rules","under":"268530574616a3da"}
 {"data":{},"findings":[],"hash":"fbc7283d8ba45e00095ad58464cc1a9e1eb90357714be6727a6db4e8b3751fc6","path":"docs/guide/content/vi/start.md","step":"file-rules","under":"268530574616a3da"}
