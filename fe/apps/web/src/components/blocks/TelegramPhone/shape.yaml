@@ -7,7 +7,6 @@ parts:
     title: Private mobile chat with a bot
     actions: [Start, Type and send, Send photo, Press button below message, Use bot keyboard, Run command in message]
     component: Fragment
-    pick: "fragment.choose.region:fragment"
     why: Measurements follow Telegram screenshots. Unsupported buttons stay in place and indicate they are unavailable.
 shapes:
   talking:

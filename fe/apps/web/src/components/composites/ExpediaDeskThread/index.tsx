@@ -1,6 +1,7 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { ExpediaBar } from "@/components/leaves/ExpediaBar"
+import { ExpediaBar } from "@/components/branches/ExpediaBar"
+import { TypedForm } from "@/components/leaves/TypedForm"
 import type { DeskSkinProps, ExpediaDeskData, ExpediaThreadView } from "@/modules/types"
 
 /** One thread and the line it is answered in. */
@@ -9,15 +10,6 @@ interface ExpediaDeskThreadProps {
     readonly thread: ExpediaThreadView
     readonly isPending: boolean
     readonly on: DeskSkinProps["on"]
-}
-
-/** Sends what a person of the hotel typed, and empties the field once it is taken. */
-const write = async (form: HTMLFormElement, reservationId: string, on: DeskSkinProps["on"]): Promise<void> => {
-    const value = new FormData(form).get("text")
-    const text = typeof value === "string" ? value.trim() : ""
-    if (text === "") return
-    const body = { reservationId, sender: "property", text }
-    if (await on.submit({ action: "message", body })) form.reset()
 }
 
 /** One thread of the Expedia partner app, answered by the hotel. */
@@ -36,18 +28,23 @@ export const ExpediaDeskThread = (props: ExpediaDeskThreadProps): ReactElement =
                     </div>
                 ))}
             </div>
-            <form
-                className="site-exp-desk__composer"
-                onSubmit={(event) => {
-                    event.preventDefault()
-                    void write(event.currentTarget, thread.reservationId, on)
-                }}
-            >
-                <input name="text" maxLength={2000} aria-label={words.reply} placeholder={words.reply} />
-                <button type="submit" disabled={props.isPending}>
-                    {words.send}
-                </button>
-            </form>
+            <TypedForm
+                place="expediaComposer"
+                send={(text) =>
+                    on.submit({
+                        action: "message",
+                        body: { reservationId: thread.reservationId, sender: "property", text },
+                    })
+                }
+                fields={
+                    <>
+                        <input name="text" maxLength={2000} aria-label={words.reply} placeholder={words.reply} />
+                        <button type="submit" disabled={props.isPending}>
+                            {words.send}
+                        </button>
+                    </>
+                }
+            />
         </Fragment>
     )
 }

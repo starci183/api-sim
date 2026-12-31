@@ -7,32 +7,26 @@ parts:
   fields:
     title: Name, first part of the email with the fixed ending said under it, made-up phone number, avatar colour
     component: Dialog
-    pick: dialog-drawer.choose.role:short
     why: Four short values; no field takes a password or a real login
   create:
     title: Create identity
     component: Button
-    pick: none
     why: One primary act; the close control drops the form
   edit:
     title: Discard changes and Save changes; on a phone stacked, Save first
     component: Button
-    pick: none
     why: A person who exists may be left as they were
   faults:
     title: The reason under each field that is wrong
     component: Input
-    pick: none
     why: A fault is said at its field
   long:
     title: A long name and email stay inside their fields
     component: Input
-    pick: none
     why: The fields scroll their text and the dialog keeps its width
   refusal:
     title: The sentence that nothing was saved, above the footer
     component: Alert
-    pick: none
     why: The form stays filled so the reader can try again
 shapes:
   create:

@@ -22,12 +22,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/meta": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/meta"
-        ]
-      ]
+      "GET /_sim/state/meta": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/meta"]]
     }
   },
   "misa-preview-page/preview": {
@@ -40,12 +35,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/misa": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/misa"
-        ]
-      ]
+      "GET /_sim/state/misa": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/misa"]]
     }
   },
   "sapo-preview-page/preview": {
@@ -58,12 +48,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/sapo": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sapo"
-        ]
-      ]
+      "GET /_sim/state/sapo": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sapo"]]
     }
   },
   "trip-preview-page/preview": {
@@ -76,12 +61,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/trip": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/trip"
-        ]
-      ]
+      "GET /_sim/state/trip": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/trip"]]
     }
   },
   "agoda-preview-page/preview": {
@@ -94,12 +74,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/agoda": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/agoda"
-        ]
-      ]
+      "GET /_sim/state/agoda": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/agoda"]]
     }
   },
   "expedia-preview-page/preview": {
@@ -112,12 +87,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/expedia": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/expedia"
-        ]
-      ]
+      "GET /_sim/state/expedia": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/expedia"]]
     }
   },
   "sepay-preview-page/ready": {
@@ -215,10 +185,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -337,10 +304,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -387,14 +351,8 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
-        [
-          "deliveries",
-          []
-        ]
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
+        ["deliveries", []]
       ]
     },
     "storage": {
@@ -416,14 +374,8 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          ""
-        ],
-        [
-          "deliveries",
-          []
-        ]
+        ["settings.webhookUrl", ""],
+        ["deliveries", []]
       ]
     },
     "storage": {
@@ -508,10 +460,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -654,10 +603,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -809,10 +755,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -993,10 +936,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1086,10 +1026,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1115,14 +1052,8 @@
             }
           ]
         ],
-        [
-          "mode.mode",
-          "error"
-        ],
-        [
-          "mode.remaining",
-          1
-        ]
+        ["mode.mode", "error"],
+        ["mode.remaining", 1]
       ]
     },
     "storage": {
@@ -1214,10 +1145,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1277,10 +1205,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1353,10 +1278,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1502,10 +1424,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1674,10 +1593,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1730,12 +1646,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/google": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/google"
-        ]
-      ]
+      "GET /_sim/state/google": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/google"]]
     }
   },
   "tiktok-preview-page/preview": {
@@ -1748,12 +1659,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/tiktok": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/tiktok"
-        ]
-      ]
+      "GET /_sim/state/tiktok": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/tiktok"]]
     }
   },
   "booking-preview-page/preview": {
@@ -1766,12 +1672,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/booking": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/booking"
-        ]
-      ]
+      "GET /_sim/state/booking": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/booking"]]
     }
   },
   "haravan-preview-page/preview": {
@@ -1784,12 +1685,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/haravan": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/haravan"
-        ]
-      ]
+      "GET /_sim/state/haravan": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/haravan"]]
     }
   },
   "kiotviet-preview-page/preview": {
@@ -1802,12 +1698,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/kiotviet": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/kiotviet"
-        ]
-      ]
+      "GET /_sim/state/kiotviet": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/kiotviet"]]
     }
   },
   "telegram-preview-page/preview": {
@@ -1820,12 +1711,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/telegram": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/telegram"
-        ]
-      ]
+      "GET /_sim/state/telegram": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/telegram"]]
     }
   },
   "sepay-shop-preview-page/ready": {
@@ -1861,10 +1747,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -1997,10 +1880,7 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
         [
           "deliveries",
           [
@@ -2069,18 +1949,9 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/sepay"
-        ],
-        [
-          "deliveries",
-          []
-        ],
-        [
-          "state.transactions",
-          []
-        ]
+        ["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/sepay"],
+        ["deliveries", []],
+        ["state.transactions", []]
       ]
     },
     "storage": {
@@ -2118,12 +1989,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/traveloka": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/traveloka"
-        ]
-      ]
+      "GET /_sim/state/traveloka": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/traveloka"]]
     }
   },
   "dynamics365-preview-page/preview": {
@@ -2136,12 +2002,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/dynamics365": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/dynamics365"
-        ]
-      ]
+      "GET /_sim/state/dynamics365": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/dynamics365"]]
     }
   },
   "booking-guest-preview-page/preview": {
@@ -2154,12 +2015,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/booking": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/booking"
-        ]
-      ]
+      "GET /_sim/state/booking": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/booking"]]
     }
   },
   "meta-facebook-preview-page/preview": {
@@ -2172,12 +2028,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/meta": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/meta"
-        ]
-      ]
+      "GET /_sim/state/meta": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/meta"]]
     }
   },
   "meta-instagram-preview-page/preview": {
@@ -2190,12 +2041,7 @@
       }
     },
     "patch": {
-      "GET /_sim/state/meta": [
-        [
-          "settings.webhookUrl",
-          "http://127.0.0.1:3999/webhooks/meta"
-        ]
-      ]
+      "GET /_sim/state/meta": [["settings.webhookUrl", "http://127.0.0.1:3999/webhooks/meta"]]
     }
   }
 }

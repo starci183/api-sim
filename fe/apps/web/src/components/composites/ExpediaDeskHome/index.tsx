@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { ExpediaBar } from "@/components/leaves/ExpediaBar"
+import { ExpediaBar } from "@/components/branches/ExpediaBar"
 import { HotelGlyph } from "@/components/leaves/HotelGlyph"
 import type { DeskSkinProps, ExpediaDeskData, ExpediaReservationView } from "@/modules/types"
 

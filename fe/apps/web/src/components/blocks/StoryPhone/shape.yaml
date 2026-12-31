@@ -6,7 +6,6 @@ parts:
   phone:
     title: One phone
     component: PhoneStage
-    pick: none
     why: Select one existing phone without adding content
 shapes:
   phone:

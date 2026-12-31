@@ -17,13 +17,20 @@ const namesOf = (file: string): ReadonlySet<string> => {
     return names
 }
 
+/** What a preview writes itself, or in a file beside it that it imports. */
+const placesOf = (name: string): ReadonlySet<string> => {
+    const file = path.join(MODULES, "preview", name)
+    const beside = [...readFileSync(file, "utf8").matchAll(/from "\.\/([\w-]+)"/g)].map(([, found]) => `${found}.ts`)
+    return new Set([name, ...beside].flatMap((each) => [...namesOf(path.join(MODULES, "preview", each))]))
+}
+
 const previews = new Set(readdirSync(path.join(MODULES, "preview")))
 const withAside = readdirSync(path.join(MODULES, "desk")).filter((name) =>
     namesOf(path.join(MODULES, "desk", name)).has("aside"),
 )
 const failures = withAside.flatMap((name) => {
     if (!previews.has(name)) return [`${name}: the desk has jobs with \`aside\` and no preview places them`]
-    const names = namesOf(path.join(MODULES, "preview", name))
+    const names = placesOf(name)
     return names.has("usesPlayed") || names.has("asideJobs")
         ? []
         : [`${name}: the desk has jobs with \`aside\`, and its preview declares neither usesPlayed nor asideJobs`]

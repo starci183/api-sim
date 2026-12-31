@@ -300,18 +300,6 @@
       }
     ]
   },
-  "loading": {
-    "mock": {
-      "GET /mcp-keys": "hang"
-    }
-  },
-  "unread": {
-    "mock": {
-      "GET /mcp-keys": {
-        "$status": 500
-      }
-    }
-  },
   "make/name": {
     "mock": {
       "GET /mcp-keys": {

@@ -7,75 +7,79 @@ parts:
   webhook:
     title: Under the vendor reports to your app, the app's webhook address
     component: Form
-    pick: entry-frame.choose.role:ordinary
     why: The one value the vendor needs from the app, so it stands first
   connect:
     title: Button that sends the address
     shows: Only while no address stands or the one that stands is being changed
     actions: [Connect webhook, Change address]
     component: Button
-    pick: button.choose.role:text
   message:
     title: Message on a field
     shows: What the typed value lacks
     component: Input
-    pick: none
     why: The field itself carries its message
   keys:
     title: Under the app calls the vendor, what to copy into the app, one field a line, with the sentence over them
     actions: [Show, Copy, Choose a bank account, Remove a kept secret]
     component: Grid
-    pick: text-field.choose.role:copy
     why: Copied often and changed seldom, so each value stands in its own field, copied by one press and edited where it stands
   unsaved:
     title: Save and undo
     shows: Only under a field that holds something not saved
     actions: [Save, Undo]
     component: Button
-    pick: button.choose.role:text
   bank:
     title: Bank accounts
     actions: [Change an account, Add an account, Delete an account]
     component: Section
-    pick: list-table.choose.role:list
   more:
     title: What customers see, and options
     actions: [Open a part]
     component: Accordion
-    pick: none
     why: Seldom touched, so each part stays closed under the names of what it holds
   open-part:
     title: The values of an opened part
     actions: [Change a value, Switch an option, Choose a picture, Remove a picture]
     component: Grid
-    pick: none
     why: The same fields and rows as above, shown when their part is opened
 shapes:
   not-connected:
     title: No webhook address yet
     has: [webhook, connect, keys, more]
     leads: webhook
-    covers: [An address that stands is being changed]
+    covers: ["An address that stands is being changed", "Not read yet", "The address on its way"]
     loading: true
   wrong-address:
     title: Pressed with no address
     has: [webhook, connect, message, keys, more]
     leads: message
-    covers: [Something that is not a web address]
+    covers:
+      [
+        "Something that is not a web address",
+        "An address the server does not take",
+        "The server gives no sentence, and the field says it was not saved",
+      ]
   typed:
     title: A key being changed
     has: [webhook, connect, keys, unsaved, more]
     leads: unsaved
+    covers: ["A key on its way to the vendor", "Another field waits until this one is saved"]
   wrong-value:
     title: A key the vendor does not take
     has: [webhook, connect, keys, unsaved, message, more]
     leads: message
-    covers: [A secret that is too short, A code another shop already has]
+    covers:
+      [
+        "A secret that is too short",
+        "A code another shop already has",
+        "A key that was not saved, kept in its field",
+        "No answer came, so it may or may not be saved",
+      ]
   last-refused:
     title: The address stands and the last webhook failed
     has: [webhook, keys, more]
     leads: webhook
-    covers: [The address stands and answers well, A long address]
+    covers: ["The address stands and answers well", "A long address", "Values longer than their fields"]
   keys-only:
     title: A vendor of which only keys are kept
     has: [keys]
@@ -90,43 +94,12 @@ shapes:
     title: A vendor with bank accounts
     has: [webhook, connect, keys, bank, more]
     leads: webhook
-    covers: [Several accounts at the vendor, with a picker among the keys]
-  loading:
-    title: Not read yet
-    has: [keys, more]
-    leads: keys
-  saving:
-    title: A key on its way to the vendor
-    has: [webhook, connect, keys, unsaved, more]
-    leads: unsaved
-    covers: [Another field waits until this one is saved]
-  not-saved:
-    title: A key that was not saved, kept in its field
-    has: [webhook, connect, keys, unsaved, message, more]
-    leads: message
-    covers: [No answer came, so it may or may not be saved]
-  address-saving:
-    title: The address on its way
-    has: [webhook, connect, keys, more]
-    leads: connect
-  address-refused:
-    title: An address the server does not take
-    has: [webhook, connect, message, keys, more]
-    leads: message
-    covers: [The server gives no sentence, and the field says it was not saved]
-  long-values:
-    title: Values longer than their fields
-    has: [webhook, keys, more]
-    leads: keys
+    covers: ["Several accounts at the vendor", "with a picker among the keys", "An account just added"]
   picture-refused:
     title: A file that is not a picture
     has: [webhook, keys, more, open-part, message]
     leads: message
     covers: [A picture that is too large or too small]
-  bank-account-saved:
-    title: An account just added
-    has: [webhook, connect, keys, bank, more]
-    leads: bank
 views:
   bank-account:
     kind: overlay
@@ -137,18 +110,13 @@ views:
         title: Bank, number and holder, with save
         actions: [Save, Close]
         component: Dialog
-        pick: dialog-drawer.choose.role:short
     shapes:
       open:
         title: Changing a bank account that stands
         has: [account]
         leads: account
-        covers: [The save on its way]
-      wrong:
-        title: A new account with a number the bank does not have
-        has: [account]
-        leads: account
-        covers: [A holder that is refused]
+        covers:
+          ["The save on its way", "A new account with a number the bank does not have", "A holder that is refused"]
     considered: []
   bank-account-removal:
     kind: overlay
@@ -159,7 +127,6 @@ views:
         title: What is deleted and what goes with it
         actions: [Delete the account, Keep it]
         component: AlertDialog
-        pick: dialog-drawer.choose.role:confirm
     shapes:
       open:
         title: Asked before an account is deleted

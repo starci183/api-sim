@@ -22,6 +22,6 @@ Names only. Dev values are generated once by the owner-armed `starci app secret 
 | `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET` | API storage address: the dev `storage` service (MinIO) on its S3 port, and the bucket the api creates there |
 | `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY` | API storage credentials and the `storage` service's root credentials (member `storage`, granted to the service through `STACK_GRANT_STORAGE`) |
 | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_GRAPHQL_URL` | Front-end site, auth doors and GraphQL transport |
-| `NEXT_PUBLIC_STATICS_URL` | Front-end public base of the repo-owned statics: `http://localhost:<storage port>/<bucket>/statics` (`contexts/media/statics/base-url.yaml`) |
+| `NEXT_PUBLIC_STATICS_URL` | Front-end public base of the repo-owned statics: `http://localhost:<storage port>/<bucket>/statics` |
 | `STATICS_BUCKET`, `STATICS_PREFIX`, `STATICS_PUBLIC` | The dev `storage-init` service: the bucket, the prefix it mirrors `statics/` into, and whether that prefix alone is publicly readable (`download` or `none`) |
 | `DATABASE_URL` | `starci app db` verbs; the stack verb composes it in memory for the migration |

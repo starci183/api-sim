@@ -7,7 +7,6 @@ parts:
     title: Mobile Page conversation
     actions: [Type and send]
     component: Fragment
-    pick: "fragment.choose.region:fragment"
     why: The Messenger view uses measurements from a dark theme screenshot
 shapes:
   talking:

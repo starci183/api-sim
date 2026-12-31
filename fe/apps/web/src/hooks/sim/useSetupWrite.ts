@@ -16,10 +16,7 @@ export interface SetupWrite {
     ) => Promise<boolean>
     readonly setting: (key: string, value: string) => Promise<boolean>
     /** One value of the shop's account at the vendor. */
-    readonly declared: (
-        change: ShopPlaceChange,
-        refused?: (problem: SimulationProblem) => void,
-    ) => Promise<boolean>
+    readonly declared: (change: ShopPlaceChange, refused?: (problem: SimulationProblem) => void) => Promise<boolean>
     readonly removeBank: (id: string) => Promise<boolean>
 }
 
@@ -43,7 +40,8 @@ export const useSetupWrite = (vendor: VendorId, shop: Shop | undefined): SetupWr
         save: (target, values, refused) => {
             if (target.kind === "shown")
                 return declared({ [target.field]: profileValueToSend(target.field, values.value) }, refused)
-            if (target.kind === "field") return declared({ fields: { [target.field.key]: values.value.trim() } }, refused)
+            if (target.kind === "field")
+                return declared({ fields: { [target.field.key]: values.value.trim() } }, refused)
             if (target.kind === "webhook") return settings.save({ webhookUrl: values.value.trim() }, refused)
             if (target.kind === "setting") return setting(target.field.key, values.value)
             if (shop === undefined) return Promise.resolve(false)

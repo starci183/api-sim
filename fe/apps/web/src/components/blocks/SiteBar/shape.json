@@ -4,15 +4,7 @@
     "now": "2026-12-31T03:20:00.000Z"
   },
   "wide": {},
-  "phone": {},
   "lost": {
-    "mock": {
-      "GET /_sim/stream": {
-        "$status": 500
-      }
-    }
-  },
-  "lost-on-phone": {
     "mock": {
       "GET /_sim/stream": {
         "$status": 500

@@ -27,6 +27,7 @@ export {
     SHOP_LIMITS,
     SHOP_PICTURE_BYTES,
     SHOP_PICTURE_TYPES,
+    SHOP_TONE,
     WORLD_FILE_BYTES,
 } from "./shops"
 export { PROFILE_FIELD_KINDS, SETUP_SECTIONS, type ProfileFieldName, type SetupSection } from "./setup"

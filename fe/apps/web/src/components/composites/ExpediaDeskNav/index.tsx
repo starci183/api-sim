@@ -1,5 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
+import { HotelBarTab } from "@/components/branches/HotelBarTab"
 import { HotelGlyph } from "@/components/leaves/HotelGlyph"
 import { HotelUnplayed } from "@/components/leaves/HotelUnplayed"
 import type { DeskSkinProps, ExpediaDeskData } from "@/modules/types"
@@ -34,16 +35,15 @@ export const ExpediaDeskNav = (props: ExpediaDeskNavProps): ReactElement => {
         <Fragment reason="external: the simulated vendor's app">
             <nav className="site-exp-desk__nav">
                 {places.map((place) => (
-                    <button
+                    <HotelBarTab
                         key={place.id}
-                        type="button"
-                        aria-current={place.id === props.at ? "page" : undefined}
-                        onClick={place.open}
-                    >
-                        <HotelGlyph name={place.glyph} />
-                        {words[place.id]}
-                        {place.count === 0 ? null : <span className="site-exp-desk__badge">{place.count}</span>}
-                    </button>
+                        app="expedia"
+                        glyph={place.glyph}
+                        label={words[place.id]}
+                        count={place.count}
+                        isCurrent={place.id === props.at}
+                        open={place.open}
+                    />
                 ))}
                 <div>
                     <HotelUnplayed

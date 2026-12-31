@@ -13,14 +13,8 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          ""
-        ],
-        [
-          "deliveries",
-          []
-        ]
+        ["settings.webhookUrl", ""],
+        ["deliveries", []]
       ]
     },
     "storage": {
@@ -42,14 +36,8 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          ""
-        ],
-        [
-          "deliveries",
-          []
-        ]
+        ["settings.webhookUrl", ""],
+        ["deliveries", []]
       ]
     },
     "storage": {
@@ -80,14 +68,8 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          ""
-        ],
-        [
-          "deliveries",
-          []
-        ]
+        ["settings.webhookUrl", ""],
+        ["deliveries", []]
       ]
     },
     "storage": {
@@ -119,14 +101,8 @@
     },
     "patch": {
       "GET /_sim/state/sepay": [
-        [
-          "settings.webhookUrl",
-          ""
-        ],
-        [
-          "deliveries",
-          []
-        ]
+        ["settings.webhookUrl", ""],
+        ["deliveries", []]
       ]
     },
     "storage": {

@@ -10,12 +10,7 @@
               "id": "yeu-cau-mau",
               "redirectUri": "https://shop.example.test/oauth/callback",
               "clientId": "sim_hrv_1001",
-              "scopes": [
-                "com.read_orders",
-                "com.write_orders",
-                "com.read_customers",
-                "wh_api"
-              ]
+              "scopes": ["com.read_orders", "com.write_orders", "com.read_customers", "wh_api"]
             }
           ]
         ]

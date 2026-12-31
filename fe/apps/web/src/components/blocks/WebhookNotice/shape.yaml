@@ -6,29 +6,24 @@ parts:
   notice:
     title: What is missing and what happens meanwhile
     component: Section
-    pick: none
     why: It stands at the top of the app side, where a failure would stand, with no extra border
   address:
     title: The address field with its hint, and Save
     actions:
       - Save address
     component: Form
-    pick: text-field.choose.role:line
     why: The reader can end the lack in place
   fault:
     title: The reason under the field
     component: Input
-    pick: none
     why: A fault is said at its field
   toast:
     title: The save was refused, said once
     component: Toast
-    pick: toast-alert.choose.owner:wrong
     why: The typed address stays in the field
   long:
     title: A long address scrolls inside the field
     component: Input
-    pick: none
     why: The column keeps its width
 shapes:
   missing:

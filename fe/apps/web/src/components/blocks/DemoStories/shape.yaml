@@ -8,21 +8,16 @@ parts:
     actions:
       - Choose speed
     component: Tabs
-    pick: tabs.choose.role:switch
     why: Set once before running
   list:
     title: Scenarios, each a row pressed whole, with its title, its number of steps and a play mark; no logo where all are of one vendor, no line between rows
     actions:
       - Run scenario
     component: Section
-    pick:
-      - list-table.choose.role:list
-      - button.choose.role:icon
     why: Read and started, not worked on, so it lies bare on the grey
   groups:
     title: Scenarios of every vendor under one heading a vendor, with its logo
     component: Section
-    pick: list-table.choose.role:list
     why: The page of no vendor lists them all
   run:
     title: "The running scenario: title, customer, each step with the time or the reason, Stop"
@@ -31,19 +26,16 @@ parts:
       - Run again
       - Back to list
     component: Stepper
-    pick: state.choose.progress:process
     why: How many known steps remain is seen
   unread:
     title: The list could not be read, with Retry
     actions:
       - Retry
     component: EmptyNotice
-    pick: none
     why: A failed part says so where it stands
   empty:
     title: No scenario for this vendor
     component: EmptyNotice
-    pick: none
     why: A vendor without one says so
 shapes:
   list:

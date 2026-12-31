@@ -8,7 +8,6 @@ parts:
     actions:
       - Expand
     component: Disclosure
-    pick: none
     why: The closed row shows its answer
   speed:
     title: Retry speed
@@ -16,7 +15,6 @@ parts:
       - Real time
       - 60 times faster
     component: RadioGroup
-    pick: select.choose.role:words
     why: Two words
   clock:
     title: Simulated clock
@@ -26,19 +24,16 @@ parts:
       - Advance
       - Return to real time
     component: Button
-    pick: button.choose.role:text
     why: Set steps and a typed number of hours
   reset:
     title: Clear vendor data
     actions:
       - Clear data
     component: AlertDialog
-    pick: dialog-drawer.choose.role:confirm
     why: Destructive, so it asks first
   fault:
     title: The reason under the hours field
     component: Input
-    pick: none
     why: A fault is said at its field
 shapes:
   closed:
@@ -71,7 +66,6 @@ views:
       consequence:
         title: Data to be lost
         component: AlertDialog
-        pick: dialog-drawer.choose.role:confirm
         why: Said before the act
       choice:
         title: Delete or cancel
@@ -79,12 +73,10 @@ views:
           - Clear data
           - Cancel
         component: AlertDialog
-        pick: dialog-drawer.choose.role:confirm
         why: Two answers
       toast:
         title: The data was not cleared, said once
         component: Toast
-        pick: toast-alert.choose.owner:wrong
         why: The dialog stays for another try
     shapes:
       question:

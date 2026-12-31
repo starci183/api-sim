@@ -6,7 +6,6 @@ parts:
   board:
     title: Three scenario sections
     component: Grid
-    pick: none
     why: This block controls visibility. Other blocks render the three sections.
 shapes:
   board:

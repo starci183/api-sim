@@ -7,7 +7,6 @@ parts:
     title: Phone screen
     actions: [Open post, Comment, Reply to comment, Hide comment, Like post, Open Messenger]
     component: Fragment
-    pick: "fragment.choose.region:fragment"
     why: The view follows screenshots of Facebook
 shapes:
   screen:

@@ -29,7 +29,7 @@ export class AppModule {
                 ...domainModules(
                     passport.verify,
                     options.signupAccess,
-                    options.passport.google !== null && options.passport.google !== undefined,
+                    (options.passport.providers ?? []).some(({ id }) => id === "google"),
                 ),
                 ...systemModules(),
                 ...apiModules(),

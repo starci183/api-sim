@@ -6,16 +6,13 @@ parts:
   bar:
     title: Top bar
     component: TopBar
-    pick: "identity-mark.choose.role:brand"
     why: The TopBar groups the brand link with the shop and the person; a page says its own name in its pane.
   navigation:
     title: Sidebar on wide screens
     component: Sidebar
-    pick: "sidebar.choose.places:sidebar"
   bottom-bar:
     title: Bottom bar on phones
     component: BottomNav
-    pick: "bottom-nav.choose.compact:more"
 shapes:
   wide:
     title: Wide screen

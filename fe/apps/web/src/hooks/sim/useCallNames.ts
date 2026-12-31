@@ -2,7 +2,14 @@
 
 import { useTranslations } from "next-intl"
 import type { VendorId } from "@/modules/config"
-import type { NamedCall, SimulationLogEntry, SimulationProfile, SimulationVendorView, VendorCalls } from "@/modules/types"
+import type {
+    NamedCall,
+    SimulationLogEntry,
+    SimulationProfile,
+    SimulationVendorView,
+    VendorCalls,
+} from "@/modules/types"
+import { isSample } from "./sim.shared"
 import { useLogWords } from "./useLogWords"
 import type { LoggedCall } from "./useSimulationLog"
 import { useWebhookWords } from "./useWebhookWords"
@@ -15,10 +22,6 @@ interface NameSources {
     readonly views: ReadonlyArray<SimulationVendorView> | undefined
     readonly profiles: ReadonlyArray<SimulationProfile> | undefined
 }
-
-/** An answer the simulator showed because no app is connected. */
-export const isSample = (entry: SimulationLogEntry): boolean =>
-    entry.kind === "control" && entry.target.includes(`/${entry.vendor}/sample-`)
 
 /** The name of a call of the app, or the call itself where the vendor has no name for it. */
 const callName = (entry: SimulationLogEntry, calls: ReadonlyArray<NamedCall>): string => {
@@ -36,6 +39,9 @@ const callName = (entry: SimulationLogEntry, calls: ReadonlyArray<NamedCall>): s
 /** The steps of a control address after its door: `/_sim/zalo/messages?x` is `zalo`, `messages`. */
 const stepsOf = (target: string): ReadonlyArray<string> => (target.split("?")[0] ?? "").split("/").slice(2)
 
+/** The first step of every control address the log has its own words for. */
+const NAMED_DOORS = ["app", "mode", "retry-speed", "world", "reset", "clock", "profiles", "shops"] as const
+
 /** What a line of the log is called: an act by its button, a call by what it is for, a webhook by what it tells. */
 export const useCallNames = (sources: NameSources): ((call: LoggedCall) => string) => {
     const t = useTranslations("workbench")
@@ -47,7 +53,8 @@ export const useCallNames = (sources: NameSources): ((call: LoggedCall) => strin
         const [door = "", step = ""] = stepsOf(entry.target)
         const label = `actions.${door}.${step}.label`
         if (t.has(label)) return t(label)
-        return acts.has(door) ? acts(door) : `${entry.method} ${entry.target}`
+        const named = NAMED_DOORS.find((each) => each === door)
+        return named === undefined ? `${entry.method} ${entry.target}` : acts(named)
     }
     return ({ entry, delivery }) => {
         if (isSample(entry)) return t("stage.sampleTitle")

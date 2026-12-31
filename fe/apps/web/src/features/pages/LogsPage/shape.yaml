@@ -8,7 +8,6 @@ parts:
     place: open
     answer: Which call failed, and what was sent and answered
     component: PaneGrid
-    pick: list-table.choose.role:pick
     why: It is all the reader comes for; the jobs stand on the ground and the open one on the raised pane, so both stay in view
 shapes:
   ready:

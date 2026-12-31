@@ -7,7 +7,6 @@ parts:
     title: Phone screen
     actions: [Type and send, Send photo, Press a message button]
     component: Fragment
-    pick: "fragment.choose.region:fragment"
     why: The view follows screenshots of Instagram
 shapes:
   screen:

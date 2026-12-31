@@ -3,14 +3,16 @@ import type { DemoStory } from "@/modules/types"
 /** What a shop trades in, as far as its quick lines and its stories differ. */
 export type ShopTrade = "hotel" | "dealer" | "goods"
 
-const HOTEL = /khách sạn|nhà nghỉ|lưu trú|\b(hotel|homestay|resort|hostel)\b/iu
-const DEALER = /ô tô|xe hơi|đại lý xe|\b(car|cars|auto|automotive|dealership)\b/iu
+// The server reads the same kind with the same words (be/src/modules/domain/scenarios/messages/scenario-trade.messages.ts): change both together.
+// A word that any trade uses, such as "showroom" or "dealer" alone, decides nothing.
+const HOTEL = [/khách sạn|nhà nghỉ|lưu trú/iu, /\b(hotels?|hostels?|homestays?|resorts?|villas?)\b/iu]
+const DEALER = [/ô tô|ôtô|xe hơi|đại lý xe/iu, /\b(cars?|auto|automotive|dealership)\b/iu]
 
 /** The trade a shop says of itself in the words of its kind; null when it says none. */
 export const tradeOf = (kind: string): ShopTrade | null => {
     if (kind.trim() === "") return null
-    if (HOTEL.test(kind)) return "hotel"
-    return DEALER.test(kind) ? "dealer" : "goods"
+    if (HOTEL.some((words) => words.test(kind))) return "hotel"
+    return DEALER.some((words) => words.test(kind)) ? "dealer" : "goods"
 }
 
 /** The stories that are about one trade, by vendor and, for those over several vendors, by story; every other fits all. */

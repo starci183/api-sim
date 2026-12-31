@@ -8,7 +8,6 @@ parts:
     shows: Two choices, the current one marked
     actions: [Switch to the phone, Switch to the window]
     component: Tabs
-    pick: tabs.choose.role:switch
 shapes:
   window:
     title: Window or phone, one chosen

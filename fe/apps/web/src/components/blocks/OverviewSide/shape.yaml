@@ -8,25 +8,21 @@ parts:
     title: Webhooks retrying by themselves
     actions: [Send now]
     component: Section
-    pick: none
     why: Nobody has to act, so it stands beside the page on the grey
   modes:
     title: Test modes on
     actions: [Turn off]
     component: Section
-    pick: none
     why: A mode left on explains an odd answer and is turned off where it is read
   connect:
     title: Connect your AI
     actions: [Open AI setup]
     component: Section
-    pick: "card.choose.role:line"
     why: One sentence and one link to another page
   origins:
     title: Domain mapping table
     actions: [Expand, Copy]
     component: Accordion
-    pick: "section.choose.body:support"
     why: Collapsed after setup, with the domain count in the closed row
 shapes:
   busy:

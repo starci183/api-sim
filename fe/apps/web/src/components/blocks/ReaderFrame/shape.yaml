@@ -6,7 +6,6 @@ parts:
   frame:
     title: Frame for the current visitor
     component: WorkspaceShell
-    pick: none
     why: Choose one of two existing frames without rendering additional content
 shapes:
   chosen:

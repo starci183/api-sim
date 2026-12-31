@@ -312,13 +312,11 @@
       "acts": {
         "app": "Đổi cấu hình app",
         "mode": "Đổi cách hãng trả lời",
-        "deliveries": "Gửi lại một webhook",
         "world": "Nạp dữ liệu",
         "reset": "Xoá hết dữ liệu",
         "clock": "Chỉnh đồng hồ",
         "profiles": "Đổi người đóng vai",
         "shops": "Đổi gian hàng",
-        "scenarios": "Chạy câu chuyện mẫu",
         "retry-speed": "Đổi nhịp gửi lại"
       }
     },
@@ -2940,7 +2938,6 @@
     },
     "received": {
       "title": "App của bạn nhận được",
-      "sending": "Đang gửi",
       "replayFailed": "{vendor} chưa gửi lại được"
     },
     "events": {
@@ -3593,9 +3590,9 @@
           "price": "Giá phòng một đêm bao nhiêu ạ?"
         },
         "dealer": {
-          "size": "Cho mình đăng ký lái thử được không ạ?",
+          "size": "Đăng ký lái thử được không ạ?",
           "hours": "Xe này giá lăn bánh bao nhiêu ạ?",
-          "price": "Mua trả góp qua ngân hàng được không ạ?"
+          "price": "Mua trả góp được không ạ?"
         }
       }
     },

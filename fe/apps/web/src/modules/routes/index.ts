@@ -86,7 +86,7 @@ const WITH_PREVIEW: ReadonlySet<VendorId> = new Set([
 ])
 
 /** True for a vendor whose first tab is its preview. */
-export const hasPreview = (vendor: VendorId): boolean => WITH_PREVIEW.has(vendor)
+const hasPreview = (vendor: VendorId): boolean => WITH_PREVIEW.has(vendor)
 
 /** The preview of one vendor: its phone, who is played and what the app received. */
 export const vendorPreviewHref = (vendor: VendorId): string => `${APP_ROUTES[vendor]}/preview`
@@ -102,9 +102,6 @@ export const vendorHref = (vendor: VendorId): string =>
 /** The log with one line of it open. */
 export const logLineHref = (vendor: VendorId, line: string): string =>
     `${APP_ROUTES.logs}?vendor=${vendor}&line=${encodeURIComponent(line)}`
-
-/** The log narrowed to one vendor. */
-export const vendorLogHref = (vendor: VendorId): string => `${APP_ROUTES.logs}?vendor=${vendor}`
 
 /** The pages that lead into the tool: nobody is sent back to one after signing in. */
 const ENTRANCES: ReadonlySet<string> = new Set([APP_ROUTES.home, APP_ROUTES.signin, APP_ROUTES.signup])

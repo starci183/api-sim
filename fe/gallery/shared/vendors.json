@@ -24,17 +24,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "cover",
-        "kind",
-        "description",
-        "greeting",
-        "phone",
-        "address",
-        "followers",
-        "verified"
-      ],
+      "shows": ["logo", "cover", "kind", "description", "greeting", "phone", "address", "followers", "verified"],
       "fields": [
         {
           "key": "handle",
@@ -62,14 +52,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "cover",
-        "kind",
-        "description",
-        "phone",
-        "address"
-      ],
+      "shows": ["logo", "cover", "kind", "description", "phone", "address"],
       "fields": []
     },
     "origin": "http://127.0.0.1:59653",
@@ -89,12 +72,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "description",
-        "followers",
-        "verified"
-      ],
+      "shows": ["logo", "description", "followers", "verified"],
       "fields": [
         {
           "key": "handle",
@@ -122,15 +100,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "cover",
-        "greeting",
-        "verified",
-        "kind",
-        "description",
-        "followers"
-      ],
+      "shows": ["logo", "cover", "greeting", "verified", "kind", "description", "followers"],
       "fields": []
     },
     "origin": "http://127.0.0.1:59655",
@@ -150,11 +120,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "description",
-        "greeting"
-      ],
+      "shows": ["logo", "description", "greeting"],
       "fields": [
         {
           "key": "handle",
@@ -182,10 +148,7 @@
     "hasWebhook": true,
     "webhookBy": "call",
     "accountForm": {
-      "shows": [
-        "logo",
-        "address"
-      ],
+      "shows": ["logo", "address"],
       "fields": [
         {
           "key": "retailer",
@@ -220,10 +183,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "phone"
-      ],
+      "shows": ["logo", "phone"],
       "fields": [
         {
           "key": "shopDomain",
@@ -251,10 +211,7 @@
     "hasWebhook": true,
     "webhookBy": "call",
     "accountForm": {
-      "shows": [
-        "logo",
-        "phone"
-      ],
+      "shows": ["logo", "phone"],
       "fields": [
         {
           "key": "shopDomain",
@@ -282,10 +239,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "address"
-      ],
+      "shows": ["logo", "address"],
       "fields": [
         {
           "key": "propertyId",
@@ -313,10 +267,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo",
-        "address"
-      ],
+      "shows": ["logo", "address"],
       "fields": [
         {
           "key": "propertyId",
@@ -442,9 +393,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo"
-      ],
+      "shows": ["logo"],
       "fields": [
         {
           "key": "propertyId",
@@ -472,9 +421,7 @@
     "hasWebhook": true,
     "webhookBy": "setting",
     "accountForm": {
-      "shows": [
-        "logo"
-      ],
+      "shows": ["logo"],
       "fields": [
         {
           "key": "organization",

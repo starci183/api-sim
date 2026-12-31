@@ -27,23 +27,19 @@ parts:
         More vendors,
       ]
     component: Tabs
-    pick: "tabs.choose.role:panels"
     why: Each vendor has a panel and only one is visible at a time
   facts:
     title: What you can test
     component: DescriptionList
-    pick: "section.choose.body:object"
     why: One read-only name and value pair
   address:
     title: API address
     actions: [Copy address]
     component: CopyField
-    pick: "text-field.choose.role:copy"
     why: Copy the exact address into the app under test
   sample:
     title: Webhook your app receives
     component: CodeBlock
-    pick: none
     why: The webhook is raw text displayed verbatim
 shapes:
   body:

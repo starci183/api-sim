@@ -1,20 +1,14 @@
 {
   "id": "telegram",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Telegram",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "description",
-      "greeting"
-    ],
+    "shows": ["logo", "description", "greeting"],
     "fields": [
       {
         "key": "handle",
@@ -79,9 +73,7 @@
             "type": "private",
             "name": "",
             "profileId": "p-an",
-            "memberIds": [
-              "p-an"
-            ],
+            "memberIds": ["p-an"],
             "botStatus": "member",
             "keyboard": null,
             "forceReply": null,
@@ -175,11 +167,7 @@
             "type": "group",
             "name": "Sample Shop group",
             "profileId": null,
-            "memberIds": [
-              "p-an",
-              "p-binh",
-              "p-chi"
-            ],
+            "memberIds": ["p-an", "p-binh", "p-chi"],
             "botStatus": "member",
             "keyboard": null,
             "forceReply": null,

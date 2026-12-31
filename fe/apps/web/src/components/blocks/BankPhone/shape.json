@@ -186,9 +186,7 @@
     ],
     "mock": {
       "POST /_sim/sepay/transfers": {
-        "deliveryIds": [
-          "d-1004"
-        ],
+        "deliveryIds": ["d-1004"],
         "result": {
           "id": 1004,
           "reference": "SIM0000000004"

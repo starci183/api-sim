@@ -1,19 +1,14 @@
 {
   "id": "haravan",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Haravan",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "phone"
-    ],
+    "shows": ["logo", "phone"],
     "fields": [
       {
         "key": "shopDomain",

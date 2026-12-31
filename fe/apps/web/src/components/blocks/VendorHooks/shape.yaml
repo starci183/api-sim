@@ -6,11 +6,9 @@ parts:
   hooks:
     title: Event type, address and delivery status
     component: Section
-    pick: list-table.choose.role:list
   none:
     title: The app has registered no addresses
     component: Section
-    pick: none
     why: One line under the heading says it; a picture in the middle of the settings would outweigh the keys
 shapes:
   registered:

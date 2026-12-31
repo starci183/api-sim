@@ -7,7 +7,6 @@ parts:
     title: Name, two links and sign-in action
     actions: [Docs, GitHub, Sign in]
     component: TopBar
-    pick: none
     why: All three are links. On phones two move into the menu while Sign in stays visible.
 shapes:
   header:

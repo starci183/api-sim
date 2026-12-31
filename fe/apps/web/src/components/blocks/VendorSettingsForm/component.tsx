@@ -114,7 +114,10 @@ const Connect = ({ props, on }: VendorSettingsFormBaseProps): ReactElement => {
     return (
         <Stack gap="section">
             {tab.webhook === undefined ? null : (
-                <Section title={words.hooks} connection={{ from: vendor, to: app, isOpen: ends.isHooked, label: words.hooked }}>
+                <Section
+                    title={words.hooks}
+                    connection={{ from: vendor, to: app, isOpen: ends.isHooked, label: words.hooked }}
+                >
                     <SetupWebhook
                         row={tab.webhook}
                         draft={props.drafts[tab.webhook.id]}

@@ -7,7 +7,6 @@ parts:
     title: Phone screen
     actions: [Open video, Watch next video, Follow]
     component: Fragment
-    pick: "fragment.choose.region:fragment"
     why: The view follows screenshots of TikTok
 shapes:
   screen:

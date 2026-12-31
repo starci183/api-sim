@@ -6,66 +6,21 @@
   "busy": {
     "patch": {
       "GET /_sim/vendors": [
-        [
-          "0.webhookUrl",
-          "https://app.example.test/webhooks/sepay"
-        ],
-        [
-          "1.webhookUrl",
-          "https://app.example.test/webhooks/meta"
-        ],
-        [
-          "2.webhookUrl",
-          "https://app.example.test/webhooks/google"
-        ],
-        [
-          "3.webhookUrl",
-          "https://app.example.test/webhooks/tiktok"
-        ],
-        [
-          "4.webhookUrl",
-          "https://app.example.test/webhooks/zalo"
-        ],
-        [
-          "5.webhookUrl",
-          "https://app.example.test/webhooks/telegram"
-        ],
-        [
-          "6.webhookUrl",
-          "https://app.example.test/webhooks/kiotviet"
-        ],
-        [
-          "7.webhookUrl",
-          "https://app.example.test/webhooks/haravan"
-        ],
-        [
-          "8.webhookUrl",
-          "https://app.example.test/webhooks/sapo"
-        ],
-        [
-          "9.webhookUrl",
-          "https://app.example.test/webhooks/agoda"
-        ],
-        [
-          "11.webhookUrl",
-          "https://app.example.test/webhooks/misa"
-        ],
-        [
-          "14.webhookUrl",
-          "https://app.example.test/webhooks/booking"
-        ],
-        [
-          "16.webhookUrl",
-          "https://app.example.test/webhooks/trip"
-        ],
-        [
-          "1.mode.mode",
-          "slow"
-        ],
-        [
-          "14.mode.mode",
-          "error"
-        ]
+        ["0.webhookUrl", "https://app.example.test/webhooks/sepay"],
+        ["1.webhookUrl", "https://app.example.test/webhooks/meta"],
+        ["2.webhookUrl", "https://app.example.test/webhooks/google"],
+        ["3.webhookUrl", "https://app.example.test/webhooks/tiktok"],
+        ["4.webhookUrl", "https://app.example.test/webhooks/zalo"],
+        ["5.webhookUrl", "https://app.example.test/webhooks/telegram"],
+        ["6.webhookUrl", "https://app.example.test/webhooks/kiotviet"],
+        ["7.webhookUrl", "https://app.example.test/webhooks/haravan"],
+        ["8.webhookUrl", "https://app.example.test/webhooks/sapo"],
+        ["9.webhookUrl", "https://app.example.test/webhooks/agoda"],
+        ["11.webhookUrl", "https://app.example.test/webhooks/misa"],
+        ["14.webhookUrl", "https://app.example.test/webhooks/booking"],
+        ["16.webhookUrl", "https://app.example.test/webhooks/trip"],
+        ["1.mode.mode", "slow"],
+        ["14.mode.mode", "error"]
       ],
       "GET /_sim/state/sepay": [
         [
@@ -371,12 +326,7 @@
           ]
         ]
       ],
-      "GET /_sim/state/expedia": [
-        [
-          "deliveries",
-          []
-        ]
-      ],
+      "GET /_sim/state/expedia": [["deliveries", []]],
       "GET /_sim/state/misa": [
         [
           "deliveries",
@@ -433,12 +383,7 @@
           ]
         ]
       ],
-      "GET /_sim/state/dynamics365": [
-        [
-          "deliveries",
-          []
-        ]
-      ],
+      "GET /_sim/state/dynamics365": [["deliveries", []]],
       "GET /_sim/state/trip": [
         [
           "deliveries",
@@ -467,12 +412,7 @@
           ]
         ]
       ],
-      "GET /_sim/state/traveloka": [
-        [
-          "deliveries",
-          []
-        ]
-      ]
+      "GET /_sim/state/traveloka": [["deliveries", []]]
     }
   },
   "quiet": {
@@ -484,18 +424,8 @@
       }
     },
     "patch": {
-      "GET /_sim/state/zalo": [
-        [
-          "deliveries",
-          []
-        ]
-      ],
-      "GET /_sim/vendors": [
-        [
-          "4.webhookUrl",
-          ""
-        ]
-      ]
+      "GET /_sim/state/zalo": [["deliveries", []]],
+      "GET /_sim/vendors": [["4.webhookUrl", ""]]
     }
   },
   "table-open": {

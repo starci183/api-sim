@@ -1,6 +1,6 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { ExpediaBar } from "@/components/leaves/ExpediaBar"
+import { ExpediaBar } from "@/components/branches/ExpediaBar"
 import { ExpediaStatus } from "@/components/leaves/ExpediaStatus"
 import { HotelGlyph } from "@/components/leaves/HotelGlyph"
 import type { DeskSkinProps, ExpediaDeskData, ExpediaTab } from "@/modules/types"
@@ -30,7 +30,12 @@ export const ExpediaDeskReservations = (props: ExpediaDeskReservationsProps): Re
             <ExpediaBar title={words.reservations ?? ""} sub={data.property} />
             <div className="site-exp-desk__tabs">
                 {(["upcoming", "past", "cancelled"] as const).map((id) => (
-                    <button key={id} type="button" aria-pressed={tab === id} onClick={() => on.keep("reservations", id)}>
+                    <button
+                        key={id}
+                        type="button"
+                        aria-pressed={tab === id}
+                        onClick={() => on.keep("reservations", id)}
+                    >
                         {words[id]}
                     </button>
                 ))}

@@ -1,6 +1,6 @@
 # api-sim brand
 
-The sheet every design and image brief of api-sim reads first (contexts/media/brand/sheet.yaml, read-first.yaml). It is the app's own: edit it.
+The sheet every design and image brief of api-sim reads first. It is the app's own: edit it.
 Name a colour by its token, never by a value.
 
 ## Name

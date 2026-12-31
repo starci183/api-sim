@@ -1,26 +1,14 @@
 {
   "id": "meta",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "Facebook and Instagram",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "cover",
-      "kind",
-      "description",
-      "greeting",
-      "phone",
-      "address",
-      "followers",
-      "verified"
-    ],
+    "shows": ["logo", "cover", "kind", "description", "greeting", "phone", "address", "followers", "verified"],
     "fields": [
       {
         "key": "handle",
@@ -87,10 +75,7 @@
     {
       "key": "instagramCommentId",
       "kind": "choice",
-      "choices": [
-        "id",
-        "comment_id"
-      ],
+      "choices": ["id", "comment_id"],
       "initial": "id"
     }
   ],
@@ -349,9 +334,7 @@
         "token": "sample-token",
         "kind": "page",
         "profileId": null,
-        "pageIds": [
-          "100900000000001"
-        ],
+        "pageIds": ["100900000000001"],
         "scopes": [
           "pages_show_list",
           "pages_messaging",

@@ -7,7 +7,6 @@ parts:
     title: Phone screen
     actions: [Rate, Write review, Edit or delete review]
     component: Fragment
-    pick: "fragment.choose.region:fragment"
     why: The view follows screenshots of Google Maps
 shapes:
   screen:

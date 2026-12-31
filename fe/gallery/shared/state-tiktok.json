@@ -1,21 +1,14 @@
 {
   "id": "tiktok",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "TikTok",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "setting",
   "accountForm": {
-    "shows": [
-      "logo",
-      "description",
-      "followers",
-      "verified"
-    ],
+    "shows": ["logo", "description", "followers", "verified"],
     "fields": [
       {
         "key": "handle",

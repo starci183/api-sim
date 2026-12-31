@@ -182,12 +182,12 @@
     font-size: 12px;
 }
 .site-exp-desk__score {
-    display: flex;
+    display: block;
     flex: none;
-    align-items: center;
-    justify-content: center;
     width: 44px;
     height: 44px;
+    line-height: 44px;
+    text-align: center;
     border-radius: 10px;
     background: #191e3b;
     color: #fff;
@@ -331,9 +331,9 @@
     color: #fff;
 }
 .site-exp-desk__notice {
-    padding: 10px 14px;
-    border-inline-start: 4px solid #ffc94c;
+    padding: 10px 14px 10px 18px;
     border-radius: 8px;
+    box-shadow: inset 4px 0 #ffc94c;
     background: #fff6dd;
 }
 .site-exp-desk__rating {

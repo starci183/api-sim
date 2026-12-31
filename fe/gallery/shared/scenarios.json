@@ -2,9 +2,7 @@
   {
     "id": "zalo-order",
     "vendor": "zalo",
-    "vendors": [
-      "zalo"
-    ],
+    "vendors": ["zalo"],
     "title": {
       "vi": "Asks about stock, then orders",
       "en": "Asks about stock, then orders"
@@ -103,9 +101,7 @@
   {
     "id": "zalo-photo",
     "vendor": "zalo",
-    "vendors": [
-      "zalo"
-    ],
+    "vendors": ["zalo"],
     "title": {
       "vi": "Sends a photo to ask for a style",
       "en": "Sends a photo to ask for a style"
@@ -204,9 +200,7 @@
   {
     "id": "zalo-follow",
     "vendor": "zalo",
-    "vendors": [
-      "zalo"
-    ],
+    "vendors": ["zalo"],
     "title": {
       "vi": "Follows the account and is greeted",
       "en": "Follows the account and is greeted"
@@ -296,9 +290,7 @@
   {
     "id": "zalo-after-hours",
     "vendor": "zalo",
-    "vendors": [
-      "zalo"
-    ],
+    "vendors": ["zalo"],
     "title": {
       "vi": "Writes when the shop is closed",
       "en": "Writes when the shop is closed"
@@ -364,9 +356,7 @@
   {
     "id": "sepay-paid",
     "vendor": "sepay",
-    "vendors": [
-      "sepay"
-    ],
+    "vendors": ["sepay"],
     "title": {
       "vi": "Scans the code and pays in full",
       "en": "Scans the code and pays in full"
@@ -399,9 +389,7 @@
   {
     "id": "sepay-short",
     "vendor": "sepay",
-    "vendors": [
-      "sepay"
-    ],
+    "vendors": ["sepay"],
     "title": {
       "vi": "Pays too little, then the rest",
       "en": "Pays too little, then the rest"
@@ -458,9 +446,7 @@
   {
     "id": "sepay-twice",
     "vendor": "sepay",
-    "vendors": [
-      "sepay"
-    ],
+    "vendors": ["sepay"],
     "title": {
       "vi": "Pays twice by mistake",
       "en": "Pays twice by mistake"
@@ -517,9 +503,7 @@
   {
     "id": "sepay-no-code",
     "vendor": "sepay",
-    "vendors": [
-      "sepay"
-    ],
+    "vendors": ["sepay"],
     "title": {
       "vi": "Leaves out the order code",
       "en": "Leaves out the order code"
@@ -552,9 +536,7 @@
   {
     "id": "sepay-resent",
     "vendor": "sepay",
-    "vendors": [
-      "sepay"
-    ],
+    "vendors": ["sepay"],
     "title": {
       "vi": "The app fails and SePay sends again",
       "en": "The app fails and SePay sends again"
@@ -614,9 +596,7 @@
   {
     "id": "sepay-reread",
     "vendor": "sepay",
-    "vendors": [
-      "sepay"
-    ],
+    "vendors": ["sepay"],
     "title": {
       "vi": "The app missed the notice and reads it from API v2",
       "en": "The app missed the notice and reads it from API v2"
@@ -676,9 +656,7 @@
   {
     "id": "meta-comment",
     "vendor": "meta",
-    "vendors": [
-      "meta"
-    ],
+    "vendors": ["meta"],
     "title": {
       "vi": "Comments on a post, then a private chat",
       "en": "Comments on a post, then a private chat"
@@ -759,9 +737,7 @@
   {
     "id": "meta-instagram",
     "vendor": "meta",
-    "vendors": [
-      "meta"
-    ],
+    "vendors": ["meta"],
     "title": {
       "vi": "Asks for the price on Instagram",
       "en": "Asks for the price on Instagram"
@@ -842,9 +818,7 @@
   {
     "id": "meta-complaint",
     "vendor": "meta",
-    "vendors": [
-      "meta"
-    ],
+    "vendors": ["meta"],
     "title": {
       "vi": "Complains, is answered, then rewrites",
       "en": "Complains, is answered, then rewrites"
@@ -916,9 +890,7 @@
   {
     "id": "telegram-booking",
     "vendor": "telegram",
-    "vendors": [
-      "telegram"
-    ],
+    "vendors": ["telegram"],
     "title": {
       "vi": "Opens the bot and books a visit",
       "en": "Opens the bot and books a visit"
@@ -1026,9 +998,7 @@
   {
     "id": "telegram-buttons",
     "vendor": "telegram",
-    "vendors": [
-      "telegram"
-    ],
+    "vendors": ["telegram"],
     "title": {
       "vi": "Presses a button in a message",
       "en": "Presses a button in a message"
@@ -1103,9 +1073,7 @@
   {
     "id": "telegram-block",
     "vendor": "telegram",
-    "vendors": [
-      "telegram"
-    ],
+    "vendors": ["telegram"],
     "title": {
       "vi": "Blocks the bot, then comes back",
       "en": "Blocks the bot, then comes back"
@@ -1210,9 +1178,7 @@
   {
     "id": "google-praise",
     "vendor": "google",
-    "vendors": [
-      "google"
-    ],
+    "vendors": ["google"],
     "title": {
       "vi": "Praises with 5 stars",
       "en": "Praises with 5 stars"
@@ -1245,9 +1211,7 @@
   {
     "id": "google-complaint",
     "vendor": "google",
-    "vendors": [
-      "google"
-    ],
+    "vendors": ["google"],
     "title": {
       "vi": "Gives 1 star, then changes it to 4",
       "en": "Gives 1 star, then changes it to 4"
@@ -1295,9 +1259,7 @@
   {
     "id": "google-stars",
     "vendor": "google",
-    "vendors": [
-      "google"
-    ],
+    "vendors": ["google"],
     "title": {
       "vi": "Leaves 3 stars without a word",
       "en": "Leaves 3 stars without a word"
@@ -1330,9 +1292,7 @@
   {
     "id": "tiktok-published",
     "vendor": "tiktok",
-    "vendors": [
-      "tiktok"
-    ],
+    "vendors": ["tiktok"],
     "title": {
       "vi": "Publishes a video and TikTok finishes it",
       "en": "Publishes a video and TikTok finishes it"
@@ -1380,9 +1340,7 @@
   {
     "id": "tiktok-rejected",
     "vendor": "tiktok",
-    "vendors": [
-      "tiktok"
-    ],
+    "vendors": ["tiktok"],
     "title": {
       "vi": "Publishes a video and TikTok refuses it",
       "en": "Publishes a video and TikTok refuses it"
@@ -1430,9 +1388,7 @@
   {
     "id": "tiktok-revoked",
     "vendor": "tiktok",
-    "vendors": [
-      "tiktok"
-    ],
+    "vendors": ["tiktok"],
     "title": {
       "vi": "The account owner removes the app",
       "en": "The account owner removes the app"
@@ -1465,9 +1421,7 @@
   {
     "id": "misa-booked",
     "vendor": "misa",
-    "vendors": [
-      "misa"
-    ],
+    "vendors": ["misa"],
     "title": {
       "vi": "A sale is booked",
       "en": "A sale is booked"
@@ -1515,9 +1469,7 @@
   {
     "id": "misa-refused",
     "vendor": "misa",
-    "vendors": [
-      "misa"
-    ],
+    "vendors": ["misa"],
     "title": {
       "vi": "A voucher is refused with its reason",
       "en": "A voucher is refused with its reason"
@@ -1559,9 +1511,7 @@
   {
     "id": "misa-declined",
     "vendor": "misa",
-    "vendors": [
-      "misa"
-    ],
+    "vendors": ["misa"],
     "title": {
       "vi": "The accountant cannot book it",
       "en": "The accountant cannot book it"
@@ -1609,9 +1559,7 @@
   {
     "id": "agoda-late-arrival",
     "vendor": "agoda",
-    "vendors": [
-      "agoda"
-    ],
+    "vendors": ["agoda"],
     "title": {
       "vi": "A guest arrives late",
       "en": "A guest arrives late"
@@ -1677,9 +1625,7 @@
   {
     "id": "agoda-new-booking",
     "vendor": "agoda",
-    "vendors": [
-      "agoda"
-    ],
+    "vendors": ["agoda"],
     "title": {
       "vi": "A new booking, then a question",
       "en": "A new booking, then a question"
@@ -1745,9 +1691,7 @@
   {
     "id": "agoda-cancel",
     "vendor": "agoda",
-    "vendors": [
-      "agoda"
-    ],
+    "vendors": ["agoda"],
     "title": {
       "vi": "Cancels, then asks about the money",
       "en": "Cancels, then asks about the money"
@@ -1837,9 +1781,7 @@
   {
     "id": "expedia-late-arrival",
     "vendor": "expedia",
-    "vendors": [
-      "expedia"
-    ],
+    "vendors": ["expedia"],
     "title": {
       "vi": "A guest arrives late",
       "en": "A guest arrives late"
@@ -1905,9 +1847,7 @@
   {
     "id": "expedia-new-booking",
     "vendor": "expedia",
-    "vendors": [
-      "expedia"
-    ],
+    "vendors": ["expedia"],
     "title": {
       "vi": "A new booking, then a question",
       "en": "A new booking, then a question"
@@ -1982,9 +1922,7 @@
   {
     "id": "expedia-cancel",
     "vendor": "expedia",
-    "vendors": [
-      "expedia"
-    ],
+    "vendors": ["expedia"],
     "title": {
       "vi": "Cancels, then asks about the money",
       "en": "Cancels, then asks about the money"
@@ -2074,9 +2012,7 @@
   {
     "id": "booking-new",
     "vendor": "booking",
-    "vendors": [
-      "booking"
-    ],
+    "vendors": ["booking"],
     "title": {
       "vi": "A new reservation",
       "en": "A new reservation"
@@ -2109,9 +2045,7 @@
   {
     "id": "booking-dates",
     "vendor": "booking",
-    "vendors": [
-      "booking"
-    ],
+    "vendors": ["booking"],
     "title": {
       "vi": "The guest changes the nights",
       "en": "The guest changes the nights"
@@ -2168,9 +2102,7 @@
   {
     "id": "booking-cancel",
     "vendor": "booking",
-    "vendors": [
-      "booking"
-    ],
+    "vendors": ["booking"],
     "title": {
       "vi": "The guest cancels",
       "en": "The guest cancels"
@@ -2227,9 +2159,7 @@
   {
     "id": "booking-stay",
     "vendor": "booking",
-    "vendors": [
-      "booking"
-    ],
+    "vendors": ["booking"],
     "title": {
       "vi": "A question, a stay, a review",
       "en": "A question, a stay, a review"
@@ -2334,9 +2264,7 @@
   {
     "id": "dynamics365-won",
     "vendor": "dynamics365",
-    "vendors": [
-      "dynamics365"
-    ],
+    "vendors": ["dynamics365"],
     "title": {
       "vi": "A new lead becomes a won deal",
       "en": "A new lead becomes a won deal"
@@ -2450,9 +2378,7 @@
   {
     "id": "dynamics365-lost",
     "vendor": "dynamics365",
-    "vendors": [
-      "dynamics365"
-    ],
+    "vendors": ["dynamics365"],
     "title": {
       "vi": "A deal lost to a competitor",
       "en": "A deal lost to a competitor"
@@ -2557,9 +2483,7 @@
   {
     "id": "dynamics365-contact",
     "vendor": "dynamics365",
-    "vendors": [
-      "dynamics365"
-    ],
+    "vendors": ["dynamics365"],
     "title": {
       "vi": "A new phone number, synced by the app",
       "en": "A new phone number, synced by the app"
@@ -2610,9 +2534,7 @@
   {
     "id": "trip-book",
     "vendor": "trip",
-    "vendors": [
-      "trip"
-    ],
+    "vendors": ["trip"],
     "title": {
       "vi": "Books, then asks to check in early",
       "en": "Books, then asks to check in early"
@@ -2678,9 +2600,7 @@
   {
     "id": "trip-change-dates",
     "vendor": "trip",
-    "vendors": [
-      "trip"
-    ],
+    "vendors": ["trip"],
     "title": {
       "vi": "Stays one night longer",
       "en": "Stays one night longer"
@@ -2737,9 +2657,7 @@
   {
     "id": "trip-cancel",
     "vendor": "trip",
-    "vendors": [
-      "trip"
-    ],
+    "vendors": ["trip"],
     "title": {
       "vi": "Cancels the booking",
       "en": "Cancels the booking"
@@ -2796,9 +2714,7 @@
   {
     "id": "trip-resend",
     "vendor": "trip",
-    "vendors": [
-      "trip"
-    ],
+    "vendors": ["trip"],
     "title": {
       "vi": "Trip.com sends the booking again",
       "en": "Trip.com sends the booking again"
@@ -2855,9 +2771,7 @@
   {
     "id": "traveloka-book",
     "vendor": "traveloka",
-    "vendors": [
-      "traveloka"
-    ],
+    "vendors": ["traveloka"],
     "title": {
       "vi": "Looks at the room, then books",
       "en": "Looks at the room, then books"
@@ -2914,9 +2828,7 @@
   {
     "id": "traveloka-change-dates",
     "vendor": "traveloka",
-    "vendors": [
-      "traveloka"
-    ],
+    "vendors": ["traveloka"],
     "title": {
       "vi": "Stays one night longer",
       "en": "Stays one night longer"
@@ -2973,9 +2885,7 @@
   {
     "id": "traveloka-cancel",
     "vendor": "traveloka",
-    "vendors": [
-      "traveloka"
-    ],
+    "vendors": ["traveloka"],
     "title": {
       "vi": "Cancels the booking",
       "en": "Cancels the booking"
@@ -3032,9 +2942,7 @@
   {
     "id": "traveloka-sold-out",
     "vendor": "traveloka",
-    "vendors": [
-      "traveloka"
-    ],
+    "vendors": ["traveloka"],
     "title": {
       "vi": "The double room sells out",
       "en": "The double room sells out"
@@ -3100,9 +3008,7 @@
   {
     "id": "kiotviet-order",
     "vendor": "kiotviet",
-    "vendors": [
-      "kiotviet"
-    ],
+    "vendors": ["kiotviet"],
     "title": {
       "vi": "A new order, then collected",
       "en": "A new order, then collected"
@@ -3159,9 +3065,7 @@
   {
     "id": "kiotviet-low-stock",
     "vendor": "kiotviet",
-    "vendors": [
-      "kiotviet"
-    ],
+    "vendors": ["kiotviet"],
     "title": {
       "vi": "Stock runs low, then goods arrive",
       "en": "Stock runs low, then goods arrive"
@@ -3218,9 +3122,7 @@
   {
     "id": "kiotviet-cancelled",
     "vendor": "kiotviet",
-    "vendors": [
-      "kiotviet"
-    ],
+    "vendors": ["kiotviet"],
     "title": {
       "vi": "An invoice is cancelled",
       "en": "An invoice is cancelled"
@@ -3277,9 +3179,7 @@
   {
     "id": "kiotviet-customer",
     "vendor": "kiotviet",
-    "vendors": [
-      "kiotviet"
-    ],
+    "vendors": ["kiotviet"],
     "title": {
       "vi": "A new customer",
       "en": "A new customer"
@@ -3336,9 +3236,7 @@
   {
     "id": "haravan-order",
     "vendor": "haravan",
-    "vendors": [
-      "haravan"
-    ],
+    "vendors": ["haravan"],
     "title": {
       "vi": "A new order",
       "en": "A new order"
@@ -3371,9 +3269,7 @@
   {
     "id": "haravan-sold-out",
     "vendor": "haravan",
-    "vendors": [
-      "haravan"
-    ],
+    "vendors": ["haravan"],
     "title": {
       "vi": "The last pieces are bought",
       "en": "The last pieces are bought"
@@ -3406,9 +3302,7 @@
   {
     "id": "haravan-cancel",
     "vendor": "haravan",
-    "vendors": [
-      "haravan"
-    ],
+    "vendors": ["haravan"],
     "title": {
       "vi": "The customer cancels",
       "en": "The customer cancels"
@@ -3465,9 +3359,7 @@
   {
     "id": "haravan-refund",
     "vendor": "haravan",
-    "vendors": [
-      "haravan"
-    ],
+    "vendors": ["haravan"],
     "title": {
       "vi": "Paid, then refunded",
       "en": "Paid, then refunded"
@@ -3548,9 +3440,7 @@
   {
     "id": "sapo-order",
     "vendor": "sapo",
-    "vendors": [
-      "sapo"
-    ],
+    "vendors": ["sapo"],
     "title": {
       "vi": "A new order, then its money",
       "en": "A new order, then its money"
@@ -3607,9 +3497,7 @@
   {
     "id": "sapo-refund",
     "vendor": "sapo",
-    "vendors": [
-      "sapo"
-    ],
+    "vendors": ["sapo"],
     "title": {
       "vi": "A counter sale, refunded",
       "en": "A counter sale, refunded"
@@ -3666,9 +3554,7 @@
   {
     "id": "sapo-outOfStock",
     "vendor": "sapo",
-    "vendors": [
-      "sapo"
-    ],
+    "vendors": ["sapo"],
     "title": {
       "vi": "Out of stock, the order is cancelled",
       "en": "Out of stock, the order is cancelled"
@@ -3725,9 +3611,7 @@
   {
     "id": "sapo-soldOut",
     "vendor": "sapo",
-    "vendors": [
-      "sapo"
-    ],
+    "vendors": ["sapo"],
     "title": {
       "vi": "The counter sells the last pieces",
       "en": "The counter sells the last pieces"
@@ -3760,11 +3644,7 @@
   {
     "id": "across-zalo-order",
     "vendor": "across",
-    "vendors": [
-      "zalo",
-      "sepay",
-      "google"
-    ],
+    "vendors": ["zalo", "sepay", "google"],
     "title": {
       "vi": "From a question on Zalo to praise on Google",
       "en": "From a question on Zalo to praise on Google"
@@ -3902,11 +3782,7 @@
   {
     "id": "across-facebook-order",
     "vendor": "across",
-    "vendors": [
-      "meta",
-      "sepay",
-      "google"
-    ],
+    "vendors": ["meta", "sepay", "google"],
     "title": {
       "vi": "From a Facebook comment to praise on Google",
       "en": "From a Facebook comment to praise on Google"

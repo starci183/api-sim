@@ -8,27 +8,23 @@ parts:
     place: open
     actions: [Type and send]
     component: Pane
-    pick: none
     why: The primary task occupies the center of the white panel and can expand to fill the window
   cast:
     title: Identity and quick replies
     place: open
     why: Keep frequently used role and message controls beside the phone
     component: Avatar
-    pick: "list-table.choose.role:list"
   traffic:
     title: Incoming and outgoing app activity
     place: open
     why: Show the outcome alongside the phone
     component: ListBox
-    pick: "list-table.choose.role:list"
   stories:
     title: Sample scenarios
     place: open
     why: One click starts a scenario beside app activity or to the left of the expanded phone
     actions: [Run, Stop]
     component: Section
-    pick: "list-table.choose.role:list"
 shapes:
   preview:
     title: Preview
@@ -57,27 +53,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -105,27 +97,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -153,27 +141,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -201,27 +185,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -249,27 +229,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -297,7 +273,6 @@ views:
         place: open
         actions: [Switch type, Open record, Perform available action]
         component: Accordion
-        pick: "list-table.choose.role:list"
         why: api-sim has no pictures of the Expedia partner tools, so the property's reservations, messages and reviews stand in one list, each with its state and what can be done to it
       cast:
         title: Identity, quick phrases and the form of an action
@@ -305,21 +280,18 @@ views:
         actions: [Choose a guest, Send a quick phrase, Fill in the action]
         why: Keep frequently used role and message controls beside the records; below the wide width they open from a drawer
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         actions: [Choose a line, Send again, See the content]
         why: Show the outcome alongside the records; on a narrow screen it opens from a drawer
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside the app activity
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -344,13 +316,12 @@ views:
     workspace: "A test bench: who acts, the phone and what the app received are worked together"
     parts:
       head:
-        title: "Vendor logo and name, \"simulated vendor, money is not real\" under it, how the vendor answers, then Preview and Settings"
+        title: 'Vendor logo and name, "simulated vendor, money is not real" under it, how the vendor answers, then Preview and Settings'
         place: frame
         actions:
           - Choose reply mode
           - Open settings
         component: Page
-        pick: none
         why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 tabs come before the reply choice
       warning:
         title: What the vendor does now instead of answering as usual, and the way back
@@ -358,7 +329,6 @@ views:
         actions:
           - Reset to normal
         component: Alert
-        pick: toast-alert.choose.owner:wrong
         why: A chosen reply mode breaks the app on purpose
       address:
         title: No webhook address, with the field that ends it
@@ -366,7 +336,6 @@ views:
         actions:
           - Save address
         component: Form
-        pick: text-field.choose.role:line
         why: Without it nothing reaches the app; it stands where the failure stands
       failure:
         title: "The newest webhook the app failed: what it answered for which amount, when the vendor tries again, and Send again"
@@ -374,7 +343,6 @@ views:
         actions:
           - Send again
         component: Alert
-        pick: toast-alert.choose.owner:wrong
         why: What is broken now comes first; on a phone right under the reply choice, the button across
       cast:
         title: Five person discs with a first name, then the bank of the played person
@@ -383,7 +351,6 @@ views:
           - Choose a person
           - Choose a bank
         component: Avatar
-        pick: list-table.choose.role:list
         why: Who is played and with which bank is chosen before anything is sent; on the grey at the left, under the alert on a phone
       quick:
         title: Quick sends, with Other actions at the end of the heading
@@ -392,7 +359,6 @@ views:
           - Send
           - Open other actions
         component: Button
-        pick: none
         why: One press makes the usual transfer
       stories:
         title: Sample scenarios with speed, each with its number of steps and a run button
@@ -401,7 +367,6 @@ views:
           - Run
           - Choose speed
         component: Section
-        pick: list-table.choose.role:list
         why: "They are read and started, not worked on: bare on the grey under the quick sends, after the phone on a phone"
       run:
         title: The scenario that runs, step by step, in the place of the list
@@ -411,16 +376,14 @@ views:
           - Run again
           - Back to list
         component: Stepper
-        pick: state.choose.progress:process
         why: One scenario a store at a time
       phone-head:
-        title: "\"Simulated phone\", whom one is on it, the switch between the bank app and SePay, and enlarge"
+        title: '"Simulated phone", whom one is on it, the switch between the bank app and SePay, and enlarge'
         place: open
         actions:
           - Switch screen
           - Enlarge
         component: Tabs
-        pick: tabs.choose.role:switch
         why: The phone is named as simulated and its two sides are one switch beside it
       phone:
         title: The customer bank app, or the SePay list of the store
@@ -428,7 +391,6 @@ views:
         actions:
           - Use the bank app
         component: Fragment
-        pick: fragment.choose.region:fragment
         why: It is where the developer acts; in the middle of the white pane, below the app activity on a phone
       traffic:
         title: "App activity, newest first: a person disc on a webhook row that names a person, the answer under the title, the time at the end"
@@ -436,13 +398,11 @@ views:
         actions:
           - Select row
         component: ListBox
-        pick: list-table.choose.role:list
         why: The answer of the app is read beside the phone that caused it
       empty:
         title: Nothing sent or received yet, with what makes a line appear
         place: open
         component: EmptyNotice
-        pick: none
         why: The region says how to fill it
       chosen:
         title: "The chosen line: the answer and its time, retries left, and View log"
@@ -450,19 +410,16 @@ views:
         actions:
           - View log
         component: Section
-        pick: none
         why: One event is read without leaving the page
       sent:
         title: "What the vendor sent: method, address and body"
         place: open
         component: Fragment
-        pick: fragment.choose.region:fragment
         why: The body is what the developer compares with their code
       reply:
         title: What the app returned, above what was sent
         place: open
         component: Fragment
-        pick: fragment.choose.region:fragment
         why: The reply explains the failure, so it is read first
       clock:
         title: Clock and data, closed under the simulated time and retry speed
@@ -470,7 +427,6 @@ views:
         actions:
           - Expand
         component: Disclosure
-        pick: none
         why: Rare tools stay last and show what is set
       down:
         title: The simulator does not answer for this vendor, with what to check and Retry, in the place of the phone and the reply choice
@@ -478,7 +434,6 @@ views:
         actions:
           - Retry
         component: EmptyNotice
-        pick: none
         why: Nothing of the vendor can be shown or done
       log-unread:
         title: App activity could not be read, with Retry
@@ -486,7 +441,6 @@ views:
         actions:
           - Retry
         component: EmptyNotice
-        pick: none
         why: Only this region failed; the phone and the sends still work
       stories-unread:
         title: Scenarios could not be read, with Retry
@@ -494,19 +448,16 @@ views:
         actions:
           - Retry
         component: EmptyNotice
-        pick: none
         why: Only this region failed
       toast:
         title: The send again was refused, said once
         place: frame
         component: Toast
-        pick: toast-alert.choose.owner:wrong
         why: The failure stays on the page with its button
       wrapped:
         title: A long address, memo and reply wrap; no amount or status is cut
         place: open
         component: Section
-        pick: none
         why: What tells two events apart stays readable
       zoom:
         title: The phone over the whole window with scenarios before it and app activity after it
@@ -514,13 +465,11 @@ views:
         actions:
           - Restore
         component: Fragment
-        pick: fragment.choose.region:fragment
         why: The recording view of the same phone
       column:
         title: "One column in this order: head, tabs, reply choice, failure, person and bank, quick sends, activity, chosen line, phone, scenarios, clock"
         place: frame
         component: PaneGrid
-        pick: none
         why: A phone has no second column, so what is broken and what acts on it come before the picture; no drawer and no opener button
       spent:
         title: "The failure with no next try: the vendor will not send again"
@@ -528,7 +477,6 @@ views:
         actions:
           - Send again
         component: Alert
-        pick: toast-alert.choose.owner:wrong
         why: Now only the developer can send it
     shapes:
       ready:
@@ -649,27 +597,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -697,27 +641,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -745,27 +685,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -793,27 +729,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -841,27 +773,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -889,27 +817,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -934,13 +858,12 @@ views:
     workspace: "A test bench: who acts, the phone and what the app received are worked together"
     parts:
       head:
-        title: "Vendor logo and name, \"simulated vendor, money is not real\" under it, how the vendor answers, then Preview and Settings"
+        title: 'Vendor logo and name, "simulated vendor, money is not real" under it, how the vendor answers, then Preview and Settings'
         place: frame
         actions:
           - Choose reply mode
           - Open settings
         component: Page
-        pick: none
         why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 tabs come before the reply choice
       failure:
         title: "The newest webhook the app failed: what it answered for which amount, when the vendor tries again, and Send again"
@@ -948,7 +871,6 @@ views:
         actions:
           - Send again
         component: Alert
-        pick: toast-alert.choose.owner:wrong
         why: What is broken now comes first; on a phone right under the reply choice, the button across
       quick:
         title: Quick sends, with Other actions at the end of the heading
@@ -957,7 +879,6 @@ views:
           - Send
           - Open other actions
         component: Button
-        pick: none
         why: One press makes the usual transfer
       stories:
         title: Sample scenarios with speed, each with its number of steps and a run button
@@ -966,16 +887,14 @@ views:
           - Run
           - Choose speed
         component: Section
-        pick: list-table.choose.role:list
         why: "They are read and started, not worked on: bare on the grey under the quick sends, after the phone on a phone"
       phone-head:
-        title: "\"Simulated phone\", whom one is on it, the switch between the bank app and SePay, and enlarge"
+        title: '"Simulated phone", whom one is on it, the switch between the bank app and SePay, and enlarge'
         place: open
         actions:
           - Switch screen
           - Enlarge
         component: Tabs
-        pick: tabs.choose.role:switch
         why: The phone is named as simulated and its two sides are one switch beside it
       phone:
         title: The customer bank app, or the SePay list of the store
@@ -983,7 +902,6 @@ views:
         actions:
           - Use the bank app
         component: Fragment
-        pick: fragment.choose.region:fragment
         why: It is where the developer acts; in the middle of the white pane, below the app activity on a phone
       traffic:
         title: "App activity, newest first: a person disc on a webhook row that names a person, the answer under the title, the time at the end"
@@ -991,13 +909,11 @@ views:
         actions:
           - Select row
         component: ListBox
-        pick: list-table.choose.role:list
         why: The answer of the app is read beside the phone that caused it
       empty:
         title: Nothing sent or received yet, with what makes a line appear
         place: open
         component: EmptyNotice
-        pick: none
         why: The region says how to fill it
       chosen:
         title: "The chosen line: the answer and its time, retries left, and View log"
@@ -1005,19 +921,16 @@ views:
         actions:
           - View log
         component: Section
-        pick: none
         why: One event is read without leaving the page
       sent:
         title: "What the vendor sent: method, address and body"
         place: open
         component: Fragment
-        pick: fragment.choose.region:fragment
         why: The body is what the developer compares with their code
       reply:
         title: What the app returned, above what was sent
         place: open
         component: Fragment
-        pick: fragment.choose.region:fragment
         why: The reply explains the failure, so it is read first
       clock:
         title: Clock and data, closed under the simulated time and retry speed
@@ -1025,7 +938,6 @@ views:
         actions:
           - Expand
         component: Disclosure
-        pick: none
         why: Rare tools stay last and show what is set
       down:
         title: The simulator does not answer for this vendor, with what to check and Retry, in the place of the phone and the reply choice
@@ -1033,7 +945,6 @@ views:
         actions:
           - Retry
         component: EmptyNotice
-        pick: none
         why: Nothing of the vendor can be shown or done
     shapes:
       ready:
@@ -1067,27 +978,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -1115,27 +1022,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -1163,27 +1066,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -1211,27 +1110,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview
@@ -1259,27 +1154,23 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        pick: none
         why: The primary task occupies the center of the white panel and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
         why: Keep frequently used role and message controls beside the phone
         component: Avatar
-        pick: "list-table.choose.role:list"
       traffic:
         title: Incoming and outgoing app activity
         place: open
         why: Show the outcome alongside the phone
         component: ListBox
-        pick: "list-table.choose.role:list"
       stories:
         title: Sample scenarios
         place: open
         why: One click starts a scenario beside app activity or to the left of the expanded phone
         actions: [Run, Stop]
         component: Section
-        pick: "list-table.choose.role:list"
     shapes:
       preview:
         title: Preview

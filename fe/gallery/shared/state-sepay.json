@@ -1,9 +1,7 @@
 {
   "id": "sepay",
   "shop": "tiem-mau",
-  "accounts": [
-    "1"
-  ],
+  "accounts": ["1"],
   "account": "1",
   "title": "SePay",
   "hasApi": true,
@@ -43,11 +41,7 @@
     {
       "key": "authMode",
       "kind": "choice",
-      "choices": [
-        "none",
-        "apikey",
-        "hmac"
-      ],
+      "choices": ["none", "apikey", "hmac"],
       "initial": "apikey"
     },
     {
@@ -69,11 +63,7 @@
     {
       "key": "eventType",
       "kind": "choice",
-      "choices": [
-        "all",
-        "in",
-        "out"
-      ],
+      "choices": ["all", "in", "out"],
       "initial": "all"
     },
     {

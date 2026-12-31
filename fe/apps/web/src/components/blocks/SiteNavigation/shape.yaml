@@ -7,7 +7,6 @@ parts:
     title: Overview, logs and AI setup, then the grouped vendors
     actions: [Open destination, Collapse menu, Expand menu]
     component: Sidebar
-    pick: "sidebar.choose.places:sidebar"
 shapes:
   open:
     title: Sidebar

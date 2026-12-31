@@ -1,7 +1,8 @@
 import { Fragment } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { ExpediaBar } from "@/components/leaves/ExpediaBar"
+import { ExpediaBar } from "@/components/branches/ExpediaBar"
 import { ExpediaStatus } from "@/components/leaves/ExpediaStatus"
+import { TypedForm } from "@/components/leaves/TypedForm"
 import type { DeskRow, DeskSkinProps, ExpediaDeskData, ExpediaReviewView } from "@/modules/types"
 
 /** One review and the answer of the property. */
@@ -11,14 +12,6 @@ interface ExpediaDeskReviewProps {
     readonly row: DeskRow
     readonly isPending: boolean
     readonly on: DeskSkinProps["on"]
-}
-
-/** Posts what a person of the hotel wrote about the review. */
-const post = async (form: HTMLFormElement, reviewId: string, on: DeskSkinProps["on"]): Promise<void> => {
-    const value = new FormData(form).get("text")
-    const text = typeof value === "string" ? value.trim() : ""
-    if (text === "") return
-    if (await on.submit({ action: "respond", body: { reviewId, text } })) form.reset()
 }
 
 /** One review of the Expedia partner app; the hotel writes its response where Expedia lets it. */
@@ -47,24 +40,24 @@ export const ExpediaDeskReview = (props: ExpediaDeskReviewProps): ReactElement =
                     </section>
                 )}
                 {mayRespond ? (
-                    <form
-                        className="site-exp-desk__card site-exp-desk__answer"
-                        onSubmit={(event) => {
-                            event.preventDefault()
-                            void post(event.currentTarget, review.id, on)
-                        }}
-                    >
-                        <h3>{words.writeResponse}</h3>
-                        <textarea name="text" rows={4} maxLength={2000} aria-label={words.writeResponse} />
-                        <button
-                            type="submit"
-                            className="site-exp-desk__button"
-                            data-fill="true"
-                            disabled={props.isPending}
-                        >
-                            {words.postResponse}
-                        </button>
-                    </form>
+                    <TypedForm
+                        place="expediaAnswer"
+                        send={(text) => on.submit({ action: "respond", body: { reviewId: review.id, text } })}
+                        fields={
+                            <>
+                                <h3>{words.writeResponse}</h3>
+                                <textarea name="text" rows={4} maxLength={2000} aria-label={words.writeResponse} />
+                                <button
+                                    type="submit"
+                                    className="site-exp-desk__button"
+                                    data-fill="true"
+                                    disabled={props.isPending}
+                                >
+                                    {words.postResponse}
+                                </button>
+                            </>
+                        }
+                    />
                 ) : null}
             </div>
         </Fragment>

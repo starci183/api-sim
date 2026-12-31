@@ -8,14 +8,12 @@ parts:
     actions:
       - Expand phone to fill window
     component: IconButton
-    pick: none
     why: One control beside the phone with its words in a tooltip, never over the phone
   restore:
     title: The same control, now restoring
     actions:
       - Restore phone size
     component: IconButton
-    pick: none
     why: The way back is where the way in was
 shapes:
   zoom:

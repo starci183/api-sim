@@ -7,7 +7,6 @@ parts:
     title: Illustration, message and button
     actions: [Back to overview, Back to homepage]
     component: EmptyNotice
-    pick: "empty-state.choose.cause:system-page"
     why: Signed-in users return to the overview. Guests can access the landing page.
 shapes:
   missing:

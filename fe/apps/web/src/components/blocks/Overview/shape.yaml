@@ -8,47 +8,34 @@ parts:
     title: Webhooks a vendor gave up on
     actions: [Send again, View log]
     component: Alert
-    pick: none
     why: One white sheet for each, only while there is one. The first button is the only accent one.
   steps:
     title: Connect your app in three steps
     actions: [Set webhook, Open vendor]
     component: Section
-    pick: none
     why: First visit only. Each step has one row with a status or action.
   vendors:
     title: API address of each vendor
     actions: [Copy address, Open vendor]
     component: Section
-    pick: "list-table.choose.role:list"
     why: Two columns of named groups. The row opens the vendor; the button copies only its address.
 shapes:
   busy:
     title: One webhook lost
     has: [broken, vendors]
     leads: broken
-    loading: false
-  two-broken:
-    title: Two webhooks lost
-    has: [broken, vendors]
-    leads: broken
-    loading: false
+    loading: true
+    covers:
+      [
+        "Two webhooks lost, where only the first button leads",
+        "Waiting for the first read, the vendor rows drawn as bones",
+        "The server does not answer, and the page's place takes a retry",
+      ]
   empty:
     title: First visit
     has: [steps, vendors]
     leads: steps
     loading: false
-  loading:
-    title: Waiting for the first read
-    has: [vendors]
-    leads: vendors
-    loading: true
-  server-down:
-    title: The server does not answer
-    has: []
-    leads: vendors
-    loading: false
-    covers: [the page's place takes a retry]
 considered:
   - option: Use a row link and a separate copy button
     chosen: true

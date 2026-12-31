@@ -7,31 +7,26 @@ parts:
   head:
     title: Title and what the tool is
     component: Heading
-    pick: none
     why: The card stands alone, so it names the task and the tool
   google:
     title: Continue with Google
     actions: [Continue with Google]
     component: SocialSignIn
-    pick: "button.choose.role:provider"
     why: The provider button includes its logo and divider and appears only when the server enables Google
   form:
     title: Email, password and sign-in button
     actions: [Sign in, Show password]
     component: Form
-    pick: ["entry-frame.choose.role:ordinary", "text-field.choose.role:line"]
     why: Show password guidance while users type
   problem:
     title: Why sign-in failed
     actions: [Retry]
     component: Alert
-    pick: "toast-alert.choose.owner:wrong"
     why: The approved design places this message above the affected area until the next attempt
   door:
     title: Link to registration
     actions: [Create account]
     component: Link
-    pick: "button.choose.role:link"
     why: A link keeps Sign in as the sole primary action. Hide it when registration is closed.
 shapes:
   asking:

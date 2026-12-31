@@ -31,9 +31,7 @@ export type VendorTitleBaseProps = {
 
 /** The two tabs, the settings open; a vendor that cannot be read has none. */
 const tabsOf = ({ header, isBare }: VendorTitleView) =>
-    isBare
-        ? {}
-        : { tabs: { label: header.tabsLabel, items: header.tabs, selectedKey: header.tabs[1]?.id ?? null } }
+    isBare ? {} : { tabs: { label: header.tabsLabel, items: header.tabs, selectedKey: header.tabs[1]?.id ?? null } }
 
 const VendorTitleFace = ({ props, on }: VendorTitleBaseProps): ReactElement => (
     <>

@@ -88,7 +88,6 @@ export type {
     PreviewScreens,
     QuickAct,
     TrafficRow,
-    VendorPreviewWords,
     VendorPreviewView,
     TrafficFailure,
     TrafficChosen,

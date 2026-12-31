@@ -2,8 +2,8 @@
 
 The dev environment is one command: `starci app stack up --env dev/app --execute`. It checks the machine, opens the dev custody, runs the setup
 commands, starts the dependencies in Docker Linux containers (the `db` service: the digest-pinned StarCi PostgreSQL with pgvector and pgmq; the `storage` service: MinIO, the dev object store; the `redis` service: the Redis of the pushes, its password the `redis` member), gives the environment its own database role, migrates, applies the seed levels `.starcistacks/seeds/` then `.starcistacks/dev/app/seeds/`, starts the api and web
-processes natively and waits for readiness. What it runs is the `local` block of `environments.dev/app` in `.starcistacks/application-stacks.yaml`
-(`contexts/project/dev-stack/dev-verbs.yaml`); this runbook never carries a docker command, an agent never runs docker by hand.
+processes natively and waits for readiness. What it runs is the `local` block of `environments.dev/app` in `.starcistacks/application-stacks.yaml`;
+this runbook never carries a docker command, an agent never runs docker by hand.
 
 **Browser checks.** The dev account in `fe/gallery/look.json` needs to be registered once on each fresh database with the password sealed in the
 `look` member. Generating the password alone does not register the account. Use `starci test look --env dev/app --paths /en/profiles,/vi/profiles`
@@ -21,7 +21,7 @@ migrations run as the database's `core_migrator` login (under `SET ROLE core_own
 another environment. The `storage` service takes the `storage` member's `STORAGE_ACCESS_KEY_ID` and `STORAGE_SECRET_ACCESS_KEY` as its root
 credentials, the keys the api signs with.
 
-**Ports.** Every host port derives from `local.basePort` (`hfs/rule/stack/stacks-base-port-undeclared`, contexts/project/dev-stack/base-port.yaml): web on the base, the api on base + 1, the compose services
+**Ports.** Every host port derives from `local.basePort` (`hfs/rule/stack/stacks-base-port-undeclared`): web on the base, the api on base + 1, the compose services
 from base + 80 (`db` base + 90, `redis` base + 95, the `storage` S3 API and console base + 93 and base + 94), so
 two apps run side by side on one machine.
 
@@ -39,7 +39,7 @@ two apps run side by side on one machine.
 readiness probe, so `/health/ready` answers only once the database and the bucket answer; the console is the `storage` origin `up` prints.
 The service runs the digest-pinned StarCi MinIO directly. Once it is healthy, `up` runs the one-shot `storage-init` (the digest-pinned StarCi `mc`, `statics/`
 mounted read-only): it mirrors the media into the bucket through the S3 API when their digest changed, adding and overwriting only, so an object the app uploaded stays. The `statics/` prefix of the bucket, and nothing else, is publicly readable; the front end builds its URLs from
-`NEXT_PUBLIC_STATICS_URL` and a staticsKey (`contexts/media/statics/url-building.yaml`). The volume `storage-data` is rebuildable development data.
+`NEXT_PUBLIC_STATICS_URL` and a staticsKey. The volume `storage-data` is rebuildable development data.
 
 The database volume `db-data` is rebuildable development data: `starci app db migrate` recreates its schema from `db/bootstrap.sql` and
 `db/migrations` (an absent `db/migrations` is an empty chain). A seed command that runs a migration runner with its own ledger (TypeORM)

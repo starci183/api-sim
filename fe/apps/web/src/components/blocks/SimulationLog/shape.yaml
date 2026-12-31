@@ -7,73 +7,61 @@ parts:
     title: Name of the page on a phone
     shows: Log, where the list stands alone
     component: PaneHeader
-    pick: none
     why: The bar of a phone does not name the page
   filters:
     title: Search and the filter button
     shows: A search by address, and one button that says how many filters are on
     actions: [Search an address, Open the filters]
     component: SearchField
-    pick: none
     why: Tabs of kind do not fit the width of the list, and few visits narrow it, so only the search stands open
   jobs:
     title: Jobs
     shows: What happened in words with the vendor's logo and the time; what failed and was not mended stands first, the rest under it, the newest first
     actions: [Open a job, Load older ones]
     component: ListBox
-    pick: list-table.choose.role:pick
     not: A table gives every line the same weight and spends its width on addresses, while nobody holds two lines against each other
   job-head:
     title: Name of the open job
     shows: For a failure why it did not arrive, then the vendor and the job; else the job, the vendor and when. A webhook can be sent again from here
     actions: [Send again, Back to the list on a phone]
     component: PaneHeader
-    pick: none
     why: The heading of the raised pane, with the vendor's logo beside it
   advice:
     title: What to do about it
     shows: Where the app or its address is likely at fault, and the step that mends it
     component: Alert
-    pick: toast-alert.choose.owner:verdict
   tries:
     title: Tries
     shows: How many went, each with its time and answer, the one still to come with what is left of the schedule, and where none is left or a later one arrived, that
     component: Timeline
-    pick: list-table.choose.role:timeline
   facts:
     title: Where it went
     shows: The result of what went well, the address, how the vendor behaved, and the time taken where there are no tries
     component: DescriptionList
-    pick: none
     why: A few named values read once, beside the tries where there are any
   content:
     title: What was sent and answered
     shows: The headers and the body of the request, the text that was signed, and the answer
     actions: [Choose a side, Copy]
     component: Tabs
-    pick: tabs.choose.role:panels
   no-match:
     title: No job fits the filters
     actions: [Clear the filters]
     component: EmptyNotice
-    pick: empty-state.choose.cause:filtered
   first:
     title: Nothing was logged yet
     shows: What fills the log
     actions: [Choose a vendor]
     component: EmptyNotice
-    pick: empty-state.choose.cause:first-run
   unread:
     title: The log could not be read
     shows: That api-sim did not answer
     actions: [Retry]
     component: EmptyNotice
-    pick: empty-state.choose.cause:failed
   gone:
     title: The line is no longer kept
     shows: That the server dropped the line the address names
     component: EmptyNotice
-    pick: empty-state.choose.cause:failed
 shapes:
   broken:
     title: A webhook that failed is open
@@ -147,7 +135,6 @@ views:
         shows: The kind, the vendor with its logo, and the failed ones only; once one is on, a way to clear them
         actions: [Choose a kind, Choose a vendor, Keep the failed ones, Clear the filters]
         component: Popover
-        pick: none
         why: Three filters that few visits need, opened from one button
     shapes:
       open:

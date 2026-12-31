@@ -17,9 +17,7 @@ export const EntryShell = (props: EntryShellProps): ReactElement => (
     <EntryFrame
         label={props.label}
         layout="centred"
-        identity={
-            <SiteBrand name={props.brand} {...(props.homeHref === undefined ? {} : { href: props.homeHref })} />
-        }
+        identity={<SiteBrand name={props.brand} {...(props.homeHref === undefined ? {} : { href: props.homeHref })} />}
         tools={null}
         footer={null}
     >

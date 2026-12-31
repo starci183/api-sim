@@ -6,25 +6,20 @@ parts:
   header:
     title: Public header for guests
     component: TopBar
-    pick: none
     why: Guests cannot use the sidebar so they see the name, two links and sign-in action
   bar:
     title: Application top bar
     component: TopBar
-    pick: "identity-mark.choose.role:brand"
     why: The signed-in TopBar keeps the wide brand link alongside the usual shop and account controls on a missing page.
   navigation:
     title: Wide sidebar without an active item
     component: Sidebar
-    pick: "sidebar.choose.places:sidebar"
   bottom-bar:
     title: Mobile bottom bar without an active item
     component: BottomNav
-    pick: "bottom-nav.choose.compact:more"
   pane:
     title: White pane with the message in the middle
     component: PaneGrid
-    pick: none
     why: Inside the tool the pane keeps its full size
   warning:
     title: The "SIMULATION, not the actual vendor site" notice

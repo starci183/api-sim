@@ -505,7 +505,7 @@
     border-radius: 8px;
     background: #fff;
     /* over an open record nothing is darkened again, so the question needs its own edge */
-    box-shadow: 0 8px 32px #0003;
+    filter: drop-shadow(0 8px 16px #0003);
 }
 
 .misa-window .misa-dialog__title {

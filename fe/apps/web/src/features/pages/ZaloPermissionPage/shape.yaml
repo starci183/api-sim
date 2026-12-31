@@ -8,7 +8,6 @@ parts:
     title: Consent card
     place: open
     component: SurfaceCard
-    pick: none
     why: One narrow centered ConsentCard without a sidebar
 shapes:
   ready:

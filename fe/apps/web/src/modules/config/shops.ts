@@ -36,3 +36,6 @@ export const SHOP_BANKS = [
 
 /** Where a kept picture is read from, on this origin. */
 export const shopPictureUrl = (id: string): string => `/_sim/pictures/${encodeURIComponent(id)}`
+
+/** The colours of a shop without a picture, ink on ground reversed, which no played person can have. */
+export const SHOP_TONE = { soft: "var(--foreground)", ink: "var(--background)" } as const

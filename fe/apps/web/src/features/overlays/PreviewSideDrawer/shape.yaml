@@ -9,7 +9,6 @@ parts:
       - Select row
       - Send again
     component: ListBox
-    pick: list-table.choose.role:list
     why: Selecting a row opens its details
   stories:
     title: Sample scenarios
@@ -17,7 +16,6 @@ parts:
       - Run
       - Stop
     component: Section
-    pick: list-table.choose.role:list
     why: Run beside what they cause
 shapes:
   traffic:

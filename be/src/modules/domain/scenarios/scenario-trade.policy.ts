@@ -1,12 +1,19 @@
+import { DEALER_WORDS, HOTEL_WORDS } from "./messages/scenario-trade.messages"
 import type { ScenarioSpeech, ShopTrade } from "./scenarios.contracts"
 
-const HOTEL_KINDS = /hotel|hostel|resort|homestay|villa|khách sạn|nhà nghỉ/iu
-const DEALER_KINDS = /\bcar\b|dealer|showroom|ô tô|ôtô|xe hơi|đại lý xe/iu
+/** Whether a kind holds one of these words, whole. */
+const says = (kind: string, words: ReadonlyArray<string>): boolean => {
+    const plain = ` ${kind
+        .normalize("NFC")
+        .toLowerCase()
+        .replaceAll(/[^\p{L}\p{N}]+/gu, " ")} `
+    return words.some((word) => plain.includes(` ${word} `))
+}
 
 /** What a shop trades in, read from the kind its owner wrote; goods while it says neither. */
 export const tradeOf = (kind: string): ShopTrade => {
-    if (HOTEL_KINDS.test(kind)) return "hotel"
-    return DEALER_KINDS.test(kind) ? "dealer" : "goods"
+    if (says(kind, HOTEL_WORDS)) return "hotel"
+    return says(kind, DEALER_WORDS) ? "dealer" : "goods"
 }
 
 /** The words of a line as somebody at a shop of this trade writes it. */

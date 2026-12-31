@@ -1,19 +1,14 @@
 {
   "id": "kiotviet",
   "shop": "tiem-mau",
-  "accounts": [
-    ""
-  ],
+  "accounts": [""],
   "account": "",
   "title": "KiotViet",
   "hasApi": true,
   "hasWebhook": true,
   "webhookBy": "call",
   "accountForm": {
-    "shows": [
-      "logo",
-      "address"
-    ],
+    "shows": ["logo", "address"],
     "fields": [
       {
         "key": "retailer",
@@ -81,19 +76,13 @@
     {
       "key": "signatureKey",
       "kind": "choice",
-      "choices": [
-        "decoded",
-        "text"
-      ],
+      "choices": ["decoded", "text"],
       "initial": "decoded"
     },
     {
       "key": "signatureEncoding",
       "kind": "choice",
-      "choices": [
-        "hex",
-        "base64"
-      ],
+      "choices": ["hex", "base64"],
       "initial": "hex"
     },
     {
@@ -194,9 +183,7 @@
         "type": 0,
         "organization": null,
         "taxCode": null,
-        "groupIds": [
-          "2001"
-        ],
+        "groupIds": ["2001"],
         "createdDate": "2026-12-01T03:11:23.044Z",
         "modifiedDate": "2026-12-31T03:11:23.260Z"
       },
@@ -215,9 +202,7 @@
         "type": 0,
         "organization": null,
         "taxCode": null,
-        "groupIds": [
-          "2001"
-        ],
+        "groupIds": ["2001"],
         "createdDate": "2026-12-01T03:11:23.044Z",
         "modifiedDate": "2026-12-31T02:11:23.044Z"
       }

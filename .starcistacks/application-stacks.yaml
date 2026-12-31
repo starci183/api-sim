@@ -54,13 +54,13 @@ components:
     volumes: [storage-data]
     image: "ghcr.io/starci183/minio:RELEASE.2025-10-15T17-29-55Z-starci.2@sha256:0b365441aab4784a0bbfe3190a6be62d7cc1bb4a2d641979d06990740cf772ff"
     compose: infra/swarm/stack.yaml
-    purpose: The app's own MinIO, the digest-pinned StarCi MinIO; in dev, storage-init mirrors statics/ into its bucket through S3 and never deletes (contexts/media/statics/init-load.yaml).
+    purpose: The app's own MinIO, the digest-pinned StarCi MinIO; in dev, storage-init mirrors statics/ into its bucket through S3 and never deletes.
     required: true
   storage-init:
     role: job
     image: "api-sim/static-assets:v0.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000"
     compose: infra/swarm/stack.yaml
-    purpose: The Swarm job that mirrors the repo-owned statics/ into the storage bucket through S3 once per statics image (contexts/media/statics/deployed-media.yaml).
+    purpose: The Swarm job that mirrors the repo-owned statics/ into the storage bucket through S3 once per statics image.
   docs:
     role: service
     image: "api-sim/docs:v0.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000"
@@ -148,11 +148,11 @@ environments:
         where: "secrets/storage"
         recipientPolicy: "its environment's rule of the app's managed .sops.yaml"
         keyCustody: "SOPS_AGE_KEY in the harness secret.env"
-    # `starci app stack up --env dev/app --execute` reads this block (contexts/project/dev-stack/dev-up.yaml): host prerequisites, dev custody, setup, the compose services,
+    # `starci app stack up --env dev/app --execute` reads this block: host prerequisites, dev custody, setup, the compose services,
     # the environment's own database role, migrations, native api and web processes, readiness, origins.
     local:
       # The project base port: web = base, api = base+1, an AI gateway base+2, further native processes up to base+79; the compose services
-      # take base+80 to base+99: db base+90, storage base+93, storage-console base+94 (R389, contexts/project/dev-stack/port-table.yaml).
+      # take base+80 to base+99: db base+90, storage base+93, storage-console base+94.
       # Each project owns its own hundred: the scaffold took one no other project of the machine holds; the doctor fails an overlap.
       basePort: 4900
       ports:
@@ -253,7 +253,7 @@ environments:
       storage: {replicas: 1, port: 9000}
       docs: {replicas: 1, port: 3000}
     runbook: README.md
-    # Opt in to the server's shared monitoring stack (`starci vps up`, contexts/machine/monitoring/opt-in.yaml); absent, nothing changes.
+    # Opt in to the server's shared monitoring stack (`starci vps up`); absent, nothing changes.
     # monitoring:
     #   metrics:
     #     - {service: api, port: 3001, path: /metrics}
@@ -261,15 +261,15 @@ environments:
     #   exporters:
     #     - {kind: postgres, user: monitor, password: {member: db-password, key: DB_MONITOR_PASSWORD}}
     #   traces: false
-    # While the branch carries the next shape and this environment still runs the previous release, declare it pending its cutover
-    # (contexts/project/cutover/cutover-pending.yaml): app check reports this environment's not-yet-cut-over findings instead of blocking, and every deploy refuses it
+    # While the branch carries the next shape and this environment still runs the previous release, declare it pending its cutover:
+    # app check reports this environment's not-yet-cut-over findings instead of blocking, and every deploy refuses it
     # (STACK_CUTOVER_PENDING) until the cutover runbook's last step removes the block. reason and until are required; a past until blocks.
     # cutover:
     #   state: pending
     #   reason: Waits for the owner to seal the new members and move the data.
     #   until: 2026-12-31
     #   keep: [identity-provider]
-    # Call the server's shared services (`starci vps up`, contexts/machine/shared-services/opt-in.yaml); absent, nothing changes.
+    # Call the server's shared services (`starci vps up`); absent, nothing changes.
     # services:
     #   embeddings: {member: ai, key: EMBEDDINGS_API_KEY, consumers: [api]}
     # The server's shared Traefik publishes the hosts: this stack runs no ingress and publishes no port. Each simulated vendor has a name of its own
@@ -451,7 +451,7 @@ data:
   derived:
     - {component: api, rebuild: a reset of the simulator makes its invented data anew}
     - {component: redis, rebuild: it fills again with the next pushes; a page reads its state again whenever its stream opens}
-    - {component: storage, rebuild: the storage entrypoint reloads the repo-owned statics/ into the bucket (contexts/media/statics/init-load.yaml)}
+    - {component: storage, rebuild: the storage entrypoint reloads the repo-owned statics/ into the bucket}
 k8s:
   status: deferred
   reason: Production uses Docker Swarm with its own PostgreSQL service; Kubernetes belongs to a later deployment.
@@ -529,7 +529,7 @@ heavyMemoryMiB:
       no-cache:
         01e9a6d10156: 262
         0cea95962c14: 1229
-        159d79a2d081: 1229
+        159d79a2d081: 1018
         1923ea38ed64: 3676
         1f3c5faecf7c: 1229
         3412b7ac9f2f: 1214
@@ -537,20 +537,21 @@ heavyMemoryMiB:
         476b68ae6c4e: 384
         65d8591b53bd: 1229
         7ac31b85cade: 1556
-        7ebcc24feb11: 1176
-        8f85e7cbde79: 1229
-        95c1a1d5ae8a: 326
+        7ebcc24feb11: 816
+        8f85e7cbde79: 1004
+        95c1a1d5ae8a: 439
         974f8f9f4772: 1229
         9c988361f7da: 1229
         a217876454e6: 1229
         a34348f6bc50: 1229
         c837aca1eec9: 758
-        cef1734c4e41: 1090
-        d25936ce373b: 903
+        cef1734c4e41: 1506
+        d25936ce373b: 1315
         fc28113320c6: 1229
         1bce4664959e: 3172
         753f5efb236d: 1229
         7f5ed7c49475: 1305
+        b81c2f0adc58: 1229
   build:
     docs/guide:
       no-cache:
@@ -578,22 +579,40 @@ heavyMemoryMiB:
         e961ae89ada2: 1229
         eb50f3ef4543: 1229
         e2a7069965a3: 1229
+        1e1dc9fb605f: 1229
+        2beb99d62d52: 1229
+        477c3e449ceb: 1229
+        4e372ffb9385: 1229
+        531f8b40b52d: 1229
+        5380e20a5e82: 1229
+        70aee81f71da: 1229
+        adf5e63627fa: 1229
+        bb888a5e7518: 1229
+        ce0e99071cdc: 1229
+        e5e6511fac0a: 1229
+        e856b10994e2: 1229
+        f289724d89d5: 1229
+        fec5b9fac913: 1229
   check:
     root:
       no-cache:
-        plain: 1666
-        12b8c5096642: 214
+        plain: 482
+        12b8c5096642: 328
         906b28836e46: 341
         c3952dc793ae: 750
+        484a264dc19f: 1632
+        535b9f926323: 823
   eslint:
     be:
-      cache: 1469
-      no-cache: 2124
+      cache: 1113
+      no-cache: 934
     fe:
-      cache: 2008
-      no-cache: 2790
+      cache: 641
+      no-cache: 1140
     root:
-      no-cache: 516
+      no-cache: 513
+    fe/apps/web/src:
+      no-cache: 1229
   install:
     docs/guide:
       no-cache:
@@ -604,41 +623,46 @@ heavyMemoryMiB:
         3a2dc0ae21eb: 516
     root:
       no-cache:
-        3a2dc0ae21eb: 634
-        5437a4b3b7cd: 569
+        3a2dc0ae21eb: 1007
+        5437a4b3b7cd: 896
         582e0c5157b8: 1229
         9db3f780def6: 2112
         bb771bacd503: 1229
         5d3003e29d76: 2434
         e6e22dbf2295: 2384
         417eff5ec377: 1906
+        177a197bbbfe: 1229
+        1c472f211aad: 1907
+        36667d53edad: 1917
+        f8740d9b120a: 2477
     fe/gallery:
       no-cache:
         35027d8d9d21: 960
   stylelint:
     fe:
       cache: 141
-      no-cache: 278
+      no-cache: 352
   test:
     be:
       cache:
         w4.8ca56dd24b22: 1907
       no-cache:
-        w1.5f7bc09ffaf5: 597
+        w1.5f7bc09ffaf5: 115
         w1.af4505c7160b: 827
         w4.8ca56dd24b22: 2035
-        w4.d724ec130613: 3231
+        w4.d724ec130613: 1643
     root:
       no-cache:
         w4.0b9e165a214a: 1184
         w4.0c7ec4aac044: 3659
-        w4.cd53f3a38ccc: 1020
+        w4.cd53f3a38ccc: 1301
   tsc:
     be:
       no-cache:
         271457358d06: 1471
         31ac7e9ffedc: 776
         3e229be2145c: 1555
+        12134acf1884: 551
     docs/guide:
       no-cache:
         982c1455e5e7: 530
@@ -647,16 +671,17 @@ heavyMemoryMiB:
         271457358d06: 1153
     fe/apps/web:
       cache:
-        7d0b75d32114: 788
+        7d0b75d32114: 651
       no-cache:
         7d0b75d32114: 1140
+        4b239ba47f59: 524
     root:
       no-cache:
         26750e62abcc: 509
         52bef815da81: 1465
         936be4bc7c5f: 488
         982c1455e5e7: 1486
-        a496847369fe: 680
+        a496847369fe: 546
         ab4c06b06e79: 2170
         de0573ec8a1e: 1086
   uat:

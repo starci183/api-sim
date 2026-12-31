@@ -1,4 +1,5 @@
 import { Test } from "@nestjs/testing"
+import { DEALER_WORDS, HOTEL_WORDS } from "./messages/scenario-trade.messages"
 import { perTrade, spoken, tradeOf } from "./scenario-trade.policy"
 
 const SUBJECT: unique symbol = Symbol("scenario.trade.policy")
@@ -22,11 +23,11 @@ describe("the trade of a shop", () => {
     it("is read from the kind its accounts say, in either language", async () => {
         const policy = await build()
 
-        expect(["Kh\u00e1ch s\u1ea1n", "Homestay", "Boutique hotel"].map(policy.tradeOf)).toEqual(
-            Array.from({ length: 3 }, () => "hotel"),
+        expect([...HOTEL_WORDS, "Boutique hotel", "HOTEL, spa"].map(policy.tradeOf)).toEqual(
+            Array.from({ length: HOTEL_WORDS.length + 2 }, () => "hotel"),
         )
-        expect(["\u0110\u1ea1i l\u00fd \u00f4 t\u00f4", "Car dealer", "Showroom"].map(policy.tradeOf)).toEqual(
-            Array.from({ length: 3 }, () => "dealer"),
+        expect([...DEALER_WORDS, "Car dealer", "Car showroom"].map(policy.tradeOf)).toEqual(
+            Array.from({ length: DEALER_WORDS.length + 2 }, () => "dealer"),
         )
     })
 
@@ -34,6 +35,14 @@ describe("the trade of a shop", () => {
         const policy = await build()
 
         expect(["", "Fashion", "Carpet shop"].map(policy.tradeOf)).toEqual(Array.from({ length: 3 }, () => "goods"))
+    })
+
+    it("is not guessed from a word that any trade uses", async () => {
+        const policy = await build()
+
+        expect(["Showroom", "Furniture showroom", "Phone dealer"].map(policy.tradeOf)).toEqual(
+            Array.from({ length: 3 }, () => "goods"),
+        )
     })
 })
 

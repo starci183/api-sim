@@ -1,13 +1,13 @@
 import { bookingAcknowledges, bookingBooks, type BookingPlace } from "@modules/domain/booking"
 import { dynamicsAppOpensLead, type DynamicsPlace } from "@modules/domain/dynamics365"
 import { googleReplies, googleReviews, type GooglePlace } from "@modules/domain/google"
-import { metaComments, metaReplies, metaSays, metaTakes, type MetaPlace } from "@modules/domain/meta"
+import { metaReplies, type MetaPlace } from "@modules/domain/meta"
 import type { ScenarioAcross, ScenarioBook } from "@modules/domain/scenarios"
 import { misaAppSends, misaBooks, misaCallsBack, type MisaPlace } from "@modules/domain/misa"
 import type { SepayPlace } from "@modules/domain/sepay"
 import { zaloReplies, type ZaloPlace } from "@modules/domain/zalo"
 import { CROSS_VENDOR_SCENARIO_WORDS } from "./messages/cross-vendor-scenario.messages"
-import { paidTransfer, zaloTurn } from "./cross-vendor-business.policy"
+import { metaEnquiry, paidTransfer, zaloTurn } from "./cross-vendor-business.policy"
 
 type Place = BookingPlace | DynamicsPlace | GooglePlace | MetaPlace | MisaPlace | SepayPlace | ZaloPlace
 
@@ -39,13 +39,12 @@ const META_TO_GOOGLE: ScenarioAcross<Place> = {
     summary: meta.summary,
     customer: "p-dung",
     steps: [
-        { wait: 1500, at: "meta" },
-        { ...metaComments(meta.comments, meta.question), at: "meta" },
-        { ...metaTakes(meta.learnsComment), at: "meta" },
-        { ...metaReplies(meta.writes, "messenger", meta.price), at: "meta" },
-        { wait: 2500, at: "meta" },
-        { ...metaSays(meta.orders, "messenger", meta.order), at: "meta" },
-        { ...metaTakes(CROSS_VENDOR_SCENARIO_WORDS.takes), at: "meta" },
+        ...metaEnquiry({
+            asked: { title: meta.comments, words: meta.question },
+            learnt: meta.learnsComment,
+            quoted: { title: meta.writes, words: meta.price },
+            ordered: { title: meta.orders, words: meta.order },
+        }),
         { ...metaReplies(meta.details, "messenger", meta.transfer), at: "meta" },
         ...paidTransfer("meta", { amount: 480_000, content: "DH1047" }),
         { ...metaReplies(CROSS_VENDOR_SCENARIO_WORDS.confirms, "messenger", meta.paid), at: "meta" },
@@ -86,13 +85,12 @@ const CAR_DEPOSIT: ScenarioAcross<Place> = {
     summary: car.summary,
     customer: "p-binh",
     steps: [
-        { wait: 1500, at: "meta" },
-        { ...metaComments(car.comments, car.question), at: "meta" },
-        { ...metaTakes(car.learnsComment), at: "meta" },
-        { ...metaReplies(car.writes, "messenger", car.price), at: "meta" },
-        { wait: 2500, at: "meta" },
-        { ...metaSays(car.orders, "messenger", car.order), at: "meta" },
-        { ...metaTakes(CROSS_VENDOR_SCENARIO_WORDS.takes), at: "meta" },
+        ...metaEnquiry({
+            asked: { title: car.comments, words: car.question },
+            learnt: car.learnsComment,
+            quoted: { title: car.writes, words: car.price },
+            ordered: { title: car.orders, words: car.order },
+        }),
         { ...dynamicsAppOpensLead(car.lead), at: "dynamics365" },
         { ...metaReplies(car.details, "messenger", car.transfer), at: "meta" },
         ...paidTransfer("meta", { amount: 10_000_000, content: "XE3072" }),

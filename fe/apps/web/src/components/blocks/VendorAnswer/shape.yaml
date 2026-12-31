@@ -8,7 +8,6 @@ parts:
     actions:
       - Retry
     component: EmptyNotice
-    pick: none
     why: The message replaces the phone while other sections recede
 shapes:
   down:

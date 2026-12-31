@@ -8,7 +8,6 @@ parts:
     title: Name, short description, two actions and illustration
     actions: [Open the tool, View sample webhooks]
     component: Hero
-    pick: none
     why: The name sits beside the illustration with one primary action to open the tool
 shapes:
   opening:
