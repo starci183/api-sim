@@ -1,0 +1,18 @@
+title: Wide or narrow preview
+area: preview
+at: /zalo/preview
+purpose: A developer reads a vendor preview laid out for the width of their screen, two columns or one top to bottom.
+parts:
+  content:
+    title: The part of the preview made for that width
+    component: PaneSection
+    why: The block draws nothing of its own; the page hands it a wide and a narrow form and it draws the one that fits
+shapes:
+  wide:
+    title: Room for two columns
+    has: [content]
+    widths: [1440]
+    loading: false
+    covers: [The server draws this one, One column draws the narrow form or nothing]
+considered: []
+review: null

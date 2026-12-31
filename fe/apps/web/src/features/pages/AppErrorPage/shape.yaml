@@ -1,0 +1,29 @@
+title: Page error
+area: errors
+at: /overview
+purpose: A visitor whose page failed to render learns it and has one way on.
+parts:
+  notice:
+    title: Error icon, one sentence and Back to Overview
+    place: open
+    actions: [Back to Overview]
+    component: EmptyNotice
+    why: One sentence and one action instead of a blank page; on the overview itself the action draws the page again
+  pane:
+    title: The white pane around the notice
+    place: frame
+    component: Pane
+    why: A page that fails inside the tool keeps the size of the pane
+shapes:
+  alone:
+    title: A page outside the tool's frame failed
+    has: [notice]
+    leads: notice
+    loading: false
+  in-frame:
+    title: A page inside the tool's frame failed
+    has: [pane, notice]
+    leads: notice
+    covers: [On the overview the button retries]
+considered: []
+review: null

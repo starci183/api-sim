@@ -1,0 +1,17 @@
+title: Vendor read or unreachable
+area: vendor
+at: /zalo
+purpose: A developer setting up a vendor still gets the settings page when the vendor cannot be read, without the live phone.
+parts:
+  content:
+    title: The whole settings page, in the form for the state of the vendor
+    component: Page
+    why: The block draws nothing of its own; the page hands it both forms and it draws the one that fits
+shapes:
+  read:
+    title: The vendor answers
+    has: [content]
+    loading: false
+    covers: [Before the read fails, The vendor cannot be read so the unreachable form is drawn]
+considered: []
+review: null

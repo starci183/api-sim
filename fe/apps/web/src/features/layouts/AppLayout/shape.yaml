@@ -1,0 +1,16 @@
+title: Document of a locale
+area: frame
+at: /overview
+purpose: Every visitor reads each route in their language, inside one document with the brand typeface and the client providers.
+parts:
+  document:
+    title: The document and its providers around the routed page
+    component: CoreGrammarRoot
+    why: The layout draws no chrome of its own; each route group brings its own frame
+shapes:
+  document:
+    title: A routed page in its document
+    has: [document]
+    loading: false
+considered: []
+review: null

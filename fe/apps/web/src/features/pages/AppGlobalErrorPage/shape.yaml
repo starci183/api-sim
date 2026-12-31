@@ -1,0 +1,20 @@
+title: Whole app error
+area: errors
+at: /overview
+purpose: A visitor learns the app failed above its frame and can go back to the overview.
+parts:
+  notice:
+    title: Broken picture, one sentence and Back to Overview
+    place: open
+    actions: [Back to Overview]
+    component: EmptyNotice
+    why: The frame is gone with the page, so this failure alone wears a picture; its words come from the default catalog
+shapes:
+  broken:
+    title: The whole document failed
+    has: [notice]
+    leads: notice
+    loading: false
+    covers: [Light theme, Dark theme]
+considered: []
+review: null

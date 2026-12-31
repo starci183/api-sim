@@ -1,0 +1,28 @@
+title: Missing page
+area: errors
+at: /khong-co
+purpose: A visitor who asks for a page that does not exist gets back to one they can open.
+parts:
+  notice:
+    title: Picture, one sentence and the way back
+    place: open
+    actions: [Back to Overview, Back to the home page]
+    component: EmptyNotice
+    why: The missing notice sends a signed-in reader to the overview and a guest to the public page
+  pane:
+    title: The white pane around the notice
+    place: frame
+    component: Pane
+    why: A missing page inside the tool keeps the size of the pane
+shapes:
+  alone:
+    title: Unknown address outside the tool's frame
+    has: [notice]
+    leads: notice
+    loading: false
+  in-frame:
+    title: Missing record inside the tool's frame
+    has: [pane, notice]
+    leads: notice
+considered: []
+review: null

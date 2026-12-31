@@ -1,0 +1,18 @@
+title: Played customer over a window
+area: preview
+at: /haravan/preview
+purpose: A developer chooses which customer to play where a vendor's browser window takes the column the people would stand in.
+parts:
+  people:
+    title: The people by name in one row, the played one selected
+    actions: [Play a person]
+    component: Tabs
+    why: One row over the window leaves it the full width of the pane
+shapes:
+  cast:
+    title: One customer of several played
+    has: [people]
+    loading: false
+    covers: [Nothing is drawn while no screen on the page is read by a played customer]
+considered: []
+review: null
