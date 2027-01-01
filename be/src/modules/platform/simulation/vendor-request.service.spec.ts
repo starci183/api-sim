@@ -190,6 +190,17 @@ describe("VendorRequests with two shops", () => {
         return { ...built, other }
     }
 
+    it("knows the shop of a call written with a closing slash", async () => {
+        const { subject, log } = await twoShops(
+            ({ path, query }, { settings }) =>
+                path === "/sign-in" && Object.values(settings.values).includes(query.get("key") ?? ""),
+        )
+
+        await subject.handle("sample", call("/sign-in/?key=other"))
+
+        expect(log.add).toHaveBeenCalledWith(expect.objectContaining({ shop: "second", target: "/sign-in/?key=other" }))
+    })
+
     it("answers with the data and the mode of the shop whose key the call carries, and names it in the log", async () => {
         const { subject, contexts, log, other } = await twoShops(({ query }, { settings }) =>
             Object.values(settings.values).includes(query.get("key") ?? ""),

@@ -104,10 +104,12 @@ export class VendorRequestsService {
 
     /** The connection whose credentials the call carries; a call too broken to tell is nobody's. */
     private ownerOf(vendor: SimulationVendor, request: SimulationRequest): CallOwner {
+        // The routes answer with or without a closing slash, so a vendor is asked whose call it is by the path without one.
+        const routed = { ...request, path: request.path.replace(/(?<=.)\/+$/u, "") }
         const isOwner = (key: string): boolean => {
             const { state, settings } = this.store.vendor(vendor.id, key)
             const place = this.store.place(vendor.id, shopOfConnection(key))
-            return vendor.owns(request, { state, settings, place })
+            return vendor.owns(routed, { state, settings, place })
         }
         try {
             return this.store.connections(vendor.id).find((key) => isOwner(key)) ?? null
