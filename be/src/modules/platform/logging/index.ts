@@ -1,5 +1,6 @@
 export { createJsonLogger } from "./json-logger.service"
 export { InjectLogger, LOGGER } from "./logging.decorators"
+export { currentCorrelationId } from "./correlation.policy"
 export { applyCorrelation } from "./correlation-request.policy"
 export { parseLoggingConfig } from "./logging.config"
 export { LoggingLogEvent } from "./logging.log-events"

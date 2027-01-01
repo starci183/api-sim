@@ -1,4 +1,6 @@
 /** The only process-environment reader in the web app. Every value has a local default, so a first run needs no env file. */
+import type { NextMonitorConfig } from "@starci/monitor/next"
+
 export {
     EMAIL_ENDING,
     API_VENDOR_IDS,
@@ -36,6 +38,19 @@ export { MCP_KEY_LIMIT, MCP_KEY_NAME_MAX, MCP_SERVER_NAME, MCP_TOOL_NAMES } from
 
 const read = (value: string | undefined, fallback: string): string =>
     value === undefined || value === "" ? fallback : value
+
+/** A setting that may be left out; an empty one is left out too. */
+const optional = (value: string | undefined): string | undefined => (value === "" ? undefined : value)
+
+/** What the web app is monitored with, on the server and in the browser; without a tracker address nothing is sent. */
+export const monitorConfig = (): NextMonitorConfig => ({
+    app: "api-sim",
+    web: "web",
+    env: optional(process.env.NEXT_PUBLIC_APP_ENV) ?? "unknown",
+    version: optional(process.env.NEXT_PUBLIC_APP_BUILD_VERSION) ?? "unversioned",
+    commit: optional(process.env.NEXT_PUBLIC_APP_COMMIT) ?? "unknown",
+    dsn: optional(process.env.NEXT_PUBLIC_GLITCHTIP_DSN),
+})
 
 /** The public origin used for metadata. */
 export const siteUrl = (): string => read(process.env.NEXT_PUBLIC_SITE_URL, "http://127.0.0.1:4900")

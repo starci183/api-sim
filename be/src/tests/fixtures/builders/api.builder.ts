@@ -29,6 +29,7 @@ export const buildWiringProof = (): WiringProof => ({
             webhooks: {},
         },
         http: {},
+        monitor: { app: "fixture", env: "test", version: "unversioned", commit: "unknown" },
         database: {
             name: "core",
             provider: "postgres",
