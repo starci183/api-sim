@@ -1,4 +1,4 @@
-/* generated from fe/apps/web/src/modules/brand/brand.css (sha256 9cf74b71763e11b30e75451fb744c666760d387caf0d80cc11efcebeb36f4c22): do not edit; after a brand change run `node node_modules/@starci/hfs/runtime/scripts/hfs/canvas-tokens.mjs` */
+/* generated from fe/apps/web/src/modules/brand/brand.css (sha256 9cf74b71763e11b30e75451fb744c666760d387caf0d80cc11efcebeb36f4c22): do not edit; after a brand change run `node node_modules/@starci/hfs/runtime/scripts/hfs/gallery/canvas-tokens.mjs` */
 /* The brand of api-sim (.starcistacks/brand/brand.md): one clear blue, dark enough for white words on it, and lighter on a dark ground. */
 :root,
 .light {

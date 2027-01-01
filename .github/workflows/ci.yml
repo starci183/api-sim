@@ -31,9 +31,6 @@ on:
 permissions:
   contents: read
 
-# The committed check cache (.starcistacks/cache): a run judges only what differs from the cache at its trusted base
-# (the first parent of a push to main, the merge-base with main of a release candidate or tag, whose cache main's CI verified); the nightly
-# cache-verify.yml proves that trust.
 env:
   STARCI_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
@@ -86,9 +83,9 @@ jobs:
               release=true
               [[ "$GITHUB_REF_NAME" == "v$(jq -r .version package.json)" ]] || { echo "::error::the release tag does not match the package version"; exit 1; }
               reused=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&event=push&status=success&per_page=100" | jq -r '[.workflow_runs[] | select(.head_branch | startswith("release/candidate-"))] | first | .id // empty')
-              if [[ -n "$reused" ]]; then checks=false ci_run="$reused" note="release run: the green candidate run $reused judged this commit; images are built and pushed here"; else note="release run: the release checks (Sonar included) against the warm cache, and images"; fi
+              if [[ -n "$reused" ]]; then checks=false ci_run="$reused" note="release run: the green candidate run $reused judged this commit; images are built and pushed here"; else note="release run: the release checks (Sonar included) and images"; fi
             elif [[ "$GITHUB_REF" == refs/heads/release/candidate-* ]]; then
-              note="candidate run: the release checks (Sonar included) against the warm cache; images are built and pushed under sha-<sha>"
+              note="candidate run: the release checks (Sonar included); images are built and pushed under sha-<sha>"
             elif [[ -n "$(git tag --points-at "$GITHUB_SHA" --list 'v*')" ]]; then
               checks=false images=false push=false full=false note="deferred: the release tag run of this commit judges it"
             else
@@ -121,23 +118,7 @@ jobs:
         with:
           node-version: 22
           cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        id: deps
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node22-modules-${{ hashFiles('package-lock.json') }}
-      # The build cache is restored in every job and saved by the build job always (build-cache-save.yml), keyed by the lockfile and the run.
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            .turbo
-            fe/apps/*/.next/cache
-          key: ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
-          restore-keys: |
-            ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-
-            ${{ runner.os }}-node22-build-
       - run: npm ci --ignore-scripts
-        if: steps.deps.outputs.cache-hit != 'true'
       - name: production dependency audit
         run: npx --no-install starci app audit --omit-dev --level=high
       # A digest the registry no longer holds fails here; a rebuilt tag or a registry that does not answer only warns.
@@ -153,6 +134,8 @@ jobs:
         run: npm run typecheck
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+      - name: oxlint
+        run: npx --no-install starci app check --gate oxlint --env prod
 
   lint:
     needs: plan
@@ -171,23 +154,7 @@ jobs:
         with:
           node-version: 22
           cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        id: deps
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node22-modules-${{ hashFiles('package-lock.json') }}
-      # The build cache is restored in every job and saved by the build job always (build-cache-save.yml), keyed by the lockfile and the run.
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            .turbo
-            fe/apps/*/.next/cache
-          key: ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
-          restore-keys: |
-            ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-
-            ${{ runner.os }}-node22-build-
       - run: npm ci --ignore-scripts
-        if: steps.deps.outputs.cache-hit != 'true'
       - name: lint baseline
         shell: bash
         env:
@@ -204,8 +171,6 @@ jobs:
             base="$BEFORE"
           fi
           echo "STARCI_BASE_REF=$base" >> "$GITHUB_ENV"
-      - name: build the lint inputs
-        run: npm run codegen --silent
       - name: lint
         run: npx --no-install starci app check --gate lint --side ${{ matrix.side }}
         env:
@@ -228,23 +193,7 @@ jobs:
         with:
           node-version: 22
           cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        id: deps
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node22-modules-${{ hashFiles('package-lock.json') }}
-      # The build cache is restored in every job and saved by the build job always (build-cache-save.yml), keyed by the lockfile and the run.
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            .turbo
-            fe/apps/*/.next/cache
-          key: ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
-          restore-keys: |
-            ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-
-            ${{ runner.os }}-node22-build-
       - run: npm ci --ignore-scripts
-        if: steps.deps.outputs.cache-hit != 'true'
       - name: Jest cache restore
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
@@ -287,23 +236,7 @@ jobs:
         with:
           node-version: 22
           cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        id: deps
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node22-modules-${{ hashFiles('package-lock.json') }}
-      # The build cache is restored in every job and saved by the build job always (build-cache-save.yml), keyed by the lockfile and the run.
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            .turbo
-            fe/apps/*/.next/cache
-          key: ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
-          restore-keys: |
-            ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-
-            ${{ runner.os }}-node22-build-
       - run: npm ci --ignore-scripts
-        if: steps.deps.outputs.cache-hit != 'true'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: coverage-shard-*
@@ -341,23 +274,7 @@ jobs:
         with:
           node-version: 22
           cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        id: deps
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node22-modules-${{ hashFiles('package-lock.json') }}
-      # The build cache is restored in every job and saved by the build job always (build-cache-save.yml), keyed by the lockfile and the run.
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            .turbo
-            fe/apps/*/.next/cache
-          key: ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
-          restore-keys: |
-            ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-
-            ${{ runner.os }}-node22-build-
       - run: npm ci --ignore-scripts
-        if: steps.deps.outputs.cache-hit != 'true'
       - name: build be
         run: npm run build:be
       - name: build fe
@@ -367,14 +284,6 @@ jobs:
           NEXT_PUBLIC_DOCS_URL: "https://doc.api-sim.starci.org"
           NEXT_PUBLIC_SITE_URL: "https://api-sim.starci.org"
           NEXT_PUBLIC_STATICS_URL: "https://storage.api-sim.starci.org/api-sim-prod-app/statics"
-      - name: build cache save
-        if: always()
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            .turbo
-            fe/apps/*/.next/cache
-          key: ${{ runner.os }}-node22-build-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
       - name: database migration checks
         run: npx starci app db drift
         env:

@@ -33,9 +33,6 @@ nul
 .worktrees/
 # StarCi runtime state of the repository (ledger), never tracked.
 .starci/
-# The screenshot gallery's shots and local dev sessions are local evidence/state, never source.
-gallery/pages/**/*.png
-gallery/.session/
 # Jest transforms reused by the CI test job
 .jest-cache/
 # be: the schema Nest writes when it boots GraphQL
@@ -53,7 +50,6 @@ fe/apps/*/AGENTS.md
 !.starcistacks/application-stacks.yaml
 !.starcistacks/master-plan.yaml
 !.starcistacks/brand/**
-!.starcistacks/cache/**
 !.starcistacks/canvas/**
 !.starcistacks/concepts/**/*.md
 !.starcistacks/concepts/**/index.yaml
@@ -84,7 +80,6 @@ fe/apps/*/AGENTS.md
 .starcistacks/*/*/infra/terraform/files/
 .starcistacks/*/*/infra/terraform/*.tar.gz
 !.starcistacks/**/secrets/*.enc.yaml
-!.starcistacks/**/*.enc
 
 # Host-local agent credentials and app age identity never enter Git.
 .claude/

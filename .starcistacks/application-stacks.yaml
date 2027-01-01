@@ -663,12 +663,14 @@ heavyMemoryMiB:
         31ac7e9ffedc: 776
         3e229be2145c: 1555
         12134acf1884: 551
+        0891e6207ca7: 422
     docs/guide:
       no-cache:
         982c1455e5e7: 530
     fe:
       no-cache:
         271457358d06: 1153
+        c925537522cb: 446
     fe/apps/web:
       cache:
         7d0b75d32114: 651
