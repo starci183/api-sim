@@ -529,7 +529,7 @@ heavyMemoryMiB:
       no-cache:
         01e9a6d10156: 293
         0cea95962c14: 1229
-        159d79a2d081: 1018
+        159d79a2d081: 724
         1923ea38ed64: 3676
         1f3c5faecf7c: 1229
         3412b7ac9f2f: 1229
@@ -537,11 +537,11 @@ heavyMemoryMiB:
         476b68ae6c4e: 344
         65d8591b53bd: 1229
         7ac31b85cade: 1556
-        7ebcc24feb11: 816
-        8f85e7cbde79: 1004
-        95c1a1d5ae8a: 439
-        974f8f9f4772: 1229
-        9c988361f7da: 1229
+        7ebcc24feb11: 527
+        8f85e7cbde79: 1229
+        95c1a1d5ae8a: 262
+        974f8f9f4772: 564
+        9c988361f7da: 337
         a217876454e6: 1229
         a34348f6bc50: 1229
         c837aca1eec9: 758
@@ -596,7 +596,7 @@ heavyMemoryMiB:
   check:
     root:
       no-cache:
-        plain: 482
+        plain: 309
         12b8c5096642: 328
         906b28836e46: 341
         c3952dc793ae: 750
@@ -605,10 +605,10 @@ heavyMemoryMiB:
   eslint:
     be:
       cache: 1113
-      no-cache: 1528
+      no-cache: 490
     fe:
       cache: 641
-      no-cache: 1561
+      no-cache: 588
     root:
       no-cache: 513
     fe/apps/web/src:
@@ -641,7 +641,7 @@ heavyMemoryMiB:
   stylelint:
     fe:
       cache: 141
-      no-cache: 291
+      no-cache: 177
   test:
     be:
       cache:
@@ -663,14 +663,14 @@ heavyMemoryMiB:
         31ac7e9ffedc: 776
         3e229be2145c: 1555
         12134acf1884: 551
-        0891e6207ca7: 422
+        0891e6207ca7: 707
     docs/guide:
       no-cache:
         982c1455e5e7: 530
     fe:
       no-cache:
         271457358d06: 1153
-        c925537522cb: 446
+        c925537522cb: 699
     fe/apps/web:
       cache:
         7d0b75d32114: 651
@@ -683,7 +683,7 @@ heavyMemoryMiB:
         52bef815da81: 1476
         936be4bc7c5f: 494
         982c1455e5e7: 1486
-        a496847369fe: 546
+        a496847369fe: 451
         ab4c06b06e79: 2170
         de0573ec8a1e: 1086
   uat:
