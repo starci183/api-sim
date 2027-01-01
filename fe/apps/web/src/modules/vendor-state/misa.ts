@@ -65,9 +65,10 @@ const entryOf = (entry: Raw["items"][number], code: string): MisaEntryRecord => 
 })
 
 /** A line takes its name and unit from the catalogue when the app sent the code alone. */
-const lineOf = (line: z.infer<typeof LINE>, items: ReadonlyArray<MisaEntryRecord>): MisaLine => {
+const lineOf = (line: z.infer<typeof LINE>, no: number, items: ReadonlyArray<MisaEntryRecord>): MisaLine => {
     const item = items.find((each) => each.code === line.inventory_item_code)
     return {
+        no,
         code: line.inventory_item_code,
         name: item?.name ?? line.description,
         unit: line.unit_name || (item?.unit ?? ""),
@@ -82,7 +83,7 @@ const requestOf = (
     customers: ReadonlyArray<MisaEntryRecord>,
     items: ReadonlyArray<MisaEntryRecord>,
 ): MisaRequestRecord => {
-    const lines = voucher.detail.map((line) => lineOf(line, items))
+    const lines = voucher.detail.map((line, index) => lineOf(line, index + 1, items))
     const goodsTotal = voucher.total_sale_amount ?? lines.reduce((sum, line) => sum + line.amount, 0)
     const customer = customers.find((each) => each.code === voucher.account_object_code)
     return {

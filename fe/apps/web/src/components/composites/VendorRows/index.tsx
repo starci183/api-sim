@@ -1,4 +1,4 @@
-import { Cluster, IconButton, Section, Text, type SectionRow } from "@starci/grammar/common"
+import { Cluster, IconButton, Section, Text, type ListRowData } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { ICON_SOURCES } from "@/components/leaves/Icon"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
@@ -39,7 +39,7 @@ const copyButtonOf = (row: OverviewRow, props: VendorRowsProps): ReactElement =>
 }
 
 /** The row opens the vendor; at its end the address an app calls in place of the vendor's own, with the button that copies it. */
-const rowOf = (row: OverviewRow, props: VendorRowsProps): SectionRow => ({
+const rowOf = (row: OverviewRow, props: VendorRowsProps): ListRowData => ({
     id: row.id,
     href: row.path,
     title: row.name,

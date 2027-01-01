@@ -1,4 +1,4 @@
-import { Drawer, Section, Stack, type SectionRow } from "@starci/grammar/common"
+import { Drawer, Section, Stack, type ListRowData } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
 import type { VendorId } from "@/modules/config"
@@ -40,7 +40,7 @@ export type SiteVendorsDrawerBaseProps = {
     readonly on: SiteVendorsDrawerActions
 }
 
-const rowOf = (vendor: VendorLine, onFollow: () => void): SectionRow => ({
+const rowOf = (vendor: VendorLine, onFollow: () => void): ListRowData => ({
     id: vendor.id,
     title: vendor.name,
     description: vendor.webhook,

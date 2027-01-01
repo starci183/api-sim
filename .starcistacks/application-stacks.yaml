@@ -600,15 +600,15 @@ heavyMemoryMiB:
         12b8c5096642: 328
         906b28836e46: 341
         c3952dc793ae: 750
-        484a264dc19f: 1632
+        484a264dc19f: 2338
         535b9f926323: 823
   eslint:
     be:
       cache: 1113
-      no-cache: 934
+      no-cache: 1528
     fe:
       cache: 641
-      no-cache: 1140
+      no-cache: 1561
     root:
       no-cache: 513
     fe/apps/web/src:
@@ -641,7 +641,7 @@ heavyMemoryMiB:
   stylelint:
     fe:
       cache: 141
-      no-cache: 352
+      no-cache: 291
   test:
     be:
       cache:

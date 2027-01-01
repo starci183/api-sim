@@ -1,4 +1,4 @@
-import { RelativeTime, Section, Text, type SectionRow } from "@starci/grammar/common"
+import { RelativeTime, Section, Text, type ListRowData } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { McpKeyRow, McpKeysWords } from "@/modules/types"
 
@@ -14,7 +14,7 @@ type McpKeysProps = {
 /** The reader's keys, a row each: its name, when it was last used and when it ends, and revoking it. */
 export const McpKeys = (props: McpKeysProps): ReactElement => {
     const { words } = props
-    const rowOf = (row: McpKeyRow): SectionRow => ({
+    const rowOf = (row: McpKeyRow): ListRowData => ({
         id: row.id,
         title: row.name,
         description: (

@@ -1,5 +1,7 @@
 /** One line of a voucher. */
 export interface MisaLine {
+    /** Its place on the voucher, from 1: two lines may sell the same item. */
+    readonly no: number
     readonly code: string
     readonly name: string
     readonly unit: string

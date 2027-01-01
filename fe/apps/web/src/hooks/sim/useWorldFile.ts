@@ -31,7 +31,8 @@ export interface WorldFileCommands {
 /** The text of a file read as JSON, or nothing when it is none. */
 const readJson = (text: string): unknown => {
     try {
-        return JSON.parse(text) as unknown
+        const content: unknown = JSON.parse(text)
+        return content
     } catch {
         return undefined
     }

@@ -1,4 +1,4 @@
-import { Avatar, Button, Cluster, FileButton, Section, Select, Switch, type SectionRow } from "@starci/grammar/common"
+import { Avatar, Button, Cluster, FileButton, Section, Select, Switch, type ListRowData } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import type { SetupGroup, SetupPictureFault, SetupRow } from "@/modules/types"
 
@@ -75,7 +75,7 @@ const controlOf = (row: SetupRow, props: SetupRowsProps): ReactElement | null =>
     )
 }
 
-const itemOf = (row: SetupRow, props: SetupRowsProps): SectionRow => {
+const itemOf = (row: SetupRow, props: SetupRowsProps): ListRowData => {
     const control = controlOf(row, props)
     const base = { id: row.id, title: row.title, description: row.options === undefined ? row.value : "" }
     if (control !== null) return { ...base, control }

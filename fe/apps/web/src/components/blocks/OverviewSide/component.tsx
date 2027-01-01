@@ -6,7 +6,7 @@ import {
     Stack,
     Text,
     type CodeBlockLabels,
-    type SectionRow,
+    type ListRowData,
 } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { vendorLogoSources } from "@/components/leaves/VendorLogo"
@@ -46,7 +46,7 @@ export type OverviewSideBaseProps = {
     readonly on: OverviewSideActions
 }
 
-const retryingRow = ({ props, on }: OverviewSideBaseProps, item: OverviewRetrying): SectionRow => ({
+const retryingRow = ({ props, on }: OverviewSideBaseProps, item: OverviewRetrying): ListRowData => ({
     id: item.id,
     title: item.title,
     description: item.description,
@@ -55,7 +55,7 @@ const retryingRow = ({ props, on }: OverviewSideBaseProps, item: OverviewRetryin
     actionPlacement: "foot",
 })
 
-const modeRow = ({ props, on }: OverviewSideBaseProps, item: OverviewMode): SectionRow => ({
+const modeRow = ({ props, on }: OverviewSideBaseProps, item: OverviewMode): ListRowData => ({
     id: item.vendor,
     title: item.name,
     description: item.description,

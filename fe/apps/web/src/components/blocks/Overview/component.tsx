@@ -1,4 +1,4 @@
-import { Alert, Grid, Section, Stack, type SectionRow } from "@starci/grammar/common"
+import { Alert, Grid, Section, Stack, type ListRowData } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { SlotView } from "@/components/composites/SlotView"
 import { VendorRows, type AddressCopy, type VendorRowWords } from "@/components/composites/VendorRows"
@@ -92,7 +92,7 @@ const brokenOf = (props: OverviewBaseProps, item: OverviewBroken, index: number)
     />
 )
 
-const stepRow = (step: OverviewStep, doneWord: string): SectionRow => ({
+const stepRow = (step: OverviewStep, doneWord: string): ListRowData => ({
     id: step.id,
     title: step.title,
     description: step.description,

@@ -35,12 +35,12 @@ const register = async (story: StoryStage): Promise<void> => {
     })
     const headers = { authorization: `Bearer ${String(Reflect.get(Object(token?.json), "access_token"))}`, retailer }
     await Promise.all(
-        TYPES.map((type) =>
-            store?.call("POST", "/webhooks", {
+        TYPES.map(async (type) => {
+            await store?.call("POST", "/webhooks", {
                 headers,
                 json: { Webhook: { Type: type, Url: "http://127.0.0.1:9/hook", isActive: true } },
-            }),
-        ),
+            })
+        }),
     )
 }
 

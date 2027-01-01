@@ -28,8 +28,8 @@ const VoucherLines = (props: VoucherLinesProps): ReactElement => (
             name="lines"
             ui={props.ui}
             heads={HEADS}
-            body={props.lines.map((line, index) => (
-                <tr key={`${line.code}-${index}`}>
+            body={props.lines.map((line) => (
+                <tr key={line.no}>
                     <td data-cell="code">{line.code}</td>
                     <td data-cell="name">{line.name}</td>
                     <td data-cell="more">{line.unit}</td>
