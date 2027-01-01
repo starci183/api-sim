@@ -27,7 +27,7 @@ export const SetupFields = (props: SetupFieldsProps): ReactElement => {
     return (
         <Stack gap="section">
             {typed.length === 0 ? null : (
-                <Grid kind="form" columns={1} gap="row" labels={props.isBeside === true ? "beside" : "above"}>
+                <Grid kind="form" columns={1} labels={props.isBeside === true ? "beside" : "above"}>
                     {typed.map((row) => (
                         <SetupField
                             key={row.id}
