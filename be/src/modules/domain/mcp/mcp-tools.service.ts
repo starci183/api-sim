@@ -9,6 +9,7 @@ import {
     InjectControlSetupService,
     InjectControlViewService,
     type ControlActionService,
+    type ControlCaller,
     type ControlProfileService,
     type ControlSetupService,
     type ControlViewService,
@@ -67,8 +68,8 @@ export class McpToolsService {
         @InjectRequestLocale() private readonly requestLocale: RequestLocale,
     ) {}
 
-    /** Every tool, answering a refusal in the words of `language`; with `keyId`, held to that access key's own shops. */
-    tools(language: string | undefined, keyId?: string): ReadonlyArray<McpTool> {
+    /** Every tool, answering a refusal in the words of `language`; held to the shops of the access key that calls. */
+    tools(language: string | undefined, caller: ControlCaller): ReadonlyArray<McpTool> {
         const tool: McpToolOf = (name, title, description, inputSchema, annotations, run) => ({
             name,
             title,
@@ -77,7 +78,7 @@ export class McpToolsService {
             annotations,
             run: async (input) => {
                 try {
-                    const asked = keyId === undefined ? input : await this.scope.admit(name, input, keyId)
+                    const asked = caller.accessKeyId === undefined ? input : await this.scope.admit(name, input, caller)
                     return { text: mcpResultText(await run(inputSchema.parse(asked))), isError: false }
                 } catch (error) {
                     return { text: this.refusal(error, language), isError: true }
@@ -85,11 +86,11 @@ export class McpToolsService {
             },
         })
         return [
-            ...this.readTools(tool),
+            ...this.readTools(tool, caller),
             ...this.settingTools(tool),
-            ...this.actTools(tool),
-            ...this.shops.tools(tool, keyId),
-            ...this.storyTools(tool),
+            ...this.actTools(tool, caller),
+            ...this.shops.tools(tool, caller),
+            ...this.storyTools(tool, caller),
         ]
     }
 
@@ -99,7 +100,7 @@ export class McpToolsService {
         return mcpResultText({ code, message: this.errors.text(code, params, locale) })
     }
 
-    private readTools(tool: McpToolOf): Array<McpTool> {
+    private readTools(tool: McpToolOf, caller: ControlCaller): Array<McpTool> {
         return [
             tool(
                 "list_vendors",
@@ -163,7 +164,7 @@ export class McpToolsService {
                 "The invented people who act as customers and sign in at the vendors.",
                 mcpNoInput,
                 toolHints("read"),
-                () => this.profiles.list(),
+                () => this.profiles.list(caller),
             ),
         ]
     }
@@ -228,7 +229,7 @@ export class McpToolsService {
         ]
     }
 
-    private actTools(tool: McpToolOf): Array<McpTool> {
+    private actTools(tool: McpToolOf, caller: ControlCaller): Array<McpTool> {
         return [
             tool(
                 "replay_webhook",
@@ -257,12 +258,15 @@ export class McpToolsService {
                 mcpProfileInput,
                 toolHints("act"),
                 ({ name, email, phone, color }) =>
-                    this.profiles.create({
-                        name,
-                        ...(email === undefined ? {} : { email }),
-                        ...(phone === undefined ? {} : { phone }),
-                        ...(color === undefined ? {} : { color }),
-                    }),
+                    this.profiles.create(
+                        {
+                            name,
+                            ...(email === undefined ? {} : { email }),
+                            ...(phone === undefined ? {} : { phone }),
+                            ...(color === undefined ? {} : { color }),
+                        },
+                        caller,
+                    ),
             ),
             tool(
                 "reset_data",
@@ -279,7 +283,8 @@ export class McpToolsService {
         ]
     }
 
-    private storyTools(tool: McpToolOf): Array<McpTool> {
+    private storyTools(tool: McpToolOf, caller: ControlCaller): Array<McpTool> {
+        const isShown = (shop: string): boolean => this.scope.isOpenTo(shop, caller)
         return [
             tool(
                 "list_scenarios",
@@ -303,7 +308,7 @@ export class McpToolsService {
                 "How far a run is, and of each step whether it happened, whether the app answered in time and how long it took. Steps stand in the order of list_scenarios.",
                 mcpRunInput,
                 toolHints("read"),
-                ({ run }) => this.scenarios.run(run),
+                ({ run }) => this.scenarios.run(run, isShown),
             ),
             tool(
                 "stop_scenario_run",
@@ -311,7 +316,7 @@ export class McpToolsService {
                 "Ends a run where it is. What it did at the vendor stays.",
                 mcpRunInput,
                 toolHints("set"),
-                ({ run }) => this.scenarios.stop(run),
+                ({ run }) => this.scenarios.stop(run, isShown),
             ),
         ]
     }

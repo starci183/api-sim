@@ -171,7 +171,7 @@ export const openStory = async (
     }
     const toItsEnd = async (id: string, during: (run: ScenarioRunView) => unknown): Promise<ScenarioRunView> => {
         await quiet()
-        const run = await scenarios.run(id)
+        const run = await scenarios.run(id, () => true)
         if (run.stage !== "playing") return run
         // An app that polls calls the vendor here; time stands still until it is done.
         await during(run)

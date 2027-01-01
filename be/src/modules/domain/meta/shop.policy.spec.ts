@@ -10,6 +10,7 @@ import {
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { META_VENDOR } from "./vendor.policy"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 const SUBJECT: unique symbol = Symbol("meta.shop.policy")
 
@@ -190,7 +191,7 @@ describe("a shop at Meta and a world file", () => {
         const feed = await read(sim, "/me/feed", { fields: "message,full_picture,comments{message,comments{message}}" })
         const pictures = [text(page.json, "picture", "data", "url"), text(feed.json, "data", 0, "full_picture")]
         const files = await Promise.all(pictures.map((url) => sim.call("GET", url.replace(sim.origin, ""))))
-        const again = await world.file()
+        const again = await world.file(OPERATOR)
 
         expect(page.json).toMatchObject({ about: "ALPHA description", verification_status: "blue_verified" })
         expect(pictures.every((url) => url.startsWith(`${sim.origin}/_pictures/`))).toBe(true)

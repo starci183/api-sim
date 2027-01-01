@@ -16,6 +16,6 @@ export class CreateProfileHandler extends ICQRSHandler<CreateProfileCommand, Sim
     }
 
     protected override process(command: CreateProfileCommand): Promise<SimulationProfile> {
-        return this.profiles.create(command.params.request.input)
+        return this.profiles.create(command.params.request.input, command.params.request.caller)
     }
 }

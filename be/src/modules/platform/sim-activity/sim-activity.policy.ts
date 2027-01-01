@@ -15,8 +15,8 @@ export const simActivityPart = (frame: SimActivityFrame): FramePart => {
 }
 
 /**
- * The stream of one account. Every account of the simulator sees the same shops, so each gets every frame; with `only`
- * it is the stream of that one shop, and nothing in it tells of another.
+ * The stream of one account: every frame, or with `only` those of that one shop, and nothing in it tells of another. Who
+ * may ask for which is the guard's: a person with shops of their own always names one.
  */
 export const simActivityTopic = (principalId: string, only?: string): RealtimeTopic<SimActivityFrame> => ({
     channel: SIM_ACTIVITY_CHANNEL,

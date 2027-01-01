@@ -64,6 +64,7 @@ export const buildWiringProof = (): WiringProof => ({
             vendorBasePort: 0,
             dataDir: null,
             uiOrigin: "https://app.fixture.example",
+            operators: "everyone",
             webhookHosts: [],
             version: "0.0.0",
             slowDelayMs: 0,

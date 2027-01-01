@@ -51,7 +51,8 @@ export class ControlActionService {
     async replay(deliveryId: string): Promise<SimulationDelivery> {
         const delivery = await this.sender.replay(deliveryId)
         const { webhook } = this.registry.get(delivery.vendor)
-        return shownDelivery(this.stored(delivery), webhook?.retryDelaysMs ?? [], (text) => this.log.mask(text))
+        const shop = shopOfConnection(delivery.connection)
+        return shownDelivery(this.stored(delivery), webhook?.retryDelaysMs ?? [], (text) => this.log.mask(text, shop))
     }
 
     /** The delivery as it is kept now; a reset while it was sent may have dropped it. */

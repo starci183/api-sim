@@ -65,6 +65,6 @@ export const shownShop = (vendors: Vendors, shop: SimulationShop, secrets: ShopS
     ),
 })
 
-/** Every secret there is, for the log to hide. */
-export const secretValues = (secrets: StoredSecrets): Array<string> =>
-    Object.values(secrets).flatMap((shop) => Object.values(shop).flatMap((account) => Object.values(account)))
+/** Every secret of one shop, for the log to hide. */
+export const secretValues = (secrets: ShopSecrets): Array<string> =>
+    Object.values(secrets).flatMap((account) => Object.values(account))

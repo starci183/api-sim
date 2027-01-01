@@ -33,6 +33,7 @@ const CODES = [
     "balance",
     "key",
     "key-taken",
+    "shop-taken",
 ] as const
 
 /** The value of a problem as words; a list is joined. */

@@ -10,6 +10,7 @@
 | `SIM_VENDOR_DOMAIN`    | unset                   | A bare domain (such as `example.com`). Vendors are at `https://<vendor>.<domain>`; webhooks go to listed hosts only. A bad value stops the API. |
 | `SIM_CONTROL_HOSTS`    | empty                   | Extra host names allowed to call the control API, comma separated.                                                                              |
 | `SIM_UI_ORIGIN`        | `http://127.0.0.1:4900` | Address of the web app. Vendor sign-in pages redirect there; a browser on this origin may call the control API.                                 |
+| `SIM_OPERATORS`        | empty                   | Who may change what everybody has: account ids, comma separated. Empty: nobody, and each person has shops of their own. `everyone`: one set of shops for all; the local stacks set this. See [who sees what](./server.md#who-sees-what). |
 | `SIM_WEBHOOK_HOSTS`    | empty                   | Hosts besides loopback that may receive webhooks, comma separated.                                                                              |
 | `SIM_DATA_DIR`         | `.sim` at the repo root | Where simulation data is saved (`state.json`).                                                                                                  |
 | `REALTIME_REDIS_URL`   | none, required          | The Redis that carries the events of the live stream to every copy of the API, such as `redis://127.0.0.1:4995`. The password goes apart, in `REALTIME_REDIS_PASSWORD`. |

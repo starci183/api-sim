@@ -9,6 +9,11 @@
     "now": "2026-12-31T03:24:47.270Z",
     "offsetMs": 0
   },
+  "GET /_sim/me": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "isOperator": true,
+    "isShared": true
+  },
   "GET /_sim/profiles": [
     {
       "id": "p-an",

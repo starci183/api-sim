@@ -35,6 +35,18 @@ specs:
         expect: Its own are answered, the person's are not found.
       - when: A key makes shops past its limit and is later revoked.
         expect: The fourth is refused with the reason, and the person keeps the three.
+  person-scope.e2e-spec.ts:
+    rerunWhen:
+      - A door of the control API is added, or who may call one changes.
+    addWhen:
+      - A door is opened to people, or a thing of the simulator gets an owner.
+    scenarios:
+      - when: Two people sign up where each has shops of their own.
+        expect: Each has one shop with sample data, the same at the next read, and neither is an operator.
+      - when: One calls every door of the control API about the shop and the played person of the other.
+        expect: Each says not found, or that it is an operator's; the shop stands as it was.
+      - when: A person acts, replays, plays a story and resets at their own shop, then tries without a shop and at the clock.
+        expect: Their own are answered, the unnamed ones are refused with the reason, and the clock is an operator's.
   mcp-scope.e2e-spec.ts:
     rerunWhen:
       - A tool of the MCP server is added, or who may call one changes.

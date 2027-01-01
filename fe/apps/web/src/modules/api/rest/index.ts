@@ -7,6 +7,7 @@ export {
     getProfiles,
     getVendorView,
     getVendors,
+    getViewer,
     patchProfile,
     postClock,
     postProfile,

@@ -1,8 +1,9 @@
 import { Controller, Delete, Param } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
-import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type Done } from "@modules/platform/simulation"
+import { CurrentPrincipal } from "@modules/domain/identity"
+import { InjectCommandBus, type Principal } from "@modules/platform/cqrs"
+import { ControlApi, PersonDoor, type Done } from "@modules/platform/simulation"
 import { DeleteProfileCommand } from "../../application/delete-profile.command"
 import { ErrorResponse } from "./dto/error.response"
 import { DoneResponse } from "./dto/done.response"
@@ -17,9 +18,10 @@ export class DeleteProfileController {
 
     /** Removes a profile; one must remain. */
     @Delete(":id")
+    @PersonDoor("none")
     @ApiOperation({ operationId: "control.deleteProfile" })
     @ApiOkResponse({ type: DoneResponse })
-    deleteProfile(@Param("id") id: string): Promise<Done> {
-        return this.commandBus.execute(new DeleteProfileCommand({ request: { id } }))
+    deleteProfile(@Param("id") id: string, @CurrentPrincipal() principal: Principal): Promise<Done> {
+        return this.commandBus.execute(new DeleteProfileCommand({ request: { id, caller: principal } }))
     }
 }

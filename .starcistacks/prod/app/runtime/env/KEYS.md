@@ -31,6 +31,7 @@ This inventory declares names, consumers and mounted file paths. Scaffolding gen
 | `SIM_PUBLIC_HOST` | API and web: the host name of the screens |
 | `SIM_CONTROL_HOSTS` | API: the further host names the control API answers to |
 | `SIM_UI_ORIGIN` | API: the origin of the screens, where a vendor's consent page opens |
+| `SIM_OPERATORS` | API: who may change what everybody has (the clock, a world file, a reset of everything): a comma-separated list of account ids, which `GET /_sim/me` answers. No key: nobody, and each person has shops of their own. `everyone` shares one set of shops, never on a public server |
 | `SIM_VENDOR_DOMAIN` | API: the domain the vendors stand under, each at `https://<vendor>.<domain>` |
 | `SIM_WEBHOOK_HOSTS` | API: comma list of the only hosts a webhook may go to; reads `SIM_WEBHOOK_HOSTS_FILE` at `/run/secrets/SIM_WEBHOOK_HOSTS` |
 | `SIM_DATA_DIR` | API: the folder of the simulation's state, on the volume `sim-data` |

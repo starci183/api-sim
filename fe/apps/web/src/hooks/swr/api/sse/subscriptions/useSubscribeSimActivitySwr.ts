@@ -16,6 +16,7 @@ import { GET_SIM_SHOPS_SWR_KEY } from "../../rest/queries/useGetSimShopsSwr"
 import { GET_SIM_STORY_RUNS_SWR_KEY } from "../../rest/queries/useGetSimStoryRunsSwr"
 import { GET_SIM_VENDOR_VIEW_SWR_KEY } from "../../rest/queries/useGetSimVendorViewSwr"
 import { GET_SIM_VENDORS_SWR_KEY } from "../../rest/queries/useGetSimVendorsSwr"
+import { useGetSimViewerSwr } from "../../rest/queries/useGetSimViewerSwr"
 
 /** The cache key of this subscription. */
 export const SUBSCRIBE_SIM_ACTIVITY_SWR_KEY = "SUBSCRIBE_SIM_ACTIVITY_SWR_KEY"
@@ -123,15 +124,19 @@ const noteKeys =
  * The one subscription of the app: every read of the simulator is read again when a push says it is old, and all of
  * them when the stream opens, which closes the gap a broken stream leaves. A hidden tab lets its stream go, for a
  * browser gives one site six connections and a stream holds one of them; it catches up when it is looked at again.
- * A tab opened for one shop follows that shop alone, and none when there is no such shop.
+ * A tab opened for one shop follows that shop alone, and none when there is no such shop. Where each person has their own
+ * shops, every tab follows the one it has on screen.
  */
 export const useSubscribeSimActivitySwr = (isNeeded: boolean): SWRSubscriptionResponse<null, Error> => {
     const { mutate } = useSWRConfig()
     // Not in the first render of a new cache: under the strict mode of React the effect of this hook runs again before the
     // cache around it is set up again, and swr/subscription then finds none.
     const isFollowing = useDeferredValue(isNeeded, false)
-    const only = useShopScopeStore((scope) => scope.only)
-    const isScopeKnown = useShopScopeStore((scope) => scope.isAddressRead && !scope.isOnlyUnknown)
+    const viewer = useGetSimViewerSwr(isNeeded)
+    const isShared = viewer.data?.isShared === true
+    const only = useShopScopeStore((scope) => scope.only ?? (isShared ? null : scope.chosen))
+    const isAddressKnown = useShopScopeStore((scope) => scope.isAddressRead && !scope.isOnlyUnknown)
+    const isScopeKnown = isAddressKnown && !viewer.isLoading && (isShared || only !== null)
     const key = isFollowing && isScopeKnown ? ([SUBSCRIBE_SIM_ACTIVITY_SWR_KEY, only ?? ""] as const) : null
     return useSWRSubscription<null, Error, typeof key>(key, () => {
         const link = useLiveLinkStore.getState()

@@ -43,6 +43,8 @@ export interface Shop {
     /** Its accounts at the vendors, by vendor id. */
     readonly places: Readonly<Record<string, ShopPlaceAccount>>
     readonly bankAccounts: ReadonlyArray<ShopBankAccount>
+    /** True for the shop a person starts with, which has the sample data of the built-in one. */
+    readonly isSample?: boolean | undefined
 }
 
 /** What a change of a profile gives: a left out field stays, a picture is a `data:` URL, null takes it away. */

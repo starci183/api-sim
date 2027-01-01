@@ -4,6 +4,7 @@ import useSWRMutation from "swr/mutation"
 import { getLog, readLogPage } from "@/modules/api"
 import { joinedPage } from "@/modules/simulation"
 import { useShopScope } from "@/hooks/zustand/shop-scope"
+import { useGetSimViewerSwr } from "./useGetSimViewerSwr"
 import type { SimulationLogKind, SimulationLogPage, SimulationLogQuery } from "@/modules/types"
 
 /** The cache key of this read. */
@@ -16,7 +17,10 @@ const KEPT_LINES = 200
 export interface SimLogSearch {
     readonly query: string
     readonly isFailedOnly: boolean
-    /** The log page shows every shop; a part about one shop leaves this out. The one-shop mode never does. */
+    /**
+     * The log page shows every shop where everybody has the same ones; a part about one shop leaves this out. The one-shop
+     * mode never does, nor an installation where each person has their own.
+     */
     readonly isEveryShop?: boolean
 }
 
@@ -62,7 +66,9 @@ export const useGetSimLogSwr = (
 ): SimLogResponse => {
     const { cache } = useSWRConfig()
     const scope = useShopScope()
-    const shop = search.isEveryShop === true && !scope.isOnly ? undefined : scope.shop
+    const isAsking = search.isEveryShop === true && !scope.isOnly
+    const viewer = useGetSimViewerSwr(isAsking)
+    const shop = isAsking && viewer.data?.isShared === true ? undefined : scope.shop
     const key = [
         GET_SIM_LOG_SWR_KEY,
         vendor ?? "all",
@@ -85,7 +91,7 @@ export const useGetSimLogSwr = (
         const next = await getLog({ ...narrowed, after: kept.last })
         return joinedPage(kept, next, KEPT_LINES) ?? getLog(narrowed)
     }
-    const log = useSWR<SimulationLogPage, Error>(scope.isReady ? key : null, read, {
+    const log = useSWR<SimulationLogPage, Error>(scope.isReady && !viewer.isLoading ? key : null, read, {
         keepPreviousData: true,
     })
     const first = log.data?.entries[0]?.sequence

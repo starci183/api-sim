@@ -15,7 +15,7 @@ export class ListProfilesHandler extends ICQRSHandler<ListProfilesQuery, Readonl
         super(logger)
     }
 
-    protected override process(): Promise<ReadonlyArray<SimulationProfile>> {
-        return this.profiles.list()
+    protected override process(query: ListProfilesQuery): Promise<ReadonlyArray<SimulationProfile>> {
+        return this.profiles.list(query.params.request.caller)
     }
 }

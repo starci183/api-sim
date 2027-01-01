@@ -13,7 +13,7 @@ import { CORE_ENTITIES } from "@modules/platform/database/entities"
 import { AppModule } from "../../../apps/api/src/app.module"
 import type { ApiOptions } from "../../../apps/api/src/api.options"
 import { migrateCore } from "./migrate.sql"
-import { apiOptions, capabilitiesOfApi, invitedOptions, replicaOptions } from "./test-apps.options"
+import { apiOptions, capabilitiesOfApi, invitedOptions, personalOptions, replicaOptions } from "./test-apps.options"
 
 /** What `main.ts` adds to the app between its creation and its listen. */
 const configure = (app: INestApplication, options: ApiOptions): void => {
@@ -41,6 +41,7 @@ interface ApiSimApps extends Readonly<Record<string, RegisterableModule<never>>>
     readonly api: typeof AppModule
     readonly invited: typeof AppModule
     readonly replica: typeof AppModule
+    readonly personal: typeof AppModule
 }
 
 /** No fake and no sibling service: the simulator stands in for its providers itself. */
@@ -71,6 +72,12 @@ const world: ApiSimWorld = defineTestWorld({
             rawBody: true,
             configure,
             options: replicaOptions,
+        },
+        personal: {
+            module: AppModule,
+            rawBody: true,
+            configure,
+            options: personalOptions,
         },
     },
     modules: { base: capabilitiesOfApi },

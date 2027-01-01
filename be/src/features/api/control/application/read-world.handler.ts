@@ -17,6 +17,6 @@ export class ReadWorldHandler extends ICQRSHandler<ReadWorldQuery, WorldFile> {
     }
 
     protected override process(query: ReadWorldQuery): Promise<WorldFile> {
-        return this.worlds.file(query.params.request.hasKeys)
+        return this.worlds.file(query.params.request.caller, query.params.request.hasKeys)
     }
 }

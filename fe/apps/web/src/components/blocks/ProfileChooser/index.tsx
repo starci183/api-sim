@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 import { useFocusHome } from "@/hooks/effects"
-import { useCurrentProfile, useIsPhone, useProfileEditor, useProfiles } from "@/hooks/sim"
+import { useCurrentProfile, useIsPhone, useProfileEditor, useProfiles, useViewerRights } from "@/hooks/sim"
 import { mapSlot, useSlotLabels } from "@/hooks/slot"
 import { personToneOf, PROFILE_COLORS, PROFILE_TONES } from "@/modules/config"
 import { navigation, safeNextPath } from "@/modules/routes"
@@ -19,14 +19,14 @@ type ProfileChooserProps = {
 type ProfilesTranslator = ReturnType<typeof useTranslations<"app.profiles">>
 
 /** The page's words; the delete question names the person. */
-const chooserWords = (t: ProfilesTranslator, removingName: string): ProfileChooserWords => ({
+const chooserWords = (t: ProfilesTranslator, removingName: string, isShared: boolean): ProfileChooserWords => ({
     pageTitle: t("pageTitle"),
     intro: t("intro"),
     create: t("create"),
     chooseFirst: t("chooseFirst"),
     currentTitle: t("currentTitle"),
     othersTitle: t("othersTitle"),
-    shared: t("shared"),
+    shared: t(isShared ? "shared" : "sharedAndOwn"),
     choose: t("choose"),
     edit: t("edit"),
     remove: t("remove"),
@@ -56,6 +56,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
     const isPhone = useIsPhone()
     const { profiles, slot, reload } = useProfiles()
     const current = useCurrentProfile()
+    const { isOperator, isShared } = useViewerRights()
     const pick = (id: string): void => {
         current.choose(id)
         router.push(safeNextPath(props.next))
@@ -64,7 +65,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
     // until the people are read there is nothing to watch: the first read takes no focus
     useFocusHome(profiles === undefined ? undefined : String(profiles.length), t("currentTitle"))
     const refusal = t(editor.removing === undefined ? "saveFailed" : "removeFailed")
-    const words = chooserWords(t, editor.removing?.name ?? "")
+    const words = chooserWords(t, editor.removing?.name ?? "", isShared)
     const find = (id: string): SimulationProfile | undefined => profiles?.find((each) => each.id === id)
     const rows = mapSlot(slot, (read): ReadonlyArray<ChooserProfile> =>
         read.map((profile) => ({
@@ -75,6 +76,7 @@ export const ProfileChooser = (props: ProfileChooserProps): ReactElement => {
             soft: personToneOf(profile.color).soft,
             ink: personToneOf(profile.color).ink,
             isCurrent: profile.id === current.profile?.id,
+            canChange: isOperator || profile.ownerId !== undefined,
             menuLabel: t("menu", { name: profile.name }),
         })),
     )

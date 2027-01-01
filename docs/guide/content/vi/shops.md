@@ -1,6 +1,6 @@
 # Cửa hàng
 
-Một api-sim chứa được tối đa 10 cửa hàng giả cạnh nhau. Lúc đầu có sẵn một cửa hàng là `tiem-mau` ("Tiệm Mẫu"); nếu bạn không thêm cửa hàng nào thì mọi thứ vẫn như trước.
+Một api-sim chứa được tối đa 10 cửa hàng giả cạnh nhau. Lúc đầu có sẵn một cửa hàng là `tiem-mau` ("Tiệm Mẫu"); nếu bạn không thêm cửa hàng nào thì mọi thứ vẫn như trước. Đó là bản cài mà mọi tài khoản dùng chung, như bản trên máy bạn. Ở [máy chủ công khai](./server.md#ai-thấy-gì), mỗi người có tối đa 6 cửa hàng mà người khác không thấy.
 
 ## Mỗi cửa hàng là một khách riêng của hãng
 

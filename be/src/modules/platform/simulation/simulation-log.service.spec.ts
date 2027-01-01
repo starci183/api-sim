@@ -1,6 +1,12 @@
 import { Test } from "@nestjs/testing"
 import { fakeIds, FakeClock, mock } from "@starci/jest-preset"
-import { logDraft, withOneShop, simulationVendor, vendorRecord } from "@tests/fixtures/builders/simulation.builder"
+import {
+    BUILT_IN_SHOP,
+    logDraft,
+    withOneShop,
+    simulationVendor,
+    vendorRecord,
+} from "@tests/fixtures/builders/simulation.builder"
 import { CLOCK } from "@modules/platform/clock"
 import { IDS } from "@modules/platform/ids"
 import { SIM_ACTIVITY, type SimActivityService } from "@modules/platform/sim-activity"
@@ -29,7 +35,7 @@ const build = async (vendor: Partial<SimulationVendor> = {}, run = "a1") => {
             { provide: VendorRegistryService, useValue: registry },
         ],
     }).compile()
-    return { log: moduleRef.get(SimulationLogService), activity }
+    return { log: moduleRef.get(SimulationLogService), activity, store }
 }
 
 const sequencesOf = (page: LogPage): Array<number> => page.entries.map((line) => line.sequence)
@@ -90,7 +96,7 @@ describe("SimulationLog", () => {
         expect(line?.requestHeaders.authorization).toBe("Apikey ****9999")
         expect(line?.target).toBe("/cb?access_token=****2345")
         expect(line?.signedText).toBe("1700.body****9999")
-        expect(log.mask(`again at_issued5555`)).toBe("again ****5555")
+        expect(log.mask(`again at_issued5555`, BUILT_IN_SHOP.id)).toBe("again ****5555")
     })
 
     it("records a control change with its input masked", async () => {
@@ -297,6 +303,52 @@ describe("SimulationLog search and failures", () => {
     })
 })
 
+describe("SimulationLog and a busy shop", () => {
+    it("drops the oldest lines of the shop that has the most, and keeps those of the others", async () => {
+        const { log } = await build()
+        log.add(logDraft({ shop: "quiet", target: "/kept" }))
+        for (let index = 0; index < 2001; index += 1) log.add(logDraft({ shop: "busy" }))
+
+        expect(log.read({ shop: "quiet" }).entries).toMatchObject([{ target: "/kept" }])
+        expect(log.read({ shop: "busy", limit: 3000 }).entries).toHaveLength(1999)
+    })
+})
+
+describe("SimulationLog, where each person has their own shops", () => {
+    const AN_SHOP = { ...BUILT_IN_SHOP, id: "an-1", ownerId: "an" }
+    const BINH_SHOP = { ...BUILT_IN_SHOP, id: "binh-1", ownerId: "binh" }
+
+    it("masks a line by the secrets of its own person, never by what another typed", async () => {
+        const { log, store, activity } = await build()
+        store.shops.mockReturnValue([BUILT_IN_SHOP, AN_SHOP, BINH_SHOP])
+        store.connections.mockReturnValue([BUILT_IN_SHOP.id, "an-1", "binh-1"])
+        store.secretValues.mockImplementation((ids) => (ids.includes("an-1") ? ["/_sim/"] : []))
+
+        log.control("", "PATCH", "/_sim/shops/binh-1", { name: "status" }, "binh-1")
+        log.add(logDraft({ shop: "", target: "/x?token=/_sim/" }))
+        log.control("", "PATCH", "/_sim/shops/binh-1", {}, "binh-1")
+        log.control("", "PATCH", "/_sim/shops/an-1", {}, "an-1")
+
+        const targets = (shop: string): Array<string> => log.read({ shop }).entries.map(({ target }) => target)
+        expect(targets("binh-1")).toEqual(["/_sim/shops/binh-1", "/_sim/shops/binh-1"])
+        expect(targets("an-1")).toEqual(["****shops/an-1"])
+        const told = activity.publish.mock.calls.map(([frame]) => frame).filter(({ type }) => type === "shops")
+        expect(told.map(({ shop }) => shop)).toEqual(["binh-1", "binh-1", "an-1"])
+        expect(log.mask("/_sim/", "binh-1")).toBe("/_sim/")
+    })
+
+    it("keeps the lines of persons when every line is dropped", async () => {
+        const { log, store } = await build()
+        store.personalShops.mockReturnValue([AN_SHOP])
+        log.add(logDraft({}))
+        log.add(logDraft({ shop: "an-1" }))
+
+        log.clear()
+
+        expect(log.read({}).entries.map(({ shop }) => shop)).toEqual(["an-1"])
+    })
+})
+
 describe("SimulationLog and what a vendor adds", () => {
     it("masks what only the vendor knows for a secret, in the path, a body, a header and the note", async () => {
         const { log } = await build({ secretsIn: (text) => text.match(/key-in-path-\d+/g) ?? [] })
@@ -316,7 +368,7 @@ describe("SimulationLog and what a vendor adds", () => {
             responseHeaders: { location: "/****1234" },
             note: "****1234 is old",
         })
-        expect(log.mask("http://app.test/key-in-path-9876")).toBe("http://app.test/****9876")
+        expect(log.mask("http://app.test/key-in-path-9876", BUILT_IN_SHOP.id)).toBe("http://app.test/****9876")
     })
 
     it("has a note only on a line that was given one", async () => {

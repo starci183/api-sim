@@ -20,6 +20,7 @@ const build = async (headers: Record<string, string>, control = true) => {
                 provide: SIMULATION_OPTIONS,
                 useValue: builder<SimulationOptions>({
                     vendors: [],
+                    operators: [],
                     listen: "127.0.0.1",
                     publicHost: "127.0.0.1",
                     controlHosts: ["api"],

@@ -36,6 +36,8 @@ export interface ChooserProfile {
     /** The token of the avatar's letters. */
     readonly ink: `var(--${string})`
     readonly isCurrent: boolean
+    /** False for a person everybody plays, whom only an operator changes: the row has no menu. */
+    readonly canChange: boolean
     /** The name of the row's menu. */
     readonly menuLabel: string
 }
@@ -106,6 +108,7 @@ const PLACEHOLDER: ReadonlyArray<ChooserProfile> = ["1", "2", "3", "4", "5"].map
     soft: "var(--color-blue-100)",
     ink: "var(--color-blue-800)",
     isCurrent: id === "1",
+    canChange: true,
     menuLabel: id,
 }))
 
@@ -133,20 +136,24 @@ const rowOf = ({ props, on }: ProfileChooserBaseProps, profile: ChooserProfile, 
     ...(profile.isCurrent
         ? { isCurrent: true }
         : { action: { label: props.words.choose, press: () => on.choose(profile.id), variant: "border" } }),
-    menu: {
-        label: profile.menuLabel,
-        entries: [
-            { id: "edit", label: props.words.edit, onAction: () => on.edit(profile.id) },
-            {
-                id: "remove",
-                label: props.words.remove,
-                tone: "danger",
-                isDisabled: isOnly,
-                ...(isOnly ? { description: props.words.lastOne } : {}),
-                onAction: () => on.askRemove(profile.id),
-            },
-        ],
-    },
+    ...(profile.canChange
+        ? {
+              menu: {
+                  label: profile.menuLabel,
+                  entries: [
+                      { id: "edit", label: props.words.edit, onAction: () => on.edit(profile.id) },
+                      {
+                          id: "remove",
+                          label: props.words.remove,
+                          tone: "danger",
+                          isDisabled: isOnly,
+                          ...(isOnly ? { description: props.words.lastOne } : {}),
+                          onAction: () => on.askRemove(profile.id),
+                      },
+                  ],
+              },
+          }
+        : {}),
 })
 
 type GroupsProps = ProfileChooserBaseProps & {

@@ -13,6 +13,7 @@ The simulator runs on Docker Swarm behind the shared Traefik of the server; this
 
 - The simulation lives in the one `api` process and its volume `sim-data`, so `api` has one replica and an update stops the old one first. A short pause at each deploy is expected.
 - Anybody can sign up, and is signed in at once (the owner, 2026-12-30): `AUTH_SIGNUP_ALLOWED` is not set. `none` closes sign-up, a comma-separated list keeps it to those addresses.
+- Each person sees and changes only shops of their own. What changes the simulator for everybody is for the accounts of `SIM_OPERATORS`, which is not set yet: until the owner adds the ids of the operators to `stack.yaml`, nobody moves the clock or loads a world file.
 - Webhooks go to the hosts listed in the sealed member `sim-webhook-hosts` and nowhere else.
 - The screens follow `/_sim/stream` (server-sent events) through `web`, and scripts follow it at `api`. The route holds nothing back as it stands: the answer says `no-transform` and `X-Accel-Buffering: no`, and a heartbeat every 15 seconds stays under the 120 seconds after which `web` cuts a quiet call. Never put a `compress` or `buffering` middleware of Traefik on the routers of `web` and `api`, and keep any idle limit in front of them above 15 seconds.
 - One service calls another by its alias `api-sim-prod-app-<service>`. A short name such as `api` also stands for other stacks on the shared `edge` network.

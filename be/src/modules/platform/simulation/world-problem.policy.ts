@@ -30,6 +30,7 @@ export type WorldProblemCode =
     | "balance"
     | "key"
     | "key-taken"
+    | "shop-taken"
 
 /** The numbers and words a sentence about a problem needs. */
 export interface WorldProblemValues {
@@ -77,6 +78,7 @@ const SENTENCES: Readonly<Record<WorldProblemCode, string>> = {
     balance: "The account does not hold that much money at this time.",
     key: "There is no setting {name} at this vendor.",
     "key-taken": "Another shop has the same key.",
+    "shop-taken": "The shop {value} belongs to a person, and a file does not replace it.",
 }
 
 /** The place a path leads to, as a person reads it. */

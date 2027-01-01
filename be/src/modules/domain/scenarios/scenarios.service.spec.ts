@@ -13,6 +13,9 @@ import { ScenarioPlayerService } from "./scenario-player.service"
 import type { Scenario, ScenarioOutcome } from "./scenarios.contracts"
 import { ScenariosService } from "./scenarios.service"
 
+/** A reader who may see every shop. */
+const EVERY_SHOP = (): boolean => true
+
 const NOW = "2026-01-15T03:00:00.000Z"
 const WORDS = { vi: "a", en: "b" }
 const SAYS = { do: "messages", title: WORDS, input: () => ({}) }
@@ -35,7 +38,7 @@ const build = async () => {
     player.payment.mockReturnValue(null)
     const data = mock<SimulationStoreService>()
     withOneShop(data)
-    data.profiles.mockReturnValue([person("p-an"), person("p-binh")])
+    data.peopleOf.mockReturnValue([person("p-an"), person("p-binh")])
     const told: Array<SimActivityFrame> = []
     const activity = mock<SimActivityService>()
     activity.publish.mockImplementation((frame) => {
@@ -98,10 +101,10 @@ describe("ScenariosService.start, a transfer", () => {
         const gate = held(player)
 
         const { id } = await scenarios.start({ scenario: "sample-x" })
-        const during = await scenarios.run(id)
+        const during = await scenarios.run(id, EVERY_SHOP)
         gate.resolve(doneStep(5))
         await settled()
-        const over = await scenarios.run(id)
+        const over = await scenarios.run(id, EVERY_SHOP)
 
         expect(during.steps[0]).toMatchObject({ stage: "running", payment })
         expect(over.steps.map((step) => [step.stage, step.payment])).toEqual([
@@ -118,7 +121,7 @@ describe("ScenariosService.start", () => {
 
         const begun = await scenarios.start({ scenario: "sample-x" })
         await settled()
-        const over = await scenarios.run(begun.id)
+        const over = await scenarios.run(begun.id, EVERY_SHOP)
 
         expect(begun).toMatchObject({ shop: "tiem-mau", profile: "p-binh", speed: 1, stage: "playing", startedAt: NOW })
         expect([over.stage, ...over.steps.map(({ stage }) => stage)]).toEqual(["finished", "done", "done", "done"])
@@ -170,8 +173,8 @@ describe("ScenariosService.start", () => {
         const broken = await scenarios.start({ scenario: "sample-x" })
         await settled()
 
-        const first = await scenarios.run(refused.id)
-        const second = await scenarios.run(broken.id)
+        const first = await scenarios.run(refused.id, EVERY_SHOP)
+        const second = await scenarios.run(broken.id, EVERY_SHOP)
 
         expect([first.stage, ...first.steps.map(({ stage }) => stage)]).toEqual([
             "failed",
@@ -202,13 +205,13 @@ describe("ScenariosService.stop", () => {
         const { id } = await scenarios.start({ scenario: "across-x" })
         await settled()
 
-        const stopped = await scenarios.stop(id)
+        const stopped = await scenarios.stop(id, EVERY_SHOP)
         gate.resolve(doneStep(1))
         await settled()
-        await scenarios.stop(id)
+        await scenarios.stop(id, EVERY_SHOP)
 
         expect(stopped.stage).toBe("stopped")
-        await expect(scenarios.run(id)).resolves.toMatchObject({
+        await expect(scenarios.run(id, EVERY_SHOP)).resolves.toMatchObject({
             stage: "stopped",
             steps: [{ stage: "waiting" }, { stage: "waiting" }, { stage: "waiting" }],
         })
@@ -216,6 +219,13 @@ describe("ScenariosService.stop", () => {
             { stage: "playing", vendor: "", step: { index: 0, stage: "running" } },
             { stage: "stopped", vendor: "", step: null },
         ])
-        await expect(scenarios.stop("none")).rejects.toMatchObject({ code: "SCENARIOS_NOT_FOUND" })
+        await expect(scenarios.stop("none", EVERY_SHOP)).rejects.toMatchObject({ code: "SCENARIOS_NOT_FOUND" })
+    })
+
+    it("does not end a run at a shop the caller may not see", async () => {
+        const { scenarios } = await build()
+        const { id } = await scenarios.start({ scenario: "across-x" })
+
+        await expect(scenarios.stop(id, () => false)).rejects.toMatchObject({ code: "SCENARIOS_NOT_FOUND" })
     })
 })

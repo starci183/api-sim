@@ -1,15 +1,19 @@
 import { Injectable } from "@nestjs/common"
+import { InjectSimActivity, type SimActivityService } from "@modules/platform/sim-activity"
+import { ownerFrames } from "./activity-frame.policy"
 import { clockOwner, shopOfConnection } from "./connection.policy"
+import type { ControlCaller } from "./control-access.contracts"
+import { ControlAccessService } from "./control-access.service"
 import { SimulationError, SimulationErrorCode } from "./errors/simulation.error"
 import { RandomHexService } from "./random-hex.service"
-import type { SimulationShop } from "@modules/platform/simulation-vendor"
+import { SAMPLE_SHOP_COPY, type SimulationShop } from "@modules/platform/simulation-vendor"
 import type { ShopInput } from "./shop-input.contracts"
 import { inputPictures, newShop, withShopInput, type KeptPictures } from "./shop-input.policy"
 import { readShopPicture, SHOP_PICTURE_FAULTS, type ShopPicture } from "./shop-picture.policy"
 import { ShopPicturesService } from "./shop-picture.service"
 import { sharedPlaceSentence, withPlacesInput } from "./shop-places.policy"
 import { givenSecrets, shownShop } from "./shop-secrets.policy"
-import { SHOPS_MAX, SHOPS_PER_KEY_MAX } from "./shop.policy"
+import { SHOPS_MAX, SHOPS_OF_ALL_MAX, SHOPS_PER_KEY_MAX, SHOPS_PER_PERSON_MAX } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
 import { simulationInputError } from "./simulation-input.mapper"
 import { SimulationLogService } from "./simulation-log.service"
@@ -33,63 +37,56 @@ export class ControlShopService {
         private readonly clock: SimulatedClockService,
         private readonly log: SimulationLogService,
         private readonly hex: RandomHexService,
+        private readonly access: ControlAccessService,
+        @InjectSimActivity() private readonly activity: SimActivityService,
     ) {}
 
     /**
-     * Every shop, the first being the one meant wherever none is named; or only the one asked for, so no other is told of.
-     * An access key is told of the shops it made alone.
+     * The shops of the caller, the first being the one to show; or only the one asked for, so no other is told of. A person
+     * who has none yet gets one with the sample data.
      */
-    list(only?: string, keyId?: string): Promise<ReadonlyArray<ShownShop>> {
-        return Promise.resolve().then(() =>
-            (only === undefined ? this.store.shops() : [this.store.shop(only)])
-                .filter((shop) => keyId === undefined || shop.madeByKey === keyId)
-                .map((shop) => this.shown(shop)),
-        )
+    list(caller: ControlCaller, only?: string): Promise<ReadonlyArray<ShownShop>> {
+        return Promise.resolve().then(() => {
+            if (only !== undefined) {
+                this.requireOpenTo(only, caller)
+                return [this.shown(this.store.shop(only))]
+            }
+            const held = this.store.shops().filter((shop) => this.access.isHeldBy(shop, caller))
+            return held.length === 0 && this.isStarting(caller)
+                ? [this.start(caller)]
+                : held.map((shop) => this.shown(shop))
+        })
     }
 
-    /** True when the shop exists and this access key made it. */
-    isMadeBy(id: string, keyId: string): boolean {
-        return this.store.shops().some((shop) => shop.id === id && shop.madeByKey === keyId)
-    }
-
-    /** The first shop the key made; "not found" when it has none. */
-    firstOf(keyId: string): string {
-        const first = this.store.shops().find((shop) => shop.madeByKey === keyId)
+    /** The first shop of the caller; "not found" when there is none. */
+    firstOf(caller: ControlCaller): string {
+        const first = this.store.shops().find((shop) => this.access.isHeldBy(shop, caller))
         if (first === undefined)
             throw notFound("No such shop: this access key has none yet, make one with create_shop.")
         return first.id
     }
 
-    /** Refuses, as "not found", a shop the key did not make. */
-    requireMadeBy(id: string, keyId: string): void {
-        if (!this.isMadeBy(id, keyId)) throw notFound("No such shop.")
+    /** Refuses, as "not found", a shop that is not the caller's. */
+    requireOpenTo(id: string, caller: ControlCaller): void {
+        if (!this.access.isOpenTo(id, caller)) throw notFound("No such shop.")
     }
 
-    /** Refuses, in the words of an unknown one, a delivery that is not of a shop the key made. */
-    requireDelivery(deliveryId: string, keyId: string): void {
+    /** Refuses, in the words of an unknown one, a delivery that is not of a shop of the caller. */
+    requireDelivery(deliveryId: string, caller: ControlCaller): void {
         const delivery = this.registry
             .all()
             .flatMap(({ id }) => this.store.connections(id).flatMap((key) => this.store.vendor(id, key).deliveries))
             .find((each) => each.id === deliveryId)
-        if (delivery === undefined || !this.isMadeBy(shopOfConnection(delivery.connection), keyId))
+        if (delivery === undefined || !this.access.isOpenTo(shopOfConnection(delivery.connection), caller))
             throw notFound(`No delivery "${deliveryId}".`)
     }
 
     /** Adds one, with new keys at every vendor and nothing in it yet. */
-    async create(input: ShopInput, keyId?: string): Promise<ShownShop> {
+    async create(input: ShopInput, caller: ControlCaller): Promise<ShownShop> {
         const kept = await this.kept(input)
         // Read after the pictures are kept: another call may have changed the shops meanwhile.
-        const shops = this.store.shops()
-        if (shops.length >= SHOPS_MAX) throw simulationInputError(`There can be at most ${SHOPS_MAX} shops.`)
-        if (keyId !== undefined && shops.filter((each) => each.madeByKey === keyId).length >= SHOPS_PER_KEY_MAX)
-            throw simulationInputError(
-                `This access key already has ${SHOPS_PER_KEY_MAX} shops, the most it may have: delete one first.`,
-            )
-        const made = this.distinct(this.placed(newShop(`s-${this.hex.of(ID_HEX)}`, input), input, kept))
-        const shop = keyId === undefined ? made : { ...made, madeByKey: keyId }
-        shops.push(shop)
-        this.store.keepSecrets(shop.id, givenSecrets(this.registry.all(), input.places))
-        const settled = this.settled("POST", "/_sim/shops", shop)
+        this.requireRoom(caller)
+        const settled = this.open(newShop(this.newId(), input), input, caller, kept)
         await this.prune()
         return settled
     }
@@ -113,14 +110,11 @@ export class ControlShopService {
 
     /** Removes one with its data and keys; webhooks that still wait for it are dropped. */
     async remove(id: string): Promise<Done> {
-        const shops = this.store.shops()
         const shop = this.store.shop(id)
-        if (shops.length === 1) throw simulationInputError("At least one shop must remain.")
-        for (const vendor of this.registry.all())
-            for (const key of this.store.connections(vendor.id))
-                if (shopOfConnection(key) === id) this.clock.drop(clockOwner(vendor.id, key))
-        shops.splice(shops.indexOf(shop), 1)
-        this.settled("DELETE", `/_sim/shops/${id}`, shop)
+        // A call nobody's credentials fit is answered by the first shop, so one that is no person's always stays.
+        if (shop.ownerId === undefined && this.store.shops().filter((each) => each.ownerId === undefined).length === 1)
+            throw simulationInputError("At least one shop must remain.")
+        this.close(shop)
         await this.prune()
         return { status: "ok" }
     }
@@ -130,6 +124,79 @@ export class ControlShopService {
         const found = await this.pictures.find(id)
         if (found) return found
         throw new SimulationError({ code: SimulationErrorCode.NotFound, params: { message: "No such picture." } })
+    }
+
+    /** A person who comes for the first time; an access key makes its shops itself, and the operators have the sample. */
+    private isStarting(caller: ControlCaller): boolean {
+        return caller.accessKeyId === undefined && !this.access.isOperator(caller)
+    }
+
+    /** The shop a person starts with. It stands before anything is waited for, so two first reads make one shop. */
+    private start(caller: ControlCaller): ShownShop {
+        this.requireRoom(caller)
+        const input = { name: SAMPLE_SHOP_COPY.name }
+        return this.open({ ...newShop(this.newId(), input), isSample: true }, input, caller, new Map())
+    }
+
+    /** Takes a shop away with its data, its keys and what waits for it. */
+    private close(shop: SimulationShop): void {
+        const shops = this.store.shops()
+        for (const vendor of this.registry.all())
+            for (const key of this.store.connections(vendor.id))
+                if (shopOfConnection(key) === shop.id) this.clock.drop(clockOwner(vendor.id, key))
+        shops.splice(shops.indexOf(shop), 1)
+        this.settled("DELETE", `/_sim/shops/${shop.id}`, shop)
+        this.tellOwner(shop)
+    }
+
+    /**
+     * Closes the oldest shop a person started with and never did anything at; they get a new one when they come again. True
+     * when there was one.
+     */
+    private closeUnused(): boolean {
+        const unused = this.store.personalShops().find(({ isSample, isUsed }) => isSample === true && !isUsed)
+        if (unused !== undefined) this.close(unused)
+        return unused !== undefined
+    }
+
+    private newId(): string {
+        return `s-${this.hex.of(ID_HEX)}`
+    }
+
+    /** Puts a new shop in place, with the mark of whose it is. */
+    private open(fresh: SimulationShop, input: ShopInput, caller: ControlCaller, kept: KeptPictures): ShownShop {
+        const made = this.distinct(this.placed(fresh, input, kept))
+        const byKey = caller.accessKeyId === undefined ? {} : { madeByKey: caller.accessKeyId }
+        const shop = { ...made, ...this.access.ownerMark(caller), ...byKey }
+        this.store.shops().push(shop)
+        this.store.keepSecrets(shop.id, givenSecrets(this.registry.all(), input.places))
+        const settled = this.settled("POST", "/_sim/shops", shop)
+        this.tellOwner(shop)
+        return settled
+    }
+
+    /** Tells who looks at another shop of the same account that its list changed; everybody's is told of by the log. */
+    private tellOwner({ ownerId }: SimulationShop): void {
+        if (ownerId === undefined) return
+        for (const frame of ownerFrames(this.store.shops(), ownerId)) this.activity.publish(frame)
+    }
+
+    /** Refuses one shop more than the simulator, the person or the access key may have. */
+    private requireRoom(caller: ControlCaller): void {
+        const shops = this.store.shops()
+        const { ownerId } = this.access.ownerMark(caller)
+        if (ownerId !== undefined && shops.filter((each) => each.ownerId === ownerId).length >= SHOPS_PER_PERSON_MAX)
+            throw simulationInputError(
+                `You already have ${SHOPS_PER_PERSON_MAX} shops, the most one person may have: delete one first.`,
+            )
+        const keyId = caller.accessKeyId
+        if (keyId !== undefined && shops.filter((each) => each.madeByKey === keyId).length >= SHOPS_PER_KEY_MAX)
+            throw simulationInputError(
+                `This access key already has ${SHOPS_PER_KEY_MAX} shops, the most it may have: delete one first.`,
+            )
+        const most = this.access.isShared() ? SHOPS_MAX : SHOPS_OF_ALL_MAX
+        if (shops.length >= most && !this.closeUnused())
+            throw simulationInputError(`There can be at most ${most} shops.`)
     }
 
     /** Removes the pictures nothing names any more. */

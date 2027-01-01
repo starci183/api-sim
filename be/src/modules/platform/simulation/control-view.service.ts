@@ -114,7 +114,9 @@ export class ControlViewService {
                 fields: vendor.settings,
                 state: record.state,
                 deliveries: record.deliveries.map((delivery) =>
-                    shownDelivery(delivery, vendor.webhook?.retryDelaysMs ?? [], (text) => this.log.mask(text)),
+                    shownDelivery(delivery, vendor.webhook?.retryDelaysMs ?? [], (text) =>
+                        this.log.mask(text, shop.id),
+                    ),
                 ),
             }
         })

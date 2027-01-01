@@ -2,7 +2,7 @@ import { Controller, Get } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectQueryBus } from "@modules/platform/cqrs"
-import { ControlApi, type ControlSetupService } from "@modules/platform/simulation"
+import { ControlApi, PersonDoor, type ControlSetupService } from "@modules/platform/simulation"
 import { ReadClockQuery } from "../../application/read-clock.query"
 import { ErrorResponse } from "./dto/error.response"
 import { ClockResponse } from "./dto/clock.response"
@@ -19,6 +19,7 @@ export class ReadClockController {
 
     /** The simulated time. */
     @Get("clock")
+    @PersonDoor("none")
     @ApiOperation({ operationId: "control.readClock" })
     @ApiOkResponse({ type: ClockResponse })
     readClock(): Promise<ClockView> {

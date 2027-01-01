@@ -124,7 +124,7 @@
     },
     "overview": {
       "title": "Tổng quan",
-      "description": "{count} hãng giả lập, dữ liệu dùng chung cho mọi người",
+      "description": "{count} hãng giả lập, dữ liệu đều là bịa",
       "causes": {
         "status": "App trả {status}",
         "body": "App trả nội dung không đúng",
@@ -327,6 +327,7 @@
       "chooseFirst": "Chọn một người để vào công cụ.",
       "currentTitle": "Đang đóng vai",
       "shared": "Danh sách dùng chung cho mọi người trên bản cài này.",
+      "sharedAndOwn": "Người có sẵn thì ai cũng đóng vai được. Người bạn tự tạo thì chỉ bạn thấy.",
       "choose": "Đóng vai",
       "othersTitle": "Người khác",
       "edit": "Sửa",
@@ -639,7 +640,8 @@
         "phone": "Số điện thoại Việt Nam không đúng.",
         "balance": "Số dư không khớp các giao dịch.",
         "key": "Khoá {name} sai.",
-        "key-taken": "Khoá đã được cửa hàng khác dùng."
+        "key-taken": "Khoá đã được cửa hàng khác dùng.",
+        "shop-taken": "Cửa hàng {value} là của một người dùng, tệp không thay được."
       }
     }
   },
@@ -862,7 +864,7 @@
     "lead": "Claude Code, Cursor hay Codex thử API giúp bạn",
     "makeKey": "Tạo khoá",
     "sharedTitle": "Nên biết",
-    "shared": "Dữ liệu giả lập dùng chung: AI của bạn cũng đụng vào dữ liệu người khác đang thử.",
+    "shared": "Mỗi khoá chỉ mở được cửa hàng do chính nó tạo. AI của bạn không đụng tới cửa hàng khác.",
     "full": "Đã đủ {limit} khoá. Thu hồi một khoá không còn dùng để tạo khoá mới.",
     "setupTitle": "Cách nối",
     "clients": {
@@ -3374,6 +3376,7 @@
       "fast": "Nhanh gấp 60",
       "time": "Giờ của api-sim: {time}",
       "timeHint": "Tua giờ thì các lần gửi lại tới hạn được gửi ngay. Đồng hồ này chung cho mọi hãng.",
+      "timeHintFixed": "Đồng hồ này chung cho mọi người, chỉ người quản trị tua được. Muốn lần gửi lại tới nhanh, chọn nhanh gấp 60 lần.",
       "hour": "Tua 1 giờ",
       "day": "Tua 24 giờ",
       "hours": "Số giờ muốn tua",
@@ -3382,7 +3385,7 @@
       "restore": "Về giờ thật",
       "reset": "Xoá dữ liệu {vendor}",
       "resetTitle": "Xoá dữ liệu {vendor}?",
-      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} ở cửa hàng đang mở trở về như lúc đầu, với mọi người đang dùng chung bản cài này. Không lấy lại được.",
+      "resetDescription": "Dữ liệu thử và nhật ký của {vendor} ở cửa hàng đang mở trở về như lúc đầu. Ai đang xem cửa hàng này cũng thấy như vậy. Không lấy lại được.",
       "cancel": "Thôi",
       "confirm": "Xoá dữ liệu",
       "done": "Đã xoá dữ liệu {vendor}",

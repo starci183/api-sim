@@ -18,3 +18,16 @@ export const partsOf = (vendor: SimulationVendor, shop: SimulationShop): Readonl
 
 /** Who queued work on the simulated clock belongs to. */
 export const clockOwner = (vendorId: string, connection: string): string => `${vendorId}/${connection}`
+
+/** The owners of the queued work of these shops, which a change of everything else leaves waiting. */
+export const personalWork = (
+    vendors: ReadonlyArray<SimulationVendor>,
+    shops: ReadonlyArray<SimulationShop>,
+): ReadonlySet<string> =>
+    new Set(
+        vendors.flatMap((vendor) =>
+            shops.flatMap((shop) =>
+                partsOf(vendor, shop).map((part) => clockOwner(vendor.id, connectionId(shop.id, part))),
+            ),
+        ),
+    )

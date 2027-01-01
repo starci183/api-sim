@@ -15,6 +15,6 @@ export class DeleteProfileHandler extends ICQRSHandler<DeleteProfileCommand, Don
     }
 
     protected override process(command: DeleteProfileCommand): Promise<Done> {
-        return this.profiles.remove(command.params.request.id)
+        return this.profiles.remove(command.params.request.id, command.params.request.caller)
     }
 }

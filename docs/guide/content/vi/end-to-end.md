@@ -26,7 +26,7 @@ Nối ứng dụng bằng khóa của cửa hàng: `await shop.connection("meta"
 
 ## Điều được bảo đảm
 
-- Mỗi cửa hàng có khóa, dữ liệu và địa chỉ webhook riêng, nên hai bài mỗi bài một cửa hàng chạy cùng lúc được. Một khóa truy cập giữ tối đa 3 cửa hàng cùng lúc, trong tổng 10 cửa hàng của cả trình mô phỏng; quá số đó thì việc tạo bị từ chối kèm lý do. Đóng cửa hàng trong `finally`; cửa hàng còn lại sau một lần chạy lỗi vẫn hiện ở `GET /_sim/shops` với cùng khóa và xóa được.
+- Mỗi cửa hàng có khóa, dữ liệu và địa chỉ webhook riêng, nên hai bài mỗi bài một cửa hàng chạy cùng lúc được. Một khóa truy cập giữ tối đa 3 cửa hàng cùng lúc, trong tổng 10 cửa hàng của bản cài dùng chung, hoặc 6 cửa hàng của chủ khóa khi [mỗi người có cửa hàng riêng](./server.md#ai-thấy-gì); quá số đó thì việc tạo bị từ chối kèm lý do. Đóng cửa hàng trong `finally`; cửa hàng còn lại sau một lần chạy lỗi vẫn hiện ở `GET /_sim/shops` với cùng khóa và xóa được.
 - Gọi bằng khóa, `/_sim` trả lời "không tìm thấy" cho mọi cửa hàng khóa không tạo, và cho các cửa dùng chung (đồng hồ, dữ liệu mẫu, người đóng vai, đặt lại, kịch bản). Khóa được xem danh sách thao tác (`GET /_sim/actions`), đọc nhật ký của một cửa hàng của nó (`GET /_sim/log?shop=<id>`) và gửi lại một lần gửi webhook của cửa hàng của nó.
 - Người đăng nhập vẫn thấy cửa hàng do khóa tạo, và vẫn giữ chúng khi khóa bị thu hồi.
 - Đồng hồ và những người được đóng vai là chung cho mọi cửa hàng và không mở cho khóa.

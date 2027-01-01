@@ -17,8 +17,11 @@ import { McpKeyScopeService } from "./mcp-key-scope.service"
 import { MCP_TEXT_MAX } from "./mcp-result.mapper"
 import { McpShopToolsService } from "./mcp-shop-tools.service"
 import { McpToolsService } from "./mcp-tools.service"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 /** A run that has just begun. */
+const KEY = { id: "person", accessKeyId: "key-1" }
+
 const PLAYED: ScenarioRunView = {
     id: "run-1",
     scenario: "",
@@ -60,7 +63,7 @@ const build = async () => {
         ],
     }).compile()
     const service = moduleRef.get(McpToolsService)
-    const tools = service.tools("en")
+    const tools = service.tools("en", OPERATOR)
     const run = (name: string, input: unknown) => tools.find((one) => one.name === name)?.run(input)
     return { service, tools, run, view, setup, actions, scenarios, scope }
 }
@@ -149,12 +152,12 @@ describe("McpToolsService.tools, an access key", () => {
     it("runs a tool of an access key with what the scope admits, and a person's call as it came", async () => {
         const { service, run, setup, scope } = await build()
         scope.admit.mockResolvedValue({ shop: "its-own" })
-        const keyed = service.tools("en", "key-1").find((tool) => tool.name === "reset_data")
+        const keyed = service.tools("en", KEY).find((tool) => tool.name === "reset_data")
 
         await keyed?.run({})
         await run("reset_data", {})
 
-        expect(scope.admit.mock.calls).toEqual([["reset_data", {}, "key-1"]])
+        expect(scope.admit.mock.calls).toEqual([["reset_data", {}, KEY]])
         expect(setup.reset.mock.calls).toEqual([[{ shop: "its-own" }], [{}]])
     })
 })

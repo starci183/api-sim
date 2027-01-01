@@ -15,11 +15,11 @@ type SimulationShop = Awaited<ReturnType<ControlShopService["update"]>>
 @ApiDefaultResponse({ type: ErrorResponse })
 @ControlApi()
 @ApiBearerAuth()
-/** Every shop, or the one named alone. */
+/** The shops of the caller, or the one named alone. */
 export class ListShopsController {
     constructor(@InjectQueryBus() private readonly queryBus: QueryBus) {}
 
-    /** Every shop, or the one named alone. */
+    /** The shops of the caller, or the one named alone. */
     @Get()
     @KeyDoor("own")
     @ApiOperation({ operationId: "control.listShops" })
@@ -28,7 +28,7 @@ export class ListShopsController {
         @Query() query: ShopListRequest,
         @CurrentPrincipal() principal: Principal,
     ): Promise<ReadonlyArray<SimulationShop>> {
-        const request = { only: query.only, keyId: principal.accessKeyId }
+        const request = { only: query.only, caller: principal }
         return this.queryBus.execute(new ListShopsQuery({ request }))
     }
 }

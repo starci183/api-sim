@@ -8,6 +8,7 @@ import {
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { sampleBot, sampleChatId, telegramBot, valueAt } from "@tests/fixtures/builders/telegram.builder"
 import { TELEGRAM_VENDOR } from "./telegram-vendor.policy"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 const SUBJECT: unique symbol = Symbol("telegram.shop.policy")
 
@@ -161,7 +162,7 @@ describe("a shop's bot and a world file", () => {
         const chat_id = sampleChatId(sim)
         const sent = await telegramBot(sim).call("sendMessage", { chat_id, text: "ALPHA answer" })
         await sim.act("messages", { profileId: "p-an", text: "", image: true })
-        const again = await world.file()
+        const again = await world.file(OPERATOR)
 
         expect(chats).toMatchObject([{ type: "private", profileId: "p-an", messages: [{ id: "1" }, { id: "2" }] }])
         expect(sent.json).toMatchObject({ result: { message_id: 3 } })

@@ -37,5 +37,6 @@ export {
     useGetSimStoryRunsSwr,
     useGetSimVendorViewSwr,
     useGetSimVendorsSwr,
+    useGetSimViewerSwr,
     useGetSimViewsSwr,
 } from "./queries"

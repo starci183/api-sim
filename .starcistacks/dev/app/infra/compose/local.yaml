@@ -242,6 +242,7 @@ services:
       SIM_LISTEN: 0.0.0.0
       SIM_DATA_DIR: /app/.sim
       SIM_UI_ORIGIN: "http://127.0.0.1:4900"
+      SIM_OPERATORS: everyone
       # The web service reaches the control API by the service name.
       SIM_CONTROL_HOSTS: api
       SIM_WEBHOOK_HOSTS: host.docker.internal

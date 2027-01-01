@@ -1,4 +1,4 @@
-import { SurfaceCard, EmptyNotice, type IconSource } from "@starci/grammar/common"
+import { EmptyNotice, PaneSection, SurfaceCard, type IconSource } from "@starci/grammar/common"
 import { createElement, Fragment, type ReactElement, type ReactNode } from "react"
 import type { DataSlot, SlotLabels } from "@/modules/types"
 
@@ -51,19 +51,33 @@ const failurePlace = (page: FailedPage | undefined) =>
               ...(page.description === undefined ? {} : { description: page.description }),
           }
 
+/** The notice of a read that carries its whole page. */
+interface MiddleOfPaneProps {
+    readonly children: ReactNode
+}
+
+/** What a read that carries its whole page says in its place: the middle of the pane, both ways. */
+const MiddleOfPane = (props: MiddleOfPaneProps): ReactElement => (
+    <PaneSection align="center" grow>
+        {props.children}
+    </PaneSection>
+)
+
 const emptyNotice = (message: string, page: EmptyPage | undefined): ReactElement =>
     page === undefined ? (
         <EmptyNotice message={message} />
     ) : (
-        <EmptyNotice
-            scope="page"
-            media={{ icon: page.icon }}
-            message={message}
-            description={page.description}
-            actionLabel={page.actionLabel}
-            actionHref={page.actionHref}
-            actionVariant="border"
-        />
+        <MiddleOfPane>
+            <EmptyNotice
+                scope="page"
+                media={{ icon: page.icon }}
+                message={message}
+                description={page.description}
+                actionLabel={page.actionLabel}
+                actionHref={page.actionHref}
+                actionVariant="border"
+            />
+        </MiddleOfPane>
     )
 
 /** The one recipe for a region's data status; no block writes its own loading, refused, failed or empty branch. */
@@ -82,6 +96,7 @@ export const SlotView = <T,>(props: SlotViewProps<T>): ReactElement => {
                 {...(props.onRetry === undefined ? {} : { onAction: props.onRetry })}
             />
         )
+        if (props.emptyPage !== undefined) return <MiddleOfPane>{notice}</MiddleOfPane>
         return props.failedCard === undefined ? notice : <SurfaceCard ariaLabel={labels.error}>{notice}</SurfaceCard>
     }
     if (slot.isEmpty === true || isEmptyList(slot.items)) return emptyNotice(labels.empty, props.emptyPage)

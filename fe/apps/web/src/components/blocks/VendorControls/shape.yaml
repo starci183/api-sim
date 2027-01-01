@@ -25,6 +25,10 @@ parts:
       - Return to real time
     component: Button
     why: Set steps and a typed number of hours
+  clock-fixed:
+    title: Simulated time, and the sentence that only an operator moves it
+    component: Text
+    why: The clock is one for everybody, so a person with shops of their own only reads it
   reset:
     title: Clear vendor data
     actions:
@@ -52,6 +56,11 @@ shapes:
     covers:
       - "A change under way: the buttons wait"
       - A change that fails is said in a toast
+  person:
+    title: Expanded, for a person who is no operator
+    has: [summary, speed, clock-fixed, reset]
+    leads: speed
+    loading: false
   hours-wrong:
     title: A number that is not above zero
     has: [summary, speed, clock, fault, reset]

@@ -3,7 +3,7 @@ import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import type { ScenarioRunView } from "@modules/domain/scenarios"
 import { InjectQueryBus } from "@modules/platform/cqrs"
-import { ControlApi } from "@modules/platform/simulation"
+import { ControlApi, PersonDoor } from "@modules/platform/simulation"
 import { ListScenarioRunsQuery } from "../../application/list-scenario-runs.query"
 import { ErrorResponse } from "./dto/error.response"
 import { ScenarioRunListRequest } from "./dto/scenario-run-list.request"
@@ -19,6 +19,7 @@ export class ListScenarioRunsController {
 
     /** The latest runs of one shop or of all, the newest first. */
     @Get("runs")
+    @PersonDoor("shop")
     @ApiOperation({ operationId: "scenarios.listRuns" })
     @ApiOkResponse({ type: [ScenarioRunResponse] })
     listScenarioRuns(@Query() query: ScenarioRunListRequest): Promise<ReadonlyArray<ScenarioRunView>> {

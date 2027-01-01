@@ -1,3 +1,6 @@
+export type { ControlCaller, ControlViewer } from "./control-access.contracts"
+export { ControlAccessGuard } from "./control-access.guard"
+export { ControlAccessService } from "./control-access.service"
 export { ControlActionService } from "./control-action.service"
 export { ControlProfileService } from "./control-profile.service"
 export { ControlSetupService } from "./control-setup.service"
@@ -8,6 +11,7 @@ export { appCredentialSettings } from "./app-credentials.policy"
 export { actionBodyParser } from "./action-body.adapter"
 export { SIMULATION_ERROR_KINDS } from "./errors/simulation.error"
 export {
+    InjectControlAccessService,
     InjectControlActionService,
     InjectControlProfileService,
     InjectControlSetupService,
@@ -18,8 +22,7 @@ export {
 export { SIMULATION_OPTIONS } from "./simulation.decorators"
 export { SIMULATION_SERVICES } from "./simulation.module"
 export { SIMULATION_MESSAGES } from "./messages/simulation.messages"
-export { CONTROL_API, ControlApi, KeyDoor } from "./control-api.decorators"
-export { ControlKeyGuard } from "./control-key.guard"
+export { CONTROL_API, ControlApi, KeyDoor, PersonDoor } from "./control-api.decorators"
 export { ControlOriginGuard } from "./control-origin.guard"
 export { parseSimulationConfig } from "./simulation.config"
 export { queryFlagOf } from "./log-filter.policy"
@@ -41,6 +44,7 @@ export { defaultDataDir } from "./state-file.adapter"
 export { VendorOriginsService } from "./vendor-origin.service"
 export { WebhookSenderService } from "./webhook-sender.service"
 export {
+    CONTROL_ACCESS,
     CONTROL_ACTION,
     CONTROL_PROFILE,
     CONTROL_SETUP,

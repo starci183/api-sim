@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common"
 import { CheckHealthHandler } from "./application/check-health.handler"
+import { ReadViewerHandler } from "./application/read-viewer.handler"
 import { ListActionsHandler } from "./application/list-actions.handler"
 import { ListOriginsHandler } from "./application/list-origins.handler"
 import { ListVendorsHandler } from "./application/list-vendors.handler"
@@ -30,6 +31,7 @@ import { ConfigurableModuleClass } from "./control.module-definition"
 @Module({
     providers: [
         CheckHealthHandler,
+        ReadViewerHandler,
         ListActionsHandler,
         ListOriginsHandler,
         ListVendorsHandler,

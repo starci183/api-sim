@@ -27,6 +27,7 @@ import { McpServerModule, type McpResponseSink } from "@modules/integrations/mcp
 import { ERRORS_SERVICE, type ErrorsService } from "@modules/platform/errors"
 import { REQUEST_LOCALE, type RequestLocale } from "@modules/platform/i18n"
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
+import { OPERATOR } from "./simulation.builder"
 
 /** Every vendor of the app. */
 export const MCP_VENDORS: ReadonlyArray<SimulationVendor> = [
@@ -165,7 +166,7 @@ export const mcpClient = async (moduleRef: INestApplicationContext): Promise<Mcp
             method: "POST",
             headers: { accept: "application/json, text/event-stream", "content-type": "application/json" },
             body: { jsonrpc: "2.0", id: 1, method, params },
-            keyId: undefined,
+            caller: OPERATOR,
             language: "en",
             response,
         })
@@ -173,7 +174,7 @@ export const mcpClient = async (moduleRef: INestApplicationContext): Promise<Mcp
     }
     const send = async (method: string): Promise<number> => {
         const { written, response } = keeping()
-        await service.serve({ method, headers: {}, body: undefined, keyId: undefined, language: undefined, response })
+        await service.serve({ method, headers: {}, body: undefined, caller: OPERATOR, language: undefined, response })
         return written.status
     }
     const call = async (name: string, args: object): Promise<McpCallAnswer> => {

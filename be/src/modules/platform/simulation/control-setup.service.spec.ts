@@ -21,6 +21,7 @@ const build = async (expireTokens = () => true) => {
     const address = mock<WebhookAddressService>()
     const log = mock<SimulationLogService>()
     registry.get.mockReturnValue(simulationVendor({ expireTokens }))
+    registry.all.mockReturnValue([simulationVendor({ expireTokens })])
     store.vendor.mockReturnValue(record)
     clock.now.mockReturnValue(new Date("2026-01-01T00:00:00.000Z"))
     clock.offsetMs.mockReturnValue(5)
@@ -124,7 +125,8 @@ describe("ControlSetupService sample data and clock", () => {
 
         const one = { vendor: "sample", shop: "tiem-mau" }
         expect(store.reset.mock.calls).toEqual([[one], [{}]])
-        expect(clock.drop.mock.calls).toEqual([["sample/tiem-mau"], []])
+        expect(clock.drop.mock.calls).toEqual([["sample/tiem-mau"]])
+        expect(clock.dropOthers.mock.calls).toEqual([[new Set()]])
         expect(log.clear.mock.calls).toEqual([[one], [{}]])
         expect(clock.reset).toHaveBeenCalledTimes(1)
     })

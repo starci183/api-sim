@@ -3,7 +3,7 @@ import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import type { ScenarioView } from "@modules/domain/scenarios"
 import { InjectQueryBus } from "@modules/platform/cqrs"
-import { ControlApi } from "@modules/platform/simulation"
+import { ControlApi, PersonDoor } from "@modules/platform/simulation"
 import { ListScenariosQuery } from "../../application/list-scenarios.query"
 import { ErrorResponse } from "./dto/error.response"
 import { ScenarioListRequest } from "./dto/scenario-list.request"
@@ -19,6 +19,7 @@ export class ListScenariosController {
 
     /** The stories of one vendor, or all. */
     @Get()
+    @PersonDoor("none")
     @ApiOperation({ operationId: "scenarios.list" })
     @ApiOkResponse({ type: [ScenarioResponse] })
     listScenarios(@Query() query: ScenarioListRequest): Promise<ReadonlyArray<ScenarioView>> {

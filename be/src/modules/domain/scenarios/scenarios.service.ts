@@ -72,7 +72,7 @@ export class ScenariosService implements OnModuleDestroy {
                 scenario: scenario.id,
                 vendor: scenario.vendor,
                 shop,
-                profile: this.customer(scenario, asked.profile),
+                profile: this.customer(scenario, shop, asked.profile),
                 speed: asked.speed ?? 1,
                 stage: "playing",
                 startedAt: now.toISOString(),
@@ -86,7 +86,11 @@ export class ScenariosService implements OnModuleDestroy {
                 connected: new Set(),
                 unheard: false,
             }
-            this.runs = [run, ...this.runs].slice(0, KEPT_RUNS)
+            const shops = new Set(this.data.shops().map(({ id }) => id))
+            const ofShop = this.runs.filter((each) => each.shop === shop).slice(0, KEPT_RUNS - 1)
+            const isKept = (each: KeptRun): boolean =>
+                each.shop === shop ? ofShop.includes(each) : each.stage === "playing" || shops.has(each.shop)
+            this.runs = [run, ...this.runs.filter((each) => isKept(each))]
             void this.perform(run, scenario)
             return toRunView(run)
         })
@@ -100,18 +104,16 @@ export class ScenariosService implements OnModuleDestroy {
     }
 
     /** One run with every step so far; one at a shop the reader may not see is as unknown as no run. */
-    run(id: string, isShown: ShopIsShown = () => true): Promise<ScenarioRunView> {
+    run(id: string, isShown: ShopIsShown): Promise<ScenarioRunView> {
         return Promise.resolve().then(() => {
-            const run = this.kept(id)
-            if (!isShown(run.shop)) throw notFound(id)
-            return toRunView(run)
+            return toRunView(this.shownRun(id, isShown))
         })
     }
 
     /** Ends a run where it is; one that is over stays as it is. What was done at the vendor stays done. */
-    stop(id: string): Promise<ScenarioRunView> {
+    stop(id: string, isShown: ShopIsShown): Promise<ScenarioRunView> {
         return Promise.resolve().then(() => {
-            const run = this.kept(id)
+            const run = this.shownRun(id, isShown)
             this.end(run, "stopped")
             return toRunView(run)
         })
@@ -129,15 +131,15 @@ export class ScenariosService implements OnModuleDestroy {
     }
 
     /** Who plays the customer: the one asked for, or the one of the story, or the first person of a loaded world. */
-    private customer(scenario: Scenario, asked: string | undefined): string {
-        const people = this.data.profiles().map(({ id }) => id)
+    private customer(scenario: Scenario, shop: string, asked: string | undefined): string {
+        const people = this.data.peopleOf(shop).map(({ id }) => id)
         if (asked !== undefined && !people.includes(asked)) throw notFound(asked)
         return asked ?? people.find((id) => id === scenario.customer) ?? people[0] ?? scenario.customer
     }
 
-    private kept(id: string): KeptRun {
+    private shownRun(id: string, isShown: ShopIsShown): KeptRun {
         const run = this.runs.find((candidate) => candidate.id === id)
-        if (!run) throw notFound(id)
+        if (!run || !isShown(run.shop)) throw notFound(id)
         return run
     }
 

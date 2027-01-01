@@ -1,10 +1,18 @@
 import { injector, type TypedParameterDecorator } from "@modules/platform/composition"
+import type { ControlAccessService } from "./control-access.service"
 import type { ControlActionService } from "./control-action.service"
 import type { ControlProfileService } from "./control-profile.service"
 import type { ControlSetupService } from "./control-setup.service"
 import type { ControlShopService } from "./control-shop.service"
 import type { ControlViewService } from "./control-view.service"
 import type { ControlWorldService } from "./control-world.service"
+
+/** Token of the ControlAccessService, exported so a spec can provide it. */
+export const CONTROL_ACCESS: unique symbol = Symbol("platform.simulation.control-access")
+
+/** Injects the ControlAccessService. Parameter type: ControlAccessService. */
+export const InjectControlAccessService = (): TypedParameterDecorator<ControlAccessService> =>
+    injector<ControlAccessService>(CONTROL_ACCESS)
 
 /** Token of the ControlShopService, exported so a spec can provide it. */
 export const CONTROL_SHOP: unique symbol = Symbol("platform.simulation.control-shop")

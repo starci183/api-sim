@@ -8,6 +8,7 @@ import { shopPictureUrl } from "@/modules/config"
 import { APP_ROUTES } from "@/modules/routes"
 import type { Shop, ShopChoice, ShopMenuWords } from "@/modules/types"
 import { useShops } from "./useShops"
+import { useViewerRights } from "./useViewerRights"
 
 /** Everything the switch of the bar draws and does. */
 export interface ShopSwitchRead {
@@ -34,16 +35,23 @@ const choiceOf = (shop: Shop): ShopChoice => ({ id: shop.id, name: shop.name, pi
 
 const DIALOG_COMMANDS: ReadonlyArray<ShopDialog> = ["add", "rename", "remove", "load", "save"]
 
+/** The commands on the whole simulator, which are the operators' alone. */
+const OPERATOR_COMMANDS: ReadonlyArray<ShopDialog> = ["load", "save"]
+
 /** The shop switch of the bar: the shops, the chosen one and the commands on them. */
 export const useShopSwitch = (): ShopSwitchRead => {
     const t = useTranslations("app.shop")
     const { shops, shop, isOnly, choose } = useShops()
+    const { isOperator } = useViewerRights()
     const openDialog = useShopDialogStore((state) => state.open)
     const clipboard = useCopy()
     const [isOpen, setIsOpen] = useState(false)
     const name = shop?.name ?? ""
     const commands = [
-        ...DIALOG_COMMANDS.map((id) => ({ id, label: t(`commands.${id}`) })),
+        ...DIALOG_COMMANDS.filter((id) => isOperator || !OPERATOR_COMMANDS.includes(id)).map((id) => ({
+            id,
+            label: t(`commands.${id}`),
+        })),
         { id: "link", label: t(clipboard.state === "copied" ? "commands.linkCopied" : "commands.link") },
     ]
     return {

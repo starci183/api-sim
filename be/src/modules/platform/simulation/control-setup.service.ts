@@ -1,6 +1,6 @@
 import { simulationInputError } from "./simulation-input.mapper"
 import { Injectable } from "@nestjs/common"
-import { clockOwner, shopOfConnection } from "./connection.policy"
+import { clockOwner, personalWork, shopOfConnection } from "./connection.policy"
 import { NORMAL_MODE } from "./mode.policy"
 import { appChange, checkedValues } from "./setting-values.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
@@ -140,7 +140,7 @@ export class ControlSetupService {
     /** Drops what waits on the simulated clock for the connections a reset is about. */
     private dropWork({ vendor, shop }: ResetChoice): void {
         if (shop === undefined) {
-            this.clock.drop()
+            this.clock.dropOthers(personalWork(this.registry.all(), this.store.personalShops()))
             return
         }
         const ids = vendor === undefined ? this.registry.all().map(({ id }) => id) : [vendor]

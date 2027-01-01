@@ -11,10 +11,11 @@ import type {
     SimulationRetrySpeed,
     SimulationVendorSummary,
     SimulationVendorView,
+    SimulationViewer,
 } from "@/modules/types"
 import { WEBHOOK_WAIT_MS } from "@/modules/config"
 import { callSimulation } from "./client"
-import { clock, logPage, profile, vendorSummaries, vendorView } from "./schemas"
+import { clock, logPage, profile, vendorSummaries, vendorView, viewer } from "./schemas"
 
 const ignored = z.unknown()
 
@@ -123,6 +124,9 @@ export const getClock = (): Promise<SimulationClock> => callSimulation({ method:
 /** `POST /_sim/clock`: move the simulated clock forward, or put it back on this computer's time. It answers once the retries that came due are sent. */
 export const postClock = (move: SimulationClockMove): Promise<SimulationClock> =>
     callSimulation({ method: "POST", path: "/clock", body: move, answer: clock, timeoutMs: WEBHOOK_WAIT_MS })
+
+/** `GET /_sim/me`: what the caller may do here. */
+export const getViewer = (): Promise<SimulationViewer> => callSimulation({ method: "GET", path: "/me", answer: viewer })
 
 /** `GET /_sim/profiles`. */
 export const getProfiles = (): Promise<ReadonlyArray<SimulationProfile>> =>

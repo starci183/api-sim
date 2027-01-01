@@ -41,7 +41,7 @@ import {
     WebhookSenderService,
     type SimulationVendorView,
 } from "@modules/platform/simulation"
-import { simulationOptions } from "./simulation.builder"
+import { OPERATOR, simulationOptions } from "./simulation.builder"
 
 type LogPage = Awaited<ReturnType<ControlViewService["lines"]>>
 
@@ -310,7 +310,7 @@ const harnessOf = async (
         view: () => view.vendor(vendor.id, choice),
         log: async () => (await view.lines({ limit: 2000, shop })).entries,
         async openShop(input) {
-            const made = await moduleRef.get(ControlShopService).create(input)
+            const made = await moduleRef.get(ControlShopService).create(input, OPERATOR)
             return harnessOf(moduleRef, vendor, { shop: made.id })
         },
         openAccount: (account) => harnessOf(moduleRef, vendor, { shop, account }),

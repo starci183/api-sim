@@ -1,5 +1,5 @@
 import type { McpCall, McpTool, McpToolAnnotations } from "@modules/integrations/mcp"
-import type { ControlShopService } from "@modules/platform/simulation"
+import type { ControlCaller, ControlShopService } from "@modules/platform/simulation"
 import type { McpToolName } from "./mcp-key-scope.policy"
 import type { McpInputSchema } from "./mcp.schema"
 
@@ -17,8 +17,8 @@ export type McpToolOf = <Input>(
 
 /** One request to the MCP door. */
 export interface McpRequest extends McpCall {
-    /** The id of the access key that calls; it is kept to the shops it made. */
-    readonly keyId: string | undefined
+    /** The access key that calls and the person it is of; it is kept to the shops it made. */
+    readonly caller: ControlCaller
     /** The `Accept-Language` header, for the words of a refusal. */
     readonly language: string | undefined
 }

@@ -124,7 +124,7 @@
     },
     "overview": {
       "title": "Overview",
-      "description": "{count} simulated vendors, one set of data shared by everyone",
+      "description": "{count} simulated vendors, all data invented",
       "causes": {
         "status": "Your app answered {status}",
         "body": "Your app answered with the wrong content",
@@ -327,6 +327,7 @@
       "chooseFirst": "Choose a person to use the tool.",
       "currentTitle": "Acting as",
       "shared": "Everyone on this installation shares the list.",
+      "sharedAndOwn": "Anyone can play the built-in people. Those you create are seen by you alone.",
       "choose": "Play",
       "othersTitle": "Others",
       "edit": "Edit",
@@ -639,7 +640,8 @@
         "phone": "Not a valid Vietnamese phone number.",
         "balance": "The balance does not match the transactions.",
         "key": "The key {name} is wrong.",
-        "key-taken": "Another shop already uses this key."
+        "key-taken": "Another shop already uses this key.",
+        "shop-taken": "The shop {value} belongs to a person; a file does not replace it."
       }
     }
   },
@@ -862,7 +864,7 @@
     "lead": "Claude Code, Cursor or Codex tests the API for you",
     "makeKey": "Create key",
     "sharedTitle": "Good to know",
-    "shared": "The simulated data is shared: your AI also touches data others are testing.",
+    "shared": "A key opens only the shops it made. Your AI does not touch any other shop.",
     "full": "You hold {limit} keys already. Revoke one you no longer use to create another.",
     "setupTitle": "How to connect",
     "clients": {
@@ -3374,6 +3376,7 @@
       "fast": "60 times faster",
       "time": "The time in api-sim: {time}",
       "timeHint": "Moving the time sends the retries that come due. All vendors share this clock.",
+      "timeHintFixed": "Everyone shares this clock, so only an operator moves it. For quicker retries choose 60 times faster.",
       "hour": "1 hour ahead",
       "day": "24 hours ahead",
       "hours": "Hours ahead",
@@ -3382,7 +3385,7 @@
       "restore": "Back to real time",
       "reset": "Clear {vendor}'s data",
       "resetTitle": "Clear {vendor}'s data?",
-      "resetDescription": "{vendor}'s test data and log at the shop you are looking at go back to the start, for everyone who shares this installation. This cannot be undone.",
+      "resetDescription": "{vendor}'s test data and log at the shop you are looking at go back to the start. Whoever looks at this shop sees the same. This cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Clear the data",
       "done": "{vendor}'s data is cleared",

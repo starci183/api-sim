@@ -12,6 +12,7 @@ Every path starts with `/_sim`, on the API port (`http://127.0.0.1:4901`) and al
 | `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                   | Change the [mode](./modes.md)                                                                                                               |
 | `PUT /_sim/retry-speed/<vendor>`    | `{"speed": "real" \| "fast"}`                        | Retry speed                                                                                                                                 |
 | `POST /_sim/reset`                  | `{"vendor"?, "shop"?}`                                    | Back to the loaded world or the sample data, keeping settings, tokens and webhook; the vendor's log lines go. Without `vendor`, the whole log, profiles and clock reset too |
+| `GET /_sim/me`                      |                                                      | `{id, isOperator, isShared}`: your account id, whether you may change what everybody has, and whether everybody has the same shops |
 | `GET /_sim/clock`                   |                                                      | `{now, offsetMs}`                                                                                                                           |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` or `{"reset": true}` | Move the clock and run what became due                                                                                                      |
 | `GET /_sim/log`                     | filters, see [Log](#log)                             | Log; secrets masked, `limit` default 100, at most 2000                                                                                      |
@@ -27,12 +28,12 @@ The actions are listed on each vendor page. The calls under `/_sim/scenarios` ar
 
 ## Shops
 
-A call that is about one vendor takes `?shop=<id>`, and at SePay `&account=<bank account id>`. Without them it means the first shop. This holds for `state`, `app`, `mode`, `retry-speed` and the actions; `vendors` and `log` take `shop`. What a shop is and what the file looks like: [shops](./shops.md).
+A call that is about one vendor takes `?shop=<id>`, and at SePay `&account=<bank account id>`. Without them it means the first shop, where everybody has the same shops; where [each person has their own](./server.md#who-sees-what) the shop must be named. This holds for `state`, `app`, `mode`, `retry-speed` and the actions; `vendors` and `log` take `shop`. What a shop is and what the file looks like: [shops](./shops.md).
 
 | Method and path            | Body or query                                                                                   | Effect                                                                            |
 | -------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `GET /_sim/shops`          | `only`                                                                                          | The shops, the first one first; with `only` that shop alone                       |
-| `POST /_sim/shops`         | `{"name", "places"?, "bankAccounts"?}`            | Add a shop, at most 10                                                            |
+| `GET /_sim/shops`          | `only`                                                                                          | Your shops, the first one first; with `only` that shop alone                       |
+| `POST /_sim/shops`         | `{"name", "places"?, "bankAccounts"?}`            | Add a shop: at most 10 in all, or 6 of one person where each has their own                                                            |
 | `PATCH /_sim/shops/<id>`   | as above, all optional                                                                          | Change only the fields given. `bankAccounts` is the whole list                    |
 | `DELETE /_sim/shops/<id>`  |                                                                                                 | Delete a shop with its data and keys (at least one must remain)                   |
 | `GET /_sim/pictures/<id>`  |                                                                                                 | The picture whose id stands in `logo` or `cover` (no token: whoever has the address may see it; the id is random)                                  |
@@ -123,7 +124,7 @@ curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/sepay/
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/state/sepay
 ```
 
-The data is shared: do not run tests in parallel against the same vendor.
+Do not run tests in parallel against the same shop at the same vendor: make [a shop for each](./end-to-end.md).
 
 ## Browser calls
 

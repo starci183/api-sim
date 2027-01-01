@@ -9,7 +9,7 @@ api-sim có máy chủ MCP, nhờ đó trợ lý AI (ví dụ trợ lý viết m
 
 Máy chủ dùng streamable HTTP, không giữ phiên và trả lời bằng JSON. Mọi lời gọi cần `Authorization: Bearer <khoá của bạn>`.
 
-Toàn bộ dữ liệu là bịa ra và dùng chung cho mọi người trên cùng một bản cài. Đừng nhập khoá API thật, mật khẩu hay dữ liệu khách hàng, và nhắc trợ lý AI của bạn như vậy.
+Toàn bộ dữ liệu là bịa ra. Mỗi khoá chỉ mở được cửa hàng do chính nó tạo, nên trợ lý AI của bạn không đụng tới cửa hàng khác. Đừng nhập khoá API thật, mật khẩu hay dữ liệu khách hàng, và nhắc trợ lý AI của bạn như vậy.
 
 ## Tạo khoá
 

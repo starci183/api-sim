@@ -93,7 +93,7 @@ export class WebhookAttemptService {
             status: sent.status,
             durationMs,
             failure,
-            responseBody: this.log.mask(sent.responseBody),
+            responseBody: this.log.mask(sent.responseBody, shopOfConnection(delivery.connection)),
         }
         const receipt = sent.status === null ? null : { status: sent.status, body: sent.responseBody }
         return { attempt, verdict, receipt }

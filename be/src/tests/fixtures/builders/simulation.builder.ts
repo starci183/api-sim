@@ -1,6 +1,11 @@
 import { builder, type mock } from "@starci/jest-preset"
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
-import type { SimulationOptions, SimulationLogEntry, SimulationStoreService } from "@modules/platform/simulation"
+import type {
+    ControlCaller,
+    SimulationOptions,
+    SimulationLogEntry,
+    SimulationStoreService,
+} from "@modules/platform/simulation"
 
 type LogDraft = Omit<SimulationLogEntry, "id" | "sequence" | "at" | "requestBody" | "responseBody"> & {
     readonly requestBody: string | Buffer
@@ -29,7 +34,7 @@ const account: ShopVendorAccount = {
     fields: {},
 }
 
-const BUILT_IN_SHOP: SimulationShop = {
+export const BUILT_IN_SHOP: SimulationShop = {
     id: "tiem-mau",
     name: "Sample shop",
     places: {},
@@ -128,6 +133,16 @@ export const SECRET_ACCOUNT: NonNullable<SimulationVendor["account"]> = {
     ],
 }
 
+/** Somebody who may do all, as every person may on a shared installation, which the engine of these options is. */
+export const OPERATOR: ControlCaller = { id: "operator" }
+
+/** Two people of an installation where each has their own shops, and an access key of the first. */
+export const AN: ControlCaller = { id: "an" }
+/** The other person. */
+export const BINH: ControlCaller = { id: "binh" }
+/** The access key of `AN`. */
+export const KEY_OF_AN: ControlCaller = { id: "an", accessKeyId: "key-1" }
+
 /** Options of an engine that keeps nothing on disk and takes free ports. */
 export const simulationOptionsBase: SimulationOptions = {
     vendors: [],
@@ -136,6 +151,7 @@ export const simulationOptionsBase: SimulationOptions = {
     vendorBasePort: 0,
     dataDir: null,
     uiOrigin: "http://127.0.0.1:4900",
+    operators: "everyone",
     webhookHosts: [],
     version: "0.0.0",
     slowDelayMs: 0,
@@ -166,6 +182,7 @@ export const withOneShop = (store: ReturnType<typeof mock<SimulationStoreService
     store.place.mockReturnValue(null)
     store.secretsOf.mockReturnValue({})
     store.secretValues.mockReturnValue([])
+    store.personalShops.mockReturnValue([])
 }
 
 /** A delivery that was not tried yet. */

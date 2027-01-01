@@ -160,14 +160,22 @@ const Room = (input: LogStateProps): ReactElement | null => {
             <PaneSection>
                 {props.isPhone ? (
                     <EmptyNotice
+                        scope="page"
+                        isError
+                        reason="missing"
                         message={words.goneTitle}
                         description={words.goneText}
                         actionLabel={words.back}
-                        actionVariant="border"
                         onAction={() => on.open("")}
                     />
                 ) : (
-                    <EmptyNotice message={words.goneTitle} description={words.goneText} />
+                    <EmptyNotice
+                        scope="page"
+                        isError
+                        reason="missing"
+                        message={words.goneTitle}
+                        description={words.goneText}
+                    />
                 )}
             </PaneSection>
         )

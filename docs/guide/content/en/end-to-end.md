@@ -26,7 +26,7 @@ Connect your app with the keys of the shop: `await shop.connection("meta")` give
 
 ## What holds
 
-- Each shop has its own keys, data and webhook address, so two tests with a shop each may run at once. One access key holds at most 3 shops at once, within the 10 of the whole simulator; past that the creation is refused with that reason. Close the shop in `finally`; a shop a red run left is listed by `GET /_sim/shops` with the same key and can be deleted.
+- Each shop has its own keys, data and webhook address, so two tests with a shop each may run at once. One access key holds at most 3 shops at once, within the 10 of a shared installation, or the 6 of its person where [each person has their own](./server.md#who-sees-what); past that the creation is refused with that reason. Close the shop in `finally`; a shop a red run left is listed by `GET /_sim/shops` with the same key and can be deleted.
 - With a key, `/_sim` answers "not found" for any shop it did not make, and for the doors shared by everybody (clock, world, people, reset, scenarios). It may list the actions (`GET /_sim/actions`), read the log of one of its shops (`GET /_sim/log?shop=<id>`) and send a delivery of its shops again.
 - Signed-in people see the shops a key made, and keep them when the key is revoked.
 - The clock and the played people are shared by all shops and are not open to a key.

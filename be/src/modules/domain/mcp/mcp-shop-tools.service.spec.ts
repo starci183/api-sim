@@ -8,6 +8,7 @@ import {
 } from "@modules/platform/simulation"
 import type { McpToolOf } from "./mcp.contracts"
 import { McpShopToolsService } from "./mcp-shop-tools.service"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 const plainTool: McpToolOf = (name, title, description, inputSchema, annotations, run) => ({
     name,
@@ -28,7 +29,7 @@ const build = async () => {
             { provide: CONTROL_WORLD, useValue: world },
         ],
     }).compile()
-    const tools = moduleRef.get(McpShopToolsService).tools(plainTool)
+    const tools = moduleRef.get(McpShopToolsService).tools(plainTool, OPERATOR)
     const run = (name: string, input: unknown) => tools.find((one) => one.name === name)?.run(input)
     return { tools, run, shops, world }
 }

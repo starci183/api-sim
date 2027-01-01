@@ -924,7 +924,7 @@
         {
             "name": "delete_shop",
             "title": "Delete a shop",
-            "description": "Deletes a shop with its keys and data; the last one stays. It is shared by everybody on this installation; ask before you call it.",
+            "description": "Deletes a shop with its keys and data; the last one stays. Ask before you call it.",
             "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "type": "object",

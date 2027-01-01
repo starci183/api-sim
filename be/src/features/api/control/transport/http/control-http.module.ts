@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common"
 import { ControlModule } from "../../control.module"
 import { CheckHealthController } from "./check-health.controller"
+import { ReadViewerController } from "./read-viewer.controller"
 import { ListOriginsController } from "./list-origins.controller"
 import { ListVendorsController } from "./list-vendors.controller"
 import { ReadVendorController } from "./read-vendor.controller"
@@ -33,6 +34,7 @@ import { ConfigurableModuleClass } from "./control-http.module-definition"
     // The action route takes any two segments, so it comes last.
     controllers: [
         CheckHealthController,
+        ReadViewerController,
         ListOriginsController,
         ListActionsController,
         ListVendorsController,

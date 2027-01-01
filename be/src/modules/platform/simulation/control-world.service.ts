@@ -1,5 +1,7 @@
 import { Injectable } from "@nestjs/common"
-import { partOfConnection, shopOfConnection } from "./connection.policy"
+import { partOfConnection, personalWork, shopOfConnection } from "./connection.policy"
+import type { ControlCaller } from "./control-access.contracts"
+import { ControlAccessService } from "./control-access.service"
 import { SAMPLE_PICTURE, type ShopReport, type SimulationShop } from "@modules/platform/simulation-vendor"
 import { SEED_PROFILES } from "./profile.policy"
 import { pictureIdIn, readShopPicture, SHOP_PICTURE_ID, type ShopPicture } from "./shop-picture.policy"
@@ -86,6 +88,7 @@ export class ControlWorldService {
         private readonly pictures: ShopPicturesService,
         private readonly clock: SimulatedClockService,
         private readonly log: SimulationLogService,
+        private readonly access: ControlAccessService,
     ) {}
 
     /** What the file holds and every mistake of it; nothing changes. */
@@ -94,7 +97,7 @@ export class ControlWorldService {
         return Promise.resolve(read.ok ? this.summary(read.read) : refused(read.problems))
     }
 
-    /** Puts the world of a file in place of this one, or refuses it whole; `isCheck` only tells what would happen. */
+    /** Puts the world of a file in place of this one, or refuses it whole; what belongs to persons stays. `isCheck` only tells what would happen. */
     async load(value: unknown, isCheck?: boolean): Promise<WorldCheck> {
         if (isCheck) return this.check(value)
         const read = this.read(value)
@@ -108,16 +111,20 @@ export class ControlWorldService {
         return summary
     }
 
-    /** Forgets the loaded world and every shop but the built-in one, which keeps its keys. */
+    /** Forgets the loaded world and every shop but the built-in one, which keeps its keys, and those of persons. */
     async sample(): Promise<Done> {
         const world = { profiles: [...SEED_PROFILES], shops: [SAMPLE_SHOP], world: null }
         await this.replace(() => this.store.replace(world), "/_sim/world/sample", {})
         return { status: "ok" }
     }
 
-    /** The world as it stands, as a file that loads again; keys and webhook addresses only when they are asked for. */
-    async file(hasKeys?: boolean): Promise<WorldFile> {
-        const shops = this.store.shops().map((shop): WrittenShop => {
+    /**
+     * The world of the caller as it stands, as a file that loads again: nothing of another person's goes into it. Keys and
+     * webhook addresses only when they are asked for.
+     */
+    async file(caller: ControlCaller, hasKeys?: boolean): Promise<WorldFile> {
+        const held = this.store.shops().filter((shop) => this.access.isHeldBy(shop, caller))
+        const shops = held.map((shop): WrittenShop => {
             const report = this.reportOf(shop)
             return hasKeys ? { shop, report, keys: this.keysOf(shop) } : { shop, report }
         })
@@ -126,7 +133,7 @@ export class ControlWorldService {
         const nameOf: PictureName = (picture) => (picture === null ? undefined : names.get(pictureIdIn(picture)))
         return writeWorld({
             name: this.store.world()?.name ?? "",
-            people: this.store.profiles(),
+            people: this.store.profiles().filter((person) => this.access.isHeldBy(person, caller)),
             shops,
             vendors: accountVendors(this.registry.all()),
             pictures: Object.fromEntries([...urls].map(([picture, url]) => [names.get(picture) ?? "", url])),
@@ -139,13 +146,22 @@ export class ControlWorldService {
         const vendors = this.registry.all()
         const read = readWorld(value, this.clock.realNow(), vendors, () => this.pictures.newId())
         if (!read.ok) return read
-        const problems = this.takenKeys(read.read)
+        const problems = [...this.takenIds(read.read), ...this.takenKeys(read.read)]
         return problems.length > 0 ? { ok: false, problems } : read
     }
 
-    /** A key of the file that a shop of the file keeps from before, at another connection. */
+    /** A shop of the file whose id is that of a person's shop, which a file does not replace. */
+    private takenIds({ world }: ReadWorld): Array<WorldProblem> {
+        const own = new Set(this.store.personalShops().map(({ id }) => id))
+        return world.shops.flatMap(({ shop }, index) =>
+            own.has(shop.id) ? [problem(`shops[${index}].id`, "shop-taken", { value: shop.id })] : [],
+        )
+    }
+
+    /** A key of the file that a shop which stays, one of the file or of a person, has at another connection. */
     private takenKeys({ world, given }: ReadWorld): Array<WorldProblem> {
-        const ids = new Set(world.shops.map(({ shop }) => shop.id))
+        const stays = [...world.shops.map(({ shop }) => shop), ...this.store.personalShops()]
+        const ids = new Set(stays.map(({ id }) => id))
         return this.registry.all().flatMap((vendor) => {
             const kept = this.store.connections(vendor.id).filter((key) => ids.has(shopOfConnection(key)))
             const names = vendor.settings.filter((field) => field.identity === true).map((field) => field.key)
@@ -167,7 +183,7 @@ export class ControlWorldService {
     }
 
     private async replace(putInPlace: () => void, target: string, said: object): Promise<void> {
-        this.clock.drop()
+        this.clock.dropOthers(personalWork(this.registry.all(), this.store.personalShops()))
         this.clock.reset()
         putInPlace()
         this.log.clear()

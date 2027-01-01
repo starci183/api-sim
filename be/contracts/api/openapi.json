@@ -606,6 +606,9 @@
           "name": {
             "type": "string"
           },
+          "ownerId": {
+            "type": "string"
+          },
           "phone": {
             "type": "string"
           }
@@ -1062,10 +1065,19 @@
           "id": {
             "type": "string"
           },
+          "isSample": {
+            "type": "boolean"
+          },
+          "isUsed": {
+            "type": "boolean"
+          },
           "madeByKey": {
             "type": "string"
           },
           "name": {
+            "type": "string"
+          },
+          "ownerId": {
             "type": "string"
           },
           "places": {
@@ -1452,6 +1464,25 @@
           "fields",
           "state",
           "deliveries"
+        ],
+        "type": "object"
+      },
+      "ViewerResponse": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "isOperator": {
+            "type": "boolean"
+          },
+          "isShared": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "isOperator",
+          "isShared"
         ],
         "type": "object"
       },
@@ -2008,6 +2039,43 @@
         "summary": "",
         "tags": [
           "ReadLog"
+        ]
+      }
+    },
+    "/_sim/me": {
+      "get": {
+        "operationId": "control.readViewer",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViewerResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "ReadViewer"
         ]
       }
     },

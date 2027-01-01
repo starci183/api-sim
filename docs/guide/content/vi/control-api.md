@@ -12,6 +12,7 @@ Mọi đường dẫn bắt đầu bằng `/_sim`, ở cổng API (`http://127.0
 | `PUT /_sim/mode/<vendor>`           | `{"mode", "times"?, "errorKind"?}`                     | Đổi [chế độ](./modes.md)                                                                                                |
 | `PUT /_sim/retry-speed/<vendor>`    | `{"speed": "real" \| "fast"}`                          | Tốc độ gửi lại                                                                                                          |
 | `POST /_sim/reset`                  | `{"vendor"?, "shop"?}`                                        | Về tệp đã nạp hoặc dữ liệu mẫu, giữ cài đặt, token và webhook; xoá nhật ký của hãng đó. Không có `vendor` thì xoá cả nhật ký, hồ sơ và đồng hồ |
+| `GET /_sim/me`                      |                                                        | `{id, isOperator, isShared}`: id tài khoản của bạn, bạn có đổi được những gì chung không, và mọi người có dùng chung cửa hàng không |
 | `GET /_sim/clock`                   |                                                        | `{now, offsetMs}`                                                                                                       |
 | `POST /_sim/clock`                  | `{"forwardMs": 0..31622400000}` hoặc `{"reset": true}` | Tua đồng hồ, chạy việc đến hạn                                                                                          |
 | `GET /_sim/log`                     | bộ lọc: [Nhật ký](#nhật-ký)                            | Nhật ký; khoá được che, `limit` mặc định 100, tối đa 2000                                                               |
@@ -27,12 +28,12 @@ Danh sách hành động nằm ở trang của từng hãng. Các lời gọi `/
 
 ## Cửa hàng
 
-Lời gọi về một hãng nhận thêm `?shop=<id>`, và ở SePay thêm `&account=<id tài khoản ngân hàng>`. Không ghi thì hiểu là cửa hàng đầu tiên. Áp dụng cho `state`, `app`, `mode`, `retry-speed` và các hành động; `vendors` và `log` nhận `shop`. Cửa hàng là gì và tệp dữ liệu trông thế nào: xem [cửa hàng](./shops.md).
+Lời gọi về một hãng nhận thêm `?shop=<id>`, và ở SePay thêm `&account=<id tài khoản ngân hàng>`. Không ghi thì hiểu là cửa hàng đầu tiên, nếu mọi người dùng chung cửa hàng; nếu [mỗi người có cửa hàng riêng](./server.md#ai-thấy-gì) thì phải ghi. Áp dụng cho `state`, `app`, `mode`, `retry-speed` và các hành động; `vendors` và `log` nhận `shop`. Cửa hàng là gì và tệp dữ liệu trông thế nào: xem [cửa hàng](./shops.md).
 
 | Phương thức và đường dẫn  | Thân hoặc tham số                                                                    | Tác dụng                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `GET /_sim/shops`         | `only`                                                                               | Các cửa hàng, cửa hàng đầu tiên đứng trước; có `only` thì chỉ cửa hàng đó         |
-| `POST /_sim/shops`        | `{"name", "places"?, "bankAccounts"?}` | Thêm cửa hàng, tối đa 10                                                          |
+| `GET /_sim/shops`         | `only`                                                                               | Các cửa hàng của bạn, cửa hàng đầu tiên đứng trước; có `only` thì chỉ cửa hàng đó         |
+| `POST /_sim/shops`        | `{"name", "places"?, "bankAccounts"?}` | Thêm cửa hàng: tối đa 10 cho cả bản cài, hoặc 6 cho mỗi người khi ai có cửa hàng nấy                                                          |
 | `PATCH /_sim/shops/<id>`  | như trên, trường nào cũng không bắt buộc                                             | Chỉ đổi trường được gửi. `bankAccounts` là cả danh sách                           |
 | `DELETE /_sim/shops/<id>` |                                                                                      | Xoá cửa hàng cùng dữ liệu và khoá (phải còn ít nhất một)                          |
 | `GET /_sim/pictures/<id>` |                                                                                      | Ảnh có id nằm ở `logo` hoặc `cover` (không cần token: ai có địa chỉ đều xem được; id là ngẫu nhiên)                                               |
@@ -123,7 +124,7 @@ curl -H "Authorization: Bearer $TOKEN" -X POST http://127.0.0.1:4901/_sim/sepay/
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4901/_sim/state/sepay
 ```
 
-Dữ liệu dùng chung: đừng chạy song song các bài kiểm thử trên cùng một hãng.
+Đừng chạy song song các bài kiểm thử trên cùng một cửa hàng ở cùng một hãng: hãy tạo [mỗi bài một cửa hàng](./end-to-end.md).
 
 ## Chặn gọi từ trình duyệt
 

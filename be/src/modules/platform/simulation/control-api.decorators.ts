@@ -15,12 +15,21 @@ export const ControlApi = (): DoorDecorator => applyDecorators(SetMetadata(CONTR
 /** Metadata key of `@KeyDoor`. */
 export const KEY_DOOR: unique symbol = Symbol("platform.simulation.key-door")
 
-/**
- * How a control door that an access key may use knows the shop it is asked about: `shop`, `only` (query),
- * `id` (path), `own` for a door that itself answers no other shop than the key's, `delivery` for the delivery in the
- * path, or `none` for a door that tells of no shop.
- */
-export type KeyDoorShop = "shop" | "only" | "id" | "own" | "delivery" | "none"
+/** Metadata key of `@PersonDoor`. */
+export const PERSON_DOOR: unique symbol = Symbol("platform.simulation.person-door")
 
-/** Opens a control door to access keys, for the shops the calling key made; a door without it does not exist for a key. */
-export const KeyDoor = (shop: KeyDoorShop): DoorDecorator => applyDecorators(SetMetadata(KEY_DOOR, shop))
+/**
+ * How a control door knows the shop it is asked about: `shop`, `only` (query), `id` (path), `body` (the `shop` of the
+ * body), `own` for a door that itself answers no other shop than the caller's, `delivery` for the delivery in the path,
+ * or `none` for a door that tells of no shop.
+ */
+export type ShopDoor = "shop" | "only" | "id" | "body" | "own" | "delivery" | "none"
+
+/** Opens a control door to people and to their access keys, each for their own shops. */
+export const KeyDoor = (shop: ShopDoor): DoorDecorator => applyDecorators(SetMetadata(KEY_DOOR, shop))
+
+/**
+ * Opens a control door to people, each for their own shops; it does not exist for an access key. A door with neither mark
+ * is the operators' alone.
+ */
+export const PersonDoor = (shop: ShopDoor): DoorDecorator => applyDecorators(SetMetadata(PERSON_DOOR, shop))

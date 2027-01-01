@@ -5,6 +5,7 @@ import type {
     SimulationProfile,
     SimulationVendorSummary,
     SimulationVendorView,
+    SimulationViewer,
 } from "@/modules/types"
 
 const mode = z.enum(["normal", "duplicate", "slow", "error", "expired"])
@@ -123,6 +124,14 @@ export const profile: z.ZodType<SimulationProfile> = z.object({
     email: z.string(),
     phone: z.string(),
     color: z.string(),
+    ownerId: z.string().optional(),
+})
+
+/** What the reader may do. */
+export const viewer: z.ZodType<SimulationViewer> = z.object({
+    id: z.string(),
+    isOperator: z.boolean(),
+    isShared: z.boolean(),
 })
 
 /** The simulated clock. */

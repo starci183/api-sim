@@ -1,12 +1,20 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
-import { simulationVendor, vendorRecord, withOneShop } from "@tests/fixtures/builders/simulation.builder"
+import {
+    OPERATOR,
+    simulationOptions,
+    simulationVendor,
+    vendorRecord,
+    withOneShop,
+} from "@tests/fixtures/builders/simulation.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
+import { ControlAccessService } from "./control-access.service"
 import { ControlWorldService } from "./control-world.service"
 import { SimulationErrorCode } from "./errors/simulation.error"
 import { ShopPicturesService } from "./shop-picture.service"
 import { SAMPLE_SHOP } from "./shop.policy"
 import { SimulatedClockService } from "./simulated-clock.service"
+import { SIMULATION_OPTIONS } from "./simulation.decorators"
 import { SimulationLogService } from "./simulation-log.service"
 import { SimulationStoreService } from "./simulation-store.service"
 import { VendorRegistryService } from "./vendor-registry.service"
@@ -26,6 +34,8 @@ const build = async () => {
     const moduleRef = await Test.createTestingModule({
         providers: [
             ControlWorldService,
+            ControlAccessService,
+            { provide: SIMULATION_OPTIONS, useValue: simulationOptions({}) },
             { provide: VendorRegistryService, useValue: registry },
             { provide: SimulationStoreService, useValue: store },
             { provide: ShopPicturesService, useValue: pictures },
@@ -42,7 +52,7 @@ describe("ControlWorldService", () => {
 
         await subject.load(twoShops())
 
-        const order = [pictures.keep, clock.drop, store.replace, log.clear, log.control, pictures.prune]
+        const order = [pictures.keep, clock.dropOthers, store.replace, log.clear, log.control, pictures.prune]
         const calls = order.map((double) => double.mock.invocationCallOrder[0] ?? 0)
         expect(calls).toEqual(calls.toSorted((one, two) => one - two))
         expect(pictures.keep).toHaveBeenCalledTimes(2)
@@ -64,7 +74,7 @@ describe("ControlWorldService", () => {
         await expect(subject.load({ ...twoShops(), shops: [] })).rejects.toMatchObject({
             code: SimulationErrorCode.InputInvalid,
         })
-        for (const double of [store.replace, pictures.keep, clock.drop, log.clear])
+        for (const double of [store.replace, pictures.keep, clock.dropOthers, log.clear])
             expect(double).not.toHaveBeenCalled()
     })
 
@@ -78,7 +88,7 @@ describe("ControlWorldService", () => {
     it("writes keys into a file only when they are asked for", async () => {
         const { subject } = await build()
 
-        expect(JSON.stringify(await subject.file())).not.toContain("key_example")
-        expect(JSON.stringify(await subject.file(true))).toContain("key_example")
+        expect(JSON.stringify(await subject.file(OPERATOR))).not.toContain("key_example")
+        expect(JSON.stringify(await subject.file(OPERATOR, true))).toContain("key_example")
     })
 })

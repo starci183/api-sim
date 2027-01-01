@@ -1,9 +1,10 @@
 import { Body, Controller, HttpCode, Post } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
-import { InjectCommandBus } from "@modules/platform/cqrs"
+import { CurrentPrincipal } from "@modules/domain/identity"
+import { InjectCommandBus, type Principal } from "@modules/platform/cqrs"
 import type { SimulationProfile } from "@modules/platform/simulation-vendor"
-import { ControlApi } from "@modules/platform/simulation"
+import { ControlApi, PersonDoor } from "@modules/platform/simulation"
 import { CreateProfileCommand } from "../../application/create-profile.command"
 import { ProfileRequest } from "./dto/profile.request"
 import { ErrorResponse } from "./dto/error.response"
@@ -19,10 +20,11 @@ export class CreateProfileController {
 
     /** Adds a profile. */
     @Post()
+    @PersonDoor("none")
     @HttpCode(200)
     @ApiOperation({ operationId: "control.createProfile" })
     @ApiOkResponse({ type: ProfileResponse })
-    createProfile(@Body() body: ProfileRequest): Promise<SimulationProfile> {
-        return this.commandBus.execute(new CreateProfileCommand({ request: { input: body } }))
+    createProfile(@Body() body: ProfileRequest, @CurrentPrincipal() principal: Principal): Promise<SimulationProfile> {
+        return this.commandBus.execute(new CreateProfileCommand({ request: { input: body, caller: principal } }))
     }
 }

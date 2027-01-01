@@ -1,7 +1,8 @@
 import { Controller, Get, Query } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
-import { InjectQueryBus } from "@modules/platform/cqrs"
+import { CurrentPrincipal } from "@modules/domain/identity"
+import { InjectQueryBus, type Principal } from "@modules/platform/cqrs"
 import { ControlApi, type ControlWorldService } from "@modules/platform/simulation"
 import { ReadWorldQuery } from "../../application/read-world.query"
 import { WorldFileRequest } from "./dto/world-query.request"
@@ -22,7 +23,7 @@ export class ReadWorldController {
     @Get()
     @ApiOperation({ operationId: "control.readWorld" })
     @ApiOkResponse({ type: WorldFileResponse })
-    readWorld(@Query() query: WorldFileRequest): Promise<WorldFile> {
-        return this.queryBus.execute(new ReadWorldQuery({ request: { hasKeys: query.keys } }))
+    readWorld(@Query() query: WorldFileRequest, @CurrentPrincipal() principal: Principal): Promise<WorldFile> {
+        return this.queryBus.execute(new ReadWorldQuery({ request: { hasKeys: query.keys, caller: principal } }))
     }
 }

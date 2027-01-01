@@ -1,5 +1,8 @@
 import type { SimulationVendor } from "@modules/platform/simulation-vendor"
 
+/** The account ids of the operators, or `everyone` for an installation whose shops everybody shares. */
+export type SimulationOperators = ReadonlyArray<string> | "everyone"
+
 /** Everything the engine is told at boot. */
 export interface SimulationOptions {
     /** The vendors this process serves. */
@@ -23,6 +26,8 @@ export interface SimulationOptions {
     readonly uiOrigin: string
     /** Extra hosts a webhook may go to. */
     readonly webhookHosts: ReadonlyArray<string>
+    /** Who may change what everybody has; none named leaves that to nobody. */
+    readonly operators: SimulationOperators
     /** The version the health call answers. */
     readonly version: string
     /** How long mode `slow` waits. */

@@ -61,10 +61,11 @@ export const sepayDress = (state: SepayState, shop: Shop): void => {
     state.transactions = state.transactions.filter(({ accountId }) => kept.has(accountId))
 }
 
-const sampleTransfers = (now: Date): Array<OldTransfer> =>
+/** The sample transfers; at the shop a person starts with, whose accounts have other ids, they go by their order. */
+const sampleTransfers = (now: Date, shop: Shop): Array<OldTransfer> =>
     SEPAY_SEED_TRANSFERS.map(({ accountId, agoMs, ...transfer }) => ({
         ...transfer,
-        key: accountId,
+        key: shop.id === SEPAY_SAMPLE_SHOP ? accountId : (shop.bankAccounts[Number(accountId) - 1]?.id ?? ""),
         at: new Date(now.getTime() - agoMs).toISOString(),
     }))
 
@@ -84,7 +85,7 @@ export const sepaySeed = (now: Date, { shop, part, content }: Opening): SepaySta
     const after = idsAfter(shop.id, part)
     const state: SepayState = { connection: part, idsAfter: after, accounts: [], transactions: [], recentCalls: [] }
     sepayDress(state, shop)
-    const transfers = content === "sample" ? sampleTransfers(now) : toldTransfers(shop.id, content.transactions)
+    const transfers = content === "sample" ? sampleTransfers(now, shop) : toldTransfers(shop.id, content.transactions)
     for (const { key, ...transfer } of transfers) {
         const account = state.accounts.find((candidate) => candidate.key === key)
         if (!account) continue

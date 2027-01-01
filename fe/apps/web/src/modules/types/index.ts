@@ -20,6 +20,7 @@ export type {
     SimulationModeChange,
     SimulationProfile,
     SimulationProfileDraft,
+    SimulationViewer,
     SimulationClock,
     SimulationClockMove,
     SimulationProblem,

@@ -111,6 +111,47 @@
       }
     }
   },
+  "person": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "mock": {
+      "GET /_sim/me": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "isOperator": false,
+        "isShared": false
+      },
+      "GET /_sim/profiles": [
+        {
+          "id": "p-an",
+          "name": "Nguyen Thi An",
+          "email": "an@example.test",
+          "phone": "84900000001",
+          "color": "teal"
+        },
+        {
+          "id": "p-binh",
+          "name": "Tran Van Binh",
+          "email": "binh@example.test",
+          "phone": "84900000002",
+          "color": "blue"
+        },
+        {
+          "id": "p-chi",
+          "name": "Le Minh Chi",
+          "email": "chi@example.test",
+          "phone": "84900000003",
+          "color": "violet",
+          "ownerId": "00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    }
+  },
   "first-visit": {},
   "alone": {
     "mock": {

@@ -2,7 +2,7 @@ import { Body, Controller, HttpCode, Post } from "@nestjs/common"
 import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi, type Done } from "@modules/platform/simulation"
+import { ControlApi, PersonDoor, type Done } from "@modules/platform/simulation"
 import { ResetDataCommand } from "../../application/reset-data.command"
 import { ControlResetRequest } from "./dto/reset.request"
 import { ErrorResponse } from "./dto/error.response"
@@ -18,6 +18,7 @@ export class ResetDataController {
 
     /** Returns one vendor, or everything, to the sample data. */
     @Post("reset")
+    @PersonDoor("body")
     @HttpCode(200)
     @ApiOperation({ operationId: "control.resetData" })
     @ApiOkResponse({ type: DoneResponse })

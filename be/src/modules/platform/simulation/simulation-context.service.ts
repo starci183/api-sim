@@ -48,7 +48,7 @@ export class SimulationContextsService {
                 return store.vendor(vendorId, connection).settings
             },
             get profiles() {
-                return store.profiles()
+                return store.peopleOf(shopId)
             },
             now: () => clock.now(),
             realNow: () => clock.realNow(),
@@ -98,7 +98,8 @@ export class SimulationContextsService {
     /** A page the vendor sends a person to; it names the shop, so that it shows the one the app belongs to. */
     private screenUrl(path: string, shopId: string): string {
         const url = new URL(path, this.options.uiOrigin)
-        if (this.store.shops()[0]?.id !== shopId) url.searchParams.set("shop", shopId)
+        const first = this.store.shops()[0]
+        if (first?.id !== shopId || first.ownerId !== undefined) url.searchParams.set("shop", shopId)
         return url.toString()
     }
 }

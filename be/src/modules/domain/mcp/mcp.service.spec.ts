@@ -5,6 +5,8 @@ import { MCP_INSTRUCTIONS } from "./mcp.policy"
 import { McpService } from "./mcp.service"
 import { McpToolsService } from "./mcp-tools.service"
 
+const KEY = { id: "person", accessKeyId: "key-1" }
+
 const build = async () => {
     const client = mock<McpServerClient>()
     const tools = mock<McpToolsService>()
@@ -23,7 +25,7 @@ describe("McpService.serve", () => {
     it("answers the request as the server api-sim, with its tools in the caller's language", async () => {
         const { service, client, tools } = await build()
         const response = { status: jest.fn(), setHeader: jest.fn(), send: jest.fn() }
-        const request = { method: "POST", headers: {}, body: {}, keyId: "key-1", language: "en", response }
+        const request = { method: "POST", headers: {}, body: {}, caller: KEY, language: "en", response }
 
         await service.serve(request)
 
@@ -35,6 +37,6 @@ describe("McpService.serve", () => {
             tools: [],
         })
         expect(call).toBe(request)
-        expect(tools.tools.mock.calls).toEqual([["en", "key-1"]])
+        expect(tools.tools.mock.calls).toEqual([["en", KEY]])
     })
 })

@@ -25,7 +25,7 @@ const freshDataDir = (w: WorldWiring, app: string): string =>
     mkdtempSync(join(w.directory(`simulator-${app}`), "boot-"))
 
 /** The settings of one api over the services of the run; a spec that boots no app gives the place its address would have. */
-const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptions => {
+const optionsOf = (w: WorldWiring, app: string, signupAllowed: string, operators = "everyone"): ApiOptions => {
     const { url, port } = w.apps[app] ?? { url: `http://${app}.e2e.test`, port: 0 }
     return readApiEnv(
         new EnvSource({
@@ -45,15 +45,18 @@ const optionsOf = (w: WorldWiring, app: string, signupAllowed: string): ApiOptio
             STORAGE_ACCESS_KEY_ID: w.minio.accessKey,
             STORAGE_SECRET_ACCESS_KEY: w.minio.secretKey,
             SIM_VENDOR_BASE_PORT: "0",
+            SIM_OPERATORS: operators,
             SIM_DATA_DIR: freshDataDir(w, app),
         }),
     )
 }
 
-/** The api as it runs by default: anybody may sign up. */
+/** The api of a shared installation: anybody may sign up, and everybody has the same shops. */
 export const apiOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "api", "")
 /** A second copy of the api on the same Redis and database, as a second replica runs. */
 export const replicaOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "replica", "")
+/** The api as the public server runs it: each person has shops of their own. */
+export const personalOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "personal", "", "")
 /** The api whose sign-up is kept to a list. */
 export const invitedOptions = (w: WorldWiring): ApiOptions => optionsOf(w, "invited", INVITED)
 

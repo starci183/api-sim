@@ -55,8 +55,14 @@ export class ShopResponse {
     @ApiProperty() readonly id!: string
     /** What the simulator calls it. */
     @ApiProperty() readonly name!: string
+    /** The account it belongs to; absent for one that is everybody's or the operators'. */
+    @ApiPropertyOptional() readonly ownerId?: string
     /** The access key that made it; absent for a shop a signed-in person made. */
     @ApiPropertyOptional() readonly madeByKey?: string
+    /** True for the shop a person starts with, which opens with sample data. */
+    @ApiPropertyOptional() readonly isSample?: boolean
+    /** True once anything was done at the shop a person starts with. */
+    @ApiPropertyOptional() readonly isUsed?: boolean
     /** Its accounts at the vendors, by vendor id. */
     @ApiProperty({
         type: "object",

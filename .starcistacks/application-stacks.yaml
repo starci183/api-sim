@@ -210,6 +210,7 @@ environments:
             AUTH_JWT_ISSUER: "http://localhost:${port.api}"
             AUTH_WEB_ORIGIN: "http://localhost:${port.web}"
             SIM_UI_ORIGIN: "http://localhost:${port.web}"
+            SIM_OPERATORS: everyone
             AUTH_JWT_AUDIENCE: api-sim
             AUTH_JWT_KEY_ID: dev-1
             STORAGE_ENDPOINT: "http://127.0.0.1:${port.storage}"
@@ -535,7 +536,7 @@ heavyMemoryMiB:
         3412b7ac9f2f: 1229
         445475d766e7: 1229
         476b68ae6c4e: 344
-        65d8591b53bd: 1229
+        65d8591b53bd: 1004
         7ac31b85cade: 1556
         7ebcc24feb11: 527
         8f85e7cbde79: 1229
@@ -548,9 +549,9 @@ heavyMemoryMiB:
         cef1734c4e41: 1506
         d25936ce373b: 1315
         fc28113320c6: 1229
-        1bce4664959e: 3172
+        1bce4664959e: 3909
         753f5efb236d: 1229
-        7f5ed7c49475: 1305
+        7f5ed7c49475: 970
         b81c2f0adc58: 1229
   build:
     docs/guide:
@@ -610,7 +611,7 @@ heavyMemoryMiB:
       cache: 641
       no-cache: 588
     root:
-      no-cache: 513
+      no-cache: 667
     fe/apps/web/src:
       no-cache: 1229
   install:

@@ -9,6 +9,7 @@ import {
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { ZALO_VENDOR } from "./zalo-vendor.policy"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 const SUBJECT: unique symbol = Symbol("zalo.shop.policy")
 
@@ -150,7 +151,7 @@ describe("a shop at Zalo and a world file", () => {
         const auth = await connect(sim)
         const account = await read(sim, "/v2.0/oa/getoa", auth)
         const logo = await sim.call("GET", new URL(text(account.json, "data", "avatar")).pathname)
-        const again = await world.file()
+        const again = await world.file(OPERATOR)
 
         expect(account.json).toMatchObject({ data: { num_follower: 40, description: "ALPHA description" } })
         expect(logo.headers["content-type"]).toBe("image/png")

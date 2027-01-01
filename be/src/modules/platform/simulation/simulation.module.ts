@@ -1,4 +1,5 @@
 import { Module, type DynamicModule, type Provider } from "@nestjs/common"
+import { ControlAccessService } from "./control-access.service"
 import { ControlActionService } from "./control-action.service"
 import { ControlProfileService } from "./control-profile.service"
 import { ControlSetupService } from "./control-setup.service"
@@ -6,6 +7,7 @@ import { ControlShopService } from "./control-shop.service"
 import { ControlViewService } from "./control-view.service"
 import { ControlWorldService } from "./control-world.service"
 import {
+    CONTROL_ACCESS,
     CONTROL_ACTION,
     CONTROL_PROFILE,
     CONTROL_SETUP,
@@ -38,6 +40,7 @@ import { WebhookSenderService } from "./webhook-sender.service"
 
 /** The tokens the control services are injected by, each an alias of its class. */
 const CONTROL_ALIASES: Array<Provider> = [
+    { provide: CONTROL_ACCESS, useExisting: ControlAccessService },
     { provide: CONTROL_ACTION, useExisting: ControlActionService },
     { provide: CONTROL_PROFILE, useExisting: ControlProfileService },
     { provide: CONTROL_SETUP, useExisting: ControlSetupService },
@@ -47,6 +50,7 @@ const CONTROL_ALIASES: Array<Provider> = [
 ]
 
 const PUBLIC = [
+    ControlAccessService,
     ControlActionService,
     ControlProfileService,
     ControlSetupService,
@@ -95,6 +99,7 @@ export class SimulationModule extends ConfigurableModuleClass {
             providers: [...(base.providers ?? []), ...SIMULATION_SERVICES, VendorListenersProbeService],
             exports: [
                 ...PUBLIC,
+                CONTROL_ACCESS,
                 CONTROL_ACTION,
                 CONTROL_PROFILE,
                 CONTROL_SETUP,

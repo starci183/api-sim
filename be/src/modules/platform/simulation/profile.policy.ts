@@ -18,6 +18,9 @@ const LOCAL_PART = /^[a-z0-9][a-z0-9._+-]{0,39}$/
 const PHONE = /^84\d{8,10}$/
 const NAME_MAX = 60
 
+/** The most people of one account, where each person has their own. */
+export const PROFILES_PER_PERSON_MAX = 20
+
 /** The people every fresh simulator starts with; all invented. */
 export const SEED_PROFILES: ReadonlyArray<SimulationProfile> = [
     { id: "p-an", name: SEED_NAMES["p-an"], email: "an@example.test", phone: "84900000001", color: "teal" },
@@ -65,9 +68,9 @@ const colorOf = (value: string): string => {
     return value
 }
 
-/** The profile after `input`: a given field is checked and replaced, a missing one stays. */
+/** The profile after `input`: a given field is checked and replaced, a missing one stays, and so does whose it is. */
 export const withInput = (current: SimulationProfile, input: ProfileInput): SimulationProfile => ({
-    id: current.id,
+    ...current,
     name: input.name === undefined ? current.name : nameOf(input.name),
     email: input.email === undefined ? current.email : emailOf(input.email),
     phone: input.phone === undefined ? current.phone : phoneOf(input.phone),

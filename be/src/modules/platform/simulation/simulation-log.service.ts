@@ -4,6 +4,7 @@ import { InjectIds, type Ids } from "@modules/platform/ids"
 import { InjectSimActivity, type SimActivityService } from "@modules/platform/sim-activity"
 import { lineFrames } from "./activity-frame.policy"
 import { isFailedLine, targetSearchOf } from "./log-filter.policy"
+import { shopOfConnection } from "./connection.policy"
 import { findSecrets, hideHeaders, hideText, maskHeaders, maskText } from "./masking.policy"
 import type { SimulationHeaders } from "@modules/platform/simulation-vendor"
 import type { SimulationLogEntry } from "./simulation-view.contracts"
@@ -15,6 +16,10 @@ const CAPACITY = 2000
 const BODY_LIMIT = 20_000
 const REMEMBERED = 500
 const DEFAULT_LIMIT = 100
+/** Under which the secrets of calls that fit no shop are remembered; no account has this id. */
+const NOBODYS = "nobody"
+/** The target of the line of a new shop, which says nothing of its use. */
+const SHOPS_DOOR = "/_sim/shops"
 const TEXT_TYPE = /json|text|urlencoded|xml|javascript|multipart|^$/i
 
 /** A line before it is numbered and masked; bodies are still bytes. */
@@ -68,6 +73,28 @@ const textOf = (body: string | Buffer, headers: SimulationHeaders): string => {
     return TEXT_TYPE.test(headers["content-type"] ?? "") ? body.toString("utf8") : `[${body.length} bytes]`
 }
 
+/** The shops whose secrets are masked together. */
+interface Kin {
+    /** The person they belong to; empty for those that are no person's. */
+    readonly owner: string
+    /** True for a line that is of no shop, or of one that is gone. */
+    readonly isNobodys: boolean
+    /** Their ids. */
+    readonly shops: ReadonlySet<string>
+}
+
+/** Adds these to what is remembered under a key, the newest staying, and answers all of it. */
+const remember = (memory: Map<string, Set<string>>, key: string, values: ReadonlyArray<string>): Array<string> => {
+    const known = memory.get(key) ?? new Set<string>()
+    for (const value of values) {
+        known.delete(value)
+        known.add(value)
+    }
+    for (const old of [...known].slice(0, Math.max(0, known.size - REMEMBERED))) known.delete(old)
+    if (known.size > 0) memory.set(key, known)
+    return [...known]
+}
+
 @Injectable()
 /** The last lines of what happened. Every secret is masked here, so no caller can forget to. */
 export class SimulationLogService {
@@ -75,9 +102,10 @@ export class SimulationLogService {
     private lines: Array<KeptLine> = []
     /** How many lines each shop has had. */
     private readonly counts = new Map<string, number>()
-    private readonly seen = new Set<string>()
-    /** The secrets people typed in, those of before among them: an app may still send an old one. */
-    private readonly hidden = new Set<string>()
+    /** The secrets of earlier exchanges, by whose shops they stood in. */
+    private readonly seen = new Map<string, Set<string>>()
+    /** The secrets people typed in by whose shops have them, those of before among them: an app may still send an old one. */
+    private readonly hidden = new Map<string, Set<string>>()
     private sequence = 0
 
     constructor(
@@ -92,7 +120,8 @@ export class SimulationLogService {
 
     /** Adds one line and tells those who follow the simulator. */
     add(draft: LogDraft): void {
-        const hidden = this.hiddenNow()
+        const kin = this.kinOf(draft.shop)
+        const hidden = this.hiddenNow(kin)
         const requestBody = hideText(textOf(draft.requestBody, draft.requestHeaders), hidden)
         const responseBody = hideText(textOf(draft.responseBody, draft.responseHeaders), hidden)
         const requestHeaders = hideHeaders(draft.requestHeaders, hidden)
@@ -100,6 +129,7 @@ export class SimulationLogService {
         const target = hideText(draft.target, hidden)
         const signedText = draft.signedText === null ? null : hideText(draft.signedText, hidden)
         const secrets = this.secretsOf(
+            kin,
             [requestHeaders, responseHeaders],
             [target, requestBody, responseBody, signedText ?? ""],
         )
@@ -121,8 +151,20 @@ export class SimulationLogService {
             ...(draft.note === undefined ? {} : { note: clean(hideText(draft.note, hidden)) }),
         }
         this.lines.push({ line, inShop })
-        if (this.lines.length > CAPACITY) this.lines.shift()
-        for (const frame of lineFrames(line)) this.activity.publish(frame)
+        if (this.lines.length > CAPACITY) this.dropOldest()
+        if (draft.target !== SHOPS_DOOR) this.store.markUsed(draft.shop)
+        // A control target is the simulator's own path: read unmasked, for a short secret may stand in any word of it.
+        const told = draft.kind === "control" ? { ...line, target: draft.target } : line
+        for (const frame of lineFrames(told)) this.activity.publish(frame)
+    }
+
+    /** Drops the oldest line of the shop that has the most, so one busy shop does not push out what the others read. */
+    private dropOldest(): void {
+        const kept = new Map<string, number>()
+        for (const { line } of this.lines) kept.set(line.shop, (kept.get(line.shop) ?? 0) + 1)
+        const most = Math.max(...kept.values())
+        const index = this.lines.findIndex(({ line }) => kept.get(line.shop) === most)
+        this.lines.splice(index, 1)
     }
 
     /** Adds the line of one change made through the control API or a screen; `shop` is empty for one that concerns all. */
@@ -146,18 +188,26 @@ export class SimulationLogService {
         })
     }
 
-    /** Drops the lines of one vendor, of one shop, of both together, or every line. The sequences go on, so a reader's `after` still holds. */
+    /**
+     * Drops the lines of one vendor, of one shop, of both together, or every line but those of persons' own shops. The
+     * sequences go on, so a reader's `after` still holds.
+     */
     clear({ vendor, shop }: ResetChoice = {}): void {
+        const isAll = vendor === undefined && shop === undefined
+        const own = new Set(isAll ? this.store.personalShops().map(({ id }) => id) : [])
         this.lines = this.lines.filter(
             ({ line }) =>
-                (vendor !== undefined && line.vendor !== vendor) || (shop !== undefined && line.shop !== shop),
+                own.has(line.shop) ||
+                (vendor !== undefined && line.vendor !== vendor) ||
+                (shop !== undefined && line.shop !== shop),
         )
     }
 
-    /** A text with every known secret masked, for what is shown outside the log. */
-    mask(text: string): string {
-        const bare = hideText(text, this.hiddenNow())
-        return maskText(bare, this.secretsOf([], [bare]))
+    /** A text of one shop with its known secrets masked, for what is shown outside the log. */
+    mask(text: string, shop: string): string {
+        const kin = this.kinOf(shop)
+        const bare = hideText(text, this.hiddenNow(kin))
+        return maskText(bare, this.secretsOf(kin, [], [bare]))
     }
 
     /** The lines a reader asks for. One who asks for a shop gets the numbers of that shop's lines alone, without gaps that tell of others. */
@@ -185,26 +235,42 @@ export class SimulationLogService {
         return { run: this.run, entries, last: cut ? (entries.at(-1)?.sequence ?? end) : end }
     }
 
-    /** The secrets of the accounts of every shop, now and before. */
-    private hiddenNow(): Array<string> {
-        for (const secret of this.store.secretValues()) this.hidden.add(secret)
-        return [...this.hidden]
+    /**
+     * The shops whose secrets are masked in a line: those of one person, or those that are no person's. A line never gets
+     * those of another person, for it would change by what they typed and tell what they have.
+     */
+    private kinOf(shop: string): Kin {
+        const shops = this.store.shops()
+        const found = shops.find(({ id }) => id === shop)
+        const ownerId = found?.ownerId
+        const ids = shops.filter((each) => each.ownerId === ownerId).map(({ id }) => id)
+        return { owner: ownerId ?? "", isNobodys: found === undefined, shops: new Set(ids) }
     }
 
-    /** The secrets of the settings of every shop at every vendor, those of this exchange, and those seen before. */
-    private secretsOf(headers: ReadonlyArray<SimulationHeaders>, texts: ReadonlyArray<string>): Array<string> {
+    /** The secrets of the accounts of these shops, now and before. */
+    private hiddenNow({ owner, shops }: Kin): Array<string> {
+        return remember(this.hidden, owner, this.store.secretValues([...shops]))
+    }
+
+    /** The secrets of the settings of these shops at every vendor, those of this exchange, and those seen before. */
+    private secretsOf(
+        { owner, isNobodys, shops }: Kin,
+        headers: ReadonlyArray<SimulationHeaders>,
+        texts: ReadonlyArray<string>,
+    ): Array<string> {
         const vendors = this.registry.all()
         const everything = [...texts, ...headers.flatMap((list) => Object.values(list))]
         const unnamed = vendors.flatMap((vendor) => everything.flatMap((text) => vendor.secretsIn?.(text) ?? []))
-        for (const secret of [...findSecrets(headers, texts), ...unnamed]) this.seen.add(secret)
-        for (const old of [...this.seen].slice(0, Math.max(0, this.seen.size - REMEMBERED))) this.seen.delete(old)
+        // A call that fits no shop may come from anybody, so what it holds is remembered for such calls alone.
+        const seen = remember(this.seen, isNobodys ? NOBODYS : owner, [...findSecrets(headers, texts), ...unnamed])
         const configured = vendors.flatMap((vendor) => {
             const secrets = vendor.settings.filter((field) => field.kind === "secret")
-            return this.store.connections(vendor.id).flatMap((key) => {
+            const keys = this.store.connections(vendor.id).filter((key) => shops.has(shopOfConnection(key)))
+            return keys.flatMap((key) => {
                 const { values } = this.store.vendor(vendor.id, key).settings
                 return secrets.map((field) => values[field.key] ?? "")
             })
         })
-        return [...this.seen, ...configured]
+        return [...seen, ...configured]
     }
 }

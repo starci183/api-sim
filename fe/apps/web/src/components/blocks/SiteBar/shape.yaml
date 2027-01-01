@@ -74,7 +74,8 @@ views:
         title: Expanded
         has: [shops, commands]
         leads: shops
-        covers: [One store only, The link was just copied]
+        covers:
+          [One store only, The link was just copied, "A person who is no operator: no load from file and no download"]
     considered: []
   site-account-menu:
     kind: overlay

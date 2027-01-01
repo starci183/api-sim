@@ -24,6 +24,7 @@ export {
     useGetSimProfilesSwr,
     useGetSimVendorViewSwr,
     useGetSimVendorsSwr,
+    useGetSimViewerSwr,
     useGetSimViewsSwr,
     usePatchSimProfileSwr,
     usePostMcpKeySwr,

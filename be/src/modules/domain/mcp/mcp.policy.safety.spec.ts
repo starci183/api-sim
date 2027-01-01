@@ -1,7 +1,13 @@
 import { Test } from "@nestjs/testing"
 import { startModule, stopSimulations } from "@tests/fixtures/builders/simulation-harness.builder"
 import { MCP_VENDORS, mcpClient, mcpProviders } from "@tests/fixtures/builders/mcp.builder"
-import { SECRET_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
+import {
+    AN,
+    OPERATOR,
+    SECRET_ACCOUNT,
+    simulationOptions,
+    simulationVendor,
+} from "@tests/fixtures/builders/simulation.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import {
     ControlActionService,
@@ -9,6 +15,7 @@ import {
     ControlShopService,
     ControlViewService,
     ControlWorldService,
+    SIMULATION_OPTIONS,
     WebhookSenderService,
 } from "@modules/platform/simulation"
 
@@ -73,7 +80,7 @@ const build = async () => {
             own.filter((account) => account !== "").map((account) => view.vendor(id, { shop, account })),
         )
         return JSON.stringify([
-            await shops.list(shop),
+            await shops.list(OPERATOR, shop),
             await view.vendors(shop),
             await view.lines({ shop, limit: 2000 }),
             states,
@@ -111,7 +118,7 @@ describe("a shop somebody made by hand", () => {
         const moduleRef = await Test.createTestingModule({ providers: mcpProviders() }).compile()
         await startModule(moduleRef)
         const view = moduleRef.get(ControlViewService)
-        const { id: shop } = await moduleRef.get(ControlShopService).create({ name: "Quan Thu Hai" })
+        const { id: shop } = await moduleRef.get(ControlShopService).create({ name: "Quan Thu Hai" }, OPERATOR)
 
         const sample = await view.vendor(id)
         const made = await view.vendor(id, { shop })
@@ -119,6 +126,25 @@ describe("a shop somebody made by hand", () => {
         const copied = wordsIn(made.state).filter((text) => wordsIn(sample.state).includes(text))
         expect(wordsIn(sample.state)).not.toEqual([])
         expect(copied).toHaveLength(EQUIPMENT[id] ?? 0)
+    })
+})
+
+describe("the shop a person starts with", () => {
+    it.each(MCP_VENDORS.map(({ id }) => id))("opens at %s with what the built-in shop has", async (id) => {
+        const alone = simulationOptions({ vendors: [...MCP_VENDORS], operators: [] })
+        const moduleRef = await Test.createTestingModule({
+            providers: [...mcpProviders(), { provide: SIMULATION_OPTIONS, useValue: alone }],
+        }).compile()
+        await startModule(moduleRef)
+        const view = moduleRef.get(ControlViewService)
+        const [started] = await moduleRef.get(ControlShopService).list(AN)
+
+        const sample = await view.vendor(id)
+        const own = await view.vendor(id, { shop: started?.id })
+
+        expect(started?.id).not.toBe(sample.shop)
+        expect(JSON.stringify(own.state).length).toBeGreaterThan(JSON.stringify(sample.state).length / 2)
+        expect(wordsIn(own.state).length).toBeGreaterThanOrEqual(wordsIn(sample.state).length / 2)
     })
 })
 

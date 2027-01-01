@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl"
 import type { ReactElement } from "react"
-import { useIsVendorDown, useVendorTime, useVendorView } from "@/hooks/sim"
+import { useIsVendorDown, useVendorTime, useVendorView, useViewerRights } from "@/hooks/sim"
 import { VENDORS, type VendorId } from "@/modules/config"
 import { VendorControlsBase } from "./component"
 
@@ -20,6 +20,7 @@ export const VendorControls = (props: VendorControlsProps): ReactElement | null 
     const isDown = useIsVendorDown(props.vendor)
     const { view } = useVendorView(props.vendor)
     const time = useVendorTime(props.vendor)
+    const { isOperator } = useViewerRights()
     const vendor = VENDORS[props.vendor].name
     const isFast = time.speed === "fast"
     const now = time.now === undefined ? undefined : new Date(time.now)
@@ -38,7 +39,7 @@ export const VendorControls = (props: VendorControlsProps): ReactElement | null 
                             : t("summary", { time: minutes, speed: t(isFast ? "summaryFast" : "summaryReal") }),
                     speed: t("speed"),
                     time: exact === undefined ? t("unread") : t("time", { time: exact }),
-                    timeHint: t("timeHint"),
+                    timeHint: t(isOperator ? "timeHint" : "timeHintFixed"),
                     forwardHour: t("hour"),
                     forwardDay: t("day"),
                     customHours: t("hours"),
@@ -59,6 +60,7 @@ export const VendorControls = (props: VendorControlsProps): ReactElement | null 
                 hours: time.hours,
                 isPending: time.isPending,
                 isListed: props.isListed === true,
+                canMoveClock: isOperator,
             }}
             on={{
                 speed: (value) => time.setSpeed(value === "fast" ? "fast" : "real"),

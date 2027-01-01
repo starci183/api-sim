@@ -43,6 +43,8 @@ export interface VendorControlsView {
     readonly hours: string
     readonly isPending: boolean
     readonly isListed: boolean
+    /** Only an operator moves the clock, for it is one for every shop. */
+    readonly canMoveClock: boolean
 }
 
 /** What the block reports. */
@@ -62,14 +64,18 @@ export type VendorControlsBaseProps = {
     readonly on: VendorControlsActions
 }
 
+const Time = ({ props }: VendorControlsBaseProps): ReactElement => (
+    <Stack gap="identity">
+        <Text>{props.words.time}</Text>
+        <Text role="caption" tone="muted">
+            {props.words.timeHint}
+        </Text>
+    </Stack>
+)
+
 const Clock = ({ props, on }: VendorControlsBaseProps): ReactElement => (
     <Stack gap="row">
-        <Stack gap="identity">
-            <Text>{props.words.time}</Text>
-            <Text role="caption" tone="muted">
-                {props.words.timeHint}
-            </Text>
-        </Stack>
+        <Time props={props} on={on} />
         <Cluster gap="inline">
             <Button variant="border" isDisabled={props.isPending} onPress={on.forwardHour}>
                 {props.words.forwardHour}
@@ -110,7 +116,7 @@ const Open = ({ props, on }: VendorControlsBaseProps): ReactElement => (
             value={props.speed}
             onValueChange={on.speed}
         />
-        <Clock props={props} on={on} />
+        {props.canMoveClock ? <Clock props={props} on={on} /> : <Time props={props} on={on} />}
         <Stack gap="inline" align="start">
             <AlertDialog
                 title={props.words.resetTitle}

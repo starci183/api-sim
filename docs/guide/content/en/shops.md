@@ -1,6 +1,6 @@
 # Shops
 
-One api-sim can hold up to 10 invented shops side by side. It starts with one, `tiem-mau` ("Tiệm Mẫu"); if you never add another, nothing changes for you.
+One api-sim can hold up to 10 invented shops side by side. It starts with one, `tiem-mau` ("Tiệm Mẫu"); if you never add another, nothing changes for you. That is an installation all its accounts share, as the one on your machine. On the [public server](./server.md#who-sees-what) each person has up to 6 shops that nobody else sees.
 
 ## Each shop is a customer of its own
 

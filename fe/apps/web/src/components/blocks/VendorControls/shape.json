@@ -29,6 +29,29 @@
       }
     ]
   },
+  "person": {
+    "storage": {
+      "api-sim.profile": {
+        "state": {
+          "profileId": "p-an"
+        },
+        "version": 0
+      }
+    },
+    "actions": [
+      {
+        "eval": "[...document.querySelectorAll('main button[aria-expanded]')].filter((b) => !b.getAttribute('aria-haspopup')).at(-1).click()",
+        "settle": 1000
+      }
+    ],
+    "mock": {
+      "GET /_sim/me": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "isOperator": false,
+        "isShared": false
+      }
+    }
+  },
   "hours-wrong": {
     "storage": {
       "api-sim.profile": {

@@ -1,5 +1,6 @@
 import type { EnvSource } from "@modules/platform/config"
 import { hostList, listenAddress, LOOPBACK_ADDRESS } from "./listen.policy"
+import { operatorsOf } from "./operators.policy"
 import type { SimulationOptions } from "./simulation.options"
 
 const DEFAULT_VENDOR_BASE_PORT = 4911
@@ -21,6 +22,7 @@ export const parseSimulationConfig = (env: EnvSource, defaultDataDir: string): S
         vendorBasePort: env.int("SIM_VENDOR_BASE_PORT", DEFAULT_VENDOR_BASE_PORT),
         dataDir: env.optional("SIM_DATA_DIR") ?? defaultDataDir,
         uiOrigin: env.optional("SIM_UI_ORIGIN") ?? DEFAULT_UI_ORIGIN,
+        operators: operatorsOf(env.optional("SIM_OPERATORS")),
         webhookHosts: hostList(env.optional("SIM_WEBHOOK_HOSTS")),
         slowDelayMs: SLOW_DELAY_MS,
         saveDelayMs: SAVE_DELAY_MS,

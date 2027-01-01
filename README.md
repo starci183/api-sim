@@ -34,6 +34,8 @@ The control API needs an account, except `GET /_sim/health`. A test program sign
 
 `AUTH_SIGNUP_ALLOWED` says who may sign up: unset, anyone; `none`, nobody; or a comma-separated list of addresses. Google and GitHub sign-in follow it: with a list they let in only its addresses, with `none` they are off.
 
+`SIM_OPERATORS` says who may change what everybody has, the clock or a whole world file: account ids with commas between them. Unset, each person has shops of their own and nobody is an operator; the local stacks set `everyone`, so all accounts share one set of shops.
+
 A webhook to an application on your computer goes to `host.docker.internal`. The secrets are generated at the first start into Docker volumes; git holds none.
 
 ## Stack

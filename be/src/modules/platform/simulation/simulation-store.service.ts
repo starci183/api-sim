@@ -127,9 +127,11 @@ export class SimulationStoreService implements OnApplicationShutdown {
         return this.document.shops
     }
 
-    /** One shop, the first when none is named; one that does not exist is refused. */
+    /** One shop, the first that is no person's when none is named; one that does not exist is refused. */
     shop(id?: string): SimulationShop {
-        const shop = id === undefined ? this.document.shops[0] : this.document.shops.find((each) => each.id === id)
+        const shop = this.document.shops.find((each) =>
+            id === undefined ? each.ownerId === undefined : each.id === id,
+        )
         if (!shop) throw notFound(`No shop "${id ?? ""}".`)
         return shop
     }
@@ -145,9 +147,9 @@ export class SimulationStoreService implements OnApplicationShutdown {
         return this.document.secrets[shopId] ?? {}
     }
 
-    /** Every secret of every shop, for the log to hide. */
-    secretValues(): Array<string> {
-        return secretValues(this.document.secrets)
+    /** Every secret of these shops, for the log to hide. */
+    secretValues(shopIds: ReadonlyArray<string>): Array<string> {
+        return shopIds.flatMap((id) => secretValues(this.secretsOf(id)))
     }
 
     /** Keeps the secrets given for one shop; an empty one is taken away. */
@@ -159,6 +161,27 @@ export class SimulationStoreService implements OnApplicationShutdown {
     /** The people, changed in place. */
     profiles(): StoreDocument["profiles"] {
         return this.document.profiles
+    }
+
+    /** Who may come to a shop: everybody's people, and those of the account the shop belongs to. */
+    peopleOf(shopId: string): ReadonlyArray<SimulationProfile> {
+        const { ownerId } = this.shop(shopId)
+        return this.document.profiles.filter(
+            (each) => each.ownerId === undefined || each.ownerId === ownerId || this.isShared(),
+        )
+    }
+
+    /** The shops of persons, where each has their own: what changes everything else leaves them as they are. */
+    personalShops(): ReadonlyArray<SimulationShop> {
+        return this.isShared() ? [] : this.document.shops.filter(({ ownerId }) => ownerId !== undefined)
+    }
+
+    /** Marks the shop a person starts with as used, so it is not closed to make room. */
+    markUsed(shopId: string): void {
+        const { shops } = this.document
+        const index = shops.findIndex(({ id, isSample, isUsed }) => id === shopId && isSample === true && !isUsed)
+        const shop = shops[index]
+        if (shop !== undefined) shops.splice(index, 1, { ...shop, isUsed: true })
     }
 
     /** The world a reset returns to, or null for the built-in sample. */
@@ -183,7 +206,11 @@ export class SimulationStoreService implements OnApplicationShutdown {
         const { vendor, shop } = choice
         const { world, shops } = this.document
         if (vendor === undefined && shop === undefined) {
-            this.replace(world ? this.storedWorld(world) : { profiles: [...SEED_PROFILES], shops, world: null })
+            const own = new Set(this.personalShops())
+            const everybodys = shops.filter((each) => !own.has(each))
+            this.replace(
+                world ? this.storedWorld(world) : { profiles: [...SEED_PROFILES], shops: everybodys, world: null },
+            )
             return
         }
         const id = this.shop(shop).id
@@ -192,9 +219,12 @@ export class SimulationStoreService implements OnApplicationShutdown {
         this.touch()
     }
 
-    /** Puts another world in place of this one, whole. A shop that keeps its id keeps its keys, tokens and secrets. */
+    /**
+     * Puts another world in place of this one. A shop that keeps its id keeps its owner, keys, tokens and secrets; the shops
+     * and people of persons, where each has their own, stay as they are.
+     */
     replace(world: StoredWorld, given: GivenSettings = {}, givenSecrets: StoredSecrets = {}): void {
-        const shops = world.shops.map((shop) => withPlaces(this.registry.all(), shop))
+        const shops = world.shops.map((shop) => this.keptOwner(withPlaces(this.registry.all(), shop)))
         // Everything is made before anything is put in place, so a vendor that cannot open a shop changes nothing.
         const vendors = Object.fromEntries(
             this.registry.all().map((vendor) => {
@@ -213,8 +243,16 @@ export class SimulationStoreService implements OnApplicationShutdown {
                 return [vendor.id, Object.fromEntries(fresh)]
             }),
         )
-        const secrets = keptSecrets(shops, this.document.secrets, givenSecrets)
-        Object.assign(this.document, { ...world, shops, vendors, secrets })
+        const own = this.personalShops()
+        const isOwn = (key: string): boolean => own.some(({ id }) => id === shopOfConnection(key))
+        for (const [id, connections] of Object.entries(vendors))
+            for (const [key, record] of Object.entries(this.document.vendors[id] ?? {}))
+                if (isOwn(key)) connections[key] = record
+        const people = this.isShared() ? [] : this.document.profiles.filter(({ ownerId }) => ownerId !== undefined)
+        const all = [...shops, ...own]
+        const secrets = keptSecrets(all, this.document.secrets, givenSecrets)
+        const profiles = [...world.profiles, ...people]
+        Object.assign(this.document, { ...world, profiles, shops: all, vendors, secrets })
         this.touch()
     }
 
@@ -252,11 +290,25 @@ export class SimulationStoreService implements OnApplicationShutdown {
         await this.flush()
     }
 
+    private isShared(): boolean {
+        return this.options.operators === "everyone"
+    }
+
+    /** The shop with the marks of the one that has its id now: a file says nothing of whose a shop is. */
+    private keptOwner(shop: SimulationShop): SimulationShop {
+        const old = this.document.shops.find(({ id }) => id === shop.id)
+        return {
+            ...shop,
+            ...(old?.ownerId === undefined ? {} : { ownerId: old.ownerId }),
+            ...(old?.madeByKey === undefined ? {} : { madeByKey: old.madeByKey }),
+        }
+    }
+
     private connectionsOf(vendor: SimulationVendor, shop: SimulationShop): Array<string> {
         return partsOf(vendor, shop).map((part) => connectionId(shop.id, part))
     }
 
-    /** What a connection opens with: what the loaded file tells, the sample at the built-in shop, else nothing yet. */
+    /** What a connection opens with: what the loaded file tells, the sample at the built-in shop and at the one a person starts with, else nothing yet. */
     private opening(
         vendor: SimulationVendor,
         shop: SimulationShop,
@@ -265,7 +317,7 @@ export class SimulationStoreService implements OnApplicationShutdown {
     ): SimulationOpening {
         const told = world.world?.shops.find((each) => each.shop.id === shop.id)?.content
         const people = new Set(world.profiles.map((person) => person.id))
-        const isSample = world.world === null && shop.id === SAMPLE_SHOP_ID
+        const isSample = shop.isSample === true || (world.world === null && shop.id === SAMPLE_SHOP_ID)
         return {
             shop,
             place: placeOf(shop, vendor.id),

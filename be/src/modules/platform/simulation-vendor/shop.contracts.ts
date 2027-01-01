@@ -60,8 +60,14 @@ export interface SimulationShop {
     readonly id: string
     /** What the simulator calls it in its own lists; no customer sees it. */
     readonly name: string
+    /** The account it belongs to, which alone sees it; absent for one that is everybody's or the operators'. */
+    readonly ownerId?: string
     /** The access key that made it; absent for a shop a signed-in person made. That key opens this shop and no other. */
     readonly madeByKey?: string
+    /** True for the shop a person starts with: it opens with the built-in sample data. */
+    readonly isSample?: boolean
+    /** True once anything was done at the shop a person starts with; until then it may be closed to make room for others. */
+    readonly isUsed?: boolean
     /** Its account at every vendor that declares the form of one. */
     readonly places: ShopVendorAccounts
     /** Where it is paid, at least one. */

@@ -27,7 +27,7 @@ const wordsOf = (t: ReturnType<typeof useTranslations<"phones.google">>): PlaceW
     starOptions: [1, 2, 3, 4, 5].map((count) => t("stars", { count: String(count) })),
 })
 
-/** The shop the simulator comes with: it shows a drawn cover until one is chosen for it. */
+/** The shop the simulator comes with: it, and the one a person starts with, show a drawn cover until one is chosen. */
 const BUILT_IN_SHOP = "tiem-mau"
 
 /** The shop's place on the map app, live: a review written here is one the app under test reads. */
@@ -42,6 +42,7 @@ export const GooglePlacePhone = (): ReactElement | null => {
         shop?.id ?? "",
         place.reviews?.map((each) => each.id),
     )
+    const isBuiltIn = shop?.id === BUILT_IN_SHOP || shop?.isSample === true
     const reviews = place.reviews ?? []
     const mean = reviews.reduce((sum, each) => sum + each.stars, 0) / Math.max(1, reviews.length)
     const ago = (at: string): string =>
@@ -64,7 +65,7 @@ export const GooglePlacePhone = (): ReactElement | null => {
                 phone: account.phone,
                 description: account.description,
                 logo: account.logo,
-                cover: account.cover ?? (shop?.id === BUILT_IN_SHOP ? `${staticsUrl()}/preview/shop-cover.webp` : null),
+                cover: account.cover ?? (isBuiltIn ? `${staticsUrl()}/preview/shop-cover.webp` : null),
                 mean: reviews.length === 0 ? "" : meanText,
                 meanStars: Math.round(mean),
                 meanLabel: starsLabel(meanText),

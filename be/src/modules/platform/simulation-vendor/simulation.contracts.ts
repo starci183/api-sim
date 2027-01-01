@@ -257,6 +257,8 @@ export interface SimulationProfile {
     readonly phone: string
     /** The colour of the avatar, one of a fixed set of names. */
     readonly color: string
+    /** The account that made them, which alone sees them; absent for one everybody may play. */
+    readonly ownerId?: string
 }
 
 /** The id of a queued webhook, or null when no address is set. */

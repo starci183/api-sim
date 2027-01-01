@@ -81,8 +81,17 @@ export class SimulatedClockService implements OnModuleDestroy {
 
     /** Drops the queued work of one owner, or all of it. */
     drop(owner?: string): void {
+        this.dropWhere((each) => owner === undefined || each === owner)
+    }
+
+    /** Drops the queued work of everybody but these owners. */
+    dropOthers(kept: ReadonlySet<string>): void {
+        this.dropWhere((each) => !kept.has(each))
+    }
+
+    private dropWhere(isDropped: (owner: string) => boolean): void {
         for (const [id, job] of this.jobs) {
-            if (owner !== undefined && job.owner !== owner) continue
+            if (!isDropped(job.owner)) continue
             job.cancel()
             this.jobs.delete(id)
         }

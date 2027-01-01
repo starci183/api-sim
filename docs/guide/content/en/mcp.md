@@ -9,7 +9,7 @@ api-sim has an MCP server, so an AI client (a coding assistant, for example) can
 
 It speaks streamable HTTP, keeps no session and answers JSON. Every call needs `Authorization: Bearer <your key>`.
 
-All data is invented and shared by everybody who uses the same installation. Never enter a real API key, password or customer data, and tell your AI client the same.
+All data is invented. An access key opens only the shops it made, so your AI client touches no other. Never enter a real API key, password or customer data, and tell your AI client the same.
 
 ## Make a key
 

@@ -22,7 +22,7 @@ parts:
     component: Section
     why: The grey row is the mark of the choice, so no badge and no button stand on it
   others:
-    title: 'Heading "Others" with their count, the note that the list is shared, then rows parted by a line'
+    title: 'Heading "Others" with their count, the note on who sees the list, then rows parted by a line'
     actions:
       - Act as
       - Edit
@@ -65,6 +65,10 @@ parts:
     title: The sentence that the person was not deleted, inside the question
     component: Text
     why: The question stays open so the reader can try again or keep the person
+  no-menu:
+    title: A built-in person without a row menu
+    component: Section
+    why: Everybody plays them, so a person who is no operator has nothing to change there
 shapes:
   ready:
     title: Acting as one of five
@@ -79,6 +83,11 @@ shapes:
     has: [head, current, others, wrapped, scrolled]
     covers:
       - A loaded world file may hold up to 50 people
+  person:
+    title: A person who is no operator, with one person of their own
+    has: [head, current, others, no-menu]
+    covers:
+      - Only the people they made have a row menu
   first-visit:
     title: Nobody chosen
     has: [head, callout, others]

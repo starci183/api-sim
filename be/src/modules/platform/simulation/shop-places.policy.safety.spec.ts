@@ -6,7 +6,7 @@ import {
     simulationProviders,
     stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
-import { SAMPLE_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
+import { OPERATOR, SAMPLE_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 import { pngUrl, twoShops } from "@tests/fixtures/builders/world.builder"
 import { ControlSetupService } from "./control-setup.service"
 import { ControlShopService } from "./control-shop.service"
@@ -94,18 +94,20 @@ describe("a vendor that keeps an account of each shop", () => {
 
         await expect(shops.update(second.shop, taken)).rejects.toMatchObject(invalid)
 
-        await expect(shops.list(second.shop)).resolves.toMatchObject([{ places: { sample: { name: "Second Hotel" } } }])
+        await expect(shops.list(OPERATOR, second.shop)).resolves.toMatchObject([
+            { places: { sample: { name: "Second Hotel" } } },
+        ])
         await sim.close()
     })
 
     it("stays as it was set up after a reset", async () => {
         const { sim, second, shops, setup } = await build()
-        const [before] = await shops.list(second.shop)
+        const [before] = await shops.list(OPERATOR, second.shop)
 
         await setup.reset({ shop: second.shop })
         await setup.reset()
 
-        await expect(shops.list(second.shop)).resolves.toEqual([before])
+        await expect(shops.list(OPERATOR, second.shop)).resolves.toEqual([before])
         expect(second.state).toMatchObject({ openedAs: "Second Hotel" })
         await sim.close()
     })
@@ -130,7 +132,7 @@ describe("a vendor that keeps an account of each shop", () => {
 describe("the accounts at vendors and a world file", () => {
     it("come back from a download as they were, pictures too", async () => {
         const { sim, second, shops, worlds } = await build()
-        const file = await worlds.file()
+        const file = await worlds.file(OPERATOR)
 
         await worlds.sample()
         await worlds.load(file)
@@ -139,7 +141,7 @@ describe("the accounts at vendors and a world file", () => {
         expect(told?.places).toEqual({
             sample: { name: "Second Hotel", logo: PICTURE_IN_FILE, fields: { propertyId: "222222" } },
         })
-        const [loaded] = await shops.list(second.shop)
+        const [loaded] = await shops.list(OPERATOR, second.shop)
         expect(loaded?.places.sample).toMatchObject({ name: "Second Hotel", fields: { propertyId: "222222" } })
         await expect(shops.picture(loaded?.places.sample?.logo ?? "")).resolves.toMatchObject({ type: "image/png" })
         await sim.close()
@@ -150,7 +152,7 @@ describe("the accounts at vendors and a world file", () => {
 
         await worlds.load(twoShops())
 
-        const [first] = await shops.list("tiem-mau")
+        const [first] = await shops.list(OPERATOR, "tiem-mau")
         expect(first?.places.sample).toMatchObject({
             name: "Tiem Mau",
             logo: PICTURE_ID,
@@ -183,7 +185,7 @@ describe("the accounts at vendors and a world file", () => {
         ])
         expect(double.problems).toMatchObject([{ at: "shops[1].places.sample.fields.propertyId", code: "double" }])
         await expect(worlds.load(wrong)).rejects.toMatchObject(invalid)
-        await expect(shops.list(second.shop)).resolves.toHaveLength(1)
+        await expect(shops.list(OPERATOR, second.shop)).resolves.toHaveLength(1)
         await sim.close()
     })
 })

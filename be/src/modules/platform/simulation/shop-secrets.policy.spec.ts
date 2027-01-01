@@ -8,7 +8,7 @@ import {
     simulationProviders,
     stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
-import { SECRET_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
+import { OPERATOR, SECRET_ACCOUNT, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { ControlSetupService } from "./control-setup.service"
 import { ControlShopService } from "./control-shop.service"
@@ -85,10 +85,10 @@ describe("a secret of a shop's account", () => {
     it("is told by the shop calls only as set or not", async () => {
         const { shops } = await build()
 
-        const [unset] = await shops.list(FIRST)
+        const [unset] = await shops.list(OPERATOR, FIRST)
         const changed = await shops.update(FIRST, setTo(SECRET))
-        const made = await shops.create({ name: "Second", ...setTo(`${SECRET}2`) })
-        const all = await shops.list()
+        const made = await shops.create({ name: "Second", ...setTo(`${SECRET}2`) }, OPERATOR)
+        const all = await shops.list(OPERATOR)
 
         expect(unset?.places.sample?.secrets).toEqual({ apiKeySecret: false })
         expect(changed.places.sample?.secrets).toEqual({ apiKeySecret: true })
@@ -154,7 +154,7 @@ describe("a secret of a shop's account over time", () => {
         const { shops, worlds, store } = await build()
         await shops.update(FIRST, setTo(SECRET))
 
-        const files = [await worlds.file(), await worlds.file(true)]
+        const files = [await worlds.file(OPERATOR), await worlds.file(OPERATOR, true)]
 
         expect(JSON.stringify([files, store.shops(), store.world()])).not.toContain(LAST)
         expect(JSON.stringify(files)).not.toContain("apiKeySecret")
@@ -166,7 +166,7 @@ describe("a secret of a shop's account over time", () => {
 
         await setup.reset()
         const afterReset = await enter(SECRET)
-        await worlds.load(await worlds.file())
+        await worlds.load(await worlds.file(OPERATOR))
         const afterLoad = await enter(SECRET)
         await setup.reset()
 
@@ -188,7 +188,7 @@ describe("a secret of a shop's account over time", () => {
 
     it("goes with an empty text, and with its shop", async () => {
         const { shops, store, enter } = await build()
-        const second = await shops.create({ name: "Second", ...setTo(`${SECRET}2`) })
+        const second = await shops.create({ name: "Second", ...setTo(`${SECRET}2`) }, OPERATOR)
         await shops.update(FIRST, setTo(SECRET))
 
         const cleared = await shops.update(FIRST, setTo(""))
@@ -196,7 +196,7 @@ describe("a secret of a shop's account over time", () => {
 
         expect(cleared.places.sample?.secrets).toEqual({ apiKeySecret: false })
         expect(await enter(SECRET)).toBe(401)
-        expect(store.secretValues()).toEqual([])
+        expect(store.secretValues([FIRST])).toEqual([])
     })
 })
 

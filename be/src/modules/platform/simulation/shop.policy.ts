@@ -34,8 +34,12 @@ export const SHOP_TEXT_MAX: Readonly<Record<ShopTextField, number>> = {
 
 /** The most followers a shop can claim. */
 export const SHOP_FOLLOWERS_MAX = 100_000_000
-/** The most shops one simulator holds. */
+/** The most shops of one world file, and of a simulator whose shops are everybody's. */
 export const SHOPS_MAX = 10
+/** The most shops of one person, those of their access keys among them, where each person has their own. */
+export const SHOPS_PER_PERSON_MAX = 6
+/** The most shops of everybody together where each person has their own. */
+export const SHOPS_OF_ALL_MAX = 200
 /** The most shops one access key holds at once: enough for the workers of a test run, few enough to leave room for people. */
 export const SHOPS_PER_KEY_MAX = 3
 /** The most bank accounts of one shop. */

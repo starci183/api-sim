@@ -5,7 +5,7 @@ import { SignupGuard } from "@modules/domain/signup-access"
 import { passportKit } from "@modules/integrations/passport"
 import { ErrorsFilter } from "@modules/platform/errors"
 import { OriginGuard, RateLimitGuard } from "@modules/platform/http-security"
-import { ControlKeyGuard, ControlOriginGuard } from "@modules/platform/simulation"
+import { ControlAccessGuard, ControlOriginGuard } from "@modules/platform/simulation"
 import { platformModules } from "./compose/platform"
 import { domainModules } from "./compose/domain"
 import { systemModules } from "./compose/system"
@@ -44,8 +44,8 @@ export class AppModule {
                 { provide: APP_GUARD, useClass: CredentialGuard },
                 { provide: APP_GUARD, useClass: AuthGuard },
                 // After the four: each decides only its own doors, the control API and sign-up.
-                // AuthGuard has said who calls; an access key is then kept to the shops it made.
-                { provide: APP_GUARD, useClass: ControlKeyGuard },
+                // AuthGuard has said who calls; a person and an access key are then kept to their own shops.
+                { provide: APP_GUARD, useClass: ControlAccessGuard },
                 { provide: APP_GUARD, useClass: ControlOriginGuard },
                 { provide: APP_GUARD, useClass: SignupGuard },
             ],

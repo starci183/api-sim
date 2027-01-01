@@ -34,6 +34,7 @@ export const shop: z.ZodType<Shop> = z.object({
     name: z.string(),
     places: z.record(z.string(), placeAccount),
     bankAccounts: z.array(bankAccount),
+    isSample: z.boolean().optional(),
 })
 
 /** `GET /_sim/shops`. */

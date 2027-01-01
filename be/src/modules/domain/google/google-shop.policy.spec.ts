@@ -9,6 +9,7 @@ import {
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { GOOGLE_VENDOR } from "./google-vendor.policy"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 const SUBJECT: unique symbol = Symbol("google.shop.policy")
 
@@ -228,7 +229,7 @@ describe("the business location of a shop", () => {
         const listed = await business(sim)
         const locationId = listed.location.split("/")[1]
         await sim.act("reviews", { locationId, profileId: "p-binh", stars: 1, comment: "gone" })
-        const saved = await world.file()
+        const saved = await world.file(OPERATOR)
         await setup.reset({ vendor: "google" })
         const again = await business(sim)
 

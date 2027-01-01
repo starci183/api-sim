@@ -3,7 +3,7 @@ import type { CommandBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import type { ScenarioRunView } from "@modules/domain/scenarios"
 import { InjectCommandBus } from "@modules/platform/cqrs"
-import { ControlApi } from "@modules/platform/simulation"
+import { ControlApi, PersonDoor } from "@modules/platform/simulation"
 import { PlayScenarioCommand } from "../../application/play-scenario.command"
 import { ErrorResponse } from "./dto/error.response"
 import { PlayScenarioRequest } from "./dto/play-scenario.request"
@@ -19,6 +19,7 @@ export class PlayScenarioController {
 
     /** Plays a story and answers its run at once. */
     @Post(":id/runs")
+    @PersonDoor("body")
     @HttpCode(200)
     @ApiOperation({ operationId: "scenarios.play" })
     @ApiOkResponse({ type: ScenarioRunResponse })

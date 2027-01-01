@@ -26,7 +26,7 @@ export class CreateShopController {
     @ApiOperation({ operationId: "control.createShop" })
     @ApiOkResponse({ type: ShopResponse })
     createShop(@Body() body: ShopRequest, @CurrentPrincipal() principal: Principal): Promise<SimulationShop> {
-        const request = { input: body, keyId: principal.accessKeyId }
+        const request = { input: body, caller: principal }
         return this.commandBus.execute(new CreateShopCommand({ request }))
     }
 }

@@ -196,6 +196,17 @@ export interface SimulationProfile {
     readonly email: string
     readonly phone: string
     readonly color: string
+    /** The account that made them; absent for one everybody may play. */
+    readonly ownerId?: string | undefined
+}
+
+/** What the reader may do in this simulator. */
+export interface SimulationViewer {
+    readonly id: string
+    /** Whether the reader may change what everybody has: the clock, and the whole simulator by a file. */
+    readonly isOperator: boolean
+    /** Whether everybody here has the same shops. */
+    readonly isShared: boolean
 }
 
 /** What a person fills in to create or change a profile. */

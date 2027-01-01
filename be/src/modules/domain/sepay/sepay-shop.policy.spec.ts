@@ -9,6 +9,7 @@ import {
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { SEPAY_VENDOR } from "./sepay-vendor.policy"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 const SUBJECT: unique symbol = Symbol("sepay.shop.policy")
 
@@ -143,7 +144,7 @@ describe("two bank accounts of one shop at SePay", () => {
         })
         const second = await other.openAccount(SECOND.number)
         expect(JSON.stringify(second.state)).not.toContain("ALPHA")
-        expect((await world.file()).shops[1]).toMatchObject({
+        expect((await world.file(OPERATOR)).shops[1]).toMatchObject({
             transactions: [],
             bankAccounts: [{ number: SECOND.number }],
         })
@@ -158,7 +159,7 @@ describe("SePay and a world file", () => {
 
         await world.load(file)
         const listed = await read(sim, "transactions/list")
-        const again = await world.file()
+        const again = await world.file(OPERATOR)
 
         expect(at(listed.json, "transactions")).toMatchObject([
             { transaction_content: "ALPHA order 1", amount_in: "70000.00", accumulated: "170000.00" },

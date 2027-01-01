@@ -1,5 +1,6 @@
 import { isRecord } from "@modules/platform/primitives"
 import type { DeliveryFrame, DeliveryStage, SimActivityFrame, StateFrame } from "@modules/platform/sim-activity"
+import type { SimulationShop } from "@modules/platform/simulation-vendor"
 import { shopOfConnection } from "./connection.policy"
 import type { SimulationLogEntry } from "./simulation-view.contracts"
 import type { StoredDelivery } from "./simulation-runtime.contracts"
@@ -44,6 +45,18 @@ export const lineFrames = (line: SimulationLogEntry): ReadonlyArray<SimActivityF
     // Any call but a read may have changed what the vendor keeps.
     return method === "GET" ? [call] : [call, { type: "state", vendor, shop, what: "call", id: null }]
 }
+
+/**
+ * What those who follow another shop of the same account are told when its list of shops or people changed: a stream of one
+ * shop carries nothing of the others. What belongs to nobody is told to everybody.
+ */
+export const ownerFrames = (
+    shops: ReadonlyArray<SimulationShop>,
+    ownerId: string | undefined,
+): Array<SimActivityFrame> =>
+    ownerId === undefined
+        ? [{ type: "shops", vendor: "", shop: "" }]
+        : shops.filter((shop) => shop.ownerId === ownerId).map(({ id }) => ({ type: "shops", vendor: "", shop: id }))
 
 /** Where a delivery stands after a try. */
 export const deliveryFrame = (delivery: StoredDelivery): DeliveryFrame => {

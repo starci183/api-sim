@@ -7,6 +7,7 @@ import {
     stopSimulations,
 } from "@tests/fixtures/builders/simulation-harness.builder"
 import { EZCLOUD_VENDOR, IPOS_VENDOR } from "./key-vendor.policy"
+import { OPERATOR } from "@tests/fixtures/builders/simulation.builder"
 
 const SUBJECT: unique symbol = Symbol("key.vendor")
 const SECRET = "typed-Qx7/WXYZ"
@@ -36,7 +37,7 @@ describe.each([
         const { shops } = await build(vendor)
 
         const changed = await shops.update(FIRST, setTo(id, { apiKeyId: "id-1", apiKeySecret: SECRET }))
-        const other = await shops.create({ name: "Second" })
+        const other = await shops.create({ name: "Second" }, OPERATOR)
 
         expect(changed.places[id]?.fields).toEqual({ apiKeyId: "id-1" })
         expect(changed.places[id]?.secrets).toEqual({ apiKeySecret: true })
@@ -48,7 +49,13 @@ describe.each([
         const { sim, shops, view, worlds } = await build(vendor)
 
         const changed = await shops.update(FIRST, setTo(id, { apiKeySecret: SECRET }))
-        const said = await Promise.all([shops.list(), view.vendor(id), view.vendors(), worlds.file(true), sim.log()])
+        const said = await Promise.all([
+            shops.list(OPERATOR),
+            view.vendor(id),
+            view.vendors(),
+            worlds.file(OPERATOR, true),
+            sim.log(),
+        ])
 
         expect(JSON.stringify([changed, said])).not.toContain("WXYZ")
     })

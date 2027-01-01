@@ -1,9 +1,10 @@
 import { Controller, Get } from "@nestjs/common"
 import type { QueryBus } from "@nestjs/cqrs"
 import { ApiBearerAuth, ApiDefaultResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
-import { InjectQueryBus } from "@modules/platform/cqrs"
+import { CurrentPrincipal } from "@modules/domain/identity"
+import { InjectQueryBus, type Principal } from "@modules/platform/cqrs"
 import type { SimulationProfile } from "@modules/platform/simulation-vendor"
-import { ControlApi } from "@modules/platform/simulation"
+import { ControlApi, PersonDoor } from "@modules/platform/simulation"
 import { ListProfilesQuery } from "../../application/list-profiles.query"
 import { ErrorResponse } from "./dto/error.response"
 import { ProfileResponse } from "./dto/profile.response"
@@ -12,15 +13,16 @@ import { ProfileResponse } from "./dto/profile.response"
 @ApiDefaultResponse({ type: ErrorResponse })
 @ControlApi()
 @ApiBearerAuth()
-/** Every profile. */
+/** The people the caller may play. */
 export class ListProfilesController {
     constructor(@InjectQueryBus() private readonly queryBus: QueryBus) {}
 
-    /** Every profile. */
+    /** The people the caller may play. */
     @Get()
+    @PersonDoor("none")
     @ApiOperation({ operationId: "control.listProfiles" })
     @ApiOkResponse({ type: [ProfileResponse] })
-    listProfiles(): Promise<ReadonlyArray<SimulationProfile>> {
-        return this.queryBus.execute(new ListProfilesQuery({ request: {} }))
+    listProfiles(@CurrentPrincipal() principal: Principal): Promise<ReadonlyArray<SimulationProfile>> {
+        return this.queryBus.execute(new ListProfilesQuery({ request: { caller: principal } }))
     }
 }

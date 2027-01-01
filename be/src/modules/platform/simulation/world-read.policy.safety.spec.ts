@@ -1,6 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { simulationProviders } from "@tests/fixtures/builders/simulation-harness.builder"
-import { simulationVendor } from "@tests/fixtures/builders/simulation.builder"
+import { OPERATOR, simulationVendor } from "@tests/fixtures/builders/simulation.builder"
 import { twoShops } from "@tests/fixtures/builders/world.builder"
 import { isRecord } from "@modules/platform/primitives"
 import { ControlProfileService } from "./control-profile.service"
@@ -52,8 +52,8 @@ type Built = Awaited<ReturnType<typeof build>>
 
 /** Everything a load could change. */
 const picture = async ({ shops, people, view }: Built) => ({
-    shops: structuredClone(await shops.list()),
-    people: structuredClone(await people.list()),
+    shops: structuredClone(await shops.list(OPERATOR)),
+    people: structuredClone(await people.list(OPERATOR)),
     vendor: structuredClone(await view.vendor("sample")),
     lines: (await view.lines({})).last,
 })
@@ -73,7 +73,7 @@ describe("a world file", () => {
             transactions: 3,
         })
 
-        await expect(built.people.list()).resolves.toMatchObject([{ id: "p-an" }, { id: "p-binh" }])
+        await expect(built.people.list(OPERATOR)).resolves.toMatchObject([{ id: "p-an" }, { id: "p-binh" }])
         const [one, two] = await Promise.all([
             built.view.vendor("sample"),
             built.view.vendor("sample", { shop: "quan-thu-hai" }),
@@ -92,7 +92,7 @@ describe("a world file", () => {
 
         await worlds.load({ ...file, shops: [own, second] })
 
-        const [one, two] = await shops.list()
+        const [one, two] = await shops.list(OPERATOR)
         expect(one?.places.sample).toMatchObject({ name: "Only there", followers: 3, verified: true })
         expect(two?.places.sample).toMatchObject({ name: "Quan Thu Hai", followers: 0, verified: false })
         expect(one?.places.sample?.logo).not.toBeNull()
@@ -166,17 +166,19 @@ describe("after a load", () => {
     it("returns to the loaded world on a reset, and to the built-in sample only when asked", async () => {
         const { worlds, setup, shops, people } = await build()
         await worlds.load(twoShops())
-        await shops.create({ name: "By hand" })
-        await people.remove("p-binh")
+        await shops.create({ name: "By hand" }, OPERATOR)
+        await people.remove("p-binh", OPERATOR)
 
         await setup.reset()
-        await expect(shops.list()).resolves.toMatchObject([{ id: "tiem-mau" }, { id: "quan-thu-hai" }])
-        await expect(people.list()).resolves.toHaveLength(2)
+        await expect(shops.list(OPERATOR)).resolves.toMatchObject([{ id: "tiem-mau" }, { id: "quan-thu-hai" }])
+        await expect(people.list(OPERATOR)).resolves.toHaveLength(2)
 
         await worlds.sample()
         await setup.reset()
-        await expect(shops.list()).resolves.toMatchObject([{ id: "tiem-mau", places: { sample: { followers: 1 } } }])
-        await expect(people.list()).resolves.toHaveLength(5)
+        await expect(shops.list(OPERATOR)).resolves.toMatchObject([
+            { id: "tiem-mau", places: { sample: { followers: 1 } } },
+        ])
+        await expect(people.list(OPERATOR)).resolves.toHaveLength(5)
     })
 
     it("keeps the keys and address of a shop with the same id through a load, a reset and a second load", async () => {
@@ -199,10 +201,10 @@ describe("the download", () => {
         const { worlds, setup, shops } = await build()
         await worlds.load(twoShops())
         const { settings } = await setup.app("sample", { webhookUrl: "http://127.0.0.1:9/mine" })
-        const loaded = structuredClone(await shops.list())
+        const loaded = structuredClone(await shops.list(OPERATOR))
 
-        const plain = await worlds.file(false)
-        const open = await worlds.file(true)
+        const plain = await worlds.file(OPERATOR, false)
+        const open = await worlds.file(OPERATOR, true)
         const key = settings.values.apiKey ?? ""
 
         expect(JSON.stringify(plain)).not.toContain(key)
@@ -212,8 +214,8 @@ describe("the download", () => {
         ])
         await worlds.sample()
         await worlds.load(structuredClone(plain))
-        const again = await worlds.file(false)
-        expect(withoutIds(await shops.list())).toBe(withoutIds(loaded))
+        const again = await worlds.file(OPERATOR, false)
+        expect(withoutIds(await shops.list(OPERATOR))).toBe(withoutIds(loaded))
         expect(again.pictures).toEqual(plain.pictures)
         expect(again.shops[1]?.transactions).toEqual(plain.shops[1]?.transactions)
     })

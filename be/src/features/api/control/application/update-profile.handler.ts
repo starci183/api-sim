@@ -16,6 +16,7 @@ export class UpdateProfileHandler extends ICQRSHandler<UpdateProfileCommand, Sim
     }
 
     protected override process(command: UpdateProfileCommand): Promise<SimulationProfile> {
-        return this.profiles.update(command.params.request.id, command.params.request.input)
+        const { id, input, caller } = command.params.request
+        return this.profiles.update(id, input, caller)
     }
 }

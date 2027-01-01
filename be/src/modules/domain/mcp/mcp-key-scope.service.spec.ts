@@ -1,16 +1,24 @@
 import { Test } from "@nestjs/testing"
 import { mock } from "@starci/jest-preset"
 import { SCENARIOS, type ScenariosService } from "@modules/domain/scenarios"
-import { CONTROL_SHOP, type ControlShopService } from "@modules/platform/simulation"
+import {
+    CONTROL_ACCESS,
+    CONTROL_SHOP,
+    type ControlAccessService,
+    type ControlShopService,
+} from "@modules/platform/simulation"
 import { McpError, McpErrorCode } from "./errors/mcp.error"
 import type { McpToolName } from "./mcp-key-scope.policy"
 import { McpKeyScopeService } from "./mcp-key-scope.service"
 
+const KEY = { id: "person", accessKeyId: "key-1" }
+
 const build = async () => {
+    const access = mock<ControlAccessService>()
+    access.isOpenTo.mockImplementation((id) => id === "mine")
     const shops = mock<ControlShopService>()
     shops.firstOf.mockReturnValue("mine")
-    shops.isMadeBy.mockImplementation((id) => id === "mine")
-    shops.requireMadeBy.mockImplementation((id) => {
+    shops.requireOpenTo.mockImplementation((id) => {
         if (id !== "mine") throw new McpError({ code: McpErrorCode.Forbidden, params: { shop: id } })
     })
     const scenarios = mock<ScenariosService>()
@@ -18,11 +26,12 @@ const build = async () => {
         providers: [
             McpKeyScopeService,
             { provide: CONTROL_SHOP, useValue: shops },
+            { provide: CONTROL_ACCESS, useValue: access },
             { provide: SCENARIOS, useValue: scenarios },
         ],
     }).compile()
     const scope = moduleRef.get(McpKeyScopeService)
-    const admit = (name: McpToolName, input: unknown) => scope.admit(name, input, "key-1")
+    const admit = (name: McpToolName, input: unknown) => scope.admit(name, input, KEY)
     return { admit, shops, scenarios }
 }
 
@@ -71,13 +80,13 @@ describe("McpKeyScopeService.admit", () => {
         await admit("replay_webhook", { deliveryId: "dlv_1" })
 
         expect(scenarios.run).toHaveBeenCalledWith("run-1", expect.any(Function))
-        expect(shops.requireDelivery).toHaveBeenCalledWith("dlv_1", "key-1")
+        expect(shops.requireDelivery).toHaveBeenCalledWith("dlv_1", KEY)
     })
 
     it("leaves an input of another shape for the tool's schema to refuse", async () => {
         const { admit, shops } = await build()
 
         await expect(admit("get_vendor", { shop: 5 })).resolves.toEqual({ shop: 5 })
-        expect(shops.requireMadeBy).not.toHaveBeenCalled()
+        expect(shops.requireOpenTo).not.toHaveBeenCalled()
     })
 })
