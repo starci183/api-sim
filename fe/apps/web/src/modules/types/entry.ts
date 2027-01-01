@@ -31,13 +31,11 @@ export interface EntryDoorView {
     readonly href: string
 }
 
-/** What the card of an entry page says around its form. */
-export interface EntryCardView {
+/** What an entry page says around its form. */
+export interface EntryTaskView {
     readonly title: string
-    /** One sentence under the title: what the reader is getting into. */
-    readonly lead: string
     readonly google: EntryGoogleView | undefined
-    /** Signing in with Google failed: said above its button. */
+    /** Signing in with Google failed: said above the form. */
     readonly googleProblem: string | undefined
     readonly problem: EntryProblemView | undefined
     readonly door: EntryDoorView | undefined

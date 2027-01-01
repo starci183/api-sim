@@ -1,23 +1,29 @@
-title: Create account
+title: Sign up
 area: entry
 at: /auth/signup
 purpose: New visitors create an account once and enter the tool directly.
 questions: ["What do I need to enter to create an account?"]
 parts:
   sign-up:
-    title: Registration card
+    title: Sign-up form
     place: open
-    actions: [Continue with Google, Create account, Sign in]
-    component: SurfaceCard
-    why: Only email and password are required so one card holds the whole page
+    actions: [Sign up, Continue with Google, Sign in]
+    component: SignUpForm
+    why: Only email and password are required so one short form holds the whole page
 shapes:
   signed-out:
-    title: Create account
+    title: Sign up
     has: [sign-up]
     leads: sign-up
     loading: false
 considered:
-  - option: Centered card with guidance below the password field
+  - option: Form straight on the ground with the mark over the title
+    chosen: true
+    why: The owner chose it, and white fields on the grey need no card round them
+  - option: White card with the brand and the language in the corners
+    chosen: false
+    why: The two corners looked lost on an empty page
+  - option: Guidance below the password field
     chosen: true
     why: Users see the guidance before submitting
   - option: Put the guidance at the bottom of the screen

@@ -1,11 +1,11 @@
 import { Button, Form, Input } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { EntryCard } from "@/components/frames/EntryCard"
-import type { EntryCardView } from "@/modules/types"
+import { EntryTask } from "@/components/frames/EntryTask"
+import type { EntryTaskView } from "@/modules/types"
 
 /** The words of the sign-in form and whether a request runs. */
 export interface SignInFormView {
-    readonly card: EntryCardView
+    readonly task: EntryTaskView
     readonly formId: string
     readonly emailLabel: string
     readonly emailPlaceholder: string
@@ -31,8 +31,8 @@ export type SignInFormBaseProps = {
 }
 
 const SignInFormFace = ({ props, on }: SignInFormBaseProps): ReactElement => (
-    <EntryCard {...props.card} onGoogle={on.startGoogle} onRetry={on.retry}>
-        <Form id={props.formId} label={props.card.title} isPending={props.isPending} onSubmit={on.submit}>
+    <EntryTask {...props.task} onGoogle={on.startGoogle} onRetry={on.retry}>
+        <Form id={props.formId} label={props.task.title} isPending={props.isPending} onSubmit={on.submit}>
             <Input
                 id="sign-in-email"
                 name="email"
@@ -55,8 +55,8 @@ const SignInFormFace = ({ props, on }: SignInFormBaseProps): ReactElement => (
                 {props.submitLabel}
             </Button>
         </Form>
-    </EntryCard>
+    </EntryTask>
 )
 
-/** Draws the sign-in card without reading the session, the address or the server. */
+/** Draws the sign-in form without reading the session, the address or the server. */
 export const SignInFormBase = (props: SignInFormBaseProps): ReactElement => <SignInFormFace {...props} />

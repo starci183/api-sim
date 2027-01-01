@@ -26,7 +26,7 @@ export type {
     SimulationProblem,
 } from "./simulation"
 export type { DataSlot, SlotLabels } from "./slot"
-export type { EntryCardView, EntryGoogleView, EntryProblemView, SignInOptions } from "./entry"
+export type { EntryGoogleView, EntryProblemView, EntryTaskView, SignInOptions } from "./entry"
 export type {
     SchemaField,
     ActionFieldKind,

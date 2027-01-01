@@ -410,13 +410,13 @@
       "googleFailed": "Could not sign you in with Google. Try again, or use your email and password.",
       "googleNotListed": "Could not sign you in with Google. This server lets in only the emails on its list. Try again with one of them, or ask the operator.",
       "question": "No account yet?",
-      "create": "Create an account"
+      "create": "Sign up"
     },
     "signUp": {
-      "title": "Create an account",
+      "title": "Sign up",
       "name": "Full name (optional)",
       "passwordHint": "Use at least 8 characters and a unique password for api-sim.",
-      "submit": "Create account",
+      "submit": "Sign up",
       "taken": "This email already has an account. Sign in, or use another email.",
       "password": "The password needs at least 8 characters and at most 72 bytes.",
       "invalid": "Enter a valid value in every field.",

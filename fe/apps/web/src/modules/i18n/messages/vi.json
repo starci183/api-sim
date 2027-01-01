@@ -410,13 +410,13 @@
       "googleFailed": "Chưa đăng nhập được bằng Google. Thử lại, hoặc dùng email và mật khẩu.",
       "googleNotListed": "Chưa đăng nhập được bằng Google. Máy chủ này chỉ nhận các email có trong danh sách. Thử lại bằng email đó, hoặc hỏi người vận hành.",
       "question": "Chưa có tài khoản?",
-      "create": "Tạo tài khoản"
+      "create": "Đăng ký"
     },
     "signUp": {
-      "title": "Tạo tài khoản",
+      "title": "Đăng ký",
       "name": "Họ và tên (không bắt buộc)",
       "passwordHint": "Ít nhất 8 ký tự. Dùng mật khẩu riêng cho api-sim.",
-      "submit": "Tạo tài khoản",
+      "submit": "Đăng ký",
       "taken": "Email này đã có tài khoản. Hãy đăng nhập, hoặc dùng email khác.",
       "password": "Mật khẩu cần ít nhất 8 ký tự và tối đa 72 byte.",
       "invalid": "Hãy nhập giá trị hợp lệ ở mọi ô.",

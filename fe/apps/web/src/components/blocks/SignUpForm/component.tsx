@@ -1,11 +1,11 @@
 import { Button, Form, Input } from "@starci/grammar/common"
 import type { ReactElement } from "react"
-import { EntryCard } from "@/components/frames/EntryCard"
-import type { EntryCardView } from "@/modules/types"
+import { EntryTask } from "@/components/frames/EntryTask"
+import type { EntryTaskView } from "@/modules/types"
 
 /** The words of the sign-up form, what the server said of a field and whether a request runs. */
 export interface SignUpFormView {
-    readonly card: EntryCardView
+    readonly task: EntryTaskView
     readonly formId: string
     readonly nameLabel: string
     readonly emailLabel: string
@@ -40,8 +40,8 @@ export type SignUpFormBaseProps = {
 }
 
 const SignUpFormFace = ({ props, on }: SignUpFormBaseProps): ReactElement => (
-    <EntryCard {...props.card} onGoogle={on.startGoogle} onRetry={on.retry}>
-        <Form id={props.formId} label={props.card.title} isPending={props.isPending} onSubmit={on.submit}>
+    <EntryTask {...props.task} onGoogle={on.startGoogle} onRetry={on.retry}>
+        <Form id={props.formId} label={props.task.title} isPending={props.isPending} onSubmit={on.submit}>
             <Input id="sign-up-name" name="name" kind="text" autoComplete="name" label={props.nameLabel} />
             <Input
                 id="sign-up-email"
@@ -69,8 +69,8 @@ const SignUpFormFace = ({ props, on }: SignUpFormBaseProps): ReactElement => (
                 {props.submitLabel}
             </Button>
         </Form>
-    </EntryCard>
+    </EntryTask>
 )
 
-/** Draws the sign-up card without reading the session, the address or the server. */
+/** Draws the sign-up form without reading the session, the address or the server. */
 export const SignUpFormBase = (props: SignUpFormBaseProps): ReactElement => <SignUpFormFace {...props} />

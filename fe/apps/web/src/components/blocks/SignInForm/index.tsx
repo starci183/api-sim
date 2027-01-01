@@ -22,13 +22,12 @@ const sendAgain = (): void => {
 }
 
 /**
- * The sign-in card. It stands from the first paint, before the session is known, so nothing jumps; once the reader is signed in the
+ * The sign-in form. It stands from the first paint, before the session is known, so nothing jumps; once the reader is signed in the
  * button keeps turning until the access gate has led them on.
  */
 export const SignInForm = (props: SignInFormProps): ReactElement => {
     const t = useTranslations("app.signIn")
     const entry = useTranslations("app.entry")
-    const lead = useTranslations("app.landing")("title")
     const session = useSession()
     const doors = useEntryDoors(props.next)
     const { failure, pending, signIn, reject } = useSignIn()
@@ -47,9 +46,8 @@ export const SignInForm = (props: SignInFormProps): ReactElement => {
     return (
         <SignInFormBase
             props={{
-                card: {
+                task: {
                     title: t("title"),
-                    lead,
                     google:
                         doors.google === "off"
                             ? undefined

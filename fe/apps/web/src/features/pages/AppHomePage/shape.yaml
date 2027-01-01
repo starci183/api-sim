@@ -5,10 +5,10 @@ purpose: Visitors sign in and continue to their intended destination.
 questions: ["How do I sign in?"]
 parts:
   sign-in:
-    title: Sign-in card
+    title: Sign-in form
     place: open
-    actions: [Continue with Google, Sign in, Create account]
-    component: SurfaceCard
+    actions: [Sign in, Continue with Google, Sign up]
+    component: SignInForm
     why: Signing in is the only task for a returning guest
   session:
     title: Signed-in user and sign-out button
@@ -21,7 +21,13 @@ shapes:
     leads: sign-in
     loading: false
 considered:
-  - option: Centered card with guidance below the password field
+  - option: Form straight on the ground with the mark over the title
+    chosen: true
+    why: The owner chose it, and white fields on the grey need no card round them
+  - option: White card with the brand and the language in the corners
+    chosen: false
+    why: The two corners looked lost on an empty page
+  - option: Guidance below the password field
     chosen: true
     why: Users see the guidance before submitting
   - option: Put the guidance at the bottom of the screen

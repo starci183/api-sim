@@ -1,0 +1,24 @@
+title: Language of an entry page
+area: entry
+at: /auth/signin
+purpose: Guests read the sign-in and sign-up pages in their own language.
+questions: ["Can I read this in another language?"]
+parts:
+  languages:
+    title: Names of the languages, each in its own language
+    actions: [Choose a language]
+    component: LanguageChoice
+    why: A guest has no settings yet, so the two names stand in sight under the form
+shapes:
+  ready:
+    title: Both languages, the one in use in the ink
+    has: [languages]
+    loading: false
+considered:
+  - option: Names under the form
+    chosen: true
+    why: The owner found a mark and a language button in the corners lost on an empty page
+  - option: Language button in the top corner
+    chosen: false
+    why: It stands far from the form with nothing beside it
+review: null

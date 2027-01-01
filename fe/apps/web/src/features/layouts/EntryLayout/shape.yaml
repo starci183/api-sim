@@ -5,9 +5,14 @@ purpose: Guests see only destinations they can open.
 questions: ["What am I signing in to?"]
 parts:
   frame:
-    title: Product name in the corner and one card in the middle of the ground
+    title: One form in the middle of the ground with nothing in the corners
     component: EntryFrame
     why: Guests have one task so the frame holds no navigation
+  languages:
+    title: The languages under the form
+    actions: [Choose a language]
+    component: EntryLanguage
+    why: A guest has no settings yet and may not read the page's language
   warning:
     title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
@@ -15,13 +20,13 @@ parts:
 shapes:
   framed:
     title: All account access pages
-    has: [frame]
+    has: [frame, languages]
     loading: false
 considered:
-  - option: One card in the middle of the ground
+  - option: One form in the middle of the ground
     chosen: true
     why: Before a reader is inside there is one task and no frame
-  - option: Artwork on one half and the card on the other
+  - option: Artwork on one half and the form on the other
     chosen: false
-    why: The approved sign-in page is the card alone
+    why: The approved sign-in page is the form alone
 review: null

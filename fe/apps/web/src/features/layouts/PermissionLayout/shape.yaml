@@ -4,7 +4,7 @@ at: /google/consent
 purpose: Visitors arriving from the app see that consent is simulated and their only task is to respond.
 parts:
   brand:
-    title: Product name in the corner, leading nowhere
+    title: Mark and name of the tool under the card, leading nowhere
     component: EntryFrame
     why: The reader must know this is api-sim and not the vendor, and must answer before leaving
   card:

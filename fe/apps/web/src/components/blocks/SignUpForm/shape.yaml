@@ -1,36 +1,36 @@
-title: Create account
+title: Sign up
 area: entry
 at: /auth/signup
 purpose: New users create an account and enter the tool without email confirmation.
 questions: ["How long must the password be?"]
 parts:
   head:
-    title: Title and what the tool is
-    component: Heading
-    why: The card stands alone, so it names the task and the tool
-  google:
-    title: Continue with Google
-    actions: [Continue with Google]
-    component: SocialSignIn
-    why: Use the same button as on sign-in when the server enables Google
-  form:
-    title: Name, email, password and account creation button
-    actions: [Create account, Show password]
-    component: Form
-    why: Show password guidance while users type
+    title: The mark of the tool over the title
+    component: EntryHead
+    why: The form stands alone, so the mark names the tool and the title the task
   problem:
     title: Why registration failed
     component: Alert
     why: General errors appear here. Email conflicts and password errors appear by their fields.
+  form:
+    title: Name, email, password and sign-up button
+    actions: [Sign up, Show password]
+    component: Form
+    why: Show password guidance while users type
+  google:
+    title: Continue with Google
+    actions: [Continue with Google]
+    component: SocialSignIn
+    why: The same button in the same place as on sign-in, when the server enables Google
   door:
     title: Link to sign-in
     actions: [Sign in]
     component: Link
-    why: A link keeps Create account as the sole primary action
+    why: A link keeps Sign up as the sole primary action
 shapes:
   asking:
     title: Awaiting input
-    has: [head, google, form, door]
+    has: [head, form, google, door]
     loading: false
     covers:
       [
@@ -42,11 +42,17 @@ shapes:
       ]
   refused:
     title: Registration denied
-    has: [head, problem, google, form, door]
+    has: [head, problem, form, google, door]
     loading: false
     covers: [address not allowed, too many attempts, server unreachable]
 considered:
-  - option: Centered card with guidance below the password field
+  - option: Form straight on the ground with the mark over the title
+    chosen: true
+    why: The owner chose it, and white fields on the grey need no card round them
+  - option: White card with the brand and the language in the corners
+    chosen: false
+    why: The two corners looked lost on an empty page
+  - option: Guidance below the password field
     chosen: true
     why: Users see the guidance before submitting
   - option: Put the guidance at the bottom of the screen

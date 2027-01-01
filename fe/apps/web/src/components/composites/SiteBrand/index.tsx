@@ -9,7 +9,7 @@ type SiteBrandProps = {
     readonly href?: string
 }
 
-/** The api-sim mark beside its name, at the head of every bar and entry page. */
+/** The api-sim mark beside its name, at the head of every bar and under a permission request. */
 export const SiteBrand = (props: SiteBrandProps): ReactElement => {
     const cutId = useId()
     return (

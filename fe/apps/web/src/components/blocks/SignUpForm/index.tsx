@@ -24,11 +24,10 @@ const textOf = (input: FormData, name: string): string | undefined => {
     return typeof value === "string" ? value : undefined
 }
 
-/** The sign-up card: a new account is signed in at once, and the access gate leads the reader on. */
+/** The sign-up form: a new account is signed in at once, and the access gate leads the reader on. */
 export const SignUpForm = (props: SignUpFormProps): ReactElement => {
     const t = useTranslations("app.signUp")
     const entry = useTranslations("app.entry")
-    const lead = useTranslations("app.landing")("title")
     const session = useSession()
     const doors = useEntryDoors(props.next)
     const { failure, pending, signUp, reject, amend } = useSignUp()
@@ -42,9 +41,8 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
     return (
         <SignUpFormBase
             props={{
-                card: {
+                task: {
                     title: t("title"),
-                    lead,
                     google:
                         doors.google === "off"
                             ? undefined
