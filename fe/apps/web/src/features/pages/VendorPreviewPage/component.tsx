@@ -56,9 +56,13 @@ const Screens = ({ screens }: ScreensProps): ReactElement => (
 )
 
 type FillingProps = { readonly filling: PreviewFilling }
-type CastSideProps = FillingProps & { readonly isOnGrey: boolean }
+type CastSideProps = FillingProps & {
+    readonly isOnGrey: boolean
+    /** One half of it, where the phone stands between the two; both when left out. */
+    readonly part?: "people" | "acts"
+}
 /** Who is played, and the jobs that stand beside the vendor's app. */
-const CastSide = ({ filling, isOnGrey }: CastSideProps): ReactElement => {
+const CastSide = ({ filling, isOnGrey, part }: CastSideProps): ReactElement => {
     const { vendor, screens, quick, desk } = filling
     const { jobs, hasPeople, asksWho } = besideOf(desk)
     return (
@@ -70,12 +74,13 @@ const CastSide = ({ filling, isOnGrey }: CastSideProps): ReactElement => {
                     hasOwner={screens?.current === "facebook"}
                     isPersonless={filling.isPersonless === true}
                     hasOther={desk === undefined}
+                    {...(part === undefined ? {} : { part: part === "acts" ? "quick" : "people" })}
                 />
             ) : null}
-            {jobs === undefined ? null : (
+            {jobs === undefined || part === "people" ? null : (
                 <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} isOnGrey={isOnGrey} />
             )}
-            {desk === undefined ? null : <DeskAside vendor={vendor} start={desk.start} />}
+            {desk === undefined || part === "people" ? null : <DeskAside vendor={vendor} start={desk.start} />}
         </>
     )
 }
@@ -108,25 +113,20 @@ const Phone = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     )
 }
 
-/** What the app under test must hear of before it looks at anything. */
-const State = ({ filling }: FillingProps): ReactElement => (
-    <>
-        <VendorScenario vendor={filling.vendor} part="warning" />
-        <WebhookNotice vendor={filling.vendor} />
-    </>
-)
-
-/** One column: what is broken and what acts on it come before the picture. */
+/** One column: what the app answered wrongly, who is played, then the phone; what is sent from it and the app side follow. */
 const PhoneColumn = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     const { filling, calls } = props
     const { vendor, desk } = filling
+    const { hasNoCast } = besideOf(desk)
     return (
         <PaneSection gap="section">
-            <State filling={filling} />
+            <VendorScenario vendor={vendor} part="warning" />
             <PreviewTraffic vendor={vendor} calls={calls} part="failure" />
-            {besideOf(desk).hasNoCast ? null : <CastSide filling={filling} isOnGrey={false} />}
-            <PreviewTraffic vendor={vendor} calls={calls} part="list" />
+            {hasNoCast ? null : <CastSide filling={filling} isOnGrey={false} part="people" />}
             <Phone props={props} />
+            {hasNoCast ? null : <CastSide filling={filling} isOnGrey={false} part="acts" />}
+            <WebhookNotice vendor={vendor} />
+            <PreviewTraffic vendor={vendor} calls={calls} part="list" />
             <DemoStories vendor={vendor} follows />
             <VendorControls vendor={vendor} />
         </PaneSection>
@@ -140,7 +140,8 @@ const PhoneSide = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     return (
         <>
             <VendorScenario vendor={vendor} part="field" />
-            <State filling={filling} />
+            <VendorScenario vendor={vendor} part="warning" />
+            <WebhookNotice vendor={vendor} />
             <PreviewTraffic vendor={vendor} calls={calls} />
             {besideOf(desk).hasNoCast ? <DemoStories vendor={vendor} follows /> : null}
             <VendorControls vendor={vendor} />

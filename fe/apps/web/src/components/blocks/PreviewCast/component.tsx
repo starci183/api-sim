@@ -9,6 +9,9 @@ export interface PreviewCastWords {
     readonly other: string
 }
 
+/** The two halves: who is played, and what they send with one press. */
+export type PreviewCastPart = "people" | "quick"
+
 /** What stands beside the phone on the side of the person. */
 export interface PreviewCastView {
     readonly words: PreviewCastWords
@@ -23,6 +26,8 @@ export interface PreviewCastView {
     readonly hasPeople: boolean
     /** Whether there is a form of everything else behind a button; beside a desk the form stands open. */
     readonly hasOther: boolean
+    /** The half that is drawn; both when undefined. */
+    readonly part: PreviewCastPart | undefined
 }
 
 /** What it reports. */
@@ -106,8 +111,11 @@ const Quick = ({ props, on }: PreviewCastBaseProps): ReactElement => (
 )
 
 /** Who is played, with which bank, and what they send with one press. */
-export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => {
-    const { choice, hasPeople, hasOther, quick } = props.props
+export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement | null => {
+    const { choice, hasOther, quick, part } = props.props
+    const hasPeople = props.props.hasPeople && part !== "quick"
+    const hasQuick = (quick.length > 0 || hasOther) && part !== "people"
+    if (!hasPeople && !hasQuick) return null
     return (
         <Stack gap="section" align="stretch">
             {hasPeople ? (
@@ -116,7 +124,7 @@ export const PreviewCastBase = (props: PreviewCastBaseProps): ReactElement => {
                     {choice === undefined ? null : <Bank choice={choice} onChoose={props.on.chooseBank} />}
                 </Stack>
             ) : null}
-            {quick.length === 0 && !hasOther ? null : <Quick {...props} />}
+            {hasQuick ? <Quick {...props} /> : null}
         </Stack>
     )
 }

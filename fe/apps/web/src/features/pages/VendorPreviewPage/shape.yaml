@@ -45,6 +45,12 @@ considered:
   - option: "Grey, white, grey: who acts at the left, the phone alone on white, what the app received at the right"
     chosen: true
     why: The owner asked for it; the white says where one works, and every vendor's page then has its app side on the same grey
+  - option: "In one column: what the app answered wrongly, who is played, the phone, the quick sends, then the app side"
+    chosen: true
+    why: The owner chose it after the approved act-as page; the phone is what the page is for and was far down the scroll
+  - option: "In one column: the missing webhook address and the whole activity before the phone"
+    chosen: false
+    why: The phone stood more than a screen down; the address now stands over the activity, as beside the phone on a wide page
   - option: The phone and the app activity together on one white pane
     chosen: false
     why: Two things of different kinds shared one sheet, and the page differed from the vendors seen in a window

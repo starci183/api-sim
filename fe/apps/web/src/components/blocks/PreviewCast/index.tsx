@@ -8,7 +8,7 @@ import { usePageOwnerStore } from "@/hooks/zustand/page-owner"
 import { usePreviewPaneStore } from "@/hooks/zustand/preview-pane"
 import { personToneOf, shortNameOf, type VendorId } from "@/modules/config"
 import type { QuickAct } from "@/modules/types"
-import { PreviewCastBase } from "./component"
+import { PreviewCastBase, type PreviewCastPart } from "./component"
 
 /** The vendor, the phrases its preview offers, and who can be played there. */
 type PreviewCastProps = {
@@ -20,6 +20,8 @@ type PreviewCastProps = {
     readonly isPersonless: boolean
     /** False beside a desk, where the form of everything else stands open. */
     readonly hasOther?: boolean
+    /** One half of it, where the vendor's phone stands between the two; both when left out. */
+    readonly part?: PreviewCastPart
 }
 
 /** Names the owner in the list; no person has this id. */
@@ -71,6 +73,7 @@ export const PreviewCast = (props: PreviewCastProps): ReactElement => {
                 choice: props.isPersonless ? undefined : bank?.view,
                 hasPeople: !props.isPersonless,
                 hasOther: props.hasOther ?? true,
+                part: props.part,
             }}
             on={{
                 play: (id) => {

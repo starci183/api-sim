@@ -70,5 +70,8 @@ shapes:
     at: /sepay/preview/shop
     covers:
       - The quick sends and Other actions stay, without a disc row or a bank
-considered: []
+considered:
+  - option: In the one column of a phone the discs stand over the vendor's phone and the quick sends under it
+    chosen: true
+    why: Who is played is chosen first, and a send is pressed while the answer is watched
 review: null
