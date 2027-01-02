@@ -5,6 +5,7 @@ purpose: Developers connect their AI client to operate the tool on their behalf.
 parts:
   connect:
     title: Keys and setup
+    was: [band]
     place: open
     answer: How to connect an AI program, and which keys are held
     component: PaneGrid

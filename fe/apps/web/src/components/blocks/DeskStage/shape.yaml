@@ -13,6 +13,18 @@ parts:
     shows: "The vendor's own screen, whichever it is"
     component: Fragment
     why: "The thing the reader came to act in; drawn inside Fragment since it is the place of the vendor, not a Grammar surface"
+  shape:
+    title: Desktop or phone
+    place: omitted
+    why: DeskShapeSwitch holds the choice, above the window
+  people:
+    title: Customer identity
+    place: omitted
+    why: DeskPeople holds who is played, above the window
+  aside:
+    title: Another person's acts on the open record
+    place: omitted
+    why: DeskAside holds them, beside the window or in the side panel on a narrow screen
 shapes:
   narrow:
     title: A web app turned to the phone

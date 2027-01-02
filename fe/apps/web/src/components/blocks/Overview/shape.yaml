@@ -6,6 +6,7 @@ questions: ["What is broken?", "Which address do I call for this vendor?"]
 parts:
   broken:
     title: Webhooks a vendor gave up on
+    was: [attention]
     actions: [Send again, View log]
     component: Alert
     why: One white sheet for each, only while there is one. The first button is the only accent one.

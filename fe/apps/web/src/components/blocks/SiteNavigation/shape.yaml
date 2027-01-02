@@ -5,6 +5,7 @@ purpose: On wide screens developers navigate the tool and collapse the sidebar t
 parts:
   places:
     title: Overview, logs and AI setup, then the grouped vendors
+    was: [connect]
     actions: [Open destination, Collapse menu, Expand menu]
     component: Sidebar
 shapes:

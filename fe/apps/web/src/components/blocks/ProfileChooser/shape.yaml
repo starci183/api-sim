@@ -23,6 +23,7 @@ parts:
     why: The grey row is the mark of the choice, so no badge and no button stand on it
   others:
     title: 'Heading "Others" with their count, the note on who sees the list, then rows parted by a line'
+    was: [list]
     actions:
       - Act as
       - Edit
@@ -69,6 +70,16 @@ parts:
     title: A built-in person without a row menu
     component: Section
     why: Everybody plays them, so a person who is no operator has nothing to change there
+  nobody:
+    title: No person yet, with the way to make the first one
+    actions:
+      - Create identity
+    component: EmptyNotice
+    why: Only one act is possible, so the head holds no button
+  editor:
+    title: Form of a person
+    place: omitted
+    why: ProfileDialog holds it, with its own record
 shapes:
   ready:
     title: Acting as one of five
@@ -98,6 +109,12 @@ shapes:
     title: One person, chosen
     has: [head, current]
     leads: current
+  nobody:
+    title: The list holds no person
+    has: [head, nobody]
+    leads: nobody
+    covers:
+      - "The server answers an empty list: rare, since a world file holds at least one person and the last one cannot be deleted"
   unread:
     title: The list could not be read
     has: [head, notice]

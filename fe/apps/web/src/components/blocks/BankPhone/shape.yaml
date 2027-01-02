@@ -5,6 +5,7 @@ purpose: "Customers transfer money to the store in their chosen banking app so S
 parts:
   home:
     title: Balance, things to do and recent lines
+    was: [screen]
     actions:
       - Transfer
       - Scan

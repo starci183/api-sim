@@ -97,6 +97,7 @@ views:
     parts:
       name-dialog:
         title: Key name
+        was: [make-dialog]
         shows: The name field; why a name is refused or the key was not made
         actions: [Create key, Cancel]
         component: Dialog

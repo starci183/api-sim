@@ -29,6 +29,10 @@ parts:
     title: The "SIMULATION, not the actual vendor site" notice
     place: omitted
     why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
+  page-name:
+    title: Page title on phones
+    place: omitted
+    why: Each page says its own name in its pane, on a phone too
 shapes:
   wide:
     title: Wide screen

@@ -24,6 +24,7 @@ parts:
     why: It answers the first question of the page, so it stands alone on a grey row above the others
   others:
     title: Every other person, with the count and the note that the list is shared
+    was: [chooser]
     place: open
     actions:
       - Act as

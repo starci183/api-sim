@@ -16,6 +16,7 @@ parts:
     why: Tabs of kind do not fit the width of the list, and few visits narrow it, so only the search stands open
   jobs:
     title: Jobs
+    was: [lines]
     shows: What happened in words with the vendor's logo and the time; what failed and was not mended stands first, the rest under it, the newest first
     actions: [Open a job, Load older ones]
     component: ListBox
@@ -41,6 +42,7 @@ parts:
     why: A few named values read once, beside the tries where there are any
   content:
     title: What was sent and answered
+    was: [detail]
     shows: The headers and the body of the request, the text that was signed, and the answer
     actions: [Choose a side, Copy]
     component: Tabs
@@ -50,6 +52,7 @@ parts:
     component: EmptyNotice
   first:
     title: Nothing was logged yet
+    was: [empty]
     shows: What fills the log
     actions: [Choose a vendor]
     component: EmptyNotice

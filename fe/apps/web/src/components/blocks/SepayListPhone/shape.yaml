@@ -5,6 +5,7 @@ purpose: Store owners check incoming payments in the simulated SePay list.
 parts:
   list:
     title: Totals in, out and difference, the count, then the transfers newest first
+    was: [screen]
     actions:
       - Open transaction
     component: Fragment

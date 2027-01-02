@@ -20,11 +20,13 @@ parts:
     why: The field itself carries its message
   keys:
     title: Under the app calls the vendor, what to copy into the app, one field a line, with the sentence over them
+    was: [api]
     actions: [Show, Copy, Choose a bank account, Remove a kept secret]
     component: Grid
     why: Copied often and changed seldom, so each value stands in its own field, copied by one press and edited where it stands
   unsaved:
     title: Save and undo
+    was: [save]
     shows: Only under a field that holds something not saved
     actions: [Save, Undo]
     component: Button

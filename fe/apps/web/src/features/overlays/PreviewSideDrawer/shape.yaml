@@ -17,6 +17,10 @@ parts:
       - Stop
     component: Section
     why: Run beside what they cause
+  cast:
+    title: Identity and quick replies
+    place: omitted
+    why: DeskPeople holds who is played, above the window in the page itself; a vendor seen on a phone opens no side panel
 shapes:
   traffic:
     title: App activity

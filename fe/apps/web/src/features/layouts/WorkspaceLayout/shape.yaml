@@ -13,6 +13,10 @@ parts:
   bottom-bar:
     title: Bottom bar on phones
     component: BottomNav
+  warning:
+    title: Simulation warning in the top bar
+    place: omitted
+    why: The owner removed this notice throughout the app. Only the consent card identifies simulated consent.
 shapes:
   wide:
     title: Wide screen

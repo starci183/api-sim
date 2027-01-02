@@ -5,6 +5,7 @@ purpose: Where a vendor in a window has one column, open the app activity over i
 parts:
   traffic:
     title: Open the app side
+    was: [openers]
     actions:
       - Open
     component: Button
