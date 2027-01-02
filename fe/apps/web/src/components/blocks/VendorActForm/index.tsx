@@ -17,6 +17,8 @@ type VendorActFormProps = {
     readonly only?: ReadonlyArray<string>
     /** Beside a staff app no people stand, so a job of the short list asks for its person in the form. */
     readonly asksWho?: boolean
+    /** The form stands on the grey beside the white pane, where no accent button stands. */
+    readonly isOnGrey?: boolean
 }
 
 /** Doing one thing at a simulated vendor as an invented person. */
@@ -50,6 +52,7 @@ export const VendorActForm = (props: VendorActFormProps): ReactElement | null =>
                               person: props.asksWho === true ? form.person : null,
                           })),
                 isList: only !== undefined,
+                isOnGrey: props.isOnGrey === true,
                 labels: { ...labelsOf(t("workspace.empty")), error: t("workspace.actionsError") },
                 isPending: act.isPending,
                 isPhone,

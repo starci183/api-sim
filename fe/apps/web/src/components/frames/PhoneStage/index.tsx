@@ -13,6 +13,8 @@ interface PhoneStageProps {
     readonly frame?: "phone" | "window"
     /** `top`: the phone hangs from the heading over it instead of standing in the middle of the height. */
     readonly place?: "middle" | "top"
+    /** A line of tabs stands over the phone as well, so it gets that much less of the window. */
+    readonly hasTabs?: boolean
     /** The button at the phone that opens it over the whole window. */
     readonly tools?: ReactNode
     /** The stories to play, before the phone while it is over the whole window; never seen before that. */
@@ -29,7 +31,13 @@ interface PhoneStageProps {
  */
 export const PhoneStage = (props: PhoneStageProps): ReactElement => (
     <Fragment reason="external: the place of a simulated vendor's phone">
-        <div className={PHONE_STAGE.root} data-fit={props.fit} data-frame={props.frame} data-place={props.place}>
+        <div
+            className={PHONE_STAGE.root}
+            data-fit={props.fit}
+            data-frame={props.frame}
+            data-place={props.place}
+            data-tabs={props.hasTabs === true ? "true" : undefined}
+        >
             <div className={PHONE_STAGE.room}>
                 <div className={PHONE_STAGE.place}>
                     <div className={PHONE_STAGE.phone}>{props.children}</div>

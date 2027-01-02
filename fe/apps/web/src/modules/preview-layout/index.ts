@@ -23,13 +23,21 @@ export const besideOf = (desk: PreviewDesk | undefined): PreviewBeside => {
     }
 }
 
-const ONE_PANE = { areas: ["main"] } as const
-
-/** A vendor seen on a phone: who is played beside the white pane. */
-const PHONE_PANES = {
-    areas: { base: ["main"], medium: ["cast main"] },
-    columns: { base: ["fill"], medium: ["list", "fill"] },
+/** A phone with nobody beside it: what the app received stands at its right. */
+const LONE_PANES = {
+    areas: { base: ["main"], medium: ["main traffic"] },
+    columns: { base: ["fill"], medium: ["fill", "standard"] },
     rows: { base: ["auto"], medium: ["fill"] },
+} as const
+
+/**
+ * A vendor seen on a phone: who is played, the white pane with the phone, what the app received. Where three columns
+ * leave the phone too little, the two grey ones stand over each other.
+ */
+const PHONE_PANES = {
+    areas: { base: ["main"], medium: ["cast main", "traffic main"], wide: ["cast main traffic"] },
+    columns: { base: ["fill"], medium: ["standard", "fill"], wide: ["list", "fill", "standard"] },
+    rows: { base: ["auto"], medium: ["auto", "fill"], wide: ["fill"] },
 } as const
 
 /** A browser window needs the width: the people stand over it and the column of the person falls away. */
@@ -43,7 +51,7 @@ const WINDOW_PANES = {
 export const panesOf = (
     atDesk: PreviewDesk | undefined,
     hasNoCast: boolean,
-): typeof ONE_PANE | typeof PHONE_PANES | typeof WINDOW_PANES => {
+): typeof LONE_PANES | typeof PHONE_PANES | typeof WINDOW_PANES => {
     if (atDesk !== undefined) return WINDOW_PANES
-    return hasNoCast ? ONE_PANE : PHONE_PANES
+    return hasNoCast ? LONE_PANES : PHONE_PANES
 }

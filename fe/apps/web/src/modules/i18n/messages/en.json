@@ -421,6 +421,8 @@
       "password": "The password needs at least 8 characters and at most 72 bytes.",
       "invalid": "Enter a valid value in every field.",
       "notAllowed": "This address is not allowed to sign up yet.",
+      "closedTitle": "Sign-up is closed",
+      "closed": "This server takes no new accounts now. If you already have one, you can still sign in.",
       "question": "Already have an account?",
       "signIn": "Sign in"
     },

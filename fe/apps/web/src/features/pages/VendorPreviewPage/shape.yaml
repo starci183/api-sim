@@ -8,7 +8,7 @@ parts:
     place: open
     actions: [Type and send]
     component: Pane
-    why: The primary task occupies the center of the white panel and can expand to fill the window
+    why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
   cast:
     title: Identity and quick replies
     place: open
@@ -17,7 +17,7 @@ parts:
   traffic:
     title: Incoming and outgoing app activity
     place: open
-    why: Show the outcome alongside the phone
+    why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
     component: ListBox
   stories:
     title: Sample scenarios
@@ -42,6 +42,12 @@ considered:
   - option: Switch the whole page to the active vendor
     chosen: false
     why: The title, role and list would change mid-run and disorient the viewer
+  - option: "Grey, white, grey: who acts at the left, the phone alone on white, what the app received at the right"
+    chosen: true
+    why: The owner asked for it; the white says where one works, and every vendor's page then has its app side on the same grey
+  - option: The phone and the app activity together on one white pane
+    chosen: false
+    why: Two things of different kinds shared one sheet, and the page differed from the vendors seen in a window
 views:
   meta-preview-page:
     title: Preview Messenger
@@ -53,7 +59,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -62,7 +68,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -97,7 +103,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -106,7 +112,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -141,7 +147,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -150,7 +156,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -185,7 +191,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -194,7 +200,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -229,7 +235,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -238,7 +244,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -316,13 +322,19 @@ views:
     workspace: "A test bench: who acts, the phone and what the app received are worked together"
     parts:
       head:
-        title: 'Vendor logo and name, "simulated vendor, money is not real" under it, how the vendor answers, then Preview and Settings'
+        title: 'Vendor logo and name, "simulated vendor, money is not real" under it, then Preview and Settings'
         place: frame
         actions:
-          - Choose reply mode
           - Open settings
         component: Page
-        why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 tabs come before the reply choice
+        why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 the reply choice stands right under the tabs
+      choice:
+        title: How the vendor answers, one closed field
+        place: open
+        actions:
+          - Choose reply mode
+        component: Select
+        why: It changes what the app receives, so it opens the grey side of the app; on a phone it stands in the head
       warning:
         title: What the vendor does now instead of answering as usual, and the way back
         place: open
@@ -391,14 +403,14 @@ views:
         actions:
           - Use the bank app
         component: Fragment
-        why: It is where the developer acts; in the middle of the white pane, below the app activity on a phone
+        why: It is where the developer acts; alone on the white pane, below the app activity on a phone
       traffic:
         title: "App activity, newest first: a person disc on a webhook row that names a person, the answer under the title, the time at the end"
         place: open
         actions:
           - Select row
         component: ListBox
-        why: The answer of the app is read beside the phone that caused it
+        why: The answer of the app is read on the grey beside the phone that caused it
       empty:
         title: Nothing sent or received yet, with what makes a line appear
         place: open
@@ -481,7 +493,7 @@ views:
     shapes:
       ready:
         title: App answered 500, retry waiting
-        has: [head, cast, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock]
         leads: failure
         loading: true
         covers:
@@ -491,17 +503,17 @@ views:
           - "A quick send under way: the quick sends wait"
       answered:
         title: App answered 200, a single line
-        has: [head, cast, quick, stories, phone-head, phone, traffic, chosen, reply, sent, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, traffic, chosen, reply, sent, clock]
         leads: phone
         covers:
           - "A retry later reached the app: the failure leaves"
       nothing-yet:
         title: First visit, nothing sent
-        has: [head, cast, quick, stories, phone-head, phone, empty, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, empty, clock]
         leads: phone
       no-address:
         title: No webhook address
-        has: [head, cast, quick, stories, phone-head, phone, address, empty, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, address, empty, clock]
         leads: address
         covers:
           - Transfers are recorded and not sent
@@ -509,34 +521,35 @@ views:
           - "Sent empty: the reason under the field"
       sending:
         title: Webhook on its way
-        has: [head, cast, quick, stories, phone-head, phone, traffic, chosen, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, traffic, chosen, clock]
         leads: traffic
         covers:
           - The first row reads waiting for the app and is neither success nor failure; the chosen line is the newest answered one
       unreachable:
         title: App not reachable, retry waiting
-        has: [head, cast, quick, stories, phone-head, phone, failure, traffic, chosen, sent, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, failure, traffic, chosen, sent, clock]
         leads: failure
         covers:
           - The address refused by api-sim
       spent:
         title: Retries used up
-        has: [head, cast, quick, stories, phone-head, phone, spent, traffic, chosen, reply, sent, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, spent, traffic, chosen, reply, sent, clock]
         leads: failure
         covers:
           - The failure says SePay will not send again; Send again stays
       column:
         title: Phone arrangement, app answered 500
-        has: [head, failure, cast, quick, traffic, chosen, reply, sent, phone-head, phone, stories, clock, column]
+        has:
+          [head, choice, failure, cast, quick, traffic, chosen, reply, sent, phone-head, phone, stories, clock, column]
         leads: failure
         widths: [390]
       other-reply:
         title: A reply mode other than normal
-        has: [head, cast, quick, stories, phone-head, phone, warning, traffic, chosen, reply, sent, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, warning, traffic, chosen, reply, sent, clock]
         leads: warning
       story-running:
         title: A scenario running
-        has: [head, cast, quick, phone-head, phone, run, traffic, chosen, reply, sent, clock]
+        has: [head, choice, cast, quick, phone-head, phone, run, traffic, chosen, reply, sent, clock]
         leads: phone
         covers:
           - "Finished, stopped or failed: Run again and Back to list"
@@ -544,24 +557,26 @@ views:
           - "A scenario over several vendors: each activity row has its vendor logo and the phone follows"
       silent:
         title: The simulator does not answer for SePay
-        has: [head, cast, quick, stories, down]
+        has: [head, choice, cast, quick, stories, down]
         leads: down
       log-unread:
         title: App activity not readable
-        has: [head, cast, quick, stories, phone-head, phone, log-unread, clock]
+        has: [head, choice, cast, quick, stories, phone-head, phone, log-unread, clock]
         leads: phone
       stories-unread:
         title: Scenarios not readable
-        has: [head, cast, quick, phone-head, phone, stories-unread, traffic, chosen, reply, sent, clock]
+        has: [head, choice, cast, quick, phone-head, phone, stories-unread, traffic, chosen, reply, sent, clock]
         leads: phone
       resend-refused:
         title: Send again refused
-        has: [head, cast, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock, toast]
+        has:
+          [head, choice, cast, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock, toast]
         leads: failure
       long-words:
         title: Long address, memo and reply
         has:
           - head
+          - choice
           - cast
           - quick
           - stories
@@ -597,7 +612,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -606,7 +621,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -641,7 +656,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -650,7 +665,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -685,7 +700,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -694,7 +709,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -729,7 +744,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -738,7 +753,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -773,7 +788,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -782,7 +797,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -817,7 +832,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -826,7 +841,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -858,13 +873,19 @@ views:
     workspace: "A test bench: who acts, the phone and what the app received are worked together"
     parts:
       head:
-        title: 'Vendor logo and name, "simulated vendor, money is not real" under it, how the vendor answers, then Preview and Settings'
+        title: 'Vendor logo and name, "simulated vendor, money is not real" under it, then Preview and Settings'
         place: frame
         actions:
-          - Choose reply mode
           - Open settings
         component: Page
-        why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 tabs come before the reply choice
+        why: The simulation mark stands where the vendor is named, so no screen passes for the real one; at 390 the reply choice stands right under the tabs
+      choice:
+        title: How the vendor answers, one closed field
+        place: open
+        actions:
+          - Choose reply mode
+        component: Select
+        why: It changes what the app receives, so it opens the grey side of the app; on a phone it stands in the head
       failure:
         title: "The newest webhook the app failed: what it answered for which amount, when the vendor tries again, and Send again"
         place: open
@@ -902,14 +923,14 @@ views:
         actions:
           - Use the bank app
         component: Fragment
-        why: It is where the developer acts; in the middle of the white pane, below the app activity on a phone
+        why: It is where the developer acts; alone on the white pane, below the app activity on a phone
       traffic:
         title: "App activity, newest first: a person disc on a webhook row that names a person, the answer under the title, the time at the end"
         place: open
         actions:
           - Select row
         component: ListBox
-        why: The answer of the app is read beside the phone that caused it
+        why: The answer of the app is read on the grey beside the phone that caused it
       empty:
         title: Nothing sent or received yet, with what makes a line appear
         place: open
@@ -949,7 +970,7 @@ views:
     shapes:
       ready:
         title: SePay list with activity
-        has: [head, quick, stories, phone-head, phone, traffic, chosen, reply, sent, clock]
+        has: [head, choice, quick, stories, phone-head, phone, traffic, chosen, reply, sent, clock]
         leads: phone
         loading: true
         covers:
@@ -957,15 +978,15 @@ views:
           - "No person and no bank: they would change nothing on this screen; the quick sends stay"
       answered-500:
         title: App answered 500
-        has: [head, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock]
+        has: [head, choice, quick, stories, phone-head, phone, failure, traffic, chosen, reply, sent, clock]
         leads: failure
       nothing-yet:
         title: No transfer and no activity
-        has: [head, quick, stories, phone-head, phone, empty, clock]
+        has: [head, choice, quick, stories, phone-head, phone, empty, clock]
         leads: phone
       silent:
         title: The simulator does not answer for SePay
-        has: [head, quick, stories, down]
+        has: [head, choice, quick, stories, down]
         leads: down
     considered: []
   traveloka-preview-page:
@@ -978,7 +999,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -987,7 +1008,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -1022,7 +1043,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -1031,7 +1052,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -1066,7 +1087,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -1075,7 +1096,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -1110,7 +1131,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -1119,7 +1140,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios
@@ -1154,7 +1175,7 @@ views:
         place: open
         actions: [Type and send]
         component: Pane
-        why: The primary task occupies the center of the white panel and can expand to fill the window
+        why: The primary task stands alone on the white pane between the two grey sides and can expand to fill the window
       cast:
         title: Identity and quick replies
         place: open
@@ -1163,7 +1184,7 @@ views:
       traffic:
         title: Incoming and outgoing app activity
         place: open
-        why: Show the outcome alongside the phone
+        why: The outcome stands on the grey at the right of the phone; where three columns have no room, on the grey under the identity
         component: ListBox
       stories:
         title: Sample scenarios

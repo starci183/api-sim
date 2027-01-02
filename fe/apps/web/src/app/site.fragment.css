@@ -5,6 +5,7 @@
     --site-phone-height: 810px;
     --site-phone-side: 18px;
     --site-phone-top: 15px;
+    --site-phone-above: 13rem;
 
     position: relative;
     display: grid;
@@ -32,10 +33,21 @@
     width: min(
         100%,
         var(--site-phone-width),
-        calc((100dvh - 13rem) * tan(atan2(var(--site-phone-width), var(--site-phone-height))))
+        calc((100dvh - var(--site-phone-above)) * tan(atan2(var(--site-phone-width), var(--site-phone-height))))
     );
     min-width: min(100%, 20rem);
     margin-inline: auto;
+}
+
+/* Between two columns the whole phone is seen at once, with the head of the pane and the phone's own line over it. */
+@media (min-width: 64rem) {
+    .site-stage[data-fit="screen"] {
+        --site-phone-above: 15.5rem;
+    }
+
+    .site-stage[data-fit="screen"][data-tabs="true"] {
+        --site-phone-above: 19rem;
+    }
 }
 
 .site-stage[data-fit="screen"]:not([data-zoomed]) .site-stage__room {

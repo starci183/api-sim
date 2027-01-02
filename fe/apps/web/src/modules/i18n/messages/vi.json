@@ -421,6 +421,8 @@
       "password": "Mật khẩu cần ít nhất 8 ký tự và tối đa 72 byte.",
       "invalid": "Hãy nhập giá trị hợp lệ ở mọi ô.",
       "notAllowed": "Địa chỉ này chưa được phép đăng ký.",
+      "closedTitle": "Đăng ký đang đóng",
+      "closed": "Máy chủ này hiện không nhận tài khoản mới. Nếu đã có tài khoản, bạn vẫn đăng nhập được.",
       "question": "Đã có tài khoản?",
       "signIn": "Đăng nhập"
     },

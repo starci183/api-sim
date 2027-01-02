@@ -31,6 +31,7 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
     const session = useSession()
     const doors = useEntryDoors(props.next)
     const { failure, pending, signUp, reject, amend } = useSignUp()
+    const toSignIn = { label: t("signIn"), href: signInHref(props.next) }
     // A refusal of one field stands at that field; every other one stands above the form.
     const problems: Readonly<Partial<Record<SignUpFailure, EntryProblemView>>> = {
         notAllowed: { message: t("notAllowed") },
@@ -42,7 +43,8 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
         <SignUpFormBase
             props={{
                 task: {
-                    title: t("title"),
+                    title: t(doors.canSignUp ? "title" : "closedTitle"),
+                    ...(doors.canSignUp ? {} : { description: t("closed") }),
                     google:
                         doors.google === "off"
                             ? undefined
@@ -54,9 +56,10 @@ export const SignUpForm = (props: SignUpFormProps): ReactElement => {
                                   isPending: doors.isLeaving,
                               },
                     googleProblem: undefined,
-                    problem: failure === undefined ? undefined : problems[failure],
-                    door: { question: t("question"), label: t("signIn"), href: signInHref(props.next) },
+                    problem: failure === undefined || !doors.canSignUp ? undefined : problems[failure],
+                    door: doors.canSignUp ? { question: t("question"), ...toSignIn } : undefined,
                 },
+                closed: doors.canSignUp ? undefined : toSignIn,
                 formId: FORM_ID,
                 nameLabel: t("name"),
                 emailLabel: entry("email"),

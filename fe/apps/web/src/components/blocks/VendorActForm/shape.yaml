@@ -36,6 +36,9 @@ shapes:
     has: [action, person, fields, send, outcome]
     loading: false
 considered:
+  - option: On the grey beside a phone or a desk the send button is the quiet one, white with a line
+    chosen: true
+    why: The accent button stands on the white only; in a drawer and in the one column of a phone it is the accent one
   - option: Render directly from the schema with Grammar SchemaForm
     chosen: false
     why: It cannot reproduce the two-button choice, adjacent time fields and individual field errors in the design

@@ -44,6 +44,8 @@ export interface VendorActFormView {
     readonly isPhone: boolean
     /** The actions as a list of lines, beside a desk. */
     readonly isList: boolean
+    /** On the grey the send button is the quiet one: the accent button stands on the white only. */
+    readonly isOnGrey: boolean
 }
 
 /** What the form reports. */
@@ -219,7 +221,13 @@ const Filled = ({ form, props, on, isLoading }: FilledProps): ReactElement => {
                 {form.rows.map((row) => (
                     <Row key={row[0]?.name} row={row} props={props} on={on} isLoading={isLoading} />
                 ))}
-                <Button variant="primary" type="submit" width="fill" isPending={props.isPending} isLoading={isLoading}>
+                <Button
+                    variant={props.isOnGrey ? "border" : "primary"}
+                    type="submit"
+                    width="fill"
+                    isPending={props.isPending}
+                    isLoading={isLoading}
+                >
                     {form.sendLabel}
                 </Button>
                 {form.outcome === null ? null : <Outcome outcome={form.outcome} />}

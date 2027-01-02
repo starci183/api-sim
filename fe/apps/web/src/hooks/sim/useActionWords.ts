@@ -61,14 +61,16 @@ export const useActionWords = (
     const wordOf = useActionText()
     const choicesOf = useActionChoices(profiles)
 
+    /** Why the list of a field is empty, or nothing while it has something to choose. */
+    const lackWords = ({ field, problem }: ActionFieldState): string => {
+        if (problem !== "nothingToChoose") return ""
+        const path = `lacks.${vendor}.${field.source.replaceAll(".", "_")}`
+        return t.has(path) ? t(path) : t("problems.nothingToChoose")
+    }
     const problemWords = (state: ActionFieldState): string => {
         const { field, problem } = state
-        if (problem === undefined) return ""
-        if (problem === "nothingToChoose") {
-            const path = `lacks.${vendor}.${field.source.replaceAll(".", "_")}`
-            return t.has(path) ? t(path) : t("problems.nothingToChoose")
-        }
-        if (!state.isProblemShown) return ""
+        if (problem === undefined || !state.isProblemShown) return ""
+        if (problem === "nothingToChoose") return lackWords(state)
         return t(`problems.${problem}`, {
             minimum: field.minimum ?? 0,
             maximum: field.maximum ?? 0,
@@ -90,15 +92,18 @@ export const useActionWords = (
             const say = (part: string): string =>
                 wordOf(action, `${field.name}_${kind}.${part}`, { prefix: codePrefix }) ||
                 wordOf(action, `${field.name}.${part}`, { prefix: codePrefix })
+            const error = problemWords(state)
+            const isOwnContent = field.name === "content" && codePrefix === ""
             return {
                 name: field.name,
                 look: lookOf(state, choices),
                 label: say("label") || field.name,
-                hint: field.name === "content" && codePrefix === "" ? "" : say("hint"),
+                // an empty list says why before anybody acts, as a hint: it is an error only once the reader tried
+                hint: (error === "" && lackWords(state)) || (isOwnContent ? "" : say("hint")),
                 placeholder: say("placeholder"),
                 value: isOpen ? NOTHING_CHOSEN : value,
                 choices,
-                error: problemWords(state),
+                error,
                 minimum: field.minimum,
                 maximum: field.maximum,
                 maxLength: field.maxLength,

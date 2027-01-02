@@ -1,4 +1,4 @@
-import { Cluster, Grid, Page, Pane, PaneGrid, PaneSection, Stack, Tabs } from "@starci/grammar/common"
+import { Cluster, Page, Pane, PaneGrid, PaneSection, Stack, Tabs } from "@starci/grammar/common"
 import type { ReactElement } from "react"
 import { BankPhone } from "@/components/blocks/BankPhone"
 import { ByRoom } from "@/components/blocks/ByRoom"
@@ -56,8 +56,9 @@ const Screens = ({ screens }: ScreensProps): ReactElement => (
 )
 
 type FillingProps = { readonly filling: PreviewFilling }
+type CastSideProps = FillingProps & { readonly isOnGrey: boolean }
 /** Who is played, and the jobs that stand beside the vendor's app. */
-const CastSide = ({ filling }: FillingProps): ReactElement => {
+const CastSide = ({ filling, isOnGrey }: CastSideProps): ReactElement => {
     const { vendor, screens, quick, desk } = filling
     const { jobs, hasPeople, asksWho } = besideOf(desk)
     return (
@@ -71,7 +72,9 @@ const CastSide = ({ filling }: FillingProps): ReactElement => {
                     hasOther={desk === undefined}
                 />
             ) : null}
-            {jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} />}
+            {jobs === undefined ? null : (
+                <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} isOnGrey={isOnGrey} />
+            )}
             {desk === undefined ? null : <DeskAside vendor={vendor} start={desk.start} />}
         </>
     )
@@ -93,11 +96,11 @@ const Phone = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
             </Cluster>
             {screens === null ? null : <Screens screens={screens} />}
             {desk === undefined ? (
-                <PhoneStage fit="screen" {...stage}>
+                <PhoneStage fit="screen" hasTabs={screens !== null} {...stage}>
                     <StoryPhone vendor={vendor} own={PHONES[props.screen]} phones={PHONES} />
                 </PhoneStage>
             ) : (
-                <PhoneStage fit="screen" frame={desk.skin} {...stage}>
+                <PhoneStage fit="screen" hasTabs={screens !== null} frame={desk.skin} {...stage}>
                     <DeskStage vendor={vendor} start={desk.start} usesPlayed={desk.usesPlayed} />
                 </PhoneStage>
             )}
@@ -121,7 +124,7 @@ const PhoneColumn = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
         <PaneSection gap="section">
             <State filling={filling} />
             <PreviewTraffic vendor={vendor} calls={calls} part="failure" />
-            {besideOf(desk).hasNoCast ? null : <CastSide filling={filling} />}
+            {besideOf(desk).hasNoCast ? null : <CastSide filling={filling} isOnGrey={false} />}
             <PreviewTraffic vendor={vendor} calls={calls} part="list" />
             <Phone props={props} />
             <DemoStories vendor={vendor} follows />
@@ -130,30 +133,25 @@ const PhoneColumn = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     )
 }
 
-/** The phone, and beside it what the app received and sent. */
-const PhoneSides = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
+/** Beside a phone: what the app under test received and sent, and the tools that are rarely needed. */
+const PhoneSide = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     const { filling, calls } = props
     const { vendor, desk } = filling
     return (
-        <Grid
-            kind="pair"
-            leading={<Phone props={props} />}
-            trailing={
-                <Stack gap="section">
-                    <State filling={filling} />
-                    <PreviewTraffic vendor={vendor} calls={calls} />
-                    {besideOf(desk).hasNoCast ? <DemoStories vendor={vendor} follows /> : null}
-                    <VendorControls vendor={vendor} />
-                </Stack>
-            }
-        />
+        <>
+            <VendorScenario vendor={vendor} part="field" />
+            <State filling={filling} />
+            <PreviewTraffic vendor={vendor} calls={calls} />
+            {besideOf(desk).hasNoCast ? <DemoStories vendor={vendor} follows /> : null}
+            <VendorControls vendor={vendor} />
+        </>
     )
 }
 
-/** Room for two: the pair is all this band of the pane holds. */
-const PhonePair = ({ props }: VendorPreviewPageBaseProps): ReactElement => (
+/** The phone is all this band of the white pane holds. */
+const PhoneBand = ({ props }: VendorPreviewPageBaseProps): ReactElement => (
     <PaneSection>
-        <PhoneSides props={props} />
+        <Phone props={props} />
     </PaneSection>
 )
 
@@ -198,7 +196,7 @@ const DeskSide = ({ props, desk }: DeskProps): ReactElement => {
     return (
         <>
             <DemoStories vendor={vendor} part="run" />
-            {jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} />}
+            {jobs === undefined ? null : <VendorActForm vendor={vendor} only={jobs} asksWho={asksWho} isOnGrey />}
             <DeskAside vendor={vendor} start={desk.start} />
             <VendorScenario vendor={vendor} part="warning" />
             <WebhookNotice vendor={vendor} />
@@ -210,9 +208,10 @@ const DeskSide = ({ props, desk }: DeskProps): ReactElement => {
 }
 
 type HeadProps = VendorPreviewPageBaseProps & { readonly isPhone: boolean }
-/** The head of the page: the vendor, that it is simulated, how it answers and its two tabs. */
+/** The head of the page: the vendor, that it is simulated and its two tabs; how it answers too, unless the side of the app beside a phone holds it. */
 const Head = ({ props, isPhone }: HeadProps): ReactElement => {
-    const { header, words } = props
+    const { header, words, filling } = props
+    const hasChoice = isPhone || filling.desk?.skin === "window"
     return (
         <>
             <VendorHead
@@ -220,7 +219,9 @@ const Head = ({ props, isPhone }: HeadProps): ReactElement => {
                 title={header.title}
                 state={words.note}
                 isPhone={isPhone}
-                control={<VendorScenario vendor={header.vendor} part="field" />}
+                {...(hasChoice
+                    ? { control: <VendorScenario vendor={header.vendor} part="field" /> }
+                    : { isBetween: true })}
                 tabs={{ label: header.tabsLabel, items: header.tabs, selectedKey: header.tabs[0]?.id ?? null }}
             />
             <VendorAnswer vendor={header.vendor} />
@@ -228,7 +229,7 @@ const Head = ({ props, isPhone }: HeadProps): ReactElement => {
     )
 }
 
-/** The one frame of every vendor's preview: who is played, the vendor's phone or desk, and what the app received and sent. */
+/** The one frame of every vendor's preview: who is played on the grey, the vendor's phone or desk on white, and what the app received and sent on the grey. */
 export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): ReactElement => {
     const { header, words, filling } = props
     const { vendor } = filling
@@ -243,7 +244,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                             narrow={null}
                             wide={
                                 <PaneSection gap="section">
-                                    <CastSide filling={filling} />
+                                    <CastSide filling={filling} isOnGrey />
                                     <DemoStories vendor={vendor} follows />
                                 </PaneSection>
                             }
@@ -261,7 +262,7 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                         <ByRoom wide={<Head props={props} isPhone={false} />} narrow={<Head props={props} isPhone />} />
                     </PaneSection>
                     {atDesk === undefined ? (
-                        <ByRoom wide={<PhonePair props={props} />} narrow={<PhoneColumn props={props} />} />
+                        <ByRoom wide={<PhoneBand props={props} />} narrow={<PhoneColumn props={props} />} />
                     ) : (
                         <PaneSection grow>
                             <ByRoom
@@ -277,18 +278,20 @@ export const VendorPreviewPageBase = ({ props }: VendorPreviewPageBaseProps): Re
                     )}
                     {filling.desk === undefined ? <VendorOtherDrawer vendor={vendor} /> : null}
                 </Pane>
-                {atDesk === undefined ? null : (
-                    <Pane area="traffic" content="full" scroll label={words.traffic}>
-                        <ByRoom
-                            narrow={null}
-                            wide={
-                                <PaneSection gap="section">
+                <Pane area="traffic" content="full" scroll label={words.traffic}>
+                    <ByRoom
+                        narrow={null}
+                        wide={
+                            <PaneSection gap="section">
+                                {atDesk === undefined ? (
+                                    <PhoneSide props={props} />
+                                ) : (
                                     <DeskSide props={props} desk={atDesk} />
-                                </PaneSection>
-                            }
-                        />
-                    </Pane>
-                )}
+                                )}
+                            </PaneSection>
+                        }
+                    />
+                </Pane>
             </PaneGrid>
         </Page>
     )

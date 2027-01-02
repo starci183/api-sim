@@ -24,16 +24,22 @@ export interface EntryProblemView {
     readonly retryLabel?: string
 }
 
-/** The way to the other entry page. */
-export interface EntryDoorView {
-    readonly question: string
+/** A way to another entry page. */
+export interface EntryWayView {
     readonly label: string
     readonly href: string
+}
+
+/** The way to the other entry page, with the question it answers. */
+export interface EntryDoorView extends EntryWayView {
+    readonly question: string
 }
 
 /** What an entry page says around its form. */
 export interface EntryTaskView {
     readonly title: string
+    /** The one thing to know before anything else, under the title. */
+    readonly description?: string
     readonly google: EntryGoogleView | undefined
     /** Signing in with Google failed: said above the form. */
     readonly googleProblem: string | undefined

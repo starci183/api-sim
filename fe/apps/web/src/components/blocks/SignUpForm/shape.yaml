@@ -2,7 +2,7 @@ title: Sign up
 area: entry
 at: /auth/signup
 purpose: New users create an account and enter the tool without email confirmation.
-questions: ["How long must the password be?"]
+questions: ["How long must the password be?", "Can I make an account here at all?"]
 parts:
   head:
     title: The mark of the tool over the title
@@ -27,6 +27,11 @@ parts:
     actions: [Sign in]
     component: Link
     why: A link keeps Sign up as the sole primary action
+  closed:
+    title: Sign-up is closed, said under the title, with Sign in as the one button
+    actions: [Sign in]
+    component: Button
+    why: Nobody fills in a form that the server would refuse
 shapes:
   asking:
     title: Awaiting input
@@ -45,6 +50,10 @@ shapes:
     has: [head, problem, form, google, door]
     loading: false
     covers: [address not allowed, too many attempts, server unreachable]
+  closed:
+    title: Sign-up closed by the operator
+    has: [head, closed]
+    loading: false
 considered:
   - option: Form straight on the ground with the mark over the title
     chosen: true
@@ -58,4 +67,10 @@ considered:
   - option: Put the guidance at the bottom of the screen
     chosen: false
     why: The phone keyboard may cover the guidance
+  - option: When sign-up is closed, say so and offer Sign in
+    chosen: true
+    why: The address may be kept or sent by somebody, and the reader must learn it before typing
+  - option: When sign-up is closed, lead to sign-in at once
+    chosen: false
+    why: The reader asked for an account and would not learn why there is none
 review: null

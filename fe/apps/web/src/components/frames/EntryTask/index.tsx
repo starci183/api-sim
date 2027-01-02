@@ -54,7 +54,11 @@ export const EntryTask = (props: EntryTaskProps): ReactElement => {
     const cutId = useId()
     return (
         <>
-            <EntryHead identity={<AppMark cutId={cutId} size={MARK_SIZE} />} title={props.title} />
+            <EntryHead
+                identity={<AppMark cutId={cutId} size={MARK_SIZE} />}
+                title={props.title}
+                {...(props.description === undefined ? {} : { description: props.description })}
+            />
             {props.googleProblem === undefined ? null : <Alert tone="negative" title={props.googleProblem} />}
             {props.problem === undefined ? null : <EntryProblem {...props.problem} onRetry={props.onRetry} />}
             {props.children}
