@@ -49,7 +49,7 @@ const Disc = ({ person, props, on }: DiscProps): ReactElement => (
             isLoading={props.isLoading}
             onPress={() => on.play(person.id)}
         />
-        <Text role="caption" tone={person.id === props.playedId ? "default" : "muted"}>
+        <Text role="caption" tone={person.id === props.playedId ? "default" : "muted"} isLoading={props.isLoading}>
             {person.shortName}
         </Text>
     </Stack>

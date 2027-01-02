@@ -7,13 +7,13 @@
 # SIM_API_ORIGIN (the control API, default http://127.0.0.1:4901) and SIM_PUBLIC_HOST (one more Host name the web answers
 # to, besides this computer's). No secret is built in.
 
-FROM node:22.24.0-alpine3.24 AS manifests
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS manifests
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY fe fe
 RUN find fe -type f ! -name package.json -delete
 
-FROM node:22.24.0-alpine3.24 AS build
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS build
 WORKDIR /app
 COPY --from=manifests /app ./
 RUN npm ci --ignore-scripts
@@ -44,7 +44,7 @@ RUN mkdir -p fe/apps/web/public
 RUN npm run codegen --silent
 RUN node_modules/.bin/turbo run build --filter=@api-sim/web
 
-FROM node:22.24.0-alpine3.24 AS runtime
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000

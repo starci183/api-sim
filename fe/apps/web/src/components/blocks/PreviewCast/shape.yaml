@@ -47,7 +47,7 @@ shapes:
     has: [people, bank, quick, other]
     loading: true
     covers:
-      - "Loading: discs are bones"
+      - "Loading: discs and first names are bones"
       - "A send under way: the quick sends wait"
       - "The quick lines follow the trade of the shop: fashion, hotel, car dealer"
   no-bank:
