@@ -5,13 +5,13 @@
 #
 # It follows the image canon and diverges from it nowhere. Credentials are mounted at run time and never enter the image.
 
-FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS manifests
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS manifests
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY fe fe
 RUN find fe -type f ! -name package.json -delete
 
-FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS build
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS build
 WORKDIR /app
 COPY --from=manifests /app ./
 RUN npm ci --ignore-scripts
@@ -23,7 +23,7 @@ COPY be/apps/api be/apps/api
 COPY hfs.json hfs.json
 RUN npm run build:be
 
-FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS runtime
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
