@@ -706,7 +706,9 @@
         "appId": "App ID",
         "appSecret": "Secret Key của app",
         "oaSecretKey": "OA Secret Key",
-        "signaturePrefix": "Tiền tố chữ ký"
+        "signaturePrefix": "Tiền tố chữ ký",
+        "listSharesMessageId": "Mã tin trùng với webhook",
+        "listTooFast": "Báo đọc tin quá nhanh"
       }
     },
     "telegram": {
@@ -3425,6 +3427,8 @@
         "zalo": {
           "oaSecretKey": "Dùng để tính x-zevent-signature.",
           "signaturePrefix": "Thêm mac= trước chữ ký.",
+          "listSharesMessageId": "Zalo không nói message_id khi đọc lại tin có trùng msg_id của webhook không. Tắt để thử lúc không trùng.",
+          "listTooFast": "Bật thì hai lời gọi đọc tin trả lỗi -32.",
           "appSecret": "App dùng để đổi mã lấy token."
         },
         "telegram": {

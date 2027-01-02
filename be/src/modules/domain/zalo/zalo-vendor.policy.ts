@@ -6,6 +6,7 @@ import { zaloExpired, zaloNotFound, zaloServerError } from "./zalo-answer.policy
 import { ZALO_AUTHORIZE_ROUTE } from "./zalo-authorize.policy"
 import { ZALO_MESSAGE_ROUTE } from "./zalo-message.policy"
 import { ZALO_OA_ROUTES } from "./zalo-oa.policy"
+import { ZALO_RECENT_ROUTES } from "./zalo-recent.policy"
 import { zaloDress, zaloSeed } from "./zalo-seed.policy"
 import { zaloKeep, zaloOwns, zaloTell } from "./zalo-shop.policy"
 import { ZALO_TOKEN_ROUTE } from "./zalo-token.policy"
@@ -23,6 +24,8 @@ export const ZALO_VENDOR: SimulationVendor<ZaloStore> = {
         ...appCredentialSettings({ key: "appId", prefix: "sim_za_" }, { key: "appSecret", prefix: "sim_zs_" }),
         { key: "oaSecretKey", kind: "secret", initial: { prefix: "sim_zk_", hex: 32 } },
         { key: "signaturePrefix", kind: "toggle", initial: "true" },
+        { key: "listSharesMessageId", kind: "toggle", initial: "true" },
+        { key: "listTooFast", kind: "toggle", initial: "false" },
     ],
     webhook: ZALO_WEBHOOK,
     account: {
@@ -40,6 +43,7 @@ export const ZALO_VENDOR: SimulationVendor<ZaloStore> = {
         ZALO_TOKEN_ROUTE,
         ...ZALO_OA_ROUTES,
         ZALO_MESSAGE_ROUTE,
+        ...ZALO_RECENT_ROUTES,
         ...ZALO_UPLOAD_ROUTES,
         ...ZALO_ZBS_ROUTES,
     ],

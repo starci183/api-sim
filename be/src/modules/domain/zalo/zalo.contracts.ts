@@ -214,8 +214,12 @@ export interface ZaloState {
     tokens: ZaloTokenPair | null
 }
 
-/** The setting keys. `signaturePrefix` puts `mac=` before the signature. */
-export type ZaloSettingKey = "appId" | "appSecret" | "oaSecretKey" | "signaturePrefix"
+/**
+ * The setting keys. `signaturePrefix` puts `mac=` before the signature; `listSharesMessageId` gives the message lists the
+ * ids of the webhooks; `listTooFast` answers the message lists with the error of too many calls.
+ */
+export type ZaloSettingKey =
+    "appId" | "appSecret" | "oaSecretKey" | "signaturePrefix" | "listSharesMessageId" | "listTooFast"
 
 /** `POST /_sim/zalo/messages`: the customer writes to the Official Account. Answers the message. */
 export interface ZaloMessageInput {

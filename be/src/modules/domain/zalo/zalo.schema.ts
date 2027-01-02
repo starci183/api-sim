@@ -172,6 +172,23 @@ export const zaloUserQuerySchema: ZaloReader<ZaloUserQuery> = z.object({
     count: z.number().int().positive().max(50).optional(),
 })
 
+/** The `data` query of the two message lists. */
+export interface ZaloMessageListQuery {
+    /** Which customer; only the list of one chat reads it. */
+    readonly user_id?: string | undefined
+    /** 0 is the newest message. */
+    readonly offset: number
+    /** How many. */
+    readonly count: number
+}
+
+/** The `data` query of the two message lists; Zalo asks for both numbers. */
+export const zaloMessageListQuerySchema: ZaloReader<ZaloMessageListQuery> = z.object({
+    user_id: id.optional(),
+    offset: z.number().int().nonnegative(),
+    count: z.number().int().positive(),
+})
+
 /** The read body of `POST /_sim/zalo/sign-in`. */
 export interface ZaloSignInBody {
     /** Which permission page is answered. */

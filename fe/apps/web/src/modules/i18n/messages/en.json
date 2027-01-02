@@ -706,7 +706,9 @@
         "appId": "App ID",
         "appSecret": "App secret key",
         "oaSecretKey": "OA secret key",
-        "signaturePrefix": "Signature prefix"
+        "signaturePrefix": "Signature prefix",
+        "listSharesMessageId": "Same message id as the webhook",
+        "listTooFast": "Refuse message reads as too many"
       }
     },
     "telegram": {
@@ -3425,6 +3427,8 @@
         "zalo": {
           "oaSecretKey": "Used to make x-zevent-signature.",
           "signaturePrefix": "Puts mac= before the signature.",
+          "listSharesMessageId": "Zalo does not say whether message_id in the message lists equals msg_id of the webhook. Turn off to try ids that differ.",
+          "listTooFast": "On, the two message lists answer error -32.",
           "appSecret": "The app uses it to get a token."
         },
         "telegram": {

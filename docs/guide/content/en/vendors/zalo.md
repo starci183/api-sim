@@ -16,6 +16,8 @@ Open **Zalo** in the menu, choose the **Settings** tab, change the values and pr
 | `appSecret`       | **App secret key**   | generated | Sent in the `secret_key` header (`sim_zs_...`) |
 | `oaSecretKey`     | **OA secret key**    | generated | Signs webhooks (`sim_zk_...`)                  |
 | `signaturePrefix` | **Signature prefix** | `true`    | Put `mac=` before the signature                |
+| `listSharesMessageId` | **Same message id as the webhook** | `true` | `message_id` in the message lists equals `msg_id` of the webhook |
+| `listTooFast` | **Refuse message reads as too many** | `false` | The two message lists answer error `-32` |
 
 ## Sign-in and consent
 
@@ -29,6 +31,7 @@ Open **Zalo** in the menu, choose the **Settings** tab, change the values and pr
 | `GET /v2.0/oa/getoa`                                                                                    | OA info                                             |
 | `GET /v3.0/oa/user/detail`, `GET /v3.0/oa/user/getlist`, `GET /v2.0/oa/getfollowers`                    | Followers (the `data` parameter is JSON)            |
 | `POST /v3.0/oa/message/cs`                                                                              | Send a consultation message                         |
+| `GET /v2.0/oa/listrecentchat`, `GET /v2.0/oa/conversation` | Read recent messages again: of every customer, or of one |
 | `POST /v2.0/oa/upload/image`, `/file`                                                                   | Upload a picture (1 MB) or file (5 MB)              |
 | `GET /files/:fileId`                                                                                    | Uploaded files                                      |
 | `POST /message/template`, `GET /message/status`, `/message/quota`, `/template/all`, `/template/info/v2` | Template messages (host `business.openapi.zalo.me`) |
@@ -67,6 +70,39 @@ The body has `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `even
   }
 }
 ```
+
+## Read recent messages again
+
+An app that missed a webhook reads the messages again with two calls, whose `data` parameter is JSON:
+
+- `GET /v2.0/oa/listrecentchat`, `data={"offset":0,"count":10}`: the messages of every chat.
+- `GET /v2.0/oa/conversation`, `data={"user_id":"<user_id>","offset":0,"count":10}`: the messages with one customer.
+
+The newest stands first, `offset` `0` is the newest and `count` is ten at most. Past the last message `data` is `[]`. The list holds what customers sent (`src` `1`) and what the OA sent (`src` `0`).
+
+```json
+{
+  "data": [
+    {
+      "src": 1,
+      "time": 1800000000000,
+      "type": "text",
+      "message": "Xin chao",
+      "message_id": "...",
+      "from_id": "<user_id>",
+      "to_id": "4000000000000000001",
+      "from_display_name": "...",
+      "from_avatar": "",
+      "to_display_name": "Tiệm Mẫu",
+      "to_avatar": ""
+    }
+  ],
+  "error": 0,
+  "message": "Success"
+}
+```
+
+`type` is `text`, `photo` (with `url`, `thumb`, `description`), `sticker` (with `url`), `location` (with `location`) or `link` (with `links`). Zalo also has `voice`, `GIF` and `links`, which customers cannot send here. `time` follows the simulated clock.
 
 ## Actions
 
@@ -161,6 +197,8 @@ curl -X POST http://127.0.0.1:4915/v3.0/oa/message/cs -H 'access_token: <access_
 
 - Errors are HTTP 200 with a negative `error`, for example `-220` expired token, `-213` not a follower, `-230` past 7 days. The numbers are **guesses**, as is the template quota of 500 a day.
 - The newer Zalo template documentation has not been checked again.
+- The [documentation of the recent messages](https://docs.zaloplatforms.com/docs/OA/tin-nhan/quan-ly-tin-nhan/lay-thong-tin-tin-nhan-gan-nhat) (read on 2 January 2027) does not say whether `message_id` equals `msg_id` of the webhook. The simulator makes them equal unless told otherwise, which is a **guess**; turn `listSharesMessageId` off to try ids that differ.
+- In the message lists these are **guesses** too: a file and a message that asks for details have the `type` `link`, the form of `location`, the error `-201` for a wrong `data` and `-210` for a `count` over 10. The picture of a customer is always empty.
 - The event names `oa_send_text` for a message with buttons and `oa_send_list` for the one that asks for details are **guesses**: Zalo does not document them. So are the error codes for a wrong or too long button.
 - No webhook unsubscribe on failures.
 - The template quota only goes down and does not refill on the next day. Reset the vendor to refill it.

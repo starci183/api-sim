@@ -16,6 +16,8 @@ Mở **Zalo** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu c
 | `appSecret`       | **Secret Key của app** | sinh sẵn | Gửi trong header `secret_key` (`sim_zs_...`) |
 | `oaSecretKey`     | **OA Secret Key**      | sinh sẵn | Ký webhook (`sim_zk_...`)                    |
 | `signaturePrefix` | **Tiền tố chữ ký**     | `true`   | Có `mac=` trước chữ ký                       |
+| `listSharesMessageId` | **Mã tin trùng với webhook** | `true` | `message_id` khi đọc lại tin trùng `msg_id` của webhook |
+| `listTooFast` | **Báo đọc tin quá nhanh** | `false` | Hai lời gọi đọc tin trả lỗi `-32` |
 
 ## Đăng nhập và cấp quyền
 
@@ -29,6 +31,7 @@ Mở **Zalo** trên menu, chọn tab **Cấu hình**, sửa rồi bấm **Lưu c
 | `GET /v2.0/oa/getoa`                                                                                    | Thông tin OA                             |
 | `GET /v3.0/oa/user/detail`, `GET /v3.0/oa/user/getlist`, `GET /v2.0/oa/getfollowers`                    | Người theo dõi (tham số `data` là JSON)  |
 | `POST /v3.0/oa/message/cs`                                                                              | Gửi tin tư vấn                           |
+| `GET /v2.0/oa/listrecentchat`, `GET /v2.0/oa/conversation` | Đọc lại tin gần đây: mọi khách, hoặc một khách |
 | `POST /v2.0/oa/upload/image`, `/file`                                                                   | Tải ảnh (1 MB) và tệp (5 MB)             |
 | `GET /files/:fileId`                                                                                    | Tệp đã tải                               |
 | `POST /message/template`, `GET /message/status`, `/message/quota`, `/template/all`, `/template/info/v2` | Tin mẫu (máy `business.openapi.zalo.me`) |
@@ -67,6 +70,39 @@ Thân có `app_id`, `user_id_by_app`, `sender`, `recipient`, `message`, `event_n
   }
 }
 ```
+
+## Đọc lại tin gần đây
+
+Ứng dụng lỡ webhook thì đọc lại tin bằng hai lời gọi, tham số `data` là JSON:
+
+- `GET /v2.0/oa/listrecentchat`, `data={"offset":0,"count":10}`: tin của mọi cuộc trò chuyện.
+- `GET /v2.0/oa/conversation`, `data={"user_id":"<user_id>","offset":0,"count":10}`: tin với một khách.
+
+Tin mới nhất đứng trước, `offset` `0` là tin mới nhất, `count` tối đa 10. Hết tin thì `data` là `[]`. Danh sách có cả tin khách gửi (`src` `1`) và tin OA gửi (`src` `0`).
+
+```json
+{
+  "data": [
+    {
+      "src": 1,
+      "time": 1800000000000,
+      "type": "text",
+      "message": "Xin chao",
+      "message_id": "...",
+      "from_id": "<user_id>",
+      "to_id": "4000000000000000001",
+      "from_display_name": "...",
+      "from_avatar": "",
+      "to_display_name": "Tiệm Mẫu",
+      "to_avatar": ""
+    }
+  ],
+  "error": 0,
+  "message": "Success"
+}
+```
+
+`type` là `text`, `photo` (có `url`, `thumb`, `description`), `sticker` (có `url`), `location` (có `location`) hoặc `link` (có `links`). Zalo còn có `voice`, `GIF` và `links`; ở đây khách không gửi được các loại đó. `time` theo đồng hồ giả lập.
 
 ## Hành động
 
@@ -161,6 +197,8 @@ curl -X POST http://127.0.0.1:4915/v3.0/oa/message/cs -H 'access_token: <access_
 
 - Lỗi trả HTTP 200 với `error` âm, ví dụ `-220` token hết hạn, `-213` chưa theo dõi, `-230` quá 7 ngày. Các số là **suy đoán**, cũng như hạn mức tin mẫu 500 mỗi ngày.
 - Tài liệu tin mẫu mới của Zalo chưa được đối chiếu lại.
+- [Tài liệu đọc tin gần đây](https://docs.zaloplatforms.com/docs/OA/tin-nhan/quan-ly-tin-nhan/lay-thong-tin-tin-nhan-gan-nhat) (xem ngày 02/01/2027) không nói `message_id` có trùng `msg_id` của webhook không. Giả lập mặc định cho trùng, đó là **suy đoán**; tắt `listSharesMessageId` để thử lúc khác nhau.
+- Khi đọc lại tin, các điều sau cũng là **suy đoán**: tệp và tin xin thông tin có `type` `link`, cách viết `location`, lỗi `-201` khi `data` sai và `-210` khi `count` quá 10. Ảnh đại diện của khách luôn trống.
 - Tên sự kiện `oa_send_text` cho tin có nút và `oa_send_list` cho tin xin thông tin là **suy đoán**: tài liệu của Zalo không nói rõ. Mã lỗi khi nút sai hoặc quá dài cũng vậy.
 - Không huỷ đăng ký webhook khi lỗi.
 - Hạn mức tin mẫu chỉ giảm, không tự đầy lại khi sang ngày. Reset hãng để đầy lại.
